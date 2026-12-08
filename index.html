@@ -346,7 +346,7 @@
    var gh='<div class="mini-grid">';
    garage.slice().reverse().forEach(function(e){
      var c=CARS.filter(function(x){return x.id===e.id;})[0]; if(!c) return;
-     gh+='<div class="mini"'+(e.golden?' style="border-color:var(--gold)"':'')+'>'+(c.art?'<img src="'+c.art+'" alt="">':'')+'<span class="r '+c.rarity.toLowerCase()+'">'+c.rarity.toUpperCase()+'</span><b>'+esc(c.name)+'</b><span>'+c.hp+' hp · '+esc(c.years)+'</span>'+(e.founding?'<div class="f">★ FOUNDING SEASON</div>':'')+(e.golden?'<div class="f">✨ GOLDEN · 2× VALUE</div>':'')+(modStage(c.id)?'<div class="f" style="color:#5db1ff">⚙ STAGE '+modStage(c.id)+' · 0–60 '+effZero(c).toFixed(1)+'s</div>':'')+(modStage(c.id)<3?'<div style="margin-top:9px"><button class="btn-collect mod-btn" data-id="'+c.id+'" style="min-height:44px;font-size:13.5px;width:100%" '+(coins.bal<STAGE_COST[modStage(c.id)]?'disabled':'')+'>⚙ STAGE '+(modStage(c.id)+1)+' · '+STAGE_NAMES[modStage(c.id)]+' · '+STAGE_COST[modStage(c.id)]+' COINS</button></div>':'<div class="f" style="color:var(--gold)">★ FULLY BUILT</div>')+'</div>';
+     gh+='<div class="mini"'+(e.golden?' style="border-color:var(--gold)"':'')+'>'+(c.art?'<img src="'+c.art+'" alt="">':'')+'<span class="r '+c.rarity.toLowerCase()+'">'+c.rarity.toUpperCase()+'</span><b>'+esc(c.name)+'</b><span>'+c.hp+' hp · '+esc(c.years)+'</span>'+(e.founding?'<div class="f">★ FOUNDING SEASON</div>':'')+(e.golden?'<div class="f">✨ GOLDEN · 2× VALUE</div>':'')+(modStage(c.id)?'<div class="f" style="color:#5db1ff">⚙ STAGE '+modStage(c.id)+' · 0–60 '+effZero(c).toFixed(1)+'s</div>':'')+(modStage(c.id)<3?'<div style="margin-top:9px"><button class="btn-collect mod-btn" data-id="'+c.id+'" style="min-height:44px;font-size:13.5px;width:100%" '+(coins.bal<STAGE_COST[modStage(c.id)]?'disabled':'')+'>⚙ STAGE '+(modStage(c.id)+1)+' · '+stageName(c,modStage(c.id))+' · '+STAGE_COST[modStage(c.id)]+' COINS</button></div>':'<div class="f" style="color:var(--gold)">'+(isAlpha(c)?'👑 ALPHA BUILD — FASTEST ON THE STRIP':'★ FULLY BUILT')+'</div>')+'</div>';
    });
    gh+='</div>'; g.innerHTML=gh;
    document.querySelectorAll(".mod-btn").forEach(function(b){ b.addEventListener("click",function(){
@@ -377,7 +377,9 @@
  var STAGE_COST=[30,60,120];
  var STAGE_CUT=[0,0.15,0.40,0.75];
  function modStage(id){ return mods[id]||0; }
- function effZero(c){ return Math.max(2.6, Math.round((c.zero-STAGE_CUT[modStage(c.id)])*10)/10); }
+ function effZero(c){ if(c.id==="r35"&&modStage(c.id)>=3) return 2.3; return Math.max(2.6, Math.round((c.zero-STAGE_CUT[modStage(c.id)])*10)/10); }
+ function isAlpha(c){ return c.id==="r35"&&modStage(c.id)>=3; }
+ function stageName(c,st){ return (c.id==="r35"&&st===2)?"ALPHA BUILD":STAGE_NAMES[st]; }
 
  // ===== Drag Strip v2: a real race — launch zone, per-car shift zones, visible rival =====
  var dragState=load("spoolclub_drag",{});
@@ -396,7 +398,7 @@
   function render(msg){
    var banked = dragState[tk]==="win";
    var lz=launchZone(pick);
-   var opts=mine.map(function(c){ return '<option value="'+c.id+'"'+(c.id===pick.id?' selected':'')+'>'+esc(c.name)+' (0\u201360 '+effZero(c).toFixed(1)+'s'+(modStage(c.id)?' \u00b7 STG '+modStage(c.id):'')+')</option>'; }).join("");
+   var opts=mine.map(function(c){ return '<option value="'+c.id+'"'+(c.id===pick.id?' selected':'')+'>'+esc(c.name)+' (0\u201360 '+effZero(c).toFixed(1)+'s'+(isAlpha(c)?' \u00b7 \u{1F451} ALPHA':(modStage(c.id)?' \u00b7 STG '+modStage(c.id):''))+')</option>'; }).join("");
    var h='<div style="text-align:center;font-size:14px;color:var(--mut)">YOUR CAR</div>';
    h+='<select id="drag-car" style="width:100%;margin:6px 0 12px;padding:11px;border-radius:10px;background:#0d1015;color:#e8ecf1;border:1px solid #232833;font-size:15px">'+opts+'</select>';
    h+='<div style="font-size:13px;color:var(--mut);margin-bottom:3px">\U0001f7e6 YOU \u00b7 '+esc(pick.name)+' \u00b7 '+pick.hp+' hp</div>';
@@ -597,22 +599,30 @@
  function openIntro(){ introEl.style.display="flex"; introEl.classList.remove("gone"); introUi.style.display="block"; try{ introVid.currentTime=0; }catch(e){} }
  var introGone=false, introLastT=-1, introStuck=0;
  function dismissIntro(){ if(introGone) return; introGone=true; introEl.classList.add("gone"); try{ introVid.pause(); }catch(e){} setTimeout(function(){ introEl.style.display="none"; },700); }
+ var introPlayWanted=false, introWaitTimer=null;
  document.getElementById("enter-btn").addEventListener("click",function(){
-   introUi.style.display="none"; introVid.muted=false;
+   introUi.style.display="none"; introVid.muted=false; introPlayWanted=true;
    var p=introVid.play();
    if(p&&p.catch)p.catch(function(){ introVid.muted=true; var q=introVid.play(); if(q&&q.catch)q.catch(function(){ dismissIntro(); }); });
-   // hard cap: the welcome is 10.03s — nobody waits past 12s, whatever the stream does
-   setTimeout(dismissIntro,12000);
-   // progress watchdog: a stalled stream fires neither 'ended' nor 'error' — if the
-   // playhead stops advancing for 4s while the video should be playing, let them in
+   // hard cap: the welcome is 10.03s — nobody waits past 11s, whatever the stream does
+   setTimeout(dismissIntro,11000);
+   // progress watchdog: a stalled stream fires neither 'ended' nor 'error', and a
+   // play() stuck in limbo never unpauses — so once entry is requested, ANY 3s
+   // without playhead progress lets them in, paused or not
    var wd=setInterval(function(){
      if(introGone){ clearInterval(wd); return; }
-     if(!introVid.paused && !introVid.ended){
-       if(Math.abs(introVid.currentTime-introLastT)<0.05){ introStuck++; if(introStuck>=4){ clearInterval(wd); dismissIntro(); } }
+     if(introPlayWanted && !introVid.ended){
+       if(Math.abs(introVid.currentTime-introLastT)<0.05){ introStuck++; if(introStuck>=3){ clearInterval(wd); dismissIntro(); } }
        else { introStuck=0; introLastT=introVid.currentTime; }
      }
    },1000);
  });
+ introVid.addEventListener("waiting",function(){
+   if(!introPlayWanted||introGone) return;
+   if(introWaitTimer) clearTimeout(introWaitTimer);
+   introWaitTimer=setTimeout(function(){ if(!introGone && introVid.readyState<3) dismissIntro(); },3000);
+ });
+ introVid.addEventListener("playing",function(){ if(introWaitTimer){ clearTimeout(introWaitTimer); introWaitTimer=null; } });
  introVid.addEventListener("ended",dismissIntro);
  introVid.addEventListener("error",dismissIntro);
 })();
