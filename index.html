@@ -151,7 +151,7 @@
 
  <div class="sec">
  <div class="sec">
-  <h2>\U0001f3c1 Drag Strip \u2014 tree, launch, perfect shifts</h2>
+  <h2>🏁 Drag Strip \u2014 tree, launch, perfect shifts</h2>
   <div class="card"><div style="padding:16px" id="drag-body"></div></div>
  </div>
 
@@ -318,7 +318,7 @@
    else if(pick===car.auction.correct) earn("auction",5);
    if(pick===car.auction.correct) coinSound(); else loseSound();
    document.getElementById("st-coins").textContent=coins.bal;
-   document.querySelectorAll(".opt").forEach(function(x,j){ x.disabled=true; if(j===car.auction.correct)x.classList.add("right"); else if(j===pick)x.classList.add("wrong"); });
+   document.querySelectorAll("#drop-card .opt[data-i]").forEach(function(x,j){ x.disabled=true; if(j===car.auction.correct)x.classList.add("right"); else if(j===pick)x.classList.add("wrong"); });
    var n=document.getElementById("gnote"); n.style.display="block"; n.textContent=(pick===car.auction.correct?"✅ Called it. ":"❌ Not quite. ")+(staked?(pick===car.auction.correct?"Bet won: +20 coins. ":"Bet lost: -10 coins. "):"")+car.auction.note;
  });});
  var sb=document.getElementById("stake-btn"); if(sb) sb.addEventListener("click",function(){ stakeArmed=!stakeArmed; sb.style.background=stakeArmed?"#2a2103":""; sb.textContent=stakeArmed?"🎲 10 COINS STAKED — pick your answer":"🎲 STAKE 10 COINS — a win pays +20"; });
@@ -401,15 +401,15 @@
    var opts=mine.map(function(c){ return '<option value="'+c.id+'"'+(c.id===pick.id?' selected':'')+'>'+esc(c.name)+' (0\u201360 '+effZero(c).toFixed(1)+'s'+(isAlpha(c)?' \u00b7 \u{1F451} ALPHA':(modStage(c.id)?' \u00b7 STG '+modStage(c.id):''))+')</option>'; }).join("");
    var h='<div style="text-align:center;font-size:14px;color:var(--mut)">YOUR CAR</div>';
    h+='<select id="drag-car" style="width:100%;margin:6px 0 12px;padding:11px;border-radius:10px;background:#0d1015;color:#e8ecf1;border:1px solid #232833;font-size:15px">'+opts+'</select>';
-   h+='<div style="font-size:13px;color:var(--mut);margin-bottom:3px">\U0001f7e6 YOU \u00b7 '+esc(pick.name)+' \u00b7 '+pick.hp+' hp</div>';
-   h+='<div style="position:relative;height:30px;background:#0d1015;border:1px solid #232833;border-radius:8px;margin-bottom:8px"><div style="position:absolute;right:6px;top:3px;bottom:3px;width:3px;background:#f5c542"></div><div id="drag-you" style="position:absolute;top:50%;left:0%;transform:translate(-2px,-50%);font-size:19px">\U0001f3ce\uFE0F</div></div>';
-   h+='<div style="font-size:13px;color:var(--mut);margin-bottom:3px">\U0001f7e5 RIVAL \u00b7 '+esc(rival.name)+' \u00b7 '+rival.hp+' hp \u00b7 0\u201360 '+rival.zero+'s</div>';
-   h+='<div style="position:relative;height:30px;background:#0d1015;border:1px solid #232833;border-radius:8px;margin-bottom:12px"><div style="position:absolute;right:6px;top:3px;bottom:3px;width:3px;background:#f5c542"></div><div id="drag-riv" style="position:absolute;top:50%;left:0%;transform:translate(-2px,-50%);font-size:19px">\U0001f697</div></div>';
+   h+='<div style="font-size:13px;color:var(--mut);margin-bottom:3px">🟦 YOU \u00b7 '+esc(pick.name)+' \u00b7 '+pick.hp+' hp</div>';
+   h+='<div style="position:relative;height:30px;background:#0d1015;border:1px solid #232833;border-radius:8px;margin-bottom:8px"><div style="position:absolute;right:6px;top:3px;bottom:3px;width:3px;background:#f5c542"></div><div id="drag-you" style="position:absolute;top:50%;left:0%;transform:translate(-2px,-50%);font-size:19px">🏎\uFE0F</div></div>';
+   h+='<div style="font-size:13px;color:var(--mut);margin-bottom:3px">🟥 RIVAL \u00b7 '+esc(rival.name)+' \u00b7 '+rival.hp+' hp \u00b7 0\u201360 '+rival.zero+'s</div>';
+   h+='<div style="position:relative;height:30px;background:#0d1015;border:1px solid #232833;border-radius:8px;margin-bottom:12px"><div style="position:absolute;right:6px;top:3px;bottom:3px;width:3px;background:#f5c542"></div><div id="drag-riv" style="position:absolute;top:50%;left:0%;transform:translate(-2px,-50%);font-size:19px">🚗</div></div>';
    h+='<div style="text-align:center;margin-bottom:8px"><span id="dt1" style="display:inline-block;width:17px;height:17px;border-radius:50%;margin:0 3px;background:#262b33"></span><span id="dt2" style="display:inline-block;width:17px;height:17px;border-radius:50%;margin:0 3px;background:#262b33"></span><span id="dt3" style="display:inline-block;width:17px;height:17px;border-radius:50%;margin:0 3px;background:#262b33"></span><span id="dtg" style="display:inline-block;width:17px;height:17px;border-radius:50%;margin:0 3px;background:#262b33"></span></div>';
    h+='<div style="position:relative;height:22px;background:#0d1015;border:1px solid #232833;border-radius:8px;overflow:hidden;margin-bottom:6px"><div id="drag-zone" style="position:absolute;left:'+lz[0]+'%;width:'+(lz[1]-lz[0])+'%;top:0;bottom:0;background:rgba(55,214,122,.35)"></div><div id="drag-rpm" style="height:100%;width:0%;background:linear-gradient(90deg,#2e7cf6,#37d67a,#f5c542,#e5484d)"></div></div>';
    h+='<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-bottom:12px"><span id="drag-rpmlab">LAUNCH ZONE \u2014 hold your revs in the green, launch on green</span><span id="drag-gear"></span></div>';
    h+='<div id="drag-msg" style="text-align:center;min-height:24px;font-size:15.5px;margin-bottom:12px">'+(msg||'')+'</div>';
-   h+='<button id="drag-btn" class="btn-collect" style="width:100%">\U0001f3c1 STAGE IT</button>';
+   h+='<button id="drag-btn" class="btn-collect" style="width:100%">🏁 STAGE IT</button>';
    h+='<div style="text-align:center;font-size:12.5px;color:var(--mut);margin-top:10px">'+(banked?'Today\'s drag coin is banked \u2014 race for pride.':'Win the race: +6 coins, once a day.')+'</div>';
    db.innerHTML=h;
    el("drag-car").addEventListener("change",function(){ clr(); pick=carById(el("drag-car").value)||car; phase="idle"; render("New car staged. Watch the tree, hold the launch zone."); });
@@ -443,10 +443,10 @@
   function doShift(auto){
    var bar=el("drag-rpm"); var pct=bar?parseFloat(bar.style.width||"0"):100;
    var z=shiftZone(pick), note;
-   if(auto){ penalties+=0.45; projected+=0.45; note="\U0001f4a5 REDLINE \u2014 +0.45s"; }
+   if(auto){ penalties+=0.45; projected+=0.45; note="💥 REDLINE \u2014 +0.45s"; }
    else if(pct>=z[0]&&pct<=z[1]){ note="\u2728 PERFECT SHIFT"; }
    else if(pct>=z[0]-18&&pct<=z[1]+7){ penalties+=0.12; projected+=0.12; note="Good shift \u2014 +0.12s"; }
-   else { penalties+=0.30; projected+=0.30; note="\U0001f422 BOGGED IT \u2014 +0.30s"; }
+   else { penalties+=0.30; projected+=0.30; note="🐢 SHORT-SHIFTED \u2014 +0.30s"; }
    gear++; sweepStart=0;
    var m=el("drag-msg"); if(m) m.innerHTML=note;
    var g=el("drag-gear");
@@ -460,9 +460,9 @@
     var gained = dragState[tk]==="win" ? 0 : earn("drag",6);
     dragState[tk]="win"; save("spoolclub_drag",dragState);
     try{ coinSound(); }catch(e){}
-    msg="\U0001f3c6 <b>YOU WIN!</b> Your "+myET.toFixed(2)+"s beats the "+esc(rival.name)+"'s "+rivalET.toFixed(2)+"s."+(gained?" +6 coins!":"");
+    msg="🏆 <b>YOU WIN!</b> Your "+myET.toFixed(2)+"s beats the "+esc(rival.name)+"'s "+rivalET.toFixed(2)+"s."+(gained?" +6 coins!":"");
    } else {
-    msg="\U0001f614 <b>OUTRUN.</b> The "+esc(rival.name)+" ran "+rivalET.toFixed(2)+"s to your "+myET.toFixed(2)+"s. Run it back.";
+    msg="😔 <b>OUTRUN.</b> The "+esc(rival.name)+" ran "+rivalET.toFixed(2)+"s to your "+myET.toFixed(2)+"s. Run it back.";
    }
    msg+="<br><span style='font-size:13px;color:var(--mut)'>"+launchNote+" \u00b7 Reaction "+(reactMs/1000).toFixed(2)+"s \u00b7 shift penalties +"+penalties.toFixed(2)+"s</span>";
    render(msg);
@@ -478,11 +478,11 @@
     raf=requestAnimationFrame(oscLoop);
     timers.push(setTimeout(function(){ setDot("dt1","#f5a623"); phase="tree2"; },500));
     timers.push(setTimeout(function(){ setDot("dt2","#f5a623"); phase="tree3"; },1000));
-    timers.push(setTimeout(function(){ setDot("dt3","#f5a623"); phase="greenwait"; greenAt=performance.now(); setDot("dtg","#37d67a"); el("drag-btn").textContent="\U0001f7e2 LAUNCH!"; },1500+Math.random()*400));
+    timers.push(setTimeout(function(){ setDot("dt3","#f5a623"); phase="greenwait"; greenAt=performance.now(); setDot("dtg","#37d67a"); el("drag-btn").textContent="🟢 LAUNCH!"; },1500+Math.random()*400));
     return;
    }
    if(phase==="tree1"||phase==="tree2"||phase==="tree3"){
-    clr(); phase="foul"; render("\U0001f534 RED LIGHT \u2014 you jumped the tree. The "+esc(rival.name)+" takes this one. Stage again.");
+    clr(); phase="foul"; render("🔴 RED LIGHT \u2014 you jumped the tree. The "+esc(rival.name)+" takes this one. Stage again.");
     el("drag-btn").textContent="RACE AGAIN"; setDot("dtg","#e5484d");
     return;
    }
@@ -491,9 +491,9 @@
     var z=launchZone(pick);
     if(needle>=z[0]&&needle<=z[1]){ launchAdj=-0.10; launchNote="\u2728 Perfect launch"; }
     else if(needle>=z[0]-12&&needle<=z[1]+10){ launchAdj=0.05; launchNote="Decent launch"; }
-    else if(needle<z[0]-12){ launchAdj=0.25; launchNote="\U0001f422 Bogged the launch"; }
-    else { launchAdj=0.20; launchNote="\U0001f4a8 Wheelspin off the line"; }
-    projected=8.6+effZero(pick)*1.12+(reactMs/1000)+launchAdj;
+    else if(needle<z[0]-12){ launchAdj=0.25; launchNote="🐢 Bogged the launch"; }
+    else { launchAdj=0.20; launchNote="💨 Wheelspin off the line"; }
+    projected=8.6+effZero(pick)*1.12+Math.min(reactMs/1000,1.0)+launchAdj;
     rivalET=8.6+rival.zero*1.12+(0.18+Math.random()*0.30)+(Math.random()*0.5); if(modStage(pick.id)>0) rivalET-=0.20*modStage(pick.id);
     phase="racing"; raceStart=performance.now(); sweepStart=0;
     try{ spoolSound(); }catch(e){}
