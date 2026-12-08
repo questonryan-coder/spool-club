@@ -202,6 +202,15 @@
   Specs are factory figures. Auction notes are notable public sales, rounded. Your garage and streak live only on this device.
  </footer>
 </div>
+
+<div id="sting" style="display:none;position:fixed;inset:0;background:#000;z-index:70;flex-direction:column;align-items:center;justify-content:center;padding:18px">
+ <video id="sting-vid" src="sting.mp4" playsinline preload="auto" style="width:100%;max-width:620px;border-radius:12px"></video>
+ <div id="sting-card" style="display:none;text-align:center;margin-top:14px">
+  <img id="sting-art" alt="" style="width:min(280px,68vw);border-radius:14px;display:none;margin:0 auto">
+  <div id="sting-name" style="font-size:23px;font-weight:800;margin-top:10px"></div>
+  <div id="sting-sub" style="color:#f5c542;letter-spacing:.14em;font-size:13px;margin-top:3px">IN YOUR GARAGE</div>
+ </div>
+</div>
 <script src="cars.js"></script>
 <script>
 (function(){
@@ -295,7 +304,7 @@
  document.getElementById("drop-card").innerHTML=html;
  document.getElementById("cycle-note").textContent = di < CARS.length ? ("Season 1 — "+(CARS.length-di)+" cars left in this rotation") : ("Season "+(Math.floor(di/CARS.length)+1)+" — the garage keeps growing");
  var bc=document.getElementById("b-collect"), bp=document.getElementById("b-pass");
- if(bc) bc.addEventListener("click",function(){ garage.push({id:car.id,day:di,founding:founding,golden:isGolden}); save("spoolclub_garage",garage); earn("collect",10); spoolSound(); location.reload(); });
+ if(bc) bc.addEventListener("click",function(){ garage.push({id:car.id,day:di,founding:founding,golden:isGolden}); save("spoolclub_garage",garage); earn("collect",10); playSting(car, isGolden); });
  if(bp) bp.addEventListener("click",function(){ passed[tk]=car.id; save("spoolclub_passed",passed); location.reload(); });
  document.querySelectorAll(".opt").forEach(function(b){ if(!b.hasAttribute("data-i")) return; b.addEventListener("click",function(){
    var pick=parseInt(b.getAttribute("data-i"),10);
@@ -348,10 +357,30 @@
    v.innerHTML=vh;
    document.querySelectorAll(".vault-btn").forEach(function(b){ b.addEventListener("click",function(){
      if(coins.bal<50) return; coins.bal-=50; save("spoolclub_coins",coins);
-     garage.push({id:b.getAttribute("data-id"),day:di,founding:false}); save("spoolclub_garage",garage); coinSound(); location.reload();
+     var cid=b.getAttribute("data-id"); garage.push({id:cid,day:di,founding:false}); save("spoolclub_garage",garage); var vc=null; for(var i=0;i<CARS.length;i++){ if(CARS[i].id===cid) vc=CARS[i]; } if(vc) playSting(vc,false); else location.reload();
    });});
  }
 
+
+ // ===== Win sting: plays on every collect / vault unlock, then the page reloads into the saved state =====
+ function playSting(c, golden){
+  var ov=document.getElementById("sting"), v=document.getElementById("sting-vid");
+  if(!ov||!v){ location.reload(); return; }
+  document.getElementById("sting-name").textContent=c.name;
+  document.getElementById("sting-sub").textContent=(golden?"\u2728 GOLDEN DROP \u00b7 ":"")+"IN YOUR GARAGE";
+  var art=document.getElementById("sting-art");
+  if(c.art){ art.src=c.art; art.style.display="block"; } else { art.style.display="none"; }
+  ov.style.display="flex";
+  var m=false; try{ m=JSON.parse(localStorage.getItem("spoolclub_muted")||"false"); }catch(e){}
+  v.muted=!!m;
+  var done=false;
+  function fin(){ if(done) return; done=true; try{ v.pause(); }catch(e){} document.getElementById("sting-card").style.display="block"; setTimeout(function(){ location.reload(); },1500); }
+  v.addEventListener("ended", fin);
+  v.addEventListener("error", function(){ location.reload(); });
+  setTimeout(fin, 8000);
+  var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){ fin(); });
+ }
+ setTimeout(function(){ try{ fetch("sting.mp4").catch(function(){}); }catch(e){} }, 4000);
 
  // ===== Paddock Quiz (one question a day, +8 coins) =====
  var quiz=load("spoolclub_quiz",{});
