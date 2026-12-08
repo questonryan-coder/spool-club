@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SPOOL CLUB — A Daily Twin-Turbo Garage</title>
+<meta name="theme-color" content="#0a0c10">
 <meta name="description" content="One legendary twin-turbo car drops every day. Collect it into your Dream Garage, guess its auction price, build your streak. From Built to Boost.">
 <style>
  :root{--bg:#0a0c10;--panel:#12151c;--panel2:#171b24;--line:#262c38;--text:#eef1f6;--mut:#9aa5b5;--blue:#4da3ff;--blue2:#1663c7;--gold:#f5c542;--red:#ff5d5d;--grn:#3ddc84}
@@ -21,6 +22,11 @@
  .sec{margin-top:26px}
  .sec h2{font-size:13px;letter-spacing:2px;color:var(--mut);text-transform:uppercase;margin-bottom:10px}
  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;overflow:hidden}
+ .card.legendary{border-color:#8a6d1f;box-shadow:0 0 28px rgba(245,197,66,.16)}
+ .card.epic{border-color:#4c3480;box-shadow:0 0 22px rgba(139,92,246,.14)}
+ .cardart{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:#0d1015}
+ .heroart{width:100%;display:block;border-radius:16px;border:1px solid var(--line);margin-top:16px}
+ .mini img{width:100%;height:64px;object-fit:cover;border-radius:8px;display:block;margin-bottom:8px}
  .band{padding:8px 14px;font-size:11px;font-weight:800;letter-spacing:2px;display:flex;justify-content:space-between;align-items:center}
  .band.legendary{background:linear-gradient(90deg,#6b4e00,#f5c542,#6b4e00);color:#191200}
  .band.epic{background:linear-gradient(90deg,#3b1d63,#8b5cf6,#3b1d63);color:#fff}
@@ -88,6 +94,7 @@
    <div class="stat"><b id="st-day">1</b><span>Club day</span></div>
    <div class="stat"><b id="st-coins">0</b><span>Spool Coins</span></div>
   </div>
+  <img class="heroart" src="art/hero.jpg" alt="Two turbochargers">
  </header>
 
  <div class="sec">
@@ -165,6 +172,8 @@
  // drop card
  var collected=inGarage(car.id), passedToday=passed[tk]===car.id;
  var html="";
+ document.getElementById("drop-card").className="card "+car.rarity.toLowerCase();
+ if(car.art) html+='<img class="cardart" src="'+car.art+'" alt="'+esc(car.name)+'">';
  html+='<div class="band '+car.rarity.toLowerCase()+'"><span>'+car.rarity.toUpperCase()+'</span><span>DROP #'+(di+1)+'</span></div>';
  html+='<div class="cbody"><div class="cname">'+esc(car.name)+'</div><div class="cyears">'+esc(car.years)+'</div>';
  html+='<span class="setname">'+esc(SETS[car.set].name)+'</span>';
@@ -230,7 +239,7 @@
    var gh='<div class="mini-grid">';
    garage.slice().reverse().forEach(function(e){
      var c=CARS.filter(function(x){return x.id===e.id;})[0]; if(!c) return;
-     gh+='<div class="mini"><span class="r '+c.rarity.toLowerCase()+'">'+c.rarity.toUpperCase()+'</span><b>'+esc(c.name)+'</b><span>'+c.hp+' hp · '+esc(c.years)+'</span>'+(e.founding?'<div class="f">★ FOUNDING SEASON</div>':'')+'</div>';
+     gh+='<div class="mini">'+(c.art?'<img src="'+c.art+'" alt="">':'')+'<span class="r '+c.rarity.toLowerCase()+'">'+c.rarity.toUpperCase()+'</span><b>'+esc(c.name)+'</b><span>'+c.hp+' hp · '+esc(c.years)+'</span>'+(e.founding?'<div class="f">★ FOUNDING SEASON</div>':'')+'</div>';
    });
    gh+='</div>'; g.innerHTML=gh;
  }
