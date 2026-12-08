@@ -168,6 +168,11 @@
  </div>
 
  <div class="sec">
+  <h2>🧰 Pit Crew Service Bay</h2>
+  <div id="pitcrew"></div>
+ </div>
+
+ <div class="sec">
   <h2>The Vault — second chances</h2>
   <div id="vault"></div>
  </div>
@@ -373,6 +378,7 @@
  document.getElementById("sets").innerHTML=sh;
  // ===== Stages: per-car mods bought with Spool Coins (earn-only, never sold) =====
  var mods=load("spoolclub_mods",{});
+ var service=load("spoolclub_service",{});
  var STAGE_NAMES=["Intake & Tune","Bigger Turbos","Sticky Tires & Lightweight"];
  var STAGE_COST=[30,60,120];
  var STAGE_CUT=[0,0.15,0.40,0.75];
@@ -389,7 +395,7 @@
    var gh='<div class="mini-grid">';
    garage.slice().reverse().forEach(function(e){
      var c=CARS.filter(function(x){return x.id===e.id;})[0]; if(!c) return;
-     gh+='<div class="mini"'+(e.golden?' style="border-color:var(--gold)"':'')+'>'+(c.art?'<img src="'+c.art+'" alt="">':'')+'<span class="r '+c.rarity.toLowerCase()+'">'+c.rarity.toUpperCase()+'</span><b>'+esc(c.name)+'</b><span>'+c.hp+' hp · '+esc(c.years)+'</span>'+(e.founding?'<div class="f">★ FOUNDING SEASON</div>':'')+(e.golden?'<div class="f">✨ GOLDEN · 2× VALUE</div>':'')+(isElite(c.id)?'<div class="f" style="color:var(--gold)">⭐ ELITE · DIALED IN · +5% VALUE</div>':'')+(modStage(c.id)?'<div class="f" style="color:#5db1ff">⚙ STAGE '+modStage(c.id)+' · 0–60 '+effZero(c).toFixed(1)+'s</div>':'')+(modStage(c.id)<3?'<div style="margin-top:9px"><button class="btn-collect mod-btn" data-id="'+c.id+'" style="min-height:44px;font-size:13.5px;width:100%" '+(coins.bal<STAGE_COST[modStage(c.id)]?'disabled':'')+'>⚙ STAGE '+(modStage(c.id)+1)+' · '+stageName(c,modStage(c.id))+' · '+STAGE_COST[modStage(c.id)]+' COINS</button></div>':'<div class="f" style="color:var(--gold)">'+(isAlpha(c)?'👑 ALPHA BUILD — FASTEST ON THE STRIP':'★ FULLY BUILT')+'</div>')+'</div>';
+     gh+='<div class="mini"'+(e.golden?' style="border-color:var(--gold)"':'')+'>'+(c.art?'<img src="'+c.art+'" alt="">':'')+'<span class="r '+c.rarity.toLowerCase()+'">'+c.rarity.toUpperCase()+'</span><b>'+esc(c.name)+'</b><span>'+c.hp+' hp · '+esc(c.years)+'</span>'+(e.founding?'<div class="f">★ FOUNDING SEASON</div>':'')+(e.golden?'<div class="f">✨ GOLDEN · 2× VALUE</div>':'')+(isElite(c.id)?'<div class="f" style="color:var(--gold)">⭐ ELITE · DIALED IN · +5% VALUE</div>':'')+(service.d===di&&service.car===c.id?'<div class="f" style="color:#ffb35c">🧰 JUST SERVICED</div>':'')+(modStage(c.id)?'<div class="f" style="color:#5db1ff">⚙ STAGE '+modStage(c.id)+' · 0–60 '+effZero(c).toFixed(1)+'s</div>':'')+(modStage(c.id)<3?'<div style="margin-top:9px"><button class="btn-collect mod-btn" data-id="'+c.id+'" style="min-height:44px;font-size:13.5px;width:100%" '+(coins.bal<STAGE_COST[modStage(c.id)]?'disabled':'')+'>⚙ STAGE '+(modStage(c.id)+1)+' · '+stageName(c,modStage(c.id))+' · '+STAGE_COST[modStage(c.id)]+' COINS</button></div>':'<div class="f" style="color:var(--gold)">'+(isAlpha(c)?'👑 ALPHA BUILD — FASTEST ON THE STRIP':'★ FULLY BUILT')+'</div>')+'</div>';
    });
    gh+='</div>'; g.innerHTML=gh;
    document.querySelectorAll(".mod-btn").forEach(function(b){ b.addEventListener("click",function(){
@@ -415,6 +421,19 @@
 
 
  // ===== Drag Strip v4: real cars, real quarter mile, timeslips =====
+ 
+ function renderPit(){
+  var pc=document.getElementById("pitcrew"); if(!pc) return;
+  var lines=["Fresh oil, new filters \u2014 she's purring.","Torqued everything twice. Old school.","Found a loose hose clamp. Fixed it. You\u2019re welcome.","Full jumpsuit treatment: oil, detail, tire shine.","Crew chief says this one\u2019s a keeper."];
+  function carOf(id){ for(var i=0;i<CARS.length;i++) if(CARS[i].id===id) return CARS[i]; return null; }
+  if(!garage.length){ pc.innerHTML='<div class="empty">The crew is suited up and waiting \u2014 collect a car and they\u2019ll keep it purring.</div>'; return; }
+  if(service.d===di){ var sc=carOf(service.car);
+   pc.innerHTML='<div style="text-align:center;font-size:15px">\u{1F9F0} <b>'+(sc?esc(sc.name):"Your car")+'</b> got the full service today.</div><div class="f" style="text-align:center;margin-top:4px">\u201C'+lines[di%lines.length]+'\u201D \u2014 the Pit Crew</div><div class="f" style="text-align:center;color:var(--mut)">Stamped in the garage \u00b7 +3 coins. The crew is back tomorrow.</div>'; return; }
+  var opts=garage.slice().reverse().map(function(e){ var c=carOf(e.id); return c?'<option value="'+c.id+'">'+esc(c.name)+'</option>':''; }).join("");
+  pc.innerHTML='<div class="f" style="text-align:center;margin-bottom:8px">Once a day, the jumpsuit crew services one of your cars \u2014 fresh oil, full detail, and a stamp in the garage. +3 coins for keeping her maintained.</div><select id="pit-car" style="width:100%;padding:10px;border-radius:10px;background:#0d1015;color:var(--ink);border:1px solid #232833;margin-bottom:8px">'+opts+'</select><button id="pit-btn" class="btn-collect" style="width:100%">\u{1F9F0} SEND TO THE PIT CREW</button>';
+  var pb=document.getElementById("pit-btn"); if(pb) pb.addEventListener("click",function(){ var sel=document.getElementById("pit-car"); var cid=sel?sel.value:garage[garage.length-1].id; service={d:di,car:cid}; save("spoolclub_service",service); earn("service",3); try{ coinSound(); }catch(e){} location.reload(); });
+ }
+ renderPit();
  var dragState=load("spoolclub_drag",{});
   var trackToday=["DRY","PREPPED","WET"][((di%3)+3)%3];
   var penMul=(trackToday==="WET")?1.3:1;
