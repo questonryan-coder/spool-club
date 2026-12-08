@@ -464,7 +464,7 @@
    return t;
   }
   var phase="idle", gear=0, reactMs=-1, launchNote="", needle=0, oscDir=1, raf=null, timers=[], keepRival=false;
-  var greenAt=0, raceStart=0, lastT=0, sweepStart=0;
+  var greenAt=0, raceStart=0, lastT=0, sweepStart=0, simT=0, sweepSim=-1;
   var P=null, R=null, G=null; // player, rival, ghost racers
   function newRacer(A0,top,reactS){ return {A0:A0,cap:top*0.44704,skill:1,x:0,v:0,react:reactS,launched:false,sp:{},spM:{},dragF:1,dragTill:0,doneAbs:-1,doneET:-1,xAtLoss:-1,stumbles:[]}; }
   function clr(){ timers.forEach(clearTimeout); timers=[]; if(raf) cancelAnimationFrame(raf); raf=null; }
@@ -513,7 +513,7 @@
    var tL=tAbs-rc.react;
    if(tL<0){ rc.v=0; return; }
    rc.launched=true;
-   var f = tAbs*1000<rc.dragTill ? rc.dragF : 1;
+   var f = tAbs<rc.dragTill ? rc.dragF : 1;
    rc.v+=accelAt(rc.A0,rc.v)*f*rc.skill*dt; if(rc.v>rc.cap) rc.v=rc.cap;
    rc.x+=rc.v*dt;
    for(var i=0;i<SPLITS.length;i++){
@@ -526,18 +526,18 @@
    if(phase!=="racing") return;
    var now=performance.now();
    var dt=Math.min(0.05,(now-lastT)/1000); lastT=now;
-   var t=(now-raceStart)/1000;
+   simT+=dt; var t=simT;
    stepRacer(P,t,dt); stepRacer(R,t,dt); if(G) stepRacer(G,t,dt);
    // rival stumbles
-   R.stumbles.forEach(function(s){ if(!s.done && t>=s.at){ s.done=true; R.dragF=0.85; R.dragTill=now+450; } });
+   R.stumbles.forEach(function(s){ if(!s.done && t>=s.at){ s.done=true; R.dragF=0.85; R.dragTill=t+0.45; } });
    setPos(el("drag-you"),P.x,markerW(pick));
    setPos(el("drag-riv"),R.x,markerW(rival));
    if(G) setPos(el("drag-ghost"),G.x,markerW(pick));
    var bar=el("drag-rpm");
    if(gear<shiftsFor(pick)&&bar&&P.launched){
     var dur=gearDur(gear);
-    if(!sweepStart) sweepStart=now;
-    var pct=Math.min(100,(now-sweepStart)/(dur*1000)*100);
+    if(sweepSim<0) sweepSim=t;
+    var pct=Math.min(100,(t-sweepSim)/dur*100);
     bar.style.width=pct+"%";
     if(pct>=100){ doShift(true); }
    }
@@ -553,14 +553,14 @@
   function doShift(auto){
    var bar=el("drag-rpm"); var pct=bar?parseFloat(bar.style.width||"0"):100;
    var z=shiftZone(pick,gear), note, now=performance.now();
-   if(auto){ P.dragF=0.78; P.dragTill=now+700; note="\u{1F4A5} REDLINE \u2014 the car falls flat"; }
-   else if(pct>=z[0]&&pct<=z[1]){ P.dragF=1.18; P.dragTill=now+400; note="\u2728 PERFECT SHIFT \u2014 it surges"; }
-   else if(pct>=z[0]-18&&pct<=z[1]+7){ P.dragF=0.94; P.dragTill=now+500; note="Good shift \u2014 a small stumble"; }
-   else { P.dragF=0.80; P.dragTill=now+600; note="\u{1F422} SHORT-SHIFTED \u2014 it bogs"; }
-   gear++; sweepStart=0;
+   if(auto){ P.dragF=0.78; P.dragTill=simT+0.7; note="\u{1F4A5} REDLINE \u2014 the car falls flat"; }
+   else if(pct>=z[0]&&pct<=z[1]){ P.dragF=1.18; P.dragTill=simT+0.4; note="\u2728 PERFECT SHIFT \u2014 it surges"; }
+   else if(pct>=z[0]-18&&pct<=z[1]+7){ P.dragF=0.94; P.dragTill=simT+0.5; note="Good shift \u2014 a small stumble"; }
+   else { P.dragF=0.80; P.dragTill=simT+0.6; note="\u{1F422} SHORT-SHIFTED \u2014 it bogs"; }
+   gear++; sweepStart=0; sweepSim=-1;
    var m=el("drag-msg"); if(m) m.innerHTML=note;
    var g=el("drag-gear");
-   if(gear>=shiftsFor(pick)){ if(g) g.textContent="TOP END"; var lab=el("drag-rpmlab"); if(lab) lab.textContent="All gears used \u2014 ride it out"; if(bar) bar.style.width="100%"; }
+   if(gear>=shiftsFor(pick)){ if(g) g.textContent="TOP END"; var lab=el("drag-rpmlab"); if(lab) lab.textContent="All gears used \u2014 ride it out"; if(bar) bar.style.width="100%"; var bb=el("drag-btn"); if(bb) bb.textContent="\u{1F3C1} FLAT OUT"; }
    else { var nz=shiftZone(pick,gear); var zone=el("drag-zone"); if(zone){ zone.style.left=nz[0]+"%"; zone.style.width=(nz[1]-nz[0])+"%"; } if(g) g.textContent="GEAR "+(gear+1)+" / "+gearsFor(pick); if(bar) bar.style.width="0%"; gearRev(gearDur(gear)); }
   }
   function slipHTML(){
@@ -592,9 +592,9 @@
    var lengths=Math.max(0,(DIST-loserX)/4.6);
    var myET=P.doneET, rivET=R.doneET;
    var newBest=false, newMPH=false;
-   if(!bestET[pick.id]||myET<bestET[pick.id]){ bestET[pick.id]=Math.round(myET*100)/100; save("spoolclub_bestet",bestET); newBest=true; }
+   if(!bestET[pick.id]||myET<bestET[pick.id]-0.005){ bestET[pick.id]=Math.round(myET*100)/100; save("spoolclub_bestet",bestET); newBest=true; }
    var mph=P.spM["1/4"]||0;
-   if(mph&&(!bestMPH[pick.id]||mph>bestMPH[pick.id])){ bestMPH[pick.id]=Math.round(mph*10)/10; save("spoolclub_bestmph",bestMPH); newMPH=true; }
+   if(mph&&(!bestMPH[pick.id]||mph>bestMPH[pick.id]+0.05)){ bestMPH[pick.id]=Math.round(mph*10)/10; save("spoolclub_bestmph",bestMPH); newMPH=true; }
    var msg;
    if(win){
     var gained = dragState[tk]==="win" ? 0 : earn("drag",6);
@@ -612,6 +612,8 @@
     try{ loseSound(); }catch(e){}
     msg="\u{1F614} <b>OUTRUN.</b> The "+esc(rival.name)+" takes it by "+mov.toFixed(2)+"s ("+lengths.toFixed(1)+" car lengths). Run it back.";
    }
+   if(win&&myET>rivET) msg+="<br><span style='font-size:13px;color:var(--mut)'>Won on the holeshot \u2014 the rival's ET was quicker, but your reaction got there first. Total time (R/T + ET) decides it.</span>";
+   if(!win&&myET<rivET) msg+="<br><span style='font-size:13px;color:var(--mut)'>Lost on the holeshot \u2014 your ET was quicker, but the rival's reaction beat you off the line. Total time (R/T + ET) decides it.</span>";
    if(newBest) msg+="<br>\u2B50 <b>NEW BEST ET</b> in the "+esc(pick.name)+": "+myET.toFixed(2)+"s";
    if(newMPH&&mph) msg+="<br>\u{1F4A8} <b>NEW BEST TRAP SPEED</b>: "+mph.toFixed(0)+" mph";
    msg+="<br><span style='font-size:13px;color:var(--mut)'>"+launchNote+" \u00b7 Reaction "+(reactMs/1000).toFixed(2)+"s \u00b7 "+gearsFor(pick)+" gears</span>";
@@ -652,7 +654,7 @@
     pickRival();
     var myA0=solveA0(effZero(pick),pick.top);
     P=newRacer(myA0,pick.top, reactMs/1000);
-    P.dragF=launchF; P.dragTill=performance.now()+launchDur;
+    P.dragF=launchF; P.dragTill=launchDur/1000;
     var rivA0=solveA0(rival.zero,rival.top)*(2-rivalTuned)*(0.997+Math.random()*0.006);
     R=newRacer(rivA0,rival.top, 0.10+Math.random()*0.25);
     R.stumbles=[{at:1.5+Math.random()*3,done:false},{at:4.5+Math.random()*3,done:false}];
@@ -662,7 +664,7 @@
      for(var gi=0;gi<12;gi++){ gMid=(gLo+gHi)/2; if(simTo(myA0,pick.top,gMid,DIST).t>bestET[pick.id]) gLo=gMid; else gHi=gMid; }
      G=newRacer(myA0,pick.top,0.12); G.skill=gMid;
     }
-    phase="racing"; lastT=performance.now(); sweepStart=0;
+    phase="racing"; lastT=performance.now(); sweepStart=0; simT=0; sweepSim=-1;
     try{ spoolSound(); }catch(e){}
     gearRev(gearDur(0));
     var sz=shiftZone(pick,0), zone=el("drag-zone");
