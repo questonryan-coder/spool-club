@@ -594,12 +594,27 @@
 
  // intro gate (plays on EVERY entry; unskippable; failsafes below keep a broken video from trapping anyone)
  var introEl=document.getElementById("intro"), introVid=document.getElementById("intro-video"), introUi=document.getElementById("intro-ui");
- function dismissIntro(){ introEl.classList.add("gone"); try{ introVid.pause(); }catch(e){} setTimeout(function(){ introEl.style.display="none"; },700); }
  function openIntro(){ introEl.style.display="flex"; introEl.classList.remove("gone"); introUi.style.display="block"; try{ introVid.currentTime=0; }catch(e){} }
- document.getElementById("enter-btn").addEventListener("click",function(){ introUi.style.display="none"; introVid.muted=false; var p=introVid.play(); if(p&&p.catch)p.catch(function(){ introVid.muted=true; introVid.play(); }); });
+ var introGone=false, introLastT=-1, introStuck=0;
+ function dismissIntro(){ if(introGone) return; introGone=true; introEl.classList.add("gone"); try{ introVid.pause(); }catch(e){} setTimeout(function(){ introEl.style.display="none"; },700); }
+ document.getElementById("enter-btn").addEventListener("click",function(){
+   introUi.style.display="none"; introVid.muted=false;
+   var p=introVid.play();
+   if(p&&p.catch)p.catch(function(){ introVid.muted=true; var q=introVid.play(); if(q&&q.catch)q.catch(function(){ dismissIntro(); }); });
+   // hard cap: the welcome is 10.03s — nobody waits past 12s, whatever the stream does
+   setTimeout(dismissIntro,12000);
+   // progress watchdog: a stalled stream fires neither 'ended' nor 'error' — if the
+   // playhead stops advancing for 4s while the video should be playing, let them in
+   var wd=setInterval(function(){
+     if(introGone){ clearInterval(wd); return; }
+     if(!introVid.paused && !introVid.ended){
+       if(Math.abs(introVid.currentTime-introLastT)<0.05){ introStuck++; if(introStuck>=4){ clearInterval(wd); dismissIntro(); } }
+       else { introStuck=0; introLastT=introVid.currentTime; }
+     }
+   },1000);
+ });
  introVid.addEventListener("ended",dismissIntro);
  introVid.addEventListener("error",dismissIntro);
- document.getElementById("enter-btn").addEventListener("click",function(){ setTimeout(function(){ if(introEl.style.display!=="none") dismissIntro(); },16000); });
 })();
 </script>
 

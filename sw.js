@@ -1,5 +1,5 @@
 // Spool Club service worker — fresh drops daily, media cached for speed and offline.
-const CACHE = 'spoolclub-v11';
+const CACHE = 'spoolclub-v12';
 const SHELL = ['./', './index.html', './cars.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './art/hero.jpg'];
 self.addEventListener('install', function(e){
@@ -14,7 +14,7 @@ self.addEventListener('fetch', function(e){
   if (e.request.method !== 'GET') return;
   var url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
-  var fresh = e.request.mode === 'navigate' || url.pathname.endsWith('/cars.js') || url.pathname.endsWith('/index.html');
+  var fresh = e.request.mode === 'navigate' || url.pathname.endsWith('/cars.js') || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/intro.mp4') || url.pathname.endsWith('/sting.mp4');
   if (fresh) {
     // network-first: new drops and updates land immediately; cache is the offline fallback
     e.respondWith(fetch(e.request).then(function(r){
