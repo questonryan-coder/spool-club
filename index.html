@@ -171,7 +171,7 @@
  </div>
 
  <div class="sec">
-  <a class="shop" href="https://built-to-boost-shop.fourthwall.com/" target="_blank" rel="noopener">
+  <a class="shop" href="https://built-to-boost-shop.fourthwall.com/collections/spool-club" target="_blank" rel="noopener">
    <b>Built to Boost — the shop behind the club</b>
    <span>Twin-turbo apparel for people who hear a turbo spool and smile. Founding Run hoodies while they last.</span>
   </a>
@@ -346,9 +346,13 @@
    var gh='<div class="mini-grid">';
    garage.slice().reverse().forEach(function(e){
      var c=CARS.filter(function(x){return x.id===e.id;})[0]; if(!c) return;
-     gh+='<div class="mini"'+(e.golden?' style="border-color:var(--gold)"':'')+'>'+(c.art?'<img src="'+c.art+'" alt="">':'')+'<span class="r '+c.rarity.toLowerCase()+'">'+c.rarity.toUpperCase()+'</span><b>'+esc(c.name)+'</b><span>'+c.hp+' hp · '+esc(c.years)+'</span>'+(e.founding?'<div class="f">★ FOUNDING SEASON</div>':'')+(e.golden?'<div class="f">✨ GOLDEN · 2× VALUE</div>':'')+'</div>';
+     gh+='<div class="mini"'+(e.golden?' style="border-color:var(--gold)"':'')+'>'+(c.art?'<img src="'+c.art+'" alt="">':'')+'<span class="r '+c.rarity.toLowerCase()+'">'+c.rarity.toUpperCase()+'</span><b>'+esc(c.name)+'</b><span>'+c.hp+' hp · '+esc(c.years)+'</span>'+(e.founding?'<div class="f">★ FOUNDING SEASON</div>':'')+(e.golden?'<div class="f">✨ GOLDEN · 2× VALUE</div>':'')+(modStage(c.id)?'<div class="f" style="color:#5db1ff">⚙ STAGE '+modStage(c.id)+' · 0–60 '+effZero(c).toFixed(1)+'s</div>':'')+(modStage(c.id)<3?'<div style="margin-top:9px"><button class="btn-collect mod-btn" data-id="'+c.id+'" style="min-height:44px;font-size:13.5px;width:100%" '+(coins.bal<STAGE_COST[modStage(c.id)]?'disabled':'')+'>⚙ STAGE '+(modStage(c.id)+1)+' · '+STAGE_NAMES[modStage(c.id)]+' · '+STAGE_COST[modStage(c.id)]+' COINS</button></div>':'<div class="f" style="color:var(--gold)">★ FULLY BUILT</div>')+'</div>';
    });
    gh+='</div>'; g.innerHTML=gh;
+   document.querySelectorAll(".mod-btn").forEach(function(b){ b.addEventListener("click",function(){
+     var id=b.getAttribute("data-id"), st=modStage(id); if(st>=3||coins.bal<STAGE_COST[st]) return;
+     coins.bal-=STAGE_COST[st]; save("spoolclub_coins",coins); mods[id]=st+1; save("spoolclub_mods",mods); try{ coinSound(); }catch(e){} location.reload();
+   });});
  }
 
  // vault: missed past drops can be recovered for 50 coins (no founding stamp — that window closed)
@@ -367,6 +371,14 @@
  }
 
 
+ // ===== Stages: per-car mods bought with Spool Coins (earn-only, never sold) =====
+ var mods=load("spoolclub_mods",{});
+ var STAGE_NAMES=["Intake & Tune","Bigger Turbos","Sticky Tires & Lightweight"];
+ var STAGE_COST=[30,60,120];
+ var STAGE_CUT=[0,0.15,0.40,0.75];
+ function modStage(id){ return mods[id]||0; }
+ function effZero(c){ return Math.max(2.6, Math.round((c.zero-STAGE_CUT[modStage(c.id)])*10)/10); }
+
  // ===== Drag Strip v2: a real race — launch zone, per-car shift zones, visible rival =====
  var dragState=load("spoolclub_drag",{});
  (function(){
@@ -384,7 +396,7 @@
   function render(msg){
    var banked = dragState[tk]==="win";
    var lz=launchZone(pick);
-   var opts=mine.map(function(c){ return '<option value="'+c.id+'"'+(c.id===pick.id?' selected':'')+'>'+esc(c.name)+' (0\u201360 '+c.zero+'s)</option>'; }).join("");
+   var opts=mine.map(function(c){ return '<option value="'+c.id+'"'+(c.id===pick.id?' selected':'')+'>'+esc(c.name)+' (0\u201360 '+effZero(c).toFixed(1)+'s'+(modStage(c.id)?' \u00b7 STG '+modStage(c.id):'')+')</option>'; }).join("");
    var h='<div style="text-align:center;font-size:14px;color:var(--mut)">YOUR CAR</div>';
    h+='<select id="drag-car" style="width:100%;margin:6px 0 12px;padding:11px;border-radius:10px;background:#0d1015;color:#e8ecf1;border:1px solid #232833;font-size:15px">'+opts+'</select>';
    h+='<div style="font-size:13px;color:var(--mut);margin-bottom:3px">\U0001f7e6 YOU \u00b7 '+esc(pick.name)+' \u00b7 '+pick.hp+' hp</div>';
@@ -479,8 +491,8 @@
     else if(needle>=z[0]-12&&needle<=z[1]+10){ launchAdj=0.05; launchNote="Decent launch"; }
     else if(needle<z[0]-12){ launchAdj=0.25; launchNote="\U0001f422 Bogged the launch"; }
     else { launchAdj=0.20; launchNote="\U0001f4a8 Wheelspin off the line"; }
-    projected=8.6+pick.zero*1.12+(reactMs/1000)+launchAdj;
-    rivalET=8.6+rival.zero*1.12+(0.18+Math.random()*0.30)+(Math.random()*0.5);
+    projected=8.6+effZero(pick)*1.12+(reactMs/1000)+launchAdj;
+    rivalET=8.6+rival.zero*1.12+(0.18+Math.random()*0.30)+(Math.random()*0.5); if(modStage(pick.id)>0) rivalET-=0.20*modStage(pick.id);
     phase="racing"; raceStart=performance.now(); sweepStart=0;
     try{ spoolSound(); }catch(e){}
     var sz=shiftZone(pick), zone=el("drag-zone");
@@ -553,7 +565,7 @@
  (function(){
   var gh=document.getElementById("garage-head"); if(!gh) return;
   var total=0;
-  garage.forEach(function(e){ var c=CARS.filter(function(x){return x.id===e.id;})[0]; if(c&&c.val) total+=c.val*(e.golden?2:1); });
+  garage.forEach(function(e){ var c=CARS.filter(function(x){return x.id===e.id;})[0]; if(c&&c.val) total+=c.val*(e.golden?2:1)*(1+0.15*modStage(c.id)); });
   function fmtVal(k){ return k>=1000?("$"+(Math.round(k/100)/10)+"M"):("$"+k+"k"); }
   function rankFor(n){ return n>=40?"Club Legend":n>=28?"Twin-Turbo Royalty":n>=18?"Spool Royalty":n>=10?"Paddock Regular":n>=5?"Boost Junkie":n>=1?"Rookie":"Spectator"; }
   gh.innerHTML='<p style="font-size:15px">Garage value ≈ <b style="color:var(--gold)">'+fmtVal(total)+'</b> · Club rank: <b>'+rankFor(garage.length)+'</b></p><p style="color:var(--mut);font-size:13px;margin-top:4px">Ranks climb with every car collected — 5 for Boost Junkie, 18 for Spool Royalty, 40 for Club Legend. Sets complete: '+(typeof setsDone!=="undefined"?setsDone:0)+' of '+Object.keys(SETS).length+'.</p>'+(garage.length?'<button id="share-btn" style="margin-top:10px;background:linear-gradient(180deg,#5db1ff,#1663c7);color:#fff;min-height:46px;padding:10px 18px;font-size:15px;width:100%">📤 Share my garage</button>':'');
