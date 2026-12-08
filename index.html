@@ -377,7 +377,8 @@
  var STAGE_COST=[30,60,120];
  var STAGE_CUT=[0,0.15,0.40,0.75];
  function modStage(id){ return (mods||{})[id]||0; }
- function effZero(c){ if(c.id==="r35"&&modStage(c.id)>=3) return 2.3; return Math.max(2.6, Math.round((c.zero-STAGE_CUT[modStage(c.id)])*10)/10); }
+ var wins=load("spoolclub_wins",{}); function isElite(id){ return (wins[id]||0)>=3; }
+ function effZero(c){ if(c.id==="r35"&&modStage(c.id)>=3) return 2.3; var z=Math.max(2.6, Math.round((c.zero-STAGE_CUT[modStage(c.id)])*10)/10); if(isElite(c.id)) z=Math.max(2.6, Math.round((z-0.05)*100)/100); return z; }
  function isAlpha(c){ return c.id==="r35"&&modStage(c.id)>=3; }
  function stageName(c,st){ return (c.id==="r35"&&st===2)?"ALPHA BUILD":STAGE_NAMES[st]; }
 
@@ -388,7 +389,7 @@
    var gh='<div class="mini-grid">';
    garage.slice().reverse().forEach(function(e){
      var c=CARS.filter(function(x){return x.id===e.id;})[0]; if(!c) return;
-     gh+='<div class="mini"'+(e.golden?' style="border-color:var(--gold)"':'')+'>'+(c.art?'<img src="'+c.art+'" alt="">':'')+'<span class="r '+c.rarity.toLowerCase()+'">'+c.rarity.toUpperCase()+'</span><b>'+esc(c.name)+'</b><span>'+c.hp+' hp · '+esc(c.years)+'</span>'+(e.founding?'<div class="f">★ FOUNDING SEASON</div>':'')+(e.golden?'<div class="f">✨ GOLDEN · 2× VALUE</div>':'')+(modStage(c.id)?'<div class="f" style="color:#5db1ff">⚙ STAGE '+modStage(c.id)+' · 0–60 '+effZero(c).toFixed(1)+'s</div>':'')+(modStage(c.id)<3?'<div style="margin-top:9px"><button class="btn-collect mod-btn" data-id="'+c.id+'" style="min-height:44px;font-size:13.5px;width:100%" '+(coins.bal<STAGE_COST[modStage(c.id)]?'disabled':'')+'>⚙ STAGE '+(modStage(c.id)+1)+' · '+stageName(c,modStage(c.id))+' · '+STAGE_COST[modStage(c.id)]+' COINS</button></div>':'<div class="f" style="color:var(--gold)">'+(isAlpha(c)?'👑 ALPHA BUILD — FASTEST ON THE STRIP':'★ FULLY BUILT')+'</div>')+'</div>';
+     gh+='<div class="mini"'+(e.golden?' style="border-color:var(--gold)"':'')+'>'+(c.art?'<img src="'+c.art+'" alt="">':'')+'<span class="r '+c.rarity.toLowerCase()+'">'+c.rarity.toUpperCase()+'</span><b>'+esc(c.name)+'</b><span>'+c.hp+' hp · '+esc(c.years)+'</span>'+(e.founding?'<div class="f">★ FOUNDING SEASON</div>':'')+(e.golden?'<div class="f">✨ GOLDEN · 2× VALUE</div>':'')+(isElite(c.id)?'<div class="f" style="color:var(--gold)">⭐ ELITE · DIALED IN · +5% VALUE</div>':'')+(modStage(c.id)?'<div class="f" style="color:#5db1ff">⚙ STAGE '+modStage(c.id)+' · 0–60 '+effZero(c).toFixed(1)+'s</div>':'')+(modStage(c.id)<3?'<div style="margin-top:9px"><button class="btn-collect mod-btn" data-id="'+c.id+'" style="min-height:44px;font-size:13.5px;width:100%" '+(coins.bal<STAGE_COST[modStage(c.id)]?'disabled':'')+'>⚙ STAGE '+(modStage(c.id)+1)+' · '+stageName(c,modStage(c.id))+' · '+STAGE_COST[modStage(c.id)]+' COINS</button></div>':'<div class="f" style="color:var(--gold)">'+(isAlpha(c)?'👑 ALPHA BUILD — FASTEST ON THE STRIP':'★ FULLY BUILT')+'</div>')+'</div>';
    });
    gh+='</div>'; g.innerHTML=gh;
    document.querySelectorAll(".mod-btn").forEach(function(b){ b.addEventListener("click",function(){
@@ -415,6 +416,10 @@
 
  // ===== Drag Strip v4: real cars, real quarter mile, timeslips =====
  var dragState=load("spoolclub_drag",{});
+  var trackToday=["DRY","PREPPED","WET"][((di%3)+3)%3];
+  var penMul=(trackToday==="WET")?1.3:1;
+  var nosUsed=false;
+  var TRACK_TXT={DRY:"\u2600\uFE0F TRACK: DRY \u2014 standard grip, standard zones",PREPPED:"\u{1F3AF} TRACK: PREPPED \u2014 sticky surface, wide launch zone: best-ET hunting",WET:"\u{1F327}\uFE0F TRACK: WET \u2014 narrow launch zone, mistakes bite longer, rivals slip too"};
  var bestET=load("spoolclub_bestet",{});
  var bestMPH=load("spoolclub_bestmph",{});
  var ladder=load("spoolclub_ladder",{rung:0,week:-1,cleared:false});
@@ -432,7 +437,7 @@
   if(ladder.week!==week){ ladder={rung:0,week:week,cleared:false}; save("spoolclub_ladder",ladder); }
   function gearsFor(c){ var y=parseInt((c.years||"1990").slice(0,4),10); if(y<=1992) return 5; if(y<=2004) return c.hp>400?6:5; if(y<=2014) return c.hp>550?7:6; return c.hp>700?8:7; }
   function shiftsFor(c){ return gearsFor(c)-1; }
-  function launchZone(c){ var st=56+(c.hp%13); return [st, st+14]; }
+  function launchZone(c){ var st=56+(c.hp%13); var w=(typeof trackToday!=="undefined"&&trackToday==="WET")?9:((typeof trackToday!=="undefined"&&trackToday==="PREPPED")?20:14); return [Math.round(st+7-w/2), Math.round(st+7+w/2)]; }
   function shiftZone(c,g){ var st=Math.max(52, 70+(c.hp%14)-g*1.5); var w=Math.max(9, 15-g*1.3); return [st, Math.min(95, st+w)]; }
   function gearDur(g){ var sh=shiftsFor(pick); return Math.max(0.65,(etPerf(effZero(pick))*0.55/sh)*(1-g*0.05)); }
   // --- rival: a REAL roster car, matched to yours; each ladder rung steps to a quicker real car ---
@@ -466,7 +471,7 @@
   var phase="idle", gear=0, reactMs=-1, launchNote="", needle=0, oscDir=1, raf=null, timers=[], keepRival=false;
   var greenAt=0, raceStart=0, lastT=0, sweepStart=0, simT=0, sweepSim=-1;
   var P=null, R=null, G=null; // player, rival, ghost racers
-  function newRacer(A0,top,reactS){ return {A0:A0,cap:top*0.44704,skill:1,x:0,v:0,react:reactS,launched:false,sp:{},spM:{},dragF:1,dragTill:0,doneAbs:-1,doneET:-1,xAtLoss:-1,stumbles:[]}; }
+  function newRacer(A0,top,reactS){ return {A0:A0,cap:top*0.44704,skill:1,x:0,v:0,react:reactS,launched:false,sp:{},spM:{},dragF:1,dragTill:0,boostF:1,boostTill:0,doneAbs:-1,doneET:-1,xAtLoss:-1,stumbles:[]}; }
   function clr(){ timers.forEach(clearTimeout); timers=[]; if(raf) cancelAnimationFrame(raf); raf=null; }
   function el(id){ return document.getElementById(id); }
   function gearRev(dur){
@@ -479,7 +484,7 @@
    if(!keepRival) pickRival();
    var banked = dragState[tk]==="win";
    var lz=launchZone(pick);
-   var opts=mine.map(function(c){ var be=bestET[c.id]; return '<option value="'+c.id+'"'+(c.id===pick.id?' selected':'')+'>'+esc(c.name)+' (0\u201360 '+effZero(c).toFixed(1)+'s'+(isAlpha(c)?' \u00b7 \u{1F451} ALPHA':(modStage(c.id)?' \u00b7 STG '+modStage(c.id):''))+(be?' \u00b7 best '+be.toFixed(2)+'s':'')+')</option>'; }).join("");
+   var opts=mine.map(function(c){ var be=bestET[c.id]; return '<option value="'+c.id+'"'+(c.id===pick.id?' selected':'')+'>'+esc(c.name)+' (0\u201360 '+effZero(c).toFixed(1)+'s'+(isAlpha(c)?' \u00b7 \u{1F451} ALPHA':(modStage(c.id)?' \u00b7 STG '+modStage(c.id):''))+(isElite(c.id)?' \u00b7 \u2B50 ELITE':'')+(be?' \u00b7 best '+be.toFixed(2)+'s':'')+')</option>'; }).join("");
    var myETe=etPerf(effZero(pick)), rivETe=etPerf(rival.zero)*rivalTuned;
    var h='<div style="display:flex;gap:10px;align-items:stretch;margin-bottom:12px">';
    h+='<div style="flex:1;background:#0d1015;border:1px solid #2e7cf6;border-radius:10px;padding:9px;text-align:center">'+(pick.art?'<img src="'+pick.art+'" style="width:100%;max-width:150px;border-radius:7px;margin-bottom:6px">':'<div style="font-size:34px">\u{1F3CE}\uFE0F</div>')+'<div style="font-weight:700;font-size:14.5px">\u{1F7E6} '+esc(pick.name)+'</div><div style="font-size:12px;color:var(--mut)">'+esc(pick.engine)+'<br>'+pick.hp+' hp \u00b7 0\u201360 '+effZero(pick).toFixed(1)+'s \u00b7 top '+pick.top+' mph<br>Real \u00bc \u2248 '+myETe.toFixed(2)+'s @ '+trapEst(effZero(pick))+' mph'+(bestET[pick.id]?'<br>Your best: '+bestET[pick.id].toFixed(2)+'s'+(bestMPH[pick.id]?' @ '+bestMPH[pick.id].toFixed(0)+' mph':''):'')+'</div></div>';
@@ -487,6 +492,7 @@
    h+='<div style="flex:1;background:#0d1015;border:1px solid #e5484d;border-radius:10px;padding:9px;text-align:center">'+(rival.art?'<img src="'+rival.art+'" style="width:100%;max-width:150px;border-radius:7px;margin-bottom:6px">':'<div style="font-size:34px">\u{1F697}</div>')+'<div style="font-weight:700;font-size:14.5px">\u{1F7E5} '+esc(rival.name)+'</div><div style="font-size:12px;color:var(--mut)">'+esc(rival.engine)+'<br>'+rival.hp+' hp \u00b7 0\u201360 '+rival.zero+'s \u00b7 top '+rival.top+' mph<br>Real \u00bc \u2248 '+rivETe.toFixed(2)+'s @ '+trapEst(rival.zero)+' mph'+(rivalTuned<1?'<br>\u{1F527} TUNED rival \u2014 your mods drew a quicker car':'')+'</div></div>';
    h+='</div>';
    h+='<div style="text-align:center;font-size:13.5px;color:var(--mut)">YOUR CAR \u00b7 '+gearsFor(pick)+' GEARS \u00b7 QUARTER MILE</div>';
+   h+='<div style="text-align:center;font-size:12.5px;color:var(--mut);margin:2px 0 8px">'+TRACK_TXT[trackToday]+'</div>';
    h+='<select id="drag-car" style="width:100%;margin:6px 0 12px;padding:11px;border-radius:10px;background:#0d1015;color:#e8ecf1;border:1px solid #232833;font-size:15px">'+opts+'</select>';
    h+='<div style="position:relative;height:48px;background:#0d1015;border:1px solid #232833;border-radius:8px;margin-bottom:4px;overflow:hidden">'+ticksHTML()+'<div id="drag-you" style="position:absolute;top:50%;left:0;transform:translateY(-50%)">'+markerHTML(pick,false)+'</div></div>';
    if(bestET[pick.id]) h+='<div style="position:relative;height:30px;background:#0a0c10;border:1px dashed #232833;border-radius:8px;margin-bottom:4px;overflow:hidden">'+ticksHTML()+'<div id="drag-ghost" style="position:absolute;top:50%;left:0;transform:translateY(-50%)">'+markerHTML(pick,true)+'</div><span style="position:absolute;right:6px;top:2px;font-size:9.5px;color:var(--mut)">YOUR BEST '+bestET[pick.id].toFixed(2)+'s</span></div>';
@@ -496,10 +502,19 @@
    h+='<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-bottom:12px"><span id="drag-rpmlab">LAUNCH ZONE \u2014 hold your revs in the green, launch on green</span><span id="drag-gear"></span></div>';
    h+='<div id="drag-msg" style="text-align:center;min-height:24px;font-size:15.5px;margin-bottom:12px">'+(msg||'')+'</div>';
    h+='<button id="drag-btn" class="btn-collect" style="width:100%">\u{1F3C1} STAGE IT</button>';
+   h+='<button id="nos-btn" class="btn-collect" style="width:100%;margin-top:8px;background:linear-gradient(180deg,#ff9d5c,#d63a3a);display:none">\u{1F525} NITROUS \u2014 one shot, hit it in the shift zone</button>';
    h+='<div style="text-align:center;font-size:12.5px;color:var(--mut);margin-top:10px">'+(ladder.cleared?'\u{1F3C6} Rival ladder cleared this week \u2014 the +25 is banked.':'\u{1FA9C} Rival ladder: rung '+ladder.rung+' of 7 this week \u2014 every rung, a quicker real car. Clear all 7 for +25 coins.')+'<br>'+(banked?'Today\u2019s drag coin is banked \u2014 race for pride.':'Win the race: +6 coins, once a day.')+'</div>';
    db.innerHTML=h;
    el("drag-car").addEventListener("change",function(){ clr(); keepRival=false; pick=carById(el("drag-car").value)||car; phase="idle"; render("New car staged. Watch the tree, hold the launch zone."); });
    el("drag-btn").addEventListener("click",onTap);
+   var nb0=el("nos-btn"); if(nb0) nb0.addEventListener("click",function(){
+    if(phase!=="racing"||nosUsed||!P||!P.launched) return; nosUsed=true; nb0.style.display="none";
+    var bar=el("drag-rpm"); var pct=bar?parseFloat(bar.style.width||"0"):0;
+    var z=shiftZone(pick,gear); var m=el("drag-msg");
+    if(pct>=z[0]&&pct<=z[1]){ P.boostF=1.35; P.boostTill=simT+0.9; if(m) m.innerHTML="\u{1F525} NITROUS \u2014 clean burn! It surges."; }
+    else { P.boostF=1.15; P.boostTill=simT+0.7; P.dragF=0.85; P.dragTill=simT+1.1; if(m) m.innerHTML="\u{1F525} NITROUS \u2014 rough burn: it coughs after the hit."; }
+    try{ spoolSound(); }catch(e){}
+   });
   }
   function setDot(id,color){ var d=el(id); if(d){ d.style.background=color; d.style.boxShadow='0 0 10px '+color; } }
   function oscLoop(){
@@ -514,6 +529,7 @@
    if(tL<0){ rc.v=0; return; }
    rc.launched=true;
    var f = tAbs<rc.dragTill ? rc.dragF : 1;
+   if(tAbs<rc.boostTill) f*=rc.boostF;
    rc.v+=accelAt(rc.A0,rc.v)*f*rc.skill*dt; if(rc.v>rc.cap) rc.v=rc.cap;
    rc.x+=rc.v*dt;
    for(var i=0;i<SPLITS.length;i++){
@@ -529,7 +545,7 @@
    simT+=dt; var t=simT;
    stepRacer(P,t,dt); stepRacer(R,t,dt); if(G) stepRacer(G,t,dt);
    // rival stumbles
-   R.stumbles.forEach(function(s){ if(!s.done && t>=s.at){ s.done=true; R.dragF=0.85; R.dragTill=t+0.45; } });
+   R.stumbles.forEach(function(s){ if(!s.done && t>=s.at){ s.done=true; R.dragF=(trackToday==="WET"?0.78:0.85); R.dragTill=t+0.45; } });
    setPos(el("drag-you"),P.x,markerW(pick));
    setPos(el("drag-riv"),R.x,markerW(rival));
    if(G) setPos(el("drag-ghost"),G.x,markerW(pick));
@@ -553,10 +569,10 @@
   function doShift(auto){
    var bar=el("drag-rpm"); var pct=bar?parseFloat(bar.style.width||"0"):100;
    var z=shiftZone(pick,gear), note, now=performance.now();
-   if(auto){ P.dragF=0.78; P.dragTill=simT+0.7; note="\u{1F4A5} REDLINE \u2014 the car falls flat"; }
+   if(auto){ P.dragF=0.78; P.dragTill=simT+0.7*penMul; note="\u{1F4A5} REDLINE \u2014 the car falls flat"; }
    else if(pct>=z[0]&&pct<=z[1]){ P.dragF=1.18; P.dragTill=simT+0.4; note="\u2728 PERFECT SHIFT \u2014 it surges"; }
-   else if(pct>=z[0]-18&&pct<=z[1]+7){ P.dragF=0.94; P.dragTill=simT+0.5; note="Good shift \u2014 a small stumble"; }
-   else { P.dragF=0.80; P.dragTill=simT+0.6; note="\u{1F422} SHORT-SHIFTED \u2014 it bogs"; }
+   else if(pct>=z[0]-18&&pct<=z[1]+7){ P.dragF=0.94; P.dragTill=simT+0.5*penMul; note="Good shift \u2014 a small stumble"; }
+   else { P.dragF=0.80; P.dragTill=simT+0.6*penMul; note="\u{1F422} SHORT-SHIFTED \u2014 it bogs"; }
    gear++; sweepStart=0; sweepSim=-1;
    var m=el("drag-msg"); if(m) m.innerHTML=note;
    var g=el("drag-gear");
@@ -595,7 +611,7 @@
    if(!bestET[pick.id]||myET<bestET[pick.id]-0.005){ bestET[pick.id]=Math.round(myET*100)/100; save("spoolclub_bestet",bestET); newBest=true; }
    var mph=P.spM["1/4"]||0;
    if(mph&&(!bestMPH[pick.id]||mph>bestMPH[pick.id]+0.05)){ bestMPH[pick.id]=Math.round(mph*10)/10; save("spoolclub_bestmph",bestMPH); newMPH=true; }
-   var msg;
+   var msg; var eliteNote="";
    if(win){
     var gained = dragState[tk]==="win" ? 0 : earn("drag",6);
     dragState[tk]="win"; save("spoolclub_drag",dragState);
@@ -607,6 +623,8 @@
      save("spoolclub_ladder",ladder);
     }
     try{ coinSound(); }catch(e){}
+    wins[pick.id]=(wins[pick.id]||0)+1; save("spoolclub_wins",wins);
+    eliteNote = wins[pick.id]===3 ? "<br>\u2B50 <b>ELITE!</b> "+esc(pick.name)+" now has 3 drag wins \u2014 dialed in for good: quicker 0\u201360, +5% garage value." : (isElite(pick.id)?"<br>\u2B50 Elite win \u2014 "+wins[pick.id]+" career drag wins in this car.":"");
     msg="\u{1F3C6} <b>YOU WIN</b> by "+mov.toFixed(2)+"s ("+lengths.toFixed(1)+" car lengths) over the "+esc(rival.name)+"."+(gained?" +6 coins!":"")+ladderNote;
    } else {
     try{ loseSound(); }catch(e){}
@@ -614,6 +632,7 @@
    }
    if(win&&myET>rivET) msg+="<br><span style='font-size:13px;color:var(--mut)'>Won on the holeshot \u2014 the rival's ET was quicker, but your reaction got there first. Total time (R/T + ET) decides it.</span>";
    if(!win&&myET<rivET) msg+="<br><span style='font-size:13px;color:var(--mut)'>Lost on the holeshot \u2014 your ET was quicker, but the rival's reaction beat you off the line. Total time (R/T + ET) decides it.</span>";
+   if(eliteNote) msg+=eliteNote;
    if(newBest) msg+="<br>\u2B50 <b>NEW BEST ET</b> in the "+esc(pick.name)+": "+myET.toFixed(2)+"s";
    if(newMPH&&mph) msg+="<br>\u{1F4A8} <b>NEW BEST TRAP SPEED</b>: "+mph.toFixed(0)+" mph";
    msg+="<br><span style='font-size:13px;color:var(--mut)'>"+launchNote+" \u00b7 Reaction "+(reactMs/1000).toFixed(2)+"s \u00b7 "+gearsFor(pick)+" gears</span>";
@@ -627,7 +646,7 @@
   }
   function onTap(){
    if(phase==="idle"||phase==="done"||phase==="foul"){
-    clr(); gear=0; reactMs=-1; needle=30; oscDir=1; greenAt=0; keepRival=false; phase="tree1";
+    clr(); gear=0; reactMs=-1; nosUsed=false; needle=30; oscDir=1; greenAt=0; keepRival=false; phase="tree1";
     render("Staged\u2026 hold the needle in the launch zone, launch on GREEN.");
     el("drag-btn").textContent="WAIT FOR GREEN\u2026";
     setDot("dtS1","#ffd97a"); setDot("dtS2","#ffd97a");
@@ -654,7 +673,7 @@
     pickRival();
     var myA0=solveA0(effZero(pick),pick.top);
     P=newRacer(myA0,pick.top, reactMs/1000);
-    P.dragF=launchF; P.dragTill=launchDur/1000;
+    P.dragF=launchF; P.dragTill=launchDur/1000*(launchF<1?penMul:1);
     var rivA0=solveA0(rival.zero,rival.top)*(2-rivalTuned)*0.94*(0.99+Math.random()*0.02); // club driver: a human leaves ~6% on the table vs the car's best possible
     R=newRacer(rivA0,rival.top, 0.25+Math.random()*0.30); // human reaction, not a robot's
     R.stumbles=[{at:1.5+Math.random()*3,done:false},{at:4.5+Math.random()*3,done:false}];
@@ -673,6 +692,7 @@
     var g=el("drag-gear"); if(g) g.textContent="GEAR 1 / "+gearsFor(pick);
     var m=el("drag-msg"); if(m) m.innerHTML=launchNote+" \u2014 GO!";
     el("drag-btn").textContent="\u2B06\uFE0F SHIFT!";
+    var nb2=el("nos-btn"); if(nb2) nb2.style.display="block";
     raf=requestAnimationFrame(raceLoop);
     return;
    }
@@ -736,7 +756,7 @@
  (function(){
   var gh=document.getElementById("garage-head"); if(!gh) return;
   var total=0;
-  garage.forEach(function(e){ var c=CARS.filter(function(x){return x.id===e.id;})[0]; if(c&&c.val) total+=c.val*(e.golden?2:1)*(1+0.15*modStage(c.id)); });
+  garage.forEach(function(e){ var c=CARS.filter(function(x){return x.id===e.id;})[0]; if(c&&c.val) total+=c.val*(e.golden?2:1)*(1+0.15*modStage(c.id))*(isElite(c.id)?1.05:1); });
   function fmtVal(k){ return k>=1000?("$"+(Math.round(k/100)/10)+"M"):("$"+k+"k"); }
   function rankFor(n){ return n>=40?"Club Legend":n>=28?"Twin-Turbo Royalty":n>=18?"Spool Royalty":n>=10?"Paddock Regular":n>=5?"Boost Junkie":n>=1?"Rookie":"Spectator"; }
   gh.innerHTML='<p style="font-size:15px">Garage value ≈ <b style="color:var(--gold)">'+fmtVal(total)+'</b> · Club rank: <b>'+rankFor(garage.length)+'</b></p><p style="color:var(--mut);font-size:13px;margin-top:4px">Ranks climb with every car collected — 5 for Boost Junkie, 18 for Spool Royalty, 40 for Club Legend. Sets complete: '+(typeof setsDone!=="undefined"?setsDone:0)+' of '+Object.keys(SETS).length+'.</p>'+(garage.length?'<button id="share-btn" style="margin-top:10px;background:linear-gradient(180deg,#5db1ff,#1663c7);color:#fff;min-height:46px;padding:10px 18px;font-size:15px;width:100%">📤 Share my garage</button>':'');
