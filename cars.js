@@ -23,7 +23,7 @@ const CARS = [
   auction:{q:"What did the SledgeHammer sell for at auction in 2021?", options:["$180–280k","$450–600k","$900k+"], correct:1, note:"It brought $550,000 — a bargain per mph, and a one-of-one piece of American speed history."}, art:"art/callaway.jpg"},
  {id:"xj220", val:550, name:"Jaguar XJ220", years:"1992–1994", set:"pioneers", rarity:"Legendary",
   engine:"3.5L twin-turbo V6", hp:542, tq:475, zero:3.6, top:212,
-  story:"Promised a V12, delivered a twin-turbo V6 — buyers sued, then the car ran 217 mph and held the production speed record. The most dramatic redemption arc of the 90s.",
+  story:"Promised a V12, delivered a twin-turbo V6 — buyers sued, then the car ran 212 mph and held the production speed record. The most dramatic redemption arc of the 90s.",
   auction:{q:"What do top XJ220 sales reach now?", options:["$400–550k","$700–900k","$1.2M+"], correct:1, note:"The market forgave it: top cars now bring around $800k, double their price a decade ago."}, art:"art/xj220.jpg"},
  // ===== JDM GOLDEN AGE =====
  {id:"r32", val:55, name:"Nissan Skyline GT-R R32", years:"1989–1994", set:"jdm", rarity:"Epic",

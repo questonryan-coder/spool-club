@@ -228,7 +228,7 @@
 (function(){
  "use strict";
  var DAY=86400000;
- function dayIndex(){ var now=new Date(); var launch=new Date(LAUNCH_DATE+"T00:00:00"); var a=new Date(now.getFullYear(),now.getMonth(),now.getDate()); return Math.max(0,Math.floor((a-launch)/DAY)); }
+ function dayIndex(){ var now=new Date(); var lp=LAUNCH_DATE.split("-"); var a=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()); var l=Date.UTC(+lp[0],+lp[1]-1,+lp[2]); return Math.max(0,Math.round((a-l)/DAY)); }
  function todayKey(){ var d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
  function load(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
  function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
@@ -303,15 +303,18 @@
  html+='</div>';
  // game
  var played=game[tk];
+ var arot=(di+CARS.indexOf(car))%3;
+ var ao=car.auction.options.map(function(_,i){ return car.auction.options[(i+arot)%3]; });
+ var acorr=(acorr-arot+3)%3;
  var stakeArmed=false;
  html+='<div class="game"><h3>💰 The Auction Game</h3><p>'+esc(car.auction.q)+'</p>';
- if(!played && coins.bal>=10) html+='<button class="opt" id="stake-btn" style="border-color:var(--gold);color:var(--gold);text-align:center;font-weight:800">🎲 STAKE 10 COINS — a win pays +20</button>';
+ if(!played && coins.bal>=10) html+='<button class="opt" id="stake-btn" style="border-color:var(--gold);color:var(--gold);text-align:center;font-weight:800">🎲 STAKE — call it right: +20 · wrong: -10</button>';
  html+='<div class="opts">';
- car.auction.options.forEach(function(o,i){
-   var cls="opt"; if(played){ if(i===car.auction.correct) cls+=" right"; else if(i===played.pick) cls+=" wrong"; }
+ ao.forEach(function(o,i){
+   var cls="opt"; if(played){ if(i===acorr) cls+=" right"; else if(i===played.pick) cls+=" wrong"; }
    html+='<button class="'+cls+'" data-i="'+i+'" '+(played?"disabled":"")+' >'+esc(o)+'</button>';
  });
- html+='</div><div class="gnote" id="gnote" '+(played?'style="display:block"':'')+'>'+(played?((played.pick===car.auction.correct?"✅ Called it. ":"❌ Not quite. ")+(played.stake?(played.pick===car.auction.correct?"Bet won: +20 coins. ":"Bet lost: -10 coins. "):"")+esc(car.auction.note)):"")+'</div></div>';
+ html+='</div><div class="gnote" id="gnote" '+(played?'style="display:block"':'')+'>'+(played?((played.pick===acorr?"✅ Called it. ":"❌ Not quite. ")+(played.stake?(played.pick===acorr?"Bet won: +20 coins. ":"Bet lost: -10 coins. "):"")+esc(car.auction.note)):"")+'</div></div>';
  html+='</div>';
  document.getElementById("drop-card").innerHTML=html;
  document.getElementById("cycle-note").textContent = di < CARS.length ? ("Season 1 — "+(CARS.length-di)+" cars left in this rotation") : ("Season "+(Math.floor(di/CARS.length)+1)+" — the garage keeps growing");
@@ -321,14 +324,14 @@
  document.querySelectorAll(".opt").forEach(function(b){ if(!b.hasAttribute("data-i")) return; b.addEventListener("click",function(){
    var pick=parseInt(b.getAttribute("data-i"),10);
    var staked=(typeof stakeArmed!=="undefined" && stakeArmed); game[tk]={pick:pick,stake:staked}; save("spoolclub_game",game);
-   if(staked){ if(pick===car.auction.correct){ coins.bal+=20; } else { coins.bal=Math.max(0,coins.bal-10); } save("spoolclub_coins",coins); }
-   else if(pick===car.auction.correct) earn("auction",5);
-   if(pick===car.auction.correct) coinSound(); else loseSound();
+   if(staked){ if(pick===acorr){ coins.bal+=20; } else { coins.bal=Math.max(0,coins.bal-10); } save("spoolclub_coins",coins); }
+   else if(pick===acorr) earn("auction",5);
+   if(pick===acorr) coinSound(); else loseSound();
    document.getElementById("st-coins").textContent=coins.bal;
-   document.querySelectorAll("#drop-card .opt[data-i]").forEach(function(x,j){ x.disabled=true; if(j===car.auction.correct)x.classList.add("right"); else if(j===pick)x.classList.add("wrong"); });
-   var n=document.getElementById("gnote"); n.style.display="block"; n.textContent=(pick===car.auction.correct?"✅ Called it. ":"❌ Not quite. ")+(staked?(pick===car.auction.correct?"Bet won: +20 coins. ":"Bet lost: -10 coins. "):"")+car.auction.note;
+   document.querySelectorAll("#drop-card .opt[data-i]").forEach(function(x,j){ x.disabled=true; if(j===acorr)x.classList.add("right"); else if(j===pick)x.classList.add("wrong"); });
+   var n=document.getElementById("gnote"); n.style.display="block"; n.textContent=(pick===acorr?"✅ Called it. ":"❌ Not quite. ")+(staked?(pick===acorr?"Bet won: +20 coins. ":"Bet lost: -10 coins. "):"")+car.auction.note;
  });});
- var sb=document.getElementById("stake-btn"); if(sb) sb.addEventListener("click",function(){ stakeArmed=!stakeArmed; sb.style.background=stakeArmed?"#2a2103":""; sb.textContent=stakeArmed?"🎲 10 COINS STAKED — pick your answer":"🎲 STAKE 10 COINS — a win pays +20"; });
+ var sb=document.getElementById("stake-btn"); if(sb) sb.addEventListener("click",function(){ stakeArmed=!stakeArmed; sb.style.background=stakeArmed?"#2a2103":""; sb.textContent=stakeArmed?"🎲 10 COINS STAKED — pick your answer":"🎲 STAKE — call it right: +20 · wrong: -10"; });
 
  // ===== Retention: first-visit welcome, tomorrow teaser, streak-at-risk =====
  (function(){
@@ -355,7 +358,7 @@
    var collectedToday=garage.some(function(g){ return g.id===car.id; });
    var passedToday=(typeof passed!=="undefined") && passed[tk]===car.id;
    if(sb && streak.count>0 && !collectedToday && !passedToday && new Date().getHours()>=20){
-    sb.innerHTML='<div style="text-align:center;color:var(--gold);font-weight:700;font-size:13.5px;margin-bottom:8px">\u{1F525} Your '+streak.count+'-day streak ends at midnight \u2014 collect today\u2019s car!</div>'+sb.innerHTML;
+    sb.insertAdjacentHTML("afterbegin",'<div style="text-align:center;color:var(--gold);font-weight:700;font-size:13.5px;margin-bottom:8px">\u{1F525} Your '+streak.count+'-day streak ends at midnight \u2014 collect today\u2019s car!</div>');
    }
   }catch(e){}
  })();
@@ -405,7 +408,7 @@
  }
 
  // vault: missed past drops can be recovered for 50 coins (no founding stamp — that window closed)
- var missed=CARS.filter(function(c,idx){ return idx<di && !inGarage(c.id); });
+ var missed=CARS.filter(function(c,idx){ return idx<di && idx!==di%CARS.length && !inGarage(c.id); });
  var v=document.getElementById("vault");
  if(!missed.length){ v.innerHTML='<div class="empty">Nothing in the Vault — you have every car that has dropped so far. Miss a day and its car lands here, recoverable for 50 coins.</div>'; }
  else{
@@ -448,7 +451,7 @@
   var SPLITS=[[18.29,"60'"],[100.58,"330'"],[201.17,"1/8"],[304.8,"1000'"],[402.34,"1/4"]];
   function carById(id){ for(var i=0;i<CARS.length;i++) if(CARS[i].id===id) return CARS[i]; return null; }
   function etPerf(z){ return 6.4+1.30*z; } // fitted to real quarter-mile times across the roster
-  function trapEst(z){ var et=etPerf(z); return Math.round(1580/(et+1.9)); }
+  function trapEst(z){ var et=etPerf(z); return Math.round(1695/(et+1.9)); }
   var mine=[car], seen={}; seen[car.id]=1;
   garage.forEach(function(g){ if(!seen[g.id]){ var c=carById(g.id); if(c){ mine.push(c); seen[g.id]=1; } } });
   var pick=mine[0];
@@ -662,6 +665,7 @@
    setPos(el("drag-riv"),finRX,markerW(rival));
    if(G) setPos(el("drag-ghost"),finGX,markerW(pick));
    var b=el("drag-btn"); if(b) b.textContent="RACE AGAIN";
+   var ce2=el("st-coins"); if(ce2) ce2.textContent=coins.bal;
   }
   function onTap(){
    if(phase==="idle"||phase==="done"||phase==="foul"){
@@ -745,12 +749,13 @@
  (function(){
   var qb=document.getElementById("quiz-body"); if(!qb) return;
   var qz=QUIZ[(di*5+2)%QUIZ.length], played=quiz[tk];
+  var qrot=di%3, qo=qz.options.map(function(_,i){ return qz.options[(i+qrot)%qz.options.length]; }), qcorr=(qcorr-qrot+qz.options.length)%qz.options.length;
   var h='<p style="font-weight:700;font-size:16.5px;margin-bottom:10px">'+esc(qz.q)+'</p><div class="opts">';
-  qz.options.forEach(function(o,i){ var cls="opt"; if(played){ if(i===qz.correct)cls+=" right"; else if(played.pick===i)cls+=" wrong"; } h+='<button class="'+cls+' quiz-opt" data-qi="'+i+'" '+(played?"disabled":"")+'>'+esc(o)+'</button>'; });
+  qo.forEach(function(o,i){ var cls="opt"; if(played){ if(i===qcorr)cls+=" right"; else if(played.pick===i)cls+=" wrong"; } h+='<button class="'+cls+' quiz-opt" data-qi="'+i+'" '+(played?"disabled":"")+'>'+esc(o)+'</button>'; });
   h+='</div>';
-  h+= played ? '<div class="gnote" style="display:block">'+(played.pick===qz.correct?"✅ +8 coins. ":"❌ The paddock takes this round. ")+esc(qz.why)+'</div>' : '<div class="gnote" style="display:block">One shot a day — a right answer pays +8 coins.</div>';
+  h+= played ? '<div class="gnote" style="display:block">'+(played.pick===qcorr?"✅ +8 coins. ":"❌ The paddock takes this round. ")+esc(qz.why)+'</div>' : '<div class="gnote" style="display:block">One shot a day — a right answer pays +8 coins.</div>';
   qb.innerHTML=h;
-  qb.querySelectorAll(".quiz-opt").forEach(function(b){ b.addEventListener("click",function(){ var pick=parseInt(b.getAttribute("data-qi"),10); quiz[tk]={pick:pick}; save("spoolclub_quiz",quiz); if(pick===qz.correct){ coins.bal+=8; save("spoolclub_coins",coins); coinSound(); } else loseSound(); location.reload(); }); });
+  qb.querySelectorAll(".quiz-opt").forEach(function(b){ b.addEventListener("click",function(){ var pick=parseInt(b.getAttribute("data-qi"),10); qb.querySelectorAll(".quiz-opt").forEach(function(x){ x.disabled=true; }); quiz[tk]={pick:pick}; save("spoolclub_quiz",quiz); if(pick===qcorr){ if(earn("quiz",8)) coinSound(); } else loseSound(); location.reload(); }); });
  })();
 
  // ===== Spec Showdown (two cars, one number, +4 coins) =====
@@ -768,7 +773,7 @@
   h+='</div>';
   h+= played ? '<div class="gnote" style="display:block">'+(played.pick===winner.id?"✅ Called it — +4 coins. ":"❌ "+esc(winner.name)+" takes it.")+'</div>' : '<div class="gnote" style="display:block">One call a day — nail it for +4 coins.</div>';
   sb.innerHTML=h;
-  sb.querySelectorAll(".sd-opt").forEach(function(el){ el.addEventListener("click",function(){ var pick=el.getAttribute("data-sd"); showdown[tk]={pick:pick}; save("spoolclub_showdown",showdown); if(pick===winner.id){ coins.bal+=4; save("spoolclub_coins",coins); coinSound(); } else loseSound(); location.reload(); }); });
+  sb.querySelectorAll(".sd-opt").forEach(function(el){ el.addEventListener("click",function(){ var pick=el.getAttribute("data-sd"); sb.querySelectorAll(".sd-opt").forEach(function(x){ x.disabled=true; }); showdown[tk]={pick:pick}; save("spoolclub_showdown",showdown); if(pick===winner.id){ if(earn("showdown",4)) coinSound(); } else loseSound(); location.reload(); }); });
  })();
 
  // ===== garage value + club rank =====
