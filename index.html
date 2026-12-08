@@ -607,7 +607,10 @@
  var introEl=document.getElementById("intro"), introVid=document.getElementById("intro-video"), introUi=document.getElementById("intro-ui");
  function openIntro(){ introEl.style.display="flex"; introEl.classList.remove("gone"); introUi.style.display="block"; try{ introVid.currentTime=0; }catch(e){} }
  var introGone=false, introLastT=-1, introStuck=0;
- function dismissIntro(){ if(introGone) return; introGone=true; introEl.classList.add("gone"); try{ introVid.pause(); }catch(e){} setTimeout(function(){ introEl.style.display="none"; },700); }
+ // the intro is for OPENING the app only: reloads inside a session that already
+ // entered (quiz/showdown answers, mod buys, the win-sting reload) skip it entirely
+ try{ if(sessionStorage.getItem("spoolclub_entered")==="1"){ introGone=true; introEl.style.display="none"; } }catch(e){}
+ function dismissIntro(){ if(introGone) return; introGone=true; try{ sessionStorage.setItem("spoolclub_entered","1"); }catch(e){} introEl.classList.add("gone"); try{ introVid.pause(); }catch(e){} setTimeout(function(){ introEl.style.display="none"; },700); }
  var introPlayWanted=false, introWaitTimer=null;
  document.getElementById("enter-btn").addEventListener("click",function(){
    introUi.style.display="none"; introVid.muted=false; introPlayWanted=true;
