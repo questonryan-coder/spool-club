@@ -86,6 +86,7 @@
    <div class="stat"><b id="st-garage">0</b><span>In your garage</span></div>
    <div class="stat"><b id="st-streak">0</b><span>Day streak</span></div>
    <div class="stat"><b id="st-day">1</b><span>Club day</span></div>
+   <div class="stat"><b id="st-coins">0</b><span>Spool Coins</span></div>
   </div>
  </header>
 
@@ -109,6 +110,11 @@
  <div class="sec">
   <h2>Your Dream Garage</h2>
   <div id="garage"></div>
+ </div>
+
+ <div class="sec">
+  <h2>The Vault — second chances</h2>
+  <div id="vault"></div>
  </div>
 
  <div class="sec">
@@ -140,6 +146,8 @@
  var game=load("spoolclub_game",{});
  var streak=load("spoolclub_streak",{last:"",count:0});
  var drives=load("spoolclub_drives",{});
+ var coins=load("spoolclub_coins",{bal:0,earned:{}});
+ function earn(kind,amt){ var key=tk+":"+kind; if(coins.earned[key]) return 0; coins.earned[key]=amt; coins.bal+=amt; save("spoolclub_coins",coins); return amt; }
  // streak: count today if new day
  var tk=todayKey();
  if(streak.last!==tk){
@@ -153,6 +161,7 @@
  document.getElementById("st-garage").textContent=garage.length;
  document.getElementById("st-streak").textContent=streak.count;
  document.getElementById("st-day").textContent=di+1;
+ document.getElementById("st-coins").textContent=coins.bal;
  // drop card
  var collected=inGarage(car.id), passedToday=passed[tk]===car.id;
  var html="";
@@ -174,31 +183,38 @@
  html+='</div>';
  // game
  var played=game[tk];
- html+='<div class="game"><h3>💰 The Auction Game</h3><p>'+esc(car.auction.q)+'</p><div class="opts">';
+ var stakeArmed=false;
+ html+='<div class="game"><h3>💰 The Auction Game</h3><p>'+esc(car.auction.q)+'</p>';
+ if(!played && coins.bal>=10) html+='<button class="opt" id="stake-btn" style="border-color:var(--gold);color:var(--gold);text-align:center;font-weight:800">🎲 STAKE 10 COINS — a win pays +20</button>';
+ html+='<div class="opts">';
  car.auction.options.forEach(function(o,i){
    var cls="opt"; if(played){ if(i===car.auction.correct) cls+=" right"; else if(i===played.pick) cls+=" wrong"; }
    html+='<button class="'+cls+'" data-i="'+i+'" '+(played?"disabled":"")+' >'+esc(o)+'</button>';
  });
- html+='</div><div class="gnote" id="gnote" '+(played?'style="display:block"':'')+'>'+(played?((played.pick===car.auction.correct?"✅ Called it. ":"❌ Not quite. ")+esc(car.auction.note)):"")+'</div></div>';
+ html+='</div><div class="gnote" id="gnote" '+(played?'style="display:block"':'')+'>'+(played?((played.pick===car.auction.correct?"✅ Called it. ":"❌ Not quite. ")+(played.stake?(played.pick===car.auction.correct?"Bet won: +20 coins. ":"Bet lost: -10 coins. "):"")+esc(car.auction.note)):"")+'</div></div>';
  html+='</div>';
  document.getElementById("drop-card").innerHTML=html;
  document.getElementById("cycle-note").textContent = di < CARS.length ? ("Season 1 — "+(CARS.length-di)+" cars left in this rotation") : ("Season "+(Math.floor(di/CARS.length)+1)+" — the garage keeps growing");
  var bc=document.getElementById("b-collect"), bp=document.getElementById("b-pass");
- if(bc) bc.addEventListener("click",function(){ garage.push({id:car.id,day:di,founding:founding}); save("spoolclub_garage",garage); location.reload(); });
+ if(bc) bc.addEventListener("click",function(){ garage.push({id:car.id,day:di,founding:founding}); save("spoolclub_garage",garage); earn("collect",10); location.reload(); });
  if(bp) bp.addEventListener("click",function(){ passed[tk]=car.id; save("spoolclub_passed",passed); location.reload(); });
  document.querySelectorAll(".opt").forEach(function(b){ b.addEventListener("click",function(){
    var pick=parseInt(b.getAttribute("data-i"),10);
-   game[tk]={pick:pick}; save("spoolclub_game",game);
+   var staked=(typeof stakeArmed!=="undefined" && stakeArmed); game[tk]={pick:pick,stake:staked}; save("spoolclub_game",game);
+   if(staked){ if(pick===car.auction.correct){ coins.bal+=20; } else { coins.bal=Math.max(0,coins.bal-10); } save("spoolclub_coins",coins); }
+   else if(pick===car.auction.correct) earn("auction",5);
+   document.getElementById("st-coins").textContent=coins.bal;
    document.querySelectorAll(".opt").forEach(function(x,j){ x.disabled=true; if(j===car.auction.correct)x.classList.add("right"); else if(j===pick)x.classList.add("wrong"); });
-   var n=document.getElementById("gnote"); n.style.display="block"; n.textContent=(pick===car.auction.correct?"✅ Called it. ":"❌ Not quite. ")+car.auction.note;
+   var n=document.getElementById("gnote"); n.style.display="block"; n.textContent=(pick===car.auction.correct?"✅ Called it. ":"❌ Not quite. ")+(staked?(pick===car.auction.correct?"Bet won: +20 coins. ":"Bet lost: -10 coins. "):"")+car.auction.note;
  });});
+ var sb=document.getElementById("stake-btn"); if(sb) sb.addEventListener("click",function(){ stakeArmed=!stakeArmed; sb.style.background=stakeArmed?"#2a2103":""; sb.textContent=stakeArmed?"🎲 10 COINS STAKED — pick your answer":"🎲 STAKE 10 COINS — a win pays +20"; });
  // battle: two deterministic cars (not today's)
  var a=CARS[(di*3+5)%CARS.length], b2=CARS[(di*7+11)%CARS.length]; if(b2.id===a.id) b2=CARS[(di*7+13)%CARS.length];
  var bh='<button class="bcar'+(drives[tk]===a.id?" picked":"")+'" data-id="'+a.id+'"><b>'+esc(a.name)+'</b><span>'+a.hp+' hp · '+esc(a.years)+'</span></button>';
  bh+='<button class="bcar'+(drives[tk]===b2.id?" picked":"")+'" data-id="'+b2.id+'"><b>'+esc(b2.name)+'</b><span>'+b2.hp+' hp · '+esc(b2.years)+'</span></button>';
  document.getElementById("battle").innerHTML=bh;
  if(drives[tk]) document.getElementById("battle-note").textContent="YOUR PICK IS IN — NEW PAIR TOMORROW";
- document.querySelectorAll(".bcar").forEach(function(x){ x.addEventListener("click",function(){ drives[tk]=x.getAttribute("data-id"); save("spoolclub_drives",drives); document.querySelectorAll(".bcar").forEach(function(y){y.classList.remove("picked");}); x.classList.add("picked"); document.getElementById("battle-note").textContent="YOUR PICK IS IN — NEW PAIR TOMORROW"; }); });
+ document.querySelectorAll(".bcar").forEach(function(x){ x.addEventListener("click",function(){ drives[tk]=x.getAttribute("data-id"); save("spoolclub_drives",drives); earn("drive",2); document.getElementById("st-coins").textContent=coins.bal; document.querySelectorAll(".bcar").forEach(function(y){y.classList.remove("picked");}); x.classList.add("picked"); document.getElementById("battle-note").textContent="YOUR PICK IS IN — NEW PAIR TOMORROW"; }); });
  // sets progress
  var sh="";
  Object.keys(SETS).forEach(function(k){
@@ -217,6 +233,21 @@
      gh+='<div class="mini"><span class="r '+c.rarity.toLowerCase()+'">'+c.rarity.toUpperCase()+'</span><b>'+esc(c.name)+'</b><span>'+c.hp+' hp · '+esc(c.years)+'</span>'+(e.founding?'<div class="f">★ FOUNDING SEASON</div>':'')+'</div>';
    });
    gh+='</div>'; g.innerHTML=gh;
+ }
+
+ // vault: missed past drops can be recovered for 50 coins (no founding stamp — that window closed)
+ var missed=CARS.filter(function(c,idx){ return idx<di && !inGarage(c.id); });
+ var v=document.getElementById("vault");
+ if(!missed.length){ v.innerHTML='<div class="empty">Nothing in the Vault — you have every car that has dropped so far. Miss a day and its car lands here, recoverable for 50 coins.</div>'; }
+ else{
+   var vh='<div class="mini-grid">';
+   missed.forEach(function(c){ vh+='<div class="mini"><span class="r '+c.rarity.toLowerCase()+'">'+c.rarity.toUpperCase()+'</span><b>'+esc(c.name)+'</b><span>'+c.hp+' hp \u00b7 '+esc(c.years)+'</span><div style="margin-top:9px"><button class="btn-collect vault-btn" data-id="'+c.id+'" style="min-height:44px;font-size:14px;width:100%" '+(coins.bal<50?"disabled":"")+' >UNLOCK \u00b7 50 COINS</button></div></div>'; });
+   vh+='</div><div class="count">Earn coins: collect the daily drop (+10), win the Auction Game (+5), make your Head-to-Head pick (+2). One earn of each kind per day.</div>';
+   v.innerHTML=vh;
+   document.querySelectorAll(".vault-btn").forEach(function(b){ b.addEventListener("click",function(){
+     if(coins.bal<50) return; coins.bal-=50; save("spoolclub_coins",coins);
+     garage.push({id:b.getAttribute("data-id"),day:di,founding:false}); save("spoolclub_garage",garage); location.reload();
+   });});
  }
 })();
 </script>
