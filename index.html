@@ -150,6 +150,11 @@
  </div>
 
  <div class="sec">
+ <div class="sec">
+  <h2>\U0001f3c1 Drag Strip \u2014 tree, launch, perfect shifts</h2>
+  <div class="card"><div style="padding:16px" id="drag-body"></div></div>
+ </div>
+
   <h2>Collection Sets</h2>
   <div id="sets"></div>
  </div>
@@ -361,6 +366,110 @@
    });});
  }
 
+
+ // ===== Drag Strip: Christmas tree + reaction + perfect shifts. Win = +6 coins, once a day =====
+ var dragState=load("spoolclub_drag",{});
+ (function(){
+  var db=document.getElementById("drag-body"); if(!db) return;
+  function carById(id){ for(var i=0;i<CARS.length;i++) if(CARS[i].id===id) return CARS[i]; return null; }
+  var mine=[car], seen={}; seen[car.id]=1;
+  garage.forEach(function(g){ if(!seen[g.id]){ var c=carById(g.id); if(c){ mine.push(c); seen[g.id]=1; } } });
+  var pick=mine[0];
+  var rival=CARS[(di+7)%CARS.length]; if(rival.id===pick.id) rival=CARS[(di+11)%CARS.length];
+  var phase="idle", gear=0, reactMs=-1, penalties=0, greenAt=0, sweepStart=0, raf=null, timers=[];
+  function clr(){ timers.forEach(clearTimeout); timers=[]; if(raf) cancelAnimationFrame(raf); raf=null; }
+  function dot(color,on){ return '<span style="display:inline-block;width:17px;height:17px;border-radius:50%;margin:0 3px;background:'+(on?color:'#262b33')+';box-shadow:'+(on?('0 0 10px '+color):'none')+'"></span>'; }
+  function treeHTML(stage){
+   var h='<div style="text-align:center;margin-bottom:8px">';
+   if(stage==="foul") h+=dot('#e5484d',true);
+   else if(stage==="green") h+=dot('#37d67a',true);
+   else if(stage==="amber3") h+=dot('#f5a623',true)+dot('#f5a623',true)+dot('#f5a623',true);
+   else if(stage==="amber2") h+=dot('#f5a623',true)+dot('#f5a623',true);
+   else if(stage==="amber1") h+=dot('#f5a623',true);
+   else h+=dot('#f5a623',false);
+   return h+'</div>';
+  }
+  function render(msg){
+   var banked = dragState[tk]==="win";
+   var opts=mine.map(function(c){ return '<option value="'+c.id+'"'+(c.id===pick.id?' selected':'')+'>'+esc(c.name)+' (0\u201360 '+c.zero+'s)</option>'; }).join("");
+   var h='<div style="text-align:center;font-size:14px;color:var(--mut)">YOUR CAR</div>';
+   h+='<select id="drag-car" style="width:100%;margin:6px 0 10px;padding:11px;border-radius:10px;background:#0d1015;color:#e8ecf1;border:1px solid #232833;font-size:15px">'+opts+'</select>';
+   h+='<div style="display:flex;justify-content:space-between;font-size:14.5px;margin-bottom:2px"><span>\U0001f697 <b>'+esc(pick.name)+'</b></span><span>\U0001f3ce\uFE0F <b>'+esc(rival.name)+'</b></span></div>';
+   h+='<div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);margin-bottom:10px"><span>'+pick.hp+' hp \u00b7 0\u201360 '+pick.zero+'s</span><span>'+rival.hp+' hp \u00b7 0\u201360 '+rival.zero+'s</span></div>';
+   h+=treeHTML(phase==="foul"?"foul":(phase==="racing"?"green":(phase==="tree1"?"amber1":(phase==="tree2"?"amber2":(phase==="tree3"?"amber3":"off")))));
+   h+='<div style="position:relative;height:22px;background:#0d1015;border:1px solid #232833;border-radius:8px;overflow:hidden;margin-bottom:6px"><div style="position:absolute;left:76%;width:17%;top:0;bottom:0;background:rgba(55,214,122,.35)"></div><div id="drag-rpm" style="height:100%;width:0%;background:linear-gradient(90deg,#2e7cf6,#37d67a,#f5c542,#e5484d)"></div></div>';
+   h+='<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-bottom:12px"><span>RPM \u2014 shift in the green</span><span id="drag-gear">'+(phase==="racing"?('GEAR '+(gear+1)+' / 3'):'')+'</span></div>';
+   h+='<div id="drag-msg" style="text-align:center;min-height:24px;font-size:15.5px;margin-bottom:12px">'+(msg||'')+'</div>';
+   var label = phase==="idle"?"\U0001f3c1 STAGE IT" : phase==="racing"?"\u2b06\uFE0F SHIFT!" : (phase==="done"||phase==="foul")?"RACE AGAIN":"WAIT FOR GREEN\u2026";
+   h+='<button id="drag-btn" class="btn-collect" style="width:100%">'+label+'</button>';
+   h+='<div style="text-align:center;font-size:12.5px;color:var(--mut);margin-top:10px">'+(banked?'Today\'s drag coin is banked \u2014 race for pride.':'Win the race: +6 coins, once a day.')+'</div>';
+   db.innerHTML=h;
+   var sel=document.getElementById("drag-car");
+   sel.addEventListener("change",function(){ clr(); pick=carById(sel.value)||car; phase="idle"; render("New car staged. Hit it when you\'re ready."); });
+   document.getElementById("drag-btn").addEventListener("click",onTap);
+  }
+  function sweep(){
+   var dur=1180-gear*130, el=document.getElementById("drag-rpm");
+   function frame(t){
+    if(phase!=="racing") return;
+    if(!sweepStart) sweepStart=t;
+    var pct=Math.min(100,(t-sweepStart)/dur*100);
+    if(el) el.style.width=pct+"%";
+    if(pct>=100){ shift(true); return; }
+    raf=requestAnimationFrame(frame);
+   }
+   raf=requestAnimationFrame(frame);
+  }
+  function shift(auto){
+   var el=document.getElementById("drag-rpm");
+   var pct=el?parseFloat(el.style.width||"0"):100;
+   var note;
+   if(auto){ penalties+=0.45; note="\U0001f4a5 REDLINE \u2014 +0.45s"; }
+   else if(pct>=76&&pct<=93){ note="\u2728 PERFECT SHIFT"; }
+   else if(pct>=58&&pct<100){ penalties+=0.12; note="Good shift \u2014 +0.12s"; }
+   else { penalties+=0.30; note="\U0001f422 BOGGED IT \u2014 +0.30s"; }
+   gear++; sweepStart=0;
+   if(gear>=3){ finish(note); return; }
+   var g=document.getElementById("drag-gear"); if(g) g.textContent="GEAR "+(gear+1)+" / 3";
+   var m=document.getElementById("drag-msg"); if(m) m.innerHTML=note;
+   if(el) el.style.width="0%";
+   sweep();
+  }
+  function finish(lastNote){
+   phase="done"; clr();
+   var myET=8.6+pick.zero*1.12+(reactMs/1000)+penalties;
+   var rET=8.6+rival.zero*1.12+(0.18+Math.random()*0.30)+(Math.random()*0.5);
+   var win=myET<rET, msg;
+   if(win){
+    var gained = dragState[tk]==="win" ? 0 : earn("drag",6);
+    dragState[tk]="win"; save("spoolclub_drag",dragState);
+    try{ coinSound(); }catch(e){}
+    msg="\U0001f3c6 <b>YOU WIN!</b> Your "+myET.toFixed(2)+"s beats the "+esc(rival.name)+"'s "+rET.toFixed(2)+"s."+(gained?" +6 coins!":"");
+   } else {
+    msg="\U0001f614 <b>OUTRUN.</b> Your "+myET.toFixed(2)+"s vs the "+esc(rival.name)+"'s "+rET.toFixed(2)+"s. "+lastNote+" \u2014 run it back.";
+   }
+   msg+="<br><span style='font-size:13px;color:var(--mut)'>Reaction "+(reactMs/1000).toFixed(2)+"s \u00b7 shift penalties +"+penalties.toFixed(2)+"s</span>";
+   render(msg);
+  }
+  function onTap(){
+   if(phase==="idle"||phase==="done"||phase==="foul"){
+    clr(); gear=0; penalties=0; reactMs=-1; phase="tree1"; render("Staged\u2026 watch the tree.");
+    timers.push(setTimeout(function(){ phase="tree2"; render("Staged\u2026 watch the tree."); },500));
+    timers.push(setTimeout(function(){ phase="tree3"; render("Staged\u2026 watch the tree."); },1000));
+    timers.push(setTimeout(function(){ phase="racing"; greenAt=performance.now(); try{ spoolSound(); }catch(e){} render("\U0001f7e2 GREEN \u2014 GO GO GO!"); sweepStart=0; sweep(); },1500+Math.random()*500));
+    return;
+   }
+   if(phase==="tree1"||phase==="tree2"||phase==="tree3"){
+    clr(); phase="foul"; render("\U0001f534 RED LIGHT \u2014 you jumped the tree. The "+esc(rival.name)+" takes this one. Stage again.");
+    return;
+   }
+   if(phase==="racing"){
+    if(reactMs<0){ reactMs=performance.now()-greenAt; }
+    shift(false);
+   }
+  }
+  render("Three gears. One tree. Beat the "+rival.name+".");
+ })();
 
  // ===== Win sting: plays on every collect / vault unlock, then the page reloads into the saved state =====
  function playSting(c, golden){
