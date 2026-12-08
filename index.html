@@ -81,9 +81,31 @@
  .shop span{font-size:13px;color:#cfe5ff}
  footer{margin-top:34px;color:var(--mut);font-size:12px;line-height:1.6;text-align:center}
  .count{color:var(--mut);font-size:12.5px;margin-top:8px;text-align:center}
+ #intro{position:fixed;inset:0;background:#05070a;z-index:60;display:flex;align-items:center;justify-content:center;transition:opacity .6s}
+ #intro.gone{opacity:0;pointer-events:none}
+ #intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+ #intro .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,10,.25),rgba(5,7,10,.78))}
+ #intro .ui{position:relative;text-align:center;padding:20px;max-width:520px}
+ #intro .ui .logo{font-size:44px}
+ #intro .ui p{color:#cfe0f5;font-size:15px;margin-top:8px}
+ #enter-btn{margin-top:22px;background:linear-gradient(180deg,#5db1ff,#1663c7);color:#fff;font-size:18px;min-height:56px;padding:0 34px;border-radius:14px;box-shadow:0 6px 30px rgba(77,163,255,.35)}
+ #skip-btn{margin-top:14px;background:none;color:var(--mut);font-size:13.5px;min-height:44px;padding:0 16px;text-decoration:underline}
+
 </style>
 </head>
 <body>
+
+<div id="intro">
+ <video id="intro-video" src="intro.mp4" poster="art/hero.jpg" playsinline preload="auto"></video>
+ <div class="shade"></div>
+ <div class="ui" id="intro-ui">
+  <div class="logo">SPOOL CLUB</div>
+  <p>One legendary twin-turbo car drops every day.<br>Welcome to the club.</p>
+  <button id="enter-btn">▶ ENTER THE CLUB</button><br>
+  <button id="skip-btn">Skip intro</button>
+ </div>
+</div>
+<script>try{ if(localStorage.getItem("spoolclub_intro_seen")){ document.getElementById("intro").style.display="none"; } }catch(e){}</script>
 <div class="wrap">
  <header>
   <div class="logo">SPOOL CLUB</div>
@@ -95,6 +117,7 @@
    <div class="stat"><b id="st-coins">0</b><span>Spool Coins</span></div>
   </div>
   <img class="heroart" src="art/hero.jpg" alt="Two turbochargers">
+  <div style="text-align:right;margin-top:8px"><button id="mute-btn" style="background:none;color:var(--mut);font-size:13px;min-height:36px;padding:4px 8px"></button></div>
  </header>
 
  <div class="sec">
@@ -133,7 +156,7 @@
 
  <footer>
   Spool Club is a fan-made collector's club from Built to Boost. Car names and model marks belong to their makers.<br>
-  Specs are factory figures. Auction notes are notable public sales, rounded. Your garage and streak live only on this device.
+  Specs are factory figures. Auction notes are notable public sales, rounded. Your garage and streak live only on this device. <a href="#" id="replay-intro">Replay the intro</a>
  </footer>
 </div>
 <script src="cars.js"></script>
@@ -212,6 +235,7 @@
    var staked=(typeof stakeArmed!=="undefined" && stakeArmed); game[tk]={pick:pick,stake:staked}; save("spoolclub_game",game);
    if(staked){ if(pick===car.auction.correct){ coins.bal+=20; } else { coins.bal=Math.max(0,coins.bal-10); } save("spoolclub_coins",coins); }
    else if(pick===car.auction.correct) earn("auction",5);
+   if(pick===car.auction.correct) coinSound(); else loseSound();
    document.getElementById("st-coins").textContent=coins.bal;
    document.querySelectorAll(".opt").forEach(function(x,j){ x.disabled=true; if(j===car.auction.correct)x.classList.add("right"); else if(j===pick)x.classList.add("wrong"); });
    var n=document.getElementById("gnote"); n.style.display="block"; n.textContent=(pick===car.auction.correct?"✅ Called it. ":"❌ Not quite. ")+(staked?(pick===car.auction.correct?"Bet won: +20 coins. ":"Bet lost: -10 coins. "):"")+car.auction.note;
@@ -258,6 +282,30 @@
      garage.push({id:b.getAttribute("data-id"),day:di,founding:false}); save("spoolclub_garage",garage); location.reload();
    });});
  }
+
+
+ // ===== sound: tiny synthesized effects, no audio files, mute remembered =====
+ var muted=false; try{ muted=JSON.parse(localStorage.getItem("spoolclub_muted")||"false"); }catch(e){}
+ var AC=null;
+ function actx(){ if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(AC&&AC.state==="suspended")AC.resume(); return AC; }
+ function tone(f0,f1,dur,type,vol,delay){ if(muted)return; var c=actx(); if(!c)return; var t=c.currentTime+(delay||0); var o=c.createOscillator(), g=c.createGain(); o.type=type||"sine"; o.frequency.setValueAtTime(Math.max(f0,1),t); o.frequency.exponentialRampToValueAtTime(Math.max(f1,1),t+dur); g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol||0.1,t+0.03); g.gain.exponentialRampToValueAtTime(0.0001,t+dur); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+dur+0.05); }
+ function spoolSound(){ tone(280,2400,0.7,"sawtooth",0.04); tone(560,3100,0.7,"sine",0.07); tone(1900,320,0.16,"sine",0.05,0.72); }
+ function coinSound(){ tone(1318,1318,0.09,"square",0.045); tone(1760,1760,0.16,"square",0.045,0.09); }
+ function loseSound(){ tone(220,150,0.22,"sine",0.06); }
+ function blipSound(){ tone(880,660,0.08,"sine",0.055); }
+ var muteBtn=document.getElementById("mute-btn");
+ function paintMute(){ muteBtn.textContent=muted?"🔇 Sound: Off":"🔊 Sound: On"; }
+ paintMute();
+ muteBtn.addEventListener("click",function(){ muted=!muted; try{ localStorage.setItem("spoolclub_muted",JSON.stringify(muted)); }catch(e){} paintMute(); if(!muted) blipSound(); });
+
+ // intro gate (first visit only; replay link reopens it)
+ var introEl=document.getElementById("intro"), introVid=document.getElementById("intro-video"), introUi=document.getElementById("intro-ui");
+ function dismissIntro(){ try{ localStorage.setItem("spoolclub_intro_seen","1"); }catch(e){} introEl.classList.add("gone"); try{ introVid.pause(); }catch(e){} setTimeout(function(){ introEl.style.display="none"; },700); }
+ function openIntro(){ introEl.style.display="flex"; introEl.classList.remove("gone"); introUi.style.display="block"; try{ introVid.currentTime=0; }catch(e){} }
+ document.getElementById("enter-btn").addEventListener("click",function(){ introUi.style.display="none"; introVid.muted=false; var p=introVid.play(); if(p&&p.catch)p.catch(function(){ introVid.muted=true; introVid.play(); }); });
+ document.getElementById("skip-btn").addEventListener("click",dismissIntro);
+ introVid.addEventListener("ended",dismissIntro);
+ var rp=document.getElementById("replay-intro"); if(rp) rp.addEventListener("click",function(ev){ ev.preventDefault(); openIntro(); });
 })();
 </script>
 </body>
