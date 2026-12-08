@@ -153,7 +153,7 @@ const CARS = [
  {id:"sl65", val:55, name:"Mercedes-Benz SL65 AMG", years:"2005–2011", set:"euro", rarity:"Epic",
   engine:"6.0L twin-turbo V12", hp:604, tq:738, zero:4.2, top:155,
   story:"738 lb-ft of torque in a convertible with massaging seats. The SL65 was a sledgehammer in a silk glove — the biggest-hammer Mercedes of its era, limited only by its tires and your courage.",
-  auction:{q:"What do the best SL65 roadsters bring today?", options:["$25–40k","$45–65k","$90k+"], correct:1, note:"Low-mile cars top the $45–65k range. The Black Series coupe is a different planet at $300k+."}},
+  auction:{q:"What do the best SL65 roadsters bring today?", options:["$25–40k","$45–65k","$90k+"], correct:1, note:"Low-mile cars top the $45–65k range. The Black Series coupe is a different planet at $300k+."}, art:"art/sl65.jpg"},
  {id:"f8", val:305, name:"Ferrari F8 Tributo", years:"2020–2023", set:"euro", rarity:"Epic",
   engine:"3.9L twin-turbo V8", hp:710, tq:568, zero:2.7, top:211,
   story:"The last pure-combustion mid-engine Ferrari V8 flagship: 710 hp, the 488's engine turned up to masterpiece. A tribute, it turns out, to the end of an era.",
