@@ -1,0 +1,16 @@
+{
+  "name": "Spool Club — Daily Twin-Turbo Cars",
+  "short_name": "Spool Club",
+  "description": "One legendary twin-turbo car drops every day. Collect your dream garage, play the auction game, and climb the club ranks.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0c10",
+  "theme_color": "#0a0c10",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

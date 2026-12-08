@@ -1,0 +1,31 @@
+// Spool Club service worker — fresh drops daily, media cached for speed and offline.
+const CACHE = 'spoolclub-v5';
+const SHELL = ['./', './index.html', './cars.js', './manifest.webmanifest',
+  './icons/icon-192.png', './icons/icon-512.png', './art/hero.jpg'];
+self.addEventListener('install', function(e){
+  e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(SHELL); }).then(function(){ return self.skipWaiting(); }));
+});
+self.addEventListener('activate', function(e){
+  e.waitUntil(caches.keys().then(function(ks){
+    return Promise.all(ks.filter(function(k){ return k !== CACHE; }).map(function(k){ return caches.delete(k); }));
+  }).then(function(){ return self.clients.claim(); }));
+});
+self.addEventListener('fetch', function(e){
+  if (e.request.method !== 'GET') return;
+  var url = new URL(e.request.url);
+  if (url.origin !== self.location.origin) return;
+  var fresh = e.request.mode === 'navigate' || url.pathname.endsWith('/cars.js') || url.pathname.endsWith('/index.html');
+  if (fresh) {
+    // network-first: new drops and updates land immediately; cache is the offline fallback
+    e.respondWith(fetch(e.request).then(function(r){
+      var copy = r.clone(); caches.open(CACHE).then(function(c){ c.put(e.request, copy); }); return r;
+    }).catch(function(){ return caches.match(e.request, {ignoreSearch: true}); }));
+  } else {
+    // cache-first for media: card art, intro video, icons, the cards pack
+    e.respondWith(caches.match(e.request, {ignoreSearch: true}).then(function(hit){
+      return hit || fetch(e.request).then(function(r){
+        var copy = r.clone(); caches.open(CACHE).then(function(c){ c.put(e.request, copy); }); return r;
+      });
+    }));
+  }
+});

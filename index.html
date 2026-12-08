@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SPOOL CLUB — A Daily Twin-Turbo Garage</title>
 <meta name="theme-color" content="#0a0c10">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Spool Club">
 <meta name="description" content="One legendary twin-turbo car drops every day. Collect it into your Dream Garage, guess its auction price, build your streak. From Built to Boost.">
 <style>
  :root{--bg:#0a0c10;--panel:#12151c;--panel2:#171b24;--line:#262c38;--text:#eef1f6;--mut:#9aa5b5;--blue:#4da3ff;--blue2:#1663c7;--gold:#f5c542;--red:#ff5d5d;--grn:#3ddc84}
@@ -116,7 +122,8 @@
    <div class="stat"><b id="st-coins">0</b><span>Spool Coins</span></div>
   </div>
   <img class="heroart" src="art/hero.jpg" alt="Two turbochargers">
-  <div style="text-align:right;margin-top:8px"><button id="mute-btn" style="background:none;color:var(--mut);font-size:13px;min-height:36px;padding:4px 8px"></button></div>
+  <div id="ios-hint" style="display:none;text-align:right;color:var(--mut);font-size:12.5px;margin-top:6px">To install on iPhone: tap Share, then “Add to Home Screen”.</div>
+<div style="text-align:right;margin-top:8px"><button id="install-btn" style="display:none;background:linear-gradient(180deg,#5db1ff,#1663c7);color:#fff;font-weight:700;font-size:13.5px;min-height:36px;padding:6px 14px;border-radius:10px;margin-right:8px">📲 Install the app</button><button id="mute-btn" style="background:none;color:var(--mut);font-size:13px;min-height:36px;padding:4px 8px"></button></div>
  </header>
 
  <div class="sec">
@@ -360,6 +367,21 @@
  document.getElementById("enter-btn").addEventListener("click",function(){ setTimeout(function(){ if(introEl.style.display!=="none") dismissIntro(); },16000); });
  var rp=document.getElementById("replay-intro"); if(rp) rp.addEventListener("click",function(ev){ ev.preventDefault(); openIntro(); });
 })();
+</script>
+
+<script>
+// PWA: service worker + install prompt
+if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); }
+var deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredPrompt = e; var b = document.getElementById("install-btn"); if (b) b.style.display = "inline-block"; });
+window.addEventListener("appinstalled", function(){ var b = document.getElementById("install-btn"); if (b) b.style.display = "none"; });
+document.addEventListener("DOMContentLoaded", function(){
+  var b = document.getElementById("install-btn");
+  if (b) b.addEventListener("click", function(){ if (!deferredPrompt) return; deferredPrompt.prompt(); deferredPrompt.userChoice.then(function(){ deferredPrompt = null; b.style.display = "none"; }); });
+  var standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  if (isIOS && !standalone) { var h = document.getElementById("ios-hint"); if (h) h.style.display = "block"; }
+});
 </script>
 </body>
 </html>
