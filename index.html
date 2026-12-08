@@ -339,6 +339,16 @@
    sh+='<div class="setrow"><div class="top"><b>'+esc(SETS[k].name)+(doneSet?' <span style="color:var(--gold)">★ COMPLETE</span>':'')+'</b><span>'+got+' / '+all.length+'</span></div><div class="bar"><i style="width:'+Math.round(got/all.length*100)+'%'+(doneSet?';background:linear-gradient(90deg,#8a6d1f,#f5c542)':'')+'"></i></div></div>';
  });
  document.getElementById("sets").innerHTML=sh;
+ // ===== Stages: per-car mods bought with Spool Coins (earn-only, never sold) =====
+ var mods=load("spoolclub_mods",{});
+ var STAGE_NAMES=["Intake & Tune","Bigger Turbos","Sticky Tires & Lightweight"];
+ var STAGE_COST=[30,60,120];
+ var STAGE_CUT=[0,0.15,0.40,0.75];
+ function modStage(id){ return (mods||{})[id]||0; }
+ function effZero(c){ if(c.id==="r35"&&modStage(c.id)>=3) return 2.3; return Math.max(2.6, Math.round((c.zero-STAGE_CUT[modStage(c.id)])*10)/10); }
+ function isAlpha(c){ return c.id==="r35"&&modStage(c.id)>=3; }
+ function stageName(c,st){ return (c.id==="r35"&&st===2)?"ALPHA BUILD":STAGE_NAMES[st]; }
+
  // garage grid (newest first)
  var g=document.getElementById("garage");
  if(!garage.length){ g.innerHTML='<div class="empty">Your garage is empty. Collect today\'s drop to park your first legend.</div>'; }
@@ -370,16 +380,6 @@
    });});
  }
 
-
- // ===== Stages: per-car mods bought with Spool Coins (earn-only, never sold) =====
- var mods=load("spoolclub_mods",{});
- var STAGE_NAMES=["Intake & Tune","Bigger Turbos","Sticky Tires & Lightweight"];
- var STAGE_COST=[30,60,120];
- var STAGE_CUT=[0,0.15,0.40,0.75];
- function modStage(id){ return mods[id]||0; }
- function effZero(c){ if(c.id==="r35"&&modStage(c.id)>=3) return 2.3; return Math.max(2.6, Math.round((c.zero-STAGE_CUT[modStage(c.id)])*10)/10); }
- function isAlpha(c){ return c.id==="r35"&&modStage(c.id)>=3; }
- function stageName(c,st){ return (c.id==="r35"&&st===2)?"ALPHA BUILD":STAGE_NAMES[st]; }
 
  // ===== Drag Strip v2: a real race — launch zone, per-car shift zones, visible rival =====
  var dragState=load("spoolclub_drag",{});
@@ -594,6 +594,15 @@
  paintMute();
  muteBtn.addEventListener("click",function(){ muted=!muted; try{ localStorage.setItem("spoolclub_muted",JSON.stringify(muted)); }catch(e){} paintMute(); if(!muted) blipSound(); });
 
+
+})();
+</script>
+
+
+<script>
+// intro gate — deliberately its own script: entry must never depend on the app script booting cleanly
+(function(){
+ "use strict";
  // intro gate (plays on EVERY entry; unskippable; failsafes below keep a broken video from trapping anyone)
  var introEl=document.getElementById("intro"), introVid=document.getElementById("intro-video"), introUi=document.getElementById("intro-ui");
  function openIntro(){ introEl.style.display="flex"; introEl.classList.remove("gone"); introUi.style.display="block"; try{ introVid.currentTime=0; }catch(e){} }
