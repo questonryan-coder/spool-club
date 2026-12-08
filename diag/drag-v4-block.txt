@@ -2,7 +2,7 @@
  var dragState=load("spoolclub_drag",{});
   var trackToday=["DRY","PREPPED","WET"][((di%3)+3)%3];
   var penMul=(trackToday==="WET")?1.3:1;
-  var nosUsed=false;
+  var nosUsed=false; var nosNote="";
   var TRACK_TXT={DRY:"\u2600\uFE0F TRACK: DRY \u2014 standard grip, standard zones",PREPPED:"\u{1F3AF} TRACK: PREPPED \u2014 sticky surface, wide launch zone: best-ET hunting",WET:"\u{1F327}\uFE0F TRACK: WET \u2014 narrow launch zone, mistakes bite longer, rivals slip too"};
  var bestET=load("spoolclub_bestet",{});
  var bestMPH=load("spoolclub_bestmph",{});
@@ -95,8 +95,8 @@
     if(phase!=="racing"||nosUsed||!P||!P.launched) return; nosUsed=true; nb0.style.display="none";
     var bar=el("drag-rpm"); var pct=bar?parseFloat(bar.style.width||"0"):0;
     var z=shiftZone(pick,gear); var m=el("drag-msg");
-    if(pct>=z[0]&&pct<=z[1]){ P.boostF=1.35; P.boostTill=simT+0.9; if(m) m.innerHTML="\u{1F525} NITROUS \u2014 clean burn! It surges."; }
-    else { P.boostF=1.15; P.boostTill=simT+0.7; P.dragF=0.85; P.dragTill=simT+1.1; if(m) m.innerHTML="\u{1F525} NITROUS \u2014 rough burn: it coughs after the hit."; }
+    if(pct>=z[0]&&pct<=z[1]){ P.boostF=1.35; P.boostTill=simT+0.9; nosNote="Nitrous: clean burn"; if(m) m.innerHTML="\u{1F525} NITROUS \u2014 clean burn! It surges."; }
+    else { P.boostF=1.15; P.boostTill=simT+0.7; P.dragF=0.85; P.dragTill=simT+1.1; nosNote="Nitrous: rough burn"; if(m) m.innerHTML="\u{1F525} NITROUS \u2014 rough burn: it coughs after the hit."; }
     try{ spoolSound(); }catch(e){}
    });
   }
@@ -219,7 +219,7 @@
    if(eliteNote) msg+=eliteNote;
    if(newBest) msg+="<br>\u2B50 <b>NEW BEST ET</b> in the "+esc(pick.name)+": "+myET.toFixed(2)+"s";
    if(newMPH&&mph) msg+="<br>\u{1F4A8} <b>NEW BEST TRAP SPEED</b>: "+mph.toFixed(0)+" mph";
-   msg+="<br><span style='font-size:13px;color:var(--mut)'>"+launchNote+" \u00b7 Reaction "+(reactMs/1000).toFixed(2)+"s \u00b7 "+gearsFor(pick)+" gears</span>";
+   msg+="<br><span style='font-size:13px;color:var(--mut)'>"+launchNote+(nosNote?" \u00b7 \u{1F525} "+nosNote:"")+" \u00b7 Reaction "+(reactMs/1000).toFixed(2)+"s \u00b7 "+gearsFor(pick)+" gears</span>";
    msg+=slipHTML();
    var finPX=P.x, finRX=R.x, finGX=G?G.x:-1;
    keepRival=true; render(msg); keepRival=false;
@@ -230,7 +230,7 @@
   }
   function onTap(){
    if(phase==="idle"||phase==="done"||phase==="foul"){
-    clr(); gear=0; reactMs=-1; nosUsed=false; needle=30; oscDir=1; greenAt=0; keepRival=false; phase="tree1";
+    clr(); gear=0; reactMs=-1; nosUsed=false; nosNote=""; needle=30; oscDir=1; greenAt=0; keepRival=false; phase="tree1";
     render("Staged\u2026 hold the needle in the launch zone, launch on GREEN.");
     el("drag-btn").textContent="WAIT FOR GREEN\u2026";
     setDot("dtS1","#ffd97a"); setDot("dtS2","#ffd97a");
