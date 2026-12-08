@@ -24,7 +24,7 @@
  .stats{display:flex;gap:8px;justify-content:center;margin:16px 0 4px;flex-wrap:wrap}
  #jumpbar{position:sticky;top:0;z-index:40;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;background:rgba(10,12,16,.94);padding:8px 4px;border-bottom:1px solid #232833}
  #jumpbar a{color:var(--ink);text-decoration:none;font-size:13px;font-weight:700;padding:7px 11px;border:1px solid #232833;border-radius:999px;background:#12151c}
- #drop-card,#battle,#drag-body,#garage,#pitcrew,#vault{scroll-margin-top:56px}
+ #drop-card,#bonus-slot,#battle,#drag-body,#garage,#pitcrew,#vault,#pricestreak-body{scroll-margin-top:56px}
  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-width:96px}
  .stat b{font-size:19px;display:block}
  .stat span{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.8px}
@@ -130,12 +130,13 @@
   <div id="ios-hint" style="display:none;text-align:right;color:var(--mut);font-size:12.5px;margin-top:6px">To install on iPhone: tap Share, then “Add to Home Screen”.</div>
 <div style="text-align:right;margin-top:8px"><button id="install-btn" style="display:none;background:linear-gradient(180deg,#5db1ff,#1663c7);color:#fff;font-weight:700;font-size:13.5px;min-height:36px;padding:6px 14px;border-radius:10px;margin-right:8px">📲 Install the app</button><button id="mute-btn" style="background:none;color:var(--mut);font-size:13px;min-height:36px;padding:4px 8px"></button></div>
  </header>
- <nav id="jumpbar"><a href="#drop-card">Drop</a><a href="#battle">Battle</a><a href="#drag-body">Drag Strip</a><a href="#garage">Garage</a><a href="#pitcrew">Pit Crew</a><a href="#vault">Vault</a></nav>
+ <nav id="jumpbar"><a href="#drop-card">Drop</a><a href="#battle">Battle</a><a href="#drag-body">Drag Strip</a><a href="#pricestreak-body">Price Streak</a><a href="#garage">Garage</a><a href="#pitcrew">Pit Crew</a><a href="#vault">Vault</a></nav>
 
  <div class="sec">
   <h2>Today's Drop</h2>
   <div id="welcome-strip"></div>
   <div class="card" id="drop-card"></div>
+  <div id="bonus-slot"></div>
   <div id="giveaway-door"></div>
   <div class="count" id="cycle-note"></div>
   <div id="tomorrow-teaser"></div>
@@ -155,6 +156,11 @@
  <div class="sec">
   <h2>⚔️ Spec Showdown</h2>
   <div class="card"><div style="padding:16px" id="showdown-body"></div></div>
+ </div>
+
+ <div class="sec">
+  <h2>💲 Price Streak</h2>
+  <div class="card"><div style="padding:16px" id="pricestreak-body"></div></div>
  </div>
 
  <div class="sec">
@@ -243,6 +249,10 @@
  function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
  var di=dayIndex();
  var car=CARS[di % CARS.length];
+ var _nowD=new Date();
+ var isSat=(new Date(Date.UTC(_nowD.getFullYear(),_nowD.getMonth(),_nowD.getDate())).getUTCDay()===6);
+ var bonusIdx=(di+24)%CARS.length;
+ var bonusCar=CARS[bonusIdx];
  var isGolden = (((di*2654435761)>>>0)%10)===3;
  var founding = di < FOUNDING_DAYS;
  var garage=load("spoolclub_garage",[]);
@@ -289,20 +299,22 @@
  })();
  // drop card
  var collected=inGarage(car.id), passedToday=passed[tk]===car.id;
+ var myst=isSat&&!collected;
  var html="";
  document.getElementById("drop-card").className="card "+car.rarity.toLowerCase()+(isGolden?" golden":"");
- if(car.art) html+='<img class="cardart" src="'+car.art+'" alt="'+esc(car.name)+'">';
+ if(car.art) html+='<img class="cardart" src="'+car.art+'" alt="'+(myst?"Mystery drop":esc(car.name))+'"'+(myst?' style="filter:brightness(0)"':'')+'>';
  if(isGolden) html+='<div class="band legendary"><span>✨ GOLDEN DROP</span><span>DROP #'+(di+1)+' · 2× GARAGE VALUE</span></div>';
  else html+='<div class="band '+car.rarity.toLowerCase()+'"><span>'+car.rarity.toUpperCase()+'</span><span>DROP #'+(di+1)+'</span></div>';
- html+='<div class="cbody"><div class="cname">'+esc(car.name)+'</div><div class="cyears">'+esc(car.years)+'</div>';
- html+='<span class="setname">'+esc(SETS[car.set].name)+'</span>';
- html+='<div class="specs">';
- html+='<div class="spec wide"><span>Engine</span><b>'+esc(car.engine)+'</b></div>';
- html+='<div class="spec"><span>Power</span><b>'+car.hp+' hp</b></div>';
- html+='<div class="spec"><span>Torque</span><b>'+car.tq+' lb-ft</b></div>';
- html+='<div class="spec"><span>0–60 mph</span><b>'+car.zero+' s</b></div>';
- html+='<div class="spec"><span>Top speed</span><b>'+car.top+' mph</b></div>';
- html+='</div><p class="story">'+esc(car.story)+'</p>';
+ html+='<div class="cbody"><div class="cname">'+(myst?"??? \u2014 MYSTERY DROP":esc(car.name))+'</div>'+(myst?"":'<div class="cyears">'+esc(car.years)+'</div>');
+ if(!myst) html+='<span class="setname">'+esc(SETS[car.set].name)+'</span>';
+ if(!myst) html+='<div class="specs">';
+ if(!myst) html+='<div class="spec wide"><span>Engine</span><b>'+esc(car.engine)+'</b></div>';
+ if(!myst) html+='<div class="spec"><span>Power</span><b>'+car.hp+' hp</b></div>';
+ if(!myst) html+='<div class="spec"><span>Torque</span><b>'+car.tq+' lb-ft</b></div>';
+ if(!myst) html+='<div class="spec"><span>0–60 mph</span><b>'+car.zero+' s</b></div>';
+ if(!myst) html+='<div class="spec"><span>Top speed</span><b>'+car.top+' mph</b></div>';
+ if(myst) html+='<p class="story">Saturday special \u2014 today\u2019s drop is under wraps. Collect it and the sting reveal pulls the cover off.</p>';
+ if(!myst) html+='</div><p class="story">'+esc(car.story)+'</p>';
  html+='<p style="margin-top:10px;color:var(--mut);font-size:13.5px">🔧 Paddock fact: '+esc(FACTS[di%FACTS.length])+'</p>';
  if(founding) html+='<span class="founding">★ FOUNDING SEASON — DAY '+(di+1)+' OF '+FOUNDING_DAYS+'</span>';
  html+='<div class="actions">';
@@ -314,16 +326,16 @@
  var played=game[tk];
  var arot=(di+CARS.indexOf(car))%3;
  var ao=car.auction.options.map(function(_,i){ return car.auction.options[(i+arot)%3]; });
- var acorr=(acorr-arot+3)%3;
+ var acorr=(car.auction.correct-arot+3)%3;
  var stakeArmed=false;
- html+='<div class="game"><h3>💰 The Auction Game</h3><p>'+esc(car.auction.q)+'</p>';
+ html+='<div class="game"><h3>💰 The Auction Game</h3><p>'+(myst?"What is today\u2019s mystery car worth? The name stays under wraps \u2014 call the money.":esc(car.auction.q))+'</p>';
  if(!played && coins.bal>=10) html+='<button class="opt" id="stake-btn" style="border-color:var(--gold);color:var(--gold);text-align:center;font-weight:800">🎲 STAKE — call it right: +20 · wrong: -10</button>';
  html+='<div class="opts">';
  ao.forEach(function(o,i){
    var cls="opt"; if(played){ if(i===acorr) cls+=" right"; else if(i===played.pick) cls+=" wrong"; }
    html+='<button class="'+cls+'" data-i="'+i+'" '+(played?"disabled":"")+' >'+esc(o)+'</button>';
  });
- html+='</div><div class="gnote" id="gnote" '+(played?'style="display:block"':'')+'>'+(played?((played.pick===acorr?"✅ Called it. ":"❌ Not quite. ")+(played.stake?(played.pick===acorr?"Bet won: +20 coins. ":"Bet lost: -10 coins. "):"")+esc(car.auction.note)):"")+'</div></div>';
+ html+='</div><div class="gnote" id="gnote" '+(played?'style="display:block"':'')+'>'+(played?((played.pick===acorr?"✅ Called it. ":"❌ Not quite. ")+(played.stake?(played.pick===acorr?"Bet won: +20 coins. ":"Bet lost: -10 coins. "):"")+(myst?"The answer stays under wraps until the cover comes off.":esc(car.auction.note))):"")+'</div></div>';
  html+='</div>';
  document.getElementById("drop-card").innerHTML=html;
  document.getElementById("cycle-note").textContent = di < CARS.length ? ("Season 1 — "+(CARS.length-di)+" cars left in this rotation") : ("Season "+(Math.floor(di/CARS.length)+1)+" — the garage keeps growing");
@@ -338,10 +350,38 @@
    if(pick===acorr) coinSound(); else loseSound();
    document.getElementById("st-coins").textContent=coins.bal;
    document.querySelectorAll("#drop-card .opt[data-i]").forEach(function(x,j){ x.disabled=true; if(j===acorr)x.classList.add("right"); else if(j===pick)x.classList.add("wrong"); });
-   var n=document.getElementById("gnote"); n.style.display="block"; n.textContent=(pick===acorr?"✅ Called it. ":"❌ Not quite. ")+(staked?(pick===acorr?"Bet won: +20 coins. ":"Bet lost: -10 coins. "):"")+car.auction.note;
+   var n=document.getElementById("gnote"); n.style.display="block"; n.textContent=(pick===acorr?"✅ Called it. ":"❌ Not quite. ")+(staked?(pick===acorr?"Bet won: +20 coins. ":"Bet lost: -10 coins. "):"")+(myst?"The answer stays under wraps until the cover comes off.":car.auction.note);
  });});
  var sb=document.getElementById("stake-btn"); if(sb) sb.addEventListener("click",function(){ stakeArmed=!stakeArmed; sb.style.background=stakeArmed?"#2a2103":""; sb.textContent=stakeArmed?"🎲 10 COINS STAKED — pick your answer":"🎲 STAKE — call it right: +20 · wrong: -10"; });
 
+
+ // ===== Saturday Double Drop: a second, bonus collectible every Saturday =====
+ (function(){
+  var slot=document.getElementById("bonus-slot"); if(!slot) return;
+  if(!isSat) return;
+  var bDone=!!coins.earned[tk+":collect2"];
+  var bOwned=inGarage(bonusCar.id);
+  var bMyst=!bDone;
+  var bh='<div class="card '+bonusCar.rarity.toLowerCase()+'" style="margin-top:14px">';
+  if(bonusCar.art) bh+='<img class="cardart" src="'+bonusCar.art+'" alt="'+(bMyst?"Mystery bonus drop":esc(bonusCar.name))+'"'+(bMyst?' style="filter:brightness(0)"':'')+'>';
+  bh+='<div class="band '+bonusCar.rarity.toLowerCase()+'"><span>\u{1F381} SATURDAY BONUS DROP</span><span>'+(bMyst?"UNDER WRAPS":bonusCar.rarity.toUpperCase())+'</span></div>';
+  bh+='<div class="cbody"><div class="cname">'+(bMyst?"??? \u2014 MYSTERY BONUS":esc(bonusCar.name))+'</div>';
+  if(!bMyst) bh+='<div class="cyears">'+esc(bonusCar.years)+'</div>';
+  bh+='<p class="story">'+(bMyst?"A second car drops every Saturday \u2014 also under wraps until you collect it. It parks in your garage like any other drop, stamps and all.":(bOwned?"You already own this one \u2014 Saturday\u2019s bonus coins are yours anyway.":"Saturday only: a bonus legend on top of today\u2019s drop. It counts toward your sets, your garage value and your rank like any other car."))+'</p>';
+  if(founding&&!bMyst) bh+='<span class="founding">\u2605 FOUNDING SEASON \u2014 BONUS DROP</span>';
+  bh+='<div class="actions">';
+  if(bDone) bh+='<div class="done-note">\u2713 Bonus collected \u2014 see you next Saturday</div>';
+  else bh+='<button class="btn-collect" id="b-collect2">+ COLLECT THE BONUS \u00b7 +10 COINS</button>';
+  bh+='</div></div></div>';
+  slot.innerHTML=bh;
+  var bb=document.getElementById("b-collect2");
+  if(bb) bb.addEventListener("click",function(){
+    var isNew=!inGarage(bonusCar.id);
+    if(isNew){ garage.push({id:bonusCar.id,day:di,founding:founding,bonus:true}); save("spoolclub_garage",garage); }
+    earn("collect2",10);
+    if(isNew) playSting(bonusCar,false); else { try{ coinSound(); }catch(e){} location.reload(); }
+  });
+ })();
 
  // ===== Giveaway door (dark until launch: set GURL on Dec 15; window di 8-15 = Dec 15-22) =====
  (function(){
@@ -427,7 +467,7 @@
  }
 
  // vault: missed past drops can be recovered for 50 coins (no founding stamp — that window closed)
- var missed=CARS.filter(function(c,idx){ return idx<di && idx!==di%CARS.length && !inGarage(c.id); });
+ var missed=CARS.filter(function(c,idx){ return idx<di && idx!==di%CARS.length && !(isSat&&idx===bonusIdx) && !inGarage(c.id); });
  var v=document.getElementById("vault");
  if(!missed.length){ v.innerHTML='<div class="empty">Nothing in the Vault — you have every car that has dropped so far. Miss a day and its car lands here, recoverable for 50 coins.</div>'; }
  else{
@@ -873,6 +913,80 @@
  })();
 
 
+ // ===== Price Streak: higher / lower on book value, one chain a day =====
+ var psGame=load("spoolclub_pricestreak",null);
+ (function(){
+  var pb=document.getElementById("pricestreak-body"); if(!pb) return;
+  function fig(c){ return c.val; }
+  function fmtFig(v){ return v>=1000 ? ("$"+(Math.round(v/100)/10)+"M") : ("$"+v+"k"); }
+  function nextChallenger(st){
+   var idx=st.cursor, guard=0;
+   while(guard<96){
+    idx=(idx+11)%CARS.length; guard++;
+    if(st.used.indexOf(idx)>=0) continue;
+    if(fig(CARS[idx])===fig(CARS[st.ref])) continue;
+    return idx;
+   }
+   return -1;
+  }
+  function freshState(){
+   var start=(di*7+3)%CARS.length;
+   var st={d:di,ref:start,cursor:start,used:[start],streak:0,over:false,banked:false,lastCh:-1,ch:-1};
+   st.ch=nextChallenger(st);
+   if(st.ch>=0) st.cursor=st.ch; else st.over=true;
+   return st;
+  }
+  if(!psGame||psGame.d!==di||typeof psGame.ref!=="number"){ psGame=freshState(); save("spoolclub_pricestreak",psGame); }
+  function endGame(banked){
+   psGame.over=true; psGame.banked=!!banked;
+   var pay=Math.min(2*psGame.streak,10);
+   if(pay>0){ if(earn("pricestreak",pay)){ try{ coinSound(); }catch(e){} } }
+   save("spoolclub_pricestreak",psGame);
+   var ce=document.getElementById("st-coins"); if(ce) ce.textContent=coins.bal;
+   renderPS();
+  }
+  function carBox(c,figTxt,gold){
+   return '<div style="flex:1;background:#0d1015;border:1px solid '+(gold?"var(--gold)":"var(--line)")+';border-radius:10px;padding:9px;text-align:center">'+(c&&c.art?'<img src="'+c.art+'" style="width:100%;border-radius:7px;margin-bottom:6px">':'')+'<div style="font-weight:700;font-size:14.5px">'+(c?esc(c.name):"\u2014")+'</div><div style="font-size:12.5px;color:var(--mut)">'+(c?esc(c.years):"")+'<br>Book value <b style="color:var(--gold)">'+figTxt+'</b></div></div>';
+  }
+  function renderPS(){
+   var st=psGame, ref=CARS[st.ref];
+   var h='<p style="font-size:14px;color:#d7dde7">Call it: is the challenger\u2019s <b>book value</b> higher or lower than the car on the stand? Every right call grows your streak \u2014 2 coins per call, up to +10, paid when the run ends. One run a day.</p>';
+   h+='<div style="display:flex;gap:10px;align-items:stretch;margin:12px 0">';
+   h+=carBox(ref,fmtFig(fig(ref)),false);
+   if(st.over){ var ch2=st.lastCh>=0?CARS[st.lastCh]:null; h+=carBox(ch2,ch2?fmtFig(fig(ch2)):"\u2014",false); }
+   else { var ch=CARS[st.ch]; h+=carBox(ch,"???",true); }
+   h+='</div>';
+   h+='<div style="text-align:center;font-size:15px;margin-bottom:10px">\u{1F525} Streak: <b>'+st.streak+'</b>'+(st.streak>0?' \u00b7 worth '+Math.min(2*st.streak,10)+' coins if you bank now':'')+'</div>';
+   if(st.over){
+    h+='<div class="gnote" style="display:block;text-align:center">'+(st.banked?("\u{1F4B0} Banked it \u2014 streak of "+st.streak+", +"+Math.min(2*st.streak,10)+" coins."):("\u274C The market took this one \u2014 streak of "+st.streak+", +"+Math.min(2*st.streak,10)+" coins."))+' The market reopens tomorrow.</div>';
+   } else {
+    h+='<div style="display:flex;gap:10px"><button class="btn-collect ps-call" data-call="higher" style="flex:1">\u2B06\uFE0F HIGHER</button><button class="btn-collect ps-call" data-call="lower" style="flex:1;background:linear-gradient(180deg,#ff9d5c,#d63a3a)">\u2B07\uFE0F LOWER</button></div>';
+    if(st.streak>0) h+='<button class="opt" id="ps-bank" style="width:100%;margin-top:10px;text-align:center;font-weight:800;border-color:var(--gold);color:var(--gold)">\u{1F4B0} BANK IT \u00b7 +'+Math.min(2*st.streak,10)+' COINS</button>';
+   }
+   pb.innerHTML=h;
+   pb.querySelectorAll(".ps-call").forEach(function(b){ b.addEventListener("click",function(){
+    var call=b.getAttribute("data-call"), chC=CARS[psGame.ch], refC=CARS[psGame.ref];
+    var higher=fig(chC)>fig(refC);
+    var right=(call==="higher")===higher;
+    psGame.lastCh=psGame.ch;
+    if(right){
+     psGame.streak+=1; psGame.ref=psGame.ch; psGame.used.push(psGame.ch);
+     var nx=nextChallenger(psGame);
+     if(nx<0){ save("spoolclub_pricestreak",psGame); endGame(true); return; }
+     psGame.ch=nx; psGame.cursor=nx; save("spoolclub_pricestreak",psGame);
+     try{ blipSound(); }catch(e){}
+     renderPS();
+    } else {
+     save("spoolclub_pricestreak",psGame);
+     try{ loseSound(); }catch(e){}
+     endGame(false);
+    }
+   });});
+   var bk=document.getElementById("ps-bank"); if(bk) bk.addEventListener("click",function(){ endGame(true); });
+  }
+  renderPS();
+ })();
+
  // ===== Yesterday recap =====
  (function(){
   var rb=document.getElementById("recap"); if(!rb||di<1) return;
@@ -880,7 +994,7 @@
   var yk=yd.getFullYear()+"-"+(yd.getMonth()+1)+"-"+yd.getDate();
   var ycar=CARS[ydi%CARS.length]; if(!ycar) return;
   var parts=[];
-  if(garage.some(function(g){ return g.day===ydi; })) parts.push("Collected the "+esc(ycar.name));
+  if(garage.some(function(g){ return g.day===ydi && !g.bonus; })) parts.push("Collected the "+esc(ycar.name));
   else if(typeof passed!=="undefined"&&passed[yk]===ycar.id) parts.push("Passed on the "+esc(ycar.name));
   var g=game[yk];
   if(g){ var arot=(ydi+(ydi%CARS.length))%3, acorr=(ycar.auction.correct-arot+3)%3, win=g.pick===acorr;
