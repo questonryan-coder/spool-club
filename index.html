@@ -89,7 +89,6 @@
  #intro .ui .logo{font-size:44px}
  #intro .ui p{color:#cfe0f5;font-size:15px;margin-top:8px}
  #enter-btn{margin-top:22px;background:linear-gradient(180deg,#5db1ff,#1663c7);color:#fff;font-size:18px;min-height:56px;padding:0 34px;border-radius:14px;box-shadow:0 6px 30px rgba(77,163,255,.35)}
- #skip-btn{margin-top:14px;background:none;color:var(--mut);font-size:13.5px;min-height:44px;padding:0 16px;text-decoration:underline}
 
 </style>
 </head>
@@ -101,8 +100,8 @@
  <div class="ui" id="intro-ui">
   <div class="logo">SPOOL CLUB</div>
   <p>One legendary twin-turbo car drops every day.<br>Welcome to the club.</p>
-  <button id="enter-btn">▶ ENTER THE CLUB</button><br>
-  <button id="skip-btn">Skip intro</button>
+  <button id="enter-btn">▶ ENTER THE CLUB</button>
+  <p style="margin-top:12px;color:var(--mut);font-size:12.5px">The welcome runs about 10 seconds — then you're in.</p>
  </div>
 </div>
 <script>try{ if(localStorage.getItem("spoolclub_intro_seen")){ document.getElementById("intro").style.display="none"; } }catch(e){}</script>
@@ -356,8 +355,9 @@
  function dismissIntro(){ try{ localStorage.setItem("spoolclub_intro_seen","1"); }catch(e){} introEl.classList.add("gone"); try{ introVid.pause(); }catch(e){} setTimeout(function(){ introEl.style.display="none"; },700); }
  function openIntro(){ introEl.style.display="flex"; introEl.classList.remove("gone"); introUi.style.display="block"; try{ introVid.currentTime=0; }catch(e){} }
  document.getElementById("enter-btn").addEventListener("click",function(){ introUi.style.display="none"; introVid.muted=false; var p=introVid.play(); if(p&&p.catch)p.catch(function(){ introVid.muted=true; introVid.play(); }); });
- document.getElementById("skip-btn").addEventListener("click",dismissIntro);
  introVid.addEventListener("ended",dismissIntro);
+ introVid.addEventListener("error",dismissIntro);
+ document.getElementById("enter-btn").addEventListener("click",function(){ setTimeout(function(){ if(introEl.style.display!=="none") dismissIntro(); },16000); });
  var rp=document.getElementById("replay-intro"); if(rp) rp.addEventListener("click",function(ev){ ev.preventDefault(); openIntro(); });
 })();
 </script>
