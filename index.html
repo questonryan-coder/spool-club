@@ -22,6 +22,9 @@
  .logo{font-size:40px;font-weight:900;letter-spacing:2px;line-height:1;background:linear-gradient(180deg,#fff,#9fc6ff 55%,#3d7bd6);-webkit-background-clip:text;background-clip:text;color:transparent}
  .tag{color:var(--mut);font-size:13px;margin-top:6px;letter-spacing:.4px}
  .stats{display:flex;gap:8px;justify-content:center;margin:16px 0 4px;flex-wrap:wrap}
+ #jumpbar{position:sticky;top:0;z-index:40;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;background:rgba(10,12,16,.94);padding:8px 4px;border-bottom:1px solid #232833}
+ #jumpbar a{color:var(--ink);text-decoration:none;font-size:13px;font-weight:700;padding:7px 11px;border:1px solid #232833;border-radius:999px;background:#12151c}
+ #drop-card,#battle,#drag-body,#garage,#pitcrew,#vault{scroll-margin-top:56px}
  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-width:96px}
  .stat b{font-size:19px;display:block}
  .stat span{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.8px}
@@ -122,10 +125,12 @@
    <div class="stat"><b id="st-coins">0</b><span>Spool Coins</span></div>
   </div>
   <div id="streak-bar"></div>
+  <div id="recap"></div>
   <img class="heroart" src="art/hero.jpg" alt="Two turbochargers">
   <div id="ios-hint" style="display:none;text-align:right;color:var(--mut);font-size:12.5px;margin-top:6px">To install on iPhone: tap Share, then “Add to Home Screen”.</div>
 <div style="text-align:right;margin-top:8px"><button id="install-btn" style="display:none;background:linear-gradient(180deg,#5db1ff,#1663c7);color:#fff;font-weight:700;font-size:13.5px;min-height:36px;padding:6px 14px;border-radius:10px;margin-right:8px">📲 Install the app</button><button id="mute-btn" style="background:none;color:var(--mut);font-size:13px;min-height:36px;padding:4px 8px"></button></div>
  </header>
+ <nav id="jumpbar"><a href="#drop-card">Drop</a><a href="#battle">Battle</a><a href="#drag-body">Drag Strip</a><a href="#garage">Garage</a><a href="#pitcrew">Pit Crew</a><a href="#vault">Vault</a></nav>
 
  <div class="sec">
   <h2>Today's Drop</h2>
@@ -156,6 +161,9 @@
   <h2>🏁 Drag Strip — real cars, real quarter mile</h2>
   <div class="card"><div style="padding:16px" id="drag-body"></div></div>
  </div>
+
+  <h2>📖 Club Record Book</h2>
+  <div id="recordbook"></div>
 
   <h2>Collection Sets</h2>
   <div id="sets"></div>
@@ -372,11 +380,12 @@
  // sets progress
  var sh="";
  var setsDone=0;
+ var setBonus=load("spoolclub_setbonus",{});
  Object.keys(SETS).forEach(function(k){
    var all=CARS.filter(function(c){return c.set===k;});
    var got=all.filter(function(c){return inGarage(c.id);}).length;
-   var doneSet = got===all.length; if(doneSet) setsDone++;
-   sh+='<div class="setrow"><div class="top"><b>'+esc(SETS[k].name)+(doneSet?' <span style="color:var(--gold)">★ COMPLETE</span>':'')+'</b><span>'+got+' / '+all.length+'</span></div><div class="bar"><i style="width:'+Math.round(got/all.length*100)+'%'+(doneSet?';background:linear-gradient(90deg,#8a6d1f,#f5c542)':'')+'"></i></div></div>';
+   var doneSet = got===all.length; if(doneSet){ setsDone++; if(!setBonus[k]){ setBonus[k]=true; save("spoolclub_setbonus",setBonus); coins.bal+=100; save("spoolclub_coins",coins); var scx=document.getElementById("st-coins"); if(scx) scx.textContent=coins.bal; } }
+   sh+='<div class="setrow"><div class="top"><b>'+esc(SETS[k].name)+(doneSet?' <span style="color:var(--gold)">★ COMPLETE · +100 COINS</span>':'')+'</b><span>'+got+' / '+all.length+'</span></div><div class="bar"><i style="width:'+Math.round(got/all.length*100)+'%'+(doneSet?';background:linear-gradient(90deg,#8a6d1f,#f5c542)':'')+'"></i></div></div>';
  });
  document.getElementById("sets").innerHTML=sh;
  // ===== Stages: per-car mods bought with Spool Coins (earn-only, never sold) =====
@@ -774,6 +783,43 @@
   h+= played ? '<div class="gnote" style="display:block">'+(played.pick===winner.id?"✅ Called it — +4 coins. ":"❌ "+esc(winner.name)+" takes it.")+'</div>' : '<div class="gnote" style="display:block">One call a day — nail it for +4 coins.</div>';
   sb.innerHTML=h;
   sb.querySelectorAll(".sd-opt").forEach(function(el){ el.addEventListener("click",function(){ var pick=el.getAttribute("data-sd"); sb.querySelectorAll(".sd-opt").forEach(function(x){ x.disabled=true; }); showdown[tk]={pick:pick}; save("spoolclub_showdown",showdown); if(pick===winner.id){ if(earn("showdown",4)) coinSound(); } else loseSound(); location.reload(); }); });
+ })();
+
+
+ // ===== Yesterday recap =====
+ (function(){
+  var rb=document.getElementById("recap"); if(!rb||di<1) return;
+  var ydi=di-1, yd=new Date(); yd.setDate(yd.getDate()-1);
+  var yk=yd.getFullYear()+"-"+(yd.getMonth()+1)+"-"+yd.getDate();
+  var ycar=CARS[ydi%CARS.length]; if(!ycar) return;
+  var parts=[];
+  if(garage.some(function(g){ return g.day===ydi; })) parts.push("Collected the "+esc(ycar.name));
+  else if(typeof passed!=="undefined"&&passed[yk]===ycar.id) parts.push("Passed on the "+esc(ycar.name));
+  var g=game[yk];
+  if(g){ var arot=(ydi+(ydi%CARS.length))%3, acorr=(ycar.auction.correct-arot+3)%3, win=g.pick===acorr;
+   parts.push("Auction "+(win?"\u2705":"\u274C")+(g.stake?(win?" \u00b7 stake won +20":" \u00b7 stake lost \u221210"):"")); }
+  if(drives[yk]){ var dc=CARS.filter(function(x){ return x.id===drives[yk]; })[0]; if(dc) parts.push("Battle pick: "+esc(dc.name)); }
+  var qz2=quiz[yk];
+  if(qz2){ var qq=QUIZ[(ydi*5+2)%QUIZ.length], qrot=ydi%3, qcorr=(qq.correct-qrot+qq.options.length)%qq.options.length; parts.push("Quiz "+(qz2.pick===qcorr?"\u2705":"\u274C")); }
+  var sd2=showdown[yk];
+  if(sd2){ var MT=[{k:"hp",low:false},{k:"top",low:false},{k:"zero",low:true}][ydi%3];
+   var sa=CARS[(ydi*11+3)%CARS.length], sb2=CARS[(ydi*17+9)%CARS.length], gd=0;
+   while((sb2.id===sa.id||sb2[MT.k]===sa[MT.k])&&gd<60){ sb2=CARS[(CARS.indexOf(sb2)+1)%CARS.length]; gd++; }
+   var sw2=MT.low?(sa[MT.k]<sb2[MT.k]?sa:sb2):(sa[MT.k]>sb2[MT.k]?sa:sb2);
+   parts.push("Showdown "+(sd2.pick===sw2.id?"\u2705":"\u274C")); }
+  if(!parts.length) return;
+  rb.innerHTML='<div style="text-align:center;font-size:13.5px;color:var(--mut);margin-top:10px">\u{1F4C5} <b style="color:var(--ink)">Yesterday</b> \u00b7 '+parts.join(" \u00b7 ")+'</div>';
+ })();
+
+ // ===== Club Record Book =====
+ (function(){
+  var bk=document.getElementById("recordbook"); if(!bk) return;
+  var rows=Object.keys(bestET).map(function(id){ var c=CARS.filter(function(x){ return x.id===id; })[0]; return c?{c:c,et:bestET[id],mph:bestMPH[id]}:null; }).filter(Boolean);
+  rows.sort(function(a,b){ return a.et-b.et; });
+  if(!rows.length){ bk.innerHTML='<div class="empty">No times on the board yet \u2014 set one on the Drag Strip.</div>'; return; }
+  var h="";
+  rows.forEach(function(r,i){ h+='<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid #232833;border-radius:10px;margin-bottom:6px;background:#0d1015"><span>'+(i===0?"\u{1F451} ":"")+'<b>'+esc(r.c.name)+'</b>'+(isElite(r.c.id)?' \u2B50 ELITE':'')+'</span><span style="color:var(--gold);font-weight:800">'+r.et.toFixed(2)+'s'+(r.mph?' \u00b7 '+Math.round(r.mph)+' mph':'')+'</span></div>'; });
+  bk.innerHTML=h;
  })();
 
  // ===== garage value + club rank =====
