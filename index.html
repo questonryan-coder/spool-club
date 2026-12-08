@@ -110,7 +110,6 @@
   <p style="margin-top:12px;color:var(--mut);font-size:12.5px">The welcome runs about 10 seconds — then you're in.</p>
  </div>
 </div>
-<script>try{ if(localStorage.getItem("spoolclub_intro_seen")){ document.getElementById("intro").style.display="none"; } }catch(e){}</script>
 <div class="wrap">
  <header>
   <div class="logo">SPOOL CLUB</div>
@@ -173,7 +172,7 @@
 
  <footer>
   Spool Club is a fan-made collector's club from Built to Boost. Car names and model marks belong to their makers.<br>
-  Specs are factory figures. Auction notes are notable public sales, rounded. Your garage and streak live only on this device. <a href="#" id="replay-intro">Replay the intro</a>
+  Specs are factory figures. Auction notes are notable public sales, rounded. Your garage and streak live only on this device.
  </footer>
 </div>
 <script src="cars.js"></script>
@@ -357,15 +356,14 @@
  paintMute();
  muteBtn.addEventListener("click",function(){ muted=!muted; try{ localStorage.setItem("spoolclub_muted",JSON.stringify(muted)); }catch(e){} paintMute(); if(!muted) blipSound(); });
 
- // intro gate (first visit only; replay link reopens it)
+ // intro gate (plays on EVERY entry; unskippable; failsafes below keep a broken video from trapping anyone)
  var introEl=document.getElementById("intro"), introVid=document.getElementById("intro-video"), introUi=document.getElementById("intro-ui");
- function dismissIntro(){ try{ localStorage.setItem("spoolclub_intro_seen","1"); }catch(e){} introEl.classList.add("gone"); try{ introVid.pause(); }catch(e){} setTimeout(function(){ introEl.style.display="none"; },700); }
+ function dismissIntro(){ introEl.classList.add("gone"); try{ introVid.pause(); }catch(e){} setTimeout(function(){ introEl.style.display="none"; },700); }
  function openIntro(){ introEl.style.display="flex"; introEl.classList.remove("gone"); introUi.style.display="block"; try{ introVid.currentTime=0; }catch(e){} }
  document.getElementById("enter-btn").addEventListener("click",function(){ introUi.style.display="none"; introVid.muted=false; var p=introVid.play(); if(p&&p.catch)p.catch(function(){ introVid.muted=true; introVid.play(); }); });
  introVid.addEventListener("ended",dismissIntro);
  introVid.addEventListener("error",dismissIntro);
  document.getElementById("enter-btn").addEventListener("click",function(){ setTimeout(function(){ if(introEl.style.display!=="none") dismissIntro(); },16000); });
- var rp=document.getElementById("replay-intro"); if(rp) rp.addEventListener("click",function(ev){ ev.preventDefault(); openIntro(); });
 })();
 </script>
 
