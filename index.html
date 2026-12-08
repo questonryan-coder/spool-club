@@ -133,12 +133,23 @@
  </div>
 
  <div class="sec">
+  <h2>🧠 Paddock Quiz</h2>
+  <div class="card"><div style="padding:16px" id="quiz-body"></div></div>
+ </div>
+
+ <div class="sec">
+  <h2>⚔️ Spec Showdown</h2>
+  <div class="card"><div style="padding:16px" id="showdown-body"></div></div>
+ </div>
+
+ <div class="sec">
   <h2>Collection Sets</h2>
   <div id="sets"></div>
  </div>
 
  <div class="sec">
   <h2>Your Dream Garage</h2>
+  <div id="garage-head" style="margin-bottom:10px"></div>
   <div id="garage"></div>
  </div>
 
@@ -207,6 +218,7 @@
  html+='<div class="spec"><span>0–60 mph</span><b>'+car.zero+' s</b></div>';
  html+='<div class="spec"><span>Top speed</span><b>'+car.top+' mph</b></div>';
  html+='</div><p class="story">'+esc(car.story)+'</p>';
+ html+='<p style="margin-top:10px;color:var(--mut);font-size:13.5px">🔧 Paddock fact: '+esc(FACTS[di%FACTS.length])+'</p>';
  if(founding) html+='<span class="founding">★ FOUNDING SEASON — DAY '+(di+1)+' OF '+FOUNDING_DAYS+'</span>';
  html+='<div class="actions">';
  if(collected) html+='<div class="done-note">✓ In your garage'+(garage.filter(function(g){return g.id===car.id;})[0].founding?' — Founding Season stamp earned':'')+'</div>';
@@ -228,9 +240,9 @@
  document.getElementById("drop-card").innerHTML=html;
  document.getElementById("cycle-note").textContent = di < CARS.length ? ("Season 1 — "+(CARS.length-di)+" cars left in this rotation") : ("Season "+(Math.floor(di/CARS.length)+1)+" — the garage keeps growing");
  var bc=document.getElementById("b-collect"), bp=document.getElementById("b-pass");
- if(bc) bc.addEventListener("click",function(){ garage.push({id:car.id,day:di,founding:founding}); save("spoolclub_garage",garage); earn("collect",10); location.reload(); });
+ if(bc) bc.addEventListener("click",function(){ garage.push({id:car.id,day:di,founding:founding}); save("spoolclub_garage",garage); earn("collect",10); spoolSound(); location.reload(); });
  if(bp) bp.addEventListener("click",function(){ passed[tk]=car.id; save("spoolclub_passed",passed); location.reload(); });
- document.querySelectorAll(".opt").forEach(function(b){ b.addEventListener("click",function(){
+ document.querySelectorAll(".opt").forEach(function(b){ if(!b.hasAttribute("data-i")) return; b.addEventListener("click",function(){
    var pick=parseInt(b.getAttribute("data-i"),10);
    var staked=(typeof stakeArmed!=="undefined" && stakeArmed); game[tk]={pick:pick,stake:staked}; save("spoolclub_game",game);
    if(staked){ if(pick===car.auction.correct){ coins.bal+=20; } else { coins.bal=Math.max(0,coins.bal-10); } save("spoolclub_coins",coins); }
@@ -247,7 +259,7 @@
  bh+='<button class="bcar'+(drives[tk]===b2.id?" picked":"")+'" data-id="'+b2.id+'"><b>'+esc(b2.name)+'</b><span>'+b2.hp+' hp · '+esc(b2.years)+'</span></button>';
  document.getElementById("battle").innerHTML=bh;
  if(drives[tk]) document.getElementById("battle-note").textContent="YOUR PICK IS IN — NEW PAIR TOMORROW";
- document.querySelectorAll(".bcar").forEach(function(x){ x.addEventListener("click",function(){ drives[tk]=x.getAttribute("data-id"); save("spoolclub_drives",drives); earn("drive",2); document.getElementById("st-coins").textContent=coins.bal; document.querySelectorAll(".bcar").forEach(function(y){y.classList.remove("picked");}); x.classList.add("picked"); document.getElementById("battle-note").textContent="YOUR PICK IS IN — NEW PAIR TOMORROW"; }); });
+ document.querySelectorAll(".bcar").forEach(function(x){ x.addEventListener("click",function(){ drives[tk]=x.getAttribute("data-id"); save("spoolclub_drives",drives); earn("drive",2); blipSound(); document.getElementById("st-coins").textContent=coins.bal; document.querySelectorAll(".bcar").forEach(function(y){y.classList.remove("picked");}); x.classList.add("picked"); document.getElementById("battle-note").textContent="YOUR PICK IS IN — NEW PAIR TOMORROW"; }); });
  // sets progress
  var sh="";
  Object.keys(SETS).forEach(function(k){
@@ -279,10 +291,51 @@
    v.innerHTML=vh;
    document.querySelectorAll(".vault-btn").forEach(function(b){ b.addEventListener("click",function(){
      if(coins.bal<50) return; coins.bal-=50; save("spoolclub_coins",coins);
-     garage.push({id:b.getAttribute("data-id"),day:di,founding:false}); save("spoolclub_garage",garage); location.reload();
+     garage.push({id:b.getAttribute("data-id"),day:di,founding:false}); save("spoolclub_garage",garage); coinSound(); location.reload();
    });});
  }
 
+
+ // ===== Paddock Quiz (one question a day, +8 coins) =====
+ var quiz=load("spoolclub_quiz",{});
+ (function(){
+  var qb=document.getElementById("quiz-body"); if(!qb) return;
+  var qz=QUIZ[(di*5+2)%QUIZ.length], played=quiz[tk];
+  var h='<p style="font-weight:700;font-size:16.5px;margin-bottom:10px">'+esc(qz.q)+'</p><div class="opts">';
+  qz.options.forEach(function(o,i){ var cls="opt"; if(played){ if(i===qz.correct)cls+=" right"; else if(played.pick===i)cls+=" wrong"; } h+='<button class="'+cls+' quiz-opt" data-qi="'+i+'" '+(played?"disabled":"")+'>'+esc(o)+'</button>'; });
+  h+='</div>';
+  h+= played ? '<div class="gnote" style="display:block">'+(played.pick===qz.correct?"✅ +8 coins. ":"❌ The paddock takes this round. ")+esc(qz.why)+'</div>' : '<div class="gnote" style="display:block">One shot a day — a right answer pays +8 coins.</div>';
+  qb.innerHTML=h;
+  qb.querySelectorAll(".quiz-opt").forEach(function(b){ b.addEventListener("click",function(){ var pick=parseInt(b.getAttribute("data-qi"),10); quiz[tk]={pick:pick}; save("spoolclub_quiz",quiz); if(pick===qz.correct){ coins.bal+=8; save("spoolclub_coins",coins); coinSound(); } else loseSound(); location.reload(); }); });
+ })();
+
+ // ===== Spec Showdown (two cars, one number, +4 coins) =====
+ var showdown=load("spoolclub_showdown",{});
+ (function(){
+  var sb=document.getElementById("showdown-body"); if(!sb) return;
+  var METRICS=[{k:"hp",label:"Which makes more horsepower?",unit:" hp",low:false},{k:"top",label:"Which has the higher top speed?",unit:" mph",low:false},{k:"zero",label:"Which is quicker to 60?",unit:"s to 60",low:true}];
+  var mt=METRICS[di%METRICS.length];
+  var a=CARS[(di*11+3)%CARS.length], b=CARS[(di*17+9)%CARS.length], guard=0;
+  while((b.id===a.id||b[mt.k]===a[mt.k])&&guard<60){ b=CARS[(CARS.indexOf(b)+1)%CARS.length]; guard++; }
+  var winner=mt.low?(a[mt.k]<b[mt.k]?a:b):(a[mt.k]>b[mt.k]?a:b);
+  var played=showdown[tk];
+  var h='<p style="font-weight:700;font-size:16.5px;margin-bottom:10px">'+mt.label+'</p><div class="opts">';
+  [a,b].forEach(function(c){ var cls="opt"; if(played){ if(c.id===winner.id)cls+=" right"; else if(played.pick===c.id)cls+=" wrong"; } h+='<button class="'+cls+' sd-opt" data-sd="'+c.id+'" '+(played?"disabled":"")+'>'+esc(c.name)+(played?(" — "+c[mt.k]+mt.unit):"")+'</button>'; });
+  h+='</div>';
+  h+= played ? '<div class="gnote" style="display:block">'+(played.pick===winner.id?"✅ Called it — +4 coins. ":"❌ "+esc(winner.name)+" takes it.")+'</div>' : '<div class="gnote" style="display:block">One call a day — nail it for +4 coins.</div>';
+  sb.innerHTML=h;
+  sb.querySelectorAll(".sd-opt").forEach(function(el){ el.addEventListener("click",function(){ var pick=el.getAttribute("data-sd"); showdown[tk]={pick:pick}; save("spoolclub_showdown",showdown); if(pick===winner.id){ coins.bal+=4; save("spoolclub_coins",coins); coinSound(); } else loseSound(); location.reload(); }); });
+ })();
+
+ // ===== garage value + club rank =====
+ (function(){
+  var gh=document.getElementById("garage-head"); if(!gh) return;
+  var total=0;
+  garage.forEach(function(e){ var c=CARS.filter(function(x){return x.id===e.id;})[0]; if(c&&c.val) total+=c.val; });
+  function fmtVal(k){ return k>=1000?("$"+(Math.round(k/100)/10)+"M"):("$"+k+"k"); }
+  function rankFor(n){ return n>=40?"Club Legend":n>=28?"Twin-Turbo Royalty":n>=18?"Spool Royalty":n>=10?"Paddock Regular":n>=5?"Boost Junkie":n>=1?"Rookie":"Spectator"; }
+  gh.innerHTML='<p style="font-size:15px">Garage value ≈ <b style="color:var(--gold)">'+fmtVal(total)+'</b> · Club rank: <b>'+rankFor(garage.length)+'</b></p><p style="color:var(--mut);font-size:13px;margin-top:4px">Ranks climb with every car collected — 5 for Boost Junkie, 18 for Spool Royalty, 40 for Club Legend.</p>';
+ })();
 
  // ===== sound: tiny synthesized effects, no audio files, mute remembered =====
  var muted=false; try{ muted=JSON.parse(localStorage.getItem("spoolclub_muted")||"false"); }catch(e){}
