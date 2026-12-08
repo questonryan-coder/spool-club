@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPOOL CLUB — A Daily Twin-Turbo Garage</title>
+<meta name="description" content="One legendary twin-turbo car drops every day. Collect it into your Dream Garage, guess its auction price, build your streak. From Built to Boost.">
+<style>
+ :root{--bg:#0a0c10;--panel:#12151c;--panel2:#171b24;--line:#262c38;--text:#eef1f6;--mut:#9aa5b5;--blue:#4da3ff;--blue2:#1663c7;--gold:#f5c542;--red:#ff5d5d;--grn:#3ddc84}
+ *{box-sizing:border-box;margin:0;padding:0}
+ body{background:var(--bg);color:var(--text);font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;padding-bottom:56px}
+ a{color:var(--blue)}
+ .wrap{max-width:560px;margin:0 auto;padding:0 14px}
+ header{padding:22px 0 6px;text-align:center}
+ .logo{font-size:40px;font-weight:900;letter-spacing:2px;line-height:1;background:linear-gradient(180deg,#fff,#9fc6ff 55%,#3d7bd6);-webkit-background-clip:text;background-clip:text;color:transparent}
+ .tag{color:var(--mut);font-size:13px;margin-top:6px;letter-spacing:.4px}
+ .stats{display:flex;gap:8px;justify-content:center;margin:16px 0 4px;flex-wrap:wrap}
+ .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-width:96px}
+ .stat b{font-size:19px;display:block}
+ .stat span{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.8px}
+ .sec{margin-top:26px}
+ .sec h2{font-size:13px;letter-spacing:2px;color:var(--mut);text-transform:uppercase;margin-bottom:10px}
+ .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;overflow:hidden}
+ .band{padding:8px 14px;font-size:11px;font-weight:800;letter-spacing:2px;display:flex;justify-content:space-between;align-items:center}
+ .band.legendary{background:linear-gradient(90deg,#6b4e00,#f5c542,#6b4e00);color:#191200}
+ .band.epic{background:linear-gradient(90deg,#3b1d63,#8b5cf6,#3b1d63);color:#fff}
+ .band.rare{background:linear-gradient(90deg,#0d3a5c,#2f8fd0,#0d3a5c);color:#fff}
+ .band.common{background:linear-gradient(90deg,#2a2f38,#4a5261,#2a2f38);color:#fff}
+ .cbody{padding:16px}
+ .cname{font-size:27px;font-weight:900;line-height:1.1}
+ .cyears{color:var(--mut);font-size:13px;margin-top:3px}
+ .setname{display:inline-block;margin-top:10px;font-size:11px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--blue);letter-spacing:1px;text-transform:uppercase}
+ .specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+ .spec{background:#0d1015;border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+ .spec span{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:1px;display:block}
+ .spec b{font-size:16px}
+ .spec.wide{grid-column:1/-1}
+ .story{margin-top:14px;font-size:15px;line-height:1.55;color:#d7dde7}
+ .founding{margin-top:12px;display:inline-block;background:#2a2103;border:1px solid var(--gold);color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1.5px;border-radius:8px;padding:5px 9px}
+ .actions{display:flex;gap:10px;margin-top:16px}
+ button{font-family:inherit;cursor:pointer;border:none;border-radius:12px;font-weight:800;letter-spacing:.4px}
+ .btn-collect{flex:1;background:linear-gradient(180deg,#5db1ff,#1663c7);color:#fff;font-size:17px;min-height:52px}
+ .btn-pass{background:var(--panel);color:var(--mut);border:1px solid var(--line);font-size:15px;min-height:52px;padding:0 20px}
+ .btn-collect:disabled,.btn-pass:disabled{opacity:.45;cursor:default}
+ .done-note{margin-top:14px;font-size:14px;color:var(--grn);font-weight:700}
+ .game{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+ .game h3{font-size:15px;margin-bottom:4px}
+ .game p{font-size:14px;color:#d7dde7}
+ .opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+ .opt{background:#0d1015;border:1px solid var(--line);color:var(--text);min-height:48px;font-size:15px;border-radius:10px;text-align:left;padding:0 14px}
+ .opt.right{border-color:var(--grn);color:var(--grn)}
+ .opt.wrong{border-color:var(--red);color:var(--red)}
+ .gnote{margin-top:10px;font-size:13.5px;color:var(--mut);line-height:1.5;display:none}
+ .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .mini{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;position:relative}
+ .mini b{font-size:15px;display:block;line-height:1.25}
+ .mini span{font-size:11.5px;color:var(--mut)}
+ .mini .r{position:absolute;top:10px;right:10px;font-size:9.5px;font-weight:800;letter-spacing:1px;padding:3px 7px;border-radius:6px}
+ .r.legendary{background:#f5c542;color:#191200}.r.epic{background:#8b5cf6;color:#fff}.r.rare{background:#2f8fd0;color:#fff}.r.common{background:#4a5261;color:#fff}
+ .mini .f{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:1px}
+ .empty{color:var(--mut);font-size:14px;background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:16px;text-align:center}
+ .setrow{margin-bottom:12px}
+ .setrow .top{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:5px}
+ .setrow .top span{color:var(--mut)}
+ .bar{height:9px;background:#0d1015;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+ .bar i{display:block;height:100%;background:linear-gradient(90deg,#1663c7,#5db1ff)}
+ .battle{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .bcar{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;color:var(--text);min-height:52px}
+ .bcar b{font-size:16px;display:block;line-height:1.25}
+ .bcar span{font-size:12px;color:var(--mut)}
+ .bcar.picked{border-color:var(--gold)}
+ .vs{text-align:center;color:var(--mut);font-size:12px;letter-spacing:2px;margin:8px 0 0}
+ .shop{display:block;text-decoration:none;background:linear-gradient(90deg,#0d2c52,#1663c7);border:1px solid #2f6fb8;border-radius:16px;padding:16px;color:#fff}
+ .shop b{font-size:17px;display:block}
+ .shop span{font-size:13px;color:#cfe5ff}
+ footer{margin-top:34px;color:var(--mut);font-size:12px;line-height:1.6;text-align:center}
+ .count{color:var(--mut);font-size:12.5px;margin-top:8px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <div class="logo">SPOOL CLUB</div>
+  <div class="tag">One legendary twin-turbo car drops every day. Collect it. Keep the streak.</div>
+  <div class="stats">
+   <div class="stat"><b id="st-garage">0</b><span>In your garage</span></div>
+   <div class="stat"><b id="st-streak">0</b><span>Day streak</span></div>
+   <div class="stat"><b id="st-day">1</b><span>Club day</span></div>
+  </div>
+ </header>
+
+ <div class="sec">
+  <h2>Today's Drop</h2>
+  <div class="card" id="drop-card"></div>
+  <div class="count" id="cycle-note"></div>
+ </div>
+
+ <div class="sec">
+  <h2>Head-to-Head — which one do you drive?</h2>
+  <div class="battle" id="battle"></div>
+  <div class="vs" id="battle-note">TAP THE ONE YOU'D DRIVE</div>
+ </div>
+
+ <div class="sec">
+  <h2>Collection Sets</h2>
+  <div id="sets"></div>
+ </div>
+
+ <div class="sec">
+  <h2>Your Dream Garage</h2>
+  <div id="garage"></div>
+ </div>
+
+ <div class="sec">
+  <a class="shop" href="https://built-to-boost-shop.fourthwall.com/" target="_blank" rel="noopener">
+   <b>Built to Boost — the shop behind the club</b>
+   <span>Twin-turbo apparel for people who hear a turbo spool and smile. Founding Run hoodies while they last.</span>
+  </a>
+ </div>
+
+ <footer>
+  Spool Club is a fan-made collector's club from Built to Boost. Car names and model marks belong to their makers.<br>
+  Specs are factory figures. Auction notes are notable public sales, rounded. Your garage and streak live only on this device.
+ </footer>
+</div>
+<script src="cars.js"></script>
+<script>
+(function(){
+ "use strict";
+ var DAY=86400000;
+ function dayIndex(){ var now=new Date(); var launch=new Date(LAUNCH_DATE+"T00:00:00"); var a=new Date(now.getFullYear(),now.getMonth(),now.getDate()); return Math.max(0,Math.floor((a-launch)/DAY)); }
+ function todayKey(){ var d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
+ function load(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
+ function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+ var di=dayIndex();
+ var car=CARS[di % CARS.length];
+ var founding = di < FOUNDING_DAYS;
+ var garage=load("spoolclub_garage",[]);
+ var passed=load("spoolclub_passed",{});
+ var game=load("spoolclub_game",{});
+ var streak=load("spoolclub_streak",{last:"",count:0});
+ var drives=load("spoolclub_drives",{});
+ // streak: count today if new day
+ var tk=todayKey();
+ if(streak.last!==tk){
+   var y=new Date(); y.setDate(y.getDate()-1); var yk=y.getFullYear()+"-"+(y.getMonth()+1)+"-"+y.getDate();
+   streak.count = (streak.last===yk)? streak.count+1 : 1;
+   streak.last=tk; save("spoolclub_streak",streak);
+ }
+ function inGarage(id){ return garage.some(function(g){return g.id===id;}); }
+ function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+ // header stats
+ document.getElementById("st-garage").textContent=garage.length;
+ document.getElementById("st-streak").textContent=streak.count;
+ document.getElementById("st-day").textContent=di+1;
+ // drop card
+ var collected=inGarage(car.id), passedToday=passed[tk]===car.id;
+ var html="";
+ html+='<div class="band '+car.rarity.toLowerCase()+'"><span>'+car.rarity.toUpperCase()+'</span><span>DROP #'+(di+1)+'</span></div>';
+ html+='<div class="cbody"><div class="cname">'+esc(car.name)+'</div><div class="cyears">'+esc(car.years)+'</div>';
+ html+='<span class="setname">'+esc(SETS[car.set].name)+'</span>';
+ html+='<div class="specs">';
+ html+='<div class="spec wide"><span>Engine</span><b>'+esc(car.engine)+'</b></div>';
+ html+='<div class="spec"><span>Power</span><b>'+car.hp+' hp</b></div>';
+ html+='<div class="spec"><span>Torque</span><b>'+car.tq+' lb-ft</b></div>';
+ html+='<div class="spec"><span>0–60 mph</span><b>'+car.zero+' s</b></div>';
+ html+='<div class="spec"><span>Top speed</span><b>'+car.top+' mph</b></div>';
+ html+='</div><p class="story">'+esc(car.story)+'</p>';
+ if(founding) html+='<span class="founding">★ FOUNDING SEASON — DAY '+(di+1)+' OF '+FOUNDING_DAYS+'</span>';
+ html+='<div class="actions">';
+ if(collected) html+='<div class="done-note">✓ In your garage'+(garage.filter(function(g){return g.id===car.id;})[0].founding?' — Founding Season stamp earned':'')+'</div>';
+ else if(passedToday) html+='<div class="done-note" style="color:var(--mut)">You passed on this one. Tomorrow drops a new car.</div>';
+ else html+='<button class="btn-collect" id="b-collect">+ COLLECT IT</button><button class="btn-pass" id="b-pass">Pass</button>';
+ html+='</div>';
+ // game
+ var played=game[tk];
+ html+='<div class="game"><h3>💰 The Auction Game</h3><p>'+esc(car.auction.q)+'</p><div class="opts">';
+ car.auction.options.forEach(function(o,i){
+   var cls="opt"; if(played){ if(i===car.auction.correct) cls+=" right"; else if(i===played.pick) cls+=" wrong"; }
+   html+='<button class="'+cls+'" data-i="'+i+'" '+(played?"disabled":"")+' >'+esc(o)+'</button>';
+ });
+ html+='</div><div class="gnote" id="gnote" '+(played?'style="display:block"':'')+'>'+(played?((played.pick===car.auction.correct?"✅ Called it. ":"❌ Not quite. ")+esc(car.auction.note)):"")+'</div></div>';
+ html+='</div>';
+ document.getElementById("drop-card").innerHTML=html;
+ document.getElementById("cycle-note").textContent = di < CARS.length ? ("Season 1 — "+(CARS.length-di)+" cars left in this rotation") : ("Season "+(Math.floor(di/CARS.length)+1)+" — the garage keeps growing");
+ var bc=document.getElementById("b-collect"), bp=document.getElementById("b-pass");
+ if(bc) bc.addEventListener("click",function(){ garage.push({id:car.id,day:di,founding:founding}); save("spoolclub_garage",garage); location.reload(); });
+ if(bp) bp.addEventListener("click",function(){ passed[tk]=car.id; save("spoolclub_passed",passed); location.reload(); });
+ document.querySelectorAll(".opt").forEach(function(b){ b.addEventListener("click",function(){
+   var pick=parseInt(b.getAttribute("data-i"),10);
+   game[tk]={pick:pick}; save("spoolclub_game",game);
+   document.querySelectorAll(".opt").forEach(function(x,j){ x.disabled=true; if(j===car.auction.correct)x.classList.add("right"); else if(j===pick)x.classList.add("wrong"); });
+   var n=document.getElementById("gnote"); n.style.display="block"; n.textContent=(pick===car.auction.correct?"✅ Called it. ":"❌ Not quite. ")+car.auction.note;
+ });});
+ // battle: two deterministic cars (not today's)
+ var a=CARS[(di*3+5)%CARS.length], b2=CARS[(di*7+11)%CARS.length]; if(b2.id===a.id) b2=CARS[(di*7+13)%CARS.length];
+ var bh='<button class="bcar'+(drives[tk]===a.id?" picked":"")+'" data-id="'+a.id+'"><b>'+esc(a.name)+'</b><span>'+a.hp+' hp · '+esc(a.years)+'</span></button>';
+ bh+='<button class="bcar'+(drives[tk]===b2.id?" picked":"")+'" data-id="'+b2.id+'"><b>'+esc(b2.name)+'</b><span>'+b2.hp+' hp · '+esc(b2.years)+'</span></button>';
+ document.getElementById("battle").innerHTML=bh;
+ if(drives[tk]) document.getElementById("battle-note").textContent="YOUR PICK IS IN — NEW PAIR TOMORROW";
+ document.querySelectorAll(".bcar").forEach(function(x){ x.addEventListener("click",function(){ drives[tk]=x.getAttribute("data-id"); save("spoolclub_drives",drives); document.querySelectorAll(".bcar").forEach(function(y){y.classList.remove("picked");}); x.classList.add("picked"); document.getElementById("battle-note").textContent="YOUR PICK IS IN — NEW PAIR TOMORROW"; }); });
+ // sets progress
+ var sh="";
+ Object.keys(SETS).forEach(function(k){
+   var all=CARS.filter(function(c){return c.set===k;});
+   var got=all.filter(function(c){return inGarage(c.id);}).length;
+   sh+='<div class="setrow"><div class="top"><b>'+esc(SETS[k].name)+'</b><span>'+got+' / '+all.length+'</span></div><div class="bar"><i style="width:'+Math.round(got/all.length*100)+'%"></i></div></div>';
+ });
+ document.getElementById("sets").innerHTML=sh;
+ // garage grid (newest first)
+ var g=document.getElementById("garage");
+ if(!garage.length){ g.innerHTML='<div class="empty">Your garage is empty. Collect today\'s drop to park your first legend.</div>'; }
+ else{
+   var gh='<div class="mini-grid">';
+   garage.slice().reverse().forEach(function(e){
+     var c=CARS.filter(function(x){return x.id===e.id;})[0]; if(!c) return;
+     gh+='<div class="mini"><span class="r '+c.rarity.toLowerCase()+'">'+c.rarity.toUpperCase()+'</span><b>'+esc(c.name)+'</b><span>'+c.hp+' hp · '+esc(c.years)+'</span>'+(e.founding?'<div class="f">★ FOUNDING SEASON</div>':'')+'</div>';
+   });
+   gh+='</div>'; g.innerHTML=gh;
+ }
+})();
+</script>
+</body>
+</html>
