@@ -124,7 +124,7 @@ check("the Jesko V4-E (Golden Drop prize) beats him comfortably", jeskoPerf < bo
 check("boss is no pushover: his total is quicker than a stock ZR1's best day", bossT < runBoss(2.3, 233, 1, 0.10));
 
 // ---------- 5. wiring ----------
-check("SW bumped to v38", sw.includes("spoolclub-v38"));
+check("SW bumped to v39", sw.includes("spoolclub-v39"));
 check("golden-monster slot div exists", html.includes('id="golden-monster"'));
 check("Golden Monster gated on isGolden and claims jeskov4e into the garage", html.includes('if(!isGolden) return;') && html.includes('garage.push({id:"jeskov4e"'));
 check("first Golden Drop premise: di=7 (Dec 14) is a golden day", (((7 * 2654435761) >>> 0) % 10) === 3);
@@ -132,9 +132,9 @@ check("monster king state key + trophy renderer wired", html.includes('spoolclub
 check("monster king award pushes the ZR1X card once, guarded by mkApplyWin", html.includes("mkApplyWin(mkState") && html.includes('garage.push({id:"zr1xv4e"'));
 check("drag strip: mkMode rival + endurance-map A0 wired", html.includes("if(mkMode){ rival=monsterKingCar();") && html.includes("*MK_MUL"));
 check("drag strip: car picker resolves monsters (carById via anyCar)", html.includes("function carById(id){ return anyCar(id); }"));
-check("effZero guard: monsters always run their stated concept number", html.includes("if(c&&c.monster) return c.zero;"));
+check("monster concept data unchanged in cars.js (parity tunes at runtime)", monsterById("jeskov4e").zero === 1.35 && monsterById("zr1xv4e").zero === 1.42 && monsterById("zr1xv4e").et === 7.85);
 check("garage grid resolves monsters and badges the class", html.includes("var c=anyCar(e.id); if(!c) return;") && html.includes("MONSTER CLASS"));
-check("no stage buttons for monsters", html.includes("NO STAGES. IT IS ALREADY BEYOND THEM."));
+check("v38 NO STAGES shortcut removed by the parity pass", !html.includes("NO STAGES. IT IS ALREADY BEYOND THEM."));
 check("Monster Vault wired at 300 coins with the vault trio", html.includes("THE MONSTER VAULT") && html.includes("mv-btn") && html.includes("coins.bal<300") && html.includes("300 COINS"));
 check("showdown uses the shared pairing helper; recap uses the shared winner", html.includes("var pr=sdPairFor(di);") && html.includes("var sw2=sdWinnerFor(ydi);"));
 check("exhibition banner labels concept builds in showdown", html.includes("EXHIBITION") && html.includes("CONCEPT BUILDS (fantasy specs, not factory cars)"));
