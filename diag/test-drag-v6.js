@@ -1,0 +1,70 @@
+// Node logic tests for Drag Strip v6: Drag King unlock + once-per-week payout guard,
+// extracted verbatim from index.html (the "Drag King pure logic" block), plus
+// shipped-file assertions for the sound pack, timeslip and best-slip wiring.
+// Run: cat cars.js diag/test-drag-v6.js > /tmp/tv6.js && node /tmp/tv6.js
+// (CARS + LAUNCH_DATE come from the concatenated cars.js.)
+const fs = require("fs");
+const html = fs.readFileSync("index.html", "utf8");
+const sw = fs.readFileSync("sw.js", "utf8");
+
+let fails = 0;
+function check(name, cond) { console.log((cond ? "PASS" : "FAIL") + " " + name); if (!cond) fails++; }
+
+// --- extract the pure King logic verbatim ---
+const a = html.indexOf("// --- Drag King pure logic");
+const b = html.indexOf("// --- end Drag King pure logic ---");
+if (a < 0 || b <= a) { console.error("SLICE FAIL", a, b); process.exit(1); }
+eval(html.slice(a, b));
+
+// --- King identity: quickest car in the book (min 0-60, top-speed tie-break) ---
+const king = kingCarOf();
+check("king is a roster car", !!king && CARS.indexOf(king) >= 0);
+check("king has the minimum 0-60", CARS.every(c => c.zero >= king.zero));
+check("king wins the top-speed tie-break", CARS.every(c => c.zero !== king.zero || c.top <= king.top));
+check("king is the ZR1 (C8)", king.id === "zr1" && king.zero === 2.3 && king.top === 233);
+
+// --- week label ---
+check("kingWeekOfStr(0) is the launch date", kingWeekOfStr(0) === LAUNCH_DATE);
+check("kingWeekOfStr(1) is launch + 7d", kingWeekOfStr(1) > kingWeekOfStr(0));
+
+// --- unlock condition: cleared ladder, same week ---
+check("unlock: cleared + same week", kingUnlocked({ cleared: true, week: 5 }, 5) === true);
+check("unlock: not cleared", kingUnlocked({ cleared: false, week: 5 }, 5) === false);
+check("unlock: stale week", kingUnlocked({ cleared: true, week: 4 }, 5) === false);
+check("unlock: null ladder", kingUnlocked(null, 5) === false);
+
+// --- payout guard: exactly +50, exactly once per week ---
+let st = { week: 5, beaten: false, paid: false, weekOf: "", date: "" };
+check("first win pays 50", kingApplyWin(st, 5, "2026-12-07", "2026-12-10") === 50);
+check("first win sets beaten/paid/weekOf/date", st.beaten === true && st.paid === true && st.weekOf === "2026-12-07" && st.date === "2026-12-10");
+check("second win same week pays 0", kingApplyWin(st, 5, "2026-12-07", "2026-12-11") === 0);
+check("second win keeps original crown date", st.date === "2026-12-10" && st.weekOf === "2026-12-07");
+check("next week pays 50 again", kingApplyWin(st, 6, "2026-12-14", "2026-12-15") === 50);
+check("next week re-arms beaten for the new week", st.beaten === true && st.week === 6 && st.weekOf === "2026-12-14");
+check("next week second win pays 0", kingApplyWin(st, 6, "2026-12-14", "2026-12-16") === 0);
+let fresh = { week: -1, beaten: false, paid: false, weekOf: "", date: "" };
+check("fresh save: first win pays 50 and stamps the week", kingApplyWin(fresh, 2, "2026-12-21", "2026-12-22") === 50 && fresh.week === 2);
+
+// --- shipped-file wiring assertions ---
+check("slip takes (win,mov,lengths)", html.includes("function slipHTML(win,mov,lengths)") && html.includes("msg+=slipHTML(win,mov,lengths);"));
+check("slip has MARGIN row + WIN/LOSS verdict", html.includes('"MARGIN"') && html.includes('WIN":"') && html.includes('LOSS")') && html.includes("car lengths)</div>'"));
+check("splits include 60ft / 1/8 / 1000ft / 1/4", html.includes('[18.29,"60\'"]') && html.includes('[201.17,"1/8"]') && html.includes('[304.8,"1000\'"]') && html.includes('[402.34,"1/4"]'));
+check("best slip persists under its own key", html.includes('load("spoolclub_bestslip",{})') && html.includes('save("spoolclub_bestslip",bestSlip)'));
+check("king state persists under its own key", html.includes('load("spoolclub_king"') && html.includes('save("spoolclub_king",kingState)'));
+check("king payout goes through earn()", html.includes('earn("king",kpay)'));
+check("king race: full-song A0, 0.10 reaction, no stumbles", html.includes("R.A0=solveA0(rival.zero,rival.top); R.react=0.10; R.stumbles=[];"));
+check("king button renders only via unlock", html.includes('id="king-btn"') && html.includes("kingUnlocked(ladder,week)"));
+check("garage slayer mark renders", html.includes("renderGarageKing") && html.includes("DRAG KING SLAYER"));
+check("engine: created from the STAGE tap", html.includes('phase="tree1"; engInit();'));
+check("engine: pitch follows needle + race", html.includes("engSet(needle);") && html.includes("engSet(pct);") && html.includes("50+P.v*0.5"));
+check("engine: stops on finish + foul", html.includes('phase="done"; clr(); engStop();') && html.includes('clr(); engStop(); phase="foul";'));
+check("feel: thump + shake + smoke at launch", html.includes("thump(); dragShakeSmoke();") && html.includes("@keyframes dragshake") && html.includes('className="smoke"'));
+check("drag mute toggle persists to the shared key", html.includes('id="drag-mute"') && html.includes('localStorage.setItem("spoolclub_muted",JSON.stringify(m))'));
+check("win/lose stings wired", html.includes("winSting();") && html.includes("loseSting();"));
+check("easter eggs untouched: starman hook", html.includes("maybeStarman();") && html.includes('starman.races===3'));
+check("easter eggs untouched: roadster hook", html.includes("roadster.runs=(roadster.runs||0)+1;") && html.includes("maybeRoadster();"));
+check("no new storage keys beyond v6 pair + existing", !html.includes("spoolclub_bestet2") && html.includes('load("spoolclub_bestet",{})'));
+check("SW bumped to v37", sw.includes("spoolclub-v37"));
+
+console.log(fails === 0 ? "ALL DRAG V6 TESTS PASSED" : fails + " FAILURES");
+process.exit(fails ? 1 : 0);
