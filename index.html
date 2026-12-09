@@ -75,7 +75,7 @@
  .mini b{font-size:15px;display:block;line-height:1.25}
  .mini span{font-size:11.5px;color:var(--mut)}
  .mini .r{position:absolute;top:10px;right:10px;font-size:9.5px;font-weight:800;letter-spacing:1px;padding:3px 7px;border-radius:6px}
- .r.legendary{background:#f5c542;color:#191200}.r.epic{background:#8b5cf6;color:#fff}.r.rare{background:#2f8fd0;color:#fff}.r.common{background:#4a5261;color:#fff}
+ .r.legendary{background:#f5c542;color:#191200}.r.monster{background:#2a1650;color:#cdb4ff}.mini.monster{border-color:#7c4dff;box-shadow:0 0 14px rgba(124,77,255,.25)}.r.epic{background:#8b5cf6;color:#fff}.r.rare{background:#2f8fd0;color:#fff}.r.common{background:#4a5261;color:#fff}
  .mini .f{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:1px}
  .empty{color:var(--mut);font-size:14px;background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:16px;text-align:center}
  .setrow{margin-bottom:12px}
@@ -140,6 +140,7 @@
   <div id="welcome-strip"></div>
   <div class="card" id="drop-card"></div>
   <div id="bonus-slot"></div>
+  <div id="golden-monster"></div>
   <div id="giveaway-door"></div>
   <div class="count" id="cycle-note"></div>
   <div id="tomorrow-teaser"></div>
@@ -386,6 +387,28 @@
   });
  })();
 
+
+ // ===== Golden Monster (v38): on Golden Drop days the Jesko Absolut V4-E surfaces — claim its golden card =====
+ (function(){
+  var slot=document.getElementById("golden-monster"); if(!slot) return;
+  if(!isGolden) return;
+  var jm=monsterById("jeskov4e"); if(!jm) return;
+  var owned=inGarage("jeskov4e");
+  var gh2='<div class="card legendary" style="margin-top:14px;border-color:#7c4dff">';
+  gh2+='<img class="cardart" src="art/monster-jesko-detail.jpg" alt="'+esc(jm.name)+' concept dossier">';
+  gh2+='<div class="band legendary"><span>\u{1F47B}\u2728 GOLDEN MONSTER</span><span>CONCEPT CLASS</span></div>';
+  gh2+='<div class="cbody"><div class="cname">'+esc(jm.name)+'</div><div class="cyears">'+esc(jm.years)+' \u00b7 MONSTER CLASS \u2014 FANTASY BUILD, NOT A FACTORY CAR</div>';
+  gh2+='<div class="specs"><div class="spec wide"><span>Engine</span><b>'+esc(jm.engine)+'</b></div><div class="spec"><span>Power</span><b>'+jm.hp+' hp</b></div><div class="spec"><span>Torque</span><b>'+jm.tq+' lb-ft</b></div><div class="spec"><span>0\u201360 mph</span><b>'+jm.zero+' s</b></div><div class="spec"><span>Top speed</span><b>'+jm.top+' mph</b></div></div>';
+  gh2+='<p class="story">'+esc(jm.story)+'</p>';
+  gh2+='<div class="actions">';
+  if(owned) gh2+='<div class="done-note">\u2713 The Golden Monster is in your garage \u2014 \u2728 GOLDEN edition, counts double</div>';
+  else gh2+='<button class="btn-collect" id="b-gmonster" style="background:linear-gradient(180deg,#b388ff,#5e35b1);color:#fff">+ CLAIM THE GOLDEN MONSTER \u00b7 +10 COINS</button>';
+  gh2+='</div></div></div>';
+  slot.innerHTML=gh2;
+  var gb=document.getElementById("b-gmonster");
+  if(gb) gb.addEventListener("click",function(){ if(inGarage("jeskov4e")) return; garage.push({id:"jeskov4e",day:di,founding:founding,golden:true,monster:true}); save("spoolclub_garage",garage); earn("gmonster",10); playSting(jm,true); });
+ })();
+
  // ===== Giveaway door (dark until launch: set GURL on Dec 15; window di 8-15 = Dec 15-22) =====
  (function(){
   var gd=document.getElementById("giveaway-door"); if(!gd) return;
@@ -448,8 +471,8 @@
  var STAGE_COST=[30,60,120];
  var STAGE_CUT=[0,0.15,0.40,0.75];
  function modStage(id){ return (mods||{})[id]||0; }
- var wins=load("spoolclub_wins",{}); function isElite(id){ return (wins[id]||0)>=3; }
- function effZero(c){ if(c.id==="r35"&&modStage(c.id)>=3) return 2.3; var z=Math.max(2.6, Math.round((c.zero-STAGE_CUT[modStage(c.id)])*10)/10); if(isElite(c.id)) z=Math.max(2.6, Math.round((z-0.05)*100)/100); return z; }
+ var wins=load("spoolclub_wins",{}); function isElite(id){ return (wins[id]||0)>=3&&!monsterById(id); }
+ function effZero(c){ if(c&&c.monster) return c.zero; if(c.id==="r35"&&modStage(c.id)>=3) return 2.3; var z=Math.max(2.6, Math.round((c.zero-STAGE_CUT[modStage(c.id)])*10)/10); if(isElite(c.id)) z=Math.max(2.6, Math.round((z-0.05)*100)/100); return z; }
  function isAlpha(c){ return c.id==="r35"&&modStage(c.id)>=3; }
  function stageName(c,st){ return (c.id==="r35"&&st===2)?"ALPHA BUILD":STAGE_NAMES[st]; }
 
@@ -459,8 +482,8 @@
  else{
    var gh='<div class="mini-grid">';
    garage.slice().reverse().forEach(function(e){
-     var c=CARS.filter(function(x){return x.id===e.id;})[0]; if(!c) return;
-     gh+='<div class="mini"'+(e.golden?' style="border-color:var(--gold)"':'')+'>'+(c.art?'<img src="'+c.art+'" alt="">':'')+'<span class="r '+c.rarity.toLowerCase()+'">'+c.rarity.toUpperCase()+'</span><b>'+esc(c.name)+'</b><span>'+c.hp+' hp · '+esc(c.years)+'</span>'+(e.founding?'<div class="f">★ FOUNDING SEASON</div>':'')+(e.golden?'<div class="f">✨ GOLDEN · 2× VALUE</div>':'')+(isElite(c.id)?'<div class="f" style="color:var(--gold)">⭐ ELITE · DIALED IN · +5% VALUE</div>':'')+(service.d===di&&service.car===c.id?'<div class="f" style="color:#ffb35c">🧰 JUST SERVICED</div>':'')+(modStage(c.id)?'<div class="f" style="color:#5db1ff">⚙ STAGE '+modStage(c.id)+' · 0–60 '+effZero(c).toFixed(1)+'s</div>':'')+(modStage(c.id)<3?'<div style="margin-top:9px"><button class="btn-collect mod-btn" data-id="'+c.id+'" style="min-height:44px;font-size:13.5px;width:100%" '+(coins.bal<STAGE_COST[modStage(c.id)]?'disabled':'')+'>⚙ STAGE '+(modStage(c.id)+1)+' · '+stageName(c,modStage(c.id))+' · '+STAGE_COST[modStage(c.id)]+' COINS</button></div>':'<div class="f" style="color:var(--gold)">'+(isAlpha(c)?'👑 ALPHA BUILD — FASTEST ON THE STRIP':'★ FULLY BUILT')+'</div>')+'</div>';
+     var c=anyCar(e.id); if(!c) return;
+     gh+='<div class="mini'+(c.monster?" monster":"")+'"'+(e.golden?' style="border-color:var(--gold)"':'')+'>'+(c.art?'<img src="'+c.art+'" alt="">':'')+'<span class="r '+c.rarity.toLowerCase()+'">'+c.rarity.toUpperCase()+'</span><b>'+esc(c.name)+'</b><span>'+c.hp+' hp · '+esc(c.years)+'</span>'+(c.monster?'<div class="f" style="color:#b388ff">\u{1F47B} MONSTER CLASS \u00b7 CONCEPT — FANTASY SPECS</div>':'')+(e.founding?'<div class="f">★ FOUNDING SEASON</div>':'')+(e.golden?'<div class="f">✨ GOLDEN · 2× VALUE</div>':'')+(isElite(c.id)?'<div class="f" style="color:var(--gold)">⭐ ELITE · DIALED IN · +5% VALUE</div>':'')+(service.d===di&&service.car===c.id?'<div class="f" style="color:#ffb35c">🧰 JUST SERVICED</div>':'')+(modStage(c.id)?'<div class="f" style="color:#5db1ff">⚙ STAGE '+modStage(c.id)+' · 0–60 '+effZero(c).toFixed(1)+'s</div>':'')+(c.monster?'<div class="f" style="color:#b388ff">MONSTER CLASS — NO STAGES. IT IS ALREADY BEYOND THEM.</div>':(modStage(c.id)<3?'<div style="margin-top:9px"><button class="btn-collect mod-btn" data-id="'+c.id+'" style="min-height:44px;font-size:13.5px;width:100%" '+(coins.bal<STAGE_COST[modStage(c.id)]?'disabled':'')+'>⚙ STAGE '+(modStage(c.id)+1)+' · '+stageName(c,modStage(c.id))+' · '+STAGE_COST[modStage(c.id)]+' COINS</button></div>':'<div class="f" style="color:var(--gold)">'+(isAlpha(c)?'👑 ALPHA BUILD — FASTEST ON THE STRIP':'★ FULLY BUILT')+'</div>'))+'</div>';
    });
    gh+='</div>'; g.innerHTML=gh;
    document.querySelectorAll(".mod-btn").forEach(function(b){ b.addEventListener("click",function(){
@@ -484,6 +507,25 @@
    });});
  }
 
+
+
+ // ===== Monster Vault (v38): concept one-offs, 300 coins each — fantasy builds, never the real roster =====
+ (function(){
+  var v2=document.getElementById("vault"); if(!v2||typeof MONSTERS==="undefined") return;
+  var mv=MONSTERS.filter(function(m){ return m.role==="vault"; });
+  if(!mv.length) return;
+  var mh='<div style="margin-top:16px"><div style="font-weight:800;font-size:16px">\u{1F47B} THE MONSTER VAULT</div><p style="color:var(--mut);font-size:13.5px;margin:4px 0 10px">Concept one-offs — fantasy builds that never rolled out of any factory. They race in the Monster class at their stated concept numbers and never touch the real roster or its sets.</p><div class="mini-grid">';
+  mv.forEach(function(m){
+   var own=inGarage(m.id);
+   mh+='<div class="mini monster">'+(m.art?'<img src="'+m.art+'" alt="">':'')+'<span class="r monster">MONSTER</span><b>'+esc(m.name)+'</b><span>'+m.hp+' hp \u00b7 '+esc(m.years)+'</span><div class="f" style="color:#b388ff">CONCEPT \u00bc \u2248 '+m.et.toFixed(2)+'s @ '+m.trap+' mph</div>'+(own?'<div class="f" style="color:var(--gold)">\u2713 IN YOUR GARAGE</div>':'<div style="margin-top:9px"><button class="btn-collect mv-btn" data-id="'+m.id+'" style="min-height:44px;font-size:14px;width:100%;background:linear-gradient(180deg,#b388ff,#5e35b1);color:#fff" '+(coins.bal<300?"disabled":"")+'>UNLOCK \u00b7 300 COINS</button></div>')+'</div>';
+  });
+  mh+='</div></div>';
+  v2.insertAdjacentHTML("beforeend",mh);
+  document.querySelectorAll(".mv-btn").forEach(function(b){ b.addEventListener("click",function(){
+   if(coins.bal<300) return; var mid=b.getAttribute("data-id"); var mc=monsterById(mid); if(!mc||inGarage(mid)) return;
+   coins.bal-=300; save("spoolclub_coins",coins); garage.push({id:mid,day:di,monster:true}); save("spoolclub_garage",garage); playSting(mc,false);
+  });});
+ })();
 
  // ===== Drag Strip v4: real cars, real quarter mile, timeslips =====
  
@@ -549,7 +591,30 @@
  function kingWeekOfStr(wk){ var lp=LAUNCH_DATE.split("-"); var d=new Date(Date.UTC(+lp[0],+lp[1]-1,+lp[2])+wk*7*86400000); return d.toISOString().slice(0,10); }
  function kingUnlocked(lad,wk){ return !!(lad&&lad.cleared&&lad.week===wk); }
  function kingApplyWin(st,wk,weekOfStr,todayStr){ if(st.week!==wk){ st.week=wk; st.beaten=false; st.paid=false; } var pay=0; if(!st.paid){ st.paid=true; pay=50; } if(!st.beaten){ st.beaten=true; st.weekOf=weekOfStr; st.date=todayStr; } return pay; }
- // --- end Drag King pure logic ---
+ 
+ function monsterById(id){ for(var i=0;i<MONSTERS.length;i++) if(MONSTERS[i].id===id) return MONSTERS[i]; return null; }
+ function anyCar(id){ for(var i=0;i<CARS.length;i++) if(CARS[i].id===id) return CARS[i]; return monsterById(id); }
+ function monsterKingCar(){ return monsterById("zr1xv4e"); }
+ function mkUnlocked(ks){ return !!(ks&&(ks.weekOf||ks.date)); }
+ function mkApplyWin(st,dateStr){ if(st.beaten) return 0; st.beaten=true; st.date=dateStr; return 1; }
+ var MK_MUL=0.67; // Monster King tune: he races the endurance map at 72% of his solved launch constant (sim-tuned, diag/test-monsters-v38.js)
+ var SD_METRICS=[{k:"hp",low:false},{k:"top",low:false},{k:"zero",low:true}];
+ var SD_MONSTER_POOL=["hazardcrx","phantom","crxdrag"];
+ function sdIsExhibition(d){ return d%4===3; }
+ function sdPairFor(d){
+  var mt=SD_METRICS[d%SD_METRICS.length];
+  if(sdIsExhibition(d)){
+   var m=monsterById(SD_MONSTER_POOL[(Math.floor(d/4)+(d%3))%SD_MONSTER_POOL.length]);
+   var rc=CARS[(d*13+7)%CARS.length], g2=0;
+   while(rc[mt.k]===m[mt.k]&&g2<60){ rc=CARS[(CARS.indexOf(rc)+1)%CARS.length]; g2++; }
+   return [m,rc];
+  }
+  var a=CARS[(d*11+3)%CARS.length], b=CARS[(d*17+9)%CARS.length], guard=0;
+  while((b.id===a.id||b[mt.k]===a[mt.k])&&guard<60){ b=CARS[(CARS.indexOf(b)+1)%CARS.length]; guard++; }
+  return [a,b];
+ }
+ function sdWinnerFor(d){ var pr=sdPairFor(d), mt=SD_METRICS[d%SD_METRICS.length]; return mt.low?(pr[0][mt.k]<pr[1][mt.k]?pr[0]:pr[1]):(pr[0][mt.k]>pr[1][mt.k]?pr[0]:pr[1]); }
+// --- end Drag King pure logic ---
  var kingState=load("spoolclub_king",{week:-1,beaten:false,paid:false,weekOf:"",date:""});
  var kingMode=false;
  (function(){ var wk=Math.floor(di/7); if(kingState.week!==wk){ kingState.week=wk; kingState.beaten=false; kingState.paid=false; save("spoolclub_king",kingState); } })();
@@ -565,11 +630,26 @@
   anchor.parentNode.insertBefore(d,anchor.nextSibling);
  }
  renderGarageKing();
+
+ var mkState=load("spoolclub_monsterking",{beaten:false,date:""});
+ var mkMode=false;
+ function renderGarageMonsterKing(){
+  var g=document.getElementById("garage"); if(!g) return;
+  var old=document.getElementById("monsterking-card"); if(old) old.remove();
+  if(!mkState.beaten) return;
+  var d=document.createElement("div");
+  d.id="monsterking-card";
+  d.style.cssText="margin-top:12px;background:#0d1015;border:1px solid #7c4dff;border-radius:12px;padding:12px;text-align:center";
+  d.innerHTML='<img src="art/monster-zr1x.jpg" style="width:100%;max-width:340px;border-radius:8px;margin-bottom:8px"><div style="font-weight:800;font-size:16px">\u{1F47B} MONSTER KING SLAIN</div><div style="font-size:12.5px;color:var(--mut)">You outran the Corvette ZR1X V4-E — a 2,000 hp CONCEPT build running its endurance map — and its card joined your garage.'+(mkState.date?'<br>Crowned '+mkState.date:'')+'</div>';
+  var anchor=document.getElementById("king-card")||document.getElementById("roadster-card")||document.getElementById("starman-card")||g;
+  anchor.parentNode.insertBefore(d,anchor.nextSibling);
+ }
+ renderGarageMonsterKing();
  (function(){
   var db=document.getElementById("drag-body"); if(!db) return;
   var DIST=402.34; // a real quarter mile, metres
   var SPLITS=[[18.29,"60'"],[100.58,"330'"],[201.17,"1/8"],[304.8,"1000'"],[402.34,"1/4"]];
-  function carById(id){ for(var i=0;i<CARS.length;i++) if(CARS[i].id===id) return CARS[i]; return null; }
+  function carById(id){ return anyCar(id); }
   function etPerf(z){ return 6.4+1.30*z; } // fitted to real quarter-mile times across the roster
   function trapEst(z){ var et=etPerf(z); return Math.round(1695/(et+1.9)); }
   var mine=[car], seen={}; seen[car.id]=1;
@@ -585,6 +665,7 @@
   // --- rival: a REAL roster car, matched to yours; each ladder rung steps to a quicker real car ---
   var rival=null, rivalTuned=1;
   function pickRival(){
+   if(mkMode){ rival=monsterKingCar(); rivalTuned=1; return; }
    if(kingMode){ rival=kingCarOf(); rivalTuned=1; return; }
    var sorted=CARS.slice().sort(function(a,b){ return etPerf(a.zero)-etPerf(b.zero); });
    var p=0; for(var i=0;i<sorted.length;i++) if(sorted[i].id===pick.id) p=i;
@@ -637,9 +718,9 @@
    var opts=mine.map(function(c){ var be=bestET[c.id]; return '<option value="'+c.id+'"'+(c.id===pick.id?' selected':'')+'>'+esc(c.name)+' (0\u201360 '+effZero(c).toFixed(1)+'s'+(isAlpha(c)?' \u00b7 \u{1F451} ALPHA':(modStage(c.id)?' \u00b7 STG '+modStage(c.id):''))+(isElite(c.id)?' \u00b7 \u2B50 ELITE':'')+(be?' \u00b7 best '+be.toFixed(2)+'s':'')+')</option>'; }).join("");
    var myETe=etPerf(effZero(pick)), rivETe=etPerf(rival.zero)*rivalTuned;
    var h='<div style="display:flex;gap:10px;align-items:stretch;margin-bottom:12px">';
-   h+='<div style="flex:1;background:#0d1015;border:1px solid #2e7cf6;border-radius:10px;padding:9px;text-align:center">'+(pick.art?'<img src="'+pick.art+'" style="width:100%;max-width:150px;border-radius:7px;margin-bottom:6px">':'<div style="font-size:34px">\u{1F3CE}\uFE0F</div>')+'<div style="font-weight:700;font-size:14.5px">\u{1F7E6} '+esc(pick.name)+'</div><div style="font-size:12px;color:var(--mut)">'+esc(pick.engine)+'<br>'+pick.hp+' hp \u00b7 0\u201360 '+effZero(pick).toFixed(1)+'s \u00b7 top '+pick.top+' mph<br>Real \u00bc \u2248 '+myETe.toFixed(2)+'s @ '+trapEst(effZero(pick))+' mph'+(bestET[pick.id]?'<br>Your best: '+bestET[pick.id].toFixed(2)+'s'+(bestMPH[pick.id]?' @ '+bestMPH[pick.id].toFixed(0)+' mph':''):'')+'</div></div>';
+   h+='<div style="flex:1;background:#0d1015;border:1px solid #2e7cf6;border-radius:10px;padding:9px;text-align:center">'+(pick.art?'<img src="'+pick.art+'" style="width:100%;max-width:150px;border-radius:7px;margin-bottom:6px">':'<div style="font-size:34px">\u{1F3CE}\uFE0F</div>')+'<div style="font-weight:700;font-size:14.5px">\u{1F7E6} '+esc(pick.name)+'</div><div style="font-size:12px;color:var(--mut)">'+esc(pick.engine)+'<br>'+pick.hp+' hp \u00b7 0\u201360 '+effZero(pick).toFixed(1)+'s \u00b7 top '+pick.top+' mph<br>'+(pick.monster?('Concept \u00bc \u2248 '+pick.et.toFixed(2)+'s @ '+pick.trap+' mph'):('Real \u00bc \u2248 '+myETe.toFixed(2)+'s @ '+trapEst(effZero(pick))+' mph'))+(bestET[pick.id]?'<br>Your best: '+bestET[pick.id].toFixed(2)+'s'+(bestMPH[pick.id]?' @ '+bestMPH[pick.id].toFixed(0)+' mph':''):'')+'</div></div>';
    h+='<div style="align-self:center;font-weight:800;font-size:17px;color:var(--mut)">VS</div>';
-   h+='<div style="flex:1;background:#0d1015;border:1px solid #e5484d;border-radius:10px;padding:9px;text-align:center">'+(rival.art?'<img src="'+rival.art+'" style="width:100%;max-width:150px;border-radius:7px;margin-bottom:6px">':'<div style="font-size:34px">\u{1F697}</div>')+'<div style="font-weight:700;font-size:14.5px">'+(kingMode?"\u{1F451} THE KING \u00b7 ":"\u{1F7E5} ")+esc(rival.name)+'</div><div style="font-size:12px;color:var(--mut)">'+esc(rival.engine)+'<br>'+rival.hp+' hp \u00b7 0\u201360 '+rival.zero+'s \u00b7 top '+rival.top+' mph<br>Real \u00bc \u2248 '+rivETe.toFixed(2)+'s @ '+trapEst(rival.zero)+' mph'+(rivalTuned<1?'<br>\u{1F527} TUNED rival \u2014 your mods drew a quicker car':'')+'</div></div>';
+   h+='<div style="flex:1;background:#0d1015;border:1px solid #e5484d;border-radius:10px;padding:9px;text-align:center">'+(rival.art?'<img src="'+rival.art+'" style="width:100%;max-width:150px;border-radius:7px;margin-bottom:6px">':'<div style="font-size:34px">\u{1F697}</div>')+'<div style="font-weight:700;font-size:14.5px">'+(mkMode?"\u{1F47B} MONSTER KING \u00b7 ":(kingMode?"\u{1F451} THE KING \u00b7 ":"\u{1F7E5} "))+esc(rival.name)+'</div><div style="font-size:12px;color:var(--mut)">'+esc(rival.engine)+'<br>'+rival.hp+' hp \u00b7 0\u201360 '+rival.zero+'s \u00b7 top '+rival.top+' mph<br>'+(rival.monster?('Concept \u00bc \u2248 '+rival.et.toFixed(2)+'s @ '+rival.trap+' mph'):('Real \u00bc \u2248 '+rivETe.toFixed(2)+'s @ '+trapEst(rival.zero)+' mph'))+(rivalTuned<1?'<br>\u{1F527} TUNED rival \u2014 your mods drew a quicker car':'')+'</div></div>';
    h+='</div>';
    h+='<div id="sky" style="position:relative;height:78px;border-radius:8px;margin-bottom:8px;overflow:hidden;background:radial-gradient(ellipse at 72% 18%,#16233f 0%,#05070d 62%);border:1px solid #232833"><span style="position:absolute;top:8px;left:12%;color:#9db8dd;font-size:10px">\u2726</span><span style="position:absolute;top:26px;left:38%;color:#5f7899;font-size:8px">\u2726</span><span style="position:absolute;top:6px;left:64%;color:#9db8dd;font-size:9px">\u2726</span><span style="position:absolute;top:30px;left:86%;color:#5f7899;font-size:8px">\u2726</span><img id="starman" src="art/starman.jpg" alt="Starman Roadster" style="position:absolute;top:6px;left:-30%;height:66px;width:auto;border-radius:6px;display:none;cursor:pointer;box-shadow:0 0 18px rgba(46,124,246,.55)"><img id="roadster2" src="art/roadster2.jpg" alt="Roadster 2.0" style="position:absolute;top:6px;left:-30%;height:66px;width:auto;border-radius:6px;display:none;cursor:pointer;transform:rotate(180deg);box-shadow:0 0 18px rgba(245,166,35,.5)">'+((starman.caught||roadster.caught)?'<span style="position:absolute;right:8px;bottom:5px;font-size:10px;color:#f5c542">'+(starman.caught?"\u{1F680} STARMAN ":"")+(roadster.caught?"\u{1F6F8} ROADSTER 2.0":"")+'IN YOUR GARAGE</span>':'')+'</div>';
    h+='<div style="text-align:center;font-size:13.5px;color:var(--mut)">YOUR CAR \u00b7 '+gearsFor(pick)+' GEARS \u00b7 QUARTER MILE</div>';
@@ -658,6 +739,9 @@
    if(kingUnlocked(ladder,week)&&kingMode){ h+='<div style="text-align:center;font-size:13px;color:var(--gold);margin-top:4px">\u{1F451} KING RACE ARMED \u2014 the '+esc(kingCarOf().name)+' awaits. Stage it when ready. <button id="king-exit" style="background:none;border:1px solid #232833;border-radius:8px;color:var(--mut);font-size:12px;padding:4px 10px;cursor:pointer;min-height:30px">back to standard races</button></div>'; }
    else if(kingUnlocked(ladder,week)&&kingState.beaten){ h+='<div style="text-align:center;font-size:13px;color:var(--gold);margin-top:4px">\u{1F451} DRAG KING SLAIN this week \u2014 the crown is yours until the ladder resets.</div>'; }
    else if(kingUnlocked(ladder,week)){ h+='<button id="king-btn" class="btn-collect" style="width:100%;margin-top:6px;background:linear-gradient(180deg,#f5c542,#b8860b);color:#191919">\u{1F451} KING RACE \u2014 beat the '+esc(kingCarOf().name)+' \u00b7 +50 coins</button>'; }
+   if(mkUnlocked(kingState)&&mkMode){ h+='<div style="text-align:center;font-size:13px;color:#cdb4ff;margin-top:4px">\u{1F47B} MONSTER KING RACE ARMED \u2014 the ZR1X V4-E awaits on its endurance map. Stage it when ready. <button id="mk-exit" style="background:none;border:1px solid #232833;border-radius:8px;color:var(--mut);font-size:12px;padding:4px 10px;cursor:pointer;min-height:30px">back to standard races</button></div>'; }
+   else if(mkUnlocked(kingState)&&mkState.beaten){ h+='<div style="text-align:center;font-size:13px;color:#cdb4ff;margin-top:4px">\u{1F47B} MONSTER KING SLAIN \u2014 the ZR1X V4-E concept card is in your garage. Rematches are for pride.</div>'; }
+   else if(mkUnlocked(kingState)){ h+='<button id="mk-btn" class="btn-collect" style="width:100%;margin-top:6px;background:linear-gradient(180deg,#b388ff,#5e35b1);color:#fff">\u{1F47B} MONSTER KING \u2014 face the Corvette ZR1X V4-E (CONCEPT) \u00b7 win its card</button>'; }
    h+='<div style="text-align:center;font-size:12.5px;color:var(--mut);margin-top:10px">'+(ladder.cleared?'\u{1F3C6} Rival ladder cleared this week \u2014 the +25 is banked.':'\u{1FA9C} Rival ladder: rung '+ladder.rung+' of 7 this week \u2014 every rung, a quicker real car. Clear all 7 for +25 coins.')+'<br>'+(banked?'Today\u2019s drag coin is banked \u2014 race for pride.':'Win the race: +6 coins, once a day.')+'</div>';
    db.innerHTML=h;
    el("drag-car").addEventListener("change",function(){ clr(); engStop(); keepRival=false; pick=carById(el("drag-car").value)||car; phase="idle"; render("New car staged. Watch the tree, hold the launch zone."); });
@@ -671,8 +755,11 @@
     try{ spoolSound(); }catch(e){}
    });
    var dm=el("drag-mute"); if(dm) dm.addEventListener("click",function(){ var m=!dragMuted(); try{ localStorage.setItem("spoolclub_muted",JSON.stringify(m)); }catch(e){} muted=m; if(typeof paintMute==="function") paintMute(); if(m) engStop(); dm.textContent=m?"\u{1F507} Drag sound: OFF":"\u{1F50A} Drag sound: ON"; });
-   var kb=el("king-btn"); if(kb) kb.addEventListener("click",function(){ clr(); engStop(); kingMode=true; keepRival=false; phase="idle"; render("\u{1F451} The King rolls to the line: a "+esc(kingCarOf().name)+", driven perfectly \u2014 elite reaction, no stumbles, full song, on today's track. Beat him for +50 coins and the crown."); });
+   var kb=el("king-btn"); if(kb) kb.addEventListener("click",function(){ clr(); engStop(); mkMode=false; kingMode=true; keepRival=false; phase="idle"; render("\u{1F451} The King rolls to the line: a "+esc(kingCarOf().name)+", driven perfectly \u2014 elite reaction, no stumbles, full song, on today's track. Beat him for +50 coins and the crown."); });
    var kx=el("king-exit"); if(kx) kx.addEventListener("click",function(){ clr(); engStop(); kingMode=false; keepRival=false; phase="idle"; render("Standard races. The King keeps his crown \u2014 for now."); });
+   var mkb=el("mk-btn"); if(mkb) mkb.addEventListener("click",function(){ clr(); engStop(); kingMode=false; mkMode=true; keepRival=false; phase="idle"; render("\u{1F47B} The Monster King rolls to the line: a Corvette ZR1X V4-E \u2014 a 2,000 hp CONCEPT build that exists only here. He runs the endurance map: detuned to last, elite reaction, no stumbles. Beat him and his card joins your garage. He is beatable \u2014 barely. Bring your best car and a perfect run."); });
+   var mkx=el("mk-exit"); if(mkx) mkx.addEventListener("click",function(){ clr(); engStop(); mkMode=false; keepRival=false; phase="idle"; render("Standard races. The Monster King waits beyond the King."); });
+
   }
   function setDot(id,color){ var d=el(id); if(d){ d.style.background=color; d.style.boxShadow='0 0 10px '+color; } }
   function oscLoop(){
@@ -803,6 +890,17 @@
    if(eliteNote) msg+=eliteNote;
    if(newBest) msg+="<br>\u2B50 <b>NEW BEST ET</b> in the "+esc(pick.name)+": "+myET.toFixed(2)+"s";
    if(newMPH&&mph) msg+="<br>\u{1F4A8} <b>NEW BEST TRAP SPEED</b>: "+mph.toFixed(0)+" mph";
+   if(mkMode){
+    if(win){
+     var mkFirst=mkApplyWin(mkState,new Date().toISOString().slice(0,10));
+     if(mkFirst){ save("spoolclub_monsterking",mkState); if(!inGarage("zr1xv4e")){ garage.push({id:"zr1xv4e",day:di,monster:true}); save("spoolclub_garage",garage); } msg+="<br>\u{1F47B} <b>MONSTER KING SLAIN!</b> The Corvette ZR1X V4-E \u2014 a 2,000 hp concept build \u2014 is beaten, and its card is now in YOUR garage. Race it any time from the car picker."; }
+     else msg+="<br>\u{1F47B} The Monster King falls again \u2014 his card is already yours. The crown stays.";
+     renderGarageMonsterKing();
+     mkMode=false;
+    } else {
+     msg+="<br><span style='font-size:13px'>\u{1F47B} The Monster King keeps his crown. Nothing lost \u2014 concept kings do not tire. Run it back.</span>";
+    }
+   }
    if(kingMode){
     if(win){
      var kpay=kingApplyWin(kingState,week,kingWeekOfStr(week),new Date().toISOString().slice(0,10));
@@ -928,7 +1026,8 @@
     var rivA0=solveA0(rival.zero,rival.top)*(2-rivalTuned)*0.94*(0.99+Math.random()*0.02); // club driver: a human leaves ~6% on the table vs the car's best possible
     R=newRacer(rivA0,rival.top, 0.25+Math.random()*0.30); // human reaction, not a robot's
     R.stumbles=[{at:1.5+Math.random()*3,done:false},{at:4.5+Math.random()*3,done:false}];
-    if(kingMode){ R.A0=solveA0(rival.zero,rival.top); R.react=0.10; R.stumbles=[]; } // the King: full song, elite 0.10s reaction, never stumbles
+    if(kingMode){ R.A0=solveA0(rival.zero,rival.top); R.react=0.10; R.stumbles=[]; }
+    if(mkMode){ R.A0=solveA0(rival.zero,rival.top)*MK_MUL; R.react=0.10; R.stumbles=[]; } // the Monster King: endurance map — detuned to last, still a monster // the King: full song, elite 0.10s reaction, never stumbles
     G=null;
     if(bestET[pick.id]){
      var gLo=0.90,gHi=1.10,gMid=1;
@@ -996,12 +1095,12 @@
   var sb=document.getElementById("showdown-body"); if(!sb) return;
   var METRICS=[{k:"hp",label:"Which makes more horsepower?",unit:" hp",low:false},{k:"top",label:"Which has the higher top speed?",unit:" mph",low:false},{k:"zero",label:"Which is quicker to 60?",unit:"s to 60",low:true}];
   var mt=METRICS[di%METRICS.length];
-  var a=CARS[(di*11+3)%CARS.length], b=CARS[(di*17+9)%CARS.length], guard=0;
-  while((b.id===a.id||b[mt.k]===a[mt.k])&&guard<60){ b=CARS[(CARS.indexOf(b)+1)%CARS.length]; guard++; }
-  var winner=mt.low?(a[mt.k]<b[mt.k]?a:b):(a[mt.k]>b[mt.k]?a:b);
+  var pr=sdPairFor(di); var a=pr[0], b=pr[1];
+  var winner=sdWinnerFor(di);
+  var exh=!!(a.monster||b.monster);
   var played=showdown[tk];
-  var h='<p style="font-weight:700;font-size:16.5px;margin-bottom:10px">'+mt.label+'</p><div class="opts">';
-  [a,b].forEach(function(c){ var cls="opt"; if(played){ if(c.id===winner.id)cls+=" right"; else if(played.pick===c.id)cls+=" wrong"; } h+='<button class="'+cls+' sd-opt" data-sd="'+c.id+'" '+(played?"disabled":"")+'>'+esc(c.name)+(played?(" — "+c[mt.k]+mt.unit):"")+'</button>'; });
+  var h=(exh?'<div style="text-align:center;font-weight:800;font-size:13px;color:#cdb4ff;border:1px solid #7c4dff;border-radius:10px;padding:7px;margin-bottom:10px">\u{1F47B} EXHIBITION — MONSTER CLASS \u00b7 CONCEPT BUILDS (fantasy specs, not factory cars)</div>':'')+'<p style="font-weight:700;font-size:16.5px;margin-bottom:10px">'+mt.label+'</p><div class="opts">';
+  [a,b].forEach(function(c){ var cls="opt"; if(played){ if(c.id===winner.id)cls+=" right"; else if(played.pick===c.id)cls+=" wrong"; } h+='<button class="'+cls+' sd-opt" data-sd="'+c.id+'" '+(played?"disabled":"")+'>'+(c.monster?"\u{1F47B} ":"")+esc(c.name)+(played?(" — "+c[mt.k]+mt.unit):"")+'</button>'; });
   h+='</div>';
   h+= played ? '<div class="gnote" style="display:block">'+(played.pick===winner.id?"✅ Called it — +4 coins. ":"❌ "+esc(winner.name)+" takes it.")+'</div>' : '<div class="gnote" style="display:block">One call a day — nail it for +4 coins.</div>';
   sb.innerHTML=h;
@@ -1100,9 +1199,7 @@
   if(qz2){ var qq=QUIZ[(ydi*5+2)%QUIZ.length], qrot=ydi%3, qcorr=(qq.correct-qrot+qq.options.length)%qq.options.length; parts.push("Quiz "+(qz2.pick===qcorr?"\u2705":"\u274C")); }
   var sd2=showdown[yk];
   if(sd2){ var MT=[{k:"hp",low:false},{k:"top",low:false},{k:"zero",low:true}][ydi%3];
-   var sa=CARS[(ydi*11+3)%CARS.length], sb2=CARS[(ydi*17+9)%CARS.length], gd=0;
-   while((sb2.id===sa.id||sb2[MT.k]===sa[MT.k])&&gd<60){ sb2=CARS[(CARS.indexOf(sb2)+1)%CARS.length]; gd++; }
-   var sw2=MT.low?(sa[MT.k]<sb2[MT.k]?sa:sb2):(sa[MT.k]>sb2[MT.k]?sa:sb2);
+   var sw2=sdWinnerFor(ydi);
    parts.push("Showdown "+(sd2.pick===sw2.id?"\u2705":"\u274C")); }
   if(!parts.length) return;
   rb.innerHTML='<div style="text-align:center;font-size:13.5px;color:var(--mut);margin-top:10px">\u{1F4C5} <b style="color:var(--ink)">Yesterday</b> \u00b7 '+parts.join(" \u00b7 ")+'</div>';
@@ -1111,7 +1208,7 @@
  // ===== Club Record Book =====
  (function(){
   var bk=document.getElementById("recordbook"); if(!bk) return;
-  var rows=Object.keys(bestET).map(function(id){ var c=CARS.filter(function(x){ return x.id===id; })[0]; return c?{c:c,et:bestET[id],mph:bestMPH[id]}:null; }).filter(Boolean);
+  var rows=Object.keys(bestET).map(function(id){ var c=anyCar(id); return c?{c:c,et:bestET[id],mph:bestMPH[id]}:null; }).filter(Boolean);
   rows.sort(function(a,b){ return a.et-b.et; });
   if(!rows.length){ bk.innerHTML='<div class="empty">No times on the board yet \u2014 set one on the Drag Strip.</div>'; return; }
   var h="";
@@ -1123,7 +1220,7 @@
  (function(){
   var gh=document.getElementById("garage-head"); if(!gh) return;
   var total=0;
-  garage.forEach(function(e){ var c=CARS.filter(function(x){return x.id===e.id;})[0]; if(c&&c.val) total+=c.val*(e.golden?2:1)*(1+0.15*modStage(c.id))*(isElite(c.id)?1.05:1); });
+  garage.forEach(function(e){ var c=anyCar(e.id); if(c&&c.val) total+=c.val*(e.golden?2:1)*(1+0.15*modStage(c.id))*(isElite(c.id)?1.05:1); });
   function fmtVal(k){ return k>=1000?("$"+(Math.round(k/100)/10)+"M"):("$"+k+"k"); }
   function rankFor(n){ return n>=40?"Club Legend":n>=28?"Twin-Turbo Royalty":n>=18?"Spool Royalty":n>=10?"Paddock Regular":n>=5?"Boost Junkie":n>=1?"Rookie":"Spectator"; }
   gh.innerHTML='<p style="font-size:15px">Garage value ≈ <b style="color:var(--gold)">'+fmtVal(total)+'</b> · Club rank: <b>'+rankFor(garage.length)+'</b></p><p style="color:var(--mut);font-size:13px;margin-top:4px">Ranks climb with every car collected — 5 for Boost Junkie, 18 for Spool Royalty, 40 for Club Legend. Sets complete: '+(typeof setsDone!=="undefined"?setsDone:0)+' of '+Object.keys(SETS).length+'.</p>'+(garage.length?'<button id="share-btn" style="margin-top:10px;background:linear-gradient(180deg,#5db1ff,#1663c7);color:#fff;min-height:46px;padding:10px 18px;font-size:15px;width:100%">📤 Share my garage</button>':'');
