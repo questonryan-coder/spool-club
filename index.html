@@ -602,7 +602,7 @@
  var bestSlip=load("spoolclub_bestslip",{});
  // ===== Drag Strip v6: synthesized engine, Drag King, best slips =====
  function dragMuted(){ try{ return !!JSON.parse(localStorage.getItem("spoolclub_muted")||"false"); }catch(e){ return false; } }
- var engOsc=null, engOsc2=null, engGain=null, engLast=-1, ENG_DEEP=false;
+ var engOsc=null, engOsc2=null, engOsc3=null, engNoise=null, engNoiseFlt=null, engNoiseGain=null, engFlt=null, engGain=null, engLast=-1, ENG_DEEP=false;
  function engInit(){
   if(dragMuted()) return;
   var c=null; try{ c=actx(); }catch(e){}
@@ -611,10 +611,19 @@
   try{
    engOsc=c.createOscillator(); engOsc.type="sawtooth"; engOsc.frequency.value=70;
    engOsc2=c.createOscillator(); engOsc2.type="square"; engOsc2.frequency.value=36;
-   var flt=c.createBiquadFilter(); flt.type="lowpass"; flt.frequency.value=ENG_DEEP?420:900; flt.Q.value=2;
+   engOsc3=c.createOscillator(); engOsc3.type="sawtooth"; engOsc3.frequency.value=105; engOsc3.detune.value=8;
+   var flt=c.createBiquadFilter(); flt.type="lowpass"; flt.frequency.value=ENG_DEEP?420:900; flt.Q.value=2; engFlt=flt;
    engGain=c.createGain(); engGain.gain.value=0.0;
-   engOsc.connect(flt); engOsc2.connect(flt); flt.connect(engGain); engGain.connect(c.destination);
-   engOsc.start(); engOsc2.start();
+   var g3=c.createGain(); g3.gain.value=0.35;
+   engOsc.connect(flt); engOsc2.connect(flt); engOsc3.connect(g3); g3.connect(flt); flt.connect(engGain); engGain.connect(c.destination);
+   // exhaust + turbo air: looped noise, bandpass rises with revs
+   var nb=c.createBuffer(1,c.sampleRate,c.sampleRate), nd=nb.getChannelData(0);
+   for(var ni=0;ni<nd.length;ni++) nd[ni]=Math.random()*2-1;
+   engNoise=c.createBufferSource(); engNoise.buffer=nb; engNoise.loop=true;
+   var nf=c.createBiquadFilter(); nf.type="bandpass"; nf.frequency.value=600; nf.Q.value=0.8; engNoiseFlt=nf;
+   engNoiseGain=c.createGain(); engNoiseGain.gain.value=0.012;
+   engNoise.connect(nf); nf.connect(engNoiseGain); engNoiseGain.connect(c.destination);
+   engOsc.start(); engOsc2.start(); engOsc3.start(); engNoise.start();
    engGain.gain.setTargetAtTime(0.05,c.currentTime,0.08);
   }catch(e){ engOsc=null; engOsc2=null; engGain=null; }
  }
@@ -622,13 +631,21 @@
   if(!engOsc||dragMuted()) return;
   var p=Math.round(Math.max(0,Math.min(100,pct)));
   if(Math.abs(p-engLast)<2) return; engLast=p;
-  try{ var t=AC?AC.currentTime:0; if(ENG_DEEP){ engOsc.frequency.setTargetAtTime(32+p*1.45,t,0.03); engOsc2.frequency.setTargetAtTime(16+p*0.72,t,0.03); } else { engOsc.frequency.setTargetAtTime(60+p*2.6,t,0.03); engOsc2.frequency.setTargetAtTime(30+p*1.3,t,0.03); } }catch(e){}
+  try{ var t=AC?AC.currentTime:0; var base=ENG_DEEP?32+p*1.45:60+p*2.6;
+   engOsc.frequency.setTargetAtTime(base,t,0.03);
+   engOsc2.frequency.setTargetAtTime(base/2,t,0.03);
+   if(engOsc3) engOsc3.frequency.setTargetAtTime(base*1.5,t,0.03);
+   if(engFlt) engFlt.frequency.setTargetAtTime((ENG_DEEP?300:500)+p*14,t,0.05);
+   if(engNoiseFlt) engNoiseFlt.frequency.setTargetAtTime(500+p*26,t,0.06);
+   if(engNoiseGain) engNoiseGain.gain.setTargetAtTime(0.008+p*0.00045,t,0.06);
+   if(engGain) engGain.gain.setTargetAtTime(0.04+p*0.0006,t,0.06);
+  }catch(e){}
  }
  function engStop(){
   if(!engOsc) return;
-  var o=engOsc, o2=engOsc2, g=engGain;
-  try{ var t=AC?AC.currentTime:0; g.gain.setTargetAtTime(0.0001,t,0.06); setTimeout(function(){ try{o.stop();}catch(e){} try{o2.stop();}catch(e){} },350); }catch(e){}
-  engOsc=null; engOsc2=null; engGain=null; engLast=-1;
+  var o=engOsc, o2=engOsc2, o3=engOsc3, ns=engNoise, g=engGain, ng=engNoiseGain;
+  try{ var t=AC?AC.currentTime:0; g.gain.setTargetAtTime(0.0001,t,0.06); if(ng) ng.gain.setTargetAtTime(0.0001,t,0.06); setTimeout(function(){ try{o.stop();}catch(e){} try{o2.stop();}catch(e){} try{o3.stop();}catch(e){} try{ns.stop();}catch(e){} },350); }catch(e){}
+  engOsc=null; engOsc2=null; engOsc3=null; engNoise=null; engNoiseGain=null; engFlt=null; engGain=null; engLast=-1;
  }
  function thump(){ try{ tone(130,38,0.28,"sine",0.28); tone(70,30,0.4,"sine",0.2,0.02); }catch(e){} }
  function crowdRoar(){ try{ if(typeof muted!=="undefined"&&muted) return; var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return; var ctx=crowdRoar.ctx||(crowdRoar.ctx=new AC()); var dur=1.6, buf=ctx.createBuffer(1,ctx.sampleRate*dur,ctx.sampleRate), d=buf.getChannelData(0); for(var i=0;i<d.length;i++){ var t=i/d.length; d[i]=(Math.random()*2-1)*Math.sin(Math.PI*Math.min(1,t*1.15))*(0.5+0.5*Math.sin(t*40)); } var src=ctx.createBufferSource(); src.buffer=buf; var f=ctx.createBiquadFilter(); f.type="bandpass"; f.frequency.value=900; f.Q.value=0.6; var g=ctx.createGain(); g.gain.value=0.16; src.connect(f); f.connect(g); g.connect(ctx.destination); src.start(); }catch(e){} }
@@ -1014,7 +1031,7 @@
    function drawCar(car,wx,baseY,w,alpha,isYou){
     var img=cvImg(cvCarSrc(car));
     var cx=X(wx), h=w*0.42, srcH=0;
-    if(img.complete&&img.naturalWidth){ srcH=img.naturalHeight*(car.sideArt?({mc20:0.845,f40:0.93,jesko:0.93,supra:0.93}[car.id]||0.90):0.76); h=Math.min(w*srcH/img.naturalWidth,w*0.48); }
+    if(img.complete&&img.naturalWidth){ srcH=img.naturalHeight*(car.sideArt?({mc20:0.90}[car.id]||0.97):0.80); h=Math.min(w*srcH/img.naturalWidth,w*0.48); }
     var squat=0, jit=0;
     if(isYou){
      if(phase==="tree1"||phase==="tree2"||phase==="tree3"||phase==="greenwait") jit=Math.sin(tsec*70)*0.9;
@@ -1034,13 +1051,11 @@
       var wr2=w*0.056, wy2=-(w*0.056);
       (WHEEL_X[car.id]||[0.19,0.765]).forEach(function(fr){
        var cx2=-w/2+w*fr;
-       [-0.9,-0.45,0].forEach(function(off,i){
-        g.save(); g.globalAlpha=alpha*(i===2?1:0.28);
-        g.beginPath(); g.arc(cx2,wy2,wr2,0,7); g.clip();
-        g.translate(cx2,wy2); g.rotate(wx/0.34+off);
-        g.drawImage(img,0,0,img.naturalWidth,srcH,-w/2-cx2,-h-wy2,w,h);
-        g.restore();
-       });
+       g.save();
+       g.beginPath(); g.arc(cx2,wy2,wr2,0,7); g.clip();
+       g.translate(cx2,wy2); g.rotate(wx/0.34);
+       g.drawImage(img,0,0,img.naturalWidth,srcH,-w/2-cx2,-h-wy2,w,h);
+       g.restore();
       });
      }
     }
