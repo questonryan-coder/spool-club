@@ -55,7 +55,7 @@ check("king payout goes through earn()", html.includes('earn("king",kpay)'));
 check("king race: full-song A0, 0.10 reaction, no stumbles", html.includes("R.A0=solveA0(rival.zero,rival.top); R.react=0.10; R.stumbles=[];"));
 check("king button renders only via unlock", html.includes('id="king-btn"') && html.includes("kingUnlocked(ladder,week)"));
 check("garage slayer mark renders", html.includes("renderGarageKing") && html.includes("DRAG KING SLAYER"));
-check("engine: created from the STAGE tap", html.includes('phase="tree1"; ENG_DEEP=!!(pick&&pick.monster); engInit();'));
+check("engine: created from the STAGE tap", html.includes('phase="burnout"') && html.includes('ENG_DEEP=!!(pick&&pick.monster); ENG_CYL=engArchetype(pick&&pick.engine); engInit();'));
 check("engine: pitch follows needle + race", html.includes("engSet(needle);") && html.includes("engSet(pct);") && html.includes("50+P.v*0.5"));
 check("engine: stops on finish + foul", html.includes('phase="done"; clr(); engStop();') && html.includes('clr(); engStop(); phase="foul";'));
 check("feel: thump + shake + smoke at launch", html.includes("thump(); dragShakeSmoke();") && html.includes("@keyframes dragshake") && html.includes('className="smoke"'));
@@ -64,7 +64,7 @@ check("win/lose stings wired", html.includes("winSting();") && html.includes("lo
 check("easter eggs untouched: starman hook", html.includes("maybeStarman();") && html.includes('starman.races===3'));
 check("easter eggs untouched: roadster hook", html.includes("roadster.runs=(roadster.runs||0)+1;") && html.includes("maybeRoadster();"));
 check("no new storage keys beyond v6 pair + existing", !html.includes("spoolclub_bestet2") && html.includes('load("spoolclub_bestet",{})'));
-check("SW bumped to v78", sw.includes("spoolclub-v78"));
+check("SW bumped to v79", sw.includes("spoolclub-v79"));
 
 console.log(fails === 0 ? "ALL DRAG V6 TESTS PASSED" : fails + " FAILURES");
 process.exit(fails ? 1 : 0);
