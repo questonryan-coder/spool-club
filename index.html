@@ -1030,8 +1030,8 @@
     else { g.fillStyle="#39445c"; g.fillRect(-w/2,-h*0.6,w,h*0.6); }
     // spinning wheel discs on true side-profile art
     if(car.sideArt){
-     var wr=w*0.066, wy=-wr*0.92;
-     [ -w/2+w*0.1025+w*0.0725, -w/2+w*0.7515+w*0.0725 ].forEach(function(wx2){
+     var wr=w*0.055, wy=-(wr+h*0.10);
+     [ -w/2+w*0.19, -w/2+w*0.765 ].forEach(function(wx2){
       g.save(); g.translate(wx2,wy);
       g.fillStyle="#101216"; g.beginPath(); g.arc(0,0,wr,0,7); g.fill();
       g.strokeStyle="#9aa6b5"; g.lineWidth=1.6; g.beginPath(); g.arc(0,0,wr*0.82,0,7); g.stroke();
