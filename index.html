@@ -1028,20 +1028,6 @@
     if(mirror){ g.scale(-1,1); }
     if(img.complete&&img.naturalWidth) g.drawImage(img,-w/2,-h,w,h);
     else { g.fillStyle="#39445c"; g.fillRect(-w/2,-h*0.6,w,h*0.6); }
-    // spinning wheel discs on true side-profile art
-    if(car.sideArt){
-     var wr=w*0.055, wy=-(wr+h*0.10);
-     [ -w/2+w*0.19, -w/2+w*0.765 ].forEach(function(wx2){
-      g.save(); g.translate(wx2,wy);
-      g.fillStyle="#101216"; g.beginPath(); g.arc(0,0,wr,0,7); g.fill();
-      g.strokeStyle="#9aa6b5"; g.lineWidth=1.6; g.beginPath(); g.arc(0,0,wr*0.82,0,7); g.stroke();
-      g.rotate((wx/0.34));
-      g.strokeStyle="#c3ccd8"; g.lineWidth=2;
-      for(var sp=0;sp<5;sp++){ var a=sp*Math.PI*2/5; g.beginPath(); g.moveTo(0,0); g.lineTo(Math.cos(a)*wr*0.8,Math.sin(a)*wr*0.8); g.stroke(); }
-      g.fillStyle="#f5c542"; g.beginPath(); g.arc(0,0,wr*0.18,0,7); g.fill();
-      g.restore();
-     });
-    }
     g.restore();
     return {cx:cx,h:h,w:w};
    }
