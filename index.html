@@ -30,7 +30,7 @@
  .smoke{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(220,226,235,.55) 0%,rgba(220,226,235,0) 70%);pointer-events:none;z-index:3}
  .draglane{background-color:#0d1015;background-image:repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.08) 46px 50px),linear-gradient(180deg,rgba(160,175,200,.4) 0 3px,rgba(160,175,200,.12) 3px 6px,transparent 6px),linear-gradient(180deg,transparent 72%,rgba(245,197,66,.28) 72%,rgba(245,197,66,.28) 76%,transparent 76%),linear-gradient(180deg,#10131a 0%,#0c0f14 55%,#171b24 100%)}
  .speedlines{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;background:repeating-linear-gradient(90deg,transparent 0 34px,rgba(180,210,255,.20) 34px 36px,transparent 36px 72px)}
-  .photowheel{position:absolute;bottom:0%;width:16%;aspect-ratio:1;border-radius:50%;pointer-events:none;mix-blend-mode:screen;opacity:.95;background:repeating-conic-gradient(from 0deg,rgba(245,220,160,.95) 0deg 16deg,rgba(0,0,0,0) 16deg 72deg);-webkit-mask-image:radial-gradient(circle,#000 0 12%,transparent 16%,#000 22%,#000 47%,transparent 52%);mask-image:radial-gradient(circle,#000 0 12%,transparent 16%,#000 22%,#000 47%,transparent 52%)}
+  .photowheel{position:absolute;bottom:0%;width:14.5%;aspect-ratio:1;border-radius:50%;pointer-events:none;opacity:.88;background:repeating-conic-gradient(from 0deg,rgba(230,236,245,.95) 0deg 15deg,rgba(20,22,28,.25) 15deg 72deg);-webkit-mask-image:radial-gradient(circle,#000 0 14%,transparent 18%,#000 26%,#000 48%,transparent 52%);mask-image:radial-gradient(circle,#000 0 14%,transparent 18%,#000 26%,#000 48%,transparent 52%)}
  .nosflame{position:absolute;top:50%;width:56px;height:16px;transform:translateY(-50%);pointer-events:none;z-index:2;background:radial-gradient(ellipse at right,rgba(255,255,255,.95) 0%,rgba(120,200,255,.85) 30%,rgba(46,124,246,.55) 58%,rgba(46,124,246,0) 78%);border-radius:50%}
  @keyframes callpop{0%{transform:scale(1.14)}100%{transform:scale(1)}}
  .callpop{animation:callpop .28s ease-out}
@@ -798,8 +798,8 @@
   // car") — studio art back in the scene until per-car side-profile art lands.
   var NOSE_RIGHT={gto288:1,xj220:1,r32:1,r34:1,rx7:1,gto3000:1,f488:1,m4:1,turbos992:1,stagea:1,legacyb4:1,alpina:1,mc20:1,s8:1,venomf5:1,sho:1,crxdrag:1,nightforge:1};
   function markerHTML(c,ghost,uid){
-   if(c.sideArt) return '<div style="position:relative;'+(ghost?'opacity:.42;':'')+'"><img src="'+c.sideArt+'" alt="" style="width:100%;height:auto;display:block"><div class="photowheel" style="left:9.5%"></div><div class="photowheel" style="left:74.4%"></div></div>';
-   if(c.art) return '<div style="position:relative;'+(ghost?'opacity:.42;':'')+'"><img src="art/cut/'+c.id+'.png?v=47" alt="" style="width:100%;height:auto;display:block;'+(NOSE_RIGHT[c.id]?'':'transform:scaleX(-1);')+'"><div class="photowheel" style="left:9%"></div><div class="photowheel" style="left:75%"></div></div>';
+   if(c.sideArt) return '<div style="position:relative;'+(ghost?'opacity:.42;':'')+'"><img src="'+c.sideArt+'" alt="" style="width:100%;height:auto;display:block"><div class="photowheel" style="left:10.25%"></div><div class="photowheel" style="left:75.15%"></div></div>';
+   if(c.art) return '<div style="position:relative;'+(ghost?'opacity:.42;':'')+'"><img src="art/cut/'+c.id+'.png?v=47" alt="" style="width:100%;height:auto;display:block;'+(NOSE_RIGHT[c.id]?'':'transform:scaleX(-1);')+'"></div>';
    return '<div style="'+(ghost?'opacity:.42;':'')+'">'+svgCar(c,uid||"car")+'</div>';
   }
   var CARW_YOU=202, CARW_RIV=170;
@@ -830,6 +830,27 @@
    var deg=(x/0.34)*57.2958;
    var ws=host.querySelectorAll(".wheelspin,.photowheel");
    for(var i=0;i<ws.length;i++) ws[i].style.transform="rotate("+deg.toFixed(1)+"deg)";
+  }
+  // v9 camera: your car holds frame, the world rushes past.
+  function camPlace(){
+   var scene=el("drag-scene"); if(!scene||!P) return;
+   var W=scene.clientWidth||360, ppm=W/118;
+   var anchor=Math.min(0.34*W, 14+P.x*ppm*0.92);
+   function place(id,x,w){ var e=el(id); if(e) e.style.left=(anchor+(x-P.x)*ppm-w*0.5)+"px"; }
+   place("drag-you",P.x,CARW_YOU);
+   place("drag-riv",R.x,CARW_RIV);
+   if(G) place("drag-ghost",G.x,CARW_YOU);
+   var fin=el("sc-finish"); if(fin) fin.style.left=(anchor+(DIST-P.x)*ppm)+"px";
+   var boards=el("sc-boards");
+   if(boards){
+    if(!boards.firstChild){
+     var bh="";
+     for(var i=0;i<SPLITS.length;i++) bh+='<div class="sc-board" data-d="'+SPLITS[i][0]+'" style="position:absolute;top:0;transform:translateX(-50%);background:#0d1015;border:1px solid #f5c542;color:#f5c542;font-size:10px;font-weight:800;padding:1px 5px;border-radius:4px;white-space:nowrap">'+SPLITS[i][1]+'</div>';
+     boards.innerHTML=bh;
+    }
+    var bs=boards.children;
+    for(var j=0;j<bs.length;j++){ var d=parseFloat(bs[j].getAttribute("data-d")); bs[j].style.left=(anchor+(d-P.x)*ppm)+"px"; }
+   }
   }
   function ticksHTML(){
    var t='<div style="position:absolute;top:0;bottom:0;left:4.5%;width:1px;background:#2a3038"></div><div style="position:absolute;top:0;bottom:0;left:25%;width:1px;background:#2a3038"></div><div style="position:absolute;top:0;bottom:0;left:50%;width:1px;background:#2a3038"></div><div style="position:absolute;top:0;bottom:0;left:75.8%;width:1px;background:#2a3038"></div><div style="position:absolute;right:0;top:0;bottom:0;width:10px;background:repeating-conic-gradient(#e8e8e8 0% 25%,#14161c 0% 50%);background-size:8px 8px;opacity:.85"></div>';
@@ -885,7 +906,9 @@
    h+='<div id="sc-crowd" style="position:absolute;top:0;left:0;right:0;height:42px;background-image:radial-gradient(circle,#c8b8a0 1.6px,transparent 1.7px),radial-gradient(circle,#8fa3c0 1.6px,transparent 1.7px),radial-gradient(circle,#b08a8a 1.6px,transparent 1.7px);background-size:14px 11px,17px 13px,19px 15px;opacity:.7"></div>';
    h+='<div style="position:absolute;top:42px;left:0;right:0;height:20px;background:repeating-linear-gradient(90deg,#101623 0 118px,#16203a 118px 236px);overflow:hidden"><span id="sc-banner-in" style="display:inline-block;color:#f5c542;font-size:12px;font-weight:800;letter-spacing:2px;line-height:20px;white-space:nowrap">SPOOL CLUB \u2726 QUARTER MILE \u2726 SPOOL CLUB \u2726 QUARTER MILE \u2726 SPOOL CLUB \u2726 QUARTER MILE \u2726 SPOOL CLUB \u2726 QUARTER MILE \u2726 </span></div>';
    h+='<div style="position:absolute;top:62px;left:0;right:0;height:7px;background:linear-gradient(180deg,#a8b4c6,#5c6675)"></div>';
-   h+='<div style="position:absolute;top:69px;left:0;right:0;bottom:0;background:linear-gradient(180deg,#232833,#191d26 55%,#12151d)">'+ticksHTML()+'</div>';
+   h+='<div style="position:absolute;top:69px;left:0;right:0;bottom:0;background:linear-gradient(180deg,#232833,#191d26 55%,#12151d)"></div>';
+   h+='<div id="sc-boards" style="position:absolute;top:66px;left:0;right:0;height:26px;overflow:hidden;pointer-events:none"></div>';
+   h+='<div id="sc-finish" style="position:absolute;top:69px;bottom:0;width:12px;left:110%;background:repeating-conic-gradient(#e8e8e8 0% 25%,#14161c 0% 50%);background-size:9px 9px;opacity:.9;z-index:2"></div>';
    h+='<div id="sc-divider" style="position:absolute;left:0;right:0;bottom:66px;height:4px;background:repeating-linear-gradient(90deg,#f5c542 0 34px,transparent 34px 64px);opacity:.75"></div>';
    h+='<div id="drag-speedlines" class="speedlines"></div>';
    h+='<div style="position:absolute;left:8px;top:74px;z-index:6;background:rgba(8,10,14,.72);border:1px solid #2a3038;border-radius:8px;padding:5px 7px;text-align:center;line-height:1.15"><span id="dtS1" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 2px;background:#262b33"></span><span id="dtS2" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 2px;background:#262b33"></span><br><span id="dt1" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33"></span><br><span id="dt2" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33"></span><br><span id="dt3" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33"></span><br><span id="dtg" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33"></span><span id="dtR" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33"></span></div>';
@@ -963,9 +986,7 @@
    stepRacer(P,t,dt); stepRacer(R,t,dt); if(G) stepRacer(G,t,dt);
    // rival stumbles
    R.stumbles.forEach(function(s){ if(!s.done && t>=s.at){ s.done=true; R.dragF=(trackToday==="WET"?0.78:0.85); R.dragTill=t+0.45; } });
-   setPos(el("drag-you"),P.x,CARW_YOU);
-   setPos(el("drag-riv"),R.x,CARW_RIV);
-   if(G) setPos(el("drag-ghost"),G.x,CARW_YOU);
+   camPlace();
    // --- v7 race-day show: live HUD, scrolling track, announcer ---
    var mphNow=Math.round(P.v*2.23694);
    if(mphNow!==hudMph){ hudMph=mphNow; var mh=el("drag-mph"); if(mh) mh.textContent=mphNow; }
@@ -973,9 +994,9 @@
    var gapTxt=!P.launched?"—":(Math.abs(gapL)<0.3?"\u2696\uFE0F DEAD EVEN":(gapL>0?"\u25B2 AHEAD "+gapL.toFixed(1)+" lengths":"\u25BC BEHIND "+Math.abs(gapL).toFixed(1)+" lengths"));
    if(gapTxt!==hudGap){ hudGap=gapTxt; var gh=el("drag-gap"); if(gh){ gh.textContent=gapTxt; gh.style.color=Math.abs(gapL)<0.3?"#f5c542":(gapL>0?"#37d67a":"#e5484d"); } }
    // --- v8 scene: parallax crowd/banners/divider + spinning wheels ---
-   var crowd=el("sc-crowd"); if(crowd) crowd.style.backgroundPosition=(-(P.x*0.55))+"px 0,"+(-(P.x*0.55)+5)+"px 4px,"+(-(P.x*0.55)+9)+"px 7px";
-   var ban=el("sc-banner-in"); if(ban){ var bw=ban.scrollWidth/4||236; ban.style.transform="translateX("+(-((P.x*1.35)%bw)).toFixed(1)+"px)"; }
-   var div=el("sc-divider"); if(div) div.style.backgroundPosition=(-(P.x*3.4))+"px 0";
+   var crowd=el("sc-crowd"); if(crowd) crowd.style.backgroundPosition=(-(P.x*1.1))+"px 0,"+(-(P.x*1.1)+5)+"px 4px,"+(-(P.x*1.1)+9)+"px 7px";
+   var ban=el("sc-banner-in"); if(ban){ var bw=ban.scrollWidth/4||236; ban.style.transform="translateX("+(-((P.x*2.6)%bw)).toFixed(1)+"px)"; }
+   var div=el("sc-divider"); if(div) div.style.backgroundPosition=(-(P.x*7.5))+"px 0";
    spinWheels("drag-you",P.x); spinWheels("drag-riv",R.x); if(G) spinWheels("drag-ghost",G.x);
    // launch squat + speed vibration
    var sq=P.launched?Math.max(0,1.6*(1-simT/0.7)):0;
@@ -984,7 +1005,7 @@
    var sqR=R.launched?Math.max(0,1.6*(1-(simT-R.react)/0.7)):0;
    var jitR=R.launched?Math.sin(simT*43+2)*Math.min(1.4,R.v*0.02):0;
    var rivEl=el("drag-riv"); if(rivEl) rivEl.style.transform="translateY("+jitR.toFixed(2)+"px) rotate("+(-sqR).toFixed(2)+"deg)";
-   var sl=el("drag-speedlines"); if(sl){ sl.style.opacity=mphNow>85?Math.min(1,(mphNow-85)/60):0; sl.style.backgroundPosition=(-(P.x*6))+"px 0"; }
+   var sl=el("drag-speedlines"); if(sl){ sl.style.opacity=mphNow>45?Math.min(1,(mphNow-45)/55):0; sl.style.backgroundPosition=(-(P.x*11))+"px 0"; }
    for(var ci=0;ci<SPLITS.length-1;ci++){
     var cd=SPLITS[ci][0], cl=SPLITS[ci][1];
     if(!callFlags[cl]&&Math.max(P.x,R.x)>=cd){ callFlags[cl]=true; splitCall(cl); }
@@ -1112,9 +1133,7 @@
    msg+=slipHTML(win,mov,lengths);
    var finPX=P.x, finRX=R.x, finGX=G?G.x:-1;
    keepRival=true; render(msg); keepRival=false;
-   setPos(el("drag-you"),finPX,CARW_YOU);
-   setPos(el("drag-riv"),finRX,CARW_RIV);
-   if(G) setPos(el("drag-ghost"),finGX,CARW_YOU);
+   camPlace();
    var b=el("drag-btn"); if(b) b.textContent="RACE AGAIN";
    var ce2=el("st-coins"); if(ce2) ce2.textContent=coins.bal;
   }
