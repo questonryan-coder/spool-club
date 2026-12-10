@@ -1038,8 +1038,8 @@
        if(mph>35){ // motion blur: dark disc, faint rim ring, hub
         g.save();
         var grd=g.createRadialGradient(cx2,wy2,wr2*0.15,cx2,wy2,wr2);
-        grd.addColorStop(0,"rgba(130,138,152,.95)"); grd.addColorStop(0.25,"rgba(52,58,70,.95)");
-        grd.addColorStop(0.7,"rgba(22,25,32,.97)"); grd.addColorStop(1,"rgba(10,11,15,.98)");
+        grd.addColorStop(0,"rgba(58,64,76,.96)"); grd.addColorStop(0.45,"rgba(30,34,44,.97)");
+        grd.addColorStop(0.8,"rgba(16,18,24,.98)"); grd.addColorStop(1,"rgba(8,9,12,.98)");
         g.fillStyle=grd; g.beginPath(); g.arc(cx2,wy2,wr2,0,7); g.fill();
         g.strokeStyle="rgba(190,198,212,.35)"; g.lineWidth=1.4;
         g.beginPath(); g.arc(cx2,wy2,wr2*0.82,0,7); g.stroke();
