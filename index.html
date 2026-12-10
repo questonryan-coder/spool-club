@@ -1077,13 +1077,14 @@
      if(car.sideArt){
       var WHEEL_X={biturbo:[0.25,0.76],callaway:[0.24,0.73],f40:[0.24,0.73],gto288:[0.22,0.72],jesko:[0.19,0.76],mc20:[0.19,0.76],p959:[0.30,0.68],raptor:[0.33,0.64],supra:[0.23,0.77]};
       var WHEEL_CY={biturbo:0.759,callaway:0.784,f40:0.852,gto288:0.797,jesko:0.842,mc20:0.823,p959:0.857,raptor:0.832,supra:0.830};
-      var wr2=w*0.040, wy2=-h*(1-(WHEEL_CY[car.id]||0.85)/cropF);
-      (WHEEL_X[car.id]||[0.19,0.765]).forEach(function(fr){
+      var wy2=-h*(1-(WHEEL_CY[car.id]||0.85)/cropF), wd=w*0.112;
+      (WHEEL_X[car.id]||[0.19,0.765]).forEach(function(fr,wi){
        var cx2=-w/2+w*fr;
+       var spr=cvImg("art/wheel/"+car.id+wi+".png?v=73");
        g.save();
-       g.beginPath(); g.arc(cx2,wy2,wr2,0,7); g.clip();
        g.translate(cx2,wy2); g.rotate(wx/0.34);
-       g.drawImage(img,0,0,img.naturalWidth,srcH,-w/2-cx2,-h-wy2,w,h);
+       if(spr.complete&&spr.naturalWidth) g.drawImage(spr,-wd/2,-wd/2,wd,wd);
+       else { g.fillStyle="#0a0b0f"; g.beginPath(); g.arc(0,0,wd/2,0,7); g.fill(); }
        g.restore();
       });
      }
