@@ -1032,25 +1032,15 @@
      if(car.sideArt){
       var WHEEL_X={biturbo:[0.25,0.76],callaway:[0.24,0.73],f40:[0.24,0.73],gto288:[0.22,0.72],jesko:[0.19,0.76],mc20:[0.19,0.76],p959:[0.30,0.68],raptor:[0.33,0.64],supra:[0.23,0.77]};
       var wr2=w*0.056, wy2=-(w*0.056);
-      var mph=((isYou?(P?P.v:0):(R?R.v:0))*2.237);
       (WHEEL_X[car.id]||[0.19,0.765]).forEach(function(fr){
        var cx2=-w/2+w*fr;
-       if(mph>35){ // motion blur: dark disc, faint rim ring, hub
-        g.save();
-        var grd=g.createRadialGradient(cx2,wy2,wr2*0.15,cx2,wy2,wr2);
-        grd.addColorStop(0,"rgba(58,64,76,.96)"); grd.addColorStop(0.45,"rgba(30,34,44,.97)");
-        grd.addColorStop(0.8,"rgba(16,18,24,.98)"); grd.addColorStop(1,"rgba(8,9,12,.98)");
-        g.fillStyle=grd; g.beginPath(); g.arc(cx2,wy2,wr2,0,7); g.fill();
-        g.strokeStyle="rgba(190,198,212,.35)"; g.lineWidth=1.4;
-        g.beginPath(); g.arc(cx2,wy2,wr2*0.82,0,7); g.stroke();
-        g.restore();
-       } else {
-        g.save();
+       [-0.9,-0.45,0].forEach(function(off,i){
+        g.save(); g.globalAlpha=alpha*(i===2?1:0.28);
         g.beginPath(); g.arc(cx2,wy2,wr2,0,7); g.clip();
-        g.translate(cx2,wy2); g.rotate(wx/0.34);
+        g.translate(cx2,wy2); g.rotate(wx/0.34+off);
         g.drawImage(img,0,0,img.naturalWidth,srcH,-w/2-cx2,-h-wy2,w,h);
         g.restore();
-       }
+       });
       });
      }
     }
