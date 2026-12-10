@@ -161,7 +161,7 @@ const CARS = [
  {id:"mc20", val:180, name:"Maserati MC20", years:"2021–present", set:"euro", rarity:"Epic",
   engine:"3.0L twin-turbo V6 (Nettuno)", hp:621, tq:538, zero:2.9, top:202,
   story:"Maserati's comeback supercar, with an F1-derived pre-chamber ignition system in a twin-turbo V6 it designed itself. Butterfly doors, carbon tub, 202 mph — Modena is back.",
-  auction:{q:"Where do used MC20s trade today?", options:["$165–195k","$215–245k","$280k+"], correct:0, note:"Depreciation hit hard: clean coupes under $200k make it the exotic bargain of the moment."}, art:"art/mc20.jpg"},
+  auction:{q:"Where do used MC20s trade today?", options:["$165–195k","$215–245k","$280k+"], correct:0, note:"Depreciation hit hard: clean coupes under $200k make it the exotic bargain of the moment."}, art:"art/mc20.jpg", sideArt:"art/side/mc20.png?v=58"},
  {id:"giulia", val:43, name:"Alfa Romeo Giulia Quadrifoglio", years:"2017–2024", set:"euro", rarity:"Rare",
   engine:"2.9L twin-turbo V6", hp:505, tq:443, zero:3.8, top:191,
   story:"A Ferrari-derived twin-turbo V6 in a family sedan — the engine is a California T's V8 with two cylinders lopped off. 191 mph, four doors, endless Italian drama.",
