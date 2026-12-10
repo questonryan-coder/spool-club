@@ -885,7 +885,7 @@
    var t='<div style="position:absolute;top:0;bottom:0;left:4.5%;width:1px;background:#2a3038"></div><div style="position:absolute;top:0;bottom:0;left:25%;width:1px;background:#2a3038"></div><div style="position:absolute;top:0;bottom:0;left:50%;width:1px;background:#2a3038"></div><div style="position:absolute;top:0;bottom:0;left:75.8%;width:1px;background:#2a3038"></div><div style="position:absolute;right:0;top:0;bottom:0;width:10px;background:repeating-conic-gradient(#e8e8e8 0% 25%,#14161c 0% 50%);background-size:8px 8px;opacity:.85"></div>';
    return t;
   }
-  var phase="idle", gear=0, reactMs=-1, launchNote="", needle=0, oscDir=1, raf=null, timers=[], keepRival=false;
+  var phase="idle", gear=0, shiftStreak=0, reactMs=-1, launchNote="", needle=0, oscDir=1, raf=null, timers=[], keepRival=false;
   var callFlags={}, hudMph=-1, hudGap="";
   function announcer(txt){ var c=el("drag-call"); if(!c) return; c.textContent=txt; c.classList.remove("callpop"); void c.offsetWidth; c.classList.add("callpop"); }
   function splitCall(label){
@@ -1044,7 +1044,17 @@
     var mirror=!car.sideArt&&!NOSE_RIGHT[car.id];
     if(mirror){ g.scale(-1,1); }
     if(img.complete&&img.naturalWidth){
+     // wet-track reflection
+     g.save(); g.globalAlpha=alpha*0.16; g.translate(0,2); g.scale(1,-0.42);
+     g.drawImage(img,0,0,img.naturalWidth,srcH,-w/2,-h,w,h); g.restore();
      g.drawImage(img,0,0,img.naturalWidth,srcH,-w/2,-h,w,h);
+     // headlight + taillight glow
+     var hg=g.createRadialGradient(w*0.46,-h*0.42,1,w*0.46,-h*0.42,w*0.16);
+     hg.addColorStop(0,"rgba(255,244,200,.55)"); hg.addColorStop(1,"rgba(255,244,200,0)");
+     g.fillStyle=hg; g.beginPath(); g.arc(w*0.46,-h*0.42,w*0.16,0,7); g.fill();
+     var tg=g.createRadialGradient(-w*0.47,-h*0.45,1,-w*0.47,-h*0.45,w*0.10);
+     tg.addColorStop(0,"rgba(255,60,60,.5)"); tg.addColorStop(1,"rgba(255,60,60,0)");
+     g.fillStyle=tg; g.beginPath(); g.arc(-w*0.47,-h*0.45,w*0.10,0,7); g.fill();
      // spin the car's OWN wheels: rotate a circular clip of the original art
      if(car.sideArt){
       var WHEEL_X={biturbo:[0.25,0.76],callaway:[0.24,0.73],f40:[0.24,0.73],gto288:[0.22,0.72],jesko:[0.19,0.76],mc20:[0.19,0.76],p959:[0.30,0.68],raptor:[0.33,0.64],supra:[0.23,0.77]};
@@ -1253,10 +1263,10 @@
    try{ tone(1500,900,0.07,"square",0.03); }catch(e){}
    var bar=el("drag-rpm"); var pct=bar?parseFloat(bar.style.width||"0"):100;
    var z=shiftZone(pick,gear), note, now=performance.now();
-   if(auto){ P.dragF=0.78; P.dragTill=simT+0.7*penMul; note="\u{1F4A5} REDLINE \u2014 the car falls flat"; }
-   else if(pct>=z[0]&&pct<=z[1]){ P.dragF=1.18; P.dragTill=simT+0.4; note="\u2728 PERFECT SHIFT \u2014 it surges"; var bd=el("drag-body"); if(bd){ bd.classList.remove("dragshake"); void bd.offsetWidth; bd.classList.add("dragshake"); setTimeout(function(){ bd.classList.remove("dragshake"); },320); } }
-   else if(pct>=z[0]-18&&pct<=z[1]+7){ P.dragF=0.94; P.dragTill=simT+0.5*penMul; note="Good shift \u2014 a small stumble"; }
-   else { P.dragF=0.80; P.dragTill=simT+0.6*penMul; note="\u{1F422} SHORT-SHIFTED \u2014 it bogs"; }
+   if(auto){ shiftStreak=0; P.dragF=0.78; P.dragTill=simT+0.7*penMul; note="\u{1F4A5} REDLINE \u2014 the car falls flat"; }
+   else if(pct>=z[0]&&pct<=z[1]){ shiftStreak=(shiftStreak||0)+1; P.dragF=1.18+Math.min(0.08,(shiftStreak-1)*0.04); P.dragTill=simT+0.4; note="\u2728 PERFECT SHIFT"+(shiftStreak>1?" \u00d7"+shiftStreak+" STREAK":"")+" \u2014 it surges"; var bd=el("drag-body"); if(bd){ bd.classList.remove("dragshake"); void bd.offsetWidth; bd.classList.add("dragshake"); setTimeout(function(){ bd.classList.remove("dragshake"); },320); } }
+   else if(pct>=z[0]-18&&pct<=z[1]+7){ shiftStreak=0; P.dragF=0.94; P.dragTill=simT+0.5*penMul; note="Good shift \u2014 a small stumble"; }
+   else { shiftStreak=0; P.dragF=0.80; P.dragTill=simT+0.6*penMul; note="\u{1F422} SHORT-SHIFTED \u2014 it bogs"; }
    try{ var sc2=el("drag-scene"), y2=el("drag-you"); if(sc2&&y2&&!auto){ var fl2=document.createElement("div"); fl2.className="shiftflame"; fl2.style.left=(y2.offsetLeft-58)+"px"; fl2.style.bottom="16px"; fl2.style.background=(pct>=z[0]&&pct<=z[1])?"radial-gradient(ellipse at right,#cfe8ff 0%,#2e7cf6 45%,transparent 75%)":"radial-gradient(ellipse at right,#ffe9b0 0%,#f58a23 45%,transparent 75%)"; sc2.appendChild(fl2); setTimeout(function(){ if(fl2.parentNode) fl2.parentNode.removeChild(fl2); },320); } }catch(e){}
    cvShiftFlame=performance.now()/1000; cvShiftPerfect=(pct>=z[0]&&pct<=z[1]);
    gear++; sweepStart=0; sweepSim=-1;
@@ -1430,7 +1440,7 @@
   renderGarageRoadster();
   function onTap(){
    if(phase==="idle"||phase==="done"||phase==="foul"){
-    clr(); gear=0; reactMs=-1; nosUsed=false; nosNote=""; needle=30; oscDir=1; greenAt=0; keepRival=false; phase="tree1"; ENG_DEEP=!!(pick&&pick.monster); engInit();
+    clr(); gear=0; shiftStreak=0; reactMs=-1; nosUsed=false; nosNote=""; needle=30; oscDir=1; greenAt=0; keepRival=false; phase="tree1"; ENG_DEEP=!!(pick&&pick.monster); engInit();
     render("Staged\u2026 hold the needle in the launch zone, launch on GREEN.");
     var sy=el("drag-you"); if(sy) sy.classList.add("staging");
     maybeStarman();
