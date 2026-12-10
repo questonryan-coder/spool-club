@@ -966,10 +966,13 @@
    if(cv.width!==Math.round(W*dpr)){ cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); }
    var g=cv.getContext("2d"); g.setTransform(dpr,0,0,dpr,0,0);
    var px=P?P.x:0, rx=R?R.x:0, gx=G?G.x:-999;
-   var ppm=W/118, anchor=Math.min(0.34*W,14+px*ppm*0.92);
-   function X(wx){ return anchor+(wx-px)*ppm; }
    var racingNow=(phase==="racing");
    var mph=(P&&racingNow)?P.v*2.23694:0;
+   var nitroKick=(P&&P.boostTill>simT&&P.launched)?1:0;
+   var fov=118+Math.min(70,mph*0.45)+nitroKick*26;
+   var ppm=W/fov, anchor=Math.min(0.34*W,14+px*ppm*0.92);
+   function X(wx){ return anchor+(wx-px)*ppm; }
+   if(racingNow&&mph>55){ var sh=Math.min(2.2,(mph-55)/45)+nitroKick*1.2; g.translate((Math.random()-0.5)*sh,(Math.random()-0.5)*sh*0.6); }
    // sky: dusk
    var sky=g.createLinearGradient(0,0,0,86);
    sky.addColorStop(0,"#0a1430"); sky.addColorStop(0.55,"#1b2a52"); sky.addColorStop(1,"#4a3a5e");
@@ -1132,8 +1135,9 @@
    }
    // vignette
    var vg=g.createRadialGradient(W/2,H/2,H*0.42,W/2,H/2,W*0.72);
-   vg.addColorStop(0,"rgba(0,0,0,0)"); vg.addColorStop(1,"rgba(0,0,0,.38)");
+   vg.addColorStop(0,"rgba(0,0,0,0)"); vg.addColorStop(1,"rgba(0,0,0,"+(0.38+Math.min(0.3,mph/500))+")");
    g.fillStyle=vg; g.fillRect(0,0,W,H);
+   if(nitroKick){ var ng=g.createRadialGradient(W/2,H/2,H*0.3,W/2,H/2,W*0.75); ng.addColorStop(0,"rgba(80,160,255,0)"); ng.addColorStop(1,"rgba(80,160,255,.30)"); g.fillStyle=ng; g.fillRect(0,0,W,H); }
   }
   function render(msg){
    if(!keepRival) pickRival();
