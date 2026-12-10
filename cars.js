@@ -1,15 +1,15 @@
 // SPOOL CLUB — car database. Specs are factory figures; auction notes are notable public sales, rounded.
 const CARS = [
  // ===== THE PIONEERS (pre-1990 + the bridge) =====
- {id:"biturbo", val:12, art:"art/biturbo.jpg", name:"Maserati Biturbo", years:"1981–1988", set:"pioneers", rarity:"Rare",
+ {id:"biturbo", sideArt:"art/side/biturbo.png?v=57", val:12, art:"art/biturbo.jpg", name:"Maserati Biturbo", years:"1981–1988", set:"pioneers", rarity:"Rare",
   engine:"2.0L twin-turbo V6", hp:180, tq:186, zero:6.3, top:134,
   story:"The first production twin-turbo car ever sold. Two tiny IHI turbos on a V6 in 1981 — Maserati bet the company on boost, and the whole industry followed.",
   auction:{q:"What does a clean Biturbo coupe change hands for today?", options:["Under $25k","$60–90k","$150k+"], correct:0, note:"Still one of the cheapest ways into twin-turbo history — good coupes trade under $25k."}},
- {id:"gto288", val:3400, art:"art/gto288.jpg", name:"Ferrari 288 GTO", years:"1984–1987", set:"pioneers", rarity:"Legendary",
+ {id:"gto288", sideArt:"art/side/gto288.png?v=57", val:3400, art:"art/gto288.jpg", name:"Ferrari 288 GTO", years:"1984–1987", set:"pioneers", rarity:"Legendary",
   engine:"2.9L twin-turbo V8", hp:395, tq:366, zero:4.7, top:189,
   story:"Built to go Group B racing that never happened. 272 cars, twin turbos, and the direct ancestor of the F40 — the car that started Ferrari's supercar line.",
   auction:{q:"Top public sale for a 288 GTO?", options:["$1–1.5M","$2–2.5M","$3.5M+"], correct:2, note:"A 288 GTO sold for $3.7M at auction in 2022 — the F40's father now out-earns most F40s."}},
- {id:"p959", val:2100, name:"Porsche 959", years:"1986–1993", set:"pioneers", rarity:"Legendary",
+ {id:"p959", sideArt:"art/side/p959.png?v=57", val:2100, name:"Porsche 959", years:"1986–1993", set:"pioneers", rarity:"Legendary",
   engine:"2.85L twin-turbo flat-6", hp:444, tq:369, zero:3.5, top:197,
   story:"Sequential twin turbos, all-wheel drive, tire-pressure monitoring — in 1986. The 959 was a computer with a Porsche badge, and it rewrote what a supercar was.",
   auction:{q:"What did the record 959 sale reach?", options:["$800k–1M","$1.5–1.9M","$2.5M+"], correct:1, note:"A 959 Sport brought about $1.7M — rare air for a car Porsche built just 337 of."}, art:"art/p959.jpg"},
@@ -17,7 +17,7 @@ const CARS = [
   engine:"2.9L twin-turbo V8", hp:471, tq:424, zero:3.8, top:201,
   story:"The last car Enzo Ferrari signed off. No ABS, no power steering, no mercy — two turbos, a wing, and the loudest goodbye in automotive history.",
   auction:{q:"Top public sale for an F40?", options:["$1–1.5M","$1.8–2.4M","$3M+"], correct:2, note:"Low-mile F40s have cleared $3.3M. The poster car became a blue-chip asset."}},
- {id:"callaway", val:55, name:"Callaway SledgeHammer Corvette", years:"1988 (one-off)", set:"pioneers", rarity:"Legendary",
+ {id:"callaway", sideArt:"art/side/callaway.png?v=57", val:55, name:"Callaway SledgeHammer Corvette", years:"1988 (one-off)", set:"pioneers", rarity:"Legendary",
   engine:"5.7L twin-turbo V8", hp:880, tq:772, zero:3.9, top:255,
   story:"In October 1988 this twin-turbo Corvette ran 254.76 mph at Ohio's TRC and drove home. America's answer to the Europeans — built in Connecticut, faster than all of them.",
   auction:{q:"What did the SledgeHammer sell for at auction in 2021?", options:["$180–280k","$450–600k","$900k+"], correct:1, note:"It brought $550,000 — a bargain per mph, and a one-of-one piece of American speed history."}, art:"art/callaway.jpg"},
