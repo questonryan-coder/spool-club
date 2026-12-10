@@ -27,6 +27,15 @@
  #drop-card,#bonus-slot,#battle,#drag-body,#garage,#pitcrew,#vault,#pricestreak-body{scroll-margin-top:56px}
  @keyframes dragshake{0%{transform:translate(0,0)}25%{transform:translate(1.5px,-1px)}50%{transform:translate(-1.5px,1px)}75%{transform:translate(1px,1px)}100%{transform:translate(0,0)}}
  .dragshake{animation:dragshake .25s ease-in-out}
+ @keyframes stageTremble{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-1px) rotate(-.25deg)}50%{transform:translateY(0) rotate(.15deg)}75%{transform:translateY(-1.4px) rotate(-.35deg)}}
+ .staging{animation:stageTremble .09s linear infinite}
+ @keyframes launchSquat{0%{transform:rotate(0) translateY(0)}18%{transform:rotate(-2.6deg) translateY(2px)}45%{transform:rotate(-1.4deg) translateY(1px)}100%{transform:rotate(0) translateY(0)}}
+ .launchsquat{animation:launchSquat .85s ease-out}
+ @keyframes crowdJump{0%,100%{transform:translateY(0)}30%{transform:translateY(-4px)}60%{transform:translateY(-1px)}}
+ .crowdjump{animation:crowdJump .38s ease-in-out 6}
+ .nameplate{position:absolute;z-index:6;transform:translateX(-50%);background:rgba(8,10,14,.78);border-radius:20px;padding:2px 9px;font-size:10.5px;font-weight:800;letter-spacing:.6px;white-space:nowrap;pointer-events:none}
+ @keyframes flamePop{0%{transform:scaleX(.2);opacity:1}100%{transform:scaleX(1.25);opacity:0}}
+ .shiftflame{position:absolute;width:64px;height:15px;border-radius:50%;pointer-events:none;z-index:5;transform-origin:right center;animation:flamePop .3s ease-out forwards}
  .smoke{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(220,226,235,.55) 0%,rgba(220,226,235,0) 70%);pointer-events:none;z-index:3}
  .draglane{background-color:#0d1015;background-image:repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.08) 46px 50px),linear-gradient(180deg,rgba(160,175,200,.4) 0 3px,rgba(160,175,200,.12) 3px 6px,transparent 6px),linear-gradient(180deg,transparent 72%,rgba(245,197,66,.28) 72%,rgba(245,197,66,.28) 76%,transparent 76%),linear-gradient(180deg,#10131a 0%,#0c0f14 55%,#171b24 100%)}
  .speedlines{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;background:repeating-linear-gradient(90deg,transparent 0 34px,rgba(180,210,255,.20) 34px 36px,transparent 36px 72px)}
@@ -622,6 +631,7 @@
   engOsc=null; engOsc2=null; engGain=null; engLast=-1;
  }
  function thump(){ try{ tone(130,38,0.28,"sine",0.28); tone(70,30,0.4,"sine",0.2,0.02); }catch(e){} }
+ function crowdRoar(){ try{ if(typeof muted!=="undefined"&&muted) return; var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return; var ctx=crowdRoar.ctx||(crowdRoar.ctx=new AC()); var dur=1.6, buf=ctx.createBuffer(1,ctx.sampleRate*dur,ctx.sampleRate), d=buf.getChannelData(0); for(var i=0;i<d.length;i++){ var t=i/d.length; d[i]=(Math.random()*2-1)*Math.sin(Math.PI*Math.min(1,t*1.15))*(0.5+0.5*Math.sin(t*40)); } var src=ctx.createBufferSource(); src.buffer=buf; var f=ctx.createBiquadFilter(); f.type="bandpass"; f.frequency.value=900; f.Q.value=0.6; var g=ctx.createGain(); g.gain.value=0.16; src.connect(f); f.connect(g); g.connect(ctx.destination); src.start(); }catch(e){} }
  function winSting(){ try{ tone(523,523,0.12,"square",0.05); tone(659,659,0.12,"square",0.05,0.11); tone(784,1046,0.3,"square",0.055,0.22); }catch(e){} }
  function loseSting(){ try{ tone(330,262,0.2,"sine",0.06); tone(262,196,0.34,"sine",0.06,0.18); }catch(e){} }
  // --- Drag King pure logic (node-tested in diag/test-drag-v6.js) ---
@@ -839,6 +849,8 @@
    function place(id,x,w){ var e=el(id); if(e) e.style.left=(anchor+(x-P.x)*ppm-w*0.5)+"px"; }
    place("drag-you",P.x,CARW_YOU);
    place("drag-riv",R.x,CARW_RIV);
+   var py=el("plate-you"); if(py) py.style.left=(anchor+(P.x-P.x)*ppm)+"px";
+   var pr=el("plate-riv"); if(pr) pr.style.left=(anchor+(R.x-P.x)*ppm)+"px";
    if(G) place("drag-ghost",G.x,CARW_YOU);
    var fin=el("sc-finish"); if(fin) fin.style.left=(anchor+(DIST-P.x)*ppm)+"px";
    var boards=el("sc-boards");
@@ -911,6 +923,8 @@
    h+='<div id="sc-finish" style="position:absolute;top:69px;bottom:0;width:12px;left:110%;background:repeating-conic-gradient(#e8e8e8 0% 25%,#14161c 0% 50%);background-size:9px 9px;opacity:.9;z-index:2"></div>';
    h+='<div id="sc-divider" style="position:absolute;left:0;right:0;bottom:66px;height:4px;background:repeating-linear-gradient(90deg,#f5c542 0 34px,transparent 34px 64px);opacity:.75"></div>';
    h+='<div id="drag-speedlines" class="speedlines"></div>';
+   h+='<div id="plate-riv" class="nameplate" style="bottom:150px;left:20%;color:#ffb3b3;border:1px solid #e5484d">\u{1F7E5} '+esc(rival.name)+'</div>';
+   h+='<div id="plate-you" class="nameplate" style="bottom:96px;left:20%;color:#bcd8ff;border:1px solid #2e7cf6">\u{1F7E6} YOU \u00b7 '+esc(pick.name)+'</div>';
    h+='<div style="position:absolute;left:8px;top:74px;z-index:6;background:rgba(8,10,14,.72);border:1px solid #2a3038;border-radius:8px;padding:5px 7px;text-align:center;line-height:1.15"><span id="dtS1" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 2px;background:#262b33"></span><span id="dtS2" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 2px;background:#262b33"></span><br><span id="dt1" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33"></span><br><span id="dt2" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33"></span><br><span id="dt3" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33"></span><br><span id="dtg" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33"></span><span id="dtR" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33"></span></div>';
    h+='<div id="drag-riv" style="position:absolute;bottom:68px;left:0;width:'+CARW_RIV+'px;z-index:3;transform-origin:50% 92%">'+markerHTML(rival,false,"riv")+'</div>';
    if(bestET[pick.id]) h+='<div id="drag-ghost" style="position:absolute;bottom:12px;left:0;width:'+CARW_YOU+'px;z-index:3">'+markerHTML(pick,true,"ghost")+'</div>';
@@ -933,7 +947,8 @@
    if(mkUnlocked(kingState)&&mkMode){ h+='<div style="text-align:center;font-size:13px;color:#cdb4ff;margin-top:4px">\u{1F47B} MONSTER KING RACE ARMED \u2014 the ZR1X V4-E awaits on its endurance map. Stage it when ready. <button id="mk-exit" style="background:none;border:1px solid #232833;border-radius:8px;color:var(--mut);font-size:12px;padding:4px 10px;cursor:pointer;min-height:30px">back to standard races</button></div>'; }
    else if(mkUnlocked(kingState)&&mkState.beaten){ h+='<div style="text-align:center;font-size:13px;color:#cdb4ff;margin-top:4px">\u{1F47B} MONSTER KING SLAIN \u2014 the ZR1X V4-E concept card is in your garage. Rematches are for pride.</div>'; }
    else if(mkUnlocked(kingState)){ h+='<button id="mk-btn" class="btn-collect" style="width:100%;margin-top:6px;background:linear-gradient(180deg,#b388ff,#5e35b1);color:#fff">\u{1F47B} MONSTER KING \u2014 face the Corvette ZR1X V4-E (CONCEPT) \u00b7 win its card</button>'; }
-   h+='<div style="text-align:center;font-size:12.5px;color:var(--mut);margin-top:10px">'+(ladder.cleared?'\u{1F3C6} Rival ladder cleared this week \u2014 the +25 is banked.':'\u{1FA9C} Rival ladder: rung '+ladder.rung+' of 7 this week \u2014 every rung, a quicker real car. Clear all 7 for +25 coins.')+'<br>'+(banked?'Today\u2019s drag coin is banked \u2014 race for pride.':'Win the race: +6 coins, once a day.')+'</div>';
+   var pips=""; for(var pi=0;pi<7;pi++) pips+='<span style="display:inline-block;width:22px;height:8px;border-radius:4px;margin:0 2px;background:'+(ladder.cleared||pi<ladder.rung?'#f5c542':'#262b33')+'"></span>';
+   h+='<div style="background:#0d1015;border:1px solid #2a3038;border-radius:10px;padding:10px 12px;margin-top:12px;text-align:center"><div style="font-size:11px;letter-spacing:2px;color:#f5c542;font-weight:800">\u{1F3C1} DRAG RACER V100 \u00b7 CAREER</div><div style="margin:7px 0 5px">'+pips+'</div><div style="font-size:12.5px;color:var(--mut)">'+(ladder.cleared?'\u{1F3C6} Ladder cleared this week \u2014 the +25 is banked. The King awaits above.':'Rung '+ladder.rung+' of 7 \u2014 every win, a quicker real car. Clear all 7 for +25, then face the King.')+(bestET[pick.id]?'<br>Best in the '+esc(pick.name)+': <b style="color:#e8ecf1">'+bestET[pick.id].toFixed(2)+'s</b>'+(bestMPH[pick.id]?' @ '+bestMPH[pick.id].toFixed(0)+' mph':''):'')+'<br>'+(banked?'Today\u2019s drag coin is banked \u2014 race for pride.':'Win the race: +6 coins, once a day.')+'</div></div>';
    db.innerHTML=h;
    el("drag-car").addEventListener("change",function(){ clr(); engStop(); keepRival=false; pick=carById(el("drag-car").value)||car; phase="idle"; render("New car staged. Watch the tree, hold the launch zone."); });
    el("drag-btn").addEventListener("click",onTap);
@@ -1037,6 +1052,7 @@
    else if(pct>=z[0]&&pct<=z[1]){ P.dragF=1.18; P.dragTill=simT+0.4; note="\u2728 PERFECT SHIFT \u2014 it surges"; var bd=el("drag-body"); if(bd){ bd.classList.remove("dragshake"); void bd.offsetWidth; bd.classList.add("dragshake"); setTimeout(function(){ bd.classList.remove("dragshake"); },320); } }
    else if(pct>=z[0]-18&&pct<=z[1]+7){ P.dragF=0.94; P.dragTill=simT+0.5*penMul; note="Good shift \u2014 a small stumble"; }
    else { P.dragF=0.80; P.dragTill=simT+0.6*penMul; note="\u{1F422} SHORT-SHIFTED \u2014 it bogs"; }
+   try{ var sc2=el("drag-scene"), y2=el("drag-you"); if(sc2&&y2&&!auto){ var fl2=document.createElement("div"); fl2.className="shiftflame"; fl2.style.left=(y2.offsetLeft-58)+"px"; fl2.style.bottom="16px"; fl2.style.background=(pct>=z[0]&&pct<=z[1])?"radial-gradient(ellipse at right,#cfe8ff 0%,#2e7cf6 45%,transparent 75%)":"radial-gradient(ellipse at right,#ffe9b0 0%,#f58a23 45%,transparent 75%)"; sc2.appendChild(fl2); setTimeout(function(){ if(fl2.parentNode) fl2.parentNode.removeChild(fl2); },320); } }catch(e){}
    gear++; sweepStart=0; sweepSim=-1;
    var m=el("drag-msg"); if(m) m.innerHTML=note;
    var g=el("drag-gear");
@@ -1082,7 +1098,7 @@
    var mph=P.spM["1/4"]||0;
    if(mph&&(!bestMPH[pick.id]||mph>bestMPH[pick.id]+0.05)){ bestMPH[pick.id]=Math.round(mph*10)/10; save("spoolclub_bestmph",bestMPH); newMPH=true; }
    var msg; var eliteNote="";
-   if(win){
+   if(win){ try{ var cr=el("sc-crowd"); if(cr){ cr.classList.remove("crowdjump"); void cr.offsetWidth; cr.classList.add("crowdjump"); } crowdRoar(); }catch(e){}
     var gained = dragState[tk]==="win" ? 0 : earn("drag",6);
     dragState[tk]="win"; save("spoolclub_drag",dragState);
     var ladderNote="";
@@ -1210,6 +1226,7 @@
    if(phase==="idle"||phase==="done"||phase==="foul"){
     clr(); gear=0; reactMs=-1; nosUsed=false; nosNote=""; needle=30; oscDir=1; greenAt=0; keepRival=false; phase="tree1"; ENG_DEEP=!!(pick&&pick.monster); engInit();
     render("Staged\u2026 hold the needle in the launch zone, launch on GREEN.");
+    var sy=el("drag-you"); if(sy) sy.classList.add("staging");
     maybeStarman();
     el("drag-btn").textContent="WAIT FOR GREEN\u2026";
     setDot("dtS1","#ffd97a"); setDot("dtS2","#ffd97a");
@@ -1251,6 +1268,7 @@
     phase="racing"; lastT=performance.now(); sweepStart=0; simT=0; sweepSim=-1; callFlags={}; hudMph=-1; hudGap=""; announcer("\u{1F399}\uFE0F And they're off!");
     try{ spoolSound(); }catch(e){}
     thump(); dragShakeSmoke();
+    var ly=el("drag-you"); if(ly){ ly.classList.remove("staging"); ly.classList.remove("launchsquat"); void ly.offsetWidth; ly.classList.add("launchsquat"); }
     gearRev(gearDur(0));
     var sz=shiftZone(pick,0), zone=el("drag-zone");
     if(zone){ zone.style.left=sz[0]+"%"; zone.style.width=(sz[1]-sz[0])+"%"; }
