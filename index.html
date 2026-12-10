@@ -719,16 +719,110 @@
   function accelAt(A0,v){ var a=A0/(1+v/VK)-KD*v*v; return a<0.3?0.3:a; }
   function simTo(A0,top,skill,dist){ var v=0,x=0,t=0,dt=0.01,cap=top*0.44704; while(t<30){ v+=accelAt(A0,v)*skill*dt; if(v>cap)v=cap; x+=v*dt; t+=dt; if(x>=dist) return {t:t,v:v}; } return {t:30,v:v}; }
   function solveA0(zero,top){ var lo=2,hi=34,mid=10; for(var i=0;i<16;i++){ mid=(lo+hi)/2; var v=0,t=0,dt=0.01,cap=top*0.44704; while(t<12){ v+=accelAt(mid,v)*dt; if(v>cap)v=cap; t+=dt; if(v>=26.8) break; } if(t>zero) lo=mid; else hi=mid; } return mid; }
-  // Card art is studio shots; most noses point LEFT. On the strip cars travel
-  // left-to-right, so nose-left art is mirrored. NOSE_RIGHT = art already
-  // facing right (or rear-view monsters) — verified car-by-car Dec 10, 2026.
-  var NOSE_RIGHT={gto288:1,xj220:1,r32:1,r34:1,rx7:1,gto3000:1,f488:1,m4:1,turbos992:1,stagea:1,legacyb4:1,alpina:1,mc20:1,s8:1,venomf5:1,sho:1,crxdrag:1,nightforge:1};
-  function markerHTML(c,ghost){
-   if(c.art) return '<img src="'+c.art+'" alt="" style="height:'+(ghost?30:46)+'px;width:'+(ghost?78:118)+'px;object-fit:cover;object-position:50% 66%;display:block;mix-blend-mode:screen;'+(NOSE_RIGHT[c.id]?'':'transform:scaleX(-1);')+(ghost?'opacity:.45;':'')+'">';
-   return '<span style="font-size:'+(ghost?17:26)+'px;line-height:1;'+(ghost?'opacity:.45;':'')+'">\u{1F3CE}\uFE0F</span>';
+  // ===== Drag Strip v8: drawn side-profile cars (Dec 10, 2026) =====
+  // Every car is an SVG side profile in its own color (sampled from its card
+  // art, hand-corrected where studio rim-light contaminated the sample),
+  // correct body class, spinning wheels. Studio art stays on the cards.
+  // look = [body, color, wing?, stripes?]
+  var CAR_LOOK={
+   gto288:["supercar","#b22229",1],f40:["supercar","#bb1e23",1],xj220:["supercar","#c3c8cd"],
+   f488:["supercar","#b0363c"],m720:["supercar","#1463b8"],fordgt:["supercar","#2456a8",0,1],
+   sf90:["supercar","#cd101a"],p1:["supercar","#be430c",1],f8:["supercar","#c51d26"],
+   mc20:["supercar","#d6d9dd"],jesko:["supercar","#e8e9eb",1],venomf5:["supercar","#e7b236",1],
+   vector:["supercar","#c9ccd1"],amggt:["supercar","#eeb83d"],zr1:["supercar","#cc1117",1],
+   zr1xv4e:["supercar","#2c2f4a",1],jeskov4e:["supercar","#3e265a",1],phantom:["supercar","#813818",1],
+   stormarc:["supercar","#be5f3a",1],carbonwraith:["supercar","#3a1d1d",1],nightforge:["supercar","#26324e",1],
+   biturbo:["coupe","#2e4d65"],callaway:["coupe","#b9c0c7"],p959:["coupe","#c9ccd1",1],
+   r32:["coupe","#cfd3d8"],r33:["coupe","#232a5e"],r34:["coupe","#1b4fa0",1],
+   supra:["coupe","#eb5e1a",1],rx7:["coupe","#d29f24",1],z32:["coupe","#9d2e39"],
+   gto3000:["coupe","#23262d",1],p993:["coupe","#2e4e6f"],p996:["coupe","#c6c9cd"],
+   p997:["coupe","#8b9299"],turbos992:["coupe","#7e8a96",1],m4:["coupe","#2456a8"],
+   r35:["coupe","#b8bcc0",1],nissanz:["coupe","#d5c366"],cosmo:["coupe","#173656"],
+   soarer:["coupe","#d4d7da"],sl65:["coupe","#c2c6cb"],dbs:["coupe","#10302c"],
+   hazardcrx:["coupe","#1d1d20",1,1],crxdrag:["coupe","#bec1c5",1],
+   m5g90:["sedan","#262a31"],alpina:["sedan","#1e3754"],legacyb4:["sedan","#2968b1"],
+   s8:["sedan","#2a2e34"],ct6v:["sedan","#1b222e"],bentley:["sedan","#12261e"],
+   giulia:["sedan","#b71928"],sho:["sedan","#8e1f28"],
+   rs6:["wagon","#c5c8cb"],stagea:["wagon","#a8adb3"],
+   raptor:["truck","#c3481a"],wagoneer:["suv","#23262c"]
+  };
+  var BODY={
+   supercar:{d:"M10,62 L14,46 Q18,37 42,33 L80,29 Q106,11 142,11 Q174,11 198,27 L236,38 Q253,42 255,51 L253,63 Q252,68 243,68 L224,68 A22,22 0 0,0 180,68 L80,68 A22,22 0 0,0 36,68 L18,68 Q10,68 10,62 Z",
+    glass:"M94,28 Q114,15 140,15 Q166,15 186,28 Q140,33 94,28 Z",scoop:"M94,45 Q118,40 130,51 Q110,56 94,53 Z",shoulder:"M22,45 Q130,33 242,49",cy:60,r:14},
+   coupe:{d:"M10,62 L15,47 Q20,39 46,36 L90,33 Q110,14 146,13 Q180,13 202,31 L238,41 Q253,45 255,53 L253,64 Q252,68 243,68 L224,68 A22,22 0 0,0 180,68 L80,68 A22,22 0 0,0 36,68 L18,68 Q10,68 10,62 Z",
+    glass:"M102,32 Q118,17 146,17 Q172,17 190,32 Q146,36 102,32 Z",shoulder:"M24,47 Q130,36 242,50",cy:60,r:14},
+   sedan:{d:"M12,62 L17,49 Q22,43 50,41 L82,39 Q98,16 134,15 L166,15 Q194,16 208,37 L240,43 Q253,46 255,54 L253,64 Q252,68 243,68 L224,68 A22,22 0 0,0 180,68 L80,68 A22,22 0 0,0 36,68 L20,68 Q12,68 12,62 Z",
+    glass:"M94,38 Q108,20 134,19 L149,19 L149,38 Z M155,19 L164,19 Q186,20 198,38 L155,38 Z",shoulder:"M26,50 Q130,42 242,51",cy:60,r:14},
+   wagon:{d:"M12,62 L13,42 Q14,33 28,31 L78,27 Q96,14 132,13 L188,14 Q218,16 236,36 L248,44 Q255,49 254,60 L253,64 Q252,68 243,68 L224,68 A22,22 0 0,0 180,68 L80,68 A22,22 0 0,0 36,68 L20,68 Q12,68 12,62 Z",
+    glass:"M34,31 L80,27 Q98,17 130,16 L149,16 L149,31 Z M155,16 L186,17 Q210,19 224,33 L155,33 Z",shoulder:"M24,48 Q130,38 242,50",cy:60,r:14},
+   truck:{d:"M10,64 L10,34 L96,34 L104,18 Q106,13 114,13 L156,13 Q164,13 168,20 L178,34 L238,38 Q252,40 254,50 L253,62 Q252,66 244,66 L224,66 A23,23 0 0,0 178,66 L84,66 A23,23 0 0,0 38,66 L18,66 Q10,66 10,64 Z",
+    glass:"M110,32 L116,18 L134,18 L134,32 Z M140,18 L154,18 Q160,18 164,26 L168,32 L140,32 Z",shoulder:"M12,42 L252,46",cy:58,r:16},
+   suv:{d:"M12,64 L14,30 Q15,20 28,18 L196,16 Q226,17 240,36 L250,46 Q255,52 254,62 L253,65 Q252,68 243,68 L224,68 A22,22 0 0,0 180,68 L80,68 A22,22 0 0,0 36,68 L20,68 Q12,68 12,64 Z",
+    glass:"M30,27 L92,25 L92,40 L30,40 Z M98,25 L150,24 L150,40 L98,40 Z M156,24 L192,24 Q214,26 226,40 L156,40 Z",shoulder:"M24,50 Q130,44 244,52",cy:60,r:15}
+  };
+  function wheelSVG(cx,cy,r){
+   var sp="";
+   for(var i=0;i<5;i++){ var a=i*72*Math.PI/180; sp+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+Math.cos(a)*r*0.52).toFixed(1)+'" y2="'+(cy+Math.sin(a)*r*0.52).toFixed(1)+'" stroke="#c7cedb" stroke-width="2.6" stroke-linecap="round"/>'; }
+   return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#101114" stroke="#2c2f36" stroke-width="2"/>'
+    +'<g class="wheelspin" style="transform-box:fill-box;transform-origin:center">'
+    +'<circle cx="'+cx+'" cy="'+cy+'" r="'+(r*0.58)+'" fill="#1c1f26" stroke="#9aa4b2" stroke-width="1.5"/>'+sp
+    +'<circle cx="'+cx+'" cy="'+(cy-r+2.5)+'" r="1.8" fill="#f5c542"/>'
+    +'<circle cx="'+cx+'" cy="'+cy+'" r="2.4" fill="#e8ecf1"/></g>';
   }
-  function markerW(c){ return c.art?118:34; }
+  function svgCar(c,uid){
+   var look=CAR_LOOK[c.id]||["coupe","#8a93a3"];
+   var b=BODY[look[0]]||BODY.coupe, col=look[1];
+   var s='<svg viewBox="0 0 260 84" style="width:100%;height:auto;display:block;overflow:visible" aria-label="'+esc(c.name)+'">';
+   s+='<defs><linearGradient id="'+uid+'sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".38"/><stop offset=".45" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity=".42"/></linearGradient>'
+     +'<radialGradient id="'+uid+'gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2e7cf6" stop-opacity=".5"/><stop offset="1" stop-color="#2e7cf6" stop-opacity="0"/></radialGradient></defs>';
+   s+='<ellipse cx="130" cy="76" rx="118" ry="6" fill="url(#'+uid+'gl)"/>';
+   s+='<ellipse cx="130" cy="74" rx="112" ry="5" fill="#000" opacity=".5"/>';
+   if(look[2]) s+='<rect x="28" y="32" width="5" height="14" fill="#14161c"/><polygon points="2,30 52,23 54,30 8,37" fill="#14161c"/><polygon points="2,30 52,23 53,26 6,33" fill="'+col+'"/>';
+   s+='<path d="'+b.d+'" fill="'+col+'"/>';
+   s+='<path d="'+b.d+'" fill="url(#'+uid+'sh)"/>';
+   if(look[3]) s+='<path d="M26,52 Q130,36 246,52" fill="none" stroke="#f2f4f7" stroke-width="5" opacity=".85"/><path d="M26,59 Q130,44 246,59" fill="none" stroke="#f2f4f7" stroke-width="3" opacity=".6"/>';
+   if(b.scoop) s+='<path d="'+b.scoop+'" fill="#0b0d11" opacity=".55"/>';
+   s+='<path d="'+b.glass+'" fill="#101722" stroke="rgba(255,255,255,.28)" stroke-width="1"/>';
+   s+='<path d="'+b.shoulder+'" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.6"/>';
+   s+='<path d="M128,38 L126,66" stroke="rgba(0,0,0,.35)" stroke-width="1.6"/>';
+   s+='<rect x="82" y="62" width="96" height="5" rx="2" fill="rgba(0,0,0,.42)"/>';
+   s+='<ellipse cx="241" cy="50" rx="8" ry="3.4" fill="#ffe9a8"/>';
+   s+='<rect x="10" y="47" width="7" height="4.4" rx="1.6" fill="#e5484d"/>';
+   s+='<rect x="5" y="61" width="9" height="4" rx="1.6" fill="#565d68"/>';
+   s+=wheelSVG(58,b.cy,b.r)+wheelSVG(202,b.cy,b.r);
+   s+='</svg>';
+   return s;
+  }
+  function markerHTML(c,ghost,uid){ return '<div style="'+(ghost?'opacity:.42;filter:grayscale(.4)':'')+'">'+svgCar(c,uid||"car")+'</div>'; }
+  var CARW_YOU=232, CARW_RIV=196;
   function setPos(elm,x,w){ if(!elm) return; var pct=Math.max(0,Math.min(100,x/DIST*100)); elm.style.left='calc('+pct+'% - '+(pct/100*w)+'px)'; }
+  function tachSVG(){
+   var s='<svg viewBox="0 0 104 104" style="width:96px;height:96px;flex:none">';
+   s+='<circle cx="52" cy="52" r="49" fill="#0d1015" stroke="#2a3038" stroke-width="2"/>';
+   for(var i=0;i<=9;i++){
+    var a=(-210+i*26.67)*Math.PI/180;
+    var x1=52+Math.cos(a)*40, y1=52+Math.sin(a)*40, x2=52+Math.cos(a)*45, y2=52+Math.sin(a)*45;
+    var tx=52+Math.cos(a)*32, ty=52+Math.sin(a)*32+3.5;
+    s+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+(i>=8?'#e5484d':'#9aa4b2')+'" stroke-width="2"/>';
+    s+='<text x="'+tx.toFixed(1)+'" y="'+ty.toFixed(1)+'" fill="'+(i>=8?'#e5484d':'#c7cedb')+'" font-size="10" font-weight="700" text-anchor="middle">'+i+'</text>';
+   }
+   var ra1=(-210+7.5*26.67)*Math.PI/180, ra2=(-210+9*26.67)*Math.PI/180;
+   s+='<path d="M '+(52+Math.cos(ra1)*44).toFixed(1)+' '+(52+Math.sin(ra1)*44).toFixed(1)+' A 44 44 0 0 1 '+(52+Math.cos(ra2)*44).toFixed(1)+' '+(52+Math.sin(ra2)*44).toFixed(1)+'" fill="none" stroke="#e5484d" stroke-width="3.4"/>';
+   s+='<g id="tach-needle" transform="rotate(-120 52 52)"><polygon points="50.6,56 53.4,56 52,14" fill="#f5c542"/></g>';
+   s+='<circle cx="52" cy="52" r="5" fill="#2a3038" stroke="#9aa4b2"/>';
+   s+='<text x="52" y="76" fill="#8a93a3" font-size="8" letter-spacing="1" text-anchor="middle">RPM x1000</text></svg>';
+   return s;
+  }
+  function setRpm(pct){
+   var bar=el("drag-rpm"); if(bar) bar.style.width=pct+"%";
+   var nd=el("tach-needle"); if(nd) nd.setAttribute("transform","rotate("+(-120+pct*2.4).toFixed(1)+" 52 52)");
+  }
+  function spinWheels(id,x){
+   var host=el(id); if(!host) return;
+   var deg=(x/0.34)*57.2958;
+   var ws=host.querySelectorAll(".wheelspin");
+   for(var i=0;i<ws.length;i++) ws[i].style.transform="rotate("+deg.toFixed(1)+"deg)";
+  }
   function ticksHTML(){
    var t='<div style="position:absolute;top:0;bottom:0;left:4.5%;width:1px;background:#2a3038"></div><div style="position:absolute;top:0;bottom:0;left:25%;width:1px;background:#2a3038"></div><div style="position:absolute;top:0;bottom:0;left:50%;width:1px;background:#2a3038"></div><div style="position:absolute;top:0;bottom:0;left:75.8%;width:1px;background:#2a3038"></div><div style="position:absolute;right:0;top:0;bottom:0;width:10px;background:repeating-conic-gradient(#e8e8e8 0% 25%,#14161c 0% 50%);background-size:8px 8px;opacity:.85"></div>';
    return t;
@@ -759,8 +853,8 @@
   function dragShakeSmoke(){
    try{
     var body=el("drag-body"); if(body){ body.classList.remove("dragshake"); void body.offsetWidth; body.classList.add("dragshake"); setTimeout(function(){ body.classList.remove("dragshake"); },320); }
-    var you=el("drag-you"); var lane=you?you.parentNode:null;
-    if(lane){ for(var i=0;i<3;i++){ (function(i){ var sm=document.createElement("div"); sm.className="smoke"; var sz=16+i*10; sm.style.cssText="left:"+(2+i*3)+"%;top:"+(10+i*7)+"px;width:"+sz+"px;height:"+sz+"px;opacity:.85;transition:all .9s ease-out"; lane.appendChild(sm); setTimeout(function(){ sm.style.transform="translate(-26px,-8px) scale(2.6)"; sm.style.opacity="0"; },30+i*60); setTimeout(function(){ if(sm.parentNode) sm.parentNode.removeChild(sm); },1150); })(i); } }
+    var you=el("drag-you"); var lane=el("drag-scene");
+    if(lane&&you){ var base=you.offsetLeft+16; for(var i=0;i<4;i++){ (function(i){ var sm=document.createElement("div"); sm.className="smoke"; var sz=18+i*11; sm.style.cssText="left:"+(base-i*9)+"px;bottom:"+(8+i*3)+"px;width:"+sz+"px;height:"+sz+"px;opacity:.9;transition:all .95s ease-out;z-index:5"; lane.appendChild(sm); setTimeout(function(){ sm.style.transform="translate(-34px,-10px) scale(2.7)"; sm.style.opacity="0"; },30+i*60); setTimeout(function(){ if(sm.parentNode) sm.parentNode.removeChild(sm); },1200); })(i); } }
    }catch(e){}
   }
   function render(msg){
@@ -778,14 +872,26 @@
    h+='<div style="text-align:center;font-size:13.5px;color:var(--mut)">YOUR CAR \u00b7 '+gearsFor(pick)+' GEARS \u00b7 QUARTER MILE</div>';
    h+='<div style="text-align:center;font-size:12.5px;color:var(--mut);margin:2px 0 8px">'+TRACK_TXT[trackToday]+'</div>';
    h+='<select id="drag-car" style="width:100%;margin:6px 0 12px;padding:11px;border-radius:10px;background:#0d1015;color:#e8ecf1;border:1px solid #232833;font-size:15px">'+opts+'</select>';
-   h+='<div id="drag-hud" style="display:flex;justify-content:space-between;align-items:baseline;background:#0d1015;border:1px solid #232833;border-radius:8px;padding:6px 12px;margin-bottom:4px"><span style="font-size:11px;letter-spacing:1.5px;color:var(--mut)">SPEED</span><span><b id="drag-mph" style="font-size:26px;font-variant-numeric:tabular-nums">0</b> <span style="font-size:11px;color:var(--mut)">MPH</span></span><span id="drag-gap" style="font-size:13px;font-weight:700;color:var(--mut)">—</span></div>';
    h+='<div id="drag-call" style="text-align:center;min-height:20px;font-size:14px;font-weight:700;color:#9fc6ff;margin-bottom:6px"></div>';
-   h+='<div id="drag-lane-you" class="draglane" style="position:relative;height:56px;border:1px solid #232833;border-radius:8px;margin-bottom:4px;overflow:hidden">'+ticksHTML()+'<div id="drag-speedlines" class="speedlines"></div><div id="drag-you" style="position:absolute;top:50%;left:0;transform:translateY(-50%);z-index:4">'+markerHTML(pick,false)+'</div></div>';
-   if(bestET[pick.id]) h+='<div style="position:relative;height:30px;background:#0a0c10;border:1px dashed #232833;border-radius:8px;margin-bottom:4px;overflow:hidden">'+ticksHTML()+'<div id="drag-ghost" style="position:absolute;top:50%;left:0;transform:translateY(-50%)">'+markerHTML(pick,true)+'</div><span style="position:absolute;right:6px;top:2px;font-size:9.5px;color:var(--mut)">YOUR BEST '+bestET[pick.id].toFixed(2)+'s</span></div>';
-   h+='<div id="drag-lane-riv" class="draglane" style="position:relative;height:56px;border:1px solid #232833;border-radius:8px;margin-bottom:12px;overflow:hidden">'+ticksHTML()+'<div id="drag-riv" style="position:absolute;top:50%;left:0;transform:translateY(-50%);z-index:4">'+markerHTML(rival,false)+'</div></div>';
-   h+='<div style="text-align:center;margin-bottom:8px"><span id="dtS1" style="display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 2px;background:#262b33"></span><span id="dtS2" style="display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 2px;background:#262b33"></span><br><span id="dt1" style="display:inline-block;width:17px;height:17px;border-radius:50%;margin:0 3px;background:#262b33"></span><span id="dt2" style="display:inline-block;width:17px;height:17px;border-radius:50%;margin:0 3px;background:#262b33"></span><span id="dt3" style="display:inline-block;width:17px;height:17px;border-radius:50%;margin:0 3px;background:#262b33"></span><br><span id="dtg" style="display:inline-block;width:17px;height:17px;border-radius:50%;margin:0 3px;background:#262b33"></span><span id="dtR" style="display:inline-block;width:17px;height:17px;border-radius:50%;margin:0 3px;background:#262b33"></span></div>';
-   h+='<div style="position:relative;height:22px;background:#0d1015;border:1px solid #232833;border-radius:8px;overflow:hidden;margin-bottom:6px"><div id="drag-zone" style="position:absolute;left:'+lz[0]+'%;width:'+(lz[1]-lz[0])+'%;top:0;bottom:0;background:rgba(55,214,122,.35)"></div><div id="drag-rpm" style="height:100%;width:0%;background:linear-gradient(90deg,#2e7cf6,#37d67a,#f5c542,#e5484d)"></div></div>';
-   h+='<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-bottom:12px"><span id="drag-rpmlab">LAUNCH ZONE \u2014 hold your revs in the green, launch on green</span><span id="drag-gear"></span></div>';
+   h+='<div id="drag-scene" style="position:relative;height:198px;border:1px solid #232833;border-radius:10px;overflow:hidden;margin-bottom:6px;background:linear-gradient(180deg,#0a1220 0%,#0d1626 34%,#141a26 52%,#1a1e28 100%)">';
+   h+='<div id="sc-crowd" style="position:absolute;top:0;left:0;right:0;height:42px;background-image:radial-gradient(circle,#c8b8a0 1.6px,transparent 1.7px),radial-gradient(circle,#8fa3c0 1.6px,transparent 1.7px),radial-gradient(circle,#b08a8a 1.6px,transparent 1.7px);background-size:14px 11px,17px 13px,19px 15px;opacity:.7"></div>';
+   h+='<div style="position:absolute;top:42px;left:0;right:0;height:20px;background:repeating-linear-gradient(90deg,#101623 0 118px,#16203a 118px 236px);overflow:hidden"><span id="sc-banner-in" style="display:inline-block;color:#f5c542;font-size:12px;font-weight:800;letter-spacing:2px;line-height:20px;white-space:nowrap">SPOOL CLUB \u2726 QUARTER MILE \u2726 SPOOL CLUB \u2726 QUARTER MILE \u2726 SPOOL CLUB \u2726 QUARTER MILE \u2726 SPOOL CLUB \u2726 QUARTER MILE \u2726 </span></div>';
+   h+='<div style="position:absolute;top:62px;left:0;right:0;height:7px;background:linear-gradient(180deg,#a8b4c6,#5c6675)"></div>';
+   h+='<div style="position:absolute;top:69px;left:0;right:0;bottom:0;background:linear-gradient(180deg,#232833,#191d26 55%,#12151d)">'+ticksHTML()+'</div>';
+   h+='<div id="sc-divider" style="position:absolute;left:0;right:0;bottom:66px;height:4px;background:repeating-linear-gradient(90deg,#f5c542 0 34px,transparent 34px 64px);opacity:.75"></div>';
+   h+='<div id="drag-speedlines" class="speedlines"></div>';
+   h+='<div style="position:absolute;left:8px;top:74px;z-index:6;background:rgba(8,10,14,.72);border:1px solid #2a3038;border-radius:8px;padding:5px 7px;text-align:center;line-height:1.15"><span id="dtS1" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 2px;background:#262b33"></span><span id="dtS2" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 2px;background:#262b33"></span><br><span id="dt1" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33"></span><br><span id="dt2" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33"></span><br><span id="dt3" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33"></span><br><span id="dtg" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33"></span><span id="dtR" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33"></span></div>';
+   h+='<div id="drag-riv" style="position:absolute;bottom:68px;left:0;width:'+CARW_RIV+'px;z-index:3;transform-origin:50% 92%">'+markerHTML(rival,false,"riv")+'</div>';
+   if(bestET[pick.id]) h+='<div id="drag-ghost" style="position:absolute;bottom:12px;left:0;width:'+CARW_YOU+'px;z-index:3">'+markerHTML(pick,true,"ghost")+'</div>';
+   h+='<div id="drag-you" style="position:absolute;bottom:4px;left:0;width:'+CARW_YOU+'px;z-index:4;transform-origin:50% 92%">'+markerHTML(pick,false,"you")+'</div>';
+   h+='</div>';
+   h+='<div id="drag-dash" style="display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,#141922,#0b0e14);border:1px solid #232833;border-radius:10px;padding:4px 14px;margin-bottom:6px">';
+   h+=tachSVG();
+   h+='<div style="flex:1;text-align:center"><b id="drag-mph" style="font-size:34px;font-variant-numeric:tabular-nums;line-height:1">0</b> <span style="font-size:11px;color:var(--mut)">MPH</span><div id="drag-gap" style="font-size:13px;font-weight:700;color:var(--mut);margin-top:2px">\u2014</div></div>';
+   h+='<div style="text-align:center;min-width:64px"><div id="drag-gear" style="font-size:19px;font-weight:800;color:#f5c542">\u2014</div><div style="font-size:10px;letter-spacing:1.5px;color:var(--mut)">GEAR</div></div>';
+   h+='</div>';
+   h+='<div style="position:relative;height:16px;background:#0d1015;border:1px solid #232833;border-radius:8px;overflow:hidden;margin-bottom:6px"><div id="drag-zone" style="position:absolute;left:'+lz[0]+'%;width:'+(lz[1]-lz[0])+'%;top:0;bottom:0;background:rgba(55,214,122,.35)"></div><div id="drag-rpm" style="height:100%;width:0%;background:linear-gradient(90deg,#2e7cf6,#37d67a,#f5c542,#e5484d)"></div></div>';
+   h+='<div style="font-size:12px;color:var(--mut);margin-bottom:12px"><span id="drag-rpmlab">LAUNCH ZONE \u2014 hold your revs in the green, launch on green</span></div>';
    h+='<div id="drag-msg" style="text-align:center;min-height:24px;font-size:15.5px;margin-bottom:12px">'+(msg||'')+'</div>';
    h+='<button id="drag-btn" class="btn-collect" style="width:100%">\u{1F3C1} STAGE IT</button>';
    h+='<button id="nos-btn" class="btn-collect" style="width:100%;margin-top:8px;background:linear-gradient(180deg,#ff9d5c,#d63a3a);display:none">\u{1F525} NITROUS \u2014 one shot, hit it in the shift zone</button>';
@@ -808,8 +914,8 @@
     else { P.boostF=1.15; P.boostTill=simT+0.7; P.dragF=0.85; P.dragTill=simT+1.1; nosNote="Nitrous: rough burn"; if(m) m.innerHTML="\u{1F525} NITROUS \u2014 rough burn: it coughs after the hit."; }
     try{ spoolSound(); }catch(e){}
     dragShakeSmoke();
-    var lane2=el("drag-lane-you"), you2=el("drag-you");
-    if(lane2&&you2){ var fl=document.createElement("div"); fl.className="nosflame"; fl.style.left="calc("+you2.style.left+" - 52px)"; lane2.appendChild(fl); setTimeout(function(){ if(fl.parentNode) fl.parentNode.removeChild(fl); },750); }
+    var lane2=el("drag-scene"), you2=el("drag-you");
+    if(lane2&&you2){ var fl=document.createElement("div"); fl.className="nosflame"; fl.style.left=(you2.offsetLeft-50)+"px"; fl.style.top="auto"; fl.style.bottom="14px"; fl.style.transform="none"; fl.style.zIndex="5"; lane2.appendChild(fl); setTimeout(function(){ if(fl.parentNode) fl.parentNode.removeChild(fl); },750); }
    });
    var dm=el("drag-mute"); if(dm) dm.addEventListener("click",function(){ var m=!dragMuted(); try{ localStorage.setItem("spoolclub_muted",JSON.stringify(m)); }catch(e){} muted=m; if(typeof paintMute==="function") paintMute(); if(m) engStop(); dm.textContent=m?"\u{1F507} Drag sound: OFF":"\u{1F50A} Drag sound: ON"; });
    var kb=el("king-btn"); if(kb) kb.addEventListener("click",function(){ clr(); engStop(); mkMode=false; kingMode=true; keepRival=false; phase="idle"; render("\u{1F451} The King rolls to the line: a "+esc(kingCarOf().name)+", driven perfectly \u2014 elite reaction, no stumbles, full song, on today's track. Beat him for +50 coins and the crown."); });
@@ -822,7 +928,7 @@
   function oscLoop(){
    if(phase!=="tree1"&&phase!=="tree2"&&phase!=="tree3"&&phase!=="greenwait") return;
    needle += oscDir*1.7; if(needle>=100){ needle=100; oscDir=-1; } if(needle<=18){ needle=18; oscDir=1; }
-   var bar=el("drag-rpm"); if(bar) bar.style.width=needle+"%";
+   setRpm(needle);
    engSet(needle);
    raf=requestAnimationFrame(oscLoop);
   }
@@ -849,24 +955,27 @@
    stepRacer(P,t,dt); stepRacer(R,t,dt); if(G) stepRacer(G,t,dt);
    // rival stumbles
    R.stumbles.forEach(function(s){ if(!s.done && t>=s.at){ s.done=true; R.dragF=(trackToday==="WET"?0.78:0.85); R.dragTill=t+0.45; } });
-   setPos(el("drag-you"),P.x,markerW(pick));
-   setPos(el("drag-riv"),R.x,markerW(rival));
-   if(G) setPos(el("drag-ghost"),G.x,markerW(pick));
+   setPos(el("drag-you"),P.x,CARW_YOU);
+   setPos(el("drag-riv"),R.x,CARW_RIV);
+   if(G) setPos(el("drag-ghost"),G.x,CARW_YOU);
    // --- v7 race-day show: live HUD, scrolling track, announcer ---
    var mphNow=Math.round(P.v*2.23694);
    if(mphNow!==hudMph){ hudMph=mphNow; var mh=el("drag-mph"); if(mh) mh.textContent=mphNow; }
    var gapL=(P.x-R.x)/4.6;
    var gapTxt=!P.launched?"—":(Math.abs(gapL)<0.3?"\u2696\uFE0F DEAD EVEN":(gapL>0?"\u25B2 AHEAD "+gapL.toFixed(1)+" lengths":"\u25BC BEHIND "+Math.abs(gapL).toFixed(1)+" lengths"));
    if(gapTxt!==hudGap){ hudGap=gapTxt; var gh=el("drag-gap"); if(gh){ gh.textContent=gapTxt; gh.style.color=Math.abs(gapL)<0.3?"#f5c542":(gapL>0?"#37d67a":"#e5484d"); } }
-   var ly=el("drag-lane-you"); if(ly) ly.style.backgroundPosition=(-(P.x*2.2))+"px 0, 0 0, 0 0, 0 0";
-   var lr=el("drag-lane-riv"); if(lr) lr.style.backgroundPosition=(-(R.x*2.2))+"px 0, 0 0, 0 0, 0 0";
-   // launch squat + speed vibration so the car sits ON the track, alive
+   // --- v8 scene: parallax crowd/banners/divider + spinning wheels ---
+   var crowd=el("sc-crowd"); if(crowd) crowd.style.backgroundPosition=(-(P.x*0.55))+"px 0,"+(-(P.x*0.55)+5)+"px 4px,"+(-(P.x*0.55)+9)+"px 7px";
+   var ban=el("sc-banner-in"); if(ban){ var bw=ban.scrollWidth/4||236; ban.style.transform="translateX("+(-((P.x*1.35)%bw)).toFixed(1)+"px)"; }
+   var div=el("sc-divider"); if(div) div.style.backgroundPosition=(-(P.x*3.4))+"px 0";
+   spinWheels("drag-you",P.x); spinWheels("drag-riv",R.x); if(G) spinWheels("drag-ghost",G.x);
+   // launch squat + speed vibration
    var sq=P.launched?Math.max(0,1.6*(1-simT/0.7)):0;
    var jit=P.launched?Math.sin(simT*47)*Math.min(1.4,P.v*0.02):0;
-   var youEl=el("drag-you"); if(youEl) youEl.style.transform="translateY(calc(-50% + "+jit.toFixed(2)+"px)) rotate("+(-sq).toFixed(2)+"deg)";
+   var youEl=el("drag-you"); if(youEl) youEl.style.transform="translateY("+jit.toFixed(2)+"px) rotate("+(-sq).toFixed(2)+"deg)";
    var sqR=R.launched?Math.max(0,1.6*(1-(simT-R.react)/0.7)):0;
    var jitR=R.launched?Math.sin(simT*43+2)*Math.min(1.4,R.v*0.02):0;
-   var rivEl=el("drag-riv"); if(rivEl) rivEl.style.transform="translateY(calc(-50% + "+jitR.toFixed(2)+"px)) rotate("+(-sqR).toFixed(2)+"deg)";
+   var rivEl=el("drag-riv"); if(rivEl) rivEl.style.transform="translateY("+jitR.toFixed(2)+"px) rotate("+(-sqR).toFixed(2)+"deg)";
    var sl=el("drag-speedlines"); if(sl){ sl.style.opacity=mphNow>85?Math.min(1,(mphNow-85)/60):0; sl.style.backgroundPosition=(-(P.x*6))+"px 0"; }
    for(var ci=0;ci<SPLITS.length-1;ci++){
     var cd=SPLITS[ci][0], cl=SPLITS[ci][1];
@@ -877,7 +986,7 @@
     var dur=gearDur(gear);
     if(sweepSim<0) sweepSim=t;
     var pct=Math.min(100,(t-sweepSim)/dur*100);
-    bar.style.width=pct+"%";
+    setRpm(pct);
     engSet(pct);
     if(pct>=100){ doShift(true); }
    }
@@ -902,8 +1011,8 @@
    gear++; sweepStart=0; sweepSim=-1;
    var m=el("drag-msg"); if(m) m.innerHTML=note;
    var g=el("drag-gear");
-   if(gear>=shiftsFor(pick)){ if(g) g.textContent="TOP END"; var lab=el("drag-rpmlab"); if(lab) lab.textContent="All gears used \u2014 ride it out"; if(bar) bar.style.width="100%"; var bb=el("drag-btn"); if(bb) bb.textContent="\u{1F3C1} FLAT OUT"; }
-   else { var nz=shiftZone(pick,gear); var zone=el("drag-zone"); if(zone){ zone.style.left=nz[0]+"%"; zone.style.width=(nz[1]-nz[0])+"%"; } if(g) g.textContent="GEAR "+(gear+1)+" / "+gearsFor(pick); if(bar) bar.style.width="0%"; gearRev(gearDur(gear)); }
+   if(gear>=shiftsFor(pick)){ if(g) g.textContent="TOP END"; var lab=el("drag-rpmlab"); if(lab) lab.textContent="All gears used \u2014 ride it out"; setRpm(100); var bb=el("drag-btn"); if(bb) bb.textContent="\u{1F3C1} FLAT OUT"; }
+   else { var nz=shiftZone(pick,gear); var zone=el("drag-zone"); if(zone){ zone.style.left=nz[0]+"%"; zone.style.width=(nz[1]-nz[0])+"%"; } if(g) g.textContent="GEAR "+(gear+1)+" / "+gearsFor(pick); setRpm(0); gearRev(gearDur(gear)); }
   }
   function slipHTML(win,mov,lengths){
    function f(v,d){ return v===undefined||v<0?"\u2014":v.toFixed(d); }
@@ -995,9 +1104,9 @@
    msg+=slipHTML(win,mov,lengths);
    var finPX=P.x, finRX=R.x, finGX=G?G.x:-1;
    keepRival=true; render(msg); keepRival=false;
-   setPos(el("drag-you"),finPX,markerW(pick));
-   setPos(el("drag-riv"),finRX,markerW(rival));
-   if(G) setPos(el("drag-ghost"),finGX,markerW(pick));
+   setPos(el("drag-you"),finPX,CARW_YOU);
+   setPos(el("drag-riv"),finRX,CARW_RIV);
+   if(G) setPos(el("drag-ghost"),finGX,CARW_YOU);
    var b=el("drag-btn"); if(b) b.textContent="RACE AGAIN";
    var ce2=el("st-coins"); if(ce2) ce2.textContent=coins.bal;
   }
