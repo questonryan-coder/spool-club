@@ -28,6 +28,13 @@
  @keyframes dragshake{0%{transform:translate(0,0)}25%{transform:translate(1.5px,-1px)}50%{transform:translate(-1.5px,1px)}75%{transform:translate(1px,1px)}100%{transform:translate(0,0)}}
  .dragshake{animation:dragshake .25s ease-in-out}
  .smoke{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(220,226,235,.55) 0%,rgba(220,226,235,0) 70%);pointer-events:none;z-index:3}
+ .draglane{background-color:#0d1015;background-image:repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.08) 46px 50px),linear-gradient(180deg,transparent 46%,rgba(245,197,66,.25) 46%,rgba(245,197,66,.25) 54%,transparent 54%)}
+ .speedlines{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;background:repeating-linear-gradient(90deg,transparent 0 34px,rgba(180,210,255,.20) 34px 36px,transparent 36px 72px)}
+ .nosflame{position:absolute;top:50%;width:56px;height:16px;transform:translateY(-50%);pointer-events:none;z-index:2;background:radial-gradient(ellipse at right,rgba(255,255,255,.95) 0%,rgba(120,200,255,.85) 30%,rgba(46,124,246,.55) 58%,rgba(46,124,246,0) 78%);border-radius:50%}
+ @keyframes callpop{0%{transform:scale(1.14)}100%{transform:scale(1)}}
+ .callpop{animation:callpop .28s ease-out}
+ @keyframes pfblink{0%,100%{opacity:1}50%{opacity:.35}}
+ .pfblink{animation:pfblink .45s ease-in-out 4}
  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-width:96px}
  .stat b{font-size:19px;display:block}
  .stat span{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.8px}
@@ -723,6 +730,16 @@
    return t;
   }
   var phase="idle", gear=0, reactMs=-1, launchNote="", needle=0, oscDir=1, raf=null, timers=[], keepRival=false;
+  var callFlags={}, hudMph=-1, hudGap="";
+  function announcer(txt){ var c=el("drag-call"); if(!c) return; c.textContent=txt; c.classList.remove("callpop"); void c.offsetWidth; c.classList.add("callpop"); }
+  function splitCall(label){
+   var gap=(P.x-R.x)/4.6, ag=Math.abs(gap).toFixed(1);
+   if(Math.abs(gap)<0.5) announcer("\u{1F399}\uFE0F Dead even at the "+label+"!");
+   else if(gap>=2) announcer("\u{1F399}\uFE0F You're pulling away \u2014 "+ag+" lengths at the "+label+"!");
+   else if(gap>0) announcer("\u{1F399}\uFE0F You lead by "+ag+" at the "+label+".");
+   else if(gap<=-2) announcer("\u{1F399}\uFE0F The "+rival.name+" is walking away \u2014 "+ag+" lengths at the "+label+"!");
+   else announcer("\u{1F399}\uFE0F The "+rival.name+" edges ahead at the "+label+".");
+  }
   var greenAt=0, raceStart=0, lastT=0, sweepStart=0, simT=0, sweepSim=-1;
   var P=null, R=null, G=null; // player, rival, ghost racers
   function newRacer(A0,top,reactS){ return {A0:A0,cap:top*0.44704,skill:1,x:0,v:0,react:reactS,launched:false,sp:{},spM:{},dragF:1,dragTill:0,boostF:1,boostTill:0,doneAbs:-1,doneET:-1,xAtLoss:-1,stumbles:[]}; }
@@ -757,9 +774,11 @@
    h+='<div style="text-align:center;font-size:13.5px;color:var(--mut)">YOUR CAR \u00b7 '+gearsFor(pick)+' GEARS \u00b7 QUARTER MILE</div>';
    h+='<div style="text-align:center;font-size:12.5px;color:var(--mut);margin:2px 0 8px">'+TRACK_TXT[trackToday]+'</div>';
    h+='<select id="drag-car" style="width:100%;margin:6px 0 12px;padding:11px;border-radius:10px;background:#0d1015;color:#e8ecf1;border:1px solid #232833;font-size:15px">'+opts+'</select>';
-   h+='<div style="position:relative;height:48px;background:#0d1015;border:1px solid #232833;border-radius:8px;margin-bottom:4px;overflow:hidden">'+ticksHTML()+'<div id="drag-you" style="position:absolute;top:50%;left:0;transform:translateY(-50%)">'+markerHTML(pick,false)+'</div></div>';
+   h+='<div id="drag-hud" style="display:flex;justify-content:space-between;align-items:baseline;background:#0d1015;border:1px solid #232833;border-radius:8px;padding:6px 12px;margin-bottom:4px"><span style="font-size:11px;letter-spacing:1.5px;color:var(--mut)">SPEED</span><span><b id="drag-mph" style="font-size:26px;font-variant-numeric:tabular-nums">0</b> <span style="font-size:11px;color:var(--mut)">MPH</span></span><span id="drag-gap" style="font-size:13px;font-weight:700;color:var(--mut)">—</span></div>';
+   h+='<div id="drag-call" style="text-align:center;min-height:20px;font-size:14px;font-weight:700;color:#9fc6ff;margin-bottom:6px"></div>';
+   h+='<div id="drag-lane-you" class="draglane" style="position:relative;height:48px;border:1px solid #232833;border-radius:8px;margin-bottom:4px;overflow:hidden">'+ticksHTML()+'<div id="drag-speedlines" class="speedlines"></div><div id="drag-you" style="position:absolute;top:50%;left:0;transform:translateY(-50%);z-index:4">'+markerHTML(pick,false)+'</div></div>';
    if(bestET[pick.id]) h+='<div style="position:relative;height:30px;background:#0a0c10;border:1px dashed #232833;border-radius:8px;margin-bottom:4px;overflow:hidden">'+ticksHTML()+'<div id="drag-ghost" style="position:absolute;top:50%;left:0;transform:translateY(-50%)">'+markerHTML(pick,true)+'</div><span style="position:absolute;right:6px;top:2px;font-size:9.5px;color:var(--mut)">YOUR BEST '+bestET[pick.id].toFixed(2)+'s</span></div>';
-   h+='<div style="position:relative;height:48px;background:#0d1015;border:1px solid #232833;border-radius:8px;margin-bottom:12px;overflow:hidden">'+ticksHTML()+'<div id="drag-riv" style="position:absolute;top:50%;left:0;transform:translateY(-50%)">'+markerHTML(rival,false)+'</div></div>';
+   h+='<div id="drag-lane-riv" class="draglane" style="position:relative;height:48px;border:1px solid #232833;border-radius:8px;margin-bottom:12px;overflow:hidden">'+ticksHTML()+'<div id="drag-riv" style="position:absolute;top:50%;left:0;transform:translateY(-50%);z-index:4">'+markerHTML(rival,false)+'</div></div>';
    h+='<div style="text-align:center;margin-bottom:8px"><span id="dtS1" style="display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 2px;background:#262b33"></span><span id="dtS2" style="display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 2px;background:#262b33"></span><br><span id="dt1" style="display:inline-block;width:17px;height:17px;border-radius:50%;margin:0 3px;background:#262b33"></span><span id="dt2" style="display:inline-block;width:17px;height:17px;border-radius:50%;margin:0 3px;background:#262b33"></span><span id="dt3" style="display:inline-block;width:17px;height:17px;border-radius:50%;margin:0 3px;background:#262b33"></span><br><span id="dtg" style="display:inline-block;width:17px;height:17px;border-radius:50%;margin:0 3px;background:#262b33"></span><span id="dtR" style="display:inline-block;width:17px;height:17px;border-radius:50%;margin:0 3px;background:#262b33"></span></div>';
    h+='<div style="position:relative;height:22px;background:#0d1015;border:1px solid #232833;border-radius:8px;overflow:hidden;margin-bottom:6px"><div id="drag-zone" style="position:absolute;left:'+lz[0]+'%;width:'+(lz[1]-lz[0])+'%;top:0;bottom:0;background:rgba(55,214,122,.35)"></div><div id="drag-rpm" style="height:100%;width:0%;background:linear-gradient(90deg,#2e7cf6,#37d67a,#f5c542,#e5484d)"></div></div>';
    h+='<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-bottom:12px"><span id="drag-rpmlab">LAUNCH ZONE \u2014 hold your revs in the green, launch on green</span><span id="drag-gear"></span></div>';
@@ -784,6 +803,9 @@
     if(pct>=z[0]&&pct<=z[1]){ P.boostF=1.35; P.boostTill=simT+0.9; nosNote="Nitrous: clean burn"; if(m) m.innerHTML="\u{1F525} NITROUS \u2014 clean burn! It surges."; }
     else { P.boostF=1.15; P.boostTill=simT+0.7; P.dragF=0.85; P.dragTill=simT+1.1; nosNote="Nitrous: rough burn"; if(m) m.innerHTML="\u{1F525} NITROUS \u2014 rough burn: it coughs after the hit."; }
     try{ spoolSound(); }catch(e){}
+    dragShakeSmoke();
+    var lane2=el("drag-lane-you"), you2=el("drag-you");
+    if(lane2&&you2){ var fl=document.createElement("div"); fl.className="nosflame"; fl.style.left="calc("+you2.style.left+" - 52px)"; lane2.appendChild(fl); setTimeout(function(){ if(fl.parentNode) fl.parentNode.removeChild(fl); },750); }
    });
    var dm=el("drag-mute"); if(dm) dm.addEventListener("click",function(){ var m=!dragMuted(); try{ localStorage.setItem("spoolclub_muted",JSON.stringify(m)); }catch(e){} muted=m; if(typeof paintMute==="function") paintMute(); if(m) engStop(); dm.textContent=m?"\u{1F507} Drag sound: OFF":"\u{1F50A} Drag sound: ON"; });
    var kb=el("king-btn"); if(kb) kb.addEventListener("click",function(){ clr(); engStop(); mkMode=false; kingMode=true; keepRival=false; phase="idle"; render("\u{1F451} The King rolls to the line: a "+esc(kingCarOf().name)+", driven perfectly \u2014 elite reaction, no stumbles, full song, on today's track. Beat him for +50 coins and the crown."); });
@@ -826,6 +848,19 @@
    setPos(el("drag-you"),P.x,markerW(pick));
    setPos(el("drag-riv"),R.x,markerW(rival));
    if(G) setPos(el("drag-ghost"),G.x,markerW(pick));
+   // --- v7 race-day show: live HUD, scrolling track, announcer ---
+   var mphNow=Math.round(P.v*2.23694);
+   if(mphNow!==hudMph){ hudMph=mphNow; var mh=el("drag-mph"); if(mh) mh.textContent=mphNow; }
+   var gapL=(P.x-R.x)/4.6;
+   var gapTxt=!P.launched?"—":(Math.abs(gapL)<0.3?"\u2696\uFE0F DEAD EVEN":(gapL>0?"\u25B2 AHEAD "+gapL.toFixed(1)+" lengths":"\u25BC BEHIND "+Math.abs(gapL).toFixed(1)+" lengths"));
+   if(gapTxt!==hudGap){ hudGap=gapTxt; var gh=el("drag-gap"); if(gh){ gh.textContent=gapTxt; gh.style.color=Math.abs(gapL)<0.3?"#f5c542":(gapL>0?"#37d67a":"#e5484d"); } }
+   var ly=el("drag-lane-you"); if(ly) ly.style.backgroundPosition=(-(P.x*2.2))+"px 0, 0 0";
+   var lr=el("drag-lane-riv"); if(lr) lr.style.backgroundPosition=(-(R.x*2.2))+"px 0, 0 0";
+   var sl=el("drag-speedlines"); if(sl){ sl.style.opacity=mphNow>85?Math.min(1,(mphNow-85)/60):0; sl.style.backgroundPosition=(-(P.x*6))+"px 0"; }
+   for(var ci=0;ci<SPLITS.length-1;ci++){
+    var cd=SPLITS[ci][0], cl=SPLITS[ci][1];
+    if(!callFlags[cl]&&Math.max(P.x,R.x)>=cd){ callFlags[cl]=true; splitCall(cl); }
+   }
    var bar=el("drag-rpm");
    if(gear<shiftsFor(pick)&&bar&&P.launched){
     var dur=gearDur(gear);
@@ -850,7 +885,7 @@
    var bar=el("drag-rpm"); var pct=bar?parseFloat(bar.style.width||"0"):100;
    var z=shiftZone(pick,gear), note, now=performance.now();
    if(auto){ P.dragF=0.78; P.dragTill=simT+0.7*penMul; note="\u{1F4A5} REDLINE \u2014 the car falls flat"; }
-   else if(pct>=z[0]&&pct<=z[1]){ P.dragF=1.18; P.dragTill=simT+0.4; note="\u2728 PERFECT SHIFT \u2014 it surges"; }
+   else if(pct>=z[0]&&pct<=z[1]){ P.dragF=1.18; P.dragTill=simT+0.4; note="\u2728 PERFECT SHIFT \u2014 it surges"; var bd=el("drag-body"); if(bd){ bd.classList.remove("dragshake"); void bd.offsetWidth; bd.classList.add("dragshake"); setTimeout(function(){ bd.classList.remove("dragshake"); },320); } }
    else if(pct>=z[0]-18&&pct<=z[1]+7){ P.dragF=0.94; P.dragTill=simT+0.5*penMul; note="Good shift \u2014 a small stumble"; }
    else { P.dragF=0.80; P.dragTill=simT+0.6*penMul; note="\u{1F422} SHORT-SHIFTED \u2014 it bogs"; }
    gear++; sweepStart=0; sweepSim=-1;
@@ -918,6 +953,7 @@
    }
    if(win&&myET>rivET) msg+="<br><span style='font-size:13px;color:var(--mut)'>Won on the holeshot \u2014 the rival's ET was quicker, but your reaction got there first. Total time (R/T + ET) decides it.</span>";
    if(!win&&myET<rivET) msg+="<br><span style='font-size:13px;color:var(--mut)'>Lost on the holeshot \u2014 your ET was quicker, but the rival's reaction beat you off the line. Total time (R/T + ET) decides it.</span>";
+   if(mov<0.08) msg="<span class='pfblink' style='font-size:17px'>\u{1F4F8} <b>PHOTO FINISH!</b></span><br>"+msg;
    if(eliteNote) msg+=eliteNote;
    if(newBest) msg+="<br>\u2B50 <b>NEW BEST ET</b> in the "+esc(pick.name)+": "+myET.toFixed(2)+"s";
    if(newMPH&&mph) msg+="<br>\u{1F4A8} <b>NEW BEST TRAP SPEED</b>: "+mph.toFixed(0)+" mph";
@@ -1065,7 +1101,7 @@
      for(var gi=0;gi<12;gi++){ gMid=(gLo+gHi)/2; if(simTo(myA0,pick.top,gMid,DIST).t>bestET[pick.id]) gLo=gMid; else gHi=gMid; }
      G=newRacer(myA0,pick.top,0.12); G.skill=gMid;
     }
-    phase="racing"; lastT=performance.now(); sweepStart=0; simT=0; sweepSim=-1;
+    phase="racing"; lastT=performance.now(); sweepStart=0; simT=0; sweepSim=-1; callFlags={}; hudMph=-1; hudGap=""; announcer("\u{1F399}\uFE0F And they're off!");
     try{ spoolSound(); }catch(e){}
     thump(); dragShakeSmoke();
     gearRev(gearDur(0));
