@@ -933,7 +933,8 @@
    var px=P?P.x:0, rx=R?R.x:0, gx=G?G.x:-999;
    var ppm=W/118, anchor=Math.min(0.34*W,14+px*ppm*0.92);
    function X(wx){ return anchor+(wx-px)*ppm; }
-   var mph=P?P.v*2.23694:0;
+   var racingNow=(phase==="racing");
+   var mph=(P&&racingNow)?P.v*2.23694:0;
    // sky: dusk
    var sky=g.createLinearGradient(0,0,0,86);
    sky.addColorStop(0,"#0a1430"); sky.addColorStop(0.55,"#1b2a52"); sky.addColorStop(1,"#4a3a5e");
@@ -1029,13 +1030,13 @@
     else { g.fillStyle="#39445c"; g.fillRect(-w/2,-h*0.6,w,h*0.6); }
     // spinning wheel discs on true side-profile art
     if(car.sideArt){
-     var wr=w*0.0725, wy=-wr*0.92;
+     var wr=w*0.066, wy=-wr*0.92;
      [ -w/2+w*0.1025+w*0.0725, -w/2+w*0.7515+w*0.0725 ].forEach(function(wx2){
       g.save(); g.translate(wx2,wy);
       g.fillStyle="#101216"; g.beginPath(); g.arc(0,0,wr,0,7); g.fill();
-      g.strokeStyle="#c9d2de"; g.lineWidth=2; g.beginPath(); g.arc(0,0,wr*0.82,0,7); g.stroke();
+      g.strokeStyle="#9aa6b5"; g.lineWidth=1.6; g.beginPath(); g.arc(0,0,wr*0.82,0,7); g.stroke();
       g.rotate((wx/0.34));
-      g.strokeStyle="#e8eef6"; g.lineWidth=2.6;
+      g.strokeStyle="#c3ccd8"; g.lineWidth=2;
       for(var sp=0;sp<5;sp++){ var a=sp*Math.PI*2/5; g.beginPath(); g.moveTo(0,0); g.lineTo(Math.cos(a)*wr*0.8,Math.sin(a)*wr*0.8); g.stroke(); }
       g.fillStyle="#f5c542"; g.beginPath(); g.arc(0,0,wr*0.18,0,7); g.fill();
       g.restore();
@@ -1067,7 +1068,7 @@
    // draw particles
    for(var pi=cvParts.length-1;pi>=0;pi--){ var pt=cvParts[pi]; pt.t+=dt;
     if(pt.t>=pt.life){ cvParts.splice(pi,1); continue; }
-    pt.x+=pt.vx*dt-(P?P.v*ppm*0.55*dt:0); pt.y+=pt.vy*dt; pt.vy-=12*dt;
+    pt.x+=pt.vx*dt-((P&&racingNow)?P.v*ppm*0.55*dt:0); pt.y+=pt.vy*dt; pt.vy-=12*dt;
     var a=1-pt.t/pt.life;
     g.globalAlpha=a*0.85; g.fillStyle=pt.color;
     g.beginPath(); g.arc(pt.x,pt.y,Math.max(1,pt.size+pt.grow*pt.t),0,7); g.fill();
@@ -1110,7 +1111,7 @@
    h+='<div id="sc-divider" style="display:none;position:absolute;left:0;right:0;bottom:66px;height:4px;background:repeating-linear-gradient(90deg,#f5c542 0 34px,transparent 34px 64px);opacity:.75"></div>';
    h+='<div id="drag-speedlines" class="speedlines"></div>';
    h+='<div id="plate-riv" class="nameplate" style="bottom:150px;left:20%;color:#ffb3b3;border:1px solid #e5484d">\u{1F7E5} '+esc(rival.name)+'</div>';
-   h+='<div id="plate-you" class="nameplate" style="bottom:96px;left:20%;color:#bcd8ff;border:1px solid #2e7cf6">\u{1F7E6} YOU \u00b7 '+esc(pick.name)+'</div>';
+   h+='<div id="plate-you" class="nameplate" style="bottom:82px;left:20%;color:#bcd8ff;border:1px solid #2e7cf6">\u{1F7E6} YOU \u00b7 '+esc(pick.name)+'</div>';
    h+='<div style="position:absolute;left:8px;top:74px;z-index:6;background:rgba(8,10,14,.72);border:1px solid #2a3038;border-radius:8px;padding:5px 7px;text-align:center;line-height:1.15"><span id="dtS1" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 2px;background:#262b33"></span><span id="dtS2" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 2px;background:#262b33"></span><br><span id="dt1" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33"></span><br><span id="dt2" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33"></span><br><span id="dt3" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33"></span><br><span id="dtg" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33"></span><span id="dtR" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33"></span></div>';
    h+='<div id="drag-riv" style="position:absolute;bottom:68px;left:0;width:'+CARW_RIV+'px;z-index:3;visibility:hidden">'+markerHTML(rival,false,"riv")+'</div>';
    if(bestET[pick.id]) h+='<div id="drag-ghost" style="position:absolute;bottom:12px;left:0;width:'+CARW_YOU+'px;z-index:3;visibility:hidden">'+markerHTML(pick,true,"ghost")+'</div>';
