@@ -30,7 +30,7 @@
  .smoke{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(220,226,235,.55) 0%,rgba(220,226,235,0) 70%);pointer-events:none;z-index:3}
  .draglane{background-color:#0d1015;background-image:repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.08) 46px 50px),linear-gradient(180deg,rgba(160,175,200,.4) 0 3px,rgba(160,175,200,.12) 3px 6px,transparent 6px),linear-gradient(180deg,transparent 72%,rgba(245,197,66,.28) 72%,rgba(245,197,66,.28) 76%,transparent 76%),linear-gradient(180deg,#10131a 0%,#0c0f14 55%,#171b24 100%)}
  .speedlines{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;background:repeating-linear-gradient(90deg,transparent 0 34px,rgba(180,210,255,.20) 34px 36px,transparent 36px 72px)}
-  .photowheel{position:absolute;bottom:1%;width:13.6%;aspect-ratio:1;border-radius:50%;pointer-events:none;mix-blend-mode:screen;opacity:.9;background:repeating-conic-gradient(from 0deg,rgba(225,233,245,.9) 0deg 13deg,rgba(0,0,0,0) 13deg 72deg);-webkit-mask-image:radial-gradient(circle,transparent 16%,#000 24%,#000 44%,transparent 50%);mask-image:radial-gradient(circle,transparent 16%,#000 24%,#000 44%,transparent 50%)}
+  .photowheel{position:absolute;bottom:0%;width:16%;aspect-ratio:1;border-radius:50%;pointer-events:none;mix-blend-mode:screen;opacity:.95;background:repeating-conic-gradient(from 0deg,rgba(245,220,160,.95) 0deg 16deg,rgba(0,0,0,0) 16deg 72deg);-webkit-mask-image:radial-gradient(circle,#000 0 12%,transparent 16%,#000 22%,#000 47%,transparent 52%);mask-image:radial-gradient(circle,#000 0 12%,transparent 16%,#000 22%,#000 47%,transparent 52%)}
  .nosflame{position:absolute;top:50%;width:56px;height:16px;transform:translateY(-50%);pointer-events:none;z-index:2;background:radial-gradient(ellipse at right,rgba(255,255,255,.95) 0%,rgba(120,200,255,.85) 30%,rgba(46,124,246,.55) 58%,rgba(46,124,246,0) 78%);border-radius:50%}
  @keyframes callpop{0%{transform:scale(1.14)}100%{transform:scale(1)}}
  .callpop{animation:callpop .28s ease-out}
@@ -798,8 +798,8 @@
   // car") — studio art back in the scene until per-car side-profile art lands.
   var NOSE_RIGHT={gto288:1,xj220:1,r32:1,r34:1,rx7:1,gto3000:1,f488:1,m4:1,turbos992:1,stagea:1,legacyb4:1,alpina:1,mc20:1,s8:1,venomf5:1,sho:1,crxdrag:1,nightforge:1};
   function markerHTML(c,ghost,uid){
-   if(c.sideArt) return '<div style="position:relative;'+(ghost?'opacity:.42;':'')+'"><img src="'+c.sideArt+'" alt="" style="width:100%;height:auto;display:block"><div class="photowheel" style="left:10.2%"></div><div class="photowheel" style="left:76.2%"></div></div>';
-   if(c.art) return '<img src="'+c.art+'" alt="" style="width:100%;height:'+(uid==="riv"?'50':'62')+'px;object-fit:cover;object-position:50% 66%;display:block;mix-blend-mode:screen;'+(NOSE_RIGHT[c.id]?'':'transform:scaleX(-1);')+(ghost?'opacity:.42;':'')+'">';
+   if(c.sideArt) return '<div style="position:relative;'+(ghost?'opacity:.42;':'')+'"><img src="'+c.sideArt+'" alt="" style="width:100%;height:auto;display:block"><div class="photowheel" style="left:9.5%"></div><div class="photowheel" style="left:74.4%"></div></div>';
+   if(c.art) return '<div style="position:relative;'+(ghost?'opacity:.42;':'')+'"><img src="art/cut/'+c.id+'.png?v=47" alt="" style="width:100%;height:auto;display:block;'+(NOSE_RIGHT[c.id]?'':'transform:scaleX(-1);')+'"><div class="photowheel" style="left:9%"></div><div class="photowheel" style="left:75%"></div></div>';
    return '<div style="'+(ghost?'opacity:.42;':'')+'">'+svgCar(c,uid||"car")+'</div>';
   }
   var CARW_YOU=202, CARW_RIV=170;
