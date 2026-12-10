@@ -1014,7 +1014,7 @@
    function drawCar(car,wx,baseY,w,alpha,isYou){
     var img=cvImg(cvCarSrc(car));
     var cx=X(wx), h=w*0.42, srcH=0;
-    if(img.complete&&img.naturalWidth){ srcH=img.naturalHeight*(car.sideArt?0.845:0.76); h=Math.min(w*srcH/img.naturalWidth,w*0.48); }
+    if(img.complete&&img.naturalWidth){ srcH=img.naturalHeight*(car.sideArt?({mc20:0.845,f40:0.93,jesko:0.93,supra:0.93}[car.id]||0.90):0.76); h=Math.min(w*srcH/img.naturalWidth,w*0.48); }
     var squat=0, jit=0;
     if(isYou){
      if(phase==="tree1"||phase==="tree2"||phase==="tree3"||phase==="greenwait") jit=Math.sin(tsec*70)*0.9;
