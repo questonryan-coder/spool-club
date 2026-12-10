@@ -1030,8 +1030,9 @@
      g.drawImage(img,0,0,img.naturalWidth,srcH,-w/2,-h,w,h);
      // spin the car's OWN wheels: rotate a circular clip of the original art
      if(car.sideArt){
-      var wr2=w*0.042, wy2=-(w*0.055);
-      [0.19,0.765].forEach(function(fr){
+      var WHEEL_X={biturbo:[0.25,0.76],callaway:[0.24,0.73],f40:[0.24,0.73],gto288:[0.22,0.72],jesko:[0.19,0.76],mc20:[0.19,0.76],p959:[0.30,0.68],raptor:[0.33,0.64],supra:[0.23,0.77]};
+      var wr2=w*0.045, wy2=-(w*0.055);
+      (WHEEL_X[car.id]||[0.19,0.765]).forEach(function(fr){
        var cx2=-w/2+w*fr;
        g.save();
        g.beginPath(); g.arc(cx2,wy2,wr2,0,7); g.clip();
