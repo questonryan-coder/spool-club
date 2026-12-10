@@ -1031,7 +1031,7 @@
    function drawCar(car,wx,baseY,w,alpha,isYou){
     var img=cvImg(cvCarSrc(car));
     var cx=X(wx), h=w*0.42, srcH=0;
-    if(img.complete&&img.naturalWidth){ srcH=img.naturalHeight*(car.sideArt?({mc20:0.90}[car.id]||0.97):0.80); h=Math.min(w*srcH/img.naturalWidth,w*0.48); }
+    if(img.complete&&img.naturalWidth){ var cropF=car.sideArt?({mc20:0.90}[car.id]||0.97):0.80; srcH=img.naturalHeight*cropF; h=Math.min(w*srcH/img.naturalWidth,w*0.48); }
     var squat=0, jit=0;
     if(isYou){
      if(phase==="tree1"||phase==="tree2"||phase==="tree3"||phase==="greenwait") jit=Math.sin(tsec*70)*0.9;
@@ -1058,7 +1058,8 @@
      // spin the car's OWN wheels: rotate a circular clip of the original art
      if(car.sideArt){
       var WHEEL_X={biturbo:[0.25,0.76],callaway:[0.24,0.73],f40:[0.24,0.73],gto288:[0.22,0.72],jesko:[0.19,0.76],mc20:[0.19,0.76],p959:[0.30,0.68],raptor:[0.33,0.64],supra:[0.23,0.77]};
-      var wr2=w*0.040, wy2=-(w*0.052);
+      var WHEEL_CY={biturbo:0.759,callaway:0.784,f40:0.852,gto288:0.797,jesko:0.842,mc20:0.823,p959:0.857,raptor:0.832,supra:0.830};
+      var wr2=w*0.040, wy2=-h*(1-(WHEEL_CY[car.id]||0.85)/cropF);
       (WHEEL_X[car.id]||[0.19,0.765]).forEach(function(fr){
        var cx2=-w/2+w*fr;
        g.save();
