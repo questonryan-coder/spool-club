@@ -64,7 +64,7 @@ check("win/lose stings wired", html.includes("winSting();") && html.includes("lo
 check("easter eggs untouched: starman hook", html.includes("maybeStarman();") && html.includes('starman.races===3'));
 check("easter eggs untouched: roadster hook", html.includes("roadster.runs=(roadster.runs||0)+1;") && html.includes("maybeRoadster();"));
 check("no new storage keys beyond v6 pair + existing", !html.includes("spoolclub_bestet2") && html.includes('load("spoolclub_bestet",{})'));
-check("SW bumped to v55", sw.includes("spoolclub-v55"));
+check("SW bumped to v56", sw.includes("spoolclub-v56"));
 
 console.log(fails === 0 ? "ALL DRAG V6 TESTS PASSED" : fails + " FAILURES");
 process.exit(fails ? 1 : 0);

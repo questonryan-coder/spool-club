@@ -1013,8 +1013,8 @@
    // cars
    function drawCar(car,wx,baseY,w,alpha,isYou){
     var img=cvImg(cvCarSrc(car));
-    var cx=X(wx), h=w*0.42;
-    if(img.complete&&img.naturalWidth) h=w*img.naturalHeight/img.naturalWidth;
+    var cx=X(wx), h=w*0.42, srcH=0;
+    if(img.complete&&img.naturalWidth){ srcH=img.naturalHeight*0.88; h=Math.min(w*srcH/img.naturalWidth,w*0.48); }
     var squat=0, jit=0;
     if(isYou){
      if(phase==="tree1"||phase==="tree2"||phase==="tree3"||phase==="greenwait") jit=Math.sin(tsec*70)*0.9;
@@ -1027,16 +1027,16 @@
     var mirror=!car.sideArt&&!NOSE_RIGHT[car.id];
     if(mirror){ g.scale(-1,1); }
     if(img.complete&&img.naturalWidth){
-     g.drawImage(img,-w/2,-h,w,h);
+     g.drawImage(img,0,0,img.naturalWidth,srcH,-w/2,-h,w,h);
      // spin the car's OWN wheels: rotate a circular clip of the original art
      if(car.sideArt){
-      var wr2=w*0.052, wy2=-(w*0.055+h*0.10);
+      var wr2=w*0.052, wy2=-(w*0.055);
       [0.19,0.765].forEach(function(fr){
        var cx2=-w/2+w*fr;
        g.save();
        g.beginPath(); g.arc(cx2,wy2,wr2,0,7); g.clip();
        g.translate(cx2,wy2); g.rotate(wx/0.34);
-       g.drawImage(img,-w/2-cx2,-h-wy2,w,h);
+       g.drawImage(img,0,0,img.naturalWidth,srcH,-w/2-cx2,-h-wy2,w,h);
        g.restore();
       });
      }
@@ -1046,7 +1046,7 @@
     return {cx:cx,h:h,w:w};
    }
    var rivPos=drawCar(rival,rx,138,CARW_RIV,1,false);
-   if(G&&gx>-900) drawCar(pick,gx,190,CARW_YOU,0.38,true);
+   if(G&&gx>-900) drawCar(pick,gx,190,CARW_YOU,0.16,true);
    var youPos=drawCar(pick,px,190,CARW_YOU,1,true);
    // particle spawns
    var rearX=youPos.cx-youPos.w*0.36, rearY=184;
@@ -1109,7 +1109,7 @@
    h+='<div id="sc-boards" style="display:none;position:absolute;top:66px;left:0;right:0;height:26px;overflow:hidden;pointer-events:none"></div>';
    h+='<div id="sc-finish" style="display:none;position:absolute;top:69px;bottom:0;width:12px;left:110%;background:repeating-conic-gradient(#e8e8e8 0% 25%,#14161c 0% 50%);background-size:9px 9px;opacity:.9;z-index:2"></div>';
    h+='<div id="sc-divider" style="display:none;position:absolute;left:0;right:0;bottom:66px;height:4px;background:repeating-linear-gradient(90deg,#f5c542 0 34px,transparent 34px 64px);opacity:.75"></div>';
-   h+='<div id="drag-speedlines" class="speedlines"></div>';
+   h+='<div id="drag-speedlines" class="speedlines" style="display:none"></div>';
    h+='<div id="plate-riv" class="nameplate" style="bottom:150px;left:20%;color:#ffb3b3;border:1px solid #e5484d">\u{1F7E5} '+esc(rival.name)+'</div>';
    h+='<div id="plate-you" class="nameplate" style="bottom:82px;left:20%;color:#bcd8ff;border:1px solid #2e7cf6">\u{1F7E6} YOU \u00b7 '+esc(pick.name)+'</div>';
    h+='<div style="position:absolute;left:8px;top:74px;z-index:6;background:rgba(8,10,14,.72);border:1px solid #2a3038;border-radius:8px;padding:5px 7px;text-align:center;line-height:1.15"><span id="dtS1" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 2px;background:#262b33"></span><span id="dtS2" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 2px;background:#262b33"></span><br><span id="dt1" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33"></span><br><span id="dt2" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33"></span><br><span id="dt3" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33"></span><br><span id="dtg" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33"></span><span id="dtR" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33"></span></div>';
