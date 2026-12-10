@@ -1085,8 +1085,8 @@
        var cx2=-w/2+w*fr;
        var mph2=((isYou?(P?P.v:0):(R?R.v:0))*2.237);
        var blurA=Math.max(0,Math.min(1,(mph2-25)/45));
-       var spr=cvImg("art/wheel/"+car.id+wi+".png?v=77");
-       var sprB=cvImg("art/wheel/"+car.id+wi+"b.png?v=77");
+       var spr=cvImg("art/wheel/"+car.id+wi+".png?v=78");
+       var sprB=cvImg("art/wheel/"+car.id+wi+"b.png?v=78");
        g.save();
        g.translate(cx2,wy2); g.rotate(wx/0.34);
        if(spr.complete&&spr.naturalWidth){ g.globalAlpha=alpha*(1-blurA); g.drawImage(spr,-wd/2,-wd/2,wd,wd); }
