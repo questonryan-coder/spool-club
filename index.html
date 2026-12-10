@@ -28,7 +28,7 @@
  @keyframes dragshake{0%{transform:translate(0,0)}25%{transform:translate(1.5px,-1px)}50%{transform:translate(-1.5px,1px)}75%{transform:translate(1px,1px)}100%{transform:translate(0,0)}}
  .dragshake{animation:dragshake .25s ease-in-out}
  .smoke{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(220,226,235,.55) 0%,rgba(220,226,235,0) 70%);pointer-events:none;z-index:3}
- .draglane{background-color:#0d1015;background-image:repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.08) 46px 50px),linear-gradient(180deg,transparent 46%,rgba(245,197,66,.25) 46%,rgba(245,197,66,.25) 54%,transparent 54%)}
+ .draglane{background-color:#0d1015;background-image:repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.08) 46px 50px),linear-gradient(180deg,rgba(160,175,200,.4) 0 3px,rgba(160,175,200,.12) 3px 6px,transparent 6px),linear-gradient(180deg,transparent 72%,rgba(245,197,66,.28) 72%,rgba(245,197,66,.28) 76%,transparent 76%),linear-gradient(180deg,#10131a 0%,#0c0f14 55%,#171b24 100%)}
  .speedlines{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;background:repeating-linear-gradient(90deg,transparent 0 34px,rgba(180,210,255,.20) 34px 36px,transparent 36px 72px)}
  .nosflame{position:absolute;top:50%;width:56px;height:16px;transform:translateY(-50%);pointer-events:none;z-index:2;background:radial-gradient(ellipse at right,rgba(255,255,255,.95) 0%,rgba(120,200,255,.85) 30%,rgba(46,124,246,.55) 58%,rgba(46,124,246,0) 78%);border-radius:50%}
  @keyframes callpop{0%{transform:scale(1.14)}100%{transform:scale(1)}}
@@ -719,14 +719,18 @@
   function accelAt(A0,v){ var a=A0/(1+v/VK)-KD*v*v; return a<0.3?0.3:a; }
   function simTo(A0,top,skill,dist){ var v=0,x=0,t=0,dt=0.01,cap=top*0.44704; while(t<30){ v+=accelAt(A0,v)*skill*dt; if(v>cap)v=cap; x+=v*dt; t+=dt; if(x>=dist) return {t:t,v:v}; } return {t:30,v:v}; }
   function solveA0(zero,top){ var lo=2,hi=34,mid=10; for(var i=0;i<16;i++){ mid=(lo+hi)/2; var v=0,t=0,dt=0.01,cap=top*0.44704; while(t<12){ v+=accelAt(mid,v)*dt; if(v>cap)v=cap; t+=dt; if(v>=26.8) break; } if(t>zero) lo=mid; else hi=mid; } return mid; }
+  // Card art is studio shots; most noses point LEFT. On the strip cars travel
+  // left-to-right, so nose-left art is mirrored. NOSE_RIGHT = art already
+  // facing right (or rear-view monsters) — verified car-by-car Dec 10, 2026.
+  var NOSE_RIGHT={gto288:1,xj220:1,r32:1,r34:1,rx7:1,gto3000:1,f488:1,m4:1,turbos992:1,stagea:1,legacyb4:1,alpina:1,mc20:1,s8:1,venomf5:1,sho:1,crxdrag:1,nightforge:1};
   function markerHTML(c,ghost){
-   if(c.art) return '<img src="'+c.art+'" alt="" style="height:'+(ghost?26:40)+'px;width:auto;border-radius:6px;display:block;'+(ghost?'opacity:.45;':'')+'">';
+   if(c.art) return '<img src="'+c.art+'" alt="" style="height:'+(ghost?30:46)+'px;width:'+(ghost?78:118)+'px;object-fit:cover;object-position:50% 66%;display:block;mix-blend-mode:screen;'+(NOSE_RIGHT[c.id]?'':'transform:scaleX(-1);')+(ghost?'opacity:.45;':'')+'">';
    return '<span style="font-size:'+(ghost?17:26)+'px;line-height:1;'+(ghost?'opacity:.45;':'')+'">\u{1F3CE}\uFE0F</span>';
   }
-  function markerW(c){ return c.art?64:34; }
+  function markerW(c){ return c.art?118:34; }
   function setPos(elm,x,w){ if(!elm) return; var pct=Math.max(0,Math.min(100,x/DIST*100)); elm.style.left='calc('+pct+'% - '+(pct/100*w)+'px)'; }
   function ticksHTML(){
-   var t='<div style="position:absolute;top:0;bottom:0;left:4.5%;width:1px;background:#2a3038"></div><div style="position:absolute;top:0;bottom:0;left:25%;width:1px;background:#2a3038"></div><div style="position:absolute;top:0;bottom:0;left:50%;width:1px;background:#2a3038"></div><div style="position:absolute;top:0;bottom:0;left:75.8%;width:1px;background:#2a3038"></div><div style="position:absolute;right:5px;top:2px;bottom:2px;width:3px;background:#f5c542"></div>';
+   var t='<div style="position:absolute;top:0;bottom:0;left:4.5%;width:1px;background:#2a3038"></div><div style="position:absolute;top:0;bottom:0;left:25%;width:1px;background:#2a3038"></div><div style="position:absolute;top:0;bottom:0;left:50%;width:1px;background:#2a3038"></div><div style="position:absolute;top:0;bottom:0;left:75.8%;width:1px;background:#2a3038"></div><div style="position:absolute;right:0;top:0;bottom:0;width:10px;background:repeating-conic-gradient(#e8e8e8 0% 25%,#14161c 0% 50%);background-size:8px 8px;opacity:.85"></div>';
    return t;
   }
   var phase="idle", gear=0, reactMs=-1, launchNote="", needle=0, oscDir=1, raf=null, timers=[], keepRival=false;
@@ -776,9 +780,9 @@
    h+='<select id="drag-car" style="width:100%;margin:6px 0 12px;padding:11px;border-radius:10px;background:#0d1015;color:#e8ecf1;border:1px solid #232833;font-size:15px">'+opts+'</select>';
    h+='<div id="drag-hud" style="display:flex;justify-content:space-between;align-items:baseline;background:#0d1015;border:1px solid #232833;border-radius:8px;padding:6px 12px;margin-bottom:4px"><span style="font-size:11px;letter-spacing:1.5px;color:var(--mut)">SPEED</span><span><b id="drag-mph" style="font-size:26px;font-variant-numeric:tabular-nums">0</b> <span style="font-size:11px;color:var(--mut)">MPH</span></span><span id="drag-gap" style="font-size:13px;font-weight:700;color:var(--mut)">—</span></div>';
    h+='<div id="drag-call" style="text-align:center;min-height:20px;font-size:14px;font-weight:700;color:#9fc6ff;margin-bottom:6px"></div>';
-   h+='<div id="drag-lane-you" class="draglane" style="position:relative;height:48px;border:1px solid #232833;border-radius:8px;margin-bottom:4px;overflow:hidden">'+ticksHTML()+'<div id="drag-speedlines" class="speedlines"></div><div id="drag-you" style="position:absolute;top:50%;left:0;transform:translateY(-50%);z-index:4">'+markerHTML(pick,false)+'</div></div>';
+   h+='<div id="drag-lane-you" class="draglane" style="position:relative;height:56px;border:1px solid #232833;border-radius:8px;margin-bottom:4px;overflow:hidden">'+ticksHTML()+'<div id="drag-speedlines" class="speedlines"></div><div id="drag-you" style="position:absolute;top:50%;left:0;transform:translateY(-50%);z-index:4">'+markerHTML(pick,false)+'</div></div>';
    if(bestET[pick.id]) h+='<div style="position:relative;height:30px;background:#0a0c10;border:1px dashed #232833;border-radius:8px;margin-bottom:4px;overflow:hidden">'+ticksHTML()+'<div id="drag-ghost" style="position:absolute;top:50%;left:0;transform:translateY(-50%)">'+markerHTML(pick,true)+'</div><span style="position:absolute;right:6px;top:2px;font-size:9.5px;color:var(--mut)">YOUR BEST '+bestET[pick.id].toFixed(2)+'s</span></div>';
-   h+='<div id="drag-lane-riv" class="draglane" style="position:relative;height:48px;border:1px solid #232833;border-radius:8px;margin-bottom:12px;overflow:hidden">'+ticksHTML()+'<div id="drag-riv" style="position:absolute;top:50%;left:0;transform:translateY(-50%);z-index:4">'+markerHTML(rival,false)+'</div></div>';
+   h+='<div id="drag-lane-riv" class="draglane" style="position:relative;height:56px;border:1px solid #232833;border-radius:8px;margin-bottom:12px;overflow:hidden">'+ticksHTML()+'<div id="drag-riv" style="position:absolute;top:50%;left:0;transform:translateY(-50%);z-index:4">'+markerHTML(rival,false)+'</div></div>';
    h+='<div style="text-align:center;margin-bottom:8px"><span id="dtS1" style="display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 2px;background:#262b33"></span><span id="dtS2" style="display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 2px;background:#262b33"></span><br><span id="dt1" style="display:inline-block;width:17px;height:17px;border-radius:50%;margin:0 3px;background:#262b33"></span><span id="dt2" style="display:inline-block;width:17px;height:17px;border-radius:50%;margin:0 3px;background:#262b33"></span><span id="dt3" style="display:inline-block;width:17px;height:17px;border-radius:50%;margin:0 3px;background:#262b33"></span><br><span id="dtg" style="display:inline-block;width:17px;height:17px;border-radius:50%;margin:0 3px;background:#262b33"></span><span id="dtR" style="display:inline-block;width:17px;height:17px;border-radius:50%;margin:0 3px;background:#262b33"></span></div>';
    h+='<div style="position:relative;height:22px;background:#0d1015;border:1px solid #232833;border-radius:8px;overflow:hidden;margin-bottom:6px"><div id="drag-zone" style="position:absolute;left:'+lz[0]+'%;width:'+(lz[1]-lz[0])+'%;top:0;bottom:0;background:rgba(55,214,122,.35)"></div><div id="drag-rpm" style="height:100%;width:0%;background:linear-gradient(90deg,#2e7cf6,#37d67a,#f5c542,#e5484d)"></div></div>';
    h+='<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-bottom:12px"><span id="drag-rpmlab">LAUNCH ZONE \u2014 hold your revs in the green, launch on green</span><span id="drag-gear"></span></div>';
@@ -854,8 +858,15 @@
    var gapL=(P.x-R.x)/4.6;
    var gapTxt=!P.launched?"—":(Math.abs(gapL)<0.3?"\u2696\uFE0F DEAD EVEN":(gapL>0?"\u25B2 AHEAD "+gapL.toFixed(1)+" lengths":"\u25BC BEHIND "+Math.abs(gapL).toFixed(1)+" lengths"));
    if(gapTxt!==hudGap){ hudGap=gapTxt; var gh=el("drag-gap"); if(gh){ gh.textContent=gapTxt; gh.style.color=Math.abs(gapL)<0.3?"#f5c542":(gapL>0?"#37d67a":"#e5484d"); } }
-   var ly=el("drag-lane-you"); if(ly) ly.style.backgroundPosition=(-(P.x*2.2))+"px 0, 0 0";
-   var lr=el("drag-lane-riv"); if(lr) lr.style.backgroundPosition=(-(R.x*2.2))+"px 0, 0 0";
+   var ly=el("drag-lane-you"); if(ly) ly.style.backgroundPosition=(-(P.x*2.2))+"px 0, 0 0, 0 0, 0 0";
+   var lr=el("drag-lane-riv"); if(lr) lr.style.backgroundPosition=(-(R.x*2.2))+"px 0, 0 0, 0 0, 0 0";
+   // launch squat + speed vibration so the car sits ON the track, alive
+   var sq=P.launched?Math.max(0,1.6*(1-simT/0.7)):0;
+   var jit=P.launched?Math.sin(simT*47)*Math.min(1.4,P.v*0.02):0;
+   var youEl=el("drag-you"); if(youEl) youEl.style.transform="translateY(calc(-50% + "+jit.toFixed(2)+"px)) rotate("+(-sq).toFixed(2)+"deg)";
+   var sqR=R.launched?Math.max(0,1.6*(1-(simT-R.react)/0.7)):0;
+   var jitR=R.launched?Math.sin(simT*43+2)*Math.min(1.4,R.v*0.02):0;
+   var rivEl=el("drag-riv"); if(rivEl) rivEl.style.transform="translateY(calc(-50% + "+jitR.toFixed(2)+"px)) rotate("+(-sqR).toFixed(2)+"deg)";
    var sl=el("drag-speedlines"); if(sl){ sl.style.opacity=mphNow>85?Math.min(1,(mphNow-85)/60):0; sl.style.backgroundPosition=(-(P.x*6))+"px 0"; }
    for(var ci=0;ci<SPLITS.length-1;ci++){
     var cd=SPLITS[ci][0], cl=SPLITS[ci][1];
