@@ -793,7 +793,14 @@
    s+='</svg>';
    return s;
   }
-  function markerHTML(c,ghost,uid){ return '<div style="'+(ghost?'opacity:.42;filter:grayscale(.4)':'')+'">'+svgCar(c,uid||"car")+'</div>'; }
+  // Owner verdict Dec 10: drawn silhouettes rejected ("look nothing like the
+  // car") — studio art back in the scene until per-car side-profile art lands.
+  var NOSE_RIGHT={gto288:1,xj220:1,r32:1,r34:1,rx7:1,gto3000:1,f488:1,m4:1,turbos992:1,stagea:1,legacyb4:1,alpina:1,mc20:1,s8:1,venomf5:1,sho:1,crxdrag:1,nightforge:1};
+  function markerHTML(c,ghost,uid){
+   if(c.sideArt) return '<img src="'+c.sideArt+'" alt="" style="width:100%;height:auto;display:block;mix-blend-mode:screen;'+(ghost?'opacity:.42;':'')+'">';
+   if(c.art) return '<img src="'+c.art+'" alt="" style="width:100%;height:'+(uid==="riv"?'58':'70')+'px;object-fit:cover;object-position:50% 66%;display:block;mix-blend-mode:screen;'+(NOSE_RIGHT[c.id]?'':'transform:scaleX(-1);')+(ghost?'opacity:.42;':'')+'">';
+   return '<div style="'+(ghost?'opacity:.42;':'')+'">'+svgCar(c,uid||"car")+'</div>';
+  }
   var CARW_YOU=232, CARW_RIV=196;
   function setPos(elm,x,w){ if(!elm) return; var pct=Math.max(0,Math.min(100,x/DIST*100)); elm.style.left='calc('+pct+'% - '+(pct/100*w)+'px)'; }
   function tachSVG(){
