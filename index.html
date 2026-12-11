@@ -199,7 +199,7 @@
   <div id="ios-hint" style="display:none;text-align:right;color:var(--mut);font-size:12.5px;margin-top:6px">To install on iPhone: tap Share, then “Add to Home Screen”.</div>
 <div style="text-align:right;margin-top:8px"><button id="install-btn" style="display:none;background:linear-gradient(180deg,#5db1ff,#1663c7);color:#fff;font-weight:700;font-size:13.5px;min-height:36px;padding:6px 14px;border-radius:10px;margin-right:8px">📲 Install the app</button><button id="mute-btn" style="background:none;color:var(--mut);font-size:13px;min-height:36px;padding:4px 8px"></button></div>
  </header>
- <nav id="jumpbar" aria-label="Spool Club sections"><a href="#drop-card">Drop</a><a href="#battle">Battle</a><a href="#drag-body">Drag Strip</a><a href="#pricestreak-body">Price Streak</a><a href="#garage">Garage</a><a href="#pitcrew">Pit Crew</a><a href="#vault">Vault</a><a href="#clubhouse-store">🛍️ Shop</a></nav>
+ <nav id="jumpbar" aria-label="Spool Club sections"><a href="#drop-card">Drop</a><a href="#battle">Battle</a><a href="#drag-body">Drag Strip</a><a href="#pricestreak-body">Price Streak</a><a href="#garage">Garage</a><a href="#pitcrew">Pit Crew</a><a href="#vault">Vault</a><a href="#clubhouse-store">🛍️ Shop</a><a href="#crew">⭐ Crew</a></nav>
 
  <section id="top3gear" aria-label="Top 3 gear">
   <h2>🏁 TOP 3 GEAR — EVERYONE WANTS THESE</h2>
@@ -307,7 +307,7 @@
     <div style="font-size:26px">⭐</div>
     <h3 style="margin:6px 0 2px;font-size:16px">Crew Supporter</h3>
     <div style="font-size:22px;font-weight:800">$5<span style="font-size:13px;color:var(--muted,#9aa3ad)">/month</span></div>
-    <p style="font-size:13px;color:var(--muted,#9aa3ad);margin:8px 0 12px">Your name on the Supporters Wall below, plus a Founding Supporter credit while Founding Season runs. Cancel anytime.</p>
+    <p style="font-size:13px;color:var(--muted,#9aa3ad);margin:8px 0 12px">Your name on the Supporters Wall below, plus a Founding Supporter credit — Founding Season ends Jan 5, then the credit closes forever. Cancel anytime.</p>
     <a href="https://buy.stripe.com/eVqfZh5Creg97FKgACa3u05" target="_blank" rel="noopener" style="display:inline-block;background:var(--acc,#2e7cf6);color:#fff;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:10px;font-size:14px">Become a Supporter</a>
    </div>
    <div style="background:var(--card,#12151b);border:1px solid var(--line,#232833);border-radius:14px;padding:16px 14px;text-align:center">
@@ -422,7 +422,7 @@
  if(myst) html+='<p class="story">Saturday special \u2014 today\u2019s drop is under wraps. Collect it and the sting reveal pulls the cover off.</p>';
  if(!myst) html+='</div><p class="story">'+esc(car.story)+'</p>';
  html+='<p style="margin-top:10px;color:var(--mut);font-size:13.5px">🔧 Paddock fact: '+esc(FACTS[di%FACTS.length])+'</p>';
- if(founding) html+='<span class="founding">★ FOUNDING SEASON — DAY '+(di+1)+' OF '+FOUNDING_DAYS+'</span>';
+ if(founding) html+='<span class="founding">★ FOUNDING SEASON — DAY '+(di+1)+' OF '+FOUNDING_DAYS+' · '+(FOUNDING_DAYS-di)+' DAYS LEFT · ENDS JAN 5</span>';
  html+='<div class="actions">';
  if(collected){ var ce=garage.filter(function(g){return g.id===car.id;})[0]; html+='<div class="done-note">✓ In your garage'+(ce.founding?' — Founding Season stamp earned':'')+(ce.golden?' · ✨ GOLDEN edition — counts double':'')+'</div>'; }
  else if(passedToday) html+='<div class="done-note" style="color:var(--mut)">You passed on this one. Tomorrow drops a new car.</div>';
