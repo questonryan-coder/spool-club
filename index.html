@@ -113,7 +113,7 @@
  .mini b{font-size:15px;display:block;line-height:1.25}
  .mini span{font-size:11.5px;color:var(--mut)}
  .mini .r{position:absolute;top:10px;right:10px;font-size:9.5px;font-weight:800;letter-spacing:1px;padding:3px 7px;border-radius:6px}
- .r.legendary{background:#f5c542;color:#191200}.r.monster{background:#2a1650;color:#cdb4ff}.mini.monster{border-color:#7c4dff;box-shadow:0 0 14px rgba(124,77,255,.25)}.r.epic{background:#8b5cf6;color:#fff}.r.rare{background:#2f8fd0;color:#fff}.r.common{background:#4a5261;color:#fff}
+ .r.legendary{background:#f5c542;color:#191200}.r.monster{background:#2a1650;color:#cdb4ff}.mini.monster{border-color:#7c4dff;box-shadow:0 0 14px rgba(124,77,255,.25);animation:monsterGlow 2.6s ease-in-out infinite}@keyframes monsterGlow{0%,100%{box-shadow:0 0 10px rgba(124,77,255,.22)}50%{box-shadow:0 0 22px rgba(124,77,255,.5)}}.r.epic{background:#8b5cf6;color:#fff}.r.rare{background:#2f8fd0;color:#fff}.r.common{background:#4a5261;color:#fff}
  .mini .f{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:1px}
  .empty{color:var(--mut);font-size:14px;background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:16px;text-align:center}
  .setrow{margin-bottom:12px}
@@ -1143,10 +1143,10 @@
   }
   // Owner verdict Dec 10: drawn silhouettes rejected ("look nothing like the
   // car") — studio art back in the scene until per-car side-profile art lands.
-  var NOSE_RIGHT={gto288:1,xj220:1,r32:1,r34:1,rx7:1,gto3000:1,f488:1,m4:1,turbos992:1,stagea:1,legacyb4:1,alpina:1,mc20:1,s8:1,venomf5:1,sho:1,crxdrag:1,nightforge:1};
+  var NOSE_RIGHT={gto288:1,xj220:1,r32:1,r34:1,rx7:1,gto3000:1,f488:1,m4:1,turbos992:1,stagea:1,legacyb4:1,alpina:1,mc20:1,s8:1,venomf5:1,sho:1,crxdrag:1,nightforge:1,zr1xv4e:1,jeskov4e:1,hazardcrx:1,phantom:1};
   function markerHTML(c,ghost,uid){
    if(c.sideArt) return '<div style="position:relative;'+(ghost?'opacity:.42;':'')+'"><img src="'+c.sideArt+'" alt="" style="width:100%;height:auto;display:block"></div>';
-   if(c.art) return '<div style="position:relative;'+(ghost?'opacity:.42;':'')+'"><img src="art/cut/'+c.id+'.png?v=47" alt="" style="width:100%;height:auto;display:block;'+(NOSE_RIGHT[c.id]?'':'transform:scaleX(-1);')+'"></div>';
+   if(c.art) return '<div style="position:relative;'+(ghost?'opacity:.42;':'')+'"><img src="art/cut/'+c.id+'.png?v=99" alt="" style="width:100%;height:auto;display:block;'+(NOSE_RIGHT[c.id]?'':'transform:scaleX(-1);')+'"></div>';
    return '<div style="'+(ghost?'opacity:.42;':'')+'">'+svgCar(c,uid||"car")+'</div>';
   }
   var CARW_YOU=216, CARW_RIV=184;
@@ -1251,7 +1251,7 @@
   // ===== DRAG RACER V100 canvas engine: parallax world, particles, real car art =====
   var cvImgCache={}, cvParts=[], cvRaf=null, cvShiftFlame=0, cvShiftPerfect=false, cvSkid=0;
   function cvImg(src){ if(!cvImgCache[src]){ var im=new Image(); im.src=src; cvImgCache[src]=im; } return cvImgCache[src]; }
-  function cvCarSrc(car){ return car.sideArt||("art/cut/"+car.id+".png?v=50"); }
+  function cvCarSrc(car){ return car.sideArt||("art/cut/"+car.id+".png?v=99"); }
   // Paint: hue-rotate ONLY saturated pixels of the car's own art — tires,
   // glass, black trim and the original wheels are never touched.
   var cvPaintCache={};
