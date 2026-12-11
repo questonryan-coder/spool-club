@@ -1180,7 +1180,7 @@
   var NOSE_RIGHT={gto288:1,xj220:1,r32:1,r34:1,rx7:1,gto3000:1,f488:1,m4:1,turbos992:1,stagea:1,legacyb4:1,alpina:1,mc20:1,s8:1,venomf5:1,sho:1,crxdrag:1,nightforge:1,zr1xv4e:1,jeskov4e:1,hazardcrx:1,phantom:1,stormarc:1,carbonwraith:1};
   function markerHTML(c,ghost,uid){
    if(c.sideArt) return '<div style="position:relative;'+(ghost?'opacity:.42;':'')+'"><img src="'+c.sideArt+'" alt="" style="width:100%;height:auto;display:block"></div>';
-   if(c.art) return '<div style="position:relative;'+(ghost?'opacity:.42;':'')+'"><img src="art/cut/'+c.id+'.png?v=109" alt="" style="width:100%;height:auto;display:block;'+(NOSE_RIGHT[c.id]?'':'transform:scaleX(-1);')+'"></div>';
+   if(c.art) return '<div style="position:relative;'+(ghost?'opacity:.42;':'')+'"><img src="art/cut/'+c.id+'.png?v=110" alt="" style="width:100%;height:auto;display:block;'+(NOSE_RIGHT[c.id]?'':'transform:scaleX(-1);')+'"></div>';
    return '<div style="'+(ghost?'opacity:.42;':'')+'">'+svgCar(c,uid||"car")+'</div>';
   }
   var CARW_YOU=216, CARW_RIV=184;
@@ -1285,7 +1285,7 @@
   // ===== DRAG RACER V100 canvas engine: parallax world, particles, real car art =====
   var cvImgCache={}, cvParts=[], cvRaf=null, cvShiftFlame=0, cvShiftPerfect=false, cvSkid=0;
   function cvImg(src){ if(!cvImgCache[src]){ var im=new Image(); im.src=src; cvImgCache[src]=im; } return cvImgCache[src]; }
-  function cvCarSrc(car){ return car.sideArt||("art/cut/"+car.id+".png?v=109"); }
+  function cvCarSrc(car){ return car.sideArt||("art/cut/"+car.id+".png?v=110"); }
   // Paint: hue-rotate ONLY saturated pixels of the car's own art — tires,
   // glass, black trim and the original wheels are never touched.
   var cvPaintCache={};
