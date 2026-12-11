@@ -64,7 +64,22 @@ check("win/lose stings wired", html.includes("winSting();") && html.includes("lo
 check("easter eggs untouched: starman hook", html.includes("maybeStarman();") && html.includes('starman.races===3'));
 check("easter eggs untouched: roadster hook", html.includes("roadster.runs=(roadster.runs||0)+1;") && html.includes("maybeRoadster();"));
 check("no new storage keys beyond v6 pair + existing", !html.includes("spoolclub_bestet2") && html.includes('load("spoolclub_bestet",{})'));
-check("SW bumped to v85", sw.includes("spoolclub-v85"));
+check("SW bumped to v86", sw.includes("spoolclub-v86"));
+
+
+// --- Phase 1 (Tier 1 roadmap) wiring ---
+check("phase1: tune nests in mods key, no new save keys", html.includes("mods.__tune") && (html.match(/spoolclub_[a-z0-9_]+/g)||[]).filter((v,i,a)=>a.indexOf(v)===i).length===26);
+check("phase1: three tuning sliders + dyno", html.includes("TUNING BAY") && html.includes("Final Drive") && html.includes("Tire Pressure") && html.includes("dynoSim") && html.includes("DYNO PULL"));
+check("phase1: final-drive trade-off model (accel now, drag later)", html.includes("0.012-0.00045*v") || html.includes("0.012-0.00045*rc.v"));
+check("phase1: distances 1/8 + 1/4 + 1/2", html.includes("1/8 MILE") && html.includes("1/2 MILE") && html.includes("804.67"));
+check("phase1: practice distances do not count", html.includes('counts=distKey==="4"'));
+check("phase1: daily loaner battle", html.includes("DAILY BATTLE") && html.includes('earn("loaner",15)') && html.includes("loanerCar()"));
+check("phase1: season pass tasks + milestones", html.includes("SEASON PASS") && html.includes("__passTask") && html.includes("PASS_MILES"));
+check("phase1: hero cup 15-race ladder", html.includes("HERO CUP") && html.includes("cupHero()") && html.includes("cs2.wins===15"));
+check("phase1: rival personalities", html.includes("rivalWeak()") && html.includes("Slow on the tree"));
+check("phase1: boss best 2 of 3", html.includes("bossSeries") && html.includes("best 2 of 3"));
+check("phase1: per-car shift point", html.includes("shiftPointOff"));
+check("phase1: slip v2 tune + wheelspin lines", html.includes("TUNE") && html.includes("wheelspin") && html.includes("finLab"));
 
 console.log(fails === 0 ? "ALL DRAG V6 TESTS PASSED" : fails + " FAILURES");
 process.exit(fails ? 1 : 0);
