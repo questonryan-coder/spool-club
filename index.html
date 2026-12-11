@@ -140,6 +140,12 @@
  button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
  @media (orientation:landscape) and (max-height:500px){ .wrap{max-width:820px} header{padding:8px 0 2px} .logo{font-size:28px} }
  @media (prefers-reduced-motion:reduce){ .staging,.dragshake,.crowdjump{animation:none!important} }
+ #drag-scene{height:198px}
+ @media (orientation:landscape) and (max-height:500px){ #drag-scene{height:238px} }
+ @keyframes dragpop{0%{opacity:0;transform:translate(-50%,-50%) scale(.7)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}30%{transform:translate(-50%,-50%) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-62%) scale(1)}}
+ .dragpop{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:9;font-size:27px;font-weight:900;letter-spacing:1.5px;pointer-events:none;text-shadow:0 3px 14px rgba(0,0,0,.85);white-space:nowrap;animation:dragpop .95s ease-out forwards}
+ .nameplate{font-size:9.5px;padding:1px 7px;opacity:.92}
+ #nos-btn.zonehot{box-shadow:0 0 0 3px #37d67a,0 0 22px rgba(55,214,122,.8)}
 </style>
 </head>
 <body>
@@ -948,7 +954,8 @@
   var shiftGrades=[], launchSmokeAmt=0.5, prevBestET=null, cvBurnoutUntil=0;
   var REDUCED=false; try{ REDUCED=window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
   function addTrauma(x){ if(!REDUCED) trauma=Math.min(1,trauma+x); }
-  var callFlags={}, hudMph=-1, hudGap="";
+  var callFlags={}, hudMph=-1, hudGap="", cvWinParty=0;
+ function dragPop(txt,color){ var w=el("drag-popwrap"); if(!w) return; w.innerHTML='<div class="dragpop" style="color:'+(color||"#fff")+'">'+txt+'</div>'; }
   function announcer(txt){ var c=el("drag-call"); if(!c) return; c.textContent=txt; c.classList.remove("callpop"); void c.offsetWidth; c.classList.add("callpop"); }
   function splitCall(label){
    var gap=(P.x-R.x)/4.6, ag=Math.abs(gap).toFixed(1);
@@ -989,6 +996,7 @@
    cvCrowdPattern.c=c; return c;
   }
   function cvSpawn(x,y,vx,vy,life,size,color,grow){
+   if(REDUCED&&cvParts.length>40) return;
    if(cvParts.length>260) cvParts.shift();
    cvParts.push({x:x,y:y,vx:vx,vy:vy,life:life,t:0,size:size,color:color,grow:grow||0});
   }
@@ -1006,9 +1014,9 @@
   }
   function drawScene(cv,dt,tsec){
    var scene=el("drag-scene"); if(!scene) return;
-   var W=scene.clientWidth||360, H=198, dpr=Math.min(2,window.devicePixelRatio||1);
+   var W=scene.clientWidth||360, H=scene.clientHeight||198, dpr=Math.min(2,window.devicePixelRatio||1);
    if(cv.width!==Math.round(W*dpr)){ cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); }
-   var g=cv.getContext("2d",{alpha:false}); g.setTransform(dpr,0,0,dpr,0,0);
+   var g=cv._ctx||(cv._ctx=cv.getContext("2d",{alpha:false})); g.setTransform(dpr,0,0,dpr,0,0);
    var px=P?P.x:0, rx=R?R.x:0, gx=G?G.x:-999;
    var racingNow=(phase==="racing");
    var mph=(P&&racingNow)?P.v*2.23694:0;
@@ -1140,29 +1148,36 @@
     g.restore();
     return {cx:cx,h:h,w:w};
    }
-   var rivPos=drawCar(rival,rx,138,CARW_RIV,1,false);
-   var youPos=drawCar(pick,px,190,CARW_YOU,1,true);
+   var rivBaseY=Math.round(H*0.697), youBaseY=H-8;
+   if(G&&phase==="racing"){ drawCar(pick,gx,youBaseY-5,CARW_YOU,0.30,true);
+    var glx=X(gx); if(glx>-40&&glx<W+40){ g.fillStyle="rgba(245,197,66,.9)"; g.font="800 9px system-ui,sans-serif"; g.textAlign="center"; g.fillText("YOUR BEST",glx,youBaseY-92); g.textAlign="left"; } }
+   var rivPos=drawCar(rival,rx,rivBaseY,CARW_RIV,1,false);
+   var youPos=drawCar(pick,px,youBaseY,CARW_YOU,1,true);
+   if(racingNow&&(rivPos.cx<-30||rivPos.cx>W+30)){ var ahead=rivPos.cx>W; var ax=ahead?W-8:8;
+    g.fillStyle="#e5484d"; g.beginPath(); if(ahead){ g.moveTo(ax,rivBaseY-34); g.lineTo(ax-13,rivBaseY-26); g.lineTo(ax,rivBaseY-18); } else { g.moveTo(ax,rivBaseY-34); g.lineTo(ax+13,rivBaseY-26); g.lineTo(ax,rivBaseY-18); } g.closePath(); g.fill();
+    g.font="800 10px system-ui,sans-serif"; g.textAlign=ahead?"right":"left"; g.fillText(Math.abs((px-rx)/4.6).toFixed(1)+" lengths",ahead?W-24:24,rivBaseY-22); g.textAlign="left"; }
+   if(cvWinParty>0&&!REDUCED){ cvWinParty-=dt; for(var cf=0;cf<5;cf++) cvSpawn(Math.random()*W,-6,(Math.random()-0.5)*40,60+Math.random()*80,1.6,3.2,["rgba(245,197,66,.95)","rgba(55,214,122,.95)","rgba(77,163,255,.95)","rgba(255,93,93,.95)"][cf%4],0); }
    // particle spawns
-   var rearX=youPos.cx-youPos.w*0.36, rearY=184;
+   var rearX=youPos.cx-youPos.w*0.36, rearY=youBaseY-6;
    if(phase==="burnout"){
     for(var bs=0;bs<5;bs++) cvSpawn(rearX+(Math.random()-0.5)*14,rearY,-30-Math.random()*55,-16-Math.random()*30,1.5,11,"rgba(220,226,235,.6)",42);
    }
    if(phase==="tree1"||phase==="tree2"||phase==="tree3"||phase==="greenwait"){
-    if(Math.random()<0.5) cvSpawn(rearX-youPos.w*0.14,186,-26-Math.random()*22,-6-Math.random()*8,0.7,5,"rgba(190,200,215,.5)",14);
+    if(Math.random()<0.5) cvSpawn(rearX-youPos.w*0.14,youBaseY-4,-26-Math.random()*22,-6-Math.random()*8,0.7,5,"rgba(190,200,215,.5)",14);
    }
    if(P&&P.launched&&P.v<26&&simT<1.6&&Math.random()<launchSmokeAmt){
     var nSmoke=launchSmokeAmt>0.8?4:(launchSmokeAmt>0.35?2:1); // clean launch = almost no smoke
     for(var s2=0;s2<nSmoke;s2++) cvSpawn(rearX+(Math.random()-0.5)*10,rearY,-40-Math.random()*60,-14-Math.random()*26,1.1,9,"rgba(215,220,228,.55)",30);
    }
    if(P&&P.boostTill>simT&&P.launched){
-    for(var f2=0;f2<4;f2++) cvSpawn(rearX-youPos.w*0.15,186,-190-Math.random()*130,(Math.random()-0.5)*22,0.34,8,Math.random()<0.5?"rgba(255,140,50,.9)":"rgba(90,170,255,.9)",-6);
+    for(var f2=0;f2<4;f2++) cvSpawn(rearX-youPos.w*0.15,youBaseY-4,-190-Math.random()*130,(Math.random()-0.5)*22,0.34,8,Math.random()<0.5?"rgba(255,140,50,.9)":"rgba(90,170,255,.9)",-6);
    }
    if(cvShiftFlame>0&&tsec-cvShiftFlame<0.3){
-    for(var f3=0;f3<3;f3++) cvSpawn(rearX-youPos.w*0.15,186,-170-Math.random()*110,(Math.random()-0.5)*18,0.26,7,cvShiftPerfect?"rgba(120,190,255,.95)":"rgba(255,160,60,.95)",-5);
+    for(var f3=0;f3<3;f3++) cvSpawn(rearX-youPos.w*0.15,youBaseY-4,-170-Math.random()*110,(Math.random()-0.5)*18,0.26,7,cvShiftPerfect?"rgba(120,190,255,.95)":"rgba(255,160,60,.95)",-5);
    }
    // rival launch smoke
    if(R&&R.launched&&R.v<22&&(simT-R.react)<1.4&&Math.random()<0.7)
-    cvSpawn(rivPos.cx-rivPos.w*0.36,133,-36-Math.random()*44,-10-Math.random()*16,0.9,7,"rgba(205,212,222,.45)",22);
+    cvSpawn(rivPos.cx-rivPos.w*0.36,rivBaseY-5,-36-Math.random()*44,-10-Math.random()*16,0.9,7,"rgba(205,212,222,.45)",22);
    // draw particles
    for(var pi=cvParts.length-1;pi>=0;pi--){ var pt=cvParts[pi]; pt.t+=dt;
     if(pt.t>=pt.life){ cvParts.splice(pi,1); continue; }
@@ -1198,10 +1213,10 @@
    h+='<div style="text-align:center;font-size:13.5px;color:var(--mut)">YOUR CAR \u00b7 '+gearsFor(pick)+' GEARS \u00b7 QUARTER MILE</div>';
    h+='<div style="text-align:center;font-size:12.5px;color:var(--mut);margin:2px 0 8px">'+TRACK_TXT[trackToday]+'</div>';
    h+='<select id="drag-car" style="width:100%;margin:6px 0 12px;padding:11px;border-radius:10px;background:#0d1015;color:#e8ecf1;border:1px solid #232833;font-size:15px">'+opts+'</select>';
-   h+='<div style="display:flex;gap:8px;align-items:center;margin:-4px 0 10px"><label for="dial-in" style="font-size:12.5px;color:var(--mut);flex:1">\u{1F3AF} Bracket dial-in (optional): call your ET</label><input id="dial-in" type="number" step="0.01" min="5" max="30" inputmode="decimal" placeholder="11.50" value="'+(window.__dial||'')+'" style="width:92px;padding:9px;border-radius:9px;background:#0d1015;color:#e8ecf1;border:1px solid #232833;font-size:15px;text-align:center"></div>';
-   h+='<div id="drag-call" style="text-align:center;min-height:20px;font-size:14px;font-weight:700;color:#9fc6ff;margin-bottom:6px"></div>';
-   h+='<div id="drag-scene" style="position:relative;height:198px;border:1px solid #232833;border-radius:10px;overflow:hidden;margin-bottom:6px;background:#0a1220">';
-   h+='<canvas id="drag-canvas" style="position:absolute;inset:0;width:100%;height:100%"></canvas>';
+   h+='<div style="display:flex;gap:8px;align-items:center;margin:-4px 0 10px"><label for="dial-in" style="font-size:12.5px;color:var(--mut);flex:1">\u{1F3AF} Bracket dial-in (optional): call your ET</label><input id="dial-in" type="number" step="0.01" min="5" max="30" inputmode="decimal" placeholder="11.50" value="'+(window.__dial||dragState.__dial||'')+'" style="width:92px;padding:9px;border-radius:9px;background:#0d1015;color:#e8ecf1;border:1px solid #232833;font-size:15px;text-align:center"></div>';
+   h+='<div id="drag-call" aria-live="polite" style="text-align:center;min-height:20px;font-size:14px;font-weight:700;color:#9fc6ff;margin-bottom:6px"></div>';
+   h+='<div id="drag-scene" style="position:relative;border:1px solid #232833;border-radius:10px;overflow:hidden;margin-bottom:6px;background:#0a1220">';
+   h+='<canvas id="drag-canvas" role="img" aria-label="Drag strip: your car in the near lane, rival in the far lane" style="position:absolute;inset:0;width:100%;height:100%"></canvas><div id="drag-popwrap"></div>';
    h+='<div id="shift-flash" style="position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .07s;box-shadow:inset 0 0 0 4px #37d67a,inset 0 0 34px rgba(55,214,122,.55);border-radius:10px;z-index:7"></div>';
    h+='<div id="sc-crowd" style="display:none;position:absolute;top:0;left:0;right:0;height:42px;background-image:radial-gradient(circle,#c8b8a0 1.6px,transparent 1.7px),radial-gradient(circle,#8fa3c0 1.6px,transparent 1.7px),radial-gradient(circle,#b08a8a 1.6px,transparent 1.7px);background-size:14px 11px,17px 13px,19px 15px;opacity:.7"></div>';
    h+='<div style="display:none;position:absolute;top:42px;left:0;right:0;height:20px;background:repeating-linear-gradient(90deg,#101623 0 118px,#16203a 118px 236px);overflow:hidden"><span id="sc-banner-in" style="display:inline-block;color:#f5c542;font-size:12px;font-weight:800;letter-spacing:2px;line-height:20px;white-space:nowrap">SPOOL CLUB \u2726 DRAG RACER V100 \u2726 QUARTER MILE \u2726 SPOOL CLUB \u2726 DRAG RACER V100 \u2726 QUARTER MILE \u2726 SPOOL CLUB \u2726 DRAG RACER V100 \u2726 QUARTER MILE \u2726 SPOOL CLUB \u2726 DRAG RACER V100 \u2726 QUARTER MILE \u2726 </span></div>';
@@ -1211,21 +1226,22 @@
    h+='<div id="sc-finish" style="display:none;position:absolute;top:69px;bottom:0;width:12px;left:110%;background:repeating-conic-gradient(#e8e8e8 0% 25%,#14161c 0% 50%);background-size:9px 9px;opacity:.9;z-index:2"></div>';
    h+='<div id="sc-divider" style="display:none;position:absolute;left:0;right:0;bottom:66px;height:4px;background:repeating-linear-gradient(90deg,#f5c542 0 34px,transparent 34px 64px);opacity:.75"></div>';
    h+='<div id="drag-speedlines" class="speedlines" style="display:none"></div>';
-   h+='<div id="plate-riv" class="nameplate" style="bottom:150px;left:20%;color:#ffb3b3;border:1px solid #e5484d">\u{1F7E5} '+esc(rival.name)+'</div>';
-   h+='<div id="plate-you" class="nameplate" style="bottom:82px;left:20%;color:#bcd8ff;border:1px solid #2e7cf6">\u{1F7E6} YOU \u00b7 '+esc(pick.name)+'</div>';
-   h+='<div style="position:absolute;left:8px;top:74px;z-index:6;background:rgba(8,10,14,.72);border:1px solid #2a3038;border-radius:8px;padding:5px 7px;text-align:center;line-height:1.15"><span id="dtS1" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 2px;background:#262b33"></span><span id="dtS2" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 2px;background:#262b33"></span><br><span id="dt1" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33"></span><br><span id="dt2" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33"></span><br><span id="dt3" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33"></span><br><span id="dtg" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33"></span><span id="dtR" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33"></span></div>';
+   h+='<div id="plate-riv" class="nameplate" style="top:3px;left:20%;color:#ffb3b3;border:1px solid #e5484d">\u{1F7E5} '+esc(rival.name)+'</div>';
+   h+='<div id="plate-you" class="nameplate" style="bottom:3px;left:20%;color:#bcd8ff;border:1px solid #2e7cf6">\u{1F7E6} YOU \u00b7 '+esc(pick.name)+'</div>';
+   h+='<div style="position:absolute;left:5px;top:58px;z-index:6;transform:scale(.82);transform-origin:top left;background:rgba(8,10,14,.72);border:1px solid #2a3038;border-radius:8px;padding:5px 7px;text-align:center;line-height:1.15"><span id="dtS1" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 2px;background:#262b33"></span><span id="dtS2" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 2px;background:#262b33"></span><br><span id="dt1" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33"></span><br><span id="dt2" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33"></span><br><span id="dt3" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33"></span><br><span id="dtg" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33"></span><span id="dtR" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33"></span></div>';
    h+='<div id="drag-riv" style="position:absolute;bottom:68px;left:0;width:'+CARW_RIV+'px;z-index:3;visibility:hidden">'+markerHTML(rival,false,"riv")+'</div>';
    if(bestET[pick.id]) h+='<div id="drag-ghost" style="position:absolute;bottom:12px;left:0;width:'+CARW_YOU+'px;z-index:3;visibility:hidden">'+markerHTML(pick,true,"ghost")+'</div>';
    h+='<div id="drag-you" style="position:absolute;bottom:4px;left:0;width:'+CARW_YOU+'px;z-index:4;visibility:hidden">'+markerHTML(pick,false,"you")+'</div>';
    h+='</div>';
+   h+='<div id="drag-progress" aria-hidden="true" style="position:relative;height:22px;background:#0d1015;border:1px solid #232833;border-radius:8px;margin-bottom:6px;overflow:hidden"><div style="position:absolute;left:4.5%;top:0;bottom:0;width:1px;background:#2a3038"></div><div style="position:absolute;left:25%;top:0;bottom:0;width:1px;background:#2a3038"></div><div style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:#2a3038"></div><div style="position:absolute;left:75.8%;top:0;bottom:0;width:1px;background:#2a3038"></div><div style="position:absolute;right:0;top:0;bottom:0;width:9px;background:repeating-conic-gradient(#e8e8e8 0% 25%,#14161c 0% 50%);background-size:7px 7px"></div><span style="position:absolute;left:6px;top:3px;font-size:9.5px;color:#8a93a3;font-weight:800;letter-spacing:1px">START</span><span style="position:absolute;right:14px;top:3px;font-size:9.5px;color:#f5c542;font-weight:800;letter-spacing:1px">1/4 MI</span><div id="prog-riv" style="position:absolute;top:2px;left:0;width:11px;height:8px;border-radius:4px;background:#e5484d;transform:translateX(-50%)"></div><div id="prog-ghost" style="position:absolute;top:12px;left:0;width:11px;height:8px;border-radius:4px;background:rgba(245,197,66,.55);transform:translateX(-50%);display:none"></div><div id="prog-you" style="position:absolute;top:12px;left:0;width:13px;height:8px;border-radius:4px;background:#2e7cf6;box-shadow:0 0 8px rgba(46,124,246,.8);transform:translateX(-50%)"></div></div>';
    h+='<div id="drag-dash" style="display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,#141922,#0b0e14);border:1px solid #232833;border-radius:10px;padding:4px 14px;margin-bottom:6px">';
    h+=tachSVG();
-   h+='<div style="flex:1;text-align:center"><b id="drag-mph" style="font-size:34px;font-variant-numeric:tabular-nums;line-height:1">0</b> <span style="font-size:11px;color:var(--mut)">MPH</span><div id="drag-gap" style="font-size:13px;font-weight:700;color:var(--mut);margin-top:2px">\u2014</div></div>';
+   h+='<div style="flex:1;text-align:center"><b id="drag-mph" style="font-size:34px;font-variant-numeric:tabular-nums;line-height:1">0</b> <span style="font-size:11px;color:var(--mut)">MPH</span><div id="drag-gap" style="font-size:13px;font-weight:700;color:var(--mut);margin-top:2px">\u2014</div><div id="drag-clock" style="font-size:12px;color:#8a93a3;font-variant-numeric:tabular-nums;margin-top:2px">ET 0.00s</div></div>';
    h+='<div style="text-align:center;min-width:64px"><div id="drag-gear" style="font-size:19px;font-weight:800;color:#f5c542">\u2014</div><div style="font-size:10px;letter-spacing:1.5px;color:var(--mut)">GEAR</div></div>';
    h+='</div>';
    h+='<div style="position:relative;height:16px;background:#0d1015;border:1px solid #232833;border-radius:8px;overflow:hidden;margin-bottom:6px"><div id="drag-zone" style="position:absolute;left:'+lz[0]+'%;width:'+(lz[1]-lz[0])+'%;top:0;bottom:0;background:rgba(55,214,122,.35)"></div><div id="drag-rpm" style="height:100%;width:0%;background:linear-gradient(90deg,#2e7cf6,#37d67a,#f5c542,#e5484d)"></div></div>';
    h+='<div style="font-size:12px;color:var(--mut);margin-bottom:12px"><span id="drag-rpmlab">LAUNCH ZONE \u2014 hold your revs in the green, launch on green</span></div>';
-   h+='<div id="drag-msg" style="text-align:center;min-height:24px;font-size:15.5px;margin-bottom:12px">'+(msg||'')+'</div>';
+   h+='<div id="drag-msg" aria-live="polite" style="text-align:center;min-height:24px;font-size:15.5px;margin-bottom:12px">'+(msg||'')+'</div>';
    h+='<button id="drag-btn" class="btn-collect" style="width:100%">\u{1F3C1} STAGE IT</button>';
    h+='<button id="nos-btn" class="btn-collect" style="width:100%;margin-top:8px;background:linear-gradient(180deg,#ff9d5c,#d63a3a);display:none">\u{1F525} NITROUS \u2014 one shot, hit it in the shift zone</button>';
    h+='<div style="text-align:right;margin-top:2px"><button id="drag-mute" style="background:none;border:none;color:var(--mut);font-size:12px;cursor:pointer;min-height:30px;padding:2px 6px">'+(dragMuted()?"\u{1F507} Drag sound: OFF":"\u{1F50A} Drag sound: ON")+'</button></div>';
@@ -1240,14 +1256,14 @@
    db.innerHTML=h;
    cvParts=[]; cvSkid=0; trauma=0; camAnchor=-1; pitchYou=0; pitchYouV=0; pitchRiv=0; pitchRivV=0; setTachZone(lz); setShiftFlash(false); startCanvas();
    el("drag-car").addEventListener("change",function(){ clr(); engStop(); keepRival=false; pick=carById(el("drag-car").value)||car; phase="idle"; render("New car staged. Watch the tree, hold the launch zone."); });
-   var dialEl=el("dial-in"); if(dialEl) dialEl.addEventListener("change",function(){ var v=parseFloat(dialEl.value); window.__dial=(v>=5&&v<=30)?v:""; });
+   var dialEl=el("dial-in"); if(dialEl) dialEl.addEventListener("change",function(){ var v=parseFloat(dialEl.value); window.__dial=(v>=5&&v<=30)?v:""; dragState.__dial=window.__dial; save("spoolclub_drag",dragState); }); if(!window.__dial&&dragState.__dial) window.__dial=dragState.__dial;
    el("drag-btn").addEventListener("click",onTap);
    var nb0=el("nos-btn"); if(nb0) nb0.addEventListener("click",function(){
     if(phase!=="racing"||nosUsed||!P||!P.launched) return; nosUsed=true; nb0.style.display="none";
     var bar=el("drag-rpm"); var pct=bar?parseFloat(bar.style.width||"0"):0;
     var z=shiftZone(pick,gear); var m=el("drag-msg");
-    if(pct>=z[0]&&pct<=z[1]){ P.boostF=1.35; P.boostTill=simT+0.9; nosNote="Nitrous: clean burn"; if(m) m.innerHTML="\u{1F525} NITROUS \u2014 clean burn! It surges."; }
-    else { P.boostF=1.15; P.boostTill=simT+0.7; P.dragF=0.85; P.dragTill=simT+1.1; nosNote="Nitrous: rough burn"; if(m) m.innerHTML="\u{1F525} NITROUS \u2014 rough burn: it coughs after the hit."; }
+    if(pct>=z[0]&&pct<=z[1]){ P.boostF=1.35; P.boostTill=simT+0.9; nosNote="Nitrous: clean burn"; dragPop("\u{1F525} CLEAN BURN!","#7cc4ff"); if(m) m.innerHTML="\u{1F525} NITROUS \u2014 clean burn! It surges."; }
+    else { P.boostF=1.15; P.boostTill=simT+0.7; P.dragF=0.85; P.dragTill=simT+1.1; nosNote="Nitrous: rough burn"; dragPop("\u{1F525} ROUGH BURN","#ff9d5c"); try{ tone(220,90,0.16,"sawtooth",0.05); setTimeout(function(){ tone(180,80,0.14,"sawtooth",0.045); },170); }catch(e){} if(m) m.innerHTML="\u{1F525} NITROUS \u2014 rough burn: it coughs after the hit. Hit it inside the green shift zone for a clean burn."; }
     try{ spoolSound(); }catch(e){}
     engNos(); addTrauma(0.35);
     dragShakeSmoke();
@@ -1318,6 +1334,10 @@
     var cd=SPLITS[ci][0], cl=SPLITS[ci][1];
     if(!callFlags[cl]&&Math.max(P.x,R.x)>=cd){ callFlags[cl]=true; splitCall(cl); }
    }
+   var py2=el("prog-you"); if(py2) py2.style.left=Math.min(100,P.x/DIST*100)+"%";
+   var pr2=el("prog-riv"); if(pr2) pr2.style.left=Math.min(100,R.x/DIST*100)+"%";
+   var pg2=el("prog-ghost"); if(pg2){ if(G){ pg2.style.display="block"; pg2.style.left=Math.min(100,G.x/DIST*100)+"%"; } else pg2.style.display="none"; }
+   var ck=el("drag-clock"); if(ck) ck.textContent="ET "+Math.max(0,t-P.react).toFixed(2)+"s \u00b7 "+Math.max(0,Math.round((DIST-P.x)*3.281))+" ft to go";
    var bar=el("drag-rpm");
    if(gear<shiftsFor(pick)&&bar&&P.launched){
     var dur=gearDur(gear);
@@ -1326,7 +1346,7 @@
     setRpm(pct);
     engSet(pct);
     var zNow=shiftZone(pick,gear);
-    setShiftFlash(pct>=zNow[0]&&pct<=zNow[1]);
+    setShiftFlash(pct>=zNow[0]&&pct<=zNow[1]); var nb3=el("nos-btn"); if(nb3&&nb3.style.display!=="none") nb3.className="btn-collect"+((pct>=zNow[0]&&pct<=zNow[1])?" zonehot":"");
     if(pct>=100){ doShift(true); }
    }
    if(P&&P.launched&&gear>=shiftsFor(pick)){ engSet(Math.min(100,50+P.v*0.5)); setShiftFlash(false); }
@@ -1350,6 +1370,8 @@
    else { shiftGrades.push("SHORT"); shiftStreak=0; P.dragF=0.80; P.dragTill=simT+0.6*penMul; buzz([25,40,25]); note="\u{1F422} SHORT-SHIFTED \u2014 it bogs"; }
    try{ var sc2=el("drag-scene"), y2=el("drag-you"); if(sc2&&y2&&!auto){ var fl2=document.createElement("div"); fl2.className="shiftflame"; fl2.style.left=(y2.offsetLeft-58)+"px"; fl2.style.bottom="16px"; fl2.style.background=(pct>=z[0]&&pct<=z[1])?"radial-gradient(ellipse at right,#cfe8ff 0%,#2e7cf6 45%,transparent 75%)":"radial-gradient(ellipse at right,#ffe9b0 0%,#f58a23 45%,transparent 75%)"; sc2.appendChild(fl2); setTimeout(function(){ if(fl2.parentNode) fl2.parentNode.removeChild(fl2); },320); } }catch(e){}
    cvShiftFlame=performance.now()/1000; cvShiftPerfect=(pct>=z[0]&&pct<=z[1]);
+   dragPop(auto?"REDLINE!":(cvShiftPerfect?("\u2728 PERFECT"+(shiftStreak>1?" \u00d7"+shiftStreak:"")):(shiftGrades[shiftGrades.length-1]==="GOOD"?"GOOD":"SHORT")),auto?"#ff5d5d":(cvShiftPerfect?"#37d67a":"#f5c542"));
+   if(cvShiftPerfect&&!auto){ try{ tone(1320,1760,0.12,"sine",0.045); }catch(e){} }
    gear++; sweepStart=0; sweepSim=-1;
    var m=el("drag-msg"); if(m) m.innerHTML=note;
    var g=el("drag-gear");
@@ -1390,6 +1412,8 @@
    if(nosNote.indexOf("rough")>=0) costs.push("the rough nitrous burn");
    if(reactMs/1000>R.react+0.12) costs.push("reaction ("+(reactMs/1000).toFixed(2)+"s vs "+R.react.toFixed(2)+"s)");
    if(window.__dial&&P.doneET>0){ var dd=P.doneET-window.__dial; s+='<div style="font-size:12.5px;border-top:1px dashed #bbb;margin-top:6px;padding-top:5px">\u{1F3AF} DIAL-IN '+window.__dial.toFixed(2)+'s \u00b7 ran '+P.doneET.toFixed(2)+'s \u00b7 '+(Math.abs(dd)<=0.05?'<b style="color:#1a7f37">DEAD ON \u2014 bracket racer!</b>':dd<0?'<b style="color:#c0392b">BREAKOUT by '+Math.abs(dd).toFixed(2)+'s</b>':'off by +'+dd.toFixed(2)+'s')+'</div>'; }
+   var rtS=reactMs/1000;
+   s+='<div style="font-size:12px;color:#555">R/T GRADE \u00b7 '+(rtS<0.2?'<b style="color:#1a7f37">ELITE</b>':rtS<0.32?'<b style="color:#1a7f37">SHARP</b>':rtS<0.5?'SOLID':'<b style="color:#c0392b">SLEEPY</b>')+(P.sp["60'"]!==undefined&&R.sp["60'"]!==undefined?' \u00b7 60\' '+(P.sp["60'"]<=R.sp["60'"]?'<b style="color:#1a7f37">you by '+(R.sp["60'"]-P.sp["60'"]).toFixed(2)+'s</b>':'<b style="color:#c0392b">rival by '+(P.sp["60'"]-R.sp["60'"]).toFixed(2)+'s</b>'):'')+'</div>';
    s+='<div style="font-size:12.5px;border-top:1px dashed #bbb;margin-top:6px;padding-top:5px">'+(costs.length?('WHAT COST YOU \u00b7 '+costs.join(" + ")+'. Clean that up and the slip flips.'):'CLEAN RUN \u00b7 launch, shifts'+(nosNote?' and nitrous':'')+' all on song. That is the slip to chase.')+'</div>';
    s+='<div style="text-align:center;font-weight:800;font-size:14px;border-top:2px dashed #999;margin-top:8px;padding-top:7px">'+(win?"\u{1F3C6} WIN":"\u{1F614} LOSS")+' \u00b7 by '+mov.toFixed(2)+'s ('+lengths.toFixed(1)+' car lengths)</div>';
    var bs=bestSlip[pick.id];
@@ -1463,7 +1487,7 @@
    if(r2Pending){ msg+="<br><span style='font-size:13px'>\u{1F6F8} <b>YOU CAUGHT THE ROADSTER 2.0</b> \u2014 mid-race, upside down, naturally. Trophy card is under your garage.</span>"; r2Pending=false; }
    msg+=slipHTML(win,mov,lengths);
    var finPX=P.x, finRX=R.x, finGX=G?G.x:-1;
-   keepRival=true; render(msg); keepRival=false;
+   keepRival=true; render(msg); keepRival=false; if(win) cvWinParty=2.2; dragPop(mov<0.15?"\u{1F4F8} PHOTO FINISH!":(win?"\u{1F3C6} WINNER!":"OUTRUN"),win?"#f5c542":"#ff5d5d");
    camPlace();
    var b=el("drag-btn"); if(b) b.textContent="RACE AGAIN";
    window.__lastSlip="\u{1F3C1} Spool Club Drag Racer V100 \u2014 "+pick.name+" vs "+rival.name+": "+(win?"WIN":"loss")+" by "+mov.toFixed(2)+"s \u00b7 ET "+myET.toFixed(2)+"s"+(mph?" @ "+mph.toFixed(0)+" mph":"")+" \u00b7 R/T "+(reactMs/1000).toFixed(2)+"s. One twin-turbo legend drops every day: https://spoolclubcars.com";
@@ -1471,7 +1495,7 @@
    if(dm2){ var rb2=document.createElement("div"); rb2.style.cssText="display:flex;gap:8px;margin-top:12px";
     rb2.innerHTML='<button id="rematch-btn" class="btn-collect" style="flex:1;min-height:48px;font-size:15px">\u{1F501} REMATCH \u2014 same rival</button><button id="share-slip" class="btn-pass" style="flex:1;min-height:48px;font-size:15px">\u{1F4E4} Share timeslip</button>';
     dm2.appendChild(rb2);
-    var rmb=el("rematch-btn"); if(rmb) rmb.addEventListener("click",function(){ keepRival=true; onTap(); });
+    var rmb=el("rematch-btn"); if(rmb) rmb.addEventListener("click",function(){ keepRival=true; phase="idle"; onTap(); });
     var ssb=el("share-slip"); if(ssb) ssb.addEventListener("click",function(){ var txt=window.__lastSlip||""; if(navigator.share){ navigator.share({title:"Spool Club timeslip",text:txt}).catch(function(){}); } else if(navigator.clipboard){ navigator.clipboard.writeText(txt).then(function(){ ssb.textContent="\u2713 Copied"; }); } });
    }
    if(window.__achCheck) setTimeout(window.__achCheck,600);
@@ -1548,7 +1572,7 @@
   renderGarageRoadster();
   function onTap(){
    if(phase==="idle"||phase==="done"||phase==="foul"){
-    clr(); gear=0; shiftStreak=0; shiftGrades=[]; reactMs=-1; nosUsed=false; nosNote=""; needle=30; oscDir=1; greenAt=0; keepRival=false; phase="burnout"; ENG_DEEP=!!(pick&&pick.monster); ENG_CYL=engArchetype(pick&&pick.engine); engInit();
+    clr(); gear=0; shiftStreak=0; shiftGrades=[]; reactMs=-1; nosUsed=false; nosNote=""; needle=30; oscDir=1; greenAt=0; phase="burnout"; ENG_DEEP=!!(pick&&pick.monster); ENG_CYL=engArchetype(pick&&pick.engine); engInit();
     render("\u{1F525} BURNOUT \u2014 heating the tires\u2026 then pre-stage, stage, and launch on GREEN.");
     var sy=el("drag-you"); if(sy) sy.classList.add("staging");
     maybeStarman();
@@ -1583,7 +1607,7 @@
     else if(needle<z[0]-12){ launchF=0.70; launchDur=1100; launchNote="\u{1F422} Bogged the launch"; launchSmokeAmt=0.3; }
     else { launchF=0.78; launchDur=900; launchNote="\u{1F4A8} Wheelspin off the line"; launchSmokeAmt=1; }
     addTrauma(0.5); setShiftFlash(false);
-    pickRival();
+    if(!keepRival) pickRival(); keepRival=false;
     var myA0=solveA0(effZero(pick),pick.top);
     P=newRacer(myA0,pick.top, reactMs/1000);
     P.dragF=launchF; P.dragTill=launchDur/1000*(launchF<1?penMul:1);
@@ -1607,7 +1631,7 @@
     if(zone){ zone.style.left=sz[0]+"%"; zone.style.width=(sz[1]-sz[0])+"%"; }
     var lab=el("drag-rpmlab"); if(lab) lab.textContent=pick.name+" shift zone \u2014 it tightens every gear";
     var g=el("drag-gear"); if(g) g.textContent="GEAR 1 / "+gearsFor(pick);
-    var m=el("drag-msg"); if(m) m.innerHTML=launchNote+" \u2014 GO!";
+    var m=el("drag-msg"); if(m) m.innerHTML=launchNote+" \u2014 GO!"; dragPop("R/T "+(reactMs/1000).toFixed(2)+"s"+(reactMs<200?" \u2014 ELITE!":reactMs<320?" \u2014 sharp":reactMs<500?"":" \u2014 sleepy"),reactMs<320?"#37d67a":"#f5c542");
     el("drag-btn").textContent="\u2B06\uFE0F SHIFT!";
     var nb2=el("nos-btn"); if(nb2) nb2.style.display="block";
     roadster.runs=(roadster.runs||0)+1; save("spoolclub_roadster2",roadster);
