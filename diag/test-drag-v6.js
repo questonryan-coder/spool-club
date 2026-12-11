@@ -64,7 +64,7 @@ check("win/lose stings wired", html.includes("winSting();") && html.includes("lo
 check("easter eggs untouched: starman hook", html.includes("maybeStarman();") && html.includes('starman.races===3'));
 check("easter eggs untouched: roadster hook", html.includes("roadster.runs=(roadster.runs||0)+1;") && html.includes("maybeRoadster();"));
 check("no new storage keys beyond v6 pair + existing", !html.includes("spoolclub_bestet2") && html.includes('load("spoolclub_bestet",{})'));
-check("SW bumped to v87", sw.includes("spoolclub-v87"));
+check("SW bumped to v88", sw.includes("spoolclub-v88"));
 
 
 // --- Phase 1 (Tier 1 roadmap) wiring ---
@@ -80,6 +80,30 @@ check("phase1: rival personalities", html.includes("rivalWeak()") && html.includ
 check("phase1: boss best 2 of 3", html.includes("bossSeries") && html.includes("best 2 of 3"));
 check("phase1: per-car shift point", html.includes("shiftPointOff"));
 check("phase1: slip v2 tune + wheelspin lines", html.includes("TUNE") && html.includes("wheelspin") && html.includes("finLab"));
+
+
+// --- Phase 2 (Tier 1 roadmap): depth and stakes ---
+const pa = html.indexOf("// --- Phase 2 pure logic");
+const pb = html.indexOf("// --- end Phase 2 pure logic ---");
+check("phase2: pure logic block present", pa >= 0 && pb > pa);
+eval(html.slice(pa, pb));
+check("phase2: regulation pay modest + capped", regPay(0)===2 && regPay(5)===3 && regPay(100)===6);
+check("phase2: streak milestones 3/5/8 only", streakPay(3)===10 && streakPay(5)===20 && streakPay(8)===40 && streakPay(4)===0 && streakPay(9)===0);
+check("phase2: ghost tier prizes", ghostPay(2)===8 && ghostPay(5)===15 && ghostPay(10)===25 && ghostPay(7)===0);
+const cg1 = clubGhosts(10), cg2 = clubGhosts(10), cg3 = clubGhosts(11);
+check("phase2: club ghosts seeded + deterministic", cg1.length===7 && JSON.stringify(cg1)===JSON.stringify(cg2) && JSON.stringify(cg1)!==JSON.stringify(cg3));
+check("phase2: club ghost scores in range, sorted", cg1.every(g=>g.score>=50&&g.score<=159) && cg1.every((g,i)=>i===0||cg1[i-1].score>=g.score));
+check("phase2: club placement pay top3 only", clubPlacePay(1)===30 && clubPlacePay(2)===20 && clubPlacePay(3)===10 && clubPlacePay(4)===0);
+check("phase2: barn pool is classics only", barnPool().length>=10 && barnPool().every(c=>parseInt(c.years.slice(0,4),10)<=1999));
+check("phase2: barn car rotates monthly from pool", barnPool().includes(barnCarFor(100)) && barnCarFor(100).id!==barnCarFor(101).id);
+check("phase2: state nests in existing keys, 26-key contract", html.includes("p1State.__p2") && html.includes("mods.__paint") && (html.match(/spoolclub_[a-z0-9_]+/g)||[]).filter((v,i,a)=>a.indexOf(v)===i).length===26);
+check("phase2: five stakes modes wired", html.includes("REGULATION") && html.includes("STREAK SHOWDOWN") && html.includes("WAGER") && html.includes("GHOST LADDER") && html.includes("BARN FIND"));
+check("phase2: club cup labelled club ghosts, never fake-live", html.includes("club ghosts, not real people") && html.includes("CLUB CUP"));
+check("phase2: paint touches saturated pixels only", html.includes("paintProcess") && html.includes("Math.max(r,gr,b)-Math.min(r,gr,b)<36") && html.includes("PAINT SHOP"));
+check("phase2: night track + wet reflections", html.includes("__night") && html.includes("NIGHT TRACK") && html.includes("reflA"));
+check("phase2: stakes modes keep ladder/daily/Elite with standard", html.includes("counts&&!p2Mode&&!ladder.cleared") && html.includes("counts&&!p2Mode){ wins[pick.id]"));
+check("phase2: wager settles earned coins, red light voids", html.includes("WAGER WON") && html.includes("WAGER LOST") && html.includes("coins.bal<wagerStake"));
+check("phase2: barn restoration 12 parts to garage", html.includes("RESTORATION COMPLETE") && html.includes("bst.parts>=12"));
 
 console.log(fails === 0 ? "ALL DRAG V6 TESTS PASSED" : fails + " FAILURES");
 process.exit(fails ? 1 : 0);
