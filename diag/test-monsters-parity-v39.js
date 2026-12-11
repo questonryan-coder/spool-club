@@ -138,7 +138,7 @@ const KNOWN_KEYS = ["spoolclub_bestet", "spoolclub_bestmph", "spoolclub_bestslip
 check("save keys identical to v38 (26 keys, zero added, zero reshaped)", JSON.stringify(foundKeys) === JSON.stringify(KNOWN_KEYS));
 
 // ---------- 4. collection / dossier / records / audio wiring ----------
-check("SW bumped to v94", sw.includes("spoolclub-v94"));
+check("SW bumped to v95", sw.includes("spoolclub-v95"));
 check("rosters untouched: 48 real cars, 5 real sets, 8 monsters", CARS.length === 48 && Object.keys(SETS).length === 5 && MONSTERS.length === 8);
 check("MONSTER set row: owned/total from the garage, counted apart from the real sets", html.includes("MONSTERS.filter(function(m){return inGarage(m.id);})") && html.includes("Monster Class"));
 check("MONSTER set pays the same +100 completion bonus via the shared setbonus key", html.includes('setBonus["monster"]') && html.includes('save("spoolclub_setbonus",setBonus)'));
