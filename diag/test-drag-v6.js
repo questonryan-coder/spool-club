@@ -64,7 +64,7 @@ check("win/lose stings wired", html.includes("winSting();") && html.includes("lo
 check("easter eggs untouched: starman hook", html.includes("maybeStarman();") && html.includes('starman.races===3'));
 check("easter eggs untouched: roadster hook", html.includes("roadster.runs=(roadster.runs||0)+1;") && html.includes("maybeRoadster();"));
 check("no new storage keys beyond v6 pair + existing", !html.includes("spoolclub_bestet2") && html.includes('load("spoolclub_bestet",{})'));
-check("SW bumped to v88", sw.includes("spoolclub-v88"));
+check("SW bumped to v89", sw.includes("spoolclub-v89"));
 
 
 // --- Phase 1 (Tier 1 roadmap) wiring ---
@@ -104,6 +104,28 @@ check("phase2: night track + wet reflections", html.includes("__night") && html.
 check("phase2: stakes modes keep ladder/daily/Elite with standard", html.includes("counts&&!p2Mode&&!ladder.cleared") && html.includes("counts&&!p2Mode){ wins[pick.id]"));
 check("phase2: wager settles earned coins, red light voids", html.includes("WAGER WON") && html.includes("WAGER LOST") && html.includes("coins.bal<wagerStake"));
 check("phase2: barn restoration 12 parts to garage", html.includes("RESTORATION COMPLETE") && html.includes("bst.parts>=12"));
+
+
+// --- Phase 3 (Tier 1 roadmap): mastery and sharing ---
+const p3a = html.indexOf("// --- Phase 3 pure logic");
+const p3b = html.indexOf("// --- end Phase 3 pure logic ---");
+check("phase3: pure logic block present", p3a >= 0 && p3b > p3a);
+eval(html.slice(p3a, p3b));
+check("phase3: short gear pulls low, fades high", gearFactor(5,10)>1.02 && gearFactor(5,70)<0.99 && gearFactor(-5,70)>1.01 && gearFactor(0,50)===1);
+check("phase3: gear duration/zone/cap trade-offs", gearDurMul(5)<1 && gearDurMul(-5)>1 && gearZoneMul(5)<1 && gearZoneMul(-5)>1 && gearCapMul(5)<1 && gearCapMul(-5)>1);
+const gc = ghostEncode({car:"f40",et:11.23,mph:128,rt:0.21,sp:{"60'":1.9}});
+const gd = ghostDecode(gc);
+check("phase3: ghost code round-trips pace only", gc.startsWith("SCG1.") && gd.car==="f40" && gd.et===11.23 && gd.rt===0.21);
+check("phase3: ghost code rejects tamper/garbage", ghostDecode(gc.slice(0,-1)+"x")===null && ghostDecode("hello")===null && ghostDecode("")===null);
+const ev1 = eventFor(24300), ev2 = eventFor(24301);
+check("phase3: monthly event rotates theme, hero!=prize, same set", ev1.set!==ev2.set && ev1.hero.id!==ev1.prize.id && ev1.hero.set===ev1.set && ev1.prize.set===ev1.set);
+check("phase3: state nests in existing keys, 26-key contract", html.includes("mods.__gears") && html.includes("p1State.__p3") && (html.match(/spoolclub_[a-z0-9_]+/g)||[]).filter((v,i,a)=>a.indexOf(v)===i).length===26);
+check("phase3: per-gear sliders + chart + unlock", html.includes("PER-GEAR RATIOS") && html.includes("gear-slider") && html.includes("Gearing chart") && html.includes("gearUnlocked"));
+check("phase3: ghost share panel local only", html.includes("GHOST CODES") && html.includes("ghost-code-in") && html.includes("FRIEND GHOST BEATEN"));
+check("phase3: monthly event ladder + prizes", html.includes("MONTHLY EVENT") && html.includes("es2.wins===12") && html.includes("eventFor(eventMonth())"));
+check("phase3: garage bays + dossiers", html.includes("Bay") && html.includes("renderCarDossier") && html.includes("CAR DOSSIER") && html.includes("tap a card for its dossier"));
+check("phase3: 1-mile standing run", html.includes("1609.34") && html.includes("1 MILE") && html.includes("standing mile"));
+check("phase3: a11y cue shape+stripes, haptics + motion toggles", html.includes("shift-cue") && html.includes("▲▲ SHIFT ▲▲") && html.includes("repeating-linear-gradient(45deg") && html.includes("a11y-haptics") && html.includes("a11y-motion") && html.includes("reduced-motion"));
 
 console.log(fails === 0 ? "ALL DRAG V6 TESTS PASSED" : fails + " FAILURES");
 process.exit(fails ? 1 : 0);
