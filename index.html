@@ -353,6 +353,40 @@
      return p; }
    return typeof p===typeof d?p:d; }catch(e){ return d; } }
  function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+ // Share/copy that NEVER silently fails: Web Share + Clipboard APIs only exist in
+ // secure contexts (HTTPS). spoolclubcars.com currently serves HTTP, so on the
+ // owner's phone both were undefined and the buttons did nothing. Fallback chain:
+ // share -> clipboard -> execCommand copy -> prompt with the text ready to copy.
+ function copyFallback(txt,btn,okLabel){
+   var done=false;
+   try{
+     var ta=document.createElement("textarea"); ta.value=txt; ta.setAttribute("readonly","");
+     ta.style.cssText="position:fixed;top:0;left:0;opacity:0";
+     document.body.appendChild(ta); ta.focus(); ta.select();
+     try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+     done=document.execCommand("copy");
+     document.body.removeChild(ta);
+   }catch(e){ done=false; }
+   if(done){ if(btn) btn.textContent=okLabel||"\u2713 Copied \u2014 paste it anywhere"; }
+   else { if(btn) btn.textContent="Copy the text below \u2193"; try{ window.prompt("Copy this:",txt); }catch(e){} }
+   return done;
+ }
+ function shareText(txt,title,btn){
+   if(!txt){ if(btn) btn.textContent="Nothing to share yet"; return; }
+   if(window.isSecureContext && navigator.share){
+     navigator.share({title:title||"Spool Club",text:txt}).catch(function(err){
+       if(err && err.name==="AbortError") return; // user closed the sheet: not a failure
+       copyFallback(txt,btn);
+     });
+   } else if(window.isSecureContext && navigator.clipboard && navigator.clipboard.writeText){
+     navigator.clipboard.writeText(txt).then(
+       function(){ if(btn) btn.textContent="\u2713 Copied \u2014 paste it anywhere"; },
+       function(){ copyFallback(txt,btn); });
+   } else {
+     copyFallback(txt,btn);
+   }
+ }
+ window.__shareText=shareText; window.__copyFallback=copyFallback;
  var di=dayIndex();
  var car=CARS[di % CARS.length];
  var _nowD=new Date();
@@ -1734,7 +1768,7 @@
   function wireP3(){
    var eb=el("event-btn"); if(eb) eb.addEventListener("click",function(){ clr(); engStop(); kingMode=false; mkMode=false; loanerMode=false; cupMode=false; shareMode=false; p2Mode=""; eventMode=true; setDist("4"); pick=eventFor(eventMonth()).hero; keepRival=false; phase="idle"; render("📅 "+eventFor(eventMonth()).name+": drive the "+esc(pick.name)+" up the 12-win ladder. Win "+(eventState().wins+1)+" of 12 is next."); });
    var ex=el("event-exit"); if(ex) ex.addEventListener("click",function(){ clr(); engStop(); eventMode=false; pick=mine[0]; keepRival=false; phase="idle"; render("Out of the event — your wins keep until the month ends."); });
-   var gc2=el("ghost-copy"); if(gc2) gc2.addEventListener("click",function(){ var inp=el("ghost-code-out"); if(!inp) return; inp.select(); var done=function(){ gc2.textContent="COPIED ✓"; }; try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(inp.value).then(done,function(){ try{document.execCommand("copy");}catch(e){} done(); }); } else { document.execCommand("copy"); done(); } }catch(e){ done(); } });
+   var gc2=el("ghost-copy"); if(gc2) gc2.addEventListener("click",function(){ var inp=el("ghost-code-out"); if(!inp) return; copyFallback(inp.value,gc2,"COPIED \u2713"); });
    var gr2=el("ghost-race"); if(gr2) gr2.addEventListener("click",function(){
     var inp=el("ghost-code-in"), code=inp?inp.value:"", o=ghostDecode(code);
     if(!o||!anyCar(o.car)){ render("👻 That code doesn\u2019t decode — check it copied whole, SCG1. and all."); return; }
@@ -2109,7 +2143,7 @@
     rb2.innerHTML='<button id="rematch-btn" class="btn-collect" style="flex:1;min-height:48px;font-size:15px">\u{1F501} REMATCH \u2014 same rival</button><button id="share-slip" class="btn-pass" style="flex:1;min-height:48px;font-size:15px">\u{1F4E4} Share timeslip</button>';
     dm2.appendChild(rb2);
     var rmb=el("rematch-btn"); if(rmb) rmb.addEventListener("click",function(){ keepRival=true; phase="idle"; onTap(); });
-    var ssb=el("share-slip"); if(ssb) ssb.addEventListener("click",function(){ var txt=window.__lastSlip||""; if(navigator.share){ navigator.share({title:"Spool Club timeslip",text:txt}).catch(function(){}); } else if(navigator.clipboard){ navigator.clipboard.writeText(txt).then(function(){ ssb.textContent="\u2713 Copied"; }); } });
+    var ssb=el("share-slip"); if(ssb) ssb.addEventListener("click",function(){ shareText(window.__lastSlip||"","Spool Club timeslip",ssb); });
    }
    if(window.__achCheck) setTimeout(window.__achCheck,600);
    var ce2=el("st-coins"); if(ce2) ce2.textContent=coins.bal;
@@ -2449,9 +2483,8 @@
   var shb=document.getElementById("share-btn");
   if(shb) shb.addEventListener("click",function(){
     var txt="My Spool Club garage: "+garage.length+" cars · ≈"+fmtVal(total)+" · "+rankFor(garage.length)+" · 🔥 "+streak.count+"-day streak. Today's drop: "+car.name+". One twin-turbo legend drops every day — start your garage:";
-    var url="https://questonryan-coder.github.io/spool-club/";
-    if(navigator.share){ navigator.share({title:"Spool Club",text:txt,url:url}).catch(function(){}); }
-    else if(navigator.clipboard){ navigator.clipboard.writeText(txt+" "+url).then(function(){ shb.textContent="✓ Copied — paste it anywhere"; }); }
+    var url="https://spoolclubcars.com";
+    shareText(txt+" "+url,"Spool Club",shb);
   });
  })();
 
