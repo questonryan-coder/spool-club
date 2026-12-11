@@ -12,8 +12,16 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Spool Club">
 <meta name="description" content="One legendary twin-turbo car drops every day. Collect it into your Dream Garage, guess its auction price, build your streak. From Built to Boost.">
+<link rel="canonical" href="https://spoolclubcars.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spool Club">
+<meta property="og:title" content="SPOOL CLUB — A Daily Twin-Turbo Garage">
+<meta property="og:description" content="One legendary twin-turbo car drops every day. Collect it, race it on the Drag Strip, keep the streak.">
+<meta property="og:url" content="https://spoolclubcars.com/">
+<meta property="og:image" content="https://spoolclubcars.com/art/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <style>
- :root{--bg:#0a0c10;--panel:#12151c;--panel2:#171b24;--line:#262c38;--text:#eef1f6;--mut:#9aa5b5;--blue:#4da3ff;--blue2:#1663c7;--gold:#f5c542;--red:#ff5d5d;--grn:#3ddc84}
+ :root{--bg:#0a0c10;--panel:#12151c;--panel2:#171b24;--line:#262c38;--text:#eef1f6;--ink:#eef1f6;--tx:#d7dde7;--mut:#9aa5b5;--blue:#4da3ff;--blue2:#1663c7;--gold:#f5c542;--red:#ff5d5d;--grn:#3ddc84}
  *{box-sizing:border-box;margin:0;padding:0}
  body{background:var(--bg);color:var(--text);font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;padding-bottom:56px}
  a{color:var(--blue)}
@@ -255,7 +263,7 @@
    <a href="https://built-to-boost-shop.fourthwall.com/products/mazda-rx-7-fd-tee" target="_blank" rel="noopener" style="text-decoration:none;background:#0d1015;border:1px solid #232833;border-radius:12px;overflow:hidden;color:#e8ecf1"><img src="art/rx7.jpg" alt="Mazda RX-7 FD Tee" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><div style="padding:9px 11px"><b style="font-size:13.5px">Mazda RX-7 FD Tee</b><div style="color:#f5c542;font-weight:800">$40</div><div style="font-size:11.5px;color:var(--mut)">Spec sheet on the back</div></div></a>
    <a href="https://built-to-boost-shop.fourthwall.com/products/ferrari-288-gto-tee" target="_blank" rel="noopener" style="text-decoration:none;background:#0d1015;border:1px solid #232833;border-radius:12px;overflow:hidden;color:#e8ecf1"><img src="art/gto288.jpg" alt="Ferrari 288 GTO Tee" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><div style="padding:9px 11px"><b style="font-size:13.5px">Ferrari 288 GTO Tee</b><div style="color:#f5c542;font-weight:800">$40</div><div style="font-size:11.5px;color:var(--mut)">Spec sheet on the back</div></div></a>
    <a href="https://built-to-boost-shop.fourthwall.com/products/spool-club-badge-sticker" target="_blank" rel="noopener" style="text-decoration:none;background:#0d1015;border:1px solid #232833;border-radius:12px;overflow:hidden;color:#e8ecf1"><img src="merch/badge.png" alt="Spool Club Badge Sticker" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><div style="padding:9px 11px"><b style="font-size:13.5px">Badge Sticker</b><div style="color:#f5c542;font-weight:800">$10</div><div style="font-size:11.5px;color:var(--mut)">Die-cut club badge</div></div></a>
-   <div style="background:#0d1015;border:1px dashed #7c4dff;border-radius:12px;overflow:hidden;color:#e8ecf1"><img src="art/monster-zr1x.jpg" alt="Monster shirts coming soon" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;display:block;filter:saturate(.85)"><div style="padding:9px 11px"><b style="font-size:13.5px">👻 Monster Shirts</b><div style="color:#cdb4ff;font-weight:800">COMING SOON</div><div style="font-size:11.5px;color:var(--mut)">ZR1X, Jesko, HAZARD + more — front &amp; back</div></div></div>
+   <a href="https://built-to-boost-shop.fourthwall.com/products/zr1x-v4-e-monster-king-tee" target="_blank" rel="noopener" style="text-decoration:none;background:#0d1015;border:1px solid #7c4dff;border-radius:12px;overflow:hidden;color:#e8ecf1"><img src="art/monster-zr1x.jpg" alt="ZR1X Monster King Tee" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><div style="padding:9px 11px"><b style="font-size:13.5px">👻 Monster Shirts</b><div style="color:#cdb4ff;font-weight:800">$40</div><div style="font-size:11.5px;color:var(--mut)">ZR1X, Jesko, HAZARD + more — front &amp; back, live now</div></div></a>
   </div>
   <a class="shop" style="margin-top:12px" href="https://built-to-boost-shop.fourthwall.com/collections/spool-club" target="_blank" rel="noopener">
    <b>See the whole collection →</b>
@@ -295,7 +303,7 @@
 </div>
 
 <div id="sting" style="display:none;position:fixed;inset:0;background:#000;z-index:70;flex-direction:column;align-items:center;justify-content:center;padding:18px">
- <video id="sting-vid" src="sting.mp4" playsinline preload="auto" style="width:100%;max-width:620px;border-radius:12px"></video>
+ <video id="sting-vid" src="sting.mp4" playsinline preload="metadata" style="width:100%;max-width:620px;border-radius:12px"></video>
  <div id="sting-card" style="display:none;text-align:center;margin-top:14px">
   <img id="sting-art" alt="" style="width:min(280px,68vw);border-radius:14px;display:none;margin:0 auto">
   <div id="sting-name" style="font-size:23px;font-weight:800;margin-top:10px"></div>
@@ -309,7 +317,13 @@
  var DAY=86400000;
  function dayIndex(){ var now=new Date(); var lp=LAUNCH_DATE.split("-"); var a=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()); var l=Date.UTC(+lp[0],+lp[1]-1,+lp[2]); return Math.max(0,Math.round((a-l)/DAY)); }
  function todayKey(){ var d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
- function load(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
+ function load(k,d){ try{ var v=localStorage.getItem(k); if(!v) return d; var p=JSON.parse(v);
+   if(Array.isArray(d)) return Array.isArray(p)?p:d;
+   if(d&&typeof d==="object"){ if(!p||typeof p!=="object"||Array.isArray(p)) return d;
+     for(var kk in d){ if(p[kk]===undefined) p[kk]=d[kk];
+       else if(d[kk]&&typeof d[kk]==="object"&&!Array.isArray(d[kk])&&(!p[kk]||typeof p[kk]!=="object"||Array.isArray(p[kk]))) p[kk]=d[kk]; }
+     return p; }
+   return typeof p===typeof d?p:d; }catch(e){ return d; } }
  function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
  var di=dayIndex();
  var car=CARS[di % CARS.length];
@@ -339,7 +353,7 @@
    streak.last=tk; save("spoolclub_streak",streak);
  }
  function inGarage(id){ return garage.some(function(g){return g.id===id;}); }
- function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+ function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
  // header stats
  document.getElementById("st-garage").textContent=garage.length;
  document.getElementById("st-streak").textContent=streak.count;
@@ -475,7 +489,7 @@
   var GURL="";
   var mg=document.getElementById("merch-giveaway");
   if(mg&&di<=15){
-   mg.innerHTML='<div style="border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin-bottom:12px;text-align:center;background:#171204"><div style="font-weight:800;font-size:15.5px">\u{1F381} SHIRT GIVEAWAY — '+(di<8?'OPENS DEC 15':'LIVE NOW')+'</div><div style="font-size:13px;color:var(--mut);margin-top:4px">Win any Spool Club tee, your pick. Entries Dec 15–22 · draw Dec 23 · every entrant gets <b style="color:#f5c542">CLUB10</b> for 10% off the whole shop.</div></div>';
+   mg.innerHTML='<div style="border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin-bottom:12px;text-align:center;background:#171204"><div style="font-weight:800;font-size:15.5px">\u{1F381} SHIRT GIVEAWAY — '+(di<8?'OPENS DEC 15':(GURL?'LIVE NOW':'OPENING SOON'))+'</div><div style="font-size:13px;color:var(--mut);margin-top:4px">Win any Spool Club tee, your pick. Entries Dec 15–22 · draw Dec 23 · every entrant gets <b style="color:#f5c542">CLUB10</b> for 10% off the whole shop.</div></div>';
   }
   if(!GURL||di<8||di>15) return;
   gd.innerHTML='<div class="card" style="margin-top:14px;padding:16px;text-align:center;border:1px solid var(--gold)"><div style="font-size:17px;font-weight:800">\u{1F381} SHIRT GIVEAWAY \u2014 LIVE</div><p style="color:var(--mut);font-size:14px;margin:8px 0 12px">Win any Spool Club tee \u2014 your pick. Free entry, no purchase necessary. Entries close Dec 22.</p><a href="'+GURL+'" target="_blank" rel="noopener" style="display:block;background:linear-gradient(180deg,#f5c542,#c9930a);color:#111;font-weight:800;padding:13px;border-radius:12px;text-decoration:none;font-size:15.5px">ENTER THE GIVEAWAY</a></div>';
