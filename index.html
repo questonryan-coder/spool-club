@@ -177,7 +177,7 @@
   <div id="ios-hint" style="display:none;text-align:right;color:var(--mut);font-size:12.5px;margin-top:6px">To install on iPhone: tap Share, then “Add to Home Screen”.</div>
 <div style="text-align:right;margin-top:8px"><button id="install-btn" style="display:none;background:linear-gradient(180deg,#5db1ff,#1663c7);color:#fff;font-weight:700;font-size:13.5px;min-height:36px;padding:6px 14px;border-radius:10px;margin-right:8px">📲 Install the app</button><button id="mute-btn" style="background:none;color:var(--mut);font-size:13px;min-height:36px;padding:4px 8px"></button></div>
  </header>
- <nav id="jumpbar" aria-label="Spool Club sections"><a href="#drop-card">Drop</a><a href="#battle">Battle</a><a href="#drag-body">Drag Strip</a><a href="#pricestreak-body">Price Streak</a><a href="#garage">Garage</a><a href="#pitcrew">Pit Crew</a><a href="#vault">Vault</a></nav>
+ <nav id="jumpbar" aria-label="Spool Club sections"><a href="#drop-card">Drop</a><a href="#battle">Battle</a><a href="#drag-body">Drag Strip</a><a href="#pricestreak-body">Price Streak</a><a href="#garage">Garage</a><a href="#pitcrew">Pit Crew</a><a href="#vault">Vault</a><a href="#clubhouse-store">🛍️ Shop</a></nav>
 
  <div class="sec">
   <h2>Today's Drop</h2>
@@ -242,10 +242,24 @@
   <div id="vault"></div>
  </div>
 
- <div class="sec">
-  <a class="shop" href="https://built-to-boost-shop.fourthwall.com/collections/spool-club" target="_blank" rel="noopener">
-   <b>Built to Boost — the shop behind the club</b>
-   <span>Twin-turbo apparel for people who hear a turbo spool and smile. Founding Run hoodies while they last.</span>
+ <div class="sec" id="clubhouse-store">
+  <h2>🛍️ The Clubhouse Store</h2>
+  <p style="color:var(--mut);font-size:13.5px;margin:0 0 12px">The club's own shop at Built to Boost — car on the front, spec sheet on the back. Coins stay earn-only and the game stays free; this is just where the shirts live.</p>
+  <div id="merch-giveaway"></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">
+   <a href="https://built-to-boost-shop.fourthwall.com/products/spool-club-founding-member-tee" target="_blank" rel="noopener" style="text-decoration:none;background:#0d1015;border:1px solid #f5c542;border-radius:12px;overflow:hidden;color:#e8ecf1"><img src="merch/founding-member.png" alt="Founding Member Tee" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><div style="padding:9px 11px"><b style="font-size:13.5px">Founding Member Tee</b><div style="color:#f5c542;font-weight:800">$40</div><div style="font-size:11.5px;color:var(--mut)">Founding Season only — ends Jan 5</div></div></a>
+   <a href="https://built-to-boost-shop.fourthwall.com/products/spool-club-founding-member-hoodie" target="_blank" rel="noopener" style="text-decoration:none;background:#0d1015;border:1px solid #f5c542;border-radius:12px;overflow:hidden;color:#e8ecf1"><img src="merch/founding-member.png" alt="Founding Member Hoodie" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><div style="padding:9px 11px"><b style="font-size:13.5px">Founding Member Hoodie</b><div style="color:#f5c542;font-weight:800">$60</div><div style="font-size:11.5px;color:var(--mut)">Founding Season only — ends Jan 5</div></div></a>
+   <a href="https://built-to-boost-shop.fourthwall.com/products/ferrari-f40-tee" target="_blank" rel="noopener" style="text-decoration:none;background:#0d1015;border:1px solid #232833;border-radius:12px;overflow:hidden;color:#e8ecf1"><img src="art/f40.jpg" alt="Ferrari F40 Tee" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><div style="padding:9px 11px"><b style="font-size:13.5px">Ferrari F40 Tee</b><div style="color:#f5c542;font-weight:800">$40</div><div style="font-size:11.5px;color:var(--mut)">Spec sheet on the back</div></div></a>
+   <a href="https://built-to-boost-shop.fourthwall.com/products/toyota-supra-mk4-turbo-tee" target="_blank" rel="noopener" style="text-decoration:none;background:#0d1015;border:1px solid #232833;border-radius:12px;overflow:hidden;color:#e8ecf1"><img src="art/supra.jpg" alt="Toyota Supra Mk4 Tee" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><div style="padding:9px 11px"><b style="font-size:13.5px">Supra Mk4 Turbo Tee</b><div style="color:#f5c542;font-weight:800">$40</div><div style="font-size:11.5px;color:var(--mut)">Spec sheet on the back</div></div></a>
+   <a href="https://built-to-boost-shop.fourthwall.com/products/nissan-skyline-gt-r-r34-tee" target="_blank" rel="noopener" style="text-decoration:none;background:#0d1015;border:1px solid #232833;border-radius:12px;overflow:hidden;color:#e8ecf1"><img src="art/r34.jpg" alt="Nissan Skyline GT-R R34 Tee" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><div style="padding:9px 11px"><b style="font-size:13.5px">Skyline GT-R R34 Tee</b><div style="color:#f5c542;font-weight:800">$40</div><div style="font-size:11.5px;color:var(--mut)">Spec sheet on the back</div></div></a>
+   <a href="https://built-to-boost-shop.fourthwall.com/products/mazda-rx-7-fd-tee" target="_blank" rel="noopener" style="text-decoration:none;background:#0d1015;border:1px solid #232833;border-radius:12px;overflow:hidden;color:#e8ecf1"><img src="art/rx7.jpg" alt="Mazda RX-7 FD Tee" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><div style="padding:9px 11px"><b style="font-size:13.5px">Mazda RX-7 FD Tee</b><div style="color:#f5c542;font-weight:800">$40</div><div style="font-size:11.5px;color:var(--mut)">Spec sheet on the back</div></div></a>
+   <a href="https://built-to-boost-shop.fourthwall.com/products/ferrari-288-gto-tee" target="_blank" rel="noopener" style="text-decoration:none;background:#0d1015;border:1px solid #232833;border-radius:12px;overflow:hidden;color:#e8ecf1"><img src="art/gto288.jpg" alt="Ferrari 288 GTO Tee" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><div style="padding:9px 11px"><b style="font-size:13.5px">Ferrari 288 GTO Tee</b><div style="color:#f5c542;font-weight:800">$40</div><div style="font-size:11.5px;color:var(--mut)">Spec sheet on the back</div></div></a>
+   <a href="https://built-to-boost-shop.fourthwall.com/products/spool-club-badge-sticker" target="_blank" rel="noopener" style="text-decoration:none;background:#0d1015;border:1px solid #232833;border-radius:12px;overflow:hidden;color:#e8ecf1"><img src="merch/badge.png" alt="Spool Club Badge Sticker" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><div style="padding:9px 11px"><b style="font-size:13.5px">Badge Sticker</b><div style="color:#f5c542;font-weight:800">$10</div><div style="font-size:11.5px;color:var(--mut)">Die-cut club badge</div></div></a>
+   <div style="background:#0d1015;border:1px dashed #7c4dff;border-radius:12px;overflow:hidden;color:#e8ecf1"><img src="art/monster-zr1x.jpg" alt="Monster shirts coming soon" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;display:block;filter:saturate(.85)"><div style="padding:9px 11px"><b style="font-size:13.5px">👻 Monster Shirts</b><div style="color:#cdb4ff;font-weight:800">COMING SOON</div><div style="font-size:11.5px;color:var(--mut)">ZR1X, Jesko, HAZARD + more — front &amp; back</div></div></div>
+  </div>
+  <a class="shop" style="margin-top:12px" href="https://built-to-boost-shop.fourthwall.com/collections/spool-club" target="_blank" rel="noopener">
+   <b>See the whole collection →</b>
+   <span>11 car tees, posters $25, Founding Member gear and the badge — all at Built to Boost.</span>
   </a>
  </div>
 
@@ -459,6 +473,10 @@
  (function(){
   var gd=document.getElementById("giveaway-door"); if(!gd) return;
   var GURL="";
+  var mg=document.getElementById("merch-giveaway");
+  if(mg&&di<=15){
+   mg.innerHTML='<div style="border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin-bottom:12px;text-align:center;background:#171204"><div style="font-weight:800;font-size:15.5px">\u{1F381} SHIRT GIVEAWAY — '+(di<8?'OPENS DEC 15':'LIVE NOW')+'</div><div style="font-size:13px;color:var(--mut);margin-top:4px">Win any Spool Club tee, your pick. Entries Dec 15–22 · draw Dec 23 · every entrant gets <b style="color:#f5c542">CLUB10</b> for 10% off the whole shop.</div></div>';
+  }
   if(!GURL||di<8||di>15) return;
   gd.innerHTML='<div class="card" style="margin-top:14px;padding:16px;text-align:center;border:1px solid var(--gold)"><div style="font-size:17px;font-weight:800">\u{1F381} SHIRT GIVEAWAY \u2014 LIVE</div><p style="color:var(--mut);font-size:14px;margin:8px 0 12px">Win any Spool Club tee \u2014 your pick. Free entry, no purchase necessary. Entries close Dec 22.</p><a href="'+GURL+'" target="_blank" rel="noopener" style="display:block;background:linear-gradient(180deg,#f5c542,#c9930a);color:#111;font-weight:800;padding:13px;border-radius:12px;text-decoration:none;font-size:15.5px">ENTER THE GIVEAWAY</a></div>';
  })();

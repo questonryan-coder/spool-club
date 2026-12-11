@@ -64,7 +64,7 @@ check("win/lose stings wired", html.includes("winSting();") && html.includes("lo
 check("easter eggs untouched: starman hook", html.includes("maybeStarman();") && html.includes('starman.races===3'));
 check("easter eggs untouched: roadster hook", html.includes("roadster.runs=(roadster.runs||0)+1;") && html.includes("maybeRoadster();"));
 check("no new storage keys beyond v6 pair + existing", !html.includes("spoolclub_bestet2") && html.includes('load("spoolclub_bestet",{})'));
-check("SW bumped to v89", sw.includes("spoolclub-v89"));
+check("SW bumped to v90", sw.includes("spoolclub-v90"));
 
 
 // --- Phase 1 (Tier 1 roadmap) wiring ---
@@ -126,6 +126,12 @@ check("phase3: monthly event ladder + prizes", html.includes("MONTHLY EVENT") &&
 check("phase3: garage bays + dossiers", html.includes("Bay") && html.includes("renderCarDossier") && html.includes("CAR DOSSIER") && html.includes("tap a card for its dossier"));
 check("phase3: 1-mile standing run", html.includes("1609.34") && html.includes("1 MILE") && html.includes("standing mile"));
 check("phase3: a11y cue shape+stripes, haptics + motion toggles", html.includes("shift-cue") && html.includes("▲▲ SHIFT ▲▲") && html.includes("repeating-linear-gradient(45deg") && html.includes("a11y-haptics") && html.includes("a11y-motion") && html.includes("reduced-motion"));
+
+
+check("merch: clubhouse store showcase + jumpbar door", html.includes("clubhouse-store") && html.includes("The Clubhouse Store") && html.includes("#clubhouse-store"));
+check("merch: verified product links + prices", html.includes("products/spool-club-founding-member-tee") && html.includes("products/spool-club-founding-member-hoodie") && html.includes("products/spool-club-badge-sticker") && html.includes("Founding Member Hoodie") && html.includes("$60"));
+check("merch: monster shirts coming soon, no dead link", html.includes("Monster Shirts") && html.includes("COMING SOON") && !html.includes("monster-tee") && !html.includes("zr1x-tee"));
+check("merch: giveaway hook dates + CLUB10", html.includes("merch-giveaway") && html.includes("CLUB10") && html.includes("draw Dec 23"));
 
 console.log(fails === 0 ? "ALL DRAG V6 TESTS PASSED" : fails + " FAILURES");
 process.exit(fails ? 1 : 0);
