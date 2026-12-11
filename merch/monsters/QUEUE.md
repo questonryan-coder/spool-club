@@ -18,6 +18,11 @@ never factory claims).
 | Honda CR-X Carbon Drag Tee | crx-front.png | crx-back.png | 3164×1844 |
 
 ## Posters — $25, 12"×18" only (existing shop convention)
+STATUS Dec 11 ~00:30 MST: ESRGAN restore batch still running detached
+(small-tile variant; log ~/workspace/upscale/monster-rerun.log). Tee bands
+all verified; poster files land in this folder as each job verifies —
+commit them named-files-only when the batch completes. Batch is resumable:
+rerunning batch_monsters.py skips verified outputs.
 | Product | File | Px |
 |---|---|---|
 | Corvette ZR1X V4-E Poster | zr1x-poster.png | 4096×3908 |
