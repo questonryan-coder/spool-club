@@ -404,11 +404,11 @@
  // sanitize persisted state: corrupt storage must never kill the club
  garage=garage.filter(function(g){ return g&&typeof g==="object"&&typeof g.id==="string"; });
  coins.bal=+coins.bal||0; if(!coins.earned||typeof coins.earned!=="object") coins.earned={};
- streak.count=Math.max(0,parseInt(streak.count,10)||0); freezes.n=Math.max(0,parseInt(freezes.n,10)||0);
+ streak.count=Math.max(0,parseInt(streak.count,10)||0);
  function earn(kind,amt){ var key=tk+":"+kind; if(coins.earned[key]) return 0; coins.earned[key]=amt; coins.bal+=amt; save("spoolclub_coins",coins); return amt; }
  // streak: count today if new day
  var tk=todayKey();
- var freezes=load("spoolclub_freezes",{n:0});
+ var freezes=load("spoolclub_freezes",{n:0}); freezes.n=Math.max(0,parseInt(freezes.n,10)||0);
  var freezeNote="";
  if(streak.last!==tk){
    var y=new Date(); y.setDate(y.getDate()-1); var yk=y.getFullYear()+"-"+(y.getMonth()+1)+"-"+y.getDate();
