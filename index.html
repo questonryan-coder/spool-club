@@ -46,7 +46,7 @@
  #top3gear .calbanner .cb-t{display:block;font-size:14.5px;font-weight:900;line-height:1.3;padding:9px 10px 0 0}
  #top3gear .calbanner .cb-s{display:block;font-size:12px;color:#cfe5ff;line-height:1.4;padding:3px 10px 9px 0}
  #jumpbar a{color:var(--ink);text-decoration:none;font-size:13px;font-weight:700;padding:7px 11px;border:1px solid #232833;border-radius:999px;background:#12151c}
- #drop-card,#bonus-slot,#battle,#drag-body,#garage,#pitcrew,#vault,#pricestreak-body{scroll-margin-top:56px}
+ #drop-card,#bonus-slot,#battle,#drag-body,#garage,#pitcrew,#vault,#pricestreak-body{scroll-margin-top:128px}
  @keyframes dragshake{0%{transform:translate(0,0)}25%{transform:translate(1.5px,-1px)}50%{transform:translate(-1.5px,1px)}75%{transform:translate(1px,1px)}100%{transform:translate(0,0)}}
  .dragshake{animation:dragshake .25s ease-in-out}
  @keyframes stageTremble{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-1px) rotate(-.25deg)}50%{transform:translateY(0) rotate(.15deg)}75%{transform:translateY(-1.4px) rotate(-.35deg)}}
@@ -197,20 +197,20 @@
   <div id="recap"></div>
   <img class="heroart" src="art/hero.jpg" alt="Two turbochargers">
   <div id="ios-hint" style="display:none;text-align:right;color:var(--mut);font-size:12.5px;margin-top:6px">To install on iPhone: tap Share, then “Add to Home Screen”.</div>
-<div style="text-align:right;margin-top:8px"><button id="install-btn" style="display:none;background:linear-gradient(180deg,#5db1ff,#1663c7);color:#fff;font-weight:700;font-size:13.5px;min-height:36px;padding:6px 14px;border-radius:10px;margin-right:8px">📲 Install the app</button><button id="mute-btn" style="background:none;color:var(--mut);font-size:13px;min-height:36px;padding:4px 8px"></button></div>
+<div style="text-align:right;margin-top:8px"><button id="install-btn" style="display:none;background:linear-gradient(180deg,#5db1ff,#1663c7);color:#fff;font-weight:700;font-size:13.5px;min-height:44px;padding:6px 14px;border-radius:10px;margin-right:8px">📲 Install the app</button><button id="mute-btn" style="background:none;color:var(--mut);font-size:13px;min-height:44px;padding:4px 8px"></button></div>
  </header>
  <nav id="jumpbar" aria-label="Spool Club sections"><a href="#drop-card">Drop</a><a href="#battle">Battle</a><a href="#drag-body">Drag Strip</a><a href="#pricestreak-body">Price Streak</a><a href="#garage">Garage</a><a href="#pitcrew">Pit Crew</a><a href="#vault">Vault</a><a href="#clubhouse-store">🛍️ Shop</a><a href="#crew">⭐ Crew</a></nav>
 
  <section id="top3gear" aria-label="Top 3 gear">
-  <h2>🏁 TOP 3 GEAR — EVERYONE WANTS THESE</h2>
-  <div class="t3sub">Tap a card to grab yours · Shirt giveaway Dec 15 · CLUB10 = 10% off</div>
+  <h2>🏁 CLUB FAVORITES</h2>
+  <div class="t3sub" id="t3sub">Tap a card to grab yours</div>
   <div class="t3grid">
    <a class="t3card" href="https://built-to-boost-shop.fourthwall.com/products/toyota-supra-mk4-turbo-tee" target="_blank" rel="noopener"><span class="t3rank">#1</span><img src="merch/top3/supra-tee.jpg" alt="Supra Mk4 Turbo Tee" loading="lazy"><span class="t3name">Supra Mk4 Tee</span><span class="t3note">Skyline GT-R + more in store</span><span class="t3price">$40</span></a>
    <a class="t3card" href="https://built-to-boost-shop.fourthwall.com/products/zr1x-v4-e-monster-king-tee" target="_blank" rel="noopener"><span class="t3rank">#2</span><img src="merch/top3/zr1x-tee.jpg" alt="ZR1X Monster King Tee" loading="lazy"><span class="t3name">ZR1X Monster King Tee</span><span class="t3note">Front + back spec sheet</span><span class="t3price">$40</span></a>
    <a class="t3card" href="https://built-to-boost-shop.fourthwall.com/products/f40-vs-mc20-drag-strip-desk-mat" target="_blank" rel="noopener"><span class="t3rank">#3</span><img src="merch/top3/desk-mat.jpg" alt="F40 vs MC20 Drag Strip Desk Mat" loading="lazy"><span class="t3name">F40 vs MC20 Desk Mat</span><span class="t3note">Drag Strip desk mat</span><span class="t3price">$40</span></a>
   </div>
   <!-- SEASONAL DECEMBER BANNER: retire in January -->
-  <a class="calbanner" href="https://built-to-boost-shop.fourthwall.com/products/spool-club-2027-calendar" target="_blank" rel="noopener"><img src="merch/top3/calendar.jpg" alt="Spool Club 2027 Calendar" loading="lazy"><span><span class="cb-t">🎄 SPOOL CLUB 2027 CALENDAR — $30</span><span class="cb-s">12 months of legendary twin-turbos · The gift for the car guy who has everything · Order soon for Christmas</span></span></a>
+  <a class="calbanner" href="https://built-to-boost-shop.fourthwall.com/products/spool-club-2027-calendar" target="_blank" rel="noopener"><img src="merch/top3/calendar.jpg" alt="Spool Club 2027 Calendar" loading="lazy"><span><span class="cb-t">🎄 SPOOL CLUB 2027 CALENDAR — $30</span><span class="cb-s">12 months of legendary twin-turbos · The gift for the car guy who has everything</span></span></a>
  </section>
 
  <div class="sec">
@@ -281,21 +281,21 @@
   <p style="color:var(--mut);font-size:13.5px;margin:0 0 12px">The club's own shop at Built to Boost — car on the front, spec sheet on the back. Coins stay earn-only and the game stays free; this is just where the shirts live.</p>
   <div id="merch-giveaway"></div>
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">
-   <a href="https://built-to-boost-shop.fourthwall.com/products/spool-club-founding-member-tee" target="_blank" rel="noopener" style="text-decoration:none;background:#0d1015;border:1px solid #f5c542;border-radius:12px;overflow:hidden;color:#e8ecf1"><img src="merch/founding-member.png" alt="Founding Member Tee" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><div style="padding:9px 11px"><b style="font-size:13.5px">Founding Member Tee</b><div style="color:#f5c542;font-weight:800">$40</div><div style="font-size:11.5px;color:var(--mut)">Founding Season only — ends Jan 5</div></div></a>
-   <a href="https://built-to-boost-shop.fourthwall.com/products/spool-club-founding-member-hoodie" target="_blank" rel="noopener" style="text-decoration:none;background:#0d1015;border:1px solid #f5c542;border-radius:12px;overflow:hidden;color:#e8ecf1"><img src="merch/founding-member.png" alt="Founding Member Hoodie" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><div style="padding:9px 11px"><b style="font-size:13.5px">Founding Member Hoodie</b><div style="color:#f5c542;font-weight:800">$60</div><div style="font-size:11.5px;color:var(--mut)">Founding Season only — ends Jan 5</div></div></a>
+   <a href="https://built-to-boost-shop.fourthwall.com/products/spool-club-founding-member-tee" target="_blank" rel="noopener" data-founding-only="1" style="text-decoration:none;background:#0d1015;border:1px solid #f5c542;border-radius:12px;overflow:hidden;color:#e8ecf1"><img src="merch/founding-member.png" alt="Founding Member Tee" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><div style="padding:9px 11px"><b style="font-size:13.5px">Founding Member Tee</b><div style="color:#f5c542;font-weight:800">$40</div><div style="font-size:11.5px;color:var(--mut)">Founding Season only — ends Jan 5</div></div></a>
+   <a href="https://built-to-boost-shop.fourthwall.com/products/spool-club-founding-member-hoodie" target="_blank" rel="noopener" data-founding-only="1" style="text-decoration:none;background:#0d1015;border:1px solid #f5c542;border-radius:12px;overflow:hidden;color:#e8ecf1"><img src="merch/founding-member.png" alt="Founding Member Hoodie" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><div style="padding:9px 11px"><b style="font-size:13.5px">Founding Member Hoodie</b><div style="color:#f5c542;font-weight:800">$60</div><div style="font-size:11.5px;color:var(--mut)">Founding Season only — ends Jan 5</div></div></a>
    <a href="https://built-to-boost-shop.fourthwall.com/products/ferrari-f40-tee" target="_blank" rel="noopener" style="text-decoration:none;background:#0d1015;border:1px solid #232833;border-radius:12px;overflow:hidden;color:#e8ecf1"><img src="art/f40.jpg" alt="Ferrari F40 Tee" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><div style="padding:9px 11px"><b style="font-size:13.5px">Ferrari F40 Tee</b><div style="color:#f5c542;font-weight:800">$40</div><div style="font-size:11.5px;color:var(--mut)">Spec sheet on the back</div></div></a>
    <a href="https://built-to-boost-shop.fourthwall.com/products/toyota-supra-mk4-turbo-tee" target="_blank" rel="noopener" style="text-decoration:none;background:#0d1015;border:1px solid #232833;border-radius:12px;overflow:hidden;color:#e8ecf1"><img src="art/supra.jpg" alt="Toyota Supra Mk4 Tee" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><div style="padding:9px 11px"><b style="font-size:13.5px">Supra Mk4 Turbo Tee</b><div style="color:#f5c542;font-weight:800">$40</div><div style="font-size:11.5px;color:var(--mut)">Spec sheet on the back</div></div></a>
    <a href="https://built-to-boost-shop.fourthwall.com/products/nissan-skyline-gt-r-r34-tee" target="_blank" rel="noopener" style="text-decoration:none;background:#0d1015;border:1px solid #232833;border-radius:12px;overflow:hidden;color:#e8ecf1"><img src="art/r34.jpg" alt="Nissan Skyline GT-R R34 Tee" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><div style="padding:9px 11px"><b style="font-size:13.5px">Skyline GT-R R34 Tee</b><div style="color:#f5c542;font-weight:800">$40</div><div style="font-size:11.5px;color:var(--mut)">Spec sheet on the back</div></div></a>
    <a href="https://built-to-boost-shop.fourthwall.com/products/mazda-rx-7-fd-tee" target="_blank" rel="noopener" style="text-decoration:none;background:#0d1015;border:1px solid #232833;border-radius:12px;overflow:hidden;color:#e8ecf1"><img src="art/rx7.jpg" alt="Mazda RX-7 FD Tee" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><div style="padding:9px 11px"><b style="font-size:13.5px">Mazda RX-7 FD Tee</b><div style="color:#f5c542;font-weight:800">$40</div><div style="font-size:11.5px;color:var(--mut)">Spec sheet on the back</div></div></a>
    <a href="https://built-to-boost-shop.fourthwall.com/products/ferrari-288-gto-tee" target="_blank" rel="noopener" style="text-decoration:none;background:#0d1015;border:1px solid #232833;border-radius:12px;overflow:hidden;color:#e8ecf1"><img src="art/gto288.jpg" alt="Ferrari 288 GTO Tee" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><div style="padding:9px 11px"><b style="font-size:13.5px">Ferrari 288 GTO Tee</b><div style="color:#f5c542;font-weight:800">$40</div><div style="font-size:11.5px;color:var(--mut)">Spec sheet on the back</div></div></a>
    <a href="https://built-to-boost-shop.fourthwall.com/products/spool-club-badge-sticker" target="_blank" rel="noopener" style="text-decoration:none;background:#0d1015;border:1px solid #232833;border-radius:12px;overflow:hidden;color:#e8ecf1"><img src="merch/badge.png" alt="Spool Club Badge Sticker" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><div style="padding:9px 11px"><b style="font-size:13.5px">Badge Sticker</b><div style="color:#f5c542;font-weight:800">$10</div><div style="font-size:11.5px;color:var(--mut)">Die-cut club badge</div></div></a>
-   <a href="https://built-to-boost-shop.fourthwall.com/products/zr1x-v4-e-monster-king-tee" target="_blank" rel="noopener" style="text-decoration:none;background:#0d1015;border:1px solid #7c4dff;border-radius:12px;overflow:hidden;color:#e8ecf1"><img src="art/monster-zr1x.jpg" alt="ZR1X Monster King Tee" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><div style="padding:9px 11px"><b style="font-size:13.5px">👻 Monster Shirts</b><div style="color:#cdb4ff;font-weight:800">$40</div><div style="font-size:11.5px;color:var(--mut)">ZR1X, Jesko, HAZARD + more — front &amp; back, live now</div></div></a>
+   <a href="https://built-to-boost-shop.fourthwall.com/products/zr1x-v4-e-monster-king-tee" target="_blank" rel="noopener" style="text-decoration:none;background:#0d1015;border:1px solid #7c4dff;border-radius:12px;overflow:hidden;color:#e8ecf1"><img src="art/monster-zr1x.jpg" alt="ZR1X Monster King Tee" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><div style="padding:9px 11px"><b style="font-size:13.5px">👻 Monster Shirts</b><div style="color:#cdb4ff;font-weight:800">$40</div><div style="font-size:11.5px;color:var(--mut)">All 8 Monsters — ZR1X, Jesko, HAZARD, Phantom, Carbon CR-X, Wraith, Nightforge, Stormarc</div></div></a>
    <a href="https://built-to-boost-shop.fourthwall.com/products/f40-vs-mc20-drag-strip-desk-mat" target="_blank" rel="noopener" style="text-decoration:none;background:#0d1015;border:1px solid #232833;border-radius:12px;overflow:hidden;color:#e8ecf1"><img src="merch/top3/desk-mat.jpg" alt="F40 vs MC20 Drag Strip Desk Mat" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:contain;background:#fff;display:block"><div style="padding:9px 11px"><b style="font-size:13.5px">F40 vs MC20 Desk Mat</b><div style="color:#f5c542;font-weight:800">$40</div><div style="font-size:11.5px;color:var(--mut)">Drag Strip desk mat — no size to pick</div></div></a>
-   <a href="https://built-to-boost-shop.fourthwall.com/products/spool-club-2027-calendar" target="_blank" rel="noopener" style="text-decoration:none;background:#0d1015;border:1px solid #3f6b2f;border-radius:12px;overflow:hidden;color:#e8ecf1"><img src="merch/top3/calendar.jpg" alt="Spool Club 2027 Calendar" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:contain;background:#000;display:block"><div style="padding:9px 11px"><b style="font-size:13.5px">🎄 2027 Calendar</b><div style="color:#f5c542;font-weight:800">$30</div><div style="font-size:11.5px;color:var(--mut)">12 months of twin-turbos — order soon for Christmas</div></div></a>
+   <a href="https://built-to-boost-shop.fourthwall.com/products/spool-club-2027-calendar" target="_blank" rel="noopener" style="text-decoration:none;background:#0d1015;border:1px solid #3f6b2f;border-radius:12px;overflow:hidden;color:#e8ecf1"><img src="merch/top3/calendar.jpg" alt="Spool Club 2027 Calendar" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:contain;background:#000;display:block"><div style="padding:9px 11px"><b style="font-size:13.5px">🎄 2027 Calendar</b><div style="color:#f5c542;font-weight:800">$30</div><div style="font-size:11.5px;color:var(--mut)">12 months of twin-turbos</div></div></a>
   </div>
   <a class="shop" style="margin-top:12px" href="https://built-to-boost-shop.fourthwall.com/collections/spool-club" target="_blank" rel="noopener">
    <b>See the whole collection →</b>
-   <span>11 car tees, posters $25, Founding Member gear and the badge — all at Built to Boost.</span>
+   <span>Car tees, 8 Monster tees, posters $25, desk mats, the 2027 calendar, Founding Member gear and the badge — all at Built to Boost.</span>
   </a>
  </div>
 
@@ -401,6 +401,10 @@
  var streak=load("spoolclub_streak",{last:"",count:0});
  var drives=load("spoolclub_drives",{});
  var coins=load("spoolclub_coins",{bal:0,earned:{}});
+ // sanitize persisted state: corrupt storage must never kill the club
+ garage=garage.filter(function(g){ return g&&typeof g==="object"&&typeof g.id==="string"; });
+ coins.bal=+coins.bal||0; if(!coins.earned||typeof coins.earned!=="object") coins.earned={};
+ streak.count=Math.max(0,parseInt(streak.count,10)||0); freezes.n=Math.max(0,parseInt(freezes.n,10)||0);
  function earn(kind,amt){ var key=tk+":"+kind; if(coins.earned[key]) return 0; coins.earned[key]=amt; coins.bal+=amt; save("spoolclub_coins",coins); return amt; }
  // streak: count today if new day
  var tk=todayKey();
@@ -415,6 +419,16 @@
    streak.last=tk; save("spoolclub_streak",streak);
  }
  function inGarage(id){ return garage.some(function(g){return g.id===id;}); }
+ // midnight rollover: a page left open overnight reloads into the new day
+ setInterval(function(){ if(todayKey()!==tk) location.reload(); },60000);
+ document.addEventListener("visibilitychange",function(){ if(!document.hidden&&todayKey()!==tk) location.reload(); });
+ // date-gate static promo copy so it retires itself
+ (function(){ var t=document.getElementById("t3sub");
+   if(t){ t.textContent = di<8 ? "Tap a card to grab yours · Shirt giveaway opens Dec 15 · CLUB10 = 10% off thru Dec 23"
+     : di<=15 ? "Tap a card to grab yours · Shirt giveaway LIVE thru Dec 22 · CLUB10 = 10% off thru Dec 23"
+     : "Tap a card to grab yours"; }
+   if(di>=30){ document.querySelectorAll("[data-founding-only]").forEach(function(x){ x.style.display="none"; }); }
+ })();
  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
  // header stats
  document.getElementById("st-garage").textContent=garage.length;
@@ -551,7 +565,7 @@
   var GURL="";
   var mg=document.getElementById("merch-giveaway");
   if(mg&&di<=15){
-   mg.innerHTML='<div style="border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin-bottom:12px;text-align:center;background:#171204"><div style="font-weight:800;font-size:15.5px">\u{1F381} SHIRT GIVEAWAY — '+(di<8?'OPENS DEC 15':(GURL?'LIVE NOW':'OPENING SOON'))+'</div><div style="font-size:13px;color:var(--mut);margin-top:4px">Win any Spool Club tee, your pick. Entries Dec 15–22 · draw Dec 23 · every entrant gets <b style="color:#f5c542">CLUB10</b> for 10% off the whole shop.</div></div>';
+   mg.innerHTML='<div style="border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin-bottom:12px;text-align:center;background:#171204"><div style="font-weight:800;font-size:15.5px">\u{1F381} SHIRT GIVEAWAY — '+(di<8?'OPENS DEC 15':(GURL?'LIVE NOW':'OPENING SOON'))+'</div><div style="font-size:13px;color:var(--mut);margin-top:4px">Win any Spool Club tee, your pick. Entries Dec 15–22 · draw Dec 23 · every entrant gets <b style="color:#f5c542">CLUB10</b> for 10% off the whole shop thru Dec 23.</div></div>';
   }
   if(!GURL||di<8||di>15) return;
   gd.innerHTML='<div class="card" style="margin-top:14px;padding:16px;text-align:center;border:1px solid var(--gold)"><div style="font-size:17px;font-weight:800">\u{1F381} SHIRT GIVEAWAY \u2014 LIVE</div><p style="color:var(--mut);font-size:14px;margin:8px 0 12px">Win any Spool Club tee \u2014 your pick. Free entry, no purchase necessary. Entries close Dec 22.</p><a href="'+GURL+'" target="_blank" rel="noopener" style="display:block;background:linear-gradient(180deg,#f5c542,#c9930a);color:#111;font-weight:800;padding:13px;border-radius:12px;text-decoration:none;font-size:15.5px">ENTER THE GIVEAWAY</a></div>';
@@ -618,7 +632,7 @@
  var STAGE_CUT=[0,0.15,0.40,0.75];
  var MSTAGE_CUT=[0,0.04,0.10,0.18];
  var MSTAGE_ET_CUT=[0,0.15,0.38,0.65];
- function modStage(id){ return (mods||{})[id]||0; }
+ function modStage(id){ var s=parseInt((mods||{})[id],10)||0; return Math.max(0,Math.min(3,s)); }
  var wins=load("spoolclub_wins",{}); function isElite(id){ return (wins[id]||0)>=3&&!monsterById(id); }
  function isApex(id){ return !!monsterById(id)&&(wins[id]||0)>=3; }
  function effZero(c){ if(c&&c.monster){ var mz=Math.max(1.0,Math.round((c.zero-MSTAGE_CUT[modStage(c.id)])*100)/100); if(isApex(c.id)) mz=Math.max(1.0,Math.round((mz-0.03)*100)/100); return mz; } if(c.id==="r35"&&modStage(c.id)>=3) return 2.3; var z=Math.max(2.6, Math.round((c.zero-STAGE_CUT[modStage(c.id)])*10)/10); if(isElite(c.id)) z=Math.max(2.6, Math.round((z-0.05)*100)/100); return z; }
@@ -634,7 +648,7 @@
  function tuneText(t){ function fd(v){ return v>0?"short gearing +"+v:(v<0?"long gearing "+v:"stock gearing"); } function tp(v){ return v<0?"soft tires "+v:(v>0?"hard tires +"+v:"stock tires"); } function ns(v){ return v>0?"big shot +"+v:(v<0?"long burn "+v:"stock shot"); } return fd(t[0])+" · "+tp(t[1])+" · "+ns(t[2]); }
  window.__tuneSummary=function(id){ var t=tuneOf(id); return (t[0]||t[1]||t[2])?tuneText(t):"stock tune — set sliders on the Drag Strip"; };
  // --- Monthly Season Pass: 28-day earn-only arc, daily + weekly tasks ---
- var PASS_MILES=[[100,25],[250,40],[450,60],[650,90],[850,0]]; // last = prize car
+ var PASS_MILES=[[100,25],[250,40],[450,60],[650,90],[700,0]]; // last = prize car
  function passSeason(){ return Math.floor(di/28); }
  function passPrizeCar(){ return CARS[(passSeason()*13+29)%CARS.length]; }
  function passState(){
@@ -1624,7 +1638,7 @@
    function task(lab,done,prog){ return '<div style="display:flex;justify-content:space-between;font-size:12.5px;padding:2.5px 0;color:'+(done?'#37d67a':'var(--mut)')+'"><span>'+(done?'✓ ':'○ ')+lab+'</span><span>'+prog+'</span></div>'; }
    h+='<div style="background:#0d1015;border:1px solid #2a3038;border-radius:10px;padding:10px 12px;margin-top:10px">';
    h+='<div style="font-size:11px;letter-spacing:2px;color:#cdb4ff;font-weight:800;text-align:center">🎟️ SEASON PASS · DAY '+((di%28)+1)+' OF 28 · '+ps.pts+' PTS</div>';
-   h+='<div style="height:9px;background:#1a1f28;border-radius:99px;margin:8px 0;overflow:hidden"><i style="display:block;height:100%;width:'+Math.min(100,Math.round(ps.pts/850*100))+'%;background:linear-gradient(90deg,#5e35b1,#cdb4ff)"></i></div>';
+   h+='<div style="height:9px;background:#1a1f28;border-radius:99px;margin:8px 0;overflow:hidden"><i style="display:block;height:100%;width:'+Math.min(100,Math.round(ps.pts/700*100))+'%;background:linear-gradient(90deg,#5e35b1,#cdb4ff)"></i></div>';
    h+=task("Collect today\u2019s drop",!!d.collect,"+5");
    h+=task("Win a drag race",!!d.win,"+5");
    h+=task("Call the quiz right",!!d.quiz,"+5");
@@ -1848,7 +1862,7 @@
    var tr=el("tune-reset"); if(tr) tr.addEventListener("click",function(){ tuneSave(pick.id,[0,0,0]); phase="idle"; render("Tune reset to stock for the "+esc(pick.name)+"."); });
    var lb=el("loaner-btn"); if(lb) lb.addEventListener("click",function(){ clr(); engStop(); kingMode=false; mkMode=false; cupMode=false; eventMode=false; shareMode=false; p2Mode=""; loanerMode=true; setDist("4"); pick=loanerCar(); keepRival=false; phase="idle"; render("🎲 Daily Battle: both lanes in the "+esc(pick.name)+", stock tune, pure skill. Win for +15 coins."); });
    var lx=el("loaner-exit"); if(lx) lx.addEventListener("click",function(){ clr(); engStop(); loanerMode=false; pick=mine[0]; keepRival=false; phase="idle"; render("Back to your own cars."); });
-   var cb2=el("cup-btn"); if(cb2) cb2.addEventListener("click",function(){ clr(); engStop(); kingMode=false; mkMode=false; loanerMode=false; p2Mode=""; cupMode=true; setDist("4"); pick=cupHero(); keepRival=false; phase="idle"; render("🏆 Hero Cup: drive the "+esc(pick.name)+" up the 15-race ladder. Win "+(cupState().wins+1)+" of 15 is next — rivals get quicker every win."); });
+   var cb2=el("cup-btn"); if(cb2) cb2.addEventListener("click",function(){ clr(); engStop(); kingMode=false; mkMode=false; loanerMode=false; eventMode=false; shareMode=false; p2Mode=""; cupMode=true; setDist("4"); pick=cupHero(); keepRival=false; phase="idle"; render("🏆 Hero Cup: drive the "+esc(pick.name)+" up the 15-race ladder. Win "+(cupState().wins+1)+" of 15 is next — rivals get quicker every win."); });
    var cx=el("cup-exit"); if(cx) cx.addEventListener("click",function(){ clr(); engStop(); cupMode=false; eventMode=false; shareMode=false; pick=mine[0]; keepRival=false; phase="idle"; render("Out of the cup — your wins keep until the fortnight ends."); });
    wireP2(); wireP3();
    var dialEl=el("dial-in"); if(dialEl) dialEl.addEventListener("change",function(){ var v=parseFloat(dialEl.value); window.__dial=(v>=5&&v<=30)?v:""; dragState.__dial=window.__dial; save("spoolclub_drag",dragState); }); if(!window.__dial&&dragState.__dial) window.__dial=dragState.__dial;
@@ -1867,9 +1881,9 @@
     if(lane2&&you2){ var fl=document.createElement("div"); fl.className="nosflame"; fl.style.left=(you2.offsetLeft-50)+"px"; fl.style.top="auto"; fl.style.bottom="14px"; fl.style.transform="none"; fl.style.zIndex="5"; lane2.appendChild(fl); setTimeout(function(){ if(fl.parentNode) fl.parentNode.removeChild(fl); },750); }
    });
    var dm=el("drag-mute"); if(dm) dm.addEventListener("click",function(){ var m=!dragMuted(); try{ localStorage.setItem("spoolclub_muted",JSON.stringify(m)); }catch(e){} muted=m; if(typeof paintMute==="function") paintMute(); if(m) engStop(); dm.textContent=m?"\u{1F507} Drag sound: OFF":"\u{1F50A} Drag sound: ON"; });
-   var kb=el("king-btn"); if(kb) kb.addEventListener("click",function(){ clr(); engStop(); mkMode=false; p2Mode=""; kingMode=true; setDist("4"); keepRival=false; phase="idle"; render("\u{1F451} The King rolls to the line: a "+esc(kingCarOf().name)+", driven perfectly \u2014 elite reaction, no stumbles, full song, on today's track. Beat him for +50 coins and the crown."); });
+   var kb=el("king-btn"); if(kb) kb.addEventListener("click",function(){ clr(); engStop(); mkMode=false; loanerMode=false; cupMode=false; eventMode=false; shareMode=false; p2Mode=""; kingMode=true; setDist("4"); keepRival=false; phase="idle"; render("\u{1F451} The King rolls to the line: a "+esc(kingCarOf().name)+", driven perfectly \u2014 elite reaction, no stumbles, full song, on today's track. Beat him for +50 coins and the crown."); });
    var kx=el("king-exit"); if(kx) kx.addEventListener("click",function(){ clr(); engStop(); kingMode=false; keepRival=false; phase="idle"; render("Standard races. The King keeps his crown \u2014 for now."); });
-   var mkb=el("mk-btn"); if(mkb) mkb.addEventListener("click",function(){ clr(); engStop(); kingMode=false; p2Mode=""; mkMode=true; setDist("4"); keepRival=false; phase="idle"; render("\u{1F47B} The Monster King rolls to the line: a Corvette ZR1X V4-E \u2014 a 2,000 hp CONCEPT build that exists only here. He runs the endurance map: detuned to last, elite reaction, no stumbles. Beat him and his card joins your garage. He is beatable \u2014 barely. Bring your best car and a perfect run."); });
+   var mkb=el("mk-btn"); if(mkb) mkb.addEventListener("click",function(){ clr(); engStop(); kingMode=false; loanerMode=false; cupMode=false; eventMode=false; shareMode=false; p2Mode=""; mkMode=true; setDist("4"); keepRival=false; phase="idle"; render("\u{1F47B} The Monster King rolls to the line: a Corvette ZR1X V4-E \u2014 a 2,000 hp CONCEPT build that exists only here. He runs the endurance map: detuned to last, elite reaction, no stumbles. Beat him and his card joins your garage. He is beatable \u2014 barely. Bring your best car and a perfect run."); });
    var mkx=el("mk-exit"); if(mkx) mkx.addEventListener("click",function(){ clr(); engStop(); mkMode=false; keepRival=false; phase="idle"; render("Standard races. The Monster King waits beyond the King."); });
 
   }
@@ -2063,7 +2077,7 @@
    if(cupMode&&counts){ if(win){ var cs2=cupState(); cs2.wins=Math.min(15,cs2.wins+1); var cupPrize=""; if(cs2.wins===5&&!cs2.claimed[5]){ cs2.claimed[5]=1; coins.bal+=40; cupPrize=" +40 coins (5-win prize)!"; } if(cs2.wins===10&&!cs2.claimed[10]){ cs2.claimed[10]=1; coins.bal+=80; cupPrize=" +80 coins (10-win prize)!"; } if(cs2.wins===15&&!cs2.claimed[15]){ cs2.claimed[15]=1; var hero2=cupHero(); if(!inGarage(hero2.id)){ garage.push({id:hero2.id,day:di,founding:false}); save("spoolclub_garage",garage); cupPrize=" 🏆 CUP COMPLETE — the "+esc(hero2.name)+" is YOURS!"; } else { coins.bal+=150; cupPrize=" 🏆 CUP COMPLETE — hero already yours, +150 coins!"; } cupMode=false; eventMode=false; shareMode=false; } save("spoolclub_coins",coins); save("spoolclub_drag",dragState); msg+="<br>🏆 <b>HERO CUP</b> — win "+cs2.wins+" of 15."+cupPrize; } else msg+="<br>🏆 Hero Cup — no win banked, nothing lost. The ladder waits."; }
    // --- Phase 2 settlement + Club Cup points (any quarter-mile win scores) ---
    if(eventMode&&counts){ if(win){ var es2=eventState(), ev2=eventFor(eventMonth()); es2.wins=Math.min(12,es2.wins+1); var evPrize=""; if(es2.wins===4&&!es2.claimed[4]){ es2.claimed[4]=1; coins.bal+=40; evPrize=" +40 coins (4-win prize)!"; } if(es2.wins===8&&!es2.claimed[8]){ es2.claimed[8]=1; coins.bal+=80; evPrize=" +80 coins (8-win prize)!"; } if(es2.wins===12&&!es2.claimed[12]){ es2.claimed[12]=1; if(!inGarage(ev2.prize.id)){ garage.push({id:ev2.prize.id,day:di,founding:false}); save("spoolclub_garage",garage); evPrize=" 🏆 EVENT COMPLETE — the "+esc(ev2.prize.name)+" is YOURS!"; } else { coins.bal+=150; evPrize=" 🏆 EVENT COMPLETE — prize car already yours, +150 coins!"; } eventMode=false; } save("spoolclub_coins",coins); p3Save(); msg+="<br>📅 <b>"+ev2.name+"</b> — win "+es2.wins+" of 12."+evPrize; } else msg+="<br>📅 Monthly event — no win banked, nothing lost. The ladder waits."; }
-   if(shareMode&&counts&&shareGhost){ if(win){ var pst3=p3State(), codeKey=ghostChk(shareGhost.code||""); if(!pst3.beatenCodes[codeKey]){ pst3.beatenCodes[codeKey]=1; coins.bal+=10; save("spoolclub_coins",coins); p3Save(); msg+="<br>👻 <b>FRIEND GHOST BEATEN</b> — "+shareGhost.et.toFixed(2)+"s hunted down. +10 coins, first time on this code."; } else msg+="<br>👻 Friend ghost beaten again — pride, and a code to send back."; } else msg+="<br>👻 The ghost holds at "+shareGhost.et.toFixed(2)+"s. Run it back."; }
+   if(shareMode&&counts&&shareGhost){ if(win){ var pst3=p3State(), codeKey=String(shareGhost.code||""); if(!pst3.beatenCodes[codeKey]){ pst3.beatenCodes[codeKey]=1; coins.bal+=10; save("spoolclub_coins",coins); p3Save(); msg+="<br>👻 <b>FRIEND GHOST BEATEN</b> — "+shareGhost.et.toFixed(2)+"s hunted down. +10 coins, first time on this code."; } else msg+="<br>👻 Friend ghost beaten again — pride, and a code to send back."; } else msg+="<br>👻 The ghost holds at "+shareGhost.et.toFixed(2)+"s. Run it back."; }
    if(win&&counts){ var clubScore=clubAdd(10); msg+="<br>🏁 <b>CLUB CUP</b> +10 pts — your week: "+clubScore+" pts vs the club ghosts."; }
    if(p2Mode&&counts){
     var pst=p2State();
@@ -2477,7 +2491,7 @@
   var gh=document.getElementById("garage-head"); if(!gh) return;
   var total=0;
   garage.forEach(function(e){ var c=anyCar(e.id); if(c&&c.val) total+=c.val*(e.golden?2:1)*(1+0.15*modStage(c.id))*((isElite(c.id)||isApex(c.id))?1.05:1); });
-  function fmtVal(k){ return k>=1000?("$"+(Math.round(k/100)/10)+"M"):("$"+k+"k"); }
+  function fmtVal(k){ k=Math.round(k); return k>=1000?("$"+(Math.round(k/100)/10)+"M"):("$"+k+"k"); }
   function rankFor(n){ return n>=40?"Club Legend":n>=28?"Twin-Turbo Royalty":n>=18?"Spool Royalty":n>=10?"Paddock Regular":n>=5?"Boost Junkie":n>=1?"Rookie":"Spectator"; }
   gh.innerHTML='<p style="font-size:15px">Garage value ≈ <b style="color:var(--gold)">'+fmtVal(total)+'</b> · Club rank: <b>'+rankFor(garage.length)+'</b></p><p style="color:var(--mut);font-size:13px;margin-top:4px">Ranks climb with every car collected — 5 for Boost Junkie, 18 for Spool Royalty, 40 for Club Legend. Sets complete: '+(typeof setsDone!=="undefined"?setsDone:0)+' of '+(Object.keys(SETS).length+1)+'.</p>'+(garage.length?'<button id="share-btn" style="margin-top:10px;background:linear-gradient(180deg,#5db1ff,#1663c7);color:#fff;min-height:46px;padding:10px 18px;font-size:15px;width:100%">📤 Share my garage</button>':'');
   var shb=document.getElementById("share-btn");
@@ -2568,9 +2582,9 @@
   var gh2=el2("garage-head"), gar=el2("garage");
   if(gh2&&gar&&garage.length){
    var setOpts='<option value="">All sets</option>'+Object.keys(SETS).map(function(k){ return '<option value="'+k+'">'+esc(SETS[k].name)+'</option>'; }).join("")+'<option value="monster">👻 Monster Class</option>';
-   gh2.insertAdjacentHTML("beforeend",'<div style="display:flex;gap:8px;margin-top:12px"><select id="gar-sort" style="flex:1;padding:10px;border-radius:10px;background:#0d1015;color:#e8ecf1;border:1px solid #232833;font-size:14px"><option value="new">Sort: Newest</option><option value="hp">Sort: Most power</option><option value="zero">Sort: Quickest 0–60</option><option value="rarity">Sort: Rarity</option><option value="name">Sort: Name A–Z</option></select><select id="gar-filter" style="flex:1;padding:10px;border-radius:10px;background:#0d1015;color:#e8ecf1;border:1px solid #232833;font-size:14px">'+setOpts+'</select></div><input id="gar-search" type="search" placeholder="Search your garage\u2026" aria-label="Search your garage" style="width:100%;margin-top:8px;padding:10px;border-radius:10px;background:#0d1015;color:#e8ecf1;border:1px solid #232833;font-size:14px"><div style="font-size:12px;color:var(--mut);margin-top:6px">Tap any car for its full spec sheet.</div>');
+   gh2.insertAdjacentHTML("beforeend",'<div style="display:flex;gap:8px;margin-top:12px"><select id="gar-sort" style="flex:1;padding:10px;border-radius:10px;background:#0d1015;color:#e8ecf1;border:1px solid #232833;font-size:16px"><option value="new">Sort: Newest</option><option value="hp">Sort: Most power</option><option value="zero">Sort: Quickest 0–60</option><option value="rarity">Sort: Rarity</option><option value="name">Sort: Name A–Z</option></select><select id="gar-filter" style="flex:1;padding:10px;border-radius:10px;background:#0d1015;color:#e8ecf1;border:1px solid #232833;font-size:16px">'+setOpts+'</select></div><input id="gar-search" type="search" placeholder="Search your garage\u2026" aria-label="Search your garage" style="width:100%;margin-top:8px;padding:10px;border-radius:10px;background:#0d1015;color:#e8ecf1;border:1px solid #232833;font-size:14px"><div style="font-size:12px;color:var(--mut);margin-top:6px">Tap any car for its full spec sheet.</div>');
    var grid=gar.querySelector(".mini-grid");
-   if(grid){ var orig=Array.prototype.slice.call(grid.children);
+   if(grid){ var orig=Array.prototype.slice.call(gar.querySelectorAll(".mini[data-cid]"));
     var RAR={Legendary:0,Epic:1,Rare:2,Common:3,Monster:0};
     function applyGar(){ var mode=el2("gar-sort").value, filt=el2("gar-filter").value;
      var items=orig.slice();
@@ -2579,7 +2593,7 @@
      else if(mode==="rarity") items.sort(function(a,b){ return (RAR[a.dataset.rarity]||9)-(RAR[b.dataset.rarity]||9); });
      else if(mode==="name") items.sort(function(a,b){ return a.dataset.name<b.dataset.name?-1:1; });
      var q=((el2("gar-search")||{}).value||"").toLowerCase();
-     items.forEach(function(it){ it.style.display=((!filt||it.dataset.set===filt)&&(!q||it.dataset.name.toLowerCase().indexOf(q)>=0))?"":"none"; grid.appendChild(it); }); }
+     items.forEach(function(it){ it.style.display=((!filt||it.dataset.set===filt)&&(!q||it.dataset.name.toLowerCase().indexOf(q)>=0))?"":"none"; it.parentNode.appendChild(it); }); }
     el2("gar-sort").addEventListener("change",applyGar);
     el2("gar-filter").addEventListener("change",applyGar);
     var gs=el2("gar-search"); if(gs) gs.addEventListener("input",applyGar); }
