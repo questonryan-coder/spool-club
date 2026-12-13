@@ -2336,7 +2336,7 @@
  (function(){
   var qb=document.getElementById("quiz-body"); if(!qb) return;
   var qz=QUIZ[(di*5+2)%QUIZ.length], played=quiz[tk];
-  var qrot=di%3, qo=qz.options.map(function(_,i){ return qz.options[(i+qrot)%qz.options.length]; }), qcorr=(qcorr-qrot+qz.options.length)%qz.options.length;
+  var qrot=di%3, qo=qz.options.map(function(_,i){ return qz.options[(i+qrot)%qz.options.length]; }), qcorr=(qz.correct-qrot+qz.options.length)%qz.options.length;
   var h='<p style="font-weight:700;font-size:16.5px;margin-bottom:10px">'+esc(qz.q)+'</p><div class="opts">';
   qo.forEach(function(o,i){ var cls="opt"; if(played){ if(i===qcorr)cls+=" right"; else if(played.pick===i)cls+=" wrong"; } h+='<button class="'+cls+' quiz-opt" data-qi="'+i+'" '+(played?"disabled":"")+'>'+esc(o)+'</button>'; });
   h+='</div>';
