@@ -559,10 +559,10 @@
   if(gb) gb.addEventListener("click",function(){ if(inGarage("jeskov4e")) return; garage.push({id:"jeskov4e",day:di,founding:founding,golden:true,monster:true}); save("spoolclub_garage",garage); earn("gmonster",10); playSting(jm,true); });
  })();
 
- // ===== Giveaway door (dark until launch: set GURL on Dec 15; window di 8-15 = Dec 15-22) =====
+ // ===== Giveaway door (GURL wired Dec 13; date-gated di 8-15 = Dec 15-22, dark before) =====
  (function(){
   var gd=document.getElementById("giveaway-door"); if(!gd) return;
-  var GURL="";
+  var GURL="https://docs.google.com/forms/d/e/1FAIpQLSeW3KuyqlDtP2BI8Mz1aWgSl5P9uB_BIOpKcdIVrYNh8ZS61g/viewform";
   var mg=document.getElementById("merch-giveaway");
   if(mg&&di<=15){
    mg.innerHTML='<div style="border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin-bottom:12px;text-align:center;background:#171204"><div style="font-weight:800;font-size:15.5px">\u{1F381} SHIRT GIVEAWAY — '+(di<8?'OPENS DEC 15':(GURL?'LIVE NOW':'OPENING SOON'))+'</div><div style="font-size:13px;color:var(--mut);margin-top:4px">Win any Spool Club tee, your pick. Entries Dec 15–22 · draw Dec 23 · every entrant gets <b style="color:#f5c542">CLUB10</b> for 10% off the whole shop thru Dec 23.</div></div>';
