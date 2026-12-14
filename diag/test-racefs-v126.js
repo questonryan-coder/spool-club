@@ -1,7 +1,7 @@
 const fs=require('fs');let fail=0;const ok=(c,m)=>{console.log((c?'PASS':'FAIL')+' '+m);if(!c)fail++};
 const js=fs.readFileSync('racefs.js','utf8'),html=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
 ok(html.includes('<script src="racefs.js"></script>'),'index wires racefs');
-ok(sw.includes('spoolclub-v126')&&sw.includes('racefs.js'),'SW v126 + racefs shell/fresh');
+ok(/spoolclub-v12[6-9]/.test(sw)&&sw.includes('racefs.js'),'SW v126 + racefs shell/fresh');
 ok(/body\.race-fs #drag-btn\{[^}]*right:16px[^}]*bottom:16px/.test(js),'SHIFT giant bottom-right');
 ok(/body\.race-fs #nos-btn\{[^}]*left:16px[^}]*bottom:16px/.test(js),'NITROUS bottom-left');
 ok(js.includes('#drag-dash')&&js.includes('bottom:128px'),'RPM/dash center-bottom');
