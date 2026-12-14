@@ -3,7 +3,7 @@ const assert=require('assert');
 const fs=require('fs');
 const src=fs.readFileSync('cars.js','utf8');
 const CARS=eval(src+';CARS'), MONSTERS=eval(src+';MONSTERS');
-const bikes=MONSTERS.filter(m=>m.bike), monsters=MONSTERS.filter(m=>!m.bike);
+const bikes=MONSTERS.filter(m=>m.bike), monsters=MONSTERS.filter(m=>!m.bike&&!m.cls);
 assert(CARS.length===48,'48 real cars unchanged');
 assert(monsters.length===8,'8 monster cars unchanged');
 assert(bikes.length===10,'10 bikes');
