@@ -262,6 +262,7 @@
   <h2>Your Dream Garage</h2>
   <div id="garage-head" style="margin-bottom:10px"></div>
   <div id="cloud-save"></div>
+  <div id="leaderboard"></div>
   <div id="garage"></div>
   <div id="car-dossier"></div>
   <div id="monster-dossier"></div>
@@ -1855,6 +1856,13 @@
     render("👻 Ghost armed: a friend\u2019s "+esc(anyCar(o.car).name)+" at "+o.et.toFixed(2)+"s. Beat it once for +10 coins. Stage your car.");
    });
    var gx=el("ghost-exit"); if(gx) gx.addEventListener("click",function(){ clr(); engStop(); shareMode=false; shareGhost=null; keepRival=false; phase="idle"; render("Ghost disarmed — standard races."); });
+   // Leaderboard ghost: arm a real racer's recorded best run (leaderboard.js)
+   window.__spoolArmGhost=function(g){
+    if(!g||!anyCar(g.car)) return;
+    clr(); engStop(); kingMode=false; mkMode=false; loanerMode=false; cupMode=false; eventMode=false; p2Mode=""; shareMode=true;
+    shareGhost={car:g.car,et:+g.et,mph:+g.mph,rt:+g.rt,code:String(g.code||"board")}; setDist("4"); keepRival=false; phase="idle";
+    render("👻 Ghost armed: "+esc(g.label||"a real racer")+"'s recorded "+esc(anyCar(g.car).name)+" run at "+(+g.et).toFixed(2)+"s — a replay of their pace, not a live race. Stage your car.");
+   };
    var ah=el("a11y-haptics"); if(ah) ah.addEventListener("click",function(){ var a=p3State().a11y; a.haptics=a.haptics===false?true:false; p3Save(); if(a.haptics) buzz(30); render("📳 Haptics "+(a.haptics?"ON — buzz on launch and perfect shifts.":"OFF.")); });
    var am=el("a11y-motion"); if(am) am.addEventListener("click",function(){ var a=p3State().a11y; var cur=(a.reduced===null?REDUCED:!!a.reduced); a.reduced=!cur; p3Save(); REDUCED=!!a.reduced; document.body.classList.toggle("reduced-motion",REDUCED); render("🎞️ Reduced motion "+(REDUCED?"ON — shake, confetti and crowd jump calmed.":"OFF — full show.")); });
   }
@@ -2144,6 +2152,7 @@
    if(eventMode&&counts){ if(win){ var es2=eventState(), ev2=eventFor(eventMonth()); es2.wins=Math.min(12,es2.wins+1); var evPrize=""; if(es2.wins===4&&!es2.claimed[4]){ es2.claimed[4]=1; coins.bal+=40; evPrize=" +40 coins (4-win prize)!"; } if(es2.wins===8&&!es2.claimed[8]){ es2.claimed[8]=1; coins.bal+=80; evPrize=" +80 coins (8-win prize)!"; } if(es2.wins===12&&!es2.claimed[12]){ es2.claimed[12]=1; if(!inGarage(ev2.prize.id)){ garage.push({id:ev2.prize.id,day:di,founding:false}); save("spoolclub_garage",garage); evPrize=" 🏆 EVENT COMPLETE — the "+esc(ev2.prize.name)+" is YOURS!"; } else { coins.bal+=150; evPrize=" 🏆 EVENT COMPLETE — prize car already yours, +150 coins!"; } eventMode=false; } save("spoolclub_coins",coins); p3Save(); msg+="<br>📅 <b>"+ev2.name+"</b> — win "+es2.wins+" of 12."+evPrize; } else msg+="<br>📅 Monthly event — no win banked, nothing lost. The ladder waits."; }
    if(shareMode&&counts&&shareGhost){ if(win){ var pst3=p3State(), codeKey=String(shareGhost.code||""); if(!pst3.beatenCodes[codeKey]){ pst3.beatenCodes[codeKey]=1; coins.bal+=10; save("spoolclub_coins",coins); p3Save(); msg+="<br>👻 <b>FRIEND GHOST BEATEN</b> — "+shareGhost.et.toFixed(2)+"s hunted down. +10 coins, first time on this code."; } else msg+="<br>👻 Friend ghost beaten again — pride, and a code to send back."; } else msg+="<br>👻 The ghost holds at "+shareGhost.et.toFixed(2)+"s. Run it back."; }
    if(win&&counts){ var clubScore=clubAdd(10); msg+="<br>🏁 <b>CLUB CUP</b> +10 pts — your week: "+clubScore+" pts vs the club ghosts."; }
+   if(counts&&window.__spoolBoardSubmit){ try{ window.__spoolBoardSubmit({car:pick.id,carName:pick.name,tech:(hasMonster(pick)?monsterTech(pick)[0]:(pick.monster?"Monster class concept":null)),stage:modStage(pick.id),et:Math.round(myET*100)/100,mph:Math.round(mph*10)/10,rt:Math.round(reactMs)/1000,monster:isMonsterClass(pick),splits:JSON.parse(JSON.stringify(P.sp)),splitsMph:JSON.parse(JSON.stringify(P.spM)),clubScore:clubState().score}); }catch(e){} }
    if(p2Mode&&counts){
     var pst=p2State();
     if(p2Mode==="reg"){
@@ -2781,5 +2790,6 @@ document.addEventListener("DOMContentLoaded", function(){
 });
 </script>
 <script src="cloudsave.js"></script>
+<script src="leaderboard.js"></script>
 </body>
 </html>

@@ -171,5 +171,6 @@ document.addEventListener("DOMContentLoaded", function(){
 });
 // Exposed for verification tests
 window.__spoolSave = {exportCode:exportCode, importCode:importCode, mergeIncoming:mergeIncoming,
-  snapshot:snapshot, score:score, KEYS:KEYS, cloudReady:cloudReady};
+  snapshot:snapshot, score:score, KEYS:KEYS, cloudReady:cloudReady,
+  session:session, api:api, config:{url:SUPABASE_URL, anonKey:SUPABASE_ANON_KEY}};
 })();
