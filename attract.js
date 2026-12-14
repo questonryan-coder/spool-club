@@ -1,0 +1,330 @@
+// Spool Club — ATTRACT MODE (v124): arcade idle showcase.
+// Rotating exhibition races across classes + high-score slide + QR door.
+// Website hero demo and future Pi arcade kiosk (?kiosk=1 / ?attract=1).
+// Exhibition only: never touches save, coins, ladder, or leaderboards.
+// Any tap / click / key exits instantly. Never interrupts an active player:
+// it only starts after a long idle stretch (or instantly in kiosk mode,
+// once the intro gate is gone), and any input kills it in the same frame.
+(function(){
+"use strict";
+var qs = new URLSearchParams(location.search);
+var KIOSK = qs.get("kiosk") === "1" || qs.get("attract") === "1";
+var IDLE_MS = KIOSK ? 4000 : 60000;      // website: 60s idle; kiosk: 4s
+var SLIDE_MS = 7000;                     // leaderboard / QR slide dwell
+var DIST = {"8":201.17,"4":402.34,"2":804.67,"1":1609.34};
+var DIST_LAB = {"8":"1/8 MILE","4":"1/4 MILE","2":"1/2 MILE","1":"1 MILE"};
+
+// Exhibition card — every class gets its moment. ids must exist in cars.js.
+var CARD = [
+  {a:"jeskov4e",     b:"nitroqueen",  d:"4", title:"👑 KING vs QUEEN",        sub:"Jesko Absolut V4-E takes on Top Fuel royalty"},
+  {a:"ackattack",    b:"lightningbolt",d:"1",title:"🏍️ FASTEST BIKES ON EARTH",sub:"Twin-turbo streamliners, standing mile"},
+  {a:"superkart",    b:"jetkart",     d:"4", title:"🏎️ KART CHAOS",           sub:"The fastest karts of all time, twin-turbo'd"},
+  {a:"dunereins",    b:"saltreins",   d:"1", title:"🐎 TWIN-JET CHARIOTS",    sub:"500 mph on cables. Launch control is a rumor"},
+  {a:"sonicneedle",  b:"machneedle",  d:"1", title:"🚀 ROCKET CARS",          sub:"Supersonic needles, standing mile"},
+  {a:"lumentrail",   b:"sonicpursuit",d:"4", title:"🌌 MOVIE MONSTERS",       sub:"Light-trail vs hyperthrust pursuit"},
+  {a:"crushking",    b:"stackrig",    d:"4", title:"🛻 MONSTER vs RIG",       sub:"66-inch tires meet unstoppable momentum"},
+  {a:"hydrofang",    b:"maglevneedle",d:"1", title:"🤪 FASTEST OF EVERYTHING",sub:"317 mph boat vs 375 mph maglev"}
+];
+
+function esc(s){ return String(s==null?"":s).replace(/[&<>\"']/g,function(ch){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]; }); }
+function byId(id){
+  var pools = [];
+  if (typeof CARS !== "undefined") pools.push(CARS);
+  if (typeof MONSTERS !== "undefined") pools.push(MONSTERS);
+  for (var p=0;p<pools.length;p++)
+    for (var i=0;i<pools[p].length;i++)
+      if (pools[p][i].id===id) return pools[p][i];
+  return null;
+}
+
+// --- physics: mirrors index.html (VK=26, KD=0.00018, A0 solved from real 0-60) ---
+var VK=26, KD=0.00018;
+function accelAt(A0,v){ var a=A0/(1+v/VK)-KD*v*v; return a<0.3?0.3:a; }
+function solveA0(zero,top){ var lo=2,hi=34,mid=10;
+  for(var i=0;i<16;i++){ mid=(lo+hi)/2; var v=0,t=0,cap=top*0.44704;
+    while(t<12){ v+=accelAt(mid,v)*0.01; if(v>cap)v=cap; t+=0.01; if(v>=26.8)break; }
+    if(t>zero) lo=mid; else hi=mid; }
+  return mid; }
+// Pre-run one exhibition pass: returns sampled trace + ET/mph. Deterministic
+// per (matchup, lap) so the show varies lap to lap but never lies about physics:
+// skill factor is the same launch/shift/nitrous envelope a good player gets.
+function runPass(car, dist, seed){
+  var A0=solveA0(car.zero,car.top), cap=car.top*0.44704;
+  var skill=0.97+((seed*37)%10)/10*0.06;           // 0.97–1.03, exhibition variance
+  var v=0,x=0,t=0,dt=0.01,trace=[];
+  while(t<60){
+    var f=skill;
+    if(t<1) f*=1.10;                                // launch
+    if(t>=2.6&&t<3.5) f*=1.30;                      // nitrous window
+    v+=accelAt(A0,v)*f*dt; if(v>cap)v=cap; x+=v*dt; t+=dt;
+    if(trace.length===0||t-trace[trace.length-1].t>=0.05) trace.push({t:t,x:x,v:v});
+    if(x>=dist) break;
+  }
+  trace.push({t:t,x:dist,v:v});
+  return {et:t, mph:v*2.23694, trace:trace};
+}
+function posAt(pass,t){
+  var tr=pass.trace;
+  if(t<=0) return {x:0,v:0};
+  if(t>=pass.et) return {x:tr[tr.length-1].x, v:tr[tr.length-1].v};
+  var lo=0,hi=tr.length-1;
+  while(hi-lo>1){ var mid=(lo+hi)>>1; if(tr[mid].t<=t) lo=mid; else hi=mid; }
+  var a=tr[lo],b=tr[hi],k=(t-a.t)/Math.max(0.0001,b.t-a.t);
+  return {x:a.x+(b.x-a.x)*k, v:a.v+(b.v-a.v)*k};
+}
+
+// --- overlay DOM (built once, reused) ---
+var root=null, cv=null, ctx=null, raf=0, timers=[];
+var state="off";            // off | race | slide
+var lap=0, cardIdx=0, race=null, results=[];
+var lastInput=Date.now(), idleTimer=0;
+
+function build(){
+  if(root) return;
+  root=document.createElement("div");
+  root.id="attract";
+  root.setAttribute("role","button");
+  root.setAttribute("aria-label","Attract mode — tap to race");
+  root.style.cssText="position:fixed;inset:0;z-index:9999;background:#05070c;color:#e8ecf1;"+
+    "font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow:hidden;cursor:pointer;"+
+    "display:none;user-select:none;-webkit-user-select:none;touch-action:manipulation";
+  root.innerHTML=
+    '<canvas id="attract-cv" style="position:absolute;inset:0;width:100%;height:100%"></canvas>'+
+    '<div style="position:absolute;top:0;left:0;right:0;text-align:center;padding:2.2vh 12px 0;pointer-events:none">'+
+      '<div style="font-weight:900;letter-spacing:.14em;font-size:clamp(22px,5.2vw,54px);'+
+        'background:linear-gradient(90deg,#f5c542,#ff9d5c,#7c4dff);-webkit-background-clip:text;background-clip:text;color:transparent">SPOOL CLUB</div>'+
+      '<div id="attract-title" style="font-weight:800;font-size:clamp(15px,3vw,30px);margin-top:.4vh"></div>'+
+      '<div id="attract-sub" style="color:#9fb0c3;font-size:clamp(12px,2vw,19px)"></div>'+
+    '</div>'+
+    '<div id="attract-slide" style="position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:16vh 16px 20vh"></div>'+
+    '<div style="position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;'+
+      'gap:12px;padding:0 3vw 3vh;pointer-events:none">'+
+      '<div style="text-align:center;background:rgba(255,255,255,.96);border-radius:14px;padding:10px 10px 6px;color:#0b0f16">'+
+        '<img src="art/qr-spoolclub.png" alt="QR code for spoolclubcars.com" width="104" height="104" style="display:block">'+
+        '<div style="font-weight:800;font-size:12px;margin-top:4px">SCAN · RACE FREE</div>'+
+        '<div style="font-size:11px;color:#445">spoolclubcars.com</div>'+
+      '</div>'+
+      '<div id="attract-tap" style="flex:1;text-align:center;font-weight:900;letter-spacing:.08em;'+
+        'font-size:clamp(30px,7.5vw,84px);color:#f5c542;text-shadow:0 0 24px rgba(245,197,66,.55),0 4px 0 #7a5200">'+
+        'TAP TO RACE</div>'+
+      '<div style="text-align:center;color:#9fb0c3;font-size:clamp(11px,1.8vw,16px);max-width:150px">'+
+        '🏁 90+ machines<br>earn-only coins<br>no pay-to-win</div>'+
+    '</div>'+
+    '<style>@keyframes attractBlink{0%,100%{opacity:1}50%{opacity:.25}}'+
+    '#attract-tap{animation:attractBlink 1.1s steps(1) infinite}'+
+    '@media (prefers-reduced-motion:reduce){#attract-tap{animation:none}}</style>';
+  document.body.appendChild(root);
+  cv=root.querySelector("#attract-cv"); ctx=cv.getContext("2d");
+  // Any input exits — capture phase so nothing underneath ever sees it.
+  ["pointerdown","touchstart","mousedown","keydown","wheel"].forEach(function(ev){
+    root.addEventListener(ev,function(e){ e.preventDefault(); e.stopPropagation(); exit(true); },{capture:true,passive:false});
+  });
+}
+function el(id){ return root ? root.querySelector("#"+id) : null; }
+function later(fn,ms){ var id=setTimeout(fn,ms); timers.push(id); return id; }
+function clearTimers(){ timers.forEach(clearTimeout); timers=[]; if(raf) cancelAnimationFrame(raf); raf=0; }
+
+function introGone(){
+  var intro=document.getElementById("intro");
+  return !intro || intro.style.display==="none" || intro.classList.contains("gone");
+}
+function start(){
+  if(state!=="off" || document.hidden || !introGone()) return;
+  build();
+  root.style.display="block";
+  document.documentElement.style.overflow="hidden";
+  nextRace();
+}
+function exit(byInput){
+  if(state==="off") return;
+  state="off"; clearTimers();
+  if(root) root.style.display="none";
+  document.documentElement.style.overflow="";
+  lastInput=Date.now(); armIdle();
+  // Kiosk: the exit tap is a user gesture — take fullscreen for the cabinet.
+  if(byInput && KIOSK && !document.fullscreenElement && document.documentElement.requestFullscreen){
+    try{ var p=document.documentElement.requestFullscreen(); if(p&&p.catch)p.catch(function(){}); }catch(e){}
+  }
+}
+function armIdle(){
+  clearTimeout(idleTimer);
+  idleTimer=setTimeout(function check(){
+    if(state!=="off") return;
+    if(Date.now()-lastInput>=IDLE_MS && !document.hidden && introGone()) start();
+    else idleTimer=setTimeout(check,2000);
+  }, Math.min(IDLE_MS,5000));
+}
+["pointerdown","touchstart","mousedown","keydown","wheel","scroll"].forEach(function(ev){
+  window.addEventListener(ev,function(){ lastInput=Date.now(); },{passive:true});
+});
+document.addEventListener("visibilitychange",function(){
+  lastInput=Date.now();
+  if(document.hidden && state!=="off") exit(false);
+});
+
+// --- race scene ---
+var imgCache={};
+function imgFor(car){
+  var src=car.sideArt||car.art; if(!src) return null;
+  if(!imgCache[src]){ var im=new Image(); im.src=src; imgCache[src]=im; }
+  return imgCache[src];
+}
+function nextRace(){
+  if(state==="off" && !root) return;
+  state="race"; clearTimers();
+  var m=CARD[cardIdx%CARD.length]; cardIdx++;
+  var A=byId(m.a), B=byId(m.b);
+  if(!A||!B){ later(nextRace,300); return; }
+  var dist=DIST[m.d];
+  var pA=runPass(A,dist,lap*2+cardIdx), pB=runPass(B,dist,lap*2+cardIdx+1);
+  race={m:m,A:A,B:B,pA:pA,pB:pB,dist:dist,t0:performance.now(),
+        scale:Math.max(1,Math.max(pA.et,pB.et)/9)};   // mile shows in ~9s, ET stays real
+  el("attract-title").textContent=m.title+" · "+DIST_LAB[m.d];
+  el("attract-sub").textContent=m.sub+" — exhibition, no coins on the line";
+  el("attract-slide").style.display="none";
+  cv.style.display="block";
+  imgFor(A); imgFor(B);
+  raf=requestAnimationFrame(drawRace);
+}
+function drawRace(now){
+  if(state!=="race"||!race) return;
+  var W=root.clientWidth,H=root.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1);
+  if(cv.width!==W*dpr||cv.height!==H*dpr){ cv.width=W*dpr; cv.height=H*dpr; }
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  // sky + crowd band
+  var sky=ctx.createLinearGradient(0,0,0,H);
+  sky.addColorStop(0,"#0a1020"); sky.addColorStop(.55,"#101827"); sky.addColorStop(1,"#05070c");
+  ctx.fillStyle=sky; ctx.fillRect(0,0,W,H);
+  var crowdY=H*0.30;
+  ctx.fillStyle="#1a2334"; ctx.fillRect(0,crowdY,W,H*0.07);
+  ctx.fillStyle="rgba(245,197,66,.85)";
+  ctx.font="800 "+Math.max(11,H*0.022)+"px system-ui"; ctx.textAlign="center";
+  var banner="◆ SPOOL CLUB ◆ DRAG RACER ◆ "+DIST_LAB[race.m.d]+" ◆ EXHIBITION ◆ ";
+  ctx.fillText(banner.repeat(3),W/2,crowdY+H*0.045);
+
+  var t=((now-race.t0)/1000)*race.scale;         // race-clock seconds
+  var treeT=1.2;                                  // christmas tree lead-in (race clock)
+  var rt=t-treeT;
+  var lanes=[{car:race.A,pass:race.pA,y:H*0.47},{car:race.B,pass:race.pB,y:H*0.68}];
+  var trackL=W*0.06, trackR=W*0.94, carW=Math.min(W*0.34,460);
+  lanes.forEach(function(L,i){
+    var pos=posAt(L.pass,Math.max(0,rt));
+    var frac=Math.min(1,pos.x/race.dist);
+    var cx=trackL+frac*(trackR-trackL-carW);
+    // asphalt
+    ctx.fillStyle=i?"#141a26":"#171f2e"; ctx.fillRect(0,L.y,W,H*0.16);
+    ctx.fillStyle="rgba(245,197,66,.75)";
+    for(var x=trackL;x<trackR;x+=46) ctx.fillRect(x,L.y+H*0.078,26,3);
+    // finish stripe
+    ctx.fillStyle="#e8ecf1"; ctx.fillRect(trackR-4,L.y,4,H*0.16);
+    // machine art (transparent cutout, never a photo card)
+    var im=imgFor(L.car);
+    if(im&&im.complete&&im.naturalWidth){
+      var ih=carW*im.naturalHeight/im.naturalWidth;
+      ctx.drawImage(im,cx,L.y+H*0.15-ih,carW,ih);
+    } else {
+      ctx.fillStyle="#2a3342"; ctx.fillRect(cx,L.y+H*0.06,carW,H*0.07);
+    }
+    // nameplate + live speed
+    ctx.textAlign="left";
+    ctx.font="800 "+Math.max(13,H*0.026)+"px system-ui"; ctx.fillStyle="#e8ecf1";
+    ctx.fillText(L.car.name,trackL,L.y-H*0.012);
+    ctx.font="700 "+Math.max(11,H*0.02)+"px system-ui"; ctx.fillStyle="#9fb0c3";
+    ctx.fillText(L.car.hp.toLocaleString()+" hp · top "+L.car.top+" mph",trackL,L.y+H*0.185);
+    ctx.textAlign="right"; ctx.fillStyle="#37d67a";
+    ctx.font="900 "+Math.max(15,H*0.034)+"px system-ui";
+    ctx.fillText(Math.round(pos.v*2.23694)+" mph",trackR,L.y-H*0.012);
+  });
+  // christmas tree
+  var tx=W*0.045, ty=H*0.40;
+  ctx.fillStyle="rgba(0,0,0,.55)"; ctx.fillRect(tx-16,ty-10,32,H*0.20);
+  for(var s=0;s<3;s++){
+    var lit = rt<0 && t>0.3+s*0.3;
+    ctx.beginPath(); ctx.arc(tx,ty+s*H*0.045,Math.max(6,H*0.013),0,7);
+    ctx.fillStyle=lit?"#f5c542":"#333c4d"; ctx.fill();
+  }
+  ctx.beginPath(); ctx.arc(tx,ty+3*H*0.045,Math.max(6,H*0.013),0,7);
+  ctx.fillStyle=rt>=0?"#37d67a":"#333c4d"; ctx.fill();
+
+  var done = rt>=Math.max(race.pA.et,race.pB.et)+0.4;
+  if(done){
+    var winA=race.pA.et<=race.pB.et;
+    var w=winA?race.A:race.B, wp=winA?race.pA:race.pB, lp=winA?race.pB:race.pA;
+    results.unshift({name:w.name,et:wp.et,mph:wp.mph,lab:DIST_LAB[race.m.d]});
+    results=results.slice(0,5);
+    el("attract-title").textContent="🏆 "+w.name+" — "+wp.et.toFixed(2)+"s @ "+Math.round(wp.mph)+" mph";
+    el("attract-sub").textContent="by "+Math.abs(lp.et-wp.et).toFixed(2)+"s · exhibition pass, real physics";
+    state="between";
+    later(function(){ if(state!=="off") showSlide(); },2600);
+    return;
+  }
+  raf=requestAnimationFrame(drawRace);
+}
+
+// --- leaderboard / high-score slide (real board when available, never faked) ---
+function boardRows(){
+  try{
+    var b=window.__spoolBoard;
+    if(b&&b.cache){ var rows=(b.cache()||{}).overall; if(rows&&rows.length) return rows.slice(0,5); }
+  }catch(e){}
+  return null;
+}
+function showSlide(){
+  state="slide"; clearTimers();
+  cv.style.display="none";
+  var slide=el("attract-slide");
+  var rows=boardRows(), h="";
+  h+='<div style="width:min(680px,94vw);background:rgba(13,17,25,.92);border:1px solid #2a3342;'+
+     'border-radius:18px;padding:3vh 4vw;text-align:center">';
+  if(rows){
+    h+='<div style="font-weight:900;font-size:clamp(20px,4vw,38px);color:#f5c542">🏆 FASTEST QUARTER — REAL RACERS</div>';
+    rows.forEach(function(r,i){
+      h+='<div style="display:flex;justify-content:space-between;gap:10px;padding:1.1vh 0;'+
+         'border-top:1px solid #1c2431;font-size:clamp(14px,2.6vw,24px)">'+
+         '<span style="text-align:left"><b>'+(i+1)+'.</b> '+esc(r.car_name||"Racer")+'</span>'+
+         '<b>'+Number(r.et).toFixed(2)+'s @ '+Math.round(r.mph)+' mph</b></div>';
+    });
+    h+='<div style="color:#9fb0c3;margin-top:1.4vh;font-size:clamp(12px,2vw,17px)">Sign in and your best quarter posts automatically.</div>';
+  } else {
+    h+='<div style="font-weight:900;font-size:clamp(20px,4vw,38px);color:#f5c542">🏆 EXHIBITION WINNERS</div>';
+    if(results.length){
+      results.forEach(function(r,i){
+        h+='<div style="display:flex;justify-content:space-between;gap:10px;padding:1.1vh 0;'+
+           'border-top:1px solid #1c2431;font-size:clamp(14px,2.6vw,24px)">'+
+           '<span style="text-align:left"><b>'+(i+1)+'.</b> '+esc(r.name)+
+           ' <span style="color:#9fb0c3;font-size:.72em">'+esc(r.lab)+'</span></span>'+
+           '<b>'+r.et.toFixed(2)+'s @ '+Math.round(r.mph)+' mph</b></div>';
+      });
+    } else {
+      h+='<div style="color:#9fb0c3;padding:2vh 0">First exhibition pass coming up…</div>';
+    }
+    h+='<div style="color:#9fb0c3;margin-top:1.4vh;font-size:clamp(12px,2vw,17px)">'+
+       '90+ machines · karts to rocket cars · daily drop · earn-only coins</div>';
+  }
+  h+='</div>';
+  slide.innerHTML=h;
+  slide.style.display="flex";
+  el("attract-title").textContent="SPOOL CLUB — A DAILY TWIN-TURBO GARAGE";
+  el("attract-sub").textContent="Scan the code or tap anywhere to race free";
+  lap++;
+  later(function(){ if(state!=="off") nextRace(); },SLIDE_MS);
+}
+
+// Manual door + test hooks. A small "▶ Attract" button is injected only in
+// kiosk mode (cabinet demo) so the website UI stays untouched; on the web,
+// attract is idle-only (60s) or ?attract=1.
+if(KIOSK){
+  var btn=document.createElement("button");
+  btn.textContent="▶ Attract";
+  btn.style.cssText="position:fixed;right:12px;bottom:12px;z-index:9998;min-height:44px;padding:0 16px;"+
+    "border-radius:12px;border:1px solid #f5c542;background:#0d1015;color:#f5c542;font-weight:800;cursor:pointer";
+  btn.addEventListener("click",function(){ lastInput=0; start(); });
+  if(document.body) document.body.appendChild(btn);
+  else document.addEventListener("DOMContentLoaded",function(){ document.body.appendChild(btn); });
+}
+window.__spoolAttract={start:start,exit:function(){exit(false);},
+  state:function(){return state;},card:CARD,runPass:runPass,byId:byId,
+  results:function(){return results;}};
+armIdle();
+})();
