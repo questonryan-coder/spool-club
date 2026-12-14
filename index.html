@@ -626,16 +626,18 @@
  // ===== Stages: per-car mods bought with Spool Coins (earn-only, never sold) =====
  var mods=load("spoolclub_mods",{});
  var service=load("spoolclub_service",{});
- var STAGE_NAMES=["Intake & Tune","Bigger Turbos","Sticky Tires & Lightweight"];
+ var STAGE_NAMES=["Intake & Tune","Bigger Turbos","Sticky Tires & Lightweight","\u{1F47B} MONSTER STAGE \u2014 Full Send"];
  var MSTAGE_NAMES=["Endurance Map I \u2014 Hot Tune","Endurance Map II \u2014 Full Boost","Endurance Map III \u2014 Unrestricted"];
- var STAGE_COST=[30,60,120];
- var STAGE_CUT=[0,0.15,0.40,0.75];
+ var STAGE_COST=[30,60,120,250];
+ var STAGE_CUT=[0,0.15,0.40,0.75,1.15];
  var MSTAGE_CUT=[0,0.04,0.10,0.18];
  var MSTAGE_ET_CUT=[0,0.15,0.38,0.65];
- function modStage(id){ var s=parseInt((mods||{})[id],10)||0; return Math.max(0,Math.min(3,s)); }
+ function maxStage(id){ return monsterById(id)?3:4; } // real cars earn a 4th MONSTER STAGE; monsters top out at Map III
+ function modStage(id){ var s=parseInt((mods||{})[id],10)||0; return Math.max(0,Math.min(maxStage(id),s)); }
+ function isMonsterClass(c){ return !!(c&&(c.monster||modStage(c.id)>=4)); }
  var wins=load("spoolclub_wins",{}); function isElite(id){ return (wins[id]||0)>=3&&!monsterById(id); }
  function isApex(id){ return !!monsterById(id)&&(wins[id]||0)>=3; }
- function effZero(c){ if(c&&c.monster){ var mz=Math.max(1.0,Math.round((c.zero-MSTAGE_CUT[modStage(c.id)])*100)/100); if(isApex(c.id)) mz=Math.max(1.0,Math.round((mz-0.03)*100)/100); return mz; } if(c.id==="r35"&&modStage(c.id)>=3) return 2.3; var z=Math.max(2.6, Math.round((c.zero-STAGE_CUT[modStage(c.id)])*10)/10); if(isElite(c.id)) z=Math.max(2.6, Math.round((z-0.05)*100)/100); return z; }
+ function effZero(c){ if(c&&c.monster){ var mz=Math.max(1.0,Math.round((c.zero-MSTAGE_CUT[modStage(c.id)])*100)/100); if(isApex(c.id)) mz=Math.max(1.0,Math.round((mz-0.03)*100)/100); return mz; } if(c.id==="r35"&&modStage(c.id)===3) return 2.3; var fl=modStage(c.id)>=4?1.75:2.6; var z=Math.max(fl, Math.round((c.zero-STAGE_CUT[modStage(c.id)])*100)/100); if(isElite(c.id)) z=Math.max(fl, Math.round((z-0.05)*100)/100); return z; }
  function isAlpha(c){ return c.id==="r35"&&modStage(c.id)>=3; }
  function effET(c){ if(!c||!c.monster) return null; return Math.round((c.et-MSTAGE_ET_CUT[modStage(c.id)])*100)/100; }
  function stageName(c,st){ if(c&&c.monster) return MSTAGE_NAMES[st]; return (c.id==="r35"&&st===2)?"ALPHA BUILD":STAGE_NAMES[st]; }
@@ -815,11 +817,11 @@
      var c=anyCar(e.id); if(!c) return;
      var bay=c.monster?"monster":c.set;
      if(bay!==lastBay){ if(lastBay!==null) gh+='</div>'; lastBay=bay; var inBay=entries.filter(function(x){ var xc=anyCar(x.id); return xc&&(xc.monster?"monster":xc.set)===bay; }).length; gh+='<div style="font-weight:800;font-size:15px;margin:16px 0 2px">'+esc(bayName(bay))+' <span style="color:var(--mut);font-weight:600;font-size:12.5px">· '+inBay+' car'+(inBay===1?'':'s')+' · tap a card for its dossier</span></div><div class="mini-grid">'; }
-     gh+='<div class="mini'+(c.monster?" monster":"")+'" data-cid="'+c.id+'" data-hp="'+c.hp+'" data-zero="'+effZero(c)+'" data-name="'+esc(c.name)+'" data-rarity="'+c.rarity+'" data-set="'+(c.set||'monster')+'"'+(c.monster?' data-mid="'+c.id+'"':'')+(e.golden?' style="border-color:var(--gold)"':'')+'>'+(c.art?'<img loading="lazy" decoding="async" src="'+c.art+'" alt="">':'')+'<span class="r '+c.rarity.toLowerCase()+'">'+c.rarity.toUpperCase()+'</span><b>'+esc(c.name)+'</b><span>'+c.hp+' hp · '+esc(c.years)+'</span>'+(c.monster?'<div class="f" style="color:#b388ff">\u{1F47B} MONSTER CLASS \u00b7 CONCEPT — FANTASY SPECS \u00b7 TAP CARD FOR DOSSIER</div>':'')+(e.founding?'<div class="f">★ FOUNDING SEASON</div>':'')+(e.golden?'<div class="f">✨ GOLDEN · 2× VALUE</div>':'')+(isElite(c.id)?'<div class="f" style="color:var(--gold)">⭐ ELITE · DIALED IN · +5% VALUE</div>':'')+(isApex(c.id)?'<div class="f" style="color:#cdb4ff">👻⭐ APEX · FULLY UNLEASHED · +5% VALUE</div>':'')+(service.d===di&&service.car===c.id?'<div class="f" style="color:#ffb35c">🧰 JUST SERVICED</div>':'')+(modStage(c.id)?'<div class="f" style="color:#5db1ff">⚙ '+(c.monster?'ENDURANCE MAP ':'STAGE ')+modStage(c.id)+' · 0–60 '+effZero(c).toFixed(1)+'s</div>':'')+(modStage(c.id)<3?'<div style="margin-top:9px"><button class="btn-collect mod-btn" data-id="'+c.id+'" style="min-height:44px;font-size:13.5px;width:100%'+(c.monster?';background:linear-gradient(180deg,#b388ff,#5e35b1);color:#fff':'')+'" '+(coins.bal<STAGE_COST[modStage(c.id)]?'disabled':'')+'>⚙ '+(c.monster?'MAP ':'STAGE ')+(modStage(c.id)+1)+' · '+stageName(c,modStage(c.id))+' · '+STAGE_COST[modStage(c.id)]+' COINS</button></div>':'<div class="f" style="color:var(--gold)">'+(isAlpha(c)?'👑 ALPHA BUILD — FASTEST ON THE STRIP':(c.monster?'👻 FULLY UNLEASHED — NOTHING LEFT ON THE TABLE':'★ FULLY BUILT'))+'</div>')+'</div>';
+     gh+='<div class="mini'+(c.monster?" monster":"")+'" data-cid="'+c.id+'" data-hp="'+c.hp+'" data-zero="'+effZero(c)+'" data-name="'+esc(c.name)+'" data-rarity="'+c.rarity+'" data-set="'+(c.set||'monster')+'"'+(c.monster?' data-mid="'+c.id+'"':'')+(e.golden?' style="border-color:var(--gold)"':'')+'>'+(c.art?'<img loading="lazy" decoding="async" src="'+c.art+'" alt="">':'')+'<span class="r '+c.rarity.toLowerCase()+'">'+c.rarity.toUpperCase()+'</span><b>'+esc(c.name)+'</b><span>'+c.hp+' hp · '+esc(c.years)+'</span>'+(c.monster?'<div class="f" style="color:#b388ff">\u{1F47B} MONSTER CLASS \u00b7 CONCEPT — FANTASY SPECS \u00b7 TAP CARD FOR DOSSIER</div>':'')+(e.founding?'<div class="f">★ FOUNDING SEASON</div>':'')+(e.golden?'<div class="f">✨ GOLDEN · 2× VALUE</div>':'')+(isElite(c.id)?'<div class="f" style="color:var(--gold)">⭐ ELITE · DIALED IN · +5% VALUE</div>':'')+(isApex(c.id)?'<div class="f" style="color:#cdb4ff">👻⭐ APEX · FULLY UNLEASHED · +5% VALUE</div>':'')+(service.d===di&&service.car===c.id?'<div class="f" style="color:#ffb35c">🧰 JUST SERVICED</div>':'')+(modStage(c.id)?'<div class="f" style="color:#5db1ff">⚙ '+(c.monster?'ENDURANCE MAP ':'STAGE ')+modStage(c.id)+' · 0–60 '+effZero(c).toFixed(1)+'s</div>':'')+(modStage(c.id)<maxStage(c.id)?'<div style="margin-top:9px"><button class="btn-collect mod-btn" data-id="'+c.id+'" style="min-height:44px;font-size:13.5px;width:100%'+((c.monster||modStage(c.id)===3)?';background:linear-gradient(180deg,#b388ff,#5e35b1);color:#fff':'')+'" '+(coins.bal<STAGE_COST[modStage(c.id)]?'disabled':'')+'>⚙ '+(c.monster?'MAP ':'STAGE ')+(modStage(c.id)+1)+' · '+stageName(c,modStage(c.id))+' · '+STAGE_COST[modStage(c.id)]+' COINS</button></div>':'<div class="f" style="color:var(--gold)">'+(modStage(c.id)>=4?'\u{1F47B} MONSTER STAGE \u2014 FULL SEND':(isAlpha(c)?'👑 ALPHA BUILD — FASTEST ON THE STRIP':(c.monster?'👻 FULLY UNLEASHED — NOTHING LEFT ON THE TABLE':'★ FULLY BUILT')))+'</div>')+'</div>';
    });
    gh+='</div>'; g.innerHTML=gh;
    document.querySelectorAll(".mod-btn").forEach(function(b){ b.addEventListener("click",function(){
-     var id=b.getAttribute("data-id"), st=modStage(id); if(st>=3||coins.bal<STAGE_COST[st]) return;
+     var id=b.getAttribute("data-id"), st=modStage(id); if(st>=maxStage(id)||coins.bal<STAGE_COST[st]) return;
      coins.bal-=STAGE_COST[st]; save("spoolclub_coins",coins); mods[id]=st+1; save("spoolclub_mods",mods); try{ coinSound(); }catch(e){} location.reload();
    });});
    document.querySelectorAll(".mini.monster[data-mid]").forEach(function(mn){ mn.style.cursor="pointer"; mn.title="Open the concept dossier"; mn.addEventListener("click",function(ev){ if(ev.target&&ev.target.tagName==="BUTTON") return; renderMonsterDossier(mn.getAttribute("data-mid")); }); });
@@ -1084,11 +1086,12 @@
    if(eventMode){ var sortedE=CARS.slice().sort(function(a,b){ return etPerf(a.zero)-etPerf(b.zero); }); var pE=0; for(var je=0;je<sortedE.length;je++) if(sortedE[je].id===eventFor(eventMonth()).hero.id) pE=je; var rE=Math.max(0,Math.min(sortedE.length-1,pE+2-eventState().wins)); if(sortedE[rE].id===pick.id) rE=Math.max(0,rE-1); rival=sortedE[rE]; rivalTuned=1; return; }
    if(cupMode){ var sorted2=CARS.slice().sort(function(a,b){ return etPerf(a.zero)-etPerf(b.zero); }); var p2=0; for(var j=0;j<sorted2.length;j++) if(sorted2[j].id===cupHero().id) p2=j; var r2=Math.max(0,Math.min(sorted2.length-1,p2+2-cupState().wins)); if(sorted2[r2].id===pick.id) r2=Math.max(0,r2-1); rival=sorted2[r2]; rivalTuned=1; return; }
    if(mkMode){ rival=monsterKingCar(); rivalTuned=1; return; }
-   if(kingMode){ rival=kingCarOf(); rivalTuned=1; return; }
+   if(kingMode){ rival=isMonsterClass(pick)?monsterKingCar():kingCarOf(); rivalTuned=1; return; }
    if(p2Mode==="ghost"){ rival=pick; rivalTuned=1; return; }
-   var sorted=CARS.slice().sort(function(a,b){ return etPerf(a.zero)-etPerf(b.zero); });
+   var mClass=isMonsterClass(pick); var sorted=(mClass?MONSTERS:CARS).slice().sort(function(a,b){ return etPerf(a.zero)-etPerf(b.zero); });
+   function poolPos(){ for(var i=0;i<sorted.length;i++) if(sorted[i].id===pick.id) return i; var ez=effZero(pick),pos=sorted.length-1; for(var j=0;j<sorted.length;j++) if(ez<=sorted[j].zero){ pos=j; break; } return pos; }
    if(p2Mode){
-    var pp=0; for(var pi=0;pi<sorted.length;pi++) if(sorted[pi].id===pick.id) pp=pi;
+    var pp=poolPos();
     var st2=p2State(), off=1;
     if(p2Mode==="reg") off=Math.min(12,1+Math.floor(st2.reg.level/3));
     else if(p2Mode==="streak") off=Math.min(12,1+st2.streak.cur);
@@ -1098,17 +1101,21 @@
     rivalTuned=1;
     if(sorted[ri].id===pick.id){ ri=(pp+1<sorted.length)?pp+1:pp-1; if(off>0) rivalTuned=0.97; }
     rival=sorted[ri];
+    if(mClass&&off>0) rivalTuned=Math.max(0.86,0.97-off*0.02);
     if(modStage(pick.id)>0) rivalTuned=Math.min(rivalTuned,1-0.015*modStage(pick.id));
+    if(mClass) rivalTuned=Math.max(0.84,rivalTuned);
     return;
    }
-   var p=0; for(var i=0;i<sorted.length;i++) if(sorted[i].id===pick.id) p=i;
+   var p=poolPos();
    var rIdx;
    if(ladder.rung<=0) rIdx=p+(di%2===0?1:-1); else rIdx=p-ladder.rung*2;
    if(rIdx<0) rIdx=0; if(rIdx>sorted.length-1) rIdx=sorted.length-1;
    rivalTuned=1;
    if(sorted[rIdx].id===pick.id){ rIdx=(p+1<sorted.length)?p+1:p-1; if(ladder.rung>0) rivalTuned=0.97; }
    rival=sorted[rIdx];
+   if(mClass) rivalTuned=Math.max(0.86,0.95-ladder.rung*0.015);
    if(modStage(pick.id)>0) rivalTuned=Math.min(rivalTuned, 1-0.015*modStage(pick.id));
+   if(mClass) rivalTuned=Math.max(0.84,rivalTuned);
   }
   // --- physics: traction + power + drag, integrated live; each car's launch constant is solved from its REAL 0-60 and capped at its REAL top speed ---
   var VK=26, KD=0.00018;
@@ -1849,7 +1856,7 @@
    else if(mkUnlocked(kingState)&&mkState.beaten){ h+='<div style="text-align:center;font-size:13px;color:#cdb4ff;margin-top:4px">\u{1F47B} MONSTER KING SLAIN \u2014 the ZR1X V4-E concept card is in your garage. Rematches are for pride.</div>'; }
    else if(mkUnlocked(kingState)){ h+='<button id="mk-btn" class="btn-collect" style="width:100%;margin-top:6px;background:linear-gradient(180deg,#b388ff,#5e35b1);color:#fff">\u{1F47B} MONSTER KING \u2014 face the Corvette ZR1X V4-E (CONCEPT) \u00b7 win its card</button>'; }
    var pips=""; for(var pi=0;pi<7;pi++) pips+='<span style="display:inline-block;width:22px;height:8px;border-radius:4px;margin:0 2px;background:'+(ladder.cleared||pi<ladder.rung?'#f5c542':'#262b33')+'"></span>';
-   h+='<div style="background:#0d1015;border:1px solid #2a3038;border-radius:10px;padding:10px 12px;margin-top:12px;text-align:center"><div style="font-size:11px;letter-spacing:2px;color:#f5c542;font-weight:800">\u{1F3C1} DRAG RACER V100 \u00b7 CAREER</div><div style="margin:7px 0 5px">'+pips+'</div><div style="font-size:12.5px;color:var(--mut)">'+(ladder.cleared?'\u{1F3C6} Ladder cleared this week \u2014 the +25 is banked. The King awaits above.':'Rung '+ladder.rung+' of 7 \u2014 every win, a quicker real car. Clear all 7 for +25, then face the King.')+(bestET[pick.id]?'<br>Best in the '+esc(pick.name)+': <b style="color:#e8ecf1">'+bestET[pick.id].toFixed(2)+'s</b>'+(bestMPH[pick.id]?' @ '+bestMPH[pick.id].toFixed(0)+' mph':''):'')+'<br>Ladder resets in '+((7-(di%7))%7||7)+' day'+(((7-(di%7))%7||7)===1?'':'s')+' \u00b7 '+(banked?'Today\u2019s drag coin is banked \u2014 race for pride.':'Win the race: +6 coins, once a day.')+'</div></div>';
+   h+='<div style="background:#0d1015;border:1px solid #2a3038;border-radius:10px;padding:10px 12px;margin-top:12px;text-align:center"><div style="font-size:11px;letter-spacing:2px;color:#f5c542;font-weight:800">\u{1F3C1} DRAG RACER V100 \u00b7 CAREER</div><div style="margin:7px 0 5px">'+pips+'</div><div style="font-size:12.5px;color:var(--mut)">'+(ladder.cleared?'\u{1F3C6} Ladder cleared this week \u2014 the +25 is banked. The King awaits above.':'Rung '+ladder.rung+' of 7 \u2014 every win, a quicker car \u2014 Monsters race Monsters. Clear all 7 for +25, then face the King.')+(bestET[pick.id]?'<br>Best in the '+esc(pick.name)+': <b style="color:#e8ecf1">'+bestET[pick.id].toFixed(2)+'s</b>'+(bestMPH[pick.id]?' @ '+bestMPH[pick.id].toFixed(0)+' mph':''):'')+'<br>Ladder resets in '+((7-(di%7))%7||7)+' day'+(((7-(di%7))%7||7)===1?'':'s')+' \u00b7 '+(banked?'Today\u2019s drag coin is banked \u2014 race for pride.':'Win the race: +6 coins, once a day.')+'</div></div>';
    h+=eventsPanelHTML();
    db.innerHTML=h;
    cvParts=[]; cvSkid=0; trauma=0; camAnchor=-1; pitchYou=0; pitchYouV=0; pitchRiv=0; pitchRivV=0; setTachZone(lz); setShiftFlash(false); startCanvas();
