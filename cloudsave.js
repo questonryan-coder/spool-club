@@ -3,8 +3,8 @@
 // the spool_saves table exists — see cloud-save-setup.sql).
 (function(){
 "use strict";
-var SUPABASE_URL = "https://kmzajxogtcsqldfwgtol.supabase.co";
-var SUPABASE_ANON_KEY = ""; // public anon key — set at activation, safe to ship
+var SUPABASE_URL = "https://ecnawhabavqcajxfrjkd.supabase.co"; // dedicated Spool Club project
+var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjbmF3aGFiYXZxY2FqeGZyamtkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNjEzMTgsImV4cCI6MjExMjgzNzMxOH0.ED4oBEFVJiYcNWI_wttiNka7oHFUhdTukDXB5VsJCVQ"; // public anon key, safe to ship
 var KEYS = ["spoolclub_coins","spoolclub_drag","spoolclub_garage","spoolclub_mods",
  "spoolclub_pricestreak","spoolclub_setbonus","spoolclub_muted","spoolclub_king",
  "spoolclub_starman","spoolclub_roadster2","spoolclub_monsterking","spoolclub_ladder",

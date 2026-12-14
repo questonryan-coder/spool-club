@@ -33,19 +33,22 @@ function fetchNames(rows){
     (ps || []).forEach(function(p){ names[p.user_id] = p.racer_name; });
   }).catch(function(){});
 }
+var tablesReady = null; // null=unknown, false=tables not created yet (stay dark)
 function fetchBoard(){
-  if (tab === "cup") {
-    return api("/rest/v1/spool_cup?select=user_id,points&week=eq." + weekNow() +
-      "&order=points.desc&limit=25").then(function(r){ return r.ok ? r.json() : []; });
-  }
-  return api("/rest/v1/spool_times?select=user_id,car_id,car_name,tech,stage,et,mph,rt,splits" +
-    "&class=eq." + tab + "&order=et.asc&limit=25")
-    .then(function(r){ return r.ok ? r.json() : []; });
+  var path = tab === "cup"
+    ? "/rest/v1/spool_cup?select=user_id,points&week=eq." + weekNow() + "&order=points.desc&limit=25"
+    : "/rest/v1/spool_times?select=user_id,car_id,car_name,tech,stage,et,mph,rt,splits" +
+      "&class=eq." + tab + "&order=et.asc&limit=25";
+  return api(path).then(function(r){
+    if (!r.ok) { tablesReady = false; throw new Error("board tables not ready"); }
+    tablesReady = true;
+    return r.json();
+  });
 }
 
 function render(msg){
   var box = el("leaderboard"); if (!box) return;
-  if (!ready()) { box.innerHTML = ""; return; }
+  if (!ready() || tablesReady === false) { box.innerHTML = ""; return; }
   var s = session(), signedIn = !!(s && s.user_id);
   var h = '<div style="border:1px solid #2a3342;border-radius:12px;padding:14px;margin:14px 0;background:#11161f">';
   h += '<div style="font-weight:800;font-size:16px">🏆 Leaderboards · real racers</div>';
@@ -118,8 +121,9 @@ function load(){
     cache[tab] = rows || [];
     return fetchNames(cache[tab]);
   }).then(function(){ render(""); }).catch(function(){
-    cache[tab] = cache[tab] || [];
-    render("Board could not load right now — your times still post after races.");
+    // Tables not created yet (leaderboard-setup.sql pending) = stay dark,
+    // never a dead door. Re-probes on next race submit / page load.
+    var box = el("leaderboard"); if (box) box.innerHTML = "";
   });
 }
 
@@ -143,9 +147,9 @@ window.__spoolBoardSubmit = function(run){
 
 document.addEventListener("DOMContentLoaded", function(){
   if (!ready()) { render(""); return; }
-  render(""); load();
-  // Session may land after cloudsave resolves whoAmI — re-render once.
-  setTimeout(function(){ render(""); load(); }, 2500);
+  load(); // renders only once tables answer — dark until then
+  // Session may land after cloudsave resolves whoAmI — re-check once.
+  setTimeout(load, 2500);
 });
 // Exposed for verification tests
 window.__spoolBoard = {ready:ready, weekNow:weekNow, render:render, load:load,
