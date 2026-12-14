@@ -18,9 +18,9 @@ var BIG=!!disp.big||CONSOLE||/[?&]bigtext=1/.test(Q);
 
 // ---------- styles: TV safe zone, scaling, focus ring, toast, badge ----------
 var css=[
-"body.xb-tv .wrap{padding:3.5vh 3.5vw!important;max-width:none!important}",
+"body.xb-tv .wrap{padding:3.5vh 3.5vw!important;max-width:1280px!important;margin:0 auto}",
 "body.xb-tv{font-size:18px}",
-"@media(min-width:1900px){body.xb-tv{font-size:22px}body.xb-tv .wrap{max-width:2200px!important;margin:0 auto}}",
+"@media(min-width:1900px){body.xb-tv{font-size:22px}body.xb-tv .wrap{max-width:1600px!important;margin:0 auto}}",
 "body.xb-big{font-size:20px}body.xb-big button,body.xb-big a{font-size:1.08em}",
 "@media(min-width:1900px){body.xb-big{font-size:26px}}",
 ".xb-focus{outline:4px solid #f5c542!important;outline-offset:3px!important;box-shadow:0 0 0 6px rgba(245,197,66,.35),0 0 24px rgba(245,197,66,.55)!important;position:relative;z-index:5}",

@@ -169,6 +169,33 @@
  .dragpop{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:9;font-size:27px;font-weight:900;letter-spacing:1.5px;pointer-events:none;text-shadow:0 3px 14px rgba(0,0,0,.85);white-space:nowrap;animation:dragpop .95s ease-out forwards}
  .nameplate{font-size:9.5px;padding:1px 7px;opacity:.92}
  #nos-btn.zonehot{box-shadow:0 0 0 3px #37d67a,0 0 22px rgba(55,214,122,.8)}
+
+ /* v128 render-quality pass (laptop audit): desktop was a 560px phone column,
+    card art is 3:2 source cropped to 16:9, mini thumbs were 64px strips,
+    race scene art was hard-coded to a 198px stage. */
+ .cardart{aspect-ratio:3/2;object-position:center 42%}
+ .heroart{aspect-ratio:3/2;object-fit:cover}
+ .mini img{height:auto;aspect-ratio:3/2;object-position:center 42%}
+ #drag-scene{height:clamp(220px,34vh,320px)}
+ @media (orientation:landscape) and (max-height:500px){ #drag-scene{height:238px} }
+ @media (min-width:900px){
+  .wrap{max-width:920px;padding:0 22px}
+  .logo{font-size:54px}
+  .mini-grid{grid-template-columns:repeat(3,1fr)}
+  .trophy-grid{grid-template-columns:repeat(3,1fr)}
+  .specs{grid-template-columns:repeat(4,1fr)}
+  #top3gear .t3card img{height:190px}
+  #drag-scene{height:clamp(300px,40vh,380px)}
+  #car-modal .box{max-width:640px}
+  .nameplate{font-size:12px;padding:3px 11px}
+  /* intro.mp4 is 960x540 native: never stretch it across a laptop/TV */
+  #intro{background:#05070a url(art/hero.jpg) center/cover no-repeat}
+  #intro video{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,1180px);height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:18px;box-shadow:0 24px 80px rgba(0,0,0,.65)}
+ }
+ @media (min-width:1400px){
+  .wrap{max-width:1060px}
+  .mini-grid{grid-template-columns:repeat(4,1fr)}
+ }
 </style>
 </head>
 <body>
@@ -1351,7 +1378,8 @@
   function camPlace(){
    var scene=el("drag-scene"); if(!scene||!P) return;
    var W=scene.clientWidth||360, ppm=W/118;
-   var anchor=Math.min(0.34*W, 14+P.x*ppm*0.92);
+   var S=Math.max(1,(scene.clientHeight||198)/198);
+   var anchor=Math.min(0.34*W, S*(14+P.x*(W/S/118)*0.92));
    function place(id,x,w){ var e=el(id); if(e) e.style.left=(anchor+(x-P.x)*ppm-w*0.5)+"px"; }
    place("drag-you",P.x,CARW_YOU);
    place("drag-riv",R.x,CARW_RIV);
@@ -1469,9 +1497,14 @@
   }
   function drawScene(cv,dt,tsec){
    var scene=el("drag-scene"); if(!scene) return;
-   var W=scene.clientWidth||360, H=scene.clientHeight||198, dpr=Math.min(2,window.devicePixelRatio||1);
-   if(cv.width!==Math.round(W*dpr)){ cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); }
-   var g=cv._ctx||(cv._ctx=cv.getContext("2d",{alpha:false})); g.setTransform(dpr,0,0,dpr,0,0);
+   var W0=scene.clientWidth||360, H0=scene.clientHeight||198, dpr=Math.min(2,window.devicePixelRatio||1);
+   if(cv.width!==Math.round(W0*dpr)||cv.height!==Math.round(H0*dpr)){ cv.width=Math.round(W0*dpr); cv.height=Math.round(H0*dpr); }
+   // v128: scene art is composed on a 198px logical stage; scale the whole
+   // stage to the real height so fullscreen/desktop keeps the composition
+   // (sky, lanes, cars grow together) instead of stretching empty asphalt.
+   var S=Math.max(1,H0/198), W=W0/S, H=198;
+   var g=cv._ctx||(cv._ctx=cv.getContext("2d",{alpha:false})); g.setTransform(dpr*S,0,0,dpr*S,0,0);
+   g.imageSmoothingEnabled=true; g.imageSmoothingQuality="high";
    var px=P?P.x:0, rx=R?R.x:0, gx=G?G.x:-999;
    var racingNow=(phase==="racing");
    var mph=(P&&racingNow)?P.v*2.23694:0;

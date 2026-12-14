@@ -2,7 +2,7 @@ const fs=require('fs');let fail=0;const ok=(c,m)=>{console.log((c?'PASS':'FAIL')
 const js=fs.readFileSync('xbox.js','utf8'),html=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
 const packet=fs.readFileSync('marketing/xbox-ready-packet-2026-12-14.md','utf8');
 ok(html.includes('<script src="xbox.js"></script>'),'index wires xbox.js');
-ok(/spoolclub-v127/.test(sw)&&sw.includes('xbox.js'),'SW v127 + xbox shell/fresh');
+ok(/spoolclub-v12[7-9]/.test(sw)&&sw.includes('xbox.js'),'SW v127+ + xbox shell/fresh');
 ok(js.includes('hit(14)')&&js.includes('hit(15)')&&js.includes('hit(12)')&&js.includes('hit(13)'),'D-pad nav');
 ok(js.includes('gp.axes[0]')&&js.includes('stickCool'),'left-stick nav w/ cooldown');
 ok(js.includes('hit(0)')&&js.includes('activate')&&js.includes('hit(1)'),'A activate / B back');

@@ -1,5 +1,5 @@
 // Spool Club service worker — fresh drops daily, media cached for speed and offline.
-const CACHE = 'spoolclub-v127';
+const CACHE = 'spoolclub-v128';
 const SHELL = ['./', './index.html', './cars.js', './cloudsave.js', './leaderboard.js', './attract.js', './polish.js', './racefs.js', './xbox.js', './privacy.html', './terms.html', './art/qr-spoolclub.png', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './art/hero.jpg'];
 self.addEventListener('install', function(e){

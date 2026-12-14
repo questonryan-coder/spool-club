@@ -101,7 +101,7 @@ function build(){
     '<div style="position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;'+
       'gap:12px;padding:0 3vw 3vh;pointer-events:none">'+
       '<div style="text-align:center;background:rgba(255,255,255,.96);border-radius:14px;padding:10px 10px 6px;color:#0b0f16">'+
-        '<img src="art/qr-spoolclub.png" alt="QR code for spoolclubcars.com" width="104" height="104" style="display:block">'+
+        '<img src="art/qr-spoolclub.png" alt="QR code for spoolclubcars.com" width="104" height="104" style="display:block;image-rendering:pixelated">'+
         '<div style="font-weight:800;font-size:12px;margin-top:4px">SCAN · RACE FREE</div>'+
         '<div style="font-size:11px;color:#445">spoolclubcars.com</div>'+
       '</div>'+
@@ -192,6 +192,7 @@ function drawRace(now){
   var W=root.clientWidth,H=root.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1);
   if(cv.width!==W*dpr||cv.height!==H*dpr){ cv.width=W*dpr; cv.height=H*dpr; }
   ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high";
   // sky + crowd band
   var sky=ctx.createLinearGradient(0,0,0,H);
   sky.addColorStop(0,"#0a1020"); sky.addColorStop(.55,"#101827"); sky.addColorStop(1,"#05070c");
@@ -207,7 +208,7 @@ function drawRace(now){
   var treeT=1.2;                                  // christmas tree lead-in (race clock)
   var rt=t-treeT;
   var lanes=[{car:race.A,pass:race.pA,y:H*0.47},{car:race.B,pass:race.pB,y:H*0.68}];
-  var trackL=W*0.06, trackR=W*0.94, carW=Math.min(W*0.34,460);
+  var trackL=W*0.06, trackR=W*0.94, carW=Math.min(W*0.34,420) /* side art is 620px native; cap upscale */;
   lanes.forEach(function(L,i){
     var pos=posAt(L.pass,Math.max(0,rt));
     var frac=Math.min(1,pos.x/race.dist);
