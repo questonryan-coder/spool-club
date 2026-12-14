@@ -114,7 +114,7 @@
  .mini span{font-size:11.5px;color:var(--mut)}
  .mini .r{position:absolute;top:10px;right:10px;font-size:9.5px;font-weight:800;letter-spacing:1px;padding:3px 7px;border-radius:6px}
  .r.legendary{background:#f5c542;color:#191200}.r.monster{background:#2a1650;color:#cdb4ff}.mini.monster{border-color:#7c4dff;box-shadow:0 0 14px rgba(124,77,255,.25);animation:monsterGlow 2.6s ease-in-out infinite}@keyframes monsterGlow{0%,100%{box-shadow:0 0 10px rgba(124,77,255,.22)}50%{box-shadow:0 0 22px rgba(124,77,255,.5)}}.r.epic{background:#8b5cf6;color:#fff}.r.rare{background:#2f8fd0;color:#fff}.r.common{background:#4a5261;color:#fff}
- .mini .f{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:1px}
+ .mini .f{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:1px}.mini.mstage{border-color:#7c4dff;box-shadow:0 0 16px rgba(124,77,255,.45);background:linear-gradient(180deg,#1d1233,var(--panel) 55%);animation:monsterGlow 2.6s ease-in-out infinite}.mini.mstage img{filter:drop-shadow(0 6px 14px rgba(124,77,255,.65)) saturate(1.15)}.mtech{color:#cdb4ff;font-size:11px;font-weight:800;line-height:1.35;margin-top:4px}.mtech small{display:block;color:#9d86d8;font-weight:600}
  .empty{color:var(--mut);font-size:14px;background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:16px;text-align:center}
  .setrow{margin-bottom:12px}
  .setrow .top{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:5px}
@@ -641,6 +641,60 @@
  function isAlpha(c){ return c.id==="r35"&&modStage(c.id)>=3; }
  function effET(c){ if(!c||!c.monster) return null; return Math.round((c.et-MSTAGE_ET_CUT[modStage(c.id)])*100)/100; }
  function stageName(c,st){ if(c&&c.monster) return MSTAGE_NAMES[st]; return (c.id==="r35"&&st===2)?"ALPHA BUILD":STAGE_NAMES[st]; }
+ // ===== MONSTER TECH (v117): every real car earns its OWN named Monster build at Stage 4.
+ // Fantasy/concept builds, labeled as such — never factory specs. Balance numbers unchanged.
+ var MONSTER_TECH={
+ biturbo:["Micro-Turbo Surge Cannons","The 1981 pioneer's tiny twins swapped for surge-tank cannons — boost arrives like a slammed door."],
+ gto288:["Group B Ghost Map","The rally map Ferrari never got to run, finally uncorked on the 288."],
+ p959:["Sequential Storm Brain","The 959's computer brain rewired to stage both turbos like a thunderstorm."],
+ f40:["Raw Gate Delete","Wastegates pinned, mercy deleted — the loudest goodbye gets louder."],
+ callaway:["Sledgehammer Second Swing","The 255-mph one-off swings again, harder."],
+ xj220:["V12 Revenge Swap","The V12 Jaguar promised, delivered at last — with boost on top."],
+ r32:["Godzilla Full-Roar Launch","ATTESA-style grip with the roar turned all the way up."],
+ r33:["Ring Ghost Overdrive","The sub-8-minute ghost, haunting every launch."],
+ r34:["Multi-Function Mayhem Map","Every screen on that famous dash now reads one thing: MORE."],
+ supra:["Iron-Block Immortal","The overbuilt 2JZ finally asked for everything it was built to take."],
+ rx7:["Quad-Rotor Scream Swap","Two more rotors, one unforgettable 10,000-rpm scream."],
+ z32:["Supercomputer Overclock","Designed on a supercomputer; now tuned by one that holds grudges."],
+ gto3000:["Active Aero War Mode","Every 1991 gadget Mitsubishi had, weaponized at once."],
+ p993:["Air-Cooled Inferno","The last air-cooled Turbo, running hot on purpose."],
+ p996:["Le Mans Uncorked","The race-derived Mezger with the cork pulled clean out."],
+ f488:["Side-Slip Sorcery","Hero-making electronics, now with a darker spellbook."],
+ amggt:["Hot-V Furnace","Turbos in the valley, fire in the belly."],
+ rs6:["Wagon Warp Launch","Supercar pace, dog in the back, rain optional."],
+ m4:["Weekend-Project 900","The S58's famous headroom, all spent in one weekend."],
+ bentley:["Clubroom Thunder","Twelve cylinders of London-club thunder, uncorked."],
+ r35:["Alpha Godzilla Overclock","Beyond the Alpha Build: the final, fastest Godzilla form."],
+ turbos992:["Rain-or-Shine Launch Loop","2.6 seconds, every day, any weather — now repeatable forever."],
+ m720:["Violent, Politely — Unleashed","The politeness has been removed. The violence remains."],
+ fordgt:["Le Mans Revenge Map","The secret race map from the Ferrari humiliation, street legal-ish."],
+ zr1:["8,000-RPM Turbo Scream","Flat-plane crank, twin turbos, zero restraint."],
+ nissanz:["Everyman Overboost","The people's twin-turbo coupe, boosted for the people."],
+ raptor:["Dune-Jump Boost Reserve","Trophy-truck boost, saved for the jump."],
+ sf90:["Tri-Motor E-Boost Overdrive","Three motors filling every gap the turbos leave."],
+ m5g90:["Silent-Commute War Mode","Commutes in silence. Launches like a declaration."],
+ p1:["Torque-Fill Time Machine","Electric fill deletes lag — 2013 tech, still feels like time travel."],
+ cosmo:["Fourth-Rotor Awakening","The only 3-rotor production car grows a fourth."],
+ stagea:["Cardigan Off","Godzilla in a wagon, cardigan removed."],
+ legacyb4:["Valley-of-Death Delete","The gap between the sequential turbos, paved over."],
+ alpina:["Driver-Dial Maxed","That famous in-cabin boost dial, turned past the numbers."],
+ vector:["Afterburner Map","Fighter-jet switches, fighter-jet boost curve."],
+ soarer:["Luxury Sleeper Awakening","The grand tourer's tuner heart, wide awake."],
+ sl65:["Silk-Glove Sledgehammer","738 lb-ft was the polite setting."],
+ f8:["Last V8 Masterpiece","The final pure-combustion V8 flagship, framed and floored."],
+ mc20:["Pre-Chamber Inferno","F1-derived ignition, Modena's comeback turned up."],
+ giulia:["Four-Door Drama Overboost","505 hp of Italian drama was merely the opening act."],
+ dbs:["Superleggera Thunder","A V12 grand tourer that stopped being polite."],
+ p997:["Launch-Control All-Afternoon","Repeatable launches until the sun goes down."],
+ s8:["Boardroom Predictive Launch","Suspension reads the road; boost writes the minutes."],
+ jesko:["E85 Moonshot Overdrive","The 300-mph moonshot, aimed from the starting line."],
+ venomf5:["F5 Tornado Fury","Named for the worst tornado there is. Acts like it."],
+ wagoneer:["Hurricane School-Run Storm","510 hp of three-row storm, late for pickup."],
+ ct6v:["One-Off Resurrection","The engine Cadillac built for one car, brought back angry."],
+ sho:["Accountant-Approved Sleeper","The books balance. The boost does not."]
+ };
+ function monsterTech(c){ return (c&&!c.monster&&MONSTER_TECH[c.id])||null; }
+ function hasMonster(c){ return !!(c&&!c.monster&&modStage(c.id)>=4&&MONSTER_TECH[c.id]); }
  // ===== Phase 1 (Tier 1 roadmap): tuning, Season Pass, hero cup, loaner =====
  // All new state nests inside EXISTING save keys (26-key contract intact):
  // tune -> spoolclub_mods.__tune, pass/cup/loaner/dist/boss -> spoolclub_drag.__*
@@ -817,7 +871,7 @@
      var c=anyCar(e.id); if(!c) return;
      var bay=c.monster?"monster":c.set;
      if(bay!==lastBay){ if(lastBay!==null) gh+='</div>'; lastBay=bay; var inBay=entries.filter(function(x){ var xc=anyCar(x.id); return xc&&(xc.monster?"monster":xc.set)===bay; }).length; gh+='<div style="font-weight:800;font-size:15px;margin:16px 0 2px">'+esc(bayName(bay))+' <span style="color:var(--mut);font-weight:600;font-size:12.5px">· '+inBay+' car'+(inBay===1?'':'s')+' · tap a card for its dossier</span></div><div class="mini-grid">'; }
-     gh+='<div class="mini'+(c.monster?" monster":"")+'" data-cid="'+c.id+'" data-hp="'+c.hp+'" data-zero="'+effZero(c)+'" data-name="'+esc(c.name)+'" data-rarity="'+c.rarity+'" data-set="'+(c.set||'monster')+'"'+(c.monster?' data-mid="'+c.id+'"':'')+(e.golden?' style="border-color:var(--gold)"':'')+'>'+(c.art?'<img loading="lazy" decoding="async" src="'+c.art+'" alt="">':'')+'<span class="r '+c.rarity.toLowerCase()+'">'+c.rarity.toUpperCase()+'</span><b>'+esc(c.name)+'</b><span>'+c.hp+' hp · '+esc(c.years)+'</span>'+(c.monster?'<div class="f" style="color:#b388ff">\u{1F47B} MONSTER CLASS \u00b7 CONCEPT — FANTASY SPECS \u00b7 TAP CARD FOR DOSSIER</div>':'')+(e.founding?'<div class="f">★ FOUNDING SEASON</div>':'')+(e.golden?'<div class="f">✨ GOLDEN · 2× VALUE</div>':'')+(isElite(c.id)?'<div class="f" style="color:var(--gold)">⭐ ELITE · DIALED IN · +5% VALUE</div>':'')+(isApex(c.id)?'<div class="f" style="color:#cdb4ff">👻⭐ APEX · FULLY UNLEASHED · +5% VALUE</div>':'')+(service.d===di&&service.car===c.id?'<div class="f" style="color:#ffb35c">🧰 JUST SERVICED</div>':'')+(modStage(c.id)?'<div class="f" style="color:#5db1ff">⚙ '+(c.monster?'ENDURANCE MAP ':'STAGE ')+modStage(c.id)+' · 0–60 '+effZero(c).toFixed(1)+'s</div>':'')+(modStage(c.id)<maxStage(c.id)?'<div style="margin-top:9px"><button class="btn-collect mod-btn" data-id="'+c.id+'" style="min-height:44px;font-size:13.5px;width:100%'+((c.monster||modStage(c.id)===3)?';background:linear-gradient(180deg,#b388ff,#5e35b1);color:#fff':'')+'" '+(coins.bal<STAGE_COST[modStage(c.id)]?'disabled':'')+'>⚙ '+(c.monster?'MAP ':'STAGE ')+(modStage(c.id)+1)+' · '+stageName(c,modStage(c.id))+' · '+STAGE_COST[modStage(c.id)]+' COINS</button></div>':'<div class="f" style="color:var(--gold)">'+(modStage(c.id)>=4?'\u{1F47B} MONSTER STAGE \u2014 FULL SEND':(isAlpha(c)?'👑 ALPHA BUILD — FASTEST ON THE STRIP':(c.monster?'👻 FULLY UNLEASHED — NOTHING LEFT ON THE TABLE':'★ FULLY BUILT')))+'</div>')+'</div>';
+     gh+='<div class="mini'+(c.monster?" monster":(hasMonster(c)?" mstage":""))+'" data-cid="'+c.id+'" data-hp="'+c.hp+'" data-zero="'+effZero(c)+'" data-name="'+esc(c.name)+'" data-rarity="'+c.rarity+'" data-set="'+(c.set||'monster')+'"'+(c.monster?' data-mid="'+c.id+'"':'')+(e.golden?' style="border-color:var(--gold)"':'')+'>'+(c.art?'<img loading="lazy" decoding="async" src="'+c.art+'" alt="">':'')+'<span class="r '+c.rarity.toLowerCase()+'">'+c.rarity.toUpperCase()+'</span><b>'+esc(c.name)+'</b><span>'+c.hp+' hp · '+esc(c.years)+'</span>'+(c.monster?'<div class="f" style="color:#b388ff">\u{1F47B} MONSTER CLASS \u00b7 CONCEPT — FANTASY SPECS \u00b7 TAP CARD FOR DOSSIER</div>':'')+(e.founding?'<div class="f">★ FOUNDING SEASON</div>':'')+(e.golden?'<div class="f">✨ GOLDEN · 2× VALUE</div>':'')+(isElite(c.id)?'<div class="f" style="color:var(--gold)">⭐ ELITE · DIALED IN · +5% VALUE</div>':'')+(isApex(c.id)?'<div class="f" style="color:#cdb4ff">👻⭐ APEX · FULLY UNLEASHED · +5% VALUE</div>':'')+(service.d===di&&service.car===c.id?'<div class="f" style="color:#ffb35c">🧰 JUST SERVICED</div>':'')+(modStage(c.id)?'<div class="f" style="color:#5db1ff">⚙ '+(c.monster?'ENDURANCE MAP ':'STAGE ')+modStage(c.id)+' · 0–60 '+effZero(c).toFixed(1)+'s</div>':'')+(hasMonster(c)?'<div class="mtech">👻 '+esc(monsterTech(c)[0])+'<small>'+esc(monsterTech(c)[1])+' Concept build — fantasy spec.</small></div>':'')+(modStage(c.id)<maxStage(c.id)?'<div style="margin-top:9px"><button class="btn-collect mod-btn" data-id="'+c.id+'" style="min-height:44px;font-size:13.5px;width:100%'+((c.monster||modStage(c.id)===3)?';background:linear-gradient(180deg,#b388ff,#5e35b1);color:#fff':'')+'" '+(coins.bal<STAGE_COST[modStage(c.id)]?'disabled':'')+'>⚙ '+(c.monster?'MAP ':'STAGE ')+(modStage(c.id)+1)+' · '+((!c.monster&&modStage(c.id)===3&&monsterTech(c))?'👻 MONSTER STAGE — '+esc(monsterTech(c)[0]):stageName(c,modStage(c.id)))+' · '+STAGE_COST[modStage(c.id)]+' COINS</button></div>':'<div class="f" style="color:var(--gold)">'+(modStage(c.id)>=4?'\u{1F47B} MONSTER STAGE \u2014 '+(monsterTech(c)?esc(monsterTech(c)[0]).toUpperCase():'FULL SEND'):(isAlpha(c)?'👑 ALPHA BUILD — FASTEST ON THE STRIP':(c.monster?'👻 FULLY UNLEASHED — NOTHING LEFT ON THE TABLE':'★ FULLY BUILT')))+'</div>')+'</div>';
    });
    gh+='</div>'; g.innerHTML=gh;
    document.querySelectorAll(".mod-btn").forEach(function(b){ b.addEventListener("click",function(){
@@ -1483,6 +1537,7 @@
      pitchRivV+=((tgtRiv-pitchRiv)*90-pitchRivV*11)*dt; pitchRiv+=pitchRivV*dt; squat=pitchRiv;
     }
     g.save(); g.globalAlpha=alpha;
+    if(isYou&&typeof hasMonster==="function"&&hasMonster(car)){ var ug=g.createRadialGradient(cx,baseY+3,4,cx,baseY+3,w*0.55); ug.addColorStop(0,"rgba(179,136,255,.85)"); ug.addColorStop(0.55,"rgba(124,77,255,.45)"); ug.addColorStop(1,"rgba(124,77,255,0)"); g.fillStyle=ug; g.beginPath(); g.ellipse(cx,baseY+3,w*0.55,10,0,0,7); g.fill(); }
     // shadow
     g.fillStyle="rgba(0,0,0,.5)"; g.beginPath(); g.ellipse(cx,baseY+3,w*0.46,5,0,0,7); g.fill();
     g.translate(cx,baseY); g.rotate(-squat*Math.PI/180); g.translate(0,jit);
@@ -1494,7 +1549,9 @@
      g.save(); g.globalAlpha=alpha*reflA; g.translate(0,2); g.scale(1,-0.42);
      g.drawImage(img,0,0,iw,srcH,-w/2,-h,w,h); g.restore();
      if(isYou&&p2Mode==="barn"){ var bp=barnState().parts; g.filter="grayscale("+(1-bp/12).toFixed(2)+") brightness("+(0.72+bp/12*0.28).toFixed(2)+")"; }
+     if(isYou&&typeof hasMonster==="function"&&hasMonster(car)){ g.shadowColor="rgba(124,77,255,.95)"; g.shadowBlur=22; }
      g.drawImage(img,0,0,iw,srcH,-w/2,-h,w,h);
+     g.shadowBlur=0;
      g.filter="none";
      if(night){ // headlight beam down-track
       var beam=g.createLinearGradient(w*0.46,0,w*1.25,0);
@@ -1804,7 +1861,7 @@
    if(!keepRival) pickRival();
    var banked = dragState[tk]==="win";
    var lz=launchZone(pick);
-   var optsList=mine.some(function(c){return c.id===pick.id;})?mine:[pick].concat(mine); var opts=optsList.map(function(c){ var be=bestET[c.id]; return '<option value="'+c.id+'"'+(c.id===pick.id?' selected':'')+'>'+esc(c.name)+' (0\u201360 '+effZero(c).toFixed(1)+'s'+(isAlpha(c)?' \u00b7 \u{1F451} ALPHA':(modStage(c.id)?(c.monster?' \u00b7 MAP '+modStage(c.id):' \u00b7 STG '+modStage(c.id)):''))+((isElite(c.id)||isApex(c.id))?' \u00b7 '+(c.monster?'\u{1F47B} APEX':'\u2B50 ELITE'):'')+(be?' \u00b7 best '+be.toFixed(2)+'s':'')+')</option>'; }).join("");
+   var optsList=mine.some(function(c){return c.id===pick.id;})?mine:[pick].concat(mine); var opts=optsList.map(function(c){ var be=bestET[c.id]; return '<option value="'+c.id+'"'+(c.id===pick.id?' selected':'')+'>'+esc(c.name)+' (0\u201360 '+effZero(c).toFixed(1)+'s'+(hasMonster(c)?' \u00b7 \u{1F47B} MONSTER — '+esc(monsterTech(c)[0]):(isAlpha(c)?' \u00b7 \u{1F451} ALPHA':(modStage(c.id)?(c.monster?' \u00b7 MAP '+modStage(c.id):' \u00b7 STG '+modStage(c.id)):'')))+((isElite(c.id)||isApex(c.id))?' \u00b7 '+(c.monster?'\u{1F47B} APEX':'\u2B50 ELITE'):'')+(be?' \u00b7 best '+be.toFixed(2)+'s':'')+')</option>'; }).join("");
    var myETe=etPerf(effZero(pick)), rivETe=etPerf(rival.zero)*rivalTuned;
    var h='<div style="display:flex;gap:10px;align-items:stretch;margin-bottom:12px">';
    h+='<div style="flex:1;background:#0d1015;border:1px solid #2e7cf6;border-radius:10px;padding:9px;text-align:center">'+(pick.art?'<img id="pick-art" src="'+pick.art+'" style="width:100%;max-width:150px;border-radius:7px;margin-bottom:6px">':'<div style="font-size:34px">\u{1F3CE}\uFE0F</div>')+'<div style="font-weight:700;font-size:14.5px">\u{1F7E6} '+esc(pick.name)+'</div><div style="font-size:12px;color:var(--mut)">'+esc(pick.engine)+'<br>'+pick.hp+' hp \u00b7 0\u201360 '+effZero(pick).toFixed(1)+'s \u00b7 top '+pick.top+' mph<br>'+(pick.monster?('Concept \u00bc \u2248 '+effET(pick).toFixed(2)+'s @ '+pick.trap+' mph'):('Real \u00bc \u2248 '+myETe.toFixed(2)+'s @ '+trapEst(effZero(pick))+' mph'))+(bestET[pick.id]?'<br>Your best: '+bestET[pick.id].toFixed(2)+'s'+(bestMPH[pick.id]?' @ '+bestMPH[pick.id].toFixed(0)+' mph':''):'')+'</div></div>';
@@ -2617,6 +2674,7 @@
     +'<div class="spec"><span>Drag wins</span><b>'+(wins[id]||0)+(isElite(id)?' ⭐ ELITE':(isApex(id)?' 👻⭐ APEX':''))+'</b></div>'
     +'<div class="spec"><span>Your best ET</span><b>'+(bestET[id]?bestET[id].toFixed(2)+'s'+(bestMPH[id]?' @ '+Math.round(bestMPH[id])+' mph':''):'— not raced yet')+'</b></div></div>'
     +'<p class="story">'+esc(c.story)+'</p>'
+    +(hasMonster(c)?'<div class="mtech" style="font-size:14px;margin-bottom:10px">👻 MONSTER STAGE — '+esc(monsterTech(c)[0])+'<small>'+esc(monsterTech(c)[1])+' Concept build — fantasy spec, not a factory figure.</small></div>':(!c.monster&&monsterTech(c)?'<div style="font-size:12.5px;color:#9d86d8;margin-bottom:10px">👻 Monster Stage unlocks: <b>'+esc(monsterTech(c)[0])+'</b> — '+esc(monsterTech(c)[1])+'</div>':''))
     +'<div style="font-size:13px;color:var(--mut);margin-bottom:10px">🔧 Tune: '+(window.__tuneSummary?esc(window.__tuneSummary(id)):'stock')+'</div>'
     +'<div class="actions"><button class="btn-collect" id="cm-race" style="flex:1">🏁 Race this car</button><button class="btn-pass" id="cm-close">Close</button></div></div></div>';
    modal.style.display="flex";
