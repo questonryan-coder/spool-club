@@ -1,7 +1,7 @@
 const fs=require('fs');let fail=0;const ok=(c,m)=>{console.log((c?'PASS':'FAIL')+' '+m);if(!c)fail++};
 const html=fs.readFileSync('index.html','utf8'),att=fs.readFileSync('attract.js','utf8'),
 xb=fs.readFileSync('xbox.js','utf8'),sw=fs.readFileSync('sw.js','utf8');
-ok(/spoolclub-v128/.test(sw),'SW v128');
+ok(/spoolclub-v129/.test(sw),'SW v129');
 ok(html.includes('@media (min-width:900px)')&&html.includes('.wrap{max-width:920px'),'desktop wrap 920 (was 560 phone column)');
 ok(html.includes('@media (min-width:1400px)')&&html.includes('max-width:1060px'),'wide wrap 1060');
 ok(html.includes('.cardart{aspect-ratio:3/2'),'card art 3:2 matches source (was 16:9 crop)');

@@ -1,0 +1,230 @@
+// Spool Club v129 — arcade racer music + attract sound.
+// 100% original synthesized WebAudio (chiptune/synthwave loop composed for
+// this game; no samples, no copyrighted material). Autoplay-policy
+// compliant: nothing sounds until the first user interaction unlocks the
+// AudioContext — attract mode is silent until then, then exhibition races
+// get tree beeps, launch, nitrous and finish cues over the music.
+// Music ducks under engine/shift/nitrous (hooks from index.html) and
+// respects both the global sound mute and its own persisted music toggle.
+// Balance/save untouched: writes only spoolclub_music_muted.
+(function(){
+"use strict";
+var MUSIC_KEY="spoolclub_music_muted";
+var musicMuted=false;
+try{ musicMuted=!!JSON.parse(localStorage.getItem(MUSIC_KEY)||"false"); }catch(e){}
+function globalMuted(){ try{ return !!JSON.parse(localStorage.getItem("spoolclub_muted")||"false"); }catch(e){ return false; } }
+function silenced(){ return musicMuted||globalMuted(); }
+
+var ctx=null, master=null, musicGain=null, unlocked=false, playing=false;
+var schedTimer=0, step=0, nextTime=0;
+var BPM=132, STEP_DUR=60/BPM/4;           // 16th notes
+var MUSIC_VOL=0.15, DUCK_VOL=0.045;       // balanced under engine (~0.05-0.10 + noise)
+var duckUntil=0;
+
+// Original progression: Am – F – C – G, one bar each, synthwave drive.
+// Roots (Hz): A1 F1 C2 G1. Arp walks chord tones + octave, chiptune square.
+var CHORDS=[
+  {root:55.00, arp:[220.00,261.63,329.63,440.00]},   // Am
+  {root:43.65, arp:[174.61,220.00,261.63,349.23]},   // F
+  {root:65.41, arp:[261.63,329.63,392.00,523.25]},   // C
+  {root:49.00, arp:[196.00,246.94,293.66,392.00]}    // G
+];
+var ARP_PAT=[0,1,2,3,2,1,2,3,0,1,2,3,2,3,2,1];      // 16 steps per bar
+var BASS_PAT=[1,0,1,0,1,0,1,1,1,0,1,0,1,0,1,1];     // driving 8ths + push
+
+function lowFx(){ return !!window.__spoolLowFx; }
+
+function ensureCtx(){
+  if(ctx) return ctx;
+  var AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC) return null;
+  try{
+    ctx=new AC();
+    master=ctx.createGain(); master.gain.value=0.9;
+    // gentle limiter-ish glue: compressor keeps music+engine from clipping
+    var comp=ctx.createDynamicsCompressor();
+    comp.threshold.value=-18; comp.ratio.value=6; comp.attack.value=0.003; comp.release.value=0.18;
+    master.connect(comp); comp.connect(ctx.destination);
+    musicGain=ctx.createGain(); musicGain.gain.value=MUSIC_VOL;
+    musicGain.connect(master);
+  }catch(e){ ctx=null; }
+  return ctx;
+}
+
+function env(g,t,peak,dur){
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(Math.max(peak,0.0002),t+0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+}
+function osc(type,freq,t,dur,peak,dest,slideTo){
+  var o=ctx.createOscillator(), g=ctx.createGain();
+  o.type=type; o.frequency.setValueAtTime(freq,t);
+  if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo,t+dur);
+  env(g,t,peak,dur);
+  o.connect(g); g.connect(dest||musicGain);
+  o.start(t); o.stop(t+dur+0.05);
+  return o;
+}
+var noiseBuf=null;
+function noise(t,dur,peak,filterType,freq,dest){
+  if(!noiseBuf){
+    noiseBuf=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);
+    var d=noiseBuf.getChannelData(0);
+    for(var i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+  }
+  var src=ctx.createBufferSource(); src.buffer=noiseBuf; src.loop=true;
+  var f=ctx.createBiquadFilter(); f.type=filterType; f.frequency.value=freq;
+  var g=ctx.createGain(); env(g,t,peak,dur);
+  src.connect(f); f.connect(g); g.connect(dest||musicGain);
+  src.start(t); src.stop(t+dur+0.05);
+}
+
+// One 16th step of the loop. Voices: kick/hat/snare, bass, arp, pad (bar).
+function scheduleStep(s,t){
+  var bar=Math.floor(s/16)%4, st=s%16, ch=CHORDS[bar];
+  // drums
+  if(st%4===0) osc("sine",150,t,0.16,0.55,musicGain,42);            // kick
+  if(st===4||st===12) noise(t,0.12,0.16,"bandpass",1800);           // snare/clap
+  if(st%2===0) noise(t,0.04,st%4===2?0.07:0.04,"highpass",7000);    // hats
+  else if(!lowFx()) noise(t,0.03,0.025,"highpass",8000);            // 16th ghost hat
+  // bass: saw through lowpass, octave bounce on the push steps
+  if(BASS_PAT[st]){
+    var bf=ch.root*2*(st===7||st===15?2:1);
+    var o=ctx.createOscillator(), f=ctx.createBiquadFilter(), g=ctx.createGain();
+    o.type="sawtooth"; o.frequency.value=bf;
+    f.type="lowpass"; f.frequency.setValueAtTime(900,t);
+    f.frequency.exponentialRampToValueAtTime(240,t+STEP_DUR*1.8); f.Q.value=6;
+    env(g,t,0.34,STEP_DUR*1.9);
+    o.connect(f); f.connect(g); g.connect(musicGain);
+    o.start(t); o.stop(t+STEP_DUR*2);
+  }
+  // arp: chiptune square lead, quiet enough to sit behind the engine
+  var af=ch.arp[ARP_PAT[st]];
+  osc("square",af,t,STEP_DUR*0.95,0.075);
+  if(!lowFx()&&st%4===2) osc("square",af*2,t,STEP_DUR*0.9,0.028);  // sparkle octave
+  // pad: detuned saws on bar start (skipped on lowfx)
+  if(st===0&&!lowFx()){
+    ch.arp.slice(0,3).forEach(function(pf,i){
+      var o=ctx.createOscillator(), f=ctx.createBiquadFilter(), g=ctx.createGain();
+      o.type="sawtooth"; o.frequency.value=pf; o.detune.value=i%2?7:-7;
+      f.type="lowpass"; f.frequency.value=1100;
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(0.035,t+0.4);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+STEP_DUR*16);
+      o.connect(f); f.connect(g); g.connect(musicGain);
+      o.start(t); o.stop(t+STEP_DUR*16+0.05);
+    });
+  }
+}
+function scheduler(){
+  if(!playing||!ctx) return;
+  var ahead=lowFx()?0.18:0.12;
+  while(nextTime<ctx.currentTime+ahead){
+    if(!silenced()) scheduleStep(step,nextTime);
+    step=(step+1)%64; nextTime+=STEP_DUR;
+  }
+}
+function startMusic(){
+  if(playing||!unlocked||silenced()) return;
+  if(!ensureCtx()) return;
+  if(ctx.state==="suspended") ctx.resume();
+  playing=true; step=0; nextTime=ctx.currentTime+0.06;
+  clearInterval(schedTimer);
+  schedTimer=setInterval(scheduler,lowFx()?50:25);
+  scheduler();
+}
+function stopMusic(){
+  playing=false; clearInterval(schedTimer); schedTimer=0;
+}
+// Duck under engine/shift/nitrous: dip fast, recover over ~0.9s.
+function duck(ms){
+  if(!ctx||!musicGain) return;
+  var t=ctx.currentTime, hold=(ms||700)/1000;
+  duckUntil=Math.max(duckUntil,t+hold);
+  try{
+    musicGain.gain.cancelScheduledValues(t);
+    musicGain.gain.setTargetAtTime(DUCK_VOL,t,0.03);
+    musicGain.gain.setTargetAtTime(MUSIC_VOL,duckUntil,0.35);
+  }catch(e){}
+}
+
+// --- attract exhibition cues (only after unlock; silent before) ---
+// race-clock seconds -> real seconds via scale, mirroring attract.js timing:
+// tree ambers at 0.3/0.6/0.9, green 1.2, nitrous window rt 2.6-3.5.
+function attractCue(info){
+  if(!unlocked||silenced()||!ensureCtx()) return false;
+  if(ctx.state==="suspended") ctx.resume();
+  var scale=(info&&info.scale)||1;
+  var t0=ctx.currentTime+0.05;
+  var at=function(raceClock){ return t0+raceClock/scale; };
+  duck(2600);
+  [0.3,0.6,0.9].forEach(function(tc){ osc("square",440,at(tc),0.12,0.10,master); });
+  osc("square",880,at(1.2),0.35,0.14,master);                        // green
+  // launch: twin-engine rev sweep
+  osc("sawtooth",70,at(1.2),1.1/scale+0.4,0.10,master,320);
+  osc("sawtooth",52,at(1.2),1.1/scale+0.4,0.08,master,240);
+  noise(at(1.2),0.5,0.06,"bandpass",600,master);                     // tire bite
+  // nitrous whoosh in the window
+  noise(at(1.2+2.6),0.55,0.09,"highpass",3000,master);
+  // finish sting at the winner's ET
+  var et=Math.min((info&&info.etA)||9,(info&&info.etB)||9);
+  var ft=at(1.2+et);
+  osc("square",659,ft,0.14,0.09,master);
+  osc("square",880,ft+0.13,0.28,0.09,master);
+  noise(ft,1.0,0.05,"bandpass",800,master);                          // crowd swell
+  return true;
+}
+
+// --- unlock on first interaction (autoplay policy) ---
+function unlock(){
+  if(unlocked) return;
+  unlocked=true;
+  if(ensureCtx()&&ctx.state==="suspended") ctx.resume();
+  startMusic();
+  paintBtn();
+}
+["pointerdown","touchstart","mousedown","keydown"].forEach(function(ev){
+  window.addEventListener(ev,unlock,{passive:true});
+});
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden){ stopMusic(); if(ctx&&ctx.state==="running") ctx.suspend(); }
+  else if(unlocked){ if(ctx&&ctx.state==="suspended") ctx.resume(); startMusic(); }
+});
+
+// --- music toggle button, beside the existing sound mute ---
+var btn=null;
+function paintBtn(){
+  if(!btn) return;
+  btn.textContent=musicMuted?"🎵 Music: Off":"🎵 Music: On";
+  btn.setAttribute("aria-pressed",musicMuted?"false":"true");
+}
+function addBtn(){
+  var mute=document.getElementById("mute-btn");
+  if(!mute||document.getElementById("music-btn")) return;
+  btn=document.createElement("button");
+  btn.id="music-btn"; btn.type="button";
+  btn.style.cssText="background:none;color:var(--mut);font-size:13px;min-height:44px;padding:4px 8px";
+  btn.addEventListener("click",function(){
+    musicMuted=!musicMuted;
+    try{ localStorage.setItem(MUSIC_KEY,JSON.stringify(musicMuted)); }catch(e){}
+    paintBtn();
+    if(musicMuted) stopMusic(); else { unlocked=true; startMusic(); }
+  });
+  mute.parentNode.insertBefore(btn,mute);
+  paintBtn();
+  // global mute also silences music live
+  mute.addEventListener("click",function(){
+    setTimeout(function(){ if(globalMuted()) stopMusic(); else if(unlocked) startMusic(); },0);
+  });
+}
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",addBtn);
+else addBtn();
+
+window.__spoolMusic={
+  version:129, unlock:unlock, duck:duck, attractCue:attractCue,
+  start:startMusic, stop:stopMusic,
+  state:function(){ return {unlocked:unlocked,playing:playing,musicMuted:musicMuted,
+    globalMuted:globalMuted(),ctxState:ctx?ctx.state:"none",
+    musicVol:MUSIC_VOL,duckVol:DUCK_VOL,bpm:BPM}; }
+};
+})();

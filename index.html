@@ -1034,12 +1034,12 @@
   return 8; }
  function engDriveCurve(k){ var n=256, curve=new Float32Array(n);
   for(var i=0;i<n;i++){ var x=i/(n-1)*2-1; curve[i]=(1+k)*x/(1+k*Math.abs(x)); } return curve; }
- function engCut(){ if(!engGain||dragMuted()) return;
+ function engCut(){ try{ if(window.__spoolMusic) window.__spoolMusic.duck(500); }catch(e){} if(!engGain||dragMuted()) return;
   try{ var t=AC?AC.currentTime:0; engGain.gain.cancelScheduledValues(t);
    engGain.gain.setTargetAtTime(0.006,t,0.012);
    engGain.gain.setTargetAtTime(0.085,t+0.10,0.03); }catch(e){}
   try{ tone(120,55,0.09,"sine",0.16); tone(1500,700,0.05,"square",0.025); }catch(e){} }
- function engNos(){ if(dragMuted()) return;
+ function engNos(){ try{ if(window.__spoolMusic) window.__spoolMusic.duck(900); }catch(e){} if(dragMuted()) return;
   try{ var c=actx(); if(!c) return; var dur=0.55, buf=c.createBuffer(1,c.sampleRate*dur,c.sampleRate), d=buf.getChannelData(0);
    for(var i=0;i<d.length;i++) d[i]=Math.random()*2-1;
    var src=c.createBufferSource(); src.buffer=buf;
@@ -1049,6 +1049,7 @@
    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
    src.connect(f); f.connect(g); g.connect(c.destination); src.start(); }catch(e){} }
  function engInit(){
+  try{ if(window.__spoolMusic) window.__spoolMusic.duck(2500); }catch(e){}
   if(dragMuted()) return;
   var c=null; try{ c=actx(); }catch(e){}
   if(!c) return;
@@ -2906,5 +2907,6 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="polish.js"></script>
 <script src="racefs.js"></script>
 <script src="xbox.js"></script>
+<script src="music.js"></script>
 </body>
 </html>

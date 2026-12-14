@@ -185,6 +185,8 @@ function nextRace(){
   el("attract-slide").style.display="none";
   cv.style.display="block";
   imgFor(A); imgFor(B);
+  // exhibition sound only if audio already unlocked by a prior tap (autoplay policy)
+  try{ if(window.__spoolMusic) window.__spoolMusic.attractCue({scale:race.scale,etA:pA.et,etB:pB.et}); }catch(e){}
   raf=requestAnimationFrame(drawRace);
 }
 function drawRace(now){
