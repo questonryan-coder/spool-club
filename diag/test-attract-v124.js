@@ -9,7 +9,7 @@ let fails=0; const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m); if(!c)fails++;
 
 // wiring
 ok(html.includes('<script src="attract.js"></script>'),'index loads attract.js');
-ok(/spoolclub-v12[0-9]/.test(sw),'SW bumped v124+');
+ok(/spoolclub-v1[0-9][0-9]/.test(sw),'SW bumped v124+');
 ok(sw.includes("'./attract.js'")&&sw.includes('qr-spoolclub.png'),'SW shell caches attract + QR');
 ok(fs.existsSync(path.join(root,'art/qr-spoolclub.png')),'QR asset exists');
 

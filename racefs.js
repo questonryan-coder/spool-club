@@ -1,4 +1,12 @@
-// Spool Club v126 fullscreen race + control layout + wheel/controller/keyboard.
+// Spool Club v130 fullscreen race + control deck + wheel/controller/keyboard.
+// v130 laptop fix: v126 positioned buttons with stylesheet widths, but the
+// buttons carry inline width:100% — inline beats stylesheet, so NITROUS
+// stretched full-width across the bottom and buried SHIFT, and the timeslip
+// overlay covered dash/RPM/GEAR. Now the whole race is one CSS grid deck:
+// scene / progress / message / [NITROUS | dash+RPM+meter | SHIFT] / hints.
+// Nothing overlaps, at any laptop size. Keyboard: Space/N also have a handler
+// in index.html, so in fullscreen this file captures and stops those keys —
+// one press, one shift (v126 double-fired every laptop keypress).
 // Standalone: no balance/save/leaderboard writes. Drives existing buttons only.
 (function(){
 "use strict";
@@ -9,22 +17,31 @@ st.textContent=[
 "body.race-fs{overflow:hidden}",
 "body.race-fs #jumpbar{display:none!important}",
 "#fs-toggle{background:#0d1015;border:1px solid #f5c542;color:#f5c542;font-weight:800;border-radius:10px;min-height:44px;padding:6px 14px;cursor:pointer;margin:0 0 10px}",
-"#fs-exit{display:none;position:fixed;top:10px;right:10px;z-index:95;background:rgba(13,16,21,.85);border:1px solid #f5c542;color:#f5c542;font-weight:800;border-radius:10px;min-height:44px;padding:6px 14px;cursor:pointer}",
+"#fs-exit{display:none;position:fixed;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));z-index:96;background:rgba(13,16,21,.88);border:1px solid #f5c542;color:#f5c542;font-weight:800;border-radius:10px;min-height:44px;padding:6px 14px;cursor:pointer}",
 "body.race-fs #fs-exit{display:block}",
-"body.race-fs .race-card{position:fixed!important;inset:0!important;z-index:90!important;background:#05070d!important;border:0!important;border-radius:0!important;overflow:hidden!important}",
-"body.race-fs #drag-body{position:absolute!important;inset:0!important;padding:0!important}",
+"body.race-fs .race-card{position:fixed!important;inset:0!important;z-index:90!important;background:#05070d!important;border:0!important;border-radius:0!important;overflow:hidden!important;margin:0!important;max-width:none!important}",
+// --- the deck: one grid, no absolute overlays over controls ---
+"body.race-fs #drag-body{position:absolute!important;inset:0!important;padding:10px!important;box-sizing:border-box;display:grid!important;gap:8px 12px;grid-template-columns:minmax(190px,300px) minmax(0,1fr) minmax(210px,340px);grid-template-rows:minmax(150px,1fr) auto auto auto auto auto auto;grid-template-areas:'scene scene scene' 'progress progress progress' 'msg msg msg' 'nos dash shift' 'nos rpm shift' 'nos ctrl shift' 'hint hint hint'}",
 "body.race-fs #drag-body>*{display:none!important}",
 "body.race-fs #drag-body>.fs-keep{display:block!important}",
-"body.race-fs #drag-scene{position:absolute!important;top:0;left:0;right:0;height:60vh!important;border:0!important;border-radius:0!important;margin:0!important}",
-"body.race-fs #drag-progress{position:absolute!important;top:60vh;left:12px;right:12px;margin:6px 0!important}",
-"body.race-fs #drag-dash{position:absolute!important;left:50%;transform:translateX(-50%);bottom:128px;width:min(540px,48vw);margin:0!important;z-index:92}",
-"body.race-fs .fs-rpm{position:absolute!important;left:50%;transform:translateX(-50%);bottom:112px;width:min(540px,48vw);height:18px!important;margin:0!important;z-index:92}",
-"body.race-fs #drag-msg{position:absolute!important;left:50%;transform:translateX(-50%);bottom:196px;width:min(760px,92vw);z-index:93;text-shadow:0 2px 10px #000;max-height:38vh;overflow:auto}",
-"body.race-fs #drag-btn{position:fixed!important;right:16px;bottom:16px;width:min(340px,36vw);height:118px;font-size:30px;font-weight:900;border-radius:20px;z-index:94;touch-action:manipulation}",
-"body.race-fs #nos-btn{position:fixed!important;left:16px;bottom:16px;width:min(300px,32vw);height:104px;font-size:21px;font-weight:900;border-radius:20px;z-index:94;margin:0!important;touch-action:manipulation}",
-"body.race-fs .fs-ctrl{position:absolute!important;left:50%;transform:translateX(-50%);bottom:88px;width:min(540px,48vw);margin:0!important;z-index:92}",
-"@media (orientation:portrait){body.race-fs #drag-scene{height:46vh!important}body.race-fs #drag-progress{top:46vh}body.race-fs #drag-dash{width:92vw;bottom:150px}body.race-fs .fs-rpm{width:92vw;bottom:134px}body.race-fs .fs-ctrl{width:92vw;bottom:112px}body.race-fs #drag-msg{bottom:232px}body.race-fs #drag-btn{width:52vw;height:104px;font-size:24px}body.race-fs #nos-btn{width:40vw;height:92px;font-size:17px}}",
-"@media (orientation:landscape) and (max-height:500px){body.race-fs #drag-scene{height:58vh!important}body.race-fs #drag-progress{top:58vh}body.race-fs #drag-dash{bottom:104px}body.race-fs .fs-rpm{bottom:90px}body.race-fs .fs-ctrl{bottom:70px}body.race-fs #drag-msg{bottom:168px}body.race-fs #drag-btn{height:92px}body.race-fs #nos-btn{height:82px}}"
+"body.race-fs #drag-scene{grid-area:scene;position:relative!important;height:auto!important;min-height:0!important;border:0!important;border-radius:12px!important;margin:0!important}",
+"body.race-fs #drag-progress{grid-area:progress;margin:0!important}",
+"body.race-fs #drag-msg{grid-area:msg;margin:0!important;min-height:0!important;max-height:16dvh;overflow:auto;background:rgba(10,14,22,.82);border:1px solid #232833;border-radius:10px;padding:6px 12px;text-shadow:0 2px 10px #000;scrollbar-width:thin}",
+"body.race-done #drag-msg{max-height:40dvh;text-align:left!important}",
+"body.race-fs #drag-dash{grid-area:dash;display:flex!important;margin:0!important;min-width:0}",
+"body.race-fs .fs-rpm{grid-area:rpm;height:22px!important;margin:0!important}",
+"body.race-fs .fs-ctrl{grid-area:ctrl;height:16px!important;margin:0!important}",
+// !important on size: inline width:100% must never win again (the v126 bug)
+"body.race-fs #drag-btn{grid-area:shift;width:100%!important;height:100%!important;min-height:96px;margin:0!important;font-size:30px!important;font-weight:900;border-radius:20px;touch-action:manipulation}",
+"body.race-fs #nos-btn{grid-area:nos;width:100%!important;height:100%!important;min-height:96px;margin:0!important;font-size:20px!important;font-weight:900;border-radius:20px;touch-action:manipulation}",
+"body.race-done #nos-btn{display:none!important}",
+"#fs-hint{display:none}",
+"body.race-fs #fs-hint{grid-area:hint;display:block!important;text-align:center;color:#8a93a3;font-size:12.5px;font-weight:700;letter-spacing:.4px}",
+"body.race-fs #fs-hint b{color:#f5c542;background:#141922;border:1px solid #2a3038;border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-family:ui-monospace,monospace}",
+// portrait phones: deck stacks, buttons share one row, no hint bar
+"@media (orientation:portrait){body.race-fs #drag-body{grid-template-columns:1fr 1fr;grid-template-rows:minmax(140px,1fr) auto auto auto auto auto auto;grid-template-areas:'scene scene' 'progress progress' 'msg msg' 'dash dash' 'rpm rpm' 'ctrl ctrl' 'nos shift'}body.race-fs #fs-hint{display:none!important}body.race-fs #drag-btn{font-size:24px!important;min-height:92px}body.race-fs #nos-btn{font-size:16px!important;min-height:92px}body.race-fs #drag-msg{max-height:14dvh}body.race-done #drag-msg{max-height:34dvh}}",
+// short landscape (phone sideways / small laptop): compact deck, scene keeps room
+"@media (orientation:landscape) and (max-height:560px){body.race-fs #drag-body{gap:5px 10px;padding:8px!important;grid-template-columns:minmax(150px,230px) minmax(0,1fr) minmax(170px,260px)}body.race-fs #drag-btn{font-size:23px!important;min-height:72px}body.race-fs #nos-btn{font-size:16px!important;min-height:72px}body.race-fs #drag-msg{max-height:12dvh;padding:4px 10px}body.race-done #drag-msg{max-height:36dvh}body.race-fs #fs-hint{font-size:11px}}"
 ].join("\n");
 document.head.appendChild(st);
 function el(id){return document.getElementById(id);}
@@ -34,11 +51,16 @@ function tag(){
  ["drag-scene","drag-progress","drag-dash","drag-msg","drag-btn","nos-btn"].forEach(function(id){
   var n=el(id); if(n&&n.parentElement===db) n.classList.add("fs-keep");
  });
- var rpm=el("drag-rpm"); if(rpm&&rpm.parentElement){rpm.parentElement.classList.add("fs-keep","fs-rpm");}
- var cf=el("ctrl-fill"); if(cf&&cf.parentElement){cf.parentElement.classList.add("fs-keep","fs-ctrl");}
+ var rpm=el("drag-rpm"); if(rpm&&rpm.parentElement&&rpm.parentElement.parentElement===db){rpm.parentElement.classList.add("fs-keep","fs-rpm");}
+ var cf=el("ctrl-fill"); if(cf&&cf.parentElement&&cf.parentElement.parentElement===db){cf.parentElement.classList.add("fs-keep","fs-ctrl");}
+ if(!el("fs-hint")){
+  var hint=document.createElement("div"); hint.id="fs-hint"; hint.className="fs-keep";
+  hint.innerHTML="<b>SPACE</b> stage / launch / shift &nbsp;·&nbsp; <b>N</b> nitrous &nbsp;·&nbsp; <b>ESC</b> exit race &nbsp;·&nbsp; <b>F</b> fullscreen &nbsp;·&nbsp; controller / wheel ready";
+  db.appendChild(hint);
+ }
  if(!el("fs-toggle")&&card&&card.parentElement){
   var b=document.createElement("button"); b.id="fs-toggle"; b.type="button";
-  b.textContent="⛶ FULLSCREEN RACE — wheel / controller / keyboard ready";
+  b.textContent="⛶ FULLSCREEN RACE — SPACE shift · N nitrous · wheel / controller ready";
   b.addEventListener("click",function(){enter(true);});
   card.parentElement.insertBefore(b,card);
  }
@@ -49,7 +71,7 @@ function tag(){
  }
 }
 function enter(requestFs){
- tag(); document.body.classList.add("race-fs");
+ tag(); document.body.classList.add("race-fs"); document.body.classList.remove("race-done");
  if(exitTimer){clearTimeout(exitTimer);exitTimer=null;}
  if(requestFs||KIOSK){
   try{var p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); if(p&&p.catch)p.catch(function(){});}catch(e){}
@@ -57,7 +79,7 @@ function enter(requestFs){
  }
 }
 function exit(){
- document.body.classList.remove("race-fs");
+ document.body.classList.remove("race-fs"); document.body.classList.remove("race-done");
  if(exitTimer){clearTimeout(exitTimer);exitTimer=null;}
  try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();}catch(e){}
  try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(e){}
@@ -65,31 +87,43 @@ function exit(){
 function isFs(){return document.body.classList.contains("race-fs");}
 function pressMain(){var b=el("drag-btn"); if(b)b.click();}
 function pressNos(){var b=el("nos-btn"); if(b&&b.style.display!=="none")b.click();}
-// Enter on staging, exit after timeslip/foul (slip stays readable, then auto-exit; EXIT anytime, RACE AGAIN re-enters)
+// Enter on staging, exit after timeslip/foul (slip stays readable in its own
+// grid row, controls never covered; EXIT anytime, RACE AGAIN re-enters)
 document.addEventListener("click",function(e){
  var t=e.target;
  if(t&&t.id==="drag-btn"&&/STAGE|RACE AGAIN/.test(t.textContent||"")) enter(KIOSK||window.innerWidth>=900);
  if(t&&t.id==="rematch-btn") enter(KIOSK);
+ // a focused button + SPACE would re-click on keyup: drop focus in the deck
+ if(isFs()&&t&&(t.id==="drag-btn"||t.id==="nos-btn")&&t.blur) t.blur();
 },true);
 var obs=new MutationObserver(function(){
  tag();
  if(!isFs())return;
  var m=el("drag-msg"), b=el("drag-btn");
  var done=(m&&/TIMESLIP/.test(m.textContent||""))||(b&&/RACE AGAIN/.test(b.textContent||"")&&m&&/RED LIGHT/.test(m.textContent||""));
- if(done&&!exitTimer){exitTimer=setTimeout(exit,15000);}
+ if(done){
+  if(!document.body.classList.contains("race-done")){document.body.classList.add("race-done"); if(m)m.scrollTop=0;}
+  if(!exitTimer){exitTimer=setTimeout(exit,20000);}
+ }
 });
 function boot(){
  tag();
  var db=el("drag-body"); if(db)obs.observe(db,{childList:true,subtree:true,characterData:true});
+ // Capture phase + stop: in fullscreen WE own race keys. index.html has its
+ // own Space/N handler; without this, one laptop keypress shifted twice.
  document.addEventListener("keydown",function(e){
-  if(e.repeat)return;
   var tagName=(e.target&&e.target.tagName)||"";
   if(/INPUT|SELECT|TEXTAREA/.test(tagName))return;
-  if(e.code==="Space"||e.code==="ArrowUp"||e.code==="Enter"){e.preventDefault();pressMain();}
-  else if(e.code==="KeyN"||e.code==="ShiftLeft"||e.code==="ShiftRight"){e.preventDefault();pressNos();}
-  else if(e.code==="Escape"&&isFs())exit();
-  else if(e.code==="KeyF")enter(true);
- });
+  if(e.code==="KeyF"&&!isFs()){enter(true);return;}
+  if(!isFs())return; // outside fullscreen, index.html's handler is the one
+  if(e.code==="Escape"){e.preventDefault();e.stopImmediatePropagation();exit();return;}
+  if(e.repeat){ if(e.code==="Space")e.preventDefault(); return; }
+  if(e.code==="Space"||e.code==="ArrowUp"||e.code==="Enter"){e.preventDefault();e.stopImmediatePropagation();pressMain();}
+  else if(e.code==="KeyN"||e.code==="ShiftLeft"||e.code==="ShiftRight"){e.preventDefault();e.stopImmediatePropagation();pressNos();}
+ },true);
+ document.addEventListener("keyup",function(e){
+  if(isFs()&&e.code==="Space"){e.preventDefault();e.stopImmediatePropagation();}
+ },true);
  window.addEventListener("gamepadconnected",function(){if(!padRaf)padLoop();});
  if(navigator.getGamepads&&navigator.getGamepads().some(Boolean))padLoop();
 }
@@ -113,5 +147,5 @@ function padLoop(){
  }
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
-window.__spoolRaceFs={version:126,enter:enter,exit:exit,isFs:isFs,kiosk:KIOSK};
+window.__spoolRaceFs={version:130,enter:enter,exit:exit,isFs:isFs,kiosk:KIOSK};
 })();

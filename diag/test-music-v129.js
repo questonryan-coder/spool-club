@@ -3,7 +3,7 @@ const fs=require('fs'),vm=require('vm');
 let fail=0;const ok=(c,m)=>{console.log((c?'PASS':'FAIL')+' '+m);if(!c)fail++};
 const src=fs.readFileSync('music.js','utf8');
 const html=fs.readFileSync('index.html','utf8'),att=fs.readFileSync('attract.js','utf8'),sw=fs.readFileSync('sw.js','utf8');
-ok(/spoolclub-v129/.test(sw)&&sw.includes("'./music.js'"),'SW v129 caches music.js');
+ok(/spoolclub-v1[0-9][0-9]/.test(sw)&&sw.includes("'./music.js'"),'SW v129 caches music.js');
 ok(html.includes('<script src="music.js"></script>'),'index loads music.js');
 ok((html.match(/__spoolMusic\.duck/g)||[]).length===3,'duck hooks: engine/shift/nitrous');
 ok(att.includes('__spoolMusic.attractCue'),'attract exhibition cue hook');
