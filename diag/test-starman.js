@@ -2,7 +2,7 @@
 const fs = require("fs");
 const src = fs.readFileSync("index.html", "utf8");
 const a = src.indexOf("var smTimer=null;");
-const b = src.indexOf("function onTap(){");
+const b = src.indexOf("function onTap(ev){");
 if (a < 0 || b < 0 || b <= a) { console.error("SLICE FAIL", a, b); process.exit(1); }
 const code = 'var starman=load("spoolclub_starman",{races:0,seen:0,caught:false,caughtOn:""});\n' + src.slice(a, b);
 
