@@ -1,5 +1,5 @@
 // Spool Club service worker — fresh drops daily, media cached for speed and offline.
-const CACHE = 'spoolclub-v147';
+const CACHE = 'spoolclub-v154';
 const SHELL = ['./', './index.html', './cars.js', './cloudsave.js', './leaderboard.js', './attract.js', './polish.js', './racefs.js', './xbox.js', './music.js', './physics.js', './sfx.js', './device.js', './store.js', './watch.html', './privacy.html', './terms.html', './art/qr-spoolclub.png', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/icon-144.png', './art/hero.jpg'];
 self.addEventListener('install', function(e){
@@ -8,7 +8,7 @@ self.addEventListener('install', function(e){
 self.addEventListener('activate', function(e){
   e.waitUntil(caches.keys().then(function(ks){
     return Promise.all(ks.filter(function(k){ return k !== CACHE; }).map(function(k){ return caches.delete(k); }));
-  }).then(function(){ return self.clients.claim(); }));
+  }).then(function(){ if(self.registration.navigationPreload) self.registration.navigationPreload.enable().catch(function(){}); return self.clients.claim(); }));
 });
 self.addEventListener('fetch', function(e){
   if (e.request.method !== 'GET') return;

@@ -197,10 +197,10 @@ function nextRace(){
 }
 function drawRace(now){
   if(state!=="race"||!race) return;
-  var W=root.clientWidth,H=root.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1);
+  var W=root.clientWidth,H=root.clientHeight,dpr=Math.max(1,Math.min(2,window.devicePixelRatio||1,Math.sqrt(2600000/Math.max(1,W*H))));
   if(cv.width!==W*dpr||cv.height!==H*dpr){ cv.width=W*dpr; cv.height=H*dpr; }
   ctx.setTransform(dpr,0,0,dpr,0,0);
-  ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high";
+  ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality=dpr>1.5?"medium":"high";
   // sky + crowd band
   var sky=ctx.createLinearGradient(0,0,0,H);
   sky.addColorStop(0,"#0a1020"); sky.addColorStop(.55,"#101827"); sky.addColorStop(1,"#05070c");

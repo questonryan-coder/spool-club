@@ -115,7 +115,7 @@ function render(msg){
       h += '<p style="font-size:13.5px;margin:0 0 8px">Signed in as <b>' + s.email + '</b> — progress syncs to the cloud automatically.</p>';
       h += '<button id="cs-signout" style="min-height:44px;padding:0 16px;border-radius:10px">Sign out</button>';
     } else {
-      h += '<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="cs-email" type="email" placeholder="you@email.com" style="flex:1;min-width:200px;min-height:44px;border-radius:10px;padding:0 12px;background:#0b0f16;color:#fff;border:1px solid #2a3342">';
+      h += '<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="cs-email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" aria-label="Email for cloud save sign-in link" placeholder="you@email.com" style="flex:1;min-width:200px;min-height:44px;border-radius:10px;padding:0 12px;background:#0b0f16;color:#fff;border:1px solid #2a3342">';
       h += '<button id="cs-signin" style="min-height:44px;padding:0 16px;border-radius:10px;background:#2f7df6;color:#fff;border:0;font-weight:700">Email me a sign-in link</button></div>';
       h += '<p style="color:#9fb0c3;font-size:12.5px;margin:6px 0 0">No password. Sign in on any device and your garage follows you.</p>';
     }

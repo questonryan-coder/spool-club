@@ -82,7 +82,7 @@ function render(msg){
   if (signedIn) {
     var myName = names[s.user_id] || "";
     h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">' +
-      '<input id="lb-name" maxlength="24" placeholder="Your racer name" value="' + esc(myName) + '" style="flex:1;min-width:160px;min-height:44px;border-radius:10px;padding:0 12px;background:#0b0f16;color:#fff;border:1px solid #2a3342">' +
+      '<input id="lb-name" maxlength="24" autocomplete="nickname" enterkeyhint="done" aria-label="Your racer name" placeholder="Your racer name" value="' + esc(myName) + '" style="flex:1;min-width:160px;min-height:44px;border-radius:10px;padding:0 12px;background:#0b0f16;color:#fff;border:1px solid #2a3342">' +
       '<button id="lb-save-name" style="min-height:44px;padding:0 16px;border-radius:10px;background:#2f7df6;color:#fff;border:0;font-weight:700">Save name</button></div>' +
       '<p style="color:#9fb0c3;font-size:12.5px;margin:6px 0 0">Your best quarter posts automatically after every race. Only your racer name shows — never your email.</p>';
   } else {
