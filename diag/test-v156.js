@@ -102,5 +102,12 @@ ok(index.includes('dash shows the finished run'), 'dash keeps final values');
 ok(fs.readFileSync(path.join(root, 'sw.js'), 'utf8').includes('spoolclub-v156'), 'SW v156');
 ok(!index.includes('?v=155') && !fs.readFileSync(path.join(root, 'cars.js'), 'utf8').includes('?v=155'), 'art refs v156');
 
+
+ok(index.includes('TWO-BUTTON CONTROL LAW'), 'two-button control law documented in code');
+ok(index.includes('ev.code==="Space"||(live&&ev.code==="ArrowUp")'), 'SHIFT = Space / ArrowUp in race');
+ok(index.includes('ev.code==="KeyN"||(live&&ev.code==="ArrowRight")'), 'NITROUS = N / ArrowRight in race');
+ok(index.includes('PRESS START — ENTER THE CLUB'), 'arcade PRESS START framing');
+ok(racefs.includes('controller A=SHIFT B=NITROUS'), 'controller map labelled');
+
 console.log(`\n${pass} pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);

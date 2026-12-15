@@ -77,7 +77,7 @@ function tag(){
  var cfW=db.querySelector(".ctrlwrap"); if(cfW&&cfW.parentElement===db){cfW.classList.add("fs-keep","fs-ctrl");}
  if(!el("fs-hint")){
   var hint=document.createElement("div"); hint.id="fs-hint"; hint.className="fs-keep";
-  hint.innerHTML="<b>SPACE</b> stage / launch / shift &nbsp;·&nbsp; <b>N</b> nitrous &nbsp;·&nbsp; <b>ESC</b> exit race &nbsp;·&nbsp; <b>F</b> fullscreen &nbsp;·&nbsp; controller / wheel ready";
+  hint.innerHTML="<b>SPACE / ↑</b> SHIFT (burnout · launch · shift) &nbsp;·&nbsp; <b>N / →</b> NITROUS &nbsp;·&nbsp; <b>ENTER</b> start / rematch &nbsp;·&nbsp; <b>↑↓</b> menus &nbsp;·&nbsp; <b>ESC</b> exit &nbsp;·&nbsp; controller A=SHIFT B=NITROUS";
   db.appendChild(hint);
  }
  if(!el("fs-toggle")&&card&&card.parentElement){
@@ -149,8 +149,9 @@ function boot(){
   if(!isFs())return; // outside fullscreen, index.html's handler is the one
   if(e.code==="Escape"){e.preventDefault();e.stopImmediatePropagation();exit();return;}
   if(e.repeat){ if(e.code==="Space")e.preventDefault(); return; }
-  if(e.code==="Space"||e.code==="ArrowUp"||e.code==="Enter"){e.preventDefault();e.stopImmediatePropagation();pressMain();}
-  else if(e.code==="KeyN"||e.code==="ShiftLeft"||e.code==="ShiftRight"){e.preventDefault();e.stopImmediatePropagation();pressNos();}
+  if(e.code==="Space"||e.code==="ArrowUp"){e.preventDefault();e.stopImmediatePropagation();pressMain();}
+  else if(e.code==="Enter"){var bb=el("drag-btn"); if(bb&&/STAGE|RACE AGAIN/.test(bb.textContent||"")){e.preventDefault();e.stopImmediatePropagation();pressMain();}}
+  else if(e.code==="KeyN"||e.code==="ArrowRight"||e.code==="ShiftLeft"||e.code==="ShiftRight"){e.preventDefault();e.stopImmediatePropagation();pressNos();}
  },true);
  document.addEventListener("keyup",function(e){
   if(isFs()&&e.code==="Space"){e.preventDefault();e.stopImmediatePropagation();}

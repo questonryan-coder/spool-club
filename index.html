@@ -379,7 +379,7 @@ button:disabled{filter:grayscale(.85);opacity:.42!important}
  <div class="ui" id="intro-ui">
   <div class="logo">SPOOL CLUB</div>
   <p>One legendary twin-turbo car drops every day.<br>Welcome to the club.</p>
-  <button type="button" id="enter-btn">▶ ENTER THE CLUB</button>
+  <button type="button" id="enter-btn">▶ PRESS START — ENTER THE CLUB</button>
   <p style="margin-top:12px;color:var(--mut);font-size:12.5px">The welcome runs about 10 seconds — then you're in.</p>
  </div>
 </div>
@@ -2231,7 +2231,7 @@ button:disabled{filter:grayscale(.85);opacity:.42!important}
    h+='</div>';
    h+='<div class="rpmwrap"><div style="position:relative;height:16px;background:#0d1015;border:1px solid #232833;border-radius:8px;overflow:hidden;margin-bottom:6px"><div id="drag-zone" style="position:absolute;left:'+lz[0]+'%;width:'+(lz[1]-lz[0])+'%;top:0;bottom:0;background:repeating-linear-gradient(45deg,rgba(55,214,122,.55) 0 6px,rgba(55,214,122,.18) 6px 12px)"></div><div id="drag-rpm" style="height:100%;width:0%;background:linear-gradient(90deg,#2e7cf6,#37d67a,#f5c542,#e5484d)"></div><div id="nos-zone" style="position:absolute;top:0;bottom:0;border-left:3px solid #ff9d5c;border-right:3px solid #ff9d5c;background:repeating-linear-gradient(45deg,rgba(255,157,92,.55) 0 5px,rgba(255,157,92,.22) 5px 10px);box-shadow:0 0 12px rgba(255,157,92,.8);display:none"></div></div>';
    h+='<div style="font-size:12px;color:var(--mut);margin-bottom:12px"><span id="drag-rpmlab">'+(pick.bike?'🏍️ WHEELIE LAUNCH ZONE \u2014 narrow! Center it for the perfect wheelie bonus, overcook it and you loop':'LAUNCH ZONE \u2014 hold your revs in the green, launch on green')+'</span></div></div>';
-   h+='<div class="ctrlwrap"><div style="display:flex;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:700;color:var(--mut);margin-bottom:3px"><span id="ctrl-label">🎛️ CONTROLS</span><span id="ctrl-val"></span></div>';
+   h+='<div class="ctrlwrap"><div style="display:flex;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:700;color:var(--mut);margin-bottom:3px"><span id="ctrl-label">🎛️ SPACE/↑ SHIFT · N/→ NITROUS</span><span id="ctrl-val"></span></div>';
    h+='<div style="position:relative;height:14px;background:#0d1015;border:1px solid #232833;border-radius:8px;overflow:hidden;margin-bottom:10px"><div id="ctrl-zone" style="position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,rgba(245,197,66,.65) 0 6px,rgba(245,197,66,.2) 6px 12px);display:none"></div><div id="ctrl-fill" style="height:100%;width:0%;background:#2a3038;transition:width .08s linear"></div></div></div>';
    h+='<div id="drag-msg" aria-live="polite" style="text-align:center;min-height:24px;font-size:15.5px;margin-bottom:12px">'+(msg||'')+'</div>';
    h+='<button id="drag-btn" class="btn-collect" style="width:100%">\u{1F3C1} STAGE IT</button>';
@@ -3076,15 +3076,30 @@ button:disabled{filter:grayscale(.85);opacity:.42!important}
   try{ var links={}; document.querySelectorAll("#jumpbar a").forEach(function(a){ links[a.getAttribute("href").slice(1)]=a; });
    var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ Object.keys(links).forEach(function(k){ links[k].classList.toggle("active",k===en.target.id); }); } }); },{rootMargin:"-30% 0px -55% 0px"});
    Object.keys(links).forEach(function(id){ var t=el2(id); if(t) io.observe(t); }); }catch(e){}
-  // keyboard drag controls: Space = stage/launch/shift, N = nitrous
+  // TWO-BUTTON CONTROL LAW (owner Dec 15): SHIFT + NITROUS are the only race
+  // buttons. SHIFT (Space / ArrowUp in race / tap / controller A) does burnout
+  // tap, launch tap and every shift — one arcade button through the sequence.
+  // NITROUS = N / ArrowRight in race / tap / controller B. Gas is automatic,
+  // no steering (drag strip). Up/Down scroll menus + car selection when not
+  // racing (native scroll + xbox.js d-pad nav). Enter = start/rematch.
+  // Esc = back/exit (racefs deck + modal handlers own their Esc).
   document.addEventListener("keydown",function(ev){
    var tag=(ev.target&&ev.target.tagName)||"";
-   if(tag==="INPUT"||tag==="SELECT"||tag==="TEXTAREA"||tag==="BUTTON") return; if(ev.target&&ev.target.closest&&ev.target.closest(".mini[data-cid],#car-modal")) return;
+   if(tag==="INPUT"||tag==="SELECT"||tag==="TEXTAREA") return;
+   if(ev.target&&ev.target.closest&&ev.target.closest(".mini[data-cid],#car-modal")) return;
+   var live=document.body.classList.contains("race-live");
+   if((ev.code==="ArrowUp"||ev.code==="ArrowDown")&&!live) return; // menu scroll/nav
    var db=el2("drag-body"); if(!db) return;
    var r=db.getBoundingClientRect();
-   if(r.bottom<0||r.top>window.innerHeight) return;
-   if(ev.code==="Space"){ ev.preventDefault(); var b=el2("drag-btn"); if(b) b.click(); }
-   else if(ev.key==="n"||ev.key==="N"){ var nb=el2("nos-btn"); if(nb&&nb.style.display!=="none") nb.click(); }
+   if(!live&&(r.bottom<0||r.top>window.innerHeight)) return;
+   if(ev.repeat&&(ev.code==="Space"||ev.code==="ArrowUp")){ ev.preventDefault(); return; }
+   if(ev.code==="Space"||(live&&ev.code==="ArrowUp")){ ev.preventDefault(); var b=el2("drag-btn"); if(b) b.click(); }
+   else if(ev.code==="KeyN"||(live&&ev.code==="ArrowRight")){ ev.preventDefault(); var nb=el2("nos-btn"); if(nb&&nb.style.display!=="none") nb.click(); }
+   else if(ev.code==="Enter"&&!live){ var rm=el2("rematch-btn"), b2=el2("drag-btn");
+     if(rm){ ev.preventDefault(); rm.click(); }
+     else if(b2&&/STAGE IT|RACE AGAIN/.test(b2.textContent||"")){ ev.preventDefault(); b2.click(); } }
+   else if(ev.code==="Escape"&&live&&!document.body.classList.contains("race-fs")){
+     var fx=el2("fs-exit"); if(fx&&fx.offsetParent!==null) fx.click(); }
   });
  })();
 
