@@ -40,7 +40,7 @@ st.textContent=[
 "#dev-banner{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:120;background:#11161f;border:1px solid #f5c542;border-radius:16px;padding:14px;color:#eef2f8;display:none;box-shadow:0 18px 50px rgba(0,0,0,.55)}",
 "#dev-banner button{min-height:46px;border-radius:11px;font-weight:900;padding:8px 14px;cursor:pointer}",
 "#dev-keys{position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:110;background:#0d1015;border:1px solid #2a3038;color:#8a93a3;border-radius:10px;min-height:44px;padding:6px 12px;cursor:pointer;font-weight:800}",
-"#dev-keys-panel{position:fixed;right:12px;bottom:66px;z-index:121;background:#11161f;border:1px solid #f5c542;border-radius:16px;padding:16px;color:#eef2f8;display:none;max-width:320px}",
+"#dev-keys-panel{position:fixed;right:12px;bottom:66px;z-index:121;background:#11161f;border:1px solid #f5c542;border-radius:16px;padding:16px;color:#eef2f8;display:none;max-width:min(92vw,360px);max-height:82dvh;overflow:auto}",
 "#dev-keys-panel button{min-height:46px;border-radius:11px;font-weight:900;padding:8px 12px;cursor:pointer;margin:4px 0;width:100%}",
 "#dev-car{position:fixed;inset:0;z-index:200;background:#05070d;color:#eef2f8;display:none;align-items:center;justify-content:center;text-align:center;padding:24px}",
 "#dev-car button{min-height:56px;border-radius:14px;font-weight:900;padding:12px 20px;cursor:pointer;margin:6px}"
@@ -58,37 +58,106 @@ function measureHz(t){
 }
 try{requestAnimationFrame(measureHz);}catch(e){}
 
-// ---------- key remapping (laptop) ----------
-var keys=lsGet("spoolclub_device_keys",{shift:"Space",nos:"KeyN"});
-if(!keys.shift)keys.shift="Space"; if(!keys.nos)keys.nos="KeyN";
-var capturing=null;
+// ---------- key remapping (PC/laptop + arcade box) v158 ----------
+// 4-button law: SELECT UP / SELECT DOWN / SHIFT / NITROUS + START/BACK.
+// Every action rebindable; defaults + always-on arcade-box alternates below.
+var KEY_DEFAULTS={up:"ArrowUp",down:"ArrowDown",shift:"Space",nos:"KeyN",start:"Enter",back:"Escape"};
+var KEY_ALTS={up:["KeyW"],down:["KeyS"],shift:["ShiftLeft","ShiftRight","KeyQ"],nos:["ArrowRight","KeyA"],start:["NumpadEnter"],back:["Backspace"]};
+// $45 Etsy 4-button keypad fixed keys A/S/Q/W work out of the box:
+// W=SELECT UP, S=SELECT DOWN, Q=SHIFT (top), A=NITROUS (below Q) — mirrors panel.
+var KEY_LABELS={up:"▲ SELECT UP",down:"▼ SELECT DOWN",shift:"⬆ SHIFT",nos:"🔥 NITROUS",start:"▶ START",back:"◀ BACK"};
+var keys=lsGet("spoolclub_device_keys",{});
+Object.keys(KEY_DEFAULTS).forEach(function(a){ if(!keys[a]||typeof keys[a]!=="string") keys[a]=KEY_DEFAULTS[a]; });
+var capturing=null,keyMsg="";
+function keyName(c){ return {Space:"Space",ArrowUp:"↑",ArrowDown:"↓",ArrowLeft:"←",ArrowRight:"→",ShiftLeft:"Shift (L)",ShiftRight:"Shift (R)",Enter:"Enter",NumpadEnter:"Enter (pad)",Escape:"Esc",Backspace:"Backspace"}[c]||c.replace(/^Key/,"").replace(/^Digit/,"").replace(/^Numpad/,"Pad "); }
+function actionFor(code){
+ // primary bindings win over alternates; ArrowUp during race = SHIFT (prompt law)
+ var live=document.body.classList.contains("race-live");
+ if(live&&code==="ArrowUp"&&keys.up==="ArrowUp") return "shift";
+ var acts=Object.keys(KEY_DEFAULTS);
+ for(var i=0;i<acts.length;i++) if(keys[acts[i]]===code) return acts[i];
+ for(var j=0;j<acts.length;j++) if(KEY_ALTS[acts[j]].indexOf(code)>=0) return acts[j];
+ return null;
+}
+function setKey(action,code){
+ if(!KEY_DEFAULTS[action]||!code) return {ok:false,msg:"Unknown action"};
+ if(code==="Tab"||/^F\d+$/.test(code)||code.indexOf("Meta")===0) return {ok:false,msg:keyName(code)+" is reserved by the browser — pick another key."};
+ var acts=Object.keys(KEY_DEFAULTS);
+ for(var i=0;i<acts.length;i++){ var a=acts[i];
+  if(a!==action&&keys[a]===code) return {ok:false,msg:keyName(code)+" already runs "+KEY_LABELS[a]+" — rebind that first, or pick another key."};
+ }
+ keys[action]=code; lsSet("spoolclub_device_keys",keys);
+ return {ok:true,msg:KEY_LABELS[action]+" → "+keyName(code)};
+}
+function resetKeys(){ keys=JSON.parse(JSON.stringify(KEY_DEFAULTS)); lsSet("spoolclub_device_keys",keys); keyMsg="Defaults restored."; paintKeys(); }
 function press(id){var b=el(id);if(b&&b.style.display!=="none"){b.click();return true;}return false;}
+function deckInView(){ var db=el("drag-body"); if(!db) return false; var r=db.getBoundingClientRect(); return r.bottom>0&&r.top<window.innerHeight; }
+function selectMove(dir){
+ var list=Array.prototype.slice.call(document.querySelectorAll("button,a[href],select,input,[tabindex]"))
+  .filter(function(n){return n.offsetParent!==null&&!n.disabled&&n.style.display!=="none"&&n.id!=="dev-keys";});
+ if(!list.length)return;
+ var i=list.indexOf(document.activeElement);
+ var n=list[(i+dir+list.length)%list.length]||list[0];
+ n.focus(); n.scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+function doAction(act,e){
+ var live=document.body.classList.contains("race-live");
+ if(act==="up"||act==="down"){ if(!live) selectMove(act==="up"?-1:1); return true; }
+ if(act==="shift"){ if(live||deckInView()) press("drag-btn"); return true; }
+ if(act==="nos"){ if(live||deckInView()) press("nos-btn"); return true; }
+ if(act==="start"){ var rm=el("rematch-btn"),b=el("drag-btn");
+   if(rm&&rm.offsetParent!==null) rm.click();
+   else if(b&&/STAGE IT|RACE AGAIN/.test(b.textContent||"")&&deckInView()) b.click();
+   else if(document.activeElement&&document.activeElement!==document.body) document.activeElement.click();
+   return true; }
+ if(act==="back"){ var fx=el("fs-exit");
+   if(fx&&fx.offsetParent!==null) fx.click();
+   else { var ev=new KeyboardEvent("keydown",{key:"Escape",code:"Escape",bubbles:true}); ev.__spoolSynthetic=true; document.dispatchEvent(ev); }
+   return true; }
+ return false;
+}
 document.addEventListener("keydown",function(e){
  document.body.classList.add("dev-kb");
+ if(e.__spoolSynthetic) return;
  var tag=(e.target&&e.target.tagName)||"";
  if(/INPUT|SELECT|TEXTAREA/.test(tag))return;
  if(capturing){
   e.preventDefault();e.stopImmediatePropagation();
-  if(e.code!=="Escape"){keys[capturing]=e.code;lsSet("spoolclub_device_keys",keys);}
+  if(e.code!=="Escape"){ var r=setKey(capturing,e.code); keyMsg=r.msg; }
   capturing=null;paintKeys();return;
  }
  if(isCar&&!carParked)return;
- // Custom keys only; defaults stay with racefs/index handlers (no double-fire).
- if(e.code===keys.shift&&keys.shift!=="Space"){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)press("drag-btn");}
- else if(e.code===keys.nos&&keys.nos!=="KeyN"){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)press("nos-btn");}
+ var act=actionFor(e.code);
+ if(!act) return;
+ // SELECT arrows in menus: only claim when a keyboard user is navigating
+ // (focus in page) or race deck visible — never hijack plain page scroll cold.
+ if((act==="up"||act==="down")&&!document.body.classList.contains("race-live")
+    &&(document.activeElement===document.body||!document.activeElement)
+    &&!deckInView()) return;
+ e.preventDefault();e.stopImmediatePropagation();
+ if(!e.repeat) doAction(act,e);
 },true);
 var keysBtn,keysPanel;
 function paintKeys(){
  if(!keysPanel)return;
- keysPanel.innerHTML="<b>⌨ Race keys</b><div style='color:#8a93a3;font-size:13px;margin:6px 0'>Tap a row, then press the new key. Esc cancels.</div>"+
- "<button data-k='shift'>SHIFT — "+keys.shift+"</button><button data-k='nos'>NITROUS — "+keys.nos+"</button>"+
- "<button data-k='reset'>Reset panel: Space/Shift = SHIFT, N/→ = NITROUS, ↑↓ SELECT, Enter START</button><div style='color:#8a93a3;font-size:12px'>Display "+hz+" Hz detected</div>";
+ var rows=Object.keys(KEY_DEFAULTS).map(function(a){
+  var alts=KEY_ALTS[a].map(keyName).join(" / ");
+  return "<button data-k='"+a+"' style='text-align:left'>"+KEY_LABELS[a]+" — <b>"+keyName(keys[a])+"</b> <span style='color:#8a93a3;font-weight:600;font-size:12px'>also "+alts+"</span></button>";
+ }).join("");
+ keysPanel.innerHTML="<b>⌨ Controls — PC keys & arcade box</b>"+
+ "<div style='color:#8a93a3;font-size:13px;margin:6px 0'>Tap a row, then press the new key. Esc cancels. Saved on this device + in your save code / cloud save.</div>"+
+ rows+
+ "<button data-k='reset'>Reset to defaults (↑ ↓ · Space · N · Enter · Esc)</button>"+
+ "<div style='color:#f5c542;font-size:13px;min-height:18px'>"+keyMsg+"</div>"+
+ "<div style='color:#8a93a3;font-size:12px'>Arcade box A/S/Q/W works as-is: W/S select, Q shift, A nitrous. Display "+hz+" Hz detected</div>";
  keysPanel.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){
   var k=b.getAttribute("data-k");
-  if(k==="reset"){keys={shift:"Space",nos:"KeyN"};lsSet("spoolclub_device_keys",keys);paintKeys();}
-  else{capturing=k;b.textContent="Press a key…";}
+  if(k==="reset") resetKeys();
+  else{capturing=k;keyMsg="";b.textContent="Press a key for "+KEY_LABELS[k]+"… (Esc cancels)";}
  });});
 }
+window.__spoolKeys={defaults:KEY_DEFAULTS,alts:KEY_ALTS,bindings:function(){return JSON.parse(JSON.stringify(keys));},
+ set:setKey,reset:resetKeys,actionFor:actionFor,keyName:keyName};
 
 // ---------- install prompt (phone): after engagement, dismissible ----------
 var deferred=null;
@@ -179,7 +248,7 @@ function boot(){
  setTimeout(maybeInstall,2500);
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
-window.__spoolDevice={version:144,buzz:buzz,tunePattern:tunePattern,
- state:function(){return{phone:isPhone,tv:isTV,car:isCar,carParked:carParked,hz:hz,keys:{shift:keys.shift,nos:keys.nos},visits:visits};},
+window.__spoolDevice={version:158,buzz:buzz,tunePattern:tunePattern,
+ state:function(){return{phone:isPhone,tv:isTV,car:isCar,carParked:carParked,hz:hz,keys:JSON.parse(JSON.stringify(keys)),visits:visits};},
  moveFocus:moveFocus,setCarLocked:setCarLocked};
 })();

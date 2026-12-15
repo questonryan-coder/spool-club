@@ -77,7 +77,7 @@ function tag(){
  var cfW=db.querySelector(".ctrlwrap"); if(cfW&&cfW.parentElement===db){cfW.classList.add("fs-keep","fs-ctrl");}
  if(!el("fs-hint")){
   var hint=document.createElement("div"); hint.id="fs-hint"; hint.className="fs-keep";
-  hint.innerHTML="<b>SPACE / ↑</b> SHIFT (burnout · launch · shift) &nbsp;·&nbsp; <b>N / →</b> NITROUS &nbsp;·&nbsp; <b>ENTER</b> start / rematch &nbsp;·&nbsp; <b>↑↓</b> menus &nbsp;·&nbsp; <b>ESC</b> exit &nbsp;·&nbsp; controller A=SHIFT B=NITROUS";
+  hint.innerHTML="<b>SPACE / ↑ / Q</b> SHIFT (burnout · launch · shift) &nbsp;·&nbsp; <b>N / → / A</b> NITROUS &nbsp;·&nbsp; <b>ENTER</b> start / rematch &nbsp;·&nbsp; <b>↑↓ / W S</b> select &nbsp;·&nbsp; <b>ESC</b> back &nbsp;·&nbsp; ⌨ Keys button rebinds everything &nbsp;·&nbsp; controller A=SHIFT B=NITROUS";
   db.appendChild(hint);
  }
  if(!el("fs-toggle")&&card&&card.parentElement){
@@ -146,6 +146,7 @@ function boot(){
   var tagName=(e.target&&e.target.tagName)||"";
   if(/INPUT|SELECT|TEXTAREA/.test(tagName))return;
   if(e.code==="KeyF"&&!isFs()){enter(true);return;}
+  if(window.__spoolKeys&&window.__spoolKeys.actionFor(e.code))return; // v158 device.js owns bound/alt keys (incl ArrowUp/Q/A/W/S) in + out of fullscreen
   if(!isFs())return; // outside fullscreen, index.html's handler is the one
   if(e.code==="Escape"){e.preventDefault();e.stopImmediatePropagation();exit();return;}
   if(e.repeat){ if(e.code==="Space"||e.code==="ShiftLeft"||e.code==="ShiftRight")e.preventDefault(); return; }
