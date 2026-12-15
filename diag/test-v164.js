@@ -12,5 +12,5 @@ ok(!index.includes('plate("plate-you",anchor)'),'camPlace plate mismatch removed
 ok(index.includes('body.race-live #drag-btn,body.race-live #nos-btn,body.race-result.cab-inview #drag-btn'),'TAP/STAGE never peek under panel portrait');
 ok(index.includes('max-height:calc(100dvh - var(--cab-h) - 84px)'),'slip fits above panel internal scroll');
 ok(panel.includes('version:7')&&index.includes('panel.js?v=164')&&sw.includes('spoolclub-v164'),'cache-bust v164');
-ok(!index.includes('?v=163')&&!sw.includes('v163'),'no stale versions');
+ok(!index.includes('?v=163')&&!sw.includes('v163')&&!sw.includes('v=163'),'no stale versions incl sw shell');
 console.log(`\n${pass} pass, ${fail} fail`);process.exit(fail?1:0);
