@@ -196,9 +196,11 @@
   .wrap{max-width:1060px}
   .mini-grid{grid-template-columns:repeat(4,1fr)}
  }
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.skip-link{position:absolute;left:-9999px;top:0;background:#f5c542;color:#111;padding:10px 16px;font-weight:800;z-index:999}.skip-link:focus{left:8px;top:8px}:focus-visible{outline:3px solid #f5c542;outline-offset:2px}@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#drop-card">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
 
 <div id="intro">
  <video id="intro-video" src="intro.mp4" poster="art/hero.jpg" playsinline preload="auto"></video>
@@ -513,13 +515,13 @@
  var acorr=(car.auction.correct-arot+3)%3;
  var stakeArmed=false;
  html+='<div class="game"><h3>💰 The Auction Game</h3><p>'+(myst?"What is today\u2019s mystery car worth? The name stays under wraps \u2014 call the money.":esc(car.auction.q))+'</p>';
- if(!played && coins.bal>=10) html+='<button class="opt" id="stake-btn" style="border-color:var(--gold);color:var(--gold);text-align:center;font-weight:800">🎲 STAKE — call it right: +20 · wrong: -10</button>';
+ if(!played && coins.bal>=10) html+='<button class="opt" id="stake-btn" style="border-color:var(--gold);color:var(--gold);text-align:center;font-weight:800">🎯 CONFIDENCE CALL — right: +20 · wrong: -10</button>';
  html+='<div class="opts">';
  ao.forEach(function(o,i){
    var cls="opt"; if(played){ if(i===acorr) cls+=" right"; else if(i===played.pick) cls+=" wrong"; }
    html+='<button class="'+cls+'" data-i="'+i+'" '+(played?"disabled":"")+' >'+esc(o)+'</button>';
  });
- html+='</div><div class="gnote" id="gnote" '+(played?'style="display:block"':'')+'>'+(played?((played.pick===acorr?"✅ Called it. ":"❌ Not quite. ")+(played.stake?(played.pick===acorr?"Bet won: +20 coins. ":"Bet lost: -10 coins. "):"")+(myst?"The answer stays under wraps until the cover comes off.":esc(car.auction.note))):"")+'</div></div>';
+ html+='</div><div class="gnote" id="gnote" '+(played?'style="display:block"':'')+'>'+(played?((played.pick===acorr?"✅ Called it. ":"❌ Not quite. ")+(played.stake?(played.pick===acorr?"Confidence call right: +20 coins. ":"Confidence call missed: -10 coins. "):"")+(myst?"The answer stays under wraps until the cover comes off.":esc(car.auction.note))):"")+'</div></div>';
  html+='</div>';
  document.getElementById("drop-card").innerHTML=html;
  document.getElementById("cycle-note").textContent = di < CARS.length ? ("Season 1 — "+(CARS.length-di)+" cars left in this rotation") : ("Season "+(Math.floor(di/CARS.length)+1)+" — the garage keeps growing");
@@ -534,9 +536,9 @@
    if(pick===acorr) coinSound(); else loseSound();
    document.getElementById("st-coins").textContent=coins.bal;
    document.querySelectorAll("#drop-card .opt[data-i]").forEach(function(x,j){ x.disabled=true; if(j===acorr)x.classList.add("right"); else if(j===pick)x.classList.add("wrong"); });
-   var n=document.getElementById("gnote"); n.style.display="block"; n.textContent=(pick===acorr?"✅ Called it. ":"❌ Not quite. ")+(staked?(pick===acorr?"Bet won: +20 coins. ":"Bet lost: -10 coins. "):"")+(myst?"The answer stays under wraps until the cover comes off.":car.auction.note);
+   var n=document.getElementById("gnote"); n.style.display="block"; n.textContent=(pick===acorr?"✅ Called it. ":"❌ Not quite. ")+(staked?(pick===acorr?"Confidence call right: +20 coins. ":"Confidence call missed: -10 coins. "):"")+(myst?"The answer stays under wraps until the cover comes off.":car.auction.note);
  });});
- var sb=document.getElementById("stake-btn"); if(sb) sb.addEventListener("click",function(){ stakeArmed=!stakeArmed; sb.style.background=stakeArmed?"#2a2103":""; sb.textContent=stakeArmed?"🎲 10 COINS STAKED — pick your answer":"🎲 STAKE — call it right: +20 · wrong: -10"; });
+ var sb=document.getElementById("stake-btn"); if(sb) sb.addEventListener("click",function(){ stakeArmed=!stakeArmed; sb.style.background=stakeArmed?"#2a2103":""; sb.textContent=stakeArmed?"🎯 CONFIDENCE CALL ON — pick your answer":"🎯 CONFIDENCE CALL — right: +20 · wrong: -10"; });
 
 
  // ===== Saturday Double Drop: a second, bonus collectible every Saturday =====
@@ -1825,18 +1827,18 @@
    function modeBtn(m,lab,sub){ var on=p2Mode===m;
     return '<button class="p2-btn" data-p2="'+m+'" style="flex:1 1 30%;min-height:52px;border-radius:10px;cursor:pointer;font-weight:800;font-size:13px;border:1px solid '+(on?'#f5c542':'#2a3038')+';background:'+(on?'#2a2103':'#0d1015')+';color:'+(on?'#f5c542':'#9aa3ad')+'">'+lab+'<br><span style="font-size:10px;font-weight:600">'+sub+'</span></button>'; }
    h+='<div style="background:#0d1015;border:1px solid #2a3038;border-radius:10px;padding:10px 12px;margin-top:10px;text-align:center">';
-   h+='<div style="font-size:11px;letter-spacing:2px;color:#ff9d5c;font-weight:800">⚔️ STAKES &amp; DEPTH · QUARTER MILE</div>';
+   h+='<div style="font-size:11px;letter-spacing:2px;color:#ff9d5c;font-weight:800">⚔️ CHALLENGES &amp; DEPTH · QUARTER MILE</div>';
    h+='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:9px">'
      +modeBtn("reg","REGULATION","endless · lvl "+st.reg.level+" · +"+regPay(st.reg.level)+" / win")
      +modeBtn("streak","STREAK SHOWDOWN","best "+st.streak.best+" · 3/5/8 pays")
-     +modeBtn("wager","WAGER","stake coins · pot pays double")
+     +modeBtn("wager","CHALLENGE","risk earned coins · win double")
      +modeBtn("ghost","GHOST LADDER","2/5/10% faster than your PB")
      +modeBtn("barn","BARN FIND","restore this month\u2019s classic")
      +'</div>';
    if(p2Mode==="reg") h+='<div style="font-size:13px;color:var(--mut);margin-top:8px">Endless quick races, no daily cap. Every win steps the rival quicker (level <b style="color:#f5c542">'+st.reg.level+'</b>, '+st.reg.wins+' career regulation wins). Win pays <b style="color:#f5c542">+'+regPay(st.reg.level)+' coins</b>. Ladder and daily coin stay with standard races.</div>';
    if(p2Mode==="streak") h+='<div style="font-size:13px;color:var(--mut);margin-top:8px">Consecutive wins against rising rivals — one loss (or red light) ends the run. Milestones pay once per run: <b style="color:#f5c542">3 → +10 · 5 → +20 · 8 → +40</b>. Current streak <b style="color:#f5c542">'+st.streak.cur+'</b> · best '+st.streak.best+'.</div>';
    if(p2Mode==="wager"){
-    h+='<div style="font-size:13px;color:var(--mut);margin-top:8px">Stake earned coins against a seeded rival a step quicker than you — winner takes the pot, <b style="color:#f5c542">double your stake</b>. Settled at the stripe; a red light voids it. Record: '+st.wager.wins+'W–'+st.wager.losses+'L · net '+(st.wager.net>=0?'+':'')+st.wager.net+' coins. Balance: <b style="color:#e8ecf1">'+coins.bal+'</b>.</div>';
+    h+='<div style="font-size:13px;color:var(--mut);margin-top:8px">Risk earned coins against a seeded rival a step quicker than you — win and earn <b style="color:#f5c542">double your challenge coins</b>. Settled at the stripe; a red light voids it. Record: '+st.wager.wins+'W–'+st.wager.losses+'L · net '+(st.wager.net>=0?'+':'')+st.wager.net+' coins. Balance: <b style="color:#e8ecf1">'+coins.bal+'</b>.</div>';
     h+='<div style="display:flex;gap:8px;margin-top:8px">'+[5,10,25].map(function(v){ var on=wagerStake===v; return '<button class="wager-btn" data-stake="'+v+'" '+(coins.bal<v?'disabled':'')+' style="flex:1;min-height:44px;border-radius:10px;cursor:pointer;font-weight:800;border:1px solid '+(on?'#f5c542':'#2a3038')+';background:'+(on?'#2a2103':'#0d1015')+';color:'+(coins.bal<v?'#4a5058':(on?'#f5c542':'#9aa3ad'))+'">STAKE '+v+'</button>'; }).join("")+'</div>';
    }
    if(p2Mode==="ghost"){
