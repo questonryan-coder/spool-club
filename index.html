@@ -440,6 +440,12 @@ html{scroll-padding-top:76px}
  body.race-live #drag-btn,body.race-live #nos-btn,body.race-result.cab-inview #drag-btn,body.race-result.cab-inview #nos-btn{display:none!important}
  body.race-result #drag-msg{max-height:calc(100dvh - var(--cab-h) - 84px)!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
  #plate-you{bottom:6px!important;top:auto!important}
+ /* v165 portrait occlusions: plates above tree, keyboard hint off phone, slip last lines clear of panel edge */
+ #plate-riv,#plate-you{z-index:8!important}
+ body.race-result #drag-msg{padding-bottom:26px!important;box-sizing:border-box}
+}
+@media (max-width:700px) and (pointer:coarse){
+ #ctrl-label{display:none!important} /* v165 no keyboard hint on phone */
 }
 </style>
 </head>
@@ -613,8 +619,8 @@ html{scroll-padding-top:76px}
   <div id="sting-sub" style="color:#f5c542;letter-spacing:.14em;font-size:13px;margin-top:3px">IN YOUR GARAGE</div>
  </div>
 </div>
-<script src="cars.js?v=164"></script>
-<script src="physics.js?v=164"></script>
+<script src="cars.js?v=165"></script>
+<script src="physics.js?v=165"></script>
 <script>
 (function(){
  "use strict";
@@ -1824,13 +1830,6 @@ html{scroll-padding-top:76px}
    g.globalAlpha=0.35; var crowdOff2=-((px*ppm*0.18)%180); for(var cx2=crowdOff2-180;cx2<W;cx2+=180) g.drawImage(pat,cx2,30+TY*0.4,180,30+TY*0.12); g.globalAlpha=0.55; for(var cx=crowdOff-180;cx<W;cx+=180) g.drawImage(pat,cx,36+TY*0.4,180,44+TY*0.15); g.globalAlpha=1;
    g.fillStyle="#0a0f1c"; g.fillRect(0,30+TY*0.4,W,6);
    g.fillStyle="rgba(245,197,66,.9)"; g.fillRect(0,36+TY*0.4,W,1.5);
-   // banner strip
-   g.fillStyle="#101623"; g.fillRect(0,74+TY*0.55,W,15);
-   g.fillStyle="#f5c542"; g.font="800 10px system-ui,sans-serif"; g.textBaseline="middle";
-   var btxt="SPOOL CLUB \u2726 DRAG RACER \u2726 QUARTER MILE";
-   var bw=g.measureText(btxt).width, _avail=Math.max(120,W-92);
-   if(bw>_avail){ g.font="800 "+Math.max(7,10*_avail/bw)+"px system-ui,sans-serif"; bw=g.measureText(btxt).width; }
-   g.fillText(btxt,72+Math.max(0,(W-84-bw)/2),82+TY*0.55); /* v163 marquee static fitted, tree lane reserved left, no scroll/overlay */
    // light poles whipping past (every 55 m)
    g.strokeStyle="#2a3448"; g.lineWidth=3;
    var firstPole=Math.floor((px-40)/55)*55;
@@ -1841,6 +1840,13 @@ html{scroll-padding-top:76px}
     g.fillStyle=lg; g.beginPath(); g.arc(lx+15,42+TY*0.4,26,0,7); g.fill();
     g.fillStyle="#fff3d0"; g.fillRect(lx+11,39+TY*0.4,8,4);
    }
+   // banner strip v165 drawn AFTER floodlight poles/glow so letters are never washed out
+   g.fillStyle="rgba(13,18,30,.94)"; g.fillRect(0,74+TY*0.55,W,15);
+   g.fillStyle="#f5c542"; g.font="800 10px system-ui,sans-serif"; g.textBaseline="middle";
+   var btxt="SPOOL CLUB \u2726 DRAG RACER \u2726 QUARTER MILE";
+   var bw=g.measureText(btxt).width, _avail=Math.max(120,W-92);
+   if(bw>_avail){ g.font="800 "+Math.max(7,10*_avail/bw)+"px system-ui,sans-serif"; bw=g.measureText(btxt).width; }
+   g.fillText(btxt,72+Math.max(0,(W-84-bw)/2),82+TY*0.55); /* v163 marquee static fitted, tree lane reserved left, no scroll/overlay */
    // asphalt
    var asp=g.createLinearGradient(0,89+TY*0.55,0,H);
    if(night){ asp.addColorStop(0,"#171c26"); asp.addColorStop(0.5,"#10141d"); asp.addColorStop(1,"#0a0d14"); }
@@ -1865,11 +1871,13 @@ html{scroll-padding-top:76px}
    g.fillStyle="rgba(230,236,245,.30)"; g.fillRect(0,96+TY*0.58,W,2);
    // distance boards
    g.font="800 9.5px system-ui,sans-serif"; g.textAlign="center";
+   var _rivCxA=X(racingNow?px+(rx-px)*1.75:rx); /* v165 boards yield to rival pill */
    for(var bi=0;bi<SPLITS.length;bi++){ var bxx=X(SPLITS[bi][0]); if(bxx<-40||bxx>W+40) continue;
+    g.globalAlpha=Math.abs(bxx-_rivCxA)<86?0.16:1;
     g.fillStyle="#0d1015"; g.strokeStyle="#f5c542"; g.lineWidth=1;
     var tw=g.measureText(SPLITS[bi][1]).width+10;
     g.beginPath(); g.rect(bxx-tw/2,96+TY*0.58,tw,14); g.fill(); g.stroke();
-    g.fillStyle="#f5c542"; g.fillText(SPLITS[bi][1],bxx,103.5+TY*0.58);
+    g.fillStyle="#f5c542"; g.fillText(SPLITS[bi][1],bxx,103.5+TY*0.58); g.globalAlpha=1;
    }
    g.textAlign="left";
    // finish strip + gantry
@@ -1950,7 +1958,7 @@ html{scroll-padding-top:76px}
    // lengths - train huge, kart tiny, car = 1.0 - lane-readable clamps.
    var carBoost=tallScene?1.12:1; var youW=CARW_YOU*PHYS.scaleOf(pick).disp*carBoost, rivW=CARW_RIV*PHYS.scaleOf(rival).disp*carBoost;
    if(G&&phase==="racing"){ drawCar(pick,gx,youBaseY-5,youW,0.30,true);
-    var glx=X(gx); if(glx>-40&&glx<W+40){ g.font="800 9px system-ui,sans-serif"; var _gw=g.measureText("YOUR BEST").width+12; g.fillStyle="rgba(8,11,17,.82)"; g.beginPath(); g.rect(glx-_gw/2,youBaseY-24,_gw,14); g.fill(); g.strokeStyle="rgba(245,197,66,.8)"; g.lineWidth=1; g.stroke(); g.fillStyle="rgba(245,197,66,.95)"; g.textAlign="center"; g.fillText("YOUR BEST",glx,youBaseY-14); g.textAlign="left"; } } /* v164 ghost label pill in near lane at ghost sill, clear of rival */
+    var glx=X(gx); if(glx>-40&&glx<W+40){ g.font="800 10px system-ui,sans-serif"; var _gw=g.measureText("YOUR BEST").width+16; var _glx=glx; if(Math.abs(_glx-X(px))<96) _glx=X(px)+(_glx<X(px)?-96:96); _glx=Math.max(_gw/2+4,Math.min(W-_gw/2-4,_glx)); g.fillStyle="rgba(5,8,13,.96)"; g.beginPath(); g.rect(_glx-_gw/2,youBaseY-52,_gw,17); g.fill(); g.strokeStyle="#f5c542"; g.lineWidth=1.6; g.stroke(); g.fillStyle="#ffe27a"; g.textAlign="center"; g.fillText("YOUR BEST",_glx,youBaseY-40); g.textAlign="left"; } } /* v164 ghost label pill in near lane at ghost sill, clear of rival */
    var rivDrawX=rx;
    if(racingNow) rivDrawX=px+(rx-px)*1.75; // v156 visual separation exaggeration (physics untouched)
    { var _rcx=X(rivDrawX), _maxCx=W-rivW/2-4, _minCx=rivW/2+4;
@@ -1963,7 +1971,7 @@ html{scroll-padding-top:76px}
       far-lane rival roof. */
    var _py=el("plate-you"),_pr=el("plate-riv");
    if(_py){ var _hw=(_py.offsetWidth||140)/2; _py.style.top="auto"; _py.style.bottom="6px"; _py.style.left=Math.max(_hw+6,Math.min(W0-_hw-6,youPos.cx*S))+"px"; }
-   if(_pr){ var _hw2=(_pr.offsetWidth||140)/2,_ph=_pr.offsetHeight||20; _pr.style.bottom="auto"; _pr.style.top=Math.max((91+TY*0.55)*S,(rivBaseY-rivPos.h)*S-_ph-6)+"px" /* never over marquee; short scene pill rides rival body */; _pr.style.left=Math.max(_hw2+6,Math.min(W0-_hw2-6,rivPos.cx*S))+"px"; }
+   if(_pr){ var _hw2=(_pr.offsetWidth||140)/2,_ph=_pr.offsetHeight||20; _pr.style.bottom="auto"; _pr.style.top=Math.max((91+TY*0.55)*S,(rivBaseY-rivPos.h)*S-_ph-6)+"px" /* never over marquee; short scene pill rides rival body */; var _lo=_hw2+(W0<640?58:6),_hi=W0-_hw2-6; _pr.style.left=Math.min(_hi,Math.max(_lo,rivPos.cx*S))+"px"; /* v165 rival pill clamped right of tree at staging, never clipped under it */ }
    if(racingNow&&P.launched&&R.launched&&Math.abs(px-rx)>2.3&&rivPos.cx>-20&&rivPos.cx<W+20){
     var gapY=rivBaseY+16+TY*0.1, gx1=Math.min(youPos.cx,rivPos.cx), gx2=Math.max(youPos.cx,rivPos.cx);
     g.strokeStyle=px>=rx?"rgba(55,214,122,.85)":"rgba(229,72,77,.85)"; g.lineWidth=2;
@@ -2494,8 +2502,8 @@ html{scroll-padding-top:76px}
     else { rows.push([sp2[1],((P.spEst&&P.spEst[sp2[1]])?"~":"")+f(P.sp[sp2[1]],2)+"s",((R.spEst&&R.spEst[sp2[1]])?"~":"")+f(R.sp[sp2[1]],2)+"s"]); if(sp2[1]==="1/8") rows.push(["1/8 MPH",f(P.spM["1/8"],0),f(R.spM["1/8"],0)]); }
    });
    rows.push(["MARGIN",(win?"+":"\u2212")+mov.toFixed(3)+"s",(win?"\u2212":"+")+mov.toFixed(3)+"s"]);
-   var s='<div style="background:#f4f1e8;color:#191919;border-radius:8px;padding:13px 15px;margin:12px 0;font-family:ui-monospace,Menlo,Consolas,monospace;text-align:left;box-shadow:0 4px 18px rgba(0,0,0,.4);border-left:3px dashed #b9b2a0;border-right:3px dashed #b9b2a0">';
-   s+='<div style="text-align:center;font-weight:800;letter-spacing:2px;font-size:13px;border-bottom:2px dashed #999;padding-bottom:6px;margin-bottom:8px">SPOOL CLUB \u00b7 TIMESLIP \u00b7 '+distLab()+'</div>';
+   var s='<div style="background:#f4f1e8;color:#191919;border-radius:8px;padding:13px 15px 22px;margin:12px 0 22px;font-family:ui-monospace,Menlo,Consolas,monospace;text-align:left;box-shadow:0 4px 18px rgba(0,0,0,.4);border-left:3px dashed #b9b2a0;border-right:3px dashed #b9b2a0">';
+   s+='<div style="text-align:center;font-weight:800;letter-spacing:1px;font-size:min(13px,3.3vw);white-space:nowrap;border-bottom:2px dashed #999;padding-bottom:6px;margin-bottom:8px">SPOOL CLUB \u00b7 TIMESLIP \u00b7 '+distLab()+'</div>';
    s+='<table style="width:100%;border-collapse:collapse;font-size:13.5px"><tr><td></td><td style="font-weight:700">YOU<br><span style="font-weight:400;font-size:11.5px">'+esc(pick.name)+'</span></td><td style="font-weight:700;text-align:right">RIVAL<br><span style="font-weight:400;font-size:11.5px">'+esc(rival.name)+'</span></td></tr>';
    rows.forEach(function(r){ s+='<tr><td style="color:#555;padding:2.5px 0">'+r[0]+'</td><td style="padding:2.5px 0">'+r[1]+'</td><td style="text-align:right;padding:2.5px 0">'+r[2]+'</td></tr>'; });
    s+='</table>';
@@ -2517,9 +2525,9 @@ html{scroll-padding-top:76px}
    if(reactMs/1000>R.react+0.12) costs.push("reaction ("+rtFmt()+" vs "+rtFmtR()+")");
    if(window.__dial&&P.doneET>0){ var dd=P.doneET-window.__dial; s+='<div style="font-size:12.5px;border-top:1px dashed #bbb;margin-top:6px;padding-top:5px">\u{1F3AF} DIAL-IN '+window.__dial.toFixed(2)+'s \u00b7 ran '+P.doneET.toFixed(2)+'s \u00b7 '+(Math.abs(dd)<=0.05?'<b style="color:#1a7f37">DEAD ON \u2014 bracket racer!</b>':dd<0?'<b style="color:#c0392b">BREAKOUT by '+Math.abs(dd).toFixed(2)+'s</b>':'off by +'+dd.toFixed(2)+'s')+'</div>'; }
    var rtS=rtSec();
-   s+='<div style="font-size:12px;color:#555">R/T GRADE \u00b7 '+(rtS<0.2?'<b style="color:#1a7f37">ELITE</b>':rtS<0.32?'<b style="color:#1a7f37">SHARP</b>':rtS<0.5?'SOLID':'<b style="color:#c0392b">SLEEPY</b>')+(P.sp["60'"]!==undefined&&R.sp["60'"]!==undefined?' \u00b7 60\' '+(P.sp["60'"]<=R.sp["60'"]?'<b style="color:#1a7f37">you by '+(R.sp["60'"]-P.sp["60'"]).toFixed(2)+'s</b>':'<b style="color:#c0392b">rival by '+(P.sp["60'"]-R.sp["60'"]).toFixed(2)+'s</b>'):'')+'</div>';
+   s+='<div style="font-size:12px;color:#555">R/T GRADE \u00b7 '+(rtS<0.2?'<b style="color:#1a7f37">ELITE reaction</b>'+(launchNote.indexOf("Bogged")>=0?' <b style="color:#c0392b">(launch bogged)</b>':launchNote.indexOf("Wheelspin")>=0?' <b style="color:#c0392b">(wheelspin)</b>':''):rtS<0.32?'<b style="color:#1a7f37">SHARP</b>':rtS<0.5?'SOLID':'<b style="color:#c0392b">SLEEPY</b>')+(P.sp["60'"]!==undefined&&R.sp["60'"]!==undefined?' \u00b7 60\' '+(P.sp["60'"]<=R.sp["60'"]?'<b style="color:#1a7f37">you by '+(R.sp["60'"]-P.sp["60'"]).toFixed(2)+'s</b>':'<b style="color:#c0392b">rival by '+(P.sp["60'"]-R.sp["60'"]).toFixed(2)+'s</b>'):'')+'</div>';
    var grSlip=gearsOf(pick.id,gearsFor(pick));
-   s+='<div style="font-size:12px;color:#555">TUNE \u00b7 '+(loanerMode?"stock (loaner rules)":esc(tuneText(tuneOf(pick.id)))+(grSlip.some(function(r){return r!==0;})?" · GEARS "+esc(gearsText(grSlip)):""))+(rivalWeak()?' \u00b7 RIVAL: '+rivalWeak().lab:'')+' \u00b7 LAUNCH: '+(launchNote.indexOf("Wheelspin")>=0?'<b style="color:#c0392b">wheelspin</b>':(launchNote.indexOf("Perfect")>=0?'<b style="color:#1a7f37">hooked up</b>':'clean'))+'</div>';
+   s+='<div style="font-size:12px;color:#555">TUNE \u00b7 '+(loanerMode?"stock (loaner rules)":esc(tuneText(tuneOf(pick.id)))+(grSlip.some(function(r){return r!==0;})?" · GEARS "+esc(gearsText(grSlip)):""))+(rivalWeak()?' \u00b7 RIVAL: '+rivalWeak().lab:'')+' \u00b7 LAUNCH: '+(launchNote.indexOf("Wheelspin")>=0?'<b style="color:#c0392b">wheelspin</b>':launchNote.indexOf("Bogged")>=0?'<b style="color:#c0392b">bogged</b>':(launchNote.indexOf("Perfect")>=0?'<b style="color:#1a7f37">hooked up</b>':'clean'))+'</div>';
    s+='<div style="font-size:12.5px;border-top:1px dashed #bbb;margin-top:6px;padding-top:5px">'+(costs.length?('WHAT COST YOU \u00b7 '+costs.join(" + ")+'. Clean that up and the slip flips.'):'CLEAN RUN \u00b7 launch, shifts'+(nosNote?' and nitrous':'')+' all on song. That is the slip to chase.')+'</div>';
    s+='<div style="text-align:center;font-weight:800;font-size:14px;border-top:2px dashed #999;margin-top:8px;padding-top:7px">'+(win?"\u{1F3C6} WIN":"\u{1F614} LOSS")+' \u00b7 by '+mov.toFixed(2)+'s ('+lengths.toFixed(1)+' car lengths)</div>';
    var bs=bestSlip[pick.id];
@@ -2847,7 +2855,7 @@ html{scroll-padding-top:76px}
     if(zone){ zone.style.left=sz[0]+"%"; zone.style.width=(sz[1]-sz[0])+"%"; }
     var lab=el("drag-rpmlab"); if(lab) lab.textContent=pick.name+" shift zone \u2014 it tightens every gear";
     var g=el("drag-gear"); if(g) g.textContent="GEAR 1 / "+gearsFor(pick);
-    var m=el("drag-msg"); if(m) m.innerHTML=launchNote+(burnGrade?" · burnout "+burnGrade:"")+" \u2014 GO!"; dragPop("R/T "+rtFmt()+(reactMs<200?" \u2014 ELITE!":reactMs<320?" \u2014 sharp":reactMs<500?"":" \u2014 sleepy"),reactMs<320?"#37d67a":"#f5c542");
+    var m=el("drag-msg"); if(m) m.innerHTML=launchNote+(burnGrade?" · burnout "+burnGrade:"")+" \u2014 GO!"; dragPop("R/T "+rtFmt()+(reactMs<200?(launchNote.indexOf("Bogged")>=0?" \u2014 ELITE reaction, bogged launch":launchNote.indexOf("Wheelspin")>=0?" \u2014 ELITE reaction, wheelspin":" \u2014 ELITE!"):reactMs<320?" \u2014 sharp":reactMs<500?"":" \u2014 sleepy"),reactMs<320?"#37d67a":"#f5c542");
     el("drag-btn").textContent="\u2B06\uFE0F SHIFT!";
     var nb2=el("nos-btn"); if(nb2) nb2.style.display="block";
     roadster.runs=(roadster.runs||0)+1; save("spoolclub_roadster2",roadster);
@@ -3256,7 +3264,7 @@ html{scroll-padding-top:76px}
 
 <script>
 // PWA: service worker + install prompt
-if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=164").then(function(r){r.update();}).catch(function(){}); }); }
+if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=165").then(function(r){r.update();}).catch(function(){}); }); }
 var deferredPrompt = null;
 window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredPrompt = e; var b = document.getElementById("install-btn"); if (b) b.style.display = "inline-block"; });
 window.addEventListener("appinstalled", function(){ var b = document.getElementById("install-btn"); if (b) b.style.display = "none"; });
@@ -3268,16 +3276,16 @@ document.addEventListener("DOMContentLoaded", function(){
   if (isIOS && !standalone) { var h = document.getElementById("ios-hint"); if (h) h.style.display = "block"; }
 });
 </script>
-<script src="cloudsave.js?v=164"></script>
-<script src="leaderboard.js?v=164"></script>
-<script src="attract.js?v=164"></script>
-<script src="polish.js?v=164"></script>
-<script src="racefs.js?v=164"></script>
-<script src="xbox.js?v=164"></script>
-<script src="music.js?v=164"></script>
-<script src="sfx.js?v=164"></script>
-<script src="device.js?v=164"></script>
-<script src="store.js?v=164"></script>
-<script src="panel.js?v=164"></script>
+<script src="cloudsave.js?v=165"></script>
+<script src="leaderboard.js?v=165"></script>
+<script src="attract.js?v=165"></script>
+<script src="polish.js?v=165"></script>
+<script src="racefs.js?v=165"></script>
+<script src="xbox.js?v=165"></script>
+<script src="music.js?v=165"></script>
+<script src="sfx.js?v=165"></script>
+<script src="device.js?v=165"></script>
+<script src="store.js?v=165"></script>
+<script src="panel.js?v=165"></script>
 </body>
 </html>
