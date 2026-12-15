@@ -1,4 +1,4 @@
-// Spool Club v132 device polish: phone / laptop / TV remote / watch / car guard.
+// Spool Club v144 device polish (v132; phone race = classic pre-v126 layout): phone / laptop / TV remote / watch / car guard.
 // Standalone. Writes ONLY its own keys (spoolclub_device_*). Never touches
 // balance, garage, streak, save, or leaderboard data.
 (function(){
@@ -31,8 +31,7 @@ if(rawVibrate){try{navigator.vibrate=function(p){return buzz(p);};}catch(e){}}
 // ---------- styles: thumb zone, TV focus, banners, car guard ----------
 var st=document.createElement("style");
 st.textContent=[
-"body.dev-phone.race-fs #drag-body{padding-bottom:max(12px,env(safe-area-inset-bottom))!important}",
-"@media (orientation:portrait) and (pointer:coarse){body.race-fs #drag-body{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)!important}body.race-fs #drag-btn{min-height:104px!important;border-radius:24px!important}body.race-fs #nos-btn{min-height:104px!important}}",
+"@media (pointer:coarse){#fs-hint{display:none!important}}",
 "@media (pointer:coarse){body:not(.dev-kb) #dev-keys,body:not(.dev-kb) #dev-keys-panel{display:none!important}}",
 "body.race-fs #dev-banner{display:none!important}",
 "@media (pointer:coarse){#drag-btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent}}",
@@ -180,7 +179,7 @@ function boot(){
  setTimeout(maybeInstall,2500);
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
-window.__spoolDevice={version:143,buzz:buzz,tunePattern:tunePattern,
+window.__spoolDevice={version:144,buzz:buzz,tunePattern:tunePattern,
  state:function(){return{phone:isPhone,tv:isTV,car:isCar,carParked:carParked,hz:hz,keys:{shift:keys.shift,nos:keys.nos},visits:visits};},
  moveFocus:moveFocus,setCarLocked:setCarLocked};
 })();

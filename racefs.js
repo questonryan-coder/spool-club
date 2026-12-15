@@ -1,4 +1,5 @@
-// Spool Club v143 fullscreen race + control deck + wheel/controller/keyboard.
+// Spool Club v144 classic phone race (pre-v126 layout restored on phones;
+// fullscreen deck kept for desktop/TV/kiosk) + fullscreen race race + control deck + wheel/controller/keyboard.
 // v130 laptop fix: v126 positioned buttons with stylesheet widths, but the
 // buttons carry inline width:100% — inline beats stylesheet, so NITROUS
 // stretched full-width across the bottom and buried SHIFT, and the timeslip
@@ -11,6 +12,11 @@
 (function(){
 "use strict";
 var KIOSK=/[?&](kiosk|attract)=1/.test(location.search);
+// v144 owner verdict Dec 14: "was better on phone before" (pre-v126). Phones
+// get the classic stacked race from index.html: scene / progress / dash /
+// rpm / controls / msg / full-width STAGE-SHIFT, NITROUS below. No fullscreen
+// deck, no EXIT RACE, no keyboard hints, no orientation lock on phones.
+function isPhone(){try{return matchMedia("(pointer:coarse)").matches&&Math.min(screen.width||999,screen.height||999)<600;}catch(e){return false;}}
 var exitTimer=null, padPrev=[], padRaf=null;
 var st=document.createElement("style");
 st.textContent=[
@@ -23,6 +29,7 @@ st.textContent=[
 // in-flow grid row, hints only on fine-pointer hover devices, dash/tach
 // shrink to fit, button labels short and centered in a deck that always fits.
 "body.race-fs{overflow:hidden}",
+"@media (pointer:coarse) and (max-width:600px), (pointer:coarse) and (max-height:600px) and (orientation:landscape){#fs-toggle{display:none!important}}",
 "body.race-fs #jumpbar{display:none!important}",
 "#fs-toggle{background:#0d1015;border:1px solid #f5c542;color:#f5c542;font-weight:800;border-radius:10px;min-height:44px;padding:6px 14px;cursor:pointer;margin:0 0 10px;max-width:100%}",
 "#fs-exit{display:none;grid-area:exit;justify-self:end;position:static;background:rgba(13,16,21,.88);border:1px solid #f5c542;color:#f5c542;font-weight:800;border-radius:10px;min-height:40px;padding:6px 14px;margin-right:env(safe-area-inset-right);cursor:pointer}",
@@ -82,11 +89,12 @@ function tag(){
   x.addEventListener("click",function(){exit();});
   db.appendChild(x);
  }
- var nb=el("nos-btn");
- if(nb&&/one shot/.test(nb.textContent||"")){nb.setAttribute("aria-label","Nitrous — one shot, fire in the orange window");nb.textContent="\u{1F525} NITROUS";}
+ // classic phone layout keeps the full NITROUS label; deck shortens in enter()
 }
 function enter(requestFs){
- tag(); document.body.classList.add("race-fs"); document.body.classList.remove("race-done");
+ if(isPhone()&&!KIOSK)return; // classic phone race, never the deck
+ tag();
+ var nb=el("nos-btn"); if(nb&&/one shot/.test(nb.textContent||""))nb.textContent="\u{1F525} NITROUS"; document.body.classList.add("race-fs"); document.body.classList.remove("race-done");
  if(exitTimer){clearTimeout(exitTimer);exitTimer=null;}
  if(requestFs||KIOSK){
   try{var p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); if(p&&p.catch)p.catch(function(){});}catch(e){}
@@ -94,6 +102,7 @@ function enter(requestFs){
  }
 }
 function exit(){
+ var nb=el("nos-btn"); if(nb&&nb.textContent.trim()==="\u{1F525} NITROUS")nb.textContent="\u{1F525} NITROUS \u2014 one shot, fire in the orange window";
  document.body.classList.remove("race-fs"); document.body.classList.remove("race-done");
  if(exitTimer){clearTimeout(exitTimer);exitTimer=null;}
  try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();}catch(e){}
@@ -106,7 +115,7 @@ function pressNos(){var b=el("nos-btn"); if(b&&b.style.display!=="none")b.click(
 // grid row, controls never covered; EXIT anytime, RACE AGAIN re-enters)
 document.addEventListener("click",function(e){
  var t=e.target;
- if(t&&t.id==="drag-btn"&&/STAGE|RACE AGAIN/.test(t.textContent||"")) enter(KIOSK||window.innerWidth>=900);
+ if(t&&t.id==="drag-btn"&&/STAGE|RACE AGAIN/.test(t.textContent||"")) enter(KIOSK||(window.innerWidth>=900&&!isPhone()));
  if(t&&t.id==="rematch-btn") enter(KIOSK);
  // a focused button + SPACE would re-click on keyup: drop focus in the deck
  if(isFs()&&t&&(t.id==="drag-btn"||t.id==="nos-btn")&&t.blur) t.blur();
@@ -162,5 +171,5 @@ function padLoop(){
  }
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
-window.__spoolRaceFs={version:143,enter:enter,exit:exit,isFs:isFs,kiosk:KIOSK};
+window.__spoolRaceFs={version:144,enter:enter,exit:exit,isFs:isFs,kiosk:KIOSK,isPhone:isPhone};
 })();

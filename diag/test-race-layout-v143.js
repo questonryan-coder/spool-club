@@ -21,8 +21,7 @@ ok(race.includes('"#fs-hint{display:none!important}"'),'hints hidden by default'
 ok(dev.includes('@media (pointer:coarse){body:not(.dev-kb) #dev-keys,body:not(.dev-kb) #dev-keys-panel{display:none!important}}'),'Keys hidden on touch until real keyboard used');
 ok(dev.includes('classList.add("dev-kb")'),'keyboard use reveals Keys on hybrids');
 // labels fit
-ok(html.includes('aria-label="Nitrous — one shot, fire in the orange window">\\u{1F525} NITROUS</button>'),'NITROUS label short, full text in aria-label');
-ok(!html.includes('NITROUS \\u2014 one shot, fire in the orange window</button>'),'long NITROUS label gone from button');
+ok(html.includes('NITROUS \\u2014 one shot, fire in the orange window</button>'),'classic full NITROUS label (v144 phone restore; deck shortens in enter)');
 ok(race.includes('overflow-wrap:break-word'),'button labels wrap inside button');
 // dash full width + tach shrinks
 ok(/body\.race-fs #drag-dash\{[^}]*width:100%!important/.test(race),'dash full width');
@@ -43,7 +42,7 @@ const P=fit(412,915,true), L=fit(915,412,false);
 ok(P.scene>300,'portrait 412x915 scene gets '+Math.round(P.scene)+'px, deck fits');
 ok(Math.abs(P.cols[0]+P.cols[1]+12+20-412)<1,'portrait columns sum to full 412 width ('+P.cols.map(Math.round).join('+')+')');
 ok(L.scene>90,'landscape 915x412 scene gets '+Math.round(L.scene)+'px, labels on screen');
-ok(sw.includes('spoolclub-v143'),'SW v143');
-ok(race.includes('version:143')&&dev.includes('version:143'),'versions 143');
+ok(sw.includes('spoolclub-v144'),'SW v144');
+ok(race.includes('version:144')&&dev.includes('version:144'),'versions 144');
 new Function(race);new Function(dev);ok(true,'syntax parses');
 console.log(fail?'FAILURES '+fail:'ALL PASS');process.exit(fail?1:0);
