@@ -80,5 +80,5 @@ function cabInview(){
 window.addEventListener("scroll",cabInview,{passive:true});
 window.addEventListener("resize",cabInview);
 setInterval(cabInview,600);cabInview();
-window.__spoolPanel={version:2};
+window.__spoolPanel={version:3};
 })();

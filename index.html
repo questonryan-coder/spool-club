@@ -336,7 +336,7 @@ body.race-live{overflow:hidden}
 body.race-live #xb-bar,body.race-live #store-note,body.race-live #dev-keys,body.race-live #jumpbar{display:none!important}
 body{padding-bottom:170px} /* fixed bottom bars/panel never cover timeslip/buttons */
 body.race-result #jumpbar{position:static!important}
-body.race-live,body.race-result{--cab-btn:clamp(60px,16vw,92px);--cab-h:calc(var(--cab-btn)*2 + 82px)}
+body.race-live,body.race-result{--cab-btn:clamp(60px,16vw,92px);--cab-h:calc(var(--cab-btn)*2 + 96px)}
 body.race-result #drag-body{margin-bottom:calc(var(--cab-h) + 18px)!important;scroll-margin-top:8px} /* v159 same cabinet panel post-race: reserve its zone, no giant-circle swap */
 #drag-scene{background:linear-gradient(180deg,#1b2a52 0%,#4a3a5e 42%,#2a313d 43%,#141a24 100%)!important}
 body.race-live #drag-body{padding-bottom:calc(var(--cab-h) + 8px)!important} /* v159 reserve cabinet panel zone: scene/dash never under panel */
@@ -348,7 +348,7 @@ body.race-live .sec:has(#drag-body)>h2{display:none!important}
 body.race-live #drag-body{display:grid!important;height:100dvh!important;box-sizing:border-box;padding:max(8px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))!important;gap:6px 8px!important;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:auto minmax(150px,1fr) auto auto auto auto;grid-template-areas:"call call" "scene scene" "progress progress" "dash dash" "rpm rpm" "msg msg";align-items:stretch}
 body.race-live #drag-body>*{display:none!important;min-width:0;margin:0!important}
 body.race-live #drag-call{display:block!important;grid-area:call;min-height:18px!important;font-size:13.5px!important;line-height:1.3;overflow-wrap:anywhere;align-self:center}
-body.race-live #drag-scene{display:block!important;grid-area:scene;height:auto!important;min-height:0!important;width:100%!important;align-self:stretch!important;border:2px solid #39445c!important;border-radius:14px!important;box-shadow:0 0 0 3px #0d1015,0 14px 34px rgba(0,0,0,.55),inset 0 0 60px rgba(0,0,0,.35)!important}
+body.race-live #drag-scene{display:block!important;grid-area:scene;height:auto!important;min-height:0!important;width:100%!important;align-self:stretch!important;border:0!important;border-radius:0!important;box-shadow:inset 0 0 60px rgba(0,0,0,.35)!important}
 body.race-live #drag-progress{display:block!important;grid-area:progress;height:20px!important}
 body.race-live #drag-dash{display:flex!important;grid-area:dash;padding:4px 12px!important;gap:10px!important;align-items:center;overflow:visible!important;background:linear-gradient(180deg,#1a2233,#0d1119)!important;border:1px solid #39445c!important;border-radius:12px!important;box-shadow:0 8px 22px rgba(0,0,0,.5)!important;position:relative;z-index:3}
 body.race-live #drag-dash svg{width:clamp(58px,10dvh,84px)!important;height:auto!important;flex:none;overflow:visible!important}
@@ -371,7 +371,7 @@ body.race-live #drag-body:not(:has(>#nos-btn[style*="block"]))>#drag-btn{grid-co
     panel-face zone (single button row in landscape = panel ~17dvh, not
     35% void). Scene spans both stage rows full height; dash+rpm sit in
     the right column fully above the panel; no invisible button row. */
- body.race-live,body.race-result{--cab-btn:clamp(54px,11.5dvh,86px);--cab-h:calc(var(--cab-btn) + 56px)}
+ body.race-live,body.race-result{--cab-btn:clamp(54px,11.5dvh,86px);--cab-h:calc(var(--cab-btn) + 72px)}
  body.race-live #drag-body{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-rows:auto minmax(140px,1fr) auto auto;grid-template-areas:"call call" "scene dash" "scene rpm" "progress msg";padding-bottom:calc(var(--cab-h) + 8px)!important}
  body.race-live #drag-scene{height:100%!important}
  body.race-live #drag-dash{align-self:start;min-height:0}
@@ -383,7 +383,7 @@ body.race-live #drag-body:not(:has(>#nos-btn[style*="block"]))>#drag-btn{grid-co
 }
 @media (orientation:landscape) and (min-width:640px) and (max-height:560px){
  /* phone landscape: compact cabinet, whole stage one viewport */
- body.race-live,body.race-result{--cab-btn:clamp(46px,13dvh,62px);--cab-h:calc(var(--cab-btn) + 48px)}
+ body.race-live,body.race-result{--cab-btn:clamp(46px,13dvh,62px);--cab-h:calc(var(--cab-btn) + 60px)}
  body.race-live #drag-body{grid-template-rows:auto minmax(96px,1fr) auto auto;gap:4px 8px!important}
  body.race-live #drag-call{font-size:12px!important;min-height:15px!important}
  body.race-live #drag-dash{padding:2px 8px!important}
@@ -394,7 +394,7 @@ body.race-live #drag-body:not(:has(>#nos-btn[style*="block"]))>#drag-btn{grid-co
 }
 @media (orientation:landscape) and (min-width:1400px){
  /* TV / big laptop cabinet */
- body.race-live,body.race-result{--cab-btn:98px;--cab-h:158px}
+ body.race-live,body.race-result{--cab-btn:98px;--cab-h:172px}
  body.race-live #drag-call{font-size:17px!important}
  body.race-live #drag-dash svg{width:112px!important}
  body.race-live #drag-mph{font-size:40px!important}
@@ -405,6 +405,15 @@ button:disabled{filter:grayscale(.85);opacity:.42!important}
 .adv-wrap{border:1px solid #232833;border-radius:10px;padding:8px 10px;margin:0 0 10px;background:#0a0e15}
 .adv-wrap>summary{cursor:pointer;font-weight:800;color:#9fc6ff;min-height:36px;display:flex;align-items:center}
 .first-race-note{border:1px solid #37d67a;border-radius:10px;padding:9px 11px;margin:0 0 10px;color:#c9f5da;font-size:13.5px;line-height:1.4;background:#07130c}
+/* v160: post-race stage stays alive (backdrop, no black void), Keys pill
+   moves top-right in result so it never covers NITROUS label, card/scene
+   square full-bleed in race+result (no header strip / corner cutouts) */
+body.race-result .sec:has(#drag-body){background:linear-gradient(180deg,#0a1430 0%,#1b2a52 46%,#141a24 78%,#0d1015 100%)!important;border:0!important;border-radius:0!important}
+body.race-live .card:has(#drag-body),body.race-result .card:has(#drag-body){background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+body.race-result #drag-scene{border:0!important;border-radius:0!important}
+body.race-result #dev-keys{top:max(12px,env(safe-area-inset-top))!important;bottom:auto!important;right:12px!important}
+body.race-result #dev-keys-panel{top:66px!important;bottom:auto!important}
+body.race-live #drag-body{padding-top:0!important;padding-left:0!important;padding-right:0!important}
 </style>
 </head>
 <body>
@@ -577,8 +586,8 @@ button:disabled{filter:grayscale(.85);opacity:.42!important}
   <div id="sting-sub" style="color:#f5c542;letter-spacing:.14em;font-size:13px;margin-top:3px">IN YOUR GARAGE</div>
  </div>
 </div>
-<script src="cars.js?v=159"></script>
-<script src="physics.js?v=159"></script>
+<script src="cars.js?v=160"></script>
+<script src="physics.js?v=160"></script>
 <script>
 (function(){
  "use strict";
@@ -1638,6 +1647,7 @@ button:disabled{filter:grayscale(.85);opacity:.42!important}
   function addTrauma(x){ if(!REDUCED) trauma=Math.min(1,trauma+x); }
   var callFlags={}, hudMph=-1, hudGap="", cvWinParty=0;
  function dragPop(txt,color){ var w=el("drag-popwrap"); if(!w) return; w.innerHTML='<div class="dragpop" style="color:'+(color||"#fff")+'">'+txt+'</div>'; }
+  function rtSec(){ return Math.round(reactMs)/1000; } function rtFmt(){ return rtSec().toFixed(3)+"s"; } function rtFmtR(){ return (Math.round(R.react*1000)/1000).toFixed(3)+"s"; } /* v160 single-source R/T: quantized once at launch, 3dp everywhere */
   function announcer(txt){ var c=el("drag-call"); if(!c) return; c.textContent=txt; c.classList.remove("callpop"); void c.offsetWidth; c.classList.add("callpop"); }
   function splitCall(label){
    var gap=(P.x-R.x)/4.6, ag=Math.abs(gap).toFixed(1);
@@ -2187,7 +2197,7 @@ button:disabled{filter:grayscale(.85);opacity:.42!important}
    if(myCode) h+='<div style="display:flex;gap:8px"><input id="ghost-code-out" readonly autocomplete="off" spellcheck="false" value="'+myCode+'" aria-label="Your ghost code" style="flex:1;min-width:0;padding:10px;border-radius:9px;background:#0a0d12;color:#9fc6ff;border:1px solid #232833;font-size:12px;font-family:ui-monospace,monospace"><button id="ghost-copy" class="btn-collect" style="flex:0 0 92px;min-height:44px;font-size:13px">COPY</button></div>';
    else h+='<div style="font-size:12.5px;color:var(--mut)">Set a quarter-mile personal best in this car first — then your ghost code appears here.</div>';
    h+='<div style="display:flex;gap:8px;margin-top:8px"><input id="ghost-code-in" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Paste a friend\u2019s SCG1.… code" aria-label="Paste a ghost code" style="flex:1;min-width:0;padding:10px;border-radius:9px;background:#0a0d12;color:#e8ecf1;border:1px solid #232833;font-size:12px;font-family:ui-monospace,monospace"><button id="ghost-race" class="btn-collect" style="flex:0 0 132px;min-height:44px;font-size:13px;background:linear-gradient(180deg,#9fc6ff,#2e7cf6);color:#08130c">RACE GHOST</button></div>';
-   if(shareMode&&shareGhost){ var gc=anyCar(shareGhost.car); h+='<div style="font-size:12.5px;color:#9fc6ff;margin-top:7px">👻 Ghost armed: '+(gc?esc(gc.name):"")+' · '+shareGhost.et.toFixed(2)+'s @ '+Math.round(shareGhost.mph)+' mph · R/T '+shareGhost.rt.toFixed(2)+'s. Stage it. <button id="ghost-exit" style="background:none;border:1px solid #232833;border-radius:8px;color:var(--mut);font-size:12px;padding:4px 10px;cursor:pointer;min-height:30px">disarm</button></div>'; }
+   if(shareMode&&shareGhost){ var gc=anyCar(shareGhost.car); h+='<div style="font-size:12.5px;color:#9fc6ff;margin-top:7px">👻 Ghost armed: '+(gc?esc(gc.name):"")+' · '+shareGhost.et.toFixed(2)+'s @ '+Math.round(shareGhost.mph)+' mph · R/T '+shareGhost.rt.toFixed(3)+'s. Stage it. <button id="ghost-exit" style="background:none;border:1px solid #232833;border-radius:8px;color:var(--mut);font-size:12px;padding:4px 10px;cursor:pointer;min-height:30px">disarm</button></div>'; }
    h+='</div>';
    // Accessibility + feel
    var a11y=p3State().a11y, redOn=(a11y.reduced===null?REDUCED:!!a11y.reduced);
@@ -2433,10 +2443,16 @@ button:disabled{filter:grayscale(.85);opacity:.42!important}
    if(gear>=shiftsFor(pick)){ if(g) g.textContent="TOP END"; var lab=el("drag-rpmlab"); if(lab) lab.textContent="All gears used \u2014 ride it out"; setRpm(100); var bb=el("drag-btn"); if(bb) bb.textContent="\u{1F3C1} FLAT OUT"; }
    else { var nz=shiftZone(pick,gear); setTachZone(nz); var zone=el("drag-zone"); if(zone){ zone.style.left=nz[0]+"%"; zone.style.width=(nz[1]-nz[0])+"%"; } if(g) g.textContent="GEAR "+(gear+1)+" / "+gearsFor(pick); setRpm(0); gearRev(gearDur(gear)); }
   }
+  function resultStage(){ /* v160 post-race: scene repainted + scrolled into view, never a black void beside the slip */
+   requestAnimationFrame(function(){ requestAnimationFrame(function(){
+    var sc=el("drag-scene"); if(sc) sc.scrollIntoView({block:"start",behavior:"auto"});
+    startCanvas(); camPlace();
+   }); });
+  }
   function slipHTML(win,mov,lengths){
    function f(v,d){ return v===undefined||v<0?"\u2014":v.toFixed(d); }
    var finLab=SPLITS[SPLITS.length-1][1];
-   var rows=[["R/T",(reactMs/1000).toFixed(3)+"s",(R.react).toFixed(3)+"s"]];
+   var rows=[["R/T",rtFmt(),rtFmtR()]];
    SPLITS.forEach(function(sp2){
     if(sp2[1]===finLab){ rows.push([finLab+" ET","<b>"+f(P.doneET,2)+"s</b>","<b>"+f(R.doneET,2)+"s</b>"]); rows.push([finLab+" MPH","<b>"+f(P.spM[finLab],0)+"</b>","<b>"+f(R.spM[finLab],0)+"</b>"]); }
     else { rows.push([sp2[1],((P.spEst&&P.spEst[sp2[1]])?"~":"")+f(P.sp[sp2[1]],2)+"s",((R.spEst&&R.spEst[sp2[1]])?"~":"")+f(R.sp[sp2[1]],2)+"s"]); if(sp2[1]==="1/8") rows.push(["1/8 MPH",f(P.spM["1/8"],0),f(R.spM["1/8"],0)]); }
@@ -2462,9 +2478,9 @@ button:disabled{filter:grayscale(.85);opacity:.42!important}
    if(badShifts) costs.push(badShifts+" missed shift"+(badShifts>1?"s":"")+" ("+shiftGrades.filter(function(gr){return gr==="SHORT"||gr==="REDLINE";}).join(", ").toLowerCase()+")");
    if(nosNote.indexOf("rough")>=0) costs.push("the rough nitrous burn");
    if(burnGrade==="SMOKE-OUT") costs.push("the smoked-out burnout");
-   if(reactMs/1000>R.react+0.12) costs.push("reaction ("+(reactMs/1000).toFixed(2)+"s vs "+R.react.toFixed(2)+"s)");
+   if(reactMs/1000>R.react+0.12) costs.push("reaction ("+rtFmt()+" vs "+rtFmtR()+")");
    if(window.__dial&&P.doneET>0){ var dd=P.doneET-window.__dial; s+='<div style="font-size:12.5px;border-top:1px dashed #bbb;margin-top:6px;padding-top:5px">\u{1F3AF} DIAL-IN '+window.__dial.toFixed(2)+'s \u00b7 ran '+P.doneET.toFixed(2)+'s \u00b7 '+(Math.abs(dd)<=0.05?'<b style="color:#1a7f37">DEAD ON \u2014 bracket racer!</b>':dd<0?'<b style="color:#c0392b">BREAKOUT by '+Math.abs(dd).toFixed(2)+'s</b>':'off by +'+dd.toFixed(2)+'s')+'</div>'; }
-   var rtS=reactMs/1000;
+   var rtS=rtSec();
    s+='<div style="font-size:12px;color:#555">R/T GRADE \u00b7 '+(rtS<0.2?'<b style="color:#1a7f37">ELITE</b>':rtS<0.32?'<b style="color:#1a7f37">SHARP</b>':rtS<0.5?'SOLID':'<b style="color:#c0392b">SLEEPY</b>')+(P.sp["60'"]!==undefined&&R.sp["60'"]!==undefined?' \u00b7 60\' '+(P.sp["60'"]<=R.sp["60'"]?'<b style="color:#1a7f37">you by '+(R.sp["60'"]-P.sp["60'"]).toFixed(2)+'s</b>':'<b style="color:#c0392b">rival by '+(P.sp["60'"]-R.sp["60'"]).toFixed(2)+'s</b>'):'')+'</div>';
    var grSlip=gearsOf(pick.id,gearsFor(pick));
    s+='<div style="font-size:12px;color:#555">TUNE \u00b7 '+(loanerMode?"stock (loaner rules)":esc(tuneText(tuneOf(pick.id)))+(grSlip.some(function(r){return r!==0;})?" · GEARS "+esc(gearsText(grSlip)):""))+(rivalWeak()?' \u00b7 RIVAL: '+rivalWeak().lab:'')+' \u00b7 LAUNCH: '+(launchNote.indexOf("Wheelspin")>=0?'<b style="color:#c0392b">wheelspin</b>':(launchNote.indexOf("Perfect")>=0?'<b style="color:#1a7f37">hooked up</b>':'clean'))+'</div>';
@@ -2593,20 +2609,20 @@ button:disabled{filter:grayscale(.85);opacity:.42!important}
      if(kS.out==="reset") kingMode=false;
     }
    }
-   msg+="<br><span style='font-size:13px;color:var(--mut)'>"+launchNote+(nosNote?" \u00b7 \u{1F525} "+nosNote:"")+" \u00b7 Reaction "+(reactMs/1000).toFixed(2)+"s \u00b7 "+gearsFor(pick)+" gears</span>";
+   msg+="<br><span style='font-size:13px;color:var(--mut)'>"+launchNote+(nosNote?" \u00b7 \u{1F525} "+nosNote:"")+" \u00b7 Reaction "+rtFmt()+" \u00b7 "+gearsFor(pick)+" gears</span>";
    if(r2Pending){ msg+="<br><span style='font-size:13px'>\u{1F6F8} <b>YOU CAUGHT THE ROADSTER 2.0</b> \u2014 mid-race, upside down, naturally. Trophy card is under your garage.</span>"; r2Pending=false; }
    msg+=slipHTML(win,mov,lengths);
    var finPX=P.x, finRX=R.x, finGX=G?G.x:-1;
    keepRival=true; render(msg); keepRival=false;
    // v156: dash shows the finished run, not a reset 0/—/ET 0.00 next to the slip
    var fm=el("drag-mph"); if(fm) fm.textContent=Math.round(mph);
-   var fg=el("drag-gap"); if(fg){ fg.textContent=(win?"🏆 WIN by ":"OUTRUN by ")+lengths.toFixed(1)+" lengths · R/T "+(reactMs/1000).toFixed(2)+"s"; fg.style.color=win?"#37d67a":"#e5484d"; }
+   var fg=el("drag-gap"); if(fg){ fg.textContent=(win?"🏆 WIN by ":"OUTRUN by ")+lengths.toFixed(1)+" lengths · R/T "+rtFmt(); fg.style.color=win?"#37d67a":"#e5484d"; }
    var fc=el("drag-clock"); if(fc) fc.textContent="ET "+myET.toFixed(2)+"s · "+Math.round(mph)+" mph trap";
    var fgr=el("drag-gear"); if(fgr) fgr.textContent="🏁";
    if(win) cvWinParty=2.2; dragPop(mov<0.15?"\u{1F4F8} PHOTO FINISH!":(win?"\u{1F3C6} WINNER!":"OUTRUN"),win?"#f5c542":"#ff5d5d");
    camPlace();
    var b=el("drag-btn"); if(b) b.textContent="RACE AGAIN";
-   window.__lastSlip="\u{1F3C1} Spool Club Drag Racer V100 \u2014 "+pick.name+" vs "+rival.name+": "+(win?"WIN":"loss")+" by "+mov.toFixed(2)+"s \u00b7 ET "+myET.toFixed(2)+"s"+(mph?" @ "+mph.toFixed(0)+" mph":"")+" \u00b7 R/T "+(reactMs/1000).toFixed(2)+"s. One twin-turbo legend drops every day: https://spoolclubcars.com";
+   window.__lastSlip="\u{1F3C1} Spool Club Drag Racer V100 \u2014 "+pick.name+" vs "+rival.name+": "+(win?"WIN":"loss")+" by "+mov.toFixed(2)+"s \u00b7 ET "+myET.toFixed(2)+"s"+(mph?" @ "+mph.toFixed(0)+" mph":"")+" \u00b7 R/T "+rtFmt()+". One twin-turbo legend drops every day: https://spoolclubcars.com";
    var dm2=el("drag-msg");
    if(dm2){ var rb2=document.createElement("div"); rb2.style.cssText="display:flex;gap:8px;margin-top:12px";
     rb2.innerHTML='<button id="rematch-btn" class="btn-collect" style="flex:1;min-height:48px;font-size:15px">\u{1F501} REMATCH \u2014 same rival</button><button id="share-slip" class="btn-pass" style="flex:1;min-height:48px;font-size:15px">\u{1F4E4} Share timeslip</button>';
@@ -2615,6 +2631,7 @@ button:disabled{filter:grayscale(.85);opacity:.42!important}
     var ssb=el("share-slip"); if(ssb) ssb.addEventListener("click",function(){ shareText(window.__lastSlip||"","Spool Club timeslip",ssb); });
    }
    if(window.__renderRecordBook) window.__renderRecordBook(); // v156 book reflects this run immediately
+   resultStage(); // v160
    if(window.__achCheck) setTimeout(window.__achCheck,600);
    var ce2=el("st-coins"); if(ce2) ce2.textContent=coins.bal;
   }
@@ -2731,11 +2748,11 @@ button:disabled{filter:grayscale(.85);opacity:.42!important}
     clr(); engStop(); phase="foul"; document.body.classList.remove("race-live"); document.body.classList.add("race-result"); dragState.__races=(dragState.__races||0)+1; save("spoolclub_drag",dragState); FIRST_RACE=false; setShiftFlash(false);
     if(p2Mode==="streak"){ var fst=p2State(); if(fst.streak.cur>0){ fst.streak.cur=0; fst.streak.paid={}; p2Save(); } }
     render("\u{1F534} RED LIGHT \u2014 you left before green, so the run is thrown out and the "+esc(rival.name)+" takes this one. No coins lost. Stage again and wait for the green bulb.");
-    el("drag-btn").textContent="RACE AGAIN"; setDot("dtR","#e5484d"); try{ tone(160,120,0.35,"sawtooth",0.06); }catch(e){}
+    el("drag-btn").textContent="RACE AGAIN"; setDot("dtR","#e5484d"); resultStage(); // v160 try{ tone(160,120,0.35,"sawtooth",0.06); }catch(e){}
     return;
    }
    if(phase==="greenwait"){
-    reactMs=Math.max(0,((ev&&ev.timeStamp)?ev.timeStamp:performance.now())-greenAt);
+    reactMs=Math.round(Math.max(0,((ev&&ev.timeStamp)?ev.timeStamp:performance.now())-greenAt)); /* v160 quantize once */
     var z=launchZone(pick);
     var launchF=1, launchDur=0;
     if(pick.hover){ if(needle>=z[0]&&needle<=z[1]){ launchF=1.0; launchDur=900; launchNote="🛸 Floaty hover launch — no wheelspin, ever"; launchSmokeAmt=0.05; } else { launchF=0.92; launchDur=900; launchNote="🛸 Hover drift launch"; launchSmokeAmt=0.1; } }
@@ -2794,7 +2811,7 @@ button:disabled{filter:grayscale(.85);opacity:.42!important}
     if(zone){ zone.style.left=sz[0]+"%"; zone.style.width=(sz[1]-sz[0])+"%"; }
     var lab=el("drag-rpmlab"); if(lab) lab.textContent=pick.name+" shift zone \u2014 it tightens every gear";
     var g=el("drag-gear"); if(g) g.textContent="GEAR 1 / "+gearsFor(pick);
-    var m=el("drag-msg"); if(m) m.innerHTML=launchNote+(burnGrade?" · burnout "+burnGrade:"")+" \u2014 GO!"; dragPop("R/T "+(reactMs/1000).toFixed(2)+"s"+(reactMs<200?" \u2014 ELITE!":reactMs<320?" \u2014 sharp":reactMs<500?"":" \u2014 sleepy"),reactMs<320?"#37d67a":"#f5c542");
+    var m=el("drag-msg"); if(m) m.innerHTML=launchNote+(burnGrade?" · burnout "+burnGrade:"")+" \u2014 GO!"; dragPop("R/T "+rtFmt()+(reactMs<200?" \u2014 ELITE!":reactMs<320?" \u2014 sharp":reactMs<500?"":" \u2014 sleepy"),reactMs<320?"#37d67a":"#f5c542");
     el("drag-btn").textContent="\u2B06\uFE0F SHIFT!";
     var nb2=el("nos-btn"); if(nb2) nb2.style.display="block";
     roadster.runs=(roadster.runs||0)+1; save("spoolclub_roadster2",roadster);
@@ -3203,7 +3220,7 @@ button:disabled{filter:grayscale(.85);opacity:.42!important}
 
 <script>
 // PWA: service worker + install prompt
-if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=159").then(function(r){r.update();}).catch(function(){}); }); }
+if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=160").then(function(r){r.update();}).catch(function(){}); }); }
 var deferredPrompt = null;
 window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredPrompt = e; var b = document.getElementById("install-btn"); if (b) b.style.display = "inline-block"; });
 window.addEventListener("appinstalled", function(){ var b = document.getElementById("install-btn"); if (b) b.style.display = "none"; });
@@ -3215,16 +3232,16 @@ document.addEventListener("DOMContentLoaded", function(){
   if (isIOS && !standalone) { var h = document.getElementById("ios-hint"); if (h) h.style.display = "block"; }
 });
 </script>
-<script src="cloudsave.js?v=159"></script>
-<script src="leaderboard.js?v=159"></script>
-<script src="attract.js?v=159"></script>
-<script src="polish.js?v=159"></script>
-<script src="racefs.js?v=159"></script>
-<script src="xbox.js?v=159"></script>
-<script src="music.js?v=159"></script>
-<script src="sfx.js?v=159"></script>
-<script src="device.js?v=159"></script>
-<script src="store.js?v=159"></script>
-<script src="panel.js?v=159"></script>
+<script src="cloudsave.js?v=160"></script>
+<script src="leaderboard.js?v=160"></script>
+<script src="attract.js?v=160"></script>
+<script src="polish.js?v=160"></script>
+<script src="racefs.js?v=160"></script>
+<script src="xbox.js?v=160"></script>
+<script src="music.js?v=160"></script>
+<script src="sfx.js?v=160"></script>
+<script src="device.js?v=160"></script>
+<script src="store.js?v=160"></script>
+<script src="panel.js?v=160"></script>
 </body>
 </html>
