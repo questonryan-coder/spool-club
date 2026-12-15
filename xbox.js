@@ -28,8 +28,8 @@ var css=[
 "#xb-toast.show{transform:translate(-50%,0)}",
 "#xb-toast small{display:block;color:#f5c542;font-weight:700;font-size:13px;letter-spacing:.12em}",
 "#xb-offline{position:fixed;top:10px;right:10px;z-index:300;background:#3a2a05;border:1px solid #f5c542;color:#ffd97a;border-radius:999px;padding:6px 14px;font-weight:800;font-size:13px;display:none}",
-"#xb-bar{position:fixed;left:10px;bottom:10px;z-index:290;display:flex;gap:8px}",
-"#xb-bar button{background:#101827;border:1px solid #3a4a6b;color:#dbe7ff;border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer}",
+"#xb-bar{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));z-index:290;display:flex;gap:8px;flex-wrap:wrap;max-width:96vw}",
+"#xb-bar button{background:#101827;border:1px solid #3a4a6b;color:#dbe7ff;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:800;cursor:pointer}",
 "body.race-fs #xb-bar{display:none!important}",
 "body.xb-console .xb-extpay{display:none!important}"
 ].join("\n");

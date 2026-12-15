@@ -6,7 +6,7 @@
 var Q={}; try{new URLSearchParams(location.search).forEach(function(v,k){Q[k]=v;});}catch(e){}
 var UA=(navigator.userAgent||"").toLowerCase();
 var coarse=false; try{coarse=matchMedia("(pointer:coarse)").matches;}catch(e){}
-var isTV=Q.tv==="1"||Q.device==="tv"||/smart-tv|smarttv|hbbtv|netcast|web0s|tizen|appletv|googletv|android tv|fire tv|aftt|aftm/.test(UA);
+var isTV=Q.tv==="1"||Q.device==="tv"||Q.xbox==="1"||Q.console==="1"||/smart-tv|smarttv|hbbtv|netcast|web0s|tizen|appletv|googletv|android tv|fire tv|aftt|aftm|xbox/.test(UA);
 var isCar=Q.car==="1"||Q.device==="car"||/carplay|android auto|automotive/.test(UA);
 var isPhone=coarse&&Math.min(screen.width||999,screen.height||999)<820;
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}}
