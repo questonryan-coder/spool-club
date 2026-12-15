@@ -197,7 +197,12 @@ const CARS = [
  {id:"sho", sideArt:"art/side/sho.webp?v=156", val:11, name:"Ford Taurus SHO (EcoBoost)", years:"2010–2019", set:"deep", rarity:"Rare",
   engine:"3.5L twin-turbo V6 (EcoBoost)", hp:365, tq:350, zero:5.2, top:133,
   story:"The sleeper sedan of the EcoBoost era: 365 twin-turbo horsepower in a car your accountant would approve of. Police departments bought the same hardware with a badge.",
-  auction:{q:"What do clean SHOs cost today?", options:["$8–13k","$17–23k","$32k+"], correct:0, note:"Good cars sit around $10–12k — the cheapest twin-turbo sleeper in this entire garage."}, art:"art/sho.jpg"}
+  auction:{q:"What do clean SHOs cost today?", options:["$8–13k","$17–23k","$32k+"], correct:0, note:"Good cars sit around $10–12k — the cheapest twin-turbo sleeper in this entire garage."}, art:"art/sho.jpg"},
+ // ===== WAVE 3 (added Dec 15, 2026 — 2027 Skyline unveiled Dec 14; stats EXPECTED, labeled) =====
+ {id:"skyline2027", sideArt:"art/side/skyline2027.webp?v=171", val:55, name:"Nissan Skyline (2027)", years:"2027– (expected)", set:"modern", rarity:"Epic",
+  engine:"3.0L twin-turbo V6 · 6MT (expected)", hp:410, tq:350, zero:4.7, top:155,
+  story:"The grandkid arrives: unveiled Dec 14, 2026 — a rear-drive twin-turbo V6 sedan with a six-speed manual, four-ring taillights and a surf line over the rear fender. The R34's bloodline, grown up and rowing its own gears. Specs expected (~400–420 hp) until Nissan publishes finals; US version expected as Infiniti Q50S.",
+  auction:{q:"What gearbox does the 2027 Skyline offer?", options:["CVT only","6-speed manual","8-speed DCT only"], correct:1, note:"A real 6-speed manual alongside a 9-speed auto — pricing and final specs expected spring 2027. Original club art, no badges."}, art:"art/skyline2027.jpg"}
 ];
 const SETS = {
  pioneers:{name:"The Pioneers", blurb:"Where twin-turbo began — the 80s originals and the bridge to the 90s."},
@@ -243,7 +248,7 @@ const FACTS = [
  "Group B rally cars ran anti-lag that kept turbos spooled by firing fuel into the exhaust — the pops and flames were a feature, not a fault."
 ];
 // ===== MONSTER CLASS (v38): CONCEPT / fantasy builds — NOT factory cars, NOT part of the real roster or its sets.
-// The 48 cars above keep factory-true specs. Monsters live apart: stated numbers are concept claims, always labeled.
+// The 49 cars above keep factory-true specs. Monsters live apart: stated numbers are concept claims, always labeled.
 const MONSTERS = [
  {id:"zr1xv4e", sideArt:"art/side/zr1xv4e.webp?v=156", monster:true, rarity:"Monster", role:"king", name:"Corvette ZR1X V4-E", art:"art/monster-zr1x.jpg", years:"2026 concept", engine:"LT7 5.5L twin-turbo V8 + dual axial-flux hub arrays (concept)", hp:2000, tq:1650, zero:1.42, top:250, et:7.85, trap:182, val:5000, story:"The Monster King. A concept Corvette pairing a fortified LT7 twin-turbo V8 with electric hub motors at all four corners — 2,000 fantasy horsepower and a leaderboard quarter of 7.85s no factory will ever sign. It does not exist. It does not care. Slay the Drag King, then come take its crown — win, and this card is yours."},
  {id:"jeskov4e", sideArt:"art/side/jeskov4e.webp?v=156", monster:true, rarity:"Monster", role:"chase", name:"Jesko Absolut V4-E", art:"art/monster-jesko.jpg", years:"2026 concept", engine:"5.0L twin-turbo V8 endurance-hybrid AWD (concept)", hp:1600, tq:1106, zero:1.35, top:315, et:7.42, trap:198, val:4200, story:"The apex chase car: a concept endurance-hybrid Jesko Absolut claiming 0-60 in 1.35s and a 7.42s quarter at 198 mph, with a projected top speed of 315. Pure fantasy — and the one car in the club quicker than the Monster King. It surfaces only on Golden Drops. When the gold day comes, be there."},

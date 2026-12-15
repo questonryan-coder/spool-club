@@ -15,7 +15,7 @@ ok(isSatFor(2026, 12, 19) === true, "2026-12-19 is a Saturday");
 ok(isSatFor(2026, 12, 13) === false, "2026-12-13 (Sun) is not a Saturday");
 
 // ---------- 2. Bonus-car index math ----------
-ok(CARS.length === 48, "roster is 48 cars");
+ok(CARS.length === 49, "roster is 49 cars");
 for (var di = 0; di < 1000; di++) {
   var b = (di + 24) % CARS.length, t = di % CARS.length;
   assert(b !== t, "bonus must never equal today's drop (di=" + di + ")");

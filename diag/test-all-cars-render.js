@@ -1,0 +1,13 @@
+const fs=require('fs'),path=require('path'),root=path.join(__dirname,'..');
+const cars=fs.readFileSync(path.join(root,'cars.js'),'utf8');
+const index=fs.readFileSync(path.join(root,'index.html'),'utf8');
+let pass=0,fail=0;const ok=(c,n)=>{c?(pass++,console.log('PASS',n)):(fail++,console.log('FAIL',n))};
+const ids=[...cars.matchAll(/id:\s*["']([\w-]+)["']/g)].map(m=>m[1]);
+ok(ids.length===94&&new Set(ids).size===94,'94 unique machines');
+ok(ids.every(id=>fs.existsSync(path.join(root,'art/cut',id+'.webp'))&&fs.statSync(path.join(root,'art/cut',id+'.webp')).size>1000),'all 94 cut lane art present');
+ok(ids.every(id=>fs.existsSync(path.join(root,'art/side',id+'.webp'))&&fs.statSync(path.join(root,'art/side',id+'.webp')).size>1000),'all 94 side art present');
+ok(index.includes('cvCarImg(pick); cvCarImg(rival);'),'both lanes preloaded at stage');
+ok(index.includes('art/cut/"+car.id+".webp'),'cut fallback while primary loads/fails');
+ok(index.includes('delete cvImgCache[src]'),'broken load retry, never cached invisible');
+ok(index.includes('rears never cropped at stage'),'lane clamp stage framing');
+console.log(`\n${pass} pass, ${fail} fail`);process.exit(fail?1:0);

@@ -623,8 +623,8 @@ html{scroll-padding-top:76px}
   <div id="sting-sub" style="color:#f5c542;letter-spacing:.14em;font-size:13px;margin-top:3px">IN YOUR GARAGE</div>
  </div>
 </div>
-<script src="cars.js?v=170"></script>
-<script src="physics.js?v=170"></script>
+<script src="cars.js?v=171"></script>
+<script src="physics.js?v=171"></script>
 <script>
 (function(){
  "use strict";
@@ -1444,7 +1444,7 @@ html{scroll-padding-top:76px}
   var pick=mine[0];
   var week=Math.floor(di/7);
   if(ladder.week!==week){ ladder={rung:0,week:week,cleared:false}; save("spoolclub_ladder",ladder); }
-  function gearsFor(c){ if(c&&c.bike) return 6; var y=parseInt((c.years||"1990").slice(0,4),10); if(y<=1992) return 5; if(y<=2004) return c.hp>400?6:5; if(y<=2014) return c.hp>550?7:6; return c.hp>700?8:7; }
+  function gearsFor(c){ if(c&&c.id==="skyline2027") return 6; /* v171 real 6MT */ if(c&&c.bike) return 6; var y=parseInt((c.years||"1990").slice(0,4),10); if(y<=1992) return 5; if(y<=2004) return c.hp>400?6:5; if(y<=2014) return c.hp>550?7:6; return c.hp>700?8:7; }
   function shiftsFor(c){ return gearsFor(c)-1; }
   function launchZone(c){ var st=56+(c.hp%13); var w=(typeof trackToday!=="undefined"&&trackToday==="WET")?9:((typeof trackToday!=="undefined"&&trackToday==="PREPPED")?20:14); w+=(-tuneOf(c.id)[1])*0.8; if(c.bike) w*=(c.awd?1.05:(c.pod?0.75:0.55)); if(c.hover) w*=1.6; if(c.sway) w*=0.5; if(c.kart) w*=0.7; if(c.awd&&!c.bike) w*=1.3; w=Math.max(5,w); return [Math.round(st+7-w/2), Math.round(st+7+w/2)]; }
   // ===== v123 control upgrade: burnout heat, per-class nitrous window, class meter =====
@@ -1476,12 +1476,13 @@ html{scroll-padding-top:76px}
   // --- rival: a REAL roster car, matched to yours; each ladder rung steps to a quicker real car ---
   var rival=null, rivalTuned=1;
   function rivalWeak(){
-   if(!rival||kingMode||mkMode||loanerMode||shareMode||p2Mode==="ghost") return null;
+   if(!rival||kingMode||mkMode||loanerMode||shareMode||heritageMode||p2Mode==="ghost") return null;
    var hsh=0; for(var i=0;i<rival.id.length;i++) hsh=(hsh*31+rival.id.charCodeAt(i))>>>0;
    var types=[["slowrt","🐌 Slow on the tree","leaves late — beat him on reaction"],["wheelspin","💨 Wheelspin-prone","blows the launch — jump him early"],["earlyspray","🔥 Sprays too early","nitrous coughs mid-track — stay close"],["lateshift","🐢 Lazy shifts","stumbles on shifts — punish the top end"]];
    var t=types[hsh%4]; return {k:t[0],lab:t[1],desc:t[2]};
   }
   function pickRival(){
+   if(heritageMode){ rival=anyCar("r34"); rivalTuned=1; return; } /* v171 grandkid vs legend */
    if(loanerMode){ rival=pick; rivalTuned=1; return; }
    if(shareMode&&shareGhost){ rival=anyCar(shareGhost.car)||pick; rivalTuned=1; return; }
    if(eventMode){ var sortedE=CARS.slice().sort(function(a,b){ return etPerf(a.zero)-etPerf(b.zero); }); var pE=0; for(var je=0;je<sortedE.length;je++) if(sortedE[je].id===eventFor(eventMonth()).hero.id) pE=je; var rE=Math.max(0,Math.min(sortedE.length-1,pE+2-eventState().wins)); if(sortedE[rE].id===pick.id) rE=Math.max(0,rE-1); rival=sortedE[rE]; rivalTuned=1; return; }
@@ -1541,7 +1542,7 @@ html{scroll-padding-top:76px}
    zr1xv4e:["supercar","#2c2f4a",1],jeskov4e:["supercar","#3e265a",1],phantom:["supercar","#813818",1],
    stormarc:["supercar","#be5f3a",1],carbonwraith:["supercar","#3a1d1d",1],nightforge:["supercar","#26324e",1],
    biturbo:["coupe","#2e4d65"],callaway:["coupe","#b9c0c7"],p959:["coupe","#c9ccd1",1],
-   r32:["coupe","#cfd3d8"],r33:["coupe","#232a5e"],r34:["coupe","#1b4fa0",1],
+   r32:["coupe","#cfd3d8"],r33:["coupe","#232a5e"],r34:["coupe","#1b4fa0",1],skyline2027:["sedan","#1b4fa0"],
    supra:["coupe","#eb5e1a",1],rx7:["coupe","#d29f24",1],z32:["coupe","#9d2e39"],
    gto3000:["coupe","#23262d",1],p993:["coupe","#2e4e6f"],p996:["coupe","#c6c9cd"],
    p997:["coupe","#8b9299"],turbos992:["coupe","#7e8a96",1],m4:["coupe","#2456a8"],
@@ -1603,7 +1604,7 @@ html{scroll-padding-top:76px}
   }
   // Owner verdict Dec 10: drawn silhouettes rejected ("look nothing like the
   // car") — studio art back in the scene until per-car side-profile art lands.
-  var NOSE_RIGHT={gto288:1,xj220:1,r32:1,r34:1,rx7:1,gto3000:1,f488:1,m4:1,turbos992:1,stagea:1,legacyb4:1,alpina:1,mc20:1,s8:1,venomf5:1,sho:1,crxdrag:1,nightforge:1,zr1xv4e:1,jeskov4e:1,hazardcrx:1,phantom:1,stormarc:1,carbonwraith:1};
+  var NOSE_RIGHT={skyline2027:1,gto288:1,xj220:1,r32:1,r34:1,rx7:1,gto3000:1,f488:1,m4:1,turbos992:1,stagea:1,legacyb4:1,alpina:1,mc20:1,s8:1,venomf5:1,sho:1,crxdrag:1,nightforge:1,zr1xv4e:1,jeskov4e:1,hazardcrx:1,phantom:1,stormarc:1,carbonwraith:1};
   function markerHTML(c,ghost,uid){
    if(c.sideArt) return '<div style="position:relative;'+(ghost?'opacity:.42;':'')+'"><img src="'+c.sideArt+'" alt="" style="width:100%;height:auto;display:block"></div>';
    if(c.art) return '<div style="position:relative;'+(ghost?'opacity:.42;':'')+'"><img src="art/cut/'+c.id+'.webp?v=156" alt="" style="width:100%;height:auto;display:block;'+(NOSE_RIGHT[c.id]?'':'transform:scaleX(-1);')+'"></div>';
@@ -1672,7 +1673,7 @@ html{scroll-padding-top:76px}
    var t='<div style="position:absolute;top:0;bottom:0;left:4.5%;width:1px;background:#2a3038"></div><div style="position:absolute;top:0;bottom:0;left:25%;width:1px;background:#2a3038"></div><div style="position:absolute;top:0;bottom:0;left:50%;width:1px;background:#2a3038"></div><div style="position:absolute;top:0;bottom:0;left:75.8%;width:1px;background:#2a3038"></div><div style="position:absolute;right:0;top:0;bottom:0;width:10px;background:repeating-conic-gradient(#e8e8e8 0% 25%,#14161c 0% 50%);background-size:8px 8px;opacity:.85"></div>';
    return t;
   }
-  var loanerMode=false, cupMode=false, eventMode=false, shareMode=false, shareGhost=null;
+  var loanerMode=false, cupMode=false, eventMode=false, shareMode=false, shareGhost=null, heritageMode=false; /* v171 Heritage Duel */
   var p2Mode="", wagerStake=10, ghostPct=2; // Phase 2: reg | streak | wager | ghost | barn
   var phase="idle", gear=0, shiftStreak=0, reactMs=-1, launchNote="", needle=0, oscDir=1, raf=null, timers=[], keepRival=false;
   var trauma=0, camAnchor=-1, pitchYou=0, pitchYouV=0, pitchRiv=0, pitchRivV=0;
@@ -2096,6 +2097,14 @@ html{scroll-padding-top:76px}
   }
   function eventsPanelHTML(){
    var h="";
+   // v171 Heritage Duel: 2027 Skyline (grandkid) vs R34 (legend) + launch spotlight + 6MT bonus
+   var sky=anyCar("skyline2027"), leg=anyCar("r34"), rings='<span aria-hidden="true" style="display:inline-flex;gap:5px;vertical-align:middle;margin:0 6px">'+('<span style="width:13px;height:13px;border:3px solid #e5484d;border-radius:50%;box-shadow:0 0 8px rgba(229,72,77,.8)"></span>').repeat(4)+'</span>';
+   h+='<div style="background:linear-gradient(180deg,#101a30,#0d1015);border:1px solid #2e7cf6;border-radius:10px;padding:10px 12px;margin-top:10px;text-align:center">';
+   h+='<div style="font-size:11px;letter-spacing:2px;color:#9fc6ff;font-weight:800">'+(di<=15?'🌟 LAUNCH SPOTLIGHT · ':'')+'🏮 HERITAGE DUEL'+rings+'</div>';
+   if(sky&&sky.art) h+='<img loading="lazy" decoding="async" src="'+sky.art+'" alt="2027 Nissan Skyline — original club art" style="width:100%;max-width:340px;border-radius:8px;margin:8px auto 4px;display:block">';
+   h+='<div style="font-size:13px;color:var(--mut);margin:5px 0 8px"><b style="color:#e8ecf1">Grandkid vs legend:</b> drive the <b style="color:#e8ecf1">2027 Skyline</b> (twin-turbo V6, real 6-speed manual, specs expected) against the <b style="color:#e8ecf1">R34 GT-R</b> under the four rings. No ownership needed. <b style="color:#f5c542">6MT bonus: +2 coins per perfect shift</b>, paid at the stripe. Win the duel once a day: <b style="color:#f5c542">+20 coins</b>.</div>';
+   h+=heritageMode?'<button id="heritage-exit" class="btn-pass" style="width:100%;min-height:44px">← Leave the duel</button>':'<button id="heritage-btn" class="btn-collect" style="width:100%;min-height:44px;background:linear-gradient(180deg,#5db1ff,#1b4fa0);color:#fff">🏮 HERITAGE DUEL — 2027 vs R34</button>';
+   h+='</div>';
    // Daily loaner battle
    var lc=loanerCar(), loanerWon=!!coins.earned[tk+":loaner"];
    h+='<div style="background:#0d1015;border:1px solid #2a3038;border-radius:10px;padding:10px 12px;margin-top:10px;text-align:center">';
@@ -2258,6 +2267,8 @@ html{scroll-padding-top:76px}
    return h;
   }
   function wireP3(){
+   var hb=el("heritage-btn"); if(hb) hb.addEventListener("click",function(){ clr(); engStop(); kingMode=false; mkMode=false; loanerMode=false; cupMode=false; eventMode=false; shareMode=false; p2Mode=""; heritageMode=true; setDist("4"); pick=anyCar("skyline2027"); keepRival=false; phase="idle"; render("🏮 HERITAGE DUEL: the 2027 Skyline vs the R34 legend. Row the 6-speed — perfect shifts pay +2. Stage it."); var db=el("drag-body"); if(db) db.scrollIntoView({behavior:"smooth",block:"start"}); });
+   var hx=el("heritage-exit"); if(hx) hx.addEventListener("click",function(){ clr(); engStop(); heritageMode=false; pick=mine[0]; keepRival=false; phase="idle"; render("Out of the duel — the four rings keep glowing."); });
    var eb=el("event-btn"); if(eb) eb.addEventListener("click",function(){ clr(); engStop(); kingMode=false; mkMode=false; loanerMode=false; cupMode=false; shareMode=false; p2Mode=""; eventMode=true; setDist("4"); pick=eventFor(eventMonth()).hero; keepRival=false; phase="idle"; render("📅 "+eventFor(eventMonth()).name+": drive the "+esc(pick.name)+" up the 12-win ladder. Win "+(eventState().wins+1)+" of 12 is next."); });
    var ex=el("event-exit"); if(ex) ex.addEventListener("click",function(){ clr(); engStop(); eventMode=false; pick=mine[0]; keepRival=false; phase="idle"; render("Out of the event — your wins keep until the month ends."); });
    var gc2=el("ghost-copy"); if(gc2) gc2.addEventListener("click",function(){ var inp=el("ghost-code-out"); if(!inp) return; copyFallback(inp.value,gc2,"COPIED \u2713"); });
@@ -2344,7 +2355,7 @@ html{scroll-padding-top:76px}
    if(!FIRST_RACE) h+=eventsPanelHTML();
    db.innerHTML=h;
    cvCarImg(pick); cvCarImg(rival); cvParts=[]; cvSkid=0; trauma=0; camAnchor=-1; pitchYou=0; pitchYouV=0; pitchRiv=0; pitchRivV=0; setTachZone(lz); setShiftFlash(false); startCanvas();
-   el("drag-car").addEventListener("change",function(){ clr(); engStop(); keepRival=false; loanerMode=false; cupMode=false; eventMode=false; shareMode=false; p2Mode=""; pick=carById(el("drag-car").value)||car; phase="idle"; render("New car staged. Watch the tree, hold the launch zone."); });
+   el("drag-car").addEventListener("change",function(){ clr(); engStop(); keepRival=false; loanerMode=false; cupMode=false; eventMode=false; shareMode=false; heritageMode=false; p2Mode=""; pick=carById(el("drag-car").value)||car; phase="idle"; render("New car staged. Watch the tree, hold the launch zone."); });
    db.querySelectorAll(".dist-btn").forEach(function(b){ b.addEventListener("click",function(){ clr(); engStop(); setDist(b.getAttribute("data-dist")); phase="idle"; render(distLab()+" selected"+(distKey==="4"?" — the real one.":" — practice distance, best ET kept per distance.")); }); });
    db.querySelectorAll(".tune-slider").forEach(function(sl){ sl.addEventListener("input",function(){ var t=tuneOf(pick.id); t[+sl.getAttribute("data-ti")]=+sl.value; tuneSave(pick.id,t); var v=el("tune-v"+sl.getAttribute("data-ti")); if(v) v.textContent=(+sl.value>0?"+"+sl.value:sl.value); var dr=el("dyno-read"); if(dr) dr.innerHTML=dynoText(pick); }); });
    db.querySelectorAll(".gear-slider").forEach(function(sl){ sl.addEventListener("input",function(){ var g=gearsOf(pick.id,8); g[+sl.getAttribute("data-gi")]=+sl.value; gearsSave(pick.id,g); var v=el("gear-v"+sl.getAttribute("data-gi")); if(v) v.textContent=(+sl.value>0?"+"+sl.value:sl.value); var dr=el("dyno-read"); if(dr) dr.innerHTML=dynoText(pick); }); });
@@ -2372,9 +2383,9 @@ html{scroll-padding-top:76px}
     if(lane2&&you2){ var fl=document.createElement("div"); fl.className="nosflame"; fl.style.left=(you2.offsetLeft-50)+"px"; fl.style.top="auto"; fl.style.bottom="14px"; fl.style.transform="none"; fl.style.zIndex="5"; lane2.appendChild(fl); setTimeout(function(){ if(fl.parentNode) fl.parentNode.removeChild(fl); },750); }
    });
    var dm=el("drag-mute"); if(dm) dm.addEventListener("click",function(){ var m=!dragMuted(); try{ localStorage.setItem("spoolclub_muted",JSON.stringify(m)); }catch(e){} muted=m; if(typeof paintMute==="function") paintMute(); if(m) engStop(); dm.textContent=m?"\u{1F507} Drag sound: OFF":"\u{1F50A} Drag sound: ON"; });
-   var kb=el("king-btn"); if(kb) kb.addEventListener("click",function(){ clr(); engStop(); mkMode=false; loanerMode=false; cupMode=false; eventMode=false; shareMode=false; p2Mode=""; kingMode=true; setDist("4"); keepRival=false; phase="idle"; render("\u{1F451} The King rolls to the line: a "+esc(kingCarOf().name)+", driven perfectly \u2014 elite reaction, no stumbles, full song, on today's track. Beat him for +50 coins and the crown."); });
+   var kb=el("king-btn"); if(kb) kb.addEventListener("click",function(){ clr(); engStop(); mkMode=false; loanerMode=false; cupMode=false; eventMode=false; shareMode=false; heritageMode=false; p2Mode=""; kingMode=true; setDist("4"); keepRival=false; phase="idle"; render("\u{1F451} The King rolls to the line: a "+esc(kingCarOf().name)+", driven perfectly \u2014 elite reaction, no stumbles, full song, on today's track. Beat him for +50 coins and the crown."); });
    var kx=el("king-exit"); if(kx) kx.addEventListener("click",function(){ clr(); engStop(); kingMode=false; keepRival=false; phase="idle"; render("Standard races. The King keeps his crown \u2014 for now."); });
-   var mkb=el("mk-btn"); if(mkb) mkb.addEventListener("click",function(){ clr(); engStop(); kingMode=false; loanerMode=false; cupMode=false; eventMode=false; shareMode=false; p2Mode=""; mkMode=true; setDist("4"); keepRival=false; phase="idle"; render("\u{1F47B} The Monster King rolls to the line: a Corvette ZR1X V4-E \u2014 a 2,000 hp CONCEPT build that exists only here. He runs the endurance map: detuned to last, elite reaction, no stumbles. Beat him and his card joins your garage. He is beatable \u2014 barely. Bring your best car and a perfect run."); });
+   var mkb=el("mk-btn"); if(mkb) mkb.addEventListener("click",function(){ clr(); engStop(); kingMode=false; loanerMode=false; cupMode=false; eventMode=false; shareMode=false; heritageMode=false; p2Mode=""; mkMode=true; setDist("4"); keepRival=false; phase="idle"; render("\u{1F47B} The Monster King rolls to the line: a Corvette ZR1X V4-E \u2014 a 2,000 hp CONCEPT build that exists only here. He runs the endurance map: detuned to last, elite reaction, no stumbles. Beat him and his card joins your garage. He is beatable \u2014 barely. Bring your best car and a perfect run."); });
    var mkx=el("mk-exit"); if(mkx) mkx.addEventListener("click",function(){ clr(); engStop(); mkMode=false; keepRival=false; phase="idle"; render("Standard races. The Monster King waits beyond the King."); });
 
   }
@@ -2595,6 +2606,8 @@ html{scroll-padding-top:76px}
    // --- Phase 2 settlement + Club Cup points (any quarter-mile win scores) ---
    if(eventMode&&counts){ if(win){ var es2=eventState(), ev2=eventFor(eventMonth()); es2.wins=Math.min(12,es2.wins+1); var evPrize=""; if(es2.wins===4&&!es2.claimed[4]){ es2.claimed[4]=1; coins.bal+=40; evPrize=" +40 coins (4-win prize)!"; } if(es2.wins===8&&!es2.claimed[8]){ es2.claimed[8]=1; coins.bal+=80; evPrize=" +80 coins (8-win prize)!"; } if(es2.wins===12&&!es2.claimed[12]){ es2.claimed[12]=1; if(!inGarage(ev2.prize.id)){ garage.push({id:ev2.prize.id,day:di,founding:false}); save("spoolclub_garage",garage); evPrize=" 🏆 EVENT COMPLETE — the "+esc(ev2.prize.name)+" is YOURS!"; } else { coins.bal+=150; evPrize=" 🏆 EVENT COMPLETE — prize car already yours, +150 coins!"; } eventMode=false; } save("spoolclub_coins",coins); p3Save(); msg+="<br>📅 <b>"+ev2.name+"</b> — win "+es2.wins+" of 12."+evPrize; } else msg+="<br>📅 Monthly event — no win banked, nothing lost. The ladder waits."; }
    if(shareMode&&counts&&shareGhost){ if(win){ var pst3=p3State(), codeKey=String(shareGhost.code||""); if(!pst3.beatenCodes[codeKey]){ pst3.beatenCodes[codeKey]=1; coins.bal+=10; save("spoolclub_coins",coins); p3Save(); msg+="<br>👻 <b>FRIEND GHOST BEATEN</b> — "+shareGhost.et.toFixed(2)+"s hunted down. +10 coins, first time on this code."; } else msg+="<br>👻 Friend ghost beaten again — pride, and a code to send back."; } else msg+="<br>👻 The ghost holds at "+shareGhost.et.toFixed(2)+"s. Run it back."; }
+   if(pick.id==="skyline2027"&&counts){ var perfN=shiftGrades.filter(function(g){return g==="PERFECT";}).length; if(perfN>0){ var mtPay=perfN*2; coins.bal+=mtPay; save("spoolclub_coins",coins); msg+="<br>🕹️ <b>6MT BONUS</b> — "+perfN+" perfect shift"+(perfN===1?"":"s")+" in the manual Skyline: +"+mtPay+" coins. Save the manuals."; } }
+   if(heritageMode&&counts){ if(win){ var hg=earn("heritage",20); msg+="<br>🏮 <b>HERITAGE DUEL WON</b> — the grandkid beats the legend under the four rings."+(hg?" +20 coins!":" Already banked today — pride only."); } else msg+="<br>🏮 Heritage Duel — the R34 legend holds. The grandkid runs it back."; }
    if(win&&counts){ var clubScore=clubAdd(10); msg+="<br>🏁 <b>CLUB CUP</b> +10 pts — your week: "+clubScore+" pts vs the club ghosts."; }
    if(counts&&window.__spoolBoardSubmit){ try{ window.__spoolBoardSubmit({car:pick.id,carName:pick.name,tech:(hasMonster(pick)?monsterTech(pick)[0]:(pick.monster?"Monster class concept":null)),stage:modStage(pick.id),et:Math.round(myET*100)/100,mph:Math.round(mph*10)/10,rt:Math.round(reactMs)/1000,monster:isMonsterClass(pick),splits:JSON.parse(JSON.stringify(P.sp)),splitsMph:JSON.parse(JSON.stringify(P.spM)),clubScore:clubState().score,phys:PHYS.PHYS_VERSION}); }catch(e){} }
    if(p2Mode&&counts){
@@ -3273,7 +3286,7 @@ html{scroll-padding-top:76px}
 
 <script>
 // PWA: service worker + install prompt
-if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=170").then(function(r){r.update();}).catch(function(){}); }); }
+if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=171").then(function(r){r.update();}).catch(function(){}); }); }
 var deferredPrompt = null;
 window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredPrompt = e; var b = document.getElementById("install-btn"); if (b) b.style.display = "inline-block"; });
 window.addEventListener("appinstalled", function(){ var b = document.getElementById("install-btn"); if (b) b.style.display = "none"; });
@@ -3285,16 +3298,16 @@ document.addEventListener("DOMContentLoaded", function(){
   if (isIOS && !standalone) { var h = document.getElementById("ios-hint"); if (h) h.style.display = "block"; }
 });
 </script>
-<script src="cloudsave.js?v=170"></script>
-<script src="leaderboard.js?v=170"></script>
-<script src="attract.js?v=170"></script>
-<script src="polish.js?v=170"></script>
-<script src="racefs.js?v=170"></script>
-<script src="xbox.js?v=170"></script>
-<script src="music.js?v=170"></script>
-<script src="sfx.js?v=170"></script>
-<script src="device.js?v=170"></script>
-<script src="store.js?v=170"></script>
-<script src="panel.js?v=170"></script>
+<script src="cloudsave.js?v=171"></script>
+<script src="leaderboard.js?v=171"></script>
+<script src="attract.js?v=171"></script>
+<script src="polish.js?v=171"></script>
+<script src="racefs.js?v=171"></script>
+<script src="xbox.js?v=171"></script>
+<script src="music.js?v=171"></script>
+<script src="sfx.js?v=171"></script>
+<script src="device.js?v=171"></script>
+<script src="store.js?v=171"></script>
+<script src="panel.js?v=171"></script>
 </body>
 </html>

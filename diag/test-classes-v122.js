@@ -1,6 +1,6 @@
 const assert=require('assert');const fs=require('fs');const src=fs.readFileSync('cars.js','utf8');
 const CARS=eval(src+';CARS'),MONSTERS=eval(src+';MONSTERS');
-assert(CARS.length===48,'48 cars unchanged');
+assert(CARS.length===49,'49 cars (2027 Skyline added)');
 const cls=MONSTERS.filter(m=>m.cls); assert(cls.length===27,'27 class machines');
 cls.forEach(m=>{assert(m.price>0&&m.sideArt&&m.art,m.id);assert(fs.existsSync(m.sideArt.split('?')[0]),m.id+' side');assert(fs.existsSync(m.art),m.id+' art');});
 const VK=26,KD=0.00018,accelAt=(A0,v)=>Math.max(0.3,A0/(1+v/VK)-KD*v*v);

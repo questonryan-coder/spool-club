@@ -1,0 +1,23 @@
+const fs=require('fs'),path=require('path'),root=path.join(__dirname,'..');
+const cars=fs.readFileSync(path.join(root,'cars.js'),'utf8');
+const index=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
+let pass=0,fail=0;const ok=(c,n)=>{c?(pass++,console.log('PASS',n)):(fail++,console.log('FAIL',n))};
+eval(cars.replace('const CARS','global.CARS').replace('const SETS','global.SETS').replace('const QUIZ','global.QUIZ').replace('const FACTS','global.FACTS').replace('const MONSTERS','global.MONSTERS'));
+const sky=CARS.find(c=>c.id==='skyline2027');
+ok(CARS.length===49&&MONSTERS.length===45,'49 cars + 45 monsters = 94 machines');
+ok(!!sky&&sky.set==='modern'&&sky.rarity==='Epic','skyline2027 in Modern Monsters, Epic');
+ok(sky.hp===410&&/expected/.test(sky.engine)&&/expected/i.test(sky.story),'stats honest labeled expected (~400-420hp)');
+ok(/6-speed manual|6MT/.test(sky.engine+sky.story),'6MT called out');
+ok(CARS[CARS.length-1].id==='skyline2027','appended last: daily-drop eligible in rotation');
+for(const p of ['art/skyline2027.jpg','art/side/skyline2027.webp','art/cut/skyline2027.webp'])
+ ok(fs.existsSync(path.join(root,p))&&fs.statSync(path.join(root,p)).size>1000,p+' present');
+ok(index.includes('heritageMode')&&index.includes('anyCar("r34")'),'Heritage Duel rival = R34 legend');
+ok(index.includes('HERITAGE DUEL')&&index.includes('Grandkid vs legend'),'duel card copy');
+ok(index.includes('LAUNCH SPOTLIGHT'),'launch spotlight badge');
+ok(index.includes('6MT BONUS')&&index.includes('perfN*2'),'manual-shift bonus +2/perfect');
+ok(index.includes('earn("heritage",20)'),'duel win +20 once/day');
+ok(index.includes('c.id==="skyline2027") return 6'),'real 6 gears');
+ok(index.includes('skyline2027:["sedan"'),'CAR_LOOK sedan fallback');
+ok(index.includes('cars.js?v=171')&&sw.includes('spoolclub-v171'),'cache-bust v171');
+console.log(`\n${pass} pass, ${fail} fail`);process.exit(fail?1:0);

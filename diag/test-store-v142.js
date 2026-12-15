@@ -4,7 +4,7 @@ const ok=(n,c)=>{console.log((c?'PASS ':'FAIL ')+n);if(!c)fail++;};
 const m=JSON.parse(fs.readFileSync('manifest.webmanifest'));
 ok('manifest name/short',!!m.name&&!!m.short_name);
 ok('manifest id/lang/categories',m.id==='/'&&m.lang==='en-US'&&m.categories.includes('games'));
-ok('description truth (no auction game)',!/auction game/.test(m.description)&&/93 machines/.test(m.description));
+ok('description truth (no auction game)',!/auction game/.test(m.description)&&/94 machines/.test(m.description));
 ok('icons 192+512 any',m.icons.some(i=>i.sizes==='192x192'&&i.purpose==='any')&&m.icons.some(i=>i.sizes==='512x512'));
 ok('maskable distinct files',m.icons.filter(i=>i.purpose==='maskable').every(i=>i.src.includes('maskable')));
 m.icons.forEach(i=>ok('icon exists '+i.src,fs.existsSync(i.src)));
