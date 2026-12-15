@@ -1,4 +1,4 @@
-// Spool Club v130 fullscreen race + control deck + wheel/controller/keyboard.
+// Spool Club v143 fullscreen race + control deck + wheel/controller/keyboard.
 // v130 laptop fix: v126 positioned buttons with stylesheet widths, but the
 // buttons carry inline width:100% — inline beats stylesheet, so NITROUS
 // stretched full-width across the bottom and buried SHIFT, and the timeslip
@@ -14,34 +14,47 @@ var KIOSK=/[?&](kiosk|attract)=1/.test(location.search);
 var exitTimer=null, padPrev=[], padRaf=null;
 var st=document.createElement("style");
 st.textContent=[
+// v143 phone fix (owner screenshots Dec 14): portrait race squeezed to a
+// narrow left column with a black void, EXIT RACE floating over the scene,
+// keyboard hints + Keys overlapping on touch, and short-landscape buttons
+// blank because the scene row minimum pushed their centered labels below
+// the fold. Now: card/deck forced to the full dynamic viewport, every grid
+// track minmax(0,...) so nothing can squeeze or overflow, EXIT RACE is an
+// in-flow grid row, hints only on fine-pointer hover devices, dash/tach
+// shrink to fit, button labels short and centered in a deck that always fits.
 "body.race-fs{overflow:hidden}",
 "body.race-fs #jumpbar{display:none!important}",
-"#fs-toggle{background:#0d1015;border:1px solid #f5c542;color:#f5c542;font-weight:800;border-radius:10px;min-height:44px;padding:6px 14px;cursor:pointer;margin:0 0 10px}",
-"#fs-exit{display:none;position:fixed;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));z-index:96;background:rgba(13,16,21,.88);border:1px solid #f5c542;color:#f5c542;font-weight:800;border-radius:10px;min-height:44px;padding:6px 14px;cursor:pointer}",
-"body.race-fs #fs-exit{display:block}",
-"body.race-fs .race-card{position:fixed!important;inset:0!important;z-index:90!important;background:#05070d!important;border:0!important;border-radius:0!important;overflow:hidden!important;margin:0!important;max-width:none!important}",
-// --- the deck: one grid, no absolute overlays over controls ---
-"body.race-fs #drag-body{position:absolute!important;inset:0!important;padding:10px!important;box-sizing:border-box;display:grid!important;gap:8px 12px;grid-template-columns:minmax(190px,300px) minmax(0,1fr) minmax(210px,340px);grid-template-rows:minmax(150px,1fr) auto auto auto auto auto auto;grid-template-areas:'scene scene scene' 'progress progress progress' 'msg msg msg' 'nos dash shift' 'nos rpm shift' 'nos ctrl shift' 'hint hint hint'}",
-"body.race-fs #drag-body>*{display:none!important}",
+"#fs-toggle{background:#0d1015;border:1px solid #f5c542;color:#f5c542;font-weight:800;border-radius:10px;min-height:44px;padding:6px 14px;cursor:pointer;margin:0 0 10px;max-width:100%}",
+"#fs-exit{display:none;grid-area:exit;justify-self:end;position:static;background:rgba(13,16,21,.88);border:1px solid #f5c542;color:#f5c542;font-weight:800;border-radius:10px;min-height:40px;padding:6px 14px;margin-right:env(safe-area-inset-right);cursor:pointer}",
+"body.race-fs #fs-exit{display:block!important}",
+"body.race-fs .race-card{position:fixed!important;inset:0!important;left:0!important;top:0!important;width:100vw!important;width:100dvw!important;height:100vh!important;height:100dvh!important;z-index:90!important;background:#05070d!important;border:0!important;border-radius:0!important;overflow:hidden!important;margin:0!important;max-width:none!important;min-width:0!important}",
+"body.race-fs .wrap{max-width:none!important}",
+// --- the deck: one grid, full viewport, no track can squeeze/overflow ---
+"body.race-fs #drag-body{position:absolute!important;inset:0!important;left:0!important;top:0!important;width:100%!important;height:100%!important;min-width:0!important;max-width:none!important;padding:10px!important;padding-top:max(10px,env(safe-area-inset-top))!important;padding-bottom:max(10px,env(safe-area-inset-bottom))!important;box-sizing:border-box;display:grid!important;gap:8px 12px;grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,340px);grid-template-rows:auto minmax(0,1fr) auto auto auto auto auto auto;grid-template-areas:'exit exit exit' 'scene scene scene' 'progress progress progress' 'msg msg msg' 'nos dash shift' 'nos rpm shift' 'nos ctrl shift' 'hint hint hint'}",
+"body.race-fs #drag-body>*{display:none!important;min-width:0!important;max-width:100%!important}",
 "body.race-fs #drag-body>.fs-keep{display:block!important}",
-"body.race-fs #drag-scene{grid-area:scene;position:relative!important;height:auto!important;min-height:0!important;border:0!important;border-radius:12px!important;margin:0!important}",
-"body.race-fs #drag-progress{grid-area:progress;margin:0!important}",
-"body.race-fs #drag-msg{grid-area:msg;margin:0!important;min-height:0!important;max-height:16dvh;overflow:auto;background:rgba(10,14,22,.82);border:1px solid #232833;border-radius:10px;padding:6px 12px;text-shadow:0 2px 10px #000;scrollbar-width:thin}",
+"body.race-fs #drag-scene{grid-area:scene;position:relative!important;width:100%!important;height:auto!important;min-height:0!important;border:0!important;border-radius:12px!important;margin:0!important}",
+"body.race-fs #drag-progress{grid-area:progress;width:100%!important;margin:0!important}",
+"body.race-fs #drag-msg{grid-area:msg;width:100%!important;margin:0!important;min-height:0!important;max-height:16dvh;overflow:auto;background:rgba(10,14,22,.82);border:1px solid #232833;border-radius:10px;padding:6px 12px;text-shadow:0 2px 10px #000;scrollbar-width:thin}",
 "body.race-done #drag-msg{max-height:40dvh;text-align:left!important}",
-"body.race-fs #drag-dash{grid-area:dash;display:flex!important;margin:0!important;min-width:0}",
-"body.race-fs .fs-rpm{grid-area:rpm;height:22px!important;margin:0!important}",
-"body.race-fs .fs-ctrl{grid-area:ctrl;height:16px!important;margin:0!important}",
+"body.race-fs #drag-dash{grid-area:dash;display:flex!important;align-items:center;justify-content:space-between;width:100%!important;margin:0!important;min-width:0;overflow:hidden}",
+"body.race-fs #drag-dash svg{width:min(122px,26vw)!important;height:auto!important;flex:none}",
+"body.race-fs #drag-mph{font-size:clamp(24px,6vw,34px)!important}",
+"body.race-fs .fs-rpm{grid-area:rpm;width:100%!important;height:22px!important;margin:0!important}",
+"body.race-fs .fs-ctrl{grid-area:ctrl;width:100%!important;height:16px!important;margin:0!important}",
 // !important on size: inline width:100% must never win again (the v126 bug)
-"body.race-fs #drag-btn{grid-area:shift;width:100%!important;height:100%!important;min-height:96px;margin:0!important;font-size:30px!important;font-weight:900;border-radius:20px;touch-action:manipulation}",
-"body.race-fs #nos-btn{grid-area:nos;width:100%!important;height:100%!important;min-height:96px;margin:0!important;font-size:20px!important;font-weight:900;border-radius:20px;touch-action:manipulation}",
+"body.race-fs #drag-btn{grid-area:shift;width:100%!important;height:100%!important;min-height:88px;margin:0!important;padding:8px 6px!important;font-size:clamp(20px,4.5vw,30px)!important;font-weight:900;line-height:1.12;border-radius:20px;touch-action:manipulation;overflow-wrap:break-word}",
+"body.race-fs #nos-btn{grid-area:nos;width:100%!important;height:100%!important;min-height:88px;margin:0!important;padding:8px 6px!important;font-size:clamp(16px,3.8vw,20px)!important;font-weight:900;line-height:1.12;border-radius:20px;touch-action:manipulation;overflow-wrap:break-word}",
 "body.race-done #nos-btn{display:none!important}",
-"#fs-hint{display:none}",
-"body.race-fs #fs-hint{grid-area:hint;display:block!important;text-align:center;color:#8a93a3;font-size:12.5px;font-weight:700;letter-spacing:.4px}",
+// keyboard hints: fine-pointer hover devices only, never touch phones
+"#fs-hint{display:none!important}",
+"body.race-fs #fs-hint{grid-area:hint;text-align:center;color:#8a93a3;font-size:12.5px;font-weight:700;letter-spacing:.4px}",
 "body.race-fs #fs-hint b{color:#f5c542;background:#141922;border:1px solid #2a3038;border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-family:ui-monospace,monospace}",
-// portrait phones: deck stacks, buttons share one row, no hint bar
-"@media (orientation:portrait){body.race-fs #drag-body{grid-template-columns:1fr 1fr;grid-template-rows:minmax(140px,1fr) auto auto auto auto auto auto;grid-template-areas:'scene scene' 'progress progress' 'msg msg' 'dash dash' 'rpm rpm' 'ctrl ctrl' 'nos shift'}body.race-fs #fs-hint{display:none!important}body.race-fs #drag-btn{font-size:24px!important;min-height:92px}body.race-fs #nos-btn{font-size:16px!important;min-height:92px}body.race-fs #drag-msg{max-height:14dvh}body.race-done #drag-msg{max-height:34dvh}}",
-// short landscape (phone sideways / small laptop): compact deck, scene keeps room
-"@media (orientation:landscape) and (max-height:560px){body.race-fs #drag-body{gap:5px 10px;padding:8px!important;grid-template-columns:minmax(150px,230px) minmax(0,1fr) minmax(170px,260px)}body.race-fs #drag-btn{font-size:23px!important;min-height:72px}body.race-fs #nos-btn{font-size:16px!important;min-height:72px}body.race-fs #drag-msg{max-height:12dvh;padding:4px 10px}body.race-done #drag-msg{max-height:36dvh}body.race-fs #fs-hint{font-size:11px}}"
+"@media (hover:hover) and (pointer:fine) and (orientation:landscape){body.race-fs #fs-hint{display:block!important}}",
+// portrait phones: full-width deck stacks, dash full width, buttons share row
+"@media (orientation:portrait){body.race-fs #drag-body{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:auto minmax(0,1fr) auto auto auto auto auto minmax(96px,auto);grid-template-areas:'exit exit' 'scene scene' 'progress progress' 'msg msg' 'dash dash' 'rpm rpm' 'ctrl ctrl' 'nos shift'}body.race-fs #fs-hint{display:none!important}body.race-fs #drag-btn{font-size:clamp(20px,6vw,27px)!important;min-height:96px}body.race-fs #nos-btn{font-size:clamp(16px,5vw,20px)!important;min-height:96px}body.race-fs #drag-dash svg{width:min(122px,30vw)!important}body.race-fs #drag-msg{max-height:14dvh}body.race-done #drag-msg{max-height:34dvh}}",
+// short landscape (phone sideways): compact everything so labels stay on screen
+"@media (orientation:landscape) and (max-height:560px){body.race-fs #drag-body{gap:5px 10px;padding:8px!important;grid-template-columns:minmax(0,230px) minmax(0,1fr) minmax(0,260px)}body.race-fs #fs-exit{min-height:34px;padding:4px 12px}body.race-fs #drag-dash svg{width:min(76px,18vw)!important}body.race-fs #drag-btn{font-size:clamp(18px,4vw,23px)!important;min-height:64px}body.race-fs #nos-btn{font-size:clamp(15px,3.4vw,17px)!important;min-height:64px}body.race-fs .fs-rpm{height:14px!important}body.race-fs .fs-ctrl{height:10px!important}body.race-fs #drag-msg{max-height:11dvh;padding:4px 10px}body.race-done #drag-msg{max-height:34dvh}body.race-fs #fs-hint{font-size:11px}}"
 ].join("\n");
 document.head.appendChild(st);
 function el(id){return document.getElementById(id);}
@@ -60,15 +73,17 @@ function tag(){
  }
  if(!el("fs-toggle")&&card&&card.parentElement){
   var b=document.createElement("button"); b.id="fs-toggle"; b.type="button";
-  b.textContent="⛶ FULLSCREEN RACE — SPACE shift · N nitrous · wheel / controller ready";
+  b.textContent=(window.matchMedia&&matchMedia("(pointer:coarse)").matches)?"⛶ FULLSCREEN RACE — tap to shift, tap NITROUS in the orange window":"⛶ FULLSCREEN RACE — SPACE shift · N nitrous · wheel / controller ready";
   b.addEventListener("click",function(){enter(true);});
   card.parentElement.insertBefore(b,card);
  }
  if(!el("fs-exit")){
-  var x=document.createElement("button"); x.id="fs-exit"; x.type="button"; x.textContent="✕ EXIT RACE";
+  var x=document.createElement("button"); x.id="fs-exit"; x.type="button"; x.className="fs-keep"; x.textContent="✕ EXIT RACE";
   x.addEventListener("click",function(){exit();});
-  document.body.appendChild(x);
+  db.appendChild(x);
  }
+ var nb=el("nos-btn");
+ if(nb&&/one shot/.test(nb.textContent||"")){nb.setAttribute("aria-label","Nitrous — one shot, fire in the orange window");nb.textContent="\u{1F525} NITROUS";}
 }
 function enter(requestFs){
  tag(); document.body.classList.add("race-fs"); document.body.classList.remove("race-done");
@@ -147,5 +162,5 @@ function padLoop(){
  }
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
-window.__spoolRaceFs={version:130,enter:enter,exit:exit,isFs:isFs,kiosk:KIOSK};
+window.__spoolRaceFs={version:143,enter:enter,exit:exit,isFs:isFs,kiosk:KIOSK};
 })();

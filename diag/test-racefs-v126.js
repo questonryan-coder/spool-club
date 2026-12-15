@@ -1,7 +1,7 @@
 const fs=require('fs');let fail=0;const ok=(c,m)=>{console.log((c?'PASS':'FAIL')+' '+m);if(!c)fail++};
 const js=fs.readFileSync('racefs.js','utf8'),html=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
 ok(html.includes('<script src="racefs.js"></script>'),'index wires racefs');
-ok(/spoolclub-v1(2[6-9]|3[01])/.test(sw)&&sw.includes('racefs.js'),'SW racefs shell/fresh');
+ok(/spoolclub-v1\d\d/.test(sw)&&sw.includes('racefs.js'),'SW racefs shell/fresh');
 ok(js.includes("'nos dash shift'"),'SHIFT right / NITROUS left in grid deck (v130)');
 ok(js.includes('#drag-dash')&&js.includes('grid-area:dash'),'RPM/dash center deck');
 ok(js.includes('requestFullscreen')&&js.includes('kiosk'),'kiosk auto-fullscreen');
