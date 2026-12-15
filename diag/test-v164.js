@@ -1,0 +1,16 @@
+const fs=require('fs'),path=require('path'),root=path.join(__dirname,'..');
+const index=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const panel=fs.readFileSync(path.join(root,'panel.js'),'utf8');
+const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
+let pass=0,fail=0;const ok=(c,n)=>{c?(pass++,console.log('PASS',n)):(fail++,console.log('FAIL',n))};
+ok(!index.includes('bottom:34%'),'YOU plate no longer far-lane 34%');
+ok(index.includes('_py.style.bottom="6px"')&&index.includes('youPos.cx*S'),'YOU anchored near lane player cx');
+ok(index.includes('(rivBaseY-rivPos.h)*S-_ph-6')&&index.includes('rivPos.cx*S'),'rival anchored above far-lane roof cx');
+ok(index.includes('(91+TY*0.55)*S'),'rival pill never over marquee');
+ok(index.includes('youBaseY-14')&&!index.includes('youBaseY-92-TY*0.2'),'YOUR BEST near-lane pill clear of rival');
+ok(!index.includes('plate("plate-you",anchor)'),'camPlace plate mismatch removed');
+ok(index.includes('body.race-live #drag-btn,body.race-live #nos-btn,body.race-result.cab-inview #drag-btn'),'TAP/STAGE never peek under panel portrait');
+ok(index.includes('max-height:calc(100dvh - var(--cab-h) - 84px)'),'slip fits above panel internal scroll');
+ok(panel.includes('version:7')&&index.includes('panel.js?v=164')&&sw.includes('spoolclub-v164'),'cache-bust v164');
+ok(!index.includes('?v=163')&&!sw.includes('v163'),'no stale versions');
+console.log(`\n${pass} pass, ${fail} fail`);process.exit(fail?1:0);

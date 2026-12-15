@@ -425,7 +425,7 @@ html{scroll-padding-top:76px}
  body.race-result{padding-bottom:calc(var(--cab-h) + 28px)!important}
  body.race-result #drag-body{padding-bottom:calc(var(--cab-h) + 28px)!important}
  body.race-result #drag-msg{scroll-margin-bottom:calc(var(--cab-h) + 20px)}
- #plate-you{bottom:34%!important;background:rgba(8,17,34,.88)!important;z-index:6!important}
+ #plate-you{bottom:6px!important;background:rgba(8,17,34,.88)!important;z-index:6!important}
  #plate-riv{background:rgba(34,8,10,.88)!important;z-index:6!important}
  #drag-ghost{bottom:38px!important;opacity:.8;z-index:2!important}
  body.race-live #drag-scene>div:has(>#dt1){top:8px!important;left:6px!important;transform:scale(.52)!important;z-index:7!important}
@@ -436,6 +436,10 @@ html{scroll-padding-top:76px}
  html{scroll-padding-top:88px}
  .sec,.card:has(#drag-body),#drag-body{scroll-margin-top:88px}
  body.race-result #drag-msg{scroll-margin-bottom:calc(var(--cab-h) + 36px)}
+ /* v164: panel is the TAP/STAGE control in portrait - real buttons never peek under it; slip fits above panel with internal scroll */
+ body.race-live #drag-btn,body.race-live #nos-btn,body.race-result.cab-inview #drag-btn,body.race-result.cab-inview #nos-btn{display:none!important}
+ body.race-result #drag-msg{max-height:calc(100dvh - var(--cab-h) - 84px)!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+ #plate-you{bottom:6px!important;top:auto!important}
 }
 </style>
 </head>
@@ -609,8 +613,8 @@ html{scroll-padding-top:76px}
   <div id="sting-sub" style="color:#f5c542;letter-spacing:.14em;font-size:13px;margin-top:3px">IN YOUR GARAGE</div>
  </div>
 </div>
-<script src="cars.js?v=163"></script>
-<script src="physics.js?v=163"></script>
+<script src="cars.js?v=164"></script>
+<script src="physics.js?v=164"></script>
 <script>
 (function(){
  "use strict";
@@ -1640,8 +1644,7 @@ html{scroll-padding-top:76px}
    place("drag-you",P.x,CARW_YOU*PHYS.scaleOf(pick).disp);
    place("drag-riv",R.x,CARW_RIV*PHYS.scaleOf(rival).disp);
    function plate(id,cx){ var e=el(id); if(!e) return; var hw=(e.offsetWidth||120)/2; e.style.left=Math.max(hw+10,Math.min(W-hw-10,cx))+"px" /* label never flush/clipped at scene edge */; }
-   plate("plate-you",anchor);
-   plate("plate-riv",anchor+(R.x-P.x)*ppm);
+   /* v164 plates anchored in drawScene from canvas geometry */
    if(G) place("drag-ghost",G.x,CARW_YOU*PHYS.scaleOf(pick).disp);
    var fin=el("sc-finish"); if(fin) fin.style.left=(anchor+(DIST-P.x)*ppm)+"px";
    var boards=el("sc-boards");
@@ -1947,7 +1950,7 @@ html{scroll-padding-top:76px}
    // lengths - train huge, kart tiny, car = 1.0 - lane-readable clamps.
    var carBoost=tallScene?1.12:1; var youW=CARW_YOU*PHYS.scaleOf(pick).disp*carBoost, rivW=CARW_RIV*PHYS.scaleOf(rival).disp*carBoost;
    if(G&&phase==="racing"){ drawCar(pick,gx,youBaseY-5,youW,0.30,true);
-    var glx=X(gx); if(glx>-40&&glx<W+40){ g.fillStyle="rgba(245,197,66,.9)"; g.font="800 9px system-ui,sans-serif"; g.textAlign="center"; g.fillText("YOUR BEST",glx,youBaseY-92-TY*0.2); g.textAlign="left"; } }
+    var glx=X(gx); if(glx>-40&&glx<W+40){ g.font="800 9px system-ui,sans-serif"; var _gw=g.measureText("YOUR BEST").width+12; g.fillStyle="rgba(8,11,17,.82)"; g.beginPath(); g.rect(glx-_gw/2,youBaseY-24,_gw,14); g.fill(); g.strokeStyle="rgba(245,197,66,.8)"; g.lineWidth=1; g.stroke(); g.fillStyle="rgba(245,197,66,.95)"; g.textAlign="center"; g.fillText("YOUR BEST",glx,youBaseY-14); g.textAlign="left"; } } /* v164 ghost label pill in near lane at ghost sill, clear of rival */
    var rivDrawX=rx;
    if(racingNow) rivDrawX=px+(rx-px)*1.75; // v156 visual separation exaggeration (physics untouched)
    { var _rcx=X(rivDrawX), _maxCx=W-rivW/2-4, _minCx=rivW/2+4;
@@ -1955,6 +1958,12 @@ html{scroll-padding-top:76px}
      else if(_rcx<_minCx&&_rcx>-rivW*0.25) rivDrawX=px+(_minCx-anchor)/ppm; }
    var rivPos=drawCar(rival,rivDrawX,rivBaseY,rivW,1,false);
    var youPos=drawCar(pick,px,youBaseY,youW,1,true);
+   /* v164 lane-anchored plates from canvas geometry (single source):
+      YOU pill bottom of NEAR lane under player car, rival pill just above
+      far-lane rival roof. */
+   var _py=el("plate-you"),_pr=el("plate-riv");
+   if(_py){ var _hw=(_py.offsetWidth||140)/2; _py.style.top="auto"; _py.style.bottom="6px"; _py.style.left=Math.max(_hw+6,Math.min(W0-_hw-6,youPos.cx*S))+"px"; }
+   if(_pr){ var _hw2=(_pr.offsetWidth||140)/2,_ph=_pr.offsetHeight||20; _pr.style.bottom="auto"; _pr.style.top=Math.max((91+TY*0.55)*S,(rivBaseY-rivPos.h)*S-_ph-6)+"px" /* never over marquee; short scene pill rides rival body */; _pr.style.left=Math.max(_hw2+6,Math.min(W0-_hw2-6,rivPos.cx*S))+"px"; }
    if(racingNow&&P.launched&&R.launched&&Math.abs(px-rx)>2.3&&rivPos.cx>-20&&rivPos.cx<W+20){
     var gapY=rivBaseY+16+TY*0.1, gx1=Math.min(youPos.cx,rivPos.cx), gx2=Math.max(youPos.cx,rivPos.cx);
     g.strokeStyle=px>=rx?"rgba(55,214,122,.85)":"rgba(229,72,77,.85)"; g.lineWidth=2;
@@ -3247,7 +3256,7 @@ html{scroll-padding-top:76px}
 
 <script>
 // PWA: service worker + install prompt
-if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=163").then(function(r){r.update();}).catch(function(){}); }); }
+if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=164").then(function(r){r.update();}).catch(function(){}); }); }
 var deferredPrompt = null;
 window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredPrompt = e; var b = document.getElementById("install-btn"); if (b) b.style.display = "inline-block"; });
 window.addEventListener("appinstalled", function(){ var b = document.getElementById("install-btn"); if (b) b.style.display = "none"; });
@@ -3259,16 +3268,16 @@ document.addEventListener("DOMContentLoaded", function(){
   if (isIOS && !standalone) { var h = document.getElementById("ios-hint"); if (h) h.style.display = "block"; }
 });
 </script>
-<script src="cloudsave.js?v=163"></script>
-<script src="leaderboard.js?v=163"></script>
-<script src="attract.js?v=163"></script>
-<script src="polish.js?v=163"></script>
-<script src="racefs.js?v=163"></script>
-<script src="xbox.js?v=163"></script>
-<script src="music.js?v=163"></script>
-<script src="sfx.js?v=163"></script>
-<script src="device.js?v=163"></script>
-<script src="store.js?v=163"></script>
-<script src="panel.js?v=163"></script>
+<script src="cloudsave.js?v=164"></script>
+<script src="leaderboard.js?v=164"></script>
+<script src="attract.js?v=164"></script>
+<script src="polish.js?v=164"></script>
+<script src="racefs.js?v=164"></script>
+<script src="xbox.js?v=164"></script>
+<script src="music.js?v=164"></script>
+<script src="sfx.js?v=164"></script>
+<script src="device.js?v=164"></script>
+<script src="store.js?v=164"></script>
+<script src="panel.js?v=164"></script>
 </body>
 </html>
