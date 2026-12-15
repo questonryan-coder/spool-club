@@ -29,12 +29,10 @@ muscle cars, JDM, supercars, racing game
 
 ## Age-rating questionnaire — honest answers
 - Violence / blood / sexual content / language / drugs: NONE
-- Gambling with real money: NO. Coins are earn-only, cannot be bought,
-  no cash value. NOTE: optional "Challenge" races risk earned coins to
-  earn double and a daily confidence call pays bonus coins — if the
-  questionnaire asks about simulated gambling, answer YES honestly;
-  expect Everyone 10+/Teen rather than Everyone. Wording in-game avoids
-  wager/stake/bet, but the mechanic is disclosed here, not hidden.
+- Gambling with real money: NO. Simulated gambling: NO in the Store
+  build — v147 removes the coin-risk mechanics (Challenge races,
+  Confidence Call) when ?store=1; they exist only on the web version.
+  Coins are earn-only, cannot be bought, no cash value.
 - User-generated content: display names only (leaderboards), no chat,
   no messaging, no image uploads. Moderation: removal via support email.
 - Digital purchases: none in v1. If Crew add-on ships: YES, disclose.
@@ -47,6 +45,7 @@ offline core play. Input: keyboard/mouse, touch, Xbox controller.
 
 ## Certification notes for reviewer
 - Store build start URL uses ?store=1: external payment/merch links hidden;
-  no external checkout. Free game, earn-only coins.
+  no external checkout. Free game, earn-only coins. Coin-risk mechanics
+  (Challenge, Confidence Call) are absent in Store mode (v147).
 - Test account: none needed; full game playable as guest offline.
 - Screenshots: direct UI captures only (see store-screenshots/README.md).
