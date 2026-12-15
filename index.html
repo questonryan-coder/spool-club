@@ -337,7 +337,8 @@ body.race-live #xb-bar,body.race-live #store-note,body.race-live #dev-keys,body.
 body{padding-bottom:170px} /* fixed bottom bars/panel never cover timeslip/buttons */
 body.race-result #jumpbar{position:static!important}
 body.race-live,body.race-result{--cab-btn:clamp(56px,14.5vw,80px);--cab-h:calc(var(--cab-btn)*2 + 122px)} /* v161 portrait: labels+bezel+gaps fully inside reserve */
-body.race-result #drag-body{margin-bottom:calc(var(--cab-h) + 18px)!important;scroll-margin-top:8px} /* v159 same cabinet panel post-race: reserve its zone, no giant-circle swap */
+body.race-result #drag-body{margin-bottom:calc(var(--cab-h) + 36px)!important;scroll-margin-top:8px}
+body.race-result #drag-msg{scroll-margin-bottom:calc(var(--cab-h) + 40px)} /* v168 slip clear panel every orientation */ /* v159 same cabinet panel post-race: reserve its zone, no giant-circle swap */
 #drag-scene{background:linear-gradient(180deg,#1b2a52 0%,#4a3a5e 42%,#2a313d 43%,#141a24 100%)!important}
 body.race-live #drag-body{padding-bottom:calc(var(--cab-h) + 8px)!important} /* v159 reserve cabinet panel zone: scene/dash never under panel */
 #drag-body{padding-bottom:18px}
@@ -423,8 +424,8 @@ html{scroll-padding-top:76px}
 @media (orientation:portrait){
  body.drag-inview #xb-bar,body.drag-inview #store-note,body.drag-inview #dev-keys{display:none!important}
  #drag-btn,#nos-btn{scroll-margin-bottom:110px}
- body.race-result{padding-bottom:calc(var(--cab-h) + 28px)!important}
- body.race-result #drag-body{padding-bottom:calc(var(--cab-h) + 28px)!important}
+ body.race-result{padding-bottom:calc(var(--cab-h) + 48px)!important}
+ body.race-result #drag-body{padding-bottom:calc(var(--cab-h) + 48px)!important}
  body.race-result #drag-msg{scroll-margin-bottom:calc(var(--cab-h) + 20px)}
  #plate-you{bottom:6px!important;background:rgba(8,17,34,.88)!important;z-index:6!important}
  #plate-riv{background:rgba(34,8,10,.88)!important;z-index:6!important}
@@ -439,11 +440,11 @@ html{scroll-padding-top:76px}
  body.race-result #drag-msg{scroll-margin-bottom:calc(var(--cab-h) + 36px)}
  /* v164: panel is the TAP/STAGE control in portrait - real buttons never peek under it; slip fits above panel with internal scroll */
  body.race-live #drag-btn,body.race-live #nos-btn,body.race-result.cab-inview #drag-btn,body.race-result.cab-inview #nos-btn{display:none!important}
- body.race-result #drag-msg{max-height:calc(100dvh - var(--cab-h) - 84px)!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+ body.race-result #drag-msg{max-height:calc(100dvh - var(--cab-h) - 112px)!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch} /* v168 slip bottom clear of panel */
  #plate-you{bottom:6px!important;top:auto!important}
  /* v165 portrait occlusions: plates above tree, keyboard hint off phone, slip last lines clear of panel edge */
  #plate-riv,#plate-you{z-index:8!important}
- body.race-result #drag-msg{padding-bottom:26px!important;box-sizing:border-box}
+ body.race-result #drag-msg{padding-bottom:38px!important;box-sizing:border-box;scroll-margin-bottom:calc(var(--cab-h) + 52px)!important}
 }
 @media (max-width:700px) and (pointer:coarse){
  #ctrl-label{display:none!important} /* v165 no keyboard hint on phone */
@@ -620,8 +621,8 @@ html{scroll-padding-top:76px}
   <div id="sting-sub" style="color:#f5c542;letter-spacing:.14em;font-size:13px;margin-top:3px">IN YOUR GARAGE</div>
  </div>
 </div>
-<script src="cars.js?v=167"></script>
-<script src="physics.js?v=167"></script>
+<script src="cars.js?v=168"></script>
+<script src="physics.js?v=168"></script>
 <script>
 (function(){
  "use strict";
@@ -1883,7 +1884,7 @@ html{scroll-padding-top:76px}
    g.textAlign="left";
    // finish strip + gantry
    var fx=X(DIST);
-   if(fx>-30&&fx<W+30){
+   if((racingNow||phase==="done")&&Math.max(px,rx)>DIST-140&&fx>-30&&fx<W+30){ /* v168 FINISH banner never at staging/start */
     for(var fy=89+TY*0.55;fy<H;fy+=9) for(var fxx=0;fxx<2;fxx++){ g.fillStyle=((fy/9+fxx)%2<1)?"#e8e8e8":"#14161c"; g.fillRect(fx+fxx*7,fy,7,9); }
     g.fillStyle="#39445c"; g.fillRect(fx-3,58+TY*0.5,4,34); g.fillRect(fx+13,58+TY*0.5,4,34); g.fillRect(fx-6,52+TY*0.5,30,8);
     g.fillStyle="#f5c542"; g.font="800 8px system-ui,sans-serif"; g.textAlign="center"; g.fillText("FINISH",fx+7,56.5+TY*0.5); g.textAlign="left";
@@ -1957,14 +1958,16 @@ html{scroll-padding-top:76px}
    var rivBaseY=Math.round(138+TY*0.78), youBaseY=H-8;
    // v131 true relative scale (physics.js scaleOf): compressed-real
    // lengths - train huge, kart tiny, car = 1.0 - lane-readable clamps.
-   var carBoost=tallScene?1.12:1; var youW=CARW_YOU*PHYS.scaleOf(pick).disp*carBoost, rivW=CARW_RIV*PHYS.scaleOf(rival).disp*carBoost;
+   var carBoost=tallScene?1.12:1; var youW=Math.min(W-12,CARW_YOU*PHYS.scaleOf(pick).disp*carBoost), rivW=Math.min(W-12,CARW_RIV*PHYS.scaleOf(rival).disp*carBoost); /* v168 widths capped so clamp can always frame both cars */
    if(G&&phase==="racing"){ drawCar(pick,gx,youBaseY-5,youW,0.30,true);
     var glx=X(gx); if(glx>-40&&glx<W+40){ g.font="800 10px system-ui,sans-serif"; var _gw=g.measureText("YOUR BEST").width+16; var _glx=glx; if(Math.abs(_glx-X(px))<96) _glx=X(px)+(_glx<X(px)?-96:96); _glx=Math.max(_gw/2+4,Math.min(W-_gw/2-4,_glx)); g.fillStyle="rgba(5,8,13,.96)"; g.beginPath(); g.rect(_glx-_gw/2,youBaseY-52,_gw,17); g.fill(); g.strokeStyle="#f5c542"; g.lineWidth=1.6; g.stroke(); g.fillStyle="#ffe27a"; g.textAlign="center"; g.fillText("YOUR BEST",_glx,youBaseY-40); g.textAlign="left"; } } /* v164 ghost label pill in near lane at ghost sill, clear of rival */
    var rivDrawX=rx;
    if(racingNow||phase==="done"){ var _finK=Math.max(0,Math.min(1,(Math.max(px,rx)-(DIST-90))/90)); rivDrawX=px+(rx-px)*(1.75-0.75*_finK); } /* v167 exaggeration eases to true gap at the stripe so both cars cross in frame */
    { var _rcx=X(rivDrawX), _maxCx=W-rivW/2-4, _minCx=rivW/2+4;
-     if(_rcx>_maxCx) rivDrawX=px+(_maxCx-anchor)/ppm; /* v167 rival ALWAYS fully framed, incl portrait finish/done — never off-screen */
-     else if(_rcx<_minCx) rivDrawX=px+(_minCx-anchor)/ppm; }
+     /* v168 rival ALWAYS fully framed even 12.5 lengths up/down: hard clamp
+        on the drawn center every phase, width-capped above so it can hold */
+     var _clampedCx=Math.max(_minCx,Math.min(_maxCx,_rcx));
+     if(_clampedCx!==_rcx) rivDrawX=px+(_clampedCx-anchor)/ppm; }
    var rivPos=drawCar(rival,rivDrawX,rivBaseY,rivW,1,false);
    var youPos=drawCar(pick,px,youBaseY,youW,1,true);
    /* v164 lane-anchored plates from canvas geometry (single source):
@@ -1972,7 +1975,7 @@ html{scroll-padding-top:76px}
       far-lane rival roof. */
    var _py=el("plate-you"),_pr=el("plate-riv");
    if(_py){ var _hw=(_py.offsetWidth||140)/2; _py.style.top="auto"; _py.style.bottom="6px"; _py.style.left=Math.max(_hw+6,Math.min(W0-_hw-6,youPos.cx*S))+"px"; }
-   if(_pr){ var _hw2=(_pr.offsetWidth||140)/2,_ph=_pr.offsetHeight||20; _pr.style.bottom="auto"; _pr.style.top=Math.max((91+TY*0.55)*S,(rivBaseY-rivPos.h)*S-_ph-6)+"px" /* never over marquee; short scene pill rides rival body */; var _lo=_hw2+(W0<640?58:6),_hi=W0-_hw2-6; _pr.style.left=Math.min(_hi,Math.max(_lo,rivPos.cx*S))+"px"; /* v165 rival pill clamped right of tree at staging, never clipped under it */ }
+   if(_pr){ var _hw2=(_pr.offsetWidth||140)/2,_ph=_pr.offsetHeight||20; _pr.style.bottom="auto"; _pr.style.top=Math.max((91+TY*0.55)*S,(rivBaseY-rivPos.h)*S-_ph-6)+"px" /* never over marquee; short scene pill rides rival body */; var _lo=_hw2+(W0<640?58:6),_hi=Math.max(_lo,W0-_hw2-6); _pr.style.left=Math.min(_hi,Math.max(_lo,rivPos.cx*S))+"px"; /* v165 rival pill clamped right of tree at staging, never clipped under it */ }
    if(racingNow&&P.launched&&R.launched&&Math.abs(px-rx)>2.3&&rivPos.cx>-20&&rivPos.cx<W+20){
     var gapY=rivBaseY+16+TY*0.1, gx1=Math.min(youPos.cx,rivPos.cx), gx2=Math.max(youPos.cx,rivPos.cx);
     g.strokeStyle=px>=rx?"rgba(55,214,122,.85)":"rgba(229,72,77,.85)"; g.lineWidth=2;
@@ -2489,7 +2492,7 @@ html{scroll-padding-top:76px}
   }
   function resultStage(delayMs){ /* v160 post-race scene alive; v167 scroll delayed so the stripe crossing is seen before the slip */
    var _go=function(){ requestAnimationFrame(function(){ requestAnimationFrame(function(){
-    if(window.matchMedia("(orientation:portrait)").matches){ var _fit=function(){ var dm=el("drag-msg"),pn=el("cab-panel"); if(!dm)return; var ph=pn?pn.getBoundingClientRect().height:0, r=dm.getBoundingClientRect(), want=window.innerHeight-ph-18; if(Math.abs(r.bottom-want)>4) window.scrollBy(0,r.bottom-want); }; _fit(); setTimeout(_fit,120); setTimeout(_fit,420); } /* v163 portrait: slip bottom pinned above panel, rechecked as layout settles */
+    if(window.matchMedia("(orientation:portrait)").matches){ var _fit=function(){ var dm=el("drag-msg"),pn=el("cab-panel"); if(!dm)return; var ph=pn?pn.getBoundingClientRect().height:0, r=dm.getBoundingClientRect(), want=window.innerHeight-ph-30 /* v168 slip bottom clear panel */; if(Math.abs(r.bottom-want)>4) window.scrollBy(0,r.bottom-want); }; _fit(); setTimeout(_fit,120); setTimeout(_fit,420); setTimeout(_fit,850); } /* v163 portrait: slip bottom pinned above panel, rechecked as layout settles */
     else { var sc=el("drag-scene"); if(sc) sc.scrollIntoView({block:"start",behavior:"auto"}); }
     startCanvas(); camPlace();
    }); }); };
@@ -2539,7 +2542,8 @@ html{scroll-padding-top:76px}
    return s;
   }
   function finish(t){
-   phase="done"; document.body.classList.remove("race-live"); document.body.classList.add("race-result"); dragState.__races=(dragState.__races||0)+1; save("spoolclub_drag",dragState); FIRST_RACE=false; clr(); engStop(); setShiftFlash(false);
+   phase="done"; document.body.classList.add("race-finish-hold"); /* v168 hold the finish scene 1.75s before slip layout/scroll */
+   setTimeout(function(){ if(phase!=="done") return; document.body.classList.remove("race-live"); document.body.classList.remove("race-finish-hold"); document.body.classList.add("race-result"); resultStage(); },1750); dragState.__races=(dragState.__races||0)+1; save("spoolclub_drag",dragState); FIRST_RACE=false; clr(); engStop(); setShiftFlash(false);
    try{ if(window.__spoolSfx) window.__spoolSfx.heartbeatStop(); }catch(e){}
    // extrapolate a loser who never crossed inside the window
    var finLab2=SPLITS[SPLITS.length-1][1], counts=distKey==="4";
@@ -2678,7 +2682,7 @@ html{scroll-padding-top:76px}
     var ssb=el("share-slip"); if(ssb) ssb.addEventListener("click",function(){ shareText(window.__lastSlip||"","Spool Club timeslip",ssb); });
    }
    if(window.__renderRecordBook) window.__renderRecordBook(); // v156 book reflects this run immediately
-   resultStage(1500); // v167 hold on the finish 1.5s, then slip scroll
+   /* v168 slip scroll fires from the 1750ms finish-hold swap above */
    if(window.__achCheck) setTimeout(window.__achCheck,600);
    var ce2=el("st-coins"); if(ce2) ce2.textContent=coins.bal;
   }
@@ -2768,7 +2772,7 @@ html{scroll-padding-top:76px}
    if(phase==="idle"||phase==="done"||phase==="foul"){
     if(!STORE_MODE&&p2Mode==="wager"&&coins.bal<wagerStake){ render("🪙 Not enough coins to stake "+wagerStake+" — balance is "+coins.bal+". Pick a smaller stake or win a few first."); return; }
     if(p2Mode==="ghost"&&!bestET[pick.id]){ render("👻 No personal best in the "+esc(pick.name)+" yet — set one in a standard quarter-mile race, then come hunt it."); return; }
-    clr(); autoLaunched=false; gear=0; shiftStreak=0; maxStreak=0; shiftGrades=[]; reactMs=-1; nosUsed=false; nosNote=""; burnHeat=45; burnGrade=""; burnBonus=0; foulWarned=false; curPct=0; needle=30; oscDir=1; greenAt=0; phase="burnout"; document.body.classList.remove("race-result"); document.body.classList.add("race-live"); ENG_DEEP=!!(pick&&pick.monster); ENG_CYL=engArchetype(pick&&pick.engine); var _cls=clsOf(pick); if(_cls==="topfuel"){ENG_DEEP=true;ENG_CYL=8;} else if(_cls==="kart"||_cls==="absurd")ENG_CYL=2; else if(_cls==="bike")ENG_CYL=4; else if(_cls==="rocket"||_cls==="chariot"||_cls==="hover")ENG_CYL=12; else if(_cls==="boat"||_cls==="rig"||_cls==="truck"||_cls==="train")ENG_DEEP=true; engInit(); try{crowdSwell();}catch(e){}
+    clr(); autoLaunched=false; gear=0; shiftStreak=0; maxStreak=0; shiftGrades=[]; reactMs=-1; nosUsed=false; nosNote=""; burnHeat=45; burnGrade=""; burnBonus=0; foulWarned=false; curPct=0; needle=30; oscDir=1; greenAt=0; phase="burnout"; document.body.classList.remove("race-result"); document.body.classList.remove("race-finish-hold"); document.body.classList.add("race-live"); ENG_DEEP=!!(pick&&pick.monster); ENG_CYL=engArchetype(pick&&pick.engine); var _cls=clsOf(pick); if(_cls==="topfuel"){ENG_DEEP=true;ENG_CYL=8;} else if(_cls==="kart"||_cls==="absurd")ENG_CYL=2; else if(_cls==="bike")ENG_CYL=4; else if(_cls==="rocket"||_cls==="chariot"||_cls==="hover")ENG_CYL=12; else if(_cls==="boat"||_cls==="rig"||_cls==="truck"||_cls==="train")ENG_DEEP=true; engInit(); try{crowdSwell();}catch(e){}
     render("\u{1F525} BURNOUT \u2014 TAP the button to heat it into the green (65\u201388%). Overcook past 95% and you smoke out. Then launch on GREEN.");
     var sy=el("drag-you"); if(sy) sy.classList.add("staging");
     maybeStarman();
@@ -3267,7 +3271,7 @@ html{scroll-padding-top:76px}
 
 <script>
 // PWA: service worker + install prompt
-if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=167").then(function(r){r.update();}).catch(function(){}); }); }
+if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=168").then(function(r){r.update();}).catch(function(){}); }); }
 var deferredPrompt = null;
 window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredPrompt = e; var b = document.getElementById("install-btn"); if (b) b.style.display = "inline-block"; });
 window.addEventListener("appinstalled", function(){ var b = document.getElementById("install-btn"); if (b) b.style.display = "none"; });
@@ -3279,16 +3283,16 @@ document.addEventListener("DOMContentLoaded", function(){
   if (isIOS && !standalone) { var h = document.getElementById("ios-hint"); if (h) h.style.display = "block"; }
 });
 </script>
-<script src="cloudsave.js?v=167"></script>
-<script src="leaderboard.js?v=167"></script>
-<script src="attract.js?v=167"></script>
-<script src="polish.js?v=167"></script>
-<script src="racefs.js?v=167"></script>
-<script src="xbox.js?v=167"></script>
-<script src="music.js?v=167"></script>
-<script src="sfx.js?v=167"></script>
-<script src="device.js?v=167"></script>
-<script src="store.js?v=167"></script>
-<script src="panel.js?v=167"></script>
+<script src="cloudsave.js?v=168"></script>
+<script src="leaderboard.js?v=168"></script>
+<script src="attract.js?v=168"></script>
+<script src="polish.js?v=168"></script>
+<script src="racefs.js?v=168"></script>
+<script src="xbox.js?v=168"></script>
+<script src="music.js?v=168"></script>
+<script src="sfx.js?v=168"></script>
+<script src="device.js?v=168"></script>
+<script src="store.js?v=168"></script>
+<script src="panel.js?v=168"></script>
 </body>
 </html>

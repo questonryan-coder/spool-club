@@ -1,4 +1,4 @@
-// Spool Club — ATTRACT MODE (v167): arcade idle showcase, 2 cars racing.
+// Spool Club — ATTRACT MODE (v168): arcade idle showcase, 2 cars racing.
 // Rotating exhibition races across classes + high-score slide + QR door.
 // Website hero demo and future Pi arcade kiosk (?kiosk=1 / ?attract=1).
 // Exhibition only: never touches save, coins, ladder, or leaderboards.
@@ -8,8 +8,10 @@
 (function(){
 "use strict";
 var qs = new URLSearchParams(location.search);
-var KIOSK = qs.get("kiosk") === "1" || qs.get("attract") === "1";
-var IDLE_MS = KIOSK ? 4000 : 60000;      // website: 60s idle; kiosk: 4s
+var ATTRACT_Q = qs.get("attract") === "1";
+var KIOSK = qs.get("kiosk") === "1" || ATTRACT_Q;
+var IDLE_MS = ATTRACT_Q ? 0 : (KIOSK ? 4000 : 60000); // v168 ?attract=1 autoplays immediately; website 60s, kiosk 4s
+var REARM_MS = qs.get("kiosk") === "1" ? 4000 : 60000; // after an exit tap, never instantly re-trap the player
 var SLIDE_MS = 7000;                     // leaderboard / QR slide dwell
 var DIST = {"8":201.17,"4":402.34,"2":804.67,"1":1609.34};
 var DIST_LAB = {"8":"1/8 MILE","4":"1/4 MILE","2":"1/2 MILE","1":"1 MILE"};
@@ -80,6 +82,50 @@ function posAt(pass,t){
   return {x:a.x+(b.x-a.x)*k, v:a.v+(b.v-a.v)*k};
 }
 
+// v168 single-source stage geometry (draw + test hook share this):
+// portrait stage starts right under the header (no empty top third),
+// lanes + cars scale up to fill the height above the QR/TAP chrome.
+function layoutCalc(W,H){
+  var portrait=W<H, shortH=H<620;
+  var crowdY=portrait?Math.max(112,H*0.16):Math.max(64,H*(shortH?0.20:0.24));
+  var crowdH=Math.max(30,H*(portrait?0.055:0.065));
+  var laneTop=crowdY+crowdH+6;
+  var bottomReserve=portrait?Math.max(150,H*0.155):(shortH?Math.max(74,H*0.19):Math.max(132,H*0.17));
+  var laneH=Math.max(64,(H-bottomReserve-laneTop)/2);
+  var trackL=Math.max(54,W*0.06), trackR=W-Math.max(16,W*0.03);
+  var carW=Math.min((trackR-trackL)*(portrait?0.80:0.48),portrait?520:460);
+  return {portrait:portrait,shortH:shortH,crowdY:crowdY,crowdH:crowdH,laneTop:laneTop,
+    laneH:laneH,lane2Bottom:laneTop+laneH*2,bottomReserve:bottomReserve,
+    trackL:trackL,trackR:trackR,carW:carW};
+}
+// v168 nameplate/speed fit: speed width is reserved FIRST (right edge
+// inside the viewport), name shrinks then ellipsizes into what remains —
+// the two can never collide or clip off the right edge.
+function fitPlate(ctx,W,H,trackL,name,speedTxt){
+  var speedX=Math.min(W-8,W-Math.max(16,W*0.03));
+  var sSize=Math.max(14,Math.min(34,H*0.032));
+  ctx.font="900 "+sSize+"px system-ui";
+  var sW=ctx.measureText(speedTxt).width, sMax=Math.max(64,(speedX-trackL)*0.36);
+  if(sW>sMax){ sSize=Math.max(11,sSize*sMax/sW); ctx.font="900 "+sSize+"px system-ui"; sW=ctx.measureText(speedTxt).width; }
+  var nSize=Math.max(12,Math.min(26,H*0.026));
+  var nAvail=Math.max(40,speedX-sW-14-trackL);
+  ctx.font="800 "+nSize+"px system-ui";
+  var nW=ctx.measureText(name).width;
+  if(nW>nAvail){ nSize=Math.max(9,nSize*nAvail/nW); ctx.font="800 "+nSize+"px system-ui"; nW=ctx.measureText(name).width; }
+  var label=name;
+  while(label.length>4 && ctx.measureText(label).width>nAvail) label=label.slice(0,-2)+"\u2026";
+  return {label:label,nSize:nSize,nW:ctx.measureText(label).width,nAvail:nAvail,
+          speedTxt:speedTxt,sSize:sSize,sW:sW,speedX:speedX};
+}
+function fitLine(ctx,txt,avail,weight,size){
+  ctx.font=weight+" "+size+"px system-ui";
+  var w=ctx.measureText(txt).width;
+  if(w>avail){ size=Math.max(9,size*avail/w); ctx.font=weight+" "+size+"px system-ui"; }
+  var label=txt;
+  while(label.length>4 && ctx.measureText(label).width>avail) label=label.slice(0,-2)+"\u2026";
+  return {label:label,size:size,w:ctx.measureText(label).width};
+}
+
 // --- overlay DOM (built once, reused) ---
 var root=null, cv=null, ctx=null, raf=0, timers=[];
 var state="off";            // off | race | slide
@@ -134,6 +180,11 @@ function later(fn,ms){ var id=setTimeout(fn,ms); timers.push(id); return id; }
 function clearTimers(){ timers.forEach(clearTimeout); timers=[]; if(raf) cancelAnimationFrame(raf); raf=0; }
 
 function introGone(){
+  if(ATTRACT_Q){ // v168 ?attract=1: no PRESS START gate in front of the trailer
+    var gi=document.getElementById("intro");
+    if(gi){ gi.classList.add("gone"); gi.style.display="none"; }
+    return true;
+  }
   var intro=document.getElementById("intro");
   return !intro || intro.style.display==="none" || intro.classList.contains("gone");
 }
@@ -155,13 +206,15 @@ function exit(byInput){
     try{ var p=document.documentElement.requestFullscreen(); if(p&&p.catch)p.catch(function(){}); }catch(e){}
   }
 }
+var booted=false;
 function armIdle(){
   clearTimeout(idleTimer);
+  var wait=(ATTRACT_Q && !booted) ? 0 : REARM_MS; // v168 immediate first autoplay, sane re-arm after exit
   idleTimer=setTimeout(function check(){
     if(state!=="off") return;
-    if(Date.now()-lastInput>=IDLE_MS && !document.hidden && introGone()) start();
-    else idleTimer=setTimeout(check,2000);
-  }, Math.min(IDLE_MS,5000));
+    if(!document.hidden && introGone()){ booted=true; start(); }
+    else idleTimer=setTimeout(check,500);
+  }, wait);
 }
 ["pointerdown","touchstart","mousedown","keydown","wheel","scroll"].forEach(function(ev){
   window.addEventListener(ev,function(){ lastInput=Date.now(); },{passive:true});
@@ -178,7 +231,7 @@ function imgFor(car){
   if(!imgCache[src]){ var im=new Image(); im.src=src; imgCache[src]=im; }
   var im=imgCache[src];
   if(im.complete&&im.naturalWidth) return im;
-  var fbSrc="art/cut/"+car.id+".webp?v=156"; // v167 cut fallback while side art loads/fails: car never invisible
+  var fbSrc="art/cut/"+car.id+".webp?v=168"; // v167 cut fallback while side art loads/fails: car never invisible
   if(!imgCache[fbSrc]){ var fb=new Image(); fb.src=fbSrc; imgCache[fbSrc]=fb; }
   var fb2=imgCache[fbSrc];
   return (fb2.complete&&fb2.naturalWidth)?fb2:im;
@@ -216,26 +269,23 @@ function drawRace(now){
   // v167 responsive stage: header/crowd/lanes/bottom chrome get reserved
   // bands on every device (portrait phone, landscape phone, tablet, TV) —
   // 2 cars, both lanes fully clear of QR/TAP overlay, never clipped.
-  var shortH=H<620;
-  var crowdY=Math.max(64,H*(shortH?0.20:0.24));
-  var crowdH=Math.max(30,H*0.065);
+  var LAY=layoutCalc(W,H), shortH=LAY.shortH;
+  var crowdY=LAY.crowdY, crowdH=LAY.crowdH;
   ctx.fillStyle="#1a2334"; ctx.fillRect(0,crowdY,W,crowdH);
   ctx.fillStyle="rgba(245,197,66,.85)";
-  var banner="◆ SPOOL CLUB ◆ DRAG RACER ◆ "+DIST_LAB[race.m.d]+" ◆ EXHIBITION ◆";
+  var banner="\u25c6 SPOOL CLUB \u25c6 DRAG RACER \u25c6 "+DIST_LAB[race.m.d]+" \u25c6 EXHIBITION \u25c6";
   var bSize=Math.max(10,Math.min(22,H*0.024));
   ctx.font="800 "+bSize+"px system-ui"; ctx.textAlign="center";
   var bW=ctx.measureText(banner).width;
   if(bW>W-24){ bSize=Math.max(8,bSize*(W-24)/bW); ctx.font="800 "+bSize+"px system-ui"; }
   ctx.fillText(banner,W/2,crowdY+crowdH*0.66);
-  var t=((now-race.t0)/1000)*race.scale;         // race-clock seconds
-  var treeT=1.2;                                  // christmas tree lead-in (race clock)
+  var t=((now-race.t0)/1000)*race.scale;
+  var treeT=1.2;
   var rt=t-treeT;
-  var laneTop=crowdY+crowdH+6;
-  var bottomReserve=shortH?Math.max(74,H*0.19):Math.max(132,H*0.17);
-  var laneH=Math.max(64,(H-bottomReserve-laneTop)/2);
+  var laneTop=LAY.laneTop, bottomReserve=LAY.bottomReserve, laneH=LAY.laneH;
   var lanes=[{car:race.A,pass:race.pA,y:laneTop},{car:race.B,pass:race.pB,y:laneTop+laneH}];
-  var trackL=Math.max(54,W*0.06), trackR=W-Math.max(16,W*0.03);
-  var carW=Math.min((trackR-trackL)*(W<H?0.62:0.44),460); /* v167 portrait cars fill lane width */
+  var trackL=LAY.trackL, trackR=LAY.trackR, carW=LAY.carW;
+  var leadFrac=Math.max(0,Math.min(1,Math.max(posAt(race.pA,Math.max(0,rt)).x,posAt(race.pB,Math.max(0,rt)).x)/race.dist));
   lanes.forEach(function(L,i){
     var pos=posAt(L.pass,Math.max(0,rt));
     var frac=Math.min(1,pos.x/race.dist);
@@ -247,29 +297,35 @@ function drawRace(now){
     ctx.fillStyle=i?"#141a26":"#171f2e"; ctx.fillRect(0,L.y,W,laneH);
     ctx.fillStyle="rgba(245,197,66,.75)";
     for(var x=trackL;x<trackR;x+=46) ctx.fillRect(x,L.y+laneH*0.52,26,3);
-    // finish stripe
-    ctx.fillStyle="#e8ecf1"; ctx.fillRect(trackR-4,L.y,4,laneH);
+    // v168 FINISH banner/stripe only as the leader nears the stripe —
+    // never sitting at the right edge during staging
+    if(leadFrac>=0.80){
+      ctx.fillStyle="#e8ecf1"; ctx.fillRect(trackR-4,L.y,4,laneH);
+      if(i===0){ ctx.fillStyle="rgba(13,18,30,.94)"; ctx.fillRect(trackR-64,L.y+6,60,20);
+        ctx.fillStyle="#f5c542"; ctx.font="900 12px system-ui"; ctx.textAlign="center";
+        ctx.fillText("FINISH",trackR-34,L.y+20); ctx.textAlign="left"; }
+    }
     // machine art (transparent cutout, never a photo card)
     var im=imgFor(L.car);
     if(im&&im.complete&&im.naturalWidth){
-      var ih=Math.min(lw*im.naturalHeight/im.naturalWidth,laneH*0.66);
+      var ih=Math.min(lw*im.naturalHeight/im.naturalWidth,laneH*0.72); /* v168 bigger cars, balanced portrait stage */
       ctx.drawImage(im,cx,L.y+laneH-6-ih,lw,ih);
     } else {
       ctx.fillStyle="#2a3342"; ctx.fillRect(cx,L.y+laneH*0.38,lw,laneH*0.42);
     }
     // nameplate + spec ABOVE the lane (v131 fix: spec below lane 1 collided
     // with lane 2's name, and lane 2's spec hid behind the QR card)
+    var plate=fitPlate(ctx,W,H,trackL,L.car.name,Math.round(pos.v*2.23694)+" mph");
     ctx.textAlign="left";
-    var nSize=Math.max(12,Math.min(26,H*0.026));
-    ctx.font="800 "+nSize+"px system-ui"; ctx.fillStyle="#e8ecf1";
-    var nW=ctx.measureText(L.car.name).width, nAvail=(trackR-trackL)*0.68;
-    if(nW>nAvail){ nSize=Math.max(10,nSize*nAvail/nW); ctx.font="800 "+nSize+"px system-ui"; }
-    ctx.fillText(L.car.name,trackL,L.y+nSize+4);
-    ctx.font="700 "+Math.max(10,Math.min(18,H*0.019))+"px system-ui"; ctx.fillStyle="#9fb0c3";
-    ctx.fillText(L.car.hp.toLocaleString()+" hp · top "+L.car.top+" mph",trackL,L.y+nSize+Math.max(14,H*0.024));
+    ctx.font="800 "+plate.nSize+"px system-ui"; ctx.fillStyle="#e8ecf1";
+    ctx.fillText(plate.label,trackL,L.y+plate.nSize+4);
+    var spec=fitLine(ctx,L.car.hp.toLocaleString()+" hp \u00b7 top "+L.car.top+" mph",
+      Math.max(60,plate.speedX-trackL),700,Math.max(10,Math.min(18,H*0.019)));
+    ctx.font="700 "+spec.size+"px system-ui"; ctx.fillStyle="#9fb0c3";
+    ctx.fillText(spec.label,trackL,L.y+plate.nSize+Math.max(14,H*0.024));
     ctx.textAlign="right"; ctx.fillStyle="#37d67a";
-    ctx.font="900 "+Math.max(14,Math.min(34,H*0.032))+"px system-ui";
-    ctx.fillText(Math.round(pos.v*2.23694)+" mph",trackR,L.y+Math.max(16,H*0.032));
+    ctx.font="900 "+plate.sSize+"px system-ui";
+    ctx.fillText(plate.speedTxt,plate.speedX,L.y+Math.max(16,H*0.032));
   });
   // christmas tree
   var tx=Math.max(26,trackL-28), ty=laneTop+8;
@@ -360,6 +416,6 @@ if(KIOSK){
 }
 window.__spoolAttract={start:start,exit:function(){exit(false);},
   state:function(){return state;},card:CARD,runPass:runPass,byId:byId,
-  results:function(){return results;},layout:function(W,H){var shortH=H<620,crowdY=Math.max(64,H*(shortH?0.20:0.24)),crowdH=Math.max(30,H*0.065),laneTop=crowdY+crowdH+6,bottomReserve=shortH?Math.max(74,H*0.19):Math.max(132,H*0.17),laneH=Math.max(64,(H-bottomReserve-laneTop)/2);return{crowdY:crowdY,laneTop:laneTop,laneH:laneH,lane2Bottom:laneTop+laneH*2,bottomReserve:bottomReserve,trackL:Math.max(54,W*0.06),trackR:W-Math.max(16,W*0.03)};}};
+  results:function(){return results;},layout:layoutCalc,fitPlate:fitPlate,attractQ:ATTRACT_Q};
 armIdle();
 })();
