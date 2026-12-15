@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Spool Club — Watch Glance</title>
+<style>body{margin:0;background:#05070d;color:#eef2f8;font-family:system-ui,sans-serif;text-align:center;padding:18px 10px}
+h1{font-size:20px;margin:4px 0;color:#f5c542}.big{font-size:44px;font-weight:900;line-height:1.05}
+.mut{color:#8a93a3;font-size:14px}a{display:inline-block;margin-top:16px;background:#f5c542;color:#111;font-weight:900;
+text-decoration:none;border-radius:99px;padding:12px 20px;min-height:44px}</style></head><body>
+<h1>SPOOL CLUB</h1><div class="mut">Daily Drop glance</div>
+<div class="big" id="streak">🔥 —</div><div class="mut" id="sub">day streak</div>
+<div style="margin-top:14px" id="garage">🚗 — in garage</div>
+<div class="mut" id="drop" style="margin-top:8px"></div>
+<a href="./">Race on phone</a>
+<script src="cars.js"></script>
+<script>
+function load(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}}
+var streak=load("spoolclub_streak",{count:0}),garage=load("spoolclub_garage",[]);
+document.getElementById("streak").textContent="🔥 "+(streak.count||0);
+document.getElementById("garage").textContent="🚗 "+(Array.isArray(garage)?garage.length:0)+" in garage";
+try{
+ var now=new Date(),epoch=Date.UTC(2026,11,7);
+ var di=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-epoch)/86400000);
+ if(typeof CARS!=="undefined"&&CARS.length){var car=CARS[((di%CARS.length)+CARS.length)%CARS.length];
+  document.getElementById("drop").textContent="Today: "+car.name;}
+}catch(e){}
+</script></body></html>

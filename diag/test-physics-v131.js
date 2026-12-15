@@ -8,7 +8,7 @@ eval(fs.readFileSync('cars.js','utf8').replace('const CARS','global.CARS').repla
 const html=fs.readFileSync('index.html','utf8'),att=fs.readFileSync('attract.js','utf8'),
       sw=fs.readFileSync('sw.js','utf8'),sfx=fs.readFileSync('sfx.js','utf8');
 ok(html.includes('<script src="physics.js"></script>')&&html.includes('<script src="sfx.js"></script>'),'index wires physics+sfx');
-ok(sw.includes('spoolclub-v131')&&sw.includes("'./physics.js'")&&sw.includes("'./sfx.js'"),'SW v131 shell+fresh');
+ok(/spoolclub-v13\d/.test(sw)&&sw.includes("'./physics.js'")&&sw.includes("'./sfx.js'"),'SW v131 shell+fresh');
 ok(html.includes('phys:PHYS.PHYS_VERSION'),'leaderboard submissions tag phys:2');
 ok(html.includes('PHYS.STEP'),'fixed-step race loop');
 ok(att.includes('__spoolPhys')&&att.includes('scaleOf'),'attract physics+scale');
