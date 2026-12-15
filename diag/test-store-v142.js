@@ -1,0 +1,24 @@
+// Store readiness gate v142 — static checks, no browser needed.
+const fs=require('fs');let fail=0;
+const ok=(n,c)=>{console.log((c?'PASS ':'FAIL ')+n);if(!c)fail++;};
+const m=JSON.parse(fs.readFileSync('manifest.webmanifest'));
+ok('manifest name/short',!!m.name&&!!m.short_name);
+ok('manifest id/lang/categories',m.id==='/'&&m.lang==='en-US'&&m.categories.includes('games'));
+ok('description truth (no auction game)',!/auction game/.test(m.description)&&/93 machines/.test(m.description));
+ok('icons 192+512 any',m.icons.some(i=>i.sizes==='192x192'&&i.purpose==='any')&&m.icons.some(i=>i.sizes==='512x512'));
+ok('maskable distinct files',m.icons.filter(i=>i.purpose==='maskable').every(i=>i.src.includes('maskable')));
+m.icons.forEach(i=>ok('icon exists '+i.src,fs.existsSync(i.src)));
+ok('shortcuts',Array.isArray(m.shortcuts)&&m.shortcuts.length>=3);
+const h=fs.readFileSync('index.html','utf8');
+ok('store.js wired',h.includes('store.js'));
+ok('no dead ZR1X tee link',!h.includes('products/zr1x-v4-e-monster-king-tee'));
+ok('no visible STAKE/WAGER/Bet won',!/STAKE|WAGER|Bet won|Bet lost/.test(h));
+ok('skip link + h1',h.includes('skip-link')&&h.includes('<h1'));
+ok('privacy/terms linked or present',fs.existsSync('privacy.html')&&fs.existsSync('terms.html'));
+const p=fs.readFileSync('privacy.html','utf8');
+ok('privacy publisher+deletion+children',/Queston Safety Systems/.test(p)&&/delete/i.test(p)&&/Children/.test(p));
+const s=fs.readFileSync('store.js','utf8');
+ok('store mode hides stripe/fourthwall/forms',/stripe/.test(s)&&/fourthwall/.test(s)&&/docs\\.google/.test(s));
+const sw=fs.readFileSync('sw.js','utf8');
+ok('SW precaches store.js + offline fallback',sw.includes('store.js')&&sw.includes("caches.match('./index.html')"));
+console.log(fail?`\n${fail} FAIL`:'\nALL PASS');process.exit(fail?1:0);

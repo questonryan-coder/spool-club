@@ -4,7 +4,7 @@ let fail=0;const ok=(c,m)=>{console.log((c?'PASS':'FAIL')+' '+m);if(!c)fail++};
 const src=fs.readFileSync('device.js','utf8'),html=fs.readFileSync('index.html','utf8'),
  sw=fs.readFileSync('sw.js','utf8'),watch=fs.readFileSync('watch.html','utf8');
 ok(html.includes('<script src="device.js"></script>'),'index loads device.js');
-ok(sw.includes('spoolclub-v132')&&sw.includes("'./device.js'")&&sw.includes("'./watch.html'"),'SW v132 caches device+watch');
+ok(/spoolclub-v14\d/.test(sw)&&sw.includes("'./device.js'")&&sw.includes("'./watch.html'"),'SW v142 caches device+watch');
 ok(!/localStorage\.setItem\("spoolclub_(coins|garage|streak|drag)/.test(src),'device writes no save/balance keys');
 ok(src.includes('spoolclub_device_keys')&&src.includes('spoolclub_device_install_dismissed'),'own keys only');
 ok(watch.includes('spoolclub_streak')&&watch.includes('2026,11,7'),'watch glance streak + launch epoch');
