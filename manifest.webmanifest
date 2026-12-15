@@ -114,5 +114,49 @@
       "description": "Your collection",
       "url": "./#garage"
     }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/01-daily-drop.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Daily Drop \u2014 collect a legendary twin-turbo machine every day"
+    },
+    {
+      "src": "screenshots/02-drag-race.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Drag race \u2014 perfect shifts and nitrous windows"
+    },
+    {
+      "src": "screenshots/03-garage.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Your dream garage and Pit Crew service bay"
+    },
+    {
+      "src": "screenshots/04-vault.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "The Vault \u2014 bikes, streamliners and Monster machines"
+    },
+    {
+      "src": "screenshots/05-timeslip.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Photo-finish timeslip with splits and shift grades"
+    },
+    {
+      "src": "screenshots/06-leaderboard.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Leaderboards and ghost racing against real racers"
+    }
   ]
 }
