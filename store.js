@@ -8,6 +8,20 @@
 var Q=location.search||"";
 var STORE=/[?&](store|console|xbox)=1/.test(Q)||/[?&]source=store/.test(Q);
 window.SPOOL_STORE=STORE;
+// --- always-on input hardening (Store + web): Esc closes overlays, gamepad notice
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){
+    document.querySelectorAll(".overlay,.modal,[data-overlay]").forEach(function(el){
+      if(el.offsetParent!==null){var c=el.querySelector("[data-close],.close,button");if(c)c.click();}
+    });
+  }
+});
+window.addEventListener("gamepadconnected",function(e){
+  var d=document.createElement("div");d.setAttribute("role","status");
+  d.style.cssText="position:fixed;left:50%;transform:translateX(-50%);top:12px;z-index:296;background:#101827;border:1px solid #f5c542;color:#fff;border-radius:999px;padding:8px 16px;font-weight:800;font-size:13px";
+  d.textContent="🎮 Controller connected — D-pad + A to navigate, SPACE/A to shift";
+  document.body.appendChild(d);setTimeout(function(){d.remove();},4200);
+});
 if(!STORE)return;
 document.documentElement.classList.add("spool-store");
 var css=[
