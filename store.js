@@ -1,0 +1,43 @@
+// Spool Club v135 — Microsoft Store build mode.
+// Activate: ?store=1 (PWABuilder package start URL) or ?source=store.
+// Store policy: digital purchases use Microsoft commerce; external payment,
+// merch checkout and off-platform forms are hidden in the Store build.
+// Web build is untouched. Writes no save keys.
+(function(){
+"use strict";
+var Q=location.search||"";
+var STORE=/[?&](store|console|xbox)=1/.test(Q)||/[?&]source=store/.test(Q);
+window.SPOOL_STORE=STORE;
+if(!STORE)return;
+document.documentElement.classList.add("spool-store");
+var css=[
+".spool-store .store-hide{display:none!important}",
+"#store-note{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:295;background:#101827;border:1px solid #3a4a6b;color:#dbe7ff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:12.5px;max-width:94vw;text-align:center}",
+"body.race-fs #store-note{display:none!important}"
+].join("\n");
+var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+var EXT=/stripe\.com|gumroad\.com|fourthwall\.com|paypal\.|docs\.google\.com\/forms|checkout/i;
+function sweep(){
+  var n=0;
+  document.querySelectorAll("a[href]").forEach(function(a){
+    if(EXT.test(a.getAttribute("href")||"")){
+      var card=a.closest(".t3card")||a;
+      card.classList.add("store-hide");a.setAttribute("aria-hidden","true");a.setAttribute("tabindex","-1");n++;
+    }
+  });
+  // hide whole merch/support sections that would be empty shells
+  ["top3gear"].forEach(function(id){var el=document.getElementById(id);if(el)el.classList.add("store-hide");});
+  return n;
+}
+function note(){
+  if(document.getElementById("store-note"))return;
+  var d=document.createElement("div");d.id="store-note";
+  d.textContent="Spool Club — free forever · coins are earn-only";
+  document.body.appendChild(d);
+}
+function run(){sweep();note();}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
+// late-rendered cards (garage/vault/supporters) get swept too
+new MutationObserver(function(){sweep();}).observe(document.documentElement,{childList:true,subtree:true});
+window.__spoolStoreSweep=sweep;
+})();

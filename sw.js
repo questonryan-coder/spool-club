@@ -1,6 +1,6 @@
 // Spool Club service worker — fresh drops daily, media cached for speed and offline.
-const CACHE = 'spoolclub-v134';
-const SHELL = ['./', './index.html', './cars.js', './cloudsave.js', './leaderboard.js', './attract.js', './polish.js', './racefs.js', './xbox.js', './music.js', './physics.js', './sfx.js', './device.js', './watch.html', './privacy.html', './terms.html', './art/qr-spoolclub.png', './manifest.webmanifest',
+const CACHE = 'spoolclub-v135';
+const SHELL = ['./', './index.html', './cars.js', './cloudsave.js', './leaderboard.js', './attract.js', './polish.js', './racefs.js', './xbox.js', './music.js', './physics.js', './sfx.js', './device.js', './store.js', './watch.html', './privacy.html', './terms.html', './art/qr-spoolclub.png', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './art/hero.jpg'];
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(SHELL); }).then(function(){ return self.skipWaiting(); }));
@@ -14,7 +14,7 @@ self.addEventListener('fetch', function(e){
   if (e.request.method !== 'GET') return;
   var url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
-  var fresh = e.request.mode === 'navigate' || url.pathname.endsWith('/cars.js') || url.pathname.endsWith('/attract.js') || url.pathname.endsWith('/polish.js') || url.pathname.endsWith('/racefs.js') || url.pathname.endsWith('/xbox.js') || url.pathname.endsWith('/music.js') || url.pathname.endsWith('/physics.js') || url.pathname.endsWith('/sfx.js') || url.pathname.endsWith('/device.js') || url.pathname.endsWith('/watch.html') || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/intro.mp4') || url.pathname.endsWith('/sting.mp4');
+  var fresh = e.request.mode === 'navigate' || url.pathname.endsWith('/cars.js') || url.pathname.endsWith('/attract.js') || url.pathname.endsWith('/polish.js') || url.pathname.endsWith('/racefs.js') || url.pathname.endsWith('/xbox.js') || url.pathname.endsWith('/music.js') || url.pathname.endsWith('/physics.js') || url.pathname.endsWith('/sfx.js') || url.pathname.endsWith('/device.js') || url.pathname.endsWith('/store.js') || url.pathname.endsWith('/watch.html') || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/intro.mp4') || url.pathname.endsWith('/sting.mp4');
   if (fresh) {
     // network-first: new drops and updates land immediately; cache is the offline fallback
     e.respondWith(fetch(e.request).then(function(r){
