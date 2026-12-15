@@ -19,18 +19,19 @@ var css=[
 "#cab-panel::before{content:'SPOOL CLUB';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-weight:900;letter-spacing:.34em;font-size:clamp(11px,2.4vw,17px);color:rgba(245,197,66,.5);text-shadow:0 1px 0 rgba(0,0,0,.8),0 -1px 0 rgba(255,255,255,.12);pointer-events:none;white-space:nowrap}",
 "body.race-result #cab-panel::before{content:'SHIFT = RACE AGAIN'}",
 "#cab-panel::after{content:'';position:absolute;inset:7px;border:1px solid rgba(245,197,66,.22);border-radius:14px;pointer-events:none}",
-".cab-col{display:flex;flex-direction:column;gap:10px;pointer-events:auto;position:relative;z-index:1}",
-".cab-unit{display:flex;flex-direction:column;align-items:center;gap:3px}",
-".cab-btn{width:var(--cab-btn,clamp(60px,16vw,92px));height:var(--cab-btn,clamp(60px,16vw,92px));border-radius:50%;border:0;cursor:pointer;position:relative;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;box-shadow:0 0 0 7px #111,0 0 0 9px #2c2c2c,0 10px 22px rgba(0,0,0,.65),inset 0 -10px 14px rgba(0,0,0,.4),inset 0 8px 12px rgba(255,255,255,.5);transition:transform .05s,box-shadow .05s;font-size:clamp(20px,5vw,30px);font-weight:900}",
-".cab-btn:active,.cab-btn.pressed{transform:translateY(4px) scale(.97);box-shadow:0 0 0 7px #111,0 0 0 9px #2c2c2c,0 3px 8px rgba(0,0,0,.65),inset 0 -4px 8px rgba(0,0,0,.45),inset 0 5px 8px rgba(255,255,255,.35)}",
+".cab-col{display:flex;flex-direction:column;gap:16px;pointer-events:auto;position:relative;z-index:1}",
+".cab-unit{display:flex;flex-direction:column;align-items:center;gap:7px}",
+".cab-btn{width:var(--cab-btn,clamp(60px,16vw,92px));height:var(--cab-btn,clamp(60px,16vw,92px));border-radius:50%;border:0;cursor:pointer;position:relative;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;box-shadow:0 0 0 5px #111,0 0 0 7px #2c2c2c,0 10px 22px rgba(0,0,0,.65),inset 0 -10px 14px rgba(0,0,0,.4),inset 0 8px 12px rgba(255,255,255,.5);transition:transform .05s,box-shadow .05s;font-size:clamp(20px,5vw,30px);font-weight:900}",
+".cab-btn:active,.cab-btn.pressed{transform:translateY(4px) scale(.97);box-shadow:0 0 0 5px #111,0 0 0 7px #2c2c2c,0 3px 8px rgba(0,0,0,.65),inset 0 -4px 8px rgba(0,0,0,.45),inset 0 5px 8px rgba(255,255,255,.35)}",
 ".cab-btn:focus-visible{outline:4px solid #f5c542;outline-offset:12px}",
 ".cab-blue{background:radial-gradient(circle at 38% 30%,#7cc4ff,#1e7fe0 55%,#0b4d8f);color:#eaf6ff}",
 ".cab-amber{background:radial-gradient(circle at 38% 30%,#ffe29a,#f5a623 55%,#b96a00);color:#2a1800}",
 ".cab-red{background:radial-gradient(circle at 38% 30%,#ffa294,#e83a2e 55%,#8f1408);color:#fff}",
 "body.race-result .cab-unit:has(.cab-red){opacity:.42;filter:grayscale(.5)}",
-".cab-lab{font-weight:900;letter-spacing:.14em;font-size:clamp(11px,3vw,15px);text-shadow:0 2px 6px #000}",
+".cab-lab{font-weight:900;letter-spacing:.08em;font-size:clamp(11px,2.6vw,14px);line-height:1.15;white-space:nowrap;position:relative;z-index:2;padding:2px 7px;border-radius:999px;background:rgba(8,11,17,.72);text-shadow:0 1px 3px #000}",
 ".cab-lab.blue{color:#5db1ff}.cab-lab.amber{color:#f5a623}.cab-lab.red{color:#ff5040}",
 "body.race-live #drag-btn,body.race-live #nos-btn,body.race-result.cab-inview #drag-btn,body.race-result.cab-inview #nos-btn{opacity:0!important;pointer-events:none!important;position:absolute!important;left:-9999px!important}",
+"@media(orientation:portrait){#cab-panel{padding-left:max(26px,env(safe-area-inset-left));padding-right:max(26px,env(safe-area-inset-right))}#cab-panel::before{top:11px;transform:translateX(-50%);font-size:10px;letter-spacing:.2em;padding:2px 10px;border-radius:999px;background:rgba(8,11,17,.65)}}",
 "@media(orientation:landscape) and (min-width:640px){.cab-col{flex-direction:row;gap:clamp(14px,3vw,34px)}.cab-lab{font-size:clamp(10px,1.6dvh,14px)}}"
 ].join("\n");
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
@@ -80,5 +81,5 @@ function cabInview(){
 window.addEventListener("scroll",cabInview,{passive:true});
 window.addEventListener("resize",cabInview);
 setInterval(cabInview,600);cabInview();
-window.__spoolPanel={version:3};
+window.__spoolPanel={version:4};
 })();

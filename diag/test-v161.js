@@ -1,0 +1,17 @@
+const fs=require('fs'),path=require('path');const root=path.join(__dirname,'..');
+const index=fs.readFileSync(path.join(root,'index.html'),'utf8'),panel=fs.readFileSync(path.join(root,'panel.js'),'utf8'),sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
+let pass=0,fail=0;const ok=(c,n,x)=>{c?(pass++,console.log('PASS',n,x||'')):(fail++,console.log('FAIL',n,x||''))};
+ok(index.includes('--cab-btn:clamp(56px,14.5vw,80px);--cab-h:calc(var(--cab-btn)*2 + 122px)'),'portrait reserve labels+bezel+gaps');
+const btn=Math.min(80,Math.max(56,540*.145)),cab=btn*2+122,content=24+16+2*(btn+7+20);
+ok(content<cab,'540x1170 content fits panel',content.toFixed(1)+'<'+cab.toFixed(1));
+ok(panel.includes('gap:16px')&&panel.includes('gap:7px')&&panel.includes('white-space:nowrap'),'label gaps, no wrap/clip');
+ok(panel.includes('background:rgba(8,11,17,.72)')&&panel.includes('z-index:2'),'labels readable above bezel shadow');
+ok(index.includes('body.race-result.cab-inview #xb-bar'),'TV dock hidden post-race panel');
+ok(panel.includes('@media(orientation:portrait)')&&panel.includes('top:11px'),'plate top pill portrait, no SELECT overlap');
+ok(index.includes('10px calc(var(--cab-h) + 10px)!important'),'grid bottom reserve not overridden, cars above panel');
+ok(!index.includes('padding-top:0!important;padding-left:0'),'marquee padding restored');
+ok(index.includes('#drag-call{padding:2px 10px'),'call inside edges');
+ok(index.includes('top:88px!important')&&index.includes('scale(.68)'),'tree small below banner');
+ok(panel.includes('version:4')&&index.includes('panel.js?v=161')&&sw.includes('spoolclub-v161'),'cache-bust v161');
+ok(!index.includes('?v=160')&&!sw.includes('v160'),'no stale v160');
+console.log(`\n${pass} pass, ${fail} fail`);process.exit(fail?1:0);
