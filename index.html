@@ -6,6 +6,8 @@
 <title>SPOOL CLUB — A Daily Twin-Turbo Garage</title>
 <meta name="theme-color" content="#0a0c10">
 <meta name="color-scheme" content="dark">
+<script>/* v169 cold attract: decide before first paint, intro never flashes */try{if(new URLSearchParams(location.search).get("attract")==="1"){document.documentElement.className+=" attract-cold";sessionStorage.setItem("spoolclub_entered","1");window.__attractCold=true;}}catch(e){}</script>
+<style>html.attract-cold{background:#05070c}html.attract-cold #intro{display:none!important}html.attract-cold body{background:#05070c}</style>
 <link rel="preconnect" href="https://ecnawhabavqcajxfrjkd.supabase.co" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -440,11 +442,11 @@ html{scroll-padding-top:76px}
  body.race-result #drag-msg{scroll-margin-bottom:calc(var(--cab-h) + 36px)}
  /* v164: panel is the TAP/STAGE control in portrait - real buttons never peek under it; slip fits above panel with internal scroll */
  body.race-live #drag-btn,body.race-live #nos-btn,body.race-result.cab-inview #drag-btn,body.race-result.cab-inview #nos-btn{display:none!important}
- body.race-result #drag-msg{max-height:calc(100dvh - var(--cab-h) - 112px)!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch} /* v168 slip bottom clear of panel */
+ body.race-result #drag-msg{max-height:calc(100dvh - var(--cab-h) - 168px)!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;scroll-padding-bottom:72px} /* v169 slip bottom unclipped above panel */
  #plate-you{bottom:6px!important;top:auto!important}
  /* v165 portrait occlusions: plates above tree, keyboard hint off phone, slip last lines clear of panel edge */
  #plate-riv,#plate-you{z-index:8!important}
- body.race-result #drag-msg{padding-bottom:38px!important;box-sizing:border-box;scroll-margin-bottom:calc(var(--cab-h) + 52px)!important}
+ body.race-result #drag-msg{padding-bottom:72px!important;box-sizing:border-box;scroll-margin-bottom:calc(var(--cab-h) + 84px)!important}
 }
 @media (max-width:700px) and (pointer:coarse){
  #ctrl-label{display:none!important} /* v165 no keyboard hint on phone */
@@ -621,8 +623,8 @@ html{scroll-padding-top:76px}
   <div id="sting-sub" style="color:#f5c542;letter-spacing:.14em;font-size:13px;margin-top:3px">IN YOUR GARAGE</div>
  </div>
 </div>
-<script src="cars.js?v=168"></script>
-<script src="physics.js?v=168"></script>
+<script src="cars.js?v=169"></script>
+<script src="physics.js?v=169"></script>
 <script>
 (function(){
  "use strict";
@@ -2492,7 +2494,7 @@ html{scroll-padding-top:76px}
   }
   function resultStage(delayMs){ /* v160 post-race scene alive; v167 scroll delayed so the stripe crossing is seen before the slip */
    var _go=function(){ requestAnimationFrame(function(){ requestAnimationFrame(function(){
-    if(window.matchMedia("(orientation:portrait)").matches){ var _fit=function(){ var dm=el("drag-msg"),pn=el("cab-panel"); if(!dm)return; var ph=pn?pn.getBoundingClientRect().height:0, r=dm.getBoundingClientRect(), want=window.innerHeight-ph-30 /* v168 slip bottom clear panel */; if(Math.abs(r.bottom-want)>4) window.scrollBy(0,r.bottom-want); }; _fit(); setTimeout(_fit,120); setTimeout(_fit,420); setTimeout(_fit,850); } /* v163 portrait: slip bottom pinned above panel, rechecked as layout settles */
+    if(window.matchMedia("(orientation:portrait)").matches){ var _fit=function(){ var dm=el("drag-msg"),pn=el("cab-panel"); if(!dm)return; var ph=pn?pn.getBoundingClientRect().height:0, r=dm.getBoundingClientRect(), want=window.innerHeight-ph-64 /* v169 slip bottom unclipped above panel */; if(Math.abs(r.bottom-want)>4) window.scrollBy(0,r.bottom-want); }; _fit(); setTimeout(_fit,120); setTimeout(_fit,420); setTimeout(_fit,850); } /* v163 portrait: slip bottom pinned above panel, rechecked as layout settles */
     else { var sc=el("drag-scene"); if(sc) sc.scrollIntoView({block:"start",behavior:"auto"}); }
     startCanvas(); camPlace();
    }); }); };
@@ -3238,7 +3240,7 @@ html{scroll-padding-top:76px}
  var introGone=false, introLastT=-1, introStuck=0;
  // the intro is for OPENING the app only: reloads inside a session that already
  // entered (quiz/showdown answers, mod buys, the win-sting reload) skip it entirely
- try{ if(sessionStorage.getItem("spoolclub_entered")==="1"){ introGone=true; introEl.style.display="none"; } }catch(e){}
+ try{ if(window.__attractCold||new URLSearchParams(location.search).get("attract")==="1"){ introGone=true; introEl.style.display="none"; introVid.removeAttribute("src"); introVid.load(); } else if(sessionStorage.getItem("spoolclub_entered")==="1"){ introGone=true; introEl.style.display="none"; } }catch(e){}
  function dismissIntro(){ if(introGone) return; introGone=true; try{ sessionStorage.setItem("spoolclub_entered","1"); }catch(e){} introEl.classList.add("gone"); try{ introVid.pause(); }catch(e){} setTimeout(function(){ introEl.style.display="none"; },700); }
  var introPlayWanted=false, introWaitTimer=null;
  document.getElementById("enter-btn").addEventListener("click",function(){
@@ -3271,7 +3273,7 @@ html{scroll-padding-top:76px}
 
 <script>
 // PWA: service worker + install prompt
-if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=168").then(function(r){r.update();}).catch(function(){}); }); }
+if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=169").then(function(r){r.update();}).catch(function(){}); }); }
 var deferredPrompt = null;
 window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredPrompt = e; var b = document.getElementById("install-btn"); if (b) b.style.display = "inline-block"; });
 window.addEventListener("appinstalled", function(){ var b = document.getElementById("install-btn"); if (b) b.style.display = "none"; });
@@ -3283,16 +3285,16 @@ document.addEventListener("DOMContentLoaded", function(){
   if (isIOS && !standalone) { var h = document.getElementById("ios-hint"); if (h) h.style.display = "block"; }
 });
 </script>
-<script src="cloudsave.js?v=168"></script>
-<script src="leaderboard.js?v=168"></script>
-<script src="attract.js?v=168"></script>
-<script src="polish.js?v=168"></script>
-<script src="racefs.js?v=168"></script>
-<script src="xbox.js?v=168"></script>
-<script src="music.js?v=168"></script>
-<script src="sfx.js?v=168"></script>
-<script src="device.js?v=168"></script>
-<script src="store.js?v=168"></script>
-<script src="panel.js?v=168"></script>
+<script src="cloudsave.js?v=169"></script>
+<script src="leaderboard.js?v=169"></script>
+<script src="attract.js?v=169"></script>
+<script src="polish.js?v=169"></script>
+<script src="racefs.js?v=169"></script>
+<script src="xbox.js?v=169"></script>
+<script src="music.js?v=169"></script>
+<script src="sfx.js?v=169"></script>
+<script src="device.js?v=169"></script>
+<script src="store.js?v=169"></script>
+<script src="panel.js?v=169"></script>
 </body>
 </html>
