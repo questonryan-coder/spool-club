@@ -199,6 +199,62 @@
  }
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.skip-link{position:absolute;left:-9999px;top:0;background:#f5c542;color:#111;padding:10px 16px;font-weight:800;z-index:999}.skip-link:focus{left:8px;top:8px}:focus-visible{outline:3px solid #f5c542;outline-offset:2px}@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
+<style id="race-landscape-fit">
+/* Race landscape fit v4 (owner screenshots Dec 14 23:41: scene / dash /
+   launch+RACE AGAIN were three separate screens; rival lane visible, your
+   lane cropped). Landscape only — portrait phone classic layout untouched.
+   Deck grid: VS+car-select row / scene left with dash+rpm+controls right /
+   progress+message / STAGE-SHIFT+RACE AGAIN + NITROUS bottom row. Setup
+   (distance/tuning/dial-in/career/events) flows full-width BELOW the deck.
+   Both lanes: drawScene/camPlace scale S=H0/198 with no 1.0 floor (JS fix
+   alongside), so the full 198px logical stage — rival lane base 138, your
+   lane base 190 — always fits the scene box, never cropped. */
+@media (orientation:landscape) and (min-width:640px) and (max-height:820px){
+ body:not(.race-fs) .sec:has(#drag-body)>h2{display:none!important}
+ body:not(.race-fs) #drag-body{display:grid!important;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-areas:"vs select" "scene dash" "scene rpm" "scene ctrl" "progress msg" "btn nos";gap:6px 10px;padding:8px!important;align-items:stretch}
+ body:not(.race-fs) #drag-body>*{grid-column:1/-1;min-width:0;margin-bottom:0!important}
+ body:not(.race-fs) #drag-body>*:has(#pick-art){grid-area:vs;margin-bottom:0!important}
+ body:not(.race-fs) #drag-body>*:has(#pick-art)>div{padding:5px 8px!important}
+ body:not(.race-fs) #drag-body>*:has(#pick-art) img{width:72px!important;height:42px!important;object-fit:cover!important;margin-bottom:2px!important}
+ body:not(.race-fs) #drag-car{grid-area:select;width:100%!important;margin:0!important;padding:7px 9px!important;font-size:13.5px!important;align-self:center}
+ body:not(.race-fs) #sky{display:none!important}
+ body:not(.race-fs) #drag-scene{grid-area:scene;height:min(340px,46dvh)!important;margin:0!important}
+ body:not(.race-fs) #drag-progress{grid-area:progress;margin:0!important;align-self:center}
+ body:not(.race-fs) #drag-dash{grid-area:dash;margin:0!important;padding:3px 10px!important;gap:8px!important}
+ body:not(.race-fs) #drag-dash svg{width:min(96px,15dvh)!important;height:auto!important}
+ body:not(.race-fs) #drag-mph{font-size:28px!important}
+ body:not(.race-fs) #drag-body>*:has(>#drag-rpm){grid-area:rpm;margin:0!important;align-self:center;height:18px!important}
+ body:not(.race-fs) #drag-body>*:has(>#ctrl-fill){grid-area:ctrl;margin:0!important;align-self:center;height:15px!important}
+ /* callouts/labels overlay the scene instead of eating deck rows */
+ body:not(.race-fs) #drag-call{grid-area:scene;align-self:start;justify-self:center;z-index:9;pointer-events:none;margin:4px 0 0!important;min-height:0!important;font-size:13px!important;text-shadow:0 2px 8px #000}
+ body:not(.race-fs) #drag-body>*:has(>#drag-rpmlab){grid-area:scene;align-self:end;justify-self:start;z-index:9;pointer-events:none;margin:0 0 3px 8px!important;font-size:11px!important;text-shadow:0 1px 6px #000}
+ body:not(.race-fs) #drag-body>*:has(>#ctrl-label){grid-area:scene;align-self:start;justify-self:end;z-index:9;pointer-events:none;margin:4px 8px 0 0!important;font-size:11px!important;text-shadow:0 1px 6px #000}
+ body:not(.race-fs) #drag-msg{grid-area:msg;margin:0!important;min-height:0!important;max-height:52px;overflow-y:auto;font-size:13.5px!important;line-height:1.3;align-self:center;scrollbar-width:thin}
+ body:not(.race-fs) #drag-btn{grid-area:btn;width:100%!important;min-height:50px!important;margin:0!important}
+ body:not(.race-fs) #nos-btn{grid-area:nos;width:100%!important;min-height:50px!important;margin:0!important}
+ /* NITROUS hidden pre-race: STAGE/RACE AGAIN spans the full bottom row,
+    so no empty grid cell for setup panels to auto-place into */
+ body:not(.race-fs) #drag-body:not(:has(>#nos-btn[style*="block"]))>#drag-btn{grid-column:1/-1!important}
+}
+@media (orientation:landscape) and (min-width:640px) and (max-height:560px){
+ /* phone landscape ~800x360: whole deck in one screen, no scroll */
+ #jumpbar{padding:2px!important}
+ #jumpbar a{padding:2px 8px!important;font-size:11.5px!important}
+ #xb-bar{padding:4px 8px!important}
+ #xb-bar button{min-height:32px!important;padding:3px 10px!important;font-size:12px!important}
+ body:not(.race-fs) #drag-body{gap:4px 8px;padding:6px!important;scroll-margin-top:34px!important}
+ body:not(.race-fs) #drag-body>*:has(#pick-art) img{display:none!important}
+ body:not(.race-fs) #drag-body>*:has(#pick-art)>div{padding:3px 7px!important}
+ body:not(.race-fs) #drag-body>*:has(#pick-art)>div>div:last-child{display:none!important}
+ body:not(.race-fs) #drag-car{padding:5px 8px!important;font-size:12.5px!important}
+ body:not(.race-fs) #drag-scene{height:min(170px,40dvh)!important}
+ body:not(.race-fs) #drag-scene>div:has(>#dt1){top:30px!important;transform:scale(.6)!important}
+ body:not(.race-fs) #drag-dash svg{width:min(58px,15dvh)!important}
+ body:not(.race-fs) #drag-mph{font-size:21px!important}
+ body:not(.race-fs) #drag-msg{max-height:30px;font-size:12.5px!important}
+ body:not(.race-fs) #drag-btn,body:not(.race-fs) #nos-btn{min-height:44px!important;font-size:15px!important}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#drop-card">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
@@ -1389,7 +1445,7 @@
   function camPlace(){
    var scene=el("drag-scene"); if(!scene||!P) return;
    var W=scene.clientWidth||360, ppm=W/118;
-   var S=Math.max(1,(scene.clientHeight||198)/198);
+   var S=(scene.clientHeight||198)/198; // no 1.0 floor: short scene scales whole stage, both lanes fit
    var anchor=Math.min(0.34*W, S*(14+P.x*(W/S/118)*0.92));
    function place(id,x,w){ var e=el(id); if(e) e.style.left=(anchor+(x-P.x)*ppm-w*0.5)+"px"; }
    place("drag-you",P.x,CARW_YOU*PHYS.scaleOf(pick).disp);
@@ -1513,7 +1569,7 @@
    // v128: scene art is composed on a 198px logical stage; scale the whole
    // stage to the real height so fullscreen/desktop keeps the composition
    // (sky, lanes, cars grow together) instead of stretching empty asphalt.
-   var S=Math.max(1,H0/198), W=W0/S, H=198;
+   var S=H0/198, W=W0/S, H=198; // no 1.0 floor: both lanes always fully visible
    var g=cv._ctx||(cv._ctx=cv.getContext("2d",{alpha:false})); g.setTransform(dpr*S,0,0,dpr*S,0,0);
    g.imageSmoothingEnabled=true; g.imageSmoothingQuality="high";
    var px=P?P.x:0, rx=R?R.x:0, gx=G?G.x:-999;
