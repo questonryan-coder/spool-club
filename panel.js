@@ -14,7 +14,7 @@ var css=[
 // same 4 buttons, same left/right groups, single row so the screen
 // keeps the stage. Same panel post-race (race-result + drag in view):
 // SELECT pair stays, SHIFT = RACE AGAIN, NITROUS dimmed.
-"#cab-panel{display:none}",
+"#cab-panel{display:none;transform:none;transition:none}" /* v167 SHIFT target pinned: same fixed geometry live->result, never relocates */,
 "body.race-live #cab-panel,body.race-result.cab-inview #cab-panel{display:flex;position:fixed;left:0;right:0;bottom:0;height:var(--cab-h,248px);box-sizing:border-box;z-index:96;justify-content:space-between;align-items:center;padding:12px max(20px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));background:linear-gradient(180deg,#2a3140 0%,#171c26 8%,#10141d 55%,#0a0d13 100%);border-top:3px solid #f5c542;box-shadow:0 -14px 34px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -18px 30px rgba(0,0,0,.55);pointer-events:none}",
 "#cab-panel::before{content:'SPOOL CLUB';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-weight:900;letter-spacing:.34em;font-size:clamp(11px,2.4vw,17px);color:rgba(245,197,66,.5);text-shadow:0 1px 0 rgba(0,0,0,.8),0 -1px 0 rgba(255,255,255,.12);pointer-events:none;white-space:nowrap}",
 "body.race-result #cab-panel::before{content:'SHIFT = RACE AGAIN'}",
@@ -85,5 +85,5 @@ function cabInview(){
 window.addEventListener("scroll",cabInview,{passive:true});
 window.addEventListener("resize",cabInview);
 setInterval(cabInview,250);cabInview();
-window.__spoolPanel={version:9};
+window.__spoolPanel={version:10};
 })();

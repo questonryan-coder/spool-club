@@ -620,8 +620,8 @@ html{scroll-padding-top:76px}
   <div id="sting-sub" style="color:#f5c542;letter-spacing:.14em;font-size:13px;margin-top:3px">IN YOUR GARAGE</div>
  </div>
 </div>
-<script src="cars.js?v=166"></script>
-<script src="physics.js?v=166"></script>
+<script src="cars.js?v=167"></script>
+<script src="physics.js?v=167"></script>
 <script>
 (function(){
  "use strict";
@@ -1961,10 +1961,10 @@ html{scroll-padding-top:76px}
    if(G&&phase==="racing"){ drawCar(pick,gx,youBaseY-5,youW,0.30,true);
     var glx=X(gx); if(glx>-40&&glx<W+40){ g.font="800 10px system-ui,sans-serif"; var _gw=g.measureText("YOUR BEST").width+16; var _glx=glx; if(Math.abs(_glx-X(px))<96) _glx=X(px)+(_glx<X(px)?-96:96); _glx=Math.max(_gw/2+4,Math.min(W-_gw/2-4,_glx)); g.fillStyle="rgba(5,8,13,.96)"; g.beginPath(); g.rect(_glx-_gw/2,youBaseY-52,_gw,17); g.fill(); g.strokeStyle="#f5c542"; g.lineWidth=1.6; g.stroke(); g.fillStyle="#ffe27a"; g.textAlign="center"; g.fillText("YOUR BEST",_glx,youBaseY-40); g.textAlign="left"; } } /* v164 ghost label pill in near lane at ghost sill, clear of rival */
    var rivDrawX=rx;
-   if(racingNow) rivDrawX=px+(rx-px)*1.75; // v156 visual separation exaggeration (physics untouched)
+   if(racingNow||phase==="done"){ var _finK=Math.max(0,Math.min(1,(Math.max(px,rx)-(DIST-90))/90)); rivDrawX=px+(rx-px)*(1.75-0.75*_finK); } /* v167 exaggeration eases to true gap at the stripe so both cars cross in frame */
    { var _rcx=X(rivDrawX), _maxCx=W-rivW/2-4, _minCx=rivW/2+4;
-     if(_rcx>_maxCx&&_rcx<W+rivW*0.25) rivDrawX=px+(_maxCx-anchor)/ppm; /* v162 nose never clipped at right edge mid-race; far-ahead rival still exits + arrow */
-     else if(_rcx<_minCx&&_rcx>-rivW*0.25) rivDrawX=px+(_minCx-anchor)/ppm; }
+     if(_rcx>_maxCx) rivDrawX=px+(_maxCx-anchor)/ppm; /* v167 rival ALWAYS fully framed, incl portrait finish/done — never off-screen */
+     else if(_rcx<_minCx) rivDrawX=px+(_minCx-anchor)/ppm; }
    var rivPos=drawCar(rival,rivDrawX,rivBaseY,rivW,1,false);
    var youPos=drawCar(pick,px,youBaseY,youW,1,true);
    /* v164 lane-anchored plates from canvas geometry (single source):
@@ -2487,12 +2487,14 @@ html{scroll-padding-top:76px}
    if(gear>=shiftsFor(pick)){ if(g) g.textContent="TOP END"; var lab=el("drag-rpmlab"); if(lab) lab.textContent="All gears used \u2014 ride it out"; setRpm(100); var bb=el("drag-btn"); if(bb) bb.textContent="\u{1F3C1} FLAT OUT"; }
    else { var nz=shiftZone(pick,gear); setTachZone(nz); var zone=el("drag-zone"); if(zone){ zone.style.left=nz[0]+"%"; zone.style.width=(nz[1]-nz[0])+"%"; } if(g) g.textContent="GEAR "+(gear+1)+" / "+gearsFor(pick); setRpm(0); gearRev(gearDur(gear)); }
   }
-  function resultStage(){ /* v160 post-race: scene repainted + scrolled into view, never a black void beside the slip */
-   requestAnimationFrame(function(){ requestAnimationFrame(function(){
+  function resultStage(delayMs){ /* v160 post-race scene alive; v167 scroll delayed so the stripe crossing is seen before the slip */
+   var _go=function(){ requestAnimationFrame(function(){ requestAnimationFrame(function(){
     if(window.matchMedia("(orientation:portrait)").matches){ var _fit=function(){ var dm=el("drag-msg"),pn=el("cab-panel"); if(!dm)return; var ph=pn?pn.getBoundingClientRect().height:0, r=dm.getBoundingClientRect(), want=window.innerHeight-ph-18; if(Math.abs(r.bottom-want)>4) window.scrollBy(0,r.bottom-want); }; _fit(); setTimeout(_fit,120); setTimeout(_fit,420); } /* v163 portrait: slip bottom pinned above panel, rechecked as layout settles */
     else { var sc=el("drag-scene"); if(sc) sc.scrollIntoView({block:"start",behavior:"auto"}); }
     startCanvas(); camPlace();
-   }); });
+   }); }); };
+   startCanvas(); camPlace(); /* repaint immediately, scroll after delay */
+   if(delayMs) setTimeout(_go,delayMs); else _go();
   }
   function slipHTML(win,mov,lengths){
    function f(v,d){ return v===undefined||v<0?"\u2014":v.toFixed(d); }
@@ -2676,7 +2678,7 @@ html{scroll-padding-top:76px}
     var ssb=el("share-slip"); if(ssb) ssb.addEventListener("click",function(){ shareText(window.__lastSlip||"","Spool Club timeslip",ssb); });
    }
    if(window.__renderRecordBook) window.__renderRecordBook(); // v156 book reflects this run immediately
-   resultStage(); // v160
+   resultStage(1500); // v167 hold on the finish 1.5s, then slip scroll
    if(window.__achCheck) setTimeout(window.__achCheck,600);
    var ce2=el("st-coins"); if(ce2) ce2.textContent=coins.bal;
   }
@@ -2751,7 +2753,7 @@ html{scroll-padding-top:76px}
   renderGarageRoadster();
   // v156 input: pointerdown registers the tap the instant the finger lands
   // (click waits for release — that delay ate the launch/shift windows and
-  // let the 1.2s auto-launch fire first). Click stays as fallback for
+  // let the auto-launch fire first). Click stays as fallback for
   // keyboard/assistive tech (detail===0), deduped against the pointer tap.
   function bindTap(elm,fn){
    if(!elm) return;
@@ -2783,7 +2785,7 @@ html{scroll-padding-top:76px}
     timers.push(setTimeout(function(){ setDot("dt1","#f5a623"); phase="tree2"; try{ tone(440,440,0.09,"sine",0.05); }catch(e){} },2850));
     timers.push(setTimeout(function(){ setDot("dt2","#f5a623"); phase="tree3"; try{ tone(440,440,0.09,"sine",0.05); }catch(e){} },3350));
     timers.push(setTimeout(function(){ setDot("dt3","#f5a623"); phase="greenwait"; try{ tone(440,440,0.09,"sine",0.05); }catch(e){} },3850));
-    timers.push(setTimeout(function(){ greenAt=performance.now(); raceStart=greenAt; setDot("dtg","#37d67a"); el("drag-btn").textContent="\u{1F7E2} LAUNCH!"; timers.push(setTimeout(function(){ if(phase==="greenwait"&&greenAt){ autoLaunched=true; onTap(); } },1200)); try{ tone(880,880,0.14,"sine",0.06); }catch(e){} },4350+Math.random()*400));
+    timers.push(setTimeout(function(){ greenAt=performance.now(); raceStart=greenAt; setDot("dtg","#37d67a"); el("drag-btn").textContent="\u{1F7E2} LAUNCH!"; timers.push(setTimeout(function(){ if(phase==="greenwait"&&greenAt){ autoLaunched=true; onTap(); } },2000)) /* v167 launch window 2.0s: human tap never beaten by auto-launch */; try{ tone(880,880,0.14,"sine",0.06); }catch(e){} },4350+Math.random()*400));
     return;
    }
    if(phase==="burnout"){ lastBurnTap=performance.now(); burnHeat=Math.min(110,burnHeat+9); buzz(12); addTrauma(0.06); classMeter(); try{ if(window.__spoolSfx){ window.__spoolSfx.burnout(burnHeat); if(burnHeat>=65&&burnHeat<=88) window.__spoolSfx.sticky(); } }catch(e){} return; }
@@ -3265,7 +3267,7 @@ html{scroll-padding-top:76px}
 
 <script>
 // PWA: service worker + install prompt
-if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=166").then(function(r){r.update();}).catch(function(){}); }); }
+if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=167").then(function(r){r.update();}).catch(function(){}); }); }
 var deferredPrompt = null;
 window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredPrompt = e; var b = document.getElementById("install-btn"); if (b) b.style.display = "inline-block"; });
 window.addEventListener("appinstalled", function(){ var b = document.getElementById("install-btn"); if (b) b.style.display = "none"; });
@@ -3277,16 +3279,16 @@ document.addEventListener("DOMContentLoaded", function(){
   if (isIOS && !standalone) { var h = document.getElementById("ios-hint"); if (h) h.style.display = "block"; }
 });
 </script>
-<script src="cloudsave.js?v=166"></script>
-<script src="leaderboard.js?v=166"></script>
-<script src="attract.js?v=166"></script>
-<script src="polish.js?v=166"></script>
-<script src="racefs.js?v=166"></script>
-<script src="xbox.js?v=166"></script>
-<script src="music.js?v=166"></script>
-<script src="sfx.js?v=166"></script>
-<script src="device.js?v=166"></script>
-<script src="store.js?v=166"></script>
-<script src="panel.js?v=166"></script>
+<script src="cloudsave.js?v=167"></script>
+<script src="leaderboard.js?v=167"></script>
+<script src="attract.js?v=167"></script>
+<script src="polish.js?v=167"></script>
+<script src="racefs.js?v=167"></script>
+<script src="xbox.js?v=167"></script>
+<script src="music.js?v=167"></script>
+<script src="sfx.js?v=167"></script>
+<script src="device.js?v=167"></script>
+<script src="store.js?v=167"></script>
+<script src="panel.js?v=167"></script>
 </body>
 </html>

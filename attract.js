@@ -1,4 +1,4 @@
-// Spool Club — ATTRACT MODE (v124): arcade idle showcase.
+// Spool Club — ATTRACT MODE (v167): arcade idle showcase, 2 cars racing.
 // Rotating exhibition races across classes + high-score slide + QR door.
 // Website hero demo and future Pi arcade kiosk (?kiosk=1 / ?attract=1).
 // Exhibition only: never touches save, coins, ladder, or leaderboards.
@@ -98,10 +98,10 @@ function build(){
   root.innerHTML=
     '<canvas id="attract-cv" style="position:absolute;inset:0;width:100%;height:100%"></canvas>'+
     '<div style="position:absolute;top:0;left:0;right:0;text-align:center;padding:2.2vh 12px 0;pointer-events:none">'+
-      '<div style="font-weight:900;letter-spacing:.14em;font-size:clamp(22px,5.2vw,54px);'+
+      '<div style="font-weight:900;letter-spacing:.14em;font-size:clamp(20px,min(5.2vw,7vh),54px);'+
         'background:linear-gradient(90deg,#f5c542,#ff9d5c,#7c4dff);-webkit-background-clip:text;background-clip:text;color:transparent">SPOOL CLUB</div>'+
-      '<div id="attract-title" style="font-weight:800;font-size:clamp(15px,3vw,30px);margin-top:.4vh"></div>'+
-      '<div id="attract-sub" style="color:#9fb0c3;font-size:clamp(12px,2vw,19px)"></div>'+
+      '<div id="attract-title" style="font-weight:800;font-size:clamp(14px,min(3vw,4.2vh),30px);margin-top:.4vh"></div>'+
+      '<div id="attract-sub" style="color:#9fb0c3;font-size:clamp(11px,min(2vw,2.8vh),19px)"></div>'+
     '</div>'+
     '<div id="attract-slide" style="position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:16vh 16px 20vh"></div>'+
     '<div style="position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;'+
@@ -119,6 +119,8 @@ function build(){
     '</div>'+
     '<style>@keyframes attractBlink{0%,100%{opacity:1}50%{opacity:.25}}'+
     '#attract-tap{animation:attractBlink 1.1s steps(1) infinite}'+
+    '@media (max-height:620px){#attract img{width:54px;height:54px}#attract-tap{font-size:clamp(22px,6vw,44px)!important}}'+
+    '@media (max-width:560px){#attract img{width:72px;height:72px}}'+
     '@media (prefers-reduced-motion:reduce){#attract-tap{animation:none}}</style>';
   document.body.appendChild(root);
   cv=root.querySelector("#attract-cv"); ctx=cv.getContext("2d");
@@ -137,7 +139,7 @@ function introGone(){
 }
 function start(){
   if(state!=="off" || document.hidden || !introGone()) return;
-  build();
+  build(); preloadCard();
   root.style.display="block";
   document.documentElement.style.overflow="hidden";
   nextRace();
@@ -174,8 +176,14 @@ var imgCache={};
 function imgFor(car){
   var src=car.sideArt||car.art; if(!src) return null;
   if(!imgCache[src]){ var im=new Image(); im.src=src; imgCache[src]=im; }
-  return imgCache[src];
+  var im=imgCache[src];
+  if(im.complete&&im.naturalWidth) return im;
+  var fbSrc="art/cut/"+car.id+".webp?v=156"; // v167 cut fallback while side art loads/fails: car never invisible
+  if(!imgCache[fbSrc]){ var fb=new Image(); fb.src=fbSrc; imgCache[fbSrc]=fb; }
+  var fb2=imgCache[fbSrc];
+  return (fb2.complete&&fb2.naturalWidth)?fb2:im;
 }
+function preloadCard(){ CARD.forEach(function(m){ var a=byId(m.a),b=byId(m.b); if(a)imgFor(a); if(b)imgFor(b); }); }
 function nextRace(){
   if(state==="off" && !root) return;
   state="race"; clearTimers();
@@ -205,18 +213,29 @@ function drawRace(now){
   var sky=ctx.createLinearGradient(0,0,0,H);
   sky.addColorStop(0,"#0a1020"); sky.addColorStop(.55,"#101827"); sky.addColorStop(1,"#05070c");
   ctx.fillStyle=sky; ctx.fillRect(0,0,W,H);
-  var crowdY=H*0.30;
-  ctx.fillStyle="#1a2334"; ctx.fillRect(0,crowdY,W,H*0.07);
+  // v167 responsive stage: header/crowd/lanes/bottom chrome get reserved
+  // bands on every device (portrait phone, landscape phone, tablet, TV) —
+  // 2 cars, both lanes fully clear of QR/TAP overlay, never clipped.
+  var shortH=H<620;
+  var crowdY=Math.max(64,H*(shortH?0.20:0.24));
+  var crowdH=Math.max(30,H*0.065);
+  ctx.fillStyle="#1a2334"; ctx.fillRect(0,crowdY,W,crowdH);
   ctx.fillStyle="rgba(245,197,66,.85)";
-  ctx.font="800 "+Math.max(11,H*0.022)+"px system-ui"; ctx.textAlign="center";
-  var banner="◆ SPOOL CLUB ◆ DRAG RACER ◆ "+DIST_LAB[race.m.d]+" ◆ EXHIBITION ◆ ";
-  ctx.fillText(banner.repeat(3),W/2,crowdY+H*0.045);
-
+  var banner="◆ SPOOL CLUB ◆ DRAG RACER ◆ "+DIST_LAB[race.m.d]+" ◆ EXHIBITION ◆";
+  var bSize=Math.max(10,Math.min(22,H*0.024));
+  ctx.font="800 "+bSize+"px system-ui"; ctx.textAlign="center";
+  var bW=ctx.measureText(banner).width;
+  if(bW>W-24){ bSize=Math.max(8,bSize*(W-24)/bW); ctx.font="800 "+bSize+"px system-ui"; }
+  ctx.fillText(banner,W/2,crowdY+crowdH*0.66);
   var t=((now-race.t0)/1000)*race.scale;         // race-clock seconds
   var treeT=1.2;                                  // christmas tree lead-in (race clock)
   var rt=t-treeT;
-  var lanes=[{car:race.A,pass:race.pA,y:H*0.47},{car:race.B,pass:race.pB,y:H*0.68}];
-  var trackL=W*0.06, trackR=W*0.94, carW=Math.min(W*0.34,420) /* side art is 620px native; cap upscale */;
+  var laneTop=crowdY+crowdH+6;
+  var bottomReserve=shortH?Math.max(74,H*0.19):Math.max(132,H*0.17);
+  var laneH=Math.max(64,(H-bottomReserve-laneTop)/2);
+  var lanes=[{car:race.A,pass:race.pA,y:laneTop},{car:race.B,pass:race.pB,y:laneTop+laneH}];
+  var trackL=Math.max(54,W*0.06), trackR=W-Math.max(16,W*0.03);
+  var carW=Math.min((trackR-trackL)*(W<H?0.62:0.44),460); /* v167 portrait cars fill lane width */
   lanes.forEach(function(L,i){
     var pos=posAt(L.pass,Math.max(0,rt));
     var frac=Math.min(1,pos.x/race.dist);
@@ -225,39 +244,42 @@ function drawRace(now){
     var lw=Math.min(trackR-trackL,carW*disp);
     var cx=trackL+frac*(trackR-trackL-lw);
     // asphalt
-    ctx.fillStyle=i?"#141a26":"#171f2e"; ctx.fillRect(0,L.y,W,H*0.16);
+    ctx.fillStyle=i?"#141a26":"#171f2e"; ctx.fillRect(0,L.y,W,laneH);
     ctx.fillStyle="rgba(245,197,66,.75)";
-    for(var x=trackL;x<trackR;x+=46) ctx.fillRect(x,L.y+H*0.078,26,3);
+    for(var x=trackL;x<trackR;x+=46) ctx.fillRect(x,L.y+laneH*0.52,26,3);
     // finish stripe
-    ctx.fillStyle="#e8ecf1"; ctx.fillRect(trackR-4,L.y,4,H*0.16);
+    ctx.fillStyle="#e8ecf1"; ctx.fillRect(trackR-4,L.y,4,laneH);
     // machine art (transparent cutout, never a photo card)
     var im=imgFor(L.car);
     if(im&&im.complete&&im.naturalWidth){
-      var ih=Math.min(lw*im.naturalHeight/im.naturalWidth,H*0.20);
-      ctx.drawImage(im,cx,L.y+H*0.15-ih,lw,ih);
+      var ih=Math.min(lw*im.naturalHeight/im.naturalWidth,laneH*0.66);
+      ctx.drawImage(im,cx,L.y+laneH-6-ih,lw,ih);
     } else {
-      ctx.fillStyle="#2a3342"; ctx.fillRect(cx,L.y+H*0.06,lw,H*0.07);
+      ctx.fillStyle="#2a3342"; ctx.fillRect(cx,L.y+laneH*0.38,lw,laneH*0.42);
     }
     // nameplate + spec ABOVE the lane (v131 fix: spec below lane 1 collided
     // with lane 2's name, and lane 2's spec hid behind the QR card)
     ctx.textAlign="left";
-    ctx.font="800 "+Math.max(13,H*0.026)+"px system-ui"; ctx.fillStyle="#e8ecf1";
-    ctx.fillText(L.car.name,trackL,L.y-H*0.040);
-    ctx.font="700 "+Math.max(11,H*0.02)+"px system-ui"; ctx.fillStyle="#9fb0c3";
-    ctx.fillText(L.car.hp.toLocaleString()+" hp · top "+L.car.top+" mph",trackL,L.y-H*0.014);
+    var nSize=Math.max(12,Math.min(26,H*0.026));
+    ctx.font="800 "+nSize+"px system-ui"; ctx.fillStyle="#e8ecf1";
+    var nW=ctx.measureText(L.car.name).width, nAvail=(trackR-trackL)*0.68;
+    if(nW>nAvail){ nSize=Math.max(10,nSize*nAvail/nW); ctx.font="800 "+nSize+"px system-ui"; }
+    ctx.fillText(L.car.name,trackL,L.y+nSize+4);
+    ctx.font="700 "+Math.max(10,Math.min(18,H*0.019))+"px system-ui"; ctx.fillStyle="#9fb0c3";
+    ctx.fillText(L.car.hp.toLocaleString()+" hp · top "+L.car.top+" mph",trackL,L.y+nSize+Math.max(14,H*0.024));
     ctx.textAlign="right"; ctx.fillStyle="#37d67a";
-    ctx.font="900 "+Math.max(15,H*0.034)+"px system-ui";
-    ctx.fillText(Math.round(pos.v*2.23694)+" mph",trackR,L.y-H*0.012);
+    ctx.font="900 "+Math.max(14,Math.min(34,H*0.032))+"px system-ui";
+    ctx.fillText(Math.round(pos.v*2.23694)+" mph",trackR,L.y+Math.max(16,H*0.032));
   });
   // christmas tree
-  var tx=W*0.045, ty=H*0.40;
-  ctx.fillStyle="rgba(0,0,0,.55)"; ctx.fillRect(tx-16,ty-10,32,H*0.20);
+  var tx=Math.max(26,trackL-28), ty=laneTop+8;
+  ctx.fillStyle="rgba(0,0,0,.55)"; ctx.fillRect(tx-16,ty-6,32,Math.min(laneH*1.5,H*0.30));
   for(var s=0;s<3;s++){
     var lit = rt<0 && t>0.3+s*0.3;
-    ctx.beginPath(); ctx.arc(tx,ty+s*H*0.045,Math.max(6,H*0.013),0,7);
+    ctx.beginPath(); ctx.arc(tx,ty+s*Math.max(18,H*0.04),Math.max(6,H*0.013),0,7);
     ctx.fillStyle=lit?"#f5c542":"#333c4d"; ctx.fill();
   }
-  ctx.beginPath(); ctx.arc(tx,ty+3*H*0.045,Math.max(6,H*0.013),0,7);
+  ctx.beginPath(); ctx.arc(tx,ty+3*Math.max(18,H*0.04),Math.max(6,H*0.013),0,7);
   ctx.fillStyle=rt>=0?"#37d67a":"#333c4d"; ctx.fill();
 
   var done = rt>=Math.max(race.pA.et,race.pB.et)+0.4;
@@ -338,6 +360,6 @@ if(KIOSK){
 }
 window.__spoolAttract={start:start,exit:function(){exit(false);},
   state:function(){return state;},card:CARD,runPass:runPass,byId:byId,
-  results:function(){return results;}};
+  results:function(){return results;},layout:function(W,H){var shortH=H<620,crowdY=Math.max(64,H*(shortH?0.20:0.24)),crowdH=Math.max(30,H*0.065),laneTop=crowdY+crowdH+6,bottomReserve=shortH?Math.max(74,H*0.19):Math.max(132,H*0.17),laneH=Math.max(64,(H-bottomReserve-laneTop)/2);return{crowdY:crowdY,laneTop:laneTop,laneH:laneH,lane2Bottom:laneTop+laneH*2,bottomReserve:bottomReserve,trackL:Math.max(54,W*0.06),trackR:W-Math.max(16,W*0.03)};}};
 armIdle();
 })();
