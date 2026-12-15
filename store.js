@@ -40,7 +40,8 @@ function sweep(){
     }
   });
   // hide whole merch/support sections that would be empty shells
-  ["top3gear"].forEach(function(id){var el=document.getElementById(id);if(el)el.classList.add("store-hide");});
+  ["top3gear","clubhouse-store","crew"].forEach(function(id){var el=document.getElementById(id);if(el)el.classList.add("store-hide");});
+  document.querySelectorAll("#jumpbar a").forEach(function(a){var h=a.getAttribute("href")||"";if(h==="#clubhouse-store"||h==="#crew")a.classList.add("store-hide");});
   return n;
 }
 function note(){
