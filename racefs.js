@@ -148,10 +148,11 @@ function boot(){
   if(e.code==="KeyF"&&!isFs()){enter(true);return;}
   if(!isFs())return; // outside fullscreen, index.html's handler is the one
   if(e.code==="Escape"){e.preventDefault();e.stopImmediatePropagation();exit();return;}
-  if(e.repeat){ if(e.code==="Space")e.preventDefault(); return; }
-  if(e.code==="Space"||e.code==="ArrowUp"){e.preventDefault();e.stopImmediatePropagation();pressMain();}
+  if(e.repeat){ if(e.code==="Space"||e.code==="ShiftLeft"||e.code==="ShiftRight")e.preventDefault(); return; }
+  // 4-button box: ▲▼ SELECT (never race), Space/Shift=amber SHIFT, N/→=red NITROUS, Enter=START
+  if(e.code==="Space"||e.code==="ShiftLeft"||e.code==="ShiftRight"){e.preventDefault();e.stopImmediatePropagation();pressMain();}
   else if(e.code==="Enter"){var bb=el("drag-btn"); if(bb&&/STAGE|RACE AGAIN/.test(bb.textContent||"")){e.preventDefault();e.stopImmediatePropagation();pressMain();}}
-  else if(e.code==="KeyN"||e.code==="ArrowRight"||e.code==="ShiftLeft"||e.code==="ShiftRight"){e.preventDefault();e.stopImmediatePropagation();pressNos();}
+  else if(e.code==="KeyN"||e.code==="ArrowRight"){e.preventDefault();e.stopImmediatePropagation();pressNos();}
  },true);
  document.addEventListener("keyup",function(e){
   if(isFs()&&e.code==="Space"){e.preventDefault();e.stopImmediatePropagation();}
@@ -174,7 +175,7 @@ function padLoop(){
   var prev=padPrev[i]||{};
   if((shift||throttle)&&!prev.main)pressMain();
   if(nos&&!prev.nos)pressNos();
-  if(start&&!prev.start)enter(true);
+  if(start&&!prev.start){var bb=el("drag-btn"); if(bb&&/STAGE|RACE AGAIN/.test(bb.textContent||""))pressMain(); else enter(true);}
   padPrev[i]={main:shift||throttle,nos:nos,start:start};
  }
 }

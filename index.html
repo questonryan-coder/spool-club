@@ -352,7 +352,11 @@ body.race-live .rpmwrap{display:block!important;grid-area:rpm}
 body.race-live .rpmwrap>div:first-child{height:18px!important;margin-bottom:3px!important}
 body.race-live .rpmwrap>div:last-child{margin-bottom:0!important;font-size:11.5px!important;line-height:1.25}
 body.race-live #drag-msg{display:block!important;grid-area:msg;min-height:0!important;max-height:64px!important;overflow:hidden!important;font-size:13.5px!important;line-height:1.3;align-self:center;overflow-wrap:anywhere}
-#drag-btn,#nos-btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
+#drag-btn,#nos-btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;border-radius:999px!important;border:3px solid rgba(0,0,0,.55)!important;box-shadow:inset 0 -8px 0 rgba(0,0,0,.35),inset 0 6px 10px rgba(255,255,255,.45),0 6px 16px rgba(0,0,0,.55)!important;font-weight:900!important;letter-spacing:.04em}
+#drag-btn{background:radial-gradient(ellipse at 50% 30%,#ffd97a,#f5a623 55%,#b96a00)!important;color:#2a1800!important}
+#nos-btn{background:radial-gradient(ellipse at 50% 30%,#ff8a7a,#e83a2e 55%,#8f1408)!important;color:#fff!important}
+#drag-btn:active,#nos-btn:active{transform:translateY(3px);box-shadow:inset 0 -3px 0 rgba(0,0,0,.35),inset 0 4px 8px rgba(255,255,255,.35),0 2px 6px rgba(0,0,0,.55)!important}
+#drag-btn:focus-visible,#nos-btn:focus-visible,button:focus-visible,a:focus-visible{outline:4px solid #f5c542!important;outline-offset:3px}
 body.race-live #drag-btn{display:block!important;grid-area:btn;width:100%!important;height:100%!important;min-height:64px!important;font-size:20px!important;margin:0!important}
 body.race-live #nos-btn{grid-area:nos;width:100%!important;height:100%!important;min-height:64px!important;font-size:15px!important;margin:0!important}
 body.race-live #nos-btn[style*="block"]{display:block!important}
@@ -2234,8 +2238,8 @@ button:disabled{filter:grayscale(.85);opacity:.42!important}
    h+='<div class="ctrlwrap"><div style="display:flex;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:700;color:var(--mut);margin-bottom:3px"><span id="ctrl-label">🎛️ SPACE/↑ SHIFT · N/→ NITROUS</span><span id="ctrl-val"></span></div>';
    h+='<div style="position:relative;height:14px;background:#0d1015;border:1px solid #232833;border-radius:8px;overflow:hidden;margin-bottom:10px"><div id="ctrl-zone" style="position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,rgba(245,197,66,.65) 0 6px,rgba(245,197,66,.2) 6px 12px);display:none"></div><div id="ctrl-fill" style="height:100%;width:0%;background:#2a3038;transition:width .08s linear"></div></div></div>';
    h+='<div id="drag-msg" aria-live="polite" style="text-align:center;min-height:24px;font-size:15.5px;margin-bottom:12px">'+(msg||'')+'</div>';
-   h+='<button id="drag-btn" class="btn-collect" style="width:100%">\u{1F3C1} STAGE IT</button>';
-   h+='<button id="nos-btn" class="btn-collect" style="width:100%;margin-top:8px;background:linear-gradient(180deg,#ff9d5c,#d63a3a);display:none" aria-label="Nitrous — one shot, fire in the orange window">\u{1F525} NITROUS \u2014 one shot, fire in the orange window</button>';
+   h+='<button id="drag-btn" class="btn-collect" style="width:100%" aria-label="SHIFT — amber arcade button: stage, burnout, launch, shift gears">\u{1F3C1} STAGE IT</button>';
+   h+='<button id="nos-btn" class="btn-collect" style="width:100%;margin-top:8px;background:linear-gradient(180deg,#ff9d5c,#d63a3a);display:none" aria-label="NITROUS — red arcade button: one shot, fire in the orange window">\u{1F525} NITROUS \u2014 one shot, fire in the orange window</button>';
    h+='<div style="text-align:right;margin-top:2px"><button id="drag-mute" style="background:none;border:none;color:var(--mut);font-size:12px;cursor:pointer;min-height:30px;padding:2px 6px">'+(dragMuted()?"\u{1F507} Drag sound: OFF":"\u{1F50A} Drag sound: ON")+'</button></div>';
    if(kingUnlocked(ladder,week)&&kingMode){ h+='<div style="text-align:center;font-size:13px;color:var(--gold);margin-top:4px">\u{1F451} KING RACE ARMED \u2014 the '+esc(kingCarOf().name)+' awaits. Stage it when ready. <button id="king-exit" style="background:none;border:1px solid #232833;border-radius:8px;color:var(--mut);font-size:12px;padding:4px 10px;cursor:pointer;min-height:30px">back to standard races</button></div>'; }
    else if(kingUnlocked(ladder,week)&&kingState.beaten){ h+='<div style="text-align:center;font-size:13px;color:var(--gold);margin-top:4px">\u{1F451} DRAG KING SLAIN this week \u2014 the crown is yours until the ladder resets.</div>'; }
@@ -3076,12 +3080,11 @@ button:disabled{filter:grayscale(.85);opacity:.42!important}
   try{ var links={}; document.querySelectorAll("#jumpbar a").forEach(function(a){ links[a.getAttribute("href").slice(1)]=a; });
    var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ Object.keys(links).forEach(function(k){ links[k].classList.toggle("active",k===en.target.id); }); } }); },{rootMargin:"-30% 0px -55% 0px"});
    Object.keys(links).forEach(function(id){ var t=el2(id); if(t) io.observe(t); }); }catch(e){}
-  // TWO-BUTTON CONTROL LAW (owner Dec 15): SHIFT + NITROUS are the only race
-  // buttons. SHIFT (Space / ArrowUp in race / tap / controller A) does burnout
-  // tap, launch tap and every shift — one arcade button through the sequence.
-  // NITROUS = N / ArrowRight in race / tap / controller B. Gas is automatic,
-  // no steering (drag strip). Up/Down scroll menus + car selection when not
-  // racing (native scroll + xbox.js d-pad nav). Enter = start/rematch.
+  // 4-BUTTON ARCADE BOX (owner Dec 15): LEFT blue ▲▼ SELECT (car/rival/menu),
+  // RIGHT amber SHIFT + red NITROUS big convex buttons, small START middle.
+  // SHIFT (Space / Shift key / tap / controller A) does burnout, launch, gears.
+  // NITROUS (N / ArrowRight / tap / controller B or X) one shot. ▲▼ never race.
+  // Enter / controller Start = START (stage/rematch). Gas automatic, no steering.
   // Esc = back/exit (racefs deck + modal handlers own their Esc).
   document.addEventListener("keydown",function(ev){
    var tag=(ev.target&&ev.target.tagName)||"";
@@ -3092,8 +3095,8 @@ button:disabled{filter:grayscale(.85);opacity:.42!important}
    var db=el2("drag-body"); if(!db) return;
    var r=db.getBoundingClientRect();
    if(!live&&(r.bottom<0||r.top>window.innerHeight)) return;
-   if(ev.repeat&&(ev.code==="Space"||ev.code==="ArrowUp")){ ev.preventDefault(); return; }
-   if(ev.code==="Space"||(live&&ev.code==="ArrowUp")){ ev.preventDefault(); var b=el2("drag-btn"); if(b) b.click(); }
+   if(ev.repeat&&(ev.code==="Space"||ev.code==="ShiftLeft"||ev.code==="ShiftRight")){ ev.preventDefault(); return; }
+   if(ev.code==="Space"||ev.code==="ShiftLeft"||ev.code==="ShiftRight"){ ev.preventDefault(); var b=el2("drag-btn"); if(b) b.click(); }
    else if(ev.code==="KeyN"||(live&&ev.code==="ArrowRight")){ ev.preventDefault(); var nb=el2("nos-btn"); if(nb&&nb.style.display!=="none") nb.click(); }
    else if(ev.code==="Enter"&&!live){ var rm=el2("rematch-btn"), b2=el2("drag-btn");
      if(rm){ ev.preventDefault(); rm.click(); }

@@ -82,7 +82,7 @@ function paintKeys(){
  if(!keysPanel)return;
  keysPanel.innerHTML="<b>⌨ Race keys</b><div style='color:#8a93a3;font-size:13px;margin:6px 0'>Tap a row, then press the new key. Esc cancels.</div>"+
  "<button data-k='shift'>SHIFT — "+keys.shift+"</button><button data-k='nos'>NITROUS — "+keys.nos+"</button>"+
- "<button data-k='reset'>Reset Space / N</button><div style='color:#8a93a3;font-size:12px'>Display "+hz+" Hz detected</div>";
+ "<button data-k='reset'>Reset panel: Space/Shift = SHIFT, N/→ = NITROUS, ↑↓ SELECT, Enter START</button><div style='color:#8a93a3;font-size:12px'>Display "+hz+" Hz detected</div>";
  keysPanel.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){
   var k=b.getAttribute("data-k");
   if(k==="reset"){keys={shift:"Space",nos:"KeyN"};lsSet("spoolclub_device_keys",keys);paintKeys();}
