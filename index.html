@@ -6,7 +6,7 @@
 <title>SPOOL CLUB — A Daily Twin-Turbo Garage</title>
 <meta name="theme-color" content="#0a0c10">
 <meta name="color-scheme" content="dark">
-<script>/* v169 cold attract: decide before first paint, intro never flashes */try{if(new URLSearchParams(location.search).get("attract")==="1"){document.documentElement.className+=" attract-cold";sessionStorage.setItem("spoolclub_entered","1");window.__attractCold=true;}}catch(e){}</script>
+<script>/* v170 cold attract: decide before first paint, intro never flashes */try{if(new URLSearchParams(location.search).get("attract")==="1"){document.documentElement.className+=" attract-cold";sessionStorage.setItem("spoolclub_entered","1");window.__attractCold=true;}}catch(e){}</script>
 <style>html.attract-cold{background:#05070c}html.attract-cold #intro{display:none!important}html.attract-cold body{background:#05070c}</style>
 <link rel="preconnect" href="https://ecnawhabavqcajxfrjkd.supabase.co" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
@@ -354,7 +354,7 @@ body.race-live #drag-call{display:block!important;grid-area:call;min-height:18px
 body.race-live #drag-canvas{display:block!important;visibility:visible!important;opacity:1!important;z-index:1!important} /* v166 canvas never blank/hidden at staging */
 body.race-live #drag-scene{display:block!important;grid-area:scene;height:auto!important;min-height:0!important;width:100%!important;align-self:stretch!important;border:0!important;border-radius:0!important;box-shadow:inset 0 0 60px rgba(0,0,0,.35)!important}
 body.race-live #drag-progress{display:block!important;grid-area:progress;height:20px!important}
-body.race-live #drag-dash{display:flex!important;grid-area:dash;padding:4px 12px!important;gap:10px!important;align-items:center;overflow:visible!important;background:linear-gradient(180deg,#1a2233,#0d1119)!important;border:1px solid #39445c!important;border-radius:12px!important;box-shadow:0 8px 22px rgba(0,0,0,.5)!important;position:relative;z-index:3}
+body.race-live #drag-dash{display:flex!important;grid-area:dash;padding:4px 16px 4px 12px!important;box-sizing:border-box; /* v170 mph right-edge clearance */gap:10px!important;align-items:center;overflow:visible!important;background:linear-gradient(180deg,#1a2233,#0d1119)!important;border:1px solid #39445c!important;border-radius:12px!important;box-shadow:0 8px 22px rgba(0,0,0,.5)!important;position:relative;z-index:3}
 body.race-live #drag-dash svg{width:clamp(58px,10dvh,84px)!important;height:auto!important;flex:none;overflow:visible!important}
 body.race-live #drag-mph{font-size:28px!important}
 body.race-live .rpmwrap{display:block!important;grid-area:rpm}
@@ -442,7 +442,7 @@ html{scroll-padding-top:76px}
  body.race-result #drag-msg{scroll-margin-bottom:calc(var(--cab-h) + 36px)}
  /* v164: panel is the TAP/STAGE control in portrait - real buttons never peek under it; slip fits above panel with internal scroll */
  body.race-live #drag-btn,body.race-live #nos-btn,body.race-result.cab-inview #drag-btn,body.race-result.cab-inview #nos-btn{display:none!important}
- body.race-result #drag-msg{max-height:calc(100dvh - var(--cab-h) - 168px)!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;scroll-padding-bottom:72px} /* v169 slip bottom unclipped above panel */
+ body.race-result #drag-msg{max-height:calc(100dvh - var(--cab-h) - 168px)!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;scroll-padding-bottom:72px} /* v170 slip bottom unclipped above panel */
  #plate-you{bottom:6px!important;top:auto!important}
  /* v165 portrait occlusions: plates above tree, keyboard hint off phone, slip last lines clear of panel edge */
  #plate-riv,#plate-you{z-index:8!important}
@@ -623,8 +623,8 @@ html{scroll-padding-top:76px}
   <div id="sting-sub" style="color:#f5c542;letter-spacing:.14em;font-size:13px;margin-top:3px">IN YOUR GARAGE</div>
  </div>
 </div>
-<script src="cars.js?v=169"></script>
-<script src="physics.js?v=169"></script>
+<script src="cars.js?v=170"></script>
+<script src="physics.js?v=170"></script>
 <script>
 (function(){
  "use strict";
@@ -2494,7 +2494,7 @@ html{scroll-padding-top:76px}
   }
   function resultStage(delayMs){ /* v160 post-race scene alive; v167 scroll delayed so the stripe crossing is seen before the slip */
    var _go=function(){ requestAnimationFrame(function(){ requestAnimationFrame(function(){
-    if(window.matchMedia("(orientation:portrait)").matches){ var _fit=function(){ var dm=el("drag-msg"),pn=el("cab-panel"); if(!dm)return; var ph=pn?pn.getBoundingClientRect().height:0, r=dm.getBoundingClientRect(), want=window.innerHeight-ph-64 /* v169 slip bottom unclipped above panel */; if(Math.abs(r.bottom-want)>4) window.scrollBy(0,r.bottom-want); }; _fit(); setTimeout(_fit,120); setTimeout(_fit,420); setTimeout(_fit,850); } /* v163 portrait: slip bottom pinned above panel, rechecked as layout settles */
+    if(window.matchMedia("(orientation:portrait)").matches){ var _fit=function(){ var dm=el("drag-msg"),pn=el("cab-panel"); if(!dm)return; var ph=pn?pn.getBoundingClientRect().height:0, r=dm.getBoundingClientRect(), want=window.innerHeight-ph-64 /* v170 slip bottom unclipped above panel */; if(Math.abs(r.bottom-want)>4) window.scrollBy(0,r.bottom-want); }; _fit(); setTimeout(_fit,120); setTimeout(_fit,420); setTimeout(_fit,850); } /* v163 portrait: slip bottom pinned above panel, rechecked as layout settles */
     else { var sc=el("drag-scene"); if(sc) sc.scrollIntoView({block:"start",behavior:"auto"}); }
     startCanvas(); camPlace();
    }); }); };
@@ -2512,7 +2512,7 @@ html{scroll-padding-top:76px}
    rows.push(["MARGIN",(win?"+":"\u2212")+mov.toFixed(3)+"s",(win?"\u2212":"+")+mov.toFixed(3)+"s"]);
    var s='<div style="background:#f4f1e8;color:#191919;border-radius:8px;padding:13px 15px 22px;margin:12px 0 22px;font-family:ui-monospace,Menlo,Consolas,monospace;text-align:left;box-shadow:0 4px 18px rgba(0,0,0,.4);border-left:3px dashed #b9b2a0;border-right:3px dashed #b9b2a0">';
    s+='<div style="text-align:center;font-weight:800;letter-spacing:1px;font-size:min(13px,3.3vw);white-space:nowrap;border-bottom:2px dashed #999;padding-bottom:6px;margin-bottom:8px">SPOOL CLUB \u00b7 TIMESLIP \u00b7 '+distLab()+'</div>';
-   s+='<table style="width:100%;border-collapse:collapse;font-size:13.5px"><tr><td></td><td style="font-weight:700">YOU<br><span style="font-weight:400;font-size:11.5px">'+esc(pick.name)+'</span></td><td style="font-weight:700;text-align:right">RIVAL<br><span style="font-weight:400;font-size:11.5px">'+esc(rival.name)+'</span></td></tr>';
+   s+='<table style="width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed"><colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup><tr><td></td><td style="font-weight:700">YOU<br><span style="font-weight:400;font-size:11.5px">'+esc(pick.name)+'</span></td><td style="font-weight:700;text-align:right">RIVAL<br><span style="font-weight:400;font-size:11.5px">'+esc(rival.name)+'</span></td></tr>';
    rows.forEach(function(r){ s+='<tr><td style="color:#555;padding:2.5px 0">'+r[0]+'</td><td style="padding:2.5px 0">'+r[1]+'</td><td style="text-align:right;padding:2.5px 0">'+r[2]+'</td></tr>'; });
    s+='</table>';
    if(shiftGrades.length){
@@ -3273,7 +3273,7 @@ html{scroll-padding-top:76px}
 
 <script>
 // PWA: service worker + install prompt
-if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=169").then(function(r){r.update();}).catch(function(){}); }); }
+if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=170").then(function(r){r.update();}).catch(function(){}); }); }
 var deferredPrompt = null;
 window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredPrompt = e; var b = document.getElementById("install-btn"); if (b) b.style.display = "inline-block"; });
 window.addEventListener("appinstalled", function(){ var b = document.getElementById("install-btn"); if (b) b.style.display = "none"; });
@@ -3285,16 +3285,16 @@ document.addEventListener("DOMContentLoaded", function(){
   if (isIOS && !standalone) { var h = document.getElementById("ios-hint"); if (h) h.style.display = "block"; }
 });
 </script>
-<script src="cloudsave.js?v=169"></script>
-<script src="leaderboard.js?v=169"></script>
-<script src="attract.js?v=169"></script>
-<script src="polish.js?v=169"></script>
-<script src="racefs.js?v=169"></script>
-<script src="xbox.js?v=169"></script>
-<script src="music.js?v=169"></script>
-<script src="sfx.js?v=169"></script>
-<script src="device.js?v=169"></script>
-<script src="store.js?v=169"></script>
-<script src="panel.js?v=169"></script>
+<script src="cloudsave.js?v=170"></script>
+<script src="leaderboard.js?v=170"></script>
+<script src="attract.js?v=170"></script>
+<script src="polish.js?v=170"></script>
+<script src="racefs.js?v=170"></script>
+<script src="xbox.js?v=170"></script>
+<script src="music.js?v=170"></script>
+<script src="sfx.js?v=170"></script>
+<script src="device.js?v=170"></script>
+<script src="store.js?v=170"></script>
+<script src="panel.js?v=170"></script>
 </body>
 </html>

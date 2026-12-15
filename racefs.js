@@ -32,23 +32,23 @@ st.textContent=[
 "@media (pointer:coarse) and (max-width:600px), (pointer:coarse) and (max-height:600px) and (orientation:landscape){#fs-toggle{display:none!important}}",
 "body.race-fs #jumpbar{display:none!important}",
 "#fs-toggle{background:#0d1015;border:1px solid #f5c542;color:#f5c542;font-weight:800;border-radius:10px;min-height:44px;padding:6px 14px;cursor:pointer;margin:0 0 10px;max-width:100%}",
-"#fs-exit{display:none;grid-area:exit;justify-self:end;position:static;background:rgba(13,16,21,.88);border:1px solid #f5c542;color:#f5c542;font-weight:800;border-radius:10px;min-height:40px;padding:6px 14px;margin-right:env(safe-area-inset-right);cursor:pointer}",
+"#fs-exit{display:none;grid-area:exit;justify-self:end;position:static;box-sizing:border-box;max-width:100%;white-space:nowrap;background:rgba(13,16,21,.88);border:1px solid #f5c542;color:#f5c542;font-weight:800;border-radius:10px;min-height:40px;padding:6px 14px;margin:0;cursor:pointer}" /* v170 EXIT never clipped */,
 "body.race-fs #fs-exit{display:block!important}",
 "body.race-fs .race-card{position:fixed!important;inset:0!important;left:0!important;top:0!important;width:100vw!important;width:100dvw!important;height:100vh!important;height:100dvh!important;z-index:90!important;background:#05070d!important;border:0!important;border-radius:0!important;overflow:hidden!important;margin:0!important;max-width:none!important;min-width:0!important}",
 "body.race-fs .wrap{max-width:none!important}",
 // --- the deck: one grid, full viewport, no track can squeeze/overflow ---
-"body.race-fs #drag-body{position:absolute!important;inset:0!important;left:0!important;top:0!important;width:100%!important;height:100%!important;min-width:0!important;max-width:none!important;padding:10px!important;padding-top:max(10px,env(safe-area-inset-top))!important;padding-bottom:calc(var(--cab-h,150px) + 10px)!important;box-sizing:border-box;display:grid!important;gap:8px 12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto auto auto auto;grid-template-areas:'exit exit' 'scene scene' 'progress progress' 'dash rpm' 'ctrl ctrl' 'msg hint'}",
+"body.race-fs #drag-body{position:absolute!important;inset:0!important;left:0!important;top:0!important;width:100%!important;height:100%!important;min-width:0!important;max-width:none!important;padding:10px!important;padding-top:max(10px,env(safe-area-inset-top))!important;padding-bottom:calc(var(--cab-h,150px) + 10px)!important;box-sizing:border-box;display:grid!important;gap:8px 12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto auto auto auto auto;grid-template-areas:'exit exit' 'scene scene' 'progress progress' 'dash rpm' 'ctrl ctrl' 'msg msg' 'nos shift' 'hint hint'} /* v170 slip full width, buttons have real areas */",
 "body.race-fs #drag-body>*{display:none!important;min-width:0!important;max-width:100%!important}",
 "body.race-fs #drag-body>.fs-keep{display:block!important}",
 "body.race-fs #drag-scene{grid-area:scene;position:relative!important;width:100%!important;height:auto!important;min-height:0!important;border:0!important;border-radius:12px!important;margin:0!important}",
 "body.race-fs #drag-progress{grid-area:progress;width:100%!important;margin:0!important}",
-"body.race-fs #drag-msg{grid-area:msg;width:100%!important;margin:0!important;min-height:0!important;max-height:52dvh;overflow:auto;background:rgba(10,14,22,.82);border:1px solid #232833;border-radius:10px;padding:6px 12px;text-shadow:0 2px 10px #000;scrollbar-width:thin}",
+"body.race-fs #drag-msg{grid-area:msg;width:100%!important;min-width:0!important;box-sizing:border-box;margin:0!important;min-height:0!important;max-height:52dvh;overflow:auto;background:rgba(10,14,22,.82);border:1px solid #232833;border-radius:10px;padding:6px 12px;text-shadow:0 2px 10px #000;scrollbar-width:thin}",
 "body.race-done #drag-msg{max-height:52dvh;text-align:left!important}",
-"body.race-fs #drag-dash{grid-area:dash;display:flex!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:space-between;width:100%!important;min-height:76px;margin:0!important;min-width:0;overflow:hidden;position:relative;z-index:5}",
+"body.race-fs #drag-dash{grid-area:dash;display:flex!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:space-between;width:100%!important;min-height:76px;margin:0!important;min-width:0;box-sizing:border-box;padding-right:14px!important;overflow:visible;position:relative;z-index:5}" /* v170 mph clear right edge */,
 "body.race-fs.race-live #drag-dash{display:flex!important;visibility:visible!important}",
 "body.race-fs #drag-gap,body.race-fs #drag-clock,body.race-fs #drag-gear{display:block!important;visibility:visible!important}",
 "body.race-fs #drag-dash svg{width:min(122px,26vw)!important;height:auto!important;flex:none}",
-"body.race-fs #drag-mph{font-size:clamp(24px,6vw,34px)!important}",
+"body.race-fs #drag-mph{font-size:clamp(24px,6vw,34px)!important;white-space:nowrap;padding-right:4px}",
 "body.race-fs .fs-rpm{grid-area:rpm;width:100%!important;margin:0!important}body.race-fs .fs-rpm>div:last-child{display:block!important;font-size:12px!important;font-weight:700;color:#cfe0f5;margin:3px 0 0!important}body.race-fs .fs-rpm>div:first-child{height:24px!important;margin:0!important}",
 "body.race-fs .fs-ctrl{grid-area:ctrl;width:100%!important;margin:0!important}body.race-fs .fs-ctrl>div:first-child{display:flex!important;margin:0 0 3px!important}body.race-fs .fs-ctrl>div:last-child{height:16px!important;margin:0!important}",
 // !important on size: inline width:100% must never win again (the v126 bug)
@@ -61,7 +61,7 @@ st.textContent=[
 "body.race-fs #fs-hint b{color:#f5c542;background:#141922;border:1px solid #2a3038;border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-family:ui-monospace,monospace}",
 "@media (hover:hover) and (pointer:fine) and (orientation:landscape){body.race-fs #fs-hint{display:block!important}}",
 // portrait phones: full-width deck stacks, dash full width, buttons share row
-"@media (orientation:portrait){body.race-fs #drag-body{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:auto minmax(0,1fr) auto auto auto auto auto;grid-template-areas:'exit exit' 'scene scene' 'progress progress' 'msg msg' 'dash dash' 'rpm rpm' 'ctrl ctrl'}body.race-fs #fs-hint{display:none!important}body.race-fs #drag-btn{font-size:clamp(20px,6vw,27px)!important;min-height:96px}body.race-fs #nos-btn{font-size:clamp(16px,5vw,20px)!important;min-height:96px}body.race-fs #drag-dash svg{width:min(122px,30vw)!important}body.race-fs #drag-msg{max-height:46dvh}body.race-done #drag-msg{max-height:46dvh}}",
+"@media (orientation:portrait){body.race-fs #drag-body{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:auto minmax(0,1fr) auto auto auto auto auto auto;grid-template-areas:'exit exit' 'scene scene' 'progress progress' 'msg msg' 'dash dash' 'rpm rpm' 'ctrl ctrl' 'nos shift'}body.race-fs #fs-hint{display:none!important}body.race-fs #drag-btn{font-size:clamp(20px,6vw,27px)!important;min-height:96px}body.race-fs #nos-btn{font-size:clamp(16px,5vw,20px)!important;min-height:96px}body.race-fs #drag-dash svg{width:min(122px,30vw)!important}body.race-fs #drag-msg{max-height:46dvh}body.race-done #drag-msg{max-height:46dvh}}",
 // short landscape (phone sideways): compact everything so labels stay on screen
 "@media (orientation:landscape) and (max-height:560px){body.race-fs #drag-body{gap:5px 10px;padding:8px!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}body.race-fs #fs-exit{min-height:34px;padding:4px 12px}body.race-fs #drag-dash svg{width:min(76px,18vw)!important}body.race-fs #drag-btn{font-size:clamp(18px,4vw,23px)!important;min-height:64px}body.race-fs #nos-btn{font-size:clamp(15px,3.4vw,17px)!important;min-height:64px}body.race-fs .fs-rpm>div:first-child{height:14px!important}body.race-fs .fs-ctrl>div:last-child{height:10px!important}body.race-fs #drag-msg{max-height:40dvh;padding:4px 10px}body.race-done #drag-msg{max-height:46dvh}body.race-fs #fs-hint{font-size:11px}}"
 ].join("\n");
@@ -181,5 +181,5 @@ function padLoop(){
  }
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
-window.__spoolRaceFs={version:144,enter:enter,exit:exit,isFs:isFs,kiosk:KIOSK,isPhone:isPhone};
+window.__spoolRaceFs={version:170,enter:enter,exit:exit,isFs:isFs,kiosk:KIOSK,isPhone:isPhone};
 })();

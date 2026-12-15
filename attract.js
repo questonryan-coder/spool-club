@@ -1,4 +1,4 @@
-// Spool Club — ATTRACT MODE (v169): arcade idle showcase, 2 cars racing.
+// Spool Club — ATTRACT MODE (v170): arcade idle showcase, 2 cars racing.
 // Rotating exhibition races across classes + high-score slide + QR door.
 // Website hero demo and future Pi arcade kiosk (?kiosk=1 / ?attract=1).
 // Exhibition only: never touches save, coins, ladder, or leaderboards.
@@ -102,7 +102,7 @@ function layoutCalc(W,H){
 // inside the viewport), name shrinks then ellipsizes into what remains —
 // the two can never collide or clip off the right edge.
 function fitPlate(ctx,W,H,trackL,name,speedTxt){
-  var speedX=Math.min(W-8,W-Math.max(16,W*0.03));
+  var speedX=Math.min(W-16,W-Math.max(20,W*0.035)); /* v170 mph clear of right edge */
   var sSize=Math.max(14,Math.min(34,H*0.032));
   ctx.font="900 "+sSize+"px system-ui";
   var sW=ctx.measureText(speedTxt).width, sMax=Math.max(72,(speedX-trackL)*0.40); /* v169 3-digit speed reserved first */
@@ -188,7 +188,24 @@ function introGone(){
   var intro=document.getElementById("intro");
   return !intro || intro.style.display==="none" || intro.classList.contains("gone");
 }
-function raceBusy(){ return document.body && (document.body.classList.contains("race-live")||document.body.classList.contains("race-finish-hold")||document.body.classList.contains("race-result")); } // v169 idle attract pauses through race+finish hold+slip
+var RESULT_HOLD_MS=60000, resultSince=0, resultSeen=false;
+function resultPresent(){
+  if(!document.body) return false;
+  if(document.body.classList.contains("race-finish-hold")||document.body.classList.contains("race-result")||document.body.classList.contains("race-done")) return true;
+  var m=document.getElementById("drag-msg"), b=document.getElementById("drag-btn");
+  return !!((m&&/TIMESLIP|RED LIGHT/.test(m.textContent||""))||(b&&/RACE AGAIN/.test(b.textContent||"")&&m&&/TIMESLIP|RED LIGHT|WIN|OUTRUN|LOSS/.test(m.textContent||"")));
+}
+function raceBusy(){
+  if(!document.body) return false;
+  if(document.body.classList.contains("race-live")){ resultSince=0; resultSeen=false; return true; }
+  if(resultPresent()){
+    if(!resultSeen){ resultSeen=true; resultSince=Date.now(); }
+    return Date.now()-resultSince<RESULT_HOLD_MS; // v170 slip gets a full 60s, even kiosk/attract
+  }
+  if(resultSeen && Date.now()-resultSince<RESULT_HOLD_MS) return true; // result class removed early: hold persists
+  if(resultSeen && Date.now()-resultSince>=RESULT_HOLD_MS){ resultSeen=false; resultSince=0; }
+  return false;
+}
 function start(){
   if(state!=="off" || document.hidden || raceBusy() || !introGone()) return;
   build(); preloadCard();
@@ -208,26 +225,35 @@ function exit(byInput){
   if(byInput && KIOSK && !document.fullscreenElement && document.documentElement.requestFullscreen){
     try{ var p=document.documentElement.requestFullscreen(); if(p&&p.catch)p.catch(function(){}); }catch(e){}
   }
-  if(byInput){ // v169 TAP TO RACE: first tap exits AND stages the race
-    setTimeout(function(){
+  if(byInput){ // v170 TAP TO RACE: one tap stages, never lands on homepage
+    var suppressUntil=Date.now()+900;
+    var suppress=function(e){ if(e.isTrusted && Date.now()<suppressUntil){ e.preventDefault(); e.stopPropagation(); } };
+    ["click","mousedown","touchend"].forEach(function(ev){ window.addEventListener(ev,suppress,true); });
+    setTimeout(function(){ ["click","mousedown","touchend"].forEach(function(ev){ window.removeEventListener(ev,suppress,true); }); },950);
+    var tries=0;
+    var stage=function(){
+      if(document.body.classList.contains("race-live")) return;
       var deck=document.getElementById("drag-body"), btn=document.getElementById("drag-btn");
       if(deck) deck.scrollIntoView({block:"center"});
-      if(btn && /STAGE IT|RACE AGAIN/.test(btn.textContent||"") && !raceBusy()) btn.click();
-    },60);
+      if(btn && /STAGE IT|RACE AGAIN/.test(btn.textContent||"")) btn.click(); // explicit tap overrides result hold
+      if(!document.body.classList.contains("race-live") && ++tries<20) setTimeout(stage,80);
+    };
+    setTimeout(stage,30);
   }
 }
 var booted=false;
 function armIdle(){
   clearTimeout(idleTimer);
-  var wait=(ATTRACT_Q && !booted) ? 0 : REARM_MS; // v168 immediate first autoplay, sane re-arm after exit
+  var wait=(ATTRACT_Q && !booted && !resultPresent()) ? 0 : Math.max(250,REARM_MS-(Date.now()-lastInput));
   idleTimer=setTimeout(function check(){
     if(state!=="off") return;
+    if(Date.now()-lastInput<REARM_MS && !(ATTRACT_Q&&!booted)){ armIdle(); return; }
     if(!document.hidden && !raceBusy() && introGone()){ booted=true; start(); }
-    else idleTimer=setTimeout(check,500);
+    else idleTimer=setTimeout(check,500); // raceBusy enforces 60s result hold before this can start
   }, wait);
 }
 ["pointerdown","touchstart","mousedown","keydown","wheel","scroll"].forEach(function(ev){
-  window.addEventListener(ev,function(){ lastInput=Date.now(); },{passive:true});
+  window.addEventListener(ev,function(){ lastInput=Date.now(); if(state==="off") armIdle(); },{passive:true});
 });
 document.addEventListener("visibilitychange",function(){
   lastInput=Date.now();
@@ -241,7 +267,7 @@ function imgFor(car){
   if(!imgCache[src]){ var im=new Image(); im.src=src; imgCache[src]=im; }
   var im=imgCache[src];
   if(im.complete&&im.naturalWidth) return im;
-  var fbSrc="art/cut/"+car.id+".webp?v=169"; // v167 cut fallback while side art loads/fails: car never invisible
+  var fbSrc="art/cut/"+car.id+".webp?v=170"; // v167 cut fallback while side art loads/fails: car never invisible
   if(!imgCache[fbSrc]){ var fb=new Image(); fb.src=fbSrc; imgCache[fbSrc]=fb; }
   var fb2=imgCache[fbSrc];
   return (fb2.complete&&fb2.naturalWidth)?fb2:im;
@@ -432,6 +458,6 @@ if(KIOSK){
 }
 window.__spoolAttract={start:start,exit:function(){exit(false);},
   state:function(){return state;},card:CARD,runPass:runPass,byId:byId,
-  results:function(){return results;},layout:layoutCalc,fitPlate:fitPlate,attractQ:ATTRACT_Q};
+  results:function(){return results;},layout:layoutCalc,fitPlate:fitPlate,attractQ:ATTRACT_Q,raceBusy:raceBusy,resultHoldMs:RESULT_HOLD_MS};
 if(ATTRACT_Q){ booted=true; start(); } else armIdle(); // v169 cold ?attract=1 starts synchronously, no intro/timer race
 })();
