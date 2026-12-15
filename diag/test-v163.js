@@ -1,0 +1,15 @@
+const fs=require('fs'),path=require('path'),root=path.join(__dirname,'..');
+const index=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const panel=fs.readFileSync(path.join(root,'panel.js'),'utf8');
+const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
+let pass=0,fail=0;const ok=(c,n)=>{c?(pass++,console.log('PASS',n)):(fail++,console.log('FAIL',n))};
+ok(index.includes('--cab-h:calc(var(--cab-btn)*2 + 122px)')&&panel.includes('white-space:nowrap'),'labels/cars PASS kept');
+ok(panel.includes('r.top<window.innerHeight+260')&&panel.includes('drag-near'),'dock hidden deck near incl pre-stage');
+ok(index.includes('body.drag-near #xb-bar')&&index.includes('body.race-result #xb-bar'),'dock CSS near+result');
+ok(index.includes('setTimeout(_fit,420)')&&index.includes('window.innerHeight-ph-18'),'slip pinned above panel rechecked');
+ok(index.includes('72+Math.max(0,(W-84-bw)/2)')&&!index.includes('boff=-((px*ppm*0.55)%bw)'),'marquee static fitted tree lane');
+ok(index.includes('#jumpbar{flex-wrap:nowrap!important')&&index.includes('scroll-padding-top:88px'),'sticky nav single row heading clear');
+ok(index.includes('#plate-you{bottom:34%')&&index.includes('#drag-ghost{bottom:38px'),'YOU/ghost overlap offsets');
+ok(panel.includes('version:6')&&index.includes('panel.js?v=163')&&sw.includes('spoolclub-v163'),'cache-bust v163');
+ok(!index.includes('?v=162')&&!sw.includes('v162'),'no stale versions');
+console.log(`\n${pass} pass, ${fail} fail`);process.exit(fail?1:0);

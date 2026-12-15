@@ -74,14 +74,16 @@ btns.forEach(function(b,i){
 // post-race: same cabinet, only while the drag deck is on screen
 function cabInview(){
  var db=document.getElementById("drag-body");
- if(!db){document.body.classList.remove("cab-inview");document.body.classList.remove("drag-inview");return;}
+ if(!db){document.body.classList.remove("cab-inview");document.body.classList.remove("drag-inview");document.body.classList.remove("drag-near");return;}
  var r=db.getBoundingClientRect();
  var inview=r.bottom>80&&r.top<window.innerHeight-80;
+ var near=r.bottom>-260&&r.top<window.innerHeight+260; /* v163 deck near viewport incl pre-stage approach */
+ document.body.classList.toggle("drag-near",near);
  document.body.classList.toggle("drag-inview",inview); /* v162 dock hidden whenever drag deck on screen: STAGE IT + bottom nav clear pre-race */
  document.body.classList.toggle("cab-inview",inview&&document.body.classList.contains("race-result"));
 }
 window.addEventListener("scroll",cabInview,{passive:true});
 window.addEventListener("resize",cabInview);
-setInterval(cabInview,600);cabInview();
-window.__spoolPanel={version:5};
+setInterval(cabInview,250);cabInview();
+window.__spoolPanel={version:6};
 })();
