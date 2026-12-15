@@ -1,0 +1,163 @@
+// Spool Club v131 — PHYSICS v2 + true relative vehicle scale.
+// Pure module (browser + node diag). No save/balance writes.
+//
+// Model: each machine's launch constant A0 is still solved from its real
+// (or concept) 0-60 and capped at its real top speed, so balance is
+// anchored exactly where it was. On top of that anchor, v2 adds the
+// physics the single curve was faking:
+//   - traction cap per class, rising with weight transfer + downforce
+//   - aero drag per class (streamliners slippery, rigs/trucks barn doors)
+//   - powerband: torque follows rpm through geometric gear bands
+//   - launch ramp per class (boats plane, trains load, karts snap)
+//   - nitrous ramp-in + taper instead of a square-wave boost
+//   - fixed-step integration (240 Hz) — deterministic across frame rates
+// Calibration law: with the class profile in the solver, every machine's
+// 0-60 reproduces its spec and quarter ET stays within ~1% of v130
+// (diag/test-physics-v131.js proves it over the whole roster).
+// Ghost/leaderboard compatibility: ETs are preserved, so best ETs, ghost
+// codes (SCG1) and board entries stay valid; submissions tag phys:2.
+(function(root){
+"use strict";
+var PHYS_VERSION=2;
+
+// Per-class profile. vk: power-falloff speed (m/s). kd: aero drag coeff.
+// trac: traction cap m/s^2 at rest; wt: weight-transfer/downforce growth
+// of the cap with speed. launchTau/launchSoft: launch ramp. pb: powerband
+// depth. nosRamp: nitrous ramp-in seconds. gears: default band count.
+var CLASS={
+ car:     {vk:26,kd:0.00018,trac:21.0,wt:0.35,launchTau:0.10,launchSoft:0.25,pb:0.05,nosRamp:0.14,gears:7,len:4.6,h:1.25},
+ bike:    {vk:24,kd:0.00022,trac:19.0,wt:0.30,launchTau:0.12,launchSoft:0.30,pb:0.06,nosRamp:0.12,gears:6,len:2.2,h:1.15},
+ kart:    {vk:20,kd:0.00030,trac:16.0,wt:0.20,launchTau:0.06,launchSoft:0.20,pb:0.07,nosRamp:0.10,gears:6,len:1.9,h:0.65},
+ topfuel: {vk:34,kd:0.00006,trac:62.0,wt:0.45,launchTau:0.04,launchSoft:0.06,pb:0.02,nosRamp:0.08,gears:1,len:10.2,h:1.0},
+ rocket:  {vk:60,kd:0.00010,trac:26.0,wt:0.15,launchTau:0.55,launchSoft:0.55,pb:0.01,nosRamp:0.30,gears:1,len:16.5,h:3.7},
+ chariot: {vk:44,kd:0.00014,trac:20.0,wt:0.10,launchTau:0.40,launchSoft:0.50,pb:0.02,nosRamp:0.22,gears:2,len:7.0,h:2.2},
+ hover:   {vk:30,kd:0.00016,trac:16.0,wt:0.05,launchTau:0.35,launchSoft:0.45,pb:0.02,nosRamp:0.20,gears:2,len:5.0,h:2.0},
+ rig:     {vk:20,kd:0.00036,trac:13.0,wt:0.40,launchTau:0.45,launchSoft:0.40,pb:0.04,nosRamp:0.25,gears:6,len:12.0,h:4.5},
+ legend:  {vk:26,kd:0.00018,trac:20.0,wt:0.35,launchTau:0.10,launchSoft:0.25,pb:0.05,nosRamp:0.12,gears:6,len:5.2,h:1.25},
+ truck:   {vk:19,kd:0.00040,trac:13.5,wt:0.45,launchTau:0.30,launchSoft:0.35,pb:0.04,nosRamp:0.22,gears:5,len:5.2,h:3.7},
+ formula: {vk:28,kd:0.00026,trac:20.0,wt:0.85,launchTau:0.08,launchSoft:0.20,pb:0.06,nosRamp:0.12,gears:8,len:5.6,h:1.0},
+ boat:    {vk:40,kd:0.00012,trac:19.0,wt:0.10,launchTau:0.60,launchSoft:0.55,pb:0.02,nosRamp:0.26,gears:2,len:9.0,h:2.5},
+ train:   {vk:52,kd:0.00008,trac:15.0,wt:0.10,launchTau:0.80,launchSoft:0.60,pb:0.01,nosRamp:0.35,gears:2,len:26.0,h:3.4},
+ absurd:  {vk:18,kd:0.00020,trac:12.5,wt:0.20,launchTau:0.10,launchSoft:0.25,pb:0.06,nosRamp:0.12,gears:5,len:2.6,h:1.1}
+};
+// Real-dimension overrides where the class table would lie.
+var DIMS={
+ ackattack:{len:5.5,h:1.0}, lightningbolt:{len:5.5,h:1.0},
+ raptor:{len:5.9,h:2.0}, wagoneer:{len:5.5,h:1.9},
+ rs6:{len:5.0,h:1.45}, stagea:{len:4.8,h:1.45},
+ snowkart:{len:3.2,h:1.2}, mowmonster:{len:2.4,h:1.1}, stoolracer:{len:1.6,h:1.0},
+ jesko:{len:4.7,h:1.21}, jeskov4e:{len:4.7,h:1.21}, zr1xv4e:{len:4.7,h:1.23}
+};
+function clsOf(c){ if(!c) return "car"; return c.cls||(c.bike?"bike":(c.kart?"kart":"car")); }
+function profile(c){ return CLASS[clsOf(c)]||CLASS.car; }
+
+// True relative scale, compressed for playability: display width factor
+// vs a 4.6 m car, exponent 0.55, clamped so a train reads huge and a kart
+// reads tiny without either leaving its lane. Height class rides along
+// for the renderer's tall-vehicle cap. Rules documented in
+// marketing/physics-scale-v131.md.
+function scaleOf(c){
+ var p=profile(c), d=(c&&DIMS[c.id])||p;
+ var disp=Math.pow(d.len/4.6,0.55);
+ disp=Math.max(0.42,Math.min(1.85,disp));
+ return {len:d.len,h:d.h,disp:disp,tall:d.h>=1.9};
+}
+
+// Powerband: rpm fraction inside the current geometric gear band.
+// Band edges are geometric in speed so low gears are short, top gear long,
+// like a real box. Multiplier mean ~1 so calibration holds.
+function powerband(v,cap,p,gearIdx,gearCount){
+ var n=gearCount||p.gears; if(!n||n<2||cap<=0) return 1;
+ var g=Math.max(0,Math.min(n-1,gearIdx||0));
+ var lo=cap*Math.pow(g/n,1.35), hi=cap*Math.pow((g+1)/n,1.35);
+ if(hi<=lo) return 1;
+ var rpm=Math.max(0,Math.min(1,(v-lo)/(hi-lo)));
+ // torque curve: soft below the band, peak late, slight fall at redline
+ var tq=0.94+0.10*Math.sin(Math.PI*Math.min(1,0.15+rpm*0.85));
+ return 1+(tq-1)*(p.pb/0.05)*0.5;
+}
+function gearAt(v,cap,p,gearCount){
+ var n=gearCount||p.gears; if(!n||n<2||cap<=0) return 0;
+ var f=Math.pow(Math.max(0,Math.min(1,v/cap)),1/1.35);
+ return Math.max(0,Math.min(n-1,Math.floor(f*n)));
+}
+
+// Core acceleration. state (optional): {tL seconds since launch, gear, gears}
+function accelAt(A0,v,p,cap,st){
+ var a=A0/(1+v/p.vk);
+ a*=powerband(v,cap||v+1,p,st?st.gear:gearAt(v,cap||1,p,st&&st.gears),st&&st.gears);
+ a-=p.kd*v*v;                                   // aero drag, per class
+ var trac=p.trac*(1+p.wt*Math.min(1,v/28));     // weight transfer + downforce
+ if(a>trac) a=trac;                             // traction cap / wheelspin ceiling
+ if(st&&st.tL!==undefined&&st.tL<2.5){          // launch ramp (plane/load/snap)
+  var ramp=1-Math.exp(-Math.max(0,st.tL)/p.launchTau);
+  a*= (1-p.launchSoft)+p.launchSoft*ramp;
+ }
+ return a<0.3?0.3:a;
+}
+// Nitrous: ramp-in, hold, taper — no square wave.
+function boostFactor(boostF,tAbs,boostStart,boostTill,p){
+ if(!boostF||boostF===1||tAbs>=boostTill) return 1;
+ var ramp=p?p.nosRamp:0.14, dur=Math.max(0.01,boostTill-boostStart);
+ var up=Math.min(1,Math.max(0,(tAbs-boostStart)/ramp));
+ up=up*up*(3-2*up);                            // smoothstep
+ var down=Math.min(1,Math.max(0,(boostTill-tAbs)/(dur*0.28)));
+ down=Math.min(1,down);
+ return 1+(boostF-1)*Math.min(up,0.25+0.75*down);
+}
+function simTo(A0,top,skill,dist,fd,p){
+ p=p||CLASS.car;
+ var v=0,x=0,t=0,dt=1/240,cap=top*0.44704;
+ while(t<120){
+  v+=accelAt(A0,v,p,cap,{tL:t})*skill*(1+(fd||0)*(0.012-0.00045*v))*dt;
+  if(v>cap)v=cap; x+=v*dt; t+=dt;
+  if(x>=dist) return {t:t,v:v};
+ }
+ return {t:t,v:v};
+}
+function solveA0(zero,top,p){
+ p=p||CLASS.car;
+ var lo=2,hi=180,mid=10,cap=top*0.44704;
+ for(var i=0;i<20;i++){
+  mid=(lo+hi)/2;
+  var v=0,t=0,dt=1/240;
+  var vT=Math.min(26.8,cap*0.92); while(t<14){ v+=accelAt(mid,v,p,cap,{tL:t})*dt; if(v>cap)v=cap; t+=dt; if(v>=vT)break; }
+  if(t>zero) lo=mid; else hi=mid;
+ }
+ return mid;
+}
+
+// --- legacy v130 model, kept as the calibration target ---
+function legacyAccel(A0,v){ var a=A0/(1+v/26)-0.00018*v*v; return a<0.3?0.3:a; }
+function legacySolve(zero,top){ var lo=2,hi=34,mid=10,cap=top*0.44704;
+ for(var i=0;i<16;i++){ mid=(lo+hi)/2; var v=0,t=0;
+  while(t<12){ v+=legacyAccel(mid,v)*0.01; if(v>cap)v=cap; t+=0.01; if(v>=26.8)break; }
+  if(t>zero) lo=mid; else hi=mid; } return mid; }
+function legacyET(zero,top,dist){ var A0=legacySolve(zero,top),cap=top*0.44704,v=0,x=0,t=0;
+ while(t<120){ v+=legacyAccel(A0,v)*0.01; if(v>cap)v=cap; x+=v*0.01; t+=0.01; if(x>=dist) return t; } return 60; }
+// Two-parameter calibration: A0 reproduces the spec 0-60 under the v2
+// profile; vkScale then reproduces the v130 quarter ET. Both anchors
+// exact => balance, best ETs, ghosts and boards carry over untouched,
+// while traction/drag/powerband/launch shape the run between anchors.
+var _machCache={};
+function machine(zero,top,car){
+ var base=profile(car), key=clsOf(car)+"|"+zero+"|"+top;
+ if(_machCache[key]) return _machCache[key];
+ if(top*0.44704<26.8){ var sp={}; for(var kk in base) sp[kk]=base[kk]; sp.vk=26; sp.kd=0.00018; sp.trac=999; sp.launchSoft=0; sp.pb=0; var sA=legacySolve(zero,top); _machCache[key]={A0:sA,prof:sp,vkScale:1,et:simTo(sA,top,1,402.34,0,sp).t,target:legacyET(zero,top,402.34)}; return _machCache[key]; }
+ var target=legacyET(zero,top,402.34), lo=0.08, hi=3.2, best=null;
+ for(var i=0;i<18;i++){
+  var ks=(lo+hi)/2, p={}, k;
+  for(k in base) p[k]=base[k];
+  p.vk=base.vk*ks;
+  var A0=solveA0(zero,top,p), et=simTo(A0,top,1,402.34,0,p).t;
+  best={A0:A0,prof:p,vkScale:ks,et:et,target:target};
+  if(et>target) lo=ks; else hi=ks;   // larger vk = power holds longer = quicker
+ }
+ _machCache[key]=best; return best;
+}
+var api={version:131,PHYS_VERSION:PHYS_VERSION,CLASS:CLASS,clsOf:clsOf,profile:profile,
+ scaleOf:scaleOf,powerband:powerband,gearAt:gearAt,accelAt:accelAt,
+ boostFactor:boostFactor,simTo:simTo,solveA0:solveA0,machine:machine,legacyET:legacyET,STEP:1/240};
+if(typeof module!=="undefined"&&module.exports) module.exports=api;
+root.__spoolPhys=api;
+})(typeof window!=="undefined"?window:globalThis);

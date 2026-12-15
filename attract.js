@@ -38,26 +38,32 @@ function byId(id){
   return null;
 }
 
-// --- physics: mirrors index.html (VK=26, KD=0.00018, A0 solved from real 0-60) ---
+// --- physics v2 (v131): same calibrated model as the strip (physics.js),
+// legacy curve only as a fallback if the module failed to load ---
+var PHYS=window.__spoolPhys||null;
 var VK=26, KD=0.00018;
-function accelAt(A0,v){ var a=A0/(1+v/VK)-KD*v*v; return a<0.3?0.3:a; }
-function solveA0(zero,top){ var lo=2,hi=34,mid=10;
+function accelAt(A0,v,prof,cap,tL){
+  if(PHYS&&prof) return PHYS.accelAt(A0,v,prof,cap,{tL:tL});
+  var a=A0/(1+v/VK)-KD*v*v; return a<0.3?0.3:a; }
+function solveA0(zero,top,car){
+  if(PHYS&&car) return PHYS.machine(zero,top,car);
+  var lo=2,hi=34,mid=10;
   for(var i=0;i<16;i++){ mid=(lo+hi)/2; var v=0,t=0,cap=top*0.44704;
     while(t<12){ v+=accelAt(mid,v)*0.01; if(v>cap)v=cap; t+=0.01; if(v>=26.8)break; }
     if(t>zero) lo=mid; else hi=mid; }
-  return mid; }
+  return {A0:mid,prof:null}; }
 // Pre-run one exhibition pass: returns sampled trace + ET/mph. Deterministic
 // per (matchup, lap) so the show varies lap to lap but never lies about physics:
 // skill factor is the same launch/shift/nitrous envelope a good player gets.
 function runPass(car, dist, seed){
-  var A0=solveA0(car.zero,car.top), cap=car.top*0.44704;
+  var _m=solveA0(car.zero,car.top,car), A0=_m.A0, prof=_m.prof, cap=car.top*0.44704;
   var skill=0.97+((seed*37)%10)/10*0.06;           // 0.97–1.03, exhibition variance
   var v=0,x=0,t=0,dt=0.01,trace=[];
   while(t<60){
     var f=skill;
     if(t<1) f*=1.10;                                // launch
-    if(t>=2.6&&t<3.5) f*=1.30;                      // nitrous window
-    v+=accelAt(A0,v)*f*dt; if(v>cap)v=cap; x+=v*dt; t+=dt;
+    if(t>=2.6&&t<3.5) f*=PHYS?PHYS.boostFactor(1.30,t,2.6,3.5,prof):1.30; // nitrous ramp
+    v+=accelAt(A0,v,prof,cap,t)*f*dt; if(v>cap)v=cap; x+=v*dt; t+=dt;
     if(trace.length===0||t-trace[trace.length-1].t>=0.05) trace.push({t:t,x:x,v:v});
     if(x>=dist) break;
   }
@@ -214,7 +220,10 @@ function drawRace(now){
   lanes.forEach(function(L,i){
     var pos=posAt(L.pass,Math.max(0,rt));
     var frac=Math.min(1,pos.x/race.dist);
-    var cx=trackL+frac*(trackR-trackL-carW);
+    // v131 true relative scale, same compressed-real rule as the strip
+    var disp=PHYS?PHYS.scaleOf(L.car).disp:1;
+    var lw=Math.min(trackR-trackL,carW*disp);
+    var cx=trackL+frac*(trackR-trackL-lw);
     // asphalt
     ctx.fillStyle=i?"#141a26":"#171f2e"; ctx.fillRect(0,L.y,W,H*0.16);
     ctx.fillStyle="rgba(245,197,66,.75)";
@@ -224,17 +233,18 @@ function drawRace(now){
     // machine art (transparent cutout, never a photo card)
     var im=imgFor(L.car);
     if(im&&im.complete&&im.naturalWidth){
-      var ih=carW*im.naturalHeight/im.naturalWidth;
-      ctx.drawImage(im,cx,L.y+H*0.15-ih,carW,ih);
+      var ih=Math.min(lw*im.naturalHeight/im.naturalWidth,H*0.20);
+      ctx.drawImage(im,cx,L.y+H*0.15-ih,lw,ih);
     } else {
-      ctx.fillStyle="#2a3342"; ctx.fillRect(cx,L.y+H*0.06,carW,H*0.07);
+      ctx.fillStyle="#2a3342"; ctx.fillRect(cx,L.y+H*0.06,lw,H*0.07);
     }
-    // nameplate + live speed
+    // nameplate + spec ABOVE the lane (v131 fix: spec below lane 1 collided
+    // with lane 2's name, and lane 2's spec hid behind the QR card)
     ctx.textAlign="left";
     ctx.font="800 "+Math.max(13,H*0.026)+"px system-ui"; ctx.fillStyle="#e8ecf1";
-    ctx.fillText(L.car.name,trackL,L.y-H*0.012);
+    ctx.fillText(L.car.name,trackL,L.y-H*0.040);
     ctx.font="700 "+Math.max(11,H*0.02)+"px system-ui"; ctx.fillStyle="#9fb0c3";
-    ctx.fillText(L.car.hp.toLocaleString()+" hp · top "+L.car.top+" mph",trackL,L.y+H*0.185);
+    ctx.fillText(L.car.hp.toLocaleString()+" hp · top "+L.car.top+" mph",trackL,L.y-H*0.014);
     ctx.textAlign="right"; ctx.fillStyle="#37d67a";
     ctx.font="900 "+Math.max(15,H*0.034)+"px system-ui";
     ctx.fillText(Math.round(pos.v*2.23694)+" mph",trackR,L.y-H*0.012);

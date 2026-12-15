@@ -368,6 +368,7 @@
  </div>
 </div>
 <script src="cars.js"></script>
+<script src="physics.js"></script>
 <script>
 (function(){
  "use strict";
@@ -1254,11 +1255,15 @@
    if(modStage(pick.id)>0) rivalTuned=Math.min(rivalTuned, 1-0.015*modStage(pick.id));
    if(mClass) rivalTuned=Math.max(0.84,rivalTuned);
   }
-  // --- physics: traction + power + drag, integrated live; each car's launch constant is solved from its REAL 0-60 and capped at its REAL top speed ---
-  var VK=26, KD=0.00018;
-  function accelAt(A0,v){ var a=A0/(1+v/VK)-KD*v*v; return a<0.3?0.3:a; }
-  function simTo(A0,top,skill,dist,fd){ var v=0,x=0,t=0,dt=0.01,cap=top*0.44704; while(t<40){ v+=accelAt(A0,v)*skill*(1+(fd||0)*(0.012-0.00045*v))*dt; if(v>cap)v=cap; x+=v*dt; t+=dt; if(x>=dist) return {t:t,v:v}; } return {t:30,v:v}; }
-  function solveA0(zero,top){ var lo=2,hi=34,mid=10; for(var i=0;i<16;i++){ mid=(lo+hi)/2; var v=0,t=0,dt=0.01,cap=top*0.44704; while(t<12){ v+=accelAt(mid,v)*dt; if(v>cap)v=cap; t+=dt; if(v>=26.8) break; } if(t>zero) lo=mid; else hi=mid; } return mid; }
+  // --- physics v2 (v131, physics.js): traction cap + weight transfer,
+  // per-class aero drag, gear-band powerband, launch ramp, nitrous ramp.
+  // Calibration law: A0 reproduces spec 0-60, vkScale reproduces the v130
+  // quarter ET - balance/best ETs/ghosts/boards carry over (phys:2 tag).
+  var PHYS=window.__spoolPhys;
+  function machOf(c,zero){ return PHYS.machine(zero===undefined?c.zero:zero,c.top,c); }
+  function accelAt(A0,v,prof,cap,st){ return PHYS.accelAt(A0,v,prof||PHYS.CLASS.car,cap,st); }
+  function simTo(A0,top,skill,dist,fd,prof){ return PHYS.simTo(A0,top,skill,dist,fd,prof); }
+  function solveA0(zero,top,car){ return PHYS.machine(zero,top,car||pick).A0; }
   // ===== Drag Strip v8: drawn side-profile cars (Dec 10, 2026) =====
   // Every car is an SVG side profile in its own color (sampled from its card
   // art, hand-corrected where studio rim-light contaminated the sample),
@@ -1382,11 +1387,11 @@
    var S=Math.max(1,(scene.clientHeight||198)/198);
    var anchor=Math.min(0.34*W, S*(14+P.x*(W/S/118)*0.92));
    function place(id,x,w){ var e=el(id); if(e) e.style.left=(anchor+(x-P.x)*ppm-w*0.5)+"px"; }
-   place("drag-you",P.x,CARW_YOU);
-   place("drag-riv",R.x,CARW_RIV);
+   place("drag-you",P.x,CARW_YOU*PHYS.scaleOf(pick).disp);
+   place("drag-riv",R.x,CARW_RIV*PHYS.scaleOf(rival).disp);
    var py=el("plate-you"); if(py) py.style.left=(anchor+(P.x-P.x)*ppm)+"px";
    var pr=el("plate-riv"); if(pr) pr.style.left=(anchor+(R.x-P.x)*ppm)+"px";
-   if(G) place("drag-ghost",G.x,CARW_YOU);
+   if(G) place("drag-ghost",G.x,CARW_YOU*PHYS.scaleOf(pick).disp);
    var fin=el("sc-finish"); if(fin) fin.style.left=(anchor+(DIST-P.x)*ppm)+"px";
    var boards=el("sc-boards");
    if(boards){
@@ -1425,7 +1430,7 @@
   }
   var greenAt=0, raceStart=0, lastT=0, sweepStart=0, simT=0, sweepSim=-1;
   var P=null, R=null, G=null; // player, rival, ghost racers
-  function newRacer(A0,top,reactS){ return {A0:A0,cap:top*0.44704,skill:1,topF:1,fd:0,x:0,v:0,react:reactS,launched:false,sp:{},spM:{},dragF:1,dragTill:0,boostF:1,boostTill:0,doneAbs:-1,doneET:-1,xAtLoss:-1,stumbles:[]}; }
+  function newRacer(A0,top,reactS,prof){ return {A0:A0,cap:top*0.44704,prof:prof||PHYS.CLASS.car,skill:1,topF:1,fd:0,x:0,v:0,react:reactS,launched:false,sp:{},spM:{},dragF:1,dragTill:0,boostF:1,boostStart:-9,boostTill:0,curGear:0,gearsCount:0,doneAbs:-1,doneET:-1,xAtLoss:-1,stumbles:[]}; }
   function clr(){ timers.forEach(clearTimeout); timers=[]; if(raf) cancelAnimationFrame(raf); raf=null; }
   function el(id){ return document.getElementById(id); }
   function gearRev(dur){
@@ -1612,7 +1617,7 @@
     var img=isYou?cvYouImg(car):cvImg(cvCarSrc(car));
     var iw=img.naturalWidth||img.width, ih=img.naturalHeight||img.height;
     var cx=X(wx), h=w*0.42, srcH=0;
-    if(iw){ var cropF=car.sideArt?0.97:0.80; srcH=ih*cropF; h=Math.min(w*srcH/iw,w*0.48); }
+    if(iw){ var cropF=car.sideArt?0.97:0.80; srcH=ih*cropF; var _tall=PHYS.scaleOf(car).tall; h=Math.min(w*srcH/iw,w*(_tall?0.66:0.48),86); }
     var squat=0, jit=0;
     if(isYou){
      if(phase==="burnout"||phase==="tree1"||phase==="tree2"||phase==="tree3"||phase==="greenwait") jit=Math.sin(tsec*70)*0.9;
@@ -1663,10 +1668,13 @@
     return {cx:cx,h:h,w:w};
    }
    var rivBaseY=Math.round(H*0.697), youBaseY=H-8;
-   if(G&&phase==="racing"){ drawCar(pick,gx,youBaseY-5,CARW_YOU,0.30,true);
+   // v131 true relative scale (physics.js scaleOf): compressed-real
+   // lengths - train huge, kart tiny, car = 1.0 - lane-readable clamps.
+   var youW=CARW_YOU*PHYS.scaleOf(pick).disp, rivW=CARW_RIV*PHYS.scaleOf(rival).disp;
+   if(G&&phase==="racing"){ drawCar(pick,gx,youBaseY-5,youW,0.30,true);
     var glx=X(gx); if(glx>-40&&glx<W+40){ g.fillStyle="rgba(245,197,66,.9)"; g.font="800 9px system-ui,sans-serif"; g.textAlign="center"; g.fillText("YOUR BEST",glx,youBaseY-92); g.textAlign="left"; } }
-   var rivPos=drawCar(rival,rx,rivBaseY,CARW_RIV,1,false);
-   var youPos=drawCar(pick,px,youBaseY,CARW_YOU,1,true);
+   var rivPos=drawCar(rival,rx,rivBaseY,rivW,1,false);
+   var youPos=drawCar(pick,px,youBaseY,youW,1,true);
    if(racingNow&&(rivPos.cx<-30||rivPos.cx>W+30)){ var ahead=rivPos.cx>W; var ax=ahead?W-8:8;
     g.fillStyle="#e5484d"; g.beginPath(); if(ahead){ g.moveTo(ax,rivBaseY-34); g.lineTo(ax-13,rivBaseY-26); g.lineTo(ax,rivBaseY-18); } else { g.moveTo(ax,rivBaseY-34); g.lineTo(ax+13,rivBaseY-26); g.lineTo(ax,rivBaseY-18); } g.closePath(); g.fill();
     g.font="800 10px system-ui,sans-serif"; g.textAlign=ahead?"right":"left"; g.fillText(Math.abs((px-rx)/4.6).toFixed(1)+" lengths",ahead?W-24:24,rivBaseY-22); g.textAlign="left"; }
@@ -1719,21 +1727,21 @@
    if(nitroKick){ var ng=g.createRadialGradient(W/2,H/2,H*0.3,W/2,H/2,W*0.75); ng.addColorStop(0,"rgba(80,160,255,0)"); ng.addColorStop(1,"rgba(80,160,255,.30)"); g.fillStyle=ng; g.fillRect(0,0,W,H); }
   }
   function dynoSim(c,tune,dist,gears){
-   var A0=solveA0(effZero(c),c.top);
+   var _m=machOf(c,effZero(c)), A0=_m.A0, _prof=_m.prof;
    var top=c.top*(1-tune[0]*0.008);
    var D=dist||DIST;
    if(!gears||!gears.some(function(r){return r!==0;})){
-    var r0=simTo(A0,top,1+tune[1]*0.0025,D,tune[0]);
+    var r0=simTo(A0,top,1+tune[1]*0.0025,D,tune[0],_prof);
     r0.t+=tune[1]*0.012;
     return r0;
    }
-   var stock=simTo(A0,top,1+tune[1]*0.0025,D,tune[0]);
+   var stock=simTo(A0,top,1+tune[1]*0.0025,D,tune[0],_prof);
    var n=gears.length, baseDur=stock.t*0.62/Math.max(1,n-1);
    var v=0,x=0,t=0,dt=0.01,cap=top*0.44704*gearCapMul(gears[n-1]||0),g=0,gt=0;
    while(t<60){
     var rr=gears[Math.min(g,n-1)]||0;
     var f=(1+tune[1]*0.0025)*(1+tune[0]*(0.012-0.00045*v))*gearFactor(rr,v);
-    v+=accelAt(A0,v)*f*dt; if(v>cap)v=cap; x+=v*dt; t+=dt; gt+=dt;
+    v+=accelAt(A0,v,_prof,cap,{tL:t,gear:g,gears:n})*f*dt; if(v>cap)v=cap; x+=v*dt; t+=dt; gt+=dt;
     if(gt>=baseDur*(1-g*0.05)*gearDurMul(rr)&&g<n-1){ g++; gt=0; }
     if(x>=D) break;
    }
@@ -2042,8 +2050,8 @@
     var bar=el("drag-rpm"); var pct=bar?parseFloat(bar.style.width||"0"):0;
     var z=nosWindow(pick,gear); var m=el("drag-msg"); var zc2=(z[0]+z[1])/2, nosPerfect=Math.abs(pct-zc2)<=3;
     var nt=loanerMode?0:tuneOf(pick.id)[2];
-    if(pct>=z[0]&&pct<=z[1]){ P.boostF=(pick.hyper?1.55:(pick.jump?1.45:1.35))+nt*0.03+(nosPerfect?0.03:0); if(pick.jump){ var jy=el('drag-you'); if(jy){ jy.style.transition='transform .55s ease-out'; jy.style.transform='translateY(-34px) rotate(-4deg)'; setTimeout(function(){ jy.style.transform=''; },560); } } P.boostTill=simT+(0.9-nt*0.09); nosNote=pick.hyper?"HYPERTHRUST: full burn":(pick.jump?"TURBO BOOST JUMP!":(nosPerfect?"Nitrous: PERFECT window":"Nitrous: clean burn")); dragPop(nosPerfect?"\u{1F525} PERFECT WINDOW!":"\u{1F525} CLEAN BURN!","#7cc4ff"); if(m) m.innerHTML="\u{1F525} NITROUS \u2014 "+(nosPerfect?"dead center of the window!":"clean burn!")+" It surges."; }
-    else { P.boostF=1.15+nt*0.02; P.boostTill=simT+(0.7-nt*0.06); P.dragF=0.85; P.dragTill=simT+1.1; nosNote="Nitrous: rough burn"; dragPop("\u{1F525} ROUGH BURN","#ff9d5c"); try{ tone(220,90,0.16,"sawtooth",0.05); setTimeout(function(){ tone(180,80,0.14,"sawtooth",0.045); },170); }catch(e){} if(m) m.innerHTML="\u{1F525} NITROUS \u2014 rough burn: it coughs after the hit. Hit it inside the orange nitrous window for a clean burn."; }
+    if(pct>=z[0]&&pct<=z[1]){ P.boostF=(pick.hyper?1.55:(pick.jump?1.45:1.35))+nt*0.03+(nosPerfect?0.03:0); if(pick.jump){ var jy=el('drag-you'); if(jy){ jy.style.transition='transform .55s ease-out'; jy.style.transform='translateY(-34px) rotate(-4deg)'; setTimeout(function(){ jy.style.transform=''; },560); } } P.boostStart=simT; P.boostTill=simT+(0.9-nt*0.09); nosNote=pick.hyper?"HYPERTHRUST: full burn":(pick.jump?"TURBO BOOST JUMP!":(nosPerfect?"Nitrous: PERFECT window":"Nitrous: clean burn")); dragPop(nosPerfect?"\u{1F525} PERFECT WINDOW!":"\u{1F525} CLEAN BURN!","#7cc4ff"); if(m) m.innerHTML="\u{1F525} NITROUS \u2014 "+(nosPerfect?"dead center of the window!":"clean burn!")+" It surges."; }
+    else { P.boostF=1.15+nt*0.02; P.boostStart=simT; P.boostTill=simT+(0.7-nt*0.06); P.dragF=0.85; P.dragTill=simT+1.1; nosNote="Nitrous: rough burn"; dragPop("\u{1F525} ROUGH BURN","#ff9d5c"); try{ tone(220,90,0.16,"sawtooth",0.05); setTimeout(function(){ tone(180,80,0.14,"sawtooth",0.045); },170); }catch(e){} if(m) m.innerHTML="\u{1F525} NITROUS \u2014 rough burn: it coughs after the hit. Hit it inside the orange nitrous window for a clean burn."; }
     try{ spoolSound(); }catch(e){}
     engNos(); addTrauma(0.35); buzz([20,30,60]);
     dragShakeSmoke();
@@ -2063,6 +2071,7 @@
    needle += oscDir*1.7; if(needle>=100){ needle=100; oscDir=-1; } if(needle<=18){ needle=18; oscDir=1; }
    setRpm(needle);
    engSet(needle);
+   try{ if(window.__spoolSfx&&phase!=="burnout") window.__spoolSfx.turboSpool(needle); }catch(e){}
    var lz2=launchZone(pick);
    setShiftFlash(phase!=="burnout"&&needle>=lz2[0]&&needle<=lz2[1]);
    if(phase==="burnout") burnHeat=Math.max(30,burnHeat-0.14);
@@ -2075,8 +2084,10 @@
    if(tL<0){ rc.v=0; return; }
    rc.launched=true;
    var f = tAbs<rc.dragTill ? rc.dragF : 1;
-   if(tAbs<rc.boostTill) f*=rc.boostF;
-   if(rc.v>30&&rc.topF) f*=rc.topF; if(rc.fd) f*=1+rc.fd*(0.012-0.00045*rc.v); if(rc.gears) f*=gearFactor(rc.gears[Math.min(rc.curGear||0,rc.gears.length-1)]||0,rc.v); rc.v+=accelAt(rc.A0,rc.v)*f*rc.skill*dt; if(rc.v>rc.cap) rc.v=rc.cap;
+   if(tAbs<rc.boostTill) f*=PHYS.boostFactor(rc.boostF,tAbs,rc.boostStart,rc.boostTill,rc.prof);
+   if(rc.v>30&&rc.topF) f*=rc.topF; if(rc.fd) f*=1+rc.fd*(0.012-0.00045*rc.v); if(rc.gears) f*=gearFactor(rc.gears[Math.min(rc.curGear||0,rc.gears.length-1)]||0,rc.v);
+   var _g=rc.gearsCount?Math.min(rc.curGear||0,rc.gearsCount-1):PHYS.gearAt(rc.v,rc.cap,rc.prof);
+   rc.v+=accelAt(rc.A0,rc.v,rc.prof,rc.cap,{tL:tL,gear:_g,gears:rc.gearsCount||undefined})*f*rc.skill*dt; if(rc.v>rc.cap) rc.v=rc.cap;
    rc.x+=rc.v*dt;
    for(var i=0;i<SPLITS.length;i++){
     var d=SPLITS[i][0];
@@ -2088,8 +2099,10 @@
    if(phase!=="racing") return;
    var now=performance.now();
    var dt=Math.min(0.05,(now-lastT)/1000); lastT=now;
-   simT+=dt; var t=simT;
-   stepRacer(P,t,dt); stepRacer(R,t,dt); if(G) stepRacer(G,t,dt);
+   // fixed-step physics (240 Hz): identical results at any frame rate
+   var _steps=Math.max(1,Math.round(dt/PHYS.STEP)), _h=dt/_steps;
+   for(var _si=0;_si<_steps;_si++){ simT+=_h; stepRacer(P,simT,_h); stepRacer(R,simT,_h); if(G) stepRacer(G,simT,_h); }
+   var t=simT;
    // rival stumbles
    R.stumbles.forEach(function(s){ if(!s.done && t>=s.at){ s.done=true; R.dragF=(trackToday==="WET"?0.78:0.85); R.dragTill=t+0.45; } });
    camPlace();
@@ -2134,6 +2147,8 @@
    }
    if(P&&P.launched&&gear>=shiftsFor(pick)){ engSet(Math.min(100,50+P.v*0.5)); setShiftFlash(false); }
    classMeter();
+   try{ if(window.__spoolSfx){ var _close=P.launched&&R.launched&&Math.abs(P.x-R.x)<7&&(DIST-Math.max(P.x,R.x))<70&&P.doneAbs<0&&R.doneAbs<0;
+    if(_close) window.__spoolSfx.heartbeatStart(); else window.__spoolSfx.heartbeatStop(); } }catch(e){}
    var firstDone = (P.doneAbs>=0&&R.doneAbs<0)?P : (R.doneAbs>=0&&P.doneAbs<0)?R : null;
    if(firstDone){
     var other = firstDone===P?R:P;
@@ -2155,6 +2170,7 @@
    try{ var sc2=el("drag-scene"), y2=el("drag-you"); if(sc2&&y2&&!auto){ var fl2=document.createElement("div"); fl2.className="shiftflame"; fl2.style.left=(y2.offsetLeft-58)+"px"; fl2.style.bottom="16px"; fl2.style.background=(pct>=z[0]&&pct<=z[1])?"radial-gradient(ellipse at right,#cfe8ff 0%,#2e7cf6 45%,transparent 75%)":"radial-gradient(ellipse at right,#ffe9b0 0%,#f58a23 45%,transparent 75%)"; sc2.appendChild(fl2); setTimeout(function(){ if(fl2.parentNode) fl2.parentNode.removeChild(fl2); },320); } }catch(e){}
    cvShiftFlame=performance.now()/1000; cvShiftPerfect=(pct>=z[0]&&pct<=z[1]);
    dragPop(auto?"REDLINE!":(cvShiftPerfect?("\u2728 PERFECT"+(shiftStreak>1?" \u00d7"+shiftStreak:"")):(shiftGrades[shiftGrades.length-1]==="GOOD"?"GOOD":"SHORT")),auto?"#ff5d5d":(cvShiftPerfect?"#37d67a":"#f5c542"));
+   try{ if(window.__spoolSfx){ if(cvShiftPerfect&&!auto) window.__spoolSfx.perfectShift(shiftStreak); else window.__spoolSfx.missedShift(shiftGrades[shiftGrades.length-1]); } }catch(e){}
    if(cvShiftPerfect&&!auto){ try{ tone(1320,1760,0.12,"sine",0.045); }catch(e){} }
    gear++; if(P) P.curGear=gear; sweepStart=0; sweepSim=-1;
    var m=el("drag-msg"); if(m) m.innerHTML=note;
@@ -2206,6 +2222,7 @@
   }
   function finish(t){
    phase="done"; clr(); engStop(); setShiftFlash(false);
+   try{ if(window.__spoolSfx) window.__spoolSfx.heartbeatStop(); }catch(e){}
    // extrapolate a loser who never crossed inside the window
    var finLab2=SPLITS[SPLITS.length-1][1], counts=distKey==="4";
    [P,R].forEach(function(rc){ if(rc.doneAbs<0){ var rem=(DIST-rc.x)/Math.max(rc.v,8); rc.doneET=(t-rc.react)+rem; rc.doneAbs=t+rem; if(rc.spM[finLab2]===undefined) rc.spM[finLab2]=rc.v*2.23694; } });
@@ -2233,12 +2250,12 @@
      else ladderNote=" \u{1FA9C} Ladder rung "+ladder.rung+" of 7 \u2014 next rival is a quicker car.";
      save("spoolclub_ladder",ladder);
     }
-    buzz([60,40,60,40,120]); try{ coinSound(); }catch(e){} winSting();
+    buzz([60,40,60,40,120]); try{ coinSound(); }catch(e){} winSting(); try{ if(window.__spoolSfx){ window.__spoolSfx.win(); if(mov<0.3) window.__spoolSfx.crowdSwell(1); } }catch(e){}
     if(counts&&!p2Mode){ wins[pick.id]=(wins[pick.id]||0)+1; save("spoolclub_wins",wins); }
     eliteNote = (!counts||p2Mode) ? "" : (wins[pick.id]===3 ? (pick.monster?"<br>\u{1F47B}\u2B50 <b>APEX!</b> "+esc(pick.name)+" now has 3 drag wins \u2014 fully unleashed for good: quicker concept 0\u201360, +5% garage value.":"<br>\u2B50 <b>ELITE!</b> "+esc(pick.name)+" now has 3 drag wins \u2014 dialed in for good: quicker 0\u201360, +5% garage value.") : (isElite(pick.id)?"<br>\u2B50 Elite win \u2014 "+wins[pick.id]+" career drag wins in this car.":(isApex(pick.id)?"<br>\u{1F47B}\u2B50 Apex win \u2014 "+wins[pick.id]+" career drag wins in this monster.":"")));
     msg="\u{1F3C6} <b>YOU WIN</b> by "+mov.toFixed(2)+"s ("+lengths.toFixed(1)+" car lengths) over the "+esc(rival.name)+"."+(gained?" +6 coins!":"")+ladderNote;
    } else {
-    buzz(120); try{ loseSound(); }catch(e){} loseSting();
+    buzz(120); try{ loseSound(); }catch(e){} loseSting(); try{ if(window.__spoolSfx){ window.__spoolSfx.lose(); if(mov<0.3) window.__spoolSfx.crowdSwell(0.8); } }catch(e){}
     msg="\u{1F614} <b>OUTRUN.</b> The "+esc(rival.name)+" takes it by "+mov.toFixed(2)+"s ("+lengths.toFixed(1)+" car lengths). Run it back.";
    }
    if(win&&myET>rivET) msg+="<br><span style='font-size:13px;color:var(--mut)'>Won on the holeshot \u2014 the rival's ET was quicker, but your reaction got there first. Total time (R/T + ET) decides it.</span>";
@@ -2254,7 +2271,7 @@
    if(eventMode&&counts){ if(win){ var es2=eventState(), ev2=eventFor(eventMonth()); es2.wins=Math.min(12,es2.wins+1); var evPrize=""; if(es2.wins===4&&!es2.claimed[4]){ es2.claimed[4]=1; coins.bal+=40; evPrize=" +40 coins (4-win prize)!"; } if(es2.wins===8&&!es2.claimed[8]){ es2.claimed[8]=1; coins.bal+=80; evPrize=" +80 coins (8-win prize)!"; } if(es2.wins===12&&!es2.claimed[12]){ es2.claimed[12]=1; if(!inGarage(ev2.prize.id)){ garage.push({id:ev2.prize.id,day:di,founding:false}); save("spoolclub_garage",garage); evPrize=" 🏆 EVENT COMPLETE — the "+esc(ev2.prize.name)+" is YOURS!"; } else { coins.bal+=150; evPrize=" 🏆 EVENT COMPLETE — prize car already yours, +150 coins!"; } eventMode=false; } save("spoolclub_coins",coins); p3Save(); msg+="<br>📅 <b>"+ev2.name+"</b> — win "+es2.wins+" of 12."+evPrize; } else msg+="<br>📅 Monthly event — no win banked, nothing lost. The ladder waits."; }
    if(shareMode&&counts&&shareGhost){ if(win){ var pst3=p3State(), codeKey=String(shareGhost.code||""); if(!pst3.beatenCodes[codeKey]){ pst3.beatenCodes[codeKey]=1; coins.bal+=10; save("spoolclub_coins",coins); p3Save(); msg+="<br>👻 <b>FRIEND GHOST BEATEN</b> — "+shareGhost.et.toFixed(2)+"s hunted down. +10 coins, first time on this code."; } else msg+="<br>👻 Friend ghost beaten again — pride, and a code to send back."; } else msg+="<br>👻 The ghost holds at "+shareGhost.et.toFixed(2)+"s. Run it back."; }
    if(win&&counts){ var clubScore=clubAdd(10); msg+="<br>🏁 <b>CLUB CUP</b> +10 pts — your week: "+clubScore+" pts vs the club ghosts."; }
-   if(counts&&window.__spoolBoardSubmit){ try{ window.__spoolBoardSubmit({car:pick.id,carName:pick.name,tech:(hasMonster(pick)?monsterTech(pick)[0]:(pick.monster?"Monster class concept":null)),stage:modStage(pick.id),et:Math.round(myET*100)/100,mph:Math.round(mph*10)/10,rt:Math.round(reactMs)/1000,monster:isMonsterClass(pick),splits:JSON.parse(JSON.stringify(P.sp)),splitsMph:JSON.parse(JSON.stringify(P.spM)),clubScore:clubState().score}); }catch(e){} }
+   if(counts&&window.__spoolBoardSubmit){ try{ window.__spoolBoardSubmit({car:pick.id,carName:pick.name,tech:(hasMonster(pick)?monsterTech(pick)[0]:(pick.monster?"Monster class concept":null)),stage:modStage(pick.id),et:Math.round(myET*100)/100,mph:Math.round(mph*10)/10,rt:Math.round(reactMs)/1000,monster:isMonsterClass(pick),splits:JSON.parse(JSON.stringify(P.sp)),splitsMph:JSON.parse(JSON.stringify(P.spM)),clubScore:clubState().score,phys:PHYS.PHYS_VERSION}); }catch(e){} }
    if(p2Mode&&counts){
     var pst=p2State();
     if(p2Mode==="reg"){
@@ -2418,7 +2435,7 @@
     el("drag-btn").textContent="\u{1F525} TAP! HEAT IT";
     addTrauma(0.22);
     raf=requestAnimationFrame(oscLoop);
-    timers.push(setTimeout(function(){ if(phase!=="burnout") return; phase="tree1"; var bg=burnGradeOf(burnHeat); burnGrade=bg[0]; burnBonus=bg[1]; dragPop("🔥 "+burnGrade+(burnBonus>0?" +GRIP":burnBonus<0?" −GRIP":""),burnBonus>0?"#37d67a":burnBonus<0?"#ff5d5d":"#f5c542");
+    timers.push(setTimeout(function(){ if(phase!=="burnout") return; phase="tree1"; var bg=burnGradeOf(burnHeat); burnGrade=bg[0]; burnBonus=bg[1]; try{ if(window.__spoolSfx){ if(burnGrade==="HOT & STICKY") window.__spoolSfx.sticky(); else if(burnGrade==="SMOKE-OUT") window.__spoolSfx.smokeOut(); } }catch(e){} dragPop("🔥 "+burnGrade+(burnBonus>0?" +GRIP":burnBonus<0?" −GRIP":""),burnBonus>0?"#37d67a":burnBonus<0?"#ff5d5d":"#f5c542");
      setDot("dtS1","#ffd97a"); // pre-stage bulb
      var m0=el("drag-msg"); if(m0) m0.innerHTML="Pre-staged\u2026 roll in.";
      el("drag-btn").textContent="WAIT FOR GREEN\u2026"; },1900));
@@ -2431,7 +2448,7 @@
     timers.push(setTimeout(function(){ greenAt=performance.now(); raceStart=greenAt; setDot("dtg","#37d67a"); el("drag-btn").textContent="\u{1F7E2} LAUNCH!"; try{ tone(880,880,0.14,"sine",0.06); }catch(e){} },4350+Math.random()*400));
     return;
    }
-   if(phase==="burnout"){ burnHeat=Math.min(110,burnHeat+9); buzz(12); addTrauma(0.06); classMeter(); return; }
+   if(phase==="burnout"){ burnHeat=Math.min(110,burnHeat+9); buzz(12); addTrauma(0.06); classMeter(); try{ if(window.__spoolSfx){ window.__spoolSfx.burnout(burnHeat); if(burnHeat>=65&&burnHeat<=88) window.__spoolSfx.sticky(); } }catch(e){} return; }
    if(phase==="tree1"||phase==="tree2"||phase==="tree3"||phase==="greenwait"&&greenAt===0){
     if(isPractice()){ if(!foulWarned){ foulWarned=true; dragPop("⚠️ PRACTICE — wait for green","#f5c542"); var fm=el("drag-msg"); if(fm) fm.innerHTML="⚠️ False start forgiven in practice — in ladder races that is a red-light foul. Wait for GREEN."; buzz([30,40,30]); } return; }
     clr(); engStop(); phase="foul"; setShiftFlash(false);
@@ -2460,34 +2477,34 @@
     addTrauma(0.5); setShiftFlash(false); buzz(launchNote.indexOf("Perfect")>=0?[25,40,25]:30);
     if(!keepRival) pickRival(); keepRival=false;
     var myTune=loanerMode?[0,0,0]:tuneOf(pick.id);
-    var myA0=solveA0(effZero(pick),pick.top);
-    P=newRacer(myA0,pick.top*(1-myTune[0]*0.008), reactMs/1000);
+    var _pm=machOf(pick,effZero(pick)), myA0=_pm.A0;
+    P=newRacer(myA0,pick.top*(1-myTune[0]*0.008), reactMs/1000,_pm.prof); P.gearsCount=gearsFor(pick);
     P.topF=(1+myTune[1]*0.0025)*(pick.stream?3.0:(pick.rig?1.25:(pick.bike?1.12:1))); P.fd=myTune[0];
     P.gears=loanerMode?null:gearsOf(pick.id,gearsFor(pick)); P.curGear=0;
     if(P.gears) P.cap*=gearCapMul(P.gears[P.gears.length-1]||0);
     P.dragF=launchF+burnBonus+(-myTune[1])*0.008; P.dragTill=launchDur/1000*(launchF<1?penMul:1);
-    var rivA0=solveA0(rival.zero,rival.top)*(2-rivalTuned)*0.94*(0.99+Math.random()*0.02); // club driver: a human leaves ~6% on the table vs the car's best possible
-    R=newRacer(rivA0,rival.top, 0.25+Math.random()*0.30); R.topF=rival.stream?3.0:(rival.rig?1.25:(rival.bike?1.12:1)); // human reaction, not a robot's
+    var _rm=machOf(rival), rivA0=_rm.A0*(2-rivalTuned)*0.94*(0.99+Math.random()*0.02); // club driver: a human leaves ~6% on the table vs the car's best possible
+    R=newRacer(rivA0,rival.top, 0.25+Math.random()*0.30,_rm.prof); R.topF=rival.stream?3.0:(rival.rig?1.25:(rival.bike?1.12:1)); // human reaction, not a robot's
     R.stumbles=[{at:1.5+Math.random()*3,done:false},{at:4.5+Math.random()*3,done:false}];
-    if(kingMode){ R.A0=solveA0(rival.zero,rival.top); R.react=0.10; R.stumbles=[]; }
-    if(mkMode){ R.A0=solveA0(rival.zero,rival.top)*MK_MUL; R.react=0.10; R.stumbles=[]; }
+    if(kingMode){ R.A0=_rm.A0; R.react=0.10; R.stumbles=[]; }
+    if(mkMode){ R.A0=_rm.A0*MK_MUL; R.react=0.10; R.stumbles=[]; }
     var wk2=rivalWeak();
     if(wk2&&!kingMode&&!mkMode){ if(wk2.k==="slowrt") R.react+=0.18; else if(wk2.k==="wheelspin"){ R.dragF=0.80; R.dragTill=0.9; } else if(wk2.k==="earlyspray") R.stumbles.push({at:1.2,done:false}); else if(wk2.k==="lateshift"){ R.stumbles.push({at:2.2,done:false}); R.stumbles.push({at:5.2,done:false}); } } // the Monster King: endurance map — detuned to last, still a monster // the King: full song, elite 0.10s reaction, never stumbles
     if(p2Mode==="ghost"&&bestET[pick.id]){
      var gTarget=bestET[pick.id]*(1-ghostPct/100), ggLo=0.85, ggHi=1.45, ggMid=1;
-     for(var ggi=0;ggi<14;ggi++){ ggMid=(ggLo+ggHi)/2; if(simTo(myA0,pick.top,ggMid,DIST).t>gTarget) ggLo=ggMid; else ggHi=ggMid; }
-     R=newRacer(myA0,pick.top,0.12); R.skill=ggMid; R.stumbles=[];
+     for(var ggi=0;ggi<14;ggi++){ ggMid=(ggLo+ggHi)/2; if(simTo(myA0,pick.top,ggMid,DIST,0,_pm.prof).t>gTarget) ggLo=ggMid; else ggHi=ggMid; }
+     R=newRacer(myA0,pick.top,0.12,_pm.prof); R.skill=ggMid; R.stumbles=[];
     }
     if(shareMode&&shareGhost){
-     var sA0=solveA0(rival.zero,rival.top), sLo=0.7,sHi=1.6,sMid=1;
-     for(var si=0;si<16;si++){ sMid=(sLo+sHi)/2; if(simTo(sA0,rival.top,sMid,DIST).t>shareGhost.et) sLo=sMid; else sHi=sMid; }
-     R=newRacer(sA0,rival.top,shareGhost.rt); R.skill=sMid; R.stumbles=[];
+     var sA0=_rm.A0, sLo=0.7,sHi=1.6,sMid=1;
+     for(var si=0;si<16;si++){ sMid=(sLo+sHi)/2; if(simTo(sA0,rival.top,sMid,DIST,0,_rm.prof).t>shareGhost.et) sLo=sMid; else sHi=sMid; }
+     R=newRacer(sA0,rival.top,shareGhost.rt,_rm.prof); R.skill=sMid; R.stumbles=[];
     }
     G=null;
     if(distKey==="4"&&bestET[pick.id]&&p2Mode!=="ghost"&&!shareMode){
      var gLo=0.90,gHi=1.10,gMid=1;
-     for(var gi=0;gi<12;gi++){ gMid=(gLo+gHi)/2; if(simTo(myA0,pick.top,gMid,DIST).t>bestET[pick.id]) gLo=gMid; else gHi=gMid; }
-     G=newRacer(myA0,pick.top,0.12); G.skill=gMid;
+     for(var gi=0;gi<12;gi++){ gMid=(gLo+gHi)/2; if(simTo(myA0,pick.top,gMid,DIST,0,_pm.prof).t>bestET[pick.id]) gLo=gMid; else gHi=gMid; }
+     G=newRacer(myA0,pick.top,0.12,_pm.prof); G.skill=gMid;
     }
     phase="racing"; lastT=performance.now(); sweepStart=0; simT=0; sweepSim=-1; callFlags={}; hudMph=-1; hudGap=""; announcer("\u{1F399}\uFE0F And they're off!");
     try{ spoolSound(); }catch(e){}
@@ -2513,6 +2530,7 @@
 
  // ===== Win sting: plays on every collect / vault unlock, then the page reloads into the saved state =====
  function playSting(c, golden){
+  try{ if(window.__spoolSfx){ window.__spoolSfx.unlock(); window.__spoolSfx.coin(); } }catch(e){}
   var ov=document.getElementById("sting"), v=document.getElementById("sting-vid");
   if(!ov||!v){ location.reload(); return; }
   document.getElementById("sting-name").textContent=c.name;
@@ -2908,5 +2926,6 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="racefs.js"></script>
 <script src="xbox.js"></script>
 <script src="music.js"></script>
+<script src="sfx.js"></script>
 </body>
 </html>

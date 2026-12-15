@@ -1,0 +1,137 @@
+// Spool Club v131 — full synthesized sound pack. 100% original WebAudio,
+// no samples. Autoplay-compliant: context is created/resumed only inside
+// calls that originate from user interaction or an already-unlocked race.
+// Respects the global mute (spoolclub_muted) on every cue. Writes nothing.
+(function(){
+"use strict";
+var ctx=null, master=null, noiseBuf=null, heartTimer=0, lastClick=0, lastSpool=0;
+function muted(){ try{ return !!JSON.parse(localStorage.getItem("spoolclub_muted")||"false"); }catch(e){ return false; } }
+function ensure(){
+ if(muted()) return null;
+ if(!ctx){
+  var AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC) return null;
+  try{
+   ctx=new AC();
+   master=ctx.createGain(); master.gain.value=0.9;
+   var comp=ctx.createDynamicsCompressor();
+   comp.threshold.value=-16; comp.ratio.value=6; comp.attack.value=0.003; comp.release.value=0.16;
+   master.connect(comp); comp.connect(ctx.destination);
+  }catch(e){ ctx=null; return null; }
+ }
+ if(ctx.state==="suspended") ctx.resume();
+ return ctx;
+}
+function env(g,t,peak,dur,att){
+ g.gain.setValueAtTime(0.0001,t);
+ g.gain.exponentialRampToValueAtTime(Math.max(peak,0.0002),t+(att||0.012));
+ g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+}
+function tone(type,f0,f1,dur,peak,delay){
+ var c=ensure(); if(!c) return false;
+ var t=c.currentTime+(delay||0);
+ var o=c.createOscillator(), g=c.createGain();
+ o.type=type; o.frequency.setValueAtTime(Math.max(1,f0),t);
+ if(f1&&f1!==f0) o.frequency.exponentialRampToValueAtTime(Math.max(1,f1),t+dur);
+ env(g,t,peak||0.08,dur);
+ o.connect(g); g.connect(master); o.start(t); o.stop(t+dur+0.05);
+ return true;
+}
+function noise(dur,peak,ftype,f0,f1,delay,q){
+ var c=ensure(); if(!c) return false;
+ if(!noiseBuf){
+  noiseBuf=c.createBuffer(1,c.sampleRate,c.sampleRate);
+  var d=noiseBuf.getChannelData(0);
+  for(var i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+ }
+ var t=c.currentTime+(delay||0);
+ var src=c.createBufferSource(); src.buffer=noiseBuf; src.loop=true;
+ var f=c.createBiquadFilter(); f.type=ftype; f.Q.value=q||0.9;
+ f.frequency.setValueAtTime(f0,t);
+ if(f1&&f1!==f0) f.frequency.exponentialRampToValueAtTime(f1,t+dur);
+ var g=c.createGain(); env(g,t,peak,dur,0.02);
+ src.connect(f); f.connect(g); g.connect(master);
+ src.start(t); src.stop(t+dur+0.05);
+ return true;
+}
+var S={
+ version:131,
+ // menu click: short filtered tick, throttled so mash-clicks stay classy
+ click:function(){
+  var now=Date.now(); if(now-lastClick<60) return false; lastClick=now;
+  return tone("square",1250,900,0.045,0.028)&&noise(0.03,0.015,"highpass",4000,4000,0);
+ },
+ coin:function(){ return tone("square",1318,1318,0.09,0.05)&&tone("square",1760,1760,0.18,0.05,0.09)&&tone("sine",2637,2637,0.22,0.025,0.09); },
+ unlock:function(){
+  var ok=tone("square",523,523,0.12,0.055);
+  tone("square",659,659,0.12,0.055,0.11); tone("square",784,784,0.14,0.055,0.22);
+  tone("square",1046,1046,0.34,0.06,0.34); tone("sine",1568,2093,0.4,0.03,0.34);
+  noise(0.5,0.03,"bandpass",2400,4200,0.3,2);
+  return ok;
+ },
+ // burnout screech: pitch climbs with tire heat; sticky chirp in the zone
+ burnout:function(heat){
+  var h=Math.max(0,Math.min(110,heat||45));
+  var ok=noise(0.34,0.055,"bandpass",700+h*14,1100+h*18,0,7);
+  tone("sawtooth",420+h*7,640+h*9,0.3,0.018);
+  return ok;
+ },
+ sticky:function(){ return tone("sine",1900,2600,0.14,0.05)&&noise(0.12,0.04,"bandpass",3200,2400,0,4); },
+ smokeOut:function(){ return noise(0.7,0.07,"lowpass",900,300,0,0.7)&&tone("sawtooth",300,120,0.5,0.04); },
+ perfectShift:function(streak){
+  var s=Math.min(6,streak||1), base=1180*Math.pow(1.059,s-1);
+  var ok=tone("sine",base,base*1.335,0.16,0.06);
+  tone("sine",base*2,base*2.67,0.12,0.022);
+  if(s>=3) tone("square",base*1.5,base*2,0.2,0.03,0.07);
+  return ok;
+ },
+ missedShift:function(kind){
+  if(kind==="REDLINE"){ noise(0.28,0.06,"bandpass",900,500,0,3); return tone("sawtooth",520,180,0.3,0.055); }
+  noise(0.22,0.05,"bandpass",650,420,0,4);   // gear grind
+  return tone("square",240,150,0.24,0.045);
+ },
+ // photo-finish heartbeat: lub-dub loop until stopped
+ heartbeatStart:function(){
+  if(heartTimer||muted()) return false;
+  var beat=function(){ tone("sine",72,44,0.16,0.30); tone("sine",64,40,0.13,0.20,0.19); };
+  beat(); heartTimer=setInterval(beat,720);
+  return true;
+ },
+ heartbeatStop:function(){ if(heartTimer){ clearInterval(heartTimer); heartTimer=0; } },
+ win:function(){
+  var ok=tone("square",523,523,0.12,0.055);
+  tone("square",659,659,0.12,0.055,0.11); tone("square",784,1046,0.32,0.06,0.22);
+  noise(1.1,0.045,"bandpass",800,1200,0.15,0.6);   // crowd under the sting
+  return ok;
+ },
+ lose:function(){
+  var ok=tone("sine",330,262,0.22,0.06);
+  tone("sine",262,185,0.4,0.06,0.2);
+  noise(0.8,0.025,"bandpass",600,420,0.1,0.6);
+  return ok;
+ },
+ // crowd swell, intensity 0..1 (close races / splits)
+ crowdSwell:function(intensity){
+  var i=Math.max(0.15,Math.min(1,intensity||0.5));
+  return noise(1.6,0.035+0.075*i,"bandpass",650+350*i,950+400*i,0,0.55);
+ },
+ // turbo spool whistle: pitch tracks revs, throttled
+ turboSpool:function(pct){
+  var now=Date.now(); if(now-lastSpool<240) return false; lastSpool=now;
+  var p=Math.max(0,Math.min(100,pct||0));
+  return tone("sine",900+p*22,1500+p*30,0.26,0.016+0.00025*p)&&
+         noise(0.22,0.012,"bandpass",2600+p*30,3400+p*36,0,5);
+ },
+ state:function(){ return {muted:muted(),ctxState:ctx?ctx.state:"none",heartbeat:!!heartTimer}; }
+};
+// Menu clicks: every button except the race controls (they have their own
+// engine/shift/nitrous voices) gets the tick. Capture phase, passive.
+document.addEventListener("click",function(e){
+ var t=e.target;
+ while(t&&t.tagName!=="BUTTON") t=t.parentElement;
+ if(!t) return;
+ if(t.id==="drag-btn"||t.id==="nos-btn"||t.id==="mute-btn"||t.id==="music-btn") return;
+ S.click();
+},true);
+window.__spoolSfx=S;
+})();
