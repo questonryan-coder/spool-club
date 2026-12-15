@@ -197,62 +197,108 @@
   .wrap{max-width:1060px}
   .mini-grid{grid-template-columns:repeat(4,1fr)}
  }
+
+ /* v150 render perfection: no text/UI element overlaps or clips another.
+    Long names/values wrap inside their own box at every width. */
+ img{max-width:100%}
+ button,select,input{min-width:0;max-width:100%}
+ button{overflow-wrap:anywhere}
+ input[type=range]{min-width:0}
+ [style*="flex:1"]{min-width:0}
+ .band{flex-wrap:wrap;gap:3px 10px}
+ .battle{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .bcar{min-width:0;overflow-wrap:anywhere}
+ .mini-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mini{min-width:0}
+ .mini b{overflow-wrap:anywhere}
+ .mini:not(:has(>img))>b{padding-right:92px} /* rarity badge never sits on the name */
+ .specs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .spec{min-width:0;overflow-wrap:anywhere}
+ .actions>*{min-width:0}
+ .opt{height:auto;padding:10px 14px;overflow-wrap:anywhere;line-height:1.35}
+ .nameplate{max-width:94%;overflow:hidden;text-overflow:ellipsis}
+ .dragpop{max-width:96%;white-space:normal;text-align:center;line-height:1.15;font-size:clamp(17px,4.5vw,27px)}
+ #shift-cue{max-width:96%;text-align:center;font-size:clamp(16px,4vw,26px)!important}
+ #drag-msg table{table-layout:fixed;width:100%}
+ #drag-msg td{overflow-wrap:anywhere}
+ #recordbook>div>span:first-child{min-width:0;overflow-wrap:anywhere}
+ #recordbook>div>span:last-child{flex:none;white-space:nowrap;padding-left:10px}
+ .t3grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ @media (min-width:900px){
+  .mini-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .specs{grid-template-columns:repeat(4,minmax(0,1fr))}
+ }
+ @media (min-width:1400px){ .mini-grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.skip-link{position:absolute;left:-9999px;top:0;background:#f5c542;color:#111;padding:10px 16px;font-weight:800;z-index:999}.skip-link:focus{left:8px;top:8px}:focus-visible{outline:3px solid #f5c542;outline-offset:2px}@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 <style id="race-landscape-fit">
-/* Race landscape fit v4 (owner screenshots Dec 14 23:41: scene / dash /
-   launch+RACE AGAIN were three separate screens; rival lane visible, your
-   lane cropped). Landscape only — portrait phone classic layout untouched.
-   Deck grid: VS+car-select row / scene left with dash+rpm+controls right /
-   progress+message / STAGE-SHIFT+RACE AGAIN + NITROUS bottom row. Setup
-   (distance/tuning/dial-in/career/events) flows full-width BELOW the deck.
-   Both lanes: drawScene/camPlace scale S=H0/198 with no 1.0 floor (JS fix
-   alongside), so the full 198px logical stage — rival lane base 138, your
-   lane base 190 — always fits the scene box, never cropped. */
+/* Race landscape fit v5 (owner screenshot Dec 14 23:51: LAUNCH ZONE text
+   overlapped the YOU nameplate, CONTROLS + announcer overlaid the scene,
+   rival nameplate sat under the sticky jumpbar, PHOTO FINISH result was
+   clipped by a capped message box). Nothing overlays the scene now except
+   the cars, plates, tree and transient pops: announcer, launch label and
+   controls label are in-flow grid rows; the result message is a full-width
+   auto-height row with no cap and no inner scroll, so it is always fully
+   visible; the jumpbar goes static in landscape so it can never cover the
+   scene; fixed HUD pills go static at page end in landscape. Portrait
+   phone classic layout untouched. Both lanes: drawScene/camPlace scale
+   S=H0/198 with no 1.0 floor, full stage always in frame. */
 @media (orientation:landscape) and (min-width:640px) and (max-height:820px){
+ #jumpbar{position:static!important}
+ #xb-bar,#store-note,#dev-keys{position:static!important;transform:none!important;margin:0 auto!important;width:fit-content;max-width:96vw;justify-content:center;flex-wrap:wrap}
  body:not(.race-fs) .sec:has(#drag-body)>h2{display:none!important}
- body:not(.race-fs) #drag-body{display:grid!important;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-areas:"vs select" "scene dash" "scene rpm" "scene ctrl" "progress msg" "btn nos";gap:6px 10px;padding:8px!important;align-items:stretch}
+ body:not(.race-fs) #drag-body{display:grid!important;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-areas:"vs select" "call call" "scene dash" "scene rpm" "scene ctrl" "progress progress" "msg msg" "btn nos";gap:5px 10px;padding:8px!important;align-items:stretch}
  body:not(.race-fs) #drag-body>*{grid-column:1/-1;min-width:0;margin-bottom:0!important}
  body:not(.race-fs) #drag-body>*:has(#pick-art){grid-area:vs;margin-bottom:0!important}
- body:not(.race-fs) #drag-body>*:has(#pick-art)>div{padding:5px 8px!important}
+ body:not(.race-fs) #drag-body>*:has(#pick-art)>div{padding:5px 8px!important;min-width:0}
  body:not(.race-fs) #drag-body>*:has(#pick-art) img{width:72px!important;height:42px!important;object-fit:cover!important;margin-bottom:2px!important}
  body:not(.race-fs) #drag-car{grid-area:select;width:100%!important;margin:0!important;padding:7px 9px!important;font-size:13.5px!important;align-self:center}
  body:not(.race-fs) #sky{display:none!important}
- body:not(.race-fs) #drag-scene{grid-area:scene;height:min(340px,46dvh)!important;margin:0!important}
- body:not(.race-fs) #drag-progress{grid-area:progress;margin:0!important;align-self:center}
- body:not(.race-fs) #drag-dash{grid-area:dash;margin:0!important;padding:3px 10px!important;gap:8px!important}
- body:not(.race-fs) #drag-dash svg{width:min(96px,15dvh)!important;height:auto!important}
- body:not(.race-fs) #drag-mph{font-size:28px!important}
- body:not(.race-fs) #drag-body>*:has(>#drag-rpm){grid-area:rpm;margin:0!important;align-self:center;height:18px!important}
- body:not(.race-fs) #drag-body>*:has(>#ctrl-fill){grid-area:ctrl;margin:0!important;align-self:center;height:15px!important}
- /* callouts/labels overlay the scene instead of eating deck rows */
- body:not(.race-fs) #drag-call{grid-area:scene;align-self:start;justify-self:center;z-index:9;pointer-events:none;margin:4px 0 0!important;min-height:0!important;font-size:13px!important;text-shadow:0 2px 8px #000}
- body:not(.race-fs) #drag-body>*:has(>#drag-rpmlab){grid-area:scene;align-self:end;justify-self:start;z-index:9;pointer-events:none;margin:0 0 3px 8px!important;font-size:11px!important;text-shadow:0 1px 6px #000}
- body:not(.race-fs) #drag-body>*:has(>#ctrl-label){grid-area:scene;align-self:start;justify-self:end;z-index:9;pointer-events:none;margin:4px 8px 0 0!important;font-size:11px!important;text-shadow:0 1px 6px #000}
- body:not(.race-fs) #drag-msg{grid-area:msg;margin:0!important;min-height:0!important;max-height:52px;overflow-y:auto;font-size:13.5px!important;line-height:1.3;align-self:center;scrollbar-width:thin}
- body:not(.race-fs) #drag-btn{grid-area:btn;width:100%!important;min-height:50px!important;margin:0!important}
- body:not(.race-fs) #nos-btn{grid-area:nos;width:100%!important;min-height:50px!important;margin:0!important}
+ body:not(.race-fs) #drag-call{grid-area:call;margin:0!important;min-height:18px!important;font-size:13px!important;line-height:1.3;align-self:center;overflow-wrap:anywhere}
+ body:not(.race-fs) #drag-scene{grid-area:scene;height:min(320px,44dvh)!important;margin:0!important}
+ body:not(.race-fs) #drag-dash{grid-area:dash;margin:0!important;padding:3px 10px!important;gap:8px!important;align-self:start}
+ body:not(.race-fs) #drag-dash svg{width:min(92px,14dvh)!important;height:auto!important;flex:none}
+ body:not(.race-fs) #drag-mph{font-size:27px!important}
+ body:not(.race-fs) .rpmwrap{grid-area:rpm;margin:0!important;align-self:center;min-width:0}
+ body:not(.race-fs) .ctrlwrap{grid-area:ctrl;margin:0!important;align-self:center;min-width:0}
+ body:not(.race-fs) #drag-rpmlab,body:not(.race-fs) #ctrl-label{overflow-wrap:anywhere}
+ body:not(.race-fs) .rpmwrap>div:first-child{margin-bottom:3px!important}
+ body:not(.race-fs) .rpmwrap>div:last-child{margin-bottom:0!important;line-height:1.25}
+ body:not(.race-fs) .ctrlwrap>div:last-child{margin-bottom:0!important}
+ body:not(.race-fs) #drag-progress{grid-area:progress;margin:0!important}
+ body:not(.race-fs) #drag-msg{grid-area:msg;margin:0!important;min-height:0!important;max-height:none!important;overflow:visible!important;font-size:13.5px!important;line-height:1.35;align-self:center;overflow-wrap:anywhere}
+ body:not(.race-fs) #drag-btn{grid-area:btn;width:100%!important;min-height:48px!important;margin:0!important}
+ body:not(.race-fs) #nos-btn{grid-area:nos;width:100%!important;min-height:48px!important;margin:0!important}
  /* NITROUS hidden pre-race: STAGE/RACE AGAIN spans the full bottom row,
     so no empty grid cell for setup panels to auto-place into */
  body:not(.race-fs) #drag-body:not(:has(>#nos-btn[style*="block"]))>#drag-btn{grid-column:1/-1!important}
 }
 @media (orientation:landscape) and (min-width:640px) and (max-height:560px){
- /* phone landscape ~800x360: whole deck in one screen, no scroll */
+ /* phone landscape ~800x360: whole deck in one screen, no scroll, no overlap.
+    Budget (itch): footer 41 + jumpbar 24 (static, scrolls away) ; deck =
+    pad 10 + vs 24 + call 16 + scene 122 + progress 20 + msg 34 (2 lines)
+    + btn 42 + gaps 30 = 298 <= 319 scroller. Long results grow the msg
+    row and scroll internally — never clipped. */
  #jumpbar{padding:2px!important}
  #jumpbar a{padding:2px 8px!important;font-size:11.5px!important}
  #xb-bar{padding:4px 8px!important}
  #xb-bar button{min-height:32px!important;padding:3px 10px!important;font-size:12px!important}
- body:not(.race-fs) #drag-body{gap:4px 8px;padding:6px!important;scroll-margin-top:34px!important}
+ body:not(.race-fs) #drag-body{gap:4px 8px;padding:5px 6px!important;scroll-margin-top:8px!important}
  body:not(.race-fs) #drag-body>*:has(#pick-art) img{display:none!important}
  body:not(.race-fs) #drag-body>*:has(#pick-art)>div{padding:3px 7px!important}
  body:not(.race-fs) #drag-body>*:has(#pick-art)>div>div:last-child{display:none!important}
- body:not(.race-fs) #drag-car{padding:5px 8px!important;font-size:12.5px!important}
- body:not(.race-fs) #drag-scene{height:min(170px,40dvh)!important}
- body:not(.race-fs) #drag-scene>div:has(>#dt1){top:30px!important;transform:scale(.6)!important}
- body:not(.race-fs) #drag-dash svg{width:min(58px,15dvh)!important}
- body:not(.race-fs) #drag-mph{font-size:21px!important}
- body:not(.race-fs) #drag-msg{max-height:30px;font-size:12.5px!important}
- body:not(.race-fs) #drag-btn,body:not(.race-fs) #nos-btn{min-height:44px!important;font-size:15px!important}
+ body:not(.race-fs) #drag-car{padding:4px 8px!important;font-size:12.5px!important}
+ body:not(.race-fs) #drag-call{min-height:15px!important;font-size:12px!important}
+ body:not(.race-fs) #drag-scene{height:min(132px,33dvh)!important}
+ body:not(.race-fs) #drag-scene>div:has(>#dt1){top:26px!important;transform:scale(.55)!important}
+ body:not(.race-fs) #drag-dash svg{width:min(48px,13dvh)!important}
+ body:not(.race-fs) #drag-mph{font-size:20px!important}
+ body:not(.race-fs) .rpmwrap>div:first-child{height:14px!important;margin-bottom:2px!important}
+ body:not(.race-fs) .rpmwrap>div:last-child{font-size:11px!important}
+ body:not(.race-fs) .ctrlwrap>div:first-child{margin-bottom:2px!important}
+ body:not(.race-fs) .ctrlwrap>div:last-child{height:12px!important}
+ body:not(.race-fs) #drag-msg{font-size:12.5px!important}
+ body:not(.race-fs) #drag-btn,body:not(.race-fs) #nos-btn{min-height:42px!important;font-size:15px!important}
 }
 </style>
 </head>
@@ -390,7 +436,7 @@
  <section id="crew" style="max-width:640px;margin:26px auto 0;padding:0 14px">
   <h2 style="text-align:center;letter-spacing:.14em;font-size:19px;margin:0 0 4px">🏁 JOIN THE CREW</h2>
   <p style="text-align:center;color:var(--muted,#9aa3ad);margin:0 0 14px;font-size:13.5px">Spool Club is free forever. The Crew keeps the lights on — and gets the goods.</p>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
    <div style="background:var(--card,#12151b);border:1px solid var(--line,#232833);border-radius:14px;padding:16px 14px;text-align:center">
     <div style="font-size:26px">⭐</div>
     <h3 style="margin:6px 0 2px;font-size:16px">Crew Supporter</h3>
@@ -1451,8 +1497,9 @@
    function place(id,x,w){ var e=el(id); if(e) e.style.left=(anchor+(x-P.x)*ppm-w*0.5)+"px"; }
    place("drag-you",P.x,CARW_YOU*PHYS.scaleOf(pick).disp);
    place("drag-riv",R.x,CARW_RIV*PHYS.scaleOf(rival).disp);
-   var py=el("plate-you"); if(py) py.style.left=(anchor+(P.x-P.x)*ppm)+"px";
-   var pr=el("plate-riv"); if(pr) pr.style.left=(anchor+(R.x-P.x)*ppm)+"px";
+   function plate(id,cx){ var e=el(id); if(!e) return; var hw=(e.offsetWidth||120)/2; e.style.left=Math.max(hw+3,Math.min(W-hw-3,cx))+"px"; }
+   plate("plate-you",anchor);
+   plate("plate-riv",anchor+(R.x-P.x)*ppm);
    if(G) place("drag-ghost",G.x,CARW_YOU*PHYS.scaleOf(pick).disp);
    var fin=el("sc-finish"); if(fin) fin.style.left=(anchor+(DIST-P.x)*ppm)+"px";
    var boards=el("sc-boards");
@@ -2068,16 +2115,16 @@
    if(pick.trail) h+='<div id="bike-trail" style="position:absolute;bottom:16px;left:0;width:46%;height:10px;z-index:3;border-radius:99px;background:linear-gradient(90deg,transparent,rgba(45,212,191,.15),rgba(45,212,191,.85));box-shadow:0 0 18px rgba(45,212,191,.8);pointer-events:none"></div>';
    h+='<div id="drag-you" style="position:absolute;bottom:4px;left:0;width:'+CARW_YOU+'px;z-index:4;visibility:hidden">'+markerHTML(pick,false,"you")+'</div>';
    h+='</div>';
-   h+='<div id="drag-progress" aria-hidden="true" style="position:relative;height:22px;background:#0d1015;border:1px solid #232833;border-radius:8px;margin-bottom:6px;overflow:hidden"><div style="position:absolute;left:4.5%;top:0;bottom:0;width:1px;background:#2a3038"></div><div style="position:absolute;left:25%;top:0;bottom:0;width:1px;background:#2a3038"></div><div style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:#2a3038"></div><div style="position:absolute;left:75.8%;top:0;bottom:0;width:1px;background:#2a3038"></div><div style="position:absolute;right:0;top:0;bottom:0;width:9px;background:repeating-conic-gradient(#e8e8e8 0% 25%,#14161c 0% 50%);background-size:7px 7px"></div><span style="position:absolute;left:6px;top:3px;font-size:9.5px;color:#8a93a3;font-weight:800;letter-spacing:1px">START</span><span style="position:absolute;right:14px;top:3px;font-size:9.5px;color:#f5c542;font-weight:800;letter-spacing:1px">' + distLab() + '</span><div id="prog-riv" style="position:absolute;top:2px;left:0;width:11px;height:8px;border-radius:4px;background:#e5484d;transform:translateX(-50%)"></div><div id="prog-ghost" style="position:absolute;top:12px;left:0;width:11px;height:8px;border-radius:4px;background:rgba(245,197,66,.55);transform:translateX(-50%);display:none"></div><div id="prog-you" style="position:absolute;top:12px;left:0;width:13px;height:8px;border-radius:4px;background:#2e7cf6;box-shadow:0 0 8px rgba(46,124,246,.8);transform:translateX(-50%)"></div></div>';
+   h+='<div id="drag-progress" aria-hidden="true" style="position:relative;height:22px;background:#0d1015;border:1px solid #232833;border-radius:8px;margin-bottom:6px;overflow:hidden"><div style="position:absolute;left:4.5%;top:0;bottom:0;width:1px;background:#2a3038"></div><div style="position:absolute;left:25%;top:0;bottom:0;width:1px;background:#2a3038"></div><div style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:#2a3038"></div><div style="position:absolute;left:75.8%;top:0;bottom:0;width:1px;background:#2a3038"></div><div style="position:absolute;right:0;top:0;bottom:0;width:9px;background:repeating-conic-gradient(#e8e8e8 0% 25%,#14161c 0% 50%);background-size:7px 7px"></div><span style="position:absolute;left:19px;top:3px;font-size:9.5px;color:#8a93a3;font-weight:800;letter-spacing:1px">START</span><span style="position:absolute;right:27px;top:3px;font-size:9.5px;color:#f5c542;font-weight:800;letter-spacing:1px">' + distLab() + '</span><div id="prog-riv" style="position:absolute;top:2px;left:1.5%;width:11px;height:8px;border-radius:4px;background:#e5484d;transform:translateX(-50%)"></div><div id="prog-ghost" style="position:absolute;top:12px;left:1.5%;width:11px;height:8px;border-radius:4px;background:rgba(245,197,66,.55);transform:translateX(-50%);display:none"></div><div id="prog-you" style="position:absolute;top:12px;left:1.5%;width:13px;height:8px;border-radius:4px;background:#2e7cf6;box-shadow:0 0 8px rgba(46,124,246,.8);transform:translateX(-50%)"></div></div>';
    h+='<div id="drag-dash" style="display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,#141922,#0b0e14);border:1px solid #232833;border-radius:10px;padding:4px 14px;margin-bottom:6px">';
    h+=tachSVG();
    h+='<div style="flex:1;text-align:center"><b id="drag-mph" style="font-size:34px;font-variant-numeric:tabular-nums;line-height:1">0</b> <span style="font-size:11px;color:var(--mut)">MPH</span><div id="drag-gap" style="font-size:13px;font-weight:700;color:var(--mut);margin-top:2px">\u2014</div><div id="drag-clock" style="font-size:12px;color:#8a93a3;font-variant-numeric:tabular-nums;margin-top:2px">ET 0.00s</div></div>';
    h+='<div style="text-align:center;min-width:64px"><div id="drag-gear" style="font-size:19px;font-weight:800;color:#f5c542">\u2014</div><div style="font-size:10px;letter-spacing:1.5px;color:var(--mut)">GEAR</div></div>';
    h+='</div>';
-   h+='<div style="position:relative;height:16px;background:#0d1015;border:1px solid #232833;border-radius:8px;overflow:hidden;margin-bottom:6px"><div id="drag-zone" style="position:absolute;left:'+lz[0]+'%;width:'+(lz[1]-lz[0])+'%;top:0;bottom:0;background:repeating-linear-gradient(45deg,rgba(55,214,122,.55) 0 6px,rgba(55,214,122,.18) 6px 12px)"></div><div id="drag-rpm" style="height:100%;width:0%;background:linear-gradient(90deg,#2e7cf6,#37d67a,#f5c542,#e5484d)"></div><div id="nos-zone" style="position:absolute;top:0;bottom:0;border-left:2px solid #ff9d5c;border-right:2px solid #ff9d5c;background:rgba(255,157,92,.18);display:none"></div></div>';
-   h+='<div style="font-size:12px;color:var(--mut);margin-bottom:12px"><span id="drag-rpmlab">'+(pick.bike?'🏍️ WHEELIE LAUNCH ZONE \u2014 narrow! Center it for the perfect wheelie bonus, overcook it and you loop':'LAUNCH ZONE \u2014 hold your revs in the green, launch on green')+'</span></div>';
-   h+='<div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--mut);margin-bottom:3px"><span id="ctrl-label">🎛️ CONTROLS</span><span id="ctrl-val"></span></div>';
-   h+='<div style="position:relative;height:14px;background:#0d1015;border:1px solid #232833;border-radius:8px;overflow:hidden;margin-bottom:10px"><div id="ctrl-zone" style="position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,rgba(245,197,66,.65) 0 6px,rgba(245,197,66,.2) 6px 12px);display:none"></div><div id="ctrl-fill" style="height:100%;width:0%;background:#2a3038;transition:width .08s linear"></div></div>';
+   h+='<div class="rpmwrap"><div style="position:relative;height:16px;background:#0d1015;border:1px solid #232833;border-radius:8px;overflow:hidden;margin-bottom:6px"><div id="drag-zone" style="position:absolute;left:'+lz[0]+'%;width:'+(lz[1]-lz[0])+'%;top:0;bottom:0;background:repeating-linear-gradient(45deg,rgba(55,214,122,.55) 0 6px,rgba(55,214,122,.18) 6px 12px)"></div><div id="drag-rpm" style="height:100%;width:0%;background:linear-gradient(90deg,#2e7cf6,#37d67a,#f5c542,#e5484d)"></div><div id="nos-zone" style="position:absolute;top:0;bottom:0;border-left:2px solid #ff9d5c;border-right:2px solid #ff9d5c;background:rgba(255,157,92,.18);display:none"></div></div>';
+   h+='<div style="font-size:12px;color:var(--mut);margin-bottom:12px"><span id="drag-rpmlab">'+(pick.bike?'🏍️ WHEELIE LAUNCH ZONE \u2014 narrow! Center it for the perfect wheelie bonus, overcook it and you loop':'LAUNCH ZONE \u2014 hold your revs in the green, launch on green')+'</span></div></div>';
+   h+='<div class="ctrlwrap"><div style="display:flex;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:700;color:var(--mut);margin-bottom:3px"><span id="ctrl-label">🎛️ CONTROLS</span><span id="ctrl-val"></span></div>';
+   h+='<div style="position:relative;height:14px;background:#0d1015;border:1px solid #232833;border-radius:8px;overflow:hidden;margin-bottom:10px"><div id="ctrl-zone" style="position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,rgba(245,197,66,.65) 0 6px,rgba(245,197,66,.2) 6px 12px);display:none"></div><div id="ctrl-fill" style="height:100%;width:0%;background:#2a3038;transition:width .08s linear"></div></div></div>';
    h+='<div id="drag-msg" aria-live="polite" style="text-align:center;min-height:24px;font-size:15.5px;margin-bottom:12px">'+(msg||'')+'</div>';
    h+='<button id="drag-btn" class="btn-collect" style="width:100%">\u{1F3C1} STAGE IT</button>';
    h+='<button id="nos-btn" class="btn-collect" style="width:100%;margin-top:8px;background:linear-gradient(180deg,#ff9d5c,#d63a3a);display:none" aria-label="Nitrous — one shot, fire in the orange window">\u{1F525} NITROUS \u2014 one shot, fire in the orange window</button>';
@@ -2191,9 +2238,9 @@
     var cd=SPLITS[ci][0], cl=SPLITS[ci][1];
     if(!callFlags[cl]&&Math.max(P.x,R.x)>=cd){ callFlags[cl]=true; splitCall(cl); }
    }
-   var py2=el("prog-you"); if(py2) py2.style.left=Math.min(100,P.x/DIST*100)+"%";
-   var pr2=el("prog-riv"); if(pr2) pr2.style.left=Math.min(100,R.x/DIST*100)+"%";
-   var pg2=el("prog-ghost"); if(pg2){ if(G){ pg2.style.display="block"; pg2.style.left=Math.min(100,G.x/DIST*100)+"%"; } else pg2.style.display="none"; }
+   var py2=el("prog-you"); if(py2) py2.style.left=Math.max(1.5,Math.min(98.5,P.x/DIST*100))+"%";
+   var pr2=el("prog-riv"); if(pr2) pr2.style.left=Math.max(1.5,Math.min(98.5,R.x/DIST*100))+"%";
+   var pg2=el("prog-ghost"); if(pg2){ if(G){ pg2.style.display="block"; pg2.style.left=Math.max(1.5,Math.min(98.5,G.x/DIST*100))+"%"; } else pg2.style.display="none"; }
    var ck=el("drag-clock"); if(ck) ck.textContent="ET "+Math.max(0,t-P.react).toFixed(2)+"s \u00b7 "+Math.max(0,Math.round((DIST-P.x)*3.281))+" ft to go";
    var bar=el("drag-rpm");
    if(gear<shiftsFor(pick)&&bar&&P.launched){

@@ -42,13 +42,13 @@ st.textContent=[
 "body.race-fs #drag-body>.fs-keep{display:block!important}",
 "body.race-fs #drag-scene{grid-area:scene;position:relative!important;width:100%!important;height:auto!important;min-height:0!important;border:0!important;border-radius:12px!important;margin:0!important}",
 "body.race-fs #drag-progress{grid-area:progress;width:100%!important;margin:0!important}",
-"body.race-fs #drag-msg{grid-area:msg;width:100%!important;margin:0!important;min-height:0!important;max-height:16dvh;overflow:auto;background:rgba(10,14,22,.82);border:1px solid #232833;border-radius:10px;padding:6px 12px;text-shadow:0 2px 10px #000;scrollbar-width:thin}",
-"body.race-done #drag-msg{max-height:40dvh;text-align:left!important}",
+"body.race-fs #drag-msg{grid-area:msg;width:100%!important;margin:0!important;min-height:0!important;max-height:52dvh;overflow:auto;background:rgba(10,14,22,.82);border:1px solid #232833;border-radius:10px;padding:6px 12px;text-shadow:0 2px 10px #000;scrollbar-width:thin}",
+"body.race-done #drag-msg{max-height:52dvh;text-align:left!important}",
 "body.race-fs #drag-dash{grid-area:dash;display:flex!important;align-items:center;justify-content:space-between;width:100%!important;margin:0!important;min-width:0;overflow:hidden}",
 "body.race-fs #drag-dash svg{width:min(122px,26vw)!important;height:auto!important;flex:none}",
 "body.race-fs #drag-mph{font-size:clamp(24px,6vw,34px)!important}",
-"body.race-fs .fs-rpm{grid-area:rpm;width:100%!important;height:22px!important;margin:0!important}",
-"body.race-fs .fs-ctrl{grid-area:ctrl;width:100%!important;height:16px!important;margin:0!important}",
+"body.race-fs .fs-rpm{grid-area:rpm;width:100%!important;margin:0!important}body.race-fs .fs-rpm>div:last-child{display:none!important}body.race-fs .fs-rpm>div:first-child{height:22px!important;margin:0!important}",
+"body.race-fs .fs-ctrl{grid-area:ctrl;width:100%!important;margin:0!important}body.race-fs .fs-ctrl>div:first-child{display:none!important}body.race-fs .fs-ctrl>div:last-child{height:16px!important;margin:0!important}",
 // !important on size: inline width:100% must never win again (the v126 bug)
 "body.race-fs #drag-btn{grid-area:shift;width:100%!important;height:100%!important;min-height:88px;margin:0!important;padding:8px 6px!important;font-size:clamp(20px,4.5vw,30px)!important;font-weight:900;line-height:1.12;border-radius:20px;touch-action:manipulation;overflow-wrap:break-word}",
 "body.race-fs #nos-btn{grid-area:nos;width:100%!important;height:100%!important;min-height:88px;margin:0!important;padding:8px 6px!important;font-size:clamp(16px,3.8vw,20px)!important;font-weight:900;line-height:1.12;border-radius:20px;touch-action:manipulation;overflow-wrap:break-word}",
@@ -59,9 +59,9 @@ st.textContent=[
 "body.race-fs #fs-hint b{color:#f5c542;background:#141922;border:1px solid #2a3038;border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-family:ui-monospace,monospace}",
 "@media (hover:hover) and (pointer:fine) and (orientation:landscape){body.race-fs #fs-hint{display:block!important}}",
 // portrait phones: full-width deck stacks, dash full width, buttons share row
-"@media (orientation:portrait){body.race-fs #drag-body{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:auto minmax(0,1fr) auto auto auto auto auto minmax(96px,auto);grid-template-areas:'exit exit' 'scene scene' 'progress progress' 'msg msg' 'dash dash' 'rpm rpm' 'ctrl ctrl' 'nos shift'}body.race-fs #fs-hint{display:none!important}body.race-fs #drag-btn{font-size:clamp(20px,6vw,27px)!important;min-height:96px}body.race-fs #nos-btn{font-size:clamp(16px,5vw,20px)!important;min-height:96px}body.race-fs #drag-dash svg{width:min(122px,30vw)!important}body.race-fs #drag-msg{max-height:14dvh}body.race-done #drag-msg{max-height:34dvh}}",
+"@media (orientation:portrait){body.race-fs #drag-body{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:auto minmax(0,1fr) auto auto auto auto auto minmax(96px,auto);grid-template-areas:'exit exit' 'scene scene' 'progress progress' 'msg msg' 'dash dash' 'rpm rpm' 'ctrl ctrl' 'nos shift'}body.race-fs #fs-hint{display:none!important}body.race-fs #drag-btn{font-size:clamp(20px,6vw,27px)!important;min-height:96px}body.race-fs #nos-btn{font-size:clamp(16px,5vw,20px)!important;min-height:96px}body.race-fs #drag-dash svg{width:min(122px,30vw)!important}body.race-fs #drag-msg{max-height:46dvh}body.race-done #drag-msg{max-height:46dvh}}",
 // short landscape (phone sideways): compact everything so labels stay on screen
-"@media (orientation:landscape) and (max-height:560px){body.race-fs #drag-body{gap:5px 10px;padding:8px!important;grid-template-columns:minmax(0,230px) minmax(0,1fr) minmax(0,260px)}body.race-fs #fs-exit{min-height:34px;padding:4px 12px}body.race-fs #drag-dash svg{width:min(76px,18vw)!important}body.race-fs #drag-btn{font-size:clamp(18px,4vw,23px)!important;min-height:64px}body.race-fs #nos-btn{font-size:clamp(15px,3.4vw,17px)!important;min-height:64px}body.race-fs .fs-rpm{height:14px!important}body.race-fs .fs-ctrl{height:10px!important}body.race-fs #drag-msg{max-height:11dvh;padding:4px 10px}body.race-done #drag-msg{max-height:34dvh}body.race-fs #fs-hint{font-size:11px}}"
+"@media (orientation:landscape) and (max-height:560px){body.race-fs #drag-body{gap:5px 10px;padding:8px!important;grid-template-columns:minmax(0,230px) minmax(0,1fr) minmax(0,260px)}body.race-fs #fs-exit{min-height:34px;padding:4px 12px}body.race-fs #drag-dash svg{width:min(76px,18vw)!important}body.race-fs #drag-btn{font-size:clamp(18px,4vw,23px)!important;min-height:64px}body.race-fs #nos-btn{font-size:clamp(15px,3.4vw,17px)!important;min-height:64px}body.race-fs .fs-rpm>div:first-child{height:14px!important}body.race-fs .fs-ctrl>div:last-child{height:10px!important}body.race-fs #drag-msg{max-height:40dvh;padding:4px 10px}body.race-done #drag-msg{max-height:46dvh}body.race-fs #fs-hint{font-size:11px}}"
 ].join("\n");
 document.head.appendChild(st);
 function el(id){return document.getElementById(id);}
@@ -71,8 +71,8 @@ function tag(){
  ["drag-scene","drag-progress","drag-dash","drag-msg","drag-btn","nos-btn"].forEach(function(id){
   var n=el(id); if(n&&n.parentElement===db) n.classList.add("fs-keep");
  });
- var rpm=el("drag-rpm"); if(rpm&&rpm.parentElement&&rpm.parentElement.parentElement===db){rpm.parentElement.classList.add("fs-keep","fs-rpm");}
- var cf=el("ctrl-fill"); if(cf&&cf.parentElement&&cf.parentElement.parentElement===db){cf.parentElement.classList.add("fs-keep","fs-ctrl");}
+ var rpmW=db.querySelector(".rpmwrap"); if(rpmW&&rpmW.parentElement===db){rpmW.classList.add("fs-keep","fs-rpm");}
+ var cfW=db.querySelector(".ctrlwrap"); if(cfW&&cfW.parentElement===db){cfW.classList.add("fs-keep","fs-ctrl");}
  if(!el("fs-hint")){
   var hint=document.createElement("div"); hint.id="fs-hint"; hint.className="fs-keep";
   hint.innerHTML="<b>SPACE</b> stage / launch / shift &nbsp;·&nbsp; <b>N</b> nitrous &nbsp;·&nbsp; <b>ESC</b> exit race &nbsp;·&nbsp; <b>F</b> fullscreen &nbsp;·&nbsp; controller / wheel ready";
