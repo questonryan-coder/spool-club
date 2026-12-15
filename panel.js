@@ -7,21 +7,31 @@
 (function(){
 "use strict";
 var css=[
+// v159: panel owns a reserved cabinet-face zone (height --cab-h from
+// index.html, matched by the race grid padding) — brushed panel face
+// with gold trim + center plate, never a black void with floating
+// buttons. Portrait: vertical pairs (physical box). Landscape/TV:
+// same 4 buttons, same left/right groups, single row so the screen
+// keeps the stage. Same panel post-race (race-result + drag in view):
+// SELECT pair stays, SHIFT = RACE AGAIN, NITROUS dimmed.
 "#cab-panel{display:none}",
-"body.race-live #cab-panel{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:96;justify-content:space-between;align-items:flex-end;padding:10px max(18px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));background:linear-gradient(180deg,rgba(10,12,16,.0),#0a0c10 38%);pointer-events:none}",
-".cab-col{display:flex;flex-direction:column;gap:10px;pointer-events:auto}",
+"body.race-live #cab-panel,body.race-result.cab-inview #cab-panel{display:flex;position:fixed;left:0;right:0;bottom:0;height:var(--cab-h,248px);box-sizing:border-box;z-index:96;justify-content:space-between;align-items:center;padding:12px max(20px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));background:linear-gradient(180deg,#2a3140 0%,#171c26 8%,#10141d 55%,#0a0d13 100%);border-top:3px solid #f5c542;box-shadow:0 -14px 34px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -18px 30px rgba(0,0,0,.55);pointer-events:none}",
+"#cab-panel::before{content:'SPOOL CLUB';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-weight:900;letter-spacing:.34em;font-size:clamp(11px,2.4vw,17px);color:rgba(245,197,66,.5);text-shadow:0 1px 0 rgba(0,0,0,.8),0 -1px 0 rgba(255,255,255,.12);pointer-events:none;white-space:nowrap}",
+"body.race-result #cab-panel::before{content:'SHIFT = RACE AGAIN'}",
+"#cab-panel::after{content:'';position:absolute;inset:7px;border:1px solid rgba(245,197,66,.22);border-radius:14px;pointer-events:none}",
+".cab-col{display:flex;flex-direction:column;gap:10px;pointer-events:auto;position:relative;z-index:1}",
 ".cab-unit{display:flex;flex-direction:column;align-items:center;gap:3px}",
-".cab-btn{width:clamp(60px,16vw,92px);height:clamp(60px,16vw,92px);border-radius:50%;border:0;cursor:pointer;position:relative;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;box-shadow:0 0 0 7px #111,0 0 0 9px #2c2c2c,0 10px 22px rgba(0,0,0,.65),inset 0 -10px 14px rgba(0,0,0,.4),inset 0 8px 12px rgba(255,255,255,.5);transition:transform .05s,box-shadow .05s;font-size:clamp(20px,5vw,30px);font-weight:900}",
+".cab-btn{width:var(--cab-btn,clamp(60px,16vw,92px));height:var(--cab-btn,clamp(60px,16vw,92px));border-radius:50%;border:0;cursor:pointer;position:relative;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;box-shadow:0 0 0 7px #111,0 0 0 9px #2c2c2c,0 10px 22px rgba(0,0,0,.65),inset 0 -10px 14px rgba(0,0,0,.4),inset 0 8px 12px rgba(255,255,255,.5);transition:transform .05s,box-shadow .05s;font-size:clamp(20px,5vw,30px);font-weight:900}",
 ".cab-btn:active,.cab-btn.pressed{transform:translateY(4px) scale(.97);box-shadow:0 0 0 7px #111,0 0 0 9px #2c2c2c,0 3px 8px rgba(0,0,0,.65),inset 0 -4px 8px rgba(0,0,0,.45),inset 0 5px 8px rgba(255,255,255,.35)}",
 ".cab-btn:focus-visible{outline:4px solid #f5c542;outline-offset:12px}",
 ".cab-blue{background:radial-gradient(circle at 38% 30%,#7cc4ff,#1e7fe0 55%,#0b4d8f);color:#eaf6ff}",
 ".cab-amber{background:radial-gradient(circle at 38% 30%,#ffe29a,#f5a623 55%,#b96a00);color:#2a1800}",
 ".cab-red{background:radial-gradient(circle at 38% 30%,#ffa294,#e83a2e 55%,#8f1408);color:#fff}",
+"body.race-result .cab-unit:has(.cab-red){opacity:.42;filter:grayscale(.5)}",
 ".cab-lab{font-weight:900;letter-spacing:.14em;font-size:clamp(11px,3vw,15px);text-shadow:0 2px 6px #000}",
 ".cab-lab.blue{color:#5db1ff}.cab-lab.amber{color:#f5a623}.cab-lab.red{color:#ff5040}",
-"body.race-live #drag-btn,body.race-live #nos-btn{opacity:0!important;pointer-events:none!important}",
-"@media(orientation:landscape){.cab-btn{width:clamp(56px,15vh,96px);height:clamp(56px,15vh,96px)}}",
-"@media(min-width:1400px){.cab-btn{width:118px;height:118px}}"
+"body.race-live #drag-btn,body.race-live #nos-btn,body.race-result.cab-inview #drag-btn,body.race-result.cab-inview #nos-btn{opacity:0!important;pointer-events:none!important;position:absolute!important;left:-9999px!important}",
+"@media(orientation:landscape) and (min-width:640px){.cab-col{flex-direction:row;gap:clamp(14px,3vw,34px)}.cab-lab{font-size:clamp(10px,1.6dvh,14px)}}"
 ].join("\n");
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 function unit(cls,lab,labCls,glyph,aria){
@@ -50,7 +60,7 @@ function press(id){var b=document.getElementById(id);if(b)b.click();}
 function select(dir){
  // SELECT cycles focus through visible controls (car/rival/menu), cabinet style
  var list=Array.prototype.slice.call(document.querySelectorAll("button,a[href],select,input,[tabindex]"))
-  .filter(function(n){return n.offsetParent!==null&&!n.disabled&&!panel.contains(n);});
+  .filter(function(n){return n.offsetParent!==null&&!n.disabled&&!panel.contains(n)&&n.id!=="drag-btn"&&n.id!=="nos-btn";});
  if(!list.length)return;
  var i=list.indexOf(document.activeElement);
  var n=list[(i+dir+list.length)%list.length]||list[0];
@@ -60,5 +70,15 @@ var actions=[function(){select(-1);},function(){select(1);},function(){press("dr
 btns.forEach(function(b,i){
  b.addEventListener("pointerdown",function(e){e.preventDefault();click();actions[i]();});
 });
-window.__spoolPanel={version:1};
+// post-race: same cabinet, only while the drag deck is on screen
+function cabInview(){
+ var db=document.getElementById("drag-body");
+ if(!db||!document.body.classList.contains("race-result")){document.body.classList.remove("cab-inview");return;}
+ var r=db.getBoundingClientRect();
+ document.body.classList.toggle("cab-inview",r.bottom>80&&r.top<window.innerHeight-80);
+}
+window.addEventListener("scroll",cabInview,{passive:true});
+window.addEventListener("resize",cabInview);
+setInterval(cabInview,600);cabInview();
+window.__spoolPanel={version:2};
 })();
