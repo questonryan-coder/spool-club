@@ -26,7 +26,9 @@ if(!STORE)return;
 document.documentElement.classList.add("spool-store");
 var css=[
 ".spool-store .store-hide{display:none!important}",
-"#store-note{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:295;background:#101827;border:1px solid #3a4a6b;color:#dbe7ff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:12.5px;max-width:94vw;text-align:center}",
+"#store-note{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:295;pointer-events:none;transition:opacity .6s;",
+"body.race-live #store-note,body:has(#spool-tut) #store-note{display:none!important}",
+"#store-note{background:#101827;border:1px solid #3a4a6b;color:#dbe7ff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:12.5px;max-width:94vw;text-align:center}",
 "body.race-fs #store-note{display:none!important}"
 ].join("\n");
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
@@ -40,7 +42,7 @@ function sweep(){
     }
   });
   // hide whole merch/support sections that would be empty shells
-  ["top3gear","clubhouse-store","crew"].forEach(function(id){var el=document.getElementById(id);if(el)el.classList.add("store-hide");});
+  ["top3gear","clubhouse-store","crew","giveaway-door","merch-giveaway"].forEach(function(id){var el=document.getElementById(id);if(el)el.classList.add("store-hide");});
   document.querySelectorAll("#jumpbar a").forEach(function(a){var h=a.getAttribute("href")||"";if(h==="#clubhouse-store"||h==="#crew")a.classList.add("store-hide");});
   return n;
 }
@@ -49,6 +51,7 @@ function note(){
   var d=document.createElement("div");d.id="store-note";
   d.textContent="Spool Club — free forever · coins are earn-only";
   document.body.appendChild(d);
+  setTimeout(function(){ d.style.opacity="0"; setTimeout(function(){ d.remove(); },700); },7000); // v156 pill never sits over DYNO/RACE AGAIN
 }
 function run(){sweep();note();}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();

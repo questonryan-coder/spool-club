@@ -44,11 +44,13 @@ st.textContent=[
 "body.race-fs #drag-progress{grid-area:progress;width:100%!important;margin:0!important}",
 "body.race-fs #drag-msg{grid-area:msg;width:100%!important;margin:0!important;min-height:0!important;max-height:52dvh;overflow:auto;background:rgba(10,14,22,.82);border:1px solid #232833;border-radius:10px;padding:6px 12px;text-shadow:0 2px 10px #000;scrollbar-width:thin}",
 "body.race-done #drag-msg{max-height:52dvh;text-align:left!important}",
-"body.race-fs #drag-dash{grid-area:dash;display:flex!important;align-items:center;justify-content:space-between;width:100%!important;margin:0!important;min-width:0;overflow:hidden}",
+"body.race-fs #drag-dash{grid-area:dash;display:flex!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:space-between;width:100%!important;min-height:76px;margin:0!important;min-width:0;overflow:hidden;position:relative;z-index:5}",
+"body.race-fs.race-live #drag-dash{display:flex!important;visibility:visible!important}",
+"body.race-fs #drag-gap,body.race-fs #drag-clock,body.race-fs #drag-gear{display:block!important;visibility:visible!important}",
 "body.race-fs #drag-dash svg{width:min(122px,26vw)!important;height:auto!important;flex:none}",
 "body.race-fs #drag-mph{font-size:clamp(24px,6vw,34px)!important}",
-"body.race-fs .fs-rpm{grid-area:rpm;width:100%!important;margin:0!important}body.race-fs .fs-rpm>div:last-child{display:none!important}body.race-fs .fs-rpm>div:first-child{height:22px!important;margin:0!important}",
-"body.race-fs .fs-ctrl{grid-area:ctrl;width:100%!important;margin:0!important}body.race-fs .fs-ctrl>div:first-child{display:none!important}body.race-fs .fs-ctrl>div:last-child{height:16px!important;margin:0!important}",
+"body.race-fs .fs-rpm{grid-area:rpm;width:100%!important;margin:0!important}body.race-fs .fs-rpm>div:last-child{display:block!important;font-size:12px!important;font-weight:700;color:#cfe0f5;margin:3px 0 0!important}body.race-fs .fs-rpm>div:first-child{height:24px!important;margin:0!important}",
+"body.race-fs .fs-ctrl{grid-area:ctrl;width:100%!important;margin:0!important}body.race-fs .fs-ctrl>div:first-child{display:flex!important;margin:0 0 3px!important}body.race-fs .fs-ctrl>div:last-child{height:16px!important;margin:0!important}",
 // !important on size: inline width:100% must never win again (the v126 bug)
 "body.race-fs #drag-btn{grid-area:shift;width:100%!important;height:100%!important;min-height:88px;margin:0!important;padding:8px 6px!important;font-size:clamp(20px,4.5vw,30px)!important;font-weight:900;line-height:1.12;border-radius:20px;touch-action:manipulation;overflow-wrap:break-word}",
 "body.race-fs #nos-btn{grid-area:nos;width:100%!important;height:100%!important;min-height:88px;margin:0!important;padding:8px 6px!important;font-size:clamp(16px,3.8vw,20px)!important;font-weight:900;line-height:1.12;border-radius:20px;touch-action:manipulation;overflow-wrap:break-word}",
@@ -113,10 +115,15 @@ function pressMain(){var b=el("drag-btn"); if(b)b.click();}
 function pressNos(){var b=el("nos-btn"); if(b&&b.style.display!=="none")b.click();}
 // Enter on staging, exit after timeslip/foul (slip stays readable in its own
 // grid row, controls never covered; EXIT anytime, RACE AGAIN re-enters)
-document.addEventListener("click",function(e){
+function maybeEnter(e){
  var t=e.target;
  if(t&&t.id==="drag-btn"&&/STAGE|RACE AGAIN/.test(t.textContent||"")) enter(KIOSK||(window.innerWidth>=900&&!isPhone()));
  if(t&&t.id==="rematch-btn") enter(KIOSK);
+}
+document.addEventListener("pointerdown",maybeEnter,true); // v156: tap-down starts race + rebuilds button before click
+document.addEventListener("click",function(e){
+ var t=e.target;
+ maybeEnter(e);
  // a focused button + SPACE would re-click on keyup: drop focus in the deck
  if(isFs()&&t&&(t.id==="drag-btn"||t.id==="nos-btn")&&t.blur) t.blur();
 },true);

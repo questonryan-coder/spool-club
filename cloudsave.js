@@ -103,6 +103,7 @@ function syncLoop(){
 }
 
 function el(id){ return document.getElementById(id); }
+var STORE = /[?&](store|console|xbox)=1/.test(location.search||"") || /[?&]source=store/.test(location.search||"");
 function render(msg){
   var box = el("cloud-save"); if (!box) return;
   var s = session();
@@ -110,7 +111,7 @@ function render(msg){
   h += '<div style="font-weight:800;font-size:16px">☁️ Save your progress</div>';
   h += '<p style="color:#9fb0c3;font-size:13.5px;margin:6px 0 10px">Your garage lives in this browser. Back it up so a new phone or a cleared cache can\'t take it.</p>';
   if (msg) h += '<p style="color:#7ee2a8;font-size:13.5px;margin:0 0 10px">' + msg + '</p>';
-  if (cloudReady()) {
+  if (cloudReady() && !STORE) { // v156 store-clean: no email sign-in form in Store build; save code below still works
     if (s && s.email) {
       h += '<p style="font-size:13.5px;margin:0 0 8px">Signed in as <b>' + s.email + '</b> — progress syncs to the cloud automatically.</p>';
       h += '<button id="cs-signout" style="min-height:44px;padding:0 16px;border-radius:10px">Sign out</button>';

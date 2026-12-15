@@ -79,15 +79,16 @@ function render(msg){
       h += '</div>';
     });
   }
-  if (signedIn) {
+  var STORE = /[?&](store|console|xbox)=1/.test(location.search||"") || /[?&]source=store/.test(location.search||"");
+  if (signedIn && !STORE) {
     var myName = names[s.user_id] || "";
     h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">' +
       '<input id="lb-name" maxlength="24" autocomplete="nickname" enterkeyhint="done" aria-label="Your racer name" placeholder="Your racer name" value="' + esc(myName) + '" style="flex:1;min-width:160px;min-height:44px;border-radius:10px;padding:0 12px;background:#0b0f16;color:#fff;border:1px solid #2a3342">' +
       '<button id="lb-save-name" style="min-height:44px;padding:0 16px;border-radius:10px;background:#2f7df6;color:#fff;border:0;font-weight:700">Save name</button></div>' +
       '<p style="color:#9fb0c3;font-size:12.5px;margin:6px 0 0">Your best quarter posts automatically after every race. Only your racer name shows — never your email.</p>';
-  } else {
+  } else if (!STORE) {
     h += '<p style="color:#9fb0c3;font-size:13px;margin:12px 0 0">Sign in above (☁️ Save your progress) and your times post to the board automatically.</p>';
-  }
+  } // v156 store-clean: no sign-in prompt in Store build; board stays read-only
   h += '</div>';
   box.innerHTML = h;
   box.querySelectorAll(".lb-tab").forEach(function(b){

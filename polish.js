@@ -20,7 +20,7 @@ requestAnimationFrame(fpsLoop);
 var st=document.createElement("style");
 st.textContent=".lowfx .staging,.lowfx .dragshake,.lowfx .crowdjump{animation:none!important}"+
 ".lowfx *{text-shadow:none!important}"+
-"#spool-tut{position:fixed;inset:auto 12px 12px 12px;z-index:80;background:#0d1015;border:1px solid #f5c542;border-radius:14px;padding:14px 16px;color:#e8ecf1;box-shadow:0 8px 32px rgba(0,0,0,.6);font-family:system-ui,sans-serif}"+
+"#spool-tut{position:fixed;inset:auto 12px 76px 12px;z-index:80;background:#0d1015;border:1px solid #f5c542;border-radius:14px;padding:14px 16px;color:#e8ecf1;box-shadow:0 8px 32px rgba(0,0,0,.6);font-family:system-ui,sans-serif}"+
 "#spool-tut b{color:#f5c542}#spool-tut button{background:#f5c542;color:#111;border:0;font-weight:800;padding:10px 18px;border-radius:10px;margin-top:10px;cursor:pointer}"+
 "#spool-trust{text-align:center;color:#9aa3ad;font-size:12.5px;padding:18px 12px 28px;font-family:system-ui,sans-serif}"+
 "#spool-trust a{color:#cfe0f5}";

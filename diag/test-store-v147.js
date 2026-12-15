@@ -10,5 +10,5 @@ ok('challenge panel gated',h.includes('if(!STORE_MODE&&p2Mode==="wager")'));
 ok('challenge entry guard',h.includes('if(STORE_MODE&&m==="wager") return'));
 ok('challenge settlement gated',h.includes('else if(!STORE_MODE&&p2Mode==="wager")'));
 ok('web mechanic intact',h.includes('CONFIDENCE CALL — right: +20')&&h.includes('risk earned coins · win double'));
-ok('SW v147',fs.readFileSync('sw.js','utf8').includes('spoolclub-v147'));
+ok('SW v156',fs.readFileSync('sw.js','utf8').includes('spoolclub-v156'));
 console.log(fail?`\n${fail} FAIL`:'\nALL PASS');process.exit(fail?1:0);
