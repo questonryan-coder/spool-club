@@ -416,6 +416,18 @@ body.race-result #dev-keys-panel{top:66px!important;bottom:auto!important}
 /* v161 marquee/call padded inside viewport, never clipped at edges */
 body.race-live #drag-call{padding:2px 10px!important;text-align:center;box-sizing:border-box}
 body.race-live #plate-riv,body.race-live #plate-you{max-width:calc(100% - 16px)!important}
+/* v162 portrait polish: dock off STAGE/nav, panel off slip, sticky nav off headings, YOU plate off sill */
+html{scroll-padding-top:76px}
+.sec,.card:has(#drag-body),#drag-body{scroll-margin-top:76px}
+@media (orientation:portrait){
+ body.drag-inview #xb-bar,body.drag-inview #store-note,body.drag-inview #dev-keys{display:none!important}
+ #drag-btn,#nos-btn{scroll-margin-bottom:110px}
+ body.race-result{padding-bottom:calc(var(--cab-h) + 28px)!important}
+ body.race-result #drag-body{padding-bottom:calc(var(--cab-h) + 28px)!important}
+ body.race-result #drag-msg{scroll-margin-bottom:calc(var(--cab-h) + 20px)}
+ #plate-you{bottom:27%!important}
+ body.race-live #drag-scene>div:has(>#dt1){top:8px!important;left:6px!important;transform:scale(.52)!important}
+}
 </style>
 </head>
 <body>
@@ -588,8 +600,8 @@ body.race-live #plate-riv,body.race-live #plate-you{max-width:calc(100% - 16px)!
   <div id="sting-sub" style="color:#f5c542;letter-spacing:.14em;font-size:13px;margin-top:3px">IN YOUR GARAGE</div>
  </div>
 </div>
-<script src="cars.js?v=161"></script>
-<script src="physics.js?v=161"></script>
+<script src="cars.js?v=162"></script>
+<script src="physics.js?v=162"></script>
 <script>
 (function(){
  "use strict";
@@ -1803,9 +1815,10 @@ body.race-live #plate-riv,body.race-live #plate-you{max-width:calc(100% - 16px)!
    // banner strip
    g.fillStyle="#101623"; g.fillRect(0,74+TY*0.55,W,15);
    g.fillStyle="#f5c542"; g.font="800 10px system-ui,sans-serif"; g.textBaseline="middle";
-   var btxt="SPOOL CLUB \u2726 DRAG RACER \u2726 QUARTER MILE \u2726 ";
-   var bw=g.measureText(btxt).width, boff=-((px*ppm*0.55)%bw);
-   for(var bx=boff-bw;bx<W;bx+=bw) g.fillText(btxt,bx,82+TY*0.55);
+   var btxt="SPOOL CLUB \u2726 DRAG RACER \u2726 QUARTER MILE";
+   var bw=g.measureText(btxt).width;
+   if(bw>W-20){ g.font="800 "+Math.max(7,10*(W-20)/bw)+"px system-ui,sans-serif"; bw=g.measureText(btxt).width; }
+   g.fillText(btxt,(W-bw)/2,82+TY*0.55); /* v162 marquee fitted+centered, never clipped mid-word */
    // light poles whipping past (every 55 m)
    g.strokeStyle="#2a3448"; g.lineWidth=3;
    var firstPole=Math.floor((px-40)/55)*55;
@@ -1928,7 +1941,9 @@ body.race-live #plate-riv,body.race-live #plate-you{max-width:calc(100% - 16px)!
     var glx=X(gx); if(glx>-40&&glx<W+40){ g.fillStyle="rgba(245,197,66,.9)"; g.font="800 9px system-ui,sans-serif"; g.textAlign="center"; g.fillText("YOUR BEST",glx,youBaseY-92-TY*0.2); g.textAlign="left"; } }
    var rivDrawX=rx;
    if(racingNow) rivDrawX=px+(rx-px)*1.75; // v156 visual separation exaggeration (physics untouched)
-   if(!racingNow){ var _rcx=X(rx), _clamped=Math.max(rivW/2+4,Math.min(W-rivW/2-4,_rcx)); if(_clamped!==_rcx) rivDrawX=px+(_clamped-anchor)/ppm; } // rival visible at staging/result, never off-frame
+   { var _rcx=X(rivDrawX), _maxCx=W-rivW/2-4, _minCx=rivW/2+4;
+     if(_rcx>_maxCx&&_rcx<W+rivW*0.25) rivDrawX=px+(_maxCx-anchor)/ppm; /* v162 nose never clipped at right edge mid-race; far-ahead rival still exits + arrow */
+     else if(_rcx<_minCx&&_rcx>-rivW*0.25) rivDrawX=px+(_minCx-anchor)/ppm; }
    var rivPos=drawCar(rival,rivDrawX,rivBaseY,rivW,1,false);
    var youPos=drawCar(pick,px,youBaseY,youW,1,true);
    if(racingNow&&P.launched&&R.launched&&Math.abs(px-rx)>2.3&&rivPos.cx>-20&&rivPos.cx<W+20){
@@ -2447,7 +2462,8 @@ body.race-live #plate-riv,body.race-live #plate-you{max-width:calc(100% - 16px)!
   }
   function resultStage(){ /* v160 post-race: scene repainted + scrolled into view, never a black void beside the slip */
    requestAnimationFrame(function(){ requestAnimationFrame(function(){
-    var sc=el("drag-scene"); if(sc) sc.scrollIntoView({block:"start",behavior:"auto"});
+    if(window.matchMedia("(orientation:portrait)").matches){ var dm=el("drag-msg"); if(dm) dm.scrollIntoView({block:"end",behavior:"auto"}); } /* v162 portrait: slip bottom above fixed panel */
+    else { var sc=el("drag-scene"); if(sc) sc.scrollIntoView({block:"start",behavior:"auto"}); }
     startCanvas(); camPlace();
    }); });
   }
@@ -3222,7 +3238,7 @@ body.race-live #plate-riv,body.race-live #plate-you{max-width:calc(100% - 16px)!
 
 <script>
 // PWA: service worker + install prompt
-if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=161").then(function(r){r.update();}).catch(function(){}); }); }
+if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=162").then(function(r){r.update();}).catch(function(){}); }); }
 var deferredPrompt = null;
 window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredPrompt = e; var b = document.getElementById("install-btn"); if (b) b.style.display = "inline-block"; });
 window.addEventListener("appinstalled", function(){ var b = document.getElementById("install-btn"); if (b) b.style.display = "none"; });
@@ -3234,16 +3250,16 @@ document.addEventListener("DOMContentLoaded", function(){
   if (isIOS && !standalone) { var h = document.getElementById("ios-hint"); if (h) h.style.display = "block"; }
 });
 </script>
-<script src="cloudsave.js?v=161"></script>
-<script src="leaderboard.js?v=161"></script>
-<script src="attract.js?v=161"></script>
-<script src="polish.js?v=161"></script>
-<script src="racefs.js?v=161"></script>
-<script src="xbox.js?v=161"></script>
-<script src="music.js?v=161"></script>
-<script src="sfx.js?v=161"></script>
-<script src="device.js?v=161"></script>
-<script src="store.js?v=161"></script>
-<script src="panel.js?v=161"></script>
+<script src="cloudsave.js?v=162"></script>
+<script src="leaderboard.js?v=162"></script>
+<script src="attract.js?v=162"></script>
+<script src="polish.js?v=162"></script>
+<script src="racefs.js?v=162"></script>
+<script src="xbox.js?v=162"></script>
+<script src="music.js?v=162"></script>
+<script src="sfx.js?v=162"></script>
+<script src="device.js?v=162"></script>
+<script src="store.js?v=162"></script>
+<script src="panel.js?v=162"></script>
 </body>
 </html>
