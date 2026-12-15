@@ -1446,7 +1446,8 @@
    var scene=el("drag-scene"); if(!scene||!P) return;
    var W=scene.clientWidth||360, ppm=W/118;
    var S=(scene.clientHeight||198)/198; // no 1.0 floor: short scene scales whole stage, both lanes fit
-   var anchor=Math.min(0.34*W, S*(14+P.x*(W/S/118)*0.92));
+   var stageOff=Math.min(Math.max(CARW_YOU*PHYS.scaleOf(pick).disp,CARW_RIV*PHYS.scaleOf(rival).disp)/2+12,(W/S)*0.42); // full cars visible at stage: anchor >= half widest car + margin
+   var anchor=Math.max(S*stageOff, Math.min(0.34*W, S*(stageOff+P.x*(W/S/118)*0.92)));
    function place(id,x,w){ var e=el(id); if(e) e.style.left=(anchor+(x-P.x)*ppm-w*0.5)+"px"; }
    place("drag-you",P.x,CARW_YOU*PHYS.scaleOf(pick).disp);
    place("drag-riv",R.x,CARW_RIV*PHYS.scaleOf(rival).disp);
@@ -1577,7 +1578,7 @@
    var mph=(P&&racingNow)?P.v*2.23694:0;
    var nitroKick=(P&&P.boostTill>simT&&P.launched)?1:0;
    var fov=118+Math.min(70,mph*0.45)+nitroKick*26;
-   var ppm=W/fov, anchorT=Math.min(0.34*W,14+px*ppm*0.92);
+   var ppm=W/fov, stageOff=Math.min(Math.max(CARW_YOU*PHYS.scaleOf(pick).disp,CARW_RIV*PHYS.scaleOf(rival).disp)/2+12,W*0.42), anchorT=Math.max(stageOff,Math.min(0.34*W,stageOff+px*ppm*0.92)); // rears never cropped at stage
    if(camAnchor<0||!racingNow) camAnchor=anchorT;
    else camAnchor+=(anchorT-camAnchor)*(1-Math.exp(-dt*4.5)); // spring lag: launches/shifts shove the view
    var anchor=camAnchor;
