@@ -152,7 +152,7 @@ function build(){
     '<canvas id="attract-cv" style="position:absolute;inset:0;width:100%;height:100%"></canvas>'+
     '<div style="position:absolute;top:0;left:0;right:0;text-align:center;padding:2.2vh 12px 0;pointer-events:none">'+
       '<div style="font-weight:900;letter-spacing:.14em;font-size:clamp(20px,min(5.2vw,7vh),54px);'+
-        'background:linear-gradient(90deg,#f5c542,#ff9d5c,#7c4dff);-webkit-background-clip:text;background-clip:text;color:transparent">'+(window.SpoolLogo?SpoolLogo.html():'SPOOL CLUB')+'</div>'+
+        'font-style:italic;color:#eef3fb;text-shadow:0 3px 14px rgba(0,0,0,.8)">'+(window.SpoolLogo?SpoolLogo.html():'SPOOL CLUB')+'</div>'+
       '<div id="attract-title" style="font-weight:800;font-size:clamp(14px,min(3vw,4.2vh),30px);margin-top:.4vh"></div>'+
       '<div id="attract-sub" style="color:#9fb0c3;font-size:clamp(11px,min(2vw,2.8vh),19px)"></div>'+
     '</div>'+
@@ -502,7 +502,7 @@ function showSlide(){
   h+='</div>';
   slide.innerHTML=h;
   slide.style.display="flex";
-  el("attract-title").textContent="SPOOL CLUB — A DAILY TWIN-TURBO GARAGE";
+  el("attract-title").textContent="A R C A D E   D R A G   R A C I N G"; /* v231 concept subtitle, logo above carries both turbos */
   el("attract-sub").textContent="Scan the code or tap anywhere to race free";
   lap++;
   later(function(){ if(state!=="off") nextRace(); },SLIDE_MS);
