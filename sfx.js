@@ -13,9 +13,9 @@ function ensure(){
   if(!AC) return null;
   try{
    ctx=new AC();
-   master=ctx.createGain(); master.gain.value=1.0;
+   master=ctx.createGain(); master.gain.value=1.28 /* v227 arcade loud, compressor guards clipping */;
    var comp=ctx.createDynamicsCompressor();
-   comp.threshold.value=-16; comp.ratio.value=6; comp.attack.value=0.003; comp.release.value=0.16;
+   comp.threshold.value=-12; comp.ratio.value=6; comp.attack.value=0.003; comp.release.value=0.16;
    master.connect(comp); comp.connect(ctx.destination);
   }catch(e){ ctx=null; return null; }
  }
@@ -55,7 +55,7 @@ function noise(dur,peak,ftype,f0,f1,delay,q){
  return true;
 }
 var S={
- version:224,
+ version:227,
  unlock:function(){ var c=ensure(); return c?c.state:"none"; },
  // menu click: short filtered tick, throttled so mash-clicks stay classy
  click:function(){
