@@ -402,3 +402,12 @@ race-running, and CSS hard-offs ps-banner/ps-taunt/ps-tune once
 racing in both index + pinkslip injectors. Rich staging kept,
 pass clean. Test diag/test-v4725.js 10/10. Still not 5/5;
 screenshots gated, owner phone verdict governs.
+
+v4749 nothing blocks: system pills audited — gamepad-connected
+pill (top-center, z296, 4.2s) could land over lane plates mid-pass,
+now deferred until race ends + index belt hides it racing; offline
+pill (top-right, z300) over Lane 2 plate hidden race-live in xbox.js
++ index, returns after; CONTINUE pill .92 -> .62 translucent.
+Kept (makes sense): plates read, dash/RPM, tree staging, SHIFT cue,
+4-button deck. Test diag/test-v4749.js 9/9. Still not 5/5;
+screenshots gated, owner phone verdict governs.

@@ -1136,6 +1136,8 @@ body.race-running #drag-scene>div:has(>#dt1){opacity:.16!important;transition:op
 body:not(.race-running) #drag-scene>div:has(>#dt1){opacity:1!important}
 /* v4725 nothing blocks: Crew Bracket banner/taunt/tuning hard-off once racing (staging detection lagged through LAUNCH) */
 body.race-running #ps-banner,body.race-running #ps-taunt,body.race-running #ps-tune{display:none!important}
+/* v4749 nothing blocks: system pills never cover lane plates mid-pass */
+body.race-live #xb-offline,body.race-live #spool-pad-note{display:none!important}
 </style></head>
 <body>
 <a class="skip-link" href="#drop-card" data-goto="drop">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
@@ -1336,7 +1338,7 @@ body.race-running #ps-banner,body.race-running #ps-taunt,body.race-running #ps-t
 <script src="logo.js?v=4269"></script>
 <script src="cars.js?v=289"></script>
 <script src="physics.js?v=289"></script>
-<script src="arcade.js?v=4725"></script>
+<script src="arcade.js?v=4749"></script>
 <script>
 (function(){
  "use strict";
@@ -4636,11 +4638,11 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="attract.js?v=4437"></script>
 <script src="polish.js?v=289"></script>
 <script src="racefs.js?v=4725"></script>
-<script src="xbox.js?v=4269"></script>
+<script src="xbox.js?v=4749"></script>
 <script src="music.js?v=289"></script>
 <script src="sfx.js?v=289"></script>
 <script src="device.js?v=289"></script>
-<script src="store.js?v=4269"></script>
+<script src="store.js?v=4749"></script>
 <script src="panel.js?v=4269"></script>
 <script src="pinkslip.js?v=4725"></script>
 <script src="cycles.js?v=4269"></script>

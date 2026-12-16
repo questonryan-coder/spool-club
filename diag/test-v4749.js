@@ -1,0 +1,12 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),st=fs.readFileSync('store.js','utf8'),xb=fs.readFileSync('xbox.js','utf8'),ar=fs.readFileSync('arcade.js','utf8');
+ok(sw.includes('spoolclub-v4749'),'sw v4749');
+ok(st.includes('v4749 nothing blocks')&&st.includes('race-live')&&st.includes('spool-pad-note'),'gamepad pill deferred racing');
+ok(xb.includes('body.race-live #xb-offline{display:none!important}'),'offline pill hidden racing');
+ok(idx.includes('body.race-live #xb-offline,body.race-live #spool-pad-note{display:none!important}'),'index belt system pills');
+ok(ar.includes('rgba(5,8,14,.62)')&&!ar.includes('#arcade-continue{position:fixed;z-index:98;left:50%;transform:translateX(-50%);bottom:calc(var(--cab-h,120px) + 14px);background:rgba(5,8,14,.92)'),'continue translucent');
+ok(['arcade','store','xbox'].every(s=>idx.includes(s+'.js?v=4749')&&sw.includes(s+'.js?v=4749')),'cache bust');
+ok(idx.includes('#46536d')&&!idx.includes('#47496d'),'flood pole intact');
+ok(idx.includes('body.race-running #drag-scene>div:has(>#dt1){opacity:.16!important'),'tree ghost retained');
+ok(!/pink[- ]slip/i.test((idx+st+xb+ar).replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

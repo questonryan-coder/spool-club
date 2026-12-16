@@ -27,10 +27,11 @@ var css=[
 "#xb-toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,140%);z-index:300;background:#101827;border:2px solid #f5c542;border-radius:16px;padding:14px 22px;color:#fff;font-weight:800;font-size:17px;box-shadow:0 12px 40px rgba(0,0,0,.6);transition:transform .35s ease;max-width:92vw;text-align:center}",
 "#xb-toast.show{transform:translate(-50%,0)}",
 "#xb-toast small{display:block;color:#f5c542;font-weight:700;font-size:13px;letter-spacing:.12em}",
-"#xb-offline{position:fixed;top:10px;right:10px;z-index:300;background:#3a2a05;border:1px solid #f5c542;color:#ffd97a;border-radius:999px;padding:6px 14px;font-weight:800;font-size:13px;display:none}",
+"#xb-offline{position:fixed;top:10px;right:10px;z-index:300;background:rgba(58,42,5,.72);border:1px solid #f5c542;color:#ffd97a;border-radius:999px;padding:6px 14px;font-weight:800;font-size:13px;display:none}",
 "#xb-bar{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));z-index:290;display:flex;gap:8px;flex-wrap:wrap;max-width:96vw}",
 "#xb-bar button{background:#101827;border:1px solid #3a4a6b;color:#dbe7ff;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:800;cursor:pointer}",
 "body.race-fs #xb-bar{display:none!important}",
+"body.race-live #xb-offline{display:none!important}" /* v4749 nothing blocks: offline pill never covers Lane 2 plate mid-pass, returns after */,
 "body.xb-console .xb-extpay{display:none!important}"
 ].join("\n");
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);

@@ -17,8 +17,10 @@ document.addEventListener("keydown",function(e){
   }
 });
 window.addEventListener("gamepadconnected",function(e){
-  var d=document.createElement("div");d.setAttribute("role","status");
-  d.style.cssText="position:fixed;left:50%;transform:translateX(-50%);top:12px;z-index:296;background:#101827;border:1px solid #f5c542;color:#fff;border-radius:999px;padding:8px 16px;font-weight:800;font-size:13px";
+  /* v4749 nothing blocks: pad pill never lands over lane plates mid-pass; defer till race ends */
+  if(document.body&&document.body.classList.contains("race-live")){var _tries=0;var _wait=setInterval(function(){if(!document.body.classList.contains("race-live")||++_tries>60){clearInterval(_wait);if(_tries<=60)window.dispatchEvent(new Event("gamepadconnected"));}},500);return;}
+  var d=document.createElement("div");d.id="spool-pad-note";d.setAttribute("role","status");
+  d.style.cssText="position:fixed;left:50%;transform:translateX(-50%);top:12px;z-index:296;background:rgba(16,24,39,.72);border:1px solid #f5c542;color:#fff;border-radius:999px;padding:8px 16px;font-weight:800;font-size:13px";
   d.textContent="🎮 Controller connected — D-pad + A to navigate, SPACE/A to shift";
   document.body.appendChild(d);setTimeout(function(){d.remove();},4200);
 });
