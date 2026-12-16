@@ -1,5 +1,9 @@
-// Spool Club v144 classic phone race (pre-v126 layout restored on phones;
-// fullscreen deck kept for desktop/TV/kiosk) + fullscreen race race + control deck + wheel/controller/keyboard.
+// Spool Club v192 fullscreen POPOUT race: opt-in button on every device
+// (phone/tablet/laptop/TV/kiosk) lifts ONLY the race — scene, HUD, cabinet
+// panel, EXIT — into a separate full-viewport surface, native fullscreen
+// where allowed, CSS popout fallback (iPhone/itch iframe). CrazyGames
+// prohibits custom fullscreen: detected and fully neutralized there.
+// Store shell is already a window: popout layout only, no OS request.
 // v130 laptop fix: v126 positioned buttons with stylesheet widths, but the
 // buttons carry inline width:100% — inline beats stylesheet, so NITROUS
 // stretched full-width across the bottom and buried SHIFT, and the timeslip
@@ -12,12 +16,14 @@
 (function(){
 "use strict";
 var KIOSK=/[?&](kiosk|attract)=1/.test(location.search);
-// v144 owner verdict Dec 14: "was better on phone before" (pre-v126). Phones
-// get the classic stacked race from index.html: scene / progress / dash /
-// rpm / controls / msg / full-width STAGE-SHIFT, NITROUS below. No fullscreen
-// deck, no EXIT RACE, no keyboard hints, no orientation lock on phones.
+// v192 platform rules: CrazyGames = no custom fullscreen button/request ever.
+var CG=/crazygames/i.test(location.hostname||"")||/[?&](crazygames=1|source=crazygames)/i.test(location.search||"")||!!window.CrazyGames;
+var STORE=/[?&](store|console|xbox)=1/.test(location.search||"")||/[?&]source=store/.test(location.search||"");
+// v144 classic phone race remains the DEFAULT on phones; v192 popout is
+// opt-in via the button (owner Dec 15: popout separate from rest of club).
+// No forced orientation lock on portrait phones.
 function isPhone(){try{return matchMedia("(pointer:coarse)").matches&&Math.min(screen.width||999,screen.height||999)<600;}catch(e){return false;}}
-var exitTimer=null, padPrev=[], padRaf=null;
+var exitTimer=null, padPrev=[], padRaf=null, nativeFs=false;
 var st=document.createElement("style");
 st.textContent=[
 // v143 phone fix (owner screenshots Dec 14): portrait race squeezed to a
@@ -29,8 +35,8 @@ st.textContent=[
 // in-flow grid row, hints only on fine-pointer hover devices, dash/tach
 // shrink to fit, button labels short and centered in a deck that always fits.
 "body.race-fs{overflow:hidden}",
-"@media (pointer:coarse) and (max-width:600px), (pointer:coarse) and (max-height:600px) and (orientation:landscape){#fs-toggle{display:none!important}}",
-"body.race-fs #jumpbar{display:none!important}",
+"body.race-fs #jumpbar,body.race-fs #xb-bar,body.race-fs #dev-keys,body.race-fs #dev-keys-panel,body.race-fs #store-note,body.race-fs #install-btn{display:none!important}",
+"body.race-fs #cab-panel{z-index:97!important}",
 "#fs-toggle{background:#0d1015;border:1px solid #f5c542;color:#f5c542;font-weight:800;border-radius:10px;min-height:44px;padding:6px 14px;cursor:pointer;margin:0 0 10px;max-width:100%}",
 "#fs-exit{display:none;grid-area:exit;justify-self:end;position:static;box-sizing:border-box;max-width:100%;white-space:nowrap;background:rgba(13,16,21,.88);border:1px solid #f5c542;color:#f5c542;font-weight:800;border-radius:10px;min-height:40px;padding:6px 14px;margin:0;cursor:pointer}" /* v170 EXIT never clipped */,
 "body.race-fs #fs-exit{display:block!important}",
@@ -80,9 +86,10 @@ function tag(){
   hint.innerHTML="<b>SPACE / ↑ / Q</b> SHIFT (burnout · launch · shift) &nbsp;·&nbsp; <b>N / → / A</b> NITROUS &nbsp;·&nbsp; <b>ENTER</b> start / rematch &nbsp;·&nbsp; <b>↑↓ / W S</b> select &nbsp;·&nbsp; <b>ESC</b> back &nbsp;·&nbsp; ⌨ Keys button rebinds everything &nbsp;·&nbsp; controller A=SHIFT B=NITROUS";
   db.appendChild(hint);
  }
- if(!el("fs-toggle")&&card&&card.parentElement){
+ if(!CG&&!el("fs-toggle")&&card&&card.parentElement){
   var b=document.createElement("button"); b.id="fs-toggle"; b.type="button";
-  b.textContent=(window.matchMedia&&matchMedia("(pointer:coarse)").matches)?"⛶ FULLSCREEN RACE — tap to shift, tap NITROUS in the orange window":"⛶ FULLSCREEN RACE — SPACE shift · N nitrous · wheel / controller ready";
+  b.setAttribute("aria-label","Pop out the race fullscreen, separate from the rest of Spool Club");
+  b.textContent=STORE?"⛶ POPOUT RACE — race fills the screen, EXIT returns to the club":((window.matchMedia&&matchMedia("(pointer:coarse)").matches)?"⛶ POPOUT FULLSCREEN RACE — race only, EXIT returns to the club":"⛶ POPOUT FULLSCREEN RACE — SPACE shift · N nitrous · ESC exit");
   b.addEventListener("click",function(){enter(true);});
   card.parentElement.insertBefore(b,card);
  }
@@ -94,19 +101,27 @@ function tag(){
  // classic phone layout keeps the full NITROUS label; deck shortens in enter()
 }
 function enter(requestFs){
- if(isPhone()&&!KIOSK)return; // classic phone race, never the deck
+ if(CG)return false; // CrazyGames: custom fullscreen prohibited, neutralized
  tag();
  var nb=el("nos-btn"); if(nb&&/one shot/.test(nb.textContent||""))nb.textContent="\u{1F525} NITROUS"; document.body.classList.add("race-fs"); document.body.classList.remove("race-done");
  if(exitTimer){clearTimeout(exitTimer);exitTimer=null;}
- if(requestFs||KIOSK){
-  try{var p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); if(p&&p.catch)p.catch(function(){});}catch(e){}
-  try{if(screen.orientation&&screen.orientation.lock){var q=screen.orientation.lock("landscape"); if(q&&q.catch)q.catch(function(){});}}catch(e){}
+ if((requestFs||KIOSK)&&!STORE){
+  // Native fullscreen where allowed; rejection (iPhone Safari, iframe
+  // without allow) leaves the CSS popout filling the viewport — same race.
+  try{var p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen({navigationUI:"hide"}); if(p&&p.then)p.then(function(){nativeFs=true;}).catch(function(){}); else if(document.fullscreenElement)nativeFs=true;}catch(e){
+   try{var p2=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); if(p2&&p2.catch)p2.catch(function(){});}catch(e2){}
+  }
+  // Landscape lock only for landscape/kiosk surfaces, never portrait phones.
+  try{if((KIOSK||window.innerWidth>=window.innerHeight)&&screen.orientation&&screen.orientation.lock){var q=screen.orientation.lock("landscape"); if(q&&q.catch)q.catch(function(){});}}catch(e){}
  }
+ var x=el("fs-exit"); if(x&&x.focus&&!isPhone())x.focus({preventScroll:true});
+ return true;
 }
 function exit(){
  var nb=el("nos-btn"); if(nb&&nb.textContent.trim()==="\u{1F525} NITROUS")nb.textContent="\u{1F525} NITROUS \u2014 one shot, fire in the orange window";
  document.body.classList.remove("race-fs"); document.body.classList.remove("race-done");
  if(exitTimer){clearTimeout(exitTimer);exitTimer=null;}
+ nativeFs=false;
  try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();}catch(e){}
  try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(e){}
 }
@@ -158,6 +173,11 @@ function boot(){
  document.addEventListener("keyup",function(e){
   if(isFs()&&e.code==="Space"){e.preventDefault();e.stopImmediatePropagation();}
  },true);
+ document.addEventListener("fullscreenchange",function(){
+  // Browser/OS exit (Esc, gesture) closes the popout too — one surface.
+  if(nativeFs&&!document.fullscreenElement&&isFs())exit();
+  if(document.fullscreenElement)nativeFs=true;
+ });
  window.addEventListener("gamepadconnected",function(){if(!padRaf)padLoop();});
  if(navigator.getGamepads&&navigator.getGamepads().some(Boolean))padLoop();
 }
@@ -181,5 +201,5 @@ function padLoop(){
  }
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
-window.__spoolRaceFs={version:170,enter:enter,exit:exit,isFs:isFs,kiosk:KIOSK,isPhone:isPhone};
+window.__spoolRaceFs={version:192,enter:enter,exit:exit,isFs:isFs,kiosk:KIOSK,isPhone:isPhone,crazyGames:CG,store:STORE};
 })();

@@ -37,8 +37,8 @@ var sel=document.getElementById("sr-car"),stage=document.getElementById("sr-stag
  badge=document.getElementById("sr-badge"),deg=document.getElementById("sr-deg");
 sel.value=String(idx);
 function frames(c){
- var front="art/front/"+c.id+".webp?v=191", side=(c.sideArt||"art/side/"+c.id+".webp").split("?")[0]+"?v=191",
-     rear="art/rear/"+c.id+".webp?v=191", hero=c.art;
+ var front="art/front/"+c.id+".webp?v=192", side=(c.sideArt||"art/side/"+c.id+".webp").split("?")[0]+"?v=192",
+     rear="art/rear/"+c.id+".webp?v=192", hero=c.art;
  return [{src:front,label:"FRONT 3/4",flip:1},{src:hero,label:"⭐ HERO · MERCH ANGLE",flip:1},
          {src:side,label:"SIDE",flip:1},{src:rear,label:"REAR 3/4",flip:1},
          {src:rear,label:"REAR 3/4",flip:-1},{src:side,label:"SIDE",flip:-1},
