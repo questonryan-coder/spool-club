@@ -376,3 +376,13 @@ gradient .94 -> .66 translucent instruments; popout toggle .94 ->
 Kept (makes sense): lane plates, dash/RPM read, tree staging,
 SHIFT cue, 4-button deck. Test diag/test-v4653.js 8/8. Still not
 5/5; screenshots gated, owner phone verdict governs.
+
+v4677 nothing blocks: lane plates .82/.80 -> .60 translucent both
+views (crowd/sky/horizon show through, ET/MPH read kept), rear
+billboards .95 -> .62, speed lines .55/.42 -> .36/.27 faint across
+lanes, scene inset vignette 60px/.35 -> 34px/.20, dragpop .8 -> .72,
+deck shadow -14px/34px/.6 -> -6px/18px/.35 in panel.js + pinkslip.js
+injectors (index override could not beat them). Kept (makes sense):
+plates read, dash/RPM, tree staging, SHIFT cue, 4-button deck.
+Test diag/test-v4677.js 10/10. Still not 5/5; screenshots gated,
+owner phone verdict governs.

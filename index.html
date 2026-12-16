@@ -1128,6 +1128,9 @@ body.race-live #drag-dash,body.race-fs #drag-dash{background:linear-gradient(135
 body.race-live #fs-toggle{opacity:.45!important;background:rgba(8,10,15,.5)!important} /* v4653 popout ghost during pass */
 body.race-live #fs-toggle:hover,body.race-live #fs-toggle:focus-visible{opacity:1!important}
 .dragpop{opacity:.8!important;text-shadow:0 2px 10px rgba(0,0,0,.7)!important} /* v4653 pop lighter over far lane */
+/* v4677 nothing blocks: scene vignette + pop ghost */
+body.race-live #drag-scene,body.race-fs #drag-scene{box-shadow:inset 0 0 34px rgba(0,0,0,.20)!important} /* v4677 scene vignette light, lane edges clear */
+.dragpop{opacity:.72!important} /* v4677 pop ghost over far lane */
 </style></head>
 <body>
 <a class="skip-link" href="#drop-card" data-goto="drop">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
@@ -1328,7 +1331,7 @@ body.race-live #fs-toggle:hover,body.race-live #fs-toggle:focus-visible{opacity:
 <script src="logo.js?v=4269"></script>
 <script src="cars.js?v=289"></script>
 <script src="physics.js?v=289"></script>
-<script src="arcade.js?v=4653"></script>
+<script src="arcade.js?v=4677"></script>
 <script>
 (function(){
  "use strict";
@@ -2590,7 +2593,7 @@ body.race-live #fs-toggle:hover,body.race-live #fs-toggle:focus-visible{opacity:
     function _dashClear(_x,_w,_cx){return _x+_w<_cx-_fzW*1.02||_x>_cx-_fzW*0.30;} /* v4293 dash masked near flame */
     for(var _dx=_dashOff-92;_dx<W+92;_dx+=92){if(_dashClear(_dx,46,_fzRiv))g.fillRect(_dx,_midY+9,46,3);if(_dashClear(_dx+30,52,_fzCx))g.fillRect(_dx+30,H-7,52,3);}
     /* v228 c09 cones outside lanes */ var _co2=-((px*13)%170);for(var _cn=_co2-170;_cn<W+170;_cn+=170){g.fillStyle="rgba(0,0,0,.45)";g.beginPath();g.ellipse(_cn+6,_trackY+11,8,2,0,0,7);g.fill();var _cng=g.createLinearGradient(_cn,0,_cn+12,0);_cng.addColorStop(0,"#c94f08");_cng.addColorStop(.45,"#ff8a2a");_cng.addColorStop(1,"#8a3405");g.fillStyle=_cng;g.beginPath();g.moveTo(_cn,_trackY+10);g.lineTo(_cn+6,_trackY-2);g.lineTo(_cn+12,_trackY+10);g.closePath();g.fill();g.fillStyle="rgba(255,255,255,.92)";g.fillRect(_cn+3.4,_trackY+4,5.2,2.4);} /* v4389 cones shaded + shadow */
-    if(!REDUCED&&mph>18){g.strokeStyle=mph>70?"rgba(255,210,90,.55)":"rgba(140,210,255,.42)";g.lineWidth=mph>70?2.6:1.8;for(var _st=0;_st<22;_st++) /* v227 arcade speed lines */{var _sy=_trackY+((_st*53+tsec*(180+mph*4))%(H-_trackY));var _sx2=W-((_st*173+tsec*(420+mph*9))%(W+220));var _slg=g.createLinearGradient(_sx2,0,_sx2+46+mph*.9,0);_slg.addColorStop(0,"rgba(255,255,255,0)");_slg.addColorStop(1,mph>70?"rgba(255,210,90,.55)":"rgba(140,210,255,.42)");g.strokeStyle=_slg;g.beginPath();g.moveTo(_sx2,_sy);g.lineTo(_sx2+46+mph*.9,_sy);g.stroke(); /* v4389 speed line gradient fade, no hard tail */}}
+    if(!REDUCED&&mph>18){g.strokeStyle=mph>70?"rgba(255,210,90,.36)":"rgba(140,210,255,.27)" /* v4677 speed lines faint, never streak over cars */;g.lineWidth=mph>70?2.6:1.8;for(var _st=0;_st<22;_st++) /* v227 arcade speed lines */{var _sy=_trackY+((_st*53+tsec*(180+mph*4))%(H-_trackY));var _sx2=W-((_st*173+tsec*(420+mph*9))%(W+220));var _slg=g.createLinearGradient(_sx2,0,_sx2+46+mph*.9,0);_slg.addColorStop(0,"rgba(255,255,255,0)");_slg.addColorStop(1,mph>70?"rgba(255,210,90,.36)":"rgba(140,210,255,.27)" /* v4677 speed lines faint, never streak over cars */);g.strokeStyle=_slg;g.beginPath();g.moveTo(_sx2,_sy);g.lineTo(_sx2+46+mph*.9,_sy);g.stroke(); /* v4389 speed line gradient fade, no hard tail */}}
     // camera: player anchored, gap in real lengths (4.6m) readable
     var _youCx=W*(tallScene?0.44:0.36), _gapScale=Math.max(6,Math.min(12,W/72)); /* v225 gap scale fits stage width */
     function _gapPx(_wx){return Math.max(-W*.52,Math.min(W*.58,(_wx-px)*_gapScale));}
@@ -2764,7 +2767,7 @@ body.race-live #fs-toggle:hover,body.race-live #fs-toggle:focus-visible{opacity:
     function _plate(_x,_right,_lane,_car,_et,_mph2,_col,_bar,_prog){
      var _cut=16;g.save();g.beginPath();
      g.moveTo(_x+(_right?_pw:0),6);g.lineTo(_x+(_right?0:_pw-_cut),6);g.lineTo(_x+(_right?0:_pw),6+_ph*.55);g.lineTo(_x+(_right?_cut:_pw),6+_ph);g.lineTo(_x+(_right?_pw:0),6+_ph);g.closePath();
-     g.fillStyle="rgba(5,8,14,.82)";var _lead=(_lane==="LANE 1"?px>rx+2.3:rx>px+2.3);g.fill(); /* v3421 plate glow via stroke, no animated shadowBlur */g.strokeStyle=_col;g.lineWidth=_lead?2.6:1.8;g.stroke();g.clip(); /* v228 c15 leader plate glow */
+     g.fillStyle="rgba(5,8,14,.60)"; /* v4677 plate translucent, crowd/sky show through */ var _lead=(_lane==="LANE 1"?px>rx+2.3:rx>px+2.3);g.fill(); /* v3421 plate glow via stroke, no animated shadowBlur */g.strokeStyle=_col;g.lineWidth=_lead?2.6:1.8;g.stroke();g.clip(); /* v228 c15 leader plate glow */
      var _bh2=16;g.fillStyle="rgba(255,255,255,.10)";g.fillRect(_x,6+_ph-_bh2,_pw,_bh2);g.fillStyle=_bar;g.fillRect(_x,6+_ph-_bh2,_pw*Math.max(0,Math.min(1,_prog||0)),_bh2);
      g.fillStyle="rgba(255,255,255,.35)";g.fillRect(_x,6,_pw,1.6);
      var _tickX=_x+_pw*Math.max(0,Math.min(1,_prog||0));g.fillStyle="#fff";g.beginPath();g.moveTo(_tickX,6+_ph-_bh2-3);g.lineTo(_tickX+4,6+_ph-_bh2+2);g.lineTo(_tickX-4,6+_ph-_bh2+2);g.closePath();g.fill();
@@ -2846,7 +2849,7 @@ body.race-live #fs-toggle:hover,body.race-live #fs-toggle:focus-visible{opacity:
     for(var _fp2=0;_fp2<7;_fp2++){ var _ft3=_fp2/6,_fx2=_outX+(_inX-_outX)*_ft3,_fy4=_crowdBot+(_hz-4-_crowdBot)*_ft3;
      g.beginPath(); g.moveTo(_fx2,_fy4); g.lineTo(_fx2,_fy4-22*(1-_ft3*0.7)); g.stroke(); }
     if(W>560){ var _bbx=_vx+_sd*W*0.235,_bby=_hz-H*0.115,_bbw=W*0.055,_bbh=H*0.045;
-     g.fillStyle=_sd<0?"rgba(30,70,140,.95)":"rgba(150,60,20,.95)"; g.fillRect(_bbx-_bbw/2,_bby,_bbw,_bbh);
+     g.fillStyle=_sd<0?"rgba(30,70,140,.62)":"rgba(150,60,20,.62)"; /* v4677 billboard translucent, horizon/cars show through */ g.fillRect(_bbx-_bbw/2,_bby,_bbw,_bbh);
      g.strokeStyle=_sd<0?"rgba(80,190,255,.95)":"rgba(255,46,166,.95)"; g.lineWidth=1.4; g.strokeRect(_bbx-_bbw/2,_bby,_bbw,_bbh); /* v4413 billboard neon brand */
      g.fillStyle="rgba(255,244,214,.95)"; g.font="900 "+Math.max(6,H*0.02)+"px system-ui,sans-serif"; g.textAlign="center";
      if(_sd<0)g.fillText("BOOST",_bbx,_bby+_bbh*0.68);else if(window.SpoolLogo)SpoolLogo.draw(g,_bbx,_bby+_bbh*0.72,Math.max(6,H*0.02),{club:false}); /* v212 both O turbos billboard */ g.textAlign="left"; }
@@ -3222,7 +3225,7 @@ body.race-live #fs-toggle:hover,body.race-live #fs-toggle:focus-visible{opacity:
      g.moveTo(_x+(_right?_pw:0),6); g.lineTo(_x+(_right?0:_pw-_cut),6);
      g.lineTo(_x+(_right?0:_pw),6+_ph*0.55); g.lineTo(_x+(_right?_cut:_pw),6+_ph);
      g.lineTo(_x+(_right?_pw:0),6+_ph); g.closePath();
-     g.fillStyle="rgba(5,8,14,.8)"; /* v4557 plate translucent */ g.fill(); g.shadowBlur=0; /* i65 plate shadow */
+     g.fillStyle="rgba(5,8,14,.60)"; /* v4677 rear plate translucent, horizon shows through */ g.fill(); g.shadowBlur=0; /* i65 plate shadow */
      g.strokeStyle=_col; g.lineWidth=1.8; g.stroke(); g.clip();
      var _bh=16; g.fillStyle="rgba(255,255,255,.10)"; /* i66 plate progress track */ g.fillRect(_x,6+_ph-_bh,_pw,_bh); g.fillStyle=_bar; g.fillRect(_x,6+_ph-_bh,_pw*Math.max(0,Math.min(1,_prog||0)),_bh); /* v208 plate bar = race progress like target */
      g.fillStyle="rgba(255,255,255,.35)"; g.fillRect(_x,6,_pw,1.6); /* v209 pass10 plate bevel */
@@ -4627,14 +4630,14 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="leaderboard.js?v=289"></script>
 <script src="attract.js?v=4437"></script>
 <script src="polish.js?v=289"></script>
-<script src="racefs.js?v=4653"></script>
+<script src="racefs.js?v=4677"></script>
 <script src="xbox.js?v=4269"></script>
 <script src="music.js?v=289"></script>
 <script src="sfx.js?v=289"></script>
 <script src="device.js?v=289"></script>
 <script src="store.js?v=4269"></script>
 <script src="panel.js?v=4269"></script>
-<script src="pinkslip.js?v=4653"></script>
+<script src="pinkslip.js?v=4677"></script>
 <script src="cycles.js?v=4269"></script>
 <script src="showroom.js?v=4269"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */

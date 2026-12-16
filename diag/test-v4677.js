@@ -1,0 +1,13 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),panel=fs.readFileSync('panel.js','utf8'),ps=fs.readFileSync('pinkslip.js','utf8');
+ok(sw.includes('spoolclub-v4677'),'sw v4677');
+ok((idx.match(/rgba\(5,8,14,\.60\)/g)||[]).length>=2&&idx.includes('v4677 plate translucent')&&idx.includes('v4677 rear plate translucent'),'plates translucent both views');
+ok(idx.includes('v4677 billboard translucent')&&idx.includes('rgba(30,70,140,.62)'),'billboards translucent');
+ok(idx.includes('v4677 speed lines faint')&&!idx.includes('rgba(255,210,90,.55)'),'speed lines faint');
+ok(idx.includes('v4677 scene vignette light')&&idx.includes('inset 0 0 34px rgba(0,0,0,.20)'),'scene vignette light');
+ok(idx.includes('.dragpop{opacity:.72!important}'),'pop ghost');
+ok(panel.includes('box-shadow:0 -6px 18px rgba(0,0,0,.35)')&&ps.includes('box-shadow:0 -6px 18px rgba(0,0,0,.35)'),'deck shadow light both injectors');
+ok(['arcade','racefs','pinkslip'].every(s=>idx.includes(s+'.js?v=4677')&&sw.includes(s+'.js?v=4677')),'cache bust');
+ok(idx.includes('#46536d')&&!idx.includes('#46776d'),'flood pole color intact');
+ok(!/pink[- ]slip/i.test(idx.replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);
