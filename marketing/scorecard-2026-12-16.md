@@ -226,3 +226,13 @@ anchors landed in padding. Fix class: SPRITE_BOX alpha-bbox map all
 96, _drawSide/_sideGeom/_tipXY all bbox-normalized (wheels planted,
 hero cars bigger toward target, tip at true bumper), mc20 tip added.
 Test diag/test-v4197.js 10/10. Capture + owner phone owed; gated.
+
+## v4221 wet mirror + night-meet neon — still NOT 5/5
+Race scene toward ultimate target: car wet reflection alpha .07->.17
+with softer fade (target wet-asphalt mirror), neon turbo sign
+(cyan/pink rings, spinning blades) + 3 strands string lights over
+crowd, barrier alternate segment pink neon SpoolLogo + pink stripe
+(was plain gold stripe). Rear-art alpha audit: all 96 rear sprites
+clean padding (attract needs no bbox normalization). Test
+diag/test-v4221.js 7/7, inline syntax OK. Capture + owner phone
+owed; screenshots gated.

@@ -1,0 +1,10 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
+ok(sw.includes('spoolclub-v4221'),'sw v4221');
+ok(idx.includes('v4221 wet mirror reflection'),'wet reflection stronger');
+ok(idx.includes('alpha*.17'),'reflection alpha .17');
+ok(idx.includes('v4221 night-meet neon turbo sign'),'neon turbo sign race scene');
+ok(idx.includes('string lights'),'string lights');
+ok(idx.includes('v4221 pink neon brand barrier'),'pink neon barrier logo');
+ok(!/pink[- ]slip/i.test(idx.replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);
