@@ -386,7 +386,43 @@ function ladderHTML(){
  '<div style="height:16px;background:#1a2233;border:2px solid #2a3342;border-radius:999px;overflow:hidden;max-width:460px;margin:8px auto"><div style="height:100%;width:'+pct+'%;background:linear-gradient(90deg,#37e6ff,#ff2ea6,#ffd23f)"></div></div>'+
  '<div class="cy-note">'+(next?pct+'% to <b>'+next[1]+'</b> ('+next[0]+' pts) — wins, titles, streaks, combos, callouts all pay.':'Top of the ladder. Defend the crown, champ 👑')+'</div>';
 }
-function cardHTML(){ return themeHTML()+voteHTML()+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+ttHTML()+dialHTML()+crewHTML()+shiftHTML()+trophyHTML()+missionHTML()+passLogHTML()+rivalryHTML()+goalsHTML()+coachHTML()+calloutHTML()+ladderHTML(); }
+
+/* v251 PERSONAL BEST BOARD — fastest pass per car in your log */
+function pbHTML(){
+ var log=S.passLog||{}, best={};
+ (S.passLog||[]).forEach(function(r){ if(r.car&&(!best[r.car]||r.et<best[r.car].et)) best[r.car]=r; });
+ var cars=Object.keys(best).sort(function(a,b){return best[a].et-best[b].et;});
+ if(!cars.length) return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#37e6ff">⏱️ PERSONAL BESTS</div><div class="cy-note">Your fastest pass in every car lands here.</div>';
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#37e6ff">⏱️ PERSONAL BESTS</div>'+
+ '<div style="text-align:left;max-width:460px;margin:8px auto">'+cars.slice(0,5).map(function(c,i){var r=best[c];
+  return '<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 2px;border-top:1px solid rgba(127,150,180,.25)"><span>'+(i===0?'👑 ':'')+esc(c)+'</span><b>'+Number(r.et).toFixed(2)+'s @ '+Math.round(r.mph||0)+' mph</b></div>';}).join("")+'</div>';
+}
+/* v252 TONIGHT'S CARD — theme + mission + callout, one fight card */
+function tonightHTML(){
+ var th=THEMES[(new Date().getDate()+new Date().getMonth())%THEMES.length];
+ var m=MISSIONS[(new Date().getDate()+new Date().getMonth()*3)%MISSIONS.length];
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ff7e47">🌙 TONIGHT\'S FIGHT CARD</div>'+
+ '<div class="cy-note">Look: <b>'+th.n+'</b><br>Mission: <b>'+m.t+'</b> — '+m.d+'<br>'+
+ (S.callout?'Main event: <b style="color:#ff2ea6">YOU vs '+esc(S.callout)+'</b> 📣':'Main event: open — call somebody out.')+'</div>'+
+ '<button type="button" class="cy-go" id="cy-tonight-all">WEAR TONIGHT\'S LOOK</button>';
+}
+/* v253 BRAG SLIP — copy your card, paste it anywhere */
+function bragHTML(){
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ffd23f">📋 BRAG SLIP</div>'+
+ '<div class="cy-note">Copy your fight card — ladder, bests, grudges — and paste it anywhere.</div>'+
+ '<button type="button" id="cy-brag">COPY MY BRAG SLIP</button><div class="cy-note" id="cy-brag-msg" aria-live="polite"></div>';
+}
+function bragText(){
+ var log=S.passLog||[], best=log.length?Math.min.apply(null,log.map(function(r){return r.et;})):null;
+ var rec=S.rivalry||{}, w=0,l=0; Object.keys(rec).forEach(function(n){w+=rec[n].w;l+=rec[n].l;});
+ return "🏁 SPOOL CLUB — my fight card\n"+
+  (best?"⏱️ Best pass: "+best.toFixed(2)+"s\n":"")+
+  (S.bestRT?"🚦 Best reaction: "+S.bestRT.toFixed(3)+"s\n":"")+
+  "⚔️ Rivalries: "+w+"W–"+l+"L\n"+
+  "🎨 Look: "+((THEMES.filter(function(t){return t.id===(S.theme||"neon");})[0]||{}).n||"neon")+"\n"+
+  "Race me: spoolclubcars.com";
+}
+function cardHTML(){ return themeHTML()+voteHTML()+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+ttHTML()+dialHTML()+crewHTML()+shiftHTML()+trophyHTML()+missionHTML()+passLogHTML()+rivalryHTML()+goalsHTML()+coachHTML()+calloutHTML()+ladderHTML()+pbHTML()+tonightHTML()+bragHTML(); }
 function paintCard(force){
  var db=document.getElementById("drag-body"); if(!db) return;
  var card=document.getElementById("cy-card");
@@ -428,6 +464,13 @@ function paintCard(force){
      S.callout=b.getAttribute("data-callout"); save(); paintCard(true);
      var db2=document.getElementById("drag-body"); if(db2) db2.scrollIntoView({behavior:"smooth",block:"start"});
    }); });
+   var ta=card.querySelector("#cy-tonight-all");
+   if(ta) ta.addEventListener("click",function(){ applyTheme(THEMES[(new Date().getDate()+new Date().getMonth())%THEMES.length].id); paintCard(true); });
+   var bg=card.querySelector("#cy-brag");
+   if(bg) bg.addEventListener("click",function(){ var txt=bragText(),msg=document.getElementById("cy-brag-msg");
+     function done(){ if(msg) msg.textContent="📋 Copied! Paste it anywhere, champ."; }
+     if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done,function(){ if(msg) msg.textContent=txt; });
+     else if(msg) msg.textContent=txt; });
    var cc=card.querySelector("#cy-callout-clear");
    if(cc) cc.addEventListener("click",function(){ S.callout=""; save(); paintCard(true); }); }
 }
@@ -435,5 +478,5 @@ var raf=0;
 function soon(){ if(raf) return; raf=requestAnimationFrame(function(){ raf=0; paintCard(false); }); }
 if(window.MutationObserver) new MutationObserver(soon).observe(document.body,{childList:true,subtree:false});
 paintCard(false); setTimeout(function(){paintCard(false);},800);
-window.__spoolCycles={version:250,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
+window.__spoolCycles={version:253,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
 })();
