@@ -677,3 +677,13 @@ rule. Kept: conditions small/skill-wins, plates, dash/RPM,
 tree staging/ghost racing, SHIFT cue, 4-button deck. Test
 diag/test-v5325.js 12/12. Still not 5/5; screenshots gated,
 owner phone verdict governs.
+
+v5349 nothing blocks: dash (.92 gradient + heavy shadow),
+progress rail (.85), fs exit (.88), fs result msg (.96)
+audited. Now dash .78/.72, progress/exit .62, result msg
+.88, shadows lightened (index belt + racefs source, cache-
+bust racefs v5349). Kept (makes sense): dash/RPM read,
+progress rail, exit corner, result read, plates, tree
+staging/ghost racing, SHIFT cue, 4-button deck. Test
+diag/test-v5349.js 13/13. Still not 5/5; screenshots
+gated, owner phone verdict governs.

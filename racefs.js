@@ -39,7 +39,7 @@ st.textContent=[
 "body.race-fs #jumpbar,body.race-fs #xb-bar,body.race-fs #dev-keys,body.race-fs #dev-keys-panel,body.race-fs #store-note,body.race-fs #install-btn{display:none!important}",
 "body.race-fs #cab-panel{z-index:97!important}",
 "#fs-toggle{background:rgba(13,16,21,.62) /* v5085 popout toggle translucent slim, strip shows through */;backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid #f5c542;color:#f5c542;font-weight:800;border-radius:10px;min-height:44px;padding:6px 14px;cursor:pointer;margin:0 0 10px;max-width:100%}",
-"#fs-exit{display:none;grid-area:exit;justify-self:end;position:static;box-sizing:border-box;max-width:100%;white-space:nowrap;background:rgba(13,16,21,.88);border:1px solid #f5c542;color:#f5c542;font-weight:800;border-radius:10px;min-height:40px;padding:6px 14px;margin:0;cursor:pointer}" /* v170 EXIT never clipped */,
+"#fs-exit{display:none;grid-area:exit;justify-self:end;position:static;box-sizing:border-box;max-width:100%;white-space:nowrap;background:rgba(13,16,21,.62) /* v5349 exit translucent slim, strip shows through */;border:1px solid #f5c542;color:#f5c542;font-weight:800;border-radius:10px;min-height:40px;padding:6px 14px;margin:0;cursor:pointer}" /* v170 EXIT never clipped */,
 "body.race-fs #fs-exit{display:block!important}",
 "body.race-fs .race-card{position:fixed!important;inset:0!important;left:0!important;top:0!important;width:100vw!important;width:100dvw!important;height:100vh!important;height:100dvh!important;z-index:90!important;background:#05070d!important;border:0!important;border-radius:0!important;overflow:hidden!important;margin:0!important;max-width:none!important;min-width:0!important}",
 "body.race-fs .wrap{max-width:none!important}",

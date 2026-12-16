@@ -1216,6 +1216,11 @@ body.race-fs #fs-hint b{background:rgba(20,25,34,.62)!important;border-color:rgb
 .card{background:linear-gradient(180deg,rgba(23,27,36,.82),rgba(18,21,28,.78))!important}
 #modelinks a{background:rgba(13,16,21,.62)!important}
 header{box-shadow:0 -3px 12px rgba(245,197,66,.28)!important}
+/* v5349 nothing blocks: dash/progress/exit/result-msg translucent slim, strip shows through */
+body.race-live #drag-dash,body.race-fs #drag-dash{background:linear-gradient(135deg,rgba(16,20,28,.78),rgba(7,9,14,.72))!important;box-shadow:0 4px 12px rgba(0,0,0,.28)!important}
+#drag-progress{background:rgba(5,8,14,.62)!important}
+#fs-exit{background:rgba(13,16,21,.62)!important}
+body.race-fs.race-result #drag-body>#drag-msg,body.race-fs.race-done #drag-body>#drag-msg{background:rgba(6,9,16,.88)!important;box-shadow:0 4px 14px rgba(0,0,0,.28)!important}
 </style></head>
 <body>
 <a class="skip-link" href="#drop-card" data-goto="drop">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
@@ -4719,7 +4724,7 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="leaderboard.js?v=289"></script>
 <script src="attract.js?v=5109"></script>
 <script src="polish.js?v=4797"></script>
-<script src="racefs.js?v=5085"></script>
+<script src="racefs.js?v=5349"></script>
 <script src="xbox.js?v=4845"></script>
 <script src="music.js?v=4989"></script>
 <script src="sfx.js?v=289"></script>
