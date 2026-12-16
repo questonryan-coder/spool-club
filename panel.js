@@ -15,7 +15,7 @@ var css=[
 // keeps the stage. Same panel post-race (race-result + drag in view):
 // SELECT pair stays, SHIFT = RACE AGAIN, NITROUS dimmed.
 "#cab-panel{display:none;transform:none;transition:none}" /* v167 SHIFT target pinned: same fixed geometry live->result, never relocates */,
-"body.race-live #cab-panel,body.race-result.cab-inview #cab-panel{display:flex;position:fixed;left:0;right:0;bottom:0;height:var(--cab-h,248px);box-sizing:border-box;z-index:96;justify-content:center;gap:clamp(14px,4.5vw,64px);align-items:center;padding:8px max(20px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));background:linear-gradient(180deg,#2a3140 0%,#171c26 8%,#10141d 55%,#0a0d13 100%);border-top:3px solid #f5c542;box-shadow:0 -14px 34px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -18px 30px rgba(0,0,0,.55);pointer-events:none}",
+"body.race-live #cab-panel,body.race-result.cab-inview #cab-panel{display:flex;position:fixed;left:0;right:0;bottom:0;height:var(--cab-h,248px);box-sizing:border-box;z-index:96;justify-content:center;gap:clamp(14px,4.5vw,64px);align-items:center;padding:8px max(20px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));background:repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 6px,transparent 6px 12px),repeating-linear-gradient(-45deg,rgba(255,255,255,.02) 0 6px,transparent 6px 12px),linear-gradient(180deg,#2e3646 0%,#171c26 8%,#10141d 55%,#070a10 100%);border-top:3px solid #f5c542;box-shadow:0 -14px 34px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -18px 30px rgba(0,0,0,.55);pointer-events:none}",
 "#cab-panel::before{content:'SPOOL CLUB\A INSERT COIN \u00b7 1 CREDIT';white-space:pre;position:absolute;left:16px;bottom:10px;font-weight:900;letter-spacing:.14em;font-size:clamp(9px,1.5vw,14px);line-height:1.5;color:#e8ecf1;text-shadow:0 1px 0 rgba(0,0,0,.8);pointer-events:none}",
 "@media(max-width:760px){#cab-panel::before{display:none}}",
 "body.race-result #cab-panel::before{content:'SHIFT = RACE AGAIN'}",
@@ -24,7 +24,7 @@ var css=[
 "#cab-panel::after{content:'';position:absolute;inset:7px;border:1px solid rgba(245,198,66,.22);border-radius:14px;pointer-events:none}",
 ".cab-col{display:contents}",
 ".cab-unit{display:flex;flex-direction:column;align-items:center;gap:5px;pointer-events:auto;position:relative;z-index:1}",
-".cab-btn{width:var(--cab-btn,clamp(60px,16vw,92px));height:var(--cab-btn,clamp(60px,16vw,92px));border-radius:50%;border:0;cursor:pointer;position:relative;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;box-shadow:0 0 0 5px #111,0 0 0 7px #2c2c2c,0 10px 22px rgba(0,0,0,.65),inset 0 -10px 14px rgba(0,0,0,.4),inset 0 8px 12px rgba(255,255,255,.5);transition:transform .05s,box-shadow .05s;font-size:clamp(20px,5vw,30px);font-weight:900}",
+".cab-btn{width:var(--cab-btn,clamp(60px,16vw,92px));height:var(--cab-btn,clamp(60px,16vw,92px));border-radius:50%;border:0;cursor:pointer;position:relative;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;box-shadow:0 0 0 4px #0a0a0c,0 0 0 7px #9aa6b8,0 0 0 9px #232833,0 12px 24px rgba(0,0,0,.7),inset 0 -10px 14px rgba(0,0,0,.4),inset 0 8px 12px rgba(255,255,255,.5);transition:transform .05s,box-shadow .05s;font-size:clamp(20px,5vw,30px);font-weight:900}",
 ".cab-btn:active,.cab-btn.pressed{transform:translateY(4px) scale(.97);box-shadow:0 0 0 5px #111,0 0 0 7px #2c2c2c,0 3px 8px rgba(0,0,0,.65),inset 0 -4px 8px rgba(0,0,0,.45),inset 0 5px 8px rgba(255,255,255,.35)}",
 ".cab-btn:focus-visible{outline:4px solid #f5c542;outline-offset:12px}",
 ".cab-blue{background:radial-gradient(circle at 38% 30%,#7cc4ff,#1e7fe0 55%,#0b4d8f);color:#eaf6ff}",
@@ -93,5 +93,5 @@ function cabInview(){
 window.addEventListener("scroll",cabInview,{passive:true});
 window.addEventListener("resize",cabInview);
 setInterval(cabInview,250);cabInview();
-window.__spoolPanel={version:198};
+window.__spoolPanel={version:202};
 })();

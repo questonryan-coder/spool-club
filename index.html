@@ -833,8 +833,8 @@ body.race-live #drag-scene>div:has(>#dt1),body.race-fs #drag-scene>div:has(>#dt1
   <div id="sting-sub" style="color:#f5c542;letter-spacing:.14em;font-size:13px;margin-top:3px">IN YOUR GARAGE</div>
  </div>
 </div>
-<script src="cars.js?v=201"></script>
-<script src="physics.js?v=201"></script>
+<script src="cars.js?v=202"></script>
+<script src="physics.js?v=202"></script>
 <script>
 (function(){
  "use strict";
@@ -1953,7 +1953,7 @@ body.race-live #drag-scene>div:has(>#dt1),body.race-fs #drag-scene>div:has(>#dt1
   /* v190 REAR-CHASE: rear 3/4 art per machine (art/rear/<id>.webp, generated
      from owner art/specs/colors, magenta-keyed transparent). Race view uses
      rear art when loaded; side art is the instant fallback, never empty lane. */
-  function cvRearSrc(car){ return "art/rear/"+car.id+".webp?v=201"; }
+  function cvRearSrc(car){ return "art/rear/"+car.id+".webp?v=202"; }
   function cvRearImg(car){ var im=cvImg(cvRearSrc(car)); return (im.complete&&im.naturalWidth)?im:null; }
   // Paint: hue-rotate ONLY saturated pixels of the car's own art — tires,
   // glass, black trim and the original wheels are never touched.
@@ -2092,68 +2092,128 @@ body.race-live #drag-scene>div:has(>#dt1),body.race-fs #drag-scene>div:has(>#dt1
    // guardrail
    g.fillStyle="#8d99ad"; g.fillRect(0,89+TY*0.55,W,3);
    g.fillStyle="#5c6675"; g.fillRect(0,92+TY*0.55,W,2);
-   /* v188 CINEMATIC REAR-CHASE FEEL (draw-only, physics/controls untouched):
-      perspective road plane converging to a vanishing point, wet sheen,
-      transverse speed stripes, guardrail walls with boards, floodlight
-      towers + cones both sides, SPOOL CLUB gantry on the horizon. Side-view
-      exact car art + barrel roll ride on top, bigger. */
-   var _hz=89+TY*0.55, _vx=W*0.50; /* v201 vanishing point dead center, lanes symmetric */
-   var _road=g.createLinearGradient(0,_hz,0,H);
-   _road.addColorStop(0,"rgba(38,48,66,.55)"); _road.addColorStop(0.45,"rgba(20,26,38,.35)"); _road.addColorStop(1,"rgba(8,10,16,.15)");
-   g.fillStyle=_road; g.beginPath(); g.moveTo(_vx-W*0.16,_hz); g.lineTo(_vx+W*0.16,_hz); g.lineTo(W*1.06,H); g.lineTo(-W*0.06,H); g.closePath(); g.fill();
-   // wet reflection sheen down the middle of the strip
-   var _sheen=g.createLinearGradient(0,_hz,0,H);
-   _sheen.addColorStop(0,"rgba(160,195,255,.20)"); _sheen.addColorStop(1,"rgba(160,195,255,.02)");
-   g.fillStyle=_sheen; g.beginPath(); g.moveTo(_vx-W*0.045,_hz); g.lineTo(_vx+W*0.045,_hz); g.lineTo(W*0.72,H); g.lineTo(W*0.30,H); g.closePath(); g.fill();
-   // converging lane edges + center divider (perspective)
-   g.lineWidth=2;
-   [[-0.16,-0.06,"rgba(230,236,245,.50)"],[0,0.51,"rgba(245,197,66,.55)"],[0.16,1.06,"rgba(230,236,245,.50)"]].forEach(function(_ln){
-    g.strokeStyle=_ln[2]; g.beginPath(); g.moveTo(_vx+W*_ln[0],_hz); g.lineTo(W*_ln[1],H); g.stroke(); });
-   // transverse speed stripes rushing toward camera (rate = real speed)
-   if(!REDUCED){ var _sp=(px*ppm*0.9)%1;
-    for(var _ts=0;_ts<7;_ts++){ var _tf=((_ts/7)+_sp/7)%1, _ty=_hz+Math.pow(_tf,1.7)*(H-_hz), _tw=W*(0.16+_tf*0.9);
-     g.fillStyle="rgba(190,215,255,"+(0.03+_tf*0.10*(mph>30?1:0.4)).toFixed(3)+")";
-     g.fillRect(_vx-_tw/2,_ty,_tw,1+_tf*3); } }
-   // guardrail walls converging, boards scrolling past
-   g.fillStyle="rgba(16,22,36,.92)";
-   g.beginPath(); g.moveTo(0,_hz-12); g.lineTo(_vx-W*0.16,_hz-4); g.lineTo(-W*0.06,H-26); g.lineTo(0,H-26); g.closePath(); g.fill();
-   g.beginPath(); g.moveTo(W,_hz-12); g.lineTo(_vx+W*0.16,_hz-4); g.lineTo(W*1.06,H-26); g.lineTo(W,H-26); g.closePath(); g.fill();
-   g.fillStyle="rgba(245,197,66,.85)"; g.font="900 10px system-ui,sans-serif";
-   var _bd=-((px*ppm*0.55)%150);
-   for(var _bx=_bd-150;_bx<W;_bx+=150){ if(_bx<8||_bx>W-90) continue; g.fillText("SPOOL CLUB",_bx,_hz+16+TY*0.06); }
-   /* v193 crowd grandstands BOTH sides (concept): dotted crowd walls
-      converging to horizon, above guardrail boards */
-   [[0,_vx-W*0.16],[W,_vx+W*0.16]].forEach(function(_sd){
+   /* v202 CONCEPT TRACK OVERHAUL (owner concept image): tiered crowd
+      grandstands both sides, barrier walls with SPOOL CLUB / checkered
+      boards receding in perspective, center divider wall, rubbered-in
+      lanes, wet reflective road with floodlight streaks, receding
+      floodlight tower pairs, truss gantry arch with logo plate over the
+      strip (tree DOM sits center in front of it), orange cones.
+      Draw-only; physics/controls untouched. */
+   var _hz=89+TY*0.55, _vx=W*0.50;
+   function _roadHalf(_y){ var _t=Math.max(0,Math.min(1,(_y-_hz)/Math.max(1,H-_hz))); return W*(0.17+0.39*Math.pow(_t,0.85)); }
+   function _quad(_x1,_y1,_x2,_y2,_x3,_y3,_x4,_y4,_fill){ g.fillStyle=_fill; g.beginPath(); g.moveTo(_x1,_y1); g.lineTo(_x2,_y2); g.lineTo(_x3,_y3); g.lineTo(_x4,_y4); g.closePath(); g.fill(); }
+   // --- crowd grandstands: tiered stands receding both sides ---
+   [-1,1].forEach(function(_sd){
+    var _topY=Math.max(30,_hz-64-TY*0.10), _inX=_vx+_sd*W*0.17, _outX=_sd<0?0:W;
     g.save(); g.beginPath();
-    g.moveTo(_sd[0],_hz-46-TY*0.10); g.lineTo(_sd[1],_hz-16); g.lineTo(_sd[1],_hz-4); g.lineTo(_sd[0],H-30); g.closePath(); g.clip();
-    g.fillStyle="rgba(10,14,24,.96)"; g.fillRect(Math.min(_sd[0],_sd[1]),_hz-52,Math.abs(_sd[1]-_sd[0])+4,H);
-    var _pat2=cvCrowdPattern(), _co=-((px*ppm*0.4)%180);
-    g.globalAlpha=.85;
-    for(var _cy=_hz-50;_cy<H-26;_cy+=34) for(var _cx=_co-180;_cx<W;_cx+=180) g.drawImage(_pat2,_cx,_cy,180,34);
-    /* v198 crowd depth: tier shading + rails, darker/lower = nearer */
-    for(var _tr=0;_tr<4;_tr++){ var _tyy=_hz-46+_tr*((H-26-(_hz-46))/4);
-     g.fillStyle="rgba(4,6,12,"+(0.10+_tr*0.13).toFixed(2)+")"; g.fillRect(Math.min(_sd[0],_sd[1]),_tyy,Math.abs(_sd[1]-_sd[0])+4,(H-26-(_hz-46))/4);
-     g.fillStyle="rgba(190,205,230,.28)"; g.fillRect(Math.min(_sd[0],_sd[1]),_tyy,Math.abs(_sd[1]-_sd[0])+4,1.4); }
-    g.globalAlpha=1; g.restore();
-    g.strokeStyle="rgba(200,212,230,.35)"; g.lineWidth=1.4; g.beginPath();
-    g.moveTo(_sd[0],H-30); g.lineTo(_sd[1],_hz-4); g.stroke(); });
-   // floodlight towers both sides + cones
-   for(var _ft=0;_ft<4;_ft++){ var _fx2=W*(0.06+_ft*0.29), _fy=26+TY*0.30;
-    var _cone=g.createLinearGradient(_fx2,_fy,_fx2+24,H);
-    _cone.addColorStop(0,"rgba(255,244,205,.16)"); _cone.addColorStop(1,"rgba(255,244,205,0)");
-    g.fillStyle=_cone; g.beginPath(); g.moveTo(_fx2-6,_fy); g.lineTo(_fx2+6,_fy); g.lineTo(_fx2+86,H); g.lineTo(_fx2-46,H); g.closePath(); g.fill();
-    g.strokeStyle="#39445c"; g.lineWidth=3; g.beginPath(); g.moveTo(_fx2,_hz); g.lineTo(_fx2,_fy); g.stroke();
-    g.fillStyle="#fff6da"; for(var _lb=0;_lb<4;_lb++) g.fillRect(_fx2-9+_lb*5,_fy-5,4,4);
-    var _glow=g.createRadialGradient(_fx2,_fy,1,_fx2,_fy,30);
-    _glow.addColorStop(0,"rgba(255,244,205,.85)"); _glow.addColorStop(1,"rgba(255,244,205,0)");
-    g.fillStyle=_glow; g.beginPath(); g.arc(_fx2,_fy,30,0,7); g.fill(); }
-   // SPOOL CLUB gantry arch on the horizon
-   var _gw=Math.min(W*0.52,340), _gx=_vx-_gw/2, _gy=_hz-34-TY*0.08;
-   g.fillStyle="#232c40"; g.fillRect(_gx,_gy,5,_hz-_gy); g.fillRect(_gx+_gw-5,_gy,5,_hz-_gy);
-   g.fillStyle="rgba(10,14,24,.96)"; g.fillRect(_gx-4,_gy-15,_gw+8,17);
-   g.strokeStyle="rgba(245,197,66,.9)"; g.lineWidth=1.4; g.strokeRect(_gx-4,_gy-15,_gw+8,17);
-   g.fillStyle="#f5c542"; g.font="900 12px system-ui,sans-serif"; g.textAlign="center";
-   g.fillText("SPOOL CLUB",_vx,_gy-3); g.textAlign="left";
+    g.moveTo(_outX,_topY+16); g.lineTo(_inX,_hz-14); g.lineTo(_inX,_hz-2); g.lineTo(_outX,H-24); g.closePath(); g.clip();
+    g.fillStyle="#0a0f1c"; g.fillRect(Math.min(_outX,_inX),_topY,Math.abs(_inX-_outX),H-_topY);
+    var _pat=cvCrowdPattern(), _co=-((px*ppm*0.35)%180);
+    g.globalAlpha=.92;
+    for(var _cy=_topY;_cy<H-20;_cy+=30) for(var _cx=_co-180;_cx<W;_cx+=180) g.drawImage(_pat,_cx,_cy,180,30);
+    g.globalAlpha=1;
+    for(var _tr=0;_tr<5;_tr++){ var _ty2=_topY+_tr*((H-24-_topY)/5);
+     g.fillStyle="rgba(4,6,12,"+(0.08+_tr*0.12).toFixed(2)+")"; g.fillRect(Math.min(_outX,_inX),_ty2,Math.abs(_inX-_outX),(H-24-_topY)/5);
+     g.fillStyle="rgba(200,214,235,.30)"; g.fillRect(Math.min(_outX,_inX),_ty2,Math.abs(_inX-_outX),1.4); }
+    g.restore();
+    // stand roof line + billboard
+    g.strokeStyle="rgba(220,230,245,.45)"; g.lineWidth=2; g.beginPath();
+    g.moveTo(_outX,_topY+16); g.lineTo(_inX,_hz-14); g.stroke();
+    var _bbx=_sd<0?W*0.055:W*0.885, _bby=_topY+22+TY*0.04, _bbw=W*0.06, _bbh=15;
+    if(W>560){ g.fillStyle=_sd<0?"rgba(18,42,84,.95)":"rgba(84,30,12,.95)"; g.fillRect(_bbx,_bby,_bbw,_bbh);
+     g.strokeStyle="rgba(245,197,66,.8)"; g.lineWidth=1; g.strokeRect(_bbx,_bby,_bbw,_bbh);
+     g.fillStyle="#f5c542"; g.font="900 8px system-ui,sans-serif"; g.textAlign="center";
+     g.fillText(_sd<0?"SPOOL":"CLUB",_bbx+_bbw/2,_bby+10.5); g.textAlign="left"; }
+   });
+   // --- floodlight tower pairs receding + cones ---
+   for(var _fp=0;_fp<3;_fp++){ var _ft2=_fp/2, _fy2=_hz-58+_ft2*26, _fxo=W*(0.20+_ft2*0.20);
+    [-1,1].forEach(function(_sd){ var _fx=_vx+_sd*_fxo;
+     var _cone=g.createLinearGradient(_fx,_fy2,_vx+_sd*W*0.10,H);
+     _cone.addColorStop(0,"rgba(255,244,205,.17)"); _cone.addColorStop(1,"rgba(255,244,205,0)");
+     g.fillStyle=_cone; g.beginPath(); g.moveTo(_fx-5,_fy2); g.lineTo(_fx+5,_fy2);
+     g.lineTo(_vx+_sd*W*0.34,H); g.lineTo(_vx-_sd*W*0.02,H); g.closePath(); g.fill();
+     g.strokeStyle="#39445c"; g.lineWidth=2.6; g.beginPath(); g.moveTo(_fx,_hz+(_fy2-_hz)*-0.4+34); g.lineTo(_fx,_fy2); g.stroke();
+     var _glow=g.createRadialGradient(_fx,_fy2,1,_fx,_fy2,30-_ft2*8);
+     _glow.addColorStop(0,"rgba(255,246,220,.95)"); _glow.addColorStop(1,"rgba(255,244,205,0)");
+     g.fillStyle=_glow; g.beginPath(); g.arc(_fx,_fy2,30-_ft2*8,0,7); g.fill();
+     g.fillStyle="#fff6da";
+     for(var _r2=0;_r2<2;_r2++) for(var _c2=0;_c2<3;_c2++) g.fillRect(_fx-8+_c2*6,_fy2-5+_r2*6,4.4,4.4);
+    }); }
+   // --- wet road plane ---
+   var _road=g.createLinearGradient(0,_hz,0,H);
+   _road.addColorStop(0,"#232d40"); _road.addColorStop(0.4,"#161d2b"); _road.addColorStop(1,"#0a0e16");
+   _quad(_vx-_roadHalf(_hz),_hz,_vx+_roadHalf(_hz),_hz,_vx+_roadHalf(H),H,_vx-_roadHalf(H),H,_road);
+   // rubbered-in launch strips, both lanes
+   [-0.24,0.24].forEach(function(_lc){
+    [-0.045,0.045].forEach(function(_lo){
+     _quad(_vx+W*(_lc*0.35+_lo*0.4),_hz,_vx+W*(_lc*0.35+_lo*0.4+0.018),_hz,
+           _vx+W*(_lc+_lo+0.035),H,_vx+W*(_lc+_lo-0.035),H,"rgba(5,6,9,.55)"); }); });
+   // wet sheen + floodlight reflection streaks smearing toward camera
+   var _sheen=g.createLinearGradient(0,_hz,0,H);
+   _sheen.addColorStop(0,"rgba(170,205,255,.22)"); _sheen.addColorStop(1,"rgba(170,205,255,.03)");
+   _quad(_vx-W*0.05,_hz,_vx+W*0.05,_hz,_vx+W*0.24,H,_vx-W*0.24,H,_sheen);
+   if(!REDUCED){ [-0.30,-0.12,0.12,0.30].forEach(function(_lo,_i2){
+     var _st=g.createLinearGradient(0,_hz,0,H);
+     _st.addColorStop(0,"rgba(255,240,200,.20)"); _st.addColorStop(1,"rgba(255,240,200,0)");
+     _quad(_vx+W*_lo*0.35,_hz,_vx+W*_lo*0.35+3,_hz,_vx+W*_lo+9,H,_vx+W*_lo-9,H,_st); });
+    // transverse speed stripes rushing toward camera (rate = real speed)
+    var _sp=(px*ppm*0.9)%1;
+    for(var _ts=0;_ts<7;_ts++){ var _tf=((_ts/7)+_sp/7)%1, _ty3=_hz+Math.pow(_tf,1.7)*(H-_hz), _tw2=_roadHalf(_ty3)*2;
+     g.fillStyle="rgba(190,215,255,"+(0.03+_tf*0.09*(mph>30?1:0.4)).toFixed(3)+")";
+     g.fillRect(_vx-_tw2/2,_ty3,_tw2,1+_tf*3); } }
+   // lane edge lines converging + center divider wall
+   g.lineWidth=2.4;
+   [[-1,"rgba(235,240,248,.65)"],[1,"rgba(235,240,248,.65)"]].forEach(function(_ln){
+    g.strokeStyle=_ln[1]; g.beginPath();
+    g.moveTo(_vx+_ln[0]*_roadHalf(_hz),_hz); g.lineTo(_vx+_ln[0]*_roadHalf(H),H); g.stroke(); });
+   _quad(_vx-3,_hz,_vx+3,_hz,_vx+W*0.016,H,_vx-W*0.016,H,"rgba(24,30,44,.96)");
+   g.strokeStyle="rgba(245,197,66,.85)"; g.lineWidth=2; g.beginPath();
+   g.moveTo(_vx,_hz); g.lineTo(_vx,H); g.stroke();
+   // --- barrier walls: SPOOL CLUB / checkered boards receding ---
+   [-1,1].forEach(function(_sd){
+    var _segs=6, _scroll=(px*0.004)%1;
+    for(var _sg=0;_sg<_segs;_sg++){ var _t0=(_sg+_scroll)/_segs, _t1=(_sg+1+_scroll)/_segs;
+     if(_t0>1) continue; _t1=Math.min(1,_t1);
+     var _y0=_hz+Math.pow(_t0,1.55)*(H-_hz), _y1=_hz+Math.pow(_t1,1.55)*(H-_hz);
+     var _x0=_vx+_sd*_roadHalf(_y0), _x1=_vx+_sd*_roadHalf(_y1);
+     var _h0=5+_t0*30, _h1=5+_t1*30, _out=_sd*(6+_t0*16);
+     var _checker=((_sg+Math.floor(px*0.004*_segs))%2===0);
+     _quad(_x0,_y0-_h0,_x1,_y1-_h1,_x1+_out,_y1,_x0+_out*0.6,_y0,
+           _checker?"rgba(12,15,22,.97)":"rgba(20,26,40,.97)");
+     g.strokeStyle="rgba(200,214,235,.35)"; g.lineWidth=1.2; g.beginPath();
+     g.moveTo(_x0,_y0-_h0); g.lineTo(_x1,_y1-_h1); g.stroke();
+     if(_checker&&_t1>0.45){ // checkered band near camera
+      for(var _ck=0;_ck<4;_ck++){ var _ct=_ck/4, _cx3=_x0+(_x1-_x0)*_ct, _cy3=_y0+(_y1-_y0)*_ct, _ch=(_h0+(_h1-_h0)*_ct)*0.42;
+       g.fillStyle=_ck%2?"#e8ecf1":"#14161c";
+       g.fillRect(Math.min(_cx3,_cx3+_out),_cy3-_ch,Math.abs(_out)+6,_ch); } }
+     if(!_checker&&_t0>0.30){ g.save(); g.fillStyle="#f5c542";
+      g.font="900 "+Math.max(7,13*_t1)+"px system-ui,sans-serif"; g.textAlign="center";
+      g.translate((_x0+_x1)/2+_out*0.4,(_y0+_y1)/2-(_h0+_h1)*0.28);
+      g.rotate(Math.atan2((_y1-_h1)-(_y0-_h0),_x1-_x0));
+      g.fillText("SPOOL CLUB",0,0); g.restore(); g.textAlign="left"; }
+    }
+    // orange cones along barrier base
+    for(var _cn=0;_cn<3;_cn++){ var _ct2=0.55+_cn*0.20, _cy4=_hz+Math.pow(_ct2,1.55)*(H-_hz);
+     var _cx4=_vx+_sd*(_roadHalf(_cy4)+4), _cs=4+_ct2*9;
+     g.fillStyle="#ff7a1a"; g.beginPath();
+     g.moveTo(_cx4,_cy4-_cs*1.5); g.lineTo(_cx4+_cs*0.55,_cy4); g.lineTo(_cx4-_cs*0.55,_cy4); g.closePath(); g.fill();
+     g.fillStyle="#fff"; g.fillRect(_cx4-_cs*0.30,_cy4-_cs*0.72,_cs*0.60,_cs*0.22); }
+   });
+   // --- truss gantry arch over strip, logo plate, checkered caps ---
+   var _gw=W*0.46, _gx=_vx-_gw/2, _gy=_hz-52-TY*0.05;
+   g.fillStyle="#232c40"; g.fillRect(_gx,_gy,6,_hz-_gy+8); g.fillRect(_gx+_gw-6,_gy,6,_hz-_gy+8);
+   g.strokeStyle="rgba(160,180,210,.55)"; g.lineWidth=1.6;
+   for(var _tb=0;_tb<8;_tb++){ var _tx2=_gx+_tb*_gw/8;
+    g.beginPath(); g.moveTo(_tx2,_gy); g.lineTo(_tx2+_gw/8,_gy+16); g.stroke();
+    g.beginPath(); g.moveTo(_tx2,_gy+16); g.lineTo(_tx2+_gw/8,_gy); g.stroke(); }
+   g.fillStyle="rgba(8,11,18,.97)"; g.fillRect(_gx-5,_gy-19,_gw+10,21);
+   g.strokeStyle="rgba(245,197,66,.95)"; g.lineWidth=1.6; g.strokeRect(_gx-5,_gy-19,_gw+10,21);
+   for(var _cap=0;_cap<3;_cap++){ g.fillStyle=_cap%2?"#e8ecf1":"#14161c";
+    g.fillRect(_gx-5+_cap*7,_gy-19,7,7); g.fillRect(_gx+_gw-16+_cap*7,_gy-19,7,7); }
+   g.textAlign="center"; g.font="italic 900 "+Math.max(11,Math.min(17,W*0.024))+"px system-ui,sans-serif";
+   g.fillStyle="#eef3fb"; g.fillText("SPOOL",_vx-W*0.045,_gy-4);
+   g.fillStyle="#ff7a1a"; g.fillText("CLUB",_vx+W*0.042,_gy-4); g.textAlign="left";
+
    // lane divider dashes scrolling
    g.fillStyle="rgba(245,197,66,.85)";
    var dashOff=-((px*ppm)%64);
@@ -2755,7 +2815,7 @@ body.race-live #drag-scene>div:has(>#dt1),body.race-fs #drag-scene>div:has(>#dt1
    h+='<div style="align-self:center;font-weight:800;font-size:17px;color:var(--mut)">VS</div>';
    h+='<div style="flex:1;background:#0d1015;border:1px solid #e5484d;border-radius:10px;padding:9px;text-align:center">'+(rival.art?'<img src="'+rival.art+'" style="width:100%;max-width:150px;border-radius:7px;margin-bottom:6px">':'<div style="font-size:34px">\u{1F697}</div>')+'<div style="font-weight:700;font-size:14.5px">'+(p2Mode==="ghost"?"👻 YOUR GHOST \u00b7 ":(p2Mode==="wager"?"🪙 CHALLENGE \u00b7 ":(p2Mode==="streak"?"🔥 STREAK \u00b7 ":(p2Mode==="reg"?"⚔️ REGULATION \u00b7 ":(p2Mode==="barn"?"🏚️ BARN RIVAL \u00b7 ":(loanerMode?"🎲 LOANER \u00b7 ":(shareMode?"👻 FRIEND GHOST \u00b7 ":(eventMode?"📅 EVENT RIVAL \u00b7 ":(cupMode?"🏆 CUP RIVAL \u00b7 ":(mkMode?"\u{1F47B} MONSTER KING \u00b7 ":(kingMode?"\u{1F451} THE KING \u00b7 ":"\u{1F7E5} ")))))))))))+esc(rival.name)+'</div><div style="font-size:12px;color:var(--mut)">'+esc(rival.engine)+'<br>'+rival.hp+' hp \u00b7 0\u201360 '+rival.zero+'s \u00b7 top '+rival.top+' mph<br>'+(rival.monster?('Concept \u00bc \u2248 '+rival.et.toFixed(2)+'s @ '+rival.trap+' mph'):('Real \u00bc \u2248 '+rivETe.toFixed(2)+'s @ '+trapEst(rival.zero)+' mph'))+(rivalWeak()?'<br><span style="color:#ffb35c">'+rivalWeak().lab+' — '+rivalWeak().desc+'</span>':'')+(rivalTuned<1?'<br>\u{1F527} TUNED rival \u2014 your mods drew a quicker car':'')+'</div></div>';
    h+='</div>';
-   h+='<div id="sky" style="position:relative;height:78px;border-radius:8px;margin-bottom:8px;overflow:hidden;background:radial-gradient(ellipse at 72% 18%,#16233f 0%,#05070d 62%);border:1px solid #232833"><span style="position:absolute;top:8px;left:12%;color:#9db8dd;font-size:10px">\u2726</span><span style="position:absolute;top:26px;left:38%;color:#5f7899;font-size:8px">\u2726</span><span style="position:absolute;top:6px;left:64%;color:#9db8dd;font-size:9px">\u2726</span><span style="position:absolute;top:30px;left:86%;color:#5f7899;font-size:8px">\u2726</span><div id="tesla-streak"></div><img loading="lazy" decoding="async" id="starman" src="art/cut/starman.webp?v=201" alt="Starman Roadster" style="position:absolute;top:4px;left:-30%;height:64px;width:auto;display:none;filter:drop-shadow(0 0 10px rgba(46,124,246,.8))"><img loading="lazy" decoding="async" id="roadster2" src="art/cut/roadster2.webp?v=201" alt="Tesla Roadster Rocket" style="position:absolute;top:4px;left:-30%;height:64px;width:auto;display:none;transform:scaleY(-1);filter:drop-shadow(0 0 10px rgba(245,166,35,.8))">'+((starman.caught||roadster.caught)?'<span style="position:absolute;right:8px;bottom:5px;font-size:10px;color:#f5c542">'+(starman.caught?"\u{1F680} STARMAN ":"")+(roadster.caught?"\u{1F6F8} ROADSTER ROCKET":"")+'IN YOUR GARAGE</span>':'')+'</div>';
+   h+='<div id="sky" style="position:relative;height:78px;border-radius:8px;margin-bottom:8px;overflow:hidden;background:radial-gradient(ellipse at 72% 18%,#16233f 0%,#05070d 62%);border:1px solid #232833"><span style="position:absolute;top:8px;left:12%;color:#9db8dd;font-size:10px">\u2726</span><span style="position:absolute;top:26px;left:38%;color:#5f7899;font-size:8px">\u2726</span><span style="position:absolute;top:6px;left:64%;color:#9db8dd;font-size:9px">\u2726</span><span style="position:absolute;top:30px;left:86%;color:#5f7899;font-size:8px">\u2726</span><div id="tesla-streak"></div><img loading="lazy" decoding="async" id="starman" src="art/cut/starman.webp?v=202" alt="Starman Roadster" style="position:absolute;top:4px;left:-30%;height:64px;width:auto;display:none;filter:drop-shadow(0 0 10px rgba(46,124,246,.8))"><img loading="lazy" decoding="async" id="roadster2" src="art/cut/roadster2.webp?v=202" alt="Tesla Roadster Rocket" style="position:absolute;top:4px;left:-30%;height:64px;width:auto;display:none;transform:scaleY(-1);filter:drop-shadow(0 0 10px rgba(245,166,35,.8))">'+((starman.caught||roadster.caught)?'<span style="position:absolute;right:8px;bottom:5px;font-size:10px;color:#f5c542">'+(starman.caught?"\u{1F680} STARMAN ":"")+(roadster.caught?"\u{1F6F8} ROADSTER ROCKET":"")+'IN YOUR GARAGE</span>':'')+'</div>';
    h+='<div style="text-align:center;font-size:13.5px;color:var(--mut)">YOUR CAR \u00b7 '+gearsFor(pick)+' GEARS \u00b7 '+distLab()+'</div>';
    h+='<div style="text-align:center;font-size:12.5px;color:var(--mut);margin:2px 0 8px">'+TRACK_TXT[trackToday]+'</div>';
    h+='<select id="drag-car" aria-label="Choose your drag car" style="width:100%;margin:6px 0 12px;padding:11px;border-radius:10px;background:#0d1015;color:#e8ecf1;border:1px solid #232833;font-size:15px">'+opts+'</select>';
@@ -3286,7 +3346,7 @@ body.race-live #drag-scene>div:has(>#dt1),body.race-fs #drag-scene>div:has(>#dt1
    var d=document.createElement("div");
    d.id="roadster-card";
    d.style.cssText="margin-top:12px;background:#0d1015;border:1px solid #f5c542;border-radius:12px;padding:12px;text-align:center";
-   d.innerHTML='<img src="art/cut/roadster2.webp?v=201" style="width:100%;max-width:340px;margin-bottom:8px;transform:scaleY(-1)"><div style="font-weight:800;font-size:16px">\u{1F6F8} TESLA ROADSTER ROCKET</div><div style="font-size:12.5px;color:var(--mut)">HOVER CLASS \u00b7 EASTER EGG TROPHY<br>Turbos: NONE \u00b7 ROCKET trim: 1 seat, invite-only \u00b7 0\u201360 target under 0.59s claimed \u00b7 Full-perimeter thrusters, 600L tank \u00b7 Top speed above 230 mph claimed \u00b7 Range 310\u2013320 mi est.<br>Trim ladder: Performance under 1.6s, no thrusters \u00b7 Thrust under 0.9s, rear thrusters 200L \u00b7 Rocket under 0.59s, 600L<br>Caught flying upside down \u00b7 caught '+(roadster.caughtOn||"")+'</div>';
+   d.innerHTML='<img src="art/cut/roadster2.webp?v=202" style="width:100%;max-width:340px;margin-bottom:8px;transform:scaleY(-1)"><div style="font-weight:800;font-size:16px">\u{1F6F8} TESLA ROADSTER ROCKET</div><div style="font-size:12.5px;color:var(--mut)">HOVER CLASS \u00b7 EASTER EGG TROPHY<br>Turbos: NONE \u00b7 ROCKET trim: 1 seat, invite-only \u00b7 0\u201360 target under 0.59s claimed \u00b7 Full-perimeter thrusters, 600L tank \u00b7 Top speed above 230 mph claimed \u00b7 Range 310\u2013320 mi est.<br>Trim ladder: Performance under 1.6s, no thrusters \u00b7 Thrust under 0.9s, rear thrusters 200L \u00b7 Rocket under 0.59s, 600L<br>Caught flying upside down \u00b7 caught '+(roadster.caughtOn||"")+'</div>';
    var anchor=el("starman-card")||g;
    anchor.parentNode.insertBefore(d,anchor.nextSibling);
   }
@@ -3820,7 +3880,7 @@ body.race-live #drag-scene>div:has(>#dt1),body.race-fs #drag-scene>div:has(>#dt1
 
 <script>
 // PWA: service worker + install prompt
-if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=201").then(function(r){r.update();}).catch(function(){}); }); }
+if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=202").then(function(r){r.update();}).catch(function(){}); }); }
 var deferredPrompt = null;
 window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredPrompt = e; var b = document.getElementById("install-btn"); if (b) b.style.display = "inline-block"; });
 window.addEventListener("appinstalled", function(){ var b = document.getElementById("install-btn"); if (b) b.style.display = "none"; });
@@ -3832,17 +3892,17 @@ document.addEventListener("DOMContentLoaded", function(){
   if (isIOS && !standalone) { var h = document.getElementById("ios-hint"); if (h) h.style.display = "block"; }
 });
 </script>
-<script src="cloudsave.js?v=201"></script>
-<script src="leaderboard.js?v=201"></script>
-<script src="attract.js?v=201"></script>
-<script src="polish.js?v=201"></script>
-<script src="racefs.js?v=201"></script>
-<script src="xbox.js?v=201"></script>
-<script src="music.js?v=201"></script>
-<script src="sfx.js?v=201"></script>
-<script src="device.js?v=201"></script>
-<script src="store.js?v=201"></script>
-<script src="panel.js?v=201"></script>
-<script src="showroom.js?v=201"></script>
+<script src="cloudsave.js?v=202"></script>
+<script src="leaderboard.js?v=202"></script>
+<script src="attract.js?v=202"></script>
+<script src="polish.js?v=202"></script>
+<script src="racefs.js?v=202"></script>
+<script src="xbox.js?v=202"></script>
+<script src="music.js?v=202"></script>
+<script src="sfx.js?v=202"></script>
+<script src="device.js?v=202"></script>
+<script src="store.js?v=202"></script>
+<script src="panel.js?v=202"></script>
+<script src="showroom.js?v=202"></script>
 </body>
 </html>
