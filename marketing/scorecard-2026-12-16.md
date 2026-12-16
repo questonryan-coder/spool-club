@@ -124,3 +124,13 @@ by room to edge, anchor at rear bumper, portrait car anchor/base
 shifted for flame room. Capture eyeballed: tapered flames at both
 bumpers inside frame (marketing/portrait-staging-proof.png).
 Screenshots still gated; owner phone verdict governs.
+
+## v3981 ultimate portrait message law — still NOT 5/5
+Owner: "This is the game" (combined portrait target). Proof-image
+audit found taunt pill over lane plates, COLD pop over tree, dash/msg
+crowding launch label. Fixes: portrait announcer pill below plates
+(top:66px, pink border), dragpop top 23% clears tree, msg lifted.
+Brand everywhere: trailer.html/watch.html CLUB orange -> pink,
+turbo blades pink. Test diag/test-v3981.js 7/7. Headless capture
+blocked on this VM (Chromium WebGL policy) — parent browser
+recapture + owner phone verdict owed. Screenshots still gated.

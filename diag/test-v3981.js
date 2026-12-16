@@ -1,0 +1,10 @@
+const fs=require('fs'),s=fs.readFileSync(__dirname+'/../index.html','utf8');
+let n=0,f=0;const t=(c,m)=>{n++;if(!c){f++;console.log('FAIL',m)}};
+t(s.includes('v3981 ultimate portrait: one message'),'portrait message law');
+t(s.includes('body.race-live #drag-call{top:66px'),'taunt below plates portrait');
+t(s.includes('.dragpop{top:23%'),'pop clears tree portrait');
+t(!fs.readFileSync(__dirname+'/../trailer.html','utf8').includes('#ff7a1a'),'trailer brand pink');
+t(!fs.readFileSync(__dirname+'/../watch.html','utf8').includes('#ff7a1a'),'watch brand pink');
+t(fs.readFileSync(__dirname+'/../sw.js','utf8').includes('spoolclub-v3981'),'sw v3981');
+t(!/pink[- ]slip/i.test(s.replace(/pinkslip\.js/g,'')),'no pink-slip wording');
+console.log(`test-v3981 ${n-f}/${n}`);process.exit(f?1:0);

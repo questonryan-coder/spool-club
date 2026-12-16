@@ -69,7 +69,7 @@ var css=[
 ".ps-rung.on{border-color:#ff2ea6;color:#fff;background:rgba(255,46,166,.18);box-shadow:0 0 12px rgba(255,46,166,.5)}",
 ".ps-rung.done{border-color:#37d67a;color:#b6ffd2}",
 "@media(prefers-reduced-motion:reduce){body.ps-staging #ps-taunt{animation:none}}",
-/* v3957 rich staging/VS: portrait + quote bubble + tuning + dial, race stays clean */
+/* v3981 rich staging/VS: portrait + quote bubble + tuning + dial, race stays clean */
 ".ps-stage{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:10px 0;text-align:left}",
 ".ps-portrait{width:92px;height:92px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;font-style:italic;color:#0a0e16;margin:0 auto;box-shadow:0 0 24px var(--ps-glow,rgba(255,46,166,.5))}",
 ".ps-bubble{position:relative;background:#fff;color:#111;border:3px solid #111;border-radius:16px;padding:10px 12px;font-weight:900;font-style:italic;box-shadow:6px 6px 0 var(--ps-accent,#ff2ea6);font-size:clamp(14px,3.6vw,19px);line-height:1.15}",
