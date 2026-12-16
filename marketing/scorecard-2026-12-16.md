@@ -183,3 +183,11 @@ base-h*.20, width capped min(h*.13, laneGap*.16), gradient-alpha base
 fade. Geometry proof marketing/exhaust-geometry-proof.png (labeled
 proof, not screenshot): landscape flame span inside lane, tip in-frame.
 Test diag/test-v4101.js 6/6. Recapture + owner phone owed; gated.
+
+## v4125 brand/exhaust anchor consistency — still NOT 5/5
+Turbo-O center hex orange->pink (logo.js SVG+canvas), selection pink;
+Hazard low side jet aligned to v4101 anchor/height/lane-width;
+shock diamonds aligned to cx-w*.36 anchor axis; attract jet anchor
+inside body (0.20cw), raised 0.14ih, gradient base fade both palettes
+(no flat edge). Test diag/test-v4125.js 8/8. Capture + owner phone
+verdict still owed; screenshots gated.

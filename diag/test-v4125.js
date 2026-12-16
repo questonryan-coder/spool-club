@@ -1,0 +1,11 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),logo=fs.readFileSync('logo.js','utf8'),at=fs.readFileSync('attract.js','utf8');
+ok(sw.includes('spoolclub-v4125'),'sw v4125');
+ok(!logo.includes('#ff7a1a')&&logo.includes('#ff2ea6'),'turbo hex pink brand');
+ok(idx.includes('::selection{background:#ff2ea6'),'selection pink');
+ok(idx.includes('_jet(cx-w*.36,baseY-Math.max(7,h*.20)'),'hazard low jet v4101 anchor');
+ok(idx.includes('var _dx2=cx-w*.36-_len'),'diamonds on anchor axis');
+ok(at.includes('cx-L.sd*cw*0.20,_ey=by-ih*0.14'),'attract jet inside body raised');
+ok(at.includes('rgba(255,255,255,0)')&&at.includes('rgba(255,248,225,0)'),'attract base fade no flat edge');
+ok(!/pink[- ]slip/i.test(idx.replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);
