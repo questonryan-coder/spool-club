@@ -27,7 +27,7 @@ function round(){ return ROUNDS[Math.min(S.round,2)]; }
 function tauntFor(r){ var t=r.taunts||[r.taunt]; return t[(((S.night||1)-1)+S.round)%t.length]; } /* v3421 rotating taunts: fresh mouth every night */
 
 var css=[
-"body.ps-active.race-live,body.ps-active.race-result{background:#070312} /* v5397 bracket backdrop scoped, normal race keeps theme */",
+"body.ps-active.race-live,body.ps-active.race-result{background:rgba(7,3,18,.82)} /* v5397 bracket backdrop scoped, normal race keeps theme */",
 "#ps-banner{position:fixed;top:calc(env(safe-area-inset-top,0px) + 98px);left:50%;transform:translateX(-50%);max-width:min(52vw,560px);background:rgba(10,4,24,.62) /* v4917 bracket banner translucent slim, staging strip shows through */;border:1px solid rgba(255,46,166,.65);border-radius:999px;z-index:98;display:none;align-items:center;justify-content:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 4px) 10px 4px;pointer-events:none;font-weight:900;font-style:italic;letter-spacing:.04em}",
 "body.ps-active.ps-staging #ps-banner{display:flex}" /* v4461 nothing blocks the race: bracket banner is staging identity only, gone at launch */,
 "#ps-banner .ps-title{color:#ff2ea6;font-size:clamp(15px,4.2vw,26px);text-shadow:0 0 14px rgba(255,46,166,.9),0 2px 0 #000;white-space:nowrap}",

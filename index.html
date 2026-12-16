@@ -966,7 +966,7 @@ header .logo{filter:drop-shadow(0 0 14px rgba(255,46,166,.45)) drop-shadow(0 0 4
  body.race-live #drag-msg{max-width:34%!important;font-size:12px!important}
 }
 body.race-fs.race-result #drag-body>#drag-dash,body.race-fs.race-done #drag-body>#drag-dash,body.race-fs.race-result #drag-body>#drag-call,body.race-fs.race-done #drag-body>#drag-call,body.race-fs.race-result #drag-body>.rpmwrap,body.race-fs.race-done #drag-body>.rpmwrap{display:none!important} /* v3421 results: slip owns the panel, dash/call/rpm gone */
-body.race-fs.race-result #drag-body>#drag-msg,body.race-fs.race-done #drag-body>#drag-msg{background:rgba(6,9,16,.96)!important;border:1px solid rgba(245,197,66,.55);border-radius:14px;padding:10px 14px!important;max-width:min(620px,calc(100dvw - 140px))!important;max-height:min(52dvh,360px)!important;box-shadow:0 18px 44px rgba(0,0,0,.65)}
+body.race-fs.race-result #drag-body>#drag-msg,body.race-fs.race-done #drag-body>#drag-msg{background:rgba(6,9,16,.88)!important;border:1px solid rgba(245,197,66,.55);border-radius:14px;padding:10px 14px!important;max-width:min(620px,calc(100dvw - 140px))!important;max-height:min(52dvh,360px)!important;box-shadow:0 18px 44px rgba(0,0,0,.65)}
 @media(orientation:landscape) and (max-height:600px){body.race-fs.race-result #drag-body>#drag-msg,body.race-fs.race-done #drag-body>#drag-msg{max-height:calc(100dvh - var(--cab-h,150px) - 24px)!important;font-size:12.5px!important}}
 </style><style>/* v3421 minimal race surface (owner: minimal surface, deep underneath) */
 @media(orientation:landscape) and (max-height:600px){
@@ -1228,7 +1228,7 @@ body.ps-active #cab-panel{background:linear-gradient(180deg,rgba(26,11,46,.88),r
 #dev-banner{box-shadow:0 4px 12px rgba(0,0,0,.28)!important}
 body.cy-future #ps-card{background:rgba(255,255,255,.82)!important}
 /* v5397 nothing blocks: bracket backdrop/buttons scoped to ps-active (were recoloring every race), staging shadows slim */
-body.ps-active.race-live,body.ps-active.race-result{background:#070312!important}
+body.ps-active.race-live,body.ps-active.race-result{background:rgba(7,3,18,.82)!important}
 body.ps-active #cab-panel::after{border-color:rgba(55,230,255,.35)!important}
 body.ps-active .cab-blue{background:radial-gradient(circle at 36% 28%,#ffffff,#c9d4e2 55%,#7d8aa0)!important;color:#2a3342!important}
 body.ps-active .cab-black{background:radial-gradient(circle at 38% 30%,#1c3a4a,#0a1622 55%,#04090f)!important;color:#37e6ff!important}
@@ -1261,6 +1261,9 @@ body:not(.ps-active) .cab-red{background:radial-gradient(circle at 38% 30%,#ffa2
 #jumpbar a{background:rgba(18,21,28,.62)!important}
 #gar-sort,#ghost-code-out,#ghost-code-in{background:rgba(13,16,21,.82)!important}
 #cs-email,#cs-code,#lb-name{background:rgba(11,15,22,.82)!important}
+/* v5541 nothing blocks: bracket backdrop + fs result msg + progress tracks/ticks translucent */
+body.ps-active.race-live,body.ps-active.race-result{background:rgba(7,3,18,.82)!important}
+body.race-fs.race-result #drag-body>#drag-msg,body.race-fs.race-done #drag-body>#drag-msg{background:rgba(6,9,16,.88)!important}
 </style></head>
 <body>
 <a class="skip-link" href="#drop-card" data-goto="drop">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
@@ -2509,7 +2512,7 @@ body:not(.ps-active) .cab-red{background:radial-gradient(circle at 38% 30%,#ffa2
   // v9 camera: your car holds frame, the world rushes past.
   function camPlace(){ /* v208 legacy DOM car/board placement deleted: canvas rear-chase owns scene */ }
   function ticksHTML(){ /* v205 true split fractions */
-   var t=SPLITS.slice(0,-1).map(function(sp){return '<div title="'+sp[1]+'" style="position:absolute;top:0;bottom:0;left:'+(100*sp[0]/DIST).toFixed(2)+'%;width:1px;background:#4a5568"></div>';}).join("")+'<div style="position:absolute;right:0;top:0;bottom:0;width:10px;background:repeating-conic-gradient(#e8e8e8 0% 25%,#14161c 0% 50%);background-size:8px 8px;opacity:.85"></div>';
+   var t=SPLITS.slice(0,-1).map(function(sp){return '<div title="'+sp[1]+'" style="position:absolute;top:0;bottom:0;left:'+(100*sp[0]/DIST).toFixed(2)+'%;width:1px;background:rgba(74,85,104,.62)"></div>';}).join("")+'<div style="position:absolute;right:0;top:0;bottom:0;width:10px;background:repeating-conic-gradient(#e8e8e8 0% 25%,#14161c 0% 50%);background-size:8px 8px;opacity:.85"></div>';
    return t;
   }
   var loanerMode=false, cupMode=false, eventMode=false, shareMode=false, shareGhost=null, heritageMode=false; /* v171 Heritage Duel */
@@ -3496,7 +3499,7 @@ body:not(.ps-active) .cab-red{background:radial-gradient(circle at 38% 30%,#ffa2
    function task(lab,done,prog){ return '<div style="display:flex;justify-content:space-between;font-size:12.5px;padding:2.5px 0;color:'+(done?'#37d67a':'var(--mut)')+'"><span>'+(done?'✓ ':'○ ')+lab+'</span><span>'+prog+'</span></div>'; }
    h+='<div style="background:rgba(13,16,21,.82);border:1px solid #2a3038;border-radius:10px;padding:10px 12px;margin-top:10px">';
    h+='<div style="font-size:11px;letter-spacing:2px;color:#cdb4ff;font-weight:800;text-align:center">🎟️ '+(STORE_MODE?'SEASON MILESTONES':'SEASON PASS')+' · DAY '+((di%28)+1)+' OF 28 · '+ps.pts+' PTS</div>';
-   h+='<div style="height:9px;background:#1a1f28;border-radius:99px;margin:8px 0;overflow:hidden"><i style="display:block;height:100%;width:'+Math.min(100,Math.round(ps.pts/700*100))+'%;background:linear-gradient(90deg,#5e35b1,#cdb4ff)"></i></div>';
+   h+='<div style="height:9px;background:rgba(26,31,40,.62);border-radius:99px;margin:8px 0;overflow:hidden"><i style="display:block;height:100%;width:'+Math.min(100,Math.round(ps.pts/700*100))+'%;background:linear-gradient(90deg,#5e35b1,#cdb4ff)"></i></div>';
    h+=task("Collect today\u2019s drop",!!d.collect,"+5");
    h+=task("Win a drag race",!!d.win,"+5");
    h+=task("Call the quiz right",!!d.quiz,"+5");
@@ -3538,7 +3541,7 @@ body:not(.ps-active) .cab-red{background:radial-gradient(circle at 38% 30%,#ffa2
     var bs=barnState(), bc=anyCar(bs.car), parts=["engine rebuild","turbos","gearbox","suspension","brakes","wiring","interior","glass","chrome","paint","wheels & tires","final detail"];
     h+='<div style="font-size:13px;color:var(--mut);margin-top:8px">This month\u2019s barn find: <b style="color:#e8ecf1">'+esc(bc.name)+'</b> ('+esc(bc.years)+'). Race it as-is — every win earns the next part ('+(bs.parts<12?('next: <b style="color:#f5c542">'+parts[bs.parts]+'</b>'):'complete')+'). Rivals step up as she comes back to life. At 12/12 she joins your garage'+(inGarage(bc.id)?' (already yours — +100 coins instead)':'')+'.</div>';
     if(bc.art) h+='<img loading="lazy" decoding="async" src="'+bc.art+'" alt="" style="width:100%;max-width:300px;border-radius:8px;margin-top:8px;filter:grayscale('+(1-bs.parts/12).toFixed(2)+') brightness('+(0.72+bs.parts/12*0.28).toFixed(2)+')">';
-    h+='<div style="height:9px;background:#1a1f28;border-radius:99px;margin:8px 0 2px;overflow:hidden"><i style="display:block;height:100%;width:'+Math.round(bs.parts/12*100)+'%;background:linear-gradient(90deg,#b8860b,#f5c542)"></i></div><div style="font-size:12px;color:var(--mut)">Restoration '+bs.parts+' / 12 parts'+(bs.done?' · 🏆 SHOWPIECE COMPLETE':'')+'</div>';
+    h+='<div style="height:9px;background:rgba(26,31,40,.62);border-radius:99px;margin:8px 0 2px;overflow:hidden"><i style="display:block;height:100%;width:'+Math.round(bs.parts/12*100)+'%;background:linear-gradient(90deg,#b8860b,#f5c542)"></i></div><div style="font-size:12px;color:var(--mut)">Restoration '+bs.parts+' / 12 parts'+(bs.done?' · 🏆 SHOWPIECE COMPLETE':'')+'</div>';
    }
    if(p2Mode) h+='<button id="p2-exit" class="btn-pass" style="width:100%;min-height:44px;margin-top:9px">← Back to standard races</button>';
    h+='</div>';
@@ -3695,7 +3698,7 @@ body:not(.ps-active) .cab-red{background:radial-gradient(circle at 38% 30%,#ffa2
    h+='<div id="shift-flash" style="position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .07s;box-shadow:inset 0 0 0 4px #37d67a,inset 0 0 34px rgba(55,214,122,.55);border-radius:10px;z-index:7"></div>';
    h+='<div id="drag-tree" aria-hidden="true" style="position:absolute;left:50%;top:35%;transition:opacity .4s;z-index:6;transform:translateX(-50%) scale(.92);transform-origin:top center;background:transparent;border:0;padding:0;text-align:center;line-height:1.25;filter:drop-shadow(0 2px 6px rgba(0,0,0,.9))"><span id="dtS1" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 2px;background:#262b33;border:2px solid #0a0d13"></span><span id="dtS2" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 2px;background:#262b33;border:2px solid #0a0d13"></span><br><span id="dt1" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33;border:2px solid #0a0d13"></span><br><span id="dt2" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33;border:2px solid #0a0d13"></span><br><span id="dt3" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33;border:2px solid #0a0d13"></span><br><span id="dtg" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33;border:2px solid #0a0d13"></span><span id="dtR" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33;border:2px solid #0a0d13"></span><div style="width:3px;height:34px;background:#20242e;margin:1px auto 0"></div></div>'; /* v208 tree on divider pole, boxed legacy tree deleted */
    h+='</div>';
-   h+='<div id="drag-progress" aria-hidden="true" style="position:relative;height:22px;background:rgba(13,16,21,.62);border:1px solid rgba(35,40,51,.62);border-radius:8px;margin-bottom:6px;overflow:hidden">'+SPLITS.slice(0,-1).map(function(sp){return '<div title="'+sp[1]+'" style="position:absolute;left:calc(10px + '+(sp[0]/DIST).toFixed(4)+' * (100% - 20px));top:0;bottom:0;width:1px;background:#4a5568"></div>'+(sp[1]==="1/8"?'<span style="position:absolute;left:calc(12px + '+(sp[0]/DIST).toFixed(4)+' * (100% - 20px));top:5px;font-size:8.5px;color:#8a93a3;font-weight:800">1/8</span>':''); /* v212 progress labels never collide: START / 1/8 / distance only */}).join("") /* v205 markers at true split fractions for selected distance */+'<div style="position:absolute;right:0;top:0;bottom:0;width:9px;background:repeating-conic-gradient(#e8e8e8 0% 25%,#14161c 0% 50%);background-size:7px 7px"></div><span style="position:absolute;left:16px;top:4px;font-size:9px;color:#8a93a3;font-weight:800;letter-spacing:1px">START</span><span style="position:absolute;right:16px;top:4px;font-size:9px;color:#f5c542;font-weight:800;letter-spacing:1px">' + distLab() + '</span><div id="prog-riv" style="position:absolute;top:2px;left:10px;width:11px;height:8px;border-radius:4px;background:#e5484d;transform:translateX(-50%)"></div><div id="prog-ghost" style="position:absolute;top:12px;left:10px;width:11px;height:8px;border-radius:4px;background:rgba(245,197,66,.55);transform:translateX(-50%);display:none"></div><div id="prog-you" style="position:absolute;top:12px;left:10px;width:13px;height:8px;border-radius:4px;background:#2e7cf6;box-shadow:0 0 8px rgba(46,124,246,.8);transform:translateX(-50%)"></div></div>';
+   h+='<div id="drag-progress" aria-hidden="true" style="position:relative;height:22px;background:rgba(13,16,21,.62);border:1px solid rgba(35,40,51,.62);border-radius:8px;margin-bottom:6px;overflow:hidden">'+SPLITS.slice(0,-1).map(function(sp){return '<div title="'+sp[1]+'" style="position:absolute;left:calc(10px + '+(sp[0]/DIST).toFixed(4)+' * (100% - 20px));top:0;bottom:0;width:1px;background:rgba(74,85,104,.62)"></div>'+(sp[1]==="1/8"?'<span style="position:absolute;left:calc(12px + '+(sp[0]/DIST).toFixed(4)+' * (100% - 20px));top:5px;font-size:8.5px;color:#8a93a3;font-weight:800">1/8</span>':''); /* v212 progress labels never collide: START / 1/8 / distance only */}).join("") /* v205 markers at true split fractions for selected distance */+'<div style="position:absolute;right:0;top:0;bottom:0;width:9px;background:repeating-conic-gradient(#e8e8e8 0% 25%,#14161c 0% 50%);background-size:7px 7px"></div><span style="position:absolute;left:16px;top:4px;font-size:9px;color:#8a93a3;font-weight:800;letter-spacing:1px">START</span><span style="position:absolute;right:16px;top:4px;font-size:9px;color:#f5c542;font-weight:800;letter-spacing:1px">' + distLab() + '</span><div id="prog-riv" style="position:absolute;top:2px;left:10px;width:11px;height:8px;border-radius:4px;background:#e5484d;transform:translateX(-50%)"></div><div id="prog-ghost" style="position:absolute;top:12px;left:10px;width:11px;height:8px;border-radius:4px;background:rgba(245,197,66,.55);transform:translateX(-50%);display:none"></div><div id="prog-you" style="position:absolute;top:12px;left:10px;width:13px;height:8px;border-radius:4px;background:#2e7cf6;box-shadow:0 0 8px rgba(46,124,246,.8);transform:translateX(-50%)"></div></div>';
    h+='<div id="drag-dash" style="display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,#141922,#0b0e14);border:1px solid #232833;border-radius:10px;padding:4px 14px;margin-bottom:6px">';
    h+=tachSVG();
    h+='<div style="flex:1;text-align:center"><b id="drag-mph" style="font-size:34px;font-variant-numeric:tabular-nums;line-height:1">0</b> <span style="font-size:11px;color:var(--mut)">MPH</span><div id="drag-gap" style="font-size:13px;font-weight:700;color:var(--mut);margin-top:2px">\u2014</div><div id="drag-clock" style="font-size:12px;color:#8a93a3;font-variant-numeric:tabular-nums;margin-top:2px">ET 0.00s</div></div>';
@@ -4771,7 +4774,7 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="device.js?v=5373"></script>
 <script src="store.js?v=5109"></script>
 <script src="panel.js?v=5373"></script>
-<script src="pinkslip.js?v=5469"></script>
+<script src="pinkslip.js?v=5541"></script>
 <script src="cycles.js?v=5517"></script>
 <script src="showroom.js?v=5493"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */

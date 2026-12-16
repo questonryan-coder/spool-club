@@ -761,3 +761,13 @@ card-art/merch backing, plates, dash/RPM, tree
 staging/ghost racing, SHIFT cue, 4-button deck.
 Test diag/test-v5517.js 16/16. Still not 5/5;
 screenshots gated, owner phone verdict governs.
+
+v5541 nothing blocks: Crew Bracket race backdrop,
+fullscreen result message, season/build progress
+tracks, and split ticks were opaque/.96; now
+translucent .82/.88/.62 (index/pinkslip sources +
+belt, cache-bust v5541). Kept (makes sense):
+bracket identity, result read, plates, dash/RPM,
+tree staging/ghost racing, SHIFT cue, 4-button deck.
+Test diag/test-v5541.js. Still not 5/5; screenshots
+gated, owner phone verdict governs.
