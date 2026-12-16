@@ -15,13 +15,13 @@ function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){retur
 var ROUNDS=[
  {name:"QUARTER FINAL",driver:"MIA “BOOST” REYES",crew:"NEON CREW",style:"All boost, all bravado — sprays early and dares you to follow",weak:"Early spray: stay close, her nitrous coughs mid-track",
   taunts:["YOU BRING THAT TO MY TRACK??","BOOST IS A PERSONALITY. MINE'S LOUDER.","CATCH ME IF YOUR TURBOS WAKE UP!"],
-  winLine:"Mia: “Okay. Okay! Run it back sometime, champ.”",loseLine:"Mia: “Told you. My track, my slip.”"},
+  theme:{accent:"#ff2ea6",glow:"rgba(255,46,166,.6)",bpm:134,dress:"pink neon underglow, show-and-go stance judging",sig:"boosted tuner coupe",winMood:"pink trophy confetti",loseMood:"neon flicker, rematch dare"},winLine:"Mia: “Okay. Okay! Run it back sometime, champ.”",loseLine:"Mia: “Told you. My track, my slip.”"},
  {name:"SEMI FINAL",driver:"DEX “DIAL-IN” PARK",crew:"SLIP SYNDICATE",style:"A calculator with a helmet — same ET every pass, ice cold",weak:"Lazy top end: punish his shifts after half-track",
   taunts:["I CALLED MY ET. YOU'RE ALREADY BEAT.","VARIANCE IS FOR OTHER PEOPLE.","MY SLIP IS PRINTED. YOURS IS A DRAFT."],
-  winLine:"Dex: “...Recalculating. That was not in the model.”",loseLine:"Dex: “As computed. Precisely as computed.”"},
+  theme:{accent:"#37e6ff",glow:"rgba(55,230,255,.55)",bpm:104,dress:"cyan data-grid banners, precision lighting",sig:"dialed bracket machine",winMood:"cyan trophy scan",loseMood:"model recalibrates"},winLine:"Dex: “...Recalculating. That was not in the model.”",loseLine:"Dex: “As computed. Precisely as computed.”"},
  {name:"THE FINAL",driver:"RICKY “SLIP” VALDEZ",crew:"TURBO KING",style:"The king of the bracket — elite tree, no stumbles, full song",weak:"No weakness on paper. Beat him on reaction or don't beat him",
   taunts:["I'M TAKING YOUR SLIP AND YOUR PRIDE!","THREE ROUNDS TO ME. ONE ROUND HOME.","KINGS DON'T CHASE. THEY COLLECT."],
-  winLine:"Ricky: “Take the slip. You earned the crown tonight.”",loseLine:"Ricky: “The bracket stays mine. Come back hungrier.”"}
+  theme:{accent:"#ffd23f",glow:"rgba(255,210,63,.65)",bpm:122,dress:"gold crown banners, trophy row",sig:"king-spec hero car",winMood:"gold crown trophy",loseMood:"crown stays lit"},winLine:"Ricky: “Take the slip. You earned the crown tonight.”",loseLine:"Ricky: “The bracket stays mine. Come back hungrier.”"}
 ];
 function round(){ return ROUNDS[Math.min(S.round,2)]; }
 function tauntFor(r){ var t=r.taunts||[r.taunt]; return t[(((S.night||1)-1)+S.round)%t.length]; } /* v3421 rotating taunts: fresh mouth every night */
@@ -226,5 +226,5 @@ function hookFinish(){
 }
 hookFinish(); setTimeout(hookFinish,800);
 paintAll(); setTimeout(paintAll,800);
-window.__spoolPinkSlip={version:3597,state:function(){ return JSON.parse(JSON.stringify(S)); },rounds:ROUNDS};
+window.__spoolPinkSlip={version:3621,state:function(){ return JSON.parse(JSON.stringify(S)); },rounds:ROUNDS};
 })();

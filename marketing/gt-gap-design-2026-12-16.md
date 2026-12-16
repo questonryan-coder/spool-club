@@ -23,3 +23,15 @@ no Jet Moto names, characters, or IP.
   crew member (local, crewStandings() API sorted).
 Next: crew select/entrance, season points table behind Clubhouse
 door, crew championship best-of-3, crew colors on lane plates.
+
+## Crew themes + night-meet style (v3621, original)
+Per-crew theme tokens: accent/glow, sting BPM, strip dressing,
+signature car style, race style/weakness, win/lose mood. Applied via
+--crew-accent/--crew-glow + data-crew on staging; CONTINUE pill and
+future surfaces inherit. Night-meet touch (original, no borrowed
+event name/branding): neon underglow rows, show-and-go judged cars,
+tuner culture, DJ-energy BPM per rival, trophy moods.
+Mia (pink,134bpm,underglow/show-and-go) / Dex (cyan,104bpm,data-grid
+precision) / Ricky (gold,122bpm,crown/trophy row) distinct tokens in
+pinkslip ROUNDS. Next: sting playback at BPM, strip dressing in
+canvas, show mode judged-car clubhouse, trophy ceremony per theme.

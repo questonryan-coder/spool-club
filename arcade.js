@@ -37,6 +37,7 @@ var css=[
 ".arc-table div{display:flex;justify-content:space-between;gap:10px;padding:4px 2px;border-top:1px solid #1c2431}",
 "@media(prefers-reduced-motion:reduce){#arcade-fire.on,#arcade-combo.pop,#arcade-chant.on{animation:none}}",
 "body.reduced-motion #arcade-fire.on,body.reduced-motion #arcade-combo.pop,body.reduced-motion #arcade-chant.on{animation:none}",
+"#arcade-continue{border-color:var(--crew-accent,#f5c542)!important;box-shadow:0 0 18px var(--crew-glow,transparent)}",
 "body.race-live #arcade-fire,body.race-live #arcade-chant{display:none!important} /* v3421 one banner at a time: combo owns race, fire/chant wait */",
 "@media(orientation:landscape) and (max-height:600px){#arcade-combo{top:86px;left:10px;font-size:13px;padding:5px 11px}#arcade-fire{top:86px;right:10px;font-size:13px}#arcade-chant{bottom:auto;top:70px;font-size:16px}}", /* v3421 pills below lane plates, never on them */
 "#arcade-continue{position:fixed;z-index:98;left:50%;transform:translateX(-50%);bottom:calc(var(--cab-h,120px) + 14px);background:rgba(5,8,14,.92);border:2px solid #f5c542;color:#ffe27a;font-weight:900;letter-spacing:.05em;border-radius:999px;padding:8px 18px;font-size:15px;pointer-events:none;opacity:0;transition:opacity .25s}",
@@ -86,7 +87,7 @@ function taunt(rivalName){
  return "😤 "+name.toUpperCase()+" "+voice[ix%voice.length];
 }
 
-/* v3597 characters: every rival car has a driver persona — title,
+/* v3621 characters: every rival car has a driver persona — title,
    catchphrase when they win, catchphrase when they lose. Deterministic
    per car: same rival, same character, every visit. Hero cars get the
    same treatment via character() on the pick. */
@@ -109,7 +110,7 @@ function verdict(name,playerWon){
  return "<br><span style='font-size:13.5px'>🎭 <b>"+esc(c.name.toUpperCase())+" · "+c.title+"</b> — "+esc(playerWon?c.loseLine:c.winLine)+"</span>";
 }
 
-/* v3597 SPOOL CREW — original rival stable (no borrowed IP): six crew
+/* v3621 SPOOL CREW — original rival stable (no borrowed IP): six crew
    racers with nicknames, colors, home strips, trash talk. Every rival
    car belongs to a crew member deterministically; season standings
    track your W-L against each crew member locally. */
@@ -132,6 +133,21 @@ function crewRecord(name,playerWon){
  var r=S.crew[m.nick]||{w:0,l:0}; if(playerWon)r.w++;else r.l++; S.crew[m.nick]=r; save();
  return "<br><span style='font-size:13px'>🏁 <b style='color:"+m.color+"'>"+m.nick+"</b> · "+m.home+" — season vs you: <b>"+r.w+"–"+r.l+"</b></span>";
 }
+
+/* v3621 crew themes: per-rival tokens — colors, sting tempo, strip
+   dressing, signature style, win/lose screen mood. Night-meet style
+   (original): neon underglow, show-and-go judged cars, DJ energy,
+   trophies — no borrowed event names/branding/IP. */
+var THEMES={
+ "VESPER":{accent:"#ff2e88",glow:"rgba(255,46,136,.55)",bpm:128,dress:"neon underglow row + violet haze",sig:"show-and-go coupe, judged stance",style:"late spray, top-end charge",weak:"sleepy tree",winMood:"violet confetti, trophy under neon",loseMood:"underglow dims, crowd oohs"},
+ "COPPER":{accent:"#ff9a3c",glow:"rgba(255,154,60,.55)",bpm:112,dress:"foundry sparks + amber floodlights",sig:"built-not-bought muscle",style:"holeshot bully",weak:"lazy shifts",winMood:"amber trophy glow",loseMood:"sparks settle, rematch talk"},
+ "STATIC":{accent:"#37c8ff",glow:"rgba(55,200,255,.55)",bpm:140,dress:"cyan scanlines + antenna strobes",sig:"boosted tuner, DJ-energy launch",style:"perfect-tree sniper",weak:"wheelspin when rushed",winMood:"cyan strobe celebration",loseMood:"signal static, crowd buzz"},
+ "MARROW":{accent:"#e8e3d5",glow:"rgba(232,227,213,.5)",bpm:96,dress:"bone-white banners + fog",sig:"sleeper wagon, judged clean",style:"metronome ET, ice cold",weak:"slow top end",winMood:"quiet trophy, fog lifts",loseMood:"fog closes in"},
+ "JUNIPER":{accent:"#37d67a",glow:"rgba(55,214,122,.55)",bpm:118,dress:"desert dusk + green neon edge",sig:"high-desert tuner, show polish",style:"thin-air boost saver",weak:"early spray",winMood:"green-gold sunset trophy",loseMood:"dust settles on the slip"},
+ "OCTANE-9":{accent:"#ffd23f",glow:"rgba(255,210,63,.6)",bpm:132,dress:"refinery gold + checkered neon",sig:"nine-life hero car, trophy hunter",style:"no-lift closer",weak:"redline greed",winMood:"gold trophy rain",loseMood:"gold dims to amber"}
+};
+function themeFor(name){ var m=crewFor(name); var t=THEMES[m.nick]||{}; return {nick:m.nick,accent:t.accent||m.color,glow:t.glow||"",bpm:t.bpm||120,dress:t.dress||"",sig:t.sig||"",style:t.style||"",weak:t.weak||"",winMood:t.winMood||"",loseMood:t.loseMood||"",home:m.home,talk:m.talk}; }
+function applyTheme(name){ var t=themeFor(name); try{ document.body.style.setProperty("--crew-accent",t.accent); document.body.style.setProperty("--crew-glow",t.glow); document.body.setAttribute("data-crew",t.nick); }catch(e){} return t; }
 function qualifies(et){
  if(!(et>0)) return false;
  if(S.scores.length<10) return true;
@@ -262,7 +278,7 @@ function flowTick(){
  if(flow==="continue"&&!contTimer){ contN=12; contEl.classList.add("on");
   contEl.textContent="CONTINUE? "+contN+" · SHIFT = REMATCH";
   contTimer=setInterval(function(){ contN--;
-   if((document.body.getAttribute("data-arcade-screen")||"home")!=="home"||(!document.body.classList.contains("race-result")&&!document.body.classList.contains("race-done"))){ stopCont(); return; } /* v3597 CONTINUE dies on any screen change */
+   if((document.body.getAttribute("data-arcade-screen")||"home")!=="home"||(!document.body.classList.contains("race-result")&&!document.body.classList.contains("race-done"))){ stopCont(); return; } /* v3621 CONTINUE dies on any screen change */
    if(contN<=0){ stopCont(); var x=document.getElementById("fs-exit")||document.getElementById("result-exit"); if(x)x.click(); return; }
    contEl.textContent="CONTINUE? "+contN+" · SHIFT = REMATCH"; },1000); }
  if(flow!=="continue"){ if(contTimer)stopCont(); contEl.classList.remove("on"); }
@@ -271,8 +287,8 @@ function stopCont(){ if(contTimer)clearInterval(contTimer); contTimer=0; contEl.
 /* v3469 CONTINUE ends: no interaction reset (capture clicks reset it to 11 forever); SHIFT rematch / MENU buttons remain the exits */
 if(window.MutationObserver) new MutationObserver(flowTick).observe(document.body,{attributes:true,attributeFilter:["class","data-arcade-screen"],childList:true,subtree:false});
 flowTick();
-window.__spoolArcade={version:3597,state:function(){ return JSON.parse(JSON.stringify(S)); },
- taunt:taunt,character:character,verdict:verdict,crewFor:crewFor,crewStandings:crewStandings,crewRecord:crewRecord,CREW:CREW,combo:combo,chant:chant,finish:finish,ceremony:ceremony,
+window.__spoolArcade={version:3621,state:function(){ return JSON.parse(JSON.stringify(S)); },
+ taunt:taunt,character:character,verdict:verdict,crewFor:crewFor,themeFor:themeFor,applyTheme:applyTheme,THEMES:THEMES,crewStandings:crewStandings,crewRecord:crewRecord,CREW:CREW,combo:combo,chant:chant,finish:finish,ceremony:ceremony,
  qualifies:qualifies,tableHTML:tableHTML,tesla:tesla,
  scores:function(){ return S.scores.slice(); }};
 })();
