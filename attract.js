@@ -222,8 +222,14 @@ function paintSound(){
   else if(st&&st.unlocked&&st.ctxState==="running") chip.textContent="🔊 SOUND ON";
   else chip.textContent="🔇 TAP FOR SOUND";
 }
+function screenBlocked(){
+  if(KIOSK) return false;
+  var modal=document.getElementById("car-modal");
+  if(modal && modal.style.display && modal.style.display!=="none") return true;
+  return document.body && document.body.getAttribute("data-arcade-screen")==="shop";
+}
 function start(){
-  if(state!=="off" || document.hidden || raceBusy() || !introGone()) return;
+  if(state!=="off" || document.hidden || raceBusy() || !introGone() || screenBlocked()) return;
   build(); preloadCard(); paintSound();
   root.style.display="block";
   document.documentElement.style.overflow="hidden";
@@ -267,7 +273,7 @@ function armIdle(){
   idleTimer=setTimeout(function check(){
     if(state!=="off") return;
     if(Date.now()-lastInput<REARM_MS && !(ATTRACT_Q&&!booted)){ armIdle(); return; }
-    if(!document.hidden && !raceBusy() && introGone()){ booted=true; start(); }
+    if(!document.hidden && !raceBusy() && introGone() && !screenBlocked()){ booted=true; start(); }
     else idleTimer=setTimeout(check,500); // raceBusy enforces 60s result hold before this can start
   }, wait);
 }
@@ -294,7 +300,7 @@ function imgFor(car){
   var fb2=imgCache[fbSrc];
   return (fb2.complete&&fb2.naturalWidth)?fb2:im;
 }
-function preloadCard(){ CARD.forEach(function(m){ var a=byId(m.a),b=byId(m.b); if(a)imgFor(a); if(b)imgFor(b); }); }
+function preloadCard(){ var m=CARD[cardIdx%CARD.length]; var a=byId(m.a),b=byId(m.b); if(a)imgFor(a); if(b)imgFor(b); } /* v3301 preload next matchup only, not all 16 cars */
 function nextRace(){
   if(state==="off" && !root) return;
   state="race"; clearTimers();

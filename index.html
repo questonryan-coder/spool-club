@@ -906,7 +906,7 @@ body.lowfx #shift-cue,body.lowfx #drag-progress,body.lowfx .cab-btn{animation:no
  body:not(.race-live):not(.race-result) #drag-scene{min-height:46dvh}
  .jumpbar,.jump{scrollbar-width:none}
 }
-</style><style>/* v3289 arcade cabinet layout: marquee / mode select / race first */
+</style><style>/* v3301 arcade cabinet layout: marquee / mode select / race first */
 header{padding:10px 0 2px!important}
 header .heroart{display:none!important}
 header .tag{font-size:13px!important;margin:2px 0 0!important}
@@ -919,7 +919,7 @@ header .stat{padding:4px 10px!important}
 #modelinks a{font-size:12.5px;color:var(--mut);padding:8px 10px;min-height:36px;display:inline-flex;align-items:center}
 .sec{scroll-margin-top:14px}
 @media(orientation:portrait){body:not(.race-live):not(.race-result) #drag-scene{min-height:52dvh}}
-</style><style>/* v3289 arcade mode screens: one screen at a time, back button, no scroll-to-panel */
+</style><style>/* v3301 arcade mode screens: one screen at a time, back button, no scroll-to-panel */
 [data-screen][hidden],#jumpbar[hidden],#modelinks[hidden]{display:none!important}
 .screen-bar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:12px;padding:10px 0;background:linear-gradient(180deg,#0a0c10 78%,transparent)}
 .screen-back{min-height:52px;padding:0 20px;border-radius:12px;border:2px solid #37e6ff;background:#0a1622;color:#37e6ff;font-weight:900;font-style:italic;font-size:16px;cursor:pointer}
@@ -939,7 +939,7 @@ header .stat{padding:4px 10px!important}
  #drag-body{padding:10px!important}
  html,body{overflow-x:hidden}
 }
-</style><style>/* v3289 arcade marquee + mode deck below the strip */
+</style><style>/* v3301 arcade marquee + mode deck below the strip */
 header{border-top:3px solid #f5c542;box-shadow:0 -3px 18px rgba(245,197,66,.45)}
 header .logo{filter:drop-shadow(0 0 14px rgba(255,140,0,.45))}
 #jumpbar{position:static!important;background:none!important;border-bottom:0!important}
@@ -948,6 +948,14 @@ header .logo{filter:drop-shadow(0 0 14px rgba(255,140,0,.45))}
 #jumpbar a:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.55)}
 #jumpbar a.mode-race{background:linear-gradient(180deg,#ff5db8,#b3006b)!important;border-color:#ff8fca!important;text-shadow:0 2px 0 rgba(0,0,0,.45)}
 @media(prefers-reduced-motion:reduce){header .logo{filter:none}}
+</style><style>/* v3301 race screen phone fit: marquee + strip + stage on first screen */
+@media(orientation:portrait) and (max-width:520px){
+ header .tag{display:none!important}
+ header{padding-top:6px!important}
+ #screen-race h2{font-size:17px!important;margin:6px 0!important}
+ body:not(.race-live):not(.race-result) #drag-scene{min-height:44dvh!important}
+ #drag-body{padding:8px!important}
+}
 </style></head>
 <body>
 <a class="skip-link" href="#drop-card" data-goto="drop">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
@@ -4370,7 +4378,7 @@ document.addEventListener("DOMContentLoaded", function(){
 </script>
 <script src="cloudsave.js?v=289"></script>
 <script src="leaderboard.js?v=289"></script>
-<script src="attract.js?v=289"></script>
+<script src="attract.js?v=3301"></script>
 <script src="polish.js?v=289"></script>
 <script src="racefs.js?v=289"></script>
 <script src="xbox.js?v=289"></script>
@@ -4378,11 +4386,11 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="sfx.js?v=289"></script>
 <script src="device.js?v=289"></script>
 <script src="store.js?v=289"></script>
-<script src="panel.js?v=289"></script>
+<script src="panel.js?v=3301"></script>
 <script src="pinkslip.js?v=289"></script>
-<script src="cycles.js?v=3289"></script>
+<script src="cycles.js?v=3301"></script>
 <script src="showroom.js?v=289"></script>
-<script>/* v3289 arcade mode screens — true screens, browser-back, RACE stages */
+<script>/* v3301 arcade mode screens — true screens, browser-back, RACE stages */
 (function(){
 "use strict";
 var TITLES={pink:"\u{1F97D} PINK SLIP BRACKET",drop:"\u{1F4C5} DAILY DROP",games:"\u{1F579}\uFE0F SIDE GAMES",garage:"\u{1F697} GARAGE",clubhouse:"\u{1F3C1} CLUBHOUSE",shop:"\u{1F6CD}\uFE0F PRIZE COUNTER"};

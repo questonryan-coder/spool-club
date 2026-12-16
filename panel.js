@@ -35,7 +35,8 @@ var css=[
 ".cab-lab{font-weight:900;letter-spacing:.08em;font-size:clamp(11px,2.6vw,14px);line-height:1.15;white-space:nowrap;position:relative;z-index:2;padding:2px 7px;border-radius:999px;background:rgba(8,11,17,.72);text-shadow:0 1px 3px #000}",
 ".cab-lab.blue{color:#5db1ff}.cab-lab.amber{color:#f5a623}.cab-lab.red{color:#ff5040}",
 "body.race-live #drag-btn,body.race-live #nos-btn,body.race-result.cab-inview #drag-btn,body.race-result.cab-inview #nos-btn{opacity:0!important;pointer-events:none!important;position:absolute!important;left:-9999px!important}",
-"@media(orientation:portrait){#cab-panel{gap:clamp(10px,4vw,22px)}}",
+"@media(orientation:portrait){#cab-panel{gap:clamp(8px,3vw,22px);padding-left:10px;padding-right:10px}}",
+"@media(max-width:520px){.cab-lab{font-size:10.5px;padding:2px 5px}}",
 "@media(orientation:landscape) and (min-width:640px){.cab-lab{font-size:clamp(10px,1.8dvh,15px)}}",
 "@keyframes cabMarquee{0%,100%{box-shadow:0 -14px 34px rgba(0,0,0,.6),0 -2px 18px rgba(245,197,66,.25),inset 0 1px 0 rgba(255,255,255,.18)}50%{box-shadow:0 -14px 34px rgba(0,0,0,.6),0 -2px 34px rgba(255,140,0,.75),inset 0 1px 0 rgba(255,255,255,.3)}} /* v232 cabinet marquee glow */",
 "body.race-live #cab-panel,body.race-fs #cab-panel{animation:cabMarquee 1.6s ease-in-out infinite;border-top-color:#ffd23f}",
@@ -73,8 +74,12 @@ function click(){
 }
 function press(id){var b=document.getElementById(id);if(b)b.click();}
 function select(dir){
- // SELECT cycles focus through visible controls (car/rival/menu), cabinet style
- var list=Array.prototype.slice.call(document.querySelectorAll("button,a[href],select,input,[tabindex]"))
+ // SELECT cycles focus through visible controls (car/rival/menu), cabinet style.
+ // During a race/result the deck owns SELECT: never focus header/mode links
+ // and scroll the page mid-pass.
+ var racing=document.body.classList.contains("race-live")||document.body.classList.contains("race-result");
+ var scope=racing?(document.getElementById("drag-body")||document):document;
+ var list=Array.prototype.slice.call(scope.querySelectorAll("button,a[href],select,input,[tabindex]"))
   .filter(function(n){return n.offsetParent!==null&&!n.disabled&&!panel.contains(n)&&n.id!=="drag-btn"&&n.id!=="nos-btn";});
  if(!list.length)return;
  var i=list.indexOf(document.activeElement);
@@ -103,5 +108,5 @@ window.addEventListener("scroll",cabSoon,{passive:true});
 window.addEventListener("resize",cabSoon);
 if(window.MutationObserver)new MutationObserver(cabSoon).observe(document.body,{attributes:true,attributeFilter:["class"]});
 cabInview();
-window.__spoolPanel={version:234};
+window.__spoolPanel={version:3301};
 })();
