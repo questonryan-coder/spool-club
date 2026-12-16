@@ -420,3 +420,13 @@ in arcade + index belts, backdrop .82 -> .62, combo .78 -> .62.
 Kept (makes sense): initials card at result, plates read, dash/RPM,
 tree staging, SHIFT cue, 4-button deck. Test diag/test-v4773.js
 10/10. Still not 5/5; screenshots gated, owner phone verdict governs.
+
+v4797 nothing blocks: first-run tutorial was opaque full-width,
+hidden only race-live, so it returned over the result slip/deck
+and its 45s expiry burned unseen during the pass. Now defers
+while race-live/running/result/fs (retry 1s), CSS hard-off in
+polish + index belts, translucent slim centered card, expiry
+counts visible seconds only. Kept (makes sense): tutorial on
+menu, plates read, dash/RPM, tree staging, SHIFT cue, deck.
+Test diag/test-v4797.js 10/10. Still not 5/5; screenshots
+gated, owner phone verdict governs.

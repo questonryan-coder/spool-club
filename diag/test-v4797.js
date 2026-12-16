@@ -1,0 +1,13 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),po=fs.readFileSync('polish.js','utf8');
+ok(sw.includes('spoolclub-v4797'),'sw v4797');
+ok(po.includes('function tutBlocked()')&&po.includes('tutorial((tries|0)+1)'),'tutorial defers while race/result/fs');
+ok(po.includes('body.race-live #spool-tut,body.race-running #spool-tut,body.race-result #spool-tut,body.race-fs #spool-tut{display:none!important}'),'polish css tut hard-off');
+ok(idx.includes('body.race-live #spool-tut,body.race-running #spool-tut,body.race-result #spool-tut,body.race-fs #spool-tut{display:none!important}'),'index belt tut');
+ok(po.includes('background:rgba(13,16,21,.78)')&&!po.includes('background:#0d1015;border:1px solid #f5c542;border-radius:14px;padding:14px'),'tut translucent slim');
+ok(po.includes('seen>=45')&&po.includes('if(tutBlocked()) return;'),'expiry visible-seconds only');
+ok(idx.includes('polish.js?v=4797')&&sw.includes('polish.js?v=4797'),'cache bust');
+ok(idx.includes('#46536d')&&!idx.includes('#47976d'),'flood pole intact');
+ok(idx.includes('body.race-running #drag-scene>div:has(>#dt1){opacity:.16!important'),'tree ghost retained');
+ok(!/pink[- ]slip/i.test((idx+po).replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);
