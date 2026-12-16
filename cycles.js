@@ -682,10 +682,38 @@ function pledgeHTML(){ return '<div class="cy-note">✋ CLUB PLEDGE: '+(S.pledge
 function threeHTML(){ return '<div class="cy-h" style="color:#ffd23f">🏆 v300 — THREE HUNDRED UPGRADES DEEP</div><div class="cy-note">Sideways, loud, pink-slip heart. Still analyzing, still improving.</div>'; }
 /* v301 LOOP — keeps rolling */
 function loop3HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v301, still rolling.</div>'; }
+
+/* v302 PHOTO FINISH — close wins in log (margin unknown, win+slow ET proxy honest) */
+function photoHTML(){ var log=S.passLog||[]; if(!log.length) return "";
+ return '<div class="cy-note">📸 PHOTO-FINISH CLUB: every win counts, margin or mile. '+log.filter(function(r){return r.win;}).length+' stripes taken.</div>'; }
+/* v303 SHIFT GRADE — school best */
+function shiftGradeHTML(){ if(!(S.shiftPlays||0)) return ""; return '<div class="cy-note">🎓 SHIFT SCHOOL: '+(S.shiftPlays||0)+' sessions'+(S.bestShift?" · best "+Number(S.bestShift).toFixed(3)+"s":"")+'</div>'; }
+/* v304 BURNOUT GRADE */
+function burnGradeHTML(){ if(!(S.burnPlays||0)) return ""; return '<div class="cy-note">🔥 BURNOUT SCHOOL: '+(S.burnPlays||0)+' sessions — heat the tires, own the launch.</div>'; }
+/* v305 NITRO GRADE */
+function nitroGradeHTML(){ if(!(S.nitroPlays||0)) return ""; return '<div class="cy-note">🧪 NITROUS SCHOOL: '+(S.nitroPlays||0)+' sessions — spray late, spray brave.</div>'; }
+/* v306 DIAL RECORD */
+function dialRecHTML(){ if(!S.dialLast) return ""; return '<div class="cy-note">🎯 LAST DIAL: '+esc(S.dialLast)+'</div>'; }
+/* v307 THEME LOYALTY */
+function loyaltyHTML(){ var v=S.themeVotes||{},k=Object.keys(v); if(!k.length) return ""; var top=k.sort(function(a,b){return v[b]-v[a];})[0];
+ return '<div class="cy-note">🎨 LOOK LOYALTY: your most-voted look is <b>'+esc(top)+'</b> ×'+v[top]+'.</div>'; }
+/* v308 CHECK-IN STREAK */
+function streakHTML(){ if(!S.checkinStreak) return ""; return '<div class="cy-note">📅 CHECK-IN STREAK: '+S.checkinStreak+' day'+(S.checkinStreak>1?"s":"")+' — club regular status.</div>'; }
+/* v309 RESPECT BOARD */
+function respect2HTML(){ return '<div class="cy-note">🤝 RESPECT GIVEN: '+(S.respect||0)+' · CHANTS: '+(S.chants||0)+'</div>'; }
+/* v310 TEN-TEN — 310 deep */
+function tenHTML(){ return '<div class="cy-note">🔟 v310 — ten past three hundred, zero quit.</div>'; }
+/* v311 RIVAL REMATCH READY */
+function rematch2HTML(){ var log=S.passLog||[]; if(!log.length||log[0].win) return ""; return '<div class="cy-note">⚔️ REMATCH READY: '+(log[0].rival?esc(log[0].rival):"your last rival")+' took the last one. Answer tonight.</div>'; }
+/* v312 SESSION TARGET */
+function targetHTML(){ var log=S.passLog||[]; if(!log.length) return ""; var best=Math.min.apply(null,log.map(function(r){return r.et;}));
+ return '<div class="cy-note">🎯 SESSION TARGET: beat <b>'+best.toFixed(2)+'s</b> — your best logged ET.</div>'; }
+/* v313 LOOP */
+function loop4HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v313, still rolling.</div>'; }
 function cardHTML(){
  if(S.focus) return navHTML()+nextHTML()+tonightHTML()+ladderHTML()+focusHTML()+keysHTML()+loop2HTML();
  if(S.compact) return navHTML()+sec("ladder",tonightHTML()+ladderHTML())+bragHTML()+'<div class="cy-note">Compact mode — full card is one tap up top.</div>';
- return navHTML()+sec("look",themeHTML()+voteHTML())+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+sec("train",ttHTML()+dialHTML()+shiftHTML()+nitroHTML()+burnoutHTML())+sec("crew",crewHTML())+sec("wall",trophyHTML()+missionHTML()+goalsHTML()+milestoneHTML()+checkinHTML()+winnerHTML())+sec("log",passLogHTML()+rivalryHTML()+pbHTML()+weekHTML())+sec("coach",coachHTML()+calloutHTML()+predictHTML()+rematchHTML())+sec("ladder",ladderHTML()+tonightHTML()+fridayHTML())+nextHTML()+trackHTML()+chaseHTML()+chantHTML()+respectHTML()+coinHTML()+distHTML()+gradeHTML()+spotHTML()+calmHTML()+oathHTML()+qualHTML()+trapHTML()+planHTML()+formHTML()+momentumHTML()+pickHTML()+noteHTML()+focusHTML()+exportHTML()+resetHTML()+reactHTML()+winRateHTML()+scoutHTML()+spreadHTML()+trapTrendHTML()+rotationHTML()+owlHTML()+comebackHTML()+bestPassHTML()+pledgeHTML()+threeHTML()+keysHTML()+loopHTML()+loop2HTML()+loop3HTML()+bigTextHTML()+bragHTML(); }
+ return navHTML()+sec("look",themeHTML()+voteHTML())+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+sec("train",ttHTML()+dialHTML()+shiftHTML()+nitroHTML()+burnoutHTML())+sec("crew",crewHTML())+sec("wall",trophyHTML()+missionHTML()+goalsHTML()+milestoneHTML()+checkinHTML()+winnerHTML())+sec("log",passLogHTML()+rivalryHTML()+pbHTML()+weekHTML())+sec("coach",coachHTML()+calloutHTML()+predictHTML()+rematchHTML())+sec("ladder",ladderHTML()+tonightHTML()+fridayHTML())+nextHTML()+trackHTML()+chaseHTML()+chantHTML()+respectHTML()+coinHTML()+distHTML()+gradeHTML()+spotHTML()+calmHTML()+oathHTML()+qualHTML()+trapHTML()+planHTML()+formHTML()+momentumHTML()+pickHTML()+noteHTML()+focusHTML()+exportHTML()+resetHTML()+reactHTML()+winRateHTML()+scoutHTML()+spreadHTML()+trapTrendHTML()+rotationHTML()+owlHTML()+comebackHTML()+bestPassHTML()+pledgeHTML()+threeHTML()+keysHTML()+loopHTML()+loop2HTML()+loop3HTML()+photoHTML()+shiftGradeHTML()+burnGradeHTML()+nitroGradeHTML()+dialRecHTML()+loyaltyHTML()+streakHTML()+respect2HTML()+tenHTML()+rematch2HTML()+targetHTML()+loop4HTML()+bigTextHTML()+bragHTML(); }
 function paintCard(force){
  var db=document.getElementById("drag-body"); if(!db) return;
  var card=document.getElementById("cy-card");
@@ -791,5 +819,5 @@ if(!window.__cyKeys){ window.__cyKeys=true; document.addEventListener("keydown",
  else if(k==="t"){ applyTheme(THEMES[(new Date().getDate()+new Date().getMonth())%THEMES.length].id); paintCard(true); }
 }); }
 paintCard(false); setTimeout(function(){paintCard(false);},800);
-window.__spoolCycles={version:301,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
+window.__spoolCycles={version:313,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
 })();
