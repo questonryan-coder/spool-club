@@ -1,5 +1,5 @@
 // Spool Club CYCLES — analyze/improve/upgrade loop (owner 2026-12-16).
-// Side-view arcade, pink-slip concept direction. Additive only.
+// Side-view arcade, crew bracket concept direction. Additive only.
 (function(){
 "use strict";
 var KEY="spoolclub_cycles_v1";
@@ -44,7 +44,7 @@ var tt={phase:"idle",t0:0,timers:[]};
 function ttHTML(){
  var best=S.bestRT?("Best reaction: <b style='color:#ffd23f'>"+S.bestRT.toFixed(3)+"s</b>"+(S.bestRT<0.15?" — PRO TREE MATERIAL! 🔥":S.bestRT<0.25?" — sharp!":"")):"No time yet — set one, champ.";
  return '<div class="cy-h">🚦 TREE TRAINER</div>'+
- '<div class="cy-note">Holeshots win pink slips. Watch the ambers, smash LAUNCH on GREEN. Jump early = red light.</div>'+
+ '<div class="cy-note">Holeshots win bracket pots. Watch the ambers, smash LAUNCH on GREEN. Jump early = red light.</div>'+
  '<div class="cy-tree"><span class="cy-bulb" id="cy-b0"></span><span class="cy-bulb" id="cy-b1"></span><span class="cy-bulb" id="cy-b2"></span><span class="cy-bulb" id="cy-bg"></span></div>'+
  '<div id="cy-rt" aria-live="polite">'+(tt.msg||"READY?")+'</div>'+
  '<div class="cy-note">'+best+(S.ttPlays?" · "+S.ttPlays+" tries":"")+'</div>'+
@@ -114,8 +114,8 @@ hookDial(); setTimeout(hookDial,900);
 /* v237 CREW GARAGE — rival dossiers, know who you're racing */
 var CREW=[
  {n:"MIA \u201cBOOST\u201d REYES",c:"NEON CREW",car:"Boosted street coupe",style:"Leaves HARD, shifts early, lives on the holeshot.",weak:"Beat her reaction and she chases — mistakes follow.",col:"#37e6ff"},
- {n:"DEX \u201cDIAL-IN\u201d PARK",c:"SLIP SYNDICATE",car:"Bracket-tuned sedan",style:"Runs his number every pass. Ice cold, metronome shifts.",weak:"Run YOUR number cleaner. Dial-In Challenge is his kryptonite.",col:"#ffd23f"},
- {n:"RICKY \u201cSLIP\u201d VALDEZ",c:"TURBO KING",car:"Pink-slip legend machine",style:"Full send, late shifts, nitrous like he stole it.",weak:"Perfect shifts + clean launch. He overcooks the top end.",col:"#ff2ea6"}];
+ {n:"DEX \u201cDIAL-IN\u201d PARK",c:"DIAL SYNDICATE",car:"Bracket-tuned sedan",style:"Runs his number every pass. Ice cold, metronome shifts.",weak:"Run YOUR number cleaner. Dial-In Challenge is his kryptonite.",col:"#ffd23f"},
+ {n:"RICKY \u201cKING\u201d VALDEZ",c:"TURBO KING",car:"Crew Bracket legend machine",style:"Full send, late shifts, nitrous like he stole it.",weak:"Perfect shifts + clean launch. He overcooks the top end.",col:"#ff2ea6"}];
 function crewHTML(){
  var ps={}; try{ ps=window.__spoolPinkSlip?window.__spoolPinkSlip.state():{}; }catch(e){}
  var ix=S.crewIx||0, r=CREW[ix%3];
@@ -160,10 +160,10 @@ function ssHit(){
 }
 
 /* v239 THEME GARAGE — owner loves 4 concepts, trial/error best.
-   Blend: pink-slip neon / desert sunset / 2030 future / retro chrome.
+   Blend: neon bracket / desert sunset / 2030 future / retro chrome.
    One tap re-skins cards, banner, cabinet panel, race backdrop. */
 var THEMES=[
- {id:"neon",n:"🏁 PINK-SLIP NEON",d:"Hot pink + cyan night bracket"},
+ {id:"neon",n:"🏁 NEON BRACKET",d:"Hot pink + cyan night bracket"},
  {id:"desert",n:"🌵 DESERT SUNSET",d:"Golden hour, saguaro silhouettes, dust"},
  {id:"future",n:"🛸 2030 FUTURE",d:"Clean glass, ice blue, holograms"},
  {id:"chrome",n:"🪩 RETRO CHROME",d:"Silver, orange, 80s arcade cabinet"},
@@ -268,7 +268,7 @@ var MISSIONS=[
  {t:"🚦 HOLESHOT DAY",d:"Beat a 0.200s reaction in the Tree Trainer, then launch like that in a real race."},
  {t:"🎓 PERFECT SHIFT DAY",d:"Hit a ×3 perfect streak in Shift School, then combo ×3 in a race."},
  {t:"🎯 DIAL-IN DAY",d:"Call your ET within 0.15s. Dex is watching."},
- {t:"🏁 BRACKET DAY",d:"Enter the Pink-Slip Bracket and take at least one slip."},
+ {t:"🏁 BRACKET DAY",d:"Enter the Crew Bracket and win at least one round."},
  {t:"🎨 NEW LOOK DAY",d:"Race in a theme you have never raced. Trial and error, champ."},
  {t:"🔥 STREAK DAY",d:"Win two straight. Fire pill or bust."},
  {t:"🌈 BLEND DAY",d:"Wear BLEND ALL FOUR for a full bracket night."}];
@@ -298,7 +298,7 @@ function todayHTML(){ var n=(S.raceDays||{})[dayKey()]||0;
  return '<div class="cy-note">📆 TODAY: <b>'+n+' race'+(n===1?'':'s')+'</b>'+(n>=5?' — full session 🔥':n?' — keep rolling':' — first pass starts it')+'</div>'; }
 function consistencyHTML(){ var a=lifeAvg(),sd=lifeSd(); if(!a) return "";
  return '<div class="cy-note">🎯 LIFETIME CONSISTENCY: avg <b>'+a.toFixed(2)+'s</b>'+(sd!=null?' ±'+sd.toFixed(3)+'s':'')+(sd!=null&&sd<0.15?' — BRACKET MACHINE 🎯':'')+'</div>'; }
-function loop5HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v3669, still rolling.</div>'; }
+function loop5HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v3693, still rolling.</div>'; }
 /* v245 PASS LOG — last six slips + consistency, because brackets are won on repeatability */
 function passLogHTML(){
  var log=S.passLog||[];
@@ -346,7 +346,7 @@ function goalsHTML(){
   ["🎯 Dial-in called close", /DEAD ON|Close/.test(S.dialLast||"")],
   ["🔥 Win streak ×3", (arc.bestWinStreak||0)>=3],
   ["✨ Perfect combo ×3", (arc.comboBest||0)>=3],
-  ["🏁 Pink-slip title", (ps.titles||0)>=1],
+  ["🏁 Crew Bracket title", (ps.titles||0)>=1],
   ["🎨 Raced 3 looks", Object.keys(S.themeRaces||{}).length>=3],
   ["🧾 Six passes logged", (S.passLog||[]).length>=6]];
  var done=goals.filter(function(g){return g[1];}).length, pct=Math.round(done/goals.length*100);
@@ -412,7 +412,7 @@ function ladderHTML(){
  var ps={}; try{ps=window.__spoolPinkSlip?window.__spoolPinkSlip.state():{};}catch(e){}
  var log=S.passLog||[], wins=log.filter(function(r){return r.win;}).length;
  var pts=wins*10+(ps.titles||0)*100+(arc.bestWinStreak||0)*15+(arc.comboBest||0)*10+(S.shiftBest||0)*10+(S.calloutsWon||0)*30+(S.bestRT&&S.bestRT<0.2?25:0)+Object.keys(S.themeRaces||{}).length*5;
- var ranks=[[0,"🌱 STREET ROOKIE"],[50,"🏎️ STREET RACER"],[120,"🔥 BRACKET THREAT"],[220,"⚡ SLIP HUNTER"],[350,"👑 TURBO KING"]];
+ var ranks=[[0,"🌱 STREET ROOKIE"],[50,"🏎️ STREET RACER"],[120,"🔥 BRACKET THREAT"],[220,"⚡ POT HUNTER"],[350,"👑 TURBO KING"]];
  var cur=ranks[0],next=null;
  ranks.forEach(function(r,i){ if(pts>=r[0]){cur=r;next=ranks[i+1]||null;} });
  var pct=next?Math.round((pts-cur[0])/(next[0]-cur[0])*100):100;
@@ -592,7 +592,7 @@ function winnerHTML(){
 /* v265 CLUB OATH — the house rules, said loud */
 function oathHTML(){
  return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ff2ea6">✋ CLUB OATH</div>'+
- '<div class="cy-note" style="font-size:15px;line-height:1.5">Full send. Clean shifts. Call your dial.<br>Respect the rival, take the slip, run it back.<br><b>SPOOL! SPOOL! SPOOL!</b> 📣</div>';
+ '<div class="cy-note" style="font-size:15px;line-height:1.5">Full send. Clean shifts. Call your dial.<br>Respect the rival, take the pot, run it back.<br><b>SPOOL! SPOOL! SPOOL!</b> 📣</div>';
 }
 
 /* v266 NEXT BEST ACTION — one smart tap, no hunting */
@@ -612,7 +612,7 @@ function chaseHTML(){ var log=S.passLog||[]; if(!log.length) return "";
  return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ff2ea6">🎯 RECORD CHASE</div><div class="cy-note">Beat <b>'+best.toFixed(2)+'s</b>. Stretch target: <b>'+(best-0.05).toFixed(2)+'s</b> — one clean shift away.</div>'; }
 /* v269 FRIDAY BRACKET NIGHT — countdown */
 function fridayHTML(){ var d=new Date(),add=(5-d.getDay()+7)%7;
- return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ff7e47">🌙 BRACKET NIGHT</div><div class="cy-note">'+(add===0?'<b style="color:#37d67a">TONIGHT.</b> Pink slips under lights.':add+' day'+(add===1?'':'s')+' to Friday bracket night. Tune now, collect then.')+'</div>'; }
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ff7e47">🌙 BRACKET NIGHT</div><div class="cy-note">'+(add===0?'<b style="color:#37d67a">TONIGHT.</b> Crew bracket under lights.':add+' day'+(add===1?'':'s')+' to Friday bracket night. Tune now, collect then.')+'</div>'; }
 /* v270 CREW CHANT — loud on demand */
 function chantHTML(){ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ffd23f">📣 CREW CHANT</div><div class="cy-note">Chants fired: <b>'+(S.chants||0)+'</b></div><button type="button" class="cy-go" id="cy-chant">📣 SPOOL! SPOOL! SPOOL!</button>'; }
 /* v271 RESPECT METER — clean racing earns it */
@@ -633,7 +633,7 @@ function spotHTML(){ var log=S.passLog||[]; if(!log.length) return "";
  var best=log.slice().sort(function(a,b){return a.et-b.et;})[0];
  return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ff7e47">🔦 GARAGE SPOTLIGHT</div><div class="cy-note"><b>'+esc(best.car||'Your car')+'</b> holds your fastest slip: '+Number(best.et).toFixed(2)+'s @ '+Math.round(best.mph||0)+' mph.</div>'; }
 /* v277 CLUBHOUSE v277 — loop keeps rolling */
-function loopHTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v3669, still rolling.</div>'; }
+function loopHTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v3693, still rolling.</div>'; }
 
 /* v278 QUALIFYING — best-three average seeds your bracket spot */
 function qualHTML(){ var log=(S.passLog||[]).slice().sort(function(a,b){return a.et-b.et;});
@@ -682,7 +682,7 @@ function exportText(){ seedLifetime(); return "SPOOL CLUB PASS LOG — lifetime 
 function resetHTML(){ var has=false; try{has=!!localStorage.getItem(KEY+"_backup");}catch(e){}
  return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#9fb0c3">🧹 CLUBHOUSE RESET</div><div class="cy-note">Clears clubhouse stats only. Cars, coins, garage untouched. A backup is saved first — restore anytime.</div><button type="button" id="cy-reset">'+(S.__resetArm?'TAP AGAIN TO CONFIRM':'RESET CLUBHOUSE STATS')+'</button>'+(has?'<button type="button" id="cy-restore">↩️ RESTORE BACKUP</button>':''); }
 /* v289 CLUBHOUSE v289 — loop keeps rolling */
-function loop2HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v3669, still rolling.</div>'; }
+function loop2HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v3693, still rolling.</div>'; }
 
 /* v290 REACTION LAB — trainer grade */
 function reactHTML(){ if(!S.bestRT) return ""; var g=S.bestRT<0.15?"S — PRO TREE":S.bestRT<0.22?"A — SHARP":S.bestRT<0.32?"B — CLUB": "C — KEEP SWINGING";
@@ -717,9 +717,9 @@ function bestPassHTML(){ var log=S.passLog||[]; if(!log.length) return ""; var b
 /* v299 CLUB PLEDGE — tap to pledge tonight */
 function pledgeHTML(){ return '<div class="cy-note">✋ CLUB PLEDGE: '+(S.pledges||0)+' nights pledged.</div><button type="button" id="cy-pledge">I RACE TONIGHT</button>'; }
 /* v300 THREE HUNDRED — milestone */
-function threeHTML(){ return '<div class="cy-h" style="color:#ffd23f">🏆 v300 — THREE HUNDRED UPGRADES DEEP</div><div class="cy-note">Sideways, loud, pink-slip heart. Still analyzing, still improving.</div>'; }
+function threeHTML(){ return '<div class="cy-h" style="color:#ffd23f">🏆 v300 — THREE HUNDRED UPGRADES DEEP</div><div class="cy-note">Sideways, loud, bracket heart. Still analyzing, still improving.</div>'; }
 /* v301 LOOP — keeps rolling */
-function loop3HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v3669, still rolling.</div>'; }
+function loop3HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v3693, still rolling.</div>'; }
 
 /* v302 PHOTO FINISH — close wins in log (margin unknown, win+slow ET proxy honest) */
 function photoHTML(){ var log=S.passLog||[]; if(!log.length) return "";
@@ -747,7 +747,7 @@ function rematch2HTML(){ var log=S.passLog||[]; if(!log.length||log[0].win) retu
 function targetHTML(){ var log=S.passLog||[]; if(!log.length) return ""; var best=Math.min.apply(null,log.map(function(r){return r.et;}));
  return '<div class="cy-note">🎯 SESSION TARGET: beat <b>'+best.toFixed(2)+'s</b> — your best logged ET.</div>'; }
 /* v313 LOOP */
-function loop4HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v3669, still rolling.</div>'; }
+function loop4HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v3693, still rolling.</div>'; }
 
 /* v338 LIFETIME STREAK — current + best win run, kept forever */
 function lifeStreakHTML(){ seedLifetime(); var L=S.life; if(!L.races) return "";
@@ -2406,9 +2406,9 @@ function thousandClub(){ seedLifetime(); var L=S.life||{races:0,wins:0};
 function thousandText(){ var t=thousandClub();
  return "SPOOL CLUB v1000 — ONE THOUSAND UPGRADES DEEP\nMy board: "+t.races+" lifetime races · "+t.wins+" wins ("+t.winPct+"%)"+
   (t.bestET?" · best "+t.bestET.toFixed(2)+"s":"")+(t.bestTrap?" · top trap "+Math.round(t.bestTrap)+" mph":"")+
-  "\nSideways, loud, pink-slip heart. Race me: spoolclubcars.com"; }
+  "\nSideways, loud, bracket heart. Race me: spoolclubcars.com"; }
 function thousandHTML(){ var t=thousandClub();
- var body='<div class="cy-note">🏆 <b>ONE THOUSAND UPGRADES DEEP.</b> Sideways, loud, pink-slip heart — analyzed, improved, upgraded, a thousand times over. Still rolling.</div>'+
+ var body='<div class="cy-note">🏆 <b>ONE THOUSAND UPGRADES DEEP.</b> Sideways, loud, bracket heart — analyzed, improved, upgraded, a thousand times over. Still rolling.</div>'+
   (t.races?'<div class="cy-note">📋 Your board: <b>'+t.races+' lifetime races · '+t.wins+' wins ('+t.winPct+'%)</b>'+(t.bestET?' · best <b>'+t.bestET.toFixed(2)+'s</b>':'')+(t.bestTrap?' · top trap <b>'+Math.round(t.bestTrap)+' mph</b>':'')+' · '+t.carsLogged+' car'+(t.carsLogged===1?'':'s')+' in the recent log</div>'+
   '<div class="cy-note">🎯 Next hundred: <b>'+t.toNext100+' race'+(t.toNext100===1?'':'s')+'</b> to your next century mark. The loop does not stop at a thousand — neither do you.</div>'
   :'<div class="cy-note">📋 Your board is blank — first pass starts your thousand. Every legend here began with one slip.</div>');
@@ -8213,5 +8213,5 @@ if(!window.__cyKeys){ window.__cyKeys=true; document.addEventListener("keydown",
  else if(k==="t"){ applyTheme(THEMES[(new Date().getDate()+new Date().getMonth())%THEMES.length].id); paintCard(true); }
 }); }
 paintCard(false); setTimeout(function(){paintCard(false);},800);
-window.__spoolCycles={version:3669,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
+window.__spoolCycles={version:3693,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
 })();
