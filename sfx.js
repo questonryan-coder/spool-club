@@ -55,7 +55,7 @@ function noise(dur,peak,ftype,f0,f1,delay,q){
  return true;
 }
 var S={
- version:227,
+ version:228,
  unlock:function(){ var c=ensure(); return c?c.state:"none"; },
  // menu click: short filtered tick, throttled so mash-clicks stay classy
  click:function(){
@@ -123,7 +123,7 @@ var S={
   return tone("sine",900+p*22,1500+p*30,0.26,0.016+0.00025*p)&&
          noise(0.22,0.012,"bandpass",2600+p*30,3400+p*36,0,5);
  },
- state:function(){ return {muted:muted(),ctxState:ctx?ctx.state:"none",heartbeat:!!heartTimer,version:224}; }
+ state:function(){ return {muted:muted(),ctxState:ctx?ctx.state:"none",heartbeat:!!heartTimer,version:228}; }
 };
 // Menu clicks: every button except the race controls (they have their own
 // engine/shift/nitrous voices) gets the tick. Capture phase, passive.

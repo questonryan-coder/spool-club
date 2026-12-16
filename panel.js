@@ -99,5 +99,5 @@ window.addEventListener("scroll",cabSoon,{passive:true});
 window.addEventListener("resize",cabSoon);
 if(window.MutationObserver)new MutationObserver(cabSoon).observe(document.body,{attributes:true,attributeFilter:["class"]});
 cabInview();
-window.__spoolPanel={version:224};
+window.__spoolPanel={version:228};
 })();
