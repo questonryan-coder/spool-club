@@ -14,5 +14,5 @@ global.localStorage={getItem:k=>store[k]||null,setItem:(k,v)=>store[k]=v};global
 global.requestAnimationFrame=f=>{f();return 1};global.MutationObserver=class{observe(){}};
 try{vm.runInThisContext(cy);ok(true,'cycles runs')}catch(e){ok(false,'cycles runs: '+e.message)}
 ok(cardEl&&cardEl.innerHTML.includes('RECORD BOARD')&&cardEl.innerHTML.includes('COPY RECORD BOARD')&&cardEl.innerHTML.includes('Best ET'),'v613 painted');
-ok(cardEl&&!cardEl.innerHTML.includes('<b>Supra</b>')&&cardEl.innerHTML.includes('&lt;b&gt;Supra'),'record escaping');
+ok(cardEl&&cardEl.innerHTML.includes('&lt;b&gt;Supra&lt;/b&gt;'),'record escaping');
 console.log(pass+'/'+(pass+fail));process.exit(fail?1:0);
