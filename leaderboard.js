@@ -60,7 +60,7 @@ function render(msg){
   h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">' + tabs.map(function(t){
     var on = tab === t[0];
     return '<button class="lb-tab" data-tab="' + t[0] + '" style="flex:1;min-height:44px;border-radius:10px;cursor:pointer;font-weight:800;border:1px solid ' +
-      (on ? "#f5c542" : "#2a3038") + ';background:' + (on ? "#2a2103" : "#0d1015") + ';color:' + (on ? "#f5c542" : "#9aa3ad") + '">' + t[1] + '</button>';
+      (on ? "#f5c542" : "#2a3038") + ';background:' + (on ? "rgba(42,33,3,.82)" : "rgba(13,16,21,.82)") + ';color:' + (on ? "#f5c542" : "#9aa3ad") + '">' + t[1] + '</button>';
   }).join("") + '</div>';
   var rows = cache[tab];
   if (!rows) h += '<p style="color:#9fb0c3;font-size:13.5px">Loading the board…</p>';

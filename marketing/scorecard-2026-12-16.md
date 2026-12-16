@@ -771,3 +771,14 @@ bracket identity, result read, plates, dash/RPM,
 tree staging/ghost racing, SHIFT cue, 4-button deck.
 Test diag/test-v5541.js. Still not 5/5; screenshots
 gated, owner phone verdict governs.
+
+v5565 nothing blocks: top-3 calendar banner + image
+backing, advanced-tuning wrap, first-race note,
+coin-claim box, Crew Bracket tune-bar track, and
+leaderboard tabs were opaque; now translucent
+.82/.62 (index/pinkslip/leaderboard sources + belt,
+cache-bust v5565). Kept (makes sense): product/card
+art backing, plates, dash/RPM, tree staging/ghost
+racing, SHIFT cue, 4-button deck. Test
+diag/test-v5565.js. Still not 5/5; screenshots
+gated, owner phone verdict governs.

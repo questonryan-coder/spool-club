@@ -84,8 +84,8 @@ body.race-live #drag-msg,body.race-fs #drag-msg{font-style:italic;font-weight:80
  #top3gear .t3name{display:block;font-size:12.5px;font-weight:800;line-height:1.25;padding:7px 8px 0}
  #top3gear .t3note{display:block;font-size:10.5px;color:var(--mut);line-height:1.3;padding:2px 8px 0}
  #top3gear .t3price{display:block;font-size:14px;font-weight:900;color:var(--gold);padding:4px 8px 9px}
- #top3gear .calbanner{display:flex;gap:12px;align-items:center;text-decoration:none;background:linear-gradient(135deg,#14240f,#12151c 60%);border:1px solid #3f6b2f;border-radius:12px;overflow:hidden;color:var(--ink);margin-top:8px}
- #top3gear .calbanner img{width:84px;height:84px;object-fit:contain;background:#000;flex:none}
+ #top3gear .calbanner{display:flex;gap:12px;align-items:center;text-decoration:none;background:linear-gradient(135deg,rgba(20,36,15,.82),rgba(18,21,28,.78) 60%);border:1px solid #3f6b2f;border-radius:12px;overflow:hidden;color:var(--ink);margin-top:8px}
+ #top3gear .calbanner img{width:84px;height:84px;object-fit:contain;background:rgba(0,0,0,.82);flex:none}
  #top3gear .calbanner .cb-t{display:block;font-size:14.5px;font-weight:900;line-height:1.3;padding:9px 10px 0 0}
  #top3gear .calbanner .cb-s{display:block;font-size:12px;color:#cfe5ff;line-height:1.4;padding:3px 10px 9px 0}
  #jumpbar a{color:var(--ink);text-decoration:none;font-size:13px;font-weight:700;padding:7px 11px;border:1px solid #232833;border-radius:999px;background:rgba(18,21,28,.62)}
@@ -434,9 +434,9 @@ body.race-live #drag-body:not(:has(>#nos-btn[style*="block"]))>#drag-btn{grid-co
 }
 button:disabled{filter:grayscale(.85);opacity:.42!important}
 .opt:disabled{filter:none;opacity:1!important}
-.adv-wrap{border:1px solid #232833;border-radius:10px;padding:8px 10px;margin:0 0 10px;background:#0a0e15}
+.adv-wrap{border:1px solid #232833;border-radius:10px;padding:8px 10px;margin:0 0 10px;background:rgba(10,14,21,.82)}
 .adv-wrap>summary{cursor:pointer;font-weight:800;color:#9fc6ff;min-height:36px;display:flex;align-items:center}
-.first-race-note{border:1px solid #37d67a;border-radius:10px;padding:9px 11px;margin:0 0 10px;color:#c9f5da;font-size:13.5px;line-height:1.4;background:#07130c}
+.first-race-note{border:1px solid #37d67a;border-radius:10px;padding:9px 11px;margin:0 0 10px;color:#c9f5da;font-size:13.5px;line-height:1.4;background:rgba(7,19,12,.82)}
 /* v160: post-race stage stays alive (backdrop, no black void), Keys pill
    moves top-right in result so it never covers NITROUS label, card/scene
    square full-bleed in race+result (no header strip / corner cutouts) */
@@ -1264,6 +1264,13 @@ body:not(.ps-active) .cab-red{background:radial-gradient(circle at 38% 30%,#ffa2
 /* v5541 nothing blocks: bracket backdrop + fs result msg + progress tracks/ticks translucent */
 body.ps-active.race-live,body.ps-active.race-result{background:rgba(7,3,18,.82)!important}
 body.race-fs.race-result #drag-body>#drag-msg,body.race-fs.race-done #drag-body>#drag-msg{background:rgba(6,9,16,.88)!important}
+/* v5565 nothing blocks: calbanner/adv/first-race/coin-claim/tunebar translucent slim */
+#top3gear .calbanner{background:linear-gradient(135deg,rgba(20,36,15,.82),rgba(18,21,28,.78) 60%)!important}
+#top3gear .calbanner img{background:rgba(0,0,0,.82)!important}
+.adv-wrap{background:rgba(10,14,21,.82)!important}
+.first-race-note{background:rgba(7,19,12,.82)!important}
+#coin-claim{background:rgba(13,43,24,.82)!important}
+.ps-tunebar{background:rgba(28,36,49,.62)!important}
 </style></head>
 <body>
 <a class="skip-link" href="#drop-card" data-goto="drop">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
@@ -1367,7 +1374,7 @@ body.race-fs.race-result #drag-body>#drag-msg,body.race-fs.race-done #drag-body>
  <div class="sec" data-screen="shop" id="insert-coin">
   <h2>🪙 INSERT COIN</h2>
   <p style="color:var(--mut);font-size:13.5px;margin:0 0 12px">The game stays free and coins still earn free every day. Want a boost? Drop a coin in the cabinet — bundles land in your garage when you return from checkout, and ride along in your cloud save and save code. Coins spend on mods, Vault unlocks, paint and freezes. No cash value, never redeemable for money.</p>
-  <div id="coin-claim" role="status" style="display:none;background:#0d2b18;border:1px solid #37d67a;color:#b8f4cf;border-radius:12px;padding:12px 14px;font-weight:700;margin-bottom:12px"></div>
+  <div id="coin-claim" role="status" style="display:none;background:rgba(13,43,24,.82);border:1px solid #37d67a;color:#b8f4cf;border-radius:12px;padding:12px 14px;font-weight:700;margin-bottom:12px"></div>
   <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
    <div style="background:rgba(18,21,27,.82);border:1px solid #f5c542;border-radius:14px;padding:16px 14px;text-align:center">
     <div style="font-size:30px">🪙</div>
@@ -4764,7 +4771,7 @@ document.addEventListener("DOMContentLoaded", function(){
 });
 </script>
 <script src="cloudsave.js?v=5517"></script>
-<script src="leaderboard.js?v=5517"></script>
+<script src="leaderboard.js?v=5565"></script>
 <script src="attract.js?v=5109"></script>
 <script src="polish.js?v=5373"></script>
 <script src="racefs.js?v=5349"></script>
@@ -4774,7 +4781,7 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="device.js?v=5373"></script>
 <script src="store.js?v=5109"></script>
 <script src="panel.js?v=5373"></script>
-<script src="pinkslip.js?v=5541"></script>
+<script src="pinkslip.js?v=5565"></script>
 <script src="cycles.js?v=5517"></script>
 <script src="showroom.js?v=5493"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */
