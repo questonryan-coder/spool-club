@@ -1134,6 +1134,8 @@ body.race-live #drag-scene,body.race-fs #drag-scene{box-shadow:inset 0 0 34px rg
 /* v4701 nothing blocks: tree ghosts only once racing (race-live starts at burnout; old fade lost specificity to opacity:.94 rule and would have hidden staging tree) */
 body.race-running #drag-scene>div:has(>#dt1){opacity:.16!important;transition:opacity .5s}
 body:not(.race-running) #drag-scene>div:has(>#dt1){opacity:1!important}
+/* v4725 nothing blocks: Crew Bracket banner/taunt/tuning hard-off once racing (staging detection lagged through LAUNCH) */
+body.race-running #ps-banner,body.race-running #ps-taunt,body.race-running #ps-tune{display:none!important}
 </style></head>
 <body>
 <a class="skip-link" href="#drop-card" data-goto="drop">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
@@ -1334,7 +1336,7 @@ body:not(.race-running) #drag-scene>div:has(>#dt1){opacity:1!important}
 <script src="logo.js?v=4269"></script>
 <script src="cars.js?v=289"></script>
 <script src="physics.js?v=289"></script>
-<script src="arcade.js?v=4701"></script>
+<script src="arcade.js?v=4725"></script>
 <script>
 (function(){
  "use strict";
@@ -4633,14 +4635,14 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="leaderboard.js?v=289"></script>
 <script src="attract.js?v=4437"></script>
 <script src="polish.js?v=289"></script>
-<script src="racefs.js?v=4701"></script>
+<script src="racefs.js?v=4725"></script>
 <script src="xbox.js?v=4269"></script>
 <script src="music.js?v=289"></script>
 <script src="sfx.js?v=289"></script>
 <script src="device.js?v=289"></script>
 <script src="store.js?v=4269"></script>
 <script src="panel.js?v=4269"></script>
-<script src="pinkslip.js?v=4701"></script>
+<script src="pinkslip.js?v=4725"></script>
 <script src="cycles.js?v=4269"></script>
 <script src="showroom.js?v=4269"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */

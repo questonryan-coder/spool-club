@@ -1,0 +1,13 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),ps=fs.readFileSync('pinkslip.js','utf8');
+ok(sw.includes('spoolclub-v4725'),'sw v4725');
+ok(idx.includes('body.race-running #ps-banner,body.race-running #ps-taunt,body.race-running #ps-tune{display:none!important}'),'index hard-off bracket overlays racing');
+ok(ps.includes('body.race-running #ps-banner,body.race-running #ps-taunt,body.race-running #ps-tune{display:none!important}'),'pinkslip hard-off bracket overlays racing');
+ok(ps.includes('/STAGE|BURNOUT|HEAT/i')&&ps.includes('!/SHIFT|LAUNCH|WAIT FOR GREEN/i'),'staging ends before tree/launch');
+ok(ps.includes('!document.body.classList.contains("race-running")'),'stagingTick race-running guard');
+ok(!ps.includes('STAGE|BURNOUT|HEAT|LAUNCH'),'LAUNCH no longer staging');
+ok(idx.includes('body.race-running #drag-scene>div:has(>#dt1){opacity:.16!important'),'tree ghost retained');
+ok(['arcade','racefs','pinkslip'].every(s=>idx.includes(s+'.js?v=4725')&&sw.includes(s+'.js?v=4725')),'cache bust');
+ok(idx.includes('#46536d')&&!idx.includes('#47256d'),'flood pole intact');
+ok(!/pink[- ]slip/i.test((idx+ps).replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

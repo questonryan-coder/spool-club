@@ -43,6 +43,7 @@ var css=[
 "#ps-tune{position:fixed;z-index:98;left:10px;bottom:calc(var(--cab-h,150px) + 10px);display:none;background:rgba(5,10,20,.88);border:2px solid #37e6ff;border-radius:12px;padding:5px 8px;color:#c8f6ff;font-size:11px;font-weight:800;line-height:1.5;pointer-events:none;box-shadow:0 0 16px rgba(55,230,255,.45)}",
 "#ps-tune b{color:#ff2ea6;letter-spacing:.08em}",
 "body.ps-active.ps-staging #ps-tune{display:block}" /* v3421 tuning pre-race only, gone at launch */,
+"body.race-running #ps-banner,body.race-running #ps-taunt,body.race-running #ps-tune{display:none!important}" /* v4725 nothing blocks: bracket overlays hard-off once racing, no poll lag */,
 "@media(max-width:640px) and (orientation:portrait){#ps-tune{display:none!important}}",
 "@media(orientation:landscape) and (max-height:600px){#ps-banner{top:calc(env(safe-area-inset-top,0px) + 86px);left:50%;right:auto;transform:translateX(-50%);max-width:44vw;background:rgba(10,4,24,.88);border:1px solid rgba(255,46,166,.65);border-radius:999px;padding:3px 14px}#ps-banner .ps-logo,#ps-banner .ps-sub{display:none}#ps-banner .ps-title{font-size:16px}#ps-taunt{top:86px;right:10px;max-width:32vw;font-size:14px;padding:8px 10px}#ps-tune{left:10px;bottom:calc(var(--cab-h,150px) + 122px);font-size:11px;line-height:1.4;padding:6px 9px;max-width:30vw}}" /* v3421 landscape: banner between lane plates, taunt under lane 2, tune above dash */,
 /* concept cabinet: SELECT silver, UP/DOWN cyan-black, SHIFT red H, NITROUS blue */
@@ -173,7 +174,7 @@ function stagingTick(){
  var live=document.body.classList.contains("race-live");
  var btn=document.getElementById("drag-btn");
  var lab=btn?(btn.textContent||""):"";
- var staging=live&&/STAGE|BURNOUT|HEAT|LAUNCH/i.test(lab)&&!/SHIFT/i.test(lab);
+ var staging=live&&!document.body.classList.contains("race-running")&&/STAGE|BURNOUT|HEAT/i.test(lab)&&!/SHIFT|LAUNCH|WAIT FOR GREEN/i.test(lab); /* v4725 staging soul ends before tree: banner/taunt/tune never cover green or launch */
  document.body.classList.toggle("ps-staging",!!staging);
  if(staging&&S.active) paintTune();
 }

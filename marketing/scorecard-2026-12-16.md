@@ -393,3 +393,12 @@ have hidden the staging tree. New race-running class set at launch
 only: tree full at staging, ghosts to .16 during pass, cleared on
 exit/result/foul. Test diag/test-v4701.js 9/9. Still not 5/5;
 screenshots gated, owner phone verdict governs.
+
+v4725 nothing blocks: Crew Bracket banner/taunt/tuning staging
+detection matched LAUNCH, so all three could cover tree/lanes at
+green and lag into the pass (700ms poll). Staging now ends at
+burnout/heat (never WAIT FOR GREEN/LAUNCH), stagingTick guards
+race-running, and CSS hard-offs ps-banner/ps-taunt/ps-tune once
+racing in both index + pinkslip injectors. Rich staging kept,
+pass clean. Test diag/test-v4725.js 10/10. Still not 5/5;
+screenshots gated, owner phone verdict governs.
