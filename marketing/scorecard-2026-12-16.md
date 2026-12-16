@@ -150,3 +150,13 @@ diamonds on jet axis. Attract: pink neon SPOOL CLUB sign, string
 lights, fatter exhaust, tree red bulb correct order. Test
 diag/test-v4029.js 8/8. Capture compare + owner phone owed;
 screenshots gated.
+
+## v4053 capture-fail exhaust/attract fix — still NOT 5/5
+v4005 capture FAIL: exhaust oversized, overlapped other lane, hard
+clipped, detached gap at bumper all phases; attract skyline absent
+(drawn before crowd, buried). v4029 fattening risked worse.
+Fixes: flame width capped to 30% car height (<=60% car height total,
+inside lane), length capped 52% car width, anchor moved inside bumper
+(cx-w*.405, no gap), glow contained, slim rear/attract jets capped.
+Attract skyline/neon/string-lights redrawn AFTER crowd, taller/brighter.
+Capture compare + owner phone owed; screenshots gated.

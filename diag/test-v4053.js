@@ -1,0 +1,12 @@
+const fs=require('fs'),s=fs.readFileSync(__dirname+'/../index.html','utf8'),a=fs.readFileSync(__dirname+'/../attract.js','utf8');
+let n=0,f=0;const t=(c,m)=>{n++;if(!c){f++;console.log('FAIL',m)}};
+t(s.includes('_jetMaxWid=Math.max(7,_ch*.30)'),'lane height cap');
+t(s.includes('Math.min(w*.52'),'length cap');
+t(s.includes('_jet(cx-w*.405'),'anchor overlaps bumper no gap');
+t(!s.includes('wid=len*0.165'),'fat width gone');
+t(s.includes('glow contained'),'glow contained');
+t(a.indexOf('skyline visible above crowd')>a.indexOf('crowd grandstands'),'skyline after crowd');
+t(a.includes('attract exhaust capped'),'attract exhaust cap');
+t(fs.readFileSync(__dirname+'/../sw.js','utf8').includes('spoolclub-v4053'),'sw v4053');
+t(!/pink[- ]slip/i.test(s.replace(/pinkslip\.js/g,'')),'no pink-slip wording');
+console.log(`test-v4053 ${n-f}/${n}`);process.exit(f?1:0);

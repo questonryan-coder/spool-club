@@ -337,21 +337,6 @@ function drawRace(now){
   var tall=H>W*0.72, vx=W/2, hz=H*(tall?0.34:0.46), baseY=H*(tall?0.74:0.78); /* v210 attract portrait recompose parity */
   function roadHalf(y){ var t=Math.max(0,Math.min(1,(y-hz)/Math.max(1,H-hz))); return W*(0.035+0.62*Math.pow(t,tall?0.78:1.12)); }
   function quad(x1,y1,x2,y2,x3,y3,x4,y4,f){ ctx.fillStyle=f; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.lineTo(x3,y3); ctx.lineTo(x4,y4); ctx.closePath(); ctx.fill(); }
-  /* v4029 ultimate target: city skyline + neon turbo sign behind crowd */
-  for(var _b=0;_b<26;_b++){var _bx=W*_b/26,_bh=H*(0.05+0.09*Math.abs(Math.sin(_b*2.7))),_bw=W/26-3;
-   ctx.fillStyle="#0a1226";ctx.fillRect(_bx,hz-_bh,_bw,_bh);
-   ctx.fillStyle="rgba(255,205,120,.8)";for(var _w2=0;_w2<6;_w2++){if((_b*7+_w2*3)%4)ctx.fillRect(_bx+3+((_b+_w2)%3)*5,hz-_bh+5+_w2*7,2,2.6);}}
-  ctx.save();ctx.strokeStyle="rgba(80,190,255,.95)";ctx.lineWidth=2.4;ctx.shadowColor="rgba(80,190,255,.9)";ctx.shadowBlur=14;
-  var _nx=W*0.09,_ny=hz-H*0.17,_nr=Math.min(34,W*0.045);
-  ctx.beginPath();ctx.arc(_nx,_ny,_nr,0,7);ctx.stroke();ctx.beginPath();ctx.arc(_nx,_ny,_nr*.55,0,7);ctx.stroke();
-  for(var _bl=0;_bl<7;_bl++){var _ba=_bl*Math.PI*2/7+now/900;ctx.beginPath();ctx.moveTo(_nx,_ny);ctx.lineTo(_nx+Math.cos(_ba)*_nr*.55,_ny+Math.sin(_ba)*_nr*.55);ctx.stroke();}
-  ctx.restore();
-  /* v4029 attract target: pink neon SPOOL CLUB sign + string lights */
-  ctx.save();ctx.font="italic 900 "+Math.max(13,Math.min(26,W*0.032))+"px system-ui";ctx.textAlign="center";
-  ctx.shadowColor="rgba(255,46,166,.95)";ctx.shadowBlur=16;ctx.fillStyle="#ff5fc0";
-  ctx.fillText("SPOOL CLUB",W*0.86,hz-H*0.13);ctx.restore();ctx.textAlign="left";
-  ctx.save();for(var _sl=0;_sl<42;_sl++){var _sx3=W*_sl/42,_sy3=hz-H*0.055+Math.sin(_sl*0.9)*4;
-   ctx.fillStyle=_sl%3?"rgba(255,214,140,.9)":"rgba(140,220,255,.9)";ctx.beginPath();ctx.arc(_sx3,_sy3,1.7,0,7);ctx.fill();}ctx.restore();
   // crowd grandstands both sides behind fence
   [-1,1].forEach(function(sd){
     ctx.save(); ctx.beginPath();
@@ -364,6 +349,21 @@ function drawRace(now){
     ctx.strokeStyle="rgba(190,205,225,.4)"; ctx.lineWidth=1;
     for(var fn=0;fn<3;fn++){ ctx.beginPath(); ctx.moveTo(sd<0?0:W,H*0.52-fn*7); ctx.lineTo(vx+sd*W*0.085,hz-3-fn*3); ctx.stroke(); }
   });
+  /* v4053 ultimate target: city skyline + neon turbo sign behind crowd */
+  for(var _b=0;_b<26;_b++){var _bx=W*_b/26,_bh=H*(0.09+0.13*Math.abs(Math.sin(_b*2.7))),_bw=W/26-3;
+   ctx.fillStyle="#101c3d" /* v4053 skyline visible above crowd */;ctx.fillRect(_bx,hz-_bh,_bw,_bh);
+   ctx.fillStyle="rgba(255,205,120,.8)";for(var _w2=0;_w2<6;_w2++){if((_b*7+_w2*3)%4)ctx.fillRect(_bx+3+((_b+_w2)%3)*5,hz-_bh+5+_w2*7,2,2.6);}}
+  ctx.save();ctx.strokeStyle="rgba(80,190,255,.95)";ctx.lineWidth=2.4;ctx.shadowColor="rgba(80,190,255,.9)";ctx.shadowBlur=14;
+  var _nx=W*0.09,_ny=hz-H*0.17,_nr=Math.min(34,W*0.045);
+  ctx.beginPath();ctx.arc(_nx,_ny,_nr,0,7);ctx.stroke();ctx.beginPath();ctx.arc(_nx,_ny,_nr*.55,0,7);ctx.stroke();
+  for(var _bl=0;_bl<7;_bl++){var _ba=_bl*Math.PI*2/7+now/900;ctx.beginPath();ctx.moveTo(_nx,_ny);ctx.lineTo(_nx+Math.cos(_ba)*_nr*.55,_ny+Math.sin(_ba)*_nr*.55);ctx.stroke();}
+  ctx.restore();
+  /* v4053 attract target: pink neon SPOOL CLUB sign + string lights */
+  ctx.save();ctx.font="italic 900 "+Math.max(13,Math.min(26,W*0.032))+"px system-ui";ctx.textAlign="center";
+  ctx.shadowColor="rgba(255,46,166,.95)";ctx.shadowBlur=16;ctx.fillStyle="#ff5fc0";
+  ctx.fillText("SPOOL CLUB",W*0.86,hz-H*0.13);ctx.restore();ctx.textAlign="left";
+  ctx.save();for(var _sl=0;_sl<42;_sl++){var _sx3=W*_sl/42,_sy3=hz-H*0.055+Math.sin(_sl*0.9)*4;
+   ctx.fillStyle=_sl%3?"rgba(255,214,140,.9)":"rgba(140,220,255,.9)";ctx.beginPath();ctx.arc(_sx3,_sy3,1.7,0,7);ctx.fill();}ctx.restore();
   // floodlight pairs receding
   for(var fp=0;fp<4;fp++){ var ft=fp/3, fy=hz-H*0.30+ft*H*0.19, fxo=W*(0.075+ft*0.30);
     [-1,1].forEach(function(sd){ var fx=vx+sd*fxo;
@@ -411,7 +411,7 @@ function drawRace(now){
   ctx.beginPath(); ctx.arc(tx,ty+3*Math.max(14,H*0.028),Math.max(5,H*0.011),0,7);
   ctx.fillStyle=rt>=0?"#37d67a":"#333c4d"; ctx.fill();
   ctx.beginPath(); ctx.arc(tx,ty+4*Math.max(14,H*0.028),Math.max(5,H*0.011),0,7);
-  ctx.fillStyle="#3a1620"; ctx.fill(); /* v4029 tree red bulb, correct order */
+  ctx.fillStyle="#3a1620"; ctx.fill(); /* v4053 tree red bulb, correct order */
   // cars rear-chase: depth from real gap, equal at beam
   var posA=posAt(race.pA,Math.max(0,rt)), posB=posAt(race.pB,Math.max(0,rt));
   var lead=Math.max(posA.x,posB.x);
@@ -427,9 +427,9 @@ function drawRace(now){
       ctx.globalAlpha=.20; ctx.scale(1,-0.36); /* i98 attract reflection */ ctx.drawImage(im,-cw/2,-ih,cw,ih); ctx.restore();
       ctx.save(); ctx.translate(cx,by); if(L.sd>0) ctx.scale(-1,1); ctx.transform(1,0,-0.07,1,0,0);
       ctx.drawImage(im,-cw/2,-ih,cw,ih); ctx.restore();
-      /* v4029 attract exhaust: tapered jet at tailpipe, blue you / orange rival */
+      /* v4053 attract exhaust: tapered jet at tailpipe, blue you / orange rival */
       if(rt>-1.2){var _ek=rt<0?0.7+0.5*Math.abs(Math.sin(now/90+L.sd)):Math.max(.35,1.5-rt*.35);
-       var _ex=cx-L.sd*cw*0.30,_ey=by-ih*0.10,_el=cw*(0.42*_ek),_ew=cw*0.075*_ek;
+       var _ex=cx-L.sd*cw*0.26,_ey=by-ih*0.09,_el=Math.min(cw*0.34,cw*0.30*_ek),_ew=Math.min(ih*0.20,cw*0.045*_ek); /* v4053 attract exhaust capped, anchored, in-lane */
        var _eg=ctx.createLinearGradient(_ex,_ey,_ex-L.sd*_el,_ey);
        if(L.sd<0){_eg.addColorStop(0,"rgba(255,255,255,.98)");_eg.addColorStop(.35,"rgba(140,200,255,.9)");_eg.addColorStop(1,"rgba(70,150,255,0)");}
        else{_eg.addColorStop(0,"rgba(255,248,225,.98)");_eg.addColorStop(.4,"rgba(255,150,45,.9)");_eg.addColorStop(1,"rgba(255,90,40,0)");}
@@ -446,7 +446,7 @@ function drawRace(now){
           ctx.quadraticCurveTo(ox2-bw2*1.5,sy2-fh2*0.55,ox2-L.sd*cw*0.05*hk,sy2-fh2);
           ctx.quadraticCurveTo(ox2+bw2*1.5,sy2-fh2*0.55,ox2+bw2,sy2); ctx.closePath(); ctx.fill(); }
       } else if(rt>0&&rt<2.2){
-        [-0.2,0.2].forEach(function(eo){ var ex=cx+eo*cw, fl=cw*(0.16+0.12*(0.5+0.5*Math.sin(now/32+eo*17)))*(L.car.monster?1.7:1) /* v209 attract flame smooth */;
+        [-0.2,0.2].forEach(function(eo){ var ex=cx+eo*cw, fl=Math.min(ih*0.55,cw*(0.12+0.08*(0.5+0.5*Math.sin(now/32+eo*17)))*(L.car.monster?1.35:1)) /* v4053 capped */ /* v209 attract flame smooth */;
           var fg=ctx.createLinearGradient(0,by-4,0,by-4+fl);
           fg.addColorStop(0,"rgba(255,240,200,.95)"); fg.addColorStop(0.4,L.sd<0?"rgba(90,170,255,.9)":"rgba(255,140,50,.9)"); fg.addColorStop(1,"rgba(255,90,40,0)");
           ctx.fillStyle=fg; ctx.beginPath(); ctx.moveTo(ex-cw*0.035,by-4); ctx.lineTo(ex+eo*cw*0.35,by-4+fl); ctx.lineTo(ex+cw*0.035,by-4); ctx.closePath(); ctx.fill(); });
@@ -454,7 +454,7 @@ function drawRace(now){
     }
     // angular lane plate
     var pw=tall?Math.min(170,W*0.36):Math.min(300,Math.max(140,Math.min(W*0.42,(W-20)/2))), ph=Math.max(52,Math.min(76,H*0.11));
-    var py=tall?Math.max(176,H*0.24):Math.min(226,H*0.34); /* v4029 plates below primary logo header */ /* v4029 minimal attract: plates below logo/event header, never over it */
+    var py=tall?Math.max(176,H*0.24):Math.min(226,H*0.34); /* v4053 plates below primary logo header */ /* v4053 minimal attract: plates below logo/event header, never over it */
     var px2=L.sd<0?6:W-pw-6, right=L.sd>0;
     ctx.save(); ctx.beginPath();
     ctx.moveTo(px2+(right?pw:0),py); ctx.lineTo(px2+(right?0:pw-16),py);
