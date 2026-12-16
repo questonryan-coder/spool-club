@@ -1288,10 +1288,10 @@ body.race-fs.race-result #drag-msg .timeslip td,body.race-fs.race-done #drag-msg
   <div id="sting-sub" style="color:#f5c542;letter-spacing:.14em;font-size:13px;margin-top:3px">IN YOUR GARAGE</div>
  </div>
 </div>
-<script src="logo.js?v=4077"></script>
+<script src="logo.js?v=4101"></script>
 <script src="cars.js?v=289"></script>
 <script src="physics.js?v=289"></script>
-<script src="arcade.js?v=4077"></script>
+<script src="arcade.js?v=4101"></script>
 <script>
 (function(){
  "use strict";
@@ -2610,9 +2610,12 @@ body.race-fs.race-result #drag-msg .timeslip td,body.race-fs.race-done #drag-msg
     if(G&&phase==="racing"){var _gA=.11*Math.min(1,Math.max(0,(Math.abs(gx-px)-2.5)/9));if(_gA>.015) /* v227 ghost subtle */{var _gp=_drawSide(pick,_youCx+_gapPx(gx),_youBase,_youW,_gA,true,true);
      g.font="800 10px system-ui,sans-serif";var _gw=g.measureText("YOUR BEST").width+16,_glx=Math.max(_gw/2+4,Math.min(W-_gw/2-4,_gp.cx));
      g.globalAlpha=Math.min(1,_gA*3);g.fillStyle="rgba(5,8,13,.96)";g.beginPath();g.rect(_glx-_gw/2,_youBase-_gp.h-26,_gw,17);g.fill();g.strokeStyle="#f5c542";g.stroke();g.fillStyle="#ffe27a";g.textAlign="center";g.fillText("YOUR BEST",_glx,_youBase-_gp.h-14);g.textAlign="left";g.globalAlpha=1;}}
-    var _rivPos=_drawSide(rival,_rivCx,_rivBase,_rivW,1,false,false);
-    if(racingNow&&Math.abs(_rivCx-_rivPos.cx)>8){var _dir=_rivCx>_rivPos.cx?1:-1;g.save();g.fillStyle="#ff8a8a";g.font="900 20px system-ui,sans-serif";g.textAlign=_dir>0?"right":"left";g.fillText(_dir>0?"RIVAL ▶":"◀ RIVAL",_dir>0?W-10:10,_rivBase-_rivPos.h-12);g.restore();} /* v225 clamped rival never lies: edge indicator */
-    var _youPos=_drawSide(pick,_youCx,_youBase,_youW,1,true,false);
+    /* v4101 exhaust BEHIND sprite: geometry precomputed same formula as _drawSide */
+    function _sideGeom(car,cx,w,isYou){var img=_sideImg(car,isYou),iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;
+     var cropF=(car.sideArt&&String(img.src).indexOf("/cut/")<0)?0.97:0.80;
+     var h=iw?Math.min(w*(ih*cropF)/iw,w*(PHYS.scaleOf(car).tall?0.62:0.46)):w*.4;
+     return{cx:Math.max(w/2-14,Math.min(W-w/2+14,cx)),w:w,h:h};}
+    var _youGeom=_sideGeom(pick,_youCx,_youW,true),_rivGeom=_sideGeom(rival,_rivCx,_rivW,false);
     // flames: Hazard front hood stacks UP; others rear exhaust back
     /* v233 layered flame jet: glow + outer orange + yellow + white core + blue base, attached at (x,y) pointing (dx,dy) */
     var _jetPal="orange",_jetMaxWid=26;function _jet(x,y,len,dx,dy,k,seed){ /* v4053 capture fix: width capped to lane height, never crosses lanes */
@@ -2630,7 +2633,7 @@ body.race-fs.race-result #drag-msg .timeslip td,body.race-fs.race-done #drag-msg
      for(var li=0;li<layers.length;li++){var L=layers[li][0],ll=fl*L,lw=wid*(0.45+0.55*L);
       var wob=Math.sin(tsec*41+seed+li*1.3)*wid*0.22*L;
       var fg=g.createLinearGradient(x,y,x+dx*ll,y+dy*ll);
-      fg.addColorStop(0,li===3?"rgba(190,228,255,.98)":layers[li][1]);fg.addColorStop(1,_pal==="blue"?"rgba(70,150,255,0)":"rgba(255,90,40,0)");
+      fg.addColorStop(0,"rgba(255,255,255,0)");fg.addColorStop(.18,li===3?"rgba(190,228,255,.98)":layers[li][1]);fg.addColorStop(1, /* v4101 gradient-alpha base, no flat edge */_pal==="blue"?"rgba(70,150,255,0)":"rgba(255,90,40,0)");
       g.fillStyle=fg;g.beginPath();
       g.moveTo(x+px*lw,y+py*lw);
       g.quadraticCurveTo(x+dx*ll*.55+px*lw*1.25,y+dy*ll*.55+py*lw*1.25,x+dx*ll+px*wob,y+dy*ll+py*wob);
@@ -2652,11 +2655,11 @@ body.race-fs.race-result #drag-msg .timeslip td,body.race-fs.race-done #drag-msg
        Perf: 2 jets max (+Hazard stacks), gradients only, no shadowBlur,
        lowfx/short screens get shorter jets; REDUCED = none. */
     var _lowFx=document.body.classList.contains("lowfx")||H0<430;
-    function _exhaust(cx,baseY,w,k,seed,dual,h,pal){_jetPal=pal||"orange";var _ch=h||w*.3,_ty=baseY-Math.max(4,_ch*.09);_jetMaxWid=Math.max(7,_ch*.30); /* v4053 flame height <=60% car height, inside its lane */if(k<=0.03)return;var _len=Math.min(w*.52,w*(0.24+0.20*Math.min(1.6,k)))*(_lowFx?0.78:1); /* v4053 length capped, target proportion */
+    function _exhaust(cx,baseY,w,k,seed,dual,h,pal){_jetPal=pal||"orange";var _ch=h||w*.3,_ty=baseY-Math.max(7,_ch*.20);_jetMaxWid=Math.max(5,Math.min(_ch*.13,(_youBase-_rivBase)*.16)); /* v4101 tailpipe raised, lane-contained width */ /* v4053 flame height <=60% car height, inside its lane */if(k<=0.03)return;var _len=Math.min(w*.52,w*(0.24+0.20*Math.min(1.6,k)))*(_lowFx?0.78:1); /* v4053 length capped, target proportion */
      /* wet-asphalt reflection streak under the jet (owner target sheen) */
      if(!_lowFx){var _rg=g.createLinearGradient(cx-w*.38,0,cx-w*.38-_len,0);_rg.addColorStop(0,pal==="blue"?"rgba(120,190,255,"+(0.30*Math.min(1,k))+")":"rgba(255,150,60,"+(0.30*Math.min(1,k))+")");_rg.addColorStop(1,pal==="blue"?"rgba(70,150,255,0)":"rgba(255,110,40,0)");g.fillStyle=_rg;g.beginPath();g.ellipse(cx-w*.38-_len*.42,baseY+5,_len*.46,4.5,0,0,7);g.fill();}
-     _jet(cx-w*.405,_ty,_len,-1,-0.02,Math.min(1.35,0.55+0.45*k),seed); /* v4053 anchor overlaps bumper body: no detached gap */
-     if(dual&&!_lowFx)_jet(cx-w*.405,_ty+3,_len*.66,-1,0.05,Math.min(1.15,0.45+0.4*k),seed+2.9); /* dual-tip monsters/hypers */
+     _jet(cx-w*.36,_ty,_len,-1,-0.06, /* v4101 anchor inside body, behind sprite: base hidden, emerges at bumper */Math.min(1.35,0.55+0.45*k),seed); /* v4053 anchor overlaps bumper body: no detached gap */
+     if(dual&&!_lowFx)_jet(cx-w*.36,_ty+3,_len*.66,-1,0.05,Math.min(1.15,0.45+0.4*k),seed+2.9); /* dual-tip monsters/hypers */
      if(k>0.55&&!_lowFx){var _gg2=g.createRadialGradient(cx-w*.46,baseY+2,2,cx-w*.46,baseY+2,w*.36);_gg2.addColorStop(0,pal==="blue"?"rgba(110,180,255,"+(0.20*Math.min(1,k))+")":"rgba(255,140,50,"+(0.20*Math.min(1,k))+")");_gg2.addColorStop(1,pal==="blue"?"rgba(70,150,255,0)":"rgba(255,110,40,0)"); /* v4077 spill palette */g.fillStyle=_gg2;g.beginPath();g.ellipse(cx-w*.46,baseY+2,w*.36,8,0,0,7);g.fill();} /* flame light spill on asphalt, scales with fire */
      if(k>1.15&&!_lowFx){ /* nitrous/launch shock diamonds + ground glow */
       for(var _dm=1;_dm<=3;_dm++){var _dx2=cx-w*.405-_len*(0.22*_dm);g.fillStyle="rgba(220,240,255,"+(0.75-0.18*_dm)+")";g.beginPath();g.ellipse(_dx2,_ty+_len*0.02*_dm,_len*0.05,_len*0.03,0,0,7);g.fill();} /* v4053 diamonds on jet axis */
@@ -2679,10 +2682,14 @@ body.race-fs.race-result #drag-msg .timeslip td,body.race-fs.race-done #drag-msg
      return _k;}
     if(!REDUCED){
      var _yk=_flameK(true)*(pick.monster||pick.thruster?1.25:1), _rk=_flameK(false)*(rival.monster?1.25:1);
-     if(pick.id==="hazardcrx")_hazard(_youPos.cx,_youBase-(_youPos.lift||0),_youPos.w,_youPos.h,Math.max(.5,_yk*.8),"blue");
-     else _exhaust(_youPos.cx,_youBase-(_youPos.lift||0),_youPos.w,_yk,1.7,!!(pick.monster||pick.hyper),_youPos.h,"blue");
-     if(rival.id==="hazardcrx")_hazard(_rivPos.cx,_rivBase,_rivPos.w,_rivPos.h,Math.max(.5,_rk*.8),"orange");
-     else _exhaust(_rivPos.cx,_rivBase,_rivPos.w,_rk,4.9,!!(rival.monster||rival.hyper),_rivPos.h,"orange");}
+     if(pick.id==="hazardcrx")_hazard(_youGeom.cx,_youBase,_youGeom.w,_youGeom.h,Math.max(.5,_yk*.8),"blue");
+     else _exhaust(_youGeom.cx,_youBase,_youGeom.w,_yk,1.7,!!(pick.monster||pick.hyper),_youGeom.h,"blue");
+     if(rival.id==="hazardcrx")_hazard(_rivGeom.cx,_rivBase,_rivGeom.w,_rivGeom.h,Math.max(.5,_rk*.8),"orange");
+     else _exhaust(_rivGeom.cx,_rivBase,_rivGeom.w,_rk,4.9,!!(rival.monster||rival.hyper),_rivGeom.h,"orange");}
+    var _rivPos=_drawSide(rival,_rivCx,_rivBase,_rivW,1,false,false);
+    if(racingNow&&Math.abs(_rivCx-_rivPos.cx)>8){var _dir=_rivCx>_rivPos.cx?1:-1;g.save();g.fillStyle="#ff8a8a";g.font="900 20px system-ui,sans-serif";g.textAlign=_dir>0?"right":"left";g.fillText(_dir>0?"RIVAL ▶":"◀ RIVAL",_dir>0?W-10:10,_rivBase-_rivPos.h-12);g.restore();} /* v225 clamped rival never lies: edge indicator */
+    var _youPos=_drawSide(pick,_youCx,_youBase,_youW,1,true,false);
+
     /* anti-lag crackle: staging pops throw sparks both lanes */
     if(!REDUCED&&(phase==="burnout"||phase.indexOf("tree")===0)&&Math.random()<0.5){var _ax=Math.random()<0.5?_youPos:_rivPos,_ab=_ax===_youPos?_youBase:_rivBase;cvSpawn(_ax.cx-_ax.w*.41,_ab-6,-120-Math.random()*130,-6-Math.random()*30,.26,5,["rgba(255,190,80,.95)","rgba(140,200,255,.95)","rgba(255,248,225,.95)"][Math.floor(Math.random()*3)],-6);}
     /* shift pop sparks */ if(cvShiftFlame>0&&tsec-cvShiftFlame<.12&&!REDUCED)for(var _sp2=0;_sp2<(_lowFx?2:4);_sp2++)cvSpawn(_youPos.cx-_youPos.w*.41,_youBase-6,-160-Math.random()*110,(Math.random()-.5)*44,.30,6,["rgba(255,190,80,.95)","rgba(255,248,225,.95)","rgba(140,200,255,.95)"][_sp2%3],-8);
@@ -4557,7 +4564,7 @@ body.race-fs.race-result #drag-msg .timeslip td,body.race-fs.race-done #drag-msg
 
 <script>
 // PWA: service worker + install prompt
-if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=4077").then(function(r){r.update();}).catch(function(){}); }); }
+if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=4101").then(function(r){r.update();}).catch(function(){}); }); }
 var deferredPrompt = null;
 window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredPrompt = e; var b = document.getElementById("install-btn"); if (b) b.style.display = "inline-block"; });
 window.addEventListener("appinstalled", function(){ var b = document.getElementById("install-btn"); if (b) b.style.display = "none"; });
@@ -4569,20 +4576,20 @@ document.addEventListener("DOMContentLoaded", function(){
   if (isIOS && !standalone) { var h = document.getElementById("ios-hint"); if (h) h.style.display = "block"; }
 });
 </script>
-<script src="cloudsave.js?v=4077"></script>
+<script src="cloudsave.js?v=4101"></script>
 <script src="leaderboard.js?v=289"></script>
-<script src="attract.js?v=4077"></script>
+<script src="attract.js?v=4101"></script>
 <script src="polish.js?v=289"></script>
-<script src="racefs.js?v=4077"></script>
-<script src="xbox.js?v=4077"></script>
+<script src="racefs.js?v=4101"></script>
+<script src="xbox.js?v=4101"></script>
 <script src="music.js?v=289"></script>
 <script src="sfx.js?v=289"></script>
 <script src="device.js?v=289"></script>
-<script src="store.js?v=4077"></script>
-<script src="panel.js?v=4077"></script>
-<script src="pinkslip.js?v=4077"></script>
-<script src="cycles.js?v=4077"></script>
-<script src="showroom.js?v=4077"></script>
+<script src="store.js?v=4101"></script>
+<script src="panel.js?v=4101"></script>
+<script src="pinkslip.js?v=4101"></script>
+<script src="cycles.js?v=4101"></script>
+<script src="showroom.js?v=4101"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */
 (function(){
 "use strict";

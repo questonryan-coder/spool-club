@@ -171,3 +171,15 @@ lanes, Hazard palette explicit + slim stacks, attract triangles
 deleted (single tapered jet), skyline taller translucent silhouette
 rising above crowd. Test diag/test-v4077.js 8/8. Capture compare +
 owner phone owed; screenshots gated.
+
+## v4101 exhaust behind-sprite root-cause fix — still NOT 5/5
+v4053 capture FAIL: detached flat clip below bumper between lanes.
+Root cause: flame base drawn AFTER sprite at cx-w*.405, ty=base-h*.09
+— flat vertical base edge visible in transparent notch below bumper
+silhouette (Supra body left edge cx-.402w, alpha bbox measured).
+Fix: exhaust drawn BEHIND sprite (geometry precomputed, same formula),
+anchor cx-w*.36 inside body so flame emerges at bumper, ty raised to
+base-h*.20, width capped min(h*.13, laneGap*.16), gradient-alpha base
+fade. Geometry proof marketing/exhaust-geometry-proof.png (labeled
+proof, not screenshot): landscape flame span inside lane, tip in-frame.
+Test diag/test-v4101.js 6/6. Recapture + owner phone owed; gated.
