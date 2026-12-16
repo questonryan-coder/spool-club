@@ -1,0 +1,13 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),a=fs.readFileSync('arcade.js','utf8');
+ok(sw.includes('spoolclub-v5037'),'sw v5037');
+ok(idx.includes('v5037 nothing blocks: screen-bar'),'index belt');
+ok(idx.includes('body.race-live .screen-bar,body.race-running .screen-bar,body.race-fs .screen-bar'),'screen-bar hard-off staging/pass/fs');
+ok(idx.includes('.screen-bar{background:rgba(10,12,16,.62)!important;box-shadow:0 4px 10px rgba(0,0,0,.28)!important}'),'screen-bar translucent slim');
+ok(a.includes('v5037 nothing blocks: screen-bar'),'arcade source belt');
+ok(a.includes('body.race-live .screen-bar,body.race-running .screen-bar,body.race-fs .screen-bar'),'arcade hard-off');
+ok(idx.includes('arcade.js?v=5037')&&sw.includes('arcade.js?v=5037'),'arcade cache bust');
+ok(idx.includes('#46536d')&&!idx.includes('#50376d'),'flood pole intact');
+ok(idx.includes('body.race-running #drag-scene>div:has(>#dt1){opacity:.16!important'),'tree ghost retained');
+ok(!/pink[- ]slip/i.test((idx+a).replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

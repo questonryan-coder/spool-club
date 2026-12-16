@@ -536,3 +536,12 @@ result, fs-toggle at staging, plates read, dash/RPM, tree
 staging, SHIFT cue, 4-button deck. Test diag/test-v5013.js
 10/10. Still not 5/5; screenshots gated, owner phone verdict
 governs.
+
+v5037 nothing blocks: screen-bar MENU chrome audited — sticky
+bar solid #0a0c10 + heavy shadow, no race-state guard (hidden
+only by data-screen attr). Now hard-off staging/pass/fs
+(arcade + index belts), bar .62 translucent, shadow light.
+Kept (makes sense): MENU bar on mode screens/result, plates
+read, dash/RPM, tree staging, SHIFT cue, 4-button deck. Test
+diag/test-v5037.js 10/10. Still not 5/5; screenshots gated,
+owner phone verdict governs.

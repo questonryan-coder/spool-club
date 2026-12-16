@@ -1163,6 +1163,9 @@ body.cy-desert #cab-panel,body.cy-chrome #cab-panel,body.cy-blend #cab-panel{box
 /* v5013 nothing blocks: jumpbar/fs-toggle chrome never over pass/fs slip, sticky bar translucent */
 body.race-running #jumpbar,body.race-fs #jumpbar,body.race-running #fs-toggle,body.race-fs #fs-toggle{display:none!important}
 #jumpbar{background:rgba(10,12,16,.62)!important}
+/* v5037 nothing blocks: screen-bar MENU chrome never over staging/pass/fs, sticky bar translucent */
+body.race-live .screen-bar,body.race-running .screen-bar,body.race-fs .screen-bar{display:none!important}
+.screen-bar{background:rgba(10,12,16,.62)!important;box-shadow:0 4px 10px rgba(0,0,0,.28)!important}
 </style></head>
 <body>
 <a class="skip-link" href="#drop-card" data-goto="drop">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
@@ -1363,7 +1366,7 @@ body.race-running #jumpbar,body.race-fs #jumpbar,body.race-running #fs-toggle,bo
 <script src="logo.js?v=4269"></script>
 <script src="cars.js?v=289"></script>
 <script src="physics.js?v=289"></script>
-<script src="arcade.js?v=4965"></script>
+<script src="arcade.js?v=5037"></script>
 <script>
 (function(){
  "use strict";
