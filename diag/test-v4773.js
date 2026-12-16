@@ -1,0 +1,13 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),ar=fs.readFileSync('arcade.js','utf8');
+ok(sw.includes('spoolclub-v4773'),'sw v4773');
+ok(ar.includes('function ceremony(run,tries)')&&ar.includes('race-running')&&ar.includes('ceremony(run,(tries|0)+1)'),'ceremony defers while racing/staging');
+ok(ar.includes('body.race-running #arcade-ceremony,body.race-live:not(.race-result) #arcade-ceremony{display:none!important}'),'arcade css ceremony hard-off racing');
+ok(idx.includes('body.race-running #arcade-ceremony,body.race-live:not(.race-result) #arcade-ceremony{display:none!important}'),'index belt ceremony');
+ok(ar.includes('background:rgba(3,5,10,.62)')&&!ar.includes('background:rgba(3,5,10,.82)'),'ceremony backdrop translucent');
+ok(ar.includes('body.race-live #arcade-combo.on{opacity:.62}'),'combo ghost edge');
+ok(idx.includes('arcade.js?v=4773')&&sw.includes('arcade.js?v=4773'),'cache bust');
+ok(idx.includes('#46536d')&&!idx.includes('#47736d'),'flood pole intact');
+ok(idx.includes('body.race-running #drag-scene>div:has(>#dt1){opacity:.16!important'),'tree ghost retained');
+ok(!/pink[- ]slip/i.test((idx+ar).replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

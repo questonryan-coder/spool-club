@@ -411,3 +411,12 @@ pill (top-right, z300) over Lane 2 plate hidden race-live in xbox.js
 Kept (makes sense): plates read, dash/RPM, tree staging, SHIFT cue,
 4-button deck. Test diag/test-v4749.js 9/9. Still not 5/5;
 screenshots gated, owner phone verdict governs.
+
+v4773 nothing blocks: initials ceremony fired on blind 2.1s timer —
+fast REMATCH put full-screen ceremony (inset, z220, .82) over the
+next staging/pass. ceremony() now defers while race-running or
+race-live-without-result (retry 1.2s, initials kept), CSS hard-off
+in arcade + index belts, backdrop .82 -> .62, combo .78 -> .62.
+Kept (makes sense): initials card at result, plates read, dash/RPM,
+tree staging, SHIFT cue, 4-button deck. Test diag/test-v4773.js
+10/10. Still not 5/5; screenshots gated, owner phone verdict governs.

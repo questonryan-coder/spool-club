@@ -22,7 +22,7 @@ var css=[
 "#arcade-chant{left:50%;transform:translateX(-50%);bottom:calc(var(--cab-h,0px) + 18px);background:rgba(5,8,14,.68);border:2px solid #f5c542 /* v4629 chant translucent */;color:#ffe27a;font-size:clamp(17px,4.5vw,26px);white-space:nowrap}",
 "#arcade-chant.on{opacity:1;animation:arcChant .34s ease-in-out 6 alternate}",
 "@keyframes arcChant{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.08)}}",
-"#arcade-ceremony{position:fixed;inset:0;z-index:220;display:flex;align-items:center;justify-content:center;background:rgba(3,5,10,.82);padding:16px}",
+"#arcade-ceremony{position:fixed;inset:0;z-index:220;display:flex;align-items:center;justify-content:center;background:rgba(3,5,10,.62) /* v4773 ceremony backdrop translucent, result strip shows through */;padding:16px}",
 ".arc-card{background:linear-gradient(180deg,#141b2a,#0a0e16);border:3px solid #f5c542;border-radius:20px;box-shadow:0 0 44px rgba(245,197,66,.5),inset 0 1px 0 rgba(255,255,255,.2);padding:24px 22px;text-align:center;max-width:min(460px,94vw);color:#e8ecf1}",
 ".arc-title{font-weight:900;font-style:italic;font-size:clamp(24px,6vw,34px);color:#ffd23f;text-shadow:0 3px 0 #7a3c00,0 0 24px rgba(255,160,0,.7);letter-spacing:.03em}",
 ".arc-sub{color:#9fb0c3;font-size:14px;margin:6px 0 14px}",
@@ -39,7 +39,8 @@ var css=[
 "body.reduced-motion #arcade-fire.on,body.reduced-motion #arcade-combo.pop,body.reduced-motion #arcade-chant.on{animation:none}",
 "#arcade-continue{border-color:var(--crew-accent,#f5c542)!important;box-shadow:0 0 18px var(--crew-glow,transparent)}",
 "body.race-live #arcade-fire,body.race-live #arcade-chant{display:none!important} /* v3421 one banner at a time */",
-"body.race-live #arcade-combo{top:auto;left:8px;bottom:calc(var(--cab-h,120px) + 52px);font-size:12px;padding:4px 10px;opacity:0}body.race-live #arcade-combo.on{opacity:.78} /* v4629 combo ghost edge */ /* v4461 combo off lane plate, edge above deck */",
+"body.race-running #arcade-ceremony,body.race-live:not(.race-result) #arcade-ceremony{display:none!important} /* v4773 initials never cover a pass */",
+"body.race-live #arcade-combo{top:auto;left:8px;bottom:calc(var(--cab-h,120px) + 52px);font-size:12px;padding:4px 10px;opacity:0}body.race-live #arcade-combo.on{opacity:.62} /* v4629 combo ghost edge */ /* v4461 combo off lane plate, edge above deck */",
 "@media(orientation:landscape) and (max-height:600px){#arcade-combo{top:auto;bottom:calc(var(--cab-h,120px) + 52px);left:8px;font-size:12px;padding:4px 10px}#arcade-fire{top:86px;right:10px;font-size:13px}#arcade-chant{bottom:auto;top:70px;font-size:16px}}", /* v3421 pills below lane plates, never on them */
 "#arcade-continue{position:fixed;z-index:98;left:50%;transform:translateX(-50%);bottom:calc(var(--cab-h,120px) + 14px);background:rgba(5,8,14,.62) /* v4749 continue translucent, near lane shows through */;border:2px solid #f5c542;color:#ffe27a;font-weight:900;letter-spacing:.05em;border-radius:999px;padding:8px 18px;font-size:15px;pointer-events:none;opacity:0;transition:opacity .25s}",
 "#arcade-continue.on{opacity:1}",
@@ -235,8 +236,10 @@ function tableHTML(limit){
   return "<div><span><b>"+(i+1)+".</b> "+esc(r.ini)+" · "+esc(r.car)+"</span><b>"+Number(r.et).toFixed(2)+"s @ "+Math.round(r.mph)+" mph</b></div>";
  }).join("");
 }
-function ceremony(run){
+function ceremony(run,tries){
  if(document.getElementById("arcade-ceremony")) return false;
+ var _b=document.body.classList; /* v4773 nothing blocks: blind 2.1s timer could land initials over next pass after fast REMATCH; defer until result/menu */
+ if(_b.contains("race-running")||(_b.contains("race-live")&&!_b.contains("race-result"))){ if((tries|0)<100) setTimeout(function(){ ceremony(run,(tries|0)+1); },1200); return false; }
  var ini=(S.ini||"AAA").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,3);
  while(ini.length<3) ini+="A";
  var letters=ini.split("");
