@@ -906,7 +906,7 @@ body.lowfx #shift-cue,body.lowfx #drag-progress,body.lowfx .cab-btn{animation:no
  body:not(.race-live):not(.race-result) #drag-scene{min-height:46dvh}
  .jumpbar,.jump{scrollbar-width:none}
 }
-</style><style>/* v3277 arcade cabinet layout: marquee / mode select / race first */
+</style><style>/* v3289 arcade cabinet layout: marquee / mode select / race first */
 header{padding:10px 0 2px!important}
 header .heroart{display:none!important}
 header .tag{font-size:13px!important;margin:2px 0 0!important}
@@ -919,7 +919,7 @@ header .stat{padding:4px 10px!important}
 #modelinks a{font-size:12.5px;color:var(--mut);padding:8px 10px;min-height:36px;display:inline-flex;align-items:center}
 .sec{scroll-margin-top:14px}
 @media(orientation:portrait){body:not(.race-live):not(.race-result) #drag-scene{min-height:52dvh}}
-</style><style>/* v3277 arcade mode screens: one screen at a time, back button, no scroll-to-panel */
+</style><style>/* v3289 arcade mode screens: one screen at a time, back button, no scroll-to-panel */
 [data-screen][hidden],#jumpbar[hidden],#modelinks[hidden]{display:none!important}
 .screen-bar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:12px;padding:10px 0;background:linear-gradient(180deg,#0a0c10 78%,transparent)}
 .screen-back{min-height:52px;padding:0 20px;border-radius:12px;border:2px solid #37e6ff;background:#0a1622;color:#37e6ff;font-weight:900;font-style:italic;font-size:16px;cursor:pointer}
@@ -939,6 +939,15 @@ header .stat{padding:4px 10px!important}
  #drag-body{padding:10px!important}
  html,body{overflow-x:hidden}
 }
+</style><style>/* v3289 arcade marquee + mode deck below the strip */
+header{border-top:3px solid #f5c542;box-shadow:0 -3px 18px rgba(245,197,66,.45)}
+header .logo{filter:drop-shadow(0 0 14px rgba(255,140,0,.45))}
+#jumpbar{position:static!important;background:none!important;border-bottom:0!important}
+#jumpbar::before{content:'\25B6 SELECT MODE \25C0';grid-column:1/-1;text-align:center;font-weight:900;font-style:italic;letter-spacing:.22em;font-size:13px;color:#f5c542;text-shadow:0 0 12px rgba(245,197,66,.6);padding-top:6px}
+#jumpbar a{background:linear-gradient(180deg,#1a2130,#0d1017)!important;border:2px solid #2c3648!important;color:#e8ecf1!important;box-shadow:0 4px 0 rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14)}
+#jumpbar a:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.55)}
+#jumpbar a.mode-race{background:linear-gradient(180deg,#ff5db8,#b3006b)!important;border-color:#ff8fca!important;text-shadow:0 2px 0 rgba(0,0,0,.45)}
+@media(prefers-reduced-motion:reduce){header .logo{filter:none}}
 </style></head>
 <body>
 <a class="skip-link" href="#drop-card" data-goto="drop">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
@@ -965,17 +974,17 @@ header .stat{padding:4px 10px!important}
   </div>
   <div id="streak-bar"></div>
   <div id="recap"></div>
-  <img class="heroart" src="art/hero.jpg" alt="Two turbochargers" loading="lazy" decoding="async" fetchpriority="low">
   <div id="ios-hint" style="display:none;text-align:right;color:var(--mut);font-size:12.5px;margin-top:6px">To install on iPhone: tap Share, then “Add to Home Screen”.</div>
 <div style="text-align:right;margin-top:8px"><button type="button" id="install-btn" style="display:none;background:linear-gradient(180deg,#5db1ff,#1663c7);color:#fff;font-weight:700;font-size:13.5px;min-height:44px;padding:6px 14px;border-radius:10px;margin-right:8px">📲 Install the app</button><button type="button" id="mute-btn" aria-label="Toggle sound" style="background:none;color:var(--mut);font-size:13px;min-height:44px;padding:4px 8px"></button></div>
  </header>
- <nav id="jumpbar" aria-label="Spool Club mode select"><a class="mode-race" href="#drag-body" data-goto="home">🏁 RACE</a><a href="#ps-card" data-goto="pink">🩷 PINK SLIP</a><a href="#garage" data-goto="garage">🚗 GARAGE</a><a href="#drop-card">📅 DAILY DROP</a><a href="#cy-card" data-goto="clubhouse">🏁 CLUBHOUSE</a><a href="#clubhouse-store" data-goto="shop">🛍️ SHOP</a><a href="#insert-coin" data-goto="shop">🪙 INSERT COIN</a></nav>
- <div id="modelinks"><a href="#battle" data-goto="games">Battle</a><a href="#heritage-card" data-goto="home">🏮 Heritage Duel</a><a href="#pricestreak-body" data-goto="games">Price Streak</a><a href="#showroom360" data-goto="garage">🔄 360°</a><a href="#pitcrew" data-goto="garage">Pit Crew</a><a href="#vault" data-goto="garage">Vault</a><a href="#crew" data-goto="shop">⭐ Crew</a></div>
 
  <div class="sec" data-screen="home" id="screen-race">
   <h2>🏁 Drag Strip — real cars, real quarter mile</h2>
   <div class="card"><div style="padding:16px" id="drag-body"></div></div>
  </div>
+
+ <nav id="jumpbar" aria-label="Spool Club mode select"><a class="mode-race" id="mode-race" href="#drag-body" data-goto="home">🏁 RACE</a><a href="#ps-card" data-goto="pink">🩷 PINK SLIP</a><a href="#garage" data-goto="garage">🚗 GARAGE</a><a href="#drop-card" data-goto="drop">📅 DAILY DROP</a><a href="#cy-card" data-goto="clubhouse">🏁 CLUBHOUSE</a><a href="#clubhouse-store" data-goto="shop">🛍️ SHOP</a><a href="#insert-coin" data-goto="shop">🪙 INSERT COIN</a></nav>
+ <div id="modelinks"><a href="#battle" data-goto="games">Battle</a><a href="#heritage-card" data-goto="home" data-scroll="heritage-card">🏮 Heritage Duel</a><a href="#pricestreak-body" data-goto="games">Price Streak</a><a href="#showroom360" data-goto="garage">🔄 360°</a><a href="#pitcrew" data-goto="garage">Pit Crew</a><a href="#vault" data-goto="garage">Vault</a><a href="#crew" data-goto="shop">⭐ Crew</a></div>
 
  <div class="sec" data-screen="drop">
   <h2>Today's Drop</h2>
@@ -1121,7 +1130,7 @@ header .stat{padding:4px 10px!important}
   </div>
  </section>
 
- <footer>
+ <footer data-screen="home">
   Spool Club is a fan-made collector's club from Built to Boost. Car names and model marks belong to their makers.<br>
   Specs are factory figures. Auction notes are notable public sales, rounded. Your garage and streak save on this device and ride your cloud save / save code.
  </footer>
@@ -4371,9 +4380,9 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="store.js?v=289"></script>
 <script src="panel.js?v=289"></script>
 <script src="pinkslip.js?v=289"></script>
-<script src="cycles.js?v=3277"></script>
+<script src="cycles.js?v=3289"></script>
 <script src="showroom.js?v=289"></script>
-<script>/* v3277 arcade mode screens — true screens with back buttons, not scroll-to-panel */
+<script>/* v3289 arcade mode screens — true screens, browser-back, RACE stages */
 (function(){
 "use strict";
 var TITLES={pink:"\u{1F97D} PINK SLIP BRACKET",drop:"\u{1F4C5} DAILY DROP",games:"\u{1F579}\uFE0F SIDE GAMES",garage:"\u{1F697} GARAGE",clubhouse:"\u{1F3C1} CLUBHOUSE",shop:"\u{1F6CD}\uFE0F PRIZE COUNTER"};
@@ -4395,27 +4404,36 @@ function show(name,push){
  var nav=document.getElementById("jumpbar"),ml=document.getElementById("modelinks");
  if(nav)nav.hidden=name!=="home";if(ml)ml.hidden=name!=="home";
  window.scrollTo(0,0);
- if(push!==false){try{history.replaceState(null,"",name==="home"?"#race":"#"+name);}catch(e){}}
+ if(push){try{history.pushState(null,"",name==="home"?"#race":"#"+name);}catch(e){}}
 }
 window.__spoolScreen=show;
-/* legacy scroll-to-panel becomes a screen switch (239 race-jump buttons included) */
 var orig=Element.prototype.scrollIntoView;
 Element.prototype.scrollIntoView=function(opts){
  var scr=this.closest?this.closest("[data-screen]"):null;
- if(scr&&scr.getAttribute("data-screen")!==current){show(scr.getAttribute("data-screen"));return;}
- if((this.id==="jumpbar"||this.id==="modelinks")&&current!=="home"){show("home");return;}
+ if(scr&&scr.getAttribute("data-screen")!==current){show(scr.getAttribute("data-screen"),true);return;}
+ if((this.id==="jumpbar"||this.id==="modelinks")&&current!=="home"){show("home",true);return;}
  return orig.call(this,opts);
 };
+function stageRace(){
+ if(document.body.classList&&document.body.classList.contains("race-live"))return;
+ var btn=document.getElementById("drag-btn");
+ if(btn&&/STAGE IT|RACE AGAIN/.test(btn.textContent||""))btn.click();
+}
 document.addEventListener("click",function(e){
  if(!e.target.closest)return;
  var a=e.target.closest("[data-goto]");
- if(a){e.preventDefault();show(a.getAttribute("data-goto"));return;}
+ if(a){e.preventDefault();show(a.getAttribute("data-goto"),true);
+  var sc=a.getAttribute("data-scroll");
+  if(sc){var t=document.getElementById(sc);if(t)orig.call(t,{block:"start"});}
+  if(a.id==="mode-race")stageRace();
+  return;}
  var link=e.target.closest('a[href^="#"]');
- if(link){var t=document.getElementById(link.getAttribute("href").slice(1));
-  if(t&&t.closest){var scr=t.closest("[data-screen]");
-   if(scr){e.preventDefault();show(scr.getAttribute("data-screen"));}}}
+ if(link){var t2=document.getElementById(link.getAttribute("href").slice(1));
+  if(t2&&t2.closest){var scr=t2.closest("[data-screen]");
+   if(scr){e.preventDefault();show(scr.getAttribute("data-screen"),true);}}}
 });
 var map={race:"home",pink:"pink",drop:"drop",games:"games",garage:"garage",clubhouse:"clubhouse",shop:"shop","drag-body":"home","ps-card":"pink","drop-card":"drop","cy-card":"clubhouse","clubhouse-store":"shop","insert-coin":"shop",battle:"games","pricestreak-body":"games",showroom360:"garage",pitcrew:"garage",vault:"garage",crew:"shop"};
+if(window.addEventListener)window.addEventListener("popstate",function(){show(map[(location.hash||"").replace("#","")]||"home",false);});
 show(map[(location.hash||"").replace("#","")]||"home",false);
 })();
 </script>
