@@ -112,3 +112,15 @@ spray jet, light spill. Brand: pink CLUB (was orange), sparkles,
 night-meet theme/manifest/OG, icons regen; itch/Microsoft assets
 prepped in marketing/brand-prep, gated, not uploaded.
 Awaiting owner phone verdict; screenshots still gated.
+
+## v3957 ultimate portrait target + flame clip — still NOT 5/5
+Target: combined portrait (logo top-left, mode pills, lane plates,
+wet strip, dash, 4-button deck) + brand soul. Capture defects:
+flames rectangular hard-clipped/misplaced lane 2, slip left-cropped.
+Slip already root-fixed v3933 (re-verified geometry 3 viewports).
+Flame root: jet length/glow ran past left canvas edge (car rear
+near edge in portrait), glow clipped hard. Fix: jet length capped
+by room to edge, anchor at rear bumper, portrait car anchor/base
+shifted for flame room. Capture eyeballed: tapered flames at both
+bumpers inside frame (marketing/portrait-staging-proof.png).
+Screenshots still gated; owner phone verdict governs.
