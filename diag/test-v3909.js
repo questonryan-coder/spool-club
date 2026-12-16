@@ -1,0 +1,13 @@
+const fs=require('fs'),s=fs.readFileSync(__dirname+'/../index.html','utf8');
+let n=0,f=0;const t=(c,m)=>{n++;if(!c){f++;console.log('FAIL',m)}};
+t(s.includes('_flameK(true)')&&s.includes('_flameK(false)'),'both lanes');
+t(/staging: rev-limit pops/.test(s),'staging pops');
+t(/launch fireball/.test(s),'launch');
+t(/cvShiftPerfect\?1\.5/.test(s),'shift pop');
+t(/nitrous: full jet/.test(s)&&s.includes('_k=1.9'),'nitrous');
+t(/rival shift pops/.test(s),'rival shifts');
+t(s.includes('shock diamonds'),'diamonds');
+t(s.includes('_lowFx')&&s.includes('if(!REDUCED)'),'perf/reduced');
+t(!/pink[- ]slip/i.test(s.replace(/pinkslip\.js|spoolclub_pinkslip|data-goto="pink"/g,'')),'no pink-slip wording');
+t(fs.readFileSync(__dirname+'/../sw.js','utf8').includes('spoolclub-v3909'),'sw v3909');
+console.log(`test-v3909 ${n-f}/${n}`);process.exit(f?1:0);
