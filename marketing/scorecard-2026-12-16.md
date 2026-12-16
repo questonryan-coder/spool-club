@@ -95,3 +95,5 @@ gap), sub + meta hidden portrait (logo + one event line + TAP TO RACE),
 landscape plates drop below header when center gap <440. Geometry test
 diag/test-v3813.js 9/9 all device classes. Awaiting owner recapture;
 scores still below 5/5, screenshots gated.
+
+- v3909 exhaust fire both lanes (staging pops/burnout/launch/shift/nitrous, lowfx-shortened, REDUCED off) live; awaiting owner capture, not 5/5.
