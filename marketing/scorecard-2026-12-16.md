@@ -664,3 +664,16 @@ Kept: 8s cap, retry preload, dark translucent ghost, plates,
 dash/RPM, tree staging/ghost racing, SHIFT cue, 4-button
 deck. Test diag/test-v5301.js. Still not 5/5; screenshots
 gated, owner phone verdict governs.
+
+v5325 DEFECT FIX (conditions at load): the v233 light-realism
+conditions block sat inside arcade finish(), so the first race
+of every session ran with no shown conditions, no tire-zone
+shift, no lane grip, and no DA/wind until a counted finish
+published __spoolCond. Now conditions initialize at arcade load
+(before finish), finish still paints the fire pill, and the
+arcade cache-bust moves to v5325 in index + sw. Also closed a
+nested <style> tag that dropped the nothing-blocks belt's first
+rule. Kept: conditions small/skill-wins, plates, dash/RPM,
+tree staging/ghost racing, SHIFT cue, 4-button deck. Test
+diag/test-v5325.js 12/12. Still not 5/5; screenshots gated,
+owner phone verdict governs.

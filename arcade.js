@@ -291,21 +291,10 @@ function ceremony(run,tries){
  try{ document.getElementById("arc-save").focus(); }catch(e){}
  return true;
 }
-function finish(run){
- run=run||{};
- var note="";
- if(run.counts){
-  if(run.win){ S.winStreak=(S.winStreak||0)+1;
-   if(S.winStreak>S.bestWinStreak) S.bestWinStreak=S.winStreak;
-   if(S.winStreak>=2) note="<br>🔥 <b>WIN STREAK ×"+S.winStreak+"</b>"+(S.winStreak>=3?" — YOU ARE ON FIRE!":"")+" Best ×"+S.bestWinStreak+".";
-   if(S.winStreak>=3) setTimeout(function(){ chant("win"); },900);
-  } else {
-   if(S.winStreak>=2) note="<br>🔥 Win streak ends at ×"+S.winStreak+" — best ×"+S.bestWinStreak+". Run it back.";
-   S.winStreak=0;
-  }
-  if(run.combo&&run.combo>=3) note+="<br>✨ <b>PERFECT-SHIFT COMBO ×"+run.combo+"</b> — best ×"+Math.max(S.comboBest,run.combo)+".";
-  save(); 
 // --- v233 light drag realism: shown conditions, small effect, skill wins ---
+// v5325 defect fix: conditions initialize at load, not inside finish() —
+// the first race of every session ran without shown conditions, tire-zone
+// shift, lane grip, or DA/wind because this block sat in the finish path.
 var COND=(function(){
  var d=new Date(), seed=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();
  function rnd(n){ var x=Math.sin(seed*127.1+n*311.7)*43758.5453; return x-Math.floor(x); }
@@ -325,7 +314,20 @@ var COND=(function(){
  };
 })();
 window.__spoolCond=COND;
-paintFire();
+function finish(run){
+ run=run||{};
+ var note="";
+ if(run.counts){
+  if(run.win){ S.winStreak=(S.winStreak||0)+1;
+   if(S.winStreak>S.bestWinStreak) S.bestWinStreak=S.winStreak;
+   if(S.winStreak>=2) note="<br>🔥 <b>WIN STREAK ×"+S.winStreak+"</b>"+(S.winStreak>=3?" — YOU ARE ON FIRE!":"")+" Best ×"+S.bestWinStreak+".";
+   if(S.winStreak>=3) setTimeout(function(){ chant("win"); },900);
+  } else {
+   if(S.winStreak>=2) note="<br>🔥 Win streak ends at ×"+S.winStreak+" — best ×"+S.bestWinStreak+". Run it back.";
+   S.winStreak=0;
+  }
+  if(run.combo&&run.combo>=3) note+="<br>✨ <b>PERFECT-SHIFT COMBO ×"+run.combo+"</b> — best ×"+Math.max(S.comboBest,run.combo)+".";
+  save(); paintFire();
   if(qualifies(run.et)){
    var r={et:run.et,mph:run.mph||0,car:run.car||""};
    setTimeout(function(){ ceremony(r); },2100); /* after finish-hold, never covers stripe */
