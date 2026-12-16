@@ -205,7 +205,8 @@ function flowTick(){
  // v3469: class checks first; ceremony/attract DOM probes only off-race,
  // and a live race with flow already "race" exits before any probe.
  if(b.classList.contains("race-live")&&flowLast==="race") return;
- var flow=b.classList.contains("race-live")?"race"
+ var flow=scr!=="home"?"menu" /* v3493 CONTINUE never persists over Garage/other screens */
+  :b.classList.contains("race-live")?"race"
   :document.getElementById("arcade-ceremony")?"initials"
   :b.classList.contains("race-result")||b.classList.contains("race-done")?"continue"
   :document.getElementById("attract-overlay")?"attract"
@@ -217,13 +218,13 @@ function flowTick(){
    if(!document.body.classList.contains("race-result")&&!document.body.classList.contains("race-done")){ stopCont(); return; }
    if(contN<=0){ stopCont(); var x=document.getElementById("fs-exit")||document.getElementById("result-exit"); if(x)x.click(); return; }
    contEl.textContent="CONTINUE? "+contN+" · SHIFT = REMATCH"; },1000); }
- if(flow!=="continue"&&contTimer) stopCont();
+ if(flow!=="continue"){ if(contTimer)stopCont(); contEl.classList.remove("on"); }
 }
 function stopCont(){ if(contTimer)clearInterval(contTimer); contTimer=0; contEl.classList.remove("on"); }
 /* v3469 CONTINUE ends: no interaction reset (capture clicks reset it to 11 forever); SHIFT rematch / MENU buttons remain the exits */
 if(window.MutationObserver) new MutationObserver(flowTick).observe(document.body,{attributes:true,attributeFilter:["class","data-arcade-screen"],childList:true,subtree:false});
 flowTick();
-window.__spoolArcade={version:3469,state:function(){ return JSON.parse(JSON.stringify(S)); },
+window.__spoolArcade={version:3493,state:function(){ return JSON.parse(JSON.stringify(S)); },
  taunt:taunt,combo:combo,chant:chant,finish:finish,ceremony:ceremony,
  qualifies:qualifies,tableHTML:tableHTML,tesla:tesla,
  scores:function(){ return S.scores.slice(); }};

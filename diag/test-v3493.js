@@ -1,0 +1,15 @@
+const fs=require('fs');let pass=0,fail=0;const t=(n,c)=>{c?pass++:fail++;console.log((c?'PASS':'FAIL')+' '+n)};
+const idx=fs.readFileSync('index.html','utf8'),arc=fs.readFileSync('arcade.js','utf8'),sh=fs.readFileSync('showroom.js','utf8'),sw=fs.readFileSync('sw.js','utf8');
+t('vault missed art',idx.includes("loading=\"eager\" decoding=\"async\" src=\"'+c.art+'\""));
+t('no lazy vault monster art',!idx.includes('loading="lazy" decoding="async" src="\'+m.art+\'"'));
+t('name wrap not anywhere',idx.includes('.mini b{overflow-wrap:break-word!important'));
+t('vault cv visible',idx.includes('#vault,#pitcrew{content-visibility:visible!important'));
+t('sticky bar solid+scroll margin',idx.includes('.screen-bar{background:#0a0c10!important')&&idx.includes('scroll-margin-top:84px'));
+t('footer clear',idx.includes('footer{clear:both'));
+t('continue screen gate',arc.includes('scr!=="home"?"menu"'));
+t('continue overlay removed',arc.includes('contEl.classList.remove("on")'));
+t('showroom no ghost crossfade',sh.includes('t<0.5?1:0'));
+t('hero/streak fit',idx.includes('#streak-bar{max-width:100%')&&idx.includes('.cardart,.heroart{max-width:100%!important'));
+t('sw v3493',sw.includes('spoolclub-v3493'));
+t('style balanced',(idx.match(/<style/g)||[]).length===(idx.match(/<\/style>/g)||[]).length);
+console.log(pass+'/'+(pass+fail));process.exit(fail?1:0);
