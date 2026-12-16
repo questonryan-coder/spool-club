@@ -217,3 +217,12 @@ raised to 82% sprite height. Brand: cycles chrome-theme orange
 accents -> pink #ff2ea6 (remaining #ff7a1a = cones/N2O/fire button,
 legit). Test diag/test-v4173.js 11/11. Recapture enlarged crops +
 owner phone owed; screenshots gated.
+
+## v4197 sprite normalization + exhaust — still NOT 5/5
+Audit: 96 cars but only 95 EXH_TIP (mc20 missing); side sprites carry
+uneven transparent padding (DBS bbox bottom .649 = floating, z32 top
+.396, Supra inset .10) so cars rendered small/floating and exhaust
+anchors landed in padding. Fix class: SPRITE_BOX alpha-bbox map all
+96, _drawSide/_sideGeom/_tipXY all bbox-normalized (wheels planted,
+hero cars bigger toward target, tip at true bumper), mc20 tip added.
+Test diag/test-v4197.js 10/10. Capture + owner phone owed; gated.

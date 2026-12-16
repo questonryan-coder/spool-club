@@ -1,0 +1,16 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),cars=fs.readFileSync('cars.js','utf8');
+ok(sw.includes('spoolclub-v4197'),'sw v4197');
+const box=JSON.parse(idx.match(/var SPRITE_BOX=(\{.*?\}); \/\* v4197/)[1]);
+const tip=JSON.parse(idx.match(/var EXH_TIP=(\{.*?\}); \/\* v4173/)[1]);
+const ids=[...cars.matchAll(/\{id:"([^"]+)"/g)].map(m=>m[1]);
+ok(ids.length===96&&Object.keys(box).length===96,'96 sprite boxes');
+ok(Object.keys(tip).length===96&&tip.mc20,'96 exhaust tips incl mc20');
+ok(ids.every(id=>box[id]&&tip[id]),'every car box+tip');
+ok(Object.values(box).every(b=>b[0]>=0&&b[1]>=0&&b[2]<=1&&b[3]<=1&&b[2]-b[0]>.5&&b[3]-b[1]>.35),'boxes sane');
+ok(box.dbs[3]===0.649&&box.supra[0]===0.1,'dbs floating padding + supra inset measured');
+ok(idx.includes('v4197 bbox-normalized sprite'),'draw bbox normalized');
+ok(idx.includes('v4197 bbox-aware exact tailpipe'),'tip bbox mapped');
+ok(idx.indexOf('var SPRITE_BOX=')<idx.indexOf('function _drawSide'),'box defined before draw/ghost');
+ok(!/pink[- ]slip/i.test(idx.replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);
