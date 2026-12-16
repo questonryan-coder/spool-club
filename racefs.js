@@ -81,14 +81,15 @@ st.textContent=[
 "body.race-fs #fs-toggle{display:none!important}",
 "body.race-fs #drag-body{position:absolute!important;inset:0!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;grid-template-areas:'scene'!important;width:100%!important;height:100%!important;max-height:100%!important;padding:0 0 var(--cab-h,150px)!important;gap:0!important; /* c01 full-bleed */box-sizing:border-box!important;overflow:hidden!important}",
 "body.race-fs #drag-body>*{display:none!important}",
-"body.race-fs #drag-body>#fs-exit{display:block!important;position:absolute!important;top:max(6px,env(safe-area-inset-top))!important;right:8px!important;z-index:12;min-height:30px!important;padding:3px 10px!important;font-size:12px!important;opacity:.88} /* c02 exit overlay */",
+"body.race-fs #drag-body>#fs-exit{display:block!important;position:absolute!important;top:auto!important;bottom:calc(var(--cab-h,150px) + 54px)!important;right:8px!important;left:auto!important;z-index:13;min-height:30px!important;padding:3px 10px!important;font-size:12px!important;opacity:.92} /* v222 EXIT off LANE2 plate */",
 "body.race-fs #drag-body>#drag-call{display:block!important;position:absolute!important;top:max(40px,env(safe-area-inset-top))!important;left:50%!important;transform:translateX(-50%)!important;width:auto!important;max-width:min(52%,560px)!important;min-height:0!important;margin:0!important;padding:2px 10px!important;font-size:13px!important;line-height:1.3!important;text-align:center!important;white-space:normal!important;overflow-wrap:anywhere!important;pointer-events:none;z-index:11;text-shadow:0 2px 8px #000} /* c02 call overlay */",
 "body.race-fs #drag-body>#drag-scene{display:block!important;grid-area:scene!important;grid-column:1/-1!important;position:relative!important;width:100%!important;height:100%!important;min-height:0!important;margin:0!important;align-self:stretch!important;overflow:hidden!important}",
 "body.race-fs #drag-body>#drag-scene #drag-canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important}",
 "body.race-fs #drag-body>#drag-progress{display:block!important;position:absolute!important;left:0!important;right:0!important;bottom:var(--cab-h,150px)!important;width:100%!important;height:10px!important;margin:0!important;z-index:9;opacity:.92} /* c03 progress overlay */",
 "body.race-fs #drag-body>.ctrlwrap,body.race-fs #drag-body>#fs-hint,body.race-fs #drag-body>#drag-btn,body.race-fs #drag-body>#nos-btn{display:none!important}",
 "body.race-fs #drag-body>.rpmwrap{display:block!important;position:absolute!important;left:10px!important;right:10px!important;width:auto!important;bottom:calc(var(--cab-h,150px) + 24px)!important;z-index:8;pointer-events:none;margin:0!important}",
-"body.race-fs #drag-body>#drag-dash{display:flex!important;position:absolute!important;right:10px!important;left:auto!important;width:auto!important;max-width:min(400px,calc(100dvw - 20px))!important;min-height:0!important;bottom:calc(var(--cab-h,150px) + 50px)!important;top:auto!important;z-index:9;padding:2px 10px!important;gap:6px!important;box-sizing:border-box!important;overflow:hidden!important;margin:0!important}",
+"body.race-fs #drag-body>#drag-dash{display:flex!important;position:absolute!important;left:10px!important;right:auto!important;width:auto!important;max-width:min(360px,calc(100dvw - 150px))!important;min-height:0!important;bottom:calc(var(--cab-h,150px) + 50px)!important;top:auto!important;z-index:9;padding:2px 10px!important;gap:6px!important;box-sizing:border-box!important;overflow:visible!important;margin:0!important} /* v222 dash left, GEAR whole */",
+"body.race-fs #drag-gear{white-space:nowrap!important;font-size:17px!important}body.race-fs #drag-dash>div:last-child{min-width:92px!important;flex:none!important}",
 "body.race-fs #drag-body>#drag-dash svg{width:42px!important;flex:none}",
 "body.race-fs #drag-body>#drag-msg{display:none!important}",
 "body.race-fs.race-done #drag-body>#drag-msg,body.race-fs.race-result #drag-body>#drag-msg{display:block!important;position:absolute!important;left:10px!important;right:auto!important;width:auto!important;max-width:min(520px,72%)!important;bottom:calc(var(--cab-h,150px) + 50px)!important;z-index:10;max-height:min(46dvh,340px)!important;overflow-y:auto!important;margin:0!important}",
@@ -228,5 +229,5 @@ function padLoop(){
  }
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
-window.__spoolRaceFs={version:221,enter:enter,exit:exit,isFs:isFs,kiosk:KIOSK,isPhone:isPhone,crazyGames:CG,store:STORE};
+window.__spoolRaceFs={version:222,enter:enter,exit:exit,isFs:isFs,kiosk:KIOSK,isPhone:isPhone,crazyGames:CG,store:STORE};
 })();

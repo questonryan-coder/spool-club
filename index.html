@@ -852,6 +852,13 @@ body.race-live .rpmwrap>div:first-child,body.race-fs #drag-body>.rpmwrap>div:fir
 <style>/* v221 sideways tree between lanes */
 #drag-scene>div:has(>#dt1){left:63%!important;top:53%!important;transform:translateX(-50%) scale(.85)!important}
 @media(orientation:portrait){#drag-scene>div:has(>#dt1){left:66%!important;top:55%!important;transform:translateX(-50%) scale(.78)!important}}
+</style>
+<style>/* v222 HUD overlaps: EXIT off LANE2 plate, dash left, GEAR whole */
+body.race-fs #drag-body>#fs-exit{top:auto!important;bottom:calc(var(--cab-h,150px) + 54px)!important;right:8px!important;left:auto!important;z-index:13!important}
+body.race-fs #drag-body>#drag-dash,body.race-live #drag-dash{left:10px!important;right:auto!important;max-width:min(360px,calc(100dvw - 150px))!important;overflow:visible!important;box-sizing:border-box!important}
+#drag-gear{white-space:nowrap!important;font-size:17px!important}
+body.race-fs #drag-dash>div:last-child,body.race-live #drag-dash>div:last-child{min-width:92px!important;flex:none!important}
+@media(orientation:portrait){body.race-fs #drag-body>#drag-dash,body.race-live #drag-dash{max-width:calc(100dvw - 20px)!important}body.race-fs #drag-body>#fs-exit{bottom:calc(var(--cab-h,150px) + 108px)!important}}
 </style></head>
 <body>
 <a class="skip-link" href="#drop-card">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
@@ -2360,8 +2367,8 @@ body.race-live .rpmwrap>div:first-child,body.race-fs #drag-body>.rpmwrap>div:fir
      g.fillStyle="rgba(5,8,14,.90)";g.beginPath();g.rect(W/2-_gw2/2,_barY-30,_gw2,19);g.fill();g.strokeStyle=px>=rx?"rgba(55,214,122,.9)":"rgba(229,72,77,.9)";g.lineWidth=1.4;g.stroke();
      g.fillStyle=px>=rx?"#37d67a":"#ff8a8a";g.textAlign="center";g.fillText(_gl,W/2,_barY-16);g.textAlign="left";}
     // angular plates + center logo (both O turbos)
-    var _pw=tallScene?Math.min((W-24)/2,W*.44):Math.min(340,Math.max(170,W*.235)),_ph=Math.max(48,Math.min(tallScene?62:96,H*(tallScene?.11:.21)));
-    if(W<560)_ph=Math.min(_ph,62);if(H<170){_ph=46;_pw=Math.min(_pw,W*.40);}
+    var _pw=tallScene?Math.min((W-24)/2,W*.44):Math.min(340,Math.max(170,W*.235)),_ph=Math.max(68,Math.min(tallScene?76:104,H*(tallScene?.13:.24))); /* v222 plate rows clear */
+    if(W<560)_ph=Math.max(68,Math.min(_ph,76));if(H<170){_ph=62;_pw=Math.min(_pw,W*.40);}
     function _plate(_x,_right,_lane,_car,_et,_mph2,_col,_bar,_prog){
      var _cut=16;g.save();g.beginPath();
      g.moveTo(_x+(_right?_pw:0),6);g.lineTo(_x+(_right?0:_pw-_cut),6);g.lineTo(_x+(_right?0:_pw),6+_ph*.55);g.lineTo(_x+(_right?_cut:_pw),6+_ph);g.lineTo(_x+(_right?_pw:0),6+_ph);g.closePath();
@@ -2373,9 +2380,9 @@ body.race-live .rpmwrap>div:first-child,body.race-fs #drag-body>.rpmwrap>div:fir
      if(_im&&(_im.naturalWidth||_im.width)){var _iw=_im.naturalWidth||_im.width,_ih=_im.naturalHeight||_im.height,_tw=_pw*.32,_th=Math.min(_ph-_bh2-8,_tw*_ih/_iw*.82);g.drawImage(_im,_right?_x+10:_x+8,6+(_ph-_bh2-_th)/2,_tw,_th);}
      g.textAlign=_right?"right":"left";var _tx=_right?_x+_pw-14:_x+_pw*.38,_rows=_ph-_bh2,_avail=_pw*.56;
      function _fit(_txt,_fs,_min){var _f=_fs;g.font="900 "+_f+"px system-ui,sans-serif";while(_f>_min&&g.measureText(_txt).width>_avail){_f-=.5;g.font="900 "+_f+"px system-ui,sans-serif";}return _txt;}
-     g.fillStyle="#dfe8f5";g.fillText(_fit(_lane,9,7),_tx,6+_rows*.26);
-     g.fillStyle="#fff";g.fillText(_fit("ET "+_et.toFixed(3),16,10),_tx,6+_rows*.62);
-     g.fillStyle="#37c8ff";g.fillText(_fit("MPH "+_mph2.toFixed(1),12,9),_tx,6+_rows*.94);
+     g.fillStyle="#dfe8f5";g.fillText(_fit(_lane,9,7),_tx,6+_rows*.23);
+     g.fillStyle="#fff";g.fillText(_fit("ET "+_et.toFixed(3),15,10),_tx,6+_rows*.60);
+     g.fillStyle="#37c8ff";g.fillText(_fit("MPH "+_mph2.toFixed(1),11.5,9),_tx,6+_rows*.93);
      g.fillStyle="#0a0d13";var _nm=String(_car.name||"").toUpperCase(),_nf=10;g.font="900 "+_nf+"px system-ui,sans-serif";
      while(_nf>7&&g.measureText(_nm).width>_pw-34){_nf-=.5;g.font="900 "+_nf+"px system-ui,sans-serif";}
      while(_nm.length>4&&g.measureText(_nm).width>_pw-34)_nm=_nm.slice(0,-2)+"\u2026";
@@ -2803,8 +2810,8 @@ body.race-live .rpmwrap>div:first-child,body.race-fs #drag-body>.rpmwrap>div:fir
       LANE n, ET 0.000 / MPH 0.0, name bar; center SPOOL CLUB logo.
       Always on in race (staging ET 0.000 like concept), not only racing. */
    {
-    var _pw=tallScene?Math.min((W-24)/2,W*0.44):Math.min(340,Math.max(170,W*0.235)), _ph=Math.max(48,Math.min(tallScene?62:96,H*(tallScene?0.11:0.21))); /* v220 plates clear */ /* c13 plates */
-    if(W<560){_ph=Math.min(_ph,62);} if(H<170){_ph=46;_pw=Math.min(_pw,W*0.40);} /* v212 plates fit short scenes, never swallow strip */ /* v201 plates: 2 plates + margins always fit W, never clipped at edges/center */
+    var _pw=tallScene?Math.min((W-24)/2,W*0.44):Math.min(340,Math.max(170,W*0.235)), _ph=Math.max(68,Math.min(tallScene?76:104,H*(tallScene?0.13:0.24))); /* v222 plate rows clear */ /* v220 plates clear */ /* c13 plates */
+    if(W<560){_ph=Math.max(68,Math.min(_ph,76));} if(H<170){_ph=62;_pw=Math.min(_pw,W*0.40);} /* v212 plates fit short scenes, never swallow strip */ /* v201 plates: 2 plates + margins always fit W, never clipped at edges/center */
     function _plate(_x,_right,_lane,_car,_et,_mph2,_col,_bar,_prog){
      var _dir=_right?-1:1, _cut=16;
      g.save();
@@ -2825,9 +2832,9 @@ body.race-live .rpmwrap>div:first-child,body.race-fs #drag-body>.rpmwrap>div:fir
      var _tx=_right?_x+_pw-14:_x+_pw*0.38, _rows=_ph-_bh, _avail=_pw*0.56; /* v201 text zone clear of thumb + angled cut */
      function _fit(_txt,_fs,_min){ var _f=_fs; g.font="900 "+_f+"px system-ui,sans-serif";
       while(_f>_min&&g.measureText(_txt).width>_avail){ _f-=0.5; g.font="900 "+_f+"px system-ui,sans-serif"; } return _txt; }
-     g.fillStyle="#dfe8f5"; g.fillText(_fit(_lane,9,7),_tx,6+_rows*0.26);
-     g.fillStyle="#fff"; g.fillText(_fit("ET "+_et.toFixed(3),16,10),_tx,6+_rows*0.62);
-     g.fillStyle="#37c8ff"; g.fillText(_fit("MPH "+_mph2.toFixed(1),12,9),_tx,6+_rows*0.94);
+     g.fillStyle="#dfe8f5"; g.fillText(_fit(_lane,9,7),_tx,6+_rows*0.23);
+     g.fillStyle="#fff"; g.fillText(_fit("ET "+_et.toFixed(3),15,10),_tx,6+_rows*0.60);
+     g.fillStyle="#37c8ff"; g.fillText(_fit("MPH "+_mph2.toFixed(1),11.5,9),_tx,6+_rows*0.93);
      g.fillStyle="#0a0d13";
      var _nm=String(_car.name||"").toUpperCase();
      var _nf=10; g.font="900 "+_nf+"px system-ui,sans-serif";
@@ -3155,7 +3162,7 @@ body.race-live .rpmwrap>div:first-child,body.race-fs #drag-body>.rpmwrap>div:fir
    h+='<div id="drag-dash" style="display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,#141922,#0b0e14);border:1px solid #232833;border-radius:10px;padding:4px 14px;margin-bottom:6px">';
    h+=tachSVG();
    h+='<div style="flex:1;text-align:center"><b id="drag-mph" style="font-size:34px;font-variant-numeric:tabular-nums;line-height:1">0</b> <span style="font-size:11px;color:var(--mut)">MPH</span><div id="drag-gap" style="font-size:13px;font-weight:700;color:var(--mut);margin-top:2px">\u2014</div><div id="drag-clock" style="font-size:12px;color:#8a93a3;font-variant-numeric:tabular-nums;margin-top:2px">ET 0.00s</div></div>';
-   h+='<div style="text-align:center;min-width:64px"><div id="drag-gear" style="font-size:19px;font-weight:800;color:#f5c542">\u2014</div><div style="font-size:10px;letter-spacing:1.5px;color:var(--mut)">GEAR</div></div>';
+   h+='<div style="text-align:center;min-width:92px;flex:none"><div id="drag-gear" style="font-size:17px;white-space:nowrap;font-weight:800;color:#f5c542">\u2014</div><div style="font-size:10px;letter-spacing:1.5px;color:var(--mut)">GEAR</div></div>';
    h+='</div>';
    h+='<div class="rpmwrap"><div style="position:relative;height:16px;background:#0d1015;border:1px solid #232833;border-radius:8px;overflow:hidden;margin-bottom:6px"><div id="drag-zone" style="position:absolute;left:'+lz[0]+'%;width:'+(lz[1]-lz[0])+'%;top:0;bottom:0;background:repeating-linear-gradient(45deg,rgba(55,214,122,.55) 0 6px,rgba(55,214,122,.18) 6px 12px)"></div><div id="drag-rpm" style="height:100%;width:0%;background:linear-gradient(90deg,#2e7cf6,#37d67a,#f5c542,#e5484d)"></div><div id="nos-zone" style="position:absolute;top:0;bottom:0;border-left:3px solid #ff9d5c;border-right:3px solid #ff9d5c;background:repeating-linear-gradient(45deg,rgba(255,157,92,.55) 0 5px,rgba(255,157,92,.22) 5px 10px);box-shadow:0 0 12px rgba(255,157,92,.8);display:none"></div></div>';
    h+='<div style="font-size:12px;color:var(--mut);margin-bottom:12px"><span id="drag-rpmlab">'+(pick.bike?'🏍️ WHEELIE LAUNCH ZONE \u2014 narrow! Center it for the perfect wheelie bonus, overcook it and you loop':'LAUNCH ZONE \u2014 hold your revs in the green, launch on green')+'</span></div></div>';
