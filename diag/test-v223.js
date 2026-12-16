@@ -1,0 +1,12 @@
+const fs=require('fs');let pass=0,fail=0;const ok=(c,n)=>{c?pass++:(fail++,console.log('FAIL',n))};
+const h=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
+ok(sw.includes('spoolclub-v223'),'sw v223');
+ok(!h.includes('!important}\n<style>/* v220'),'style220 closed');
+ok(h.includes('id="nos-gauge"')&&h.includes('aria-valuenow'),'nitrous gauge');
+ok(h.includes('launch window 1.25s'),'auto launch 1.25');
+ok(h.includes('reaction cost the race'),'margin reaction note');
+ok(h.includes('intro skippable'),'intro skip');
+ok(h.includes('overflow-x:clip'),'no x overflow');
+ok(h.includes('button:disabled'),'disabled visible');
+ok(h.includes('alt="\' +esc(pick.name)')||h.includes("alt=\"'+esc(pick.name)"),'pick alt');
+console.log(`test-v223 ${pass}/${pass+fail}`);process.exit(fail?1:0);
