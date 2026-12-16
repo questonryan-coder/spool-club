@@ -249,7 +249,22 @@ function trophyHTML(){
    return '<div style="display:flex;justify-content:space-between;gap:10px;padding:4px 2px;border-top:1px solid rgba(127,150,180,.25)"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>';
  }).join("")+'</div><div class="cy-note">Earned, never bought. Fill the wall, champ.</div>';
 }
-function cardHTML(){ return themeHTML()+voteHTML()+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+ttHTML()+dialHTML()+crewHTML()+shiftHTML()+trophyHTML(); }
+/* v244 CHALLENGE OF THE DAY — one mission, rotates daily */
+var MISSIONS=[
+ {t:"🚦 HOLESHOT DAY",d:"Beat a 0.200s reaction in the Tree Trainer, then launch like that in a real race."},
+ {t:"🎓 PERFECT SHIFT DAY",d:"Hit a ×3 perfect streak in Shift School, then combo ×3 in a race."},
+ {t:"🎯 DIAL-IN DAY",d:"Call your ET within 0.15s. Dex is watching."},
+ {t:"🏁 BRACKET DAY",d:"Enter the Pink-Slip Bracket and take at least one slip."},
+ {t:"🎨 NEW LOOK DAY",d:"Race in a theme you have never raced. Trial and error, champ."},
+ {t:"🔥 STREAK DAY",d:"Win two straight. Fire pill or bust."},
+ {t:"🌈 BLEND DAY",d:"Wear BLEND ALL FOUR for a full bracket night."}];
+function missionHTML(){
+ var m=MISSIONS[(new Date().getDate()+new Date().getMonth()*3)%MISSIONS.length];
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ff2ea6">📅 CHALLENGE OF THE DAY</div>'+
+ '<div style="font-weight:900;font-size:19px;margin-top:6px">'+m.t+'</div>'+
+ '<div class="cy-note">'+m.d+'</div>';
+}
+function cardHTML(){ return themeHTML()+voteHTML()+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+ttHTML()+dialHTML()+crewHTML()+shiftHTML()+trophyHTML()+missionHTML(); }
 function paintCard(force){
  var db=document.getElementById("drag-body"); if(!db) return;
  var card=document.getElementById("cy-card");
@@ -292,5 +307,5 @@ var raf=0;
 function soon(){ if(raf) return; raf=requestAnimationFrame(function(){ raf=0; paintCard(false); }); }
 if(window.MutationObserver) new MutationObserver(soon).observe(document.body,{childList:true,subtree:false});
 paintCard(false); setTimeout(function(){paintCard(false);},800);
-window.__spoolCycles={version:243,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
+window.__spoolCycles={version:244,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
 })();
