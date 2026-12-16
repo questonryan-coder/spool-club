@@ -1,6 +1,6 @@
 // Spool Club service worker — fresh drops daily, media cached for speed and offline.
-const CACHE = 'spoolclub-v3385';
-const SHELL = ['./', './index.html', './logo.js?v=289', './cars.js?v=289', './cloudsave.js?v=289', './leaderboard.js?v=289', './attract.js?v=3385', './polish.js?v=289', './racefs.js?v=3385', './xbox.js?v=289', './music.js?v=289', './physics.js?v=289', './sfx.js?v=289', './device.js?v=289', './store.js?v=289', './panel.js?v=3385', './pinkslip.js?v=3385', './cycles.js?v=3385', './arcade.js?v=3385', './showroom.js?v=289', './watch.html', './privacy.html', './terms.html', './art/qr-spoolclub.png', './manifest.webmanifest',
+const CACHE = 'spoolclub-v3397';
+const SHELL = ['./', './index.html', './logo.js?v=289', './cars.js?v=289', './cloudsave.js?v=3397', './leaderboard.js?v=289', './attract.js?v=3397', './polish.js?v=289', './racefs.js?v=3397', './xbox.js?v=3397', './music.js?v=289', './physics.js?v=289', './sfx.js?v=289', './device.js?v=289', './store.js?v=289', './panel.js?v=3397', './pinkslip.js?v=3397', './cycles.js?v=3397', './arcade.js?v=3397', './showroom.js?v=289', './watch.html', './privacy.html', './terms.html', './art/qr-spoolclub.png', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/icon-144.png'];
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(SHELL); }).then(function(){ return self.skipWaiting(); }));
@@ -14,7 +14,7 @@ self.addEventListener('fetch', function(e){
   if (e.request.method !== 'GET') return;
   var url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
-  var fresh = e.request.mode === 'navigate' || url.pathname.endsWith('/logo.js') || url.pathname.endsWith('/cars.js') || url.pathname.endsWith('/attract.js') || url.pathname.endsWith('/polish.js') || url.pathname.endsWith('/racefs.js') || url.pathname.endsWith('/xbox.js') || url.pathname.endsWith('/music.js') || url.pathname.endsWith('/physics.js') || url.pathname.endsWith('/sfx.js') || url.pathname.endsWith('/device.js') || url.pathname.endsWith('/store.js') || url.pathname.endsWith('/panel.js') || url.pathname.endsWith('/pinkslip.js') || url.pathname.endsWith('/cycles.js') || url.pathname.endsWith('/arcade.js') || url.pathname.endsWith('/showroom.js') || url.pathname.endsWith('/watch.html') || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/intro.mp4') || url.pathname.endsWith('/sting.mp4');
+  var fresh = e.request.mode === 'navigate' || url.pathname.endsWith('/logo.js') || url.pathname.endsWith('/cars.js') || url.pathname.endsWith('/cloudsave.js') /* v3397 cloudsave network-first */ || url.pathname.endsWith('/attract.js') || url.pathname.endsWith('/polish.js') || url.pathname.endsWith('/racefs.js') || url.pathname.endsWith('/xbox.js') || url.pathname.endsWith('/music.js') || url.pathname.endsWith('/physics.js') || url.pathname.endsWith('/sfx.js') || url.pathname.endsWith('/device.js') || url.pathname.endsWith('/store.js') || url.pathname.endsWith('/panel.js') || url.pathname.endsWith('/pinkslip.js') || url.pathname.endsWith('/cycles.js') || url.pathname.endsWith('/arcade.js') || url.pathname.endsWith('/showroom.js') || url.pathname.endsWith('/watch.html') || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/intro.mp4') || url.pathname.endsWith('/sting.mp4');
   if (fresh) {
     // network-first: new drops and updates land immediately; cache is the offline fallback
     e.respondWith(fetch(e.request).then(function(r){
