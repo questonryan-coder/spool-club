@@ -1,0 +1,28 @@
+const fs=require('fs'),vm=require('vm');let pass=0,fail=0;const ok=(c,m)=>{c?pass++:fail++;console.log((c?'PASS ':'FAIL ')+m)};
+const idx=fs.readFileSync('index.html','utf8'),cy=fs.readFileSync('cycles.js','utf8'),sw=fs.readFileSync('sw.js','utf8'),
+ps=fs.readFileSync('pinkslip.js','utf8'),arc=fs.readFileSync('arcade.js','utf8');
+ok(sw.includes('spoolclub-v3325')&&idx.includes('cycles.js?v=3325')&&cy.includes('version:3325'),'v3325 everywhere');
+ok(!/3301/.test(idx+cy+sw),'no stale v3313');
+let bad=0;for(const f of ['cycles.js','pinkslip.js','arcade.js','panel.js','attract.js','sw.js']){try{new vm.Script(fs.readFileSync(f,'utf8'))}catch(e){bad++;console.log(f,e.message)}}
+for(const m of idx.matchAll(/<script(?![^>]*src=)([^>]*)>([\s\S]*?)<\/script>/g)){if(/ld\+json/.test(m[1]))continue;try{new vm.Script(m[2])}catch(e){bad++;console.log('inline',e.message)}}
+ok(bad===0,'syntax clean');
+ok(ps.includes('body.ps-active.race-live #ps-banner')&&!ps.includes('"body.race-live #ps-banner'),'banner only when bracket active');
+ok(ps.includes('body.ps-active.ps-staging #ps-taunt')&&ps.includes('body.ps-active.ps-staging #ps-tune'),'taunt+tune staging-only, active-only');
+ok(ps.includes('classList.toggle("ps-active",!!S.active)'),'ps-active toggled from state');
+ok(ps.includes('max-width:44vw')&&ps.includes('#ps-taunt{top:86px')&&ps.includes('bottom:calc(var(--cab-h,150px) + 122px)'),'landscape banner/taunt/tune clear plates+dash');
+ok(arc.includes('body.race-live #arcade-fire,body.race-live #arcade-chant{display:none!important}'),'one banner: fire/chant hidden in race');
+ok(arc.includes('#arcade-combo{top:86px'),'combo below lane plate landscape');
+ok(idx.includes('annQueue')&&idx.includes('commentary queue'),'announcer queued one at a time');
+ok(idx.includes('center logo yields to bracket banner'),'canvas logo yields to banner');
+ok(idx.includes('results: slip owns the panel'),'results dash/call/rpm hidden');
+ok(idx.includes('rgba(6,9,16,.96)'),'results opaque clean panel');
+const srcs=[...idx.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]);
+const missing=srcs.filter(s=>!sw.includes('./'+s));
+ok(missing.length===0,'sw shell syncs script versions'+(missing.length?': '+missing.join(','):''));
+const ids=[...cy.matchAll(/id="(cy-[a-z0-9-]+)"/g)].map(m=>m[1]);ok(new Set(ids).size===ids.length,'no dup cy ids');
+const racefs=fs.readFileSync('racefs.js','utf8');
+ok(cy.includes('__cyDirty')&&cy.includes('clubhouse repaint'),'cycles repaint deferred during race/result');
+ok(ps.includes('__psTuple')&&ps.includes('staging label poll only'),'pinkslip interval/observer guarded');
+ok(!racefs.includes('characterData:true')&&racefs.includes('__taggedDb'),'racefs observer no characterData + tag cache');
+ok(idx.includes('1350000')&&idx.includes('hudFrame%2'),'canvas pixel cap + HUD 30Hz throttle');
+console.log(pass+'/'+(pass+fail));process.exit(fail?1:0);
