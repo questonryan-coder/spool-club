@@ -150,7 +150,7 @@ function ssStart(){ ss.run=true; ss.pos=0; ss.dir=1; ss.msg="SWEEPING… hit the
 function ssHit(){
  if(!ss.run) return; ss.run=false; cancelAnimationFrame(ss.raf);
  S.shiftPlays=(S.shiftPlays||0)+1;
- if(ss.pos>=72&&ss.pos<=86){ ss.streak++; ss.msg="✨ PERFECT SHIFT ×"+ss.streak+"!";
+ if(ss.pos>=72&&ss.pos<=86){ S.shiftHits=(S.shiftHits||0)+1; ss.streak++; ss.msg="✨ PERFECT SHIFT ×"+ss.streak+"!";
    if(ss.streak>(S.shiftBest||0)) S.shiftBest=ss.streak;
    if(ss.streak>=3){ try{ if(window.__spoolArcade&&window.__spoolArcade.chant) window.__spoolArcade.chant("win"); }catch(e){} ss.msg+=" COMBO CHAMP! 📣"; }
  } else if(ss.pos>86){ ss.streak=0; ss.msg="🔴 REDLINE! Too late — engine hates you."; }
@@ -298,14 +298,14 @@ function todayHTML(){ var n=(S.raceDays||{})[dayKey()]||0;
  return '<div class="cy-note">📆 TODAY: <b>'+n+' race'+(n===1?'':'s')+'</b>'+(n>=5?' — full session 🔥':n?' — keep rolling':' — first pass starts it')+'</div>'; }
 function consistencyHTML(){ var a=lifeAvg(),sd=lifeSd(); if(!a) return "";
  return '<div class="cy-note">🎯 LIFETIME CONSISTENCY: avg <b>'+a.toFixed(2)+'s</b>'+(sd!=null?' ±'+sd.toFixed(3)+'s':'')+(sd!=null&&sd<0.15?' — BRACKET MACHINE 🎯':'')+'</div>'; }
-function loop5HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v469, still rolling.</div>'; }
+function loop5HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v481, still rolling.</div>'; }
 /* v245 PASS LOG — last six slips + consistency, because brackets are won on repeatability */
 function passLogHTML(){
  var log=S.passLog||[];
  if(!log.length) return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#37e6ff">🧾 PASS LOG</div><div class="cy-note">Your last 30 passes land here (latest 10 shown). Consistency wins brackets.</div>';
  var ets=log.map(function(r){return r.et;}), avg=ets.reduce(function(a,b){return a+b;},0)/ets.length;
  var sd=Math.sqrt(ets.reduce(function(a,b){return a+(b-avg)*(b-avg);},0)/ets.length);
- var filt=S.logFilter||'all', shown=log.filter(function(r){return filt==='all'||(filt==='win'?r.win:!r.win);}); var rows=shown.slice(0,10).map(function(r){return '<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 2px;border-top:1px solid rgba(127,150,180,.25)"><span>'+(r.win?'🏆 WIN':'💨 LOSS')+' · '+esc(r.car||'Your car')+'</span><b>'+Number(r.et).toFixed(2)+'s @ '+Math.round(r.mph||0)+' mph</b></div>';}).join("");
+ var filt=S.logFilter||'all', q=String(S.logQuery||'').toLowerCase(), shown=log.filter(function(r){return (filt==='all'||(filt==='win'?r.win:!r.win))&&(!q||String(r.car||'').toLowerCase().indexOf(q)>=0||String(r.rival||'').toLowerCase().indexOf(q)>=0);}); if(S.logSort==='fast')shown=shown.slice().sort(function(a,b){return a.et-b.et;}); else if(S.logSort==='trap')shown=shown.slice().sort(function(a,b){return (b.mph||0)-(a.mph||0);}); var rows=shown.slice(0,10).map(function(r){return '<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 2px;border-top:1px solid rgba(127,150,180,.25)"><span>'+(r.win?'🏆 WIN':'💨 LOSS')+' · '+esc(r.car||'Your car')+'</span><b>'+Number(r.et).toFixed(2)+'s @ '+Math.round(r.mph||0)+' mph</b></div>';}).join("");
  return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#37e6ff">🧾 PASS LOG</div>'+
  '<div>'+[['all','ALL'],['win','🏆 WINS'],['loss','💨 LOSSES']].map(function(f){return '<button type="button" data-logfilter="'+f[0]+'" aria-pressed="'+(filt===f[0])+'" style="min-height:44px;padding:6px 12px;font-size:13px">'+f[1]+(filt===f[0]?' ✓':'')+'</button>';}).join("")+'</div>'+
  '<div style="text-align:left;max-width:460px;margin:8px auto">'+(rows||'<div class="cy-note">No passes match this filter yet.</div>')+'</div>'+
@@ -487,7 +487,7 @@ function nsStart(){ ns.run=true; ns.pos=0; ns.dir=1; ns.msg="SWEEPING… wait fo
  cancelAnimationFrame(ns.raf); ns.raf=requestAnimationFrame(nsTick); }
 function nsHit(){ if(!ns.run) return; ns.run=false; cancelAnimationFrame(ns.raf);
  S.nitroPlays=(S.nitroPlays||0)+1;
- if(ns.pos>=55&&ns.pos<=75){ ns.streak++; ns.msg="💨 PERFECT SPRAY ×"+ns.streak+"!";
+ if(ns.pos>=55&&ns.pos<=75){ S.nitroHits=(S.nitroHits||0)+1; ns.streak++; ns.msg="💨 PERFECT SPRAY ×"+ns.streak+"!";
   if(ns.streak>(S.nitroBest||0)) S.nitroBest=ns.streak;
   if(ns.streak>=3){ ns.msg+=" BOTTLE MASTER! 📣";
    try{ if(window.__spoolArcade&&window.__spoolArcade.chant) window.__spoolArcade.chant("win"); }catch(e){} }
@@ -1103,10 +1103,49 @@ function racePlanText(){ var goal=S.dailyGoal||5,n=(S.raceDays||{})[dayKey()]||0
  "\nspoolclubcars.com"; }
 function racePlanHTML(){ return '<div class="cy-note">📋 Tonight, in one copyable plan: goal, target, callout.</div><button type="button" id="cy-plan">COPY RACE PLAN</button><div class="cy-note" id="cy-plan-msg" aria-live="polite"></div>'; }
 function batch469HTML(){ return rtHistoryHTML()+weeklyHTML()+rotationPickHTML()+racePlanHTML(); }
+
+/* v470-v481 SEARCH, SORT, ACCURACY, PACE — find passes, grade schools, chase smart */
+function consistencyScoreHTML(){ var log=S.passLog||[]; if(log.length<3) return "";
+ var ets=log.map(function(r){return r.et;}),avg=ets.reduce(function(a,b){return a+b;},0)/ets.length;
+ var sd=Math.sqrt(ets.reduce(function(a,b){return a+(b-avg)*(b-avg);},0)/ets.length);
+ var score=Math.max(0,Math.min(100,Math.round(100-sd*220)));
+ return '<div class="cy-note">🎯 CONSISTENCY SCORE: <b>'+score+'/100</b> '+(score>=85?'— BRACKET MACHINE':score>=65?'— repeatable, dial with confidence':'— tighten the swing, champ')+'.</div>'; }
+function trapConsistencyHTML(){ var log=(S.passLog||[]).filter(function(r){return r.mph;}); if(log.length<3) return "";
+ var a=log.map(function(r){return r.mph;}),avg=a.reduce(function(x,y){return x+y;},0)/a.length;
+ var sd=Math.sqrt(a.reduce(function(x,y){return x+(y-avg)*(y-avg);},0)/a.length);
+ return '<div class="cy-note">💨 TRAP CONSISTENCY: avg <b>'+avg.toFixed(1)+' mph</b> ±'+sd.toFixed(1)+(sd<1.5?' — top end is locked':' — top end wanders')+'.</div>'; }
+function formDeltaHTML(){ var log=S.passLog||[]; if(log.length<6) return "";
+ var avg=function(a){return a.reduce(function(x,r){return x+r.et;},0)/a.length;};
+ var recent=avg(log.slice(0,5)),prior=avg(log.slice(5,10)),d=prior-recent;
+ return '<div class="cy-note">📈 FORM DELTA: last 5 avg <b>'+recent.toFixed(2)+'s</b> vs prior <b>'+prior.toFixed(2)+'s</b> — '+(d>0.02?'<b style="color:#37d67a">'+d.toFixed(2)+'s quicker 🔥</b>':d<-0.02?Math.abs(d).toFixed(2)+'s slower — check tune/launch':'dead even form')+'.</div>'; }
+function goalPaceHTML(){ var goal=S.dailyGoal||5,n=(S.raceDays||{})[dayKey()]||0; if(n>=goal) return '<div class="cy-note">🎯 GOAL PACE: smashed — bonus passes are free glory.</div>';
+ var h=new Date().getHours(),left=Math.max(1,24-h),need=goal-n;
+ return '<div class="cy-note">🎯 GOAL PACE: <b>'+need+' to go</b> · about 1 race every '+Math.max(1,Math.round(left/need))+'h keeps today on track.</div>'; }
+function targetBarHTML(){ if(!S.etTarget) return ""; var best=lifeBest(); if(!best) return "";
+ var pct=best<=S.etTarget?100:Math.max(4,Math.min(96,Math.round(S.etTarget/best*100)));
+ return '<div style="height:14px;background:#1a2233;border:2px solid #2a3342;border-radius:999px;overflow:hidden;max-width:460px;margin:8px auto" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="ET target progress"><div style="height:100%;width:'+pct+'%;background:linear-gradient(90deg,#ff2ea6,#ffd23f)"></div></div><div class="cy-note">🏁 TARGET PROGRESS: <b>'+pct+'%</b> of the way to '+Number(S.etTarget).toFixed(2)+'s.</div>'; }
+function schoolAccuracyHTML(){ var rows=[["🎓 Shift",S.shiftHits||0,S.shiftPlays||0],["💨 Nitrous",S.nitroHits||0,S.nitroPlays||0],["🔥 Burnout",S.burnPerfect||0,S.burnPlays||0]].filter(function(r){return r[2]>0;});
+ if(!rows.length) return "";
+ return '<div class="cy-note">🏫 SCHOOL ACCURACY: '+rows.map(function(r){return r[0]+' <b>'+Math.round(r[1]/r[2]*100)+'%</b> ('+r[1]+'/'+r[2]+')';}).join(' · ')+'.</div>'; }
+function dayStreakHTML(){ var days=S.raceDays||{},n=0,d=new Date();
+ if(!days[dayKey(d)]) d.setDate(d.getDate()-1);
+ while(days[dayKey(d)]){ n++; d.setDate(d.getDate()-1); }
+ return n>=2?'<div class="cy-note">📅 RACE-DAY STREAK: <b>'+n+' days</b> showing up — club regular energy 🔥</div>':""; }
+function grudgePriorityHTML(){ var rec=S.rivalry||{},best=null;
+ Object.keys(rec).forEach(function(k){ var r=rec[k],diff=r.l-r.w; if(diff>0&&(!best||diff>best.diff)) best={n:k,diff:diff,w:r.w,l:r.l}; });
+ return best?'<div class="cy-note">😤 TOP GRUDGE: <b>'+esc(best.n)+'</b> leads you '+best.l+'–'+best.w+' — that is tonight\'s rematch.</div>':""; }
+function comboBestHTML(){ var log=S.passLog||[],c={};
+ log.forEach(function(r){ if(r.car&&r.rival){ var k=r.car+" vs "+r.rival; if(!c[k]||r.et<c[k])c[k]=r.et; } });
+ var ks=Object.keys(c); if(ks.length<2) return "";
+ ks.sort(function(a,b){return c[a]-c[b];});
+ return '<div class="cy-note">🏆 BEST MATCHUP PASS: <b>'+esc(ks[0])+'</b> — '+c[ks[0]].toFixed(2)+'s.</div>'; }
+function sessionSummaryText(){ var w=0,l=0,best=0; try{w=+sessionStorage.getItem("cy_sess_wins")||0;l=+sessionStorage.getItem("cy_sess_losses")||0;best=+sessionStorage.getItem("cy_sess_best")||0;}catch(e){}
+ return "SPOOL CLUB SESSION — "+w+"W–"+l+"L"+(best?" · best "+best.toFixed(2)+"s":"")+"\nspoolclubcars.com"; }
+function batch481HTML(){ return consistencyScoreHTML()+trapConsistencyHTML()+formDeltaHTML()+goalPaceHTML()+targetBarHTML()+schoolAccuracyHTML()+dayStreakHTML()+grudgePriorityHTML()+comboBestHTML()+'<button type="button" id="cy-sesscopy">COPY SESSION SUMMARY</button><div class="cy-note" id="cy-sess-msg" aria-live="polite"></div>'; }
 function cardHTML(){
  if(S.focus) return navHTML()+nextHTML()+tonightHTML()+ladderHTML()+lifeHTML()+dailyGoalHTML()+focusHTML()+keysHTML()+loop5HTML();
  if(S.compact) return navHTML()+sec("ladder",tonightHTML()+ladderHTML())+lifeHTML()+todayHTML()+dailyGoalHTML()+bragHTML()+'<div class="cy-note">Compact mode — full card is one tap up top.</div>';
- return navHTML()+sec("look",themeHTML()+voteHTML())+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+sec("train",ttHTML()+dialHTML()+shiftHTML()+nitroHTML()+burnoutHTML())+sec("crew",crewHTML())+sec("wall",trophyHTML()+missionHTML()+goalsHTML()+milestoneHTML()+checkinHTML()+winnerHTML())+sec("log",passLogHTML()+rivalryHTML()+pbHTML()+weekHTML())+sec("coach",coachHTML()+calloutHTML()+predictHTML()+rematchHTML())+sec("ladder",ladderHTML()+tonightHTML()+fridayHTML())+nextHTML()+trackHTML()+chaseHTML()+chantHTML()+respectHTML()+coinHTML()+distHTML()+gradeHTML()+spotHTML()+calmHTML()+oathHTML()+qualHTML()+trapHTML()+planHTML()+formHTML()+momentumHTML()+pickHTML()+noteHTML()+focusHTML()+exportHTML()+resetHTML()+reactHTML()+winRateHTML()+scoutHTML()+spreadHTML()+trapTrendHTML()+rotationHTML()+owlHTML()+comebackHTML()+bestPassHTML()+pledgeHTML()+keysHTML()+photoHTML()+shiftGradeHTML()+burnGradeHTML()+nitroGradeHTML()+dialRecHTML()+loyaltyHTML()+streakHTML()+respect2HTML()+rematch2HTML()+targetHTML()+lifeHTML()+todayHTML()+consistencyHTML()+foldHTML("deep","📊 DEEP STATS — TAP TO OPEN",batch349HTML()+batch361HTML()+batch373HTML()+batch385HTML()+batch409HTML()+batch433HTML()+batch445HTML()+sessionWLHTML())+batch457HTML()+batch469HTML()+loop5HTML()+bigTextHTML()+bragHTML(); }
+ return navHTML()+sec("look",themeHTML()+voteHTML())+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+sec("train",ttHTML()+dialHTML()+shiftHTML()+nitroHTML()+burnoutHTML())+sec("crew",crewHTML())+sec("wall",trophyHTML()+missionHTML()+goalsHTML()+milestoneHTML()+checkinHTML()+winnerHTML())+sec("log",passLogHTML()+rivalryHTML()+pbHTML()+weekHTML())+sec("coach",coachHTML()+calloutHTML()+predictHTML()+rematchHTML())+sec("ladder",ladderHTML()+tonightHTML()+fridayHTML())+nextHTML()+trackHTML()+chaseHTML()+chantHTML()+respectHTML()+coinHTML()+distHTML()+gradeHTML()+spotHTML()+calmHTML()+oathHTML()+qualHTML()+trapHTML()+planHTML()+formHTML()+momentumHTML()+pickHTML()+noteHTML()+focusHTML()+exportHTML()+resetHTML()+reactHTML()+winRateHTML()+scoutHTML()+spreadHTML()+trapTrendHTML()+rotationHTML()+owlHTML()+comebackHTML()+bestPassHTML()+pledgeHTML()+keysHTML()+photoHTML()+shiftGradeHTML()+burnGradeHTML()+nitroGradeHTML()+dialRecHTML()+loyaltyHTML()+streakHTML()+respect2HTML()+rematch2HTML()+targetHTML()+lifeHTML()+todayHTML()+consistencyHTML()+foldHTML("deep","📊 DEEP STATS — TAP TO OPEN",batch349HTML()+batch361HTML()+batch373HTML()+batch385HTML()+batch409HTML()+batch433HTML()+batch445HTML()+sessionWLHTML())+batch457HTML()+batch469HTML()+batch481HTML()+loop5HTML()+bigTextHTML()+bragHTML(); }
 function paintCard(force){
  var db=document.getElementById("drag-body"); if(!db) return;
  var card=document.getElementById("cy-card");
@@ -1180,6 +1219,9 @@ function paintCard(force){
    card.querySelectorAll("details.cy-fold").forEach(function(d){ d.addEventListener("toggle",function(){ S["fold_"+d.getAttribute("data-fold")]=d.open; save(); }); });
    var bt=card.querySelector("#cy-bigtext");
    if(bt) bt.addEventListener("click",function(){ S.textLvl=((S.textLvl||(S.bigText?1:0))+1)%3; S.bigText=S.textLvl>0; save(); paintCard(true); });
+   var lq=card.querySelector("#cy-logq"); if(lq) lq.addEventListener("change",function(){ S.logQuery=lq.value.slice(0,40); save(); paintCard(true); });
+   card.querySelectorAll("[data-logsort]").forEach(function(b){ b.addEventListener("click",function(){ S.logSort=b.getAttribute("data-logsort"); save(); paintCard(true); }); });
+   var scp=card.querySelector("#cy-sesscopy"); if(scp) scp.addEventListener("click",function(){ var txt=sessionSummaryText(),m=document.getElementById("cy-sess-msg"); if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){ if(m)m.textContent="📋 Session copied, champ."; },function(){ if(m)m.textContent=txt; }); else if(m)m.textContent=txt; });
    card.querySelectorAll("[data-logfilter]").forEach(function(b){ b.addEventListener("click",function(){ S.logFilter=b.getAttribute("data-logfilter"); save(); paintCard(true); }); });
    var mo=card.querySelector("#cy-motion"); if(mo) mo.addEventListener("click",function(){ S.reduceMotion=!S.reduceMotion; save(); paintCard(true); });
    var pl2=card.querySelector("#cy-plan"); if(pl2) pl2.addEventListener("click",function(){ var txt=racePlanText(),m=document.getElementById("cy-plan-msg");
@@ -1229,5 +1271,5 @@ if(!window.__cyKeys){ window.__cyKeys=true; document.addEventListener("keydown",
  else if(k==="t"){ applyTheme(THEMES[(new Date().getDate()+new Date().getMonth())%THEMES.length].id); paintCard(true); }
 }); }
 paintCard(false); setTimeout(function(){paintCard(false);},800);
-window.__spoolCycles={version:469,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
+window.__spoolCycles={version:481,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
 })();
