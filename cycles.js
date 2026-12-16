@@ -194,7 +194,40 @@ function themeHTML(){
  }).join("")+'</div>';
 }
 applyTheme(S.theme||"neon");
-function cardHTML(){ return themeHTML()+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+ttHTML()+dialHTML()+crewHTML()+shiftHTML(); }
+/* v240 TRIAL + ERROR — vote with races and taps, crown the winner */
+function themeStats(){
+ S.themeVotes=S.themeVotes||{}; S.themeRaces=S.themeRaces||{};
+ var best=null,bestScore=-1;
+ THEMES.forEach(function(t){ var sc=(S.themeVotes[t.id]||0)*2+(S.themeRaces[t.id]||0);
+   if(sc>bestScore){bestScore=sc;best=t;} });
+ return {best:best,bestScore:bestScore};
+}
+function voteHTML(){
+ var st=themeStats(), cur=S.theme||"neon";
+ var rows=THEMES.map(function(t){
+   var v=(S.themeVotes||{})[t.id]||0, r=(S.themeRaces||{})[t.id]||0;
+   return '<div style="display:flex;justify-content:space-between;gap:8px;padding:3px 2px;border-top:1px solid rgba(127,150,180,.25)"><span>'+(st.best&&st.best.id===t.id&&st.bestScore>0?'👑 ':'')+t.n+'</span><b>'+v+' votes · '+r+' races</b></div>';
+ }).join("");
+ return '<div class="cy-note" style="text-align:left;max-width:460px;margin:8px auto">'+rows+'</div>'+
+ '<div class="cy-note">'+(st.bestScore>0?'Leading look: <b>'+st.best.n+'</b> — keep racing it or dethrone it.':'Race a theme, vote a theme — trial and error picks the house look.')+'</div>'+
+ '<button type="button" id="cy-vote">👍 VOTE FOR THIS LOOK</button>'+
+ (st.bestScore>0&&st.best.id!==cur?'<button type="button" class="cy-go" id="cy-apply-best">WEAR THE 👑 '+st.best.n+'</button>':'');
+}
+function hookThemeRaces(){
+ if(!window.__spoolArcade||window.__spoolArcade.__cyThemeHooked) return;
+ var orig=window.__spoolArcade.finish;
+ window.__spoolArcade.finish=function(run){
+  var note=orig(run)||"";
+  try{ if(run&&run.counts){ S.themeRaces=S.themeRaces||{};
+    var cur=S.theme||"neon"; S.themeRaces[cur]=(S.themeRaces[cur]||0)+1; save();
+    note+="<br>🎨 Raced in <b>"+esc((THEMES.filter(function(t){return t.id===cur;})[0]||{}).n||cur)+"</b> — vote in the Theme Garage if it felt right.";
+  }}catch(e){}
+  return note;
+ };
+ window.__spoolArcade.__cyThemeHooked=true;
+}
+hookThemeRaces(); setTimeout(hookThemeRaces,1000);
+function cardHTML(){ return themeHTML()+voteHTML()+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+ttHTML()+dialHTML()+crewHTML()+shiftHTML(); }
 function paintCard(force){
  var db=document.getElementById("drag-body"); if(!db) return;
  var card=document.getElementById("cy-card");
@@ -220,11 +253,17 @@ function paintCard(force){
    card.querySelectorAll("[data-theme]").forEach(function(b){ b.addEventListener("click",function(){
      applyTheme(b.getAttribute("data-theme")); S.themeTries=S.themeTries||{}; S.themeTries[S.theme]=(S.themeTries[S.theme]||0)+1; save(); paintCard(true);
      try{ if(window.__spoolSfx&&window.__spoolSfx.fanfare) window.__spoolSfx.fanfare(); }catch(e){}
-   }); }); }
+   }); });
+   var vb=card.querySelector("#cy-vote");
+   if(vb) vb.addEventListener("click",function(){ S.themeVotes=S.themeVotes||{};
+     var cur=S.theme||"neon"; S.themeVotes[cur]=(S.themeVotes[cur]||0)+1; save(); paintCard(true);
+     try{ if(window.__spoolArcade&&window.__spoolArcade.chant) window.__spoolArcade.chant("win"); }catch(e){} });
+   var ab=card.querySelector("#cy-apply-best");
+   if(ab) ab.addEventListener("click",function(){ applyTheme(themeStats().best.id); paintCard(true); }); }
 }
 var raf=0;
 function soon(){ if(raf) return; raf=requestAnimationFrame(function(){ raf=0; paintCard(false); }); }
 if(window.MutationObserver) new MutationObserver(soon).observe(document.body,{childList:true,subtree:false});
 paintCard(false); setTimeout(function(){paintCard(false);},800);
-window.__spoolCycles={version:239,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
+window.__spoolCycles={version:240,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
 })();
