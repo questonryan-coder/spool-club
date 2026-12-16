@@ -55,7 +55,7 @@ function noise(dur,peak,ftype,f0,f1,delay,q){
  return true;
 }
 var S={
- version:229,
+ version:232,
  unlock:function(){ var c=ensure(); return c?c.state:"none"; },
  // menu click: short filtered tick, throttled so mash-clicks stay classy
  click:function(){
@@ -116,6 +116,14 @@ var S={
   var i=Math.max(0.15,Math.min(1,intensity||0.5));
   return noise(1.6,0.035+0.075*i,"bandpass",650+350*i,950+400*i,0,0.55);
  },
+ // crowd chant: rhythmic clap pulses under a swell (v232)
+ crowdChant:function(intensity){
+  var i=Math.max(0.2,Math.min(1,intensity||0.7)), ok=false;
+  for(var k=0;k<6;k++){ ok=noise(0.09,0.05+0.05*i,"bandpass",1100,1500,k*0.34,2.2)||ok;
+   tone("square",392,392,0.1,0.018+0.02*i,k*0.34); }
+  noise(2.2,0.03+0.05*i,"bandpass",700,1100,0,0.55);
+  return ok;
+ },
  // turbo spool whistle: pitch tracks revs, throttled
  turboSpool:function(pct){
   var now=Date.now(); if(now-lastSpool<240) return false; lastSpool=now;
@@ -123,7 +131,7 @@ var S={
   return tone("sine",900+p*22,1500+p*30,0.26,0.016+0.00025*p)&&
          noise(0.22,0.012,"bandpass",2600+p*30,3400+p*36,0,5);
  },
- state:function(){ return {muted:muted(),ctxState:ctx?ctx.state:"none",heartbeat:!!heartTimer,version:229}; }
+ state:function(){ return {muted:muted(),ctxState:ctx?ctx.state:"none",heartbeat:!!heartTimer,version:232}; }
 };
 // Menu clicks: every button except the race controls (they have their own
 // engine/shift/nitrous voices) gets the tick. Capture phase, passive.

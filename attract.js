@@ -471,10 +471,21 @@ function showSlide(){
   state="slide"; clearTimers();
   cv.style.display="none";
   var slide=el("attract-slide");
-  var rows=boardRows(), h="";
+  var rows=boardRows(), h="", localRows=null;
+  try{ var _arc=JSON.parse(localStorage.getItem("spoolclub_arcade_v1")||"null");
+   if(_arc&&_arc.scores&&_arc.scores.length) localRows=_arc.scores.slice(0,5); }catch(e){} /* v232 initials table */
   h+='<div style="width:min(680px,94vw);min-height:min(58vh,560px);display:flex;flex-direction:column;justify-content:center;background:rgba(13,17,25,.94);border:1px solid #2a3342;'+
      'border-radius:18px;padding:3vh 4vw;text-align:center">';
-  if(rows){
+  if(localRows){
+    h+='<div style="font-weight:900;font-size:clamp(20px,4vw,38px);color:#f5c542">🏆 HIGH SCORES</div>';
+    localRows.forEach(function(r,i){
+      h+='<div style="display:flex;justify-content:space-between;gap:10px;padding:1.1vh 0;'+
+         'border-top:1px solid #1c2431;font-size:clamp(14px,2.6vw,24px)">'+
+         '<span style="text-align:left"><b>'+(i+1)+'.</b> '+esc(r.ini)+' <span style="color:#9fb0c3;font-size:.72em">'+esc(r.car)+'</span></span>'+
+         '<b>'+Number(r.et).toFixed(2)+'s @ '+Math.round(r.mph)+' mph</b></div>';
+    });
+    h+='<div style="color:#9fb0c3;margin-top:1.4vh;font-size:clamp(12px,2vw,17px)">Beat the table. Enter your initials. Become the cabinet legend.</div>';
+  } else if(rows){
     h+='<div style="font-weight:900;font-size:clamp(20px,4vw,38px);color:#f5c542">🏆 FASTEST QUARTER — REAL RACERS</div>';
     rows.forEach(function(r,i){
       h+='<div style="display:flex;justify-content:space-between;gap:10px;padding:1.1vh 0;'+

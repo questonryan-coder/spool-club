@@ -11,7 +11,7 @@ var KEYS = ["spoolclub_coins","spoolclub_drag","spoolclub_garage","spoolclub_mod
  "spoolclub_freezes","spoolclub_bestet","spoolclub_wins","spoolclub_welcomed",
  "spoolclub_streak","spoolclub_showdown","spoolclub_service","spoolclub_quiz",
  "spoolclub_passed","spoolclub_game","spoolclub_entered","spoolclub_drives",
- "spoolclub_bestslip","spoolclub_bestmph","spoolclub_device_keys"];
+ "spoolclub_bestslip","spoolclub_bestmph","spoolclub_device_keys","spoolclub_arcade_v1"];
 var SESSION_KEY = "spoolclub_cloud_session";
 
 function snapshot(){

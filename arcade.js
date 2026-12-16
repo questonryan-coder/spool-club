@@ -1,0 +1,173 @@
+// Spool Club ARCADE LAYER v232 — initials ceremony, rival taunts,
+// win-streak fire, perfect-shift combo, crowd chant. Local only:
+// scores live on this device (spoolclub_arcade_v1), never faked.
+(function(){
+"use strict";
+var KEY="spoolclub_arcade_v1";
+function load(){ try{ var s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&typeof s==="object") return s; }catch(e){}
+ return {ini:"AAA",scores:[],winStreak:0,bestWinStreak:0,comboBest:0,tauntIx:0}; }
+var S=load();
+if(!Array.isArray(S.scores)) S.scores=[];
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+
+var css=[
+"#arcade-fire,#arcade-combo,#arcade-chant{position:fixed;z-index:97;pointer-events:none;font-weight:900;letter-spacing:.06em;border-radius:999px;padding:6px 14px;text-shadow:0 2px 0 #000;opacity:0;transition:opacity .25s}",
+"#arcade-fire{top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;background:linear-gradient(180deg,rgba(120,30,0,.92),rgba(60,10,0,.92));border:2px solid #ff7a1a;color:#ffd23f;font-size:17px;box-shadow:0 0 22px rgba(255,110,0,.75)}",
+"#arcade-fire.on{opacity:1;animation:arcFire .5s ease-in-out infinite alternate}",
+"@keyframes arcFire{from{transform:scale(1) rotate(-1deg)}to{transform:scale(1.09) rotate(1deg)}}",
+"#arcade-combo{top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;background:linear-gradient(180deg,rgba(6,60,30,.94),rgba(4,32,18,.94));border:2px solid #37d67a;color:#b6ffd2;font-size:16px;box-shadow:0 0 20px rgba(55,214,122,.65)}",
+"#arcade-combo.on{opacity:1}#arcade-combo.pop{animation:arcPop .3s ease-out}",
+"@keyframes arcPop{0%{transform:scale(1.45)}100%{transform:scale(1)}}",
+"#arcade-chant{left:50%;transform:translateX(-50%);bottom:calc(var(--cab-h,0px) + 18px);background:rgba(5,8,14,.85);border:2px solid #f5c542;color:#ffe27a;font-size:clamp(17px,4.5vw,26px);white-space:nowrap}",
+"#arcade-chant.on{opacity:1;animation:arcChant .34s ease-in-out 6 alternate}",
+"@keyframes arcChant{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.08)}}",
+"#arcade-ceremony{position:fixed;inset:0;z-index:220;display:flex;align-items:center;justify-content:center;background:rgba(3,5,10,.82);padding:16px}",
+".arc-card{background:linear-gradient(180deg,#141b2a,#0a0e16);border:3px solid #f5c542;border-radius:20px;box-shadow:0 0 44px rgba(245,197,66,.5),inset 0 1px 0 rgba(255,255,255,.2);padding:24px 22px;text-align:center;max-width:min(460px,94vw);color:#e8ecf1}",
+".arc-title{font-weight:900;font-style:italic;font-size:clamp(24px,6vw,34px);color:#ffd23f;text-shadow:0 3px 0 #7a3c00,0 0 24px rgba(255,160,0,.7);letter-spacing:.03em}",
+".arc-sub{color:#9fb0c3;font-size:14px;margin:6px 0 14px}",
+".arc-slots{display:flex;gap:14px;justify-content:center;margin:8px 0 16px}",
+".arc-slot{display:flex;flex-direction:column;align-items:center;gap:4px}",
+".arc-letter{font-size:52px;font-weight:900;width:72px;height:76px;line-height:76px;background:#05070d;border:2px solid #37c8ff;border-radius:14px;color:#fff;text-shadow:0 0 16px rgba(55,200,255,.8)}",
+".arc-arrow{min-width:56px;min-height:44px;font-size:20px;font-weight:900;border-radius:12px;border:2px solid #2a3342;background:#1a2233;color:#ffe27a;cursor:pointer}",
+".arc-arrow:focus-visible,.arc-save:focus-visible,.arc-skip:focus-visible{outline:3px solid #37c8ff;outline-offset:3px}",
+".arc-save{min-height:52px;padding:0 26px;font-size:17px;font-weight:900;border-radius:999px;border:0;background:linear-gradient(180deg,#ffd23f,#f5a623);color:#2a1800;cursor:pointer;box-shadow:0 6px 20px rgba(245,166,35,.5)}",
+".arc-skip{min-height:52px;padding:0 18px;font-size:15px;font-weight:800;border-radius:999px;border:2px solid #2a3342;background:transparent;color:#9fb0c3;cursor:pointer;margin-left:10px}",
+".arc-table{margin:14px auto 4px;max-width:340px;text-align:left;font-size:15px}",
+".arc-table div{display:flex;justify-content:space-between;gap:10px;padding:4px 2px;border-top:1px solid #1c2431}",
+"@media(prefers-reduced-motion:reduce){#arcade-fire.on,#arcade-combo.pop,#arcade-chant.on{animation:none}}",
+"body.reduced-motion #arcade-fire.on,body.reduced-motion #arcade-combo.pop,body.reduced-motion #arcade-chant.on{animation:none}"
+].join("\n");
+var st=document.createElement("style"); st.textContent=css; document.head.appendChild(st);
+function pill(id){ var d=document.createElement("div"); d.id=id; d.setAttribute("aria-hidden","true"); document.body.appendChild(d); return d; }
+var fireEl=pill("arcade-fire"), comboEl=pill("arcade-combo"), chantEl=pill("arcade-chant");
+var comboTimer=0, chantAt=0;
+
+function paintFire(){
+ if(S.winStreak>=2){ fireEl.textContent="🔥 WIN STREAK ×"+S.winStreak; fireEl.classList.add("on"); }
+ else fireEl.classList.remove("on");
+ document.body.classList.toggle("spool-on-fire",S.winStreak>=3);
+}
+function combo(n){
+ n=n|0;
+ if(n>S.comboBest){ S.comboBest=n; save(); }
+ if(n>=2){ comboEl.textContent="✨ PERFECT COMBO ×"+n; comboEl.classList.add("on");
+  comboEl.classList.remove("pop"); void comboEl.offsetWidth; comboEl.classList.add("pop");
+  clearTimeout(comboTimer); comboTimer=setTimeout(function(){ comboEl.classList.remove("on"); },2600);
+ } else comboEl.classList.remove("on");
+ return n;
+}
+function chant(why){
+ var now=Date.now(); if(now-chantAt<8000) return false; chantAt=now;
+ chantEl.textContent="📣 SPOOL! SPOOL! SPOOL!";
+ chantEl.classList.remove("on"); void chantEl.offsetWidth; chantEl.classList.add("on");
+ setTimeout(function(){ chantEl.classList.remove("on"); },2400);
+ try{ if(window.__spoolSfx&&window.__spoolSfx.crowdChant) window.__spoolSfx.crowdChant(why==="win"?1:0.7); }catch(e){}
+ return true;
+}
+var TAUNTS=[
+ "“Nice paint. Shame about the driver.”",
+ "“Hope you brought a timeslip to cry into.”",
+ "“My turbos spool faster than your excuses.”",
+ "“Green light's coming. Try to be awake for it.”",
+ "“That's your launch face? Bold.”",
+ "“I'll wave at the stripe. From the far side.”",
+ "“Bring boost. You'll need every pound.”",
+ "“Cute. Now watch a real holeshot.”"
+];
+function taunt(rivalName){
+ var ix=(S.tauntIx=(S.tauntIx||0)+1); save();
+ return "😤 "+String(rivalName||"RIVAL").toUpperCase()+" "+TAUNTS[ix%TAUNTS.length];
+}
+function qualifies(et){
+ if(!(et>0)) return false;
+ if(S.scores.length<10) return true;
+ return et<S.scores[S.scores.length-1].et;
+}
+function tableHTML(limit){
+ return S.scores.slice(0,limit||10).map(function(r,i){
+  return "<div><span><b>"+(i+1)+".</b> "+esc(r.ini)+" · "+esc(r.car)+"</span><b>"+Number(r.et).toFixed(2)+"s @ "+Math.round(r.mph)+" mph</b></div>";
+ }).join("");
+}
+function ceremony(run){
+ if(document.getElementById("arcade-ceremony")) return false;
+ var ini=(S.ini||"AAA").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,3);
+ while(ini.length<3) ini+="A";
+ var letters=ini.split("");
+ var wrap=document.createElement("div"); wrap.id="arcade-ceremony";
+ wrap.setAttribute("role","dialog"); wrap.setAttribute("aria-modal","true");
+ wrap.setAttribute("aria-label","New high score — enter your initials");
+ wrap.innerHTML='<div class="arc-card"><div class="arc-title">🏆 NEW HIGH SCORE!</div>'+
+  '<div class="arc-sub">'+esc(run.car)+' · '+Number(run.et).toFixed(2)+'s @ '+Math.round(run.mph)+' mph<br>Enter your initials, champion.</div>'+
+  '<div class="arc-slots">'+letters.map(function(ch,i){
+   return '<div class="arc-slot"><button type="button" class="arc-arrow" data-slot="'+i+'" data-dir="1" aria-label="Letter '+(i+1)+' up">▲</button>'+
+   '<div class="arc-letter" id="arc-l'+i+'">'+ch+'</div>'+
+   '<button type="button" class="arc-arrow" data-slot="'+i+'" data-dir="-1" aria-label="Letter '+(i+1)+' down">▼</button></div>';
+  }).join("")+'</div>'+
+  '<button type="button" class="arc-save" id="arc-save">💾 SAVE INITIALS</button>'+
+  '<button type="button" class="arc-skip" id="arc-skip">Skip</button>'+
+  (S.scores.length?'<div class="arc-table">'+tableHTML(5)+'</div>':'')+'</div>';
+ document.body.appendChild(wrap);
+ try{ if(window.__spoolSfx&&window.__spoolSfx.fanfare) window.__spoolSfx.fanfare(); }catch(e){}
+ var CH="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+ function paint(){ letters.forEach(function(ch,i){ document.getElementById("arc-l"+i).textContent=ch; }); }
+ wrap.querySelectorAll(".arc-arrow").forEach(function(b){
+  b.addEventListener("click",function(){
+   var i=+b.getAttribute("data-slot"), d=+b.getAttribute("data-dir");
+   var ix=CH.indexOf(letters[i]); if(ix<0) ix=0;
+   letters[i]=CH[(ix+d+CH.length)%CH.length]; paint();
+  });
+ });
+ function close(){ wrap.remove(); document.removeEventListener("keydown",keys,true); }
+ function commit(){
+  S.ini=letters.join("");
+  S.scores.push({ini:S.ini,et:Math.round(run.et*100)/100,mph:Math.round(run.mph*10)/10,
+   car:String(run.car||"").slice(0,40),date:new Date().toISOString().slice(0,10)});
+  S.scores.sort(function(a,b){ return a.et-b.et; }); S.scores=S.scores.slice(0,10); save();
+  close(); chant("win");
+ }
+ function keys(e){
+  if(/^[a-z0-9]$/i.test(e.key)){ letters.shift(); letters.push(e.key.toUpperCase()); paint(); e.preventDefault(); }
+  else if(e.key==="Enter"){ commit(); e.preventDefault(); }
+  else if(e.key==="Escape"){ close(); e.preventDefault(); }
+ }
+ document.addEventListener("keydown",keys,true);
+ document.getElementById("arc-save").addEventListener("click",commit);
+ document.getElementById("arc-skip").addEventListener("click",close);
+ try{ document.getElementById("arc-save").focus(); }catch(e){}
+ return true;
+}
+function finish(run){
+ run=run||{};
+ var note="";
+ if(run.counts){
+  if(run.win){ S.winStreak=(S.winStreak||0)+1;
+   if(S.winStreak>S.bestWinStreak) S.bestWinStreak=S.winStreak;
+   if(S.winStreak>=2) note="<br>🔥 <b>WIN STREAK ×"+S.winStreak+"</b>"+(S.winStreak>=3?" — YOU ARE ON FIRE!":"")+" Best ×"+S.bestWinStreak+".";
+   if(S.winStreak>=3) setTimeout(function(){ chant("win"); },900);
+  } else {
+   if(S.winStreak>=2) note="<br>🔥 Win streak ends at ×"+S.winStreak+" — best ×"+S.bestWinStreak+". Run it back.";
+   S.winStreak=0;
+  }
+  if(run.combo&&run.combo>=3) note+="<br>✨ <b>PERFECT-SHIFT COMBO ×"+run.combo+"</b> — best ×"+Math.max(S.comboBest,run.combo)+".";
+  save(); paintFire();
+  if(qualifies(run.et)){
+   var r={et:run.et,mph:run.mph||0,car:run.car||""};
+   setTimeout(function(){ ceremony(r); },2100); /* after finish-hold, never covers stripe */
+  }
+ }
+ comboEl.classList.remove("on");
+ return note;
+}
+function tesla(kind){
+ /* eggs intact, louder: catch = fanfare + chant; roll stays physics-free */
+ try{ if(window.__spoolSfx&&window.__spoolSfx.fanfare) window.__spoolSfx.fanfare(); }catch(e){}
+ if(kind==="catch"||kind==="complete") chantAt=0, chant("win");
+ return kind;
+}
+paintFire();
+window.__spoolArcade={version:232,state:function(){ return JSON.parse(JSON.stringify(S)); },
+ taunt:taunt,combo:combo,chant:chant,finish:finish,ceremony:ceremony,
+ qualifies:qualifies,tableHTML:tableHTML,tesla:tesla,
+ scores:function(){ return S.scores.slice(); }};
+})();

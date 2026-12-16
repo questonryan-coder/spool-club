@@ -36,7 +36,11 @@ var css=[
 ".cab-lab.blue{color:#5db1ff}.cab-lab.amber{color:#f5a623}.cab-lab.red{color:#ff5040}",
 "body.race-live #drag-btn,body.race-live #nos-btn,body.race-result.cab-inview #drag-btn,body.race-result.cab-inview #nos-btn{opacity:0!important;pointer-events:none!important;position:absolute!important;left:-9999px!important}",
 "@media(orientation:portrait){#cab-panel{gap:clamp(10px,4vw,22px)}}",
-"@media(orientation:landscape) and (min-width:640px){.cab-lab{font-size:clamp(10px,1.8dvh,15px)}}"
+"@media(orientation:landscape) and (min-width:640px){.cab-lab{font-size:clamp(10px,1.8dvh,15px)}}",
+"@keyframes cabMarquee{0%,100%{box-shadow:0 -14px 34px rgba(0,0,0,.6),0 -2px 18px rgba(245,197,66,.25),inset 0 1px 0 rgba(255,255,255,.18)}50%{box-shadow:0 -14px 34px rgba(0,0,0,.6),0 -2px 34px rgba(255,140,0,.75),inset 0 1px 0 rgba(255,255,255,.3)}} /* v232 cabinet marquee glow */",
+"body.race-live #cab-panel,body.race-fs #cab-panel{animation:cabMarquee 1.6s ease-in-out infinite;border-top-color:#ffd23f}",
+".cab-logo{text-shadow:0 0 14px rgba(255,160,0,.85),0 2px 0 #000}",
+"@media(prefers-reduced-motion:reduce){#cab-panel{animation:none!important}}"
 ].join("\n");
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 function unit(cls,lab,labCls,glyph,aria){
@@ -99,5 +103,5 @@ window.addEventListener("scroll",cabSoon,{passive:true});
 window.addEventListener("resize",cabSoon);
 if(window.MutationObserver)new MutationObserver(cabSoon).observe(document.body,{attributes:true,attributeFilter:["class"]});
 cabInview();
-window.__spoolPanel={version:229};
+window.__spoolPanel={version:232};
 })();
