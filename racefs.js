@@ -228,5 +228,5 @@ function padLoop(){
  }
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
-window.__spoolRaceFs={version:213,enter:enter,exit:exit,isFs:isFs,kiosk:KIOSK,isPhone:isPhone,crazyGames:CG,store:STORE};
+window.__spoolRaceFs={version:214,enter:enter,exit:exit,isFs:isFs,kiosk:KIOSK,isPhone:isPhone,crazyGames:CG,store:STORE};
 })();
