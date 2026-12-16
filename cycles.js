@@ -298,7 +298,7 @@ function todayHTML(){ var n=(S.raceDays||{})[dayKey()]||0;
  return '<div class="cy-note">📆 TODAY: <b>'+n+' race'+(n===1?'':'s')+'</b>'+(n>=5?' — full session 🔥':n?' — keep rolling':' — first pass starts it')+'</div>'; }
 function consistencyHTML(){ var a=lifeAvg(),sd=lifeSd(); if(!a) return "";
  return '<div class="cy-note">🎯 LIFETIME CONSISTENCY: avg <b>'+a.toFixed(2)+'s</b>'+(sd!=null?' ±'+sd.toFixed(3)+'s':'')+(sd!=null&&sd<0.15?' — BRACKET MACHINE 🎯':'')+'</div>'; }
-function loop5HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v997, still rolling.</div>'; }
+function loop5HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v1009, still rolling.</div>'; }
 /* v245 PASS LOG — last six slips + consistency, because brackets are won on repeatability */
 function passLogHTML(){
  var log=S.passLog||[];
@@ -2396,10 +2396,32 @@ function weaponHTML(){ var t=mainWeapon(),body;
  '<div class="cy-note" id="cy-weapon-msg" aria-live="polite"></div>'; }
 function batch997HTML(){ return weaponHTML(); }
 
+/* v998-v1009 v1000 MILESTONE — one thousand upgrades deep, your numbers on the board */
+function thousandClub(){ seedLifetime(); var L=S.life||{races:0,wins:0};
+ var log=(S.passLog||[]).filter(function(r){return isFinite(r.et);});
+ var cars={}; log.forEach(function(r){ if(r.car) cars[r.car]=1; });
+ var toNext100=L.races?100-(L.races%100||100)+100-100:100; if(L.races&&L.races%100===0) toNext100=100;
+ return {races:L.races||0,wins:L.wins||0,bestET:L.bestET||0,bestTrap:L.bestTrap||0,
+  winPct:L.races?Math.round(100*L.wins/L.races):0,carsLogged:Object.keys(cars).length,toNext100:toNext100}; }
+function thousandText(){ var t=thousandClub();
+ return "SPOOL CLUB v1000 — ONE THOUSAND UPGRADES DEEP\nMy board: "+t.races+" lifetime races · "+t.wins+" wins ("+t.winPct+"%)"+
+  (t.bestET?" · best "+t.bestET.toFixed(2)+"s":"")+(t.bestTrap?" · top trap "+Math.round(t.bestTrap)+" mph":"")+
+  "\nSideways, loud, pink-slip heart. Race me: spoolclubcars.com"; }
+function thousandHTML(){ var t=thousandClub();
+ var body='<div class="cy-note">🏆 <b>ONE THOUSAND UPGRADES DEEP.</b> Sideways, loud, pink-slip heart — analyzed, improved, upgraded, a thousand times over. Still rolling.</div>'+
+  (t.races?'<div class="cy-note">📋 Your board: <b>'+t.races+' lifetime races · '+t.wins+' wins ('+t.winPct+'%)</b>'+(t.bestET?' · best <b>'+t.bestET.toFixed(2)+'s</b>':'')+(t.bestTrap?' · top trap <b>'+Math.round(t.bestTrap)+' mph</b>':'')+' · '+t.carsLogged+' car'+(t.carsLogged===1?'':'s')+' in the recent log</div>'+
+  '<div class="cy-note">🎯 Next hundred: <b>'+t.toNext100+' race'+(t.toNext100===1?'':'s')+'</b> to your next century mark. The loop does not stop at a thousand — neither do you.</div>'
+  :'<div class="cy-note">📋 Your board is blank — first pass starts your thousand. Every legend here began with one slip.</div>');
+ return '<hr style="border-color:#ffd23f;margin:14px 0"><div class="cy-h" style="color:#ffd23f">🏆 v1000 — ONE THOUSAND UPGRADES DEEP</div>'+body+
+ '<button type="button" id="cy-thousand-copy">COPY THE MILESTONE</button>'+
+ '<button type="button" class="cy-go" id="cy-thousand-race">🏁 RACE THE NEXT THOUSAND</button>'+
+ '<div class="cy-note" id="cy-thousand-msg" aria-live="polite"></div>'; }
+function batch1009HTML(){ return thousandHTML(); }
+
 function cardHTML(){
  if(S.focus) return navHTML()+raceNightHTML()+nextHTML()+tonightHTML()+ladderHTML()+lifeHTML()+dailyGoalHTML()+focusHTML()+keysHTML()+loop5HTML();
  if(S.compact) return navHTML()+sec("ladder",tonightHTML()+ladderHTML())+lifeHTML()+todayHTML()+dailyGoalHTML()+bragHTML()+'<div class="cy-note">Compact mode — full card is one tap up top.</div>';
- return navHTML()+sec("look",themeHTML()+voteHTML())+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+sec("train",ttHTML()+dialHTML()+shiftHTML()+nitroHTML()+burnoutHTML())+sec("crew",crewHTML())+sec("wall",trophyHTML()+missionHTML()+goalsHTML()+milestoneHTML()+checkinHTML()+winnerHTML())+sec("log",passLogHTML()+rivalryHTML()+pbHTML()+weekHTML())+sec("coach",coachHTML()+calloutHTML()+predictHTML()+rematchHTML())+sec("ladder",ladderHTML()+tonightHTML()+fridayHTML())+nextHTML()+trackHTML()+chaseHTML()+chantHTML()+respectHTML()+coinHTML()+distHTML()+gradeHTML()+spotHTML()+calmHTML()+oathHTML()+qualHTML()+trapHTML()+planHTML()+formHTML()+momentumHTML()+pickHTML()+noteHTML()+focusHTML()+exportHTML()+resetHTML()+reactHTML()+winRateHTML()+scoutHTML()+spreadHTML()+trapTrendHTML()+rotationHTML()+owlHTML()+comebackHTML()+bestPassHTML()+pledgeHTML()+keysHTML()+photoHTML()+shiftGradeHTML()+burnGradeHTML()+nitroGradeHTML()+dialRecHTML()+loyaltyHTML()+streakHTML()+respect2HTML()+rematch2HTML()+targetHTML()+lifeHTML()+todayHTML()+consistencyHTML()+batch925HTML()+batch937HTML()+batch949HTML()+batch961HTML()+batch973HTML()+batch985HTML()+batch997HTML()+foldHTML("deep","📊 DEEP STATS — TAP TO OPEN",batch817HTML()+batch829HTML()+batch841HTML()+batch853HTML()+batch865HTML()+batch877HTML()+batch889HTML()+batch901HTML()+batch913HTML()+batch697HTML()+batch709HTML()+batch721HTML()+batch733HTML()+batch745HTML()+batch757HTML()+batch769HTML()+batch781HTML()+batch793HTML()+batch805HTML()+batch565HTML()+batch577HTML()+batch589HTML()+batch601HTML()+batch613HTML()+batch625HTML()+batch637HTML()+batch649HTML()+batch661HTML()+batch673HTML()+batch685HTML()+batch349HTML()+batch361HTML()+batch373HTML()+batch385HTML()+batch409HTML()+batch433HTML()+batch445HTML()+sessionWLHTML()+batch457HTML()+batch469HTML()+batch481HTML()+batch493HTML()+batch505HTML()+batch517HTML()+batch529HTML()+batch541HTML()+batch553HTML())+loop5HTML()+bigTextHTML()+bragHTML(); }
+ return navHTML()+sec("look",themeHTML()+voteHTML())+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+sec("train",ttHTML()+dialHTML()+shiftHTML()+nitroHTML()+burnoutHTML())+sec("crew",crewHTML())+sec("wall",trophyHTML()+missionHTML()+goalsHTML()+milestoneHTML()+checkinHTML()+winnerHTML())+sec("log",passLogHTML()+rivalryHTML()+pbHTML()+weekHTML())+sec("coach",coachHTML()+calloutHTML()+predictHTML()+rematchHTML())+sec("ladder",ladderHTML()+tonightHTML()+fridayHTML())+nextHTML()+trackHTML()+chaseHTML()+chantHTML()+respectHTML()+coinHTML()+distHTML()+gradeHTML()+spotHTML()+calmHTML()+oathHTML()+qualHTML()+trapHTML()+planHTML()+formHTML()+momentumHTML()+pickHTML()+noteHTML()+focusHTML()+exportHTML()+resetHTML()+reactHTML()+winRateHTML()+scoutHTML()+spreadHTML()+trapTrendHTML()+rotationHTML()+owlHTML()+comebackHTML()+bestPassHTML()+pledgeHTML()+keysHTML()+photoHTML()+shiftGradeHTML()+burnGradeHTML()+nitroGradeHTML()+dialRecHTML()+loyaltyHTML()+streakHTML()+respect2HTML()+rematch2HTML()+targetHTML()+lifeHTML()+todayHTML()+consistencyHTML()+batch973HTML()+batch985HTML()+batch997HTML()+batch1009HTML()+foldHTML("deep","📊 DEEP STATS — TAP TO OPEN",batch925HTML()+batch937HTML()+batch949HTML()+batch961HTML()+batch817HTML()+batch829HTML()+batch841HTML()+batch853HTML()+batch865HTML()+batch877HTML()+batch889HTML()+batch901HTML()+batch913HTML()+batch697HTML()+batch709HTML()+batch721HTML()+batch733HTML()+batch745HTML()+batch757HTML()+batch769HTML()+batch781HTML()+batch793HTML()+batch805HTML()+batch565HTML()+batch577HTML()+batch589HTML()+batch601HTML()+batch613HTML()+batch625HTML()+batch637HTML()+batch649HTML()+batch661HTML()+batch673HTML()+batch685HTML()+batch349HTML()+batch361HTML()+batch373HTML()+batch385HTML()+batch409HTML()+batch433HTML()+batch445HTML()+sessionWLHTML()+batch457HTML()+batch469HTML()+batch481HTML()+batch493HTML()+batch505HTML()+batch517HTML()+batch529HTML()+batch541HTML()+batch553HTML())+loop5HTML()+bigTextHTML()+bragHTML(); }
 function paintCard(force){
  var db=document.getElementById("drag-body"); if(!db) return;
  var card=document.getElementById("cy-card");
@@ -2597,6 +2619,8 @@ function paintCard(force){
    var lnr=card.querySelector("#cy-length-race"); if(lnr) lnr.addEventListener("click",function(){ var db=document.getElementById("drag-body"); if(db) db.scrollIntoView({behavior:S.reduceMotion?"auto":"smooth",block:"start"}); });
    var wpc=card.querySelector("#cy-weapon-copy"); if(wpc) wpc.addEventListener("click",function(){ var txt=weaponText(),m=document.getElementById("cy-weapon-msg"); if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){if(m)m.textContent="📋 Main weapon copied, champ.";},function(){if(m)m.textContent=txt;}); else if(m)m.textContent=txt; });
    var wpr=card.querySelector("#cy-weapon-race"); if(wpr) wpr.addEventListener("click",function(){ var db=document.getElementById("drag-body"); if(db) db.scrollIntoView({behavior:S.reduceMotion?"auto":"smooth",block:"start"}); });
+   var thc=card.querySelector("#cy-thousand-copy"); if(thc) thc.addEventListener("click",function(){ var txt=thousandText(),m=document.getElementById("cy-thousand-msg"); if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){if(m)m.textContent="📋 Milestone copied, champ.";},function(){if(m)m.textContent=txt;}); else if(m)m.textContent=txt; });
+   var thr=card.querySelector("#cy-thousand-race"); if(thr) thr.addEventListener("click",function(){ var db=document.getElementById("drag-body"); if(db) db.scrollIntoView({behavior:S.reduceMotion?"auto":"smooth",block:"start"}); });
    var nx=card.querySelector("#cy-next"); if(nx) nx.addEventListener("click",function(){ var db4=document.getElementById("drag-body"); if(db4) db4.scrollIntoView({behavior:"smooth",block:"start"}); });
    var ch=card.querySelector("#cy-chant"); if(ch) ch.addEventListener("click",function(){ S.chants=(S.chants||0)+1; save(); paintCard(true); try{ if(window.__spoolArcade&&window.__spoolArcade.chant) window.__spoolArcade.chant("win"); }catch(e){} });
    var rp=card.querySelector("#cy-respect"); if(rp) rp.addEventListener("click",function(){ S.respect=(S.respect||0)+1; save(); paintCard(true); });
@@ -2635,5 +2659,5 @@ if(!window.__cyKeys){ window.__cyKeys=true; document.addEventListener("keydown",
  else if(k==="t"){ applyTheme(THEMES[(new Date().getDate()+new Date().getMonth())%THEMES.length].id); paintCard(true); }
 }); }
 paintCard(false); setTimeout(function(){paintCard(false);},800);
-window.__spoolCycles={version:997,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
+window.__spoolCycles={version:1009,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
 })();
