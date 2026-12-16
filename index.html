@@ -1241,6 +1241,9 @@ body:not(.ps-active) .cab-red{background:radial-gradient(circle at 38% 30%,#ffa2
 .ps-portrait{box-shadow:0 0 14px var(--ps-glow,rgba(255,46,166,.35))!important}
 .ps-bubble{box-shadow:3px 3px 0 var(--ps-accent,#ff2ea6)!important}
 .ps-dial{background:radial-gradient(circle at 50% 40%,rgba(26,34,51,.82),rgba(5,7,13,.78))!important}
+/* v5421 nothing blocks: initials ceremony arrows/save translucent (were opaque over result strip) */
+.arc-arrow{background:rgba(26,34,51,.82)!important}
+.arc-save{background:linear-gradient(180deg,rgba(255,210,63,.88),rgba(245,166,35,.88))!important;box-shadow:0 4px 12px rgba(245,166,35,.32)!important}
 </style></head>
 <body>
 <a class="skip-link" href="#drop-card" data-goto="drop">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
@@ -1441,7 +1444,7 @@ body:not(.ps-active) .cab-red{background:radial-gradient(circle at 38% 30%,#ffa2
 <script src="logo.js?v=4269"></script>
 <script src="cars.js?v=289"></script>
 <script src="physics.js?v=289"></script>
-<script src="arcade.js?v=5373"></script>
+<script src="arcade.js?v=5421"></script>
 <script>
 (function(){
  "use strict";

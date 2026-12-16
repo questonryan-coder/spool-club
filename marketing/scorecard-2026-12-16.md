@@ -713,3 +713,11 @@ sense): bracket identity in bracket, 4 opaque buttons,
 plates, dash/RPM, tree staging/ghost racing, SHIFT cue.
 Test diag/test-v5397.js 16/16. Still not 5/5;
 screenshots gated, owner phone verdict governs.
+
+v5421 nothing blocks: initials ceremony arrows/save were
+opaque over the result strip; now translucent .82/.88,
+save shadow slim (arcade source + index belt, cache-bust
+v5421). Kept (makes sense): initials entry after result,
+plates, dash/RPM, tree staging/ghost racing, SHIFT cue,
+4-button deck. Test diag/test-v5421.js. Still not 5/5;
+screenshots gated, owner phone verdict governs.
