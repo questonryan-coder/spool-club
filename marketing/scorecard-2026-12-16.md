@@ -368,3 +368,11 @@ translucent; EXIT .72 -> .48 ghost (hover/focus full); arcade
 fire/chant .92/.85 -> .68, combo .92 -> .78. Kept (makes sense):
 lane plates, dash/RPM, tree staging, SHIFT cue, 4-button deck.
 Test diag/test-v4629.js 9/9. Still not 5/5; screenshots gated.
+
+v4653 nothing blocks: announcer pill landscape .88 opaque -> .34
+translucent (lanes show through, text shadow carries read); dash
+gradient .94 -> .66 translucent instruments; popout toggle .94 ->
+.45 ghost during pass (hover/focus full); dragpop .88 -> .8.
+Kept (makes sense): lane plates, dash/RPM read, tree staging,
+SHIFT cue, 4-button deck. Test diag/test-v4653.js 8/8. Still not
+5/5; screenshots gated, owner phone verdict governs.

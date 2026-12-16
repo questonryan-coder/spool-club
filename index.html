@@ -1122,6 +1122,12 @@ body.race-live.orbital-flyby #sky{height:44px!important} /* v4605 flyby strip sl
 #drag-scene>div:has(>#dt1){background:rgba(5,8,14,.55)!important} /* v4629 tree housing translucent, staging readable */
 body.race-fs #drag-body>#fs-exit{opacity:.48!important} /* v4629 exit ghost corner */
 body.race-fs #drag-body>#fs-exit:hover,body.race-fs #drag-body>#fs-exit:focus-visible{opacity:1!important}
+/* v4653 nothing blocks: announcer pill + dash + popout ghost over lanes */
+body.race-live #drag-call,body.race-fs #drag-body>#drag-call{background:rgba(5,8,14,.34)!important;border-color:rgba(120,170,255,.22)!important;box-shadow:none!important} /* v4653 announcer pill translucent, lanes show through */
+body.race-live #drag-dash,body.race-fs #drag-dash{background:linear-gradient(135deg,rgba(18,24,36,.66),rgba(6,9,15,.66))!important;box-shadow:0 4px 12px rgba(0,0,0,.28)!important} /* v4653 dash translucent instruments, near lane visible behind */
+body.race-live #fs-toggle{opacity:.45!important;background:rgba(8,10,15,.5)!important} /* v4653 popout ghost during pass */
+body.race-live #fs-toggle:hover,body.race-live #fs-toggle:focus-visible{opacity:1!important}
+.dragpop{opacity:.8!important;text-shadow:0 2px 10px rgba(0,0,0,.7)!important} /* v4653 pop lighter over far lane */
 </style></head>
 <body>
 <a class="skip-link" href="#drop-card" data-goto="drop">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
@@ -1322,7 +1328,7 @@ body.race-fs #drag-body>#fs-exit:hover,body.race-fs #drag-body>#fs-exit:focus-vi
 <script src="logo.js?v=4269"></script>
 <script src="cars.js?v=289"></script>
 <script src="physics.js?v=289"></script>
-<script src="arcade.js?v=4629"></script>
+<script src="arcade.js?v=4653"></script>
 <script>
 (function(){
  "use strict";
@@ -4621,14 +4627,14 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="leaderboard.js?v=289"></script>
 <script src="attract.js?v=4437"></script>
 <script src="polish.js?v=289"></script>
-<script src="racefs.js?v=4629"></script>
+<script src="racefs.js?v=4653"></script>
 <script src="xbox.js?v=4269"></script>
 <script src="music.js?v=289"></script>
 <script src="sfx.js?v=289"></script>
 <script src="device.js?v=289"></script>
 <script src="store.js?v=4269"></script>
 <script src="panel.js?v=4269"></script>
-<script src="pinkslip.js?v=4629"></script>
+<script src="pinkslip.js?v=4653"></script>
 <script src="cycles.js?v=4269"></script>
 <script src="showroom.js?v=4269"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */

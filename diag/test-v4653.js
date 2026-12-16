@@ -1,0 +1,11 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
+ok(sw.includes('spoolclub-v4653'),'sw v4653');
+ok(idx.includes('v4653 announcer pill translucent')&&idx.includes('background:rgba(5,8,14,.34)!important'),'announcer pill translucent');
+ok(idx.includes('v4653 dash translucent')&&idx.includes('rgba(18,24,36,.66)'),'dash translucent');
+ok(idx.includes('v4653 popout ghost')&&idx.includes('#fs-toggle:hover'),'popout ghost hover full');
+ok(idx.includes('v4653 pop lighter')&&idx.includes('.dragpop{opacity:.8!important'),'dragpop lighter');
+ok(['arcade','racefs','pinkslip'].every(s=>idx.includes(s+'.js?v=4653')&&sw.includes(s+'.js?v=4653')),'cache bust');
+ok(!/pink[- ]slip/i.test(idx.replace(/pinkslip/gi,'')),'no pink-slip wording');
+ok(idx.indexOf('v4653 announcer')>idx.indexOf('background:rgba(5,8,14,.88)'),'v4653 overrides opaque pill');
+console.log(p+'/'+(p+f));process.exit(f?1:0);
