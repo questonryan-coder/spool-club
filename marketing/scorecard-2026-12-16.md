@@ -514,3 +514,15 @@ device + index belts). Kept (makes sense): continue countdown,
 Keys corner at result, plates read, dash/RPM, tree staging,
 SHIFT cue, 4-button deck. Test diag/test-v4965.js 12/12. Still
 not 5/5; screenshots gated, owner phone verdict governs.
+
+v4989 nothing blocks: header/modelinks chrome + theme deck
+shadows audited — modelinks/install/ios-hint/music/mute had no
+race-state guard (could peek over fs slip/deck), cycles theme
+deck shadows (-14/-16/-18px, .6-.7) and cabMarquee animation
+shadow overrode the light deck shadow and crept over near lane.
+Now header/modelinks hard-off staging/pass/fs (music + index
+belts), theme/marquee shadows -6px/18px/.35. Kept (makes
+sense): header chrome on menu, jumpbar at result, plates read,
+dash/RPM, tree staging, SHIFT cue, 4-button deck. Test
+diag/test-v4989.js 14/14. Still not 5/5; screenshots gated,
+owner phone verdict governs.

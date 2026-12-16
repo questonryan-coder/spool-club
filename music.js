@@ -242,6 +242,7 @@ function addBtn(){
     paintBtn();
     if(musicMuted) stopMusic(); else unlock();
   });
+  var st=document.createElement("style"); st.textContent="body.race-live #music-btn,body.race-running #music-btn,body.race-fs #music-btn,body.race-live #mute-btn,body.race-running #mute-btn,body.race-fs #mute-btn{display:none!important} /* v4989 header sound chrome never over staging/pass/fs */"; document.head.appendChild(st);
   mute.parentNode.insertBefore(btn,mute);
   paintBtn();
   // global mute also silences music live

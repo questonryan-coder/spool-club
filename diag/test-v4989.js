@@ -1,0 +1,15 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),pan=fs.readFileSync('panel.js','utf8'),cyc=fs.readFileSync('cycles.js','utf8'),mus=fs.readFileSync('music.js','utf8');
+ok(sw.includes('spoolclub-v4989'),'sw v4989');
+ok(pan.includes('v4989 marquee glow light')&&!pan.includes('0 -14px 34px'),'marquee shadow light');
+ok((cyc.match(/v4989 theme deck shadow light/g)||[]).length===3,'theme shadows light x3');
+ok(!cyc.includes('0 -16px 34px')&&!cyc.includes('0 -18px 36px'),'no heavy theme shadow');
+ok(mus.includes('v4989 header sound chrome'),'music source belt');
+ok(idx.includes('v4989 nothing blocks: header/modelinks'),'index belt');
+ok(idx.includes('body.race-fs #modelinks')&&idx.includes('body.race-live #install-btn'),'modelinks/install hard-off');
+ok(idx.includes('body.cy-desert #cab-panel,body.cy-chrome #cab-panel,body.cy-blend #cab-panel{box-shadow:0 -6px 18px'),'index theme shadow belt');
+for(const s of ['music','panel','cycles']) ok(idx.includes(s+'.js?v=4989')&&sw.includes(s+'.js?v=4989'),s+' cache bust');
+ok(idx.includes('#46536d')&&!idx.includes('#49896d'),'flood pole intact');
+ok(idx.includes('body.race-running #drag-scene>div:has(>#dt1){opacity:.16!important'),'tree ghost retained');
+ok(!/pink[- ]slip/i.test((idx+pan+cyc+mus).replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

@@ -38,7 +38,7 @@ var css=[
 "@media(orientation:portrait){#cab-panel{gap:clamp(8px,3vw,22px);padding-left:10px;padding-right:10px}}",
 "@media(max-width:520px){.cab-lab{font-size:10.5px;padding:2px 5px}}",
 "@media(orientation:landscape) and (min-width:640px){.cab-lab{font-size:clamp(10px,1.8dvh,15px)}}",
-"@keyframes cabMarquee{0%,100%{box-shadow:0 -14px 34px rgba(0,0,0,.6),0 -2px 18px rgba(245,197,66,.25),inset 0 1px 0 rgba(255,255,255,.18)}50%{box-shadow:0 -14px 34px rgba(0,0,0,.6),0 -2px 34px rgba(255,140,0,.75),inset 0 1px 0 rgba(255,255,255,.3)}} /* v232 cabinet marquee glow */",
+"@keyframes cabMarquee{0%,100%{box-shadow:0 -6px 18px rgba(0,0,0,.35),0 -2px 12px rgba(245,197,66,.18),inset 0 1px 0 rgba(255,255,255,.18)}50%{box-shadow:0 -6px 18px rgba(0,0,0,.35),0 -2px 20px rgba(255,140,0,.4),inset 0 1px 0 rgba(255,255,255,.3)}} /* v4989 marquee glow light, never creeps over near lane */",
 "body.race-live #cab-panel,body.race-fs #cab-panel{animation:cabMarquee 1.6s ease-in-out infinite;border-top-color:#ffd23f}",
 ".cab-logo{text-shadow:0 0 14px rgba(255,160,0,.85),0 2px 0 #000}",
 "@media(prefers-reduced-motion:reduce){#cab-panel{animation:none!important}}"

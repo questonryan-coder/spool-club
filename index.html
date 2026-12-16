@@ -1157,6 +1157,9 @@ body.race-live #dev-banner,body.race-running #dev-banner,body.race-result #dev-b
 /* v4965 nothing blocks: continue pill top edge fs, keys button off deck pass/fs */
 body.race-fs #arcade-continue{top:calc(env(safe-area-inset-top,0px) + 6px)!important;bottom:auto!important}
 body.race-running #dev-keys,body.race-fs:not(.race-result) #dev-keys{display:none!important}
+/* v4989 nothing blocks: header/modelinks chrome + theme deck shadows never over staging/pass/fs slip */
+body.race-live #modelinks,body.race-running #modelinks,body.race-fs #modelinks,body.race-live #install-btn,body.race-running #install-btn,body.race-fs #install-btn,body.race-live #ios-hint,body.race-running #ios-hint,body.race-fs #ios-hint,body.race-live #music-btn,body.race-running #music-btn,body.race-fs #music-btn,body.race-live #mute-btn,body.race-running #mute-btn,body.race-fs #mute-btn{display:none!important}
+body.cy-desert #cab-panel,body.cy-chrome #cab-panel,body.cy-blend #cab-panel{box-shadow:0 -6px 18px rgba(0,0,0,.35)!important}
 </style></head>
 <body>
 <a class="skip-link" href="#drop-card" data-goto="drop">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
@@ -4661,13 +4664,13 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="polish.js?v=4797"></script>
 <script src="racefs.js?v=4725"></script>
 <script src="xbox.js?v=4845"></script>
-<script src="music.js?v=289"></script>
+<script src="music.js?v=4989"></script>
 <script src="sfx.js?v=289"></script>
 <script src="device.js?v=4965"></script>
 <script src="store.js?v=4845"></script>
-<script src="panel.js?v=4269"></script>
+<script src="panel.js?v=4989"></script>
 <script src="pinkslip.js?v=4917"></script>
-<script src="cycles.js?v=4269"></script>
+<script src="cycles.js?v=4989"></script>
 <script src="showroom.js?v=4269"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */
 (function(){
