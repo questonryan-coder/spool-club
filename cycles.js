@@ -293,7 +293,7 @@ function hookPassLog(){
    S.passLog=S.passLog||[]; S.passLog.unshift({win:!!run.win,et:Math.round(run.et*100)/100,mph:run.mph||0,car:run.car||"",rival:run.rival||""}); S.passLog=S.passLog.slice(0,6);
    if(run.rival){ S.rivalry=S.rivalry||{}; var r=S.rivalry[run.rival]=S.rivalry[run.rival]||{w:0,l:0}; if(run.win)r.w++; else r.l++;
      note+="<br>⚔️ Rivalry vs <b>"+esc(run.rival)+"</b>: "+r.w+"W – "+r.l+"L"+(r.w===r.l?" — dead even. One more settles it.":""); }
-   save(); setTimeout(function(){paintCard(true);},80);
+   S.raceDays=S.raceDays||{}; var dk=new Date().toISOString().slice(0,10); S.raceDays[dk]=(S.raceDays[dk]||0)+1; save(); setTimeout(function(){paintCard(true);},80);
   }}catch(e){}
   return note;
  };
@@ -410,7 +410,7 @@ function tonightHTML(){
 function bragHTML(){
  return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ffd23f">📋 BRAG SLIP</div>'+
  '<div class="cy-note">Copy your fight card — ladder, bests, grudges — and paste it anywhere.</div>'+
- '<button type="button" id="cy-brag">COPY MY BRAG SLIP</button><div class="cy-note" id="cy-brag-msg" aria-live="polite"></div>';
+ '<button type="button" id="cy-brag">COPY MY BRAG SLIP</button><button type="button" class="cy-go" id="cy-share">📤 SHARE IT</button><div class="cy-note" id="cy-brag-msg" aria-live="polite"></div>';
 }
 function bragText(){
  var log=S.passLog||[], best=log.length?Math.min.apply(null,log.map(function(r){return r.et;})):null;
@@ -422,7 +422,144 @@ function bragText(){
   "🎨 Look: "+((THEMES.filter(function(t){return t.id===(S.theme||"neon");})[0]||{}).n||"neon")+"\n"+
   "Race me: spoolclubcars.com";
 }
-function cardHTML(){ return themeHTML()+voteHTML()+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+ttHTML()+dialHTML()+crewHTML()+shiftHTML()+trophyHTML()+missionHTML()+passLogHTML()+rivalryHTML()+goalsHTML()+coachHTML()+calloutHTML()+ladderHTML()+pbHTML()+tonightHTML()+bragHTML(); }
+
+/* v254 COMPACT NAV — the card grew up; phone-first jump chips + compact mode */
+function sec(id,html){ return '<div id="cy-sec-'+id+'">'+html+'</div>'; }
+function navHTML(){
+ var chips=[["look","🎨 LOOK"],["train","🚦 TRAIN"],["crew","👥 CREW"],["wall","🏆 WALL"],["log","🧾 LOG"],["coach","🧠 COACH"],["ladder","🪜 LADDER"]];
+ return '<div class="cy-h">🏁 CLUBHOUSE</div><div class="cy-note">Everything you earned, one card. Jump or go compact.</div>'+
+ '<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center">'+chips.map(function(c){
+  return '<button type="button" data-jump="'+c[0]+'" style="min-height:44px;padding:6px 12px;font-size:13px">'+c[1]+'</button>';}).join("")+
+ '<button type="button" id="cy-compact" style="min-height:44px;padding:6px 12px;font-size:13px">'+(S.compact?'📖 FULL CARD':'📱 COMPACT')+'</button></div>';
+}
+/* v255 NITROUS SCHOOL — spray timing, blue zone or waste */
+var ns={run:false,pos:0,dir:1,raf:0,streak:0,msg:""};
+function nitroHTML(){
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#37e6ff">💨 NITROUS SCHOOL</div>'+
+ '<div class="cy-note">Spray too early = wheelspin. Too late = wasted bottle. Hit the blue.</div>'+
+ '<div style="position:relative;height:30px;background:#141a26;border:2px solid #2a3342;border-radius:999px;overflow:hidden;margin:10px auto;max-width:460px">'+
+ '<div style="position:absolute;left:55%;width:20%;top:0;bottom:0;background:rgba(55,230,255,.8)"></div>'+
+ '<div id="cy-nneedle" style="position:absolute;left:0;top:0;bottom:0;width:6px;background:#fff;box-shadow:0 0 12px #fff"></div></div>'+
+ '<div id="cy-nitro-msg" aria-live="polite" style="font-weight:900;font-size:18px;color:#ffd23f;min-height:26px">'+(ns.msg||'READY TO SPRAY?')+'</div>'+
+ '<div class="cy-note">Best spray streak: <b>'+(S.nitroBest||0)+'</b>'+(S.nitroPlays?' · '+S.nitroPlays+' sprays':'')+'</div>'+
+ '<button type="button" class="cy-go" id="cy-nitro-start">START SWEEP</button>'+
+ '<button type="button" id="cy-nitro-hit">💨 SPRAY!</button>';
+}
+function nsTick(){ if(!ns.run) return; ns.pos+=ns.dir*2.3;
+ if(ns.pos>=100){ns.pos=100;ns.dir=-1;} if(ns.pos<=0){ns.pos=0;ns.dir=1;}
+ var n=document.getElementById("cy-nneedle"); if(n) n.style.left="calc("+ns.pos+"% - 3px)";
+ ns.raf=requestAnimationFrame(nsTick); }
+function nsStart(){ ns.run=true; ns.pos=0; ns.dir=1; ns.msg="SWEEPING… wait for blue!"; paintCard(true);
+ cancelAnimationFrame(ns.raf); ns.raf=requestAnimationFrame(nsTick); }
+function nsHit(){ if(!ns.run) return; ns.run=false; cancelAnimationFrame(ns.raf);
+ S.nitroPlays=(S.nitroPlays||0)+1;
+ if(ns.pos>=55&&ns.pos<=75){ ns.streak++; ns.msg="💨 PERFECT SPRAY ×"+ns.streak+"!";
+  if(ns.streak>(S.nitroBest||0)) S.nitroBest=ns.streak;
+  if(ns.streak>=3){ ns.msg+=" BOTTLE MASTER! 📣";
+   try{ if(window.__spoolArcade&&window.__spoolArcade.chant) window.__spoolArcade.chant("win"); }catch(e){} }
+ } else if(ns.pos<55){ ns.streak=0; ns.msg="🛞 TOO EARLY — wheelspin city."; }
+ else { ns.streak=0; ns.msg="🐌 TOO LATE — bottle wasted."; }
+ save(); paintCard(true);
+ var n=document.getElementById("cy-nneedle"); if(n) n.style.left="calc("+ns.pos+"% - 3px)"; }
+/* v256 RACE WEEK — last 7 days, show up and it shows */
+function weekHTML(){
+ var days=[],labels=["S","M","T","W","T","F","S"],max=1;
+ for(var i=6;i>=0;i--){ var d=new Date(); d.setDate(d.getDate()-i);
+  var k=d.toISOString().slice(0,10),n=(S.raceDays||{})[k]||0;
+  days.push({l:labels[d.getDay()],n:n,today:i===0}); if(n>max)max=n; }
+ var total=days.reduce(function(a,d){return a+d.n;},0);
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#37d67a">📆 RACE WEEK</div>'+
+ '<div style="display:flex;gap:8px;justify-content:center;align-items:flex-end;height:74px;margin:8px auto;max-width:420px">'+
+ days.map(function(d){ var h=d.n?Math.max(14,Math.round(d.n/max*56)):6;
+  return '<div style="flex:1;text-align:center"><div style="font-weight:900;font-size:13px">'+(d.n||"")+'</div>'+
+  '<div style="height:'+h+'px;border-radius:8px 8px 0 0;background:'+(d.today?'linear-gradient(180deg,#ff2ea6,#ffd23f)':d.n?'#37e6ff':'#1a2233')+'"></div>'+
+  '<div class="cy-note" style="margin:2px 0">'+d.l+'</div></div>';}).join("")+'</div>'+
+ '<div class="cy-note">'+total+' races this week'+(total>=7?' — CLUB REGULAR 🔥':total?' — keep showing up, champ':' — first pass starts the week')+'</div>';
+}
+/* v257 REMATCH RITUAL — last rival, one tap back to the strip */
+function rematchHTML(){
+ var log=S.passLog||[], last=log[0];
+ if(!last||!last.rival) return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ff2ea6">🔁 REMATCH</div><div class="cy-note">Finish a race — your rematch button lives here.</div>';
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ff2ea6">🔁 REMATCH RITUAL</div>'+
+ '<div class="cy-note">Last pass: '+(last.win?'🏆 beat':'💨 lost to')+' <b>'+esc(last.rival)+'</b> at '+Number(last.et).toFixed(2)+'s. '+(last.win?'Defend it.':'Run it back. Now.')+'</div>'+
+ '<button type="button" class="cy-go" id="cy-rematch">🔁 BACK TO THE STRIP</button>';
+}
+/* v258 PREDICTOR — your form, called straight */
+function predictHTML(){
+ var log=S.passLog||[];
+ if(log.length<2) return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ffd23f">🔮 PREDICTOR</div><div class="cy-note">Two logged passes and the Predictor calls your form.</div>';
+ var ets=log.map(function(r){return r.et;}),avg=ets.reduce(function(a,b){return a+b;},0)/ets.length;
+ var sd=Math.sqrt(ets.reduce(function(a,b){return a+(b-avg)*(b-avg);},0)/ets.length);
+ var wins=log.filter(function(r){return r.win;}).length,form=Math.round(wins/log.length*100);
+ var call=sd<0.08?"BRACKET MACHINE — dial "+avg.toFixed(2)+"s and collect.":sd<0.2?"Dial "+avg.toFixed(2)+"s, expect ±"+sd.toFixed(2)+"s of drama.":"Wild form — Predictor says fix consistency before bracket money.";
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ffd23f">🔮 PREDICTOR</div>'+
+ '<div class="cy-note">Form: <b>'+form+'% wins</b> · average <b>'+avg.toFixed(2)+'s</b> · swing ±'+sd.toFixed(3)+'s<br><b style="color:#37d67a">'+call+'</b></div>';
+}
+
+/* v260 BURNOUT SCHOOL — heat the tires, green zone moves */
+var bs={run:false,pos:0,dir:1,raf:0,msg:""};
+function burnoutHTML(){
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ff7e47">🔥 BURNOUT SCHOOL</div>'+
+ '<div class="cy-note">Cold tires spin. Cooked tires hook. Stop the smoke in the orange.</div>'+
+ '<div style="position:relative;height:30px;background:#1a120b;border:2px solid #2a3342;border-radius:999px;overflow:hidden;margin:10px auto;max-width:460px">'+
+ '<div style="position:absolute;left:62%;width:18%;top:0;bottom:0;background:rgba(255,126,71,.85)"></div>'+
+ '<div id="cy-bneedle" style="position:absolute;left:0;top:0;bottom:0;width:6px;background:#fff;box-shadow:0 0 12px #fff"></div></div>'+
+ '<div aria-live="polite" style="font-weight:900;font-size:18px;color:#ffd23f;min-height:26px">'+(bs.msg||'READY TO COOK?')+'</div>'+
+ '<div class="cy-note">Perfect burnouts: <b>'+(S.burnPerfect||0)+'</b>'+(S.burnPlays?' / '+S.burnPlays:'')+'</div>'+
+ '<button type="button" class="cy-go" id="cy-burn-start">START BURNOUT</button>'+
+ '<button type="button" id="cy-burn-hit">🛑 STOP — HOOKED!</button>';
+}
+function bsTick(){ if(!bs.run) return; bs.pos+=bs.dir*2.0;
+ if(bs.pos>=100){bs.pos=100;bs.dir=-1;} if(bs.pos<=0){bs.pos=0;bs.dir=1;}
+ var n=document.getElementById("cy-bneedle"); if(n) n.style.left="calc("+bs.pos+"% - 3px)";
+ bs.raf=requestAnimationFrame(bsTick); }
+function bsStart(){ bs.run=true; bs.pos=0; bs.dir=1; bs.msg="SMOKING… find the orange!"; paintCard(true);
+ cancelAnimationFrame(bs.raf); bs.raf=requestAnimationFrame(bsTick); }
+function bsHit(){ if(!bs.run) return; bs.run=false; cancelAnimationFrame(bs.raf);
+ S.burnPlays=(S.burnPlays||0)+1;
+ if(bs.pos>=62&&bs.pos<=80){ S.burnPerfect=(S.burnPerfect||0)+1; bs.msg="🔥 PERFECT HEAT — dead hook launch!"; }
+ else if(bs.pos<62) bs.msg="🧊 TOO COLD — tires will spin.";
+ else bs.msg="🌋 COOKED — greasy, no bite.";
+ save(); paintCard(true);
+ var n=document.getElementById("cy-bneedle"); if(n) n.style.left="calc("+bs.pos+"% - 3px)"; }
+/* v261 MILESTONES — race-count landmarks, earned loud */
+function milestoneHTML(){
+ var total=Object.keys(S.raceDays||{}).reduce(function(a,k){return a+(S.raceDays[k]||0);},0);
+ var marks=[1,5,10,25,50,100,250],next=null;
+ marks.forEach(function(m){ if(total<m&&next===null) next=m; });
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ffd23f">🏅 MILESTONES</div>'+
+ '<div class="cy-note"><b>'+total+' logged races</b>'+(next?' · next landmark at '+next+' ('+(next-total)+' to go)':' · LEGEND STATUS 👑')+'</div>'+
+ '<div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">'+marks.map(function(m){
+  return '<span style="padding:6px 10px;border-radius:999px;border:2px solid '+(total>=m?'#ffd23f':'#2a3342')+';font-weight:900;opacity:'+(total>=m?1:.55)+'">'+(total>=m?'🏅':'⬜')+' '+m+'</span>';}).join("")+'</div>';
+}
+/* v262 DAILY CHECK-IN — show up, stamp the card */
+function checkinHTML(){
+ var today=new Date().toISOString().slice(0,10),done=S.checkinLast===today;
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#37d67a">✅ CLUB CHECK-IN</div>'+
+ '<div class="cy-note">Check-in streak: <b>'+(S.checkinStreak||0)+' days</b>'+(done?' — stamped today. Race well, champ.':' — stamp today before you race.')+'</div>'+
+ (done?'':'<button type="button" class="cy-go" id="cy-checkin">STAMP MY CARD</button>');
+}
+/* v263 BIG TEXT — readable at arm's length, cabinet distance */
+function bigTextHTML(){
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#37e6ff">🔠 BIG TEXT</div>'+
+ '<div class="cy-note">Clubhouse text '+(S.bigText?'<b>BIG</b> — cabinet distance readable.':'normal size.')+'</div>'+
+ '<button type="button" id="cy-bigtext">'+(S.bigText?'NORMAL TEXT':'MAKE IT BIG')+'</button>';
+}
+/* v264 WINNER'S CIRCLE — best pass spotlight */
+function winnerHTML(){
+ var log=S.passLog||[]; if(!log.length) return "";
+ var best=log.slice().sort(function(a,b){return a.et-b.et;})[0];
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ffd23f">👑 WINNER\'S CIRCLE</div>'+
+ '<div class="cy-note">Fastest logged pass: <b>'+esc(best.car||'Your car')+'</b> — <b>'+Number(best.et).toFixed(2)+'s @ '+Math.round(best.mph||0)+' mph</b>'+(best.rival?' vs '+esc(best.rival):'')+'. Beat it and the circle is yours again.</div>';
+}
+/* v265 CLUB OATH — the house rules, said loud */
+function oathHTML(){
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ff2ea6">✋ CLUB OATH</div>'+
+ '<div class="cy-note" style="font-size:15px;line-height:1.5">Full send. Clean shifts. Call your dial.<br>Respect the rival, take the slip, run it back.<br><b>SPOOL! SPOOL! SPOOL!</b> 📣</div>';
+}
+function cardHTML(){
+ if(S.compact) return navHTML()+sec("ladder",tonightHTML()+ladderHTML())+bragHTML()+'<div class="cy-note">Compact mode — full card is one tap up top.</div>';
+ return navHTML()+sec("look",themeHTML()+voteHTML())+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+sec("train",ttHTML()+dialHTML()+shiftHTML()+nitroHTML()+burnoutHTML())+sec("crew",crewHTML())+sec("wall",trophyHTML()+missionHTML()+goalsHTML()+milestoneHTML()+checkinHTML()+winnerHTML())+sec("log",passLogHTML()+rivalryHTML()+pbHTML()+weekHTML())+sec("coach",coachHTML()+calloutHTML()+predictHTML()+rematchHTML())+sec("ladder",ladderHTML()+tonightHTML())+oathHTML()+bigTextHTML()+bragHTML(); }
 function paintCard(force){
  var db=document.getElementById("drag-body"); if(!db) return;
  var card=document.getElementById("cy-card");
@@ -431,7 +568,7 @@ function paintCard(force){
    if(ps&&ps.parentNode) ps.parentNode.insertBefore(card,ps.nextSibling);
    else db.parentNode.insertBefore(card,db); }
  var html=cardHTML();
- if(force||card.__html!==html){ card.__html=html; card.innerHTML=html;
+ if(force||card.__html!==html){ card.__html=html; card.innerHTML=html; card.style.fontSize=S.bigText?"19px":"";
    var a=card.querySelector("#cy-start"),b=card.querySelector("#cy-launch");
    if(a) a.addEventListener("click",ttStart);
    if(b) b.addEventListener("click",ttLaunch);
@@ -472,11 +609,38 @@ function paintCard(force){
      if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done,function(){ if(msg) msg.textContent=txt; });
      else if(msg) msg.textContent=txt; });
    var cc=card.querySelector("#cy-callout-clear");
-   if(cc) cc.addEventListener("click",function(){ S.callout=""; save(); paintCard(true); }); }
+   if(cc) cc.addEventListener("click",function(){ S.callout=""; save(); paintCard(true); });
+   card.querySelectorAll("[data-jump]").forEach(function(b){ b.addEventListener("click",function(){
+     if(S.compact){ S.compact=false; save(); paintCard(true); }
+     var t=document.getElementById("cy-sec-"+b.getAttribute("data-jump"));
+     if(t) t.scrollIntoView({behavior:"smooth",block:"start"}); }); });
+   var cp=card.querySelector("#cy-compact");
+   if(cp) cp.addEventListener("click",function(){ S.compact=!S.compact; save(); paintCard(true); });
+   var nsa=card.querySelector("#cy-nitro-start"),nsh=card.querySelector("#cy-nitro-hit");
+   if(nsa) nsa.addEventListener("click",nsStart);
+   if(nsh) nsh.addEventListener("click",nsHit);
+   var rm=card.querySelector("#cy-rematch");
+   if(rm) rm.addEventListener("click",function(){ var db3=document.getElementById("drag-body");
+     if(db3) db3.scrollIntoView({behavior:"smooth",block:"start"}); });
+   var bsa=card.querySelector("#cy-burn-start"),bsh=card.querySelector("#cy-burn-hit");
+   if(bsa) bsa.addEventListener("click",bsStart);
+   if(bsh) bsh.addEventListener("click",bsHit);
+   var ci=card.querySelector("#cy-checkin");
+   if(ci) ci.addEventListener("click",function(){ var today=new Date().toISOString().slice(0,10);
+     var y=new Date(); y.setDate(y.getDate()-1); var yk=y.toISOString().slice(0,10);
+     S.checkinStreak=(S.checkinLast===yk?(S.checkinStreak||0)+1:1); S.checkinLast=today; save(); paintCard(true);
+     try{ if(window.__spoolArcade&&window.__spoolArcade.chant) window.__spoolArcade.chant("win"); }catch(e){} });
+   var bt=card.querySelector("#cy-bigtext");
+   if(bt) bt.addEventListener("click",function(){ S.bigText=!S.bigText; save(); paintCard(true); });
+   var shb=card.querySelector("#cy-share");
+   if(shb) shb.addEventListener("click",function(){ var txt=bragText(),msg=document.getElementById("cy-brag-msg");
+     if(navigator.share) navigator.share({title:"Spool Club",text:txt,url:"https://spoolclubcars.com"}).catch(function(){});
+     else if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){ if(msg) msg.textContent="📋 Copied — share sheet unavailable here."; });
+     else if(msg) msg.textContent=txt; }); }
 }
 var raf=0;
 function soon(){ if(raf) return; raf=requestAnimationFrame(function(){ raf=0; paintCard(false); }); }
 if(window.MutationObserver) new MutationObserver(soon).observe(document.body,{childList:true,subtree:false});
 paintCard(false); setTimeout(function(){paintCard(false);},800);
-window.__spoolCycles={version:253,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
+window.__spoolCycles={version:265,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
 })();
