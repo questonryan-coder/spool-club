@@ -321,6 +321,13 @@ function drawRace(now){
   var sky=ctx.createLinearGradient(0,0,0,H);
   sky.addColorStop(0,"#0a1020"); sky.addColorStop(.55,"#101827"); sky.addColorStop(1,"#05070c");
   ctx.fillStyle=sky; ctx.fillRect(0,0,W,H);
+  /* v188 cinematic attract: floodlight towers + cones over the strip */
+  for(var _ft=0;_ft<4;_ft++){ var _fx=W*(0.08+_ft*0.28), _fy=H*0.06;
+   var _cone=ctx.createLinearGradient(_fx,_fy,_fx+30,H);
+   _cone.addColorStop(0,"rgba(255,244,205,.14)"); _cone.addColorStop(1,"rgba(255,244,205,0)");
+   ctx.fillStyle=_cone; ctx.beginPath(); ctx.moveTo(_fx-7,_fy); ctx.lineTo(_fx+7,_fy);
+   ctx.lineTo(_fx+W*0.10,H); ctx.lineTo(_fx-W*0.05,H); ctx.closePath(); ctx.fill();
+   ctx.fillStyle="#fff6da"; for(var _lb=0;_lb<4;_lb++) ctx.fillRect(_fx-10+_lb*6,_fy-4,4.5,4.5); }
   // v167 responsive stage: header/crowd/lanes/bottom chrome get reserved
   // bands on every device (portrait phone, landscape phone, tablet, TV) —
   // 2 cars, both lanes fully clear of QR/TAP overlay, never clipped.
@@ -376,6 +383,10 @@ function drawRace(now){
       ctx.fillStyle="rgba(0,0,0,.45)";
       ctx.beginPath(); ctx.ellipse(cx+lw/2,carY+ih+3,lw*0.46,Math.max(4,ih*0.07),0,0,7); ctx.fill();
       ctx.drawImage(im,cx,carY,lw,ih);
+      if(rt>0&&rt<2.2){ var _fl=lw*(0.30+Math.random()*0.2)*(L.car.monster?1.7:1), _fy2=carY+ih-8;
+       var _fg=ctx.createLinearGradient(cx,0,cx-_fl,0);
+       _fg.addColorStop(0,"rgba(255,240,200,.95)"); _fg.addColorStop(0.4,i?"rgba(255,140,50,.9)":"rgba(90,170,255,.9)"); _fg.addColorStop(1,"rgba(255,90,40,0)");
+       ctx.fillStyle=_fg; ctx.beginPath(); ctx.moveTo(cx+4,_fy2-6); ctx.lineTo(cx-_fl,_fy2); ctx.lineTo(cx+4,_fy2+6); ctx.closePath(); ctx.fill(); } /* v188 attract flame jets */
     } else {
       ctx.fillStyle="#2a3342"; ctx.fillRect(cx,L.y+laneH*0.38,lw,laneH*0.42);
     }
