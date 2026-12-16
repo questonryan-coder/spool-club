@@ -645,10 +645,47 @@ function exportText(){ return "SPOOL CLUB PASS LOG\n"+(S.passLog||[]).map(functi
 function resetHTML(){ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#9fb0c3">🧹 CLUBHOUSE RESET</div><div class="cy-note">Clears clubhouse stats only. Cars, coins, garage untouched.</div><button type="button" id="cy-reset">'+(S.__resetArm?'TAP AGAIN TO CONFIRM':'RESET CLUBHOUSE STATS')+'</button>'; }
 /* v289 CLUBHOUSE v289 — loop keeps rolling */
 function loop2HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v289, still rolling.</div>'; }
+
+/* v290 REACTION LAB — trainer grade */
+function reactHTML(){ if(!S.bestRT) return ""; var g=S.bestRT<0.15?"S — PRO TREE":S.bestRT<0.22?"A — SHARP":S.bestRT<0.32?"B — CLUB": "C — KEEP SWINGING";
+ return '<div class="cy-note">⚡ REACTION LAB: grade <b>'+g+'</b> · best '+S.bestRT.toFixed(3)+'s · '+(S.ttPlays||0)+' tries</div>'; }
+/* v291 WIN RATE — last six truth */
+function winRateHTML(){ var log=S.passLog||[]; if(!log.length) return ""; var w=log.filter(function(r){return r.win;}).length;
+ return '<div class="cy-note">🏁 WIN RATE (last '+log.length+'): <b>'+Math.round(w/log.length*100)+'%</b> · '+w+'W-'+(log.length-w)+'L</div>'; }
+/* v292 RIVAL SCOUT — most-seen rival */
+function scoutHTML(){ var log=S.passLog||[],c={}; log.forEach(function(r){ if(r.rival)c[r.rival]=(c[r.rival]||0)+1; });
+ var top=Object.keys(c).sort(function(a,b){return c[b]-c[a];})[0]; if(!top) return "";
+ return '<div class="cy-note">🔭 RIVAL SCOUT: most-seen <b>'+esc(top)+'</b> ×'+c[top]+' — study the launch, steal the stripe.</div>'; }
+/* v293 ET SPREAD — consistency */
+function spreadHTML(){ var log=S.passLog||[]; if(log.length<3) return ""; var ets=log.map(function(r){return r.et;});
+ var sp=Math.max.apply(null,ets)-Math.min.apply(null,ets);
+ return '<div class="cy-note">🎯 ET SPREAD: '+sp.toFixed(2)+'s across '+log.length+' passes'+(sp<0.3?" — bracket-racer consistent! 🔥":sp<0.8?" — tightening up.":" — wild nights, champ.")+'</div>'; }
+/* v294 TRAP TREND — mph direction */
+function trapTrendHTML(){ var log=(S.passLog||[]).filter(function(r){return r.mph;}); if(log.length<2) return "";
+ var d=log[0].mph-log[log.length-1].mph;
+ return '<div class="cy-note">💨 TRAP TREND: '+(d>0?"▲ +"+Math.round(d):d<0?"▼ "+Math.round(d):"— flat")+' mph vs oldest logged pass.</div>'; }
+/* v295 GARAGE ROTATION — cars raced */
+function rotationHTML(){ var log=S.passLog||[],c={}; log.forEach(function(r){ if(r.car)c[r.car]=1; }); var n=Object.keys(c).length; if(!n) return "";
+ return '<div class="cy-note">🚗 GARAGE ROTATION: '+n+' car'+(n>1?"s":"")+' raced in your log'+(n>=3?" — true collector. 🏆":" — try a new ride tonight.")+'</div>'; }
+/* v296 NIGHT OWL — local hour flavor, honest */
+function owlHTML(){ var h=new Date().getHours(); var t=h>=22||h<4?"🌙 NIGHT OWL HOURS — the strip belongs to you.":h<11?"☀️ MORNING TEST SESSION — cool track, fast air.":h<17?"🌤️ AFTERNOON BRACKET — watch track temp.":"🌆 GOLDEN HOUR — prime time, champ.";
+ return '<div class="cy-note">'+t+'</div>'; }
+/* v297 COMEBACK METER — wins after losses in log */
+function comebackHTML(){ var log=(S.passLog||[]).slice().reverse(),cb=0; for(var i=1;i<log.length;i++) if(!log[i-1].win&&log[i].win) cb++;
+ if(!log.length) return ""; return '<div class="cy-note">🔥 COMEBACKS: '+cb+' win'+(cb===1?"":"s")+' right after a loss'+(cb?" — heart of a champion.":" — next loss, answer loud.")+'</div>'; }
+/* v298 BEST PASS CARD — fastest logged */
+function bestPassHTML(){ var log=S.passLog||[]; if(!log.length) return ""; var b=log.slice().sort(function(a,c){return a.et-c.et;})[0];
+ return '<div class="cy-note">⭐ BEST LOGGED PASS: <b>'+Number(b.et).toFixed(2)+'s @ '+Math.round(b.mph||0)+' mph</b>'+(b.car?" — "+esc(b.car):"")+(b.rival?" vs "+esc(b.rival):"")+'</div>'; }
+/* v299 CLUB PLEDGE — tap to pledge tonight */
+function pledgeHTML(){ return '<div class="cy-note">✋ CLUB PLEDGE: '+(S.pledges||0)+' nights pledged.</div><button type="button" id="cy-pledge">I RACE TONIGHT</button>'; }
+/* v300 THREE HUNDRED — milestone */
+function threeHTML(){ return '<div class="cy-h" style="color:#ffd23f">🏆 v300 — THREE HUNDRED UPGRADES DEEP</div><div class="cy-note">Sideways, loud, pink-slip heart. Still analyzing, still improving.</div>'; }
+/* v301 LOOP — keeps rolling */
+function loop3HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v301, still rolling.</div>'; }
 function cardHTML(){
  if(S.focus) return navHTML()+nextHTML()+tonightHTML()+ladderHTML()+focusHTML()+keysHTML()+loop2HTML();
  if(S.compact) return navHTML()+sec("ladder",tonightHTML()+ladderHTML())+bragHTML()+'<div class="cy-note">Compact mode — full card is one tap up top.</div>';
- return navHTML()+sec("look",themeHTML()+voteHTML())+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+sec("train",ttHTML()+dialHTML()+shiftHTML()+nitroHTML()+burnoutHTML())+sec("crew",crewHTML())+sec("wall",trophyHTML()+missionHTML()+goalsHTML()+milestoneHTML()+checkinHTML()+winnerHTML())+sec("log",passLogHTML()+rivalryHTML()+pbHTML()+weekHTML())+sec("coach",coachHTML()+calloutHTML()+predictHTML()+rematchHTML())+sec("ladder",ladderHTML()+tonightHTML()+fridayHTML())+nextHTML()+trackHTML()+chaseHTML()+chantHTML()+respectHTML()+coinHTML()+distHTML()+gradeHTML()+spotHTML()+calmHTML()+oathHTML()+qualHTML()+trapHTML()+planHTML()+formHTML()+momentumHTML()+pickHTML()+noteHTML()+focusHTML()+exportHTML()+resetHTML()+keysHTML()+loopHTML()+loop2HTML()+bigTextHTML()+bragHTML(); }
+ return navHTML()+sec("look",themeHTML()+voteHTML())+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+sec("train",ttHTML()+dialHTML()+shiftHTML()+nitroHTML()+burnoutHTML())+sec("crew",crewHTML())+sec("wall",trophyHTML()+missionHTML()+goalsHTML()+milestoneHTML()+checkinHTML()+winnerHTML())+sec("log",passLogHTML()+rivalryHTML()+pbHTML()+weekHTML())+sec("coach",coachHTML()+calloutHTML()+predictHTML()+rematchHTML())+sec("ladder",ladderHTML()+tonightHTML()+fridayHTML())+nextHTML()+trackHTML()+chaseHTML()+chantHTML()+respectHTML()+coinHTML()+distHTML()+gradeHTML()+spotHTML()+calmHTML()+oathHTML()+qualHTML()+trapHTML()+planHTML()+formHTML()+momentumHTML()+pickHTML()+noteHTML()+focusHTML()+exportHTML()+resetHTML()+reactHTML()+winRateHTML()+scoutHTML()+spreadHTML()+trapTrendHTML()+rotationHTML()+owlHTML()+comebackHTML()+bestPassHTML()+pledgeHTML()+threeHTML()+keysHTML()+loopHTML()+loop2HTML()+loop3HTML()+bigTextHTML()+bragHTML(); }
 function paintCard(force){
  var db=document.getElementById("drag-body"); if(!db) return;
  var card=document.getElementById("cy-card");
@@ -735,6 +772,7 @@ function paintCard(force){
    var rs=card.querySelector("#cy-reset"); if(rs) rs.addEventListener("click",function(){
      if(!S.__resetArm){ S.__resetArm=true; paintCard(true); setTimeout(function(){ if(S.__resetArm){S.__resetArm=false;paintCard(true);} },4000); return; }
      var keepTheme=S.theme; S={theme:keepTheme}; save(); applyTheme(keepTheme); paintCard(true); });
+   var pl=card.querySelector("#cy-pledge"); if(pl) pl.addEventListener("click",function(){ S.pledges=(S.pledges||0)+1; save(); paintCard(true); try{ if(window.__spoolArcade&&window.__spoolArcade.chant) window.__spoolArcade.chant("win"); }catch(e){} });
    var shb=card.querySelector("#cy-share");
    if(shb) shb.addEventListener("click",function(){ var txt=bragText(),msg=document.getElementById("cy-brag-msg");
      if(navigator.share) navigator.share({title:"Spool Club",text:txt,url:"https://spoolclubcars.com"}).catch(function(){});
@@ -753,5 +791,5 @@ if(!window.__cyKeys){ window.__cyKeys=true; document.addEventListener("keydown",
  else if(k==="t"){ applyTheme(THEMES[(new Date().getDate()+new Date().getMonth())%THEMES.length].id); paintCard(true); }
 }); }
 paintCard(false); setTimeout(function(){paintCard(false);},800);
-window.__spoolCycles={version:289,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
+window.__spoolCycles={version:301,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
 })();
