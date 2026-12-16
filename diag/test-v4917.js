@@ -1,0 +1,13 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),ps=fs.readFileSync('pinkslip.js','utf8');
+ok(sw.includes('spoolclub-v4917'),'sw v4917');
+ok(ps.includes('rgba(10,4,24,.62)')&&ps.includes('v4917 bracket banner translucent slim'),'banner translucent slim');
+ok(ps.includes('rgba(255,255,255,.82)')&&ps.includes('v4917 taunt translucent slim'),'taunt translucent slim');
+ok(ps.includes('rgba(5,10,20,.68)')&&ps.includes('v4917 tuning translucent slim'),'tuning translucent slim');
+ok(ps.includes('body.race-result #ps-banner')&&ps.includes('body.race-fs:not(.ps-staging) #ps-tune'),'bracket hard-off result/fs');
+ok(idx.includes('v4917 nothing blocks')&&idx.includes('body.race-result #ps-taunt'),'index belt bracket');
+ok(idx.includes('pinkslip.js?v=4917')&&sw.includes('pinkslip.js?v=4917'),'cache bust');
+ok(idx.includes('#46536d')&&!idx.includes('#49176d'),'flood pole intact');
+ok(idx.includes('body.race-running #drag-scene>div:has(>#dt1){opacity:.16!important'),'tree ghost retained');
+ok(!/pink[- ]slip/i.test((idx+ps).replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

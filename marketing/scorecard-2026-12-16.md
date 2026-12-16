@@ -479,3 +479,14 @@ at result, dossier in garage, sting on collect, plates read,
 dash/RPM, tree staging, SHIFT cue, 4-button deck. Test
 diag/test-v4893.js 10/10. Still not 5/5; screenshots gated,
 owner phone verdict governs.
+
+v4917 nothing blocks: Crew Bracket staging overlays audited —
+banner .90, taunt solid white, tuning .88 sat over the staging
+strip, and result/fs had no hard-off if staging class lagged.
+Now banner .62, taunt .82 slim, tuning .68 (strip shows
+through at staging where identity/taunt/tuning make sense),
+hard-off pass/result/fs-nonstaging in pinkslip + index belts.
+Kept (makes sense): staging identity/taunt/tuning, plates
+read, dash/RPM, tree staging, SHIFT cue, 4-button deck.
+Test diag/test-v4917.js 10/10. Still not 5/5; screenshots
+gated, owner phone verdict governs.

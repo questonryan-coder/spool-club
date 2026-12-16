@@ -1148,6 +1148,8 @@ body.race-live #store-note,body.race-running #store-note,body.race-result #store
 body.race-live .toast,body.race-running .toast,body.race-result .toast,body.race-fs .toast,body.race-live .coinfloat,body.race-running .coinfloat,body.race-result .coinfloat,body.race-fs .coinfloat{display:none!important}
 /* v4893 nothing blocks: keys panel + car dossier never over staging/pass/result slip */
 body.race-live #dev-keys-panel,body.race-running #dev-keys-panel,body.race-result #dev-keys-panel,body.race-fs #dev-keys-panel,body.race-live #car-modal,body.race-running #car-modal,body.race-result #car-modal,body.race-fs #car-modal{display:none!important}
+/* v4917 nothing blocks: Crew Bracket banner/taunt/tuning never over pass/result slip */
+body.race-running #ps-banner,body.race-running #ps-taunt,body.race-running #ps-tune,body.race-result #ps-banner,body.race-result #ps-taunt,body.race-result #ps-tune{display:none!important}
 /* v4821 nothing blocks: system chrome never returns over result slip/deck */
 body.race-live #dev-banner,body.race-running #dev-banner,body.race-result #dev-banner,body.race-fs #dev-banner,body.race-live #xb-toast,body.race-running #xb-toast,body.race-result #xb-toast,body.race-fs #xb-toast,body.race-live #xb-bar,body.race-running #xb-bar,body.race-result #xb-bar,body.race-live #attract-btn,body.race-running #attract-btn,body.race-result #attract-btn,body.race-fs #attract-btn{display:none!important}
 </style></head>
@@ -4659,7 +4661,7 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="device.js?v=4893"></script>
 <script src="store.js?v=4845"></script>
 <script src="panel.js?v=4269"></script>
-<script src="pinkslip.js?v=4725"></script>
+<script src="pinkslip.js?v=4917"></script>
 <script src="cycles.js?v=4269"></script>
 <script src="showroom.js?v=4269"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */
