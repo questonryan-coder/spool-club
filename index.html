@@ -170,7 +170,7 @@ body.race-live #drag-msg,body.race-fs #drag-msg{font-style:italic;font-weight:80
  .shop span{font-size:13px;color:#cfe5ff}
  footer{margin-top:34px;color:var(--mut);font-size:12px;line-height:1.6;text-align:center}
  .count{color:var(--mut);font-size:12.5px;margin-top:8px;text-align:center}
- #intro{position:fixed;inset:0;background:#05070a;z-index:60;display:flex;align-items:center;justify-content:center;transition:opacity .6s}
+ #intro{position:fixed;inset:0;background:rgba(5,7,10,.82) /* v5181 intro root translucent slim, garage shows through */;z-index:60;display:flex;align-items:center;justify-content:center;transition:opacity .6s}
  #intro.gone{opacity:0;pointer-events:none}
  #intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
  #intro .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,10,.18),rgba(5,7,10,.62))} /* v5133 intro shade translucent slim, welcome film shows through */
@@ -1195,6 +1195,11 @@ body.cy-desert #cy-card{background:linear-gradient(180deg,rgba(58,28,46,.82),rgb
 body.cy-future #cy-card{background:rgba(255,255,255,.82)!important;box-shadow:0 6px 18px rgba(55,160,255,.22)!important}
 body.cy-chrome #cy-card{background:linear-gradient(180deg,rgba(42,47,56,.82),rgba(16,19,24,.78))!important;box-shadow:0 0 0 2px rgba(201,212,226,.7),0 0 16px rgba(255,140,0,.28)!important}
 body.cy-blend #cy-card{background:linear-gradient(180deg,rgba(20,27,42,.82),rgba(10,14,22,.78))!important;box-shadow:0 0 0 2px rgba(255,46,166,.7),0 0 18px rgba(55,230,255,.3)!important}
+/* v5181 nothing blocks: intro root + initials letters + offline pill translucent slim, deck shadow light */
+#intro{background:rgba(5,7,10,.82)!important}
+.arc-letter{background:rgba(5,7,13,.82)!important}
+#xb-offline{background:rgba(58,42,5,.62)!important;padding:4px 10px!important}
+#cab-panel{box-shadow:0 -4px 12px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.12),inset 0 -10px 18px rgba(0,0,0,.35)!important}
 </style></head>
 <body>
 <a class="skip-link" href="#drop-card" data-goto="drop">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>

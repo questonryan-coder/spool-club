@@ -596,3 +596,12 @@ contrast, theme identity, plates read, dash/RPM, tree
 staging, SHIFT cue, 4-button deck. Test diag/test-v5157.js
 13/13. Still not 5/5; screenshots gated, owner phone verdict
 governs.
+
+v5181 nothing blocks: intro root (opaque), initials
+letters (opaque), offline pill (.72) audited. Now all
+translucent slim, deck shadow lightened (arcade/xbox +
+index belts). Kept (makes sense): press-start entry,
+initials read, offline notice off-race, plates read,
+dash/RPM, tree staging, SHIFT cue, 4-button deck.
+Test diag/test-v5181.js 12/12. Still not 5/5;
+screenshots gated, owner phone verdict governs.

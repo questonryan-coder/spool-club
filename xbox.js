@@ -27,7 +27,7 @@ var css=[
 "#xb-toast{position:fixed;left:50%;bottom:calc(var(--cab-h,0px) + 14px);transform:translate(-50%,140%);z-index:300;background:rgba(16,24,39,.78) /* v4821 achievement toast translucent slim, above deck */;border:1px solid rgba(245,197,66,.7);border-radius:16px;padding:10px 18px;color:#fff;font-weight:800;font-size:16px;box-shadow:0 8px 28px rgba(0,0,0,.4);transition:transform .35s ease;max-width:min(92vw,520px);text-align:center}",
 "#xb-toast.show{transform:translate(-50%,0)}",
 "#xb-toast small{display:block;color:#f5c542;font-weight:700;font-size:13px;letter-spacing:.12em}",
-"#xb-offline{position:fixed;top:10px;right:10px;z-index:300;background:rgba(58,42,5,.72);border:1px solid #f5c542;color:#ffd97a;border-radius:999px;padding:6px 14px;font-weight:800;font-size:13px;display:none}",
+"#xb-offline{position:fixed;top:10px;right:10px;z-index:300;background:rgba(58,42,5,.62) /* v5181 offline pill translucent slim */;border:1px solid #f5c542;color:#ffd97a;border-radius:999px;padding:4px 10px;font-weight:800;font-size:13px;display:none}",
 "#xb-bar{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));z-index:290;display:flex;gap:8px;flex-wrap:wrap;max-width:96vw}",
 "#xb-bar button{background:rgba(16,24,39,.62) /* v4821 dock ghost */;border:1px solid #3a4a6b;color:#dbe7ff;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:800;cursor:pointer}",
 "body.race-fs #xb-bar,body.race-live #xb-bar,body.race-running #xb-bar,body.race-result #xb-bar{display:none!important} /* v4821 dock never over deck/slip */",

@@ -28,7 +28,7 @@ var css=[
 ".arc-sub{color:#9fb0c3;font-size:14px;margin:6px 0 14px}",
 ".arc-slots{display:flex;gap:14px;justify-content:center;margin:8px 0 16px}",
 ".arc-slot{display:flex;flex-direction:column;align-items:center;gap:4px}",
-".arc-letter{font-size:52px;font-weight:900;width:72px;height:76px;line-height:76px;background:#05070d;border:2px solid #37c8ff;border-radius:14px;color:#fff;text-shadow:0 0 16px rgba(55,200,255,.8)}",
+".arc-letter{font-size:52px;font-weight:900;width:72px;height:76px;line-height:76px;background:rgba(5,7,13,.82) /* v5181 initials letter translucent slim */;border:2px solid #37c8ff;border-radius:14px;color:#fff;text-shadow:0 0 16px rgba(55,200,255,.8)}",
 ".arc-arrow{min-width:56px;min-height:44px;font-size:20px;font-weight:900;border-radius:12px;border:2px solid #2a3342;background:#1a2233;color:#ffe27a;cursor:pointer}",
 ".arc-arrow:focus-visible,.arc-save:focus-visible,.arc-skip:focus-visible{outline:3px solid #37c8ff;outline-offset:3px}",
 ".arc-save{min-height:52px;padding:0 26px;font-size:17px;font-weight:900;border-radius:999px;border:0;background:linear-gradient(180deg,#ffd23f,#f5a623);color:#2a1800;cursor:pointer;box-shadow:0 6px 20px rgba(245,166,35,.5)}",

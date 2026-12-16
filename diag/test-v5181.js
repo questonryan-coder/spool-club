@@ -1,0 +1,15 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),ar=fs.readFileSync('arcade.js','utf8');
+ok(sw.includes('spoolclub-v5181'),'sw v5181');
+ok(idx.includes('v5181 nothing blocks: intro root'),'index belt');
+ok(idx.includes('#intro{background:rgba(5,7,10,.82)!important}'),'intro translucent');
+ok(idx.includes('v5181 intro root translucent slim'),'intro source');
+ok(idx.includes('.arc-letter{background:rgba(5,7,13,.82)!important}'),'letter belt');
+ok(ar.includes('v5181 initials letter translucent slim'),'letter source');
+ok(idx.includes('#xb-offline{background:rgba(58,42,5,.62)!important'),'offline belt');
+ok(fs.readFileSync('xbox.js','utf8').includes('v5181 offline pill translucent slim'),'offline source');
+ok(idx.includes('#cab-panel{box-shadow:0 -4px 12px'),'deck shadow light');
+ok(idx.includes('#46536d')&&!idx.includes('#51816d'),'flood pole intact');
+ok(idx.includes('body.race-running #drag-scene>div:has(>#dt1){opacity:.16!important'),'tree ghost retained');
+ok(!/pink[- ]slip/i.test(idx.replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);
