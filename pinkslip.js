@@ -28,10 +28,10 @@ function tauntFor(r){ var t=r.taunts||[r.taunt]; return t[(((S.night||1)-1)+S.ro
 
 var css=[
 "body.race-live,body.race-result{background:#070312}",
-"#ps-banner{position:fixed;top:0;left:0;right:0;z-index:98;display:none;align-items:center;justify-content:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 4px) 10px 4px;pointer-events:none;font-weight:900;font-style:italic;letter-spacing:.04em}",
+"#ps-banner{position:fixed;top:calc(env(safe-area-inset-top,0px) + 98px);left:50%;transform:translateX(-50%);max-width:min(52vw,560px);background:rgba(10,4,24,.90);border:1px solid rgba(255,46,166,.65);border-radius:999px;z-index:98;display:none;align-items:center;justify-content:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 4px) 10px 4px;pointer-events:none;font-weight:900;font-style:italic;letter-spacing:.04em}",
 "body.ps-active.race-live #ps-banner,body.ps-active.race-result #ps-banner{display:flex}" /* v3421 bracket overlays only when bracket entered */,
 "#ps-banner .ps-title{color:#ff2ea6;font-size:clamp(15px,4.2vw,26px);text-shadow:0 0 14px rgba(255,46,166,.9),0 2px 0 #000;white-space:nowrap}",
-"#ps-banner .ps-sub{color:#37e6ff;font-size:clamp(10px,2.6vw,14px);text-shadow:0 0 10px rgba(55,230,255,.8),0 2px 0 #000;white-space:nowrap}",
+"@media(max-width:900px){#ps-banner .ps-logo,#ps-banner .ps-sub{display:none}}","#ps-banner .ps-sub{color:#37e6ff;font-size:clamp(10px,2.6vw,14px);text-shadow:0 0 10px rgba(55,230,255,.8),0 2px 0 #000;white-space:nowrap}",
 "#ps-banner .ps-logo{font-size:clamp(13px,3.4vw,20px);color:#e8ecf1;text-shadow:0 2px 0 #000}",
 "#ps-banner .ps-logo .to{width:.94em;height:.78em;vertical-align:-.08em}",
 "#ps-banner .ps-logo .logo-club{color:#ff2ea6}",
@@ -44,7 +44,7 @@ var css=[
 "#ps-tune b{color:#ff2ea6;letter-spacing:.08em}",
 "body.ps-active.ps-staging #ps-tune{display:block}" /* v3421 tuning pre-race only, gone at launch */,
 "@media(max-width:640px) and (orientation:portrait){#ps-tune{display:none!important}}",
-"@media(orientation:landscape) and (max-height:600px){#ps-banner{top:2px;left:50%;right:auto;transform:translateX(-50%);max-width:44vw;background:rgba(10,4,24,.88);border:1px solid rgba(255,46,166,.65);border-radius:999px;padding:3px 14px}#ps-banner .ps-logo,#ps-banner .ps-sub{display:none}#ps-banner .ps-title{font-size:16px}#ps-taunt{top:86px;right:10px;max-width:32vw;font-size:14px;padding:8px 10px}#ps-tune{left:10px;bottom:calc(var(--cab-h,150px) + 122px);font-size:11px;line-height:1.4;padding:6px 9px;max-width:30vw}}" /* v3421 landscape: banner between lane plates, taunt under lane 2, tune above dash */,
+"@media(orientation:landscape) and (max-height:600px){#ps-banner{top:calc(env(safe-area-inset-top,0px) + 86px);left:50%;right:auto;transform:translateX(-50%);max-width:44vw;background:rgba(10,4,24,.88);border:1px solid rgba(255,46,166,.65);border-radius:999px;padding:3px 14px}#ps-banner .ps-logo,#ps-banner .ps-sub{display:none}#ps-banner .ps-title{font-size:16px}#ps-taunt{top:86px;right:10px;max-width:32vw;font-size:14px;padding:8px 10px}#ps-tune{left:10px;bottom:calc(var(--cab-h,150px) + 122px);font-size:11px;line-height:1.4;padding:6px 9px;max-width:30vw}}" /* v3421 landscape: banner between lane plates, taunt under lane 2, tune above dash */,
 /* concept cabinet: SELECT silver, UP/DOWN cyan-black, SHIFT red H, NITROUS blue */
 "#cab-panel{background:repeating-linear-gradient(45deg,rgba(255,46,166,.05) 0 6px,transparent 6px 12px),linear-gradient(180deg,#1a0b2e 0%,#0d0618 55%,#05030c 100%)!important;border-top:3px solid #ff2ea6!important;box-shadow:0 -14px 34px rgba(0,0,0,.6),0 -2px 26px rgba(255,46,166,.55),inset 0 1px 0 rgba(255,255,255,.18)!important}",
 "#cab-panel::after{border-color:rgba(55,230,255,.35)!important}",
@@ -226,5 +226,5 @@ function hookFinish(){
 }
 hookFinish(); setTimeout(hookFinish,800);
 paintAll(); setTimeout(paintAll,800);
-window.__spoolPinkSlip={version:3693,state:function(){ return JSON.parse(JSON.stringify(S)); },rounds:ROUNDS};
+window.__spoolPinkSlip={version:3717,state:function(){ return JSON.parse(JSON.stringify(S)); },rounds:ROUNDS};
 })();

@@ -49,3 +49,14 @@ diag/test-v3645.js 15/15 incl. functional set/show checks.
 Scores unchanged: no owner phone verdict yet, so layout/overlap/
 performance/feel/art/device/sound remain below 5/5. Screenshot
 manifest remains OWED, not replaced, per owner law.
+
+## v3717 recapture fixes — still NOT 5/5
+Recapture: mode/VS/assist PASS. FAIL: bracket banner behind lane
+plates + track signs covered; fullscreen timeslip clipped at
+1/4 MPH; CONTINUE looped in-page after fullscreen exit.
+Fixes: banner moved below plates as centered pill (logo/sub yield
+under 900px), canvas marquee/barrier signs yield while bracket
+active, fullscreen slip top-anchored with full-height scroll +
+visible gold scrollbar + compact slip, CONTINUE spent-latch
+(expiry or fullscreen exit ends it once to menu, no restart).
+Awaiting recapture + owner phone verdict. Screenshots still gated.
