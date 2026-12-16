@@ -1,0 +1,15 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),arc=fs.readFileSync('arcade.js','utf8'),dev=fs.readFileSync('device.js','utf8');
+ok(sw.includes('spoolclub-v4965'),'sw v4965');
+ok(arc.includes('v4965 continue pill top edge in fs')&&arc.includes('body.race-fs #arcade-continue{top:'),'continue off slip fs');
+ok(arc.includes('body.race-fs #arcade-combo{display:none!important}'),'combo hard-off fs');
+ok(dev.includes('v4965 keys button never over deck')&&dev.includes('body.race-fs:not(.race-result) #dev-keys'),'keys button off deck pass/fs');
+ok(idx.includes('v4965 nothing blocks: continue pill')&&idx.includes('body.race-fs #arcade-continue{top:'),'index belt continue');
+ok(idx.includes('body.race-fs #arcade-combo,body.race-fs #attract'),'index belt combo/attract fs');
+ok(idx.includes('body.race-fs #xb-bar'),'index belt dock fs');
+ok(idx.includes('arcade.js?v=4965')&&sw.includes('arcade.js?v=4965'),'arcade cache bust');
+ok(idx.includes('device.js?v=4965')&&sw.includes('device.js?v=4965'),'device cache bust');
+ok(idx.includes('#46536d')&&!idx.includes('#49656d'),'flood pole intact');
+ok(idx.includes('body.race-running #drag-scene>div:has(>#dt1){opacity:.16!important'),'tree ghost retained');
+ok(!/pink[- ]slip/i.test((idx+arc+dev).replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

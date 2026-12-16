@@ -1151,9 +1151,12 @@ body.race-live #dev-keys-panel,body.race-running #dev-keys-panel,body.race-resul
 /* v4917 nothing blocks: Crew Bracket banner/taunt/tuning never over pass/result slip */
 body.race-running #ps-banner,body.race-running #ps-taunt,body.race-running #ps-tune,body.race-result #ps-banner,body.race-result #ps-taunt,body.race-result #ps-tune{display:none!important}
 /* v4941 nothing blocks: full-screen gates + arcade pills never over staging/pass/result slip */
-body.race-live #intro,body.race-running #intro,body.race-result #intro,body.race-fs #intro,body.race-live #sting,body.race-running #sting,body.race-result #sting,body.race-fs #sting,body.race-live #attract,body.race-running #attract,body.race-result #attract,body.race-result #arcade-fire,body.race-result #arcade-chant,body.race-result #arcade-combo,body.race-fs #arcade-fire,body.race-fs #arcade-chant{display:none!important}
+body.race-live #intro,body.race-running #intro,body.race-result #intro,body.race-fs #intro,body.race-live #sting,body.race-running #sting,body.race-result #sting,body.race-fs #sting,body.race-live #attract,body.race-running #attract,body.race-result #attract,body.race-result #arcade-fire,body.race-result #arcade-chant,body.race-result #arcade-combo,body.race-fs #arcade-fire,body.race-fs #arcade-chant,body.race-fs #arcade-combo,body.race-fs #attract{display:none!important}
 /* v4821 nothing blocks: system chrome never returns over result slip/deck */
-body.race-live #dev-banner,body.race-running #dev-banner,body.race-result #dev-banner,body.race-fs #dev-banner,body.race-live #xb-toast,body.race-running #xb-toast,body.race-result #xb-toast,body.race-fs #xb-toast,body.race-live #xb-bar,body.race-running #xb-bar,body.race-result #xb-bar,body.race-live #attract-btn,body.race-running #attract-btn,body.race-result #attract-btn,body.race-fs #attract-btn{display:none!important}
+body.race-live #dev-banner,body.race-running #dev-banner,body.race-result #dev-banner,body.race-fs #dev-banner,body.race-live #xb-toast,body.race-running #xb-toast,body.race-result #xb-toast,body.race-fs #xb-toast,body.race-live #xb-bar,body.race-running #xb-bar,body.race-result #xb-bar,body.race-fs #xb-bar,body.race-live #attract-btn,body.race-running #attract-btn,body.race-result #attract-btn,body.race-fs #attract-btn{display:none!important}
+/* v4965 nothing blocks: continue pill top edge fs, keys button off deck pass/fs */
+body.race-fs #arcade-continue{top:calc(env(safe-area-inset-top,0px) + 6px)!important;bottom:auto!important}
+body.race-running #dev-keys,body.race-fs:not(.race-result) #dev-keys{display:none!important}
 </style></head>
 <body>
 <a class="skip-link" href="#drop-card" data-goto="drop">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
@@ -1354,7 +1357,7 @@ body.race-live #dev-banner,body.race-running #dev-banner,body.race-result #dev-b
 <script src="logo.js?v=4269"></script>
 <script src="cars.js?v=289"></script>
 <script src="physics.js?v=289"></script>
-<script src="arcade.js?v=4941"></script>
+<script src="arcade.js?v=4965"></script>
 <script>
 (function(){
  "use strict";
@@ -4660,7 +4663,7 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="xbox.js?v=4845"></script>
 <script src="music.js?v=289"></script>
 <script src="sfx.js?v=289"></script>
-<script src="device.js?v=4893"></script>
+<script src="device.js?v=4965"></script>
 <script src="store.js?v=4845"></script>
 <script src="panel.js?v=4269"></script>
 <script src="pinkslip.js?v=4917"></script>

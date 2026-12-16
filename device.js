@@ -35,6 +35,7 @@ st.textContent=[
 "@media (pointer:coarse){body:not(.dev-kb) #dev-keys,body:not(.dev-kb) #dev-keys-panel{display:none!important}}",
 "body.race-fs #dev-banner,body.race-live #dev-banner,body.race-running #dev-banner,body.race-result #dev-banner{display:none!important} /* v4821 install banner never returns over result slip/deck */",
 "body.race-live #dev-keys-panel,body.race-running #dev-keys-panel,body.race-result #dev-keys-panel,body.race-fs #dev-keys-panel{display:none!important} /* v4893 nothing blocks: keys panel never covers staging/pass/result slip, returns after */",
+"body.race-running #dev-keys,body.race-fs:not(.race-result) #dev-keys{display:none!important} /* v4965 keys button never over deck during pass/fs, corner returns at result */",
 "@media (pointer:coarse){#drag-btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent}}",
 "body.dev-hz120 #drag-scene canvas,body.dev-hz120 .race-card{will-change:transform}",
 "body.dev-tv{font-size:19px}body.dev-tv :focus{outline:4px solid #f5c542!important;outline-offset:3px;border-radius:10px}",

@@ -503,3 +503,14 @@ collect, attract idle, fire/chant/combo on menu, plates read,
 dash/RPM, tree staging, SHIFT cue, 4-button deck. Test
 diag/test-v4941.js 10/10. Still not 5/5; screenshots gated,
 owner phone verdict governs.
+
+v4965 nothing blocks: CONTINUE pill sat bottom-center over the
+fullscreen timeslip buttons (slip bottom cab+6, pill cab+14);
+belt holes: combo/attract/dock had no race-fs hard-off in index,
+Keys button sat bottom-right over the deck during pass/fs.
+Now continue pill top-edge slim in fs, combo/attract/dock
+hard-off fs, Keys button hard-off running/fs-nonresult (arcade +
+device + index belts). Kept (makes sense): continue countdown,
+Keys corner at result, plates read, dash/RPM, tree staging,
+SHIFT cue, 4-button deck. Test diag/test-v4965.js 12/12. Still
+not 5/5; screenshots gated, owner phone verdict governs.
