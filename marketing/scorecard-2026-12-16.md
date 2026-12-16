@@ -352,3 +352,11 @@ next-split signs translucent, rival edge slim, dash translucent,
 shift-flash edge-only light, dragpop higher/slimmer, combo pill
 translucent. Kept (makes sense): plates, dash/RPM, tree staging,
 shift cue. Test diag/test-v4581.js 9/9. Still not 5/5; gated.
+
+v4605 nothing blocks: fullscreen progress rail full-width opaque
+.92/10px over near lane -> inset slim 6px/.5 translucent; RPM
+instrument band opaque 16px -> 10px translucent; progress rail
+bg .85 -> .5; deck shadow -18px/.65 -> -6px/.35; Tesla flyby
+strip 56px -> 44px. Kept (makes sense): lane plates, dash/RPM
+read, tree staging, shift cue, 4-button deck. Test
+diag/test-v4605.js 8/8. Still not 5/5; screenshots gated.
