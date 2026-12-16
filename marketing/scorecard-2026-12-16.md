@@ -586,3 +586,13 @@ banner at staging, plates read, dash/RPM, tree staging,
 SHIFT cue, 4-button deck. Test diag/test-v5133.js 13/13.
 Still not 5/5; screenshots gated, owner phone verdict
 governs.
+
+v5157 nothing blocks: sting (opaque black fullscreen),
+attract root (opaque) + QR card (.96), theme cards
+(desert/chrome/blend opaque, future blur) audited. Now all
+translucent slim, blur off (attract/cycles + index belts).
+Kept (makes sense): sting reveal, attract idle, QR scan
+contrast, theme identity, plates read, dash/RPM, tree
+staging, SHIFT cue, 4-button deck. Test diag/test-v5157.js
+13/13. Still not 5/5; screenshots gated, owner phone verdict
+governs.

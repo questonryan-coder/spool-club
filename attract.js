@@ -145,7 +145,7 @@ function build(){
   root.id="attract";
   root.setAttribute("role","button");
   root.setAttribute("aria-label","Attract mode — tap to race");
-  root.style.cssText="position:fixed;inset:0;z-index:9999;background:#05070c;color:#e8ecf1;"+
+  root.style.cssText="position:fixed;inset:0;z-index:9999;background:rgba(5,7,12,.82);color:#e8ecf1; /* v5157 attract root translucent slim */"+
     "font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow:hidden;cursor:pointer;"+
     "display:none;user-select:none;-webkit-user-select:none;touch-action:manipulation";
   root.innerHTML=
@@ -159,7 +159,7 @@ function build(){
     '<div id="attract-slide" style="position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:15vh 16px 18vh;background:linear-gradient(180deg,rgba(10,20,48,.62),rgba(27,42,82,.52) 46%,rgba(20,26,36,.68) 78%,rgba(13,16,21,.78)) /* v5109 attract slide translucent slim, strip shows through */"></div>'+
     '<div style="position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;'+
       'gap:12px;padding:0 3vw 3vh;pointer-events:none">'+
-      '<div style="text-align:center;background:rgba(255,255,255,.96);border-radius:14px;padding:10px 10px 6px;color:#0b0f16">'+
+      '<div style="text-align:center;background:rgba(255,255,255,.92);border-radius:14px /* v5157 QR card translucent slim, scan contrast kept */;padding:10px 10px 6px;color:#0b0f16">'+
         '<img src="art/qr-spoolclub.png" alt="QR code for spoolclubcars.com" width="104" height="104" style="display:block;image-rendering:pixelated">'+
         '<div style="font-weight:800;font-size:12px;margin-top:4px">SCAN · RACE FREE</div>'+
         '<div style="font-size:11px;color:#445">spoolclubcars.com</div>'+

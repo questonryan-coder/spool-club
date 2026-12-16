@@ -1,0 +1,16 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),at=fs.readFileSync('attract.js','utf8'),cy=fs.readFileSync('cycles.js','utf8');
+ok(sw.includes('spoolclub-v5157'),'sw v5157');
+ok(idx.includes('v5157 nothing blocks: sting'),'index belt');
+ok(idx.includes('#sting{background:rgba(0,0,0,.82)!important}'),'sting translucent');
+ok(idx.includes('#attract{background:rgba(5,7,12,.82)!important}'),'attract root translucent');
+ok(idx.includes('#cy-card{backdrop-filter:none!important'),'theme blur off belt');
+ok(at.includes('v5157 attract root translucent slim'),'attract source');
+ok(at.includes('rgba(255,255,255,.92)'),'QR card translucent');
+ok((cy.match(/v5157 theme card translucent slim/g)||[]).length===3,'theme cards source x3');
+ok(cy.includes('v5157 future card blur off')&&!cy.includes('backdrop-filter:blur(8px)'),'future blur off source');
+ok(idx.includes('v5157 sting translucent slim'),'sting source');
+ok(idx.includes('#46536d')&&!idx.includes('#51576d'),'flood pole intact');
+ok(idx.includes('body.race-running #drag-scene>div:has(>#dt1){opacity:.16!important'),'tree ghost retained');
+ok(!/pink[- ]slip/i.test(idx.replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);
