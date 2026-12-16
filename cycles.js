@@ -298,7 +298,7 @@ function todayHTML(){ var n=(S.raceDays||{})[dayKey()]||0;
  return '<div class="cy-note">📆 TODAY: <b>'+n+' race'+(n===1?'':'s')+'</b>'+(n>=5?' — full session 🔥':n?' — keep rolling':' — first pass starts it')+'</div>'; }
 function consistencyHTML(){ var a=lifeAvg(),sd=lifeSd(); if(!a) return "";
  return '<div class="cy-note">🎯 LIFETIME CONSISTENCY: avg <b>'+a.toFixed(2)+'s</b>'+(sd!=null?' ±'+sd.toFixed(3)+'s':'')+(sd!=null&&sd<0.15?' — BRACKET MACHINE 🎯':'')+'</div>'; }
-function loop5HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v745, still rolling.</div>'; }
+function loop5HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v757, still rolling.</div>'; }
 /* v245 PASS LOG — last six slips + consistency, because brackets are won on repeatability */
 function passLogHTML(){
  var log=S.passLog||[];
@@ -1762,10 +1762,42 @@ function staleHTML(){ var rows=staleRows(),body;
  '<div class="cy-note" id="cy-stale-msg" aria-live="polite"></div>'; }
 function batch745HTML(){ return staleHTML(); }
 
+/* v746-v757 TRAP TRUTH — big mph, honest ET: is the top end paying? */
+function trapTruth(){ var log=(S.passLog||[]).filter(function(r){return r.mph>0;});
+ if(log.length<3) return null;
+ var byTrap=log.slice().sort(function(a,b){return b.mph-a.mph;});
+ var byEt=log.slice().sort(function(a,b){return a.et-b.et;});
+ var top=byTrap[0],quick=byEt[0];
+ var avgMph=log.reduce(function(a,r){return a+r.mph;},0)/log.length;
+ var avgEt=log.reduce(function(a,r){return a+r.et;},0)/log.length;
+ var fastLosses=log.filter(function(r){return !r.win&&r.mph>=avgMph;}).length;
+ var slowWins=log.filter(function(r){return r.win&&r.mph<avgMph;}).length;
+ var verdict;
+ if(top===quick) verdict="👑 Your fastest trap IS your quickest pass — top end and ET agree. That car is dialed.";
+ else if(top.et>avgEt) verdict="💨 Biggest mph came on a slower-than-average pass — power up top, time leaking early. Holeshot + first shifts are the leak.";
+ else verdict="⚖️ Trap and ET are close but not married — the quickest pass still has mph left in it.";
+ return {n:log.length,top:top,quick:quick,avgMph:avgMph,avgEt:avgEt,fastLosses:fastLosses,slowWins:slowWins,verdict:verdict}; }
+function trapTruthText(){ var t=trapTruth();
+ if(!t) return "SPOOL CLUB TRAP TRUTH\nLog 3 passes with trap speeds and the top end starts talking.\nRace me: spoolclubcars.com";
+ return "SPOOL CLUB TRAP TRUTH — "+t.n+" slips\nTop trap "+Math.round(t.top.mph)+" mph on a "+t.top.et.toFixed(2)+"s pass"+(t.top.car?" in "+t.top.car:"")+
+  "\nQuickest "+t.quick.et.toFixed(2)+"s @ "+Math.round(t.quick.mph)+" mph"+(t.quick.car?" in "+t.quick.car:"")+
+  "\nAverages: "+t.avgEt.toFixed(2)+"s @ "+Math.round(t.avgMph)+" mph\n"+t.verdict+"\nRace me: spoolclubcars.com"; }
+function trapTruthHTML(){ var t=trapTruth(),body;
+ if(!t) body='<div class="cy-note">Log 3 passes and this card checks whether your big trap speeds actually turn into quick ETs — or just look good losing.</div>';
+ else body='<div class="cy-note">🚀 Top trap: <b>'+Math.round(t.top.mph)+' mph</b> on a <b>'+t.top.et.toFixed(2)+'s</b> '+(t.top.win?'win':'loss')+(t.top.car?' in <b>'+esc(t.top.car)+'</b>':'')+'.</div>'+
+  '<div class="cy-note">⏱️ Quickest pass: <b>'+t.quick.et.toFixed(2)+'s @ '+Math.round(t.quick.mph)+' mph</b>'+(t.quick.car?' in <b>'+esc(t.quick.car)+'</b>':'')+' · averages <b>'+t.avgEt.toFixed(2)+'s @ '+Math.round(t.avgMph)+' mph</b>.</div>'+
+  '<div class="cy-note">Fast-but-lost (mph at/above average, still an L): <b>'+t.fastLosses+'</b> · slow-but-won: <b>'+t.slowWins+'</b>. Holeshots cash checks mph can\'t.</div>'+
+  '<div class="cy-note"><b>'+t.verdict+'</b></div>';
+ return '<hr style="border-color:#ff2ea6;margin:14px 0"><div class="cy-h" style="color:#ff2ea6">🚀 TRAP TRUTH</div>'+body+
+ '<button type="button" id="cy-traptruth-copy">COPY TRAP TRUTH</button>'+
+ '<button type="button" class="cy-go" id="cy-traptruth-race">🏁 MAKE MPH PAY</button>'+
+ '<div class="cy-note" id="cy-traptruth-msg" aria-live="polite"></div>'; }
+function batch757HTML(){ return trapTruthHTML(); }
+
 function cardHTML(){
  if(S.focus) return navHTML()+raceNightHTML()+nextHTML()+tonightHTML()+ladderHTML()+lifeHTML()+dailyGoalHTML()+focusHTML()+keysHTML()+loop5HTML();
  if(S.compact) return navHTML()+sec("ladder",tonightHTML()+ladderHTML())+lifeHTML()+todayHTML()+dailyGoalHTML()+bragHTML()+'<div class="cy-note">Compact mode — full card is one tap up top.</div>';
- return navHTML()+sec("look",themeHTML()+voteHTML())+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+sec("train",ttHTML()+dialHTML()+shiftHTML()+nitroHTML()+burnoutHTML())+sec("crew",crewHTML())+sec("wall",trophyHTML()+missionHTML()+goalsHTML()+milestoneHTML()+checkinHTML()+winnerHTML())+sec("log",passLogHTML()+rivalryHTML()+pbHTML()+weekHTML())+sec("coach",coachHTML()+calloutHTML()+predictHTML()+rematchHTML())+sec("ladder",ladderHTML()+tonightHTML()+fridayHTML())+nextHTML()+trackHTML()+chaseHTML()+chantHTML()+respectHTML()+coinHTML()+distHTML()+gradeHTML()+spotHTML()+calmHTML()+oathHTML()+qualHTML()+trapHTML()+planHTML()+formHTML()+momentumHTML()+pickHTML()+noteHTML()+focusHTML()+exportHTML()+resetHTML()+reactHTML()+winRateHTML()+scoutHTML()+spreadHTML()+trapTrendHTML()+rotationHTML()+owlHTML()+comebackHTML()+bestPassHTML()+pledgeHTML()+keysHTML()+photoHTML()+shiftGradeHTML()+burnGradeHTML()+nitroGradeHTML()+dialRecHTML()+loyaltyHTML()+streakHTML()+respect2HTML()+rematch2HTML()+targetHTML()+lifeHTML()+todayHTML()+consistencyHTML()+batch565HTML()+batch577HTML()+batch589HTML()+batch601HTML()+batch613HTML()+batch625HTML()+batch637HTML()+batch649HTML()+batch661HTML()+batch673HTML()+batch685HTML()+batch697HTML()+batch709HTML()+batch721HTML()+batch733HTML()+batch745HTML()+foldHTML("deep","📊 DEEP STATS — TAP TO OPEN",batch349HTML()+batch361HTML()+batch373HTML()+batch385HTML()+batch409HTML()+batch433HTML()+batch445HTML()+sessionWLHTML()+batch457HTML()+batch469HTML()+batch481HTML()+batch493HTML()+batch505HTML()+batch517HTML()+batch529HTML()+batch541HTML()+batch553HTML())+loop5HTML()+bigTextHTML()+bragHTML(); }
+ return navHTML()+sec("look",themeHTML()+voteHTML())+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+sec("train",ttHTML()+dialHTML()+shiftHTML()+nitroHTML()+burnoutHTML())+sec("crew",crewHTML())+sec("wall",trophyHTML()+missionHTML()+goalsHTML()+milestoneHTML()+checkinHTML()+winnerHTML())+sec("log",passLogHTML()+rivalryHTML()+pbHTML()+weekHTML())+sec("coach",coachHTML()+calloutHTML()+predictHTML()+rematchHTML())+sec("ladder",ladderHTML()+tonightHTML()+fridayHTML())+nextHTML()+trackHTML()+chaseHTML()+chantHTML()+respectHTML()+coinHTML()+distHTML()+gradeHTML()+spotHTML()+calmHTML()+oathHTML()+qualHTML()+trapHTML()+planHTML()+formHTML()+momentumHTML()+pickHTML()+noteHTML()+focusHTML()+exportHTML()+resetHTML()+reactHTML()+winRateHTML()+scoutHTML()+spreadHTML()+trapTrendHTML()+rotationHTML()+owlHTML()+comebackHTML()+bestPassHTML()+pledgeHTML()+keysHTML()+photoHTML()+shiftGradeHTML()+burnGradeHTML()+nitroGradeHTML()+dialRecHTML()+loyaltyHTML()+streakHTML()+respect2HTML()+rematch2HTML()+targetHTML()+lifeHTML()+todayHTML()+consistencyHTML()+batch565HTML()+batch577HTML()+batch589HTML()+batch601HTML()+batch613HTML()+batch625HTML()+batch637HTML()+batch649HTML()+batch661HTML()+batch673HTML()+batch685HTML()+batch697HTML()+batch709HTML()+batch721HTML()+batch733HTML()+batch745HTML()+batch757HTML()+foldHTML("deep","📊 DEEP STATS — TAP TO OPEN",batch349HTML()+batch361HTML()+batch373HTML()+batch385HTML()+batch409HTML()+batch433HTML()+batch445HTML()+sessionWLHTML()+batch457HTML()+batch469HTML()+batch481HTML()+batch493HTML()+batch505HTML()+batch517HTML()+batch529HTML()+batch541HTML()+batch553HTML())+loop5HTML()+bigTextHTML()+bragHTML(); }
 function paintCard(force){
  var db=document.getElementById("drag-body"); if(!db) return;
  var card=document.getElementById("cy-card");
@@ -1921,6 +1953,8 @@ function paintCard(force){
    var ckr=card.querySelector("#cy-clock-race"); if(ckr) ckr.addEventListener("click",function(){ var db=document.getElementById("drag-body"); if(db) db.scrollIntoView({behavior:S.reduceMotion?"auto":"smooth",block:"start"}); });
    var stc=card.querySelector("#cy-stale-copy"); if(stc) stc.addEventListener("click",function(){ var txt=staleText(),m=document.getElementById("cy-stale-msg"); if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){if(m)m.textContent="📋 Stale grudges copied, champ.";},function(){if(m)m.textContent=txt;}); else if(m)m.textContent=txt; });
    var str=card.querySelector("#cy-stale-race"); if(str) str.addEventListener("click",function(){ var db=document.getElementById("drag-body"); if(db) db.scrollIntoView({behavior:S.reduceMotion?"auto":"smooth",block:"start"}); });
+   var ttc=card.querySelector("#cy-traptruth-copy"); if(ttc) ttc.addEventListener("click",function(){ var txt=trapTruthText(),m=document.getElementById("cy-traptruth-msg"); if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){if(m)m.textContent="📋 Trap truth copied, champ.";},function(){if(m)m.textContent=txt;}); else if(m)m.textContent=txt; });
+   var ttr=card.querySelector("#cy-traptruth-race"); if(ttr) ttr.addEventListener("click",function(){ var db=document.getElementById("drag-body"); if(db) db.scrollIntoView({behavior:S.reduceMotion?"auto":"smooth",block:"start"}); });
    var nx=card.querySelector("#cy-next"); if(nx) nx.addEventListener("click",function(){ var db4=document.getElementById("drag-body"); if(db4) db4.scrollIntoView({behavior:"smooth",block:"start"}); });
    var ch=card.querySelector("#cy-chant"); if(ch) ch.addEventListener("click",function(){ S.chants=(S.chants||0)+1; save(); paintCard(true); try{ if(window.__spoolArcade&&window.__spoolArcade.chant) window.__spoolArcade.chant("win"); }catch(e){} });
    var rp=card.querySelector("#cy-respect"); if(rp) rp.addEventListener("click",function(){ S.respect=(S.respect||0)+1; save(); paintCard(true); });
@@ -1959,5 +1993,5 @@ if(!window.__cyKeys){ window.__cyKeys=true; document.addEventListener("keydown",
  else if(k==="t"){ applyTheme(THEMES[(new Date().getDate()+new Date().getMonth())%THEMES.length].id); paintCard(true); }
 }); }
 paintCard(false); setTimeout(function(){paintCard(false);},800);
-window.__spoolCycles={version:745,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
+window.__spoolCycles={version:757,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
 })();
