@@ -467,6 +467,39 @@ html{scroll-padding-top:76px}
  body.race-fs #drag-msg{grid-column:1/-1!important;width:100%!important;max-width:100%!important;min-width:0!important}
  body.race-fs #fs-exit{grid-column:1/-1!important;justify-self:end!important;margin:0!important;max-width:calc(100dvw - 20px)!important;box-sizing:border-box!important}
 }
+
+/* v175 Heritage Duel prominent + portrait finish one-screen above panel, EXIT whole, no slip scroll */
+#heritage-card{scroll-margin-top:88px}
+body.race-live #heritage-card{display:none!important}
+#result-exit{display:none;box-sizing:border-box;max-width:100%;white-space:nowrap;background:rgba(13,16,21,.92);border:1px solid #f5c542;color:#f5c542;font-weight:800;border-radius:10px;min-height:42px;padding:7px 16px;margin:0;cursor:pointer}
+body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
+@media (orientation:portrait){
+ body.race-result:not(.race-fs){overflow:hidden!important}
+ body.race-result:not(.race-fs) .sec:has(#drag-body){position:fixed!important;left:0!important;right:0!important;top:0!important;bottom:var(--cab-h)!important;z-index:95!important;margin:0!important;padding:0!important;overflow:hidden!important;max-width:none!important}
+ body.race-result:not(.race-fs) .sec:has(#drag-body)>h2{display:none!important}
+ body.race-result:not(.race-fs) .card:has(#drag-body){height:100%!important;box-sizing:border-box!important}
+ body.race-result:not(.race-fs) #drag-body{display:flex!important;flex-direction:column!important;height:100%!important;box-sizing:border-box!important;padding:max(8px,env(safe-area-inset-top)) 10px 8px!important;gap:6px!important;overflow:hidden!important;margin:0!important}
+ body.race-result:not(.race-fs) #drag-body>*{display:none!important;min-width:0!important;margin:0!important}
+ body.race-result:not(.race-fs) #drag-call{display:block!important;flex:none!important;min-height:0!important;font-size:13px!important;line-height:1.25!important}
+ body.race-result:not(.race-fs) #drag-scene{display:block!important;flex:0 0 clamp(92px,16dvh,185px)!important;height:auto!important;min-height:0!important;width:100%!important}
+ body.race-result:not(.race-fs) #drag-dash{display:flex!important;flex:none!important;padding:2px 12px!important;gap:8px!important;align-items:center!important}
+ body.race-result:not(.race-fs) #drag-dash svg{width:50px!important;height:auto!important}
+ body.race-result:not(.race-fs) #drag-mph{font-size:23px!important}
+ body.race-result:not(.race-fs) #result-exit{display:block!important;flex:none!important;align-self:flex-end!important}
+ body.race-result:not(.race-fs) #drag-msg{display:block!important;flex:1 1 auto!important;min-height:0!important;max-height:none!important;overflow:hidden!important;width:100%!important;font-size:12.5px!important;line-height:1.3!important;padding:0!important;margin:0!important}
+ body.race-result:not(.race-fs) #drag-msg .timeslip{padding:8px 11px 9px!important;margin:6px 0 0!important}
+ body.race-result:not(.race-fs) #drag-msg .timeslip table{font-size:12px!important}
+ body.race-result:not(.race-fs) #drag-msg .timeslip td{padding:1.5px 0!important}
+ body.race-result:not(.race-fs) #rematch-btn,body.race-result:not(.race-fs) #share-slip{min-height:40px!important;font-size:13.5px!important}
+}
+@media (orientation:portrait) and (max-height:720px){
+ /* v175 short phones: panel + scene yield so the whole slip fits, no scroll */
+ body.race-result:not(.race-fs){--cab-btn:50px;--cab-h:188px}
+ body.race-result:not(.race-fs) #drag-call,body.race-result:not(.race-fs) #drag-scene{display:none!important}
+ body.race-result:not(.race-fs) #drag-dash svg{display:none!important}
+ body.race-result:not(.race-fs) #drag-mph{font-size:20px!important}
+ body.race-result:not(.race-fs) #result-exit{min-height:38px!important}
+}
 </style>
 </head>
 <body>
@@ -498,7 +531,7 @@ html{scroll-padding-top:76px}
   <div id="ios-hint" style="display:none;text-align:right;color:var(--mut);font-size:12.5px;margin-top:6px">To install on iPhone: tap Share, then “Add to Home Screen”.</div>
 <div style="text-align:right;margin-top:8px"><button type="button" id="install-btn" style="display:none;background:linear-gradient(180deg,#5db1ff,#1663c7);color:#fff;font-weight:700;font-size:13.5px;min-height:44px;padding:6px 14px;border-radius:10px;margin-right:8px">📲 Install the app</button><button type="button" id="mute-btn" aria-label="Toggle sound" style="background:none;color:var(--mut);font-size:13px;min-height:44px;padding:4px 8px"></button></div>
  </header>
- <nav id="jumpbar" aria-label="Spool Club sections"><a href="#drop-card">Drop</a><a href="#battle">Battle</a><a href="#drag-body">Drag Strip</a><a href="#pricestreak-body">Price Streak</a><a href="#garage">Garage</a><a href="#pitcrew">Pit Crew</a><a href="#vault">Vault</a><a href="#clubhouse-store">🛍️ Shop</a><a href="#crew">⭐ Crew</a></nav>
+ <nav id="jumpbar" aria-label="Spool Club sections"><a href="#drop-card">Drop</a><a href="#battle">Battle</a><a href="#drag-body">Drag Strip</a><a href="#heritage-card">🏮 Heritage Duel</a><a href="#pricestreak-body">Price Streak</a><a href="#garage">Garage</a><a href="#pitcrew">Pit Crew</a><a href="#vault">Vault</a><a href="#clubhouse-store">🛍️ Shop</a><a href="#crew">⭐ Crew</a></nav>
 
  <section id="top3gear" aria-label="Top 3 gear">
   <h2>🏁 CLUB FAVORITES</h2>
@@ -639,8 +672,8 @@ html{scroll-padding-top:76px}
   <div id="sting-sub" style="color:#f5c542;letter-spacing:.14em;font-size:13px;margin-top:3px">IN YOUR GARAGE</div>
  </div>
 </div>
-<script src="cars.js?v=174"></script>
-<script src="physics.js?v=174"></script>
+<script src="cars.js?v=175"></script>
+<script src="physics.js?v=175"></script>
 <script>
 (function(){
  "use strict";
@@ -2111,16 +2144,22 @@ html{scroll-padding-top:76px}
    function btn(k,lab,sub){ var on=distKey===k; return '<button class="dist-btn" data-dist="'+k+'" style="flex:1;min-height:48px;border-radius:10px;cursor:pointer;font-weight:800;font-size:14px;border:1px solid '+(on?'#f5c542':'#2a3038')+';background:'+(on?'#2a2103':'#0d1015')+';color:'+(on?'#f5c542':'#9aa3ad')+'">'+lab+'<br><span style="font-size:10.5px;font-weight:600">'+sub+'</span></button>'; }
    return '<div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap">'+btn("8","1/8 MILE","launch + short gears")+btn("4","1/4 MILE","the real one · counts")+btn("2","1/2 MILE","top end + long burn")+btn("1","1 MILE","standing mile · top speed")+'</div>'+(distKey!=="4"?'<div style="font-size:12px;color:var(--mut);text-align:center;margin:-4px 0 10px">Practice distance — ladder, King, cup and daily coin count at the quarter only. Best ET per distance is kept.</div>':'');
   }
+  function heritageCardHTML(){
+   // v175 prominent: top of staging, always rendered (even first race), jumpbar-linked
+   var sky=anyCar("skyline2027"), rings='<span aria-hidden="true" style="display:inline-flex;gap:5px;vertical-align:middle;margin:0 6px">'+('<span style="width:13px;height:13px;border:3px solid #e5484d;border-radius:50%;box-shadow:0 0 8px rgba(229,72,77,.8)"></span>').repeat(4)+'</span>';
+   var h='<div id="heritage-card" style="background:linear-gradient(180deg,#101a30,#0d1015);border:2px solid #2e7cf6;border-radius:12px;margin-bottom:12px;text-align:left;overflow:hidden;box-shadow:0 8px 26px rgba(27,79,160,.45)">';
+   h+='<div style="display:flex;gap:0;align-items:stretch">';
+   if(sky&&sky.art) h+='<img loading="lazy" decoding="async" src="'+sky.art+'" alt="2027 Nissan Skyline \u2014 original club art" style="width:38%;max-width:200px;object-fit:cover;display:block">';
+   h+='<div style="flex:1;min-width:0;padding:10px 12px">';
+   h+='<div style="font-size:12px;letter-spacing:2px;color:#9fc6ff;font-weight:800">'+(di<=15?'🌟 LAUNCH SPOTLIGHT \u00b7 ':'')+'🏮 HERITAGE DUEL'+rings+'</div>';
+   h+='<div style="font-size:13.5px;color:var(--mut);margin-top:5px;line-height:1.4"><b style="color:#e8ecf1">Grandkid vs legend:</b> drive the <b style="color:#e8ecf1">2027 Skyline</b> (twin-turbo V6, real 6-speed manual, specs expected) against the <b style="color:#e8ecf1">R34 GT-R</b>. No ownership needed. <b style="color:#f5c542">Win daily +20 coins \u00b7 6MT perfect shifts +2 each.</b></div>';
+   h+='</div></div>';
+   h+='<div style="padding:0 10px 10px">'+(heritageMode?'<button id="heritage-exit" class="btn-pass" style="width:100%;min-height:48px;font-size:15px">\u2190 Leave the duel</button>':'<button id="heritage-btn" class="btn-collect" style="width:100%;min-height:52px;font-size:16px;background:linear-gradient(180deg,#5db1ff,#1b4fa0);color:#fff">🏮 HERITAGE DUEL \u2014 2027 vs R34</button>')+'</div>';
+   h+='</div>';
+   return h;
+  }
   function eventsPanelHTML(){
    var h="";
-   // v171 Heritage Duel: 2027 Skyline (grandkid) vs R34 (legend) + launch spotlight + 6MT bonus
-   var sky=anyCar("skyline2027"), leg=anyCar("r34"), rings='<span aria-hidden="true" style="display:inline-flex;gap:5px;vertical-align:middle;margin:0 6px">'+('<span style="width:13px;height:13px;border:3px solid #e5484d;border-radius:50%;box-shadow:0 0 8px rgba(229,72,77,.8)"></span>').repeat(4)+'</span>';
-   h+='<div style="background:linear-gradient(180deg,#101a30,#0d1015);border:1px solid #2e7cf6;border-radius:10px;padding:10px 12px;margin-top:10px;text-align:center">';
-   h+='<div style="font-size:11px;letter-spacing:2px;color:#9fc6ff;font-weight:800">'+(di<=15?'🌟 LAUNCH SPOTLIGHT · ':'')+'🏮 HERITAGE DUEL'+rings+'</div>';
-   if(sky&&sky.art) h+='<img loading="lazy" decoding="async" src="'+sky.art+'" alt="2027 Nissan Skyline — original club art" style="width:100%;max-width:340px;border-radius:8px;margin:8px auto 4px;display:block">';
-   h+='<div style="font-size:13px;color:var(--mut);margin:5px 0 8px"><b style="color:#e8ecf1">Grandkid vs legend:</b> drive the <b style="color:#e8ecf1">2027 Skyline</b> (twin-turbo V6, real 6-speed manual, specs expected) against the <b style="color:#e8ecf1">R34 GT-R</b> under the four rings. No ownership needed. <b style="color:#f5c542">6MT bonus: +2 coins per perfect shift</b>, paid at the stripe. Win the duel once a day: <b style="color:#f5c542">+20 coins</b>.</div>';
-   h+=heritageMode?'<button id="heritage-exit" class="btn-pass" style="width:100%;min-height:44px">← Leave the duel</button>':'<button id="heritage-btn" class="btn-collect" style="width:100%;min-height:44px;background:linear-gradient(180deg,#5db1ff,#1b4fa0);color:#fff">🏮 HERITAGE DUEL — 2027 vs R34</button>';
-   h+='</div>';
     // v174 Orbital Catch quest card
     var _os=orbitalStage(), _ost=["","Stage 1/3 — chord-catch the Starman flyby at burnout (every 3rd race). Trophy only: he stays in orbit.","Stage 2/3 — chord-catch Roadster 2.0 flying upside down mid-race (every 2nd run).","Stage 3/3 — THE PERFECT RUN: perfect launch + every shift PERFECT + perfect nitrous window + chord-catch the flyby (it comes every race now). Unlocks the drivable Roadster 2.0 HOVER secret machine.","COMPLETE — Roadster 2.0 is in your garage. Red button = thruster burst. Starman remains orbital."][_os];
     h+='<div style="background:linear-gradient(180deg,#1a1030,#0d1015);border:1px solid #f5c542;border-radius:10px;padding:10px 12px;margin-top:10px;text-align:center">';
@@ -2291,6 +2330,7 @@ html{scroll-padding-top:76px}
   function wireP3(){
    var hb=el("heritage-btn"); if(hb) hb.addEventListener("click",function(){ clr(); engStop(); kingMode=false; mkMode=false; loanerMode=false; cupMode=false; eventMode=false; shareMode=false; p2Mode=""; heritageMode=true; setDist("4"); pick=anyCar("skyline2027"); keepRival=false; phase="idle"; render("🏮 HERITAGE DUEL: the 2027 Skyline vs the R34 legend. Row the 6-speed — perfect shifts pay +2. Stage it."); var db=el("drag-body"); if(db) db.scrollIntoView({behavior:"smooth",block:"start"}); });
    var hx=el("heritage-exit"); if(hx) hx.addEventListener("click",function(){ clr(); engStop(); heritageMode=false; pick=mine[0]; keepRival=false; phase="idle"; render("Out of the duel — the four rings keep glowing."); });
+   var rx=el("result-exit"); if(rx) rx.addEventListener("click",function(){ clr(); engStop(); phase="idle"; document.body.classList.remove("race-result"); document.body.classList.remove("race-live"); document.body.classList.remove("race-finish-hold"); document.body.classList.remove("cab-inview"); render("Out of the race \u2014 stage another."); var db2=el("drag-body"); if(db2) db2.scrollIntoView({block:"start"}); }); /* v175 EXIT whole, always present at finish */
    var eb=el("event-btn"); if(eb) eb.addEventListener("click",function(){ clr(); engStop(); kingMode=false; mkMode=false; loanerMode=false; cupMode=false; shareMode=false; p2Mode=""; eventMode=true; setDist("4"); pick=eventFor(eventMonth()).hero; keepRival=false; phase="idle"; render("📅 "+eventFor(eventMonth()).name+": drive the "+esc(pick.name)+" up the 12-win ladder. Win "+(eventState().wins+1)+" of 12 is next."); });
    var ex=el("event-exit"); if(ex) ex.addEventListener("click",function(){ clr(); engStop(); eventMode=false; pick=mine[0]; keepRival=false; phase="idle"; render("Out of the event — your wins keep until the month ends."); });
    var gc2=el("ghost-copy"); if(gc2) gc2.addEventListener("click",function(){ var inp=el("ghost-code-out"); if(!inp) return; copyFallback(inp.value,gc2,"COPIED \u2713"); });
@@ -2317,7 +2357,7 @@ html{scroll-padding-top:76px}
    var lz=launchZone(pick);
    var optsList=mine.some(function(c){return c.id===pick.id;})?mine:[pick].concat(mine); var opts=optsList.map(function(c){ var be=bestET[c.id]; return '<option value="'+c.id+'"'+(c.id===pick.id?' selected':'')+'>'+esc(c.name)+' (0\u201360 '+effZero(c).toFixed(1)+'s'+(hasMonster(c)?' \u00b7 \u{1F47B} MONSTER — '+esc(monsterTech(c)[0]):(isAlpha(c)?' \u00b7 \u{1F451} ALPHA':(modStage(c.id)?(c.monster?' \u00b7 MAP '+modStage(c.id):' \u00b7 STG '+modStage(c.id)):'')))+((isElite(c.id)||isApex(c.id))?' \u00b7 '+(c.monster?'\u{1F47B} APEX':'\u2B50 ELITE'):'')+(be?' \u00b7 best '+be.toFixed(2)+'s':'')+')</option>'; }).join("");
    var myETe=etPerf(effZero(pick)), rivETe=etPerf(rival.zero)*rivalTuned;
-   var h='<div style="display:flex;gap:10px;align-items:stretch;margin-bottom:12px">';
+   var h=heritageCardHTML(); h+='<div id="drag-vs" style="display:flex;gap:10px;align-items:stretch;margin-bottom:12px">';
    h+='<div style="flex:1;background:#0d1015;border:1px solid #2e7cf6;border-radius:10px;padding:9px;text-align:center">'+(pick.art?'<img id="pick-art" src="'+pick.art+'" style="width:100%;max-width:150px;border-radius:7px;margin-bottom:6px">':'<div style="font-size:34px">\u{1F3CE}\uFE0F</div>')+'<div style="font-weight:700;font-size:14.5px">\u{1F7E6} '+esc(pick.name)+'</div><div style="font-size:12px;color:var(--mut)">'+esc(pick.engine)+'<br>'+pick.hp+' hp \u00b7 0\u201360 '+effZero(pick).toFixed(1)+'s \u00b7 top '+pick.top+' mph<br>'+(pick.monster?('Concept \u00bc \u2248 '+effET(pick).toFixed(2)+'s @ '+pick.trap+' mph'):('Real \u00bc \u2248 '+myETe.toFixed(2)+'s @ '+trapEst(effZero(pick))+' mph'))+(bestET[pick.id]?'<br>Your best: '+bestET[pick.id].toFixed(2)+'s'+(bestMPH[pick.id]?' @ '+bestMPH[pick.id].toFixed(0)+' mph':''):'')+'</div></div>';
    h+='<div style="align-self:center;font-weight:800;font-size:17px;color:var(--mut)">VS</div>';
    h+='<div style="flex:1;background:#0d1015;border:1px solid #e5484d;border-radius:10px;padding:9px;text-align:center">'+(rival.art?'<img src="'+rival.art+'" style="width:100%;max-width:150px;border-radius:7px;margin-bottom:6px">':'<div style="font-size:34px">\u{1F697}</div>')+'<div style="font-weight:700;font-size:14.5px">'+(p2Mode==="ghost"?"👻 YOUR GHOST \u00b7 ":(p2Mode==="wager"?"🪙 CHALLENGE \u00b7 ":(p2Mode==="streak"?"🔥 STREAK \u00b7 ":(p2Mode==="reg"?"⚔️ REGULATION \u00b7 ":(p2Mode==="barn"?"🏚️ BARN RIVAL \u00b7 ":(loanerMode?"🎲 LOANER \u00b7 ":(shareMode?"👻 FRIEND GHOST \u00b7 ":(eventMode?"📅 EVENT RIVAL \u00b7 ":(cupMode?"🏆 CUP RIVAL \u00b7 ":(mkMode?"\u{1F47B} MONSTER KING \u00b7 ":(kingMode?"\u{1F451} THE KING \u00b7 ":"\u{1F7E5} ")))))))))))+esc(rival.name)+'</div><div style="font-size:12px;color:var(--mut)">'+esc(rival.engine)+'<br>'+rival.hp+' hp \u00b7 0\u201360 '+rival.zero+'s \u00b7 top '+rival.top+' mph<br>'+(rival.monster?('Concept \u00bc \u2248 '+rival.et.toFixed(2)+'s @ '+rival.trap+' mph'):('Real \u00bc \u2248 '+rivETe.toFixed(2)+'s @ '+trapEst(rival.zero)+' mph'))+(rivalWeak()?'<br><span style="color:#ffb35c">'+rivalWeak().lab+' — '+rivalWeak().desc+'</span>':'')+(rivalTuned<1?'<br>\u{1F527} TUNED rival \u2014 your mods drew a quicker car':'')+'</div></div>';
@@ -2362,6 +2402,7 @@ html{scroll-padding-top:76px}
    h+='<div style="font-size:12px;color:var(--mut);margin-bottom:12px"><span id="drag-rpmlab">'+(pick.bike?'🏍️ WHEELIE LAUNCH ZONE \u2014 narrow! Center it for the perfect wheelie bonus, overcook it and you loop':'LAUNCH ZONE \u2014 hold your revs in the green, launch on green')+'</span></div></div>';
    h+='<div class="ctrlwrap"><div style="display:flex;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:700;color:var(--mut);margin-bottom:3px"><span id="ctrl-label">🎛️ SPACE/↑ SHIFT · N/→ NITROUS</span><span id="ctrl-val"></span></div>';
    h+='<div style="position:relative;height:14px;background:#0d1015;border:1px solid #232833;border-radius:8px;overflow:hidden;margin-bottom:10px"><div id="ctrl-zone" style="position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,rgba(245,197,66,.65) 0 6px,rgba(245,197,66,.2) 6px 12px);display:none"></div><div id="ctrl-fill" style="height:100%;width:0%;background:#2a3038;transition:width .08s linear"></div></div></div>';
+   h+='<button id="result-exit" type="button">✕ EXIT RACE</button>';
    h+='<div id="drag-msg" aria-live="polite" style="text-align:center;min-height:24px;font-size:15.5px;margin-bottom:12px">'+(msg||'')+'</div>';
    h+='<button id="drag-btn" class="btn-collect" style="width:100%" aria-label="SHIFT — amber arcade button: stage, burnout, launch, shift gears">\u{1F3C1} STAGE IT</button>';
    h+='<button id="nos-btn" class="btn-collect" style="width:100%;margin-top:8px;background:linear-gradient(180deg,#ff9d5c,#d63a3a);display:none" aria-label="NITROUS — red arcade button: one shot, fire in the orange window">\u{1F525} NITROUS \u2014 one shot, fire in the orange window</button>';
@@ -2527,6 +2568,7 @@ html{scroll-padding-top:76px}
   }
   function resultStage(delayMs){ /* v160 post-race scene alive; v167 scroll delayed so the stripe crossing is seen before the slip */
    var _go=function(){ requestAnimationFrame(function(){ requestAnimationFrame(function(){
+    if(window.matchMedia("(orientation:portrait)").matches&&!document.body.classList.contains("race-fs")){ var _dm=el("drag-msg"); if(_dm) _dm.scrollTop=0; return; } /* v175 fixed one-screen result above panel */
     if(window.matchMedia("(orientation:portrait)").matches){ var _fit=function(){ if(!document.body.classList.contains("race-result"))return; var dm=el("drag-msg"); if(!dm)return; dm.scrollTop=0; var r=dm.getBoundingClientRect(), want=88; if(Math.abs(r.top-want)>4) window.scrollBy(0,r.top-want); }; _fit(); setTimeout(_fit,120); setTimeout(_fit,420); setTimeout(_fit,850); setTimeout(_fit,1500); } /* v173 portrait: slip top presented immediately and pinned, never auto-clears to Price Streak */
     else { var sc=el("drag-scene"); if(sc) sc.scrollIntoView({block:"start",behavior:"auto"}); }
     startCanvas(); camPlace();
@@ -2543,7 +2585,7 @@ html{scroll-padding-top:76px}
     else { rows.push([sp2[1],((P.spEst&&P.spEst[sp2[1]])?"~":"")+f(P.sp[sp2[1]],2)+"s",((R.spEst&&R.spEst[sp2[1]])?"~":"")+f(R.sp[sp2[1]],2)+"s"]); if(sp2[1]==="1/8") rows.push(["1/8 MPH",f(P.spM["1/8"],0),f(R.spM["1/8"],0)]); }
    });
    rows.push(["MARGIN",(win?"+":"\u2212")+mov.toFixed(3)+"s",(win?"\u2212":"+")+mov.toFixed(3)+"s"]);
-   var s='<div style="background:#f4f1e8;color:#191919;border-radius:8px;padding:13px 15px 22px;margin:12px 0 22px;font-family:ui-monospace,Menlo,Consolas,monospace;text-align:left;box-shadow:0 4px 18px rgba(0,0,0,.4);border-left:3px dashed #b9b2a0;border-right:3px dashed #b9b2a0">';
+   var s='<div class="timeslip" style="background:#f4f1e8;color:#191919;border-radius:8px;padding:13px 15px 22px;margin:12px 0 22px;font-family:ui-monospace,Menlo,Consolas,monospace;text-align:left;box-shadow:0 4px 18px rgba(0,0,0,.4);border-left:3px dashed #b9b2a0;border-right:3px dashed #b9b2a0">';
    s+='<div style="text-align:center;font-weight:800;letter-spacing:1px;font-size:min(13px,3.3vw);white-space:nowrap;border-bottom:2px dashed #999;padding-bottom:6px;margin-bottom:8px">SPOOL CLUB \u00b7 TIMESLIP \u00b7 '+distLab()+'</div>';
    s+='<table style="width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed"><colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup><tr><td></td><td style="font-weight:700">YOU<br><span style="font-weight:400;font-size:11.5px">'+esc(pick.name)+'</span></td><td style="font-weight:700;text-align:right">RIVAL<br><span style="font-weight:400;font-size:11.5px">'+esc(rival.name)+'</span></td></tr>';
    rows.forEach(function(r){ s+='<tr><td style="color:#555;padding:2.5px 0">'+r[0]+'</td><td style="padding:2.5px 0">'+r[1]+'</td><td style="text-align:right;padding:2.5px 0">'+r[2]+'</td></tr>'; });
@@ -3369,7 +3411,7 @@ html{scroll-padding-top:76px}
 
 <script>
 // PWA: service worker + install prompt
-if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=174").then(function(r){r.update();}).catch(function(){}); }); }
+if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=175").then(function(r){r.update();}).catch(function(){}); }); }
 var deferredPrompt = null;
 window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredPrompt = e; var b = document.getElementById("install-btn"); if (b) b.style.display = "inline-block"; });
 window.addEventListener("appinstalled", function(){ var b = document.getElementById("install-btn"); if (b) b.style.display = "none"; });
@@ -3381,16 +3423,16 @@ document.addEventListener("DOMContentLoaded", function(){
   if (isIOS && !standalone) { var h = document.getElementById("ios-hint"); if (h) h.style.display = "block"; }
 });
 </script>
-<script src="cloudsave.js?v=174"></script>
-<script src="leaderboard.js?v=174"></script>
-<script src="attract.js?v=174"></script>
-<script src="polish.js?v=174"></script>
-<script src="racefs.js?v=174"></script>
-<script src="xbox.js?v=174"></script>
-<script src="music.js?v=174"></script>
-<script src="sfx.js?v=174"></script>
-<script src="device.js?v=174"></script>
-<script src="store.js?v=174"></script>
-<script src="panel.js?v=174"></script>
+<script src="cloudsave.js?v=175"></script>
+<script src="leaderboard.js?v=175"></script>
+<script src="attract.js?v=175"></script>
+<script src="polish.js?v=175"></script>
+<script src="racefs.js?v=175"></script>
+<script src="xbox.js?v=175"></script>
+<script src="music.js?v=175"></script>
+<script src="sfx.js?v=175"></script>
+<script src="device.js?v=175"></script>
+<script src="store.js?v=175"></script>
+<script src="panel.js?v=175"></script>
 </body>
 </html>
