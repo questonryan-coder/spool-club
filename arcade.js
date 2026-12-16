@@ -85,6 +85,29 @@ function taunt(rivalName){
  var ix=(S.tauntIx=(S.tauntIx||0)+1); save();
  return "😤 "+name.toUpperCase()+" "+voice[ix%voice.length];
 }
+
+/* v3565 characters: every rival car has a driver persona — title,
+   catchphrase when they win, catchphrase when they lose. Deterministic
+   per car: same rival, same character, every visit. Hero cars get the
+   same treatment via character() on the pick. */
+var PERSONAS=[
+ {title:"THE SHOWOFF",win:"“Told you. Frame the slip.”",lose:"“Rematch. Now. I wasn't ready.”"},
+ {title:"THE ICEBOX",win:"“As calculated.”",lose:"“...Run it back.”"},
+ {title:"THE PROFESSOR",win:"“Physics sends its regards.”",lose:"“Interesting. Adjusting variables.”"},
+ {title:"THE STREET KING",win:"“My strip. My rules. My slip.”",lose:"“You got lucky on my strip.”"},
+ {title:"THE GHOST",win:"“You never saw me leave.”",lose:"“Even ghosts blink sometimes.”"},
+ {title:"THE BOOST ADDICT",win:"“MORE BOOST. ALWAYS MORE BOOST.”",lose:"“I need a bigger turbo. And a rematch.”"}
+];
+function character(name){
+ var n=String(name||"RIVAL"),h=0;
+ for(var i=0;i<n.length;i++) h=(h*31+n.charCodeAt(i))>>>0;
+ var p=PERSONAS[h%PERSONAS.length];
+ return {name:n,title:p.title,winLine:p.win,loseLine:p.lose,voice:h%VOICES.length};
+}
+function verdict(name,playerWon){
+ var c=character(name);
+ return "<br><span style='font-size:13.5px'>🎭 <b>"+esc(c.name.toUpperCase())+" · "+c.title+"</b> — "+esc(playerWon?c.loseLine:c.winLine)+"</span>";
+}
 function qualifies(et){
  if(!(et>0)) return false;
  if(S.scores.length<10) return true;
@@ -215,7 +238,7 @@ function flowTick(){
  if(flow==="continue"&&!contTimer){ contN=12; contEl.classList.add("on");
   contEl.textContent="CONTINUE? "+contN+" · SHIFT = REMATCH";
   contTimer=setInterval(function(){ contN--;
-   if((document.body.getAttribute("data-arcade-screen")||"home")!=="home"||(!document.body.classList.contains("race-result")&&!document.body.classList.contains("race-done"))){ stopCont(); return; } /* v3541 CONTINUE dies on any screen change */
+   if((document.body.getAttribute("data-arcade-screen")||"home")!=="home"||(!document.body.classList.contains("race-result")&&!document.body.classList.contains("race-done"))){ stopCont(); return; } /* v3565 CONTINUE dies on any screen change */
    if(contN<=0){ stopCont(); var x=document.getElementById("fs-exit")||document.getElementById("result-exit"); if(x)x.click(); return; }
    contEl.textContent="CONTINUE? "+contN+" · SHIFT = REMATCH"; },1000); }
  if(flow!=="continue"){ if(contTimer)stopCont(); contEl.classList.remove("on"); }
@@ -224,8 +247,8 @@ function stopCont(){ if(contTimer)clearInterval(contTimer); contTimer=0; contEl.
 /* v3469 CONTINUE ends: no interaction reset (capture clicks reset it to 11 forever); SHIFT rematch / MENU buttons remain the exits */
 if(window.MutationObserver) new MutationObserver(flowTick).observe(document.body,{attributes:true,attributeFilter:["class","data-arcade-screen"],childList:true,subtree:false});
 flowTick();
-window.__spoolArcade={version:3541,state:function(){ return JSON.parse(JSON.stringify(S)); },
- taunt:taunt,combo:combo,chant:chant,finish:finish,ceremony:ceremony,
+window.__spoolArcade={version:3565,state:function(){ return JSON.parse(JSON.stringify(S)); },
+ taunt:taunt,character:character,verdict:verdict,combo:combo,chant:chant,finish:finish,ceremony:ceremony,
  qualifies:qualifies,tableHTML:tableHTML,tesla:tesla,
  scores:function(){ return S.scores.slice(); }};
 })();
