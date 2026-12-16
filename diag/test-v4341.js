@@ -1,0 +1,10 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),at=fs.readFileSync('attract.js','utf8');
+ok(sw.includes('spoolclub-v4341'),'sw v4341');
+ok(idx.includes('v4341 tree lens white-hot radial'),'race tree lens');
+ok(idx.includes("lit?'radial-gradient(circle at 38% 34%"),'lens gradient');
+ok(at.includes('v4341 attract tree lens halo'),'attract tree halo');
+ok(at.includes('col+"00"'),'halo alpha 0 edge');
+ok(idx.includes('attract.js?v=4341')&&sw.includes('attract.js?v=4341'),'attract cache bust');
+ok(!/pink[- ]slip/i.test(idx.replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

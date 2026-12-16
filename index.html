@@ -3588,7 +3588,7 @@ body.race-fs.race-result #drag-msg .timeslip td,body.race-fs.race-done #drag-msg
    var mkx=el("mk-exit"); if(mkx) mkx.addEventListener("click",function(){ clr(); engStop(); mkMode=false; keepRival=false; phase="idle"; render("Standard races. The Monster King waits beyond the King."); });
 
   }
-  function setDot(id,color){ var d=el(id); if(d){ d.style.background=color; d.style.boxShadow='0 0 10px '+color; } }
+  function setDot(id,color){ var d=el(id); if(d){ var lit=color!=='#262b33'; d.style.background=lit?'radial-gradient(circle at 38% 34%,#fffbe8 0%,'+color+' 42%,'+color+' 72%,rgba(0,0,0,.55) 100%)':color; d.style.boxShadow=lit?'0 0 18px 4px '+color+',0 0 42px 10px '+color+'66,inset 0 1px 2px rgba(255,255,255,.8)':'0 0 0 2px #05070d,inset 0 1px 2px rgba(255,255,255,.35)'; } } /* v4341 tree lens white-hot radial + halo, target glowing bulbs */
   function oscLoop(){
    if(phase!=="burnout"&&phase!=="tree1"&&phase!=="tree2"&&phase!=="tree3"&&phase!=="greenwait") return;
    needle += oscDir*1.7; if(needle>=100){ needle=100; oscDir=-1; } if(needle<=18){ needle=18; oscDir=1; }
@@ -4590,7 +4590,7 @@ document.addEventListener("DOMContentLoaded", function(){
 </script>
 <script src="cloudsave.js?v=4269"></script>
 <script src="leaderboard.js?v=289"></script>
-<script src="attract.js?v=4269"></script>
+<script src="attract.js?v=4341"></script>
 <script src="polish.js?v=289"></script>
 <script src="racefs.js?v=4269"></script>
 <script src="xbox.js?v=4269"></script>

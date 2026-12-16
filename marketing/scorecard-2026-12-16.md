@@ -269,3 +269,10 @@ note) and gravity sank smoke into lane. Fix both draw loops
 (sideways + rear-chase): grow>0 smoke = radial gradient alpha 0 at
 edge, buoyancy vy-34/-26 rises; sparks stay solid/fall. Test
 diag/test-v4317.js 7/7. Recapture + owner phone owed; gated.
+
+## v4341 glowing tree lenses — still NOT 5/5
+Live flip v4317 verified. Tree bulbs were flat DOM dots / flat attract
+circles; target has big glowing lenses. Race setDot: white-hot radial
+lens + double halo, unlit reset clean. Attract bulbs: radial halo
+alpha 0 edge + lens gradient, correct amber/green/red order. Test
+diag/test-v4341.js 7/7. Recapture + owner phone owed; gated.
