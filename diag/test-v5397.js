@@ -1,0 +1,20 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),ps=fs.readFileSync('pinkslip.js','utf8'),pn=fs.readFileSync('panel.js','utf8');
+ok(sw.includes('spoolclub-v5397'),'sw v5397');
+ok(ps.includes('body.ps-active.race-live,body.ps-active.race-result'),'bracket backdrop scoped source');
+ok(!ps.includes('"body.race-live,body.race-result{background:#070312}"'),'unconditional bracket backdrop gone');
+ok(['blue','black','amber','red'].every(x=>ps.includes('body.ps-active .cab-'+x)),'bracket buttons scoped source');
+ok(!/"\.cab-(blue|black|amber|red)\{/.test(ps),'no unconditional bracket button recolor');
+ok(ps.includes('body.ps-active #cab-panel::after'),'bracket deck frame scoped');
+ok(idx.includes('body:not(.ps-active) .cab-amber')&&idx.includes('#ffeba8'),'normal amber SHIFT restored belt');
+ok(idx.includes('body:not(.ps-active) .cab-red')&&idx.includes('#ffa294'),'normal red NITROUS restored belt');
+ok(pn.includes('.cab-amber')&&pn.includes('#f5a623'),'panel normal colors intact');
+ok(ps.includes('box-shadow:0 0 14px var(--ps-glow')&&ps.includes('box-shadow:3px 3px 0'),'staging shadows slim source');
+ok(idx.includes('.ps-dial{background:radial-gradient(circle at 50% 40%,rgba(26,34,51,.82)'),'dial translucent belt');
+ok(idx.includes('pinkslip.js?v=5397')&&sw.includes('pinkslip.js?v=5397'),'cache-bust pinkslip v5397');
+ok(idx.includes('#46536d')&&!idx.includes('#53976d'),'flood pole intact');
+ok(idx.includes('body.race-running #drag-scene>div:has(>#dt1){opacity:.16!important'),'tree ghost retained');
+let d=0,nested=0;for(const m of idx.matchAll(/<\/?style\b[^>]*>/g)){if(m[0].startsWith('</'))d--;else{if(d)nested++;d++;}}
+ok(d===0&&nested===0,'style tags balanced');
+ok(!/pink[- ]slip/i.test(idx.replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

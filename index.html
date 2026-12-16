@@ -1227,6 +1227,20 @@ body.ps-active #cab-panel{background:linear-gradient(180deg,rgba(26,11,46,.88),r
 #spool-tut{box-shadow:0 4px 12px rgba(0,0,0,.28)!important}
 #dev-banner{box-shadow:0 4px 12px rgba(0,0,0,.28)!important}
 body.cy-future #ps-card{background:rgba(255,255,255,.82)!important}
+/* v5397 nothing blocks: bracket backdrop/buttons scoped to ps-active (were recoloring every race), staging shadows slim */
+body.ps-active.race-live,body.ps-active.race-result{background:#070312!important}
+body.ps-active #cab-panel::after{border-color:rgba(55,230,255,.35)!important}
+body.ps-active .cab-blue{background:radial-gradient(circle at 36% 28%,#ffffff,#c9d4e2 55%,#7d8aa0)!important;color:#2a3342!important}
+body.ps-active .cab-black{background:radial-gradient(circle at 38% 30%,#1c3a4a,#0a1622 55%,#04090f)!important;color:#37e6ff!important}
+body.ps-active .cab-amber{background:radial-gradient(circle at 36% 28%,#ffb3a7,#e83a2e 55%,#8f1408)!important;color:#fff!important}
+body.ps-active .cab-red{background:radial-gradient(circle at 36% 28%,#8fd0ff,#1e7fe0 55%,#0b3d8f)!important;color:#eaf6ff!important}
+body:not(.ps-active) .cab-blue{background:radial-gradient(circle at 36% 28%,#8fd0ff,#1e7fe0 55%,#0b4d8f)!important;color:#eaf6ff!important}
+body:not(.ps-active) .cab-black{background:radial-gradient(circle at 38% 30%,#5a6474,#232833 55%,#0a0d13)!important;color:#fff!important}
+body:not(.ps-active) .cab-amber{background:radial-gradient(circle at 36% 28%,#ffeba8,#f5a623 55%,#b96a00)!important;color:#2a1800!important}
+body:not(.ps-active) .cab-red{background:radial-gradient(circle at 38% 30%,#ffa294,#e83a2e 55%,#8f1408)!important;color:#fff!important}
+.ps-portrait{box-shadow:0 0 14px var(--ps-glow,rgba(255,46,166,.35))!important}
+.ps-bubble{box-shadow:3px 3px 0 var(--ps-accent,#ff2ea6)!important}
+.ps-dial{background:radial-gradient(circle at 50% 40%,rgba(26,34,51,.82),rgba(5,7,13,.78))!important}
 </style></head>
 <body>
 <a class="skip-link" href="#drop-card" data-goto="drop">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
@@ -4737,7 +4751,7 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="device.js?v=5373"></script>
 <script src="store.js?v=5109"></script>
 <script src="panel.js?v=5373"></script>
-<script src="pinkslip.js?v=5373"></script>
+<script src="pinkslip.js?v=5397"></script>
 <script src="cycles.js?v=5373"></script>
 <script src="showroom.js?v=4269"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */

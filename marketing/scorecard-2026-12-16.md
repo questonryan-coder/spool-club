@@ -701,3 +701,15 @@ sense): bracket identity, 4-button deck opaque buttons,
 plates, dash/RPM, tree staging/ghost racing, SHIFT cue.
 Test diag/test-v5373.js. Still not 5/5; screenshots
 gated, owner phone verdict governs.
+
+v5397 nothing blocks: Crew Bracket CSS leaked outside
+bracket — unconditional purple-black race backdrop,
+cabinet button recolors (SHIFT red / NITROUS blue),
+and deck frame applied to every race. Now scoped to
+ps-active (pinkslip source + index belt restoring normal
+blue/black/amber/red outside bracket); staging portrait/
+bubble shadows slim, dial translucent. Kept (makes
+sense): bracket identity in bracket, 4 opaque buttons,
+plates, dash/RPM, tree staging/ghost racing, SHIFT cue.
+Test diag/test-v5397.js 16/16. Still not 5/5;
+screenshots gated, owner phone verdict governs.
