@@ -300,7 +300,7 @@ function imgFor(car){
   var fb2=imgCache[fbSrc];
   return (fb2.complete&&fb2.naturalWidth)?fb2:im;
 }
-function preloadCard(){ var m=CARD[cardIdx%CARD.length]; var a=byId(m.a),b=byId(m.b); if(a)imgFor(a); if(b)imgFor(b); } /* v3397 preload next matchup only, not all 16 cars */
+function preloadCard(){ var m=CARD[cardIdx%CARD.length]; var a=byId(m.a),b=byId(m.b); if(a)imgFor(a); if(b)imgFor(b); } /* v3409 preload next matchup only, not all 16 cars */
 function nextRace(){
   if(state==="off" && !root) return;
   state="race"; clearTimers();

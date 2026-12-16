@@ -12,16 +12,23 @@ var S=load();
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
 var ROUNDS=[
- {name:"QUARTER FINAL",driver:"MIA “BOOST” REYES",crew:"NEON CREW",taunt:"YOU BRING THAT TO MY TRACK??"},
- {name:"SEMI FINAL",driver:"DEX “DIAL-IN” PARK",crew:"SLIP SYNDICATE",taunt:"I CALLED MY ET. YOU'RE ALREADY BEAT."},
- {name:"THE FINAL",driver:"RICKY “SLIP” VALDEZ",crew:"TURBO KING",taunt:"I'M TAKING YOUR SLIP AND YOUR PRIDE!"}
+ {name:"QUARTER FINAL",driver:"MIA “BOOST” REYES",crew:"NEON CREW",style:"All boost, all bravado — sprays early and dares you to follow",weak:"Early spray: stay close, her nitrous coughs mid-track",
+  taunts:["YOU BRING THAT TO MY TRACK??","BOOST IS A PERSONALITY. MINE'S LOUDER.","CATCH ME IF YOUR TURBOS WAKE UP!"],
+  winLine:"Mia: “Okay. Okay! Run it back sometime, champ.”",loseLine:"Mia: “Told you. My track, my slip.”"},
+ {name:"SEMI FINAL",driver:"DEX “DIAL-IN” PARK",crew:"SLIP SYNDICATE",style:"A calculator with a helmet — same ET every pass, ice cold",weak:"Lazy top end: punish his shifts after half-track",
+  taunts:["I CALLED MY ET. YOU'RE ALREADY BEAT.","VARIANCE IS FOR OTHER PEOPLE.","MY SLIP IS PRINTED. YOURS IS A DRAFT."],
+  winLine:"Dex: “...Recalculating. That was not in the model.”",loseLine:"Dex: “As computed. Precisely as computed.”"},
+ {name:"THE FINAL",driver:"RICKY “SLIP” VALDEZ",crew:"TURBO KING",style:"The king of the bracket — elite tree, no stumbles, full song",weak:"No weakness on paper. Beat him on reaction or don't beat him",
+  taunts:["I'M TAKING YOUR SLIP AND YOUR PRIDE!","THREE ROUNDS TO ME. ONE ROUND HOME.","KINGS DON'T CHASE. THEY COLLECT."],
+  winLine:"Ricky: “Take the slip. You earned the crown tonight.”",loseLine:"Ricky: “The bracket stays mine. Come back hungrier.”"}
 ];
 function round(){ return ROUNDS[Math.min(S.round,2)]; }
+function tauntFor(r){ var t=r.taunts||[r.taunt]; return t[(((S.night||1)-1)+S.round)%t.length]; } /* v3409 rotating taunts: fresh mouth every night */
 
 var css=[
 "body.race-live,body.race-result{background:#070312}",
 "#ps-banner{position:fixed;top:0;left:0;right:0;z-index:98;display:none;align-items:center;justify-content:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 4px) 10px 4px;pointer-events:none;font-weight:900;font-style:italic;letter-spacing:.04em}",
-"body.ps-active.race-live #ps-banner,body.ps-active.race-result #ps-banner{display:flex}" /* v3397 bracket overlays only when bracket entered */,
+"body.ps-active.race-live #ps-banner,body.ps-active.race-result #ps-banner{display:flex}" /* v3409 bracket overlays only when bracket entered */,
 "#ps-banner .ps-title{color:#ff2ea6;font-size:clamp(15px,4.2vw,26px);text-shadow:0 0 14px rgba(255,46,166,.9),0 2px 0 #000;white-space:nowrap}",
 "#ps-banner .ps-sub{color:#37e6ff;font-size:clamp(10px,2.6vw,14px);text-shadow:0 0 10px rgba(55,230,255,.8),0 2px 0 #000;white-space:nowrap}",
 "#ps-banner .ps-logo{font-size:clamp(13px,3.4vw,20px);color:#e8ecf1;text-shadow:0 2px 0 #000}",
@@ -34,9 +41,9 @@ var css=[
 "@keyframes psPop{0%{transform:scale(.7) rotate(2deg)}100%{transform:scale(1) rotate(-1deg)}}",
 "#ps-tune{position:fixed;z-index:98;left:10px;bottom:calc(var(--cab-h,150px) + 10px);display:none;background:rgba(5,10,20,.88);border:2px solid #37e6ff;border-radius:12px;padding:7px 10px;color:#c8f6ff;font-size:12px;font-weight:800;line-height:1.5;pointer-events:none;box-shadow:0 0 16px rgba(55,230,255,.45)}",
 "#ps-tune b{color:#ff2ea6;letter-spacing:.08em}",
-"body.ps-active.ps-staging #ps-tune{display:block}" /* v3397 tuning pre-race only, gone at launch */,
+"body.ps-active.ps-staging #ps-tune{display:block}" /* v3409 tuning pre-race only, gone at launch */,
 "@media(max-width:640px) and (orientation:portrait){#ps-tune{display:none!important}}",
-"@media(orientation:landscape) and (max-height:600px){#ps-banner{top:2px;left:50%;right:auto;transform:translateX(-50%);max-width:44vw;background:rgba(10,4,24,.88);border:1px solid rgba(255,46,166,.65);border-radius:999px;padding:3px 14px}#ps-banner .ps-logo,#ps-banner .ps-sub{display:none}#ps-banner .ps-title{font-size:16px}#ps-taunt{top:86px;right:10px;max-width:32vw;font-size:14px;padding:8px 10px}#ps-tune{left:10px;bottom:calc(var(--cab-h,150px) + 122px);font-size:11px;line-height:1.4;padding:6px 9px;max-width:30vw}}" /* v3397 landscape: banner between lane plates, taunt under lane 2, tune above dash */,
+"@media(orientation:landscape) and (max-height:600px){#ps-banner{top:2px;left:50%;right:auto;transform:translateX(-50%);max-width:44vw;background:rgba(10,4,24,.88);border:1px solid rgba(255,46,166,.65);border-radius:999px;padding:3px 14px}#ps-banner .ps-logo,#ps-banner .ps-sub{display:none}#ps-banner .ps-title{font-size:16px}#ps-taunt{top:86px;right:10px;max-width:32vw;font-size:14px;padding:8px 10px}#ps-tune{left:10px;bottom:calc(var(--cab-h,150px) + 122px);font-size:11px;line-height:1.4;padding:6px 9px;max-width:30vw}}" /* v3409 landscape: banner between lane plates, taunt under lane 2, tune above dash */,
 /* concept cabinet: SELECT silver, UP/DOWN cyan-black, SHIFT red H, NITROUS blue */
 "#cab-panel{background:repeating-linear-gradient(45deg,rgba(255,46,166,.05) 0 6px,transparent 6px 12px),linear-gradient(180deg,#1a0b2e 0%,#0d0618 55%,#05030c 100%)!important;border-top:3px solid #ff2ea6!important;box-shadow:0 -14px 34px rgba(0,0,0,.6),0 -2px 26px rgba(255,46,166,.55),inset 0 1px 0 rgba(255,255,255,.18)!important}",
 "#cab-panel::after{border-color:rgba(55,230,255,.35)!important}",
@@ -77,7 +84,7 @@ function paintBanner(){
  banner.innerHTML='<span class="ps-logo">'+(window.SpoolLogo?SpoolLogo.html():"SPOOL CLUB")+'</span>'+
   '<span class="ps-title">🏁 PINK-SLIP BRACKET</span>'+
   '<span class="ps-sub">'+(S.active?esc(r.name)+" · NIGHT "+S.night+" · POT "+S.pot+(STORE?" SLIPS":" COINS"):"WINNER TAKES THE SLIP")+'</span>';
- tauntEl.innerHTML="“"+esc(r.taunt).replace(/TRACK|SLIP|ET/g,function(m){return "<b>"+m+"</b>";})+"”"+
+ tauntEl.innerHTML="“"+esc(tauntFor(r)).replace(/TRACK|SLIP|ET|BOOST|KINGS/g,function(m){return "<b>"+m+"</b>";})+"”"+
   '<span class="ps-driver">'+esc(r.driver)+" · "+esc(r.crew)+"</span>";
 }
 function paintTune(){
@@ -95,9 +102,10 @@ function cardHTML(){
  h+='<div class="ps-ladder">'+ROUNDS.map(function(x,i){
    return '<span class="ps-rung'+(S.active&&i===S.round?" on":(S.active&&i<S.round?" done":""))+'">'+esc(x.name)+"<br>"+esc(x.driver.split(" ")[0])+"</span>";
  }).join("")+"</div>";
+ h+='<div class="ps-note">🔍 <b>Scout — '+esc(r.driver)+':</b> '+esc(r.style)+'.<br>⚠️ '+esc(r.weak)+'.</div>'; /* v3409 rival personality behind the pink door, never on the strip */
  if(S.active){
   h+='<div class="ps-note"><b style="color:#ffd23f">'+esc(r.name)+" · NIGHT "+S.night+"</b> — pot <b>"+S.pot+(STORE?" slips":" coins")+"</b>. Win to advance, win the Final to take the pot"+(STORE?"":" + the slip")+". Lose and the bracket ends. Your car is never on the line — coins only.</div>";
-  h+='<div class="ps-note">Stage it on the Drag Strip below. '+esc(r.driver)+': “'+esc(r.taunt)+'”</div>';
+  h+='<div class="ps-note">Stage it on the Drag Strip below. '+esc(r.driver)+': “'+esc(tauntFor(r))+'”</div>';
   h+='<div class="ps-row"><button type="button" id="ps-quit">Walk away (forfeit pot)</button></div>';
  } else {
   h+='<div class="ps-note">Three rounds, three named rivals, one pot. '+(STORE?"Free entry — win slips and bragging rights.":"Wager coins, pot doubles down the ladder.")+' Tuning, taunts and crew included. Your car is never on the line.</div>';
@@ -154,7 +162,7 @@ function stagingTick(){
 }
 var raf=0,__psTuple="";
 function soon(){ if(raf) return; raf=requestAnimationFrame(function(){ raf=0;
- /* v3397 freeze fix: no 700ms interval, no repaint on every body class
+ /* v3409 freeze fix: no 700ms interval, no repaint on every body class
     toggle (cab-inview scroll churn). Only staging/active/screen changes act. */
  var live=document.body.classList.contains("race-live");
  var btn=document.getElementById("drag-btn"), lab=btn?(btn.textContent||""):"";
@@ -196,15 +204,15 @@ function hookFinish(){
       if(!STORE&&window.__spoolCoins) window.__spoolCoins.add(pay);
       S.titles=(S.titles||0)+1; S.active=false; S.round=0; S.pot=0; S.night=(S.night||1)+1;
       S.last="🏆 BRACKET CHAMPION — beat "+r.driver+" and took "+pay+(STORE?" slips":" coins")+"!";
-      note+="<br>🏁 <b>PINK-SLIP BRACKET CHAMPION!</b> You took "+r.driver.split(" ")[0]+"'s slip + <b>"+pay+(STORE?" slips":" coins")+"</b>. LOUD! FAST! OBNOXIOUS!";
+      note+="<br>🏁 <b>PINK-SLIP BRACKET CHAMPION!</b> You took "+r.driver.split(" ")[0]+"'s slip + <b>"+pay+(STORE?" slips":" coins")+"</b>. LOUD! FAST! OBNOXIOUS!<br>"+esc(r.winLine);
       try{ if(window.__spoolArcade.chant) window.__spoolArcade.chant("win"); }catch(e){}
      } else {
       S.round+=1; S.pot+=STORE?100:S.wager*2;
-      note+="<br>🏁 <b>"+esc(r.name)+" WON</b> — "+esc(r.driver)+" hands over the slip. Next: <b>"+esc(round().name)+" vs "+esc(round().driver)+"</b>, pot now "+S.pot+(STORE?" slips":" coins")+".";
+      note+="<br>🏁 <b>"+esc(r.name)+" WON</b> — "+esc(r.driver)+" hands over the slip. Next: <b>"+esc(round().name)+" vs "+esc(round().driver)+"</b>, pot now "+S.pot+(STORE?" slips":" coins")+".<br>"+esc(r.winLine);
      }
     } else {
      S.active=false; S.last="Eliminated in the "+r.name+" by "+r.driver+".";
-     note+="<br>🏁 <b>BRACKET OVER</b> — "+esc(r.driver)+" keeps the slip. Run it back, champ.";
+     note+="<br>🏁 <b>BRACKET OVER</b> — "+esc(r.driver)+" keeps the slip. Run it back, champ.<br>"+esc(r.loseLine);
      S.round=0; S.pot=0;
     }
     save(); setTimeout(paintAll,50);
@@ -216,5 +224,5 @@ function hookFinish(){
 }
 hookFinish(); setTimeout(hookFinish,800);
 paintAll(); setTimeout(paintAll,800);
-window.__spoolPinkSlip={version:3397,state:function(){ return JSON.parse(JSON.stringify(S)); },rounds:ROUNDS};
+window.__spoolPinkSlip={version:3409,state:function(){ return JSON.parse(JSON.stringify(S)); },rounds:ROUNDS};
 })();

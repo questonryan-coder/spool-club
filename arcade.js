@@ -37,8 +37,8 @@ var css=[
 ".arc-table div{display:flex;justify-content:space-between;gap:10px;padding:4px 2px;border-top:1px solid #1c2431}",
 "@media(prefers-reduced-motion:reduce){#arcade-fire.on,#arcade-combo.pop,#arcade-chant.on{animation:none}}",
 "body.reduced-motion #arcade-fire.on,body.reduced-motion #arcade-combo.pop,body.reduced-motion #arcade-chant.on{animation:none}",
-"body.race-live #arcade-fire,body.race-live #arcade-chant{display:none!important} /* v3397 one banner at a time: combo owns race, fire/chant wait */",
-"@media(orientation:landscape) and (max-height:600px){#arcade-combo{top:86px;left:10px;font-size:13px;padding:5px 11px}#arcade-fire{top:86px;right:10px;font-size:13px}#arcade-chant{bottom:auto;top:70px;font-size:16px}}", /* v3397 pills below lane plates, never on them */
+"body.race-live #arcade-fire,body.race-live #arcade-chant{display:none!important} /* v3409 one banner at a time: combo owns race, fire/chant wait */",
+"@media(orientation:landscape) and (max-height:600px){#arcade-combo{top:86px;left:10px;font-size:13px;padding:5px 11px}#arcade-fire{top:86px;right:10px;font-size:13px}#arcade-chant{bottom:auto;top:70px;font-size:16px}}", /* v3409 pills below lane plates, never on them */
 "#arcade-continue{position:fixed;z-index:98;left:50%;transform:translateX(-50%);bottom:calc(var(--cab-h,120px) + 14px);background:rgba(5,8,14,.92);border:2px solid #f5c542;color:#ffe27a;font-weight:900;letter-spacing:.05em;border-radius:999px;padding:8px 18px;font-size:15px;pointer-events:none;opacity:0;transition:opacity .25s}",
 "#arcade-continue.on{opacity:1}",
 "@media(orientation:landscape) and (max-height:600px){#arcade-continue{left:auto;right:12px;transform:none;bottom:calc(var(--cab-h,120px) + 10px);font-size:13px;padding:6px 13px}}",
@@ -71,19 +71,19 @@ function chant(why){
  try{ if(window.__spoolSfx&&window.__spoolSfx.crowdChant) window.__spoolSfx.crowdChant(why==="win"?1:0.7); }catch(e){}
  return true;
 }
-var TAUNTS=[
- "“Nice paint. Shame about the driver.”",
- "“Hope you brought a timeslip to cry into.”",
- "“My turbos spool faster than your excuses.”",
- "“Green light's coming. Try to be awake for it.”",
- "“That's your launch face? Bold.”",
- "“I'll wave at the stripe. From the far side.”",
- "“Bring boost. You'll need every pound.”",
- "“Cute. Now watch a real holeshot.”"
+/* v3409 rival personality: deterministic voice per rival car — same
+   rival, same mouth, every visit. Cocky / ice-cold / technician. */
+var VOICES=[
+ ["“Nice paint. Shame about the driver.”","“Hope you brought a timeslip to cry into.”","“That's your launch face? Bold.”","“I'll wave at the stripe. From the far side.”"],
+ ["“Green light's coming. Try to be awake for it.”","“Cute. Now watch a real holeshot.”","“Bring boost. You'll need every pound.”","“No speeches. Just the stripe.”"],
+ ["“My turbos spool faster than your excuses.”","“I logged your ET. It's a rounding error.”","“Traction is a science. You're an experiment.”","“Shift when you want. Physics already decided.”"]
 ];
 function taunt(rivalName){
+ var name=String(rivalName||"RIVAL"), h=0;
+ for(var i=0;i<name.length;i++) h=(h*31+name.charCodeAt(i))>>>0;
+ var voice=VOICES[h%VOICES.length];
  var ix=(S.tauntIx=(S.tauntIx||0)+1); save();
- return "😤 "+String(rivalName||"RIVAL").toUpperCase()+" "+TAUNTS[ix%TAUNTS.length];
+ return "😤 "+name.toUpperCase()+" "+voice[ix%voice.length];
 }
 function qualifies(et){
  if(!(et>0)) return false;
@@ -194,7 +194,7 @@ function tesla(kind){
 }
 paintFire();
 
-/* v3397 arcade flow: attract -> mode -> car -> race -> results ->
+/* v3409 arcade flow: attract -> mode -> car -> race -> results ->
    continue countdown/rematch -> initials if earned -> menu/attract.
    Clubhouse is the service menu, shop the prize counter (mode screens).
    Flow state is published on body[data-flow]; countdown resets on any
@@ -220,7 +220,7 @@ function stopCont(){ if(contTimer)clearInterval(contTimer); contTimer=0; contEl.
 ["pointerdown","keydown"].forEach(function(ev){ document.addEventListener(ev,function(){ if(contTimer)contN=12; },{passive:true}); });
 if(window.MutationObserver) new MutationObserver(flowTick).observe(document.body,{attributes:true,attributeFilter:["class","data-arcade-screen"],childList:true,subtree:false});
 flowTick();
-window.__spoolArcade={version:3397,state:function(){ return JSON.parse(JSON.stringify(S)); },
+window.__spoolArcade={version:3409,state:function(){ return JSON.parse(JSON.stringify(S)); },
  taunt:taunt,combo:combo,chant:chant,finish:finish,ceremony:ceremony,
  qualifies:qualifies,tableHTML:tableHTML,tesla:tesla,
  scores:function(){ return S.scores.slice(); }};
