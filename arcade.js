@@ -150,7 +150,28 @@ function finish(run){
    S.winStreak=0;
   }
   if(run.combo&&run.combo>=3) note+="<br>✨ <b>PERFECT-SHIFT COMBO ×"+run.combo+"</b> — best ×"+Math.max(S.comboBest,run.combo)+".";
-  save(); paintFire();
+  save(); 
+// --- v233 light drag realism: shown conditions, small effect, skill wins ---
+var COND=(function(){
+ var d=new Date(), seed=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();
+ function rnd(n){ var x=Math.sin(seed*127.1+n*311.7)*43758.5453; return x-Math.floor(x); }
+ var trackTemp=Math.round(68+rnd(1)*50);              // 68-118 F
+ var wind=Math.round((rnd(2)*16-8)*10)/10;            // -8..+8 mph, + tailwind
+ var da=Math.round(-500+rnd(3)*5000);                 // density altitude ft
+ var grip1=Math.round((0.985+rnd(4)*0.03)*1000)/1000; // lane grip 0.985-1.015
+ var grip2=Math.round((0.985+rnd(5)*0.03)*1000)/1000;
+ var powerF=1-da/300000;                              // turbo-compensated, max ~1.5%
+ return {
+  trackTemp:trackTemp,wind:wind,da:da,grip1:grip1,grip2:grip2,powerF:powerF,
+  tireCenter:function(){ return 76.5+(93-trackTemp)*0.14; }, /* cold track: heat more; hot: less */
+  grip:function(lane){ return lane===2?grip2:grip1; },
+  factor:function(v){ var wf=1+wind*0.0006*Math.min(1,(v||0)/40); return powerF*wf; },
+  text:function(){ return "🌡️ Track "+trackTemp+"°F · 💨 Wind "+(wind>0?"+":"")+wind+" mph"+(wind>0?" tail":wind<0?" head":"")+
+   " · 🏔️ DA "+da.toLocaleString()+" ft · Lane grip "+grip1.toFixed(3)+"/"+grip2.toFixed(3)+" · small effect — skill wins"; }
+ };
+})();
+window.__spoolCond=COND;
+paintFire();
   if(qualifies(run.et)){
    var r={et:run.et,mph:run.mph||0,car:run.car||""};
    setTimeout(function(){ ceremony(r); },2100); /* after finish-hold, never covers stripe */
@@ -166,7 +187,7 @@ function tesla(kind){
  return kind;
 }
 paintFire();
-window.__spoolArcade={version:232,state:function(){ return JSON.parse(JSON.stringify(S)); },
+window.__spoolArcade={version:233,state:function(){ return JSON.parse(JSON.stringify(S)); },
  taunt:taunt,combo:combo,chant:chant,finish:finish,ceremony:ceremony,
  qualifies:qualifies,tableHTML:tableHTML,tesla:tesla,
  scores:function(){ return S.scores.slice(); }};
