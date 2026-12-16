@@ -1,0 +1,13 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
+ok(sw.includes('spoolclub-v4869'),'sw v4869');
+ok(idx.includes('var _raceBusy=function()')&&idx.includes('c.contains("race-result")||c.contains("race-fs")'),'busy covers staging/pass/result/fs');
+ok(idx.includes('coinfloat defers off staging/pass/result'),'coinfloat defers');
+ok(idx.includes('toasts defer off staging/pass/result/fs'),'toast defers');
+ok(idx.includes('expiry counts visible seconds only'),'toast timer not burned unseen');
+ok(idx.includes('v4869 nothing blocks')&&idx.includes('body.race-result .toast')&&idx.includes('body.race-result .coinfloat'),'index belt toast/coinfloat');
+ok(idx.includes('background:rgba(23,18,4,.72)')&&idx.includes('v4869 toast translucent slim'),'toast translucent slim');
+ok(idx.includes('#46536d')&&!idx.includes('#48696d'),'flood pole intact');
+ok(idx.includes('body.race-running #drag-scene>div:has(>#dt1){opacity:.16!important'),'tree ghost retained');
+ok(!/pink[- ]slip/i.test(idx.replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

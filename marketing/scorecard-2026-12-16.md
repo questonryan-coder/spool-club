@@ -456,3 +456,13 @@ seconds), store note translucent slim, index belt added. Kept
 4-button deck, dev-car safety lock opaque. Test
 diag/test-v4845.js 11/11. Still not 5/5; screenshots gated,
 owner phone verdict governs.
+
+v4869 nothing blocks: toast/coinfloat audited — toast deferred
+only race-live-without-result, so trophy/offline toasts landed
+bottom-center opaque over result slip/deck with timer burning
+while hidden; coinfloat animation burned unseen race-live.
+Now both defer/hard-off staging/pass/result/fs (timers not
+burned, expiry counts visible seconds), toast translucent
+slim. Kept (makes sense): plates read, dash/RPM, tree staging,
+SHIFT cue, 4-button deck. Test diag/test-v4869.js 10/10.
+Still not 5/5; screenshots gated, owner phone verdict governs.

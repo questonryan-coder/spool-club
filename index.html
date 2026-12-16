@@ -184,7 +184,7 @@ body.race-live #drag-msg,body.race-fs #drag-msg{font-style:italic;font-weight:80
  #vault,#pitcrew{content-visibility:auto;contain-intrinsic-size:auto 720px}
  .mini:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
  @media (prefers-reduced-motion:reduce){.mini:hover{transform:none}}
- .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:linear-gradient(180deg,#2a2103,#171204);border:1px solid var(--gold);color:#ffe9a8;font-weight:800;font-size:14.5px;padding:12px 18px;border-radius:14px;z-index:90;opacity:0;pointer-events:none;transition:all .35s;max-width:92vw;text-align:center;box-shadow:0 10px 34px rgba(0,0,0,.55)}
+ .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:rgba(23,18,4,.72) /* v4869 toast translucent slim */;border:1px solid rgba(245,197,66,.65);color:#ffe9a8;font-weight:800;font-size:13.5px;padding:8px 14px;border-radius:999px;z-index:90;opacity:0;pointer-events:none;transition:all .35s;max-width:min(92vw,520px);text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.35)}
  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
  @keyframes coinfloat{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-34px)}}
  .coinfloat{position:fixed;z-index:91;color:var(--gold);font-weight:900;font-size:17px;pointer-events:none;animation:coinfloat 1.15s ease-out forwards;text-shadow:0 2px 8px rgba(0,0,0,.7)}
@@ -1144,6 +1144,8 @@ body.race-running #arcade-ceremony,body.race-live:not(.race-result) #arcade-cere
 body.race-live #spool-tut,body.race-running #spool-tut,body.race-result #spool-tut,body.race-fs #spool-tut{display:none!important}
 /* v4845 nothing blocks: store/pad/offline pills never over staging/pass/result slip */
 body.race-live #store-note,body.race-running #store-note,body.race-result #store-note,body.race-fs #store-note,body.race-running #spool-pad-note,body.race-result #spool-pad-note,body.race-fs #spool-pad-note,body.race-running #xb-offline,body.race-result #xb-offline,body.race-fs #xb-offline{display:none!important}
+/* v4869 nothing blocks: toast/coinfloat never over staging/pass/result slip */
+body.race-live .toast,body.race-running .toast,body.race-result .toast,body.race-fs .toast,body.race-live .coinfloat,body.race-running .coinfloat,body.race-result .coinfloat,body.race-fs .coinfloat{display:none!important}
 /* v4821 nothing blocks: system chrome never returns over result slip/deck */
 body.race-live #dev-banner,body.race-running #dev-banner,body.race-result #dev-banner,body.race-fs #dev-banner,body.race-live #xb-toast,body.race-running #xb-toast,body.race-result #xb-toast,body.race-fs #xb-toast,body.race-live #xb-bar,body.race-running #xb-bar,body.race-result #xb-bar,body.race-live #attract-btn,body.race-running #attract-btn,body.race-result #attract-btn,body.race-fs #attract-btn{display:none!important}
 </style></head>
@@ -4411,19 +4413,20 @@ body.race-live #dev-banner,body.race-running #dev-banner,body.race-result #dev-b
   function el2(id){ return document.getElementById(id); }
   // coin earn feedback: floating +N at the coin stat
   var _earn=earn;
-  earn=function(kind,amt){ var got=_earn(kind,amt); if(got>0){ try{
+  var _raceBusy=function(){ var c=document.body.classList; return c.contains("race-live")||c.contains("race-running")||c.contains("race-result")||c.contains("race-fs"); }; /* v4869 nothing blocks staging/pass/result */
+  earn=function(kind,amt){ var got=_earn(kind,amt); if(got>0){ (function float(tries){ if(_raceBusy()&&(tries|0)<80){ setTimeout(function(){float((tries|0)+1);},1200); return; } /* v4869 coinfloat defers off staging/pass/result, animation not burned unseen */ try{
     var st=el2("st-coins"); if(st){ st.textContent=coins.bal; var r=st.getBoundingClientRect();
      var f=document.createElement("div"); f.className="coinfloat"; f.textContent="+"+got+" 🪙";
      f.style.left=(r.left+r.width/2-18)+"px"; f.style.top=(r.top-6)+"px"; document.body.appendChild(f);
      setTimeout(function(){ f.remove(); },1200); }
-   }catch(e){} } return got; };
+   }catch(e){} })(0); } return got; };
   // toast
   var toastEl=document.createElement("div"); toastEl.className="toast"; toastEl.setAttribute("role","status"); toastEl.setAttribute("aria-live","polite"); document.body.appendChild(toastEl);
   var toastQ=[], toastBusy=false;
-  function toast(msg){ if(document.body.classList.contains("race-live")&&!document.body.classList.contains("race-result")){ setTimeout(function(){toast(msg);},1500); return; } /* v4461 toasts wait out the race */ if(toastQ.length>=3) toastQ.shift(); toastQ.push(msg); if(toastBusy) return; toastBusy=true;
-   (function next(){ var m=toastQ.shift(); if(!m){ toastBusy=false; return; }
+  function toast(msg){ if(_raceBusy()){ setTimeout(function(){toast(msg);},1500); return; } /* v4869 toasts defer off staging/pass/result/fs, never over slip/deck */ if(toastQ.length>=3) toastQ.shift(); toastQ.push(msg); if(toastBusy) return; toastBusy=true;
+   (function next(){ if(_raceBusy()){ setTimeout(next,1200); return; } var m=toastQ.shift(); if(!m){ toastBusy=false; return; }
     toastEl.textContent=m; toastEl.classList.add("show");
-    setTimeout(function(){ toastEl.classList.remove("show"); setTimeout(next,380); },2600); })(); }
+    var left=2600; (function tick(){ if(_raceBusy()){ setTimeout(tick,300); return; } /* expiry counts visible seconds only */ left-=300; if(left>0){ setTimeout(tick,300); return; } toastEl.classList.remove("show"); setTimeout(next,380); })(); })(); }
   window.__toast=toast;
   // achievements
   var totalWins=Object.keys(wins).reduce(function(s,k){ return s+(wins[k]||0); },0);
