@@ -35,3 +35,8 @@ Mia (pink,134bpm,underglow/show-and-go) / Dex (cyan,104bpm,data-grid
 precision) / Ricky (gold,122bpm,crown/trophy row) distinct tokens in
 pinkslip ROUNDS. Next: sting playback at BPM, strip dressing in
 canvas, show mode judged-car clubhouse, trophy ceremony per theme.
+
+## v3645 slice
+Best-of-3 set vs crew rival, crew select presence row, sting
+playback at BPM, strip dressing in canvas, show mode judged card.
+Next: rival entrance, season points table, hero-car character cards.

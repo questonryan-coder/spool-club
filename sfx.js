@@ -4,7 +4,7 @@
 // Respects the global mute (spoolclub_muted) on every cue. Writes nothing.
 (function(){
 "use strict";
-var ctx=null, master=null, noiseBuf=null, heartTimer=0, lastClick=0, lastSpool=0;
+var ctx=null, master=null, noiseBuf=null, heartTimer=0, lastClick=0, lastSpool=0, lastSting={};
 function muted(){ try{ return !!JSON.parse(localStorage.getItem("spoolclub_muted")||"false"); }catch(e){ return false; } }
 function ensure(){
  if(muted()) return null;
@@ -130,6 +130,19 @@ var S={
   var p=Math.max(0,Math.min(100,pct||0));
   return tone("sine",900+p*22,1500+p*30,0.26,0.016+0.00025*p)&&
          noise(0.22,0.012,"bandpass",2600+p*30,3400+p*36,0,5);
+ },
+
+ // crew sting: 4-beat DJ-energy motif at the rival theme BPM,
+ // throttled per crew member so staging repaints never spam it
+ crewSting:function(bpm,nick){
+  var now=Date.now(), key=String(nick||"crew");
+  if(lastSting[key]&&now-lastSting[key]<9000) return false;
+  lastSting[key]=now;
+  var beat=60/Math.max(80,Math.min(160,bpm||120)), base=196+((bpm||120)%5)*22, ok=false;
+  [1,1.5,2,3].forEach(function(m,i){ ok=tone("square",base*m,base*m,beat*.42,0.045,i*beat)||ok;
+   noise(0.05,0.03,"highpass",5000,5000,i*beat); });
+  tone("sine",base/2,base/2,beat*1.6,0.09,0);
+  return ok;
  },
  state:function(){ return {muted:muted(),ctxState:ctx?ctx.state:"none",heartbeat:!!heartTimer,version:233}; }
 };

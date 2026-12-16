@@ -38,3 +38,14 @@ panel + landscape compact slip, CONTINUE display gated to
 data-flow=continue + timer dies on screen change, SW register
 cache-busted (was sw.js?v=289). Awaiting cache-busted re-capture;
 screenshots still NOT replaced.
+
+## v3645 update — still NOT 5/5, screenshots still gated
+Shipped: best-of-3 versus set (first to 2, rematch carries, resets),
+crew select row on VS card (active highlighted), crew sting playback
+at theme BPM (throttled per crew), canvas strip dressing (rival
+accent underglow/marquee edge, cached accent — no per-frame style
+read), show mode judged show-and-go card in Garage. Test
+diag/test-v3645.js 15/15 incl. functional set/show checks.
+Scores unchanged: no owner phone verdict yet, so layout/overlap/
+performance/feel/art/device/sound remain below 5/5. Screenshot
+manifest remains OWED, not replaced, per owner law.
