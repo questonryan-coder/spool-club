@@ -202,7 +202,7 @@ function paintShow(){
  if(!S.showShelf.some(function(x){return x.car===j.car&&x.total===j.total;})){ S.showShelf.unshift({car:j.car,total:j.total,trophy:j.trophy,cls:j.cls}); S.showShelf=S.showShelf.slice(0,6); }
  save();
  var d=document.createElement("div"); d.id="spool-show";
- d.style.cssText="border:2px solid var(--crew-accent,#ff2e88);border-radius:14px;padding:14px;margin:0 0 14px;background:linear-gradient(180deg,rgba(255,46,136,.10),rgba(5,8,14,.92));text-align:center";
+ d.style.cssText="border:2px solid var(--crew-accent,#ff2e88);border-radius:14px;padding:14px;margin:0 0 14px;background:linear-gradient(180deg,rgba(255,46,136,.10),rgba(5,8,14,.82) /* v5229 show/crew card translucent slim */);text-align:center";
  d.innerHTML="<div style='font-weight:900;font-style:italic;letter-spacing:.08em'>🌃 SHOW MODE · JUDGED SHOW-AND-GO</div>"+
   "<div style='font-size:13px;color:var(--mut,#9fb0c3);margin:4px 0'>Neon underglow row · stance judged · slip judged. Style and speed, both count.</div>"+
   "<div style='font-size:18px;font-weight:900'>"+esc(j.car)+"</div>"+
@@ -221,7 +221,7 @@ function paintCrewBoard(){
  var rows=crewStandings(), played=rows.reduce(function(a,r){return a+r.w+r.l;},0);
  var target=rows.slice().sort(function(x,y){return (x.w-x.l)-(y.w-y.l);})[0];
  var d=document.createElement("div"); d.id="spool-crew-board";
- d.style.cssText="border:2px solid #f5c542;border-radius:14px;padding:14px;margin:0 0 14px;background:linear-gradient(180deg,rgba(245,197,66,.10),rgba(5,8,14,.92));text-align:center";
+ d.style.cssText="border:2px solid #f5c542;border-radius:14px;padding:14px;margin:0 0 14px;background:linear-gradient(180deg,rgba(245,197,66,.10),rgba(5,8,14,.82) /* v5229 show/crew card translucent slim */);text-align:center";
  d.innerHTML="<div style='font-weight:900;font-style:italic;letter-spacing:.08em'>🏆 CREW CHAMPIONSHIP · SEASON BOARD</div>"+
   "<div style='font-size:13px;color:var(--mut,#9fb0c3);margin:4px 0'>"+(played?played+" passes vs the crew this season. Best-of-3 sets move the board.":"No passes vs the crew yet — your first set starts the board.")+"</div>"+
   rows.map(function(r,i){ var t=THEMES[r.nick]||{};

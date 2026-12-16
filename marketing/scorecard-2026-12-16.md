@@ -615,3 +615,13 @@ achievement off-race, install off-race, plates read,
 dash/RPM, tree staging, SHIFT cue. Test
 diag/test-v5205.js 13/13. Still not 5/5; screenshots
 gated, owner phone verdict governs.
+
+v5229 nothing blocks: Crew Bracket card + cycle card base
+(opaque gradients), show/crew boards (.92), fullscreen hint
+keys (opaque) audited. Now all translucent slim
+(pinkslip/cycles/arcade/racefs + index belts); theme cards
+keep their themed translucent overrides. Kept (makes sense):
+bracket/cycle identity off-strip, show/crew boards at garage,
+hint keys landscape fs, plates read, dash/RPM, tree staging,
+SHIFT cue, 4-button deck. Test diag/test-v5229.js 12/12.
+Still not 5/5; screenshots gated, owner phone verdict governs.

@@ -1,0 +1,15 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),ps=fs.readFileSync('pinkslip.js','utf8'),cy=fs.readFileSync('cycles.js','utf8'),ar=fs.readFileSync('arcade.js','utf8'),rf=fs.readFileSync('racefs.js','utf8');
+ok(sw.includes('spoolclub-v5229'),'sw v5229');
+ok(idx.includes('v5229 nothing blocks: bracket/cycle/show/crew'),'index belt');
+ok(idx.includes('#ps-card{background:linear-gradient(180deg,rgba(22,10,46,.82)'),'bracket belt');
+ok(ps.includes('v5229 bracket card translucent slim')&&!ps.includes('#160a2e,#0a0518'),'bracket source');
+ok(idx.includes('#cy-card{background:linear-gradient(180deg,rgba(10,22,38,.82)'),'cycle belt');
+ok(cy.includes('v5229 cycle card translucent slim')&&!cy.includes('linear-gradient(180deg,#0a1626,#050a14)'),'cycle source');
+ok((ar.match(/v5229 show\/crew card translucent slim/g)||[]).length===2&&!ar.includes('rgba(5,8,14,.92)'),'show/crew source');
+ok(rf.includes('v5229 fs hint translucent slim')&&!rf.includes('background:#141922'),'fs hint source');
+ok(idx.includes('body.race-fs #fs-hint b{background:rgba(20,25,34,.62)!important'),'fs hint belt');
+ok(idx.includes('#46536d')&&!idx.includes('#52296d'),'flood pole intact');
+ok(idx.includes('body.race-running #drag-scene>div:has(>#dt1){opacity:.16!important'),'tree ghost retained');
+ok(!/pink[- ]slip/i.test(idx.replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

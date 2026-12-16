@@ -65,7 +65,7 @@ st.textContent=[
 // keyboard hints: fine-pointer hover devices only, never touch phones
 "#fs-hint{display:none!important}",
 "body.race-fs #fs-hint{grid-area:hint;text-align:center;color:#8a93a3;font-size:12.5px;font-weight:700;letter-spacing:.4px}",
-"body.race-fs #fs-hint b{color:#f5c542;background:#141922;border:1px solid #2a3038;border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-family:ui-monospace,monospace}",
+"body.race-fs #fs-hint b{color:#f5c542;background:rgba(20,25,34,.62) /* v5229 fs hint translucent slim, strip shows through */;border:1px solid rgba(42,48,56,.62);border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-family:ui-monospace,monospace}",
 "@media (hover:hover) and (pointer:fine) and (orientation:landscape){body.race-fs #fs-hint{display:block!important}}",
 // portrait phones: full-width deck stacks, dash full width, buttons share row
 "@media (orientation:portrait){body.race-fs #drag-body{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:auto minmax(0,1fr) auto auto auto auto auto auto;grid-template-areas:'exit exit' 'scene scene' 'progress progress' 'msg msg' 'dash dash' 'rpm rpm' 'ctrl ctrl' 'nos shift'}body.race-fs #fs-hint{display:none!important}body.race-fs #drag-btn{font-size:clamp(20px,6vw,27px)!important;min-height:96px}body.race-fs #nos-btn{font-size:clamp(16px,5vw,20px)!important;min-height:96px}body.race-fs #drag-dash svg{width:min(122px,30vw)!important}body.race-fs #drag-msg{max-height:46dvh}body.race-done #drag-msg{max-height:46dvh}}",

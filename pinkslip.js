@@ -56,7 +56,7 @@ var css=[
 ".cab-lab.blue{color:#e8ecf1!important}.cab-lab.black{color:#37e6ff!important}.cab-lab.amber{color:#ff5040!important}.cab-lab.red{color:#5db1ff!important}",
 ".cab-sub{display:block;font-size:9px;letter-spacing:.1em;color:#9fb0c3;font-weight:800;text-align:center;margin-top:-2px}",
 /* bracket card */
-"#ps-card{margin:0 0 12px;background:linear-gradient(180deg,#160a2e,#0a0518);border:2px solid #ff2ea6;border-radius:16px;padding:14px;box-shadow:0 0 26px rgba(255,46,166,.35);color:#e8ecf1;text-align:center}",
+"#ps-card{margin:0 0 12px;background:linear-gradient(180deg,rgba(22,10,46,.82),rgba(10,5,24,.78)) /* v5229 bracket card translucent slim, strip/menu shows through */;border:2px solid #ff2ea6;border-radius:16px;padding:14px;box-shadow:0 0 18px rgba(255,46,166,.28);color:#e8ecf1;text-align:center}",
 "#ps-card .ps-h{font-weight:900;font-style:italic;font-size:clamp(20px,5vw,28px);color:#ff2ea6;text-shadow:0 0 16px rgba(255,46,166,.8),0 2px 0 #000;letter-spacing:.03em}",
 "#ps-card .ps-vs{color:#37e6ff;font-weight:900;margin:4px 0}",
 "#ps-card .ps-note{color:#9fb0c3;font-size:13px;margin:6px 0}",

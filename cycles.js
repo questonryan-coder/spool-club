@@ -15,7 +15,7 @@ function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
 function dayKey(d){ d=d||new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
 var css=[
-"#cy-card{margin:0 0 12px;background:linear-gradient(180deg,#0a1626,#050a14);border:2px solid #37e6ff;border-radius:16px;padding:14px;box-shadow:0 0 22px rgba(55,230,255,.3);color:#e8ecf1;text-align:center}",
+"#cy-card{margin:0 0 12px;background:linear-gradient(180deg,rgba(10,22,38,.82),rgba(5,10,20,.78)) /* v5229 cycle card translucent slim, strip/menu shows through */;border:2px solid #37e6ff;border-radius:16px;padding:14px;box-shadow:0 0 16px rgba(55,230,255,.24);color:#e8ecf1;text-align:center}",
 "#cy-card .cy-h{font-weight:900;font-style:italic;font-size:clamp(19px,5vw,26px);color:#37e6ff;text-shadow:0 0 14px rgba(55,230,255,.8),0 2px 0 #000}",
 "#cy-card .cy-note{color:#9fb0c3;font-size:13px;margin:6px 0}",
 "#cy-card button{min-height:48px;padding:0 18px;border-radius:999px;font-weight:900;font-size:15px;cursor:pointer;border:2px solid #37e6ff;background:#0a1622;color:#37e6ff;margin:4px}",
