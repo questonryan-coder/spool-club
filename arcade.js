@@ -86,7 +86,7 @@ function taunt(rivalName){
  return "😤 "+name.toUpperCase()+" "+voice[ix%voice.length];
 }
 
-/* v3565 characters: every rival car has a driver persona — title,
+/* v3589 characters: every rival car has a driver persona — title,
    catchphrase when they win, catchphrase when they lose. Deterministic
    per car: same rival, same character, every visit. Hero cars get the
    same treatment via character() on the pick. */
@@ -107,6 +107,30 @@ function character(name){
 function verdict(name,playerWon){
  var c=character(name);
  return "<br><span style='font-size:13.5px'>🎭 <b>"+esc(c.name.toUpperCase())+" · "+c.title+"</b> — "+esc(playerWon?c.loseLine:c.winLine)+"</span>";
+}
+
+/* v3589 SPOOL CREW — original rival stable (no borrowed IP): six crew
+   racers with nicknames, colors, home strips, trash talk. Every rival
+   car belongs to a crew member deterministically; season standings
+   track your W-L against each crew member locally. */
+var CREW=[
+ {nick:"VESPER",color:"#ff2e88",home:"Neon Mile",talk:"“I race after dark. You're just visiting.”"},
+ {nick:"COPPER",color:"#ff9a3c",home:"Foundry Strip",talk:"“Built, not bought. Beat that.”"},
+ {nick:"STATIC",color:"#37c8ff",home:"Antenna Flats",talk:"“Your signal's weak. Mine's boosted.”"},
+ {nick:"MARROW",color:"#e8e3d5",home:"Bone Yard Quarter",talk:"“I collect slips. Yours is next.”"},
+ {nick:"JUNIPER",color:"#37d67a",home:"High Desert Run",talk:"“Thin air, thick boost. Keep up.”"},
+ {nick:"OCTANE-9",color:"#ffd23f",home:"Refinery Row",talk:"“Nine lives. Zero lifts.”"}
+];
+function crewFor(name){ var c=character(name); var h=0,n=String(name||""); for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))>>>0; var m=CREW[h%CREW.length]; return {nick:m.nick,color:m.color,home:m.home,talk:m.talk,title:c.title}; }
+function crewStandings(){
+ if(!S.crew||typeof S.crew!=="object") S.crew={};
+ return CREW.map(function(m){ var r=S.crew[m.nick]||{w:0,l:0}; return {nick:m.nick,color:m.color,home:m.home,w:r.w||0,l:r.l||0}; })
+  .sort(function(x,y){ return (y.w-y.l)-(x.w-x.l); });
+}
+function crewRecord(name,playerWon){
+ var m=crewFor(name); if(!S.crew||typeof S.crew!=="object")S.crew={};
+ var r=S.crew[m.nick]||{w:0,l:0}; if(playerWon)r.w++;else r.l++; S.crew[m.nick]=r; save();
+ return "<br><span style='font-size:13px'>🏁 <b style='color:"+m.color+"'>"+m.nick+"</b> · "+m.home+" — season vs you: <b>"+r.w+"–"+r.l+"</b></span>";
 }
 function qualifies(et){
  if(!(et>0)) return false;
@@ -238,7 +262,7 @@ function flowTick(){
  if(flow==="continue"&&!contTimer){ contN=12; contEl.classList.add("on");
   contEl.textContent="CONTINUE? "+contN+" · SHIFT = REMATCH";
   contTimer=setInterval(function(){ contN--;
-   if((document.body.getAttribute("data-arcade-screen")||"home")!=="home"||(!document.body.classList.contains("race-result")&&!document.body.classList.contains("race-done"))){ stopCont(); return; } /* v3565 CONTINUE dies on any screen change */
+   if((document.body.getAttribute("data-arcade-screen")||"home")!=="home"||(!document.body.classList.contains("race-result")&&!document.body.classList.contains("race-done"))){ stopCont(); return; } /* v3589 CONTINUE dies on any screen change */
    if(contN<=0){ stopCont(); var x=document.getElementById("fs-exit")||document.getElementById("result-exit"); if(x)x.click(); return; }
    contEl.textContent="CONTINUE? "+contN+" · SHIFT = REMATCH"; },1000); }
  if(flow!=="continue"){ if(contTimer)stopCont(); contEl.classList.remove("on"); }
@@ -247,8 +271,8 @@ function stopCont(){ if(contTimer)clearInterval(contTimer); contTimer=0; contEl.
 /* v3469 CONTINUE ends: no interaction reset (capture clicks reset it to 11 forever); SHIFT rematch / MENU buttons remain the exits */
 if(window.MutationObserver) new MutationObserver(flowTick).observe(document.body,{attributes:true,attributeFilter:["class","data-arcade-screen"],childList:true,subtree:false});
 flowTick();
-window.__spoolArcade={version:3565,state:function(){ return JSON.parse(JSON.stringify(S)); },
- taunt:taunt,character:character,verdict:verdict,combo:combo,chant:chant,finish:finish,ceremony:ceremony,
+window.__spoolArcade={version:3589,state:function(){ return JSON.parse(JSON.stringify(S)); },
+ taunt:taunt,character:character,verdict:verdict,crewFor:crewFor,crewStandings:crewStandings,crewRecord:crewRecord,CREW:CREW,combo:combo,chant:chant,finish:finish,ceremony:ceremony,
  qualifies:qualifies,tableHTML:tableHTML,tesla:tesla,
  scores:function(){ return S.scores.slice(); }};
 })();
