@@ -1,0 +1,11 @@
+const fs=require('fs');let n=0,f=0;const a=(c,m)=>{n++;if(!c){f++;console.log('FAIL',m)}};
+const h=fs.readFileSync('index.html','utf8'),at=fs.readFileSync('attract.js','utf8'),sw=fs.readFileSync('sw.js','utf8'),pn=fs.readFileSync('panel.js','utf8'),rf=fs.readFileSync('racefs.js','utf8');
+a(sw.includes('spoolclub-v209')&&h.includes('racefs.js?v=209')&&!h.includes('?v=208'),'v209 cache');
+a(pn.includes('version:209')&&rf.includes('version:209'),'panel/racefs 209');
+for(let i=1;i<=10;i++) a(h.includes('v209 pass'+i),'pass'+i);
+a(h.includes('g.fillStyle=sky; g.fillRect(0,0,W,_hz+2)'),'sky painted');
+a(!h.includes('0.55+_cn*0.20'),'cones not static');
+a(h.includes('smoke toward camera'),'particles camera');
+a(at.includes('v209 attract gantry measured')&&at.includes('v209 attract inner lane paint'),'attract parity');
+a(h.includes('vanishing point dead center at 51%')&&h.includes('var laneMirror=isRear&&!isYou;'),'target geometry retained');
+console.log(`test-v209 ${n-f}/${n}`);process.exit(f?1:0);

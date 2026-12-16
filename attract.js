@@ -282,7 +282,7 @@ document.addEventListener("visibilitychange",function(){
 // --- race scene ---
 var imgCache={};
 function imgFor(car){
-  var rearSrc="art/rear/"+car.id+".webp?v=208"; /* v190 rear-chase attract, side fallback */
+  var rearSrc="art/rear/"+car.id+".webp?v=209"; /* v190 rear-chase attract, side fallback */
   if(!imgCache[rearSrc]){ var rim=new Image(); rim.src=rearSrc; imgCache[rearSrc]=rim; }
   if(imgCache[rearSrc].complete&&imgCache[rearSrc].naturalWidth) return imgCache[rearSrc];
   var src=car.sideArt||car.art; if(!src) return null;
@@ -357,6 +357,7 @@ function drawRace(now){
   quad(vx-roadHalf(hz),hz,vx+roadHalf(hz),hz,vx+roadHalf(H),H,vx-roadHalf(H),H,road);
   [-1,1].forEach(function(sd){ [-0.17,0.17].forEach(function(lo){ var f=sd*0.5+lo;
     quad(vx+(f-0.035)*roadHalf(hz),hz,vx+(f+0.035)*roadHalf(hz),hz,vx+(f+0.055)*roadHalf(H),H,vx+(f-0.055)*roadHalf(H),H,"rgba(5,6,9,.55)"); }); });
+  [-0.07,0.07].forEach(function(f){ ctx.strokeStyle="rgba(235,240,248,.5)"; ctx.lineWidth=1.8; ctx.beginPath(); ctx.moveTo(vx+f*roadHalf(hz),hz); ctx.lineTo(vx+f*roadHalf(H),H); ctx.stroke(); }); /* v209 attract inner lane paint */
   quad(vx-3,hz,vx+3,hz,vx+W*0.03,H,vx-W*0.03,H,"#454e5e");
   [-1,1].forEach(function(sd){ ctx.strokeStyle="rgba(245,197,66,.9)"; ctx.lineWidth=2.4; ctx.beginPath();
     ctx.moveTo(vx+sd*3,hz); ctx.lineTo(vx+sd*W*0.03,H); ctx.stroke();
@@ -377,8 +378,9 @@ function drawRace(now){
   ctx.fillStyle="rgba(8,11,18,.97)"; ctx.fillRect(gx-5,gy-19,gw+10,21);
   ctx.strokeStyle="rgba(245,197,66,.95)"; ctx.lineWidth=1.6; ctx.strokeRect(gx-5,gy-19,gw+10,21);
   ctx.textAlign="center"; ctx.font="italic 900 "+Math.max(10,Math.min(17,W*0.024))+"px system-ui";
-  ctx.fillStyle="#eef3fb"; ctx.fillText("SPOOL",vx-W*0.045,gy-4);
-  ctx.fillStyle="#ff7a1a"; ctx.fillText("CLUB",vx+W*0.042,gy-4); ctx.textAlign="left";
+  var sw2=ctx.measureText("SPOOL ").width,cw2=ctx.measureText("CLUB").width; /* v209 attract gantry measured */
+  ctx.textAlign="left"; ctx.fillStyle="#eef3fb"; ctx.fillText("SPOOL",vx-(sw2+cw2)/2,gy-4);
+  ctx.fillStyle="#ff7a1a"; ctx.fillText("CLUB",vx-(sw2+cw2)/2+sw2,gy-4);
   var t=((now-race.t0)/1000)*race.scale, treeT=1.2, rt=t-treeT;
   // tree on divider
   var tx=vx, ty=hz-H*0.085;
@@ -404,7 +406,7 @@ function drawRace(now){
       ctx.drawImage(im,-cw/2,-ih,cw,ih); ctx.restore();
       if(L.car.id==="hazardcrx"&&rt>-0.5&&rt<3.2){
         var hk=(rt>0&&rt<2.2)?1.15:0.55, sx2=cx+L.sd*cw*0.30, sy2=by-ih*0.86;
-        for(var s2=0;s2<4;s2++){ var ox2=sx2+(s2-1.5)*cw*0.022, fh2=ih*(0.75+Math.random()*0.6)*hk, bw2=cw*0.02;
+        for(var s2=0;s2<4;s2++){ var ox2=sx2+(s2-1.5)*cw*0.022, fh2=ih*(0.85+0.5*(0.5+0.5*Math.sin(now/37+s2*1.7)))*hk, bw2=cw*0.027 /* v209 attract Hazard plume smooth */;
           var hg=ctx.createLinearGradient(0,sy2,0,sy2-fh2);
           hg.addColorStop(0,"rgba(140,200,255,.95)"); hg.addColorStop(0.3,"rgba(255,140,50,.95)");
           hg.addColorStop(0.7,"rgba(255,205,80,.85)"); hg.addColorStop(1,"rgba(255,90,40,0)");
@@ -412,7 +414,7 @@ function drawRace(now){
           ctx.quadraticCurveTo(ox2-bw2*1.5,sy2-fh2*0.55,ox2-L.sd*cw*0.05*hk,sy2-fh2);
           ctx.quadraticCurveTo(ox2+bw2*1.5,sy2-fh2*0.55,ox2+bw2,sy2); ctx.closePath(); ctx.fill(); }
       } else if(rt>0&&rt<2.2){
-        [-0.2,0.2].forEach(function(eo){ var ex=cx+eo*cw, fl=cw*(0.16+Math.random()*0.12)*(L.car.monster?1.7:1);
+        [-0.2,0.2].forEach(function(eo){ var ex=cx+eo*cw, fl=cw*(0.16+0.12*(0.5+0.5*Math.sin(now/32+eo*17)))*(L.car.monster?1.7:1) /* v209 attract flame smooth */;
           var fg=ctx.createLinearGradient(0,by-4,0,by-4+fl);
           fg.addColorStop(0,"rgba(255,240,200,.95)"); fg.addColorStop(0.4,L.sd<0?"rgba(90,170,255,.9)":"rgba(255,140,50,.9)"); fg.addColorStop(1,"rgba(255,90,40,0)");
           ctx.fillStyle=fg; ctx.beginPath(); ctx.moveTo(ex-cw*0.035,by-4); ctx.lineTo(ex+eo*cw*0.35,by-4+fl); ctx.lineTo(ex+cw*0.035,by-4); ctx.closePath(); ctx.fill(); });
