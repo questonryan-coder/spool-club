@@ -14,7 +14,7 @@ const CARS = [
   story:"Sequential twin turbos, all-wheel drive, tire-pressure monitoring — in 1986. The 959 was a computer with a Porsche badge, and it rewrote what a supercar was.",
   auction:{q:"What did the record 959 sale reach?", options:["$800k–1M","$1.5–1.9M","$2.5M+"], correct:1, note:"A 959 Sport brought about $1.7M — rare air for a car Porsche built just 337 of."}, art:"art/p959.jpg"},
  {id:"f40", sideArt:"art/side/f40.webp?v=156", val:3400, art:"art/f40.jpg", name:"Ferrari F40", years:"1987–1992", set:"pioneers", rarity:"Legendary",
-  engine:"2.9L twin-turbo V8", hp:471, tq:424, zero:3.8, top:201,
+  engine:"2.9L twin-turbo V8", hp:478, tq:426, zero:3.8, top:201,
   story:"The last car Enzo Ferrari signed off. No ABS, no power steering, no mercy — two turbos, a wing, and the loudest goodbye in automotive history.",
   auction:{q:"Top public sale for an F40?", options:["$1–1.5M","$1.8–2.4M","$3M+"], correct:2, note:"Low-mile F40s have cleared $3.3M. The poster car became a blue-chip asset."}},
  {id:"callaway", sideArt:"art/side/callaway.webp?v=156", val:550, name:"Callaway SledgeHammer Corvette", years:"1988 (one-off)", set:"pioneers", rarity:"Legendary",
@@ -43,7 +43,7 @@ const CARS = [
   story:"The 2JZ: an iron block so overbuilt that tuners doubled its power on stock internals for two decades. 'Is that a Supra?!' is now a complete sentence in car culture.",
   auction:{q:"Best public sale for a stock low-mile Mk4?", options:["$90–120k","$150–190k","$230k+"], correct:2, note:"A 7k-mile 1994 targa brought $232,000 on Bring a Trailer. The movie car sold for $550k."}, art:"art/supra.jpg"},
  {id:"rx7", sideArt:"art/side/rx7.webp?v=156", val:38, name:"Mazda RX-7 FD", years:"1992–2002", set:"jdm", rarity:"Epic",
-  engine:"1.3L sequential twin-turbo rotary (13B-REW)", hp:255, tq:231, zero:4.9, top:156,
+  engine:"1.3L sequential twin-turbo rotary (13B-REW)", hp:255, tq:217, zero:4.9, top:156,
   story:"Sequential turbos on a twin-rotor that revs like a motorcycle and weighs 2,800 lbs. The most beautiful Japanese car of its era — and the most temperamental.",
   auction:{q:"What do top FD RX-7s bring now?", options:["$40–55k","$70–95k","$130k+"], correct:1, note:"The best US cars have cleared $90k. Spirit R editions in Japan trade far above that."}, art:"art/rx7.jpg"},
  {id:"z32", sideArt:"art/side/z32.webp?v=156", val:22, name:"Nissan 300ZX Twin Turbo", years:"1990–1996", set:"jdm", rarity:"Rare",
@@ -179,7 +179,7 @@ const CARS = [
   story:"A limousine that launches like a sports car: predictive suspension reads the road ahead, and the twin-turbo V8 does the rest. The boardroom express, perfected.",
   auction:{q:"What do used S8s bring today?", options:["$55–70k","$80–95k","$118k+"], correct:0, note:"Most trade in the $60ks — flagship Audis depreciate like it's their job."}, art:"art/s8.jpg"},
  {id:"jesko", sideArt:"art/side/jesko.webp?v=156", val:3500, name:"Koenigsegg Jesko", years:"2021–present", set:"modern", rarity:"Legendary",
-  engine:"5.0L twin-turbo V8", hp:1280, tq:738, zero:2.5, top:300,
+  engine:"5.0L twin-turbo V8 (pump fuel; 1,600 hp on E85)", hp:1280, tq:738, zero:2.5, top:300,
   story:"Named for Christian von Koenigsegg's father, with a 9-speed gearbox that can jump any number of gears at once and 1,600 hp on E85. Sweden's moonshot, aimed at 300 mph.",
   auction:{q:"What do Jeskos change hands for?", options:["$2.5–3M","$3.2–3.8M","$4.6M+"], correct:1, note:"The few public moves sit in the mid-$3Ms — most trade privately, all trade dearly."}, art:"art/jesko.jpg"},
  {id:"venomf5", sideArt:"art/side/venomf5.webp?v=156", val:2600, name:"Hennessey Venom F5", years:"2021–present", set:"modern", rarity:"Legendary",
@@ -202,7 +202,12 @@ const CARS = [
  {id:"skyline2027", sideArt:"art/side/skyline2027.webp?v=171", val:55, name:"Nissan Skyline (2027)", years:"2027– (expected)", set:"modern", rarity:"Epic",
   engine:"3.0L twin-turbo V6 · 6MT (expected)", hp:410, tq:350, zero:4.7, top:155,
   story:"The grandkid arrives: unveiled Dec 14, 2026 — a rear-drive twin-turbo V6 sedan with a six-speed manual, four-ring taillights and a surf line over the rear fender. The R34's bloodline, grown up and rowing its own gears. Specs expected (~400–420 hp) until Nissan publishes finals; US version expected as Infiniti Q50S.",
-  auction:{q:"What gearbox does the 2027 Skyline offer?", options:["CVT only","6-speed manual","8-speed DCT only"], correct:1, note:"A real 6-speed manual alongside a 9-speed auto — pricing and final specs expected spring 2027. Original club art, no badges."}, art:"art/skyline2027.jpg"}
+  auction:{q:"What gearbox does the 2027 Skyline offer?", options:["CVT only","6-speed manual","8-speed DCT only"], correct:1, note:"A real 6-speed manual alongside a 9-speed auto — pricing and final specs expected spring 2027. Original club art, no badges."}, art:"art/skyline2027.jpg"} ,
+ // ===== WAVE 4 (added Dec 16, 2026 — owner request) =====
+ {id:"saleens7tt", sideArt:"art/side/saleens7tt.webp?v=230", val:650, name:"Saleen S7 Twin Turbo", years:"2005–2009", set:"modern", rarity:"Legendary", wt:2865,
+  engine:"7.0L twin-turbo V8 · 6MT", hp:750, tq:700, zero:2.8, top:248,
+  story:"America's mid-engine answer to Europe: a carbon-bodied 7.0L V8 with twin Garrett turbos at just 5.5 psi — 750 hp, 700 lb-ft, a six-speed manual and no driver aids worth mentioning. Fewer than 100 S7s were built in all forms, and the Twin Turbo was the wildest of them. Original club art, no badges.",
+  auction:{q:"How much boost do the S7 Twin Turbo's Garretts run?", options:["5.5 psi","14 psi","22 psi"], correct:0, note:"Just 5.5 psi on a 7.0L V8 — displacement does the heavy lifting, the turbos finish the argument."}, art:"art/saleens7tt.jpg"}
 ];
 const SETS = {
  pioneers:{name:"The Pioneers", blurb:"Where twin-turbo began — the 80s originals and the bridge to the 90s."},
@@ -218,7 +223,7 @@ const FOUNDING_DAYS = 30; // collect in the first 30 days = Founding Season stam
 const QUIZ = [
  {q:"Which car was the first production car ever sold with twin turbochargers?", options:["Porsche 959","Maserati Biturbo","Nissan 300ZX"], correct:1, why:"The 1981 Biturbo beat everyone to it — two tiny IHI turbos on a 2.0L V6. It is literally Day 1 of this club."},
  {q:"What does a wastegate actually do?", options:["Cools the intake air","Vents exhaust around the turbine to control boost","Adds fuel at high rpm"], correct:1, why:"It bleeds exhaust past the turbine once target boost is reached — the turbo's own pressure regulator."},
- {q:"Which of these makes the most horsepower?", options:["Ferrari F40","Porsche 959","Hennessey Venom F5"], correct:2, why:"The F5's twin-turbo 'Fury' V8 makes 1,817 hp. The F40 makes 471 and the 959 makes 444 — legends, but outgunned."},
+ {q:"Which of these makes the most horsepower?", options:["Ferrari F40","Porsche 959","Hennessey Venom F5"], correct:2, why:"The F5's twin-turbo 'Fury' V8 makes 1,817 hp. The F40 makes 478 and the 959 makes 444 — legends, but outgunned."},
  {q:"In turbo slang, what is a BOV?", options:["Boost output valve","Blow-off valve","Backpressure overflow vent"], correct:1, why:"The blow-off valve vents pressure when the throttle snaps shut — that 'psshh' between shifts."},
  {q:"The R35 GT-R's twin-turbo engine code is…", options:["RB26DETT","VR38DETT","VQ37VHR"], correct:1, why:"VR38DETT — hand-assembled by Takumi master craftsmen. The RB26 belongs to the R32–R34 generation."},
  {q:"Which car is famous for its sequential twin-turbo rotary engine?", options:["Toyota Supra Mk4","Mazda RX-7 FD","Nissan 300ZX"], correct:1, why:"The FD's 13B-REW staged two turbos on a rotary — one at low rpm, both up top. Nothing else sounds like it."},
@@ -233,6 +238,23 @@ const QUIZ = [
  {q:"Which of these is a twin-turbo HYBRID?", options:["Ferrari SF90 Stradale","Ferrari F40","Nissan Skyline R34"], correct:0, why:"The SF90 pairs a twin-turbo V8 with three electric motors — the template for the next era of this club."},
  {q:"What does it mean when a turbo 'spools'?", options:["It is overheating","It spins up until it makes real boost","The wastegate opens"], correct:1, why:"Spool is the climb — exhaust energy spinning the turbine until pressure builds. This whole club is named after that climb."}
 ];
+
+// v230 quiz expansion: generated from the audited roster so answers can never drift from specs.
+// 2 questions per car (power + engine) + hand-written above = 100+ accurate questions.
+(function(){
+ function opts(correct,alts){ var o=[correct].concat(alts); return o; }
+ CARS.forEach(function(c,i){
+  var hp=c.hp, lo=Math.max(60,Math.round(hp*0.72/5)*5), hi=Math.round(hp*1.38/5)*5;
+  if(lo===hp)lo=hp-40; if(hi===hp)hi=hp+60;
+  QUIZ.push({q:"How much power does the "+c.name+" make?",options:opts(hp+" hp",[lo+" hp",hi+" hp"]),correct:0,
+   why:c.name+": "+hp+" hp, "+c.tq+" lb-ft, 0–60 in "+c.zero+"s, top speed "+c.top+" mph ("+c.years+")."});
+  var others=CARS.filter(function(x){return x.engine!==c.engine;});
+  var a=others[(i*7+3)%others.length].engine, b=others[(i*11+9)%others.length].engine;
+  if(a===b)b=others[(i*13+17)%others.length].engine;
+  QUIZ.push({q:"What powers the "+c.name+"?",options:opts(c.engine,[a,b]),correct:0,
+   why:"The "+c.name+" ("+c.years+") runs a "+c.engine+" — "+hp+" hp and "+c.tq+" lb-ft."});
+ });
+})();
 const FACTS = [
  "The word 'turbocharger' was shortened from 'turbosupercharger' — Alfred Büchi patented the idea in 1905, for ships and locomotives first.",
  "Aircraft got turbos before cars did: the tech proved itself keeping bombers breathing at 30,000 feet in WWII.",
