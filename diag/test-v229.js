@@ -1,0 +1,15 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>c?p++:(f++,console.log('FAIL',n));
+const h=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
+ok(sw.includes('spoolclub-v229'),'sw v229');
+ok(!h.includes('v228 c10 taillight glow'),'red dot deleted');
+ok(!h.includes('arc(-w*.485'),'no detached dot anchor');
+ok(!h.includes('_beam'),'headlight wedge deleted');
+ok(h.includes('cx-w*.38')&&h.includes('cx-w*.37'),'exhaust anchors inset');
+ok(!h.includes('cx-w*.48')&&!h.includes('cx-w*.46'),'no edge exhaust anchors');
+ok(h.includes('g.fillStyle="#ffffff";g.shadowColor'),'plate name contrast');
+ok(h.includes('_crowdTop+3,W*.40,15'),'marquee below plates');
+ok(h.includes('split label clear of tree'),'split label tree clear');
+ok(!h.includes('Math.random()*0.35'),'rival hazard deterministic');
+ok(h.includes('?v=229')&&!h.includes('?v=228'),'script versions');
+ok((h.match(/<style[ >]/g)||[]).length===(h.match(/<\/style>/g)||[]).length,'style balanced');
+console.log(`test-v229 ${p}/${p+f}`);process.exit(f?1:0);
