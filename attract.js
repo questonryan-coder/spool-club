@@ -1,4 +1,4 @@
-// Spool Club — ATTRACT MODE (v170): arcade idle showcase, 2 cars racing.
+// Spool Club — ATTRACT MODE (v183): arcade idle showcase, 2 cars racing.
 // Rotating exhibition races across classes + high-score slide + QR door.
 // Website hero demo and future Pi arcade kiosk (?kiosk=1 / ?attract=1).
 // Exhibition only: never touches save, coins, ladder, or leaderboards.
@@ -91,7 +91,10 @@ function layoutCalc(W,H){
   var crowdH=Math.max(30,H*(portrait?0.055:0.065));
   var laneTop=crowdY+crowdH+6;
   var bottomReserve=portrait?Math.max(150,H*0.155):(shortH?Math.max(74,H*0.19):Math.max(132,H*0.17));
-  var laneH=Math.max(64,(H-bottomReserve-laneTop)/2);
+  // v183 both cars in one glance: cap lane height so lane 2's car never
+  // sits a screen below its label (King vs Queen screenshot: only Jesko
+  // visible, Nitro Queen below the crop). Runoff fills the remainder.
+  var laneH=Math.min(Math.max(64,(H-bottomReserve-laneTop)/2),Math.max(120,H*(portrait?0.235:0.30)));
   var trackL=Math.max(54,W*0.06), trackR=W-Math.max(16,W*0.03);
   var carW=Math.min((trackR-trackL)*(portrait?0.80:0.48),portrait?520:460);
   return {portrait:portrait,shortH:shortH,crowdY:crowdY,crowdH:crowdH,laneTop:laneTop,
@@ -350,8 +353,13 @@ function drawRace(now){
     // machine art (transparent cutout, never a photo card)
     var im=imgFor(L.car);
     if(im&&im.complete&&im.naturalWidth){
-      var ih=Math.min(lw*im.naturalHeight/im.naturalWidth,laneH*0.72); /* v168 bigger cars, balanced portrait stage */
-      ctx.drawImage(im,cx,L.y+laneH-6-ih,lw,ih);
+      var ih=Math.min(lw*im.naturalHeight/im.naturalWidth,laneH*0.62);
+      // v183 car rides just under its nameplate/spec, not bottom-anchored
+      // a lane-height away — both machines read together in every mode.
+      var carY=Math.min(L.y+laneH-6-ih,L.y+Math.max(44,H*0.055));
+      ctx.fillStyle="rgba(0,0,0,.45)";
+      ctx.beginPath(); ctx.ellipse(cx+lw/2,carY+ih+3,lw*0.46,Math.max(4,ih*0.07),0,0,7); ctx.fill();
+      ctx.drawImage(im,cx,carY,lw,ih);
     } else {
       ctx.fillStyle="#2a3342"; ctx.fillRect(cx,L.y+laneH*0.38,lw,laneH*0.42);
     }
