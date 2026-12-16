@@ -87,7 +87,7 @@ function taunt(rivalName){
  return "😤 "+name.toUpperCase()+" "+voice[ix%voice.length];
 }
 
-/* v3765 characters: every rival car has a driver persona — title,
+/* v3789 characters: every rival car has a driver persona — title,
    catchphrase when they win, catchphrase when they lose. Deterministic
    per car: same rival, same character, every visit. Hero cars get the
    same treatment via character() on the pick. */
@@ -110,7 +110,7 @@ function verdict(name,playerWon){
  return "<br><span style='font-size:13.5px'>🎭 <b>"+esc(c.name.toUpperCase())+" · "+c.title+"</b> — "+esc(playerWon?c.loseLine:c.winLine)+"</span>";
 }
 
-/* v3765 SPOOL CREW — original rival stable (no borrowed IP): six crew
+/* v3789 SPOOL CREW — original rival stable (no borrowed IP): six crew
    racers with nicknames, colors, home strips, trash talk. Every rival
    car belongs to a crew member deterministically; season standings
    track your W-L against each crew member locally. */
@@ -130,11 +130,14 @@ function crewStandings(){
 }
 function crewRecord(name,playerWon){
  var m=crewFor(name); if(!S.crew||typeof S.crew!=="object")S.crew={};
- var r=S.crew[m.nick]||{w:0,l:0}; if(playerWon)r.w++;else r.l++; S.crew[m.nick]=r; save();
- return "<br><span style='font-size:13px'>🏁 <b style='color:"+m.color+"'>"+m.nick+"</b> · "+m.home+" — season vs you: <b>"+r.w+"–"+r.l+"</b></span>";
+ var r=S.crew[m.nick]||{w:0,l:0}; if(playerWon)r.w++;else r.l++; S.crew[m.nick]=r;
+ var extra="";
+ if(S.callout===m.nick){ S.callout=""; if(playerWon){ S.calloutWins=(S.calloutWins||0)+1; extra=" · 📣 <b>CALLED OUT AND DELIVERED!</b> Callout wins ×"+S.calloutWins; } else extra=" · 📣 Callout answered — "+m.nick+" keeps the receipt. Call them out again."; }
+ save();
+ return "<br><span style='font-size:13px'>🏁 <b style='color:"+m.color+"'>"+m.nick+"</b> · "+m.home+" — season vs you: <b>"+r.w+"–"+r.l+"</b>"+extra+"</span>";
 }
 
-/* v3765 crew themes: per-rival tokens — colors, sting tempo, strip
+/* v3789 crew themes: per-rival tokens — colors, sting tempo, strip
    dressing, signature style, win/lose screen mood. Night-meet style
    (original): neon underglow, show-and-go judged cars, DJ energy,
    trophies — no borrowed event names/branding/IP. */
@@ -148,7 +151,7 @@ var THEMES={
 };
 function themeFor(name){ var m=crewFor(name); var t=THEMES[m.nick]||{}; return {nick:m.nick,accent:t.accent||m.color,glow:t.glow||"",bpm:t.bpm||120,dress:t.dress||"",sig:t.sig||"",style:t.style||"",weak:t.weak||"",winMood:t.winMood||"",loseMood:t.loseMood||"",home:m.home,talk:m.talk}; }
 
-/* v3765 best-of-3 versus set: first to 2 takes the set, instant
+/* v3789 best-of-3 versus set: first to 2 takes the set, instant
    rematch carries it, decided set resets for the next rival. Local. */
 function setState(){ if(!S.set||typeof S.set!=="object") S.set={rival:"",w:0,l:0}; return S.set; }
 function setRecord(name,playerWon){
@@ -170,20 +173,25 @@ function crewRowHTML(name){
 function sting(name){ var t=themeFor(name);
  try{ if(window.__spoolSfx&&window.__spoolSfx.crewSting) return window.__spoolSfx.crewSting(t.bpm,t.nick); }catch(e){}
  return false; }
-/* v3765 show mode: judged show-and-go — style + speed, trophy mood.
+/* v3789 show mode: judged show-and-go — style + speed, trophy mood.
    Deterministic per car + best ET; original night-meet flavor. */
+var SHOW_CLASSES=[{n:"STANCE CLASS",ws:.65},{n:"SPEED CLASS",ws:.35},{n:"SHOW-AND-GO BALANCE",ws:.5}];
+function showClass(){ var d=new Date(); return SHOW_CLASSES[(d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate())%3]; }
 function showJudge(name,et){
  var n=String(name||"YOUR CAR"),h=0; for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))>>>0;
  var style=70+(h%26), speed=et>0?Math.max(55,Math.min(99,Math.round(118-et*4))):60+(h%20);
- var total=Math.round((style+speed)/2);
+ var cls=showClass(), total=Math.round(style*cls.ws+speed*(1-cls.ws));
  var trophy=total>=90?"🏆 BEST OF SHOW":total>=82?"🥇 CLASS WINNER":total>=74?"🥈 PODIUM":"🎗️ CROWD FAVORITE";
- return {car:n,style:style,speed:speed,total:total,trophy:trophy};
+ return {car:n,style:style,speed:speed,total:total,trophy:trophy,cls:cls.n};
 }
 function paintShow(){
  var host=document.getElementById("garage"); if(!host||document.getElementById("spool-show")) return;
  var best=S.scores&&S.scores[0]?S.scores[0]:null;
  var j=showJudge(best?best.car:"YOUR HERO CAR",best?best.et:0);
- if(!S.showBest||j.total>S.showBest.total){ S.showBest={car:j.car,total:j.total,trophy:j.trophy}; save(); }
+ if(!S.showBest||j.total>S.showBest.total){ S.showBest={car:j.car,total:j.total,trophy:j.trophy}; }
+ if(!Array.isArray(S.showShelf))S.showShelf=[];
+ if(!S.showShelf.some(function(x){return x.car===j.car&&x.total===j.total;})){ S.showShelf.unshift({car:j.car,total:j.total,trophy:j.trophy,cls:j.cls}); S.showShelf=S.showShelf.slice(0,6); }
+ save();
  var d=document.createElement("div"); d.id="spool-show";
  d.style.cssText="border:2px solid var(--crew-accent,#ff2e88);border-radius:14px;padding:14px;margin:0 0 14px;background:linear-gradient(180deg,rgba(255,46,136,.10),rgba(5,8,14,.92));text-align:center";
  d.innerHTML="<div style='font-weight:900;font-style:italic;letter-spacing:.08em'>🌃 SHOW MODE · JUDGED SHOW-AND-GO</div>"+
@@ -191,11 +199,11 @@ function paintShow(){
   "<div style='font-size:18px;font-weight:900'>"+esc(j.car)+"</div>"+
   "<div style='font-size:14px'>Style <b>"+j.style+"</b> · Speed <b>"+j.speed+"</b> · Total <b>"+j.total+"</b></div>"+
   "<div style='font-size:16px;font-weight:900;color:#ffd23f;margin-top:4px'>"+j.trophy+"</div>"+
-  (S.showBest?"<div style='font-size:12.5px;color:var(--mut,#9fb0c3);margin-top:4px'>Trophy shelf best: <b>"+esc(S.showBest.car)+"</b> · "+S.showBest.total+" · "+esc(S.showBest.trophy)+"</div>":"");
+  (S.showShelf&&S.showShelf.length?"<div style='font-size:12.5px;color:var(--mut,#9fb0c3);margin-top:6px'>🏆 Trophy shelf: "+S.showShelf.map(function(x){return "<b>"+esc(x.car)+"</b> "+x.total;}).join(" · ")+"</div>":"");
  host.parentNode.insertBefore(d,host);
 }
 
-/* v3765 crew championship board: season standings vs each crew
+/* v3789 crew championship board: season standings vs each crew
    member, theme chips, next target. Behind the Garage door only —
    never on the strip. Local records, never faked. */
 function paintCrewBoard(){
@@ -207,9 +215,10 @@ function paintCrewBoard(){
  d.innerHTML="<div style='font-weight:900;font-style:italic;letter-spacing:.08em'>🏆 CREW CHAMPIONSHIP · SEASON BOARD</div>"+
   "<div style='font-size:13px;color:var(--mut,#9fb0c3);margin:4px 0'>"+(played?played+" passes vs the crew this season. Best-of-3 sets move the board.":"No passes vs the crew yet — your first set starts the board.")+"</div>"+
   rows.map(function(r,i){ var t=THEMES[r.nick]||{};
-   return "<div style='max-width:460px;margin:5px auto;text-align:left'><div style='display:flex;justify-content:space-between;gap:8px;font-size:13.5px'><span><b style='color:"+r.color+"'>"+(i+1)+". "+r.nick+"</b> <span style='color:var(--mut,#9fb0c3)'>"+esc(r.home)+"</span></span><span><b>"+r.w+"–"+r.l+"</b> <span style='color:var(--mut,#9fb0c3)'>"+(t.bpm||"")+" BPM</span></span></div><div style='font-size:11.5px;color:var(--mut,#9fb0c3)'>"+esc(t.sig||"")+" · "+esc(t.style||"")+" · scouted weakness: <b>"+esc(t.weak||"")+"</b></div></div>"; }).join("")+
+   return "<div style='max-width:460px;margin:5px auto;text-align:left'><div style='display:flex;justify-content:space-between;gap:8px;font-size:13.5px'><span><b style='color:"+r.color+"'>"+(i+1)+". "+r.nick+"</b> <span style='color:var(--mut,#9fb0c3)'>"+esc(r.home)+"</span></span><span><b>"+r.w+"–"+r.l+"</b> <span style='color:var(--mut,#9fb0c3)'>"+(t.bpm||"")+" BPM</span> <button type='button' data-callout='"+r.nick+"' style='min-height:48px;padding:4px 12px;border-radius:999px;border:2px solid "+r.color+";background:transparent;color:"+r.color+";font-weight:900;cursor:pointer'>"+(S.callout===r.nick?"📣 CALLED OUT":"CALL OUT")+"</button></span></div><div style='font-size:11.5px;color:var(--mut,#9fb0c3)'>"+esc(t.sig||"")+" · "+esc(t.style||"")+" · scouted weakness: <b>"+esc(t.weak||"")+"</b></div></div>"; }).join("")+
   (played&&target?"<div style='font-size:13px;margin-top:6px'>Next target: <b style='color:"+target.color+"'>"+target.nick+"</b> — "+esc((CREW.filter(function(m){return m.nick===target.nick;})[0]||{}).talk||"")+"</div>":"");
  host.parentNode.insertBefore(d,host);
+ d.querySelectorAll("[data-callout]").forEach(function(b){ b.addEventListener("click",function(){ S.callout=S.callout===b.getAttribute("data-callout")?"":b.getAttribute("data-callout"); save(); d.remove(); paintCrewBoard(); }); });
 }
 function applyTheme(name){ var t=themeFor(name); try{ document.body.style.setProperty("--crew-accent",t.accent); document.body.style.setProperty("--crew-glow",t.glow); document.body.setAttribute("data-crew",t.nick); window.__crewAccent=t.accent; }catch(e){} return t; }
 function qualifies(et){
@@ -338,7 +347,7 @@ function flowTick(){
   :b.classList.contains("race-result")||b.classList.contains("race-done")?"continue"
   :document.getElementById("attract-overlay")?"attract"
   :scr==="race"?"car":scr==="home"?"mode":"menu";
- /* v3765 CONTINUE ends once: fullscreen exit during continue, or
+ /* v3789 CONTINUE ends once: fullscreen exit during continue, or
     countdown expiry, spends it until the next race — no restart loop */
  var isFs=b.classList.contains("race-fs");
  if(wasFs&&!isFs&&flow==="continue"&&contTimer){ contSpent=true; stopCont();
@@ -350,7 +359,7 @@ function flowTick(){
  if(flow==="continue"&&!contTimer&&!contSpent){ contN=12; contEl.classList.add("on");
   contEl.textContent="CONTINUE? "+contN+" · SHIFT = REMATCH";
   contTimer=setInterval(function(){ contN--;
-   if((document.body.getAttribute("data-arcade-screen")||"home")!=="home"||(!document.body.classList.contains("race-result")&&!document.body.classList.contains("race-done"))){ stopCont(); return; } /* v3765 CONTINUE dies on any screen change */
+   if((document.body.getAttribute("data-arcade-screen")||"home")!=="home"||(!document.body.classList.contains("race-result")&&!document.body.classList.contains("race-done"))){ stopCont(); return; } /* v3789 CONTINUE dies on any screen change */
    if(contN<=0){ contSpent=true; stopCont(); var x=document.getElementById("result-exit"); if(x)x.click(); var f=document.getElementById("fs-exit"); if(f&&document.body.classList.contains("race-fs"))f.click(); document.body.classList.remove("race-result"); document.body.classList.remove("race-done"); return; }
    contEl.textContent="CONTINUE? "+contN+" · SHIFT = REMATCH"; },1000); }
  if(flow!=="continue"){ if(contTimer)stopCont(); contEl.classList.remove("on"); }

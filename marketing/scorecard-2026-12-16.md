@@ -78,3 +78,11 @@ Fullscreen slip: centered panel, compact slip/detail/button rows,
 overflow hidden (no scroll dependence), zoom tiers for short landscape
 (.72) and portrait (.86). Crew board rows now carry signature/style/
 scouted weakness. Awaiting recapture + owner phone; screenshots gated.
+
+## v3789 crew/show depth — still NOT 5/5
+Crew callout (call out a crew member on season board, delivered/
+receipt line on result, callout wins tracked, 48px targets), show
+classes rotate daily (Stance/Speed/Balance weighting), trophy shelf
+history (6). Pink-slip wording verified absent user-visible (internal
+save ids only, compat). Test diag/test-v3789.js 8/8. Scores unchanged
+without owner phone verdict; screenshots still gated.
