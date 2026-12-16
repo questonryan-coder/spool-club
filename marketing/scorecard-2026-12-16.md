@@ -490,3 +490,16 @@ Kept (makes sense): staging identity/taunt/tuning, plates
 read, dash/RPM, tree staging, SHIFT cue, 4-button deck.
 Test diag/test-v4917.js 10/10. Still not 5/5; screenshots
 gated, owner phone verdict governs.
+
+v4941 nothing blocks: arcade pills + full-screen gates audited —
+win-streak fire (top-right over Lane 2 plate), crowd chant
+(bottom-center over near lane/slip) and combo pill were hidden
+only race-live, so all three returned over the result slip;
+intro/sting/attract full-screen gates had no race-state guard.
+Now fire/chant/combo hard-off result/fs (arcade + index belts),
+intro/sting/attract hard-off staging/pass/result/fs (attract +
+index belts). Kept (makes sense): intro at entry, sting on
+collect, attract idle, fire/chant/combo on menu, plates read,
+dash/RPM, tree staging, SHIFT cue, 4-button deck. Test
+diag/test-v4941.js 10/10. Still not 5/5; screenshots gated,
+owner phone verdict governs.

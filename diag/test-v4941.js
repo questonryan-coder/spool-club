@@ -1,0 +1,13 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),arc=fs.readFileSync('arcade.js','utf8'),att=fs.readFileSync('attract.js','utf8');
+ok(sw.includes('spoolclub-v4941'),'sw v4941');
+ok(arc.includes('v4941 fire/chant/combo never over result slip')&&arc.includes('body.race-result #arcade-chant'),'arcade pills hard-off result');
+ok(att.includes('v4941 attract never covers')&&att.includes('body.race-result #attract'),'attract hard-off race states');
+ok(idx.includes('v4941 nothing blocks')&&idx.includes('body.race-result #sting')&&idx.includes('body.race-live #intro'),'index belt gates');
+ok(idx.includes('body.race-result #arcade-fire')&&idx.includes('body.race-fs #arcade-chant'),'index belt pills');
+ok(idx.includes('arcade.js?v=4941')&&sw.includes('arcade.js?v=4941'),'arcade cache bust');
+ok(idx.includes('attract.js?v=4941')&&sw.includes('attract.js?v=4941'),'attract cache bust');
+ok(idx.includes('#46536d')&&!idx.includes('#49416d'),'flood pole intact');
+ok(idx.includes('body.race-running #drag-scene>div:has(>#dt1){opacity:.16!important'),'tree ghost retained');
+ok(!/pink[- ]slip/i.test((idx+arc+att).replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

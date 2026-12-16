@@ -39,6 +39,7 @@ var css=[
 "body.reduced-motion #arcade-fire.on,body.reduced-motion #arcade-combo.pop,body.reduced-motion #arcade-chant.on{animation:none}",
 "#arcade-continue{border-color:var(--crew-accent,#f5c542)!important;box-shadow:0 0 18px var(--crew-glow,transparent)}",
 "body.race-live #arcade-fire,body.race-live #arcade-chant{display:none!important} /* v3421 one banner at a time */",
+"body.race-result #arcade-fire,body.race-result #arcade-chant,body.race-result #arcade-combo,body.race-fs #arcade-fire,body.race-fs #arcade-chant{display:none!important} /* v4941 fire/chant/combo never over result slip */",
 "body.race-running #arcade-ceremony,body.race-live:not(.race-result) #arcade-ceremony{display:none!important} /* v4773 initials never cover a pass */",
 "body.race-live #arcade-combo{top:auto;left:8px;bottom:calc(var(--cab-h,120px) + 52px);font-size:12px;padding:4px 10px;opacity:0}body.race-live #arcade-combo.on{opacity:.62} /* v4629 combo ghost edge */ /* v4461 combo off lane plate, edge above deck */",
 "@media(orientation:landscape) and (max-height:600px){#arcade-combo{top:auto;bottom:calc(var(--cab-h,120px) + 52px);left:8px;font-size:12px;padding:4px 10px}#arcade-fire{top:86px;right:10px;font-size:13px}#arcade-chant{bottom:auto;top:70px;font-size:16px}}", /* v3421 pills below lane plates, never on them */

@@ -1150,6 +1150,8 @@ body.race-live .toast,body.race-running .toast,body.race-result .toast,body.race
 body.race-live #dev-keys-panel,body.race-running #dev-keys-panel,body.race-result #dev-keys-panel,body.race-fs #dev-keys-panel,body.race-live #car-modal,body.race-running #car-modal,body.race-result #car-modal,body.race-fs #car-modal{display:none!important}
 /* v4917 nothing blocks: Crew Bracket banner/taunt/tuning never over pass/result slip */
 body.race-running #ps-banner,body.race-running #ps-taunt,body.race-running #ps-tune,body.race-result #ps-banner,body.race-result #ps-taunt,body.race-result #ps-tune{display:none!important}
+/* v4941 nothing blocks: full-screen gates + arcade pills never over staging/pass/result slip */
+body.race-live #intro,body.race-running #intro,body.race-result #intro,body.race-fs #intro,body.race-live #sting,body.race-running #sting,body.race-result #sting,body.race-fs #sting,body.race-live #attract,body.race-running #attract,body.race-result #attract,body.race-result #arcade-fire,body.race-result #arcade-chant,body.race-result #arcade-combo,body.race-fs #arcade-fire,body.race-fs #arcade-chant{display:none!important}
 /* v4821 nothing blocks: system chrome never returns over result slip/deck */
 body.race-live #dev-banner,body.race-running #dev-banner,body.race-result #dev-banner,body.race-fs #dev-banner,body.race-live #xb-toast,body.race-running #xb-toast,body.race-result #xb-toast,body.race-fs #xb-toast,body.race-live #xb-bar,body.race-running #xb-bar,body.race-result #xb-bar,body.race-live #attract-btn,body.race-running #attract-btn,body.race-result #attract-btn,body.race-fs #attract-btn{display:none!important}
 </style></head>
@@ -1352,7 +1354,7 @@ body.race-live #dev-banner,body.race-running #dev-banner,body.race-result #dev-b
 <script src="logo.js?v=4269"></script>
 <script src="cars.js?v=289"></script>
 <script src="physics.js?v=289"></script>
-<script src="arcade.js?v=4773"></script>
+<script src="arcade.js?v=4941"></script>
 <script>
 (function(){
  "use strict";
@@ -4652,7 +4654,7 @@ document.addEventListener("DOMContentLoaded", function(){
 </script>
 <script src="cloudsave.js?v=4269"></script>
 <script src="leaderboard.js?v=289"></script>
-<script src="attract.js?v=4821"></script>
+<script src="attract.js?v=4941"></script>
 <script src="polish.js?v=4797"></script>
 <script src="racefs.js?v=4725"></script>
 <script src="xbox.js?v=4845"></script>
