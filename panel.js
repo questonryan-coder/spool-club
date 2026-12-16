@@ -1,4 +1,4 @@
-// Spool Club digital cabinet panel — v193 CONCEPT LAYOUT (owner image):
+// Spool Club digital cabinet panel — v194 CONCEPT LAYOUT (owner image):
 // single centered row of 4 big round convex buttons — blue SELECT,
 // black UP/DOWN, amber SHIFT, red NITROUS — labels below, INSERT COIN
 // corner plate. Same 4 actions: SELECT=up, UP/DOWN=down, SHIFT, NITROUS.
@@ -93,5 +93,5 @@ function cabInview(){
 window.addEventListener("scroll",cabInview,{passive:true});
 window.addEventListener("resize",cabInview);
 setInterval(cabInview,250);cabInview();
-window.__spoolPanel={version:193};
+window.__spoolPanel={version:194};
 })();
