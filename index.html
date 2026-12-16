@@ -365,8 +365,6 @@ body.race-live #drag-body>*{display:none!important;min-width:0;margin:0!importan
 body.race-live #sky{display:block!important;position:fixed!important;top:max(34px,env(safe-area-inset-top))!important;left:0!important;right:0!important;height:72px!important;z-index:97!important;background:transparent!important;border:0!important;pointer-events:none!important;overflow:hidden!important} /* v172 Tesla eggs: sky strip overlays scene top during race-live (was display:none via drag-body>* rule, flybys invisible/untappable) */
 body.race-live #sky img{pointer-events:auto!important}
 #sky .tesla-blur{filter:blur(1.6px) drop-shadow(-26px 0 12px rgba(120,200,255,.85)) drop-shadow(0 0 10px rgba(245,197,66,.9))!important}
-#tesla-speed{position:absolute;top:2px;right:10px;z-index:5;display:none;font:900 26px/1 system-ui,sans-serif;color:#fff;text-shadow:0 0 12px #4dc3ff,0 2px 0 #000;letter-spacing:.02em}
-#tesla-speed small{font-size:11px;color:#f5c542}
 #tesla-streak{position:absolute;top:30px;left:-40%;width:55%;height:6px;z-index:2;display:none;border-radius:99px;background:linear-gradient(90deg,transparent,rgba(120,200,255,.25),#bfe9ff,#fff);filter:blur(1px);opacity:.95}
 body.sonic-shake #drag-scene{animation:sonicShake .45s linear}
 @keyframes sonicShake{0%,100%{transform:translate(0,0)}20%{transform:translate(-3px,1px)}40%{transform:translate(3px,-1px)}60%{transform:translate(-2px,-1px)}80%{transform:translate(2px,1px)}}
@@ -690,8 +688,8 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
   <div id="sting-sub" style="color:#f5c542;letter-spacing:.14em;font-size:13px;margin-top:3px">IN YOUR GARAGE</div>
  </div>
 </div>
-<script src="cars.js?v=180"></script>
-<script src="physics.js?v=180"></script>
+<script src="cars.js?v=181"></script>
+<script src="physics.js?v=181"></script>
 <script>
 (function(){
  "use strict";
@@ -2179,7 +2177,7 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
   function eventsPanelHTML(){
    var h="";
     // v174 Orbital Catch quest card
-    var _os=orbitalStage(), _ost=["","Stage 1/3 — chord-catch the Starman flyby at burnout — 847 MPH takeoff (every 2nd race). Trophy only: he stays in orbit.","Stage 2/3 — chord-catch the Roadster Rocket flying upside down mid-race — 912 MPH takeoff (every race).","Stage 3/3 — THE PERFECT RUN: perfect launch + every shift PERFECT + perfect nitrous window + chord-catch the flyby (it comes every race now). Unlocks the drivable Roadster ROCKET trim — 1 seat, invite-only, full-perimeter thrusters, 600L tank, 0–60 target under 0.59s (claimed).","COMPLETE — the Roadster Rocket (1-seat invite-only trim) is in your garage. Red button = thruster burst. Starman remains orbital."][_os];
+    var _os=orbitalStage(), _ost=["","Stage 1/3 — chord-catch the Starman flyby at burnout (every 2nd race). Trophy only: he stays in orbit.","Stage 2/3 — chord-catch the Roadster Rocket flying upside down mid-race (every race).","Stage 3/3 — THE PERFECT RUN: perfect launch + every shift PERFECT + perfect nitrous window + chord-catch the flyby (it comes every race now). Unlocks the drivable Roadster ROCKET trim — 1 seat, invite-only, full-perimeter thrusters, 600L tank, 0–60 target under 0.59s (claimed).","COMPLETE — the Roadster Rocket (1-seat invite-only trim) is in your garage. Red button = thruster burst. Starman remains orbital."][_os];
     h+='<div style="background:linear-gradient(180deg,#1a1030,#0d1015);border:1px solid #f5c542;border-radius:10px;padding:10px 12px;margin-top:10px;text-align:center">';
     h+='<div style="font-size:11px;letter-spacing:2px;color:#f5c542;font-weight:800">🛸 ORBITAL CATCH · SECRET QUEST</div>';
     h+='<div style="font-size:13px;color:var(--mut);margin:5px 0 4px">'+_ost+'</div>';
@@ -2380,7 +2378,7 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
    h+='<div style="align-self:center;font-weight:800;font-size:17px;color:var(--mut)">VS</div>';
    h+='<div style="flex:1;background:#0d1015;border:1px solid #e5484d;border-radius:10px;padding:9px;text-align:center">'+(rival.art?'<img src="'+rival.art+'" style="width:100%;max-width:150px;border-radius:7px;margin-bottom:6px">':'<div style="font-size:34px">\u{1F697}</div>')+'<div style="font-weight:700;font-size:14.5px">'+(p2Mode==="ghost"?"👻 YOUR GHOST \u00b7 ":(p2Mode==="wager"?"🪙 CHALLENGE \u00b7 ":(p2Mode==="streak"?"🔥 STREAK \u00b7 ":(p2Mode==="reg"?"⚔️ REGULATION \u00b7 ":(p2Mode==="barn"?"🏚️ BARN RIVAL \u00b7 ":(loanerMode?"🎲 LOANER \u00b7 ":(shareMode?"👻 FRIEND GHOST \u00b7 ":(eventMode?"📅 EVENT RIVAL \u00b7 ":(cupMode?"🏆 CUP RIVAL \u00b7 ":(mkMode?"\u{1F47B} MONSTER KING \u00b7 ":(kingMode?"\u{1F451} THE KING \u00b7 ":"\u{1F7E5} ")))))))))))+esc(rival.name)+'</div><div style="font-size:12px;color:var(--mut)">'+esc(rival.engine)+'<br>'+rival.hp+' hp \u00b7 0\u201360 '+rival.zero+'s \u00b7 top '+rival.top+' mph<br>'+(rival.monster?('Concept \u00bc \u2248 '+rival.et.toFixed(2)+'s @ '+rival.trap+' mph'):('Real \u00bc \u2248 '+rivETe.toFixed(2)+'s @ '+trapEst(rival.zero)+' mph'))+(rivalWeak()?'<br><span style="color:#ffb35c">'+rivalWeak().lab+' — '+rivalWeak().desc+'</span>':'')+(rivalTuned<1?'<br>\u{1F527} TUNED rival \u2014 your mods drew a quicker car':'')+'</div></div>';
    h+='</div>';
-   h+='<div id="sky" style="position:relative;height:78px;border-radius:8px;margin-bottom:8px;overflow:hidden;background:radial-gradient(ellipse at 72% 18%,#16233f 0%,#05070d 62%);border:1px solid #232833"><span style="position:absolute;top:8px;left:12%;color:#9db8dd;font-size:10px">\u2726</span><span style="position:absolute;top:26px;left:38%;color:#5f7899;font-size:8px">\u2726</span><span style="position:absolute;top:6px;left:64%;color:#9db8dd;font-size:9px">\u2726</span><span style="position:absolute;top:30px;left:86%;color:#5f7899;font-size:8px">\u2726</span><div id="tesla-streak"></div><div id="tesla-speed"></div><img loading="lazy" decoding="async" id="starman" src="art/cut/starman.webp?v=180" alt="Starman Roadster" style="position:absolute;top:4px;left:-30%;height:64px;width:auto;display:none;filter:drop-shadow(0 0 10px rgba(46,124,246,.8))"><img loading="lazy" decoding="async" id="roadster2" src="art/cut/roadster2.webp?v=180" alt="Tesla Roadster Rocket" style="position:absolute;top:4px;left:-30%;height:64px;width:auto;display:none;transform:scaleY(-1);filter:drop-shadow(0 0 10px rgba(245,166,35,.8))">'+((starman.caught||roadster.caught)?'<span style="position:absolute;right:8px;bottom:5px;font-size:10px;color:#f5c542">'+(starman.caught?"\u{1F680} STARMAN ":"")+(roadster.caught?"\u{1F6F8} ROADSTER ROCKET":"")+'IN YOUR GARAGE</span>':'')+'</div>';
+   h+='<div id="sky" style="position:relative;height:78px;border-radius:8px;margin-bottom:8px;overflow:hidden;background:radial-gradient(ellipse at 72% 18%,#16233f 0%,#05070d 62%);border:1px solid #232833"><span style="position:absolute;top:8px;left:12%;color:#9db8dd;font-size:10px">\u2726</span><span style="position:absolute;top:26px;left:38%;color:#5f7899;font-size:8px">\u2726</span><span style="position:absolute;top:6px;left:64%;color:#9db8dd;font-size:9px">\u2726</span><span style="position:absolute;top:30px;left:86%;color:#5f7899;font-size:8px">\u2726</span><div id="tesla-streak"></div><img loading="lazy" decoding="async" id="starman" src="art/cut/starman.webp?v=181" alt="Starman Roadster" style="position:absolute;top:4px;left:-30%;height:64px;width:auto;display:none;filter:drop-shadow(0 0 10px rgba(46,124,246,.8))"><img loading="lazy" decoding="async" id="roadster2" src="art/cut/roadster2.webp?v=181" alt="Tesla Roadster Rocket" style="position:absolute;top:4px;left:-30%;height:64px;width:auto;display:none;transform:scaleY(-1);filter:drop-shadow(0 0 10px rgba(245,166,35,.8))">'+((starman.caught||roadster.caught)?'<span style="position:absolute;right:8px;bottom:5px;font-size:10px;color:#f5c542">'+(starman.caught?"\u{1F680} STARMAN ":"")+(roadster.caught?"\u{1F6F8} ROADSTER ROCKET":"")+'IN YOUR GARAGE</span>':'')+'</div>';
    h+='<div style="text-align:center;font-size:13.5px;color:var(--mut)">YOUR CAR \u00b7 '+gearsFor(pick)+' GEARS \u00b7 '+distLab()+'</div>';
    h+='<div style="text-align:center;font-size:12.5px;color:var(--mut);margin:2px 0 8px">'+TRACK_TXT[trackToday]+'</div>';
    h+='<select id="drag-car" aria-label="Choose your drag car" style="width:100%;margin:6px 0 12px;padding:11px;border-radius:10px;background:#0d1015;color:#e8ecf1;border:1px solid #232833;font-size:15px">'+opts+'</select>';
@@ -2807,27 +2805,18 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
   var orbitalRun={launchPerfect:false,nosPerfect:false,chord:false};
   function orbitalStage(){ if(roadster.orbital&&roadster.orbital.unlocked) return 4; if(starman.caught&&roadster.caught) return 3; if(starman.caught) return 2; return 1; }
   function orbitalPerfect(run,grades,need){ return !!(run&&run.chord&&run.launchPerfect&&run.nosPerfect&&need>0&&grades&&grades.length===need&&grades.every(function(g){return g==="PERFECT";})); }
-  var TESLA_MPH={starman:847,roadster:912}; /* v180 both take off >800mph */
-  function teslaSpeedReadout(mph,ms){
-   var sp=el("tesla-speed"); if(!sp) return;
-   sp.style.display="block"; var t0=performance.now();
-   (function tick(){ var k=Math.min(1,(performance.now()-t0)/Math.max(1,ms-500));
-     var v=Math.round(mph*(k*k*(3-2*k))); /* smoothstep takeoff climb */
-     sp.innerHTML=v+" <small>MPH</small>";
-     if(k<1&&orbitalFly) requestAnimationFrame(tick); })();
-  }
   function teslaFly(img,kind){
-   /* v180: 650ms sonic warning + readout climb, then 850ms accelerating
+   /* v180: 450ms sonic warning, then 700ms accelerating
       crossing (motion blur + streak), echo streak lingers; total chord
-      window 2400ms stays fair. Both Teslas appear, both >800mph. */
-   var mph=TESLA_MPH[kind], warn=650, cross=850, total=2400;
-   orbitalFlyStart(kind,total,mph);
+      window 2000ms stays fair. Both Teslas appear, brief eye-catching streak. */
+   var warn=450, cross=700, total=2000; /* v181 brief streak, fair chord window, no readout/fake numbers */
+   orbitalFlyStart(kind,total);
    var st=el("tesla-streak");
    setTimeout(function(){
      if(!orbitalFly||orbitalFly.kind!==kind) return;
      document.body.classList.add("sonic-shake");
      setTimeout(function(){document.body.classList.remove("sonic-shake");},480);
-     dragPop("\u{1F4A8} SONIC BOOM \u2014 "+mph+" MPH!","#4dc3ff");
+     dragPop("\u{1F4A8} SONIC BOOM!","#4dc3ff");
      buzz([60,30,90]);
      img.classList.add("tesla-blur"); img.style.display="block";
      img.style.transition="none"; img.style.left="-34%"; void img.offsetWidth;
@@ -2837,22 +2826,21 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
    },warn);
    setTimeout(function(){ img.style.display="none"; img.classList.remove("tesla-blur");
      if(st){st.style.display="none";st.style.opacity=".95";}
-     var sp=el("tesla-speed"); if(sp) sp.style.display="none"; },total+80);
+ },total+80);
   }
-  function orbitalFlyStart(kind,ms,mph){
+  function orbitalFlyStart(kind,ms){
    orbitalFly={kind:kind,until:performance.now()+ms};
    document.body.classList.add("orbital-flyby");
    var nb=el("nos-btn"); if(nb){ nb.style.display="block"; nb.textContent="\u{1F6F8} CATCH \u2014 press WITH SHIFT, together!"; }
-   dragPop("\u{1F6F8} TESLA INBOUND \u2014 "+(mph||"800+")+" MPH \u2014 SHIFT + NITROUS TOGETHER!","#f5c542");
-   announcer("\u{1F6F8} Tesla flyby at over 800 miles per hour! SHIFT plus NITROUS together to catch!");
+   dragPop("\u{1F6F8} TESLA FLYBY \u2014 SHIFT + NITROUS TOGETHER!","#f5c542");
+   announcer("\u{1F6F8} Tesla flyby! SHIFT plus NITROUS together to catch!");
    buzz([30,40,30]);
-   teslaSpeedReadout(mph||847,ms);
    setTimeout(function(){ if(orbitalFly&&orbitalFly.kind===kind&&performance.now()>=orbitalFly.until-50){ orbitalFly=null; document.body.classList.remove("orbital-flyby");
      var n2=el("nos-btn"); if(n2){ if(phase!=="racing"||nosUsed) n2.style.display="none"; else n2.textContent="\u{1F525} NITROUS \u2014 one shot, fire in the orange window"; } } },ms+60);
   }
   function orbitalChord(){
    if(!orbitalFly) return false;
-   var kind=orbitalFly.kind; orbitalFly=null; document.body.classList.remove("orbital-flyby"); var _sp=el("tesla-speed"); if(_sp)_sp.style.display="none"; var _st2=el("tesla-streak"); if(_st2)_st2.style.display="none";
+   var kind=orbitalFly.kind; orbitalFly=null; document.body.classList.remove("orbital-flyby"); var _st2=el("tesla-streak"); if(_st2)_st2.style.display="none";
    var nb=el("nos-btn"); if(nb&&(phase!=="racing"||nosUsed)) nb.style.display="none";
    if(kind==="starman"){ catchStarman(); }
    else if(orbitalStage()===3){ orbitalRun.chord=true; var img=el("roadster2"); if(img) img.style.display="none";
@@ -2871,7 +2859,7 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
    var img=el("starman"); if(!img) return;
    starman.seen=(starman.seen||0)+1; save("spoolclub_starman",starman);
    img.onclick=null; /* v174 tap no longer catches: SHIFT+NITROUS chord only */
-   teslaFly(img,"starman"); /* v180 847mph takeoff */
+   teslaFly(img,"starman"); /* v181 brief >800mph-feel streak */
   }
   function catchStarman(){
    if(starman.caught) return;
@@ -2902,7 +2890,7 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
     var img=el("roadster2"); if(!img) return;
     roadster.seen=(roadster.seen||0)+1; save("spoolclub_roadster2",roadster);
     img.onclick=null; /* v174 chord only */
-    teslaFly(img,"roadster"); /* v180 912mph takeoff, upside down */
+    teslaFly(img,"roadster"); /* v181 brief streak, upside down */
    },900);
   }
   function catchRoadster(){
@@ -2921,7 +2909,7 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
    var d=document.createElement("div");
    d.id="roadster-card";
    d.style.cssText="margin-top:12px;background:#0d1015;border:1px solid #f5c542;border-radius:12px;padding:12px;text-align:center";
-   d.innerHTML='<img src="art/cut/roadster2.webp?v=180" style="width:100%;max-width:340px;margin-bottom:8px;transform:scaleY(-1)"><div style="font-weight:800;font-size:16px">\u{1F6F8} TESLA ROADSTER ROCKET</div><div style="font-size:12.5px;color:var(--mut)">HOVER CLASS \u00b7 EASTER EGG TROPHY<br>Turbos: NONE \u00b7 ROCKET trim: 1 seat, invite-only \u00b7 0\u201360 target under 0.59s claimed \u00b7 Full-perimeter thrusters, 600L tank \u00b7 Top speed above 230 mph claimed \u00b7 Range 310\u2013320 mi est.<br>Trim ladder: Performance under 1.6s, no thrusters \u00b7 Thrust under 0.9s, rear thrusters 200L \u00b7 Rocket under 0.59s, 600L<br>Caught flying upside down \u00b7 caught '+(roadster.caughtOn||"")+'</div>';
+   d.innerHTML='<img src="art/cut/roadster2.webp?v=181" style="width:100%;max-width:340px;margin-bottom:8px;transform:scaleY(-1)"><div style="font-weight:800;font-size:16px">\u{1F6F8} TESLA ROADSTER ROCKET</div><div style="font-size:12.5px;color:var(--mut)">HOVER CLASS \u00b7 EASTER EGG TROPHY<br>Turbos: NONE \u00b7 ROCKET trim: 1 seat, invite-only \u00b7 0\u201360 target under 0.59s claimed \u00b7 Full-perimeter thrusters, 600L tank \u00b7 Top speed above 230 mph claimed \u00b7 Range 310\u2013320 mi est.<br>Trim ladder: Performance under 1.6s, no thrusters \u00b7 Thrust under 0.9s, rear thrusters 200L \u00b7 Rocket under 0.59s, 600L<br>Caught flying upside down \u00b7 caught '+(roadster.caughtOn||"")+'</div>';
    var anchor=el("starman-card")||g;
    anchor.parentNode.insertBefore(d,anchor.nextSibling);
   }
@@ -3453,7 +3441,7 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
 
 <script>
 // PWA: service worker + install prompt
-if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=180").then(function(r){r.update();}).catch(function(){}); }); }
+if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=181").then(function(r){r.update();}).catch(function(){}); }); }
 var deferredPrompt = null;
 window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredPrompt = e; var b = document.getElementById("install-btn"); if (b) b.style.display = "inline-block"; });
 window.addEventListener("appinstalled", function(){ var b = document.getElementById("install-btn"); if (b) b.style.display = "none"; });
@@ -3465,16 +3453,16 @@ document.addEventListener("DOMContentLoaded", function(){
   if (isIOS && !standalone) { var h = document.getElementById("ios-hint"); if (h) h.style.display = "block"; }
 });
 </script>
-<script src="cloudsave.js?v=180"></script>
-<script src="leaderboard.js?v=180"></script>
-<script src="attract.js?v=180"></script>
-<script src="polish.js?v=180"></script>
-<script src="racefs.js?v=180"></script>
-<script src="xbox.js?v=180"></script>
-<script src="music.js?v=180"></script>
-<script src="sfx.js?v=180"></script>
-<script src="device.js?v=180"></script>
-<script src="store.js?v=180"></script>
-<script src="panel.js?v=180"></script>
+<script src="cloudsave.js?v=181"></script>
+<script src="leaderboard.js?v=181"></script>
+<script src="attract.js?v=181"></script>
+<script src="polish.js?v=181"></script>
+<script src="racefs.js?v=181"></script>
+<script src="xbox.js?v=181"></script>
+<script src="music.js?v=181"></script>
+<script src="sfx.js?v=181"></script>
+<script src="device.js?v=181"></script>
+<script src="store.js?v=181"></script>
+<script src="panel.js?v=181"></script>
 </body>
 </html>

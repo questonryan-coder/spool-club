@@ -1,0 +1,11 @@
+const fs=require('fs');let n=0,f=0;const a=(c,m)=>{n++;if(!c){f++;console.log('FAIL',m)}};
+const h=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),cars=fs.readFileSync('cars.js','utf8');
+a(sw.includes('spoolclub-v181'),'SW v181');
+a(!h.includes('?v=180')&&h.includes('cars.js?v=181'),'cache-bust');
+a(!h.includes('tesla-speed')&&!h.includes('847')&&!h.includes('TESLA_MPH'),'NO readout/fake mph');
+a(h.includes('warn=450, cross=700, total=2000'),'brief streak fair window');
+a(h.includes('teslaFly(img,"starman")')&&h.includes('teslaFly(img,"roadster")'),'both appear');
+a(h.includes('tesla-blur')&&h.includes('id="tesla-streak"')&&h.includes('SONIC BOOM'),'blur trail sonic');
+a(cars.includes('zero:0.59')&&cars.includes('hp:1341')&&cars.includes('top:230'),'Rocket claimed specs');
+a(cars.includes('all Tesla-claimed targets, none independently verified'),'specs honest');
+console.log((n-f)+'/'+n+' v181 tests pass');process.exit(f?1:0);
