@@ -1,0 +1,15 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),dv=fs.readFileSync('device.js','utf8'),xb=fs.readFileSync('xbox.js','utf8'),at=fs.readFileSync('attract.js','utf8');
+ok(sw.includes('spoolclub-v4821'),'sw v4821');
+ok(dv.includes('function maybeInstall(tries)')&&dv.includes('maybeInstall((tries|0)+1)'),'install prompt defers off race/result');
+ok(dv.includes('body.race-result #dev-banner{display:none!important}')&&dv.includes('background:rgba(17,22,31,.78)'),'install banner hard-off result + translucent slim');
+ok(xb.includes('setTimeout(next,1200)')&&xb.includes('timer not burned unseen'),'achievement toast defers, timer not burned');
+ok(xb.includes('body.race-result #xb-toast')&&xb.includes('background:rgba(16,24,39,.78)'),'xb toast hard-off result + translucent');
+ok(xb.includes('body.race-result #xb-bar{display:none!important}'),'xb dock hard-off result');
+ok(at.includes('btn.id="attract-btn"')&&at.includes('body.race-result #attract-btn'),'kiosk attract button off race/result');
+ok(idx.includes('body.race-result #dev-banner')&&idx.includes('body.race-result #attract-btn'),'index belt system chrome');
+ok(idx.includes('device.js?v=4821')&&idx.includes('xbox.js?v=4821')&&idx.includes('attract.js?v=4821')&&sw.includes('device.js?v=4821')&&sw.includes('xbox.js?v=4821')&&sw.includes('attract.js?v=4821'),'cache bust');
+ok(idx.includes('#46536d')&&!idx.includes('#48216d'),'flood pole intact');
+ok(idx.includes('body.race-running #drag-scene>div:has(>#dt1){opacity:.16!important'),'tree ghost retained');
+ok(!/pink[- ]slip/i.test((idx+dv+xb+at).replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

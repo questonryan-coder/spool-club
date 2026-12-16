@@ -430,3 +430,17 @@ counts visible seconds only. Kept (makes sense): tutorial on
 menu, plates read, dash/RPM, tree staging, SHIFT cue, deck.
 Test diag/test-v4797.js 10/10. Still not 5/5; screenshots
 gated, owner phone verdict governs.
+
+v4821 nothing blocks: system chrome audited — install banner
+(full-width opaque, hidden only race-live/fs) returned over result
+slip/deck and its 2.5s prompt could land mid-staging; achievement
+toast (opaque bottom-center z300) popped over slip and its 3.6s
+timer burned unseen while hidden race-live; xb dock + kiosk
+Attract button (z9998, opaque, over deck) unguarded at result.
+Now install prompt + achievement queue defer off
+staging/pass/result/fs (timers not burned), CSS hard-off in
+device/xbox/attract + index belts, banner/toast/dock/keys/kiosk
+translucent slim. Kept (makes sense): plates read, dash/RPM,
+tree staging, SHIFT cue, 4-button deck, Keys corner at result.
+Test diag/test-v4821.js 12/12. Still not 5/5; screenshots
+gated, owner phone verdict governs.

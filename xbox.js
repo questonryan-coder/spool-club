@@ -24,13 +24,14 @@ var css=[
 "body.xb-big{font-size:20px}body.xb-big button,body.xb-big a{font-size:1.08em}",
 "@media(min-width:1900px){body.xb-big{font-size:26px}}",
 ".xb-focus{outline:4px solid #f5c542!important;outline-offset:3px!important;box-shadow:0 0 0 6px rgba(245,197,66,.35),0 0 24px rgba(245,197,66,.55)!important;position:relative;z-index:5}",
-"#xb-toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,140%);z-index:300;background:#101827;border:2px solid #f5c542;border-radius:16px;padding:14px 22px;color:#fff;font-weight:800;font-size:17px;box-shadow:0 12px 40px rgba(0,0,0,.6);transition:transform .35s ease;max-width:92vw;text-align:center}",
+"#xb-toast{position:fixed;left:50%;bottom:calc(var(--cab-h,0px) + 14px);transform:translate(-50%,140%);z-index:300;background:rgba(16,24,39,.78) /* v4821 achievement toast translucent slim, above deck */;border:1px solid rgba(245,197,66,.7);border-radius:16px;padding:10px 18px;color:#fff;font-weight:800;font-size:16px;box-shadow:0 8px 28px rgba(0,0,0,.4);transition:transform .35s ease;max-width:min(92vw,520px);text-align:center}",
 "#xb-toast.show{transform:translate(-50%,0)}",
 "#xb-toast small{display:block;color:#f5c542;font-weight:700;font-size:13px;letter-spacing:.12em}",
 "#xb-offline{position:fixed;top:10px;right:10px;z-index:300;background:rgba(58,42,5,.72);border:1px solid #f5c542;color:#ffd97a;border-radius:999px;padding:6px 14px;font-weight:800;font-size:13px;display:none}",
 "#xb-bar{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));z-index:290;display:flex;gap:8px;flex-wrap:wrap;max-width:96vw}",
-"#xb-bar button{background:#101827;border:1px solid #3a4a6b;color:#dbe7ff;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:800;cursor:pointer}",
-"body.race-fs #xb-bar{display:none!important}",
+"#xb-bar button{background:rgba(16,24,39,.62) /* v4821 dock ghost */;border:1px solid #3a4a6b;color:#dbe7ff;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:800;cursor:pointer}",
+"body.race-fs #xb-bar,body.race-live #xb-bar,body.race-running #xb-bar,body.race-result #xb-bar{display:none!important} /* v4821 dock never over deck/slip */",
+"body.race-live #xb-toast,body.race-running #xb-toast,body.race-result #xb-toast,body.race-fs #xb-toast{display:none!important} /* v4821 achievement toast never covers pass/slip */",
 "body.race-live #xb-offline{display:none!important}" /* v4749 nothing blocks: offline pill never covers Lane 2 plate mid-pass, returns after */,
 "body.xb-console .xb-extpay{display:none!important}"
 ].join("\n");
@@ -82,6 +83,8 @@ var toastEl=null,toastQ=[],toastBusy=false;
 function toast(a){
  toastQ.push(a);if(toastBusy)return;toastBusy=true;
  (function next(){
+  var _b=document.body&&document.body.classList;
+  if(_b&&(_b.contains("race-live")||_b.contains("race-running")||_b.contains("race-result")||_b.contains("race-fs"))){ setTimeout(next,1200); return; } /* v4821 achievement defers off pass/slip, timer not burned unseen */
   var cur=toastQ.shift();if(!cur){toastBusy=false;return;}
   if(!toastEl){toastEl=document.createElement("div");toastEl.id="xb-toast";document.body.appendChild(toastEl);}
   toastEl.innerHTML="<small>ACHIEVEMENT UNLOCKED</small>"+cur.icon+" "+cur.name+" — "+cur.desc;
