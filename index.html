@@ -1142,6 +1142,8 @@ body.race-live #xb-offline,body.race-live #spool-pad-note{display:none!important
 body.race-running #arcade-ceremony,body.race-live:not(.race-result) #arcade-ceremony{display:none!important}
 /* v4797 nothing blocks: tutorial never covers staging/pass/result slip */
 body.race-live #spool-tut,body.race-running #spool-tut,body.race-result #spool-tut,body.race-fs #spool-tut{display:none!important}
+/* v4845 nothing blocks: store/pad/offline pills never over staging/pass/result slip */
+body.race-live #store-note,body.race-running #store-note,body.race-result #store-note,body.race-fs #store-note,body.race-running #spool-pad-note,body.race-result #spool-pad-note,body.race-fs #spool-pad-note,body.race-running #xb-offline,body.race-result #xb-offline,body.race-fs #xb-offline{display:none!important}
 /* v4821 nothing blocks: system chrome never returns over result slip/deck */
 body.race-live #dev-banner,body.race-running #dev-banner,body.race-result #dev-banner,body.race-fs #dev-banner,body.race-live #xb-toast,body.race-running #xb-toast,body.race-result #xb-toast,body.race-fs #xb-toast,body.race-live #xb-bar,body.race-running #xb-bar,body.race-result #xb-bar,body.race-live #attract-btn,body.race-running #attract-btn,body.race-result #attract-btn,body.race-fs #attract-btn{display:none!important}
 </style></head>
@@ -4644,11 +4646,11 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="attract.js?v=4821"></script>
 <script src="polish.js?v=4797"></script>
 <script src="racefs.js?v=4725"></script>
-<script src="xbox.js?v=4821"></script>
+<script src="xbox.js?v=4845"></script>
 <script src="music.js?v=289"></script>
 <script src="sfx.js?v=289"></script>
 <script src="device.js?v=4821"></script>
-<script src="store.js?v=4749"></script>
+<script src="store.js?v=4845"></script>
 <script src="panel.js?v=4269"></script>
 <script src="pinkslip.js?v=4725"></script>
 <script src="cycles.js?v=4269"></script>

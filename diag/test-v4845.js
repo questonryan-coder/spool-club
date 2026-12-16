@@ -1,0 +1,14 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),st=fs.readFileSync('store.js','utf8'),xb=fs.readFileSync('xbox.js','utf8');
+ok(sw.includes('spoolclub-v4845'),'sw v4845');
+ok(st.includes('var _busy=function()')&&st.includes('race-result")||c.contains("race-fs")'),'pad pill defers off staging/pass/result');
+ok(st.includes('function note(tries)')&&st.includes('note((tries|0)+1)'),'store note defers off race/result');
+ok(st.includes('expiry counts visible seconds only'),'store note timer not burned unseen');
+ok(st.includes('body.race-result #store-note')&&st.includes('background:rgba(16,24,39,.62)'),'store note hard-off result + translucent slim');
+ok(xb.includes('body.race-result #xb-offline')&&xb.includes('body.race-running #xb-offline'),'offline pill hard-off pass/result');
+ok(idx.includes('v4845 nothing blocks')&&idx.includes('body.race-result #spool-pad-note'),'index belt store/pad/offline');
+ok(idx.includes('store.js?v=4845')&&idx.includes('xbox.js?v=4845')&&sw.includes('store.js?v=4845')&&sw.includes('xbox.js?v=4845'),'cache bust');
+ok(idx.includes('#46536d')&&!idx.includes('#48456d'),'flood pole intact');
+ok(idx.includes('body.race-running #drag-scene>div:has(>#dt1){opacity:.16!important'),'tree ghost retained');
+ok(!/pink[- ]slip/i.test((idx+st+xb).replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

@@ -32,7 +32,7 @@ var css=[
 "#xb-bar button{background:rgba(16,24,39,.62) /* v4821 dock ghost */;border:1px solid #3a4a6b;color:#dbe7ff;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:800;cursor:pointer}",
 "body.race-fs #xb-bar,body.race-live #xb-bar,body.race-running #xb-bar,body.race-result #xb-bar{display:none!important} /* v4821 dock never over deck/slip */",
 "body.race-live #xb-toast,body.race-running #xb-toast,body.race-result #xb-toast,body.race-fs #xb-toast{display:none!important} /* v4821 achievement toast never covers pass/slip */",
-"body.race-live #xb-offline{display:none!important}" /* v4749 nothing blocks: offline pill never covers Lane 2 plate mid-pass, returns after */,
+"body.race-live #xb-offline,body.race-running #xb-offline,body.race-result #xb-offline,body.race-fs #xb-offline{display:none!important}" /* v4845 nothing blocks: offline pill never covers Lane 2 plate/slip, returns after */,
 "body.xb-console .xb-extpay{display:none!important}"
 ].join("\n");
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);

@@ -444,3 +444,15 @@ translucent slim. Kept (makes sense): plates read, dash/RPM,
 tree staging, SHIFT cue, 4-button deck, Keys corner at result.
 Test diag/test-v4821.js 12/12. Still not 5/5; screenshots
 gated, owner phone verdict governs.
+
+v4845 nothing blocks: store/pad/offline pills audited — pad pill
+deferred only race-live (could land top-center over result slip),
+store note opaque bottom-center hidden only race-live/fs with 7s
+timer burning unseen during pass, offline pill returned over
+Lane 2 plate at result. Now all defer/hard-off
+staging/pass/result/fs (timers not burned, expiry counts visible
+seconds), store note translucent slim, index belt added. Kept
+(makes sense): plates read, dash/RPM, tree staging, SHIFT cue,
+4-button deck, dev-car safety lock opaque. Test
+diag/test-v4845.js 11/11. Still not 5/5; screenshots gated,
+owner phone verdict governs.

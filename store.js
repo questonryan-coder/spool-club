@@ -17,8 +17,9 @@ document.addEventListener("keydown",function(e){
   }
 });
 window.addEventListener("gamepadconnected",function(e){
-  /* v4749 nothing blocks: pad pill never lands over lane plates mid-pass; defer till race ends */
-  if(document.body&&document.body.classList.contains("race-live")){var _tries=0;var _wait=setInterval(function(){if(!document.body.classList.contains("race-live")||++_tries>60){clearInterval(_wait);if(_tries<=60)window.dispatchEvent(new Event("gamepadconnected"));}},500);return;}
+  /* v4845 nothing blocks: pad pill never lands over lane plates/slip; defer off staging/pass/result, timer not burned unseen */
+  var _busy=function(){var c=document.body&&document.body.classList;return c&&(c.contains("race-live")||c.contains("race-running")||c.contains("race-result")||c.contains("race-fs"));};
+  if(_busy()){var _tries=0;var _wait=setInterval(function(){if(!_busy()||++_tries>240){clearInterval(_wait);if(_tries<=240)window.dispatchEvent(new Event("gamepadconnected"));}},500);return;}
   var d=document.createElement("div");d.id="spool-pad-note";d.setAttribute("role","status");
   d.style.cssText="position:fixed;left:50%;transform:translateX(-50%);top:12px;z-index:296;background:rgba(16,24,39,.72);border:1px solid #f5c542;color:#fff;border-radius:999px;padding:8px 16px;font-weight:800;font-size:13px";
   d.textContent="🎮 Controller connected — D-pad + A to navigate, SPACE/A to shift";
@@ -29,8 +30,8 @@ document.documentElement.classList.add("spool-store");
 var css=[
 ".spool-store .store-hide{display:none!important}",
 "#store-note{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:295;pointer-events:none;transition:opacity .6s;",
-"body.race-live #store-note,body:has(#spool-tut) #store-note{display:none!important}",
-"#store-note{background:#101827;border:1px solid #3a4a6b;color:#dbe7ff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:12.5px;max-width:94vw;text-align:center}",
+"body.race-live #store-note,body.race-running #store-note,body.race-result #store-note,body:has(#spool-tut) #store-note{display:none!important} /* v4845 store note never over staging/pass/slip/deck */",
+"#store-note{background:rgba(16,24,39,.62) /* v4845 store note translucent slim */;border:1px solid rgba(58,74,107,.7);color:#dbe7ff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:12.5px;max-width:94vw;text-align:center}",
 "body.race-fs #store-note{display:none!important}"
 ].join("\n");
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
@@ -48,12 +49,16 @@ function sweep(){
   document.querySelectorAll("#jumpbar a").forEach(function(a){var h=a.getAttribute("href")||"";if(h==="#clubhouse-store"||h==="#crew"||h==="#insert-coin")a.classList.add("store-hide");});
   return n;
 }
-function note(){
+function note(tries){
   if(document.getElementById("store-note"))return;
+  var c=document.body&&document.body.classList;
+  if(c&&(c.contains("race-live")||c.contains("race-running")||c.contains("race-result")||c.contains("race-fs"))){ if((tries|0)<240) setTimeout(function(){note((tries|0)+1);},1000); return; } /* v4845 store note defers off staging/pass/result, timer not burned unseen */
   var d=document.createElement("div");d.id="store-note";
   d.textContent="Spool Club — free forever · coins are earn-only";
   document.body.appendChild(d);
-  setTimeout(function(){ d.style.opacity="0"; setTimeout(function(){ d.remove(); },700); },7000); // v156 pill never sits over DYNO/RACE AGAIN
+  var seen=0,iv=setInterval(function(){ var cc=document.body&&document.body.classList;
+    if(cc&&(cc.contains("race-live")||cc.contains("race-running")||cc.contains("race-result")||cc.contains("race-fs")))return; /* expiry counts visible seconds only */
+    if(++seen>=7){clearInterval(iv);d.style.opacity="0";setTimeout(function(){d.remove();},700);} },1000);
 }
 function run(){sweep();note();}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
