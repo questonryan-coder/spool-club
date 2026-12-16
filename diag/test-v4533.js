@@ -1,0 +1,10 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
+ok(sw.includes('spoolclub-v4533'),'sw v4533');
+ok(idx.includes('__annFade')&&idx.includes('pill never sits over the pass'),'announcer auto-clear racing');
+ok(idx.includes('__msgFade')&&idx.includes('shift note fades'),'launch/shift note fade');
+ok(idx.includes('body.race-result #drag-msg'),'result msg full opacity');
+ok(idx.includes('#drag-call{transition:opacity .45s}'),'call fade transition');
+ok(['arcade','racefs','pinkslip'].every(s=>idx.includes(s+'.js?v=4533')&&sw.includes(s+'.js?v=4533')),'cache bust');
+ok(!/pink[- ]slip/i.test(idx.replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

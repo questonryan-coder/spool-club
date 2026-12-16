@@ -1103,6 +1103,11 @@ body.race-live:not(.race-result) #drag-msg,body.race-fs:not(.race-result):not(.r
 @media(orientation:portrait){body.race-live:not(.race-result) #drag-msg{max-width:44dvw!important}}
 body.race-live.orbital-flyby #sky{height:56px!important;top:max(26px,env(safe-area-inset-top))!important}
 body.race-fs #drag-body>#fs-exit{top:max(6px,env(safe-area-inset-top))!important;bottom:auto!important;right:8px!important;opacity:.72!important}
+/* v4533 nothing blocks: announcer + launch/shift notes fade once read; result/staging always full opacity */
+#drag-call{transition:opacity .45s}
+#drag-msg{transition:opacity .45s}
+body.race-result #drag-msg,body.race-done #drag-msg,body:not(.race-live) #drag-msg{opacity:1!important}
+body.race-result #drag-call,body:not(.race-live) #drag-call{opacity:1!important}
 </style></head>
 <body>
 <a class="skip-link" href="#drop-card" data-goto="drop">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
@@ -1303,7 +1308,7 @@ body.race-fs #drag-body>#fs-exit{top:max(6px,env(safe-area-inset-top))!important
 <script src="logo.js?v=4269"></script>
 <script src="cars.js?v=289"></script>
 <script src="physics.js?v=289"></script>
-<script src="arcade.js?v=4509"></script>
+<script src="arcade.js?v=4533"></script>
 <script>
 (function(){
  "use strict";
@@ -2373,7 +2378,8 @@ body.race-fs #drag-body>#fs-exit{top:max(6px,env(safe-area-inset-top))!important
   if(now-annAt<1400&&c.textContent){ annQueue=txt; /* v3421 commentary queue: never stack/overwrite instantly */
    if(!annTimer) annTimer=setTimeout(function(){ annTimer=0; var q=annQueue; annQueue=null; if(q)announcer(q); },1450-(now-annAt));
    return; }
-  annAt=now; annQueue=null; c.textContent=txt; c.classList.remove("callpop"); void c.offsetWidth; c.classList.add("callpop"); }
+  annAt=now; annQueue=null; c.textContent=txt; c.style.opacity="1"; c.classList.remove("callpop"); void c.offsetWidth; c.classList.add("callpop");
+  clearTimeout(window.__annFade); window.__annFade=setTimeout(function(){ if(typeof phase!=="undefined"&&phase==="racing"&&c.textContent===txt){ c.style.opacity="0"; setTimeout(function(){ if(c.textContent===txt&&typeof phase!=="undefined"&&phase==="racing") c.textContent=""; },480); } },1900); /* v4533 pill never sits over the pass */ }
   function splitCall(label){ try{ if(window.__spoolArcade&&Math.abs(P.x-R.x)<14) window.__spoolArcade.chant("close"); }catch(e){} /* v232 crowd chant */
    var gap=(P.x-R.x)/4.6, ag=Math.abs(gap).toFixed(1);
    if(Math.abs(gap)<0.5) announcer("\u{1F399}\uFE0F DEAD EVEN AT THE "+label+"!!");
@@ -3703,7 +3709,7 @@ body.race-fs #drag-body>#fs-exit{top:max(6px,env(safe-area-inset-top))!important
    try{ if(window.__spoolArcade) window.__spoolArcade.combo(cvShiftPerfect&&!auto?shiftStreak:0); }catch(e){} /* v232 perfect-shift combo */
    if(cvShiftPerfect&&!auto){ try{ tone(1320,1760,0.12,"sine",0.045); }catch(e){} }
    gear++; if(P) P.curGear=gear; sweepStart=0; sweepSim=-1;
-   var m=el("drag-msg"); if(m) m.innerHTML=note;
+   var m=el("drag-msg"); if(m){ m.innerHTML=note; m.style.opacity="1"; clearTimeout(window.__msgFade); window.__msgFade=setTimeout(function(){ if(typeof phase!=="undefined"&&phase==="racing") m.style.opacity="0"; },1600); } /* v4533 shift note fades, pop already said it */
    var g=el("drag-gear");
    if(gear>=shiftsFor(pick)){ setGearUI(gearsFor(pick),gearsFor(pick)); if(g) g.textContent="TOP END"; var lab=el("drag-rpmlab"); if(lab) lab.textContent="All gears used \u2014 ride it out"; setRpm(100); var bb=el("drag-btn"); if(bb) bb.textContent="\u{1F3C1} FLAT OUT"; }
    else { var nz=shiftZone(pick,gear); setTachZone(nz); var zone=el("drag-zone"); if(zone){ zone.style.left=nz[0]+"%"; zone.style.width=(nz[1]-nz[0])+"%"; } setGearUI(gear+1,gearsFor(pick)); setRpm(0); gearRev(gearDur(gear)); }
@@ -4168,7 +4174,7 @@ body.race-fs #drag-body>#fs-exit{top:max(6px,env(safe-area-inset-top))!important
     if(zone){ zone.style.left=sz[0]+"%"; zone.style.width=(sz[1]-sz[0])+"%"; }
     var lab=el("drag-rpmlab"); if(lab) lab.textContent=pick.name+" shift zone \u2014 it tightens every gear";
     setGearUI(1,gearsFor(pick));
-    var m=el("drag-msg"); if(m) m.innerHTML=launchNote+(burnGrade?" · burnout "+burnGrade:"")+" \u2014 GO!"; dragPop("R/T "+rtFmt()+(reactMs<200?(launchNote.indexOf("Bogged")>=0?" \u2014 ELITE reaction, bogged launch":launchNote.indexOf("Wheelspin")>=0?" \u2014 ELITE reaction, wheelspin":" \u2014 ELITE!"):reactMs<320?" \u2014 sharp":reactMs<500?"":" \u2014 sleepy"),reactMs<320?"#37d67a":"#f5c542");
+    var m=el("drag-msg"); if(m){ m.style.opacity="1"; clearTimeout(window.__msgFade); window.__msgFade=setTimeout(function(){ if(typeof phase!=="undefined"&&phase==="racing") m.style.opacity="0"; },2200); } if(m) m.innerHTML=launchNote+(burnGrade?" · burnout "+burnGrade:"")+" \u2014 GO!"; dragPop("R/T "+rtFmt()+(reactMs<200?(launchNote.indexOf("Bogged")>=0?" \u2014 ELITE reaction, bogged launch":launchNote.indexOf("Wheelspin")>=0?" \u2014 ELITE reaction, wheelspin":" \u2014 ELITE!"):reactMs<320?" \u2014 sharp":reactMs<500?"":" \u2014 sleepy"),reactMs<320?"#37d67a":"#f5c542");
     el("drag-btn").textContent="\u2B06\uFE0F SHIFT!";
     var nb2=el("nos-btn"); if(nb2) nb2.style.display="block";
     roadster.runs=(roadster.runs||0)+1; save("spoolclub_roadster2",roadster);
@@ -4601,14 +4607,14 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="leaderboard.js?v=289"></script>
 <script src="attract.js?v=4437"></script>
 <script src="polish.js?v=289"></script>
-<script src="racefs.js?v=4509"></script>
+<script src="racefs.js?v=4533"></script>
 <script src="xbox.js?v=4269"></script>
 <script src="music.js?v=289"></script>
 <script src="sfx.js?v=289"></script>
 <script src="device.js?v=289"></script>
 <script src="store.js?v=4269"></script>
 <script src="panel.js?v=4269"></script>
-<script src="pinkslip.js?v=4509"></script>
+<script src="pinkslip.js?v=4533"></script>
 <script src="cycles.js?v=4269"></script>
 <script src="showroom.js?v=4269"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */

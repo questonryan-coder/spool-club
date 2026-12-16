@@ -331,3 +331,9 @@ views; reaction pill .78 -> .45; START board .96 -> .55.
 Kept (makes sense): tree, lane plates, dash/RPM, edge indicators.
 Test diag/test-v4485.js 8/8. Owner phone verdict governs;
 screenshots gated.
+
+v4533 nothing blocks: announcer pill auto-clears 1.9s into racing
+(was persisting whole pass), launch note fades 2.2s, shift note
+fades 1.6s (pop already said it); result/staging full opacity.
+Kept (makes sense): lane plates, dash/RPM, tree staging.
+Test diag/test-v4533.js 7/7. Still not 5/5; screenshots gated.
