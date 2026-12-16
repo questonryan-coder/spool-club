@@ -320,7 +320,73 @@ function goalsHTML(){
  '<div class="cy-note"><b>'+done+'/'+goals.length+' complete · '+pct+'%</b> '+(pct===100?'— TURBO KING STATUS 👑':'— next goal is waiting, champ')+'</div>'+
  '<div style="text-align:left;max-width:460px;margin:8px auto">'+goals.map(function(g){return '<div style="padding:3px 2px;border-top:1px solid rgba(127,150,180,.25)">'+(g[1]?'✅':'⬜')+' '+g[0]+'</div>';}).join("")+'</div>';
 }
-function cardHTML(){ return themeHTML()+voteHTML()+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+ttHTML()+dialHTML()+crewHTML()+shiftHTML()+trophyHTML()+missionHTML()+passLogHTML()+rivalryHTML()+goalsHTML(); }
+
+/* v248 COACH'S CORNER — reads your log, names the next fix */
+function coachHTML(){
+ var log=S.passLog||[], tips=[];
+ if(!S.bestRT||S.bestRT>=0.25) tips.push("🚦 Reaction is leaking wins — Tree Trainer until sub-0.250.");
+ if((S.shiftBest||0)<3) tips.push("🎓 Shift School ×3 — perfect combos are free ET.");
+ if(log.length>=3){ var ets=log.map(function(r){return r.et;}),avg=ets.reduce(function(a,b){return a+b;},0)/ets.length;
+  var sd=Math.sqrt(ets.reduce(function(a,b){return a+(b-avg)*(b-avg);},0)/ets.length);
+  if(sd>=0.2) tips.push("🎯 Consistency ±"+sd.toFixed(2)+"s is wild — same launch, same shifts, dial the average "+avg.toFixed(2)+"s.");
+  else tips.push("🎯 Dial "+avg.toFixed(2)+"s — your average is repeatable enough to call it.");
+  var wins=log.filter(function(r){return r.win;}).length;
+  if(wins===0) tips.push("🏁 Zero wins in the log — drop a rung, bank a win, rebuild the fire.");
+  else if(wins===log.length) tips.push("🔥 Perfect log — step up a rung or enter the bracket. You're hunting now."); }
+ var rec=S.rivalry||{}, worst=null;
+ Object.keys(rec).forEach(function(n){ if(rec[n].l>rec[n].w&&(!worst||rec[n].l-rec[n].w>rec[worst].l-rec[worst].w)) worst=n; });
+ if(worst) tips.push("⚔️ "+esc(worst)+" owns the grudge "+rec[worst].w+"W–"+rec[worst].l+"L — call them out below.");
+ if(!tips.length) tips.push("🏆 No leaks found, champ. Bracket night. Full send.");
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#37d67a">🧠 COACH\'S CORNER</div>'+
+ '<div style="text-align:left;max-width:460px;margin:8px auto">'+tips.slice(0,3).map(function(t){return '<div style="padding:4px 2px;border-top:1px solid rgba(127,150,180,.25)">'+t+'</div>';}).join("")+'</div>';
+}
+/* v249 CALLOUT BOARD — name your grudge, next win over them pays */
+function calloutHTML(){
+ var rec=S.rivalry||{}, names=Object.keys(rec);
+ var body;
+ if(S.callout) body='<div class="cy-note">📣 CALLED OUT: <b style="color:#ff2ea6">'+esc(S.callout)+'</b> — beat them next and collect'+(STORE?' the glory':' <b>+30 coins</b>')+'. Lose and the callout dies.</div><button type="button" id="cy-callout-clear">DROP CALLOUT</button>';
+ else if(!names.length) body='<div class="cy-note">Race a rival first — then call them out by name.</div>';
+ else { names.sort(function(a,b){return (rec[b].l-rec[b].w)-(rec[a].l-rec[a].w);});
+  body='<div class="cy-note">Pick a grudge. Next win over them pays'+(STORE?' glory':' <b>+30 coins</b>')+'.</div>'+
+  names.slice(0,4).map(function(n){return '<button type="button" data-callout="'+esc(n)+'">📣 CALL OUT '+esc(n)+' ('+rec[n].w+'W–'+rec[n].l+'L)</button>';}).join(""); }
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ff2ea6">📣 CALLOUT BOARD</div>'+body+
+ (S.calloutLast?'<div class="cy-note">'+esc(S.calloutLast)+'</div>':'');
+}
+function hookCallout(){
+ if(!window.__spoolArcade||window.__spoolArcade.__cyCallHooked) return;
+ var orig=window.__spoolArcade.finish;
+ window.__spoolArcade.finish=function(run){
+  var note=orig(run)||"";
+  try{ if(run&&run.counts&&S.callout&&run.rival===S.callout){
+   if(run.win){ if(!STORE&&window.__spoolCoins) window.__spoolCoins.add(30);
+    S.calloutLast="📣 Callout cashed vs "+S.callout+"!"; S.calloutsWon=(S.calloutsWon||0)+1;
+    note+="<br>📣 <b>CALLOUT CASHED!</b> You called "+esc(S.callout)+" and delivered"+(STORE?"":" — <b>+30 coins</b>")+".";
+    try{ if(window.__spoolArcade.chant) window.__spoolArcade.chant("win"); }catch(e){}
+   } else { S.calloutLast="📣 "+S.callout+" answered the callout. Run it back.";
+    note+="<br>📣 Callout lost — "+esc(S.callout)+" keeps the crown tonight."; }
+   S.callout=""; save(); setTimeout(function(){paintCard(true);},90);
+  }}catch(e){}
+  return note;
+ };
+ window.__spoolArcade.__cyCallHooked=true;
+}
+hookCallout(); setTimeout(hookCallout,1200);
+/* v250 SEASON LADDER — points, ranks, road to Turbo King */
+function ladderHTML(){
+ var arc={}; try{arc=window.__spoolArcade?window.__spoolArcade.state():{};}catch(e){}
+ var ps={}; try{ps=window.__spoolPinkSlip?window.__spoolPinkSlip.state():{};}catch(e){}
+ var log=S.passLog||[], wins=log.filter(function(r){return r.win;}).length;
+ var pts=wins*10+(ps.titles||0)*100+(arc.bestWinStreak||0)*15+(arc.comboBest||0)*10+(S.shiftBest||0)*10+(S.calloutsWon||0)*30+(S.bestRT&&S.bestRT<0.2?25:0)+Object.keys(S.themeRaces||{}).length*5;
+ var ranks=[[0,"🌱 STREET ROOKIE"],[50,"🏎️ STREET RACER"],[120,"🔥 BRACKET THREAT"],[220,"⚡ SLIP HUNTER"],[350,"👑 TURBO KING"]];
+ var cur=ranks[0],next=null;
+ ranks.forEach(function(r,i){ if(pts>=r[0]){cur=r;next=ranks[i+1]||null;} });
+ var pct=next?Math.round((pts-cur[0])/(next[0]-cur[0])*100):100;
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ffd23f">🪜 SEASON LADDER</div>'+
+ '<div style="font-weight:900;font-size:22px;margin-top:6px">'+cur[1]+' · '+pts+' pts</div>'+
+ '<div style="height:16px;background:#1a2233;border:2px solid #2a3342;border-radius:999px;overflow:hidden;max-width:460px;margin:8px auto"><div style="height:100%;width:'+pct+'%;background:linear-gradient(90deg,#37e6ff,#ff2ea6,#ffd23f)"></div></div>'+
+ '<div class="cy-note">'+(next?pct+'% to <b>'+next[1]+'</b> ('+next[0]+' pts) — wins, titles, streaks, combos, callouts all pay.':'Top of the ladder. Defend the crown, champ 👑')+'</div>';
+}
+function cardHTML(){ return themeHTML()+voteHTML()+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+ttHTML()+dialHTML()+crewHTML()+shiftHTML()+trophyHTML()+missionHTML()+passLogHTML()+rivalryHTML()+goalsHTML()+coachHTML()+calloutHTML()+ladderHTML(); }
 function paintCard(force){
  var db=document.getElementById("drag-body"); if(!db) return;
  var card=document.getElementById("cy-card");
@@ -357,11 +423,17 @@ function paintCard(force){
      applyTheme(pool[Math.floor(Math.random()*pool.length)].id); paintCard(true);
      try{ if(window.__spoolSfx&&window.__spoolSfx.fanfare) window.__spoolSfx.fanfare(); }catch(e){} });
    var ab=card.querySelector("#cy-apply-best");
-   if(ab) ab.addEventListener("click",function(){ applyTheme(themeStats().best.id); paintCard(true); }); }
+   if(ab) ab.addEventListener("click",function(){ applyTheme(themeStats().best.id); paintCard(true); });
+   card.querySelectorAll("[data-callout]").forEach(function(b){ b.addEventListener("click",function(){
+     S.callout=b.getAttribute("data-callout"); save(); paintCard(true);
+     var db2=document.getElementById("drag-body"); if(db2) db2.scrollIntoView({behavior:"smooth",block:"start"});
+   }); });
+   var cc=card.querySelector("#cy-callout-clear");
+   if(cc) cc.addEventListener("click",function(){ S.callout=""; save(); paintCard(true); }); }
 }
 var raf=0;
 function soon(){ if(raf) return; raf=requestAnimationFrame(function(){ raf=0; paintCard(false); }); }
 if(window.MutationObserver) new MutationObserver(soon).observe(document.body,{childList:true,subtree:false});
 paintCard(false); setTimeout(function(){paintCard(false);},800);
-window.__spoolCycles={version:247,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
+window.__spoolCycles={version:250,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
 })();
