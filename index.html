@@ -906,7 +906,7 @@ body.lowfx #shift-cue,body.lowfx #drag-progress,body.lowfx .cab-btn{animation:no
  body:not(.race-live):not(.race-result) #drag-scene{min-height:46dvh}
  .jumpbar,.jump{scrollbar-width:none}
 }
-</style><style>/* v3265 arcade cabinet layout: marquee / mode select / race first */
+</style><style>/* v3277 arcade cabinet layout: marquee / mode select / race first */
 header{padding:10px 0 2px!important}
 header .heroart{display:none!important}
 header .tag{font-size:13px!important;margin:2px 0 0!important}
@@ -919,9 +919,29 @@ header .stat{padding:4px 10px!important}
 #modelinks a{font-size:12.5px;color:var(--mut);padding:8px 10px;min-height:36px;display:inline-flex;align-items:center}
 .sec{scroll-margin-top:14px}
 @media(orientation:portrait){body:not(.race-live):not(.race-result) #drag-scene{min-height:52dvh}}
+</style><style>/* v3277 arcade mode screens: one screen at a time, back button, no scroll-to-panel */
+[data-screen][hidden],#jumpbar[hidden],#modelinks[hidden]{display:none!important}
+.screen-bar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:12px;padding:10px 0;background:linear-gradient(180deg,#0a0c10 78%,transparent)}
+.screen-back{min-height:52px;padding:0 20px;border-radius:12px;border:2px solid #37e6ff;background:#0a1622;color:#37e6ff;font-weight:900;font-style:italic;font-size:16px;cursor:pointer}
+.screen-title{font-weight:900;font-style:italic;font-size:clamp(18px,5vw,26px);letter-spacing:.03em}
+.spool-store #modelinks a[data-goto="shop"]{display:none!important}
+@media(max-width:520px){
+ #jumpbar{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #jumpbar a{min-height:52px;font-size:14px;padding:4px 2px}
+ #jumpbar a.mode-race{font-size:20px;min-height:60px}
+ #modelinks{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ #modelinks a{justify-content:center;border:1px solid #232833;border-radius:10px;min-height:44px;font-size:12px;padding:4px 2px;text-align:center}
+ header .stats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ header .stat{padding:4px 2px!important}
+ header .stat b{font-size:17px!important}
+ header .stat span{font-size:10px!important}
+ .sec{padding-left:2px;padding-right:2px}
+ #drag-body{padding:10px!important}
+ html,body{overflow-x:hidden}
+}
 </style></head>
 <body>
-<a class="skip-link" href="#drop-card">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
+<a class="skip-link" href="#drop-card" data-goto="drop">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
 
 <div id="intro">
  <video id="intro-video" src="intro.mp4" poster="art/hero.jpg" playsinline preload="metadata"></video>
@@ -949,15 +969,15 @@ header .stat{padding:4px 10px!important}
   <div id="ios-hint" style="display:none;text-align:right;color:var(--mut);font-size:12.5px;margin-top:6px">To install on iPhone: tap Share, then “Add to Home Screen”.</div>
 <div style="text-align:right;margin-top:8px"><button type="button" id="install-btn" style="display:none;background:linear-gradient(180deg,#5db1ff,#1663c7);color:#fff;font-weight:700;font-size:13.5px;min-height:44px;padding:6px 14px;border-radius:10px;margin-right:8px">📲 Install the app</button><button type="button" id="mute-btn" aria-label="Toggle sound" style="background:none;color:var(--mut);font-size:13px;min-height:44px;padding:4px 8px"></button></div>
  </header>
- <nav id="jumpbar" aria-label="Spool Club mode select"><a class="mode-race" href="#drag-body">🏁 RACE</a><a href="#ps-card">🩷 PINK SLIP</a><a href="#garage">🚗 GARAGE</a><a href="#drop-card">📅 DAILY DROP</a><a href="#cy-card">🏁 CLUBHOUSE</a><a href="#clubhouse-store">🛍️ SHOP</a><a href="#insert-coin">🪙 INSERT COIN</a></nav>
- <div id="modelinks"><a href="#battle">Battle</a><a href="#heritage-card">🏮 Heritage Duel</a><a href="#pricestreak-body">Price Streak</a><a href="#showroom360">🔄 360°</a><a href="#pitcrew">Pit Crew</a><a href="#vault">Vault</a><a href="#crew">⭐ Crew</a></div>
+ <nav id="jumpbar" aria-label="Spool Club mode select"><a class="mode-race" href="#drag-body" data-goto="home">🏁 RACE</a><a href="#ps-card" data-goto="pink">🩷 PINK SLIP</a><a href="#garage" data-goto="garage">🚗 GARAGE</a><a href="#drop-card">📅 DAILY DROP</a><a href="#cy-card" data-goto="clubhouse">🏁 CLUBHOUSE</a><a href="#clubhouse-store" data-goto="shop">🛍️ SHOP</a><a href="#insert-coin" data-goto="shop">🪙 INSERT COIN</a></nav>
+ <div id="modelinks"><a href="#battle" data-goto="games">Battle</a><a href="#heritage-card" data-goto="home">🏮 Heritage Duel</a><a href="#pricestreak-body" data-goto="games">Price Streak</a><a href="#showroom360" data-goto="garage">🔄 360°</a><a href="#pitcrew" data-goto="garage">Pit Crew</a><a href="#vault" data-goto="garage">Vault</a><a href="#crew" data-goto="shop">⭐ Crew</a></div>
 
- <div class="sec">
+ <div class="sec" data-screen="home" id="screen-race">
   <h2>🏁 Drag Strip — real cars, real quarter mile</h2>
   <div class="card"><div style="padding:16px" id="drag-body"></div></div>
  </div>
 
- <div class="sec">
+ <div class="sec" data-screen="drop">
   <h2>Today's Drop</h2>
   <div id="welcome-strip"></div>
   <div class="card" id="drop-card"></div>
@@ -968,28 +988,28 @@ header .stat{padding:4px 10px!important}
   <div id="tomorrow-teaser"></div>
  </div>
 
- <div class="sec">
+ <div class="sec" data-screen="games">
   <h2>Head-to-Head — which one do you drive?</h2>
   <div class="battle" id="battle"></div>
   <div class="vs" id="battle-note">TAP THE ONE YOU'D DRIVE</div>
  </div>
 
- <div class="sec">
+ <div class="sec" data-screen="games">
   <h2>🧠 Paddock Quiz</h2>
   <div class="card"><div style="padding:16px" id="quiz-body"></div></div>
  </div>
 
- <div class="sec">
+ <div class="sec" data-screen="games">
   <h2>⚔️ Spec Showdown</h2>
   <div class="card"><div style="padding:16px" id="showdown-body"></div></div>
  </div>
 
- <div class="sec">
+ <div class="sec" data-screen="games">
   <h2>💲 Price Streak</h2>
   <div class="card"><div style="padding:16px" id="pricestreak-body"></div></div>
  </div>
 
- <div class="sec">
+ <div class="sec" data-screen="clubhouse">
   <h2>📖 Club Record Book</h2>
   <div id="recordbook"></div>
 
@@ -997,7 +1017,7 @@ header .stat{padding:4px 10px!important}
   <div id="sets"></div>
  </div>
 
- <div class="sec">
+ <div class="sec" data-screen="garage">
   <h2>Your Dream Garage</h2>
   <div id="garage-head" style="margin-bottom:10px"></div>
   <div id="cloud-save"></div>
@@ -1008,17 +1028,17 @@ header .stat{padding:4px 10px!important}
   <div id="monster-dossier"></div>
  </div>
 
- <div class="sec">
+ <div class="sec" data-screen="garage">
   <h2>🧰 Pit Crew Service Bay</h2>
   <div id="pitcrew"></div>
  </div>
 
- <div class="sec">
+ <div class="sec" data-screen="garage">
   <h2>The Vault — second chances</h2>
   <div id="vault"></div>
  </div>
 
- <div class="sec" id="insert-coin">
+ <div class="sec" data-screen="shop" id="insert-coin">
   <h2>🪙 INSERT COIN</h2>
   <p style="color:var(--mut);font-size:13.5px;margin:0 0 12px">The game stays free and coins still earn free every day. Want a boost? Drop a coin in the cabinet — bundles land in your garage when you return from checkout, and ride along in your cloud save and save code. Coins spend on mods, Vault unlocks, paint and freezes. No cash value, never redeemable for money.</p>
   <div id="coin-claim" role="status" style="display:none;background:#0d2b18;border:1px solid #37d67a;color:#b8f4cf;border-radius:12px;padding:12px 14px;font-weight:700;margin-bottom:12px"></div>
@@ -1041,7 +1061,7 @@ header .stat{padding:4px 10px!important}
   <p style="color:var(--mut);font-size:12.5px;margin:10px 0 0;text-align:center">Secure checkout by Stripe. After paying you return here and the coins drop in — keep this browser's save backed up (cloud sign-in or save code below) so they follow you to every device.</p>
  </div>
 
- <section id="top3gear" aria-label="Top 3 gear">
+ <section data-screen="shop" id="top3gear" aria-label="Top 3 gear">
   <h2>🏁 CLUB FAVORITES</h2>
   <div class="t3sub" id="t3sub">Tap a card to grab yours</div>
   <div class="t3grid">
@@ -1053,7 +1073,7 @@ header .stat{padding:4px 10px!important}
   <a class="calbanner" href="https://built-to-boost-shop.fourthwall.com/products/spool-club-2027-calendar" target="_blank" rel="noopener"><img src="merch/top3/calendar.jpg" alt="Spool Club 2027 Calendar" loading="lazy"><span><span class="cb-t">🎄 SPOOL CLUB 2027 CALENDAR — $30</span><span class="cb-s">12 months of legendary twin-turbos · The gift for the car guy who has everything</span></span></a>
  </section>
 
- <div class="sec" id="clubhouse-store">
+ <div class="sec" data-screen="shop" id="clubhouse-store">
   <h2>🛍️ The Clubhouse Store</h2>
   <p style="color:var(--mut);font-size:13.5px;margin:0 0 12px">The club's own shop at Built to Boost — car on the front, spec sheet on the back. The game stays free; this is just where the shirts live.</p>
   <div id="merch-giveaway"></div>
@@ -1076,7 +1096,7 @@ header .stat{padding:4px 10px!important}
   </a>
  </div>
 
- <section id="crew" style="max-width:640px;margin:26px auto 0;padding:0 14px">
+ <section data-screen="shop" id="crew" style="max-width:640px;margin:26px auto 0;padding:0 14px">
   <h2 style="text-align:center;letter-spacing:.14em;font-size:19px;margin:0 0 4px">🏁 JOIN THE CREW</h2>
   <p style="text-align:center;color:var(--muted,#9aa3ad);margin:0 0 14px;font-size:13.5px">Spool Club is free forever. The Crew keeps the lights on — and gets the goods.</p>
   <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
@@ -4351,7 +4371,53 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="store.js?v=289"></script>
 <script src="panel.js?v=289"></script>
 <script src="pinkslip.js?v=289"></script>
-<script src="cycles.js?v=3265"></script>
+<script src="cycles.js?v=3277"></script>
 <script src="showroom.js?v=289"></script>
+<script>/* v3277 arcade mode screens — true screens with back buttons, not scroll-to-panel */
+(function(){
+"use strict";
+var TITLES={pink:"\u{1F97D} PINK SLIP BRACKET",drop:"\u{1F4C5} DAILY DROP",games:"\u{1F579}\uFE0F SIDE GAMES",garage:"\u{1F697} GARAGE",clubhouse:"\u{1F3C1} CLUBHOUSE",shop:"\u{1F6CD}\uFE0F PRIZE COUNTER"};
+var current="home";
+var race=document.getElementById("screen-race");
+var ps=document.getElementById("ps-card");
+if(ps&&race){var wrap=document.createElement("div");wrap.className="sec";wrap.setAttribute("data-screen","pink");ps.parentNode.removeChild(ps);wrap.appendChild(ps);race.parentNode.insertBefore(wrap,race.nextSibling);}
+var cy=document.getElementById("cy-card");if(cy)cy.setAttribute("data-screen","clubhouse");
+Object.keys(TITLES).forEach(function(name){
+ var first=document.querySelector('[data-screen="'+name+'"]');if(!first)return;
+ var bar=document.createElement("div");bar.className="screen-bar";bar.setAttribute("data-screen",name);
+ bar.innerHTML='<button type="button" class="screen-back" data-goto="home">\u25C0 MENU</button><div class="screen-title">'+TITLES[name]+'</div>';
+ first.parentNode.insertBefore(bar,first);
+});
+function show(name,push){
+ if(name!=="home"&&!TITLES[name])name="home";
+ current=name;document.body.setAttribute("data-arcade-screen",name);
+ document.querySelectorAll("[data-screen]").forEach(function(el){el.hidden=el.getAttribute("data-screen")!==name;});
+ var nav=document.getElementById("jumpbar"),ml=document.getElementById("modelinks");
+ if(nav)nav.hidden=name!=="home";if(ml)ml.hidden=name!=="home";
+ window.scrollTo(0,0);
+ if(push!==false){try{history.replaceState(null,"",name==="home"?"#race":"#"+name);}catch(e){}}
+}
+window.__spoolScreen=show;
+/* legacy scroll-to-panel becomes a screen switch (239 race-jump buttons included) */
+var orig=Element.prototype.scrollIntoView;
+Element.prototype.scrollIntoView=function(opts){
+ var scr=this.closest?this.closest("[data-screen]"):null;
+ if(scr&&scr.getAttribute("data-screen")!==current){show(scr.getAttribute("data-screen"));return;}
+ if((this.id==="jumpbar"||this.id==="modelinks")&&current!=="home"){show("home");return;}
+ return orig.call(this,opts);
+};
+document.addEventListener("click",function(e){
+ if(!e.target.closest)return;
+ var a=e.target.closest("[data-goto]");
+ if(a){e.preventDefault();show(a.getAttribute("data-goto"));return;}
+ var link=e.target.closest('a[href^="#"]');
+ if(link){var t=document.getElementById(link.getAttribute("href").slice(1));
+  if(t&&t.closest){var scr=t.closest("[data-screen]");
+   if(scr){e.preventDefault();show(scr.getAttribute("data-screen"));}}}
+});
+var map={race:"home",pink:"pink",drop:"drop",games:"games",garage:"garage",clubhouse:"clubhouse",shop:"shop","drag-body":"home","ps-card":"pink","drop-card":"drop","cy-card":"clubhouse","clubhouse-store":"shop","insert-coin":"shop",battle:"games","pricestreak-body":"games",showroom360:"garage",pitcrew:"garage",vault:"garage",crew:"shop"};
+show(map[(location.hash||"").replace("#","")]||"home",false);
+})();
+</script>
 </body>
 </html>
