@@ -2771,8 +2771,8 @@ body.race-fs.race-result #drag-msg .timeslip td,body.race-fs.race-done #drag-msg
      g.quadraticCurveTo(_px2+6+Math.cos(_fa)*13,_py2-_ph+Math.sin(_fa)*7-4,_px2+6+Math.cos(_fa)*20,_py2-_ph+Math.sin(_fa)*10+3); g.stroke(); } });
    // stars
    g.fillStyle=night?"rgba(220,232,255,.95)":"rgba(200,220,255,.8)";
-   for(var si=0;si<52;si++){ var sx=((si*97.3)%W), sy=((si*37.7)%Math.max(30,_hz*0.55)); g.globalAlpha=.35+.55*Math.abs(Math.sin(si*2.7+tsec*.7)); g.fillRect(sx,sy,si%7?1.2:1.9,si%7?1.2:1.9); } g.globalAlpha=1; /* i04 star density+twinkle i05 bright stars */
-   g.fillStyle="rgba(255,205,140,.75)"; for(var _dl=0;_dl<26;_dl++){ var _dx=_vx+( _dl-13)*W*0.018+Math.sin(_dl*7)*4; g.fillRect(_dx,_hz-3-(_dl%3),1.6,1.6); } /* i06 distant track lights at VP */
+   for(var si=0;si<52;si++){ var sx=((si*97.3)%W), sy=((si*37.7)%Math.max(30,_hz*0.55)); g.globalAlpha=.35+.55*Math.abs(Math.sin(si*2.7+tsec*.7)); var _sr=si%7?1.1:2.0,_sg=g.createRadialGradient(sx,sy,0,sx,sy,_sr*2.2);_sg.addColorStop(0,"rgba(230,240,255,.95)");_sg.addColorStop(1,"rgba(230,240,255,0)");g.fillStyle=_sg;g.beginPath();g.arc(sx,sy,_sr*2.2,0,7);g.fill(); } g.globalAlpha=1; /* v4413 rear stars soft radial */
+   g.fillStyle="rgba(255,205,140,.75)"; for(var _dl=0;_dl<26;_dl++){ var _dx=_vx+( _dl-13)*W*0.018+Math.sin(_dl*7)*4; var _dg=g.createRadialGradient(_dx,_hz-3-(_dl%3),0,_dx,_hz-3-(_dl%3),4);_dg.addColorStop(0,"rgba(255,220,160,.9)");_dg.addColorStop(1,"rgba(255,220,160,0)");g.fillStyle=_dg;g.beginPath();g.arc(_dx,_hz-3-(_dl%3),4,0,7);g.fill(); } /* v4413 distant lights radial */
    /* v203 legacy side-view layers DELETED (mountains/grandstand strip/
       banner/asphalt/guardrail): they drew a second horizon under the
       perspective road = split horizon + banner clipped by road trapezoid.
@@ -2812,7 +2812,7 @@ body.race-fs.race-result #drag-msg .timeslip td,body.race-fs.race-done #drag-msg
      g.beginPath(); g.moveTo(_fx2,_fy4); g.lineTo(_fx2,_fy4-22*(1-_ft3*0.7)); g.stroke(); }
     if(W>560){ var _bbx=_vx+_sd*W*0.235,_bby=_hz-H*0.115,_bbw=W*0.055,_bbh=H*0.045;
      g.fillStyle=_sd<0?"rgba(30,70,140,.95)":"rgba(150,60,20,.95)"; g.fillRect(_bbx-_bbw/2,_bby,_bbw,_bbh);
-     g.strokeStyle="rgba(255,230,180,.85)"; g.lineWidth=1; g.strokeRect(_bbx-_bbw/2,_bby,_bbw,_bbh);
+     g.strokeStyle=_sd<0?"rgba(80,190,255,.95)":"rgba(255,46,166,.95)"; g.lineWidth=1.4; g.strokeRect(_bbx-_bbw/2,_bby,_bbw,_bbh); /* v4413 billboard neon brand */
      g.fillStyle="rgba(255,244,214,.95)"; g.font="900 "+Math.max(6,H*0.02)+"px system-ui,sans-serif"; g.textAlign="center";
      if(_sd<0)g.fillText("BOOST",_bbx,_bby+_bbh*0.68);else if(window.SpoolLogo)SpoolLogo.draw(g,_bbx,_bby+_bbh*0.72,Math.max(6,H*0.02),{club:false}); /* v212 both O turbos billboard */ g.textAlign="left"; }
    });
@@ -2828,7 +2828,7 @@ body.race-fs.race-result #drag-msg .timeslip td,body.race-fs.race-done #drag-msg
      _glow.addColorStop(0,"rgba(255,246,220,.38)"); _glow.addColorStop(1,"rgba(255,244,205,0)");
      g.fillStyle=_glow; g.beginPath(); g.arc(_fx,_fy2,11-_ft2*3,0,7); g.fill();
      g.fillStyle="#fff8e2"; /* v3421 no shadowBlur in race draw */
-     for(var _r2=0;_r2<2;_r2++) for(var _c2=0;_c2<3;_c2++) g.fillRect(_fx-5+_c2*4,_fy2-3+_r2*4,2.8,2.8); g.shadowBlur=0;
+     for(var _r2=0;_r2<2;_r2++) for(var _c2=0;_c2<3;_c2++){var _lx=_fx-3.6+_c2*4,_ly=_fy2-1.6+_r2*4,_lg=g.createRadialGradient(_lx,_ly,0,_lx,_ly,2.6);_lg.addColorStop(0,"rgba(255,255,244,1)");_lg.addColorStop(1,"rgba(255,244,205,0)");g.fillStyle=_lg;g.beginPath();g.arc(_lx,_ly,2.6,0,7);g.fill();} g.shadowBlur=0; /* v4413 flood lamp lens radial */
     }); }
    // --- wet road plane ---
    var _road=g.createLinearGradient(0,_hz,0,H);
@@ -2911,7 +2911,7 @@ body.race-fs.race-result #drag-msg .timeslip td,body.race-fs.race-done #drag-msg
     g.beginPath(); g.moveTo(_tx2,_gy); g.lineTo(_tx2+_gw/8,_gy+16); g.stroke();
     g.beginPath(); g.moveTo(_tx2,_gy+16); g.lineTo(_tx2+_gw/8,_gy); g.stroke(); }
    g.fillStyle="rgba(8,11,18,.97)"; g.fillRect(_gx-5,_gy-26,_gw+10,28); g.fillStyle="rgba(255,220,160,.9)"; g.beginPath(); g.arc(_gx-1,_gy-9,2,0,7); g.arc(_gx+_gw+1,_gy-9,2,0,7); g.fill(); /* i33 gantry end lights */
-   g.strokeStyle="rgba(245,197,66,.95)"; g.lineWidth=1.6; g.strokeRect(_gx-5,_gy-26,_gw+10,28);
+   g.strokeStyle="rgba(255,46,166,.95)"; g.lineWidth=1.6; g.strokeRect(_gx-5,_gy-26,_gw+10,28); /* v4413 gantry brand pink */
    for(var _cap=0;_cap<3;_cap++){ g.fillStyle=_cap%2?"#e8ecf1":"#14161c";
     g.fillRect(_gx-5+_cap*7,_gy-19,7,7); g.fillRect(_gx+_gw-16+_cap*7,_gy-19,7,7); }
    g.textAlign="center"; var _gf=Math.max(11,Math.min(21,W*0.030)); g.font="italic 900 "+_gf+"px system-ui,sans-serif";
@@ -4590,7 +4590,7 @@ document.addEventListener("DOMContentLoaded", function(){
 </script>
 <script src="cloudsave.js?v=4269"></script>
 <script src="leaderboard.js?v=289"></script>
-<script src="attract.js?v=4389"></script>
+<script src="attract.js?v=4413"></script>
 <script src="polish.js?v=289"></script>
 <script src="racefs.js?v=4269"></script>
 <script src="xbox.js?v=4269"></script>

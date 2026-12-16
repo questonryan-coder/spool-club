@@ -292,3 +292,9 @@ Cones flat triangles -> shaded gradient + shadow. Speed lines hard
 tail -> gradient fade. Near lane edge orange -> brand pink.
 Test diag/test-v4389.js 12/12. Owner phone verdict governs;
 screenshots gated.
+
+## v4413 update — still NOT 5/5, screenshots gated
+Owner approved go-ahead (do whatever smartest). Rear-chase stars/distant
+lights/flood lamps radial, gantry + billboard brand neon pink/cyan,
+attract crowd phone lights radial. Exhaust capture PASS at v4293 stands.
+Test diag/test-v4413.js. Owner phone verdict still governs.

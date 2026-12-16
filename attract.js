@@ -345,6 +345,7 @@ function drawRace(now){
     var cols=["#8a6f57","#5d6b82","#7a5a52","#96876b","#52657c","#7d6a45"];
     for(var i=0;i<420;i++){ var cx2=(sd<0?0:vx)+((i*37)%Math.max(10,W/2)), cy2=H*0.21+((i*53)%Math.max(10,H*0.30));
       ctx.globalAlpha=.88; /* i95 attract crowd */ ctx.fillStyle=cols[i%cols.length]; ctx.beginPath(); ctx.arc(cx2,cy2,2,0,7); ctx.fill(); }
+    for(var _pl=0;_pl<26;_pl++){var _px3=(sd<0?0:vx)+((_pl*61)%Math.max(10,W/2)),_py3=H*0.23+((_pl*47)%Math.max(10,H*0.26)),_pg=ctx.createRadialGradient(_px3,_py3,0,_px3,_py3,5);_pg.addColorStop(0,"rgba(220,240,255,.85)");_pg.addColorStop(1,"rgba(220,240,255,0)");ctx.fillStyle=_pg;ctx.beginPath();ctx.arc(_px3,_py3,5,0,7);ctx.fill();} /* v4413 attract crowd phone lights radial */
     ctx.globalAlpha=1; ctx.restore();
     ctx.strokeStyle="rgba(190,205,225,.4)"; ctx.lineWidth=1;
     for(var fn=0;fn<3;fn++){ ctx.beginPath(); ctx.moveTo(sd<0?0:W,H*0.52-fn*7); ctx.lineTo(vx+sd*W*0.085,hz-3-fn*3); ctx.stroke(); }
