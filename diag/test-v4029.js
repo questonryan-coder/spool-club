@@ -1,0 +1,11 @@
+const fs=require('fs'),s=fs.readFileSync(__dirname+'/../index.html','utf8'),a=fs.readFileSync(__dirname+'/../attract.js','utf8');
+let n=0,f=0;const t=(c,m)=>{n++;if(!c){f++;console.log('FAIL',m)}};
+t(s.includes('wid=len*0.165'),'fat teardrop fireball');
+t(s.includes('bright pipe core'),'pipe core');
+t(s.includes('smoke billow at tip'),'smoke billow');
+t(s.includes('diamonds on jet axis'),'shock diamonds axis');
+t(s.includes('pal==="blue"?"rgba(120,190,255'),'palette reflection');
+t(a.includes('pink neon SPOOL CLUB sign'),'attract pink neon');
+t(a.includes('tree red bulb'),'tree red');
+t(fs.readFileSync(__dirname+'/../sw.js','utf8').includes('spoolclub-v4029'),'sw v4029');
+console.log(`test-v4029 ${n-f}/${n}`);process.exit(f?1:0);

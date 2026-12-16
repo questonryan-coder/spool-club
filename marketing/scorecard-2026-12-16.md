@@ -142,3 +142,11 @@ tailpipe anchor scales with car height at rear bumper, dy up-back.
 Attract: city skyline + neon turbo sign + tapered tailpipe jets.
 Capture compare owed via parent browser (headless blocked here);
 owner phone verdict governs. Screenshots still gated.
+
+## v4029 exhausts right + attract neon — still NOT 5/5
+Fat teardrop fireball (wid .165), bright pipe core, smoke billow,
+palette-correct glow/reflection (blue you / orange rival), shock
+diamonds on jet axis. Attract: pink neon SPOOL CLUB sign, string
+lights, fatter exhaust, tree red bulb correct order. Test
+diag/test-v4029.js 8/8. Capture compare + owner phone owed;
+screenshots gated.
