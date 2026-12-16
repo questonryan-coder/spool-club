@@ -283,3 +283,12 @@ hard rects); crowd light-sticks radial glow; near-lane tint orange
 -> brand pink. Exhaust capture PASS at v4293 (anchored, no dash
 through flame). Test diag/test-v4365.js 7/7. Owner phone verdict
 governs; screenshots gated.
+
+## v4389 skyline windows + soft glow class — still NOT 5/5
+Race skyline was flat dark blocks: lit windows added (warm/cyan,
+twinkle). Stars square pixels -> soft radial. Neon turbo sign halo,
+string bulbs radial glow (race+attract), attract windows twinkle.
+Cones flat triangles -> shaded gradient + shadow. Speed lines hard
+tail -> gradient fade. Near lane edge orange -> brand pink.
+Test diag/test-v4389.js 12/12. Owner phone verdict governs;
+screenshots gated.

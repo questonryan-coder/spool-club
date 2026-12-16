@@ -1,0 +1,15 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),at=fs.readFileSync('attract.js','utf8');
+ok(sw.includes('spoolclub-v4389'),'sw v4389');
+ok(idx.includes('v4389 stars soft radial'),'stars radial');
+ok(idx.includes('v4389 skyline lit windows'),'skyline windows');
+ok(idx.includes('v4389 neon sign halo radial'),'neon halo');
+ok(idx.includes('v4389 string bulb radial glow'),'string bulbs');
+ok(idx.includes('v4389 cones shaded'),'cones shaded');
+ok(idx.includes('v4389 speed line gradient fade'),'speed fade');
+ok(idx.includes('v4389 near edge brand pink'),'near edge pink');
+ok(at.includes('v4389 attract skyline windows twinkle'),'attract windows');
+ok(at.includes('v4389 attract string bulb radial glow'),'attract bulbs');
+ok(idx.includes('attract.js?v=4389')&&sw.includes('attract.js?v=4389'),'cache bust');
+ok(!/pink[- ]slip/i.test(idx.replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

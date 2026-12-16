@@ -352,7 +352,7 @@ function drawRace(now){
   /* v4053 ultimate target: city skyline + neon turbo sign behind crowd */
   for(var _b=0;_b<26;_b++){var _bx=W*_b/26,_bh=H*(0.16+0.17*Math.abs(Math.sin(_b*2.7))) /* v4077 skyline rises above crowd */,_bw=W/26-3;
    ctx.fillStyle="rgba(13,22,48,.88)" /* v4077 skyline silhouette, crowd shows through base */;ctx.fillRect(_bx,hz-_bh,_bw,_bh);
-   ctx.fillStyle="rgba(255,205,120,.8)";for(var _w2=0;_w2<6;_w2++){if((_b*7+_w2*3)%4)ctx.fillRect(_bx+3+((_b+_w2)%3)*5,hz-_bh+5+_w2*7,2,2.6);}}
+   for(var _w2=0;_w2<6;_w2++){if((_b*7+_w2*3)%4){ctx.fillStyle=_w2%4?"rgba(255,205,120,.85)":"rgba(140,220,255,.85)";ctx.globalAlpha=.4+.5*Math.abs(Math.sin(_b*2.3+_w2*1.7+now/2400));ctx.fillRect(_bx+3+((_b+_w2)%3)*5,hz-_bh+5+_w2*7,2,2.6);}}ctx.globalAlpha=1;} /* v4389 attract skyline windows twinkle */
   ctx.save();ctx.strokeStyle="rgba(80,190,255,.95)";ctx.lineWidth=2.4;ctx.shadowColor="rgba(80,190,255,.9)";ctx.shadowBlur=14;
   var _nx=W*0.09,_ny=hz-H*0.17,_nr=Math.min(34,W*0.045);
   ctx.beginPath();ctx.arc(_nx,_ny,_nr,0,7);ctx.stroke();ctx.beginPath();ctx.arc(_nx,_ny,_nr*.55,0,7);ctx.stroke();
@@ -363,7 +363,7 @@ function drawRace(now){
   ctx.shadowColor="rgba(255,46,166,.95)";ctx.shadowBlur=16;ctx.fillStyle="#ff5fc0";
   ctx.fillText("SPOOL CLUB",W*0.86,hz-H*0.13);ctx.restore();ctx.textAlign="left";
   ctx.save();for(var _sl=0;_sl<42;_sl++){var _sx3=W*_sl/42,_sy3=hz-H*0.055+Math.sin(_sl*0.9)*4;
-   ctx.fillStyle=_sl%3?"rgba(255,214,140,.9)":"rgba(140,220,255,.9)";ctx.beginPath();ctx.arc(_sx3,_sy3,1.7,0,7);ctx.fill();}ctx.restore();
+   var _abc=_sl%3?"255,214,140":"140,220,255",_abg=ctx.createRadialGradient(_sx3,_sy3,0,_sx3,_sy3,5.5);_abg.addColorStop(0,"rgba("+_abc+",.95)");_abg.addColorStop(.35,"rgba("+_abc+",.4)");_abg.addColorStop(1,"rgba("+_abc+",0)");ctx.fillStyle=_abg;ctx.beginPath();ctx.arc(_sx3,_sy3,5.5,0,7);ctx.fill();}ctx.restore(); /* v4389 attract string bulb radial glow */
   // floodlight pairs receding
   for(var fp=0;fp<4;fp++){ var ft=fp/3, fy=hz-H*0.30+ft*H*0.19, fxo=W*(0.075+ft*0.30);
     [-1,1].forEach(function(sd){ var fx=vx+sd*fxo;
