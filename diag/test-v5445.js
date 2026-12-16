@@ -1,0 +1,20 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),ps=fs.readFileSync('pinkslip.js','utf8'),xb=fs.readFileSync('xbox.js','utf8');
+ok(sw.includes('spoolclub-v5445'),'sw v5445');
+ok(idx.includes('rgba(16,26,48,.82),rgba(13,16,21,.78)'),'heritage translucent');
+ok(!idx.includes('linear-gradient(180deg,#101a30,#0d1015)'),'opaque heritage gone');
+ok(ps.includes('rgba(255,46,166,.88),rgba(179,0,107,.88)'),'bracket GO translucent source');
+ok(!ps.includes('linear-gradient(180deg,#ff2ea6,#b3006b)'),'opaque GO gone');
+ok(idx.includes('#ps-card button.ps-go{background:linear-gradient(180deg,rgba(255,46,166,.88)'),'GO belt');
+ok((idx.match(/background:rgba\(13,16,21,\.62\)/g)||[]).length>=3,'meter tracks translucent source');
+ok(idx.includes('.rpmwrap>div:first-child,.ctrlwrap>div:last-child{background:linear-gradient(180deg,rgba(23,28,38,.62)'),'meter belt');
+ok(!idx.includes('background:linear-gradient(180deg,#171c26,#080b11)'),'opaque meter gone');
+ok(xb.includes('box-shadow:0 4px 14px rgba(0,0,0,.28)'),'toast shadow slim source');
+ok(idx.includes('pinkslip.js?v=5445')&&sw.includes('pinkslip.js?v=5445'),'cache-bust pinkslip');
+ok(idx.includes('xbox.js?v=5445')&&sw.includes('xbox.js?v=5445'),'cache-bust xbox');
+ok(idx.includes('#46536d')&&!idx.includes('#54456d'),'flood pole intact');
+ok(idx.includes('body.race-running #drag-scene>div:has(>#dt1){opacity:.16!important'),'tree ghost retained');
+let d=0,nested=0;for(const m of idx.matchAll(/<\/?style\b[^>]*>/g)){if(m[0].startsWith('</'))d--;else{if(d)nested++;d++;}}
+ok(d===0&&nested===0,'style tags balanced');
+ok(!/pink[- ]slip/i.test(idx.replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

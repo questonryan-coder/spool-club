@@ -721,3 +721,13 @@ v5421). Kept (makes sense): initials entry after result,
 plates, dash/RPM, tree staging/ghost racing, SHIFT cue,
 4-button deck. Test diag/test-v5421.js. Still not 5/5;
 screenshots gated, owner phone verdict governs.
+
+v5445 nothing blocks: heritage card, Crew Bracket GO
+button, and RPM/control/progress meter tracks were
+opaque; now translucent .82/.78, .88, .62 with slim
+shadows (index/pinkslip/xbox sources + belt, cache-bust
+v5445). Kept (makes sense): heritage at staging/home,
+bracket entry, meter read, plates, dash/RPM, tree
+staging/ghost racing, SHIFT cue, 4-button deck.
+Test diag/test-v5445.js. Still not 5/5; screenshots
+gated, owner phone verdict governs.

@@ -62,7 +62,7 @@ var css=[
 "#ps-card .ps-note{color:#9fb0c3;font-size:13px;margin:6px 0}",
 "#ps-card .ps-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}",
 "#ps-card button{min-height:48px;padding:0 18px;border-radius:999px;font-weight:900;font-size:15px;cursor:pointer;border:2px solid #37e6ff;background:#0a1622;color:#37e6ff}",
-"#ps-card button.ps-go{border-color:#ff2ea6;background:linear-gradient(180deg,#ff2ea6,#b3006b);color:#fff;box-shadow:0 6px 20px rgba(255,46,166,.5)}",
+"#ps-card button.ps-go{border-color:rgba(255,46,166,.88);background:linear-gradient(180deg,rgba(255,46,166,.88),rgba(179,0,107,.88)) /* v5445 bracket GO translucent slim */;color:#fff;box-shadow:0 4px 12px rgba(255,46,166,.32)}",
 "#ps-card button:disabled{opacity:.4;cursor:default}",
 "#ps-card button:focus-visible{outline:3px solid #37e6ff;outline-offset:3px}",
 ".ps-ladder{display:flex;gap:6px;justify-content:center;margin:10px 0 2px;flex-wrap:wrap}",
