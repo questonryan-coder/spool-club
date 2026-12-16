@@ -425,9 +425,7 @@ function drawRace(now){
       var ih=cw*im.naturalHeight/im.naturalWidth*0.82;
       ctx.save(); ctx.translate(cx,by); if(L.sd>0) ctx.scale(-1,1); ctx.transform(1,0,-0.07,1,0,0);
       ctx.globalAlpha=.20; ctx.scale(1,-0.36); /* i98 attract reflection */ ctx.drawImage(im,-cw/2,-ih,cw,ih); ctx.restore();
-      ctx.save(); ctx.translate(cx,by); if(L.sd>0) ctx.scale(-1,1); ctx.transform(1,0,-0.07,1,0,0);
-      ctx.drawImage(im,-cw/2,-ih,cw,ih); ctx.restore();
-      /* v4053 attract exhaust: tapered jet at tailpipe, blue you / orange rival */
+      /* v4149 attract exhaust BEHIND sprite, base hidden: tapered jet at tailpipe, blue you / orange rival */
       if(rt>-1.2){var _ek=rt<0?0.7+0.5*Math.abs(Math.sin(now/90+L.sd)):Math.max(.35,1.5-rt*.35);
        var _ex=cx-L.sd*cw*0.20,_ey=by-ih*0.14,_el=Math.min(cw*0.34,cw*0.30*_ek),_ew=Math.min(ih*0.20,cw*0.045*_ek); /* v4053 attract exhaust capped, anchored, in-lane */
        var _eg=ctx.createLinearGradient(_ex,_ey,_ex-L.sd*_el,_ey);
@@ -436,6 +434,8 @@ function drawRace(now){
        ctx.fillStyle=_eg;ctx.beginPath();ctx.moveTo(_ex,_ey-_ew);
        ctx.quadraticCurveTo(_ex-L.sd*_el*.55,_ey-_ew*1.5,_ex-L.sd*_el,_ey);
        ctx.quadraticCurveTo(_ex-L.sd*_el*.55,_ey+_ew*1.5,_ex,_ey+_ew);ctx.closePath();ctx.fill();}
+      ctx.save(); ctx.translate(cx,by); if(L.sd>0) ctx.scale(-1,1); ctx.transform(1,0,-0.07,1,0,0);
+      ctx.drawImage(im,-cw/2,-ih,cw,ih); ctx.restore();
       if(L.car.id==="hazardcrx"&&rt>-0.5&&rt<3.2){
         var hk=(rt>0&&rt<2.2)?1.15:0.55, sx2=cx+L.sd*cw*0.30, sy2=by-ih*0.86;
         for(var s2=0;s2<4;s2++){ var ox2=sx2+(s2-1.5)*cw*0.022, fh2=ih*(0.85+0.5*(0.5+0.5*Math.sin(now/37+s2*1.7)))*hk, bw2=cw*0.027 /* v209 attract Hazard plume smooth */;

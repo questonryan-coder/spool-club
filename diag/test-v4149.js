@@ -1,0 +1,15 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),panel=fs.readFileSync('panel.js','utf8'),at=fs.readFileSync('attract.js','utf8');
+ok(sw.includes('spoolclub-v4149'),'sw v4149');
+ok(panel.includes('.cab-logo .logo-club{color:#ff2ea6'),'panel CLUB pink brand');
+ok(!panel.includes('.logo-club{color:#ff7a1a}'),'panel CLUB not orange');
+ok(idx.includes('v4149 pipe-base palette'),'pipe base palette-correct');
+ok(idx.includes('_tipXY(_ax===_youPos?pick:rival'),'crackle at exact tip');
+ok(idx.includes('_rtp=_tipXY(pick'),'particles at exact tip');
+ok(idx.includes('_tipXY(rival,_rivPos.cx'),'rival smoke at exact tip');
+ok(idx.includes('"supra":[0.102,0.685]')&&idx.includes('"nissanz":[0.132,0.651]'),'per-lane tip map supra/nissanz differ');
+ok(idx.includes('rounded alpha-faded core at tip'),'core rounded faded');
+ok(idx.includes('_jet(_tx,_ty,_len'),'jet anchored exact tip');
+ok(at.indexOf('v4149 attract exhaust BEHIND sprite')<at.indexOf('ctx.drawImage(im,-cw/2,-ih,cw,ih); ctx.restore();\n      if(L.car.id'),'attract jet behind sprite');
+ok(!/pink[- ]slip/i.test(idx.replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

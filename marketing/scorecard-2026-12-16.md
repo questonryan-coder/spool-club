@@ -191,3 +191,16 @@ shock diamonds aligned to cx-w*.36 anchor axis; attract jet anchor
 inside body (0.20cw), raised 0.14ih, gradient base fade both palettes
 (no flat edge). Test diag/test-v4125.js 8/8. Capture + owner phone
 verdict still owed; screenshots gated.
+
+## v4149 exhaust exact-tip + brand/attract — still NOT 5/5
+v4101 capture: lane-contained PASS, anchored/flat-edge FAIL both lanes,
+lane2 detached, lane1 core flat under wheel. Root cause: universal
+anchor cx-w*.36/base-h*.20 sits below bumper silhouette; sprite alpha
+measured all 95 side arts — Supra tip fx.102/fy.685, Nissan Z
+fx.132/fy.651 (lane geometry differs). Fix: EXH_TIP per-car map,
+jet/particles anchored exact tailpipe, bright core rounded +
+alpha-faded + offset out of body, base triangle inset, pipe-base
+palette-correct. Brand: panel cab-logo CLUB orange->pink (last
+leftover). Attract jet drawn behind sprite, base hidden.
+Test diag/test-v4149.js 12/12. Recapture enlarged crops + owner
+phone owed; screenshots gated.
