@@ -1,0 +1,21 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
+const cs=fs.readFileSync('cloudsave.js','utf8'),lb=fs.readFileSync('leaderboard.js','utf8'),cy=fs.readFileSync('cycles.js','utf8');
+ok(sw.includes('spoolclub-v5517'),'sw v5517');
+ok(!idx.includes('background:#12151c')&&!idx.includes('background:#12151b'),'top3/jumpbar/founding opaque gone');
+ok(idx.includes('#top3gear .t3card{background:rgba(18,21,28,.82)!important}'),'top3 belt');
+ok(idx.includes('#jumpbar a{background:rgba(18,21,28,.62)!important}'),'jumpbar belt');
+ok(idx.includes('#gar-sort,#ghost-code-out,#ghost-code-in{background:rgba(13,16,21,.82)!important}'),'sort/ghost belt');
+ok(idx.includes('#cs-email,#cs-code,#lb-name{background:rgba(11,15,22,.82)!important}'),'input belt');
+ok((idx.match(/background:#0d1015/g)||[]).length===14,'only cardart/merch backing opaque kept');
+ok(!idx.includes('background:#0a0d12;color:#9fc6ff')&&!idx.includes('background:#0a0d12;color:#e8ecf1'),'ghost inputs translucent');
+ok(!cs.includes('background:#0b0f16')&&!lb.includes('background:#0b0f16'),'cloud/leaderboard inputs translucent');
+ok(!cy.includes('background:#1a2233')&&(cy.match(/background:rgba\(26,34,51,\.62\)/g)||[]).length===6,'cycle tracks translucent');
+ok(idx.includes('cloudsave.js?v=5517')&&idx.includes('leaderboard.js?v=5517')&&idx.includes('cycles.js?v=5517'),'cache-bust index');
+ok(sw.includes('cloudsave.js?v=5517')&&sw.includes('leaderboard.js?v=5517')&&sw.includes('cycles.js?v=5517'),'cache-bust sw');
+ok(idx.includes('#46536d')&&!idx.includes('#55176d'),'flood pole intact');
+ok(idx.includes('body.race-running #drag-scene>div:has(>#dt1){opacity:.16!important'),'tree ghost retained');
+let d=0,nested=0;for(const m of idx.matchAll(/<\/?style\b[^>]*>/g)){if(m[0].startsWith('</'))d--;else{if(d)nested++;d++;}}
+ok(d===0&&nested===0,'style tags balanced');
+ok(!/pink[- ]slip/i.test(idx.replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

@@ -22,7 +22,7 @@ var css=[
 "#cy-card button.cy-go{border-color:#ff2ea6;background:linear-gradient(180deg,rgba(255,46,166,.88),rgba(179,0,107,.88)) /* v5469 cycle GO translucent */;color:#fff}",
 "#cy-card button:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}",
 ".cy-tree{display:flex;gap:10px;justify-content:center;margin:10px 0}",
-".cy-bulb{width:34px;height:34px;border-radius:50%;background:#1a2233;border:3px solid #2a3342}",
+".cy-bulb{width:34px;height:34px;border-radius:50%;background:rgba(26,34,51,.62);border:3px solid #2a3342}",
 ".cy-bulb.amber{background:#ffb300;box-shadow:0 0 22px #ffb300}",
 ".cy-bulb.green{background:#37d67a;box-shadow:0 0 26px #37d67a}",
 ".cy-bulb.red{background:#ff3b30;box-shadow:0 0 26px #ff3b30}",
@@ -351,7 +351,7 @@ function goalsHTML(){
   ["🧾 Six passes logged", (S.passLog||[]).length>=6]];
  var done=goals.filter(function(g){return g[1];}).length, pct=Math.round(done/goals.length*100);
  return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ffd23f">🛣️ GARAGE GOALS</div>'+
- '<div style="height:16px;background:#1a2233;border:2px solid #2a3342;border-radius:999px;overflow:hidden;max-width:460px;margin:8px auto"><div style="height:100%;width:'+pct+'%;background:linear-gradient(90deg,#ff2ea6,#ffd23f,#37d67a)"></div></div>'+
+ '<div style="height:16px;background:rgba(26,34,51,.62);border:2px solid #2a3342;border-radius:999px;overflow:hidden;max-width:460px;margin:8px auto"><div style="height:100%;width:'+pct+'%;background:linear-gradient(90deg,#ff2ea6,#ffd23f,#37d67a)"></div></div>'+
  '<div class="cy-note"><b>'+done+'/'+goals.length+' complete · '+pct+'%</b> '+(pct===100?'— TURBO KING STATUS 👑':'— next goal is waiting, champ')+'</div>'+
  '<div style="text-align:left;max-width:460px;margin:8px auto">'+goals.map(function(g){return '<div style="padding:3px 2px;border-top:1px solid rgba(127,150,180,.25)">'+(g[1]?'✅':'⬜')+' '+g[0]+'</div>';}).join("")+'</div>';
 }
@@ -418,7 +418,7 @@ function ladderHTML(){
  var pct=next?Math.round((pts-cur[0])/(next[0]-cur[0])*100):100;
  return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ffd23f">🪜 SEASON LADDER</div>'+
  '<div style="font-weight:900;font-size:22px;margin-top:6px">'+cur[1]+' · '+pts+' pts</div>'+
- '<div style="height:16px;background:#1a2233;border:2px solid #2a3342;border-radius:999px;overflow:hidden;max-width:460px;margin:8px auto"><div style="height:100%;width:'+pct+'%;background:linear-gradient(90deg,#37e6ff,#ff2ea6,#ffd23f)"></div></div>'+
+ '<div style="height:16px;background:rgba(26,34,51,.62);border:2px solid #2a3342;border-radius:999px;overflow:hidden;max-width:460px;margin:8px auto"><div style="height:100%;width:'+pct+'%;background:linear-gradient(90deg,#37e6ff,#ff2ea6,#ffd23f)"></div></div>'+
  '<div class="cy-note">'+(next?pct+'% to <b>'+next[1]+'</b> ('+next[0]+' pts) — wins, titles, streaks, combos, callouts all pay.':'Top of the ladder. Defend the crown, champ 👑')+'</div>';
 }
 
@@ -620,7 +620,7 @@ function respectHTML(){ return '<hr style="border-color:#1c2a3d;margin:14px 0"><
 /* v272 COIN GOAL — stack toward the next unlock */
 function coinHTML(){ if(STORE) return ""; var bal=0; try{ if(window.__spoolCoins&&window.__spoolCoins.bal) bal=window.__spoolCoins.bal(); }catch(e){}
  var goal=[100,250,500,1000,2500].filter(function(g){return bal<g;})[0]||2500;
- return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ffd23f">🪙 COIN GOAL</div><div class="cy-note"><b>'+bal+'</b> / '+goal+' coins — '+(goal-bal)+' to go.</div><div style="height:14px;background:#1a2233;border-radius:999px;overflow:hidden;max-width:420px;margin:8px auto"><div style="height:100%;width:'+Math.min(100,Math.round(bal/goal*100))+'%;background:linear-gradient(90deg,#ffd23f,#ff2ea6)"></div></div>'; }
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ffd23f">🪙 COIN GOAL</div><div class="cy-note"><b>'+bal+'</b> / '+goal+' coins — '+(goal-bal)+' to go.</div><div style="height:14px;background:rgba(26,34,51,.62);border-radius:999px;overflow:hidden;max-width:420px;margin:8px auto"><div style="height:100%;width:'+Math.min(100,Math.round(bal/goal*100))+'%;background:linear-gradient(90deg,#ffd23f,#ff2ea6)"></div></div>'; }
 /* v273 DISTANCE GUIDE — pick your fight */
 function distHTML(){ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#37e6ff">📏 PICK YOUR FIGHT</div><div class="cy-note">🚦 1/8 mile = launch war · 🏁 1/4 mile = full story · 🚀 Mile = top-end monsters only.</div>'; }
 /* v274 REACTION GRADE — report card */
@@ -1063,7 +1063,7 @@ function batch445HTML(){ return sessionHTML()+winStreakLogHTML()+recoveryHTML()+
 /* v446-v457 GOALS, TARGET, ACCESS, SAFETY — daily goal, ET target, contrast, CSV, undo */
 function dailyGoalHTML(){ var goal=S.dailyGoal||5, n=(S.raceDays||{})[dayKey()]||0, pct=Math.min(100,Math.round(n/goal*100));
  return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#37d67a">🎯 DAILY RACE GOAL</div>'+
- '<div style="height:16px;background:#1a2233;border:2px solid #2a3342;border-radius:999px;overflow:hidden;max-width:460px;margin:8px auto" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="Daily race goal progress"><div style="height:100%;width:'+pct+'%;background:linear-gradient(90deg,#37d67a,#ffd23f)"></div></div>'+
+ '<div style="height:16px;background:rgba(26,34,51,.62);border:2px solid #2a3342;border-radius:999px;overflow:hidden;max-width:460px;margin:8px auto" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="Daily race goal progress"><div style="height:100%;width:'+pct+'%;background:linear-gradient(90deg,#37d67a,#ffd23f)"></div></div>'+
  '<div class="cy-note"><b>'+n+' / '+goal+' races today · '+pct+'%</b>'+(n>=goal?' — GOAL SMASHED 🏆':' — '+(goal-n)+' to go, champ')+'</div>'+
  [3,5,10].map(function(g){return '<button type="button" data-goal="'+g+'" aria-pressed="'+(goal===g)+'">'+g+' / DAY'+(goal===g?' ✓':'')+'</button>';}).join(""); }
 function etTargetHTML(){ seedLifetime(); var best=lifeBest(), t=S.etTarget||0;
@@ -1123,7 +1123,7 @@ function goalPaceHTML(){ var goal=S.dailyGoal||5,n=(S.raceDays||{})[dayKey()]||0
  return '<div class="cy-note">🎯 GOAL PACE: <b>'+need+' to go</b> · about 1 race every '+Math.max(1,Math.round(left/need))+'h keeps today on track.</div>'; }
 function targetBarHTML(){ if(!S.etTarget) return ""; var best=lifeBest(); if(!best) return "";
  var pct=best<=S.etTarget?100:Math.max(4,Math.min(96,Math.round(S.etTarget/best*100)));
- return '<div style="height:14px;background:#1a2233;border:2px solid #2a3342;border-radius:999px;overflow:hidden;max-width:460px;margin:8px auto" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="ET target progress"><div style="height:100%;width:'+pct+'%;background:linear-gradient(90deg,#ff2ea6,#ffd23f)"></div></div><div class="cy-note">🏁 TARGET PROGRESS: <b>'+pct+'%</b> of the way to '+Number(S.etTarget).toFixed(2)+'s.</div>'; }
+ return '<div style="height:14px;background:rgba(26,34,51,.62);border:2px solid #2a3342;border-radius:999px;overflow:hidden;max-width:460px;margin:8px auto" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="ET target progress"><div style="height:100%;width:'+pct+'%;background:linear-gradient(90deg,#ff2ea6,#ffd23f)"></div></div><div class="cy-note">🏁 TARGET PROGRESS: <b>'+pct+'%</b> of the way to '+Number(S.etTarget).toFixed(2)+'s.</div>'; }
 function schoolAccuracyHTML(){ var rows=[["🎓 Shift",S.shiftHits||0,S.shiftPlays||0],["💨 Nitrous",S.nitroHits||0,S.nitroPlays||0],["🔥 Burnout",S.burnPerfect||0,S.burnPlays||0]].filter(function(r){return r[2]>0;});
  if(!rows.length) return "";
  return '<div class="cy-note">🏫 SCHOOL ACCURACY: '+rows.map(function(r){return r[0]+' <b>'+Math.round(r[1]/r[2]*100)+'%</b> ('+r[1]+'/'+r[2]+')';}).join(' · ')+'.</div>'; }

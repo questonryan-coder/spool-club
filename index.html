@@ -78,7 +78,7 @@ body.race-live #drag-msg,body.race-fs #drag-msg{font-style:italic;font-weight:80
  #top3gear h2{font-size:17px;letter-spacing:.4px;text-align:center}
  #top3gear .t3sub{text-align:center;color:var(--mut);font-size:12px;margin:4px 0 10px}
  #top3gear .t3grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
- #top3gear .t3card{position:relative;display:block;text-decoration:none;background:#12151c;border:1px solid #2a3040;border-radius:12px;overflow:hidden;color:var(--ink)}
+ #top3gear .t3card{position:relative;display:block;text-decoration:none;background:rgba(18,21,28,.82);border:1px solid #2a3040;border-radius:12px;overflow:hidden;color:var(--ink)}
  #top3gear .t3card img{display:block;width:100%;height:104px;object-fit:contain;background:#fff}
  #top3gear .t3rank{position:absolute;top:6px;left:6px;background:linear-gradient(180deg,#ffe08a,#f5c542);color:#231a00;font-weight:900;font-size:12px;padding:2px 8px;border-radius:999px}
  #top3gear .t3name{display:block;font-size:12.5px;font-weight:800;line-height:1.25;padding:7px 8px 0}
@@ -88,7 +88,7 @@ body.race-live #drag-msg,body.race-fs #drag-msg{font-style:italic;font-weight:80
  #top3gear .calbanner img{width:84px;height:84px;object-fit:contain;background:#000;flex:none}
  #top3gear .calbanner .cb-t{display:block;font-size:14.5px;font-weight:900;line-height:1.3;padding:9px 10px 0 0}
  #top3gear .calbanner .cb-s{display:block;font-size:12px;color:#cfe5ff;line-height:1.4;padding:3px 10px 9px 0}
- #jumpbar a{color:var(--ink);text-decoration:none;font-size:13px;font-weight:700;padding:7px 11px;border:1px solid #232833;border-radius:999px;background:#12151c}
+ #jumpbar a{color:var(--ink);text-decoration:none;font-size:13px;font-weight:700;padding:7px 11px;border:1px solid #232833;border-radius:999px;background:rgba(18,21,28,.62)}
  #drop-card,#bonus-slot,#battle,#drag-body,#garage,#pitcrew,#vault,#pricestreak-body{scroll-margin-top:128px}
  @keyframes dragshake{0%{transform:translate(0,0)}25%{transform:translate(1.5px,-1px)}50%{transform:translate(-1.5px,1px)}75%{transform:translate(1px,1px)}100%{transform:translate(0,0)}}
  .dragshake{animation:dragshake .25s ease-in-out}
@@ -1256,6 +1256,11 @@ body:not(.ps-active) .cab-red{background:radial-gradient(circle at 38% 30%,#ffa2
 .spec,.opt{background:rgba(13,16,21,.82)!important}
 .bar{background:rgba(13,16,21,.62)!important}
 #drag-car,#dial-in{background:rgba(13,16,21,.82)!important}
+/* v5517 nothing blocks: garage panels/rows/sort + top3/jumpbar/founding/ghost inputs translucent slim */
+#top3gear .t3card{background:rgba(18,21,28,.82)!important}
+#jumpbar a{background:rgba(18,21,28,.62)!important}
+#gar-sort,#ghost-code-out,#ghost-code-in{background:rgba(13,16,21,.82)!important}
+#cs-email,#cs-code,#lb-name{background:rgba(11,15,22,.82)!important}
 </style></head>
 <body>
 <a class="skip-link" href="#drop-card" data-goto="drop">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
@@ -1361,14 +1366,14 @@ body:not(.ps-active) .cab-red{background:radial-gradient(circle at 38% 30%,#ffa2
   <p style="color:var(--mut);font-size:13.5px;margin:0 0 12px">The game stays free and coins still earn free every day. Want a boost? Drop a coin in the cabinet — bundles land in your garage when you return from checkout, and ride along in your cloud save and save code. Coins spend on mods, Vault unlocks, paint and freezes. No cash value, never redeemable for money.</p>
   <div id="coin-claim" role="status" style="display:none;background:#0d2b18;border:1px solid #37d67a;color:#b8f4cf;border-radius:12px;padding:12px 14px;font-weight:700;margin-bottom:12px"></div>
   <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
-   <div style="background:#12151b;border:1px solid #f5c542;border-radius:14px;padding:16px 14px;text-align:center">
+   <div style="background:rgba(18,21,27,.82);border:1px solid #f5c542;border-radius:14px;padding:16px 14px;text-align:center">
     <div style="font-size:30px">🪙</div>
     <h3 style="margin:6px 0 2px;font-size:16px">500 Spool Coins</h3>
     <div style="font-size:22px;font-weight:800">$5<span style="font-size:13px;color:var(--mut)"> one-time</span></div>
     <p style="font-size:13px;color:var(--mut);margin:8px 0 12px">A Monster Vault unlock (300) with change, or ten Vault cars.</p>
     <a href="https://buy.stripe.com/4gMcN5e8X0pj7FKgACa3u07" rel="noopener" style="display:inline-block;background:linear-gradient(180deg,#f5c542,#b8860b);color:#191919;text-decoration:none;font-weight:800;padding:12px 18px;border-radius:10px;font-size:15px;min-height:44px">INSERT COIN · $5</a>
    </div>
-   <div style="background:#12151b;border:1px solid #b388ff;border-radius:14px;padding:16px 14px;text-align:center">
+   <div style="background:rgba(18,21,27,.82);border:1px solid #b388ff;border-radius:14px;padding:16px 14px;text-align:center">
     <div style="font-size:30px">🪙🪙</div>
     <h3 style="margin:6px 0 2px;font-size:16px">1,200 Spool Coins</h3>
     <div style="font-size:22px;font-weight:800">$10<span style="font-size:13px;color:var(--mut)"> one-time · best value</span></div>
@@ -2117,7 +2122,7 @@ body:not(.ps-active) .cab-red{background:radial-gradient(circle at 38% 30%,#ffa2
   if(service.d===di){ var sc=carOf(service.car);
    pc.innerHTML='<div style="text-align:center;font-size:15px">\u{1F9F0} <b>'+(sc?esc(sc.name):"Your car")+'</b> got the full service today.</div><div class="f" style="text-align:center;margin-top:4px">\u201C'+lines[di%lines.length]+'\u201D \u2014 the Pit Crew</div><div class="f" style="text-align:center;color:var(--mut)">Stamped in the garage \u00b7 +3 coins. The crew is back tomorrow.</div>'; return; }
   var opts=garage.slice().reverse().map(function(e){ var c=carOf(e.id); return c?'<option value="'+c.id+'">'+esc(c.name)+'</option>':''; }).join("");
-  pc.innerHTML='<div class="f" style="text-align:center;margin-bottom:8px">Once a day, the jumpsuit crew services one of your cars \u2014 fresh oil, full detail, and a stamp in the garage. +3 coins for keeping her maintained.</div><select id="pit-car" aria-label="Choose car for Pit Crew service" style="width:100%;padding:10px;border-radius:10px;background:#0d1015;color:var(--ink);border:1px solid #232833;margin-bottom:8px">'+opts+'</select><button id="pit-btn" class="btn-collect" style="width:100%">\u{1F9F0} SEND TO THE PIT CREW</button>';
+  pc.innerHTML='<div class="f" style="text-align:center;margin-bottom:8px">Once a day, the jumpsuit crew services one of your cars \u2014 fresh oil, full detail, and a stamp in the garage. +3 coins for keeping her maintained.</div><select id="pit-car" aria-label="Choose car for Pit Crew service" style="width:100%;padding:10px;border-radius:10px;background:rgba(13,16,21,.82);color:var(--ink);border:1px solid #232833;margin-bottom:8px">'+opts+'</select><button id="pit-btn" class="btn-collect" style="width:100%">\u{1F9F0} SEND TO THE PIT CREW</button>';
   var pb=document.getElementById("pit-btn"); if(pb) pb.addEventListener("click",function(){ var sel=document.getElementById("pit-car"); var cid=sel?sel.value:garage[garage.length-1].id; service={d:di,car:cid}; save("spoolclub_service",service); earn("service",3); try{ coinSound(); }catch(e){} location.reload(); });
  }
  renderPit();
@@ -2259,7 +2264,7 @@ body:not(.ps-active) .cab-red{background:radial-gradient(circle at 38% 30%,#ffa2
   if(!kingState.weekOf) return;
   var d=document.createElement("div");
   d.id="king-card";
-  d.style.cssText="margin-top:12px;background:#0d1015;border:1px solid #f5c542;border-radius:12px;padding:12px;text-align:center";
+  d.style.cssText="margin-top:12px;background:rgba(13,16,21,.82);border:1px solid #f5c542;border-radius:12px;padding:12px;text-align:center";
   d.innerHTML='<div style="font-weight:800;font-size:16px">\u{1F451} DRAG KING SLAYER \u2014 week of '+kingState.weekOf+'</div><div style="font-size:12.5px;color:var(--mut)">You outran the '+esc(kingCarOf().name)+' \u2014 the quickest car in the book, driven perfectly: elite reaction, no stumbles, full song.'+(kingState.date?'<br>Crowned '+kingState.date:'')+'</div>';
   var anchor=document.getElementById("roadster-card")||document.getElementById("starman-card")||g;
   anchor.parentNode.insertBefore(d,anchor.nextSibling);
@@ -2274,7 +2279,7 @@ body:not(.ps-active) .cab-red{background:radial-gradient(circle at 38% 30%,#ffa2
   if(!mkState.beaten) return;
   var d=document.createElement("div");
   d.id="monsterking-card";
-  d.style.cssText="margin-top:12px;background:#0d1015;border:1px solid #7c4dff;border-radius:12px;padding:12px;text-align:center";
+  d.style.cssText="margin-top:12px;background:rgba(13,16,21,.82);border:1px solid #7c4dff;border-radius:12px;padding:12px;text-align:center";
   d.innerHTML='<img src="art/monster-zr1x.jpg" style="width:100%;max-width:340px;border-radius:8px;margin-bottom:8px"><div style="font-weight:800;font-size:16px">\u{1F47B} MONSTER KING SLAIN</div><div style="font-size:12.5px;color:var(--mut)">You outran the Corvette ZR1X V4-E — a 2,000 hp CONCEPT build running its endurance map — and its card joined your garage.'+(mkState.date?'<br>Crowned '+mkState.date:'')+'</div>';
   var anchor=document.getElementById("king-card")||document.getElementById("roadster-card")||document.getElementById("starman-card")||g;
   anchor.parentNode.insertBefore(d,anchor.nextSibling);
@@ -3618,9 +3623,9 @@ body:not(.ps-active) .cab-red{background:radial-gradient(circle at 38% 30%,#ffa2
    h+='<div style="background:rgba(13,16,21,.82);border:1px solid #2a3038;border-radius:10px;padding:10px 12px;margin-top:10px;text-align:center">';
    h+='<div style="font-size:11px;letter-spacing:2px;color:#9fc6ff;font-weight:800">👻 GHOST CODES · RACE A FRIEND, NO ACCOUNT</div>';
    h+='<div style="font-size:12.5px;color:var(--mut);margin:5px 0 8px">Your best quarter in the '+esc(pick.name)+' as a share code — pace data only, nothing personal, no server. Send it to a friend; they paste it and race your ghost. Beat a friend\u2019s ghost once: +10 coins.</div>';
-   if(myCode) h+='<div style="display:flex;gap:8px"><input id="ghost-code-out" readonly autocomplete="off" spellcheck="false" value="'+myCode+'" aria-label="Your ghost code" style="flex:1;min-width:0;padding:10px;border-radius:9px;background:#0a0d12;color:#9fc6ff;border:1px solid #232833;font-size:12px;font-family:ui-monospace,monospace"><button id="ghost-copy" class="btn-collect" style="flex:0 0 92px;min-height:44px;font-size:13px">COPY</button></div>';
+   if(myCode) h+='<div style="display:flex;gap:8px"><input id="ghost-code-out" readonly autocomplete="off" spellcheck="false" value="'+myCode+'" aria-label="Your ghost code" style="flex:1;min-width:0;padding:10px;border-radius:9px;background:rgba(10,13,18,.82);color:#9fc6ff;border:1px solid #232833;font-size:12px;font-family:ui-monospace,monospace"><button id="ghost-copy" class="btn-collect" style="flex:0 0 92px;min-height:44px;font-size:13px">COPY</button></div>';
    else h+='<div style="font-size:12.5px;color:var(--mut)">Set a quarter-mile personal best in this car first — then your ghost code appears here.</div>';
-   h+='<div style="display:flex;gap:8px;margin-top:8px"><input id="ghost-code-in" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Paste a friend\u2019s SCG1.… code" aria-label="Paste a ghost code" style="flex:1;min-width:0;padding:10px;border-radius:9px;background:#0a0d12;color:#e8ecf1;border:1px solid #232833;font-size:12px;font-family:ui-monospace,monospace"><button id="ghost-race" class="btn-collect" style="flex:0 0 132px;min-height:44px;font-size:13px;background:linear-gradient(180deg,#9fc6ff,#2e7cf6);color:#08130c">RACE GHOST</button></div>';
+   h+='<div style="display:flex;gap:8px;margin-top:8px"><input id="ghost-code-in" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Paste a friend\u2019s SCG1.… code" aria-label="Paste a ghost code" style="flex:1;min-width:0;padding:10px;border-radius:9px;background:rgba(10,13,18,.82);color:#e8ecf1;border:1px solid #232833;font-size:12px;font-family:ui-monospace,monospace"><button id="ghost-race" class="btn-collect" style="flex:0 0 132px;min-height:44px;font-size:13px;background:linear-gradient(180deg,#9fc6ff,#2e7cf6);color:#08130c">RACE GHOST</button></div>';
    if(shareMode&&shareGhost){ var gc=anyCar(shareGhost.car); h+='<div style="font-size:12.5px;color:#9fc6ff;margin-top:7px">👻 Ghost armed: '+(gc?esc(gc.name):"")+' · '+shareGhost.et.toFixed(2)+'s @ '+Math.round(shareGhost.mph)+' mph · R/T '+shareGhost.rt.toFixed(3)+'s. Stage it. <button id="ghost-exit" style="background:none;border:1px solid #232833;border-radius:8px;color:var(--mut);font-size:12px;padding:4px 10px;cursor:pointer;min-height:30px">disarm</button></div>'; }
    h+='</div>';
    // Accessibility + feel
@@ -4160,7 +4165,7 @@ body:not(.ps-active) .cab-red{background:radial-gradient(circle at 38% 30%,#ffa2
    if(!starman.caught) return;
    var d=document.createElement("div");
    d.id="starman-card";
-   d.style.cssText="margin-top:12px;background:#0d1015;border:1px solid #f5c542;border-radius:12px;padding:12px;text-align:center";
+   d.style.cssText="margin-top:12px;background:rgba(13,16,21,.82);border:1px solid #f5c542;border-radius:12px;padding:12px;text-align:center";
    d.innerHTML='<img src="art/starman.jpg" style="width:100%;max-width:340px;border-radius:8px;margin-bottom:8px"><div style="font-weight:800;font-size:16px">\u{1F680} TESLA ROADSTER \u201CSTARMAN\u201D</div><div style="font-size:12.5px;color:var(--mut)">ORBITAL CLASS \u00b7 EASTER EGG TROPHY<br>Turbos: NONE \u00b7 0\u201360: no air up there \u00b7 Top speed: orbiting the sun<br>Launched Feb 6, 2018 \u00b7 still up there \u00b7 caught '+(starman.caughtOn||"")+'</div>';
    g.parentNode.insertBefore(d,g.nextSibling);
   }
@@ -4192,7 +4197,7 @@ body:not(.ps-active) .cab-red{background:radial-gradient(circle at 38% 30%,#ffa2
    if(!roadster.caught) return;
    var d=document.createElement("div");
    d.id="roadster-card";
-   d.style.cssText="margin-top:12px;background:#0d1015;border:1px solid #f5c542;border-radius:12px;padding:12px;text-align:center";
+   d.style.cssText="margin-top:12px;background:rgba(13,16,21,.82);border:1px solid #f5c542;border-radius:12px;padding:12px;text-align:center";
    d.innerHTML='<img src="art/cut/roadster2.webp?v=289" style="width:100%;max-width:340px;margin-bottom:8px;transform:scaleY(-1)"><div style="font-weight:800;font-size:16px">\u{1F6F8} TESLA ROADSTER ROCKET</div><div style="font-size:12.5px;color:var(--mut)">HOVER CLASS \u00b7 EASTER EGG TROPHY<br>Turbos: NONE \u00b7 ROCKET trim: 1 seat, invite-only \u00b7 0\u201360 target under 0.59s claimed \u00b7 Full-perimeter thrusters, 600L tank \u00b7 Top speed above 230 mph claimed \u00b7 Range 310\u2013320 mi est.<br>Trim ladder: Performance under 1.6s, no thrusters \u00b7 Thrust under 0.9s, rear thrusters 200L \u00b7 Rocket under 0.59s, 600L<br>Caught flying upside down \u00b7 caught '+(roadster.caughtOn||"")+'</div>';
    var anchor=el("starman-card")||g;
    anchor.parentNode.insertBefore(d,anchor.nextSibling);
@@ -4497,7 +4502,7 @@ body:not(.ps-active) .cab-red{background:radial-gradient(circle at 38% 30%,#ffa2
   rows.sort(function(a,b){ return a.et-b.et; });
   if(!rows.length){ bk.innerHTML='<div class="empty">No times on the board yet \u2014 set one on the Drag Strip.</div>'; return; }
   var h="";
-  rows.forEach(function(r,i){ h+='<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid #232833;border-radius:10px;margin-bottom:6px;background:#0d1015"><span>'+(i===0?"\u{1F451} ":"")+'<b>'+esc(r.c.name)+'</b>'+((isElite(r.c.id)||isApex(r.c.id))?' '+(r.c.monster?'\u{1F47B} APEX':'\u2B50 ELITE'):'')+'</span><span style="color:var(--gold);font-weight:800">'+r.et.toFixed(2)+'s'+(r.mph?' \u00b7 '+Math.round(r.mph)+' mph':'')+'</span></div>'; });
+  rows.forEach(function(r,i){ h+='<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid #232833;border-radius:10px;margin-bottom:6px;background:rgba(13,16,21,.82)"><span>'+(i===0?"\u{1F451} ":"")+'<b>'+esc(r.c.name)+'</b>'+((isElite(r.c.id)||isApex(r.c.id))?' '+(r.c.monster?'\u{1F47B} APEX':'\u2B50 ELITE'):'')+'</span><span style="color:var(--gold);font-weight:800">'+r.et.toFixed(2)+'s'+(r.mph?' \u00b7 '+Math.round(r.mph)+' mph':'')+'</span></div>'; });
   bk.innerHTML=h;
  };
  window.__renderRecordBook();
@@ -4599,7 +4604,7 @@ body:not(.ps-active) .cab-red{background:radial-gradient(circle at 38% 30%,#ffa2
   var gh2=el2("garage-head"), gar=el2("garage");
   if(gh2&&gar&&garage.length){
    var setOpts='<option value="">All sets</option>'+Object.keys(SETS).map(function(k){ return '<option value="'+k+'">'+esc(SETS[k].name)+'</option>'; }).join("")+'<option value="monster">👻 Monster Class</option>';
-   gh2.insertAdjacentHTML("beforeend",'<div style="display:flex;gap:8px;margin-top:12px"><select id="gar-sort" aria-label="Sort garage" style="flex:1;padding:10px;border-radius:10px;background:#0d1015;color:#e8ecf1;border:1px solid #232833;font-size:16px"><option value="new">Sort: Newest</option><option value="hp">Sort: Most power</option><option value="zero">Sort: Quickest 0–60</option><option value="rarity">Sort: Rarity</option><option value="name">Sort: Name A–Z</option></select><select id="gar-filter" aria-label="Filter garage by set" style="flex:1;padding:10px;border-radius:10px;background:#0d1015;color:#e8ecf1;border:1px solid #232833;font-size:16px">'+setOpts+'</select></div><input id="gar-search" type="search" autocomplete="off" enterkeyhint="search" placeholder="Search your garage\u2026" aria-label="Search your garage" style="width:100%;margin-top:8px;padding:10px;border-radius:10px;background:#0d1015;color:#e8ecf1;border:1px solid #232833;font-size:16px"><div style="font-size:12px;color:var(--mut);margin-top:6px">Tap any car for its full spec sheet.</div>');
+   gh2.insertAdjacentHTML("beforeend",'<div style="display:flex;gap:8px;margin-top:12px"><select id="gar-sort" aria-label="Sort garage" style="flex:1;padding:10px;border-radius:10px;background:rgba(13,16,21,.82);color:#e8ecf1;border:1px solid #232833;font-size:16px"><option value="new">Sort: Newest</option><option value="hp">Sort: Most power</option><option value="zero">Sort: Quickest 0–60</option><option value="rarity">Sort: Rarity</option><option value="name">Sort: Name A–Z</option></select><select id="gar-filter" aria-label="Filter garage by set" style="flex:1;padding:10px;border-radius:10px;background:rgba(13,16,21,.82);color:#e8ecf1;border:1px solid #232833;font-size:16px">'+setOpts+'</select></div><input id="gar-search" type="search" autocomplete="off" enterkeyhint="search" placeholder="Search your garage\u2026" aria-label="Search your garage" style="width:100%;margin-top:8px;padding:10px;border-radius:10px;background:rgba(13,16,21,.82);color:#e8ecf1;border:1px solid #232833;font-size:16px"><div style="font-size:12px;color:var(--mut);margin-top:6px">Tap any car for its full spec sheet.</div>');
    var grid=gar.querySelector(".mini-grid");
    if(grid){ var orig=Array.prototype.slice.call(gar.querySelectorAll(".mini[data-cid]"));
     var RAR={Legendary:0,Epic:1,Rare:2,Common:3,Monster:0};
@@ -4755,8 +4760,8 @@ document.addEventListener("DOMContentLoaded", function(){
   if (isIOS && !standalone) { var h = document.getElementById("ios-hint"); if (h) h.style.display = "block"; }
 });
 </script>
-<script src="cloudsave.js?v=5469"></script>
-<script src="leaderboard.js?v=5469"></script>
+<script src="cloudsave.js?v=5517"></script>
+<script src="leaderboard.js?v=5517"></script>
 <script src="attract.js?v=5109"></script>
 <script src="polish.js?v=5373"></script>
 <script src="racefs.js?v=5349"></script>
@@ -4767,7 +4772,7 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="store.js?v=5109"></script>
 <script src="panel.js?v=5373"></script>
 <script src="pinkslip.js?v=5469"></script>
-<script src="cycles.js?v=5469"></script>
+<script src="cycles.js?v=5517"></script>
 <script src="showroom.js?v=5493"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */
 (function(){

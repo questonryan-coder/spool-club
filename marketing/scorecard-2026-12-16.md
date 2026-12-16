@@ -750,3 +750,14 @@ sense): card-art backing, merch tiles, plates, dash/RPM,
 tree staging/ghost racing, SHIFT cue, 4-button deck.
 Test diag/test-v5493.js. Still not 5/5; screenshots
 gated, owner phone verdict governs.
+
+v5517 nothing blocks: garage service/stamp panels,
+list rows, garage sort, top-3 cards, jumpbar links,
+founding boxes, ghost/cloud/leaderboard inputs, and
+cycle progress tracks were opaque; now translucent
+.82/.62 (index/cloudsave/leaderboard/cycles sources
++ belt, cache-bust v5517). Kept (makes sense):
+card-art/merch backing, plates, dash/RPM, tree
+staging/ghost racing, SHIFT cue, 4-button deck.
+Test diag/test-v5517.js 16/16. Still not 5/5;
+screenshots gated, owner phone verdict governs.
