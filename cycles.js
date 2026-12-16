@@ -557,9 +557,49 @@ function oathHTML(){
  return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ff2ea6">✋ CLUB OATH</div>'+
  '<div class="cy-note" style="font-size:15px;line-height:1.5">Full send. Clean shifts. Call your dial.<br>Respect the rival, take the slip, run it back.<br><b>SPOOL! SPOOL! SPOOL!</b> 📣</div>';
 }
+
+/* v266 NEXT BEST ACTION — one smart tap, no hunting */
+function nextHTML(){ var log=S.passLog||[],msg,act;
+ if(!log.length){msg="First pass sets your baseline, champ.";act="🏁 RACE NOW";}
+ else if(S.callout){msg="Grudge open vs <b>"+esc(S.callout)+"</b> — settle it.";act="⚔️ SETTLE IT";}
+ else if(!S.bestRT||S.bestRT>0.25){msg="Reaction is free ET. Train the tree.";act="🚦 TRAIN TREE";}
+ else {msg="Form is sharp. Chase your record.";act="👑 CHASE RECORD";}
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ffd23f">🧭 NEXT BEST ACTION</div><div class="cy-note">'+msg+'</div><button type="button" class="cy-go" id="cy-next">'+act+'</button>'; }
+/* v267 TRACK REPORT — daily conditions, called like a crew chief */
+function trackHTML(){ var d=new Date(),seed=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();
+ var temp=68+seed%51,wind=(seed*7)%17-8,grip=(0.985+(seed%31)/1000).toFixed(3);
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#37e6ff">🌡️ TRACK REPORT</div><div class="cy-note">Track <b>'+temp+'°F</b> · wind <b>'+(wind>0?wind+' mph tail':wind<0?Math.abs(wind)+' mph head':'calm')+'</b> · grip <b>'+grip+'</b><br>'+(temp<85?'Cold track — longer burnout.':temp>105?'Hot track — short burnout, watch spin.':'Sweet spot — send it.')+'</div>'; }
+/* v268 RECORD CHASE — target on the wall */
+function chaseHTML(){ var log=S.passLog||[]; if(!log.length) return "";
+ var best=Math.min.apply(null,log.map(function(r){return r.et;}));
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ff2ea6">🎯 RECORD CHASE</div><div class="cy-note">Beat <b>'+best.toFixed(2)+'s</b>. Stretch target: <b>'+(best-0.05).toFixed(2)+'s</b> — one clean shift away.</div>'; }
+/* v269 FRIDAY BRACKET NIGHT — countdown */
+function fridayHTML(){ var d=new Date(),add=(5-d.getDay()+7)%7;
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ff7e47">🌙 BRACKET NIGHT</div><div class="cy-note">'+(add===0?'<b style="color:#37d67a">TONIGHT.</b> Pink slips under lights.':add+' day'+(add===1?'':'s')+' to Friday bracket night. Tune now, collect then.')+'</div>'; }
+/* v270 CREW CHANT — loud on demand */
+function chantHTML(){ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ffd23f">📣 CREW CHANT</div><div class="cy-note">Chants fired: <b>'+(S.chants||0)+'</b></div><button type="button" class="cy-go" id="cy-chant">📣 SPOOL! SPOOL! SPOOL!</button>'; }
+/* v271 RESPECT METER — clean racing earns it */
+function respectHTML(){ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#37d67a">🤝 RESPECT</div><div class="cy-note">Respect points: <b>'+(S.respect||0)+'</b> — win clean, shake hands, run it back.</div><button type="button" id="cy-respect">🤝 SHAKE HANDS</button>'; }
+/* v272 COIN GOAL — stack toward the next unlock */
+function coinHTML(){ if(STORE) return ""; var bal=0; try{ if(window.__spoolCoins&&window.__spoolCoins.bal) bal=window.__spoolCoins.bal(); }catch(e){}
+ var goal=[100,250,500,1000,2500].filter(function(g){return bal<g;})[0]||2500;
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ffd23f">🪙 COIN GOAL</div><div class="cy-note"><b>'+bal+'</b> / '+goal+' coins — '+(goal-bal)+' to go.</div><div style="height:14px;background:#1a2233;border-radius:999px;overflow:hidden;max-width:420px;margin:8px auto"><div style="height:100%;width:'+Math.min(100,Math.round(bal/goal*100))+'%;background:linear-gradient(90deg,#ffd23f,#ff2ea6)"></div></div>'; }
+/* v273 DISTANCE GUIDE — pick your fight */
+function distHTML(){ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#37e6ff">📏 PICK YOUR FIGHT</div><div class="cy-note">🚦 1/8 mile = launch war · 🏁 1/4 mile = full story · 🚀 Mile = top-end monsters only.</div>'; }
+/* v274 REACTION GRADE — report card */
+function gradeHTML(){ if(!S.bestRT) return ""; var g=S.bestRT<0.12?"S — PRO TREE":S.bestRT<0.18?"A — SHARP":S.bestRT<0.25?"B — SOLID":S.bestRT<0.35?"C — WAKE UP":"D — TRAIN MORE";
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#37d67a">🎓 REACTION GRADE</div><div class="cy-note" style="font-size:20px"><b>'+g+'</b> · best '+S.bestRT.toFixed(3)+'s</div>'; }
+/* v275 CALM FLASH — accessibility, less strobe */
+function calmHTML(){ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#9fb0c3">🕶️ CALM FLASH</div><div class="cy-note">Clubhouse glow '+(S.calm?'dimmed — easy on eyes.':'full neon.')+'</div><button type="button" id="cy-calm">'+(S.calm?'FULL NEON':'DIM THE GLOW')+'</button>'; }
+/* v276 GARAGE SPOTLIGHT — your fastest car, front and center */
+function spotHTML(){ var log=S.passLog||[]; if(!log.length) return "";
+ var best=log.slice().sort(function(a,b){return a.et-b.et;})[0];
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ff7e47">🔦 GARAGE SPOTLIGHT</div><div class="cy-note"><b>'+esc(best.car||'Your car')+'</b> holds your fastest slip: '+Number(best.et).toFixed(2)+'s @ '+Math.round(best.mph||0)+' mph.</div>'; }
+/* v277 CLUBHOUSE v277 — loop keeps rolling */
+function loopHTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v277, still rolling.</div>'; }
 function cardHTML(){
  if(S.compact) return navHTML()+sec("ladder",tonightHTML()+ladderHTML())+bragHTML()+'<div class="cy-note">Compact mode — full card is one tap up top.</div>';
- return navHTML()+sec("look",themeHTML()+voteHTML())+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+sec("train",ttHTML()+dialHTML()+shiftHTML()+nitroHTML()+burnoutHTML())+sec("crew",crewHTML())+sec("wall",trophyHTML()+missionHTML()+goalsHTML()+milestoneHTML()+checkinHTML()+winnerHTML())+sec("log",passLogHTML()+rivalryHTML()+pbHTML()+weekHTML())+sec("coach",coachHTML()+calloutHTML()+predictHTML()+rematchHTML())+sec("ladder",ladderHTML()+tonightHTML())+oathHTML()+bigTextHTML()+bragHTML(); }
+ return navHTML()+sec("look",themeHTML()+voteHTML())+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+sec("train",ttHTML()+dialHTML()+shiftHTML()+nitroHTML()+burnoutHTML())+sec("crew",crewHTML())+sec("wall",trophyHTML()+missionHTML()+goalsHTML()+milestoneHTML()+checkinHTML()+winnerHTML())+sec("log",passLogHTML()+rivalryHTML()+pbHTML()+weekHTML())+sec("coach",coachHTML()+calloutHTML()+predictHTML()+rematchHTML())+sec("ladder",ladderHTML()+tonightHTML()+fridayHTML())+nextHTML()+trackHTML()+chaseHTML()+chantHTML()+respectHTML()+coinHTML()+distHTML()+gradeHTML()+spotHTML()+calmHTML()+oathHTML()+loopHTML()+bigTextHTML()+bragHTML(); }
 function paintCard(force){
  var db=document.getElementById("drag-body"); if(!db) return;
  var card=document.getElementById("cy-card");
@@ -568,7 +608,7 @@ function paintCard(force){
    if(ps&&ps.parentNode) ps.parentNode.insertBefore(card,ps.nextSibling);
    else db.parentNode.insertBefore(card,db); }
  var html=cardHTML();
- if(force||card.__html!==html){ card.__html=html; card.innerHTML=html; card.style.fontSize=S.bigText?"19px":"";
+ if(force||card.__html!==html){ card.__html=html; card.innerHTML=html; card.style.fontSize=S.bigText?"19px":""; card.style.boxShadow=S.calm?"none":""; card.style.filter=S.calm?"saturate(.55)":"";
    var a=card.querySelector("#cy-start"),b=card.querySelector("#cy-launch");
    if(a) a.addEventListener("click",ttStart);
    if(b) b.addEventListener("click",ttLaunch);
@@ -632,6 +672,11 @@ function paintCard(force){
      try{ if(window.__spoolArcade&&window.__spoolArcade.chant) window.__spoolArcade.chant("win"); }catch(e){} });
    var bt=card.querySelector("#cy-bigtext");
    if(bt) bt.addEventListener("click",function(){ S.bigText=!S.bigText; save(); paintCard(true); });
+
+   var nx=card.querySelector("#cy-next"); if(nx) nx.addEventListener("click",function(){ var db4=document.getElementById("drag-body"); if(db4) db4.scrollIntoView({behavior:"smooth",block:"start"}); });
+   var ch=card.querySelector("#cy-chant"); if(ch) ch.addEventListener("click",function(){ S.chants=(S.chants||0)+1; save(); paintCard(true); try{ if(window.__spoolArcade&&window.__spoolArcade.chant) window.__spoolArcade.chant("win"); }catch(e){} });
+   var rp=card.querySelector("#cy-respect"); if(rp) rp.addEventListener("click",function(){ S.respect=(S.respect||0)+1; save(); paintCard(true); });
+   var cm=card.querySelector("#cy-calm"); if(cm) cm.addEventListener("click",function(){ S.calm=!S.calm; save(); paintCard(true); });
    var shb=card.querySelector("#cy-share");
    if(shb) shb.addEventListener("click",function(){ var txt=bragText(),msg=document.getElementById("cy-brag-msg");
      if(navigator.share) navigator.share({title:"Spool Club",text:txt,url:"https://spoolclubcars.com"}).catch(function(){});
@@ -642,5 +687,5 @@ var raf=0;
 function soon(){ if(raf) return; raf=requestAnimationFrame(function(){ raf=0; paintCard(false); }); }
 if(window.MutationObserver) new MutationObserver(soon).observe(document.body,{childList:true,subtree:false});
 paintCard(false); setTimeout(function(){paintCard(false);},800);
-window.__spoolCycles={version:265,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
+window.__spoolCycles={version:277,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
 })();
