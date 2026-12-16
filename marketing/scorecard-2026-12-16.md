@@ -555,3 +555,14 @@ sense): initials entry after result, plates read, dash/RPM,
 tree staging, SHIFT cue, 4-button deck. Test
 diag/test-v5061.js 13/13. Still not 5/5; screenshots gated,
 owner phone verdict governs.
+
+v5085 nothing blocks: skip-link focus (opaque gold z999 over
+Lane 1 plate on keyboard tab), popout toggle (solid + blur at
+staging), VS/rocket/heritage cards (heritage guarded race-live
+only, VS/rocket unguarded) audited. Now skip-link translucent
+slim, toggle .62 blur-off, VS/rocket/heritage hard-off
+pass/result/fs (racefs + index belts). Kept (makes sense):
+skip-link reachable, VS/rocket/heritage at staging, plates
+read, dash/RPM, tree staging, SHIFT cue, 4-button deck. Test
+diag/test-v5085.js 13/13. Still not 5/5; screenshots gated,
+owner phone verdict governs.

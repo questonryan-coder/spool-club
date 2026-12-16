@@ -1,0 +1,16 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),r=fs.readFileSync('racefs.js','utf8');
+ok(sw.includes('spoolclub-v5085'),'sw v5085');
+ok(idx.includes('v5085 nothing blocks: skip-link focus'),'index belt');
+ok(idx.includes('.skip-link:focus{background:rgba(245,197,66,.82)!important;padding:6px 10px!important'),'skip-link focus translucent slim');
+ok(idx.includes('#fs-toggle{background:rgba(13,16,21,.62)!important;backdrop-filter:none!important'),'popout toggle translucent blur off');
+ok(idx.includes('body.race-running #drag-vs,body.race-result #drag-vs,body.race-fs #drag-vs'),'VS hard-off pass/result/fs');
+ok(idx.includes('body.race-running #rocket-demo-banner,body.race-result #rocket-demo-banner,body.race-fs #rocket-demo-banner'),'rocket banner hard-off');
+ok(idx.includes('body.race-running #heritage-card,body.race-result #heritage-card,body.race-fs #heritage-card'),'heritage hard-off');
+ok(r.includes('v5085 popout toggle translucent slim'),'racefs toggle source');
+ok(r.includes('v5085 nothing blocks: VS/rocket/heritage staging only'),'racefs belt source');
+ok(idx.includes('racefs.js?v=5085')&&sw.includes('racefs.js?v=5085'),'racefs cache bust');
+ok(idx.includes('#46536d')&&!idx.includes('#50856d'),'flood pole intact');
+ok(idx.includes('body.race-running #drag-scene>div:has(>#dt1){opacity:.16!important'),'tree ghost retained');
+ok(!/pink[- ]slip/i.test((idx+r).replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

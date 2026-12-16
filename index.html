@@ -1170,6 +1170,10 @@ body.race-live .screen-bar,body.race-running .screen-bar,body.race-fs .screen-ba
 #arcade-ceremony{background:rgba(3,5,10,.38)!important;padding:10px!important}
 .arc-card{background:linear-gradient(180deg,rgba(20,27,42,.82),rgba(10,14,22,.78))!important;padding:16px 18px!important;max-height:calc(100dvh - 20px)!important;overflow:auto!important;box-shadow:0 0 24px rgba(245,197,66,.32)!important}
 #jumpbar{background:rgba(10,12,16,.62)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* v5085 nothing blocks: skip-link focus + popout toggle translucent slim, VS/rocket/heritage hard-off pass/result/fs */
+.skip-link:focus{background:rgba(245,197,66,.82)!important;padding:6px 10px!important;border-radius:0 0 10px 0!important}
+#fs-toggle{background:rgba(13,16,21,.62)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.race-running #drag-vs,body.race-result #drag-vs,body.race-fs #drag-vs,body.race-running #rocket-demo-banner,body.race-result #rocket-demo-banner,body.race-fs #rocket-demo-banner,body.race-running #heritage-card,body.race-result #heritage-card,body.race-fs #heritage-card{display:none!important}
 </style></head>
 <body>
 <a class="skip-link" href="#drop-card" data-goto="drop">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
@@ -4672,7 +4676,7 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="leaderboard.js?v=289"></script>
 <script src="attract.js?v=4941"></script>
 <script src="polish.js?v=4797"></script>
-<script src="racefs.js?v=5013"></script>
+<script src="racefs.js?v=5085"></script>
 <script src="xbox.js?v=4845"></script>
 <script src="music.js?v=4989"></script>
 <script src="sfx.js?v=289"></script>
