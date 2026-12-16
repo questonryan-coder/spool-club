@@ -195,6 +195,7 @@ function applyTheme(id){
 function themeHTML(){
  var cur=S.theme||"neon";
  return '<div class="cy-h">🎨 THEME GARAGE</div>'+
+ '<div class="cy-note">🌙 Theme of the Night: <b>'+THEMES[(new Date().getDate()+new Date().getMonth())%THEMES.length].n+'</b> <button type="button" id="cy-tonight" style="min-height:40px;padding:4px 14px">WEAR IT</button> <button type="button" id="cy-shuffle" style="min-height:40px;padding:4px 14px">🎲 SHUFFLE LOOK</button></div>'+
  '<div class="cy-note">Four looks, one club. Trial and error — tap one, race it, keep the winner. Applies to cards, banner, cabinet + race backdrop.</div>'+
  '<div class="cy-themes">'+THEMES.map(function(t){
    return '<button type="button" data-theme="'+t.id+'" class="'+(t.id===cur?'cy-go on':'')+'" aria-pressed="'+(t.id===cur)+'">'+t.n+'<br><span style="font-size:11px;font-weight:700;opacity:.85">'+t.d+'</span></button>';
@@ -265,6 +266,11 @@ function paintCard(force){
    if(vb) vb.addEventListener("click",function(){ S.themeVotes=S.themeVotes||{};
      var cur=S.theme||"neon"; S.themeVotes[cur]=(S.themeVotes[cur]||0)+1; save(); paintCard(true);
      try{ if(window.__spoolArcade&&window.__spoolArcade.chant) window.__spoolArcade.chant("win"); }catch(e){} });
+   var tn=card.querySelector("#cy-tonight"),sh=card.querySelector("#cy-shuffle");
+   if(tn) tn.addEventListener("click",function(){ applyTheme(THEMES[(new Date().getDate()+new Date().getMonth())%THEMES.length].id); paintCard(true); });
+   if(sh) sh.addEventListener("click",function(){ var pool=THEMES.filter(function(t){return t.id!==(S.theme||"neon");});
+     applyTheme(pool[Math.floor(Math.random()*pool.length)].id); paintCard(true);
+     try{ if(window.__spoolSfx&&window.__spoolSfx.fanfare) window.__spoolSfx.fanfare(); }catch(e){} });
    var ab=card.querySelector("#cy-apply-best");
    if(ab) ab.addEventListener("click",function(){ applyTheme(themeStats().best.id); paintCard(true); }); }
 }
@@ -272,5 +278,5 @@ var raf=0;
 function soon(){ if(raf) return; raf=requestAnimationFrame(function(){ raf=0; paintCard(false); }); }
 if(window.MutationObserver) new MutationObserver(soon).observe(document.body,{childList:true,subtree:false});
 paintCard(false); setTimeout(function(){paintCard(false);},800);
-window.__spoolCycles={version:241,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
+window.__spoolCycles={version:242,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
 })();
