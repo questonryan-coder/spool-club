@@ -1,0 +1,10 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
+ok(sw.includes('spoolclub-v4509'),'sw v4509');
+ok(idx.includes('body.race-live #drag-tree{opacity:.16}'),'tree fades racing');
+ok(idx.includes('id="drag-tree"'),'tree id');
+ok(idx.includes('.dragpop{position:absolute;left:50%;top:15%'),'pop above lanes');
+ok(!idx.includes('.dragpop{position:absolute;left:50%;top:44%'),'no center pop');
+ok(['arcade','racefs','pinkslip'].every(s=>idx.includes(s+'.js?v=4509')&&sw.includes(s+'.js?v=4509')),'cache bust');
+ok(!/pink[- ]slip/i.test(idx.replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

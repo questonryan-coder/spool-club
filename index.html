@@ -206,8 +206,9 @@ body.race-live #drag-msg,body.race-fs #drag-msg{font-style:italic;font-weight:80
  body.reduced-motion .staging,body.reduced-motion .dragshake,body.reduced-motion .crowdjump{animation:none!important}
  #drag-scene{height:198px}
  @media (orientation:landscape) and (max-height:500px){ #drag-scene{height:238px} }
- @keyframes dragpop{0%{opacity:0;transform:translate(-50%,-50%) scale(.7)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}30%{transform:translate(-50%,-50%) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-62%) scale(1)}}
- .dragpop{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:9;font-size:27px;font-weight:900;letter-spacing:1.5px;pointer-events:none;text-shadow:0 3px 14px rgba(0,0,0,.85);white-space:nowrap;animation:dragpop .95s ease-out forwards}
+ body.race-live #drag-tree{opacity:.16} /* nothing blocks: tree fades once racing */
+@keyframes dragpop{0%{opacity:0;transform:translate(-50%,-50%) scale(.7)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}30%{transform:translate(-50%,-50%) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-62%) scale(1)}}
+ .dragpop{position:absolute;left:50%;top:15%;transform:translate(-50%,-50%);z-index:9;font-size:21px;font-weight:900;letter-spacing:1.5px;pointer-events:none;opacity:.92;text-shadow:0 3px 14px rgba(0,0,0,.85);white-space:nowrap;animation:dragpop .95s ease-out forwards}
  #nos-btn.zonehot{box-shadow:0 0 0 3px #37d67a,0 0 22px rgba(55,214,122,.8)}
 
  /* v128 render-quality pass (laptop audit): desktop was a 560px phone column,
@@ -1302,7 +1303,7 @@ body.race-fs #drag-body>#fs-exit{top:max(6px,env(safe-area-inset-top))!important
 <script src="logo.js?v=4269"></script>
 <script src="cars.js?v=289"></script>
 <script src="physics.js?v=289"></script>
-<script src="arcade.js?v=4485"></script>
+<script src="arcade.js?v=4509"></script>
 <script>
 (function(){
  "use strict";
@@ -3531,9 +3532,9 @@ body.race-fs #drag-body>#fs-exit{top:max(6px,env(safe-area-inset-top))!important
    h+='<div id="drag-call" aria-live="polite" style="text-align:center;min-height:20px;font-size:14px;font-weight:700;color:#9fc6ff;margin-bottom:6px"></div>';
    h+='<div id="drag-scene" style="position:relative;border:1px solid #232833;border-radius:10px;overflow:hidden;margin-bottom:6px;background:#0a1220">';
    h+='<canvas id="drag-canvas" role="img" aria-label="Drag strip: your car in the near lane, rival in the far lane" style="position:absolute;inset:0;width:100%;height:100%"></canvas><div id="drag-popwrap"></div>';
-   h+='<div id="shift-cue" aria-hidden="true" style="position:absolute;right:4%;bottom:9%;z-index:8;pointer-events:none;opacity:0;transition:opacity .07s;font-size:26px;font-style:italic;font-weight:900;letter-spacing:2px;color:#ff9a2a;text-shadow:0 2px 10px #000,0 0 18px rgba(255,122,26,.9)">SHIFT!</div>';
+   h+='<div id="shift-cue" aria-hidden="true" style="position:absolute;right:3%;top:16%;z-index:8;pointer-events:none;opacity:0;transition:opacity .07s;font-size:20px;font-style:italic;font-weight:900;letter-spacing:2px;color:#ff9a2a;text-shadow:0 2px 10px #000,0 0 18px rgba(255,122,26,.9)">SHIFT!</div>';
    h+='<div id="shift-flash" style="position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .07s;box-shadow:inset 0 0 0 4px #37d67a,inset 0 0 34px rgba(55,214,122,.55);border-radius:10px;z-index:7"></div>';
-   h+='<div aria-hidden="true" style="position:absolute;left:50%;top:35%;z-index:6;transform:translateX(-50%) scale(.92);transform-origin:top center;background:transparent;border:0;padding:0;text-align:center;line-height:1.25;filter:drop-shadow(0 2px 6px rgba(0,0,0,.9))"><span id="dtS1" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 2px;background:#262b33;border:2px solid #0a0d13"></span><span id="dtS2" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 2px;background:#262b33;border:2px solid #0a0d13"></span><br><span id="dt1" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33;border:2px solid #0a0d13"></span><br><span id="dt2" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33;border:2px solid #0a0d13"></span><br><span id="dt3" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33;border:2px solid #0a0d13"></span><br><span id="dtg" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33;border:2px solid #0a0d13"></span><span id="dtR" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33;border:2px solid #0a0d13"></span><div style="width:3px;height:34px;background:#20242e;margin:1px auto 0"></div></div>'; /* v208 tree on divider pole, boxed legacy tree deleted */
+   h+='<div id="drag-tree" aria-hidden="true" style="position:absolute;left:50%;top:35%;transition:opacity .4s;z-index:6;transform:translateX(-50%) scale(.92);transform-origin:top center;background:transparent;border:0;padding:0;text-align:center;line-height:1.25;filter:drop-shadow(0 2px 6px rgba(0,0,0,.9))"><span id="dtS1" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 2px;background:#262b33;border:2px solid #0a0d13"></span><span id="dtS2" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 2px;background:#262b33;border:2px solid #0a0d13"></span><br><span id="dt1" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33;border:2px solid #0a0d13"></span><br><span id="dt2" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33;border:2px solid #0a0d13"></span><br><span id="dt3" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33;border:2px solid #0a0d13"></span><br><span id="dtg" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33;border:2px solid #0a0d13"></span><span id="dtR" style="display:inline-block;width:14px;height:14px;border-radius:50%;margin:1px 2px;background:#262b33;border:2px solid #0a0d13"></span><div style="width:3px;height:34px;background:#20242e;margin:1px auto 0"></div></div>'; /* v208 tree on divider pole, boxed legacy tree deleted */
    h+='</div>';
    h+='<div id="drag-progress" aria-hidden="true" style="position:relative;height:22px;background:#0d1015;border:1px solid #232833;border-radius:8px;margin-bottom:6px;overflow:hidden">'+SPLITS.slice(0,-1).map(function(sp){return '<div title="'+sp[1]+'" style="position:absolute;left:calc(10px + '+(sp[0]/DIST).toFixed(4)+' * (100% - 20px));top:0;bottom:0;width:1px;background:#4a5568"></div>'+(sp[1]==="1/8"?'<span style="position:absolute;left:calc(12px + '+(sp[0]/DIST).toFixed(4)+' * (100% - 20px));top:5px;font-size:8.5px;color:#8a93a3;font-weight:800">1/8</span>':''); /* v212 progress labels never collide: START / 1/8 / distance only */}).join("") /* v205 markers at true split fractions for selected distance */+'<div style="position:absolute;right:0;top:0;bottom:0;width:9px;background:repeating-conic-gradient(#e8e8e8 0% 25%,#14161c 0% 50%);background-size:7px 7px"></div><span style="position:absolute;left:16px;top:4px;font-size:9px;color:#8a93a3;font-weight:800;letter-spacing:1px">START</span><span style="position:absolute;right:16px;top:4px;font-size:9px;color:#f5c542;font-weight:800;letter-spacing:1px">' + distLab() + '</span><div id="prog-riv" style="position:absolute;top:2px;left:10px;width:11px;height:8px;border-radius:4px;background:#e5484d;transform:translateX(-50%)"></div><div id="prog-ghost" style="position:absolute;top:12px;left:10px;width:11px;height:8px;border-radius:4px;background:rgba(245,197,66,.55);transform:translateX(-50%);display:none"></div><div id="prog-you" style="position:absolute;top:12px;left:10px;width:13px;height:8px;border-radius:4px;background:#2e7cf6;box-shadow:0 0 8px rgba(46,124,246,.8);transform:translateX(-50%)"></div></div>';
    h+='<div id="drag-dash" style="display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,#141922,#0b0e14);border:1px solid #232833;border-radius:10px;padding:4px 14px;margin-bottom:6px">';
@@ -4600,14 +4601,14 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="leaderboard.js?v=289"></script>
 <script src="attract.js?v=4437"></script>
 <script src="polish.js?v=289"></script>
-<script src="racefs.js?v=4485"></script>
+<script src="racefs.js?v=4509"></script>
 <script src="xbox.js?v=4269"></script>
 <script src="music.js?v=289"></script>
 <script src="sfx.js?v=289"></script>
 <script src="device.js?v=289"></script>
 <script src="store.js?v=4269"></script>
 <script src="panel.js?v=4269"></script>
-<script src="pinkslip.js?v=4485"></script>
+<script src="pinkslip.js?v=4509"></script>
 <script src="cycles.js?v=4269"></script>
 <script src="showroom.js?v=4269"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */
