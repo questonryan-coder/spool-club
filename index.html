@@ -840,6 +840,15 @@ body.race-live .rpmwrap,body.race-fs #drag-body>.rpmwrap{left:0!important;right:
 #shift-cue{right:4%!important;bottom:12%!important;font-size:clamp(24px,4vw,40px)!important} /* c18 SHIFT right */
 @media(orientation:landscape) and (min-width:760px){#cab-panel::before,.cab-logo{display:block!important}} /* c20 panel corner */
 #cab-panel{gap:clamp(14px,4.5vw,64px)!important}
+<style>/* v220 owner 18892: no overlap, commentary below plates, EXIT clear, dash slim */
+body.race-fs #drag-body>#drag-call,body.race-live #drag-call{top:calc(env(safe-area-inset-top,0px) + 78px)!important;max-width:min(72%,560px)!important;background:rgba(5,8,14,.55);border-radius:8px}
+@media(orientation:landscape){body.race-fs #drag-body>#drag-call{top:calc(env(safe-area-inset-top,0px) + 92px)!important}}
+body.race-fs #drag-body>#fs-exit{top:auto!important;bottom:calc(var(--cab-h,150px) + 56px)!important;right:8px!important;opacity:.92}
+body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{max-width:min(280px,44dvw)!important;padding:1px 7px!important}
+body.race-live #drag-dash svg,body.race-fs #drag-body>#drag-dash svg{width:32px!important}
+body.race-live .rpmwrap>div:first-child,body.race-fs #drag-body>.rpmwrap>div:first-child{height:7px!important}
+#drag-scene>div:has(>#dt1){top:38%!important}
+@media(orientation:portrait){#drag-scene>div:has(>#dt1){top:36%!important;transform:translateX(-50%) scale(.72)!important}}
 </style></head>
 <body>
 <a class="skip-link" href="#drop-card">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
@@ -2128,7 +2137,7 @@ body.race-live .rpmwrap,body.race-fs #drag-body>.rpmwrap{left:0!important;right:
   /* v190 REAR-CHASE: rear 3/4 art per machine (art/rear/<id>.webp, generated
      from owner art/specs/colors, magenta-keyed transparent). Race view uses
      rear art when loaded; side art is the instant fallback, never empty lane. */
-  function cvRearSrc(car){ return "art/rear/"+car.id+".webp?v=218"; }
+  function cvRearSrc(car){ return "art/rear/"+car.id+".webp?v=220"; }
   function cvRearImg(car){ var im=cvImg(cvRearSrc(car)); return (im.complete&&im.naturalWidth)?im:null; }
   // Paint: hue-rotate ONLY saturated pixels of the car's own art — tires,
   // glass, black trim and the original wheels are never touched.
@@ -2213,7 +2222,7 @@ body.race-live .rpmwrap,body.race-fs #drag-body>.rpmwrap{left:0!important;right:
    if(shakeAmp>0.05&&!REDUCED) g.translate(Math.sin(tsec*91)*shakeAmp,Math.cos(tsec*113)*shakeAmp*0.6);
    // sky: dusk, or full night under the floodlights (Phase 2 night track)
    var night=true; /* v188 cinematic floodlit night is THE race look (concept frame): crowd walls, gantry, wet strip every race; __night toggle retired in place */
-   var _hz=tallScene?H*0.36:H*0.46 /* c07 target horizon */, _vx=W*0.50; /* v210 PORTRAIT RECOMPOSE: low rear-chase, flat horizon upper-third (landscape target 51% stretched vertically = road to sky, owner 23:44); VP dead center, tree on divider, gantry behind tree */
+   var _hz=tallScene?H*0.43:H*0.48 /* v220 low camera flat horizon, road not to sky */ /* c07 target horizon */, _vx=W*0.50; /* v210 PORTRAIT RECOMPOSE: low rear-chase, flat horizon upper-third (landscape target 51% stretched vertically = road to sky, owner 23:44); VP dead center, tree on divider, gantry behind tree */
    var sky=g.createLinearGradient(0,0,0,_hz);
    sky.addColorStop(0,"#01030a"); sky.addColorStop(0.45,"#06101f"); sky.addColorStop(0.78,"#0d1c34"); sky.addColorStop(1,"#1b2c4a"); /* i01 deeper target sky */ /* v209 pass1 target sky actually painted */
    g.fillStyle=sky; g.fillRect(0,0,W,_hz+2);
@@ -2241,13 +2250,13 @@ body.race-live .rpmwrap,body.race-fs #drag-body>.rpmwrap{left:0!important;right:
       floodlight tower pairs, truss gantry arch with logo plate over the
       strip (tree DOM sits center in front of it), orange cones.
       Draw-only; physics/controls untouched. */
-   function _roadHalf(_y){ var _t=Math.max(0,Math.min(1,(_y-_hz)/Math.max(1,H-_hz))); return W*(0.030+(tallScene?0.66:0.70)*Math.pow(_t,tallScene?0.80:1.08)); /* c16 road edges exit */ } /* v210 portrait road 91% wide at car base, edges exit frame sides mid-scene like target barriers; landscape v207 target retained */
+   function _roadHalf(_y){ var _t=Math.max(0,Math.min(1,(_y-_hz)/Math.max(1,H-_hz))); return W*(0.026+(tallScene?0.72:0.66)*Math.pow(_t,tallScene?1.30:1.35)) /* v220 flatter road */; /* c16 road edges exit */ } /* v210 portrait road 91% wide at car base, edges exit frame sides mid-scene like target barriers; landscape v207 target retained */
    function _laneCx(_y,_sd){ return _vx+_sd*_roadHalf(_y)*0.50; } /* v207 lane center = center of its lane (f=+-0.5), projects to VP; at beam 29.6/70.4%W like target */
    function _projX(_y,_f){ return _vx+_f*_roadHalf(_y); } /* f=-1..1 across road, all converge to VP */
    function _quad(_x1,_y1,_x2,_y2,_x3,_y3,_x4,_y4,_fill){ g.fillStyle=_fill; g.beginPath(); g.moveTo(_x1,_y1); g.lineTo(_x2,_y2); g.lineTo(_x3,_y3); g.lineTo(_x4,_y4); g.closePath(); g.fill(); }
    // --- crowd grandstands: tiered stands receding both sides ---
    [-1,1].forEach(function(_sd){
-    var _topY=tallScene?H*0.20:H*0.19 /* c08 crowd sides */, _inX=_vx+_sd*W*(tallScene?0.14:0.075), _outX=_sd<0?0:W, _crowdBot=tallScene?_hz+H*0.10:_hz+H*0.06; /* v210 portrait crowd sides, never triangles to foreground */ /* v206 stands converge to VP */ /* v203 stands fill side walls, no hard split edge */
+    var _topY=tallScene?H*0.27:H*0.25 /* c08 crowd sides */, _inX=_vx+_sd*W*(tallScene?0.14:0.075), _outX=_sd<0?0:W, _crowdBot=tallScene?_hz+H*0.10:_hz+H*0.06; /* v210 portrait crowd sides, never triangles to foreground */ /* v206 stands converge to VP */ /* v203 stands fill side walls, no hard split edge */
     g.save(); g.beginPath();
     g.moveTo(_outX,_topY); g.lineTo(_inX,_hz-10); g.lineTo(_inX,_hz-2); g.lineTo(_outX,_crowdBot); g.closePath(); g.clip(); /* v207 target: crowd sits behind barrier wall, foreground is boards+asphalt */
     g.fillStyle="#0a0f1c"; g.fillRect(Math.min(_outX,_inX),_topY,Math.abs(_inX-_outX),H-_topY);
@@ -2262,9 +2271,9 @@ body.race-live .rpmwrap,body.race-fs #drag-body>.rpmwrap{left:0!important;right:
     g.fillStyle="rgba(8,12,20,.88)"; g.fillRect(Math.min(_outX,_inX),_topY-5,Math.abs(_inX-_outX),5); /* i09 grandstand roof line */
     g.fillStyle="rgba(255,220,170,.20)"; for(var _ai=0;_ai<5;_ai++) g.fillRect(_outX+(_inX-_outX)*(_ai/4),_topY,2,_crowdBot-_topY); /* i10 crowd aisle lights */
     // v208 catch fence in front of crowd + glowing distant billboard (old tiny SPOOL/CLUB board deleted)
-    g.strokeStyle="rgba(195,212,232,.30)"; /* i11 fence softer */ g.lineWidth=1;
+    g.strokeStyle="rgba(195,212,232,.12)" /* v220 no scaffolding */; /* i11 fence softer */ g.lineWidth=1;
     for(var _fn=0;_fn<4;_fn++){ var _fy3=_crowdBot-_fn*7; g.beginPath(); g.moveTo(_outX,_fy3); g.lineTo(_inX,_hz-4-_fn*3); g.stroke(); }
-    for(var _fd=0;_fd<12;_fd++){ var _fx3=_outX+(_inX-_outX)*(_fd/11); g.beginPath(); g.moveTo(_fx3,_crowdBot); g.lineTo(_fx3+18,_crowdBot-26); g.stroke(); } /* i12 fence diagonal mesh */
+    for(var _fd=0;_fd<4;_fd++){ var _fx3=_outX+(_inX-_outX)*(_fd/11); g.beginPath(); g.moveTo(_fx3,_crowdBot); g.lineTo(_fx3+18,_crowdBot-26); g.stroke(); } /* i12 fence diagonal mesh */
     for(var _fp2=0;_fp2<7;_fp2++){ var _ft3=_fp2/6,_fx2=_outX+(_inX-_outX)*_ft3,_fy4=_crowdBot+(_hz-4-_crowdBot)*_ft3;
      g.beginPath(); g.moveTo(_fx2,_fy4); g.lineTo(_fx2,_fy4-22*(1-_ft3*0.7)); g.stroke(); }
     if(W>560){ var _bbx=_vx+_sd*W*0.235,_bby=_hz-H*0.115,_bbw=W*0.055,_bbh=H*0.045;
@@ -2274,18 +2283,18 @@ body.race-live .rpmwrap,body.race-fs #drag-body>.rpmwrap{left:0!important;right:
      if(_sd<0)g.fillText("BOOST",_bbx,_bby+_bbh*0.68);else if(window.SpoolLogo)SpoolLogo.draw(g,_bbx,_bby+_bbh*0.72,Math.max(6,H*0.02),{club:false}); /* v212 both O turbos billboard */ g.textAlign="left"; }
    });
    // --- floodlight tower pairs receding + cones ---
-   for(var _fp=0;_fp<4;_fp++){ var _ft2=_fp/3, _fy2=_hz-H*(tallScene?0.24:0.34)+_ft2*H*(tallScene?0.15:0.22) /* c09 floods */, _fxo=W*((tallScene?0.09:0.065)+_ft2*(tallScene?0.40:0.36)); /* v210 portrait floods recede sides, no giant cones */ /* v208 target: 4 floodlight pairs receding to VP */
+   for(var _fp=0;_fp<4;_fp++){ var _ft2=_fp/3, _fy2=_hz-H*(tallScene?0.16:0.24)+_ft2*H*(tallScene?0.10:0.16) /* c09 floods */, _fxo=W*((tallScene?0.09:0.065)+_ft2*(tallScene?0.40:0.36)); /* v210 portrait floods recede sides, no giant cones */ /* v208 target: 4 floodlight pairs receding to VP */
     [-1,1].forEach(function(_sd){ var _fx=_vx+_sd*_fxo;
      var _cone=g.createLinearGradient(_fx,_fy2,_vx+_sd*W*0.10,H);
-     _cone.addColorStop(0,"rgba(255,244,205,"+(tallScene?.055:.13)+")"); /* i13 flood cones not solid triangles */ _cone.addColorStop(1,"rgba(255,244,205,0)");
+     _cone.addColorStop(0,"rgba(255,244,205,"+(tallScene?.018:.045)+")") /* v220 no flood orbs/cones */; /* i13 flood cones not solid triangles */ _cone.addColorStop(1,"rgba(255,244,205,0)");
      g.fillStyle=_cone; g.beginPath(); g.moveTo(_fx-5,_fy2); g.lineTo(_fx+5,_fy2);
      g.lineTo(_vx+_sd*W*(tallScene?0.46:0.34),H); g.lineTo(_vx+_sd*W*(tallScene?0.10:-0.02),H); g.closePath(); g.fill();
      g.strokeStyle="#46536d"; g.lineWidth=2.2; /* i14 flood pole readable */ g.beginPath(); g.moveTo(_fx,_hz+(_fy2-_hz)*-0.4+34); g.lineTo(_fx,_fy2); g.stroke();
-     var _glow=g.createRadialGradient(_fx,_fy2,1,_fx,_fy2,38-_ft2*10); /* i15 flood halo wider softer */
-     _glow.addColorStop(0,"rgba(255,246,220,.95)"); _glow.addColorStop(1,"rgba(255,244,205,0)");
-     g.fillStyle=_glow; g.beginPath(); g.arc(_fx,_fy2,30-_ft2*8,0,7); g.fill();
-     g.fillStyle="#fff8e2"; g.shadowColor="rgba(255,240,200,.9)"; g.shadowBlur=8; /* i16 lamp head glow */
-     for(var _r2=0;_r2<2;_r2++) for(var _c2=0;_c2<3;_c2++) g.fillRect(_fx-8+_c2*6,_fy2-5+_r2*6,4.4,4.4); g.shadowBlur=0;
+     var _glow=g.createRadialGradient(_fx,_fy2,1,_fx,_fy2,13-_ft2*4); /* i15 flood halo wider softer */
+     _glow.addColorStop(0,"rgba(255,246,220,.38)"); _glow.addColorStop(1,"rgba(255,244,205,0)");
+     g.fillStyle=_glow; g.beginPath(); g.arc(_fx,_fy2,11-_ft2*3,0,7); g.fill();
+     g.fillStyle="#fff8e2"; g.shadowColor="rgba(255,240,200,.9)"; g.shadowBlur=3;
+     for(var _r2=0;_r2<2;_r2++) for(var _c2=0;_c2<3;_c2++) g.fillRect(_fx-5+_c2*4,_fy2-3+_r2*4,2.8,2.8); g.shadowBlur=0;
     }); }
    // --- wet road plane ---
    var _road=g.createLinearGradient(0,_hz,0,H);
@@ -2361,19 +2370,19 @@ body.race-live .rpmwrap,body.race-fs #drag-body>.rpmwrap{left:0!important;right:
      g.fillStyle="#f4f7fb"; g.fillRect(_cx4-_cs*0.30 /* i30 cone stripe */,_cy4-_cs*0.72,_cs*0.60,_cs*0.22); }
    });
    // --- truss gantry arch over strip, logo plate, checkered caps ---
-   var _gw=Math.min(W*(tallScene?0.68:0.30),520), _gx=_vx-_gw/2, _gy=_hz-H*(tallScene?0.10:0.17); /* c10 gantry */ /* v210 portrait gantry spans barriers behind tree */ /* v207 target gantry: 28%W, beam 37%H, centered on VP, distant */
+   var _gw=Math.min(W*(tallScene?0.54:0.34),560), _gx=_vx-_gw/2, _gy=_hz-H*(tallScene?0.15:0.19); /* v220 distant gantry, not black bar */ /* c10 gantry */ /* v210 portrait gantry spans barriers behind tree */ /* v207 target gantry: 28%W, beam 37%H, centered on VP, distant */
    g.fillStyle="#2b3852"; g.fillRect(_gx,_gy,6,_hz-_gy+8); /* i31 gantry posts lit */ g.fillRect(_gx+_gw-6,_gy,6,_hz-_gy+8);
    g.strokeStyle="rgba(175,195,225,.68)"; /* i32 gantry truss readable */ g.lineWidth=1.6;
    for(var _tb=0;_tb<8;_tb++){ var _tx2=_gx+_tb*_gw/8;
     g.beginPath(); g.moveTo(_tx2,_gy); g.lineTo(_tx2+_gw/8,_gy+16); g.stroke();
     g.beginPath(); g.moveTo(_tx2,_gy+16); g.lineTo(_tx2+_gw/8,_gy); g.stroke(); }
-   g.fillStyle="rgba(8,11,18,.97)"; g.fillRect(_gx-5,_gy-19,_gw+10,21); g.fillStyle="rgba(255,220,160,.9)"; g.beginPath(); g.arc(_gx-1,_gy-9,2,0,7); g.arc(_gx+_gw+1,_gy-9,2,0,7); g.fill(); /* i33 gantry end lights */
-   g.strokeStyle="rgba(245,197,66,.95)"; g.lineWidth=1.6; g.strokeRect(_gx-5,_gy-19,_gw+10,21);
+   g.fillStyle="rgba(8,11,18,.97)"; g.fillRect(_gx-5,_gy-26,_gw+10,28); g.fillStyle="rgba(255,220,160,.9)"; g.beginPath(); g.arc(_gx-1,_gy-9,2,0,7); g.arc(_gx+_gw+1,_gy-9,2,0,7); g.fill(); /* i33 gantry end lights */
+   g.strokeStyle="rgba(245,197,66,.95)"; g.lineWidth=1.6; g.strokeRect(_gx-5,_gy-26,_gw+10,28);
    for(var _cap=0;_cap<3;_cap++){ g.fillStyle=_cap%2?"#e8ecf1":"#14161c";
     g.fillRect(_gx-5+_cap*7,_gy-19,7,7); g.fillRect(_gx+_gw-16+_cap*7,_gy-19,7,7); }
-   g.textAlign="center"; var _gf=Math.max(10,Math.min(17,W*0.024)); g.font="italic 900 "+_gf+"px system-ui,sans-serif";
+   g.textAlign="center"; var _gf=Math.max(11,Math.min(21,W*0.030)); g.font="italic 900 "+_gf+"px system-ui,sans-serif";
    while(_gf>8&&window.SpoolLogo&&SpoolLogo.measure(g,_gf)>_gw-44){ _gf-=0.5; } /* v211 gantry turbo logo fitted, never clipped */
-   if(window.SpoolLogo)SpoolLogo.draw(g,_vx,_gy-4,_gf); /* v212 both O turbos gantry */
+   if(window.SpoolLogo)SpoolLogo.draw(g,_vx,_gy-7,_gf); /* v212 both O turbos gantry */
 
    /* v203 perspective markers only: next-split board on right barrier,
       transverse start/finish bands across road, lane-1 skid strips.
@@ -2385,11 +2394,11 @@ body.race-live .rpmwrap,body.race-fs #drag-body>.rpmwrap{left:0!important;right:
     if(_bx+_tw/2<W-4){ g.fillStyle="rgba(13,16,21,.92)"; g.strokeStyle="#f5c542"; g.lineWidth=1;
      g.beginPath(); g.rect(_bx-_tw/2,_by,_tw,15); g.fill(); g.stroke();
      g.fillStyle="#f5c542"; g.fillText(_lab,_bx,_by+11); } g.textAlign="left"; }
-   var _carBaseY=H*(tallScene?0.76:0.79); /* c12 car base */ /* v210 portrait cars mid-frame above dash band, wet foreground below */ /* v207 target: tire base at 80.5% scene height, wet foreground below cars like target */
+   var _carBaseY=H*(tallScene?0.73:0.77); /* v220 cars mid-frame */ /* c12 car base */ /* v210 portrait cars mid-frame above dash band, wet foreground below */ /* v207 target: tire base at 80.5% scene height, wet foreground below cars like target */
    if((racingNow||phase==="done")&&Math.max(px,rx)>DIST-140){ /* finish band rushes toward camera */
-    var _ft=Math.max(0,Math.min(1,1-(DIST-Math.max(px,rx))/140)), _fy=_hz+Math.pow(_ft,1.4)*(_carBaseY-_hz), _fh=Math.min(9,3+_ft*7) /* v212 checker band capped, never swallows cars */, _fw=_roadHalf(_fy);
+    var _ft=Math.max(0,Math.min(1,1-(DIST-Math.max(px,rx))/140)), _fy=_hz+Math.pow(_ft,1.4)*(_carBaseY-_hz), _fh=Math.min(6,2+_ft*4) /* v212 checker band capped, never swallows cars */, _fw=_roadHalf(_fy);
     for(var _fc=0;_fc<16;_fc++) for(var _fr2=0;_fr2<2;_fr2++){ var _fa2=-1+_fc/8,_fb2=-1+(_fc+1)/8,_fyA=_fy+_fr2*_fh/2,_fyB=_fy+(_fr2+1)*_fh/2;
-     _quad(_projX(_fyA,_fa2),_fyA,_projX(_fyA,_fb2),_fyA,_projX(_fyB,_fb2),_fyB,_projX(_fyB,_fa2),_fyB,(_fc+_fr2)%2?"#e8e8e8":"#14161c"); } } /* v208 finish band in road perspective */
+     _quad(_projX(_fyA,_fa2),_fyA,_projX(_fyA,_fb2),_fyA,_projX(_fyB,_fb2),_fyB,_projX(_fyB,_fa2),_fyB,(_fc+_fr2)%2?"rgba(232,232,232,.82)":"rgba(20,22,28,.82)"); } } /* v208 finish band in road perspective */
    if(px<30){ g.fillStyle="rgba(255,255,255,"+(0.75*(1-px/30)).toFixed(3)+")";
     g.fillRect(_vx-_roadHalf(_carBaseY+6),_carBaseY+6,_roadHalf(_carBaseY+6)*2,3); } /* start line transverse under cars */
    if(P&&P.launched&&simT<2.2) cvSkid=Math.min(px,26);
@@ -2412,8 +2421,8 @@ body.race-live .rpmwrap,body.race-fs #drag-body>.rpmwrap{left:0!important;right:
         for(var _yy=0;_yy<ih;_yy+=3) for(var _xx=0;_xx<iw;_xx+=3){ if(_bd[(_yy*iw+_xx)*4+3]>24){ if(_xx<_x0)_x0=_xx; if(_xx>_x1)_x1=_xx; if(_yy<_y0)_y0=_yy; if(_yy>_y1)_y1=_yy; } }
         img._bbox=(_x1>_x0&&_y1>_y0)?[_x0,_y0,_x1-_x0+1,_y1-_y0+1]:[0,0,iw,ih];
        }catch(e){ img._bbox=[0,0,iw,ih]; } }
-      srcX=img._bbox[0]; srcY=img._bbox[1]; srcW=img._bbox[2]; srcH=img._bbox[3];
-      var _boxH=w*0.78, _fit=Math.min(w/srcW,_boxH/srcH); w=srcW*_fit; h=srcH*_fit*0.82; /* v207 width-first equal width at beam (was equal box: tall-art cars rendered narrow); 0.82 height = rear-chase foreshortening, target bbox aspect ~2.2 */
+      srcX=img._bbox[0]; srcY=img._bbox[1]; srcW=img._bbox[2]; srcH=img._bbox[3]*0.94; /* v220 crop baked magenta ground shadow */
+      var _boxH=w*0.92, _fit=Math.min(w/srcW,_boxH/srcH); w=srcW*_fit*0.72; h=srcH*_fit*0.96; /* v220 TRUE REAR: longitudinal foreshorten 0.72, height kept */ /* v207 width-first equal width at beam (was equal box: tall-art cars rendered narrow); 0.82 height = rear-chase foreshortening, target bbox aspect ~2.2 */
      } else h=Math.min(w*srcH/iw,w*(_tall?0.70:0.52),104+TY*0.34); }
     cx=Math.max(w/2+2,Math.min(W-w/2-2,cx)); /* v201 lane containment: fully in frame, clamped on final width */
     var squat=0, jit=0;
@@ -2432,7 +2441,7 @@ body.race-live .rpmwrap,body.race-fs #drag-body>.rpmwrap{left:0!important;right:
     var rollLift=0, rollFlip=1, rolling=false, rollK=0, _re=0;
     if(isYou&&!isGhost&&car.thruster&&!REDUCED&&(phase==="racing"||phase==="done")) /* v187 perfected roll, finishes through stripe */{ var _rp=(simT-cvRollStart)/0.92; if(_rp>=0&&_rp<1){ rolling=true; _re=_rp-0.22*Math.sin(_rp*Math.PI*2)/(Math.PI*2); /* near-constant angular velocity, soft kick+catch */ rollFlip=Math.cos(_re*Math.PI*2); if(Math.abs(rollFlip)<0.02) rollFlip=rollFlip<0?-0.02:0.02; /* edge-on thin, no 12% mirror pop */ rollK=Math.sin(_rp*Math.PI); rollLift=rollK*rollK*(h*0.9+18); /* sin^2 lift: zero velocity takeoff + landing, no slam */ squat*=1-rollK; jit*=1-rollK; } } /* barrel roll around longitudinal axis: side view = vertical flip + lift arc, physics untouched */
     g.save(); g.globalAlpha=alpha;
-    if(isYou&&typeof hasMonster==="function"&&hasMonster(car)){ var ug=g.createRadialGradient(cx,baseY+3,4,cx,baseY+3,w*0.55); ug.addColorStop(0,"rgba(179,136,255,.85)"); ug.addColorStop(0.55,"rgba(124,77,255,.45)"); ug.addColorStop(1,"rgba(124,77,255,0)"); g.fillStyle=ug; g.beginPath(); g.ellipse(cx,baseY+3,w*0.55,10,0,0,7); g.fill(); }
+    if(isYou&&typeof hasMonster==="function"&&hasMonster(car)){ var ug=g.createRadialGradient(cx,baseY+3,4,cx,baseY+3,w*0.55); ug.addColorStop(0,"rgba(255,150,60,.55)"); ug.addColorStop(0.55,"rgba(255,110,40,.28)"); ug.addColorStop(1,"rgba(255,110,40,0)") /* v220 no magenta */; g.fillStyle=ug; g.beginPath(); g.ellipse(cx,baseY+3,w*0.55,10,0,0,7); g.fill(); }
     // shadow
     g.fillStyle="rgba(0,0,0,"+(0.44-0.24*rollK).toFixed(3)+")"; /* i46 car shadow softer */ g.beginPath(); g.ellipse(cx,baseY+3,w*0.48*(1-0.38*rollK),6-1.8*rollK,0,0,7) /* i47 shadow width */; g.fill(); /* v187 shadow shrinks+fades with lift, regrows on landing */
     g.fillStyle="rgba(0,0,0,"+(0.62-0.4*rollK).toFixed(3)+")"; [-0.34,0.34].forEach(function(_tp) /* i48 contact patches under tires */{ g.beginPath(); g.ellipse(cx+_tp*w,baseY+2,w*0.11,3.2,0,0,7); g.fill(); }); /* v209 pass7 tire contact patches ground the car */
@@ -2447,17 +2456,24 @@ body.race-live .rpmwrap,body.race-fs #drag-body>.rpmwrap{left:0!important;right:
     var laneMirror=isRear&&!isYou;
     var mirror=laneMirror||(!isRear&&!car.sideArt&&!NOSE_RIGHT[car.id]);
     if(mirror){ g.scale(-1,1); }
-    if(isRear){ g.transform(1,0,-0.07,1,0,0); } /* v207 inward yaw: top of car leans toward center/down-track like target, rear face dominant */
+    if(isRear){ g.transform(1,0,-0.02,1,0,0); } /* v220 minimal shear */ /* v207 inward yaw: top of car leans toward center/down-track like target, rear face dominant */
     if(iw){
      // wet-track reflection — stronger on a wet surface and under floodlights
-     var reflA=(typeof trackToday!=="undefined"&&trackToday==="WET")?0.30:(night?0.22:0.14); /* i49 reflection not magenta solid */
-     if(rollK<0.98){ g.save(); g.globalAlpha=alpha*reflA*(1-rollK); g.translate(0,2); g.scale(1,-0.36); /* i50 reflection shorter wet */ /* v187 reflection fades with lift, no pop */
-     g.drawImage(img,srcX,srcY,srcW,srcH,-w/2,-h,w,h); g.restore();
+     var reflA=(typeof trackToday!=="undefined"&&trackToday==="WET")?0.16:(night?0.11:0.07); /* v220 reflection faint, no magenta */
+     function _drawWarp(){ if(!isRear){ g.drawImage(img,srcX,srcY,srcW,srcH,-w/2,-h,w,h); return; }
+      /* v220 yaw warp: 28 slices, rear expanded, nose compressed+rises+shrinks
+         = car rotated away from camera, not profile. f(u)=1-(1-u)^1.65 */
+      for(var _wi=0;_wi<28;_wi++){ var _u0=_wi/28,_u1=(_wi+1)/28,_um=(_u0+_u1)/2;
+       var _fx0=-w/2+(1-Math.pow(1-_u0,1.65))*w, _fx1=-w/2+(1-Math.pow(1-_u1,1.65))*w;
+       var _dh=h*(1-0.20*_um), _dy=-_dh-h*0.09*_um;
+       g.drawImage(img,srcX+srcW*_u0,srcY,srcW/28+1,srcH,_fx0,_dy,Math.max(1,_fx1-_fx0+0.6),_dh); } }
+     if(rollK<0.98){ g.save(); g.globalAlpha=alpha*reflA*(1-rollK); g.filter="saturate(.45) brightness(.72)"; g.translate(0,2); g.scale(1,-0.30);
+     _drawWarp(); g.restore(); g.filter="none";
      var _rf=g.createLinearGradient(0,2,0,h*0.46); _rf.addColorStop(0,"rgba(10,14,22,0)"); _rf.addColorStop(1,"rgba(10,14,22,.94)"); /* i51 reflection fade */
      g.fillStyle=_rf; g.fillRect(-w/2,2,w,h*0.46); } /* v209 pass7 wet reflection fades into asphalt */
      if(isYou&&p2Mode==="barn"){ var bp=barnState().parts; g.filter="grayscale("+(1-bp/12).toFixed(2)+") brightness("+(0.72+bp/12*0.28).toFixed(2)+")"; }
-     if(isYou&&typeof hasMonster==="function"&&hasMonster(car)){ g.shadowColor="rgba(124,77,255,.95)"; g.shadowBlur=16; } /* i52 monster glow contained */
-     g.drawImage(img,srcX,srcY,srcW,srcH,-w/2,-h,w,h);
+     if(isYou&&typeof hasMonster==="function"&&hasMonster(car)){ g.shadowColor="rgba(255,130,50,.75)"; g.shadowBlur=10; } /* i52 monster glow contained */
+     _drawWarp(); /* v220 */
      g.shadowBlur=0;
      g.filter="none";
      if(night&&!isRear){ // headlight beam down-track (side view only)
@@ -2488,7 +2504,7 @@ body.race-live .rpmwrap,body.race-fs #drag-body>.rpmwrap{left:0!important;right:
       width both lanes at same beam; depth only from real gap: ahead rival
       shrinks + rises + moves toward vanishing point, behind rival capped
       by lane containment. */
-   var _baseW=Math.min(_roadHalf(_carBaseY)*(tallScene?0.86:0.58),W*(tallScene?0.42:0.235),400); /* c12 car width */ /* v210 portrait car 37%W, centers 27/73, equal scale */ /* v207 target car width 20.8%W = 51% of lane at beam, margins to both lane lines, center gap ~19%W */
+   var _baseW=Math.min(_roadHalf(_carBaseY)*(tallScene?0.78:0.56),W*(tallScene?0.36:0.22),400); /* v220 narrower cars, rear reads */ /* c12 car width */ /* v210 portrait car 37%W, centers 27/73, equal scale */ /* v207 target car width 20.8%W = 51% of lane at beam, margins to both lane lines, center gap ~19%W */
    var youW=_baseW, rivW=_baseW; /* equal scale same beam */
    var _sway=REDUCED?0:Math.sin(tsec*0.7)*W*0.004*(racingNow?1:0.4);
    var youCx=_laneCx(_carBaseY,-1)+_sway, rivCx0=_laneCx(_carBaseY,1)+_sway; /* v206 Lane1 left Lane2 right, projected to VP */
@@ -2617,7 +2633,7 @@ body.race-live .rpmwrap,body.race-fs #drag-body>.rpmwrap{left:0!important;right:
       LANE n, ET 0.000 / MPH 0.0, name bar; center SPOOL CLUB logo.
       Always on in race (staging ET 0.000 like concept), not only racing. */
    {
-    var _pw=tallScene?Math.min((W-16)/2,W*0.47):Math.min(340,Math.max(170,W*0.235)), _ph=Math.max(52,Math.min(96,H*(tallScene?0.16:0.21))); /* c13 plates */
+    var _pw=tallScene?Math.min((W-24)/2,W*0.44):Math.min(340,Math.max(170,W*0.235)), _ph=Math.max(48,Math.min(tallScene?62:96,H*(tallScene?0.11:0.21))); /* v220 plates clear */ /* c13 plates */
     if(W<560){_ph=Math.min(_ph,62);} if(H<170){_ph=46;_pw=Math.min(_pw,W*0.40);} /* v212 plates fit short scenes, never swallow strip */ /* v201 plates: 2 plates + margins always fit W, never clipped at edges/center */
     function _plate(_x,_right,_lane,_car,_et,_mph2,_col,_bar,_prog){
      var _dir=_right?-1:1, _cut=16;
