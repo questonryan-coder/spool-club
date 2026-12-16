@@ -35,6 +35,7 @@ st.textContent=[
 // in-flow grid row, hints only on fine-pointer hover devices, dash/tach
 // shrink to fit, button labels short and centered in a deck that always fits.
 "body.race-fs{overflow:hidden}",
+"body.race-fs .sec{content-visibility:visible!important;contain:none!important} /* v3385 popout sizing: content-visibility:auto on .sec collapsed fixed race card to thin line in itch embed (race-fs without race-live) */",
 "body.race-fs #jumpbar,body.race-fs #xb-bar,body.race-fs #dev-keys,body.race-fs #dev-keys-panel,body.race-fs #store-note,body.race-fs #install-btn{display:none!important}",
 "body.race-fs #cab-panel{z-index:97!important}",
 "#fs-toggle{background:#0d1015;border:1px solid #f5c542;color:#f5c542;font-weight:800;border-radius:10px;min-height:44px;padding:6px 14px;cursor:pointer;margin:0 0 10px;max-width:100%}",
@@ -79,11 +80,11 @@ st.textContent=[
 // scene fills ALL remaining height, dash/rpm inset overlays, panel only
 // controls, toggle/ctrl/hint/duplicate buttons gone in popout.
 "body.race-fs #fs-toggle{display:none!important}",
-"body.race-fs #drag-body{position:absolute!important;inset:0!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;grid-template-areas:'scene'!important;width:100%!important;height:100%!important;max-height:100%!important;padding:0 0 var(--cab-h,150px)!important;gap:0!important; /* c01 full-bleed */box-sizing:border-box!important;overflow:hidden!important}",
+"body.race-fs #drag-body{position:absolute!important;inset:0!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(min(42dvh,320px),1fr)!important;grid-template-areas:'scene'!important /* v3385 popout scene row floor: strip never collapses to thin line in embed */;width:100%!important;height:100%!important;max-height:100%!important;padding:0 0 var(--cab-h,150px)!important;gap:0!important; /* c01 full-bleed */box-sizing:border-box!important;overflow:hidden!important}",
 "body.race-fs #drag-body>*{display:none!important}",
 "body.race-fs #drag-body>#fs-exit{display:block!important;position:absolute!important;top:auto!important;bottom:calc(var(--cab-h,150px) + 54px)!important;right:8px!important;left:auto!important;z-index:13;min-height:30px!important;padding:3px 10px!important;font-size:12px!important;opacity:.92} /* v222 EXIT off LANE2 plate */",
 "body.race-fs #drag-body>#drag-call{display:block!important;position:absolute!important;top:max(40px,env(safe-area-inset-top))!important;left:50%!important;transform:translateX(-50%)!important;width:auto!important;max-width:min(52%,560px)!important;min-height:0!important;margin:0!important;padding:2px 10px!important;font-size:13px!important;line-height:1.3!important;text-align:center!important;white-space:normal!important;overflow-wrap:anywhere!important;pointer-events:none;z-index:11;text-shadow:0 2px 8px #000} /* c02 call overlay */",
-"body.race-fs #drag-body>#drag-scene{display:block!important;grid-area:scene!important;grid-column:1/-1!important;position:relative!important;width:100%!important;height:100%!important;min-height:0!important;margin:0!important;align-self:stretch!important;overflow:hidden!important}",
+"body.race-fs #drag-body>#drag-scene{display:block!important;grid-area:scene!important;grid-column:1/-1!important;position:relative!important;width:100%!important;height:100%!important;min-height:min(42dvh,320px)!important; /* v3385 popout scene min-height floor */margin:0!important;align-self:stretch!important;overflow:hidden!important}",
 "body.race-fs #drag-body>#drag-scene #drag-canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important}",
 "body.race-fs #drag-body>#drag-progress{display:block!important;position:absolute!important;left:0!important;right:0!important;bottom:var(--cab-h,150px)!important;width:100%!important;height:10px!important;margin:0!important;z-index:9;opacity:.92} /* c03 progress overlay */",
 "body.race-fs #drag-body>.ctrlwrap,body.race-fs #drag-body>#fs-hint,body.race-fs #drag-body>#drag-btn,body.race-fs #drag-body>#nos-btn{display:none!important}",
@@ -102,7 +103,7 @@ function el(id){return document.getElementById(id);}
 var __taggedDb=null,__taggedScene=null;
 function tag(){
  var db=el("drag-body"); if(!db) return;
- if(__taggedDb===db&&__taggedScene===el("drag-scene")&&el("fs-exit")&&el("fs-hint")) return; /* v3373 tag cache: render() swaps scene node, that re-tags */
+ if(__taggedDb===db&&__taggedScene===el("drag-scene")&&el("fs-exit")&&el("fs-hint")) return; /* v3385 tag cache: render() swaps scene node, that re-tags */
  var card=db.parentElement; if(card) card.classList.add("race-card");
  ["drag-scene","drag-progress","drag-dash","drag-msg","drag-btn","nos-btn"].forEach(function(id){
   var n=el(id); if(n&&n.parentElement===db) n.classList.add("fs-keep");
@@ -185,7 +186,7 @@ var obs=new MutationObserver(function(){
 });
 function boot(){
  tag();
- var db=el("drag-body"); if(db)obs.observe(db,{childList:true,subtree:true}); /* v3373 no characterData: clock text every frame fired tag() every frame */
+ var db=el("drag-body"); if(db)obs.observe(db,{childList:true,subtree:true}); /* v3385 no characterData: clock text every frame fired tag() every frame */
  // Capture phase + stop: in fullscreen WE own race keys. index.html has its
  // own Space/N handler; without this, one laptop keypress shifted twice.
  document.addEventListener("keydown",function(e){
