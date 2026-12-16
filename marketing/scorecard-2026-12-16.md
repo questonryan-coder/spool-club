@@ -309,3 +309,17 @@ rear taillight points -> radial halo. Attract tree pole was a
 horizontal bar (fillRect w/h swapped) -> vertical gradient pole.
 Test diag/test-v4437.js. Exhaust capture PASS v4293 stands.
 Owner phone verdict governs; screenshots gated.
+
+## v4461 NOTHING BLOCKS THE RACE — still NOT 5/5
+Owner law Dec 16 13:46: nothing blocks view of drag racing unless
+truly makes sense. Audit every overlay/banner/HUD/pop: Crew Bracket
+banner whole-race -> staging only; announcer pill -> slim top-edge
+ticker (portrait below plates, single line); dragpop center-lanes ->
+above lanes smaller; SHIFT cue -> bottom edge smaller; toasts/
+coinfloat/xb-toast/dev-banner hidden+deferred race-live; combo pill
+off lane plate -> edge above deck; EXIT -> top corner sky; drag-msg
+shrunk/transparent; canvas gap pill deleted (dash carries gap);
+reaction/rival/letterbox shrunk; flyby strip slimmer. Kept (makes
+sense): tree, lane plates, dash/RPM, staging taunt/tune (shrunk),
+split/START signage, edge vignette. Test diag/test-v4461.js 10/10.
+Owner phone verdict governs; screenshots gated.

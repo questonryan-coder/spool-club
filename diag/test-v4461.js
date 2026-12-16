@@ -1,0 +1,13 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),ps=fs.readFileSync('pinkslip.js','utf8'),arc=fs.readFileSync('arcade.js','utf8'),rfs=fs.readFileSync('racefs.js','utf8');
+ok(sw.includes('spoolclub-v4461'),'sw v4461');
+ok(ps.includes('ps-active.ps-staging #ps-banner')&&!ps.includes('race-live #ps-banner'),'banner staging only');
+ok(idx.includes('v4461 NOTHING BLOCKS THE RACE'),'law style');
+ok(idx.includes('canvas gap pill deleted')&&!idx.includes('_trackY+24'),'gap pill gone');
+ok(idx.includes('toasts wait out the race'),'toast defer');
+ok(arc.includes('combo off lane plate'),'combo edge');
+ok(rfs.includes('EXIT corner sky'),'exit corner');
+ok(idx.includes('.dragpop{top:20%'),'pop above lanes');
+ok(['arcade','racefs','pinkslip'].every(s=>idx.includes(s+'.js?v=4461')&&sw.includes(s+'.js?v=4461')),'cache bust');
+ok(!/pink[- ]slip/i.test(idx.replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

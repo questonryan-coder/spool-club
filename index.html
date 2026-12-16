@@ -1091,6 +1091,17 @@ body.race-fs.race-result #drag-msg .timeslip td,body.race-fs.race-done #drag-msg
 #drag-dash{border:1px solid rgba(255,210,63,.35)!important;border-radius:14px;background:linear-gradient(180deg,rgba(18,4,31,.88),rgba(5,8,14,.92))!important}
 /* v4053 ultimate portrait: one message, never over plates/tree/dash */
 @media(orientation:portrait){body.race-live #drag-call{top:66px!important;width:min(92%,520px)!important;background:rgba(5,8,14,.82);border:1px solid rgba(255,46,166,.45);border-radius:99px;padding:3px 10px!important;font-size:12.5px!important}.dragpop{top:23%!important}body.race-live #drag-msg{bottom:calc(var(--cab-h) + 64px)!important;max-height:38px!important;overflow:hidden}}
+<style>/* v4461 NOTHING BLOCKS THE RACE (owner law): overlays edge/slim/staging-only unless they truly make sense */
+body.race-live .toast,body.race-live .coinfloat,body.race-live #xb-toast,body.race-live #dev-banner,body.race-live #dev-keys-panel{display:none!important}
+body.race-live #drag-call,body.race-fs #drag-body>#drag-call{top:calc(env(safe-area-inset-top,0px) + 3px)!important;width:min(44%,480px)!important;max-width:min(44%,480px)!important;font-size:11.5px!important;line-height:1.25!important;padding:2px 10px!important;background:rgba(5,8,14,.55)!important;border:1px solid rgba(255,210,63,.35)!important;border-radius:999px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+@media(orientation:portrait){body.race-live #drag-call,body.race-fs #drag-body>#drag-call{top:calc(env(safe-area-inset-top,0px) + 84px)!important;width:min(88%,480px)!important;max-width:min(88%,480px)!important}}
+.dragpop{top:20%!important;font-size:clamp(15px,3.2vw,22px)!important}
+@media(orientation:portrait){.dragpop{top:24%!important}}
+#shift-cue{bottom:3%!important;right:3%!important;font-size:clamp(17px,3vw,27px)!important;opacity:0}
+body.race-live:not(.race-result) #drag-msg,body.race-fs:not(.race-result):not(.race-done) #drag-body>#drag-msg{max-width:min(36%,420px)!important;max-height:40px!important;font-size:12px!important;line-height:1.25!important;background:transparent!important}
+@media(orientation:portrait){body.race-live:not(.race-result) #drag-msg{max-width:44dvw!important}}
+body.race-live.orbital-flyby #sky{height:56px!important;top:max(26px,env(safe-area-inset-top))!important}
+body.race-fs #drag-body>#fs-exit{top:max(6px,env(safe-area-inset-top))!important;bottom:auto!important;right:8px!important;opacity:.72!important}
 </style></head>
 <body>
 <a class="skip-link" href="#drop-card" data-goto="drop">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
@@ -1291,7 +1302,7 @@ body.race-fs.race-result #drag-msg .timeslip td,body.race-fs.race-done #drag-msg
 <script src="logo.js?v=4269"></script>
 <script src="cars.js?v=289"></script>
 <script src="physics.js?v=289"></script>
-<script src="arcade.js?v=4269"></script>
+<script src="arcade.js?v=4461"></script>
 <script>
 (function(){
  "use strict";
@@ -2696,7 +2707,7 @@ body.race-fs.race-result #drag-msg .timeslip td,body.race-fs.race-done #drag-msg
      if(rival.id==="hazardcrx")_hazard(_rivGeom.cx,_rivBase,_rivGeom.w,_rivGeom.h,Math.max(.5,_rk*.8),"orange");
      else _exhaust(_rivGeom.cx,_rivBase,_rivGeom.w,_rk,4.9,!!(rival.monster||rival.hyper),_rivGeom.h,"orange",rival);}
     var _rivPos=_drawSide(rival,_rivCx,_rivBase,_rivW,1,false,false);
-    if(racingNow&&Math.abs(_rivCx-_rivPos.cx)>8){var _dir=_rivCx>_rivPos.cx?1:-1;g.save();g.fillStyle="#ff8a8a";g.font="900 20px system-ui,sans-serif";g.textAlign=_dir>0?"right":"left";g.fillText(_dir>0?"RIVAL ▶":"◀ RIVAL",_dir>0?W-10:10,_rivBase-_rivPos.h-12);g.restore();} /* v225 clamped rival never lies: edge indicator */
+    if(racingNow&&Math.abs(_rivCx-_rivPos.cx)>8){var _dir=_rivCx>_rivPos.cx?1:-1;g.save();g.fillStyle="#ff8a8a";g.font="900 15px system-ui,sans-serif";g.textAlign=_dir>0?"right":"left";g.fillText(_dir>0?"RIVAL ▶":"◀ RIVAL",_dir>0?W-10:10,_rivBase-_rivPos.h-12);g.restore();} /* v225 clamped rival never lies: edge indicator */
     var _youPos=_drawSide(pick,_youCx,_youBase,_youW,1,true,false);
 
     /* anti-lag crackle: staging pops throw sparks both lanes */
@@ -2715,14 +2726,11 @@ body.race-fs.race-result #drag-msg .timeslip td,body.race-fs.race-done #drag-msg
      if(_pt.grow>0){var _pg=g.createRadialGradient(_pt.x,_pt.y,0,_pt.x,_pt.y,_pr);_pg.addColorStop(0,_pt.color);_pg.addColorStop(1,_pt.color.replace(/,[\d.]+\)$/,',0)'));g.fillStyle=_pg;}else g.fillStyle=_pt.color; /* v4317 soft radial smoke alpha 0 edge, no hard bubble */
      g.beginPath();g.arc(_pt.x,_pt.y,_pr,0,7);g.fill();}
     g.globalAlpha=1;
-    if(racingNow&&P&&DIST-px<28&&DIST-px>-6){var _lb=Math.min(16,Math.max(0,(28-(DIST-px))*.8));g.fillStyle="rgba(0,0,0,.85)";g.fillRect(0,0,W,_lb);g.fillRect(0,H-_lb,W,_lb);if(Math.abs(DIST-px)<3){g.fillStyle="rgba(255,255,255,.20)";g.fillRect(0,0,W,H);}}
+    if(racingNow&&P&&DIST-px<28&&DIST-px>-6){var _lb=Math.min(10,Math.max(0,(28-(DIST-px))*.8));g.fillStyle="rgba(0,0,0,.85)";g.fillRect(0,0,W,_lb);g.fillRect(0,H-_lb,W,_lb);if(Math.abs(DIST-px)<3){g.fillStyle="rgba(255,255,255,.20)";g.fillRect(0,0,W,H);}}
     var _vg=g.createRadialGradient(W/2,H/2,H*.42,W/2,H/2,W*.72);_vg.addColorStop(0,"rgba(0,0,0,0)");_vg.addColorStop(1,"rgba(0,0,0,"+((tallScene?.18:.30)+Math.min(.14,mph/700))+")");g.fillStyle=_vg;g.fillRect(0,0,W,H);
     if(nitroKick){var _ng=g.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,W*.75);_ng.addColorStop(0,"rgba(80,160,255,0)");_ng.addColorStop(1,"rgba(80,160,255,.20)");g.fillStyle=_ng;g.fillRect(0,0,W,H);}
     // gap label
-    if(racingNow&&P.launched&&R.launched&&Math.abs(px-rx)>2.3){var _gl=(px>=rx?"▲ AHEAD ":"▼ BEHIND ")+Math.abs((px-rx)/4.6).toFixed(1)+" LENGTHS"; /* v227 gap matches dash */
-     g.font="italic 900 "+(14+Math.sin(tsec*9)*1.2)+"px system-ui,sans-serif";var _gw2=g.measureText(_gl).width+26; /* v228 c16 gap pulse */
-     g.fillStyle="rgba(5,8,14,.90)";g.beginPath();g.rect(W/2-_gw2/2,_trackY+8,_gw2,23);g.fill();g.strokeStyle=px>=rx?"rgba(55,214,122,.9)":"rgba(229,72,77,.9)";g.lineWidth=1.4;g.stroke();
-     g.fillStyle=px>=rx?"#37d67a":"#ff8a8a";g.textAlign="center";g.fillText(_gl,W/2,_trackY+24);g.textAlign="left";}
+    /* v4461 canvas gap pill deleted: dash carries gap, nothing blocks far lane */
     // angular plates + center logo (both O turbos)
     var _pw=tallScene?Math.min((W-24)/2,W*.44):Math.min(340,Math.max(170,W*.235)),_ph=Math.max(68,Math.min(tallScene?76:104,H*(tallScene?.13:.24))); /* v222 plate rows clear */
     if(W<560)_ph=Math.max(68,Math.min(_ph,76));if(H<170){_ph=62;_pw=Math.min(_pw,W*.40);}
@@ -2751,7 +2759,7 @@ body.race-fs.race-result #drag-msg .timeslip td,body.race-fs.race-done #drag-msg
     _plate(W-_pw-6,true,"LANE 2",rival,_plateET(R),_plateMPH(R,(R?R.v*2.23694:0)),"#ff7a3c","#c33d12",rx/DIST);
     if(false) /* v4053 center logo deleted in race: marquee+panel carry brand, plates own top */{g.save();g.textAlign="center";/* v3421 no shadowBlur in race draw */ /* v3421 center logo yields to bracket banner */
      if(window.SpoolLogo)SpoolLogo.draw(g,W/2,40,Math.min(44,W*.046),{slashes:true});g.shadowBlur=0;g.font="800 8px system-ui,sans-serif";g.fillStyle="#c8d4e6";g.fillText("A R C A D E   D R A G   R A C I N G",W/2,56);g.restore();g.textAlign="left";}
-    if(reactMs>=0){g.save();g.font="italic 900 13px system-ui,sans-serif";var _rt="REACTION "+(reactMs/1000).toFixed(3).replace(/^0/,""),_rw=g.measureText(_rt).width+22,_ry=6+_ph+24; /* v3469 reaction under lane plate, clear of 1/8 marker/progress */g.fillStyle="rgba(5,8,14,.92)";g.beginPath();g.rect(10,_ry-16,_rw,23);g.fill();g.strokeStyle="#37c8ff";g.lineWidth=1.6;g.stroke();g.fillStyle="#eef3fb";g.fillText(_rt,21,_ry);g.restore();} /* v227 reaction pill clear */
+    if(reactMs>=0){g.save();g.font="italic 900 13px system-ui,sans-serif";var _rt="REACTION "+(reactMs/1000).toFixed(3).replace(/^0/,""),_rw=g.measureText(_rt).width+22,_ry=6+_ph+24; /* v3469 reaction under lane plate, clear of 1/8 marker/progress */g.fillStyle="rgba(5,8,14,.78)";g.beginPath();g.rect(10,_ry-15,_rw,21);g.fill();g.strokeStyle="#37c8ff";g.lineWidth=1.6;g.stroke();g.fillStyle="#eef3fb";g.fillText(_rt,21,_ry);g.restore();} /* v227 reaction pill clear */
     return;
    }
    // sky: dusk, or full night under the floodlights (Phase 2 night track)
@@ -4367,7 +4375,7 @@ body.race-fs.race-result #drag-msg .timeslip td,body.race-fs.race-done #drag-msg
   // toast
   var toastEl=document.createElement("div"); toastEl.className="toast"; toastEl.setAttribute("role","status"); toastEl.setAttribute("aria-live","polite"); document.body.appendChild(toastEl);
   var toastQ=[], toastBusy=false;
-  function toast(msg){ if(toastQ.length>=3) toastQ.shift(); toastQ.push(msg); if(toastBusy) return; toastBusy=true;
+  function toast(msg){ if(document.body.classList.contains("race-live")&&!document.body.classList.contains("race-result")){ setTimeout(function(){toast(msg);},1500); return; } /* v4461 toasts wait out the race */ if(toastQ.length>=3) toastQ.shift(); toastQ.push(msg); if(toastBusy) return; toastBusy=true;
    (function next(){ var m=toastQ.shift(); if(!m){ toastBusy=false; return; }
     toastEl.textContent=m; toastEl.classList.add("show");
     setTimeout(function(){ toastEl.classList.remove("show"); setTimeout(next,380); },2600); })(); }
@@ -4592,14 +4600,14 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="leaderboard.js?v=289"></script>
 <script src="attract.js?v=4437"></script>
 <script src="polish.js?v=289"></script>
-<script src="racefs.js?v=4269"></script>
+<script src="racefs.js?v=4461"></script>
 <script src="xbox.js?v=4269"></script>
 <script src="music.js?v=289"></script>
 <script src="sfx.js?v=289"></script>
 <script src="device.js?v=289"></script>
 <script src="store.js?v=4269"></script>
 <script src="panel.js?v=4269"></script>
-<script src="pinkslip.js?v=4269"></script>
+<script src="pinkslip.js?v=4461"></script>
 <script src="cycles.js?v=4269"></script>
 <script src="showroom.js?v=4269"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */
