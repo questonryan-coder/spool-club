@@ -4109,10 +4109,10 @@ button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed;filter:gray
   if(gar) gar.addEventListener("click",function(ev){
    if(ev.target&&ev.target.tagName==="BUTTON") return;
    var mn=ev.target.closest?ev.target.closest(".mini[data-cid]"):null;
-   if(mn&&!mn.classList.contains("monster")) openCar(mn.getAttribute("data-cid")); });
+   if(mn) openCar(mn.getAttribute("data-cid")); /* v226 monster cards open dossier too */ });
   // nav active state
   try{ var links={}; document.querySelectorAll("#jumpbar a").forEach(function(a){ links[a.getAttribute("href").slice(1)]=a; });
-   var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ Object.keys(links).forEach(function(k){ links[k].classList.toggle("active",k===en.target.id); }); } }); },{rootMargin:"-30% 0px -55% 0px"});
+   var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ Object.keys(links).forEach(function(k){ var on=k===en.target.id; links[k].classList.toggle("active",on); if(on)links[k].setAttribute("aria-current","true"); else links[k].removeAttribute("aria-current"); }); /* v226 nav aria-current */ } }); },{rootMargin:"-30% 0px -55% 0px"});
    Object.keys(links).forEach(function(id){ var t=el2(id); if(t) io.observe(t); }); }catch(e){}
   // 4-BUTTON ARCADE BOX (owner Dec 15): LEFT blue ▲▼ SELECT (car/rival/menu),
   // RIGHT amber SHIFT + red NITROUS big convex buttons, small START middle.
@@ -4120,6 +4120,10 @@ button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed;filter:gray
   // NITROUS (N / ArrowRight / tap / controller B or X) one shot. ▲▼ never race.
   // Enter / controller Start = START (stage/rematch). Gas automatic, no steering.
   // Esc = back/exit (racefs deck + modal handlers own their Esc).
+  document.addEventListener("visibilitychange",function(){ /* v226 hidden tab never launches unseen */
+   if(!document.hidden) return;
+   try{ if(typeof phase!=="undefined"&&(phase==="burnout"||phase.indexOf("tree")===0||phase==="greenwait")){ clr(); engStop(); phase="idle"; document.body.classList.remove("race-live"); render("Paused — tab hidden during staging. Stage it again when ready."); } }catch(e){}
+  });
   document.addEventListener("keydown",function(ev){
    var tag=(ev.target&&ev.target.tagName)||"";
    if(tag==="INPUT"||tag==="SELECT"||tag==="TEXTAREA") return;

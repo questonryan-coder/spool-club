@@ -211,6 +211,7 @@ function boot(){
 }
 function padLoop(){
  padRaf=requestAnimationFrame(padLoop);
+ if(document.hidden)return; /* v226 gamepad pauses hidden */
  var pads=navigator.getGamepads?navigator.getGamepads():[];
  for(var i=0;i<pads.length;i++){
   var gp=pads[i]; if(!gp)continue;
@@ -229,5 +230,5 @@ function padLoop(){
  }
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
-window.__spoolRaceFs={version:222,enter:enter,exit:exit,isFs:isFs,kiosk:KIOSK,isPhone:isPhone,crazyGames:CG,store:STORE};
+window.__spoolRaceFs={version:226,enter:enter,exit:exit,isFs:isFs,kiosk:KIOSK,isPhone:isPhone,crazyGames:CG,store:STORE};
 })();
