@@ -183,7 +183,7 @@ document.getElementById("xb-ach-btn").addEventListener("click",function(){
 // ---------- boot + periodic achievement sweep ----------
 tagPaymentLinks();
 checkAchievements(true);
-setInterval(function(){if(document.body.classList.contains("race-live"))return; /* v3409 achievement sweep pauses mid-race */ checkAchievements(true);achCount();tagPaymentLinks();},5000);
+setInterval(function(){if(document.body.classList.contains("race-live"))return; /* v3421 achievement sweep pauses mid-race */ checkAchievements(true);achCount();tagPaymentLinks();},5000);
 window.addEventListener("storage",function(){checkAchievements(true);achCount();});
 
 window.__spoolXbox={version:127,console:CONSOLE,tv:function(){return TV;},big:function(){return BIG;},

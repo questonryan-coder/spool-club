@@ -97,7 +97,7 @@ function whoAmI(){
 }
 var lastHash = "";
 function syncLoop(){
-  if(document.body&&document.body.classList.contains("race-live")) return; /* v3409 no snapshot/JSON churn mid-race */
+  if(document.body&&document.body.classList.contains("race-live")) return; /* v3421 no snapshot/JSON churn mid-race */
   var s = session(); if (!cloudReady() || !s) return;
   var h = checksum(JSON.stringify(snapshot()));
   if (h !== lastHash) { lastHash = h; cloudPush().catch(function(){}); }
