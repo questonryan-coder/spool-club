@@ -298,7 +298,7 @@ function todayHTML(){ var n=(S.raceDays||{})[dayKey()]||0;
  return '<div class="cy-note">📆 TODAY: <b>'+n+' race'+(n===1?'':'s')+'</b>'+(n>=5?' — full session 🔥':n?' — keep rolling':' — first pass starts it')+'</div>'; }
 function consistencyHTML(){ var a=lifeAvg(),sd=lifeSd(); if(!a) return "";
  return '<div class="cy-note">🎯 LIFETIME CONSISTENCY: avg <b>'+a.toFixed(2)+'s</b>'+(sd!=null?' ±'+sd.toFixed(3)+'s':'')+(sd!=null&&sd<0.15?' — BRACKET MACHINE 🎯':'')+'</div>'; }
-function loop5HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v553, still rolling.</div>'; }
+function loop5HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v565, still rolling.</div>'; }
 /* v245 PASS LOG — last six slips + consistency, because brackets are won on repeatability */
 function passLogHTML(){
  var log=S.passLog||[];
@@ -1315,10 +1315,43 @@ function trophyText(){ return "SPOOL CLUB TROPHY — "+(lifeBest()?"PB "+lifeBes
 function batch553HTML(){ return etBucketsHTML()+medianTrapHTML()+topRivalWinHTML()+carDiversityHTML()+firstDayHTML()+trainerAccuracyHTML()+dialNextHTML()+themeLeaderHTML()+
  '<button type="button" id="cy-trophycopy">COPY TROPHY SUMMARY</button><button type="button" id="cy-jumpcoach">🧠 JUMP TO COACH</button><div class="cy-note" id="cy-batch553-msg" aria-live="polite"></div>'; }
 
+/* v554-v565 RACE NIGHT PLANNER + DECLUTTER — one actionable plan, stat wall folded */
+function planDial(){ var log=S.passLog||[]; if(log.length<3) return null;
+ var e=log.map(function(r){return r.et;}).sort(function(a,b){return a-b;});
+ return Math.round(e[Math.floor(e.length/2)]*100)/100; }
+function planWeakSchool(){ var rows=[["Tree trainer",S.ttPlays?(S.ttPlays-(S.redLights||0))/S.ttPlays:null,S.ttPlays||0],
+ ["Shift school",S.shiftPlays?(S.shiftHits||0)/S.shiftPlays:null,S.shiftPlays||0],
+ ["Nitrous school",S.nitroPlays?(S.nitroHits||0)/S.nitroPlays:null,S.nitroPlays||0],
+ ["Burnout school",S.burnPlays?(S.burnPerfect||0)/S.burnPlays:null,S.burnPlays||0]].filter(function(r){return r[2]>=3;});
+ if(!rows.length) return null; rows.sort(function(a,b){return a[1]-b[1];}); return rows[0]; }
+function planRevenge(){ var rec=S.rivalry||{},ks=Object.keys(rec).filter(function(k){return rec[k].w+rec[k].l>=2&&rec[k].l>rec[k].w;});
+ if(!ks.length) return null; ks.sort(function(a,b){return (rec[b].l-rec[b].w)-(rec[a].l-rec[a].w);});
+ return {name:ks[0],w:rec[ks[0]].w,l:rec[ks[0]].l}; }
+function planCar(){ seedLifetime(); var by=(S.life&&S.life.byCar)||{},ks=Object.keys(by).sort(function(a,b){return by[a].et-by[b].et;});
+ return ks.length?{name:ks[0],et:by[ks[0]].et}:null; }
+function raceNightText(){ var goal=S.dailyGoal||5,n=(S.raceDays||{})[dayKey()]||0,d=planDial(),w=planWeakSchool(),r=planRevenge(),c=planCar();
+ return "SPOOL CLUB RACE NIGHT — "+n+"/"+goal+" races today"+(d?" · dial "+d.toFixed(2)+"s":"")+(w?" · drill "+w[0]:"")+(r?" · revenge vs "+r.name+" ("+r.w+"W-"+r.l+"L)":"")+(c?" · weapon "+c.name+" PB "+c.et.toFixed(2)+"s":"")+"\nRace me: spoolclubcars.com"; }
+function raceNightHTML(){ var goal=S.dailyGoal||5,n=(S.raceDays||{})[dayKey()]||0,d=planDial(),w=planWeakSchool(),r=planRevenge(),c=planCar(),best=lifeBest();
+ var sess=""; try{ var sr=+sessionStorage.getItem("cy_sess_races")||0,sw=+sessionStorage.getItem("cy_sess_wins")||0;
+   if(sr) sess='<div class="cy-note">🔥 SESSION MOMENTUM: <b>'+sw+'W–'+(sr-sw)+'L</b> this sitting.</div>'; }catch(e){}
+ return '<hr style="border-color:#ff2ea6;margin:14px 0"><div class="cy-h" style="color:#ff2ea6">🌙 RACE NIGHT PLANNER</div>'+
+ '<div class="cy-note">One plan, no homework: <b>'+n+'/'+goal+' races today</b>'+(n>=goal?' — goal smashed, victory laps only 🏆':' — '+(goal-n)+' to goal')+'.</div>'+
+ (d?'<div class="cy-note">🎯 Dial the median: <b>'+d.toFixed(2)+'s</b> — one tap arms it.</div>':'<div class="cy-note">🎯 Log 3 passes and the planner calls your dial.</div>')+
+ (w?'<div class="cy-note">🎓 Weakest school: <b>'+esc(w[0])+' '+Math.round(w[1]*100)+'%</b> — drill that first.</div>':'')+
+ (r?'<div class="cy-note">😤 Revenge target: <b>'+esc(r.name)+'</b> leads you '+r.l+'–'+r.w+'. Run it back.</div>':'')+
+ (c?'<div class="cy-note">🏎️ Weapon of choice: <b>'+esc(c.name)+'</b> (PB '+c.et.toFixed(2)+'s).</div>':'')+
+ (best&&S.etTarget?'<div class="cy-note">👑 PB chase: target <b>'+Number(S.etTarget).toFixed(2)+'s</b> vs best '+best.toFixed(2)+'s.</div>':'')+sess+
+ (d?'<button type="button" class="cy-go" id="cy-plan-arm">🎯 ARM '+d.toFixed(2)+'s DIAL</button>':'')+
+ '<button type="button" id="cy-plan-train">🎓 DRILL FIRST</button>'+
+ '<button type="button" id="cy-plan-copy">COPY RACE-NIGHT PLAN</button>'+
+ '<button type="button" class="cy-go" id="cy-plan-race">🏁 START RACE NIGHT</button>'+
+ '<div class="cy-note" id="cy-plan-msg" aria-live="polite"></div>'; }
+function batch565HTML(){ return raceNightHTML(); }
+
 function cardHTML(){
- if(S.focus) return navHTML()+nextHTML()+tonightHTML()+ladderHTML()+lifeHTML()+dailyGoalHTML()+focusHTML()+keysHTML()+loop5HTML();
+ if(S.focus) return navHTML()+raceNightHTML()+nextHTML()+tonightHTML()+ladderHTML()+lifeHTML()+dailyGoalHTML()+focusHTML()+keysHTML()+loop5HTML();
  if(S.compact) return navHTML()+sec("ladder",tonightHTML()+ladderHTML())+lifeHTML()+todayHTML()+dailyGoalHTML()+bragHTML()+'<div class="cy-note">Compact mode — full card is one tap up top.</div>';
- return navHTML()+sec("look",themeHTML()+voteHTML())+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+sec("train",ttHTML()+dialHTML()+shiftHTML()+nitroHTML()+burnoutHTML())+sec("crew",crewHTML())+sec("wall",trophyHTML()+missionHTML()+goalsHTML()+milestoneHTML()+checkinHTML()+winnerHTML())+sec("log",passLogHTML()+rivalryHTML()+pbHTML()+weekHTML())+sec("coach",coachHTML()+calloutHTML()+predictHTML()+rematchHTML())+sec("ladder",ladderHTML()+tonightHTML()+fridayHTML())+nextHTML()+trackHTML()+chaseHTML()+chantHTML()+respectHTML()+coinHTML()+distHTML()+gradeHTML()+spotHTML()+calmHTML()+oathHTML()+qualHTML()+trapHTML()+planHTML()+formHTML()+momentumHTML()+pickHTML()+noteHTML()+focusHTML()+exportHTML()+resetHTML()+reactHTML()+winRateHTML()+scoutHTML()+spreadHTML()+trapTrendHTML()+rotationHTML()+owlHTML()+comebackHTML()+bestPassHTML()+pledgeHTML()+keysHTML()+photoHTML()+shiftGradeHTML()+burnGradeHTML()+nitroGradeHTML()+dialRecHTML()+loyaltyHTML()+streakHTML()+respect2HTML()+rematch2HTML()+targetHTML()+lifeHTML()+todayHTML()+consistencyHTML()+foldHTML("deep","📊 DEEP STATS — TAP TO OPEN",batch349HTML()+batch361HTML()+batch373HTML()+batch385HTML()+batch409HTML()+batch433HTML()+batch445HTML()+sessionWLHTML())+batch457HTML()+batch469HTML()+batch481HTML()+batch493HTML()+batch505HTML()+batch517HTML()+batch529HTML()+batch541HTML()+batch553HTML()+loop5HTML()+bigTextHTML()+bragHTML(); }
+ return navHTML()+sec("look",themeHTML()+voteHTML())+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+sec("train",ttHTML()+dialHTML()+shiftHTML()+nitroHTML()+burnoutHTML())+sec("crew",crewHTML())+sec("wall",trophyHTML()+missionHTML()+goalsHTML()+milestoneHTML()+checkinHTML()+winnerHTML())+sec("log",passLogHTML()+rivalryHTML()+pbHTML()+weekHTML())+sec("coach",coachHTML()+calloutHTML()+predictHTML()+rematchHTML())+sec("ladder",ladderHTML()+tonightHTML()+fridayHTML())+nextHTML()+trackHTML()+chaseHTML()+chantHTML()+respectHTML()+coinHTML()+distHTML()+gradeHTML()+spotHTML()+calmHTML()+oathHTML()+qualHTML()+trapHTML()+planHTML()+formHTML()+momentumHTML()+pickHTML()+noteHTML()+focusHTML()+exportHTML()+resetHTML()+reactHTML()+winRateHTML()+scoutHTML()+spreadHTML()+trapTrendHTML()+rotationHTML()+owlHTML()+comebackHTML()+bestPassHTML()+pledgeHTML()+keysHTML()+photoHTML()+shiftGradeHTML()+burnGradeHTML()+nitroGradeHTML()+dialRecHTML()+loyaltyHTML()+streakHTML()+respect2HTML()+rematch2HTML()+targetHTML()+lifeHTML()+todayHTML()+consistencyHTML()+batch565HTML()+foldHTML("deep","📊 DEEP STATS — TAP TO OPEN",batch349HTML()+batch361HTML()+batch373HTML()+batch385HTML()+batch409HTML()+batch433HTML()+batch445HTML()+sessionWLHTML()+batch457HTML()+batch469HTML()+batch481HTML()+batch493HTML()+batch505HTML()+batch517HTML()+batch529HTML()+batch541HTML()+batch553HTML())+loop5HTML()+bigTextHTML()+bragHTML(); }
 function paintCard(force){
  var db=document.getElementById("drag-body"); if(!db) return;
  var card=document.getElementById("cy-card");
@@ -1433,6 +1466,10 @@ function paintCard(force){
 
    var trc=card.querySelector("#cy-trophycopy"); if(trc) trc.addEventListener("click",function(){ var txt=trophyText(),m=document.getElementById("cy-batch553-msg"); if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){if(m)m.textContent="📋 Trophy copied, champ.";},function(){if(m)m.textContent=txt;}); else if(m)m.textContent=txt; });
    var jc=card.querySelector("#cy-jumpcoach"); if(jc) jc.addEventListener("click",function(){ var t=document.getElementById("cy-sec-coach"); if(t)t.scrollIntoView({behavior:S.reduceMotion?"auto":"smooth",block:"start"}); });
+   var pa=card.querySelector("#cy-plan-arm"); if(pa) pa.addEventListener("click",function(){ var d=planDial(); if(d){ S.dial=d; S.dialArmed=d; save(); paintCard(true); var db=document.getElementById("drag-body"); if(db) db.scrollIntoView({behavior:S.reduceMotion?"auto":"smooth",block:"start"}); } });
+   var pt=card.querySelector("#cy-plan-train"); if(pt) pt.addEventListener("click",function(){ if(S.focus||S.compact){S.focus=false;S.compact=false;save();paintCard(true);} var t=document.getElementById("cy-sec-train"); if(t)t.scrollIntoView({behavior:S.reduceMotion?"auto":"smooth",block:"start"}); });
+   var pc=card.querySelector("#cy-plan-copy"); if(pc) pc.addEventListener("click",function(){ var txt=raceNightText(),m=document.getElementById("cy-plan-msg"); if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){if(m)m.textContent="📋 Race-night plan copied, champ.";},function(){if(m)m.textContent=txt;}); else if(m)m.textContent=txt; });
+   var prc=card.querySelector("#cy-plan-race"); if(prc) prc.addEventListener("click",function(){ var db=document.getElementById("drag-body"); if(db) db.scrollIntoView({behavior:S.reduceMotion?"auto":"smooth",block:"start"}); });
    var nx=card.querySelector("#cy-next"); if(nx) nx.addEventListener("click",function(){ var db4=document.getElementById("drag-body"); if(db4) db4.scrollIntoView({behavior:"smooth",block:"start"}); });
    var ch=card.querySelector("#cy-chant"); if(ch) ch.addEventListener("click",function(){ S.chants=(S.chants||0)+1; save(); paintCard(true); try{ if(window.__spoolArcade&&window.__spoolArcade.chant) window.__spoolArcade.chant("win"); }catch(e){} });
    var rp=card.querySelector("#cy-respect"); if(rp) rp.addEventListener("click",function(){ S.respect=(S.respect||0)+1; save(); paintCard(true); });
@@ -1471,5 +1508,5 @@ if(!window.__cyKeys){ window.__cyKeys=true; document.addEventListener("keydown",
  else if(k==="t"){ applyTheme(THEMES[(new Date().getDate()+new Date().getMonth())%THEMES.length].id); paintCard(true); }
 }); }
 paintCard(false); setTimeout(function(){paintCard(false);},800);
-window.__spoolCycles={version:553,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
+window.__spoolCycles={version:565,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
 })();
