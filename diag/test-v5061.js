@@ -1,0 +1,16 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),a=fs.readFileSync('arcade.js','utf8');
+ok(sw.includes('spoolclub-v5061'),'sw v5061');
+ok(idx.includes('v5061 nothing blocks: initials ceremony'),'index belt');
+ok(idx.includes('#arcade-ceremony{background:rgba(3,5,10,.38)!important;padding:10px!important}'),'ceremony backdrop translucent slim');
+ok(idx.includes('.arc-card{background:linear-gradient(180deg,rgba(20,27,42,.82),rgba(10,14,22,.78))!important'),'ceremony card translucent');
+ok(idx.includes('max-height:calc(100dvh - 20px)!important;overflow:auto!important'),'ceremony fits viewport');
+ok(a.includes('v5061 ceremony backdrop translucent slim'),'arcade backdrop source');
+ok(a.includes('v5061 ceremony card translucent slim'),'arcade card source');
+ok(idx.includes('#jumpbar{background:rgba(10,12,16,.62)!important;backdrop-filter:none!important'),'jumpbar blur off');
+ok(a.includes('v5061 jumpbar blur off'),'arcade jumpbar source');
+ok(idx.includes('arcade.js?v=5061')&&sw.includes('arcade.js?v=5061'),'arcade cache bust');
+ok(idx.includes('#46536d')&&!idx.includes('#50616d'),'flood pole intact');
+ok(idx.includes('body.race-running #drag-scene>div:has(>#dt1){opacity:.16!important'),'tree ghost retained');
+ok(!/pink[- ]slip/i.test((idx+a).replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

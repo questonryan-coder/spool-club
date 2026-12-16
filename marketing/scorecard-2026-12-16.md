@@ -545,3 +545,13 @@ Kept (makes sense): MENU bar on mode screens/result, plates
 read, dash/RPM, tree staging, SHIFT cue, 4-button deck. Test
 diag/test-v5037.js 10/10. Still not 5/5; screenshots gated,
 owner phone verdict governs.
+
+v5061 nothing blocks: initials ceremony audited — backdrop .62
+and opaque card covered the result strip/slip in fs; portrait
+jumpbar kept backdrop blur over menu/strip. Now ceremony
+backdrop .38, card .82/.78 translucent slim with viewport-fit
+scroll, jumpbar blur off (arcade + index belts). Kept (makes
+sense): initials entry after result, plates read, dash/RPM,
+tree staging, SHIFT cue, 4-button deck. Test
+diag/test-v5061.js 13/13. Still not 5/5; screenshots gated,
+owner phone verdict governs.

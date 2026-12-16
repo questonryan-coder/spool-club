@@ -22,8 +22,8 @@ var css=[
 "#arcade-chant{left:50%;transform:translateX(-50%);bottom:calc(var(--cab-h,0px) + 18px);background:rgba(5,8,14,.68);border:2px solid #f5c542 /* v4629 chant translucent */;color:#ffe27a;font-size:clamp(17px,4.5vw,26px);white-space:nowrap}",
 "#arcade-chant.on{opacity:1;animation:arcChant .34s ease-in-out 6 alternate}",
 "@keyframes arcChant{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.08)}}",
-"#arcade-ceremony{position:fixed;inset:0;z-index:220;display:flex;align-items:center;justify-content:center;background:rgba(3,5,10,.62) /* v4773 ceremony backdrop translucent, result strip shows through */;padding:16px}",
-".arc-card{background:linear-gradient(180deg,#141b2a,#0a0e16);border:3px solid #f5c542;border-radius:20px;box-shadow:0 0 44px rgba(245,197,66,.5),inset 0 1px 0 rgba(255,255,255,.2);padding:24px 22px;text-align:center;max-width:min(460px,94vw);color:#e8ecf1}",
+"#arcade-ceremony{position:fixed;inset:0;z-index:220;display:flex;align-items:center;justify-content:center;background:rgba(3,5,10,.38) /* v5061 ceremony backdrop translucent slim, result strip shows through */;padding:10px}",
+".arc-card{background:linear-gradient(180deg,rgba(20,27,42,.82),rgba(10,14,22,.78)) /* v5061 ceremony card translucent slim */;border:3px solid #f5c542;border-radius:20px;box-shadow:0 0 24px rgba(245,197,66,.32),inset 0 1px 0 rgba(255,255,255,.2);padding:16px 18px;text-align:center;max-width:min(460px,94vw);max-height:calc(100dvh - 20px);overflow:auto;color:#e8ecf1}",
 ".arc-title{font-weight:900;font-style:italic;font-size:clamp(24px,6vw,34px);color:#ffd23f;text-shadow:0 3px 0 #7a3c00,0 0 24px rgba(255,160,0,.7);letter-spacing:.03em}",
 ".arc-sub{color:#9fb0c3;font-size:14px;margin:6px 0 14px}",
 ".arc-slots{display:flex;gap:14px;justify-content:center;margin:8px 0 16px}",
@@ -43,6 +43,7 @@ var css=[
 "body.race-running #arcade-ceremony,body.race-live:not(.race-result) #arcade-ceremony{display:none!important} /* v4773 initials never cover a pass */",
 "body.race-live .screen-bar,body.race-running .screen-bar,body.race-fs .screen-bar{display:none!important} /* v5037 nothing blocks: screen-bar MENU chrome never over staging/pass/fs */",
 ".screen-bar{background:rgba(10,12,16,.62)!important;box-shadow:0 4px 10px rgba(0,0,0,.28)!important} /* v5037 screen-bar translucent slim */",
+"#jumpbar{background:rgba(10,12,16,.62)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important} /* v5061 jumpbar blur off, strip/menu shows through */",
 "body.race-live #arcade-combo{top:auto;left:8px;bottom:calc(var(--cab-h,120px) + 52px);font-size:12px;padding:4px 10px;opacity:0}body.race-live #arcade-combo.on{opacity:.62} /* v4629 combo ghost edge */ /* v4461 combo off lane plate, edge above deck */",
 "@media(orientation:landscape) and (max-height:600px){#arcade-combo{top:auto;bottom:calc(var(--cab-h,120px) + 52px);left:8px;font-size:12px;padding:4px 10px}#arcade-fire{top:86px;right:10px;font-size:13px}#arcade-chant{bottom:auto;top:70px;font-size:16px}}", /* v3421 pills below lane plates, never on them */
 "#arcade-continue{position:fixed;z-index:98;left:50%;transform:translateX(-50%);bottom:calc(var(--cab-h,120px) + 14px);background:rgba(5,8,14,.62) /* v4749 continue translucent, near lane shows through */;border:2px solid #f5c542;color:#ffe27a;font-weight:900;letter-spacing:.05em;border-radius:999px;padding:8px 18px;font-size:15px;pointer-events:none;opacity:0;transition:opacity .25s}",

@@ -1166,6 +1166,10 @@ body.race-running #jumpbar,body.race-fs #jumpbar,body.race-running #fs-toggle,bo
 /* v5037 nothing blocks: screen-bar MENU chrome never over staging/pass/fs, sticky bar translucent */
 body.race-live .screen-bar,body.race-running .screen-bar,body.race-fs .screen-bar{display:none!important}
 .screen-bar{background:rgba(10,12,16,.62)!important;box-shadow:0 4px 10px rgba(0,0,0,.28)!important}
+/* v5061 nothing blocks: initials ceremony translucent slim, result strip shows through; jumpbar blur off */
+#arcade-ceremony{background:rgba(3,5,10,.38)!important;padding:10px!important}
+.arc-card{background:linear-gradient(180deg,rgba(20,27,42,.82),rgba(10,14,22,.78))!important;padding:16px 18px!important;max-height:calc(100dvh - 20px)!important;overflow:auto!important;box-shadow:0 0 24px rgba(245,197,66,.32)!important}
+#jumpbar{background:rgba(10,12,16,.62)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 </style></head>
 <body>
 <a class="skip-link" href="#drop-card" data-goto="drop">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
@@ -1366,7 +1370,7 @@ body.race-live .screen-bar,body.race-running .screen-bar,body.race-fs .screen-ba
 <script src="logo.js?v=4269"></script>
 <script src="cars.js?v=289"></script>
 <script src="physics.js?v=289"></script>
-<script src="arcade.js?v=5037"></script>
+<script src="arcade.js?v=5061"></script>
 <script>
 (function(){
  "use strict";
