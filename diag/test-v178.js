@@ -1,0 +1,15 @@
+const fs=require('fs');let n=0,f=0;const a=(c,m)=>{n++;if(!c){f++;console.log('FAIL',m)}};
+const h=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),cars=fs.readFileSync('cars.js','utf8');
+a(sw.includes('spoolclub-v178'),'SW v178');
+a(!h.includes('?v=177')&&h.includes('cars.js?v=178'),'cache-bust v178');
+a(cars.includes('zero:0.59')&&cars.includes('hp:1341')&&cars.includes('top:230'),'Rocket stats <0.59/>1MW/>230');
+a(cars.includes('ROCKET trim: 1 seat, invite-only')&&cars.includes('600L total tank'),'Rocket trim unlock');
+a(cars.includes('Performance (2 seats')&&cars.includes('NO thrusters, under 1.6s'),'Performance trim');
+a(cars.includes('Thrust (2 seats, rear cold-gas thrusters, 200L tank, under 0.9s)'),'Thrust trim');
+a(cars.includes('310-320 miles')&&cars.includes('above 230 mph'),'range/top claimed');
+a(cars.includes('none independently verified'),'honest claimed label');
+a(h.includes('under 0.59s claimed')&&h.includes('600L tank'),'trophy Rocket copy');
+a(h.includes('Performance under 1.6s, no thrusters')&&h.includes('Thrust under 0.9s, rear thrusters 200L'),'trophy trim ladder');
+a(!cars.includes('zero:0.81')&&!h.includes('0.81s')&&!h.includes('Roadster 2.0'),'old 0.81/2.0 copy gone');
+a(h.includes('transform:scaleY(-1)'),'upside-down nose-right preserved');
+console.log((n-f)+'/'+n+' v178 tests pass');process.exit(f?1:0);

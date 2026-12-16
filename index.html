@@ -672,8 +672,8 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
   <div id="sting-sub" style="color:#f5c542;letter-spacing:.14em;font-size:13px;margin-top:3px">IN YOUR GARAGE</div>
  </div>
 </div>
-<script src="cars.js?v=177"></script>
-<script src="physics.js?v=177"></script>
+<script src="cars.js?v=178"></script>
+<script src="physics.js?v=178"></script>
 <script>
 (function(){
  "use strict";
@@ -2161,7 +2161,7 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
   function eventsPanelHTML(){
    var h="";
     // v174 Orbital Catch quest card
-    var _os=orbitalStage(), _ost=["","Stage 1/3 — chord-catch the Starman flyby at burnout (every 3rd race). Trophy only: he stays in orbit.","Stage 2/3 — chord-catch Roadster 2.0 flying upside down mid-race (every 2nd run).","Stage 3/3 — THE PERFECT RUN: perfect launch + every shift PERFECT + perfect nitrous window + chord-catch the flyby (it comes every race now). Unlocks the drivable Roadster 2.0 HOVER secret machine.","COMPLETE — Roadster 2.0 is in your garage. Red button = thruster burst. Starman remains orbital."][_os];
+    var _os=orbitalStage(), _ost=["","Stage 1/3 — chord-catch the Starman flyby at burnout (every 3rd race). Trophy only: he stays in orbit.","Stage 2/3 — chord-catch the Roadster Rocket flying upside down mid-race (every 2nd run).","Stage 3/3 — THE PERFECT RUN: perfect launch + every shift PERFECT + perfect nitrous window + chord-catch the flyby (it comes every race now). Unlocks the drivable Roadster ROCKET trim — 1 seat, invite-only, full-perimeter thrusters, 600L tank, 0–60 target under 0.59s (claimed).","COMPLETE — the Roadster Rocket (1-seat invite-only trim) is in your garage. Red button = thruster burst. Starman remains orbital."][_os];
     h+='<div style="background:linear-gradient(180deg,#1a1030,#0d1015);border:1px solid #f5c542;border-radius:10px;padding:10px 12px;margin-top:10px;text-align:center">';
     h+='<div style="font-size:11px;letter-spacing:2px;color:#f5c542;font-weight:800">🛸 ORBITAL CATCH · SECRET QUEST</div>';
     h+='<div style="font-size:13px;color:var(--mut);margin:5px 0 4px">'+_ost+'</div>';
@@ -2362,7 +2362,7 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
    h+='<div style="align-self:center;font-weight:800;font-size:17px;color:var(--mut)">VS</div>';
    h+='<div style="flex:1;background:#0d1015;border:1px solid #e5484d;border-radius:10px;padding:9px;text-align:center">'+(rival.art?'<img src="'+rival.art+'" style="width:100%;max-width:150px;border-radius:7px;margin-bottom:6px">':'<div style="font-size:34px">\u{1F697}</div>')+'<div style="font-weight:700;font-size:14.5px">'+(p2Mode==="ghost"?"👻 YOUR GHOST \u00b7 ":(p2Mode==="wager"?"🪙 CHALLENGE \u00b7 ":(p2Mode==="streak"?"🔥 STREAK \u00b7 ":(p2Mode==="reg"?"⚔️ REGULATION \u00b7 ":(p2Mode==="barn"?"🏚️ BARN RIVAL \u00b7 ":(loanerMode?"🎲 LOANER \u00b7 ":(shareMode?"👻 FRIEND GHOST \u00b7 ":(eventMode?"📅 EVENT RIVAL \u00b7 ":(cupMode?"🏆 CUP RIVAL \u00b7 ":(mkMode?"\u{1F47B} MONSTER KING \u00b7 ":(kingMode?"\u{1F451} THE KING \u00b7 ":"\u{1F7E5} ")))))))))))+esc(rival.name)+'</div><div style="font-size:12px;color:var(--mut)">'+esc(rival.engine)+'<br>'+rival.hp+' hp \u00b7 0\u201360 '+rival.zero+'s \u00b7 top '+rival.top+' mph<br>'+(rival.monster?('Concept \u00bc \u2248 '+rival.et.toFixed(2)+'s @ '+rival.trap+' mph'):('Real \u00bc \u2248 '+rivETe.toFixed(2)+'s @ '+trapEst(rival.zero)+' mph'))+(rivalWeak()?'<br><span style="color:#ffb35c">'+rivalWeak().lab+' — '+rivalWeak().desc+'</span>':'')+(rivalTuned<1?'<br>\u{1F527} TUNED rival \u2014 your mods drew a quicker car':'')+'</div></div>';
    h+='</div>';
-   h+='<div id="sky" style="position:relative;height:78px;border-radius:8px;margin-bottom:8px;overflow:hidden;background:radial-gradient(ellipse at 72% 18%,#16233f 0%,#05070d 62%);border:1px solid #232833"><span style="position:absolute;top:8px;left:12%;color:#9db8dd;font-size:10px">\u2726</span><span style="position:absolute;top:26px;left:38%;color:#5f7899;font-size:8px">\u2726</span><span style="position:absolute;top:6px;left:64%;color:#9db8dd;font-size:9px">\u2726</span><span style="position:absolute;top:30px;left:86%;color:#5f7899;font-size:8px">\u2726</span><img loading="lazy" decoding="async" id="starman" src="art/cut/starman.webp?v=177" alt="Starman Roadster" style="position:absolute;top:4px;left:-30%;height:64px;width:auto;display:none;filter:drop-shadow(0 0 10px rgba(46,124,246,.8))"> /* v176 transparent nose-right cutout, no square box */<img loading="lazy" decoding="async" id="roadster2" src="art/cut/roadster2.webp?v=177" alt="Roadster 2.0" style="position:absolute;top:4px;left:-30%;height:64px;width:auto;display:none;transform:scaleY(-1);filter:drop-shadow(0 0 10px rgba(245,166,35,.8))"> /* v176 upside-down via scaleY(-1): nose stays RIGHT (rotate180 flipped it left), transparent cutout */'+((starman.caught||roadster.caught)?'<span style="position:absolute;right:8px;bottom:5px;font-size:10px;color:#f5c542">'+(starman.caught?"\u{1F680} STARMAN ":"")+(roadster.caught?"\u{1F6F8} ROADSTER 2.0":"")+'IN YOUR GARAGE</span>':'')+'</div>';
+   h+='<div id="sky" style="position:relative;height:78px;border-radius:8px;margin-bottom:8px;overflow:hidden;background:radial-gradient(ellipse at 72% 18%,#16233f 0%,#05070d 62%);border:1px solid #232833"><span style="position:absolute;top:8px;left:12%;color:#9db8dd;font-size:10px">\u2726</span><span style="position:absolute;top:26px;left:38%;color:#5f7899;font-size:8px">\u2726</span><span style="position:absolute;top:6px;left:64%;color:#9db8dd;font-size:9px">\u2726</span><span style="position:absolute;top:30px;left:86%;color:#5f7899;font-size:8px">\u2726</span><img loading="lazy" decoding="async" id="starman" src="art/cut/starman.webp?v=178" alt="Starman Roadster" style="position:absolute;top:4px;left:-30%;height:64px;width:auto;display:none;filter:drop-shadow(0 0 10px rgba(46,124,246,.8))"> /* v176 transparent nose-right cutout, no square box */<img loading="lazy" decoding="async" id="roadster2" src="art/cut/roadster2.webp?v=178" alt="Tesla Roadster Rocket" style="position:absolute;top:4px;left:-30%;height:64px;width:auto;display:none;transform:scaleY(-1);filter:drop-shadow(0 0 10px rgba(245,166,35,.8))"> /* v176 upside-down via scaleY(-1): nose stays RIGHT (rotate180 flipped it left), transparent cutout */'+((starman.caught||roadster.caught)?'<span style="position:absolute;right:8px;bottom:5px;font-size:10px;color:#f5c542">'+(starman.caught?"\u{1F680} STARMAN ":"")+(roadster.caught?"\u{1F6F8} ROADSTER ROCKET":"")+'IN YOUR GARAGE</span>':'')+'</div>';
    h+='<div style="text-align:center;font-size:13.5px;color:var(--mut)">YOUR CAR \u00b7 '+gearsFor(pick)+' GEARS \u00b7 '+distLab()+'</div>';
    h+='<div style="text-align:center;font-size:12.5px;color:var(--mut);margin:2px 0 8px">'+TRACK_TXT[trackToday]+'</div>';
    h+='<select id="drag-car" aria-label="Choose your drag car" style="width:100%;margin:6px 0 12px;padding:11px;border-radius:10px;background:#0d1015;color:#e8ecf1;border:1px solid #232833;font-size:15px">'+opts+'</select>';
@@ -2740,13 +2740,13 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
     }
    }
    msg+="<br><span style='font-size:13px;color:var(--mut)'>"+launchNote+(nosNote?" \u00b7 \u{1F525} "+nosNote:"")+" \u00b7 Reaction "+rtFmt()+" \u00b7 "+gearsFor(pick)+" gears</span>";
-   if(r2Pending){ msg+="<br><span style='font-size:13px'>\u{1F6F8} <b>YOU CAUGHT THE ROADSTER 2.0</b> \u2014 mid-race, upside down, naturally. Trophy card is under your garage. ORBITAL CATCH stage 2 done \u2014 stage 3 is the perfect run.</span>"; r2Pending=false; }
+   if(r2Pending){ msg+="<br><span style='font-size:13px'>\u{1F6F8} <b>YOU CAUGHT THE ROADSTER ROCKET</b> \u2014 mid-race, upside down, naturally. Trophy card is under your garage. ORBITAL CATCH stage 2 done \u2014 stage 3 is the perfect run.</span>"; r2Pending=false; }
    if(orbitalStage()===3&&counts){ /* v174 perfect-run verdict */
     if(orbitalPerfect(orbitalRun,shiftGrades,shiftsFor(pick))){
      roadster.orbital={unlocked:true,on:new Date().toISOString().slice(0,10)}; save("spoolclub_roadster2",roadster);
      if(!garage.some(function(g){return g.id==="roadster2";})){ garage.push({id:"roadster2",on:roadster.orbital.on}); save("spoolclub_garage",garage); }
      var _rc=anyCar("roadster2"); if(_rc&&!mine.some(function(c){return c.id==="roadster2";})) mine.push(_rc);
-     msg+="<br><span style='font-size:15px'>\u{1F6F8} <b>ORBITAL CATCH COMPLETE!</b> Perfect launch, every shift PERFECT, perfect nitrous, chord catch mid-flyby \u2014 the <b>Tesla Roadster 2.0 HOVER</b> is yours to DRIVE. It is in your car list now; red button fires the thruster burst. Starman stays in orbit.</span>";
+     msg+="<br><span style='font-size:15px'>\u{1F6F8} <b>ORBITAL CATCH COMPLETE!</b> Perfect launch, every shift PERFECT, perfect nitrous, chord catch mid-flyby \u2014 the <b>Tesla Roadster Rocket</b> — 1-seat, invite-only, full-perimeter thrusters, 600L tank — is yours to DRIVE. It is in your car list now; red button fires the thruster burst. Starman stays in orbit.</span>";
      try{ coinSound(); }catch(e){} buzz([60,40,60,40,120]);
     } else if(orbitalRun.chord){
      var _miss=[]; if(!orbitalRun.launchPerfect)_miss.push("launch not perfect"); if(!orbitalRun.nosPerfect)_miss.push("nitrous not dead-center"); if(!(shiftGrades.length===shiftsFor(pick)&&shiftGrades.every(function(g){return g==="PERFECT";})))_miss.push("shifts not all PERFECT");
@@ -2833,7 +2833,7 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
    starman.caught=true; starman.caughtOn=new Date().toISOString().slice(0,10); save("spoolclub_starman",starman);
    var _si=el("starman"); if(_si) _si.style.display="none";
    try{ coinSound(); }catch(e){}
-   var m=el("drag-msg"); if(m) m.innerHTML="\u{1F680} <b>YOU CAUGHT THE STARMAN ROADSTER!</b> Zero turbos, no air, full orbit \u2014 the club\u2019s one electric intruder is yours. Trophy card is under your garage. ORBITAL CATCH stage 1 done \u2014 he stays in orbit, trophy only. Next: Roadster 2.0, upside down.";
+   var m=el("drag-msg"); if(m) m.innerHTML="\u{1F680} <b>YOU CAUGHT THE STARMAN ROADSTER!</b> Zero turbos, no air, full orbit \u2014 the club\u2019s one electric intruder is yours. Trophy card is under your garage. ORBITAL CATCH stage 1 done \u2014 he stays in orbit, trophy only. Next: the Roadster Rocket, upside down.";
    renderGarageStarman();
   }
   function renderGarageStarman(){
@@ -2879,7 +2879,7 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
    var d=document.createElement("div");
    d.id="roadster-card";
    d.style.cssText="margin-top:12px;background:#0d1015;border:1px solid #f5c542;border-radius:12px;padding:12px;text-align:center";
-   d.innerHTML='<img src="art/cut/roadster2.webp?v=177" style="width:100%;max-width:340px;margin-bottom:8px;transform:scaleY(-1)"><div style="font-weight:800;font-size:16px">\u{1F6F8} TESLA ROADSTER ROCKET</div><div style="font-size:12.5px;color:var(--mut)">HOVER CLASS \u00b7 EASTER EGG TROPHY<br>Turbos: NONE \u00b7 0\u201360: 0.81s (Tesla demo claim, Oct 2026) \u00b7 Top speed: 230+ mph claimed<br>Caught flying upside down \u00b7 caught '+(roadster.caughtOn||"")+'</div>';
+   d.innerHTML='<img src="art/cut/roadster2.webp?v=178" style="width:100%;max-width:340px;margin-bottom:8px;transform:scaleY(-1)"><div style="font-weight:800;font-size:16px">\u{1F6F8} TESLA ROADSTER ROCKET</div><div style="font-size:12.5px;color:var(--mut)">HOVER CLASS \u00b7 EASTER EGG TROPHY<br>Turbos: NONE \u00b7 ROCKET trim: 1 seat, invite-only \u00b7 0\u201360 target under 0.59s claimed \u00b7 Full-perimeter thrusters, 600L tank \u00b7 Top speed above 230 mph claimed \u00b7 Range 310\u2013320 mi est.<br>Trim ladder: Performance under 1.6s, no thrusters \u00b7 Thrust under 0.9s, rear thrusters 200L \u00b7 Rocket under 0.59s, 600L<br>Caught flying upside down \u00b7 caught '+(roadster.caughtOn||"")+'</div>';
    var anchor=el("starman-card")||g;
    anchor.parentNode.insertBefore(d,anchor.nextSibling);
   }
@@ -3231,7 +3231,7 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
    ["king","👑 Kingslayer","Beat the Drag King",!!(load("spoolclub_king",{}).beaten)],
    ["mk","👻 Monster Slayer","Beat the Monster King",!!(load("spoolclub_monsterking",{}).beaten)],
    ["star","🚀 Orbital","Catch the Starman Roadster",!!starman.caught],
-   ["r2","🛸 Hover Class","Catch Roadster 2.0",!!roadster.caught],
+   ["r2","🛸 Hover Class","Catch the Roadster Rocket",!!roadster.caught],
    ["gold","✨ Golden Touch","Own a GOLDEN edition",garage.some(function(e){ return e.golden; })]
   ];
   var achGot=(setBonus&&setBonus._ach)||{};
@@ -3411,7 +3411,7 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
 
 <script>
 // PWA: service worker + install prompt
-if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=177").then(function(r){r.update();}).catch(function(){}); }); }
+if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=178").then(function(r){r.update();}).catch(function(){}); }); }
 var deferredPrompt = null;
 window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredPrompt = e; var b = document.getElementById("install-btn"); if (b) b.style.display = "inline-block"; });
 window.addEventListener("appinstalled", function(){ var b = document.getElementById("install-btn"); if (b) b.style.display = "none"; });
@@ -3423,16 +3423,16 @@ document.addEventListener("DOMContentLoaded", function(){
   if (isIOS && !standalone) { var h = document.getElementById("ios-hint"); if (h) h.style.display = "block"; }
 });
 </script>
-<script src="cloudsave.js?v=177"></script>
-<script src="leaderboard.js?v=177"></script>
-<script src="attract.js?v=177"></script>
-<script src="polish.js?v=177"></script>
-<script src="racefs.js?v=177"></script>
-<script src="xbox.js?v=177"></script>
-<script src="music.js?v=177"></script>
-<script src="sfx.js?v=177"></script>
-<script src="device.js?v=177"></script>
-<script src="store.js?v=177"></script>
-<script src="panel.js?v=177"></script>
+<script src="cloudsave.js?v=178"></script>
+<script src="leaderboard.js?v=178"></script>
+<script src="attract.js?v=178"></script>
+<script src="polish.js?v=178"></script>
+<script src="racefs.js?v=178"></script>
+<script src="xbox.js?v=178"></script>
+<script src="music.js?v=178"></script>
+<script src="sfx.js?v=178"></script>
+<script src="device.js?v=178"></script>
+<script src="store.js?v=178"></script>
+<script src="panel.js?v=178"></script>
 </body>
 </html>
