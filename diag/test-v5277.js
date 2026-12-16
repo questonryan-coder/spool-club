@@ -1,0 +1,15 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
+ok(sw.includes('spoolclub-v5277'),'sw v5277');
+ok(idx.includes('v5277 art gate waits for real sprites (8s cap'),'art gate 8s');
+ok(!idx.includes('setTimeout(r,2500)'),'old 2.5s cap gone');
+ok(idx.includes('cvImg(cvRearSrc(car))'),'rear preload');
+ok((idx.match(/v5277 loading ghost: dark translucent/g)||[]).length===2,'both silhouettes ghosted');
+ok(!idx.includes('g.fillStyle=isYou?"#2e7cf6":"#e5484d"'),'no flat red/blue silhouette');
+ok(idx.includes('w*(PHYS.scaleOf(car).tall?0.42:0.32)'),'side ghost proportioned');
+ok(idx.includes('h=w*0.34, srcH=0'),'rear ghost proportioned');
+ok(idx.includes('g.closePath();g.fill();g.stroke();')&&idx.includes('g.closePath(); g.fill(); g.stroke();'),'ghost outline stroked both');
+ok(idx.includes('#46536d')&&!idx.includes('#52776d'),'flood pole intact');
+ok(idx.includes('body.race-running #drag-scene>div:has(>#dt1){opacity:.16!important'),'tree ghost retained');
+ok(!/pink[- ]slip/i.test(idx.replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

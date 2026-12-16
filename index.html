@@ -2521,7 +2521,7 @@ header{box-shadow:0 -3px 12px rgba(245,197,66,.28)!important}
   function cvCarSrc(car){ return car.sideArt||("art/cut/"+car.id+".webp?v=156"); }
   /* v2173 preload race art at staging: fresh itch loads raced before side
      art arrived and lanes showed blue/red fallback rectangles (v2137 shot) */
-  function cvPreload(car){ if(!car) return; cvImg(cvCarSrc(car)); cvImg("art/cut/"+car.id+".webp?v=156"); }
+  function cvPreload(car){ if(!car) return; cvImg(cvCarSrc(car)); cvImg("art/cut/"+car.id+".webp?v=156"); cvImg(cvRearSrc(car)); } /* v5277 preload rear too: no lane ever waits on one angle */
   /* v2269 art gate: staging waits for both sprites to decode (2.5s cap)
      so a fresh load never races blue/red fallback rectangles */
   function cvArtReady(car){ if(!car) return true; var im=cvCarImg(car); return !!(im&&im.complete&&im.naturalWidth); }
@@ -2706,7 +2706,7 @@ header{box-shadow:0 -3px 12px rgba(245,197,66,.28)!important}
     function _drawSide(car,cx,baseY,w,alpha,isYou,isGhost){
      var img=_sideImg(car,isYou),iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;
      var _sb=(typeof SPRITE_BOX!=="undefined"&&SPRITE_BOX[car.id])||[0,0,1,1],srcX=iw*_sb[0],srcY=ih*_sb[1],srcW=Math.max(1,iw*(_sb[2]-_sb[0])),srcH=Math.max(1,ih*(_sb[3]-_sb[1])); /* v4197 bbox-normalized sprite: no floating/padding */
-     var h=iw?Math.min(w*srcH/srcW,w*(PHYS.scaleOf(car).tall?0.62:0.46)):w*.4;
+     var h=iw?Math.min(w*srcH/srcW,w*(PHYS.scaleOf(car).tall?0.62:0.46)):w*(PHYS.scaleOf(car).tall?0.42:0.32); /* v5277 loading ghost sprite-proportioned, never oversized */
      cx=Math.max(w/2-14,Math.min(W-w/2+14,cx));
      var squat=0,jit=0;
      if(isYou){if(phase==="burnout"||phase.indexOf("tree")===0||phase==="greenwait")jit=Math.sin(tsec*70)*.9;else if(P&&P.launched)jit=Math.sin(simT*47)*Math.min(1.3,P.v*.02);
@@ -2732,8 +2732,8 @@ header{box-shadow:0 -3px 12px rgba(245,197,66,.28)!important}
       g.drawImage(img,srcX,srcY,srcW,srcH,-w/2,-h,w,h);g.shadowBlur=0;g.filter="none";
       /* v229 detached red dot + headlight wedge DELETED: synthetic lights anchored to image-box edge floated behind/ahead of inset car bodies (owner screenshot 18920); art carries its own lights */
      }else{ /* v2269 silhouette, never a rectangle, while art loads */
-      g.fillStyle=isYou?"#2e7cf6":"#e5484d";
-      g.beginPath();g.moveTo(-w/2,-h*0.18);g.lineTo(-w*0.42,-h*0.52);g.lineTo(-w*0.14,-h*0.58);g.lineTo(-w*0.02,-h*0.92);g.lineTo(w*0.24,-h*0.92);g.lineTo(w*0.40,-h*0.55);g.lineTo(w/2,-h*0.42);g.lineTo(w/2,-h*0.18);g.closePath();g.fill();
+      g.fillStyle="rgba(10,14,22,.72)"; g.strokeStyle=isYou?"rgba(46,124,246,.9)":"rgba(229,72,77,.9)"; g.lineWidth=2; /* v5277 loading ghost: dark translucent + lane outline, never flat red/blue covering the track */
+      g.beginPath();g.moveTo(-w/2,-h*0.18);g.lineTo(-w*0.42,-h*0.52);g.lineTo(-w*0.14,-h*0.58);g.lineTo(-w*0.02,-h*0.92);g.lineTo(w*0.24,-h*0.92);g.lineTo(w*0.40,-h*0.55);g.lineTo(w/2,-h*0.42);g.lineTo(w/2,-h*0.18);g.closePath();g.fill();g.stroke();
       g.fillStyle="#0d1015";[-w*0.30,w*0.30].forEach(function(_wx){g.beginPath();g.arc(_wx,-h*0.16,h*0.17,0,7);g.fill();});
       g.fillStyle="#c7cedb";[-w*0.30,w*0.30].forEach(function(_wx){g.beginPath();g.arc(_wx,-h*0.16,h*0.07,0,7);g.fill();}); }
      g.restore();
@@ -3068,7 +3068,7 @@ header{box-shadow:0 -3px 12px rgba(245,197,66,.28)!important}
     if(!(img.complete&&img.naturalWidth)&&isYou) img=cvCarImg(car);
     var isRear=rearLoaded&&!!(img.naturalWidth||img.width);
     var iw=img.naturalWidth||img.width, ih=img.naturalHeight||img.height;
-    var cx=(laneCx!=null?laneCx:X(wx)), h=w*0.42, srcH=0, srcX=0, srcY=0, srcW=iw;
+    var cx=(laneCx!=null?laneCx:X(wx)), h=w*0.34, srcH=0, srcX=0, srcY=0, srcW=iw; /* v5277 loading ghost sprite-proportioned */
     if(iw){ var cropF=isRear?1.0:((car.sideArt&&String(img.src).indexOf("/cut/")<0)?0.97:0.80); srcH=ih*cropF; var _tall=PHYS.scaleOf(car).tall;
      if(isRear){ /* v201 alpha-bbox crop + contain in ONE fixed box: art padding
         differs per machine (Hazard tall pad vs Rocket wide) and made equal
@@ -3146,8 +3146,8 @@ header{box-shadow:0 -3px 12px rgba(245,197,66,.28)!important}
      /* wheels are part of the car art — no overlay */
     }
     else { // art still loading: draw a real car silhouette so the lane is never empty
-     g.fillStyle=isYou?"#2e7cf6":"#e5484d";
-     g.beginPath(); g.moveTo(-w/2,-h*0.18); g.lineTo(-w*0.42,-h*0.52); g.lineTo(-w*0.14,-h*0.58); g.lineTo(-w*0.02,-h*0.92); g.lineTo(w*0.24,-h*0.92); g.lineTo(w*0.40,-h*0.55); g.lineTo(w/2,-h*0.42); g.lineTo(w/2,-h*0.18); g.closePath(); g.fill();
+     g.fillStyle="rgba(10,14,22,.72)"; g.strokeStyle=isYou?"rgba(46,124,246,.9)":"rgba(229,72,77,.9)"; g.lineWidth=2; /* v5277 loading ghost: dark translucent + lane outline, never flat red/blue covering the track */
+     g.beginPath(); g.moveTo(-w/2,-h*0.18); g.lineTo(-w*0.42,-h*0.52); g.lineTo(-w*0.14,-h*0.58); g.lineTo(-w*0.02,-h*0.92); g.lineTo(w*0.24,-h*0.92); g.lineTo(w*0.40,-h*0.55); g.lineTo(w/2,-h*0.42); g.lineTo(w/2,-h*0.18); g.closePath(); g.fill(); g.stroke();
      g.fillStyle="#0d1015"; [-w*0.30,w*0.30].forEach(function(wx2){ g.beginPath(); g.arc(wx2,-h*0.16,h*0.17,0,7); g.fill(); });
      g.fillStyle="#c7cedb"; [-w*0.30,w*0.30].forEach(function(wx2){ g.beginPath(); g.arc(wx2,-h*0.16,h*0.07,0,7); g.fill(); }); }
     g.restore();
@@ -4187,7 +4187,7 @@ header{box-shadow:0 -3px 12px rgba(245,197,66,.28)!important}
   var autoLaunched=false, burnLockUntil=0, lastBurnTap=0;
   function onTap(ev){
    if(phase==="idle"||phase==="done"||phase==="foul"){
-    if(!window.__artGate&&!(cvArtReady(pick)&&cvArtReady(rival))){ window.__artGate=true; cvPreload(pick); cvPreload(rival); var _ab=el("drag-btn"); if(_ab) _ab.textContent="\u23F3 LOADING ART\u2026"; Promise.race([Promise.all([cvDecode(pick),cvDecode(rival)]),new Promise(function(r){setTimeout(r,2500);})]).then(function(){ window.__artGate=false; if(phase==="idle"||phase==="done"||phase==="foul") onTap(ev); }); return; } /* v2269 decode gate */
+    if(!window.__artGate&&!(cvArtReady(pick)&&cvArtReady(rival))){ window.__artGate=true; cvPreload(pick); cvPreload(rival); var _ab=el("drag-btn"); if(_ab) _ab.textContent="\u23F3 LOADING ART\u2026"; var _gw=0; (function _gwait(){ if((cvArtReady(pick)&&cvArtReady(rival))||_gw>=8000){ window.__artGate=false; if(phase==="idle"||phase==="done"||phase==="foul") onTap(ev); return; } _gw+=120; if(_gw%1200<120){ cvPreload(pick); cvPreload(rival); } setTimeout(_gwait,120); })(); return; } /* v5277 art gate waits for real sprites (8s cap, retry preload): fresh itch rival raced as flat red silhouette past the old 2.5s cap */
     if(!STORE_MODE&&p2Mode==="wager"&&coins.bal<wagerStake){ render("🪙 Not enough coins to stake "+wagerStake+" — balance is "+coins.bal+". Pick a smaller stake or win a few first."); return; }
     if(p2Mode==="ghost"&&!bestET[pick.id]){ render("👻 No personal best in the "+esc(pick.name)+" yet — set one in a standard quarter-mile race, then come hunt it."); return; }
     clr(); clearRaceState(); autoLaunched=false; gear=0; shiftStreak=0; maxStreak=0; shiftGrades=[]; reactMs=-1; nosUsed=false; nosNote=""; orbitalRun={launchPerfect:false,nosPerfect:false,chord:false}; /* v174 */ burnHeat=45; burnGrade=""; burnBonus=0; foulWarned=false; curPct=0; needle=30; oscDir=1; greenAt=0; phase="burnout"; document.body.classList.remove("race-result"); document.body.classList.remove("race-finish-hold"); document.body.classList.remove("race-running"); document.body.classList.add("race-live"); ENG_DEEP=!!(pick&&pick.monster); ENG_CYL=engArchetype(pick&&pick.engine); var _cls=clsOf(pick); if(_cls==="topfuel"){ENG_DEEP=true;ENG_CYL=8;} else if(_cls==="kart"||_cls==="absurd")ENG_CYL=2; else if(_cls==="bike")ENG_CYL=4; else if(_cls==="rocket"||_cls==="chariot"||_cls==="hover")ENG_CYL=12; else if(_cls==="boat"||_cls==="rig"||_cls==="truck"||_cls==="train")ENG_DEEP=true; engInit(); try{crowdSwell();}catch(e){}

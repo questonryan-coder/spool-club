@@ -636,3 +636,18 @@ plates read, dash/RPM, tree staging, SHIFT cue,
 4-button deck. Test diag/test-v5253.js 11/11.
 Still not 5/5; screenshots gated, owner phone verdict
 governs.
+
+v5277 DEFECT FIX (v5229 screenshot): Lane 2 Nissan Z
+raced as oversized flat red silhouette vs detailed
+Supra. Root cause class: art gate gave up at 2.5s on
+fresh itch load, rival sprite still loading, fallback
+silhouette flat #e5484d at .92 of w*.4 height covered
+upper track. Fix class (all cars/lanes/views): gate
+polls until both sprites ready, 8s cap, retry preload;
+rear art preloaded too; loading ghost now dark
+translucent + lane outline, sprite-proportioned
+(side w*.32, rear w*.34), both draw paths. Kept:
+lane identity outline, plates, dash/RPM, tree, SHIFT,
+4-button deck. Test diag/test-v5277.js 12/12. Live
+capture owed (parent browser) + owner phone verdict.
+Still not 5/5; screenshots gated.
