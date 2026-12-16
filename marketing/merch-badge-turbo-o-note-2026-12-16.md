@@ -11,3 +11,8 @@ the real product image (merch truth law). Preview:
 brand/turbo-o-preview.png.
 Pink-Slip remains coins only — car never on the line (concept art
 showing a slip/$5,000 wager is a target image, not game rules).
+
+## v3933 brand style update
+New brand: chrome SPOOL turbo O's, pink CLUB graffiti, yellow
+sparkles, night-meet (marketing/brand-style-2026-12-16.md). Merch
+badge/product art must match THIS mark before any swap/reprint.

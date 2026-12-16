@@ -69,10 +69,12 @@ var css=[
 ".ps-rung.on{border-color:#ff2ea6;color:#fff;background:rgba(255,46,166,.18);box-shadow:0 0 12px rgba(255,46,166,.5)}",
 ".ps-rung.done{border-color:#37d67a;color:#b6ffd2}",
 "@media(prefers-reduced-motion:reduce){body.ps-staging #ps-taunt{animation:none}}",
-/* v3909 rich staging/VS: portrait + quote bubble + tuning + dial, race stays clean */
+/* v3933 rich staging/VS: portrait + quote bubble + tuning + dial, race stays clean */
 ".ps-stage{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:10px 0;text-align:left}",
 ".ps-portrait{width:92px;height:92px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;font-style:italic;color:#0a0e16;margin:0 auto;box-shadow:0 0 24px var(--ps-glow,rgba(255,46,166,.5))}",
-".ps-bubble{background:#fff;color:#111;border:3px solid #111;border-radius:16px;padding:10px 12px;font-weight:900;font-style:italic;box-shadow:6px 6px 0 var(--ps-accent,#ff2ea6);font-size:clamp(14px,3.6vw,19px);line-height:1.15}",
+".ps-bubble{position:relative;background:#fff;color:#111;border:3px solid #111;border-radius:16px;padding:10px 12px;font-weight:900;font-style:italic;box-shadow:6px 6px 0 var(--ps-accent,#ff2ea6);font-size:clamp(14px,3.6vw,19px);line-height:1.15}",
+".ps-bubble:after{content:'';position:absolute;left:-14px;top:34px;border:7px solid transparent;border-right:9px solid #fff;filter:drop-shadow(-2px 0 0 #111)}",
+".ps-bpm{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:99px;border:1px solid var(--ps-accent,#ff2ea6);color:var(--ps-accent,#ff2ea6);font-size:10.5px;font-weight:900;letter-spacing:.06em}",
 ".ps-dial{width:92px;height:92px;border-radius:50%;border:4px solid var(--ps-accent,#ff2ea6);margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#1a2233,#05070d);color:#fff;font-weight:900}",
 ".ps-tunebar{height:8px;border-radius:99px;background:#1c2431;overflow:hidden;margin:3px 0 7px}.ps-tunebar i{display:block;height:100%;background:linear-gradient(90deg,#37e6ff,#ff2ea6)}",
 "@media(max-width:640px){.ps-stage{grid-template-columns:1fr}.ps-portrait,.ps-dial{width:72px;height:72px}}"
@@ -107,9 +109,11 @@ function cardHTML(){
  var r=round(), bal=coins();
  var h='<div class="ps-h">🏁 CREW BRACKET</div>';
  var th=r.theme||{}, ini=r.driver.split(" ").map(function(w){return w[0];}).join("").slice(0,2);
- h+='<div class="ps-stage" style="--ps-accent:'+(th.accent||"#ff2ea6")+';--ps-glow:'+(th.glow||"")+'"><div><div class="ps-portrait" style="background:linear-gradient(160deg,'+(th.accent||"#ff2ea6")+',#ffd23f)">'+esc(ini)+'</div><div class="ps-note" style="text-align:center"><b>'+esc(r.driver)+'</b><br>'+esc(r.crew)+' · '+esc(th.sig||"")+'</div></div>'+
+ var _sel=document.getElementById("drag-car"),_tid=_sel?_sel.value:"",_t=[0,0,0]; try{ if(window.__spoolTune&&_tid)_t=window.__spoolTune.get(_tid); }catch(e){}
+ var _psi=18+_t[2]*2,_launch=5200+_t[1]*150;
+ h+='<div class="ps-stage" style="--ps-accent:'+(th.accent||"#ff2ea6")+';--ps-glow:'+(th.glow||"")+'"><div><div class="ps-portrait" style="background:linear-gradient(160deg,'+(th.accent||"#ff2ea6")+',#ffd23f)">'+esc(ini)+'</div><div class="ps-note" style="text-align:center"><b>'+esc(r.driver)+'</b><br>'+esc(r.crew)+' · '+esc(th.sig||"")+'<br><span class="ps-bpm">♪ '+(th.bpm||120)+' BPM THEME</span></div></div>'+
  '<div class="ps-bubble">“'+esc(tauntFor(r))+'”<div style="font-size:11px;color:#444;margin-top:5px">WINNER TAKES THE POT · '+(STORE?"POINTS":"COINS")+' ONLY</div></div>'+
- '<div><div class="ps-dial"><span style="font-size:10px;color:#9fb0c3">RPM</span><span style="font-size:20px">×10</span><span style="font-size:10px;color:#37e6ff">BOOST READY</span></div><div class="ps-note">🔧 TUNING<div class="ps-tunebar"><i style="width:72%"></i></div>Turbo · Gearing · Nitrous · Launch<br>BOOST = MONEY</div></div></div>';
+ '<div><div class="ps-dial"><span style="font-size:10px;color:#9fb0c3">LAUNCH RPM</span><span style="font-size:20px">'+_launch+'</span><span style="font-size:10px;color:#37e6ff">'+_psi+' PSI · BOOST READY</span></div><div class="ps-note">🔧 TUNING<div class="ps-tunebar"><i style="width:'+Math.min(96,40+_psi*2)+'%"></i></div>Turbo '+_psi+' PSI · Gearing · Nitrous · Launch '+_launch+'<br>BOOST = MONEY</div></div></div>';
  h+='<div class="ps-vs">YOU vs '+esc(r.driver)+' · '+esc(r.crew)+' · '+esc(r.name)+' · NIGHT '+S.night+'</div>';
  h+='<div class="ps-ladder">'+ROUNDS.map(function(x,i){
    return '<span class="ps-rung'+(S.active&&i===S.round?" on":(S.active&&i<S.round?" done":""))+'">'+esc(x.name)+"<br>"+esc(x.driver.split(" ")[0])+"</span>";

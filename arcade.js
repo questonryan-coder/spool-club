@@ -87,7 +87,7 @@ function taunt(rivalName){
  return "😤 "+name.toUpperCase()+" "+voice[ix%voice.length];
 }
 
-/* v3909 characters: every rival car has a driver persona — title,
+/* v3933 characters: every rival car has a driver persona — title,
    catchphrase when they win, catchphrase when they lose. Deterministic
    per car: same rival, same character, every visit. Hero cars get the
    same treatment via character() on the pick. */
@@ -110,7 +110,7 @@ function verdict(name,playerWon){
  return "<br><span style='font-size:13.5px'>🎭 <b>"+esc(c.name.toUpperCase())+" · "+c.title+"</b> — "+esc(playerWon?c.loseLine:c.winLine)+"</span>";
 }
 
-/* v3909 SPOOL CREW — original rival stable (no borrowed IP): six crew
+/* v3933 SPOOL CREW — original rival stable (no borrowed IP): six crew
    racers with nicknames, colors, home strips, trash talk. Every rival
    car belongs to a crew member deterministically; season standings
    track your W-L against each crew member locally. */
@@ -132,12 +132,12 @@ function crewRecord(name,playerWon){
  var m=crewFor(name); if(!S.crew||typeof S.crew!=="object")S.crew={};
  var r=S.crew[m.nick]||{w:0,l:0}; if(playerWon)r.w++;else r.l++; S.crew[m.nick]=r;
  var extra="";
- if(S.callout===m.nick){ S.callout=""; if(playerWon){ S.calloutWins=(S.calloutWins||0)+1; extra=" · 📣 <b>CALLED OUT AND DELIVERED!</b> Callout wins ×"+S.calloutWins; } else extra=" · 📣 Callout answered — "+m.nick+" keeps the receipt. Call them out again."; }
+ if(S.callout===m.nick){ S.callout=""; if(playerWon){ S.calloutWins=(S.calloutWins||0)+1; var _paid=false; try{ _paid=!!(window.__spoolCoins&&window.__spoolCoins.add(25)); }catch(e){} extra=" · 📣 <b>CALLED OUT AND DELIVERED!</b> Callout wins ×"+S.calloutWins+(_paid?" · <b>+25 coins</b> from the crew pot":""); } else extra=" · 📣 Callout answered — "+m.nick+" keeps the receipt. Call them out again."; }
  save();
  return "<br><span style='font-size:13px'>🏁 <b style='color:"+m.color+"'>"+m.nick+"</b> · "+m.home+" — season vs you: <b>"+r.w+"–"+r.l+"</b>"+extra+"</span>";
 }
 
-/* v3909 crew themes: per-rival tokens — colors, sting tempo, strip
+/* v3933 crew themes: per-rival tokens — colors, sting tempo, strip
    dressing, signature style, win/lose screen mood. Night-meet style
    (original): neon underglow, show-and-go judged cars, DJ energy,
    trophies — no borrowed event names/branding/IP. */
@@ -151,7 +151,7 @@ var THEMES={
 };
 function themeFor(name){ var m=crewFor(name); var t=THEMES[m.nick]||{}; return {nick:m.nick,accent:t.accent||m.color,glow:t.glow||"",bpm:t.bpm||120,dress:t.dress||"",sig:t.sig||"",style:t.style||"",weak:t.weak||"",winMood:t.winMood||"",loseMood:t.loseMood||"",home:m.home,talk:m.talk}; }
 
-/* v3909 best-of-3 versus set: first to 2 takes the set, instant
+/* v3933 best-of-3 versus set: first to 2 takes the set, instant
    rematch carries it, decided set resets for the next rival. Local. */
 function setState(){ if(!S.set||typeof S.set!=="object") S.set={rival:"",w:0,l:0}; return S.set; }
 function setRecord(name,playerWon){
@@ -173,7 +173,7 @@ function crewRowHTML(name){
 function sting(name){ var t=themeFor(name);
  try{ if(window.__spoolSfx&&window.__spoolSfx.crewSting) return window.__spoolSfx.crewSting(t.bpm,t.nick); }catch(e){}
  return false; }
-/* v3909 show mode: judged show-and-go — style + speed, trophy mood.
+/* v3933 show mode: judged show-and-go — style + speed, trophy mood.
    Deterministic per car + best ET; original night-meet flavor. */
 var SHOW_CLASSES=[{n:"STANCE CLASS",ws:.65},{n:"SPEED CLASS",ws:.35},{n:"SHOW-AND-GO BALANCE",ws:.5}];
 function showClass(){ var d=new Date(); return SHOW_CLASSES[(d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate())%3]; }
@@ -182,7 +182,9 @@ function showJudge(name,et){
  var style=70+(h%26), speed=et>0?Math.max(55,Math.min(99,Math.round(118-et*4))):60+(h%20);
  var cls=showClass(), total=Math.round(style*cls.ws+speed*(1-cls.ws));
  var trophy=total>=90?"🏆 BEST OF SHOW":total>=82?"🥇 CLASS WINNER":total>=74?"🥈 PODIUM":"🎗️ CROWD FAVORITE";
- return {car:n,style:style,speed:speed,total:total,trophy:trophy,cls:cls.n};
+ var glow=["violet","cyan","hot pink","amber","acid green","ice white"][h%6];
+ var note=style>=88?"Judges circled the stance twice.":speed>=88?"The slip did the talking.":total>=82?"Show and go, both boxes ticked.":"Crowd loved it; judges want more polish.";
+ return {car:n,style:style,speed:speed,total:total,trophy:trophy,cls:cls.n,glow:glow,note:note};
 }
 function paintShow(){
  var host=document.getElementById("garage"); if(!host||document.getElementById("spool-show")) return;
@@ -199,11 +201,12 @@ function paintShow(){
   "<div style='font-size:18px;font-weight:900'>"+esc(j.car)+"</div>"+
   "<div style='font-size:14px'>Style <b>"+j.style+"</b> · Speed <b>"+j.speed+"</b> · Total <b>"+j.total+"</b></div>"+
   "<div style='font-size:16px;font-weight:900;color:#ffd23f;margin-top:4px'>"+j.trophy+"</div>"+
+  "<div style='font-size:12.5px;color:var(--mut,#9fb0c3);margin-top:3px'>"+esc(j.cls)+" · "+esc(j.glow)+" underglow · "+esc(j.note)+"</div>"+
   (S.showShelf&&S.showShelf.length?"<div style='font-size:12.5px;color:var(--mut,#9fb0c3);margin-top:6px'>🏆 Trophy shelf: "+S.showShelf.map(function(x){return "<b>"+esc(x.car)+"</b> "+x.total;}).join(" · ")+"</div>":"");
  host.parentNode.insertBefore(d,host);
 }
 
-/* v3909 crew championship board: season standings vs each crew
+/* v3933 crew championship board: season standings vs each crew
    member, theme chips, next target. Behind the Garage door only —
    never on the strip. Local records, never faked. */
 function paintCrewBoard(){
@@ -347,7 +350,7 @@ function flowTick(){
   :b.classList.contains("race-result")||b.classList.contains("race-done")?"continue"
   :document.getElementById("attract-overlay")?"attract"
   :scr==="race"?"car":scr==="home"?"mode":"menu";
- /* v3909 CONTINUE ends once: fullscreen exit during continue, or
+ /* v3933 CONTINUE ends once: fullscreen exit during continue, or
     countdown expiry, spends it until the next race — no restart loop */
  var isFs=b.classList.contains("race-fs");
  if(wasFs&&!isFs&&flow==="continue"&&contTimer){ contSpent=true; stopCont();
@@ -359,7 +362,7 @@ function flowTick(){
  if(flow==="continue"&&!contTimer&&!contSpent){ contN=12; contEl.classList.add("on");
   contEl.textContent="CONTINUE? "+contN+" · SHIFT = REMATCH";
   contTimer=setInterval(function(){ contN--;
-   if((document.body.getAttribute("data-arcade-screen")||"home")!=="home"||(!document.body.classList.contains("race-result")&&!document.body.classList.contains("race-done"))){ stopCont(); return; } /* v3909 CONTINUE dies on any screen change */
+   if((document.body.getAttribute("data-arcade-screen")||"home")!=="home"||(!document.body.classList.contains("race-result")&&!document.body.classList.contains("race-done"))){ stopCont(); return; } /* v3933 CONTINUE dies on any screen change */
    if(contN<=0){ contSpent=true; stopCont(); var x=document.getElementById("result-exit"); if(x)x.click(); var f=document.getElementById("fs-exit"); if(f&&document.body.classList.contains("race-fs"))f.click(); document.body.classList.remove("race-result"); document.body.classList.remove("race-done"); return; }
    contEl.textContent="CONTINUE? "+contN+" · SHIFT = REMATCH"; },1000); }
  if(flow!=="continue"){ if(contTimer)stopCont(); contEl.classList.remove("on"); }

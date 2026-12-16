@@ -97,3 +97,18 @@ diag/test-v3813.js 9/9 all device classes. Awaiting owner recapture;
 scores still below 5/5, screenshots gated.
 
 - v3909 exhaust fire both lanes (staging pops/burnout/launch/shift/nitrous, lowfx-shortened, REDUCED off) live; awaiting owner capture, not 5/5.
+
+## v3933 slip root cause + exhaust + brand — still NOT 5/5
+Recapture v3885: logo/attract/staging/banner PASS; fullscreen
+timeslip left-clipped FAIL. Root cause: index centered slip via
+left:50%+translateX(-50%); racefs.js sheet loads later, reset
+left:10px but not transform -> panel shifted half-width off-screen.
+Fix: margin-auto centering + transform:none in BOTH sheets.
+Capture-proven headless: 1280x720 left360/right920, 844x390
+142/702, 390x844 12/378, all inside viewport, 1/4 MPH visible,
+screenshot eyeballed (marketing/slip-proof-1280x720.png).
+Exhaust polish: wet reflection, dual-tip, anti-lag crackle, rival
+spray jet, light spill. Brand: pink CLUB (was orange), sparkles,
+night-meet theme/manifest/OG, icons regen; itch/Microsoft assets
+prepped in marketing/brand-prep, gated, not uploaded.
+Awaiting owner phone verdict; screenshots still gated.

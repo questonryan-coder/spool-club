@@ -1,14 +1,14 @@
 {
-  "name": "Spool Club \u2014 Daily Twin-Turbo Cars",
+  "name": "Spool Club \u2014 Arcade Drag Racing",
   "short_name": "Spool Club",
-  "description": "Collect a legendary twin-turbo machine every day, build your dream garage, and drag race 94 machines from Top Fuel dragsters to streamliner bikes. Earn-only coins, daily drops, leaderboards, controller and keyboard play. Free forever.",
+  "description": "Chrome SPOOL, turbocharger O's, pink CLUB: arcade drag racing at the night meet. Collect a legendary twin-turbo machine every day and race 96 machines. Earn-only coins, daily drops, leaderboards. Free forever.",
   "start_url": "./?source=pwa",
   "scope": "./",
   "display": "standalone",
   "prefer_related_applications": false,
   "orientation": "any",
-  "background_color": "#0a0c10",
-  "theme_color": "#0a0c10",
+  "background_color": "#12041f",
+  "theme_color": "#12041f",
   "icons": [
     {
       "src": "icons/icon-48.png",
