@@ -16,8 +16,9 @@ var css=[
 // SELECT pair stays, SHIFT = RACE AGAIN, NITROUS dimmed.
 "#cab-panel{display:none;transform:none;transition:none}" /* v167 SHIFT target pinned: same fixed geometry live->result, never relocates */,
 "body.race-live #cab-panel,body.race-fs #cab-panel,body.race-result.cab-inview #cab-panel{display:flex;position:fixed;left:0;right:0;bottom:0;height:var(--cab-h,248px);box-sizing:border-box;z-index:96;justify-content:center;gap:clamp(14px,4.5vw,64px);align-items:center;padding:8px max(20px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));background:repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 6px,transparent 6px 12px),repeating-linear-gradient(-45deg,rgba(255,255,255,.02) 0 6px,transparent 6px 12px),linear-gradient(180deg,#2e3646 0%,#171c26 8%,#10141d 55%,#070a10 100%);border-top:3px solid #f5c542;box-shadow:0 -14px 34px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -18px 30px rgba(0,0,0,.55);pointer-events:none}",
-"#cab-panel::before{content:'SPOOL CLUB\A INSERT COIN \u00b7 1 CREDIT';white-space:pre;position:absolute;left:16px;bottom:10px;font-weight:900;letter-spacing:.14em;font-size:clamp(9px,1.5vw,14px);line-height:1.5;color:#e8ecf1;text-shadow:0 1px 0 rgba(0,0,0,.8);pointer-events:none}",
-"@media(max-width:760px){#cab-panel::before{display:none}}",
+"#cab-panel::before{content:'INSERT COIN \u00b7 1 CREDIT';white-space:pre;position:absolute;left:16px;bottom:10px;font-weight:900;letter-spacing:.14em;font-size:clamp(9px,1.5vw,14px);line-height:1.5;color:#e8ecf1;text-shadow:0 1px 0 rgba(0,0,0,.8);pointer-events:none}",
+"@media(max-width:760px){#cab-panel::before,.cab-logo{display:none}}",
+".cab-logo{position:absolute;left:16px;bottom:26px;font-weight:900;letter-spacing:.1em;font-size:clamp(11px,1.7vw,16px);color:#e8ecf1;pointer-events:none}.cab-logo .to{width:.74em;height:.74em;vertical-align:-.07em}.cab-logo .logo-club{color:#ff7a1a}body.race-result .cab-logo{display:none}", /* v211 both O turbos panel logo */
 "body.race-result #cab-panel::before{content:'SHIFT = RACE AGAIN'}",
 ".cab-black{background:radial-gradient(circle at 38% 30%,#5a6474,#232833 55%,#0a0d13);color:#fff}",
 ".cab-lab.black{color:#dfe8f5}",
@@ -44,6 +45,7 @@ function unit(cls,lab,labCls,glyph,aria){
 var panel=document.createElement("div");panel.id="cab-panel";
 panel.setAttribute("aria-label","Arcade control panel: select up, select down, shift, nitrous");
 panel.innerHTML=
+ '<div class="cab-logo">'+(window.SpoolLogo?SpoolLogo.html():"SPOOL CLUB")+'</div>'+
  unit("cab-blue","SELECT","blue","","SELECT UP — previous car, rival or menu item")+
  unit("cab-black","UP / DOWN","black","↕","SELECT DOWN — next car, rival or menu item")+
  unit("cab-amber","SHIFT","amber","","SHIFT — amber button: burnout, launch, shift gears")+
@@ -95,5 +97,5 @@ function cabInview(){
 window.addEventListener("scroll",cabInview,{passive:true});
 window.addEventListener("resize",cabInview);
 setInterval(cabInview,250);cabInview();
-window.__spoolPanel={version:210};
+window.__spoolPanel={version:211};
 })();

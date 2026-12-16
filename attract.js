@@ -152,7 +152,7 @@ function build(){
     '<canvas id="attract-cv" style="position:absolute;inset:0;width:100%;height:100%"></canvas>'+
     '<div style="position:absolute;top:0;left:0;right:0;text-align:center;padding:2.2vh 12px 0;pointer-events:none">'+
       '<div style="font-weight:900;letter-spacing:.14em;font-size:clamp(20px,min(5.2vw,7vh),54px);'+
-        'background:linear-gradient(90deg,#f5c542,#ff9d5c,#7c4dff);-webkit-background-clip:text;background-clip:text;color:transparent">SPOOL CLUB</div>'+
+        'background:linear-gradient(90deg,#f5c542,#ff9d5c,#7c4dff);-webkit-background-clip:text;background-clip:text;color:transparent">'+(window.SpoolLogo?SpoolLogo.html():'SPOOL CLUB')+'</div>'+
       '<div id="attract-title" style="font-weight:800;font-size:clamp(14px,min(3vw,4.2vh),30px);margin-top:.4vh"></div>'+
       '<div id="attract-sub" style="color:#9fb0c3;font-size:clamp(11px,min(2vw,2.8vh),19px)"></div>'+
     '</div>'+
@@ -282,7 +282,7 @@ document.addEventListener("visibilitychange",function(){
 // --- race scene ---
 var imgCache={};
 function imgFor(car){
-  var rearSrc="art/rear/"+car.id+".webp?v=210"; /* v190 rear-chase attract, side fallback */
+  var rearSrc="art/rear/"+car.id+".webp?v=211"; /* v190 rear-chase attract, side fallback */
   if(!imgCache[rearSrc]){ var rim=new Image(); rim.src=rearSrc; imgCache[rearSrc]=rim; }
   if(imgCache[rearSrc].complete&&imgCache[rearSrc].naturalWidth) return imgCache[rearSrc];
   var src=car.sideArt||car.art; if(!src) return null;
@@ -370,7 +370,7 @@ function drawRace(now){
     quad(x0,y0-h0,x1,y1-h1,x1+out,y1,x0+out*0.6,y0,sg%2?"rgba(16,20,30,.98)":"rgba(10,12,18,.98)");
     if(sg%2&&t1>0.5){ ctx.save(); ctx.fillStyle="#eef3fb"; ctx.font="italic 900 "+Math.max(7,13*t1)+"px system-ui";
       ctx.textAlign="center"; ctx.translate((x0+x1)/2+out*0.4,(y0+y1)/2-(h0+h1)*0.28);
-      ctx.rotate(Math.atan2((y1-h1)-(y0-h0),x1-x0)); ctx.fillText("SPOOL CLUB",0,0); ctx.restore(); ctx.textAlign="left"; }
+      ctx.rotate(Math.atan2((y1-h1)-(y0-h0),x1-x0)); if(window.SpoolLogo)SpoolLogo.draw(ctx,0,0,Math.max(7,13*t1)); /* v211 both O turbos attract barrier */ ctx.restore(); ctx.textAlign="left"; }
   } });
   // gantry
   var gw=Math.min(W*0.36,460), gx=vx-gw/2, gy=hz-H*0.14;
@@ -378,9 +378,7 @@ function drawRace(now){
   ctx.fillStyle="rgba(8,11,18,.97)"; ctx.fillRect(gx-5,gy-19,gw+10,21);
   ctx.strokeStyle="rgba(245,197,66,.95)"; ctx.lineWidth=1.6; ctx.strokeRect(gx-5,gy-19,gw+10,21);
   ctx.textAlign="center"; ctx.font="italic 900 "+Math.max(10,Math.min(17,W*0.024))+"px system-ui";
-  var sw2=ctx.measureText("SPOOL ").width,cw2=ctx.measureText("CLUB").width; /* v209 attract gantry measured */
-  ctx.textAlign="left"; ctx.fillStyle="#eef3fb"; ctx.fillText("SPOOL",vx-(sw2+cw2)/2,gy-4);
-  ctx.fillStyle="#ff7a1a"; ctx.fillText("CLUB",vx-(sw2+cw2)/2+sw2,gy-4);
+  if(window.SpoolLogo)SpoolLogo.draw(ctx,vx,gy-4,Math.max(10,Math.min(17,W*0.024))); /* v211 both O turbos attract gantry */
   var t=((now-race.t0)/1000)*race.scale, treeT=1.2, rt=t-treeT;
   // tree on divider
   var tx=vx, ty=hz-H*0.085;
