@@ -298,3 +298,14 @@ Owner approved go-ahead (do whatever smartest). Rear-chase stars/distant
 lights/flood lamps radial, gantry + billboard brand neon pink/cyan,
 attract crowd phone lights radial. Exhaust capture PASS at v4293 stands.
 Test diag/test-v4413.js. Owner phone verdict still governs.
+
+## v4437 finish/shutdown/aisle/reflector/taillight glow — still NOT 5/5
+Owner: do whatever smartest always. Audit hard-edge leftovers:
+shutdown cones flat orange -> shaded gradient + shadow (race-cone
+class); split label + finish sign gold -> brand pink neon, finish
+sign night-meet gradient; crowd aisle lights flat bars -> vertical
+gradient fade; divider reflectors flat squares -> radial glow;
+rear taillight points -> radial halo. Attract tree pole was a
+horizontal bar (fillRect w/h swapped) -> vertical gradient pole.
+Test diag/test-v4437.js. Exhaust capture PASS v4293 stands.
+Owner phone verdict governs; screenshots gated.

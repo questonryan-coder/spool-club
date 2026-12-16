@@ -406,7 +406,7 @@ function drawRace(now){
   var t=((now-race.t0)/1000)*race.scale, treeT=1.2, rt=t-treeT;
   // tree on divider
   var tx=vx, ty=hz-H*0.085;
-  ctx.fillStyle="#20242e"; ctx.fillRect(tx-1.5,ty,H*0.085,3);
+  var _tpg=ctx.createLinearGradient(tx-3,0,tx+3,0);_tpg.addColorStop(0,"#11151f");_tpg.addColorStop(.5,"#3a465e");_tpg.addColorStop(1,"#11151f");ctx.fillStyle=_tpg;ctx.fillRect(tx-1.5,ty-6,3,H*0.085+10); /* v4437 attract tree pole vertical gradient (was horizontal bar) */
   var _bulb=function(by,lit,col){ var br=Math.max(5,H*0.011); if(lit){ var hg=ctx.createRadialGradient(tx,by,1,tx,by,br*3.2); hg.addColorStop(0,col+"cc"); hg.addColorStop(1,col+"00"); ctx.fillStyle=hg; ctx.beginPath(); ctx.arc(tx,by,br*3.2,0,7); ctx.fill(); var lg=ctx.createRadialGradient(tx-br*.3,by-br*.3,1,tx,by,br); lg.addColorStop(0,"#fffbe8"); lg.addColorStop(.45,col); lg.addColorStop(1,"rgba(0,0,0,.5)"); ctx.fillStyle=lg; } else ctx.fillStyle="#333c4d"; ctx.beginPath(); ctx.arc(tx,by,br,0,7); ctx.fill(); }; /* v4341 attract tree lens halo radial alpha 0 edge */
   for(var s=0;s<3;s++) _bulb(ty+s*Math.max(14,H*0.028),(rt<0&&t>0.3+s*0.3),"#f5c542");
   _bulb(ty+3*Math.max(14,H*0.028),rt>=0,"#37d67a");

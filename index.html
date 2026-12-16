@@ -2562,13 +2562,13 @@ body.race-fs.race-result #drag-msg .timeslip td,body.race-fs.race-done #drag-msg
     SPLITS.forEach(function(_sp){var _x=_worldX(_sp[0]);if(_x<-70||_x>W+70)return;
      g.fillStyle="rgba(255,255,255,.75)";g.fillRect(_x,_trackY,3,H-_trackY);
      g.font="900 11px system-ui,sans-serif";g.textAlign="center";var _lab=_sp[1],_tw=g.measureText(_lab).width+16,_lx=Math.max(_tw/2+4,Math.min(W-_tw/2-4,_x));if(Math.abs(_lx-W*.67)<_tw/2+26)_lx=W*.67-_tw/2-26; /* v229 split label clear of tree */
-     g.fillStyle="rgba(8,11,18,.94)";g.strokeStyle="#f5c542";g.lineWidth=1.2;g.beginPath();g.rect(_lx-_tw/2,_trackY+6,_tw,18);g.fill();g.stroke();g.fillStyle="#ffd23f";g.fillText(_lab,_lx,_trackY+19); /* v227 split labels clamped */g.textAlign="left";});
+     g.fillStyle="rgba(8,11,18,.94)";g.strokeStyle="rgba(255,46,166,.95)"; /* v4437 split label brand neon */g.lineWidth=1.2;g.beginPath();g.rect(_lx-_tw/2,_trackY+6,_tw,18);g.fill();g.stroke();g.fillStyle="#ffd23f";g.fillText(_lab,_lx,_trackY+19); /* v227 split labels clamped */g.textAlign="left";});
     var _finX=_worldX(DIST);
-    if(_finX<W+40){var _sdX=Math.max(_finX+16,0);var _sd=g.createLinearGradient(_sdX,0,W,0);_sd.addColorStop(0,"rgba(120,128,140,.30)");_sd.addColorStop(1,"rgba(150,138,110,.38)");g.fillStyle=_sd;g.fillRect(_sdX,_trackY,W-_sdX,H-_trackY);g.fillStyle="rgba(255,210,63,.9)";g.font="900 11px system-ui,sans-serif";g.textAlign="left";if(W-_sdX>92)g.fillText("SHUTDOWN →",_sdX+10,_trackY+20);for(var _sdc=0;_sdc<5;_sdc++){var _scx=_sdX+24+_sdc*64;if(_scx>W-14)break;g.fillStyle="#ff7a1a";g.beginPath();g.moveTo(_scx,_trackY+34);g.lineTo(_scx+6,_trackY+22);g.lineTo(_scx+12,_trackY+34);g.closePath();g.fill();g.fillStyle="#fff";g.fillRect(_scx+3,_trackY+28,6,2.4);}} /* v233 shutdown area */
+    if(_finX<W+40){var _sdX=Math.max(_finX+16,0);var _sd=g.createLinearGradient(_sdX,0,W,0);_sd.addColorStop(0,"rgba(120,128,140,.30)");_sd.addColorStop(1,"rgba(150,138,110,.38)");g.fillStyle=_sd;g.fillRect(_sdX,_trackY,W-_sdX,H-_trackY);g.fillStyle="rgba(255,210,63,.9)";g.font="900 11px system-ui,sans-serif";g.textAlign="left";if(W-_sdX>92)g.fillText("SHUTDOWN →",_sdX+10,_trackY+20);for(var _sdc=0;_sdc<5;_sdc++){var _scx=_sdX+24+_sdc*64;if(_scx>W-14)break;g.fillStyle="rgba(0,0,0,.45)";g.beginPath();g.ellipse(_scx+6,_trackY+35,8,2,0,0,7);g.fill();var _scg=g.createLinearGradient(_scx,0,_scx+12,0);_scg.addColorStop(0,"#c94f08");_scg.addColorStop(.45,"#ff8a2a");_scg.addColorStop(1,"#8a3405");g.fillStyle=_scg;g.beginPath();g.moveTo(_scx,_trackY+34);g.lineTo(_scx+6,_trackY+22);g.lineTo(_scx+12,_trackY+34);g.closePath();g.fill();g.fillStyle="rgba(255,255,255,.92)";g.fillRect(_scx+3,_trackY+28,6,2.4); /* v4437 shutdown cones shaded radial class */}} /* v233 shutdown area */
     if(_finX>-40&&_finX<W+40){for(var _fc=0;_fc<2;_fc++)for(var _fr=0;_fr<10;_fr++){g.fillStyle=(_fc+_fr)%2?"#e8ecf1":"#14161c";g.fillRect(_finX+_fc*8,_trackY+_fr*(H-_trackY)/10,8,(H-_trackY)/10);}
      // finish gantry
      g.fillStyle="#2b3852";g.fillRect(_finX-4,_crowdTop-8,7,_trackY-_crowdTop+8);g.fillRect(_finX+52,_crowdTop-8,7,_trackY-_crowdTop+8);
-     g.fillStyle="rgba(8,11,18,.97)";g.fillRect(_finX-34,_crowdTop-38,126,30);g.strokeStyle="#f5c542";g.strokeRect(_finX-34,_crowdTop-38,126,30);
+     var _fsg=g.createLinearGradient(_finX-34,_crowdTop-38,_finX+92,_crowdTop-8);_fsg.addColorStop(0,"rgba(20,8,34,.97)");_fsg.addColorStop(.55,"rgba(8,11,18,.97)");_fsg.addColorStop(1,"rgba(34,6,28,.97)");g.fillStyle=_fsg;g.fillRect(_finX-34,_crowdTop-38,126,30);g.strokeStyle="rgba(255,46,166,.95)";g.lineWidth=1.6;g.strokeRect(_finX-34,_crowdTop-38,126,30); /* v4437 finish sign brand neon gradient */
      if(window.SpoolLogo){g.save();g.textAlign="center";SpoolLogo.draw(g,_finX+29,_crowdTop-17,17);g.restore();}}
     var _startX=_worldX(0);
     if(_startX>-60&&_startX<W+60){g.fillStyle="rgba(255,255,255,.92)";g.fillRect(_startX,_trackY,4,H-_trackY);g.font="900 11px system-ui,sans-serif";g.textAlign="center";var _slx=Math.max(34,Math.min(W-34,_startX));g.fillStyle="rgba(5,8,14,.96)";g.beginPath();g.rect(_slx-30,H-34,60,18);g.fill();g.strokeStyle="#37d67a";g.stroke();g.fillStyle="#37d67a";g.fillText("START",_slx,H-21);g.textAlign="left";} /* v227 START clear */
@@ -2803,7 +2803,7 @@ body.race-fs.race-result #drag-msg .timeslip td,body.race-fs.race-done #drag-msg
      g.fillStyle="rgba(210,224,245,.42)"; /* i08 tier rail light */ g.fillRect(Math.min(_outX,_inX),_ty2,Math.abs(_inX-_outX),1.4); }
     g.restore();
     g.fillStyle="rgba(8,12,20,.88)"; g.fillRect(Math.min(_outX,_inX),_topY-5,Math.abs(_inX-_outX),5); /* i09 grandstand roof line */
-    g.fillStyle="rgba(255,220,170,.20)"; for(var _ai=0;_ai<5;_ai++) g.fillRect(_outX+(_inX-_outX)*(_ai/4),_topY,2,_crowdBot-_topY); /* i10 crowd aisle lights */
+    for(var _ai=0;_ai<5;_ai++){var _ax=_outX+(_inX-_outX)*(_ai/4),_ag=g.createLinearGradient(0,_topY,0,_crowdBot);_ag.addColorStop(0,"rgba(255,220,170,0)");_ag.addColorStop(.5,"rgba(255,220,170,.28)");_ag.addColorStop(1,"rgba(255,220,170,0)");g.fillStyle=_ag;g.fillRect(_ax,_topY,2,_crowdBot-_topY);} /* v4437 crowd aisle lights gradient fade */
     // v208 catch fence in front of crowd + glowing distant billboard (old tiny SPOOL/CLUB board deleted)
     g.strokeStyle="rgba(195,212,232,.12)" /* v220 no scaffolding */; /* i11 fence softer */ g.lineWidth=1;
     for(var _fn=0;_fn<4;_fn++){ var _fy3=_crowdBot-_fn*7; g.beginPath(); g.moveTo(_outX,_fy3); g.lineTo(_inX,_hz-4-_fn*3); g.stroke(); }
@@ -2866,7 +2866,7 @@ body.race-fs.race-result #drag-msg .timeslip td,body.race-fs.race-done #drag-msg
    /* v208 target center divider: low concrete wall, yellow edge lines, tree stands on it */
    _quad(_vx-3,_hz,_vx+3,_hz,_vx+W*(tallScene?0.045:0.030),H,_vx-W*(tallScene?0.045:0.030),H,"#39404e"); /* v210 divider readable portrait, tree stands on it */
    _quad(_vx-3,_hz,_vx+3,_hz,_vx+W*0.018,H,_vx-W*0.018,H,"#525c6e"); /* i23 divider top light */
-   g.fillStyle="rgba(255,90,60,.9)"; for(var _rf2=0;_rf2<6;_rf2++){ var _ry2=_hz+Math.pow((_rf2+((px*0.01)%1))/6,1.5)*(H-_hz); g.fillRect(_vx-1.5,_ry2,3,3); } /* i24 divider reflectors rush */
+   for(var _rf2=0;_rf2<6;_rf2++){ var _ry2=_hz+Math.pow((_rf2+((px*0.01)%1))/6,1.5)*(H-_hz),_rr2=2+_rf2*1.1,_rg2=g.createRadialGradient(_vx,_ry2,0,_vx,_ry2,_rr2*2.2);_rg2.addColorStop(0,"rgba(255,190,160,.98)");_rg2.addColorStop(.4,"rgba(255,90,60,.9)");_rg2.addColorStop(1,"rgba(255,90,60,0)");g.fillStyle=_rg2;g.beginPath();g.arc(_vx,_ry2,_rr2*2.2,0,7);g.fill(); } /* v4437 divider reflectors radial glow */
    [-1,1].forEach(function(_ds){ g.strokeStyle="rgba(245,197,66,.9)"; g.lineWidth=2.4; g.beginPath();
     g.moveTo(_vx+_ds*3,_hz); g.lineTo(_vx+_ds*W*(tallScene?0.045:0.030),H); g.stroke(); });
    // --- barrier walls: SPOOL CLUB / checkered boards receding ---
@@ -3018,7 +3018,7 @@ body.race-fs.race-result #drag-msg .timeslip td,body.race-fs.race-done #drag-msg
      /* v208 rear-chase: taillight bar glow only (headlight/nose glow deleted, wrong direction) */
      if(isRear){ var _lb=g.createLinearGradient(-w*0.36,0,w*0.36,0);
       _lb.addColorStop(0,"rgba(255,40,40,0)"); _lb.addColorStop(0.5,"rgba(255,60,60,"+(0.42*(1-0.7*rollK)).toFixed(3)+")"); /* i53 taillight glow */ _lb.addColorStop(1,"rgba(255,40,40,0)");
-      g.fillStyle=_lb; g.fillRect(-w*0.36,-h*0.42,w*0.72,Math.max(2,h*0.045)); g.fillStyle="rgba(255,120,120,.9)"; [-0.30,0.30].forEach(function(_tl){g.beginPath();g.arc(_tl*w,-h*0.40,Math.max(1.6,h*0.025),0,7);g.fill();}); } /* i54 twin taillight points */
+      g.fillStyle=_lb; g.fillRect(-w*0.36,-h*0.42,w*0.72,Math.max(2,h*0.045)); [-0.30,0.30].forEach(function(_tl){var _tr3=Math.max(1.6,h*0.025),_tg=g.createRadialGradient(_tl*w,-h*0.40,0,_tl*w,-h*0.40,_tr3*3.4);_tg.addColorStop(0,"rgba(255,235,235,.98)");_tg.addColorStop(.35,"rgba(255,90,90,.9)");_tg.addColorStop(1,"rgba(255,40,40,0)");g.fillStyle=_tg;g.beginPath();g.arc(_tl*w,-h*0.40,_tr3*3.4,0,7);g.fill();}); } /* v4437 twin taillight radial halo */
      // spin the car's OWN wheels: rotate a circular clip of the original art
      /* wheels are part of the car art — no overlay */
     }
@@ -4590,7 +4590,7 @@ document.addEventListener("DOMContentLoaded", function(){
 </script>
 <script src="cloudsave.js?v=4269"></script>
 <script src="leaderboard.js?v=289"></script>
-<script src="attract.js?v=4413"></script>
+<script src="attract.js?v=4437"></script>
 <script src="polish.js?v=289"></script>
 <script src="racefs.js?v=4269"></script>
 <script src="xbox.js?v=4269"></script>
