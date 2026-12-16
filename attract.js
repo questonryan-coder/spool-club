@@ -151,7 +151,7 @@ function build(){
   root.innerHTML=
     '<canvas id="attract-cv" style="position:absolute;inset:0;width:100%;height:100%"></canvas>'+
     '<div style="position:absolute;top:0;left:0;right:0;text-align:center;padding:2.2vh 12px 0;pointer-events:none">'+
-      '<div style="font-weight:900;letter-spacing:.14em;font-size:clamp(20px,min(5.2vw,7vh),54px);'+
+      '<div id="attract-logo" style="font-weight:900;letter-spacing:.14em;font-size:clamp(20px,min(5.2vw,7vh),54px);'+
         'font-style:italic;color:#eef3fb;text-shadow:0 3px 14px rgba(0,0,0,.8)">'+(window.SpoolLogo?SpoolLogo.html():'SPOOL CLUB')+'</div>'+
       '<div id="attract-title" style="font-weight:800;font-size:clamp(14px,min(3vw,4.2vh),30px);margin-top:.4vh"></div>'+
       '<div id="attract-sub" style="color:#9fb0c3;font-size:clamp(11px,min(2vw,2.8vh),19px)"></div>'+
@@ -168,13 +168,13 @@ function build(){
         'font-size:clamp(30px,7.5vw,84px);color:#f5c542;text-shadow:0 0 24px rgba(245,197,66,.55),0 4px 0 #7a5200">'+
         'TAP TO RACE</div>'+
       '<div id="attract-sound" style="position:absolute;top:14px;right:14px;background:rgba(8,11,17,.78);border:1px solid #f5c542;color:#f5c542;font-weight:800;font-size:clamp(11px,1.8vw,15px);padding:6px 12px;border-radius:999px">🔇 TAP FOR SOUND</div>'+
-      '<div style="text-align:center;color:#9fb0c3;font-size:clamp(11px,1.8vw,16px);max-width:150px">'+
+      '<div id="attract-meta" style="text-align:center;color:#9fb0c3;font-size:clamp(11px,1.8vw,16px);max-width:150px">'+
         '🏁 90+ machines<br>earn-only coins<br>no pay-to-win</div>'+
     '</div>'+
     '<style>@keyframes attractBlink{0%,100%{opacity:1}50%{opacity:.25}}'+
     '#attract-tap{animation:attractBlink 1.1s steps(1) infinite}'+
     '@media (max-height:620px){#attract img{width:54px;height:54px}#attract-tap{font-size:clamp(22px,6vw,44px)!important}}'+
-    '@media (max-width:560px){#attract img{width:72px;height:72px}}'+
+    '@media (max-width:700px){#attract img{width:64px;height:64px}#attract-sub{display:none}#attract-meta{display:none}#attract-logo{font-size:clamp(22px,8vw,40px)!important}#attract-title{font-size:clamp(13px,4.2vw,20px)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}'+
     '@media (prefers-reduced-motion:reduce){#attract-tap{animation:none}}</style>';
   document.body.appendChild(root);
   cv=root.querySelector("#attract-cv"); ctx=cv.getContext("2d");
@@ -427,27 +427,28 @@ function drawRace(now){
       }
     }
     // angular lane plate
-    var pw=Math.min(300,Math.max(140,Math.min(W*0.42,(W-20)/2))), ph=Math.max(52,Math.min(76,H*0.11));
+    var pw=tall?Math.min(170,W*0.36):Math.min(300,Math.max(140,Math.min(W*0.42,(W-20)/2))), ph=Math.max(52,Math.min(76,H*0.11));
+    var py=tall?Math.max(104,H*0.155):((W-2*pw-12)<440?Math.min(118,H*0.30):6); /* v3813 minimal attract: plates below logo/event header, never over it */
     var px2=L.sd<0?6:W-pw-6, right=L.sd>0;
     ctx.save(); ctx.beginPath();
-    ctx.moveTo(px2+(right?pw:0),6); ctx.lineTo(px2+(right?0:pw-16),6);
-    ctx.lineTo(px2+(right?0:pw),6+ph*0.55); ctx.lineTo(px2+(right?16:pw),6+ph);
-    ctx.lineTo(px2+(right?pw:0),6+ph); ctx.closePath();
+    ctx.moveTo(px2+(right?pw:0),py); ctx.lineTo(px2+(right?0:pw-16),py);
+    ctx.lineTo(px2+(right?0:pw),py+ph*0.55); ctx.lineTo(px2+(right?16:pw),py+ph);
+    ctx.lineTo(px2+(right?pw:0),py+ph); ctx.closePath();
     ctx.fillStyle="rgba(5,8,14,.9)"; ctx.fill();
     ctx.strokeStyle=right?"#ff7a3c":"#f5c542"; ctx.lineWidth=1.8; ctx.stroke(); ctx.clip();
-    ctx.fillStyle="rgba(255,255,255,.10)"; /* i99 attract plate track */ ctx.fillRect(px2,6+ph-14,pw,14);
+    ctx.fillStyle="rgba(255,255,255,.10)"; /* i99 attract plate track */ ctx.fillRect(px2,py+ph-14,pw,14);
     ctx.fillStyle=right?"#c33d12":"#c9971f";
-    ctx.fillRect(px2,6+ph-14,pw*Math.max(0,Math.min(1,L.pos.x/race.dist)),14);
+    ctx.fillRect(px2,py+ph-14,pw*Math.max(0,Math.min(1,L.pos.x/race.dist)),14);
     ctx.textAlign=right?"right":"left"; var tx2=right?px2+pw-14:px2+16;
-    ctx.fillStyle="#dfe8f5"; ctx.font="900 9px system-ui"; ctx.fillText(right?"LANE 2":"LANE 1",tx2,6+ph*0.24);
+    ctx.fillStyle="#dfe8f5"; ctx.font="900 9px system-ui"; ctx.fillText(right?"LANE 2":"LANE 1",tx2,py+ph*0.24);
     ctx.fillStyle="#fff"; ctx.font="900 15px system-ui";
-    ctx.fillText("ET "+Math.max(0,rt).toFixed(3),tx2,6+ph*0.55);
+    ctx.fillText("ET "+Math.max(0,rt).toFixed(3),tx2,py+ph*0.55);
     ctx.fillStyle="#37c8ff"; ctx.font="900 12px system-ui";
-    ctx.fillText("MPH "+(L.pos.v*2.23694).toFixed(1),tx2,6+ph*0.82);
+    ctx.fillText("MPH "+(L.pos.v*2.23694).toFixed(1),tx2,py+ph*0.82);
     ctx.fillStyle="#0a0d13"; ctx.font="900 9px system-ui";
     var nm=String(L.car.name||"").toUpperCase();
     while(nm.length>4&&ctx.measureText(nm).width>pw-30) nm=nm.slice(0,-2)+"\u2026";
-    ctx.fillText(nm,right?px2+pw-16:px2+16,6+ph-3.5);
+    ctx.fillText(nm,right?px2+pw-16:px2+16,py+ph-3.5);
     ctx.restore(); ctx.textAlign="left";
   });
   var done = rt>=Math.max(race.pA.et,race.pB.et)+0.4;

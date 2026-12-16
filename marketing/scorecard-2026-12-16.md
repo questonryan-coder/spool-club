@@ -86,3 +86,12 @@ classes rotate daily (Stance/Speed/Balance weighting), trophy shelf
 history (6). Pink-slip wording verified absent user-visible (internal
 save ids only, compat). Test diag/test-v3789.js 8/8. Scores unchanged
 without owner phone verdict; screenshots still gated.
+
+## v3813 attract minimal — owner NOT RIGHT verdict addressed
+Owner portrait attract screenshots: lane plates over SPOOL CLUB logo,
+event title/subtext over plates, name strips clipped, HUD clutter.
+Fix class: portrait plates below header (py>=104, pw 36% width, center
+gap), sub + meta hidden portrait (logo + one event line + TAP TO RACE),
+landscape plates drop below header when center gap <440. Geometry test
+diag/test-v3813.js 9/9 all device classes. Awaiting owner recapture;
+scores still below 5/5, screenshots gated.
