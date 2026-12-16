@@ -428,7 +428,7 @@ function drawRace(now){
     }
     // angular lane plate
     var pw=tall?Math.min(170,W*0.36):Math.min(300,Math.max(140,Math.min(W*0.42,(W-20)/2))), ph=Math.max(52,Math.min(76,H*0.11));
-    var py=tall?Math.max(104,H*0.155):((W-2*pw-12)<440?Math.min(118,H*0.30):6); /* v3837 minimal attract: plates below logo/event header, never over it */
+    var py=tall?Math.max(104,H*0.155):((W-2*pw-12)<440?Math.min(118,H*0.30):6); /* v3861 minimal attract: plates below logo/event header, never over it */
     var px2=L.sd<0?6:W-pw-6, right=L.sd>0;
     ctx.save(); ctx.beginPath();
     ctx.moveTo(px2+(right?pw:0),py); ctx.lineTo(px2+(right?0:pw-16),py);
