@@ -337,6 +337,15 @@ function drawRace(now){
   var tall=H>W*0.72, vx=W/2, hz=H*(tall?0.34:0.46), baseY=H*(tall?0.74:0.78); /* v210 attract portrait recompose parity */
   function roadHalf(y){ var t=Math.max(0,Math.min(1,(y-hz)/Math.max(1,H-hz))); return W*(0.035+0.62*Math.pow(t,tall?0.78:1.12)); }
   function quad(x1,y1,x2,y2,x3,y3,x4,y4,f){ ctx.fillStyle=f; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.lineTo(x3,y3); ctx.lineTo(x4,y4); ctx.closePath(); ctx.fill(); }
+  /* v4005 ultimate target: city skyline + neon turbo sign behind crowd */
+  for(var _b=0;_b<26;_b++){var _bx=W*_b/26,_bh=H*(0.05+0.09*Math.abs(Math.sin(_b*2.7))),_bw=W/26-3;
+   ctx.fillStyle="#0a1226";ctx.fillRect(_bx,hz-_bh,_bw,_bh);
+   ctx.fillStyle="rgba(255,205,120,.8)";for(var _w2=0;_w2<6;_w2++){if((_b*7+_w2*3)%4)ctx.fillRect(_bx+3+((_b+_w2)%3)*5,hz-_bh+5+_w2*7,2,2.6);}}
+  ctx.save();ctx.strokeStyle="rgba(80,190,255,.95)";ctx.lineWidth=2.4;ctx.shadowColor="rgba(80,190,255,.9)";ctx.shadowBlur=14;
+  var _nx=W*0.09,_ny=hz-H*0.17,_nr=Math.min(34,W*0.045);
+  ctx.beginPath();ctx.arc(_nx,_ny,_nr,0,7);ctx.stroke();ctx.beginPath();ctx.arc(_nx,_ny,_nr*.55,0,7);ctx.stroke();
+  for(var _bl=0;_bl<7;_bl++){var _ba=_bl*Math.PI*2/7+now/900;ctx.beginPath();ctx.moveTo(_nx,_ny);ctx.lineTo(_nx+Math.cos(_ba)*_nr*.55,_ny+Math.sin(_ba)*_nr*.55);ctx.stroke();}
+  ctx.restore();
   // crowd grandstands both sides behind fence
   [-1,1].forEach(function(sd){
     ctx.save(); ctx.beginPath();
@@ -410,6 +419,15 @@ function drawRace(now){
       ctx.globalAlpha=.20; ctx.scale(1,-0.36); /* i98 attract reflection */ ctx.drawImage(im,-cw/2,-ih,cw,ih); ctx.restore();
       ctx.save(); ctx.translate(cx,by); if(L.sd>0) ctx.scale(-1,1); ctx.transform(1,0,-0.07,1,0,0);
       ctx.drawImage(im,-cw/2,-ih,cw,ih); ctx.restore();
+      /* v4005 attract exhaust: tapered jet at tailpipe, blue you / orange rival */
+      if(rt>-1.2){var _ek=rt<0?0.7+0.5*Math.abs(Math.sin(now/90+L.sd)):Math.max(.35,1.5-rt*.35);
+       var _ex=cx-L.sd*cw*0.30,_ey=by-ih*0.10,_el=cw*(0.34*_ek),_ew=cw*0.045*_ek;
+       var _eg=ctx.createLinearGradient(_ex,_ey,_ex-L.sd*_el,_ey);
+       if(L.sd<0){_eg.addColorStop(0,"rgba(255,255,255,.98)");_eg.addColorStop(.35,"rgba(140,200,255,.9)");_eg.addColorStop(1,"rgba(70,150,255,0)");}
+       else{_eg.addColorStop(0,"rgba(255,248,225,.98)");_eg.addColorStop(.4,"rgba(255,150,45,.9)");_eg.addColorStop(1,"rgba(255,90,40,0)");}
+       ctx.fillStyle=_eg;ctx.beginPath();ctx.moveTo(_ex,_ey-_ew);
+       ctx.quadraticCurveTo(_ex-L.sd*_el*.55,_ey-_ew*1.5,_ex-L.sd*_el,_ey);
+       ctx.quadraticCurveTo(_ex-L.sd*_el*.55,_ey+_ew*1.5,_ex,_ey+_ew);ctx.closePath();ctx.fill();}
       if(L.car.id==="hazardcrx"&&rt>-0.5&&rt<3.2){
         var hk=(rt>0&&rt<2.2)?1.15:0.55, sx2=cx+L.sd*cw*0.30, sy2=by-ih*0.86;
         for(var s2=0;s2<4;s2++){ var ox2=sx2+(s2-1.5)*cw*0.022, fh2=ih*(0.85+0.5*(0.5+0.5*Math.sin(now/37+s2*1.7)))*hk, bw2=cw*0.027 /* v209 attract Hazard plume smooth */;
@@ -428,7 +446,7 @@ function drawRace(now){
     }
     // angular lane plate
     var pw=tall?Math.min(170,W*0.36):Math.min(300,Math.max(140,Math.min(W*0.42,(W-20)/2))), ph=Math.max(52,Math.min(76,H*0.11));
-    var py=tall?Math.max(176,H*0.24):Math.min(226,H*0.34); /* v3981 plates below primary logo header */ /* v3981 minimal attract: plates below logo/event header, never over it */
+    var py=tall?Math.max(176,H*0.24):Math.min(226,H*0.34); /* v4005 plates below primary logo header */ /* v4005 minimal attract: plates below logo/event header, never over it */
     var px2=L.sd<0?6:W-pw-6, right=L.sd>0;
     ctx.save(); ctx.beginPath();
     ctx.moveTo(px2+(right?pw:0),py); ctx.lineTo(px2+(right?0:pw-16),py);

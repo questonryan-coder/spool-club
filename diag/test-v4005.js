@@ -1,0 +1,10 @@
+const fs=require('fs'),s=fs.readFileSync(__dirname+'/../index.html','utf8'),a=fs.readFileSync(__dirname+'/../attract.js','utf8');
+let n=0,f=0;const t=(c,m)=>{n++;if(!c){f++;console.log('FAIL',m)}};
+t(s.includes('blue-white jet (you) vs orange fireball (rival)'),'lane palettes');
+t(s.includes('wid=len*0.105'),'tapered narrow jet');
+t(s.includes('tailpipe height scales with car'),'tailpipe anchor');
+t(s.includes('cx-w*.455'),'bumper anchor');
+t(a.includes('city skyline + neon turbo sign'),'attract skyline neon');
+t(a.includes('attract exhaust: tapered jet'),'attract exhaust');
+t(fs.readFileSync(__dirname+'/../sw.js','utf8').includes('spoolclub-v4005'),'sw v4005');
+console.log(`test-v4005 ${n-f}/${n}`);process.exit(f?1:0);

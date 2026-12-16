@@ -134,3 +134,11 @@ Brand everywhere: trailer.html/watch.html CLUB orange -> pink,
 turbo blades pink. Test diag/test-v3981.js 7/7. Headless capture
 blocked on this VM (Chromium WebGL policy) — parent browser
 recapture + owner phone verdict owed. Screenshots still gated.
+
+## v4005 exhausts right + attract target — still NOT 5/5
+Owner emphasis GET EXHAUSTS RIGHT vs targets 18945/18946: blue-white
+jet (you) / orange fireball (rival), jet width .16->.105 tapered,
+tailpipe anchor scales with car height at rear bumper, dy up-back.
+Attract: city skyline + neon turbo sign + tapered tailpipe jets.
+Capture compare owed via parent browser (headless blocked here);
+owner phone verdict governs. Screenshots still gated.
