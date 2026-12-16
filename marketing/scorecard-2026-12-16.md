@@ -60,3 +60,10 @@ active, fullscreen slip top-anchored with full-height scroll +
 visible gold scrollbar + compact slip, CONTINUE spent-latch
 (expiry or fullscreen exit ends it once to menu, no restart).
 Awaiting recapture + owner phone verdict. Screenshots still gated.
+
+## v3741 crew championship + show trophy — still NOT 5/5
+Crew Championship season board behind Garage door (standings,
+themes/BPM, next target), show-mode trophy shelf persists best
+judged car, last "slips" talk line cleaned. Test diag/test-v3741.js
+9/9. Scores unchanged without owner phone verdict; screenshot
+manifest remains OWED, not replaced, per owner law.

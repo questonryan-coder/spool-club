@@ -298,7 +298,7 @@ function todayHTML(){ var n=(S.raceDays||{})[dayKey()]||0;
  return '<div class="cy-note">📆 TODAY: <b>'+n+' race'+(n===1?'':'s')+'</b>'+(n>=5?' — full session 🔥':n?' — keep rolling':' — first pass starts it')+'</div>'; }
 function consistencyHTML(){ var a=lifeAvg(),sd=lifeSd(); if(!a) return "";
  return '<div class="cy-note">🎯 LIFETIME CONSISTENCY: avg <b>'+a.toFixed(2)+'s</b>'+(sd!=null?' ±'+sd.toFixed(3)+'s':'')+(sd!=null&&sd<0.15?' — BRACKET MACHINE 🎯':'')+'</div>'; }
-function loop5HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v3717, still rolling.</div>'; }
+function loop5HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v3741, still rolling.</div>'; }
 /* v245 PASS LOG — last six slips + consistency, because brackets are won on repeatability */
 function passLogHTML(){
  var log=S.passLog||[];
@@ -633,7 +633,7 @@ function spotHTML(){ var log=S.passLog||[]; if(!log.length) return "";
  var best=log.slice().sort(function(a,b){return a.et-b.et;})[0];
  return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ff7e47">🔦 GARAGE SPOTLIGHT</div><div class="cy-note"><b>'+esc(best.car||'Your car')+'</b> holds your fastest slip: '+Number(best.et).toFixed(2)+'s @ '+Math.round(best.mph||0)+' mph.</div>'; }
 /* v277 CLUBHOUSE v277 — loop keeps rolling */
-function loopHTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v3717, still rolling.</div>'; }
+function loopHTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v3741, still rolling.</div>'; }
 
 /* v278 QUALIFYING — best-three average seeds your bracket spot */
 function qualHTML(){ var log=(S.passLog||[]).slice().sort(function(a,b){return a.et-b.et;});
@@ -682,7 +682,7 @@ function exportText(){ seedLifetime(); return "SPOOL CLUB PASS LOG — lifetime 
 function resetHTML(){ var has=false; try{has=!!localStorage.getItem(KEY+"_backup");}catch(e){}
  return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#9fb0c3">🧹 CLUBHOUSE RESET</div><div class="cy-note">Clears clubhouse stats only. Cars, coins, garage untouched. A backup is saved first — restore anytime.</div><button type="button" id="cy-reset">'+(S.__resetArm?'TAP AGAIN TO CONFIRM':'RESET CLUBHOUSE STATS')+'</button>'+(has?'<button type="button" id="cy-restore">↩️ RESTORE BACKUP</button>':''); }
 /* v289 CLUBHOUSE v289 — loop keeps rolling */
-function loop2HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v3717, still rolling.</div>'; }
+function loop2HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v3741, still rolling.</div>'; }
 
 /* v290 REACTION LAB — trainer grade */
 function reactHTML(){ if(!S.bestRT) return ""; var g=S.bestRT<0.15?"S — PRO TREE":S.bestRT<0.22?"A — SHARP":S.bestRT<0.32?"B — CLUB": "C — KEEP SWINGING";
@@ -719,7 +719,7 @@ function pledgeHTML(){ return '<div class="cy-note">✋ CLUB PLEDGE: '+(S.pledge
 /* v300 THREE HUNDRED — milestone */
 function threeHTML(){ return '<div class="cy-h" style="color:#ffd23f">🏆 v300 — THREE HUNDRED UPGRADES DEEP</div><div class="cy-note">Sideways, loud, bracket heart. Still analyzing, still improving.</div>'; }
 /* v301 LOOP — keeps rolling */
-function loop3HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v3717, still rolling.</div>'; }
+function loop3HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v3741, still rolling.</div>'; }
 
 /* v302 PHOTO FINISH — close wins in log (margin unknown, win+slow ET proxy honest) */
 function photoHTML(){ var log=S.passLog||[]; if(!log.length) return "";
@@ -747,7 +747,7 @@ function rematch2HTML(){ var log=S.passLog||[]; if(!log.length||log[0].win) retu
 function targetHTML(){ var log=S.passLog||[]; if(!log.length) return ""; var best=Math.min.apply(null,log.map(function(r){return r.et;}));
  return '<div class="cy-note">🎯 SESSION TARGET: beat <b>'+best.toFixed(2)+'s</b> — your best logged ET.</div>'; }
 /* v313 LOOP */
-function loop4HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v3717, still rolling.</div>'; }
+function loop4HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v3741, still rolling.</div>'; }
 
 /* v338 LIFETIME STREAK — current + best win run, kept forever */
 function lifeStreakHTML(){ seedLifetime(); var L=S.life; if(!L.races) return "";
@@ -8213,5 +8213,5 @@ if(!window.__cyKeys){ window.__cyKeys=true; document.addEventListener("keydown",
  else if(k==="t"){ applyTheme(THEMES[(new Date().getDate()+new Date().getMonth())%THEMES.length].id); paintCard(true); }
 }); }
 paintCard(false); setTimeout(function(){paintCard(false);},800);
-window.__spoolCycles={version:3717,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
+window.__spoolCycles={version:3741,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
 })();
