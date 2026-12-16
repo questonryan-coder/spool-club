@@ -298,7 +298,7 @@ function todayHTML(){ var n=(S.raceDays||{})[dayKey()]||0;
  return '<div class="cy-note">📆 TODAY: <b>'+n+' race'+(n===1?'':'s')+'</b>'+(n>=5?' — full session 🔥':n?' — keep rolling':' — first pass starts it')+'</div>'; }
 function consistencyHTML(){ var a=lifeAvg(),sd=lifeSd(); if(!a) return "";
  return '<div class="cy-note">🎯 LIFETIME CONSISTENCY: avg <b>'+a.toFixed(2)+'s</b>'+(sd!=null?' ±'+sd.toFixed(3)+'s':'')+(sd!=null&&sd<0.15?' — BRACKET MACHINE 🎯':'')+'</div>'; }
-function loop5HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v1549, still rolling.</div>'; }
+function loop5HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v1561, still rolling.</div>'; }
 /* v245 PASS LOG — last six slips + consistency, because brackets are won on repeatability */
 function passLogHTML(){
  var log=S.passLog||[];
@@ -3638,10 +3638,39 @@ function photoFinishHTML(){ var t=photoFinish(),body;
  '<div class="cy-note" id="cy-photofinish-msg" aria-live="polite"></div>'; }
 function batch1549HTML(){ return photoFinishHTML(); }
 
+/* v1550-v1561 PEAK HOUR — your busiest clock hour vs every other hour you race */
+function peakHour(){ var log=(S.passLog||[]).filter(function(r){return isFinite(r.et)&&r.et>0&&isFinite(r.ts);});
+ var by={}; log.forEach(function(r){ var h=new Date(r.ts).getHours(); (by[h]=by[h]||[]).push(r); });
+ var peakH=null; Object.keys(by).forEach(function(h){ if(peakH===null||by[h].length>by[peakH].length) peakH=h; });
+ if(peakH===null) return null;
+ var peak=by[peakH],rest=[],bestPeak=null;
+ peak.forEach(function(r){ if(!bestPeak||r.et<bestPeak.et)bestPeak=r; });
+ log.forEach(function(r){ if(String(new Date(r.ts).getHours())!==String(peakH)) rest.push(r); });
+ if(peak.length<3||rest.length<3) return null;
+ function side(a){var w=a.filter(function(r){return r.win;}).length;return{n:a.length,wins:w,winPct:w/a.length*100,avgEt:a.reduce(function(x,r){return x+r.et;},0)/a.length,best:Math.min.apply(null,a.map(function(r){return r.et;}))};}
+ var A=side(peak),B=side(rest),edge=A.winPct-B.winPct,h12=((+peakH+11)%12)+1,ampm=(+peakH)<12?"AM":"PM";
+ var verdict=edge>=15?"\u{1F525} Peak-hour racer \u2014 your busiest hour wins "+Math.round(A.winPct)+"% vs "+Math.round(B.winPct)+"% elsewhere. Book your races there."
+  :edge<=-15?"\u{1F525} Off-peak racer \u2014 other hours win "+Math.round(B.winPct)+"% vs "+Math.round(A.winPct)+"% at peak. Spread the sessions out."
+  :"\u2696\uFE0F No peak-hour effect \u2014 peak "+Math.round(A.winPct)+"%, other hours "+Math.round(B.winPct)+"%. The clock is not deciding it.";
+ return {peak:A,rest:B,edge:edge,hour:h12+" "+ampm,bestCar:bestPeak?(bestPeak.car||""):"",verdict:verdict}; }
+function peakHourText(){ var t=peakHour();
+ if(!t) return "SPOOL CLUB PEAK HOUR\nLog passes across more hours, and your peak-hour record appears.\nRace me: spoolclubcars.com";
+ return "SPOOL CLUB PEAK HOUR\nPeak hour ("+t.hour+"): "+Math.round(t.peak.winPct)+"% wins ("+t.peak.wins+" of "+t.peak.n+") \u00B7 other hours: "+Math.round(t.rest.winPct)+"% ("+t.rest.wins+" of "+t.rest.n+")\n"+t.verdict+"\nRace me: spoolclubcars.com"; }
+function peakHourHTML(){ var t=peakHour(),body;
+ if(!t) body='<div class="cy-note">Log passes across more hours — this card finds your busiest clock hour and grades it.</div>';
+ else body='<div class="cy-note">\u{1F525} Peak hour ('+esc(t.hour)+'): <b>'+Math.round(t.peak.winPct)+'% wins</b> ('+t.peak.wins+' of '+t.peak.n+(t.bestCar?', best in '+esc(t.bestCar):'')+'), avg '+t.peak.avgEt.toFixed(2)+'s, best '+t.peak.best.toFixed(2)+'s.</div>'+
+  '<div class="cy-note">\u{1F525} Other hours: <b>'+Math.round(t.rest.winPct)+'% wins</b> ('+t.rest.wins+' of '+t.rest.n+'), avg '+t.rest.avgEt.toFixed(2)+'s, best '+t.rest.best.toFixed(2)+'s \u00B7 peak edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, grouped by your local clock hour.</div>';
+ return '<hr style="border-color:#ffd54f;margin:14px 0"><div class="cy-h" style="color:#ffd54f">\u{1F525} PEAK HOUR</div>'+body+
+ '<button type="button" id="cy-peakhour-copy">COPY PEAK HOUR</button>'+
+ '<button type="button" class="cy-go" id="cy-peakhour-race">\u{1F3C1} RACE THE PEAK</button>'+
+ '<div class="cy-note" id="cy-peakhour-msg" aria-live="polite"></div>'; }
+function batch1561HTML(){ return peakHourHTML(); }
+
 function cardHTML(){
  if(S.focus) return navHTML()+raceNightHTML()+nextHTML()+tonightHTML()+ladderHTML()+lifeHTML()+dailyGoalHTML()+focusHTML()+keysHTML()+loop5HTML();
  if(S.compact) return navHTML()+sec("ladder",tonightHTML()+ladderHTML())+lifeHTML()+todayHTML()+dailyGoalHTML()+bragHTML()+'<div class="cy-note">Compact mode — full card is one tap up top.</div>';
- return navHTML()+sec("look",themeHTML()+voteHTML())+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+sec("train",ttHTML()+dialHTML()+shiftHTML()+nitroHTML()+burnoutHTML())+sec("crew",crewHTML())+sec("wall",trophyHTML()+missionHTML()+goalsHTML()+milestoneHTML()+checkinHTML()+winnerHTML())+sec("log",passLogHTML()+rivalryHTML()+pbHTML()+weekHTML())+sec("coach",coachHTML()+calloutHTML()+predictHTML()+rematchHTML())+sec("ladder",ladderHTML()+tonightHTML()+fridayHTML())+nextHTML()+trackHTML()+chaseHTML()+chantHTML()+respectHTML()+coinHTML()+distHTML()+gradeHTML()+spotHTML()+calmHTML()+oathHTML()+qualHTML()+trapHTML()+planHTML()+formHTML()+momentumHTML()+pickHTML()+noteHTML()+focusHTML()+exportHTML()+resetHTML()+reactHTML()+winRateHTML()+scoutHTML()+spreadHTML()+trapTrendHTML()+rotationHTML()+owlHTML()+comebackHTML()+bestPassHTML()+pledgeHTML()+keysHTML()+photoHTML()+shiftGradeHTML()+burnGradeHTML()+nitroGradeHTML()+dialRecHTML()+loyaltyHTML()+streakHTML()+respect2HTML()+rematch2HTML()+targetHTML()+lifeHTML()+todayHTML()+consistencyHTML()+batch1513HTML()+batch1525HTML()+batch1537HTML()+batch1549HTML()+foldHTML("deep","📊 DEEP STATS — TAP TO OPEN",batch1501HTML()+batch1489HTML()+batch1477HTML()+batch1465HTML()+batch1453HTML()+batch1441HTML()+batch1429HTML()+batch1417HTML()+batch1405HTML()+batch1393HTML()+batch1381HTML()+batch1369HTML()+batch1357HTML()+batch1345HTML()+batch1333HTML()+batch1321HTML()+batch1309HTML()+batch1297HTML()+batch1285HTML()+batch1273HTML()+batch1261HTML()+batch1249HTML()+batch1237HTML()+batch1225HTML()+batch1213HTML()+batch1201HTML()+batch1189HTML()+batch1177HTML()+batch1165HTML()+batch1141HTML()+batch1153HTML()+batch1129HTML()+batch1117HTML()+batch1093HTML()+batch1105HTML()+batch1069HTML()+batch1081HTML()+batch1045HTML()+batch1057HTML()+batch1021HTML()+batch1033HTML()+batch997HTML()+batch1009HTML()+batch973HTML()+batch985HTML()+batch925HTML()+batch937HTML()+batch949HTML()+batch961HTML()+batch817HTML()+batch829HTML()+batch841HTML()+batch853HTML()+batch865HTML()+batch877HTML()+batch889HTML()+batch901HTML()+batch913HTML()+batch697HTML()+batch709HTML()+batch721HTML()+batch733HTML()+batch745HTML()+batch757HTML()+batch769HTML()+batch781HTML()+batch793HTML()+batch805HTML()+batch565HTML()+batch577HTML()+batch589HTML()+batch601HTML()+batch613HTML()+batch625HTML()+batch637HTML()+batch649HTML()+batch661HTML()+batch673HTML()+batch685HTML()+batch349HTML()+batch361HTML()+batch373HTML()+batch385HTML()+batch409HTML()+batch433HTML()+batch445HTML()+sessionWLHTML()+batch457HTML()+batch469HTML()+batch481HTML()+batch493HTML()+batch505HTML()+batch517HTML()+batch529HTML()+batch541HTML()+batch553HTML())+loop5HTML()+bigTextHTML()+bragHTML(); }
+ return navHTML()+sec("look",themeHTML()+voteHTML())+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+sec("train",ttHTML()+dialHTML()+shiftHTML()+nitroHTML()+burnoutHTML())+sec("crew",crewHTML())+sec("wall",trophyHTML()+missionHTML()+goalsHTML()+milestoneHTML()+checkinHTML()+winnerHTML())+sec("log",passLogHTML()+rivalryHTML()+pbHTML()+weekHTML())+sec("coach",coachHTML()+calloutHTML()+predictHTML()+rematchHTML())+sec("ladder",ladderHTML()+tonightHTML()+fridayHTML())+nextHTML()+trackHTML()+chaseHTML()+chantHTML()+respectHTML()+coinHTML()+distHTML()+gradeHTML()+spotHTML()+calmHTML()+oathHTML()+qualHTML()+trapHTML()+planHTML()+formHTML()+momentumHTML()+pickHTML()+noteHTML()+focusHTML()+exportHTML()+resetHTML()+reactHTML()+winRateHTML()+scoutHTML()+spreadHTML()+trapTrendHTML()+rotationHTML()+owlHTML()+comebackHTML()+bestPassHTML()+pledgeHTML()+keysHTML()+photoHTML()+shiftGradeHTML()+burnGradeHTML()+nitroGradeHTML()+dialRecHTML()+loyaltyHTML()+streakHTML()+respect2HTML()+rematch2HTML()+targetHTML()+lifeHTML()+todayHTML()+consistencyHTML()+batch1525HTML()+batch1537HTML()+batch1549HTML()+batch1561HTML()+foldHTML("deep","📊 DEEP STATS — TAP TO OPEN",batch1513HTML()+batch1501HTML()+batch1489HTML()+batch1477HTML()+batch1465HTML()+batch1453HTML()+batch1441HTML()+batch1429HTML()+batch1417HTML()+batch1405HTML()+batch1393HTML()+batch1381HTML()+batch1369HTML()+batch1357HTML()+batch1345HTML()+batch1333HTML()+batch1321HTML()+batch1309HTML()+batch1297HTML()+batch1285HTML()+batch1273HTML()+batch1261HTML()+batch1249HTML()+batch1237HTML()+batch1225HTML()+batch1213HTML()+batch1201HTML()+batch1189HTML()+batch1177HTML()+batch1165HTML()+batch1141HTML()+batch1153HTML()+batch1129HTML()+batch1117HTML()+batch1093HTML()+batch1105HTML()+batch1069HTML()+batch1081HTML()+batch1045HTML()+batch1057HTML()+batch1021HTML()+batch1033HTML()+batch997HTML()+batch1009HTML()+batch973HTML()+batch985HTML()+batch925HTML()+batch937HTML()+batch949HTML()+batch961HTML()+batch817HTML()+batch829HTML()+batch841HTML()+batch853HTML()+batch865HTML()+batch877HTML()+batch889HTML()+batch901HTML()+batch913HTML()+batch697HTML()+batch709HTML()+batch721HTML()+batch733HTML()+batch745HTML()+batch757HTML()+batch769HTML()+batch781HTML()+batch793HTML()+batch805HTML()+batch565HTML()+batch577HTML()+batch589HTML()+batch601HTML()+batch613HTML()+batch625HTML()+batch637HTML()+batch649HTML()+batch661HTML()+batch673HTML()+batch685HTML()+batch349HTML()+batch361HTML()+batch373HTML()+batch385HTML()+batch409HTML()+batch433HTML()+batch445HTML()+sessionWLHTML()+batch457HTML()+batch469HTML()+batch481HTML()+batch493HTML()+batch505HTML()+batch517HTML()+batch529HTML()+batch541HTML()+batch553HTML())+loop5HTML()+bigTextHTML()+bragHTML(); }
 function paintCard(force){
  var db=document.getElementById("drag-body"); if(!db) return;
  var card=document.getElementById("cy-card");
@@ -3931,6 +3960,8 @@ function paintCard(force){
    var _r=card.querySelector("#cy-staircase-race"); if(_r) _r.addEventListener("click",function(){ var db=document.getElementById("drag-body"); if(db) db.scrollIntoView({behavior:S.reduceMotion?"auto":"smooth",block:"start"}); });
    var _c=card.querySelector("#cy-photofinish-copy"); if(_c) _c.addEventListener("click",function(){ var txt=photoFinishText(),m=document.getElementById("cy-photofinish-msg"); if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){if(m)m.textContent="\u{1F4CB} Photo Finish copied, champ.";},function(){if(m)m.textContent=txt;}); else if(m)m.textContent=txt; });
    var _r=card.querySelector("#cy-photofinish-race"); if(_r) _r.addEventListener("click",function(){ var db=document.getElementById("drag-body"); if(db) db.scrollIntoView({behavior:S.reduceMotion?"auto":"smooth",block:"start"}); });
+   var _c=card.querySelector("#cy-peakhour-copy"); if(_c) _c.addEventListener("click",function(){ var txt=peakHourText(),m=document.getElementById("cy-peakhour-msg"); if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){if(m)m.textContent="\u{1F4CB} Peak Hour copied, champ.";},function(){if(m)m.textContent=txt;}); else if(m)m.textContent=txt; });
+   var _r=card.querySelector("#cy-peakhour-race"); if(_r) _r.addEventListener("click",function(){ var db=document.getElementById("drag-body"); if(db) db.scrollIntoView({behavior:S.reduceMotion?"auto":"smooth",block:"start"}); });
    var nx=card.querySelector("#cy-next"); if(nx) nx.addEventListener("click",function(){ var db4=document.getElementById("drag-body"); if(db4) db4.scrollIntoView({behavior:"smooth",block:"start"}); });
    var ch=card.querySelector("#cy-chant"); if(ch) ch.addEventListener("click",function(){ S.chants=(S.chants||0)+1; save(); paintCard(true); try{ if(window.__spoolArcade&&window.__spoolArcade.chant) window.__spoolArcade.chant("win"); }catch(e){} });
    var rp=card.querySelector("#cy-respect"); if(rp) rp.addEventListener("click",function(){ S.respect=(S.respect||0)+1; save(); paintCard(true); });
@@ -3969,5 +4000,5 @@ if(!window.__cyKeys){ window.__cyKeys=true; document.addEventListener("keydown",
  else if(k==="t"){ applyTheme(THEMES[(new Date().getDate()+new Date().getMonth())%THEMES.length].id); paintCard(true); }
 }); }
 paintCard(false); setTimeout(function(){paintCard(false);},800);
-window.__spoolCycles={version:1549,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
+window.__spoolCycles={version:1561,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
 })();
