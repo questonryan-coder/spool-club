@@ -50,7 +50,7 @@ function render(msg){
   var box = el("leaderboard"); if (!box) return;
   if (!ready() || tablesReady === false) { box.innerHTML = ""; return; }
   var s = session(), signedIn = !!(s && s.user_id);
-  var h = '<div style="border:1px solid #2a3342;border-radius:12px;padding:14px;margin:14px 0;background:#11161f">';
+  var h = '<div style="border:1px solid #2a3342;border-radius:12px;padding:14px;margin:14px 0;background:rgba(17,22,31,.82)">';
   h += '<div style="font-weight:800;font-size:16px">🏆 Leaderboards · real racers</div>';
   h += '<p style="color:#9fb0c3;font-size:13px;margin:6px 0 10px">Fastest quarter-mile times from signed-in players. ' +
     '👻 Race ghost runs their recorded best pass — a replay of their pace, not a live race. ' +
@@ -75,7 +75,7 @@ function render(msg){
           (r.tech ? " · 👻 " + esc(r.tech) : "") + '</span>') + '</span>';
       if (tab === "cup") h += '<b>' + r.points + ' pts</b>';
       else h += '<span style="text-align:right;white-space:nowrap"><b>' + Number(r.et).toFixed(2) + 's</b> @ ' + Math.round(r.mph) + ' mph' +
-        (me ? "" : '<br><button class="lb-ghost" data-i="' + i + '" style="min-height:36px;margin-top:4px;padding:0 12px;border-radius:9px;cursor:pointer;font-weight:800;border:1px solid #7c4dff;background:#1d1430;color:#cdb4ff">👻 Race ghost</button>') + '</span>';
+        (me ? "" : '<br><button class="lb-ghost" data-i="' + i + '" style="min-height:36px;margin-top:4px;padding:0 12px;border-radius:9px;cursor:pointer;font-weight:800;border:1px solid #7c4dff;background:rgba(29,20,48,.82);color:#cdb4ff">👻 Race ghost</button>') + '</span>';
       h += '</div>';
     });
   }
@@ -84,7 +84,7 @@ function render(msg){
     var myName = names[s.user_id] || "";
     h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">' +
       '<input id="lb-name" maxlength="24" autocomplete="nickname" enterkeyhint="done" aria-label="Your racer name" placeholder="Your racer name" value="' + esc(myName) + '" style="flex:1;min-width:160px;min-height:44px;border-radius:10px;padding:0 12px;background:#0b0f16;color:#fff;border:1px solid #2a3342">' +
-      '<button id="lb-save-name" style="min-height:44px;padding:0 16px;border-radius:10px;background:#2f7df6;color:#fff;border:0;font-weight:700">Save name</button></div>' +
+      '<button id="lb-save-name" style="min-height:44px;padding:0 16px;border-radius:10px;background:rgba(47,125,246,.88);color:#fff;border:0;font-weight:700">Save name</button></div>' +
       '<p style="color:#9fb0c3;font-size:12.5px;margin:6px 0 0">Your best quarter posts automatically after every race. Only your racer name shows — never your email.</p>';
   } else if (!STORE) {
     h += '<p style="color:#9fb0c3;font-size:13px;margin:12px 0 0">Sign in above (☁️ Save your progress) and your times post to the board automatically.</p>';

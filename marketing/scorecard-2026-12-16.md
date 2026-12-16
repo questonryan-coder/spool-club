@@ -731,3 +731,13 @@ bracket entry, meter read, plates, dash/RPM, tree
 staging/ghost racing, SHIFT cue, 4-button deck.
 Test diag/test-v5445.js. Still not 5/5; screenshots
 gated, owner phone verdict governs.
+
+v5469 nothing blocks: VS pick/rival panels, screen-back/
+cycle/bracket buttons, cycle GO, taunt bubble arrow, and
+cloud-save/leaderboard panels were opaque; now translucent
+.82/.88 (index/cycles/pinkslip/cloudsave/leaderboard
+sources + belt, cache-bust v5469). Kept (makes sense): VS
+identity at staging, bracket/cycle entry, cloud/leaderboard
+read, plates, dash/RPM, tree staging/ghost racing, SHIFT
+cue, 4-button deck. Test diag/test-v5469.js. Still not
+5/5; screenshots gated, owner phone verdict governs.

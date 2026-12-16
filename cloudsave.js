@@ -108,7 +108,7 @@ var STORE = /[?&](store|console|xbox)=1/.test(location.search||"") || /[?&]sourc
 function render(msg){
   var box = el("cloud-save"); if (!box) return;
   var s = session();
-  var h = '<div style="border:1px solid #2a3342;border-radius:12px;padding:14px;margin:14px 0;background:#11161f">';
+  var h = '<div style="border:1px solid #2a3342;border-radius:12px;padding:14px;margin:14px 0;background:rgba(17,22,31,.82)">';
   h += '<div style="font-weight:800;font-size:16px">☁️ Save your progress</div>';
   h += '<p style="color:#9fb0c3;font-size:13.5px;margin:6px 0 10px">Your garage lives in this browser. Back it up so a new phone or a cleared cache can\'t take it.</p>';
   if (msg) h += '<p style="color:#7ee2a8;font-size:13.5px;margin:0 0 10px">' + msg + '</p>';
@@ -118,7 +118,7 @@ function render(msg){
       h += '<button id="cs-signout" style="min-height:44px;padding:0 16px;border-radius:10px">Sign out</button>';
     } else {
       h += '<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="cs-email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" aria-label="Email for cloud save sign-in link" placeholder="you@email.com" style="flex:1;min-width:200px;min-height:44px;border-radius:10px;padding:0 12px;background:#0b0f16;color:#fff;border:1px solid #2a3342">';
-      h += '<button id="cs-signin" style="min-height:44px;padding:0 16px;border-radius:10px;background:#2f7df6;color:#fff;border:0;font-weight:700">Email me a sign-in link</button></div>';
+      h += '<button id="cs-signin" style="min-height:44px;padding:0 16px;border-radius:10px;background:rgba(47,125,246,.88);color:#fff;border:0;font-weight:700">Email me a sign-in link</button></div>';
       h += '<p style="color:#9fb0c3;font-size:12.5px;margin:6px 0 0">No password. Sign in on any device and your garage follows you.</p>';
     }
   }
