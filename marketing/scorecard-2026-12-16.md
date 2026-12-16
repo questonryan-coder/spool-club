@@ -337,3 +337,11 @@ v4533 nothing blocks: announcer pill auto-clears 1.9s into racing
 fades 1.6s (pop already said it); result/staging full opacity.
 Kept (makes sense): lane plates, dash/RPM, tree staging.
 Test diag/test-v4533.js 7/7. Still not 5/5; screenshots gated.
+
+v4557 nothing blocks: reaction pill fades 2.7-3.6s into pass both
+views (result full), rear gap LENGTHS pill .88->.48, finish
+letterbox 16px/.85 -> 9px/.5, finish flash .22->.1, vignette
+.32+.16 -> .2+.07, nitro edge .22->.12, streaks capped faint,
+lane plates .90/.88 -> .82/.80. Kept (makes sense): plates,
+dash/RPM, tree staging, shift cue, dragpop transient.
+Test diag/test-v4557.js 8/8. Still not 5/5; screenshots gated.

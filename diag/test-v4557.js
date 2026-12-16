@@ -1,0 +1,11 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
+ok(sw.includes('spoolclub-v4557'),'sw v4557');
+ok((idx.match(/reaction fades/g)||[]).length>=2,'reaction fades both views');
+ok(idx.includes('gap pill translucent'),'gap pill translucent');
+ok(idx.includes('letterbox slim translucent')&&idx.includes('finish flash light'),'letterbox/flash light');
+ok(idx.includes('vignette light')&&idx.includes('nitro edge light')&&idx.includes('streaks faint'),'edges light');
+ok(idx.includes('plate translucent'),'plates translucent');
+ok(['arcade','racefs','pinkslip'].every(s=>idx.includes(s+'.js?v=4557')&&sw.includes(s+'.js?v=4557')),'cache bust');
+ok(!/pink[- ]slip/i.test(idx.replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);
