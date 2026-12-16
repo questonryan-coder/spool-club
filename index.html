@@ -851,8 +851,8 @@ body.race-fs #drag-scene{flex:1 1 auto!important}
   <div id="sting-sub" style="color:#f5c542;letter-spacing:.14em;font-size:13px;margin-top:3px">IN YOUR GARAGE</div>
  </div>
 </div>
-<script src="cars.js?v=205"></script>
-<script src="physics.js?v=205"></script>
+<script src="cars.js?v=206"></script>
+<script src="physics.js?v=206"></script>
 <script>
 (function(){
  "use strict";
@@ -1976,7 +1976,7 @@ body.race-fs #drag-scene{flex:1 1 auto!important}
   /* v190 REAR-CHASE: rear 3/4 art per machine (art/rear/<id>.webp, generated
      from owner art/specs/colors, magenta-keyed transparent). Race view uses
      rear art when loaded; side art is the instant fallback, never empty lane. */
-  function cvRearSrc(car){ return "art/rear/"+car.id+".webp?v=205"; }
+  function cvRearSrc(car){ return "art/rear/"+car.id+".webp?v=206"; }
   function cvRearImg(car){ var im=cvImg(cvRearSrc(car)); return (im.complete&&im.naturalWidth)?im:null; }
   // Paint: hue-rotate ONLY saturated pixels of the car's own art — tires,
   // glass, black trim and the original wheels are never touched.
@@ -2057,7 +2057,7 @@ body.race-fs #drag-scene{flex:1 1 auto!important}
    if(shakeAmp>0.05&&!REDUCED) g.translate(Math.sin(tsec*91)*shakeAmp,Math.cos(tsec*113)*shakeAmp*0.6);
    // sky: dusk, or full night under the floodlights (Phase 2 night track)
    var night=true; /* v188 cinematic floodlit night is THE race look (concept frame): crowd walls, gantry, wet strip every race; __night toggle retired in place */
-   var _hz=Math.max(104,Math.min(H*0.44,H-150)), _vx=W*0.50; /* v203 LOW horizon, flat road perspective like concept: road lies down, never climbs to sky */
+   var _hz=Math.max(104,Math.min(H*0.44,H-150)), _vx=W*0.50; /* v206 VANISHING POINT dead center (_vx,_hz): every track line converges here, proper direction down-track like target */
    var sky=g.createLinearGradient(0,0,0,_hz);
    if(night){ sky.addColorStop(0,"#02040c"); sky.addColorStop(0.55,"#081226"); sky.addColorStop(1,"#14203c"); }
    else { sky.addColorStop(0,"#0a1430"); sky.addColorStop(0.55,"#1b2a52"); sky.addColorStop(1,"#4a3a5e"); }
@@ -2091,11 +2091,13 @@ body.race-fs #drag-scene{flex:1 1 auto!important}
       floodlight tower pairs, truss gantry arch with logo plate over the
       strip (tree DOM sits center in front of it), orange cones.
       Draw-only; physics/controls untouched. */
-   function _roadHalf(_y){ var _t=Math.max(0,Math.min(1,(_y-_hz)/Math.max(1,H-_hz))); return W*(0.20+0.34*Math.pow(_t,0.9)); } /* v203 flatter trapezoid */
+   function _roadHalf(_y){ var _t=Math.max(0,Math.min(1,(_y-_hz)/Math.max(1,H-_hz))); return W*(0.035+0.505*Math.pow(_t,1.12)); } /* v206 true vanishing: road 7% wide at VP, 108% at camera */
+   function _laneCx(_y,_sd){ return _vx+_sd*_roadHalf(_y)*0.48; } /* v206 lane centers project to VP */
+   function _projX(_y,_f){ return _vx+_f*_roadHalf(_y); } /* f=-1..1 across road, all converge to VP */
    function _quad(_x1,_y1,_x2,_y2,_x3,_y3,_x4,_y4,_fill){ g.fillStyle=_fill; g.beginPath(); g.moveTo(_x1,_y1); g.lineTo(_x2,_y2); g.lineTo(_x3,_y3); g.lineTo(_x4,_y4); g.closePath(); g.fill(); }
    // --- crowd grandstands: tiered stands receding both sides ---
    [-1,1].forEach(function(_sd){
-    var _topY=62, _inX=_vx+_sd*W*0.20, _outX=_sd<0?0:W; /* v203 stands fill side walls, no hard split edge */
+    var _topY=62, _inX=_vx+_sd*W*0.085, _outX=_sd<0?0:W; /* v206 stands converge to VP */ /* v203 stands fill side walls, no hard split edge */
     g.save(); g.beginPath();
     g.moveTo(_outX,_topY); g.lineTo(_inX,_hz-10); g.lineTo(_inX,_hz-2); g.lineTo(_outX,H-24); g.closePath(); g.clip();
     g.fillStyle="#0a0f1c"; g.fillRect(Math.min(_outX,_inX),_topY,Math.abs(_inX-_outX),H-_topY);
@@ -2117,7 +2119,7 @@ body.race-fs #drag-scene{flex:1 1 auto!important}
      g.fillText(_sd<0?"SPOOL":"CLUB",_bbx+_bbw/2,_bby+10.5); g.textAlign="left"; }
    });
    // --- floodlight tower pairs receding + cones ---
-   for(var _fp=0;_fp<3;_fp++){ var _ft2=_fp/2, _fy2=_hz-58+_ft2*26, _fxo=W*(0.20+_ft2*0.20);
+   for(var _fp=0;_fp<3;_fp++){ var _ft2=_fp/2, _fy2=_hz-64+_ft2*34, _fxo=W*(0.11+_ft2*0.27); /* v206 tower pairs recede to VP */
     [-1,1].forEach(function(_sd){ var _fx=_vx+_sd*_fxo;
      var _cone=g.createLinearGradient(_fx,_fy2,_vx+_sd*W*0.10,H);
      _cone.addColorStop(0,"rgba(255,244,205,.17)"); _cone.addColorStop(1,"rgba(255,244,205,0)");
@@ -2135,18 +2137,16 @@ body.race-fs #drag-scene{flex:1 1 auto!important}
    _road.addColorStop(0,"#232d40"); _road.addColorStop(0.4,"#161d2b"); _road.addColorStop(1,"#0a0e16");
    _quad(_vx-_roadHalf(_hz),_hz,_vx+_roadHalf(_hz),_hz,_vx+_roadHalf(H),H,_vx-_roadHalf(H),H,_road);
    // rubbered-in launch strips, both lanes
-   [-0.24,0.24].forEach(function(_lc){
-    [-0.045,0.045].forEach(function(_lo){
-     _quad(_vx+W*(_lc*0.35+_lo*0.4),_hz,_vx+W*(_lc*0.35+_lo*0.4+0.018),_hz,
-           _vx+W*(_lc+_lo+0.035),H,_vx+W*(_lc+_lo-0.035),H,"rgba(5,6,9,.55)"); }); });
+   [-1,1].forEach(function(_sd){ [-0.17,0.17].forEach(function(_lo){ var _f=_sd*0.48+_lo;
+     _quad(_projX(_hz,_f-0.035),_hz,_projX(_hz,_f+0.035),_hz,_projX(H,_f+0.055),H,_projX(H,_f-0.055),H,"rgba(5,6,9,.55)"); }); }); /* v206 rubber strips under each lane, to VP */
    // wet sheen + floodlight reflection streaks smearing toward camera
    var _sheen=g.createLinearGradient(0,_hz,0,H);
    _sheen.addColorStop(0,"rgba(170,205,255,.22)"); _sheen.addColorStop(1,"rgba(170,205,255,.03)");
-   _quad(_vx-W*0.05,_hz,_vx+W*0.05,_hz,_vx+W*0.24,H,_vx-W*0.24,H,_sheen);
+   _quad(_projX(_hz,-0.4),_hz,_projX(_hz,0.4),_hz,_projX(H,0.45),H,_projX(H,-0.45),H,_sheen);
    if(!REDUCED){ [-0.30,-0.12,0.12,0.30].forEach(function(_lo,_i2){
      var _st=g.createLinearGradient(0,_hz,0,H);
      _st.addColorStop(0,"rgba(255,240,200,.20)"); _st.addColorStop(1,"rgba(255,240,200,0)");
-     _quad(_vx+W*_lo*0.35,_hz,_vx+W*_lo*0.35+3,_hz,_vx+W*_lo+9,H,_vx+W*_lo-9,H,_st); });
+     _quad(_projX(_hz,_lo*1.7),_hz,_projX(_hz,_lo*1.7)+2,_hz,_vx+W*_lo+9,H,_vx+W*_lo-9,H,_st); }); /* v206 streaks converge VP */
     // transverse speed stripes rushing toward camera (rate = real speed)
     var _sp=(px*ppm*0.9)%1;
     for(var _ts=0;_ts<7;_ts++){ var _tf=((_ts/7)+_sp/7)%1, _ty3=_hz+Math.pow(_tf,1.7)*(H-_hz), _tw2=_roadHalf(_ty3)*2;
@@ -2157,7 +2157,8 @@ body.race-fs #drag-scene{flex:1 1 auto!important}
    [[-1,"rgba(235,240,248,.65)"],[1,"rgba(235,240,248,.65)"]].forEach(function(_ln){
     g.strokeStyle=_ln[1]; g.beginPath();
     g.moveTo(_vx+_ln[0]*_roadHalf(_hz),_hz); g.lineTo(_vx+_ln[0]*_roadHalf(H),H); g.stroke(); });
-   _quad(_vx-3,_hz,_vx+3,_hz,_vx+W*0.016,H,_vx-W*0.016,H,"rgba(24,30,44,.96)");
+   [-0.96,-0.04,0.04,0.96].forEach(function(_f){ g.strokeStyle=_f<0&&_f>-0.1||_f>0&&_f<0.1?"rgba(245,197,66,.75)":"rgba(235,240,248,.55)"; g.lineWidth=2; g.beginPath(); g.moveTo(_projX(_hz,_f),_hz); g.lineTo(_projX(H,_f),H); g.stroke(); }); /* v206 all lane lines to VP */
+   _quad(_vx-2,_hz,_vx+2,_hz,_vx+W*0.016,H,_vx-W*0.016,H,"rgba(24,30,44,.96)");
    g.strokeStyle="rgba(245,197,66,.85)"; g.lineWidth=2; g.beginPath();
    g.moveTo(_vx,_hz); g.lineTo(_vx,H); g.stroke();
    // --- barrier walls: SPOOL CLUB / checkered boards receding ---
@@ -2191,7 +2192,7 @@ body.race-fs #drag-scene{flex:1 1 auto!important}
      g.fillStyle="#fff"; g.fillRect(_cx4-_cs*0.30,_cy4-_cs*0.72,_cs*0.60,_cs*0.22); }
    });
    // --- truss gantry arch over strip, logo plate, checkered caps ---
-   var _gw=W*0.46, _gx=_vx-_gw/2, _gy=_hz-46;
+   var _gw=Math.min(W*0.40,340), _gx=_vx-_gw/2, _gy=_hz-46; /* v206 gantry centered on VP */
    g.fillStyle="#232c40"; g.fillRect(_gx,_gy,6,_hz-_gy+8); g.fillRect(_gx+_gw-6,_gy,6,_hz-_gy+8);
    g.strokeStyle="rgba(160,180,210,.55)"; g.lineWidth=1.6;
    for(var _tb=0;_tb<8;_tb++){ var _tx2=_gx+_tb*_gw/8;
@@ -2224,8 +2225,8 @@ body.race-fs #drag-scene{flex:1 1 auto!important}
    if(px<30){ g.fillStyle="rgba(255,255,255,"+(0.75*(1-px/30)).toFixed(3)+")";
     g.fillRect(_vx-_roadHalf(_carBaseY+6),_carBaseY+6,_roadHalf(_carBaseY+6)*2,3); } /* start line transverse under cars */
    if(P&&P.launched&&simT<2.2) cvSkid=Math.min(px,26);
-   if(cvSkid>0.5){ [-0.30,-0.18].forEach(function(_lo){
-     _quad(_vx+W*_lo*0.35,_hz+8,_vx+W*_lo*0.35+3,_hz+8,_vx+W*_lo+7,_carBaseY+4,_vx+W*_lo-7,_carBaseY+4,"rgba(8,8,10,.5)"); }); }
+   if(cvSkid>0.5){ [-0.65,-0.31].forEach(function(_f){
+     _quad(_projX(_hz+8,_f),_hz+8,_projX(_hz+8,_f)+3,_hz+8,_projX(_carBaseY+4,_f)+7,_carBaseY+4,_projX(_carBaseY+4,_f)-7,_carBaseY+4,"rgba(8,8,10,.5)"); }); } /* v206 skids in lane 1 to VP */
    // cars
    function drawCar(car,wx,baseY,w,alpha,isYou,isGhost,laneCx){ /* v201 laneCx: explicit rear-chase lane center, never side-view anchor+offset */
     var rearLoaded=!!cvRearImg(car);
@@ -2319,10 +2320,10 @@ body.race-fs #drag-scene{flex:1 1 auto!important}
       width both lanes at same beam; depth only from real gap: ahead rival
       shrinks + rises + moves toward vanishing point, behind rival capped
       by lane containment. */
-   var _baseW=Math.min(W*(tallScene?0.42:0.38),360);
-   var youW=_baseW, rivW=_baseW; /* v201 equal scale same beam, no disp lie */
+   var _baseW=Math.min(_roadHalf(_carBaseY)*(tallScene?0.80:0.72),W*(tallScene?0.42:0.36),360); /* v206 car = 72% of its lane at beam, target proportion */
+   var youW=_baseW, rivW=_baseW; /* equal scale same beam */
    var _sway=REDUCED?0:Math.sin(tsec*0.7)*W*0.004*(racingNow?1:0.4);
-   var youCx=W*0.26+_sway, rivCx0=W*0.74+_sway;
+   var youCx=_laneCx(_carBaseY,-1)+_sway, rivCx0=_laneCx(_carBaseY,1)+_sway; /* v206 Lane1 left Lane2 right, projected to VP */
    var _rel=(racingNow||phase==="done")?(rx-px):0;
    var _depth=Math.max(0.52,Math.min(tallScene?1.0:1.06,1-_rel*0.010));
    var rivCx=W/2+(rivCx0-W/2)*_depth, rivW2=rivW*_depth;
@@ -2803,7 +2804,7 @@ body.race-fs #drag-scene{flex:1 1 auto!important}
    h+='<div style="align-self:center;font-weight:800;font-size:17px;color:var(--mut)">VS</div>';
    h+='<div style="flex:1;background:#0d1015;border:1px solid #e5484d;border-radius:10px;padding:9px;text-align:center">'+(rival.art?'<img src="'+rival.art+'" style="width:100%;max-width:150px;border-radius:7px;margin-bottom:6px">':'<div style="font-size:34px">\u{1F697}</div>')+'<div style="font-weight:700;font-size:14.5px">'+(p2Mode==="ghost"?"👻 YOUR GHOST \u00b7 ":(p2Mode==="wager"?"🪙 CHALLENGE \u00b7 ":(p2Mode==="streak"?"🔥 STREAK \u00b7 ":(p2Mode==="reg"?"⚔️ REGULATION \u00b7 ":(p2Mode==="barn"?"🏚️ BARN RIVAL \u00b7 ":(loanerMode?"🎲 LOANER \u00b7 ":(shareMode?"👻 FRIEND GHOST \u00b7 ":(eventMode?"📅 EVENT RIVAL \u00b7 ":(cupMode?"🏆 CUP RIVAL \u00b7 ":(mkMode?"\u{1F47B} MONSTER KING \u00b7 ":(kingMode?"\u{1F451} THE KING \u00b7 ":"\u{1F7E5} ")))))))))))+esc(rival.name)+'</div><div style="font-size:12px;color:var(--mut)">'+esc(rival.engine)+'<br>'+rival.hp+' hp \u00b7 0\u201360 '+rival.zero+'s \u00b7 top '+rival.top+' mph<br>'+(rival.monster?('Concept \u00bc \u2248 '+rival.et.toFixed(2)+'s @ '+rival.trap+' mph'):('Real \u00bc \u2248 '+rivETe.toFixed(2)+'s @ '+trapEst(rival.zero)+' mph'))+(rivalWeak()?'<br><span style="color:#ffb35c">'+rivalWeak().lab+' — '+rivalWeak().desc+'</span>':'')+(rivalTuned<1?'<br>\u{1F527} TUNED rival \u2014 your mods drew a quicker car':'')+'</div></div>';
    h+='</div>';
-   h+='<div id="sky" style="position:relative;height:78px;border-radius:8px;margin-bottom:8px;overflow:hidden;background:radial-gradient(ellipse at 72% 18%,#16233f 0%,#05070d 62%);border:1px solid #232833"><span style="position:absolute;top:8px;left:12%;color:#9db8dd;font-size:10px">\u2726</span><span style="position:absolute;top:26px;left:38%;color:#5f7899;font-size:8px">\u2726</span><span style="position:absolute;top:6px;left:64%;color:#9db8dd;font-size:9px">\u2726</span><span style="position:absolute;top:30px;left:86%;color:#5f7899;font-size:8px">\u2726</span><div id="tesla-streak"></div><img loading="lazy" decoding="async" id="starman" src="art/cut/starman.webp?v=205" alt="Starman Roadster" style="position:absolute;top:4px;left:-30%;height:64px;width:auto;display:none;filter:drop-shadow(0 0 10px rgba(46,124,246,.8))"><img loading="lazy" decoding="async" id="roadster2" src="art/cut/roadster2.webp?v=205" alt="Tesla Roadster Rocket" style="position:absolute;top:4px;left:-30%;height:64px;width:auto;display:none;transform:scaleY(-1);filter:drop-shadow(0 0 10px rgba(245,166,35,.8))">'+((starman.caught||roadster.caught)?'<span style="position:absolute;right:8px;bottom:5px;font-size:10px;color:#f5c542">'+(starman.caught?"\u{1F680} STARMAN ":"")+(roadster.caught?"\u{1F6F8} ROADSTER ROCKET":"")+'IN YOUR GARAGE</span>':'')+'</div>';
+   h+='<div id="sky" style="position:relative;height:78px;border-radius:8px;margin-bottom:8px;overflow:hidden;background:radial-gradient(ellipse at 72% 18%,#16233f 0%,#05070d 62%);border:1px solid #232833"><span style="position:absolute;top:8px;left:12%;color:#9db8dd;font-size:10px">\u2726</span><span style="position:absolute;top:26px;left:38%;color:#5f7899;font-size:8px">\u2726</span><span style="position:absolute;top:6px;left:64%;color:#9db8dd;font-size:9px">\u2726</span><span style="position:absolute;top:30px;left:86%;color:#5f7899;font-size:8px">\u2726</span><div id="tesla-streak"></div><img loading="lazy" decoding="async" id="starman" src="art/cut/starman.webp?v=206" alt="Starman Roadster" style="position:absolute;top:4px;left:-30%;height:64px;width:auto;display:none;filter:drop-shadow(0 0 10px rgba(46,124,246,.8))"><img loading="lazy" decoding="async" id="roadster2" src="art/cut/roadster2.webp?v=206" alt="Tesla Roadster Rocket" style="position:absolute;top:4px;left:-30%;height:64px;width:auto;display:none;transform:scaleY(-1);filter:drop-shadow(0 0 10px rgba(245,166,35,.8))">'+((starman.caught||roadster.caught)?'<span style="position:absolute;right:8px;bottom:5px;font-size:10px;color:#f5c542">'+(starman.caught?"\u{1F680} STARMAN ":"")+(roadster.caught?"\u{1F6F8} ROADSTER ROCKET":"")+'IN YOUR GARAGE</span>':'')+'</div>';
    h+='<div style="text-align:center;font-size:13.5px;color:var(--mut)">YOUR CAR \u00b7 '+gearsFor(pick)+' GEARS \u00b7 '+distLab()+'</div>';
    h+='<div style="text-align:center;font-size:12.5px;color:var(--mut);margin:2px 0 8px">'+TRACK_TXT[trackToday]+'</div>';
    h+='<select id="drag-car" aria-label="Choose your drag car" style="width:100%;margin:6px 0 12px;padding:11px;border-radius:10px;background:#0d1015;color:#e8ecf1;border:1px solid #232833;font-size:15px">'+opts+'</select>';
@@ -3334,7 +3335,7 @@ body.race-fs #drag-scene{flex:1 1 auto!important}
    var d=document.createElement("div");
    d.id="roadster-card";
    d.style.cssText="margin-top:12px;background:#0d1015;border:1px solid #f5c542;border-radius:12px;padding:12px;text-align:center";
-   d.innerHTML='<img src="art/cut/roadster2.webp?v=205" style="width:100%;max-width:340px;margin-bottom:8px;transform:scaleY(-1)"><div style="font-weight:800;font-size:16px">\u{1F6F8} TESLA ROADSTER ROCKET</div><div style="font-size:12.5px;color:var(--mut)">HOVER CLASS \u00b7 EASTER EGG TROPHY<br>Turbos: NONE \u00b7 ROCKET trim: 1 seat, invite-only \u00b7 0\u201360 target under 0.59s claimed \u00b7 Full-perimeter thrusters, 600L tank \u00b7 Top speed above 230 mph claimed \u00b7 Range 310\u2013320 mi est.<br>Trim ladder: Performance under 1.6s, no thrusters \u00b7 Thrust under 0.9s, rear thrusters 200L \u00b7 Rocket under 0.59s, 600L<br>Caught flying upside down \u00b7 caught '+(roadster.caughtOn||"")+'</div>';
+   d.innerHTML='<img src="art/cut/roadster2.webp?v=206" style="width:100%;max-width:340px;margin-bottom:8px;transform:scaleY(-1)"><div style="font-weight:800;font-size:16px">\u{1F6F8} TESLA ROADSTER ROCKET</div><div style="font-size:12.5px;color:var(--mut)">HOVER CLASS \u00b7 EASTER EGG TROPHY<br>Turbos: NONE \u00b7 ROCKET trim: 1 seat, invite-only \u00b7 0\u201360 target under 0.59s claimed \u00b7 Full-perimeter thrusters, 600L tank \u00b7 Top speed above 230 mph claimed \u00b7 Range 310\u2013320 mi est.<br>Trim ladder: Performance under 1.6s, no thrusters \u00b7 Thrust under 0.9s, rear thrusters 200L \u00b7 Rocket under 0.59s, 600L<br>Caught flying upside down \u00b7 caught '+(roadster.caughtOn||"")+'</div>';
    var anchor=el("starman-card")||g;
    anchor.parentNode.insertBefore(d,anchor.nextSibling);
   }
@@ -3872,7 +3873,7 @@ body.race-fs #drag-scene{flex:1 1 auto!important}
 
 <script>
 // PWA: service worker + install prompt
-if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=205").then(function(r){r.update();}).catch(function(){}); }); }
+if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=206").then(function(r){r.update();}).catch(function(){}); }); }
 var deferredPrompt = null;
 window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredPrompt = e; var b = document.getElementById("install-btn"); if (b) b.style.display = "inline-block"; });
 window.addEventListener("appinstalled", function(){ var b = document.getElementById("install-btn"); if (b) b.style.display = "none"; });
@@ -3884,17 +3885,17 @@ document.addEventListener("DOMContentLoaded", function(){
   if (isIOS && !standalone) { var h = document.getElementById("ios-hint"); if (h) h.style.display = "block"; }
 });
 </script>
-<script src="cloudsave.js?v=205"></script>
-<script src="leaderboard.js?v=205"></script>
-<script src="attract.js?v=205"></script>
-<script src="polish.js?v=205"></script>
-<script src="racefs.js?v=205"></script>
-<script src="xbox.js?v=205"></script>
-<script src="music.js?v=205"></script>
-<script src="sfx.js?v=205"></script>
-<script src="device.js?v=205"></script>
-<script src="store.js?v=205"></script>
-<script src="panel.js?v=205"></script>
-<script src="showroom.js?v=205"></script>
+<script src="cloudsave.js?v=206"></script>
+<script src="leaderboard.js?v=206"></script>
+<script src="attract.js?v=206"></script>
+<script src="polish.js?v=206"></script>
+<script src="racefs.js?v=206"></script>
+<script src="xbox.js?v=206"></script>
+<script src="music.js?v=206"></script>
+<script src="sfx.js?v=206"></script>
+<script src="device.js?v=206"></script>
+<script src="store.js?v=206"></script>
+<script src="panel.js?v=206"></script>
+<script src="showroom.js?v=206"></script>
 </body>
 </html>
