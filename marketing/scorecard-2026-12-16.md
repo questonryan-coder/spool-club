@@ -67,3 +67,14 @@ themes/BPM, next target), show-mode trophy shelf persists best
 judged car, last "slips" talk line cleaned. Test diag/test-v3741.js
 9/9. Scores unchanged without owner phone verdict; screenshot
 manifest remains OWED, not replaced, per owner law.
+
+## v3765 banner/slip definitive — still NOT 5/5
+Recapture: turbo-O PASS, Crew Bracket PASS, CONTINUE PASS, timeslip
+reachable caveat, banner still overlapped by lane plates FAIL.
+Fixes: banner width now = actual gap between lane plates (same plate
+formula), positioned below plate bottom, shortened to text-only under
+320px, yields entirely if gap <170px or no vertical room above barrier.
+Fullscreen slip: centered panel, compact slip/detail/button rows,
+overflow hidden (no scroll dependence), zoom tiers for short landscape
+(.72) and portrait (.86). Crew board rows now carry signature/style/
+scouted weakness. Awaiting recapture + owner phone; screenshots gated.
