@@ -1,0 +1,16 @@
+const fs=require('fs');let n=0,f=0;const a=(c,m)=>{n++;if(!c){f++;console.log('FAIL',m)}};
+const h=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
+a(sw.includes('spoolclub-v180'),'SW v180');
+a(!h.includes('?v=179')&&h.includes('cars.js?v=180'),'cache-bust');
+a(h.includes('TESLA_MPH={starman:847,roadster:912}'),'both >800mph');
+a(h.includes('teslaFly(img,"starman")')&&h.includes('teslaFly(img,"roadster")'),'both fly');
+a(h.includes('cross=850')&&h.includes('cubic-bezier(.5,0,1,.4)'),'fast accelerating crossing');
+a(h.includes('total=2400')&&h.includes('warn=650'),'fair 2.4s chord window');
+a(h.includes('tesla-blur')&&h.includes('blur(1.6px)'),'motion blur');
+a(h.includes('id="tesla-streak"')&&h.includes('id="tesla-speed"'),'streak+readout');
+a(h.includes('SONIC BOOM')&&h.includes('sonic-shake'),'sonic feel');
+a(h.includes('starman.races%2===0'),'starman appears every 2nd');
+a(h.includes('var go=true; /* v180 stage2+3'),'roadster appears every race');
+a(h.includes('transform:scaleY(-1)'),'roadster upside down nose-right');
+a(!/> \/\*/.test(h),'no leaked comments');
+console.log((n-f)+'/'+n+' v180 tests pass');process.exit(f?1:0);
