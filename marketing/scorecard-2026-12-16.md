@@ -576,3 +576,13 @@ garage, attract idle, pad pill off-race, plates read,
 dash/RPM, tree staging, SHIFT cue, 4-button deck. Test
 diag/test-v5109.js 15/15. Still not 5/5; screenshots
 gated, owner phone verdict governs.
+
+v5133 nothing blocks: result exit (.92), timeslip paper
+(opaque #f4f1e8), intro shade (.78) + press-start (opaque
+blue), rocket demo banner (opaque) audited. Now all
+translucent slim (index belt + source). Kept (makes sense):
+result exit corner, slip read, press-start entry, demo
+banner at staging, plates read, dash/RPM, tree staging,
+SHIFT cue, 4-button deck. Test diag/test-v5133.js 13/13.
+Still not 5/5; screenshots gated, owner phone verdict
+governs.

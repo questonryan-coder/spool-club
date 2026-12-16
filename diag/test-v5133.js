@@ -1,0 +1,16 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
+ok(sw.includes('spoolclub-v5133'),'sw v5133');
+ok(idx.includes('v5133 nothing blocks: result exit'),'index belt');
+ok(idx.includes('#result-exit{background:rgba(13,16,21,.62)!important}'),'result exit translucent');
+ok(idx.includes('.timeslip{background:rgba(244,241,232,.92)!important'),'timeslip translucent');
+ok(idx.includes('#intro .shade{background:linear-gradient(180deg,rgba(5,7,10,.18),rgba(5,7,10,.62))!important}'),'intro shade translucent');
+ok(idx.includes('#enter-btn{background:linear-gradient(180deg,rgba(93,177,255,.88),rgba(22,99,199,.88))!important'),'press-start translucent');
+ok(idx.includes('#rocket-demo-banner{background:linear-gradient(180deg,rgba(42,33,3,.82),rgba(13,16,21,.78))!important}'),'rocket demo translucent');
+ok(idx.includes('v5133 result exit translucent slim'),'result exit source');
+ok(idx.includes('v5133 timeslip paper translucent slim'),'timeslip source');
+ok(idx.includes('v5133 intro shade translucent slim'),'intro source');
+ok(idx.includes('#46536d')&&!idx.includes('#51336d'),'flood pole intact');
+ok(idx.includes('body.race-running #drag-scene>div:has(>#dt1){opacity:.16!important'),'tree ghost retained');
+ok(!/pink[- ]slip/i.test(idx.replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);
