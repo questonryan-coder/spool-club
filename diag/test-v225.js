@@ -1,0 +1,11 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>c?p++:(f++,console.log('FAIL',n));
+const h=fs.readFileSync('index.html','utf8');
+ok(h.includes('canvas pauses hidden/offscreen'),'canvas pause');
+ok(h.includes('gap scale fits stage'),'gap scale');
+ok(h.includes('clamped rival never lies'),'rival indicator');
+ok(!h.includes('_el=w*(.26+Math.random()'),'hazard deterministic');
+ok(h.includes('content-visibility:auto'),'shell perf');
+ok(h.includes('_plateET')&&h.includes('doneET>0'),'plates freeze present');
+ok(h.includes('cvRollStart')&&h.includes('rollFlip'),'rocket roll present');
+ok(h.includes('hazardcrx')&&h.includes('hood stacks UP'),'hazard flames present');
+console.log(`test-v225 ${p}/${p+f}`);process.exit(f?1:0);

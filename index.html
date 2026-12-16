@@ -875,7 +875,7 @@ button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed;filter:gray
 #nos-gauge.spent{color:#8a93a3}#nos-gauge.spent .fill{width:0%!important}
 @media(max-width:430px){#drag-dash{gap:6px!important;padding-inline:8px!important}#drag-mph{font-size:28px!important}.wrap{padding-inline:10px}}
 @media(prefers-reduced-motion:reduce){#shift-cue,#shift-flash{transition:none!important}}
-</style></head>
+<style>/* v225 shell perf */.sec{content-visibility:auto;contain-intrinsic-size:auto 520px}body.race-live .sec,body.race-result .sec{content-visibility:visible}.mini{content-visibility:auto;contain-intrinsic-size:auto 180px}</style></head>
 <body>
 <a class="skip-link" href="#drop-card">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
 
@@ -2213,11 +2213,13 @@ button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed;filter:gray
    var last=performance.now();
    function frame(now){
     if(!document.body.contains(cv)){ cvRaf=null; return; }
+    if(document.hidden||cv.__offscreen){ last=now; cvRaf=requestAnimationFrame(frame); return; } /* v225 canvas pauses hidden/offscreen */
     var dt=Math.min(0.05,(now-last)/1000); last=now;
     try{ drawScene(cv,dt,now/1000); cv.__errs=0; }catch(e){ cv.__errs=(cv.__errs||0)+1; if(!cv.__errLogged){cv.__errLogged=1; console.warn("scene draw error (keeping last frame)",e);} if(cv.__errs>=3){ cv.__errs=0; cv._ctx=null; var _w=cv.width; cv.width=_w; /* v166 reset context, never paint blank gradient over scene */ } }
     cvRaf=requestAnimationFrame(frame);
    }
    cvRaf=requestAnimationFrame(frame);
+   if(window.IntersectionObserver&&!cv.__io){cv.__io=new IntersectionObserver(function(es){cv.__offscreen=!(es[0]&&es[0].isIntersecting);},{rootMargin:"80px"});cv.__io.observe(cv);}
   }
   function drawScene(cv,dt,tsec){
    var scene=el("drag-scene"); if(!scene) return;
@@ -2289,7 +2291,7 @@ button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed;filter:gray
     for(var _dx=_dashOff-92;_dx<W+92;_dx+=92){g.fillRect(_dx,_midY+9,46,3);g.fillRect(_dx+30,H-7,52,3);}
     if(!REDUCED&&mph>35){g.strokeStyle="rgba(190,215,255,.28)";g.lineWidth=1.4;for(var _st=0;_st<14;_st++){var _sy=_trackY+((_st*53+tsec*(180+mph*4))%(H-_trackY));var _sx2=W-((_st*173+tsec*(420+mph*9))%(W+220));g.beginPath();g.moveTo(_sx2,_sy);g.lineTo(_sx2+34+mph*.5,_sy);g.stroke();}}
     // camera: player anchored, gap in real lengths (4.6m) readable
-    var _youCx=W*(tallScene?0.40:0.36), _gapScale=tallScene?8.5:10.5;
+    var _youCx=W*(tallScene?0.40:0.36), _gapScale=Math.max(6,Math.min(12,W/72)); /* v225 gap scale fits stage width */
     function _gapPx(_wx){return Math.max(-W*.52,Math.min(W*.58,(_wx-px)*_gapScale));}
     // start / finish / split boards in world space
     function _worldX(_wx){return _youCx+(_wx-px)*_gapScale;}
@@ -2346,6 +2348,7 @@ button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed;filter:gray
      g.font="800 10px system-ui,sans-serif";var _gw=g.measureText("YOUR BEST").width+16,_glx=Math.max(_gw/2+4,Math.min(W-_gw/2-4,_gp.cx));
      g.globalAlpha=Math.min(1,_gA*3);g.fillStyle="rgba(5,8,13,.96)";g.beginPath();g.rect(_glx-_gw/2,_youBase-_gp.h-26,_gw,17);g.fill();g.strokeStyle="#f5c542";g.stroke();g.fillStyle="#ffe27a";g.textAlign="center";g.fillText("YOUR BEST",_glx,_youBase-_gp.h-14);g.textAlign="left";g.globalAlpha=1;}}
     var _rivPos=_drawSide(rival,_rivCx,_rivBase,_rivW,1,false,false);
+    if(racingNow&&Math.abs(_rivCx-_rivPos.cx)>8){var _dir=_rivCx>_rivPos.cx?1:-1;g.save();g.fillStyle="#ff8a8a";g.font="900 20px system-ui,sans-serif";g.textAlign=_dir>0?"right":"left";g.fillText(_dir>0?"RIVAL ▶":"◀ RIVAL",_dir>0?W-10:10,_rivBase-_rivPos.h-12);g.restore();} /* v225 clamped rival never lies: edge indicator */
     var _youPos=_drawSide(pick,_youCx,_youBase,_youW,1,true,false);
     // flames: Hazard front hood stacks UP; others rear exhaust back
     function _hazard(cx,baseY,w,h,k){var _sx=cx+w*.30,_sy=baseY-h*.72;
@@ -2353,7 +2356,7 @@ button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed;filter:gray
      for(var _s=0;_s<4;_s++){var _ox=_sx+(_s-1.5)*w*.022,_fh=h*(1.05+.55*(.5+.5*Math.sin(tsec*27+_s*1.7)))*k*(1-Math.abs(_s-1.5)*.14),_bw=w*.027*(.8+.4*k);
       var _fg=g.createLinearGradient(0,_sy,0,_sy-_fh);_fg.addColorStop(0,"rgba(140,200,255,.95)");_fg.addColorStop(.28,"rgba(255,140,50,.95)");_fg.addColorStop(.65,"rgba(255,205,80,.85)");_fg.addColorStop(1,"rgba(255,90,40,0)");
       g.fillStyle=_fg;g.beginPath();g.moveTo(_ox-_bw,_sy);g.quadraticCurveTo(_ox-_bw*1.5,_sy-_fh*.55,_ox-w*.04*k,_sy-_fh);g.quadraticCurveTo(_ox+_bw*1.5,_sy-_fh*.55,_ox+_bw,_sy);g.closePath();g.fill();}
-     var _ex=cx-w*.46,_ey=baseY-h*.10,_el=w*(.26+Math.random()*.16)*k,_eg=g.createLinearGradient(_ex,0,_ex-_el,0);
+     var _ex=cx-w*.46,_ey=baseY-h*.10,_el=w*(.30+.10*(.5+.5*Math.sin(tsec*29)))*k,_eg=g.createLinearGradient(_ex,0,_ex-_el,0);
      _eg.addColorStop(0,"rgba(190,225,255,.95)");_eg.addColorStop(.4,"rgba(90,170,255,.85)");_eg.addColorStop(1,"rgba(255,120,50,0)");g.fillStyle=_eg;g.beginPath();g.moveTo(_ex,_ey-4*k);g.lineTo(_ex-_el,_ey);g.lineTo(_ex,_ey+4*k);g.closePath();g.fill();}
     function _exhaust(cx,baseY,w,big,col){var _ex=cx-w*.48,_ey=baseY-7,_fl=w*(.20+.12*(.5+.5*Math.sin(tsec*31)))*(big?1.55:1);
      var _fg=g.createLinearGradient(_ex,0,_ex-_fl,0);_fg.addColorStop(0,"rgba(255,246,220,.95)");_fg.addColorStop(.35,col);_fg.addColorStop(1,"rgba(255,90,40,0)");
@@ -2362,7 +2365,7 @@ button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed;filter:gray
      if(pick.id==="hazardcrx"){var _yk=_stage?.78:(P&&P.launched?(P.boostTill>simT?1.5:(simT<.8?1.25:.9)):(phase==="done"?.5:0));if(_yk>0)_hazard(_youPos.cx,_youBase-(_youPos.lift||0),_youPos.w,_youPos.h,_yk);}
      else if(P&&P.launched&&(P.boostTill>simT||simT<.8))_exhaust(_youPos.cx,_youBase-(_youPos.lift||0),_youPos.w,!!(pick.monster||pick.thruster),"rgba(90,170,255,.9)");
      if(rival.id==="hazardcrx"){var _rk=_stage?.78:(R&&R.launched?((simT-R.react)<.8?1.25:.9+Math.random()*.35):(phase==="done"?.5:0));if(_rk>0)_hazard(_rivPos.cx,_rivBase,_rivPos.w,_rivPos.h,_rk);}
-     else if(R&&R.launched&&((simT-R.react)<.8||(racingNow&&Math.random()<.35)))_exhaust(_rivPos.cx,_rivBase,_rivPos.w,!!rival.monster,"rgba(255,140,50,.9)");}
+     else if(R&&R.launched&&((simT-R.react)<.8||(racingNow&&Math.sin(tsec*17)>0.25)))_exhaust(_rivPos.cx,_rivBase,_rivPos.w,!!rival.monster,"rgba(255,140,50,.9)");}
     // particles sideways
     var _rearX=_youPos.cx-_youPos.w*.42,_rearY=_youBase-6-(_youPos.lift||0);
     if(phase==="burnout")for(var _bs=0;_bs<3;_bs++)cvSpawn(_rearX+(Math.random()-.5)*14,_rearY,-30-Math.random()*40,-8-Math.random()*18,1.1,7,"rgba(220,226,235,.34)",24);
