@@ -262,3 +262,10 @@ bumper; dual-tip/Hazard/particles raised with anchor; contact shadow
 and reflection fade narrowed clear of flame base (drawn after flame,
 were slicing it). Test diag/test-v4293.js 10/10. Recapture enlarged
 crops + owner phone owed; screenshots gated.
+
+## v4317 soft smoke + buoyancy — still NOT 5/5
+Particles were hard-edged solid circles (smoke bubbles, capture drift
+note) and gravity sank smoke into lane. Fix both draw loops
+(sideways + rear-chase): grow>0 smoke = radial gradient alpha 0 at
+edge, buoyancy vy-34/-26 rises; sparks stay solid/fall. Test
+diag/test-v4317.js 7/7. Recapture + owner phone owed; gated.

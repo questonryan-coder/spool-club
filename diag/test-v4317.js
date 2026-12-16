@@ -1,0 +1,10 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
+ok(sw.includes('spoolclub-v4317'),'sw v4317');
+ok(idx.includes('v4317 soft radial smoke alpha 0 edge'),'sideways soft smoke');
+ok(idx.includes('v4317 smoke buoyancy rises'),'smoke buoyancy');
+ok(idx.includes('v4317 rear soft radial smoke'),'rear soft smoke');
+ok(idx.includes('v4317 rear smoke buoyancy'),'rear buoyancy');
+ok((idx.match(/createRadialGradient\(_pt\.x/g)||[]).length===1,'one sideways particle gradient');
+ok(!/pink[- ]slip/i.test(idx.replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);
