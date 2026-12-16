@@ -126,7 +126,7 @@ body.race-live #drag-msg,body.race-fs #drag-msg{font-style:italic;font-weight:80
  .cyears{color:var(--mut);font-size:13px;margin-top:3px}
  .setname{display:inline-block;margin-top:10px;font-size:11px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--blue);letter-spacing:1px;text-transform:uppercase}
  .specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
- .spec{background:#0d1015;border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+ .spec{background:rgba(13,16,21,.82);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
  .spec span{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:1px;display:block}
  .spec b{font-size:16px}
  .spec.wide{grid-column:1/-1}
@@ -142,7 +142,7 @@ body.race-live #drag-msg,body.race-fs #drag-msg{font-style:italic;font-weight:80
  .game h3{font-size:15px;margin-bottom:4px}
  .game p{font-size:14px;color:#d7dde7}
  .opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
- .opt{background:#0d1015;border:1px solid var(--line);color:var(--text);min-height:48px;font-size:15px;border-radius:10px;text-align:left;padding:0 14px}
+ .opt{background:rgba(13,16,21,.82);border:1px solid var(--line);color:var(--text);min-height:48px;font-size:15px;border-radius:10px;text-align:left;padding:0 14px}
  .opt.right{border-color:var(--grn);color:var(--grn)}
  .opt.wrong{border-color:var(--red);color:var(--red)}
  .gnote{margin-top:10px;font-size:13.5px;color:var(--mut);line-height:1.5;display:none}
@@ -157,7 +157,7 @@ body.race-live #drag-msg,body.race-fs #drag-msg{font-style:italic;font-weight:80
  .setrow{margin-bottom:12px}
  .setrow .top{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:5px}
  .setrow .top span{color:var(--mut)}
- .bar{height:9px;background:#0d1015;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+ .bar{height:9px;background:rgba(13,16,21,.62);border:1px solid var(--line);border-radius:99px;overflow:hidden}
  .bar i{display:block;height:100%;background:linear-gradient(90deg,#1663c7,#5db1ff)}
  .battle{display:grid;grid-template-columns:1fr 1fr;gap:10px}
  .bcar{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;color:var(--text);min-height:52px}
@@ -1252,6 +1252,10 @@ body:not(.ps-active) .cab-red{background:radial-gradient(circle at 38% 30%,#ffa2
 .screen-back,#cy-card button,#ps-card button{background:rgba(10,22,34,.82)!important}
 #cy-card button.cy-go{background:linear-gradient(180deg,rgba(255,46,166,.88),rgba(179,0,107,.88))!important;box-shadow:0 4px 12px rgba(255,46,166,.32)!important}
 .ps-bubble:after{border-right-color:rgba(255,255,255,.82)!important;filter:drop-shadow(-1px 0 0 rgba(17,17,17,.62))!important}
+/* v5493 nothing blocks: staging panels/selects + spec/opt/bar translucent slim */
+.spec,.opt{background:rgba(13,16,21,.82)!important}
+.bar{background:rgba(13,16,21,.62)!important}
+#drag-car,#dial-in{background:rgba(13,16,21,.82)!important}
 </style></head>
 <body>
 <a class="skip-link" href="#drop-card" data-goto="drop">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
@@ -3416,7 +3420,7 @@ body:not(.ps-active) .cab-red{background:radial-gradient(circle at 38% 30%,#ffa2
   function tunePanelHTML(){
    var t=tuneOf(pick.id);
    function slider(i,lab,lo,hi){ return '<div style="display:flex;align-items:center;gap:8px;margin:7px 0"><span style="flex:0 0 118px;font-size:12.5px;text-align:left">'+lab+'</span><span style="font-size:10.5px;color:var(--mut);flex:0 0 52px;text-align:right">'+lo+'</span><input type="range" class="tune-slider" data-ti="'+i+'" min="-5" max="5" step="1" value="'+t[i]+'" aria-label="'+lab+'" style="flex:1;min-height:32px"><span style="font-size:10.5px;color:var(--mut);flex:0 0 52px;text-align:left">'+hi+'</span><b id="tune-v'+i+'" style="flex:0 0 26px">'+(t[i]>0?"+"+t[i]:t[i])+'</b></div>'; }
-   var h='<div style="background:#0d1015;border:1px solid #2a3038;border-radius:10px;padding:10px 12px;margin-bottom:10px;text-align:center">';
+   var h='<div style="background:rgba(13,16,21,.82);border:1px solid #2a3038;border-radius:10px;padding:10px 12px;margin-bottom:10px;text-align:center">';
    h+='<div style="font-size:11px;letter-spacing:2px;color:#5db1ff;font-weight:800">🔧 TUNING BAY · '+esc(pick.name)+(loanerMode?' · LOANER RACES STOCK':'')+'</div>';
    h+=slider(0,"Final Drive","long · top end","short · accel");
    h+=slider(1,"Tire Pressure","soft · grip","hard · roll");
@@ -3469,14 +3473,14 @@ body:not(.ps-active) .cab-red{background:radial-gradient(circle at 38% 30%,#ffa2
     h+='<div style="font-size:12.5px;color:#e8ecf1">Catch = <b style="color:#f5c542">SHIFT + NITROUS together</b> — both panel buttons, both keys, both controller buttons, both cabinet buttons. Same chord on every device. Tapping the Tesla no longer works.</div></div>';
     // Daily loaner battle
    var lc=loanerCar(), loanerWon=!!coins.earned[tk+":loaner"];
-   h+='<div style="background:#0d1015;border:1px solid #2a3038;border-radius:10px;padding:10px 12px;margin-top:10px;text-align:center">';
+   h+='<div style="background:rgba(13,16,21,.82);border:1px solid #2a3038;border-radius:10px;padding:10px 12px;margin-top:10px;text-align:center">';
    h+='<div style="font-size:11px;letter-spacing:2px;color:#37d67a;font-weight:800">🎲 DAILY BATTLE · LOANER CAR</div>';
    h+='<div style="font-size:13px;color:var(--mut);margin:5px 0 8px">Today both lanes drive the <b style="color:#e8ecf1">'+esc(lc.name)+'</b> ('+lc.hp+' hp · 0–60 '+lc.zero+'s) — a car you may never own, stock tune, pure skill.'+(loanerWon?' <b style="color:#37d67a">Won today — +15 banked.</b> Rematch for pride.':' Win it: <b style="color:#f5c542">+15 coins</b>, once a day.')+'</div>';
    h+=loanerMode?'<button id="loaner-exit" class="btn-pass" style="width:100%;min-height:44px">← Back to your garage cars</button>':'<button id="loaner-btn" class="btn-collect" style="width:100%;min-height:44px;background:linear-gradient(180deg,#37d67a,#1a7f37);color:#08130c">🎲 RACE THE LOANER</button>';
    h+='</div>';
    // 14-day hero cup
    var hero=cupHero(), cs=cupState(), daysLeft=14-(di%14);
-   h+='<div style="background:#0d1015;border:1px solid #2a3038;border-radius:10px;padding:10px 12px;margin-top:10px;text-align:center">';
+   h+='<div style="background:rgba(13,16,21,.82);border:1px solid #2a3038;border-radius:10px;padding:10px 12px;margin-top:10px;text-align:center">';
    h+='<div style="font-size:11px;letter-spacing:2px;color:#f5c542;font-weight:800">🏆 HERO CUP · '+daysLeft+' DAY'+(daysLeft===1?'':'S')+' LEFT</div>';
    h+='<div style="font-size:13px;color:var(--mut);margin:5px 0 8px">This fortnight\u2019s hero: <b style="color:#e8ecf1">'+esc(hero.name)+'</b>. Win its 15-race ladder — rivals get quicker every win. Prizes at 5 (+40), 10 (+80), 15 ('+(inGarage(hero.id)?'+150 coins':'the car itself')+').<br><b style="color:#f5c542">'+cs.wins+' / 15 wins</b>'+(cs.wins>=15?' · 🏆 CUP COMPLETE':'')+'</div>';
    if(cs.wins<15) h+=cupMode?'<button id="cup-exit" class="btn-pass" style="width:100%;min-height:44px">← Leave the cup</button>':'<button id="cup-btn" class="btn-collect" style="width:100%;min-height:44px;background:linear-gradient(180deg,#f5c542,#b8860b);color:#191919">🏆 ENTER THE CUP — drive the '+esc(hero.name)+'</button>';
@@ -3485,7 +3489,7 @@ body:not(.ps-active) .cab-red{background:radial-gradient(circle at 38% 30%,#ffa2
    var ps=passState(), d=ps.daily[tk], wk=ps.weekly[Math.floor(di/7)];
    var nextMile=null; PASS_MILES.forEach(function(m,i){ if(!nextMile&&!ps.claimed[i]) nextMile=m; });
    function task(lab,done,prog){ return '<div style="display:flex;justify-content:space-between;font-size:12.5px;padding:2.5px 0;color:'+(done?'#37d67a':'var(--mut)')+'"><span>'+(done?'✓ ':'○ ')+lab+'</span><span>'+prog+'</span></div>'; }
-   h+='<div style="background:#0d1015;border:1px solid #2a3038;border-radius:10px;padding:10px 12px;margin-top:10px">';
+   h+='<div style="background:rgba(13,16,21,.82);border:1px solid #2a3038;border-radius:10px;padding:10px 12px;margin-top:10px">';
    h+='<div style="font-size:11px;letter-spacing:2px;color:#cdb4ff;font-weight:800;text-align:center">🎟️ '+(STORE_MODE?'SEASON MILESTONES':'SEASON PASS')+' · DAY '+((di%28)+1)+' OF 28 · '+ps.pts+' PTS</div>';
    h+='<div style="height:9px;background:#1a1f28;border-radius:99px;margin:8px 0;overflow:hidden"><i style="display:block;height:100%;width:'+Math.min(100,Math.round(ps.pts/700*100))+'%;background:linear-gradient(90deg,#5e35b1,#cdb4ff)"></i></div>';
    h+=task("Collect today\u2019s drop",!!d.collect,"+5");
@@ -3505,7 +3509,7 @@ body:not(.ps-active) .cab-red{background:radial-gradient(circle at 38% 30%,#ffa2
    var st=p2State(), h="";
    function modeBtn(m,lab,sub){ var on=p2Mode===m;
     return '<button class="p2-btn" data-p2="'+m+'" style="flex:1 1 30%;min-height:52px;border-radius:10px;cursor:pointer;font-weight:800;font-size:13px;border:1px solid '+(on?'#f5c542':'#2a3038')+';background:'+(on?'#2a2103':'#0d1015')+';color:'+(on?'#f5c542':'#9aa3ad')+'">'+lab+'<br><span style="font-size:10px;font-weight:600">'+sub+'</span></button>'; }
-   h+='<div style="background:#0d1015;border:1px solid #2a3038;border-radius:10px;padding:10px 12px;margin-top:10px;text-align:center">';
+   h+='<div style="background:rgba(13,16,21,.82);border:1px solid #2a3038;border-radius:10px;padding:10px 12px;margin-top:10px;text-align:center">';
    h+='<div style="font-size:11px;letter-spacing:2px;color:#ff9d5c;font-weight:800">⚔️ '+(STORE_MODE?'RACE MODES':'CHALLENGES &amp; DEPTH')+' · QUARTER MILE</div>';
    h+='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:9px">'
      +modeBtn("reg","REGULATION","endless · lvl "+st.reg.level+" · +"+regPay(st.reg.level)+" / win")
@@ -3538,7 +3542,7 @@ body:not(.ps-active) .cab-red{background:radial-gradient(circle at 38% 30%,#ffa2
    var rows=ghosts.map(function(g){ return {name:g.name,score:g.score,you:false}; });
    rows.push({name:"YOU",score:cs.score,you:true});
    rows.sort(function(a,b){ return b.score-a.score; });
-   h+='<div style="background:#0d1015;border:1px solid #2a3038;border-radius:10px;padding:10px 12px;margin-top:10px">';
+   h+='<div style="background:rgba(13,16,21,.82);border:1px solid #2a3038;border-radius:10px;padding:10px 12px;margin-top:10px">';
    h+='<div style="font-size:11px;letter-spacing:2px;color:#5db1ff;font-weight:800;text-align:center">🏁 CLUB CUP · THIS WEEK</div>';
    h+='<div style="font-size:12px;color:var(--mut);text-align:center;margin:5px 0 7px">Your week vs the club\u2019s seeded ghosts — <b>club ghosts, not real people</b> (no accounts, no fake live claims). Every quarter-mile win scores 10. Top 3 at week\u2019s end: 30 / 20 / 10 coins.</div>';
    rows.forEach(function(r,i){ h+='<div style="display:flex;justify-content:space-between;font-size:13px;padding:2.5px 0;color:'+(r.you?'#f5c542':'var(--mut)')+';font-weight:'+(r.you?'800':'400')+'"><span>'+(i+1)+'. '+esc(r.name)+(r.you?'':' <span style="font-size:10.5px">(club ghost)</span>')+'</span><span>'+r.score+' pts</span></div>'; });
@@ -3549,7 +3553,7 @@ body:not(.ps-active) .cab-red{background:radial-gradient(circle at 38% 30%,#ffa2
    h+='</div>';
    // Paint + night track
    var curPaint=paintOf(pick.id);
-   h+='<div style="background:#0d1015;border:1px solid #2a3038;border-radius:10px;padding:10px 12px;margin-top:10px;text-align:center">';
+   h+='<div style="background:rgba(13,16,21,.82);border:1px solid #2a3038;border-radius:10px;padding:10px 12px;margin-top:10px;text-align:center">';
    h+='<div style="font-size:11px;letter-spacing:2px;color:#cdb4ff;font-weight:800">🎨 '+(STORE_MODE?'PAINT BOOTH':'PAINT SHOP')+' · '+esc(pick.name)+'</div>';
    h+='<div style="font-size:12px;color:var(--mut);margin:5px 0 8px">Respray the body colour — wheels, glass and trim stay original. 15 earned coins a spray, stock is free.</div>';
    h+='<div style="display:flex;gap:6px;flex-wrap:wrap">'+PAINTS.map(function(pp){ var on=curPaint===pp[0]; return '<button class="paint-btn" data-hue="'+pp[0]+'" style="flex:1 1 28%;min-height:44px;border-radius:10px;cursor:pointer;font-weight:800;font-size:12.5px;border:1px solid '+(on?'#cdb4ff':'#2a3038')+';background:'+(on?'#1d1430':'#0d1015')+';color:'+(on?'#cdb4ff':'#9aa3ad')+'">'+pp[1]+(pp[0]?' · 15':'')+'</button>'; }).join("")+'</div>';
@@ -3603,7 +3607,7 @@ body:not(.ps-active) .cab-red{background:radial-gradient(circle at 38% 30%,#ffa2
   function p3PanelHTML(){
    var h="", ev=eventFor(eventMonth()), es=eventState();
    var dNow=new Date(), daysLeft=new Date(dNow.getFullYear(),dNow.getMonth()+1,0).getDate()-dNow.getDate()+1;
-   h+='<div style="background:#0d1015;border:1px solid #2a3038;border-radius:10px;padding:10px 12px;margin-top:10px;text-align:center">';
+   h+='<div style="background:rgba(13,16,21,.82);border:1px solid #2a3038;border-radius:10px;padding:10px 12px;margin-top:10px;text-align:center">';
    h+='<div style="font-size:11px;letter-spacing:2px;color:#ffb35c;font-weight:800">📅 MONTHLY EVENT · '+daysLeft+' DAY'+(daysLeft===1?'':'S')+' LEFT</div>';
    h+='<div style="font-size:15px;font-weight:800;margin-top:4px">'+ev.name+'</div>';
    h+='<div style="font-size:13px;color:var(--mut);margin:4px 0 8px">'+esc(ev.blurb)+'. Drive the <b style="color:#e8ecf1">'+esc(ev.hero.name)+'</b> up a 12-win ladder — rivals step quicker every win. Prizes at 4 (+40), 8 (+80), 12 ('+(inGarage(ev.prize.id)?'+150 coins':'the '+esc(ev.prize.name))+' — this month\u2019s prize car).<br><b style="color:#ffb35c">'+es.wins+' / 12 wins</b>'+(es.wins>=12?' · 🏆 EVENT COMPLETE':'')+'</div>';
@@ -3611,7 +3615,7 @@ body:not(.ps-active) .cab-red{background:radial-gradient(circle at 38% 30%,#ffa2
    h+='</div>';
    // Ghost share codes: local encode/decode only, pace data only, no server
    var bs=bestSlip[pick.id], myCode=(bs&&bs.et)?ghostEncode({car:pick.id,et:bs.et,mph:bs.mph,rt:bs.rt,sp:bs.sp}):(bestET[pick.id]?ghostEncode({car:pick.id,et:bestET[pick.id],mph:bestMPH[pick.id]||0,rt:0.25,sp:{}}):null);
-   h+='<div style="background:#0d1015;border:1px solid #2a3038;border-radius:10px;padding:10px 12px;margin-top:10px;text-align:center">';
+   h+='<div style="background:rgba(13,16,21,.82);border:1px solid #2a3038;border-radius:10px;padding:10px 12px;margin-top:10px;text-align:center">';
    h+='<div style="font-size:11px;letter-spacing:2px;color:#9fc6ff;font-weight:800">👻 GHOST CODES · RACE A FRIEND, NO ACCOUNT</div>';
    h+='<div style="font-size:12.5px;color:var(--mut);margin:5px 0 8px">Your best quarter in the '+esc(pick.name)+' as a share code — pace data only, nothing personal, no server. Send it to a friend; they paste it and race your ghost. Beat a friend\u2019s ghost once: +10 coins.</div>';
    if(myCode) h+='<div style="display:flex;gap:8px"><input id="ghost-code-out" readonly autocomplete="off" spellcheck="false" value="'+myCode+'" aria-label="Your ghost code" style="flex:1;min-width:0;padding:10px;border-radius:9px;background:#0a0d12;color:#9fc6ff;border:1px solid #232833;font-size:12px;font-family:ui-monospace,monospace"><button id="ghost-copy" class="btn-collect" style="flex:0 0 92px;min-height:44px;font-size:13px">COPY</button></div>';
@@ -3621,7 +3625,7 @@ body:not(.ps-active) .cab-red{background:radial-gradient(circle at 38% 30%,#ffa2
    h+='</div>';
    // Accessibility + feel
    var a11y=p3State().a11y, redOn=(a11y.reduced===null?REDUCED:!!a11y.reduced);
-   h+='<div style="background:#0d1015;border:1px solid #2a3038;border-radius:10px;padding:10px 12px;margin-top:10px;text-align:center">';
+   h+='<div style="background:rgba(13,16,21,.82);border:1px solid #2a3038;border-radius:10px;padding:10px 12px;margin-top:10px;text-align:center">';
    h+='<div style="font-size:11px;letter-spacing:2px;color:#37d67a;font-weight:800">♿ ACCESSIBILITY &amp; FEEL</div>';
    h+='<div style="font-size:12.5px;color:var(--mut);margin:5px 0 8px">The shift cue is shape + flash + stripes, never colour alone. Haptics buzz on launch and perfect shifts.</div>';
    h+='<div style="display:flex;gap:8px"><button id="a11y-haptics" class="btn-pass" style="flex:1;min-height:44px;font-size:13px">📳 Haptics: '+(a11y.haptics===false?'OFF':'ON')+'</button><button id="a11y-motion" class="btn-pass" style="flex:1;min-height:44px;font-size:13px">🎞️ Reduced motion: '+(redOn?'ON':'OFF')+'</button></div>';
@@ -3673,11 +3677,11 @@ body:not(.ps-active) .cab-red{background:radial-gradient(circle at 38% 30%,#ffa2
    h+='<div style="text-align:center;font-size:13.5px;color:var(--mut)">YOUR CAR \u00b7 '+gearsFor(pick)+' GEARS \u00b7 '+distLab()+'</div>';
    h+='<div style="text-align:center;font-size:12.5px;color:var(--mut);margin:2px 0 8px">'+TRACK_TXT[trackToday]+(window.__spoolCond?'<br><span style="color:#ffd23f;font-weight:700">'+window.__spoolCond.text()+'</span>':'')+'</div>'; /* v233 shown conditions */
    h+='<div style="display:flex;gap:8px;align-items:center;margin:0 0 8px;font-size:12.5px;color:var(--mut)"><span style="font-weight:800;letter-spacing:.06em">CONTROLS</span><button type="button" class="assist-btn" data-assist="club" style="flex:1;min-height:44px;border-radius:10px;font-weight:900;cursor:pointer">🟢 CLUB <span style="font-weight:600;font-size:11px">assist · wider windows</span></button><button type="button" class="assist-btn" data-assist="classic" style="flex:1;min-height:44px;border-radius:10px;font-weight:900;cursor:pointer">🏆 CLASSIC <span style="font-weight:600;font-size:11px">pro · true windows</span></button></div>';
-   h+='<select id="drag-car" aria-label="Choose your drag car" style="width:100%;margin:6px 0 12px;padding:11px;border-radius:10px;background:#0d1015;color:#e8ecf1;border:1px solid #232833;font-size:15px">'+opts+'</select>';
+   h+='<select id="drag-car" aria-label="Choose your drag car" style="width:100%;margin:6px 0 12px;padding:11px;border-radius:10px;background:rgba(13,16,21,.82);color:#e8ecf1;border:1px solid #232833;font-size:15px">'+opts+'</select>';
    if(FIRST_RACE){ h+='<div class="first-race-note">🏁 <b>Your first race:</b> dry track, a beatable rival, quarter mile. Tap STAGE IT, heat the tires, launch on GREEN, shift in the green zone. Tuning and extra modes unlock after this run.</div>'; }
    else h+='<details class="adv-wrap"><summary>⚙️ Advanced — distance, tuning, gear ratios, dyno, dial-in</summary>';
    h+=distPanelHTML(); h+=tunePanelHTML();
-   h+='<div style="display:flex;gap:8px;align-items:center;margin:-4px 0 10px"><label for="dial-in" style="font-size:12.5px;color:var(--mut);flex:1">\u{1F3AF} Bracket dial-in (optional): call your ET</label><input id="dial-in" type="number" step="0.01" min="5" max="30" inputmode="decimal" placeholder="11.50" value="'+(window.__dial||dragState.__dial||'')+'" style="width:92px;padding:9px;border-radius:9px;background:#0d1015;color:#e8ecf1;border:1px solid #232833;font-size:15px;text-align:center"></div>';
+   h+='<div style="display:flex;gap:8px;align-items:center;margin:-4px 0 10px"><label for="dial-in" style="font-size:12.5px;color:var(--mut);flex:1">\u{1F3AF} Bracket dial-in (optional): call your ET</label><input id="dial-in" type="number" step="0.01" min="5" max="30" inputmode="decimal" placeholder="11.50" value="'+(window.__dial||dragState.__dial||'')+'" style="width:92px;padding:9px;border-radius:9px;background:rgba(13,16,21,.82);color:#e8ecf1;border:1px solid #232833;font-size:15px;text-align:center"></div>';
    if(!FIRST_RACE) h+='</details>';
    h+='<div id="drag-call" aria-live="polite" style="text-align:center;min-height:20px;font-size:14px;font-weight:700;color:#9fc6ff;margin-bottom:6px"></div>';
    h+='<div id="drag-scene" style="position:relative;border:1px solid #232833;border-radius:10px;overflow:hidden;margin-bottom:6px;background:#0a1220">';
@@ -3709,7 +3713,7 @@ body:not(.ps-active) .cab-red{background:radial-gradient(circle at 38% 30%,#ffa2
    else if(mkUnlocked(kingState)&&mkState.beaten){ h+='<div style="text-align:center;font-size:13px;color:#cdb4ff;margin-top:4px">\u{1F47B} MONSTER KING SLAIN \u2014 the ZR1X V4-E concept card is in your garage. Rematches are for pride.</div>'; }
    else if(mkUnlocked(kingState)){ h+='<button id="mk-btn" class="btn-collect" style="width:100%;margin-top:6px;background:linear-gradient(180deg,#b388ff,#5e35b1);color:#fff">\u{1F47B} MONSTER KING \u2014 face the Corvette ZR1X V4-E (CONCEPT) \u00b7 win its card</button>'; }
    var pips=""; for(var pi=0;pi<7;pi++) pips+='<span style="display:inline-block;width:22px;height:8px;border-radius:4px;margin:0 2px;background:'+(ladder.cleared||pi<ladder.rung?'#f5c542':'#262b33')+'"></span>';
-   h+='<div style="background:#0d1015;border:1px solid #2a3038;border-radius:10px;padding:10px 12px;margin-top:12px;text-align:center"><div style="font-size:11px;letter-spacing:2px;color:#f5c542;font-weight:800">\u{1F3C1} DRAG RACER \u00b7 CAREER</div><div style="margin:7px 0 5px">'+pips+'</div><div style="font-size:12.5px;color:var(--mut)">'+(ladder.cleared?'\u{1F3C6} Ladder cleared this week \u2014 the +25 is banked. The King awaits above.':'Rung '+ladder.rung+' of 7 \u2014 every win, a quicker car \u2014 Monsters race Monsters. Clear all 7 for +25, then face the King.')+(bestET[pick.id]?'<br>Best in the '+esc(pick.name)+': <b style="color:#e8ecf1">'+bestET[pick.id].toFixed(2)+'s</b>'+(bestMPH[pick.id]?' @ '+bestMPH[pick.id].toFixed(0)+' mph':''):'')+'<br>Ladder resets in '+((7-(di%7))%7||7)+' day'+(((7-(di%7))%7||7)===1?'':'s')+' \u00b7 '+(banked?'Today\u2019s drag coin is banked \u2014 race for pride.':'Win the race: +6 coins, once a day.')+'</div></div>';
+   h+='<div style="background:rgba(13,16,21,.82);border:1px solid #2a3038;border-radius:10px;padding:10px 12px;margin-top:12px;text-align:center"><div style="font-size:11px;letter-spacing:2px;color:#f5c542;font-weight:800">\u{1F3C1} DRAG RACER \u00b7 CAREER</div><div style="margin:7px 0 5px">'+pips+'</div><div style="font-size:12.5px;color:var(--mut)">'+(ladder.cleared?'\u{1F3C6} Ladder cleared this week \u2014 the +25 is banked. The King awaits above.':'Rung '+ladder.rung+' of 7 \u2014 every win, a quicker car \u2014 Monsters race Monsters. Clear all 7 for +25, then face the King.')+(bestET[pick.id]?'<br>Best in the '+esc(pick.name)+': <b style="color:#e8ecf1">'+bestET[pick.id].toFixed(2)+'s</b>'+(bestMPH[pick.id]?' @ '+bestMPH[pick.id].toFixed(0)+' mph':''):'')+'<br>Ladder resets in '+((7-(di%7))%7||7)+' day'+(((7-(di%7))%7||7)===1?'':'s')+' \u00b7 '+(banked?'Today\u2019s drag coin is banked \u2014 race for pride.':'Win the race: +6 coins, once a day.')+'</div></div>';
    if(!FIRST_RACE) h+=eventsPanelHTML();
    db.innerHTML=h; try{ if(window.__spoolArcade&&window.__spoolArcade.applyTheme) window.__spoolArcade.applyTheme(rival.name); if(window.__spoolArcade.sting)window.__spoolArcade.sting(rival.name); }catch(e){} /* v4053 crew theme tokens live */
    cvCarImg(pick); cvCarImg(rival); cvImg(cvRearSrc(pick)); cvImg(cvRearSrc(rival)); cvParts=[]; cvSkid=0; cvRollStart=-9; trauma=0; camAnchor=-1; pitchYou=0; pitchYouV=0; pitchRiv=0; pitchRivV=0; setTachZone(lz); setShiftFlash(false); startCanvas();
@@ -4764,7 +4768,7 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="panel.js?v=5373"></script>
 <script src="pinkslip.js?v=5469"></script>
 <script src="cycles.js?v=5469"></script>
-<script src="showroom.js?v=4269"></script>
+<script src="showroom.js?v=5493"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */
 (function(){
 "use strict";

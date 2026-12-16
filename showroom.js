@@ -14,7 +14,7 @@ ALL.forEach(function(c,i){ if(c.id==="r34") idx=i; });
 host.innerHTML=
  '<div style="background:radial-gradient(ellipse at 50% 30%,#1b2740,#070a12 70%);border:1px solid #2e7cf6;border-radius:16px;padding:14px;margin:14px 0">'
 +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:17px">🔄 360° SHOWROOM</b><span style="color:#9aa3ad;font-size:12.5px">all '+ALL.length+' machines · drag to spin · every angle rendered</span></div>'
-+'<select id="sr-car" aria-label="Choose machine for 360 showroom" style="width:100%;margin:10px 0;padding:11px;border-radius:10px;background:#0d1015;color:#e8ecf1;border:1px solid #232833;font-size:15px">'
++'<select id="sr-car" aria-label="Choose machine for 360 showroom" style="width:100%;margin:10px 0;padding:11px;border-radius:10px;background:rgba(13,16,21,.82);color:#e8ecf1;border:1px solid #232833;font-size:15px">'
 +ALL.map(function(c,i){var lock=c.secret&&!owned(c.id);return '<option value="'+i+'">'+(owned(c.id)?"✓ ":"")+(lock?"🔒 Secret machine — Orbital Catch":esc(c.name))+'</option>';}).join("")
 +'</select>'
 +'<div id="sr-stage" role="slider" aria-label="360 degree turntable, drag or use arrow keys" aria-valuemin="0" aria-valuemax="360" aria-valuenow="45" tabindex="0" style="position:relative;height:min(52vw,340px,62vh);min-height:210px;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 82%,rgba(46,124,246,.35),transparent 55%),linear-gradient(180deg,#0b1220,#05070d);touch-action:pan-y;cursor:grab;outline:none">'

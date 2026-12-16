@@ -741,3 +741,12 @@ identity at staging, bracket/cycle entry, cloud/leaderboard
 read, plates, dash/RPM, tree staging/ghost racing, SHIFT
 cue, 4-button deck. Test diag/test-v5469.js. Still not
 5/5; screenshots gated, owner phone verdict governs.
+
+v5493 nothing blocks: drag-card staging panels (13),
+car/dial-in selects, spec/opt/bar, and showroom select
+were opaque #0d1015; now translucent .82/.62 (index/
+showroom sources + belt, cache-bust v5493). Kept (makes
+sense): card-art backing, merch tiles, plates, dash/RPM,
+tree staging/ghost racing, SHIFT cue, 4-button deck.
+Test diag/test-v5493.js. Still not 5/5; screenshots
+gated, owner phone verdict governs.
