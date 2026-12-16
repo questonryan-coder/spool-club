@@ -298,7 +298,7 @@ function todayHTML(){ var n=(S.raceDays||{})[dayKey()]||0;
  return '<div class="cy-note">📆 TODAY: <b>'+n+' race'+(n===1?'':'s')+'</b>'+(n>=5?' — full session 🔥':n?' — keep rolling':' — first pass starts it')+'</div>'; }
 function consistencyHTML(){ var a=lifeAvg(),sd=lifeSd(); if(!a) return "";
  return '<div class="cy-note">🎯 LIFETIME CONSISTENCY: avg <b>'+a.toFixed(2)+'s</b>'+(sd!=null?' ±'+sd.toFixed(3)+'s':'')+(sd!=null&&sd<0.15?' — BRACKET MACHINE 🎯':'')+'</div>'; }
-function loop5HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v1045, still rolling.</div>'; }
+function loop5HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v1057, still rolling.</div>'; }
 /* v245 PASS LOG — last six slips + consistency, because brackets are won on repeatability */
 function passLogHTML(){
  var log=S.passLog||[];
@@ -2498,10 +2498,38 @@ function speedTellsHTML(){ var t=speedTells(),body;
  '<div class="cy-note" id="cy-speedtells-msg" aria-live="polite"></div>'; }
 function batch1045HTML(){ return speedTellsHTML(); }
 
+/* v1046-v1057 GARAGE MIX — effective cars and rivals by entropy, not raw counts */
+function garageMix(){ var log=S.passLog||[];
+ if(log.length<6) return null;
+ function mix(key){ var c={},n=0; log.forEach(function(r){ if(r[key]){ c[r[key]]=(c[r[key]]||0)+1; n++; } });
+  var names=Object.keys(c); if(!n||!names.length) return null;
+  var h=0; names.forEach(function(k){ var q=c[k]/n; h-=q*Math.log(q); });
+  var top=names.slice().sort(function(a,b){return c[b]-c[a];})[0];
+  return {n:n,raw:names.length,eff:Math.exp(h),top:top,topShare:c[top]/n,topN:c[top]}; }
+ var cars=mix("car"),rivals=mix("rival");
+ if(!cars&&!rivals) return null;
+ var verdict=cars&&cars.eff>=4?"🌈 Real rotation — your log behaves like "+cars.eff.toFixed(1)+" equally-used cars. Variety is keeping every matchup fresh.":
+  cars&&cars.topShare>=0.6?"🎯 One-car book — "+cars.top+" owns "+Math.round(cars.topShare*100)+"% of your slips. Deep seat time, but rivals only have to solve one car.":
+  "⚖️ Balanced book — no single car owns your log, and the rotation is wide enough to stay unpredictable.";
+ return {n:log.length,cars:cars,rivals:rivals,verdict:verdict}; }
+function garageMixText(){ var t=garageMix();
+ if(!t) return "SPOOL CLUB GARAGE MIX\nLog 6+ passes and your effective garage appears.\nRace me: spoolclubcars.com";
+ return "SPOOL CLUB GARAGE MIX\n"+(t.cars?"Effective cars "+t.cars.eff.toFixed(1)+" of "+t.cars.raw+" logged · top "+t.cars.top+" "+Math.round(t.cars.topShare*100)+"%\n":"")+(t.rivals?"Effective rivals "+t.rivals.eff.toFixed(1)+" of "+t.rivals.raw+"\n":"")+t.verdict+"\nRace me: spoolclubcars.com"; }
+function garageMixHTML(){ var t=garageMix(),body;
+ if(!t) body='<div class="cy-note">Log six-plus passes — this card measures your real rotation: how many cars your log effectively uses, not just how many names appear.</div>';
+ else body=(t.cars?'<div class="cy-note">🏎️ Effective garage: <b>'+t.cars.eff.toFixed(1)+' cars</b> out of '+t.cars.raw+' logged — top seat <b>'+esc(t.cars.top)+'</b> at '+Math.round(t.cars.topShare*100)+'% ('+t.cars.topN+' of '+t.cars.n+' slips).</div>':'')+
+  (t.rivals?'<div class="cy-note">⚔️ Effective rivals: <b>'+t.rivals.eff.toFixed(1)+'</b> out of '+t.rivals.raw+' faced — most-run <b>'+esc(t.rivals.top)+'</b> at '+Math.round(t.rivals.topShare*100)+'%.</div>':'')+
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes.</div>';
+ return '<hr style="border-color:#ff8a65;margin:14px 0"><div class="cy-h" style="color:#ff8a65">🌈 GARAGE MIX</div>'+body+
+ '<button type="button" id="cy-gmix-copy">COPY GARAGE MIX</button>'+
+ '<button type="button" class="cy-go" id="cy-gmix-race">🏁 MIX THE GARAGE</button>'+
+ '<div class="cy-note" id="cy-gmix-msg" aria-live="polite"></div>'; }
+function batch1057HTML(){ return garageMixHTML(); }
+
 function cardHTML(){
  if(S.focus) return navHTML()+raceNightHTML()+nextHTML()+tonightHTML()+ladderHTML()+lifeHTML()+dailyGoalHTML()+focusHTML()+keysHTML()+loop5HTML();
  if(S.compact) return navHTML()+sec("ladder",tonightHTML()+ladderHTML())+lifeHTML()+todayHTML()+dailyGoalHTML()+bragHTML()+'<div class="cy-note">Compact mode — full card is one tap up top.</div>';
- return navHTML()+sec("look",themeHTML()+voteHTML())+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+sec("train",ttHTML()+dialHTML()+shiftHTML()+nitroHTML()+burnoutHTML())+sec("crew",crewHTML())+sec("wall",trophyHTML()+missionHTML()+goalsHTML()+milestoneHTML()+checkinHTML()+winnerHTML())+sec("log",passLogHTML()+rivalryHTML()+pbHTML()+weekHTML())+sec("coach",coachHTML()+calloutHTML()+predictHTML()+rematchHTML())+sec("ladder",ladderHTML()+tonightHTML()+fridayHTML())+nextHTML()+trackHTML()+chaseHTML()+chantHTML()+respectHTML()+coinHTML()+distHTML()+gradeHTML()+spotHTML()+calmHTML()+oathHTML()+qualHTML()+trapHTML()+planHTML()+formHTML()+momentumHTML()+pickHTML()+noteHTML()+focusHTML()+exportHTML()+resetHTML()+reactHTML()+winRateHTML()+scoutHTML()+spreadHTML()+trapTrendHTML()+rotationHTML()+owlHTML()+comebackHTML()+bestPassHTML()+pledgeHTML()+keysHTML()+photoHTML()+shiftGradeHTML()+burnGradeHTML()+nitroGradeHTML()+dialRecHTML()+loyaltyHTML()+streakHTML()+respect2HTML()+rematch2HTML()+targetHTML()+lifeHTML()+todayHTML()+consistencyHTML()+batch997HTML()+batch1009HTML()+batch1021HTML()+batch1033HTML()+batch1045HTML()+foldHTML("deep","📊 DEEP STATS — TAP TO OPEN",batch973HTML()+batch985HTML()+batch925HTML()+batch937HTML()+batch949HTML()+batch961HTML()+batch817HTML()+batch829HTML()+batch841HTML()+batch853HTML()+batch865HTML()+batch877HTML()+batch889HTML()+batch901HTML()+batch913HTML()+batch697HTML()+batch709HTML()+batch721HTML()+batch733HTML()+batch745HTML()+batch757HTML()+batch769HTML()+batch781HTML()+batch793HTML()+batch805HTML()+batch565HTML()+batch577HTML()+batch589HTML()+batch601HTML()+batch613HTML()+batch625HTML()+batch637HTML()+batch649HTML()+batch661HTML()+batch673HTML()+batch685HTML()+batch349HTML()+batch361HTML()+batch373HTML()+batch385HTML()+batch409HTML()+batch433HTML()+batch445HTML()+sessionWLHTML()+batch457HTML()+batch469HTML()+batch481HTML()+batch493HTML()+batch505HTML()+batch517HTML()+batch529HTML()+batch541HTML()+batch553HTML())+loop5HTML()+bigTextHTML()+bragHTML(); }
+ return navHTML()+sec("look",themeHTML()+voteHTML())+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+sec("train",ttHTML()+dialHTML()+shiftHTML()+nitroHTML()+burnoutHTML())+sec("crew",crewHTML())+sec("wall",trophyHTML()+missionHTML()+goalsHTML()+milestoneHTML()+checkinHTML()+winnerHTML())+sec("log",passLogHTML()+rivalryHTML()+pbHTML()+weekHTML())+sec("coach",coachHTML()+calloutHTML()+predictHTML()+rematchHTML())+sec("ladder",ladderHTML()+tonightHTML()+fridayHTML())+nextHTML()+trackHTML()+chaseHTML()+chantHTML()+respectHTML()+coinHTML()+distHTML()+gradeHTML()+spotHTML()+calmHTML()+oathHTML()+qualHTML()+trapHTML()+planHTML()+formHTML()+momentumHTML()+pickHTML()+noteHTML()+focusHTML()+exportHTML()+resetHTML()+reactHTML()+winRateHTML()+scoutHTML()+spreadHTML()+trapTrendHTML()+rotationHTML()+owlHTML()+comebackHTML()+bestPassHTML()+pledgeHTML()+keysHTML()+photoHTML()+shiftGradeHTML()+burnGradeHTML()+nitroGradeHTML()+dialRecHTML()+loyaltyHTML()+streakHTML()+respect2HTML()+rematch2HTML()+targetHTML()+lifeHTML()+todayHTML()+consistencyHTML()+batch1021HTML()+batch1033HTML()+batch1045HTML()+batch1057HTML()+foldHTML("deep","📊 DEEP STATS — TAP TO OPEN",batch997HTML()+batch1009HTML()+batch973HTML()+batch985HTML()+batch925HTML()+batch937HTML()+batch949HTML()+batch961HTML()+batch817HTML()+batch829HTML()+batch841HTML()+batch853HTML()+batch865HTML()+batch877HTML()+batch889HTML()+batch901HTML()+batch913HTML()+batch697HTML()+batch709HTML()+batch721HTML()+batch733HTML()+batch745HTML()+batch757HTML()+batch769HTML()+batch781HTML()+batch793HTML()+batch805HTML()+batch565HTML()+batch577HTML()+batch589HTML()+batch601HTML()+batch613HTML()+batch625HTML()+batch637HTML()+batch649HTML()+batch661HTML()+batch673HTML()+batch685HTML()+batch349HTML()+batch361HTML()+batch373HTML()+batch385HTML()+batch409HTML()+batch433HTML()+batch445HTML()+sessionWLHTML()+batch457HTML()+batch469HTML()+batch481HTML()+batch493HTML()+batch505HTML()+batch517HTML()+batch529HTML()+batch541HTML()+batch553HTML())+loop5HTML()+bigTextHTML()+bragHTML(); }
 function paintCard(force){
  var db=document.getElementById("drag-body"); if(!db) return;
  var card=document.getElementById("cy-card");
@@ -2707,6 +2735,8 @@ function paintCard(force){
    var mpr=card.querySelector("#cy-mps-race"); if(mpr) mpr.addEventListener("click",function(){ var db=document.getElementById("drag-body"); if(db) db.scrollIntoView({behavior:S.reduceMotion?"auto":"smooth",block:"start"}); });
    var stc=card.querySelector("#cy-speedtells-copy"); if(stc) stc.addEventListener("click",function(){ var txt=speedTellsText(),m=document.getElementById("cy-speedtells-msg"); if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){if(m)m.textContent="📋 Speed tells copied, champ.";},function(){if(m)m.textContent=txt;}); else if(m)m.textContent=txt; });
    var str=card.querySelector("#cy-speedtells-race"); if(str) str.addEventListener("click",function(){ var db=document.getElementById("drag-body"); if(db) db.scrollIntoView({behavior:S.reduceMotion?"auto":"smooth",block:"start"}); });
+   var gmc=card.querySelector("#cy-gmix-copy"); if(gmc) gmc.addEventListener("click",function(){ var txt=garageMixText(),m=document.getElementById("cy-gmix-msg"); if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){if(m)m.textContent="📋 Garage mix copied, champ.";},function(){if(m)m.textContent=txt;}); else if(m)m.textContent=txt; });
+   var gmr=card.querySelector("#cy-gmix-race"); if(gmr) gmr.addEventListener("click",function(){ var db=document.getElementById("drag-body"); if(db) db.scrollIntoView({behavior:S.reduceMotion?"auto":"smooth",block:"start"}); });
    var nx=card.querySelector("#cy-next"); if(nx) nx.addEventListener("click",function(){ var db4=document.getElementById("drag-body"); if(db4) db4.scrollIntoView({behavior:"smooth",block:"start"}); });
    var ch=card.querySelector("#cy-chant"); if(ch) ch.addEventListener("click",function(){ S.chants=(S.chants||0)+1; save(); paintCard(true); try{ if(window.__spoolArcade&&window.__spoolArcade.chant) window.__spoolArcade.chant("win"); }catch(e){} });
    var rp=card.querySelector("#cy-respect"); if(rp) rp.addEventListener("click",function(){ S.respect=(S.respect||0)+1; save(); paintCard(true); });
@@ -2745,5 +2775,5 @@ if(!window.__cyKeys){ window.__cyKeys=true; document.addEventListener("keydown",
  else if(k==="t"){ applyTheme(THEMES[(new Date().getDate()+new Date().getMonth())%THEMES.length].id); paintCard(true); }
 }); }
 paintCard(false); setTimeout(function(){paintCard(false);},800);
-window.__spoolCycles={version:1045,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
+window.__spoolCycles={version:1057,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
 })();
