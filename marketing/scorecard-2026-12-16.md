@@ -386,3 +386,10 @@ injectors (index override could not beat them). Kept (makes sense):
 plates read, dash/RPM, tree staging, SHIFT cue, 4-button deck.
 Test diag/test-v4677.js 10/10. Still not 5/5; screenshots gated,
 owner phone verdict governs.
+
+v4701 nothing blocks: tree fade was dead code (opacity .94 rule won
+specificity) AND race-live starts at burnout, so a working fade would
+have hidden the staging tree. New race-running class set at launch
+only: tree full at staging, ghosts to .16 during pass, cleared on
+exit/result/foul. Test diag/test-v4701.js 9/9. Still not 5/5;
+screenshots gated, owner phone verdict governs.
