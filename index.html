@@ -502,7 +502,7 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
  body.race-result:not(.race-fs) #drag-dash svg{width:50px!important;height:auto!important}
  body.race-result:not(.race-fs) #drag-mph{font-size:23px!important}
  body.race-result:not(.race-fs) #result-exit{display:block!important;flex:none!important;align-self:flex-end!important}
- body.race-result:not(.race-fs) #drag-msg{display:block!important;flex:1 1 auto!important;min-height:0!important;max-height:none!important;overflow:hidden!important;width:100%!important;font-size:12.5px!important;line-height:1.3!important;padding:0!important;margin:0!important}
+ body.race-result:not(.race-fs) #drag-msg{display:block!important;flex:1 1 auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;overscroll-behavior:contain!important; /* v184 slip lower rows always reachable, scrolls only if it must */width:100%!important;font-size:12.5px!important;line-height:1.3!important;padding:0!important;margin:0!important}
  body.race-result:not(.race-fs) #drag-msg .timeslip{padding:8px 11px 9px!important;margin:6px 0 0!important}
  body.race-result:not(.race-fs) #drag-msg .timeslip table{font-size:12px!important}
  body.race-result:not(.race-fs) #drag-msg .timeslip td{padding:1.5px 0!important}
@@ -547,7 +547,7 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
   <div id="ios-hint" style="display:none;text-align:right;color:var(--mut);font-size:12.5px;margin-top:6px">To install on iPhone: tap Share, then “Add to Home Screen”.</div>
 <div style="text-align:right;margin-top:8px"><button type="button" id="install-btn" style="display:none;background:linear-gradient(180deg,#5db1ff,#1663c7);color:#fff;font-weight:700;font-size:13.5px;min-height:44px;padding:6px 14px;border-radius:10px;margin-right:8px">📲 Install the app</button><button type="button" id="mute-btn" aria-label="Toggle sound" style="background:none;color:var(--mut);font-size:13px;min-height:44px;padding:4px 8px"></button></div>
  </header>
- <nav id="jumpbar" aria-label="Spool Club sections"><a href="#drop-card">Drop</a><a href="#battle">Battle</a><a href="#drag-body">Drag Strip</a><a href="#heritage-card">🏮 Heritage Duel</a><a href="#pricestreak-body">Price Streak</a><a href="#garage">Garage</a><a href="#pitcrew">Pit Crew</a><a href="#vault">Vault</a><a href="#clubhouse-store">🛍️ Shop</a><a href="#crew">⭐ Crew</a></nav>
+ <nav id="jumpbar" aria-label="Spool Club sections"><a href="#drop-card">Drop</a><a href="#battle">Battle</a><a href="#drag-body">Drag Strip</a><a href="#heritage-card">🏮 Heritage Duel</a><a href="#pricestreak-body">Price Streak</a><a href="#garage">Garage</a><a href="#pitcrew">Pit Crew</a><a href="#vault">Vault</a><a href="#insert-coin">🪙 Insert Coin</a><a href="#clubhouse-store">🛍️ Shop</a><a href="#crew">⭐ Crew</a></nav>
 
  <section id="top3gear" aria-label="Top 3 gear">
   <h2>🏁 CLUB FAVORITES</h2>
@@ -626,9 +626,32 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
   <div id="vault"></div>
  </div>
 
+ <div class="sec" id="insert-coin">
+  <h2>🪙 INSERT COIN</h2>
+  <p style="color:var(--mut);font-size:13.5px;margin:0 0 12px">The game stays free and coins still earn free every day. Want a boost? Drop a coin in the cabinet — bundles land in your garage when you return from checkout, and ride along in your cloud save and save code. Coins spend on mods, Vault unlocks, paint and freezes. No cash value, never redeemable for money.</p>
+  <div id="coin-claim" role="status" style="display:none;background:#0d2b18;border:1px solid #37d67a;color:#b8f4cf;border-radius:12px;padding:12px 14px;font-weight:700;margin-bottom:12px"></div>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+   <div style="background:#12151b;border:1px solid #f5c542;border-radius:14px;padding:16px 14px;text-align:center">
+    <div style="font-size:30px">🪙</div>
+    <h3 style="margin:6px 0 2px;font-size:16px">500 Spool Coins</h3>
+    <div style="font-size:22px;font-weight:800">$5<span style="font-size:13px;color:var(--mut)"> one-time</span></div>
+    <p style="font-size:13px;color:var(--mut);margin:8px 0 12px">A Monster Vault unlock (300) with change, or ten Vault cars.</p>
+    <a href="https://buy.stripe.com/4gMcN5e8X0pj7FKgACa3u07" rel="noopener" style="display:inline-block;background:linear-gradient(180deg,#f5c542,#b8860b);color:#191919;text-decoration:none;font-weight:800;padding:12px 18px;border-radius:10px;font-size:15px;min-height:44px">INSERT COIN · $5</a>
+   </div>
+   <div style="background:#12151b;border:1px solid #b388ff;border-radius:14px;padding:16px 14px;text-align:center">
+    <div style="font-size:30px">🪙🪙</div>
+    <h3 style="margin:6px 0 2px;font-size:16px">1,200 Spool Coins</h3>
+    <div style="font-size:22px;font-weight:800">$10<span style="font-size:13px;color:var(--mut)"> one-time · best value</span></div>
+    <p style="font-size:13px;color:var(--mut);margin:8px 0 12px">Four Monster unlocks, or a full Stage 1–4 build with coins to spare.</p>
+    <a href="https://buy.stripe.com/eVqaEX4yn8VP4ty4RUa3u08" rel="noopener" style="display:inline-block;background:linear-gradient(180deg,#b388ff,#5e35b1);color:#fff;text-decoration:none;font-weight:800;padding:12px 18px;border-radius:10px;font-size:15px;min-height:44px">INSERT COIN · $10</a>
+   </div>
+  </div>
+  <p style="color:var(--mut);font-size:12.5px;margin:10px 0 0;text-align:center">Secure checkout by Stripe. After paying you return here and the coins drop in — keep this browser's save backed up (cloud sign-in or save code below) so they follow you to every device.</p>
+ </div>
+
  <div class="sec" id="clubhouse-store">
   <h2>🛍️ The Clubhouse Store</h2>
-  <p style="color:var(--mut);font-size:13.5px;margin:0 0 12px">The club's own shop at Built to Boost — car on the front, spec sheet on the back. Coins stay earn-only and the game stays free; this is just where the shirts live.</p>
+  <p style="color:var(--mut);font-size:13.5px;margin:0 0 12px">The club's own shop at Built to Boost — car on the front, spec sheet on the back. The game stays free; this is just where the shirts live.</p>
   <div id="merch-giveaway"></div>
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">
    <a href="https://built-to-boost-shop.fourthwall.com/products/spool-club-founding-member-tee" target="_blank" rel="noopener" data-founding-only="1" style="text-decoration:none;background:#0d1015;border:1px solid #f5c542;border-radius:12px;overflow:hidden;color:#e8ecf1"><img src="merch/founding-member.png" alt="Founding Member Tee" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><div style="padding:9px 11px"><b style="font-size:13.5px">Founding Member Tee</b><div style="color:#f5c542;font-weight:800">$40</div><div style="font-size:11.5px;color:var(--mut)">Founding Season only — ends Jan 5</div></div></a>
@@ -688,8 +711,8 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
   <div id="sting-sub" style="color:#f5c542;letter-spacing:.14em;font-size:13px;margin-top:3px">IN YOUR GARAGE</div>
  </div>
 </div>
-<script src="cars.js?v=183"></script>
-<script src="physics.js?v=183"></script>
+<script src="cars.js?v=184"></script>
+<script src="physics.js?v=184"></script>
 <script>
 (function(){
  "use strict";
@@ -760,6 +783,21 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
  // sanitize persisted state: corrupt storage must never kill the club
  garage=garage.filter(function(g){ return g&&typeof g==="object"&&typeof g.id==="string"; });
  coins.bal=+coins.bal||0; if(!coins.earned||typeof coins.earned!=="object") coins.earned={};
+ if(!coins.purchases||typeof coins.purchases!=="object"||Array.isArray(coins.purchases)) coins.purchases={};
+ // v184 INSERT COIN return: Stripe redirects back with coinpack + session_id.
+ // Grant once per checkout session (dedupe in coins.purchases, which rides in
+ // cloud save + save code via spoolclub_coins). Store builds never grant.
+ (function(){ try{
+   var q=new URLSearchParams(location.search||"");
+   var pack=parseInt(q.get("coinpack"),10), sid=q.get("session_id")||"";
+   if(!STORE_MODE && (pack===500||pack===1200) && /^cs_(live|test)_[A-Za-z0-9]{20,}$/.test(sid)){
+     var already=!!coins.purchases[sid];
+     if(!already){ coins.purchases[sid]=pack; coins.bal+=pack; save("spoolclub_coins",coins); }
+     var box=document.getElementById("coin-claim");
+     if(box){ box.style.display="block"; box.textContent=already?("🪙 That coin already dropped — balance "+coins.bal+" coins."):("🪙 COIN ACCEPTED — +"+pack+" Spool Coins in your garage. Balance "+coins.bal+"."); }
+     history.replaceState(null,"",location.pathname+"#insert-coin");
+   }
+ }catch(e){} })();
  streak.count=Math.max(0,parseInt(streak.count,10)||0);
  function earn(kind,amt){ var key=tk+":"+kind; if(coins.earned[key]) return 0; coins.earned[key]=amt; coins.bal+=amt; save("spoolclub_coins",coins); return amt; }
  // streak: count today if new day
@@ -1984,7 +2022,7 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
      pitchRivV+=((tgtRiv-pitchRiv)*90-pitchRivV*11)*dt; pitchRiv+=pitchRivV*dt; squat=pitchRiv;
     }
     var rollLift=0, rollFlip=1, rolling=false;
-    if(isYou&&!isGhost&&car.thruster&&!REDUCED&&phase==="racing"){ var _rp=(simT-cvRollStart)/0.85; if(_rp>=0&&_rp<1){ rolling=true; var _re=_rp<0.5?2*_rp*_rp:1-Math.pow(-2*_rp+2,2)/2; rollFlip=Math.cos(_re*Math.PI*2); if(Math.abs(rollFlip)<0.12) rollFlip=rollFlip<0?-0.12:0.12; rollLift=Math.sin(_rp*Math.PI)*(h*0.85+16); } } /* v182 barrel roll around longitudinal axis: side view = vertical flip + lift arc, physics untouched */
+    if(isYou&&!isGhost&&car.thruster&&!REDUCED&&(phase==="racing"||phase==="done")) /* v184 roll finishes through stripe */{ var _rp=(simT-cvRollStart)/0.85; if(_rp>=0&&_rp<1){ rolling=true; var _re=_rp<0.5?2*_rp*_rp:1-Math.pow(-2*_rp+2,2)/2; rollFlip=Math.cos(_re*Math.PI*2); if(Math.abs(rollFlip)<0.12) rollFlip=rollFlip<0?-0.12:0.12; rollLift=Math.sin(_rp*Math.PI)*(h*0.85+16); } } /* v182 barrel roll around longitudinal axis: side view = vertical flip + lift arc, physics untouched */
     g.save(); g.globalAlpha=alpha;
     if(isYou&&typeof hasMonster==="function"&&hasMonster(car)){ var ug=g.createRadialGradient(cx,baseY+3,4,cx,baseY+3,w*0.55); ug.addColorStop(0,"rgba(179,136,255,.85)"); ug.addColorStop(0.55,"rgba(124,77,255,.45)"); ug.addColorStop(1,"rgba(124,77,255,0)"); g.fillStyle=ug; g.beginPath(); g.ellipse(cx,baseY+3,w*0.55,10,0,0,7); g.fill(); }
     // shadow
@@ -2381,7 +2419,7 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
    h+='<div style="align-self:center;font-weight:800;font-size:17px;color:var(--mut)">VS</div>';
    h+='<div style="flex:1;background:#0d1015;border:1px solid #e5484d;border-radius:10px;padding:9px;text-align:center">'+(rival.art?'<img src="'+rival.art+'" style="width:100%;max-width:150px;border-radius:7px;margin-bottom:6px">':'<div style="font-size:34px">\u{1F697}</div>')+'<div style="font-weight:700;font-size:14.5px">'+(p2Mode==="ghost"?"👻 YOUR GHOST \u00b7 ":(p2Mode==="wager"?"🪙 CHALLENGE \u00b7 ":(p2Mode==="streak"?"🔥 STREAK \u00b7 ":(p2Mode==="reg"?"⚔️ REGULATION \u00b7 ":(p2Mode==="barn"?"🏚️ BARN RIVAL \u00b7 ":(loanerMode?"🎲 LOANER \u00b7 ":(shareMode?"👻 FRIEND GHOST \u00b7 ":(eventMode?"📅 EVENT RIVAL \u00b7 ":(cupMode?"🏆 CUP RIVAL \u00b7 ":(mkMode?"\u{1F47B} MONSTER KING \u00b7 ":(kingMode?"\u{1F451} THE KING \u00b7 ":"\u{1F7E5} ")))))))))))+esc(rival.name)+'</div><div style="font-size:12px;color:var(--mut)">'+esc(rival.engine)+'<br>'+rival.hp+' hp \u00b7 0\u201360 '+rival.zero+'s \u00b7 top '+rival.top+' mph<br>'+(rival.monster?('Concept \u00bc \u2248 '+rival.et.toFixed(2)+'s @ '+rival.trap+' mph'):('Real \u00bc \u2248 '+rivETe.toFixed(2)+'s @ '+trapEst(rival.zero)+' mph'))+(rivalWeak()?'<br><span style="color:#ffb35c">'+rivalWeak().lab+' — '+rivalWeak().desc+'</span>':'')+(rivalTuned<1?'<br>\u{1F527} TUNED rival \u2014 your mods drew a quicker car':'')+'</div></div>';
    h+='</div>';
-   h+='<div id="sky" style="position:relative;height:78px;border-radius:8px;margin-bottom:8px;overflow:hidden;background:radial-gradient(ellipse at 72% 18%,#16233f 0%,#05070d 62%);border:1px solid #232833"><span style="position:absolute;top:8px;left:12%;color:#9db8dd;font-size:10px">\u2726</span><span style="position:absolute;top:26px;left:38%;color:#5f7899;font-size:8px">\u2726</span><span style="position:absolute;top:6px;left:64%;color:#9db8dd;font-size:9px">\u2726</span><span style="position:absolute;top:30px;left:86%;color:#5f7899;font-size:8px">\u2726</span><div id="tesla-streak"></div><img loading="lazy" decoding="async" id="starman" src="art/cut/starman.webp?v=183" alt="Starman Roadster" style="position:absolute;top:4px;left:-30%;height:64px;width:auto;display:none;filter:drop-shadow(0 0 10px rgba(46,124,246,.8))"><img loading="lazy" decoding="async" id="roadster2" src="art/cut/roadster2.webp?v=183" alt="Tesla Roadster Rocket" style="position:absolute;top:4px;left:-30%;height:64px;width:auto;display:none;transform:scaleY(-1);filter:drop-shadow(0 0 10px rgba(245,166,35,.8))">'+((starman.caught||roadster.caught)?'<span style="position:absolute;right:8px;bottom:5px;font-size:10px;color:#f5c542">'+(starman.caught?"\u{1F680} STARMAN ":"")+(roadster.caught?"\u{1F6F8} ROADSTER ROCKET":"")+'IN YOUR GARAGE</span>':'')+'</div>';
+   h+='<div id="sky" style="position:relative;height:78px;border-radius:8px;margin-bottom:8px;overflow:hidden;background:radial-gradient(ellipse at 72% 18%,#16233f 0%,#05070d 62%);border:1px solid #232833"><span style="position:absolute;top:8px;left:12%;color:#9db8dd;font-size:10px">\u2726</span><span style="position:absolute;top:26px;left:38%;color:#5f7899;font-size:8px">\u2726</span><span style="position:absolute;top:6px;left:64%;color:#9db8dd;font-size:9px">\u2726</span><span style="position:absolute;top:30px;left:86%;color:#5f7899;font-size:8px">\u2726</span><div id="tesla-streak"></div><img loading="lazy" decoding="async" id="starman" src="art/cut/starman.webp?v=184" alt="Starman Roadster" style="position:absolute;top:4px;left:-30%;height:64px;width:auto;display:none;filter:drop-shadow(0 0 10px rgba(46,124,246,.8))"><img loading="lazy" decoding="async" id="roadster2" src="art/cut/roadster2.webp?v=184" alt="Tesla Roadster Rocket" style="position:absolute;top:4px;left:-30%;height:64px;width:auto;display:none;transform:scaleY(-1);filter:drop-shadow(0 0 10px rgba(245,166,35,.8))">'+((starman.caught||roadster.caught)?'<span style="position:absolute;right:8px;bottom:5px;font-size:10px;color:#f5c542">'+(starman.caught?"\u{1F680} STARMAN ":"")+(roadster.caught?"\u{1F6F8} ROADSTER ROCKET":"")+'IN YOUR GARAGE</span>':'')+'</div>';
    h+='<div style="text-align:center;font-size:13.5px;color:var(--mut)">YOUR CAR \u00b7 '+gearsFor(pick)+' GEARS \u00b7 '+distLab()+'</div>';
    h+='<div style="text-align:center;font-size:12.5px;color:var(--mut);margin:2px 0 8px">'+TRACK_TXT[trackToday]+'</div>';
    h+='<select id="drag-car" aria-label="Choose your drag car" style="width:100%;margin:6px 0 12px;padding:11px;border-radius:10px;background:#0d1015;color:#e8ecf1;border:1px solid #232833;font-size:15px">'+opts+'</select>';
@@ -2866,7 +2904,7 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
   }
   function catchStarman(){
    if(starman.caught) return;
-   var img=el("starman"); if(!img||img.style.display==="none") return;
+   var img=el("starman"); if(!img) return; /* v184 chord in warning/echo window catches too: flyby window is the authority, not img visibility */
    starman.caught=true; starman.caughtOn=new Date().toISOString().slice(0,10); save("spoolclub_starman",starman);
    var _si=el("starman"); if(_si) _si.style.display="none";
    try{ coinSound(); }catch(e){}
@@ -2898,7 +2936,7 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
   }
   function catchRoadster(){
    if(roadster.caught) return;
-   var img=el("roadster2"); if(!img||img.style.display==="none") return;
+   var img=el("roadster2"); if(!img) return; /* v184 warning/echo chord catches */
    roadster.caught=true; roadster.caughtOn=new Date().toISOString().slice(0,10); save("spoolclub_roadster2",roadster);
    img.style.display="none";
    r2Pending=true;
@@ -2912,7 +2950,7 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
    var d=document.createElement("div");
    d.id="roadster-card";
    d.style.cssText="margin-top:12px;background:#0d1015;border:1px solid #f5c542;border-radius:12px;padding:12px;text-align:center";
-   d.innerHTML='<img src="art/cut/roadster2.webp?v=183" style="width:100%;max-width:340px;margin-bottom:8px;transform:scaleY(-1)"><div style="font-weight:800;font-size:16px">\u{1F6F8} TESLA ROADSTER ROCKET</div><div style="font-size:12.5px;color:var(--mut)">HOVER CLASS \u00b7 EASTER EGG TROPHY<br>Turbos: NONE \u00b7 ROCKET trim: 1 seat, invite-only \u00b7 0\u201360 target under 0.59s claimed \u00b7 Full-perimeter thrusters, 600L tank \u00b7 Top speed above 230 mph claimed \u00b7 Range 310\u2013320 mi est.<br>Trim ladder: Performance under 1.6s, no thrusters \u00b7 Thrust under 0.9s, rear thrusters 200L \u00b7 Rocket under 0.59s, 600L<br>Caught flying upside down \u00b7 caught '+(roadster.caughtOn||"")+'</div>';
+   d.innerHTML='<img src="art/cut/roadster2.webp?v=184" style="width:100%;max-width:340px;margin-bottom:8px;transform:scaleY(-1)"><div style="font-weight:800;font-size:16px">\u{1F6F8} TESLA ROADSTER ROCKET</div><div style="font-size:12.5px;color:var(--mut)">HOVER CLASS \u00b7 EASTER EGG TROPHY<br>Turbos: NONE \u00b7 ROCKET trim: 1 seat, invite-only \u00b7 0\u201360 target under 0.59s claimed \u00b7 Full-perimeter thrusters, 600L tank \u00b7 Top speed above 230 mph claimed \u00b7 Range 310\u2013320 mi est.<br>Trim ladder: Performance under 1.6s, no thrusters \u00b7 Thrust under 0.9s, rear thrusters 200L \u00b7 Rocket under 0.59s, 600L<br>Caught flying upside down \u00b7 caught '+(roadster.caughtOn||"")+'</div>';
    var anchor=el("starman-card")||g;
    anchor.parentNode.insertBefore(d,anchor.nextSibling);
   }
@@ -3444,7 +3482,7 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
 
 <script>
 // PWA: service worker + install prompt
-if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=183").then(function(r){r.update();}).catch(function(){}); }); }
+if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=184").then(function(r){r.update();}).catch(function(){}); }); }
 var deferredPrompt = null;
 window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredPrompt = e; var b = document.getElementById("install-btn"); if (b) b.style.display = "inline-block"; });
 window.addEventListener("appinstalled", function(){ var b = document.getElementById("install-btn"); if (b) b.style.display = "none"; });
@@ -3456,16 +3494,16 @@ document.addEventListener("DOMContentLoaded", function(){
   if (isIOS && !standalone) { var h = document.getElementById("ios-hint"); if (h) h.style.display = "block"; }
 });
 </script>
-<script src="cloudsave.js?v=183"></script>
-<script src="leaderboard.js?v=183"></script>
-<script src="attract.js?v=183"></script>
-<script src="polish.js?v=183"></script>
-<script src="racefs.js?v=183"></script>
-<script src="xbox.js?v=183"></script>
-<script src="music.js?v=183"></script>
-<script src="sfx.js?v=183"></script>
-<script src="device.js?v=183"></script>
-<script src="store.js?v=183"></script>
-<script src="panel.js?v=183"></script>
+<script src="cloudsave.js?v=184"></script>
+<script src="leaderboard.js?v=184"></script>
+<script src="attract.js?v=184"></script>
+<script src="polish.js?v=184"></script>
+<script src="racefs.js?v=184"></script>
+<script src="xbox.js?v=184"></script>
+<script src="music.js?v=184"></script>
+<script src="sfx.js?v=184"></script>
+<script src="device.js?v=184"></script>
+<script src="store.js?v=184"></script>
+<script src="panel.js?v=184"></script>
 </body>
 </html>

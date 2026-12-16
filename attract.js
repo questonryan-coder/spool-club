@@ -1,4 +1,4 @@
-// Spool Club — ATTRACT MODE (v183): arcade idle showcase, 2 cars racing.
+// Spool Club — ATTRACT MODE (v184): arcade idle showcase, 2 cars racing.
 // Rotating exhibition races across classes + high-score slide + QR door.
 // Website hero demo and future Pi arcade kiosk (?kiosk=1 / ?attract=1).
 // Exhibition only: never touches save, coins, ladder, or leaderboards.
@@ -95,6 +95,10 @@ function layoutCalc(W,H){
   // sits a screen below its label (King vs Queen screenshot: only Jesko
   // visible, Nitro Queen below the crop). Runoff fills the remainder.
   var laneH=Math.min(Math.max(64,(H-bottomReserve-laneTop)/2),Math.max(120,H*(portrait?0.235:0.30)));
+  // v184 center the stage in leftover height: capped lanes left a dead
+  // runoff band above the QR/TAP chrome on tall portrait phones.
+  var leftover=(H-bottomReserve-laneTop)-laneH*2;
+  if(leftover>24){ var shift=Math.min(leftover/2,H*0.09); crowdY+=shift; laneTop+=shift; }
   var trackL=Math.max(54,W*0.06), trackR=W-Math.max(16,W*0.03);
   var carW=Math.min((trackR-trackL)*(portrait?0.80:0.48),portrait?520:460);
   return {portrait:portrait,shortH:shortH,crowdY:crowdY,crowdH:crowdH,laneTop:laneTop,
