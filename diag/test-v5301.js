@@ -1,0 +1,15 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
+ok(sw.includes('spoolclub-v5301'),'sw v5301');
+ok(idx.includes('if(window.__artGate) return; /* v5301 repeat SHIFT/taps cannot bypass'),'repeat taps cannot bypass art gate');
+ok(!idx.includes('if(!window.__artGate&&!(cvArtReady(pick)&&cvArtReady(rival)))'),'old bypassable gate gone');
+ok(idx.includes('var _gp=pick,_gr=rival'),'gate captures matchup');
+ok(idx.includes('if(pick!==_gp||rival!==_gr){ _gp=pick; _gr=rival; _gw=0;'),'matchup change re-gates new cars');
+ok(idx.includes('cvArtReady(_gp)&&cvArtReady(_gr)'),'readiness checks gated pair');
+ok(idx.includes('_gw>=8000'),'8s cap retained');
+ok(idx.includes('else if(_ab&&/LOADING ART/.test(_ab.textContent)) _ab.textContent=_gt'),'loading label restored if phase moved on');
+ok((idx.match(/v5277 loading ghost: dark translucent/g)||[]).length===2,'ghost fix retained both views');
+ok(idx.includes('#46536d')&&!idx.includes('#53016d'),'flood pole intact');
+ok(idx.includes('body.race-running #drag-scene>div:has(>#dt1){opacity:.16!important'),'tree ghost retained');
+ok(!/pink[- ]slip/i.test(idx.replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

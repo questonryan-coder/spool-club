@@ -651,3 +651,16 @@ lane identity outline, plates, dash/RPM, tree, SHIFT,
 4-button deck. Test diag/test-v5277.js 12/12. Live
 capture owed (parent browser) + owner phone verdict.
 Still not 5/5; screenshots gated.
+
+v5301 DEFECT FIX (art-gate bypass): v5277 gate could be
+bypassed by a second SHIFT/tap while art was loading —
+__artGate=true made the guard false and burnout started
+with a loading ghost in a lane. Also, changing cars during
+the wait gated the old pair, and the LOADING ART label could
+stick if phase moved on. Now repeat taps return at the gate,
+matchup changes re-gate the new pair from zero, and the
+button label restores if the race no longer auto-starts.
+Kept: 8s cap, retry preload, dark translucent ghost, plates,
+dash/RPM, tree staging/ghost racing, SHIFT cue, 4-button
+deck. Test diag/test-v5301.js. Still not 5/5; screenshots
+gated, owner phone verdict governs.
