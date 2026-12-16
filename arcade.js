@@ -220,7 +220,7 @@ function stopCont(){ if(contTimer)clearInterval(contTimer); contTimer=0; contEl.
 ["pointerdown","keydown"].forEach(function(ev){ document.addEventListener(ev,function(){ if(contTimer)contN=12; },{passive:true}); });
 if(window.MutationObserver) new MutationObserver(flowTick).observe(document.body,{attributes:true,attributeFilter:["class","data-arcade-screen"],childList:true,subtree:false});
 flowTick();
-window.__spoolArcade={version:3421,state:function(){ return JSON.parse(JSON.stringify(S)); },
+window.__spoolArcade={version:3445,state:function(){ return JSON.parse(JSON.stringify(S)); },
  taunt:taunt,combo:combo,chant:chant,finish:finish,ceremony:ceremony,
  qualifies:qualifies,tableHTML:tableHTML,tesla:tesla,
  scores:function(){ return S.scores.slice(); }};

@@ -226,5 +226,5 @@ function hookFinish(){
 }
 hookFinish(); setTimeout(hookFinish,800);
 paintAll(); setTimeout(paintAll,800);
-window.__spoolPinkSlip={version:3421,state:function(){ return JSON.parse(JSON.stringify(S)); },rounds:ROUNDS};
+window.__spoolPinkSlip={version:3445,state:function(){ return JSON.parse(JSON.stringify(S)); },rounds:ROUNDS};
 })();

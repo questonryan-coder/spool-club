@@ -723,6 +723,7 @@ img{image-rendering:auto} /* i69 car art smoothing */
 @media(forced-colors:active){button,a{forced-color-adjust:auto}} /* i76 forced colors */
 ::selection{background:#f5c542;color:#111} /* i77 selection */
 #fs-toggle{backdrop-filter:blur(6px)} /* i78 popout glass */
+body.race-live #fs-toggle,body.race-live #jumpbar{backdrop-filter:none!important;background:rgba(8,10,15,.94)!important} /* v3445 no backdrop blur over live race */
 .jumpbar{mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent)} /* i79 jumpbar edge fade */
 .card,.panel{box-shadow:0 10px 28px rgba(0,0,0,.28)} /* i80 card depth */
 input,select{font-size:16px} /* i81 no iOS zoom */
@@ -1002,6 +1003,8 @@ body.race-live{overscroll-behavior:none}
 }
 /* v3421 device audit: very short landscape (browser chrome eats the
    strip), foldable portrait, ultrawide/TV cap, forced-colors */
+@media(orientation:landscape) and (max-height:430px){.dragpop{top:30%!important;font-size:clamp(15px,5.5vh,24px)!important}} /* v3445 pop clears cars on short landscape */
+@media(orientation:portrait){.dragpop{top:36%}} /* v3445 pop above lane plates portrait */
 @media(orientation:landscape) and (max-height:360px){
  body.race-live,body.race-result,body.race-fs{--cab-btn:48px!important;--cab-h:82px!important}
  .cab-sub{display:none!important}
@@ -1219,7 +1222,7 @@ body.race-live{overscroll-behavior:none}
 <script src="logo.js?v=289"></script>
 <script src="cars.js?v=289"></script>
 <script src="physics.js?v=289"></script>
-<script src="arcade.js?v=3421"></script>
+<script src="arcade.js?v=3445"></script>
 <script>
 (function(){
  "use strict";
@@ -1494,7 +1497,7 @@ body.race-live{overscroll-behavior:none}
    th+='<div style="font-size:13.5px;color:var(--mut)">'+(gTom?'\u2728 A GOLDEN DROP \u2014 worth double in your garage. ':'Drops at midnight. ')+(fTom?'Founding Season \u2014 early cars carry the FOUNDING stamp. ':'')+'Keep the streak alive \u{1F525}</div><div id="drop-countdown" style="font-size:13px;color:var(--gold);font-weight:700;margin-top:6px"></div></div>';
    tt.innerHTML=th;
    var cd=el("drop-countdown");
-   if(cd){ var tick=function(){ var now=new Date(), mid=new Date(now); mid.setHours(24,0,0,0); var s=Math.max(0,Math.floor((mid-now)/1000)); var hh=Math.floor(s/3600), mm=Math.floor(s%3600/60), ss=s%60; cd.textContent="\u23F3 Drops in "+hh+"h "+(mm<10?"0":"")+mm+"m "+(ss<10?"0":"")+ss+"s"; }; tick(); setInterval(tick,1000); }
+   if(cd){ var tick=function(){ if(document.hidden||document.body.classList.contains("race-live"))return; /* v3445 countdown never churns mid-race */ var now=new Date(), mid=new Date(now); mid.setHours(24,0,0,0); var s=Math.max(0,Math.floor((mid-now)/1000)); var hh=Math.floor(s/3600), mm=Math.floor(s%3600/60), ss=s%60; cd.textContent="\u23F3 Drops in "+hh+"h "+(mm<10?"0":"")+mm+"m "+(ss<10?"0":"")+ss+"s"; }; tick(); setInterval(tick,1000); }
   }
   try{
    var sb=el("streak-bar");
@@ -2072,7 +2075,7 @@ body.race-live{overscroll-behavior:none}
   function isPractice(){ return distKey!=="4"||p2Mode==="ghost"||shareMode; }
   function meterSet(label,pct,zone,val,color){ var f=el("ctrl-fill"),z=el("ctrl-zone"),l=el("ctrl-label"),v=el("ctrl-val"); if(!f) return;
    f.style.transform="scaleX("+(Math.max(0,Math.min(100,pct))/100)+")"; if(color&&f.__c!==color){f.__c=color;f.style.background=color;} /* v3421 meter transform + cached color */
-   if(z){ if(zone){ z.style.display="block"; z.style.left=zone[0]+"%"; z.style.width=Math.max(2,zone[1]-zone[0])+"%"; } else z.style.display="none"; }
+   if(z){ var zk=zone?zone[0]+"/"+zone[1]:""; if(z.__k!==zk){z.__k=zk; if(zone){ z.style.display="block"; z.style.left=zone[0]+"%"; z.style.width=Math.max(2,zone[1]-zone[0])+"%"; } else z.style.display="none"; } } /* v3445 zone writes only on change */
    if(l&&l.textContent!==label) l.textContent=label; if(v&&v.textContent!==val) v.textContent=val; }
   function classMeter(){
    if(phase==="burnout"){ meterSet("🔥 "+burnLabel(pick)+" — TAP to heat, land in the green",burnHeat,burnZone(),Math.round(burnHeat)+"%",burnHeat>95?"#e5484d":"linear-gradient(90deg,#f58a23,#f5c542)"); return; }
@@ -2247,14 +2250,16 @@ body.race-live{overscroll-behavior:none}
    function pt(pct){ var a=(-210+pct*2.4)*Math.PI/180; return (52+Math.cos(a)*44).toFixed(1)+" "+(52+Math.sin(a)*44).toFixed(1); }
    p.setAttribute("d","M "+pt(z[0])+" A 44 44 0 0 1 "+pt(z[1]));
   }
-  function setShiftFlash(on){
+  var _flashOn=null;
+  function setShiftFlash(on){ if(on===_flashOn) return; _flashOn=on; /* v3445 flash writes only on state change, not per frame */
    var f=el("shift-flash"); if(f) f.style.opacity=on?"1":"0";
    var cue=el("shift-cue"); if(cue) cue.style.opacity=on?"1":"0";
    var d=el("drag-dash"); if(d) d.style.borderColor=on?"#37d67a":"#232833";
   }
+  var _rpmBar=null,_tachNd=null;
   function setRpm(pct){
-   var bar=el("drag-rpm"); if(bar) bar.style.transform="scaleX("+(Math.max(0,Math.min(100,pct))/100)+")"; /* v3421 rpm via transform, no layout per frame */
-   var nd=el("tach-needle"); if(nd) nd.setAttribute("transform","rotate("+(-120+pct*2.4).toFixed(1)+" 52 52)");
+   if(!_rpmBar||!document.body.contains(_rpmBar))_rpmBar=el("drag-rpm"); if(_rpmBar) _rpmBar.style.transform="scaleX("+(Math.max(0,Math.min(100,pct))/100)+")"; /* v3445 cached els, transform only */
+   if(!_tachNd||!document.body.contains(_tachNd))_tachNd=el("tach-needle"); if(_tachNd) _tachNd.setAttribute("transform","rotate("+(-120+pct*2.4).toFixed(1)+" 52 52)");
   }
   function setGearUI(n,total){ /* v205 one source: tach center + dash both show gear */
    var tg=el("tach-gear"); if(tg) tg.textContent=(n>0?String(n):"\u2014");
@@ -2276,7 +2281,7 @@ body.race-live{overscroll-behavior:none}
   try{ var a11y0=p3State().a11y; if(a11y0.reduced!==null) REDUCED=!!a11y0.reduced; document.body.classList.toggle("reduced-motion",REDUCED); }catch(e){}
   function addTrauma(x){ if(!REDUCED) trauma=Math.min(1,trauma+x); }
   var callFlags={}, hudMph=-1, hudGap="", cvWinParty=0, hudFrame=0;
- function dragPop(txt,color){ var w=el("drag-popwrap"); if(!w) return; w.innerHTML='<div class="dragpop" style="color:'+(color||"#fff")+'">'+txt+'</div>'; }
+ function dragPop(txt,color){ var w=el("drag-popwrap"); if(!w) return; var d=w.firstElementChild; if(!d){d=document.createElement("div");w.appendChild(d);} d.className=""; void d.offsetWidth; d.className="dragpop"; d.style.color=color||"#fff"; d.textContent=txt; } /* v3445 one pop node reused, no innerHTML rebuild mid-race */
   function rtSec(){ return Math.round(reactMs)/1000; } function rtFmt(){ return rtSec().toFixed(3)+"s"; } function rtFmtR(){ return (Math.round(R.react*1000)/1000).toFixed(3)+"s"; } /* v160 single-source R/T: quantized once at launch, 3dp everywhere */
   var annAt=0,annQueue=null,annTimer=0;
  function announcer(txt){ var c=el("drag-call"); if(!c) return;
@@ -3526,8 +3531,8 @@ body.race-live{overscroll-behavior:none}
     setRpm(pct);
     engSet(pct);
     var zNow=shiftZone(pick,gear);
-    setShiftFlash(pct>=zNow[0]&&pct<=zNow[1]); var _sl=el("drag-rpmlab"); if(_sl){ var _st=pct>=zNow[0]&&pct<=zNow[1]?"⬆⬆ SHIFT NOW! ⬆⬆":(pct>=zNow[0]-20&&pct<zNow[0]?"GET READY… shift zone coming":"SHIFT ZONE — tap SHIFT in the green"); if(_sl.textContent!==_st)_sl.textContent=_st; _sl.style.color=pct>=zNow[0]&&pct<=zNow[1]?"#37d67a":(pct>=zNow[0]-20?"#f5c542":""); _sl.style.fontWeight="900"; } var nw=nosWindow(pick,gear); var nb3=el("nos-btn"); if(nb3&&nb3.style.display!=="none") nb3.className="btn-collect"+((pct>=nw[0]&&pct<=nw[1])?" zonehot":"");
-    var nze=el("nos-zone"); if(nze){ if(nosUsed) nze.style.display="none"; else { nze.style.display="block"; nze.style.left=nw[0]+"%"; nze.style.width=(nw[1]-nw[0])+"%"; } }
+    setShiftFlash(pct>=zNow[0]&&pct<=zNow[1]); var _sl=el("drag-rpmlab"); if(_sl){ var _st=pct>=zNow[0]&&pct<=zNow[1]?"⬆⬆ SHIFT NOW! ⬆⬆":(pct>=zNow[0]-20&&pct<zNow[0]?"GET READY… shift zone coming":"SHIFT ZONE — tap SHIFT in the green"); if(_sl.textContent!==_st){_sl.textContent=_st; _sl.style.color=pct>=zNow[0]&&pct<=zNow[1]?"#37d67a":(pct>=zNow[0]-20?"#f5c542":""); _sl.style.fontWeight="900"; if(_st.indexOf("SHIFT NOW")>=0&&window.__zoneCueGear!==gear){window.__zoneCueGear=gear; try{tone(1560,1560,0.05,"square",0.022);}catch(e){}} } } /* v3445 label writes + zone-entry tick once per gear */ var nw=nosWindow(pick,gear); var nb3=el("nos-btn"); if(nb3&&nb3.style.display!=="none") nb3.className="btn-collect"+((pct>=nw[0]&&pct<=nw[1])?" zonehot":"");
+    var nze=el("nos-zone"); if(nze){ var nzk=nosUsed?"off":nw[0]+"/"+nw[1]; if(nze.__k!==nzk){nze.__k=nzk; if(nosUsed) nze.style.display="none"; else { nze.style.display="block"; nze.style.left=nw[0]+"%"; nze.style.width=(nw[1]-nw[0])+"%"; } } } /* v3445 nos zone writes only on change */
     if(pct>=100){ doShift(true); }
    }
    if(P&&P.launched&&gear>=shiftsFor(pick)){ engSet(Math.min(100,50+P.v*0.5)); setShiftFlash(false); }
@@ -4453,19 +4458,19 @@ document.addEventListener("DOMContentLoaded", function(){
   if (isIOS && !standalone) { var h = document.getElementById("ios-hint"); if (h) h.style.display = "block"; }
 });
 </script>
-<script src="cloudsave.js?v=3421"></script>
+<script src="cloudsave.js?v=3445"></script>
 <script src="leaderboard.js?v=289"></script>
-<script src="attract.js?v=3421"></script>
+<script src="attract.js?v=3445"></script>
 <script src="polish.js?v=289"></script>
-<script src="racefs.js?v=3421"></script>
-<script src="xbox.js?v=3421"></script>
+<script src="racefs.js?v=3445"></script>
+<script src="xbox.js?v=3445"></script>
 <script src="music.js?v=289"></script>
 <script src="sfx.js?v=289"></script>
 <script src="device.js?v=289"></script>
 <script src="store.js?v=289"></script>
-<script src="panel.js?v=3421"></script>
-<script src="pinkslip.js?v=3421"></script>
-<script src="cycles.js?v=3421"></script>
+<script src="panel.js?v=3445"></script>
+<script src="pinkslip.js?v=3445"></script>
+<script src="cycles.js?v=3445"></script>
 <script src="showroom.js?v=289"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */
 (function(){
