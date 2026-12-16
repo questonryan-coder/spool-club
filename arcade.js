@@ -202,9 +202,12 @@ paintFire();
 var contEl=pill("arcade-continue"), contN=0, contTimer=0, flowLast="";
 function flowTick(){
  var b=document.body, scr=b.getAttribute("data-arcade-screen")||"home";
- var flow=document.getElementById("arcade-ceremony")?"initials"
+ // v3469: class checks first; ceremony/attract DOM probes only off-race,
+ // and a live race with flow already "race" exits before any probe.
+ if(b.classList.contains("race-live")&&flowLast==="race") return;
+ var flow=b.classList.contains("race-live")?"race"
+  :document.getElementById("arcade-ceremony")?"initials"
   :b.classList.contains("race-result")||b.classList.contains("race-done")?"continue"
-  :b.classList.contains("race-live")?"race"
   :document.getElementById("attract-overlay")?"attract"
   :scr==="race"?"car":scr==="home"?"mode":"menu";
  if(flow!==flowLast){ flowLast=flow; b.setAttribute("data-flow",flow); }
@@ -217,10 +220,10 @@ function flowTick(){
  if(flow!=="continue"&&contTimer) stopCont();
 }
 function stopCont(){ if(contTimer)clearInterval(contTimer); contTimer=0; contEl.classList.remove("on"); }
-["pointerdown","keydown"].forEach(function(ev){ document.addEventListener(ev,function(){ if(contTimer)contN=12; },{passive:true}); });
+/* v3469 CONTINUE ends: no interaction reset (capture clicks reset it to 11 forever); SHIFT rematch / MENU buttons remain the exits */
 if(window.MutationObserver) new MutationObserver(flowTick).observe(document.body,{attributes:true,attributeFilter:["class","data-arcade-screen"],childList:true,subtree:false});
 flowTick();
-window.__spoolArcade={version:3445,state:function(){ return JSON.parse(JSON.stringify(S)); },
+window.__spoolArcade={version:3469,state:function(){ return JSON.parse(JSON.stringify(S)); },
  taunt:taunt,combo:combo,chant:chant,finish:finish,ceremony:ceremony,
  qualifies:qualifies,tableHTML:tableHTML,tesla:tesla,
  scores:function(){ return S.scores.slice(); }};

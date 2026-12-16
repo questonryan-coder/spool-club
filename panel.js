@@ -103,10 +103,14 @@ function cabInview(){
  document.body.classList.toggle("drag-inview",inview); /* v162 dock hidden whenever drag deck on screen: STAGE IT + bottom nav clear pre-race */
  document.body.classList.toggle("cab-inview",inview&&document.body.classList.contains("race-result"));
 }
-var cabRaf=0;function cabSoon(){if(cabRaf)return;cabRaf=requestAnimationFrame(function(){cabRaf=0;cabInview();});} /* v224 no forever interval */
+var cabRaf=0,cabLast=0;function cabSoon(){if(cabRaf)return;
+ // v3469: getBoundingClientRect at most 4x/s during a live race (class
+ // mutations fired it per HUD change); result/menu stay instant.
+ var wait=(document.body.classList.contains("race-live")&&!document.body.classList.contains("race-result"))?Math.max(0,250-(Date.now()-cabLast)):0;
+ cabRaf=setTimeout(function(){cabRaf=requestAnimationFrame(function(){cabRaf=0;cabLast=Date.now();cabInview();});},wait);} /* v224 no forever interval */
 window.addEventListener("scroll",cabSoon,{passive:true});
 window.addEventListener("resize",cabSoon);
 if(window.MutationObserver)new MutationObserver(cabSoon).observe(document.body,{attributes:true,attributeFilter:["class"]});
 cabInview();
-window.__spoolPanel={version:3445};
+window.__spoolPanel={version:3469};
 })();

@@ -56,6 +56,22 @@ function note(){
 function run(){sweep();note();}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
 // late-rendered cards (garage/vault/supporters) get swept too
-new MutationObserver(function(){sweep();}).observe(document.documentElement,{childList:true,subtree:true});
+var sweepT=0,sweepPending=false;
+function sweepSoon(muts){
+  // v3469: never rescan every link per DOM mutation (HUD churn mid-race
+  // fired this constantly in store mode). Only added nodes carrying links
+  // can introduce external commerce; debounce + defer past race-live.
+  var relevant=false;
+  if(muts) for(var i=0;i<muts.length&&!relevant;i++){ var an=muts[i].addedNodes;
+    for(var j=0;j<an.length;j++){ var nd=an[j];
+      if(nd.nodeType===1&&(nd.tagName==="A"||(nd.querySelector&&nd.querySelector("a[href]")))){relevant=true;break;} } }
+  if(!relevant) return;
+  sweepPending=true;
+  if(sweepT) return;
+  sweepT=setTimeout(function(){ sweepT=0;
+    if(document.body&&document.body.classList.contains("race-live")){ sweepSoon([{addedNodes:[document.body]}]); return; }
+    if(sweepPending){sweepPending=false;sweep();} },400);
+}
+new MutationObserver(sweepSoon).observe(document.documentElement,{childList:true,subtree:true});
 window.__spoolStoreSweep=sweep;
 })();
