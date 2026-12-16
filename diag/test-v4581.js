@@ -1,0 +1,12 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),arc=fs.readFileSync('arcade.js','utf8');
+ok(sw.includes('spoolclub-v4581'),'sw v4581');
+ok(idx.includes('sideways letterbox slim translucent')&&idx.includes('sideways finish flash light'),'sideways finish light');
+ok(idx.includes('sideways vignette light')&&idx.includes('sideways nitro edge light'),'sideways edges light');
+ok(idx.includes('finish sign translucent')&&idx.includes('gantry sign translucent')&&idx.includes('next-split board translucent'),'signs translucent');
+ok(idx.includes('rival edge slim')&&idx.includes('dash translucent'),'rival/dash slim');
+ok(idx.includes('shift flash edge-only light')&&idx.includes('.dragpop{top:16%'),'flash/pop slim');
+ok(arc.includes('combo translucent'),'combo translucent');
+ok(['arcade','racefs','pinkslip'].every(s=>idx.includes(s+'.js?v=4581')&&sw.includes(s+'.js?v=4581')),'cache bust');
+ok(!/pink[- ]slip/i.test(idx.replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

@@ -16,7 +16,7 @@ var css=[
 "#arcade-fire{top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;background:linear-gradient(180deg,rgba(120,30,0,.92),rgba(60,10,0,.92));border:2px solid #ff7a1a;color:#ffd23f;font-size:17px;box-shadow:0 0 22px rgba(255,110,0,.75)}",
 "#arcade-fire.on{opacity:1;animation:arcFire .5s ease-in-out infinite alternate}",
 "@keyframes arcFire{from{transform:scale(1) rotate(-1deg)}to{transform:scale(1.09) rotate(1deg)}}",
-"#arcade-combo{top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;background:linear-gradient(180deg,rgba(6,60,30,.94),rgba(4,32,18,.94));border:2px solid #37d67a;color:#b6ffd2;font-size:16px;box-shadow:0 0 20px rgba(55,214,122,.65)}",
+"#arcade-combo{top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;background:linear-gradient(180deg,rgba(6,60,30,.68),rgba(4,32,18,.68));border:1px solid rgba(55,214,122,.8);color:#b6ffd2;font-size:16px;box-shadow:0 0 12px rgba(55,214,122,.35) /* v4581 combo translucent */}",
 "#arcade-combo.on{opacity:1}#arcade-combo.pop{animation:arcPop .3s ease-out}",
 "@keyframes arcPop{0%{transform:scale(1.45)}100%{transform:scale(1)}}",
 "#arcade-chant{left:50%;transform:translateX(-50%);bottom:calc(var(--cab-h,0px) + 18px);background:rgba(5,8,14,.85);border:2px solid #f5c542;color:#ffe27a;font-size:clamp(17px,4.5vw,26px);white-space:nowrap}",

@@ -1089,7 +1089,7 @@ body.race-fs.race-result #drag-msg .timeslip td,body.race-fs.race-done #drag-msg
 /* v4053 ultimate portrait target: brand soul, minimal race */
 @media(orientation:portrait){header .logo{text-align:left!important}header .logo img{margin:0!important;width:min(300px,62vw)!important}}
 #drag-scene{box-shadow:inset 0 0 0 1px rgba(255,46,166,.25),0 0 22px rgba(255,46,166,.14)}
-#drag-dash{border:1px solid rgba(255,210,63,.35)!important;border-radius:14px;background:linear-gradient(180deg,rgba(18,4,31,.88),rgba(5,8,14,.92))!important}
+#drag-dash{border:1px solid rgba(255,210,63,.35)!important;border-radius:14px;background:linear-gradient(180deg,rgba(18,4,31,.72),rgba(5,8,14,.78))!important} /* v4581 dash translucent */
 /* v4053 ultimate portrait: one message, never over plates/tree/dash */
 @media(orientation:portrait){body.race-live #drag-call{top:66px!important;width:min(92%,520px)!important;background:rgba(5,8,14,.82);border:1px solid rgba(255,46,166,.45);border-radius:99px;padding:3px 10px!important;font-size:12.5px!important}.dragpop{top:23%!important}body.race-live #drag-msg{bottom:calc(var(--cab-h) + 64px)!important;max-height:38px!important;overflow:hidden}}
 <style>/* v4461 NOTHING BLOCKS THE RACE (owner law): overlays edge/slim/staging-only unless they truly make sense */
@@ -1108,6 +1108,10 @@ body.race-fs #drag-body>#fs-exit{top:max(6px,env(safe-area-inset-top))!important
 #drag-msg{transition:opacity .45s}
 body.race-result #drag-msg,body.race-done #drag-msg,body:not(.race-live) #drag-msg{opacity:1!important}
 body.race-result #drag-call,body:not(.race-live) #drag-call{opacity:1!important}
+/* v4581 nothing blocks: shift flash edge-only light, pops higher/slimmer */
+#shift-flash{box-shadow:inset 0 0 0 2px rgba(255,157,92,.45),inset 0 0 18px rgba(255,122,26,.15)!important}
+.dragpop{top:16%!important;opacity:.88!important}
+@media(orientation:portrait){.dragpop{top:20%!important}}
 </style></head>
 <body>
 <a class="skip-link" href="#drop-card" data-goto="drop">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
@@ -1308,7 +1312,7 @@ body.race-result #drag-call,body:not(.race-live) #drag-call{opacity:1!important}
 <script src="logo.js?v=4269"></script>
 <script src="cars.js?v=289"></script>
 <script src="physics.js?v=289"></script>
-<script src="arcade.js?v=4557"></script>
+<script src="arcade.js?v=4581"></script>
 <script>
 (function(){
  "use strict";
@@ -2586,7 +2590,7 @@ body.race-result #drag-call,body:not(.race-live) #drag-call{opacity:1!important}
     if(_finX>-40&&_finX<W+40){for(var _fc=0;_fc<2;_fc++)for(var _fr=0;_fr<10;_fr++){g.fillStyle=(_fc+_fr)%2?"#e8ecf1":"#14161c";g.fillRect(_finX+_fc*8,_trackY+_fr*(H-_trackY)/10,8,(H-_trackY)/10);}
      // finish gantry
      g.fillStyle="#2b3852";g.fillRect(_finX-4,_crowdTop-8,7,_trackY-_crowdTop+8);g.fillRect(_finX+52,_crowdTop-8,7,_trackY-_crowdTop+8);
-     var _fsg=g.createLinearGradient(_finX-34,_crowdTop-38,_finX+92,_crowdTop-8);_fsg.addColorStop(0,"rgba(20,8,34,.97)");_fsg.addColorStop(.55,"rgba(8,11,18,.97)");_fsg.addColorStop(1,"rgba(34,6,28,.97)");g.fillStyle=_fsg;g.fillRect(_finX-34,_crowdTop-38,126,30);g.strokeStyle="rgba(255,46,166,.95)";g.lineWidth=1.6;g.strokeRect(_finX-34,_crowdTop-38,126,30); /* v4437 finish sign brand neon gradient */
+     var _fsg=g.createLinearGradient(_finX-34,_crowdTop-38,_finX+92,_crowdTop-8);_fsg.addColorStop(0,"rgba(20,8,34,.62)");_fsg.addColorStop(.55,"rgba(8,11,18,.62)");_fsg.addColorStop(1,"rgba(34,6,28,.62)") /* v4581 finish sign translucent */;g.fillStyle=_fsg;g.fillRect(_finX-34,_crowdTop-38,126,30);g.strokeStyle="rgba(255,46,166,.95)";g.lineWidth=1.6;g.strokeRect(_finX-34,_crowdTop-38,126,30); /* v4437 finish sign brand neon gradient */
      if(window.SpoolLogo){g.save();g.textAlign="center";SpoolLogo.draw(g,_finX+29,_crowdTop-17,17);g.restore();}}
     var _startX=_worldX(0);
     if(_startX>-60&&_startX<W+60){g.fillStyle="rgba(255,255,255,.92)";g.fillRect(_startX,_trackY,4,H-_trackY);g.font="900 11px system-ui,sans-serif";g.textAlign="center";var _slx=Math.max(34,Math.min(W-34,_startX));g.fillStyle="rgba(5,8,14,.55)";g.beginPath();g.rect(_slx-30,H-32,60,16); /* v4485 START translucent */g.fill();g.strokeStyle="#37d67a";g.stroke();g.fillStyle="#37d67a";g.fillText("START",_slx,H-20);g.textAlign="left";} /* v227 START clear */
@@ -2714,7 +2718,7 @@ body.race-result #drag-call,body:not(.race-live) #drag-call{opacity:1!important}
      if(rival.id==="hazardcrx")_hazard(_rivGeom.cx,_rivBase,_rivGeom.w,_rivGeom.h,Math.max(.5,_rk*.8),"orange");
      else _exhaust(_rivGeom.cx,_rivBase,_rivGeom.w,_rk,4.9,!!(rival.monster||rival.hyper),_rivGeom.h,"orange",rival);}
     var _rivPos=_drawSide(rival,_rivCx,_rivBase,_rivW,1,false,false);
-    if(racingNow&&Math.abs(_rivCx-_rivPos.cx)>8){var _dir=_rivCx>_rivPos.cx?1:-1;g.save();g.fillStyle="#ff8a8a";g.font="900 15px system-ui,sans-serif";g.textAlign=_dir>0?"right":"left";g.fillText(_dir>0?"RIVAL ▶":"◀ RIVAL",_dir>0?W-10:10,_rivBase-_rivPos.h-12);g.restore();} /* v225 clamped rival never lies: edge indicator */
+    if(racingNow&&Math.abs(_rivCx-_rivPos.cx)>8){var _dir=_rivCx>_rivPos.cx?1:-1;g.save();g.fillStyle="rgba(255,138,138,.85)";g.font="900 12px system-ui,sans-serif" /* v4581 rival edge slim */;g.textAlign=_dir>0?"right":"left";g.fillText(_dir>0?"RIVAL ▶":"◀ RIVAL",_dir>0?W-10:10,_rivBase-_rivPos.h-12);g.restore();} /* v225 clamped rival never lies: edge indicator */
     var _youPos=_drawSide(pick,_youCx,_youBase,_youW,1,true,false);
 
     /* anti-lag crackle: staging pops throw sparks both lanes */
@@ -2733,9 +2737,9 @@ body.race-result #drag-call,body:not(.race-live) #drag-call{opacity:1!important}
      if(_pt.grow>0){var _pg=g.createRadialGradient(_pt.x,_pt.y,0,_pt.x,_pt.y,_pr);_pg.addColorStop(0,_pt.color);_pg.addColorStop(1,_pt.color.replace(/,[\d.]+\)$/,',0)'));g.fillStyle=_pg;}else g.fillStyle=_pt.color; /* v4317 soft radial smoke alpha 0 edge, no hard bubble */
      g.beginPath();g.arc(_pt.x,_pt.y,_pr,0,7);g.fill();}
     g.globalAlpha=1;
-    if(racingNow&&P&&DIST-px<28&&DIST-px>-6){var _lb=Math.min(10,Math.max(0,(28-(DIST-px))*.8));g.fillStyle="rgba(0,0,0,.85)";g.fillRect(0,0,W,_lb);g.fillRect(0,H-_lb,W,_lb);if(Math.abs(DIST-px)<3){g.fillStyle="rgba(255,255,255,.20)";g.fillRect(0,0,W,H);}}
-    var _vg=g.createRadialGradient(W/2,H/2,H*.42,W/2,H/2,W*.72);_vg.addColorStop(0,"rgba(0,0,0,0)");_vg.addColorStop(1,"rgba(0,0,0,"+((tallScene?.18:.30)+Math.min(.14,mph/700))+")");g.fillStyle=_vg;g.fillRect(0,0,W,H);
-    if(nitroKick){var _ng=g.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,W*.75);_ng.addColorStop(0,"rgba(80,160,255,0)");_ng.addColorStop(1,"rgba(80,160,255,.20)");g.fillStyle=_ng;g.fillRect(0,0,W,H);}
+    if(racingNow&&P&&DIST-px<28&&DIST-px>-6){var _lb=Math.min(9,Math.max(0,(28-(DIST-px))*.45));g.fillStyle="rgba(0,0,0,.5)"; /* v4581 sideways letterbox slim translucent, finish stays visible */g.fillRect(0,0,W,_lb);g.fillRect(0,H-_lb,W,_lb);if(Math.abs(DIST-px)<3){g.fillStyle="rgba(255,255,255,.1)"; /* v4581 sideways finish flash light */g.fillRect(0,0,W,H);}}
+    var _vg=g.createRadialGradient(W/2,H/2,H*.42,W/2,H/2,W*.72);_vg.addColorStop(0,"rgba(0,0,0,0)");_vg.addColorStop(1,"rgba(0,0,0,"+((tallScene?.13:.2)+Math.min(.07,mph/1400)) /* v4581 sideways vignette light */+")");g.fillStyle=_vg;g.fillRect(0,0,W,H);
+    if(nitroKick){var _ng=g.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,W*.75);_ng.addColorStop(0,"rgba(80,160,255,0)");_ng.addColorStop(1,"rgba(80,160,255,.12)") /* v4581 sideways nitro edge light */;g.fillStyle=_ng;g.fillRect(0,0,W,H);}
     // gap label
     /* v4461 canvas gap pill deleted: dash carries gap, nothing blocks far lane */
     // angular plates + center logo (both O turbos)
@@ -2925,7 +2929,7 @@ body.race-result #drag-call,body:not(.race-live) #drag-call{opacity:1!important}
    for(var _tb=0;_tb<8;_tb++){ var _tx2=_gx+_tb*_gw/8;
     g.beginPath(); g.moveTo(_tx2,_gy); g.lineTo(_tx2+_gw/8,_gy+16); g.stroke();
     g.beginPath(); g.moveTo(_tx2,_gy+16); g.lineTo(_tx2+_gw/8,_gy); g.stroke(); }
-   g.fillStyle="rgba(8,11,18,.97)"; g.fillRect(_gx-5,_gy-26,_gw+10,28); g.fillStyle="rgba(255,220,160,.9)"; g.beginPath(); g.arc(_gx-1,_gy-9,2,0,7); g.arc(_gx+_gw+1,_gy-9,2,0,7); g.fill(); /* i33 gantry end lights */
+   g.fillStyle="rgba(8,11,18,.68)"; /* v4581 gantry sign translucent */ g.fillRect(_gx-5,_gy-26,_gw+10,28); g.fillStyle="rgba(255,220,160,.9)"; g.beginPath(); g.arc(_gx-1,_gy-9,2,0,7); g.arc(_gx+_gw+1,_gy-9,2,0,7); g.fill(); /* i33 gantry end lights */
    g.strokeStyle="rgba(255,46,166,.95)"; g.lineWidth=1.6; g.strokeRect(_gx-5,_gy-26,_gw+10,28); /* v4413 gantry brand pink */
    for(var _cap=0;_cap<3;_cap++){ g.fillStyle=_cap%2?"#e8ecf1":"#14161c";
     g.fillRect(_gx-5+_cap*7,_gy-19,7,7); g.fillRect(_gx+_gw-16+_cap*7,_gy-19,7,7); }
@@ -2940,7 +2944,7 @@ body.race-result #drag-call,body:not(.race-live) #drag-call{opacity:1!important}
    if(_nextSplit&&(racingNow||phase==="done")){ g.font="800 9.5px system-ui,sans-serif"; g.textAlign="center";
     var _rem=_nextSplit[0]-px, _lab=_nextSplit[1]+" · "+Math.max(0,Math.round(_rem*3.281))+" FT"; /* v205 marker honest: label + true remaining feet */
     var _tw=g.measureText(_lab).width+12, _depthT=Math.max(0,Math.min(1,1-_rem/160)), _my=_hz+Math.pow(_depthT,1.4)*(H*0.76-_hz), _bx=_vx+_roadHalf(_my)+_tw/2+4, _by=Math.max(_hz+4,_my-15);
-    if(_bx+_tw/2<W-4){ g.fillStyle="rgba(13,16,21,.92)"; g.strokeStyle="#f5c542"; g.lineWidth=1;
+    if(_bx+_tw/2<W-4){ g.fillStyle="rgba(13,16,21,.55)"; /* v4581 next-split board translucent */ g.strokeStyle="#f5c542"; g.lineWidth=1;
      g.beginPath(); g.rect(_bx-_tw/2,_by,_tw,15); g.fill(); g.stroke();
      g.fillStyle="#f5c542"; g.fillText(_lab,_bx,_by+11); } g.textAlign="left"; }
    var _carBaseY=H*(tallScene?0.73:0.77); /* v220 cars mid-frame */ /* c12 car base */ /* v210 portrait cars mid-frame above dash band, wet foreground below */ /* v207 target: tire base at 80.5% scene height, wet foreground below cars like target */
@@ -4607,14 +4611,14 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="leaderboard.js?v=289"></script>
 <script src="attract.js?v=4437"></script>
 <script src="polish.js?v=289"></script>
-<script src="racefs.js?v=4557"></script>
+<script src="racefs.js?v=4581"></script>
 <script src="xbox.js?v=4269"></script>
 <script src="music.js?v=289"></script>
 <script src="sfx.js?v=289"></script>
 <script src="device.js?v=289"></script>
 <script src="store.js?v=4269"></script>
 <script src="panel.js?v=4269"></script>
-<script src="pinkslip.js?v=4557"></script>
+<script src="pinkslip.js?v=4581"></script>
 <script src="cycles.js?v=4269"></script>
 <script src="showroom.js?v=4269"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */

@@ -345,3 +345,10 @@ letterbox 16px/.85 -> 9px/.5, finish flash .22->.1, vignette
 lane plates .90/.88 -> .82/.80. Kept (makes sense): plates,
 dash/RPM, tree staging, shift cue, dragpop transient.
 Test diag/test-v4557.js 8/8. Still not 5/5; screenshots gated.
+
+v4581 nothing blocks: sideways (main view) letterbox/vignette/nitro
+matched rear light values (v4557 missed main view), finish/gantry/
+next-split signs translucent, rival edge slim, dash translucent,
+shift-flash edge-only light, dragpop higher/slimmer, combo pill
+translucent. Kept (makes sense): plates, dash/RPM, tree staging,
+shift cue. Test diag/test-v4581.js 9/9. Still not 5/5; gated.
