@@ -526,3 +526,13 @@ sense): header chrome on menu, jumpbar at result, plates read,
 dash/RPM, tree staging, SHIFT cue, 4-button deck. Test
 diag/test-v4989.js 14/14. Still not 5/5; screenshots gated,
 owner phone verdict governs.
+
+v5013 nothing blocks: mode chrome audited — sticky jumpbar
+.94 opaque hidden only race-live (fs staging relied on racefs
+injector alone), fs-toggle ghost only race-live. Now jumpbar/
+fs-toggle hard-off pass/fs (racefs + index belts), sticky
+jumpbar .62 translucent. Kept (makes sense): jumpbar on menu/
+result, fs-toggle at staging, plates read, dash/RPM, tree
+staging, SHIFT cue, 4-button deck. Test diag/test-v5013.js
+10/10. Still not 5/5; screenshots gated, owner phone verdict
+governs.

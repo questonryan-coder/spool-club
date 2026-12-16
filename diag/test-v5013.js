@@ -1,0 +1,13 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),r=fs.readFileSync('racefs.js','utf8');
+ok(sw.includes('spoolclub-v5013'),'sw v5013');
+ok(idx.includes('v5013 nothing blocks: jumpbar/fs-toggle'),'index belt');
+ok(idx.includes('body.race-running #jumpbar,body.race-fs #jumpbar'),'jumpbar hard-off pass/fs');
+ok(idx.includes('body.race-running #fs-toggle,body.race-fs #fs-toggle'),'fs-toggle hard-off pass/fs');
+ok(idx.includes('#jumpbar{background:rgba(10,12,16,.62)!important}'),'sticky jumpbar translucent');
+ok(r.includes('v5013 nothing blocks: mode chrome'),'racefs source belt');
+ok(idx.includes('racefs.js?v=5013')&&sw.includes('racefs.js?v=5013'),'racefs cache bust');
+ok(idx.includes('#46536d')&&!idx.includes('#50136d'),'flood pole intact');
+ok(idx.includes('body.race-running #drag-scene>div:has(>#dt1){opacity:.16!important'),'tree ghost retained');
+ok(!/pink[- ]slip/i.test((idx+r).replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

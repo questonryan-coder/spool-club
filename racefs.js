@@ -80,6 +80,7 @@ st.textContent=[
 // scene fills ALL remaining height, dash/rpm inset overlays, panel only
 // controls, toggle/ctrl/hint/duplicate buttons gone in popout.
 "body.race-fs #fs-toggle{display:none!important}",
+"body.race-running #jumpbar,body.race-fs #jumpbar,body.race-running #fs-toggle{display:none!important} /* v5013 nothing blocks: mode chrome never over pass/fs slip */",
 "body.race-fs #drag-body{position:absolute!important;inset:0!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(min(42dvh,320px),1fr)!important;grid-template-areas:'scene'!important /* v3421 popout scene row floor: strip never collapses to thin line in embed */;width:100%!important;height:100%!important;max-height:100%!important;padding:0 0 var(--cab-h,150px)!important;gap:0!important; /* c01 full-bleed */box-sizing:border-box!important;overflow:hidden!important}",
 "body.race-fs #drag-body>*{display:none!important}",
 "body.race-fs #drag-body>#fs-exit{display:block!important;position:absolute!important;top:max(6px,env(safe-area-inset-top))!important;bottom:auto!important;right:8px!important;left:auto!important;z-index:13;min-height:28px!important;padding:2px 9px!important;font-size:11px!important;opacity:.48} /* v4629 exit ghost */ /* v4461 EXIT corner sky, never over lane */",
