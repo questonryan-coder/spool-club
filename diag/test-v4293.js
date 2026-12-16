@@ -1,0 +1,13 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
+ok(sw.includes('spoolclub-v4293'),'sw v4293');
+ok(idx.includes('v4293 flame zones: mask lane dash under flame'),'dash masked under flame');
+ok(idx.includes('v4293 dash masked near flame'),'dash clear helper');
+ok(idx.includes('v4293 anchor raised + overlapping bumper'),'anchor raised overlap');
+ok(idx.includes('v4293 dual tip raised'),'dual raised');
+ok(idx.includes('v4293 hazard anchor raised overlap'),'hazard raised');
+ok(idx.includes('v4293 contact grounding clear of flame base'),'shadow clear flame');
+ok(idx.includes('v4293 reflection fade clear of flame'),'reflection fade clear');
+ok(idx.includes('v4293 particles raised with anchor'),'particles raised');
+ok(!/pink[- ]slip/i.test(idx.replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

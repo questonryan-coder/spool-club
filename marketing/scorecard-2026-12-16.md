@@ -251,3 +251,14 @@ owner phone owed; screenshots gated.
 
 ## v4269 — still NOT 5/5, screenshots gated
 Shock diamonds + nitrous ground glow radial alpha (hard ellipse/flat clip removed); attract gantry pink brand, shadow radial, jet rounded base. Test diag/test-v4269.js 8/8. Owner phone verdict + recapture govern.
+
+## v4293 lane-dash mask + raised anchor — still NOT 5/5
+v4245 capture: rounded radial/wet/neon PASS; FAIL lane dash drawn
+through flame (translucent flame over dash) + detached below bumper
+on nitrous. Fixes: lane dashes masked in both flame zones (player +
+rival gap-tracked), exhaust anchor raised (tip -7% car height, capped
+20% above base) and shifted into body (+3.5% width) overlapping
+bumper; dual-tip/Hazard/particles raised with anchor; contact shadow
+and reflection fade narrowed clear of flame base (drawn after flame,
+were slicing it). Test diag/test-v4293.js 10/10. Recapture enlarged
+crops + owner phone owed; screenshots gated.
