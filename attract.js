@@ -282,7 +282,7 @@ document.addEventListener("visibilitychange",function(){
 // --- race scene ---
 var imgCache={};
 function imgFor(car){
-  var rearSrc="art/rear/"+car.id+".webp?v=214"; /* v190 rear-chase attract, side fallback */
+  var rearSrc="art/rear/"+car.id+".webp?v=215"; /* v190 rear-chase attract, side fallback */
   if(!imgCache[rearSrc]){ var rim=new Image(); rim.src=rearSrc; imgCache[rearSrc]=rim; }
   if(imgCache[rearSrc].complete&&imgCache[rearSrc].naturalWidth) return imgCache[rearSrc];
   var src=car.sideArt||car.art; if(!src) return null;
@@ -336,7 +336,7 @@ function drawRace(now){
     ctx.fillStyle="#11151f"; ctx.fillRect(sd<0?0:vx,H*0.20,W/2,H*0.34);
     var cols=["#8a6f57","#5d6b82","#7a5a52","#96876b","#52657c","#7d6a45"];
     for(var i=0;i<420;i++){ var cx2=(sd<0?0:vx)+((i*37)%Math.max(10,W/2)), cy2=H*0.21+((i*53)%Math.max(10,H*0.30));
-      ctx.globalAlpha=.8; ctx.fillStyle=cols[i%cols.length]; ctx.beginPath(); ctx.arc(cx2,cy2,2,0,7); ctx.fill(); }
+      ctx.globalAlpha=.88; /* i95 attract crowd */ ctx.fillStyle=cols[i%cols.length]; ctx.beginPath(); ctx.arc(cx2,cy2,2,0,7); ctx.fill(); }
     ctx.globalAlpha=1; ctx.restore();
     ctx.strokeStyle="rgba(190,205,225,.4)"; ctx.lineWidth=1;
     for(var fn=0;fn<3;fn++){ ctx.beginPath(); ctx.moveTo(sd<0?0:W,H*0.52-fn*7); ctx.lineTo(vx+sd*W*0.085,hz-3-fn*3); ctx.stroke(); }
@@ -349,7 +349,7 @@ function drawRace(now){
       ctx.fillStyle=cone; ctx.beginPath(); ctx.moveTo(fx-5,fy); ctx.lineTo(fx+5,fy);
       ctx.lineTo(vx+sd*W*0.34,H); ctx.lineTo(vx-sd*W*0.02,H); ctx.closePath(); ctx.fill();
       ctx.strokeStyle="#39445c"; ctx.lineWidth=2.4; ctx.beginPath(); ctx.moveTo(fx,hz+20); ctx.lineTo(fx,fy); ctx.stroke();
-      ctx.fillStyle="#fff6da"; for(var r2=0;r2<2;r2++) for(var c2=0;c2<3;c2++) ctx.fillRect(fx-8+c2*6,fy-5+r2*6,4.4,4.4);
+      ctx.fillStyle="#fff8e2"; /* i96 attract lamps */ for(var r2=0;r2<2;r2++) for(var c2=0;c2<3;c2++) ctx.fillRect(fx-8+c2*6,fy-5+r2*6,4.4,4.4);
     }); }
   // wet road + rubber + divider
   var road=ctx.createLinearGradient(0,hz,0,H);
@@ -374,7 +374,7 @@ function drawRace(now){
   } });
   // gantry
   var gw=Math.min(W*0.36,460), gx=vx-gw/2, gy=hz-H*0.14;
-  ctx.fillStyle="#232c40"; ctx.fillRect(gx,gy,6,hz-gy+8); ctx.fillRect(gx+gw-6,gy,6,hz-gy+8);
+  ctx.fillStyle="#2b3852"; /* i97 attract gantry */ ctx.fillRect(gx,gy,6,hz-gy+8); ctx.fillRect(gx+gw-6,gy,6,hz-gy+8);
   ctx.fillStyle="rgba(8,11,18,.97)"; ctx.fillRect(gx-5,gy-19,gw+10,21);
   ctx.strokeStyle="rgba(245,197,66,.95)"; ctx.lineWidth=1.6; ctx.strokeRect(gx-5,gy-19,gw+10,21);
   ctx.textAlign="center"; ctx.font="italic 900 "+Math.max(10,Math.min(17,W*0.024))+"px system-ui";
@@ -399,7 +399,7 @@ function drawRace(now){
     if(im&&im.complete&&im.naturalWidth){
       var ih=cw*im.naturalHeight/im.naturalWidth*0.82;
       ctx.save(); ctx.translate(cx,by); if(L.sd>0) ctx.scale(-1,1); ctx.transform(1,0,-0.07,1,0,0);
-      ctx.globalAlpha=.25; ctx.scale(1,-0.42); ctx.drawImage(im,-cw/2,-ih,cw,ih); ctx.restore();
+      ctx.globalAlpha=.20; ctx.scale(1,-0.36); /* i98 attract reflection */ ctx.drawImage(im,-cw/2,-ih,cw,ih); ctx.restore();
       ctx.save(); ctx.translate(cx,by); if(L.sd>0) ctx.scale(-1,1); ctx.transform(1,0,-0.07,1,0,0);
       ctx.drawImage(im,-cw/2,-ih,cw,ih); ctx.restore();
       if(L.car.id==="hazardcrx"&&rt>-0.5&&rt<3.2){
@@ -427,7 +427,7 @@ function drawRace(now){
     ctx.lineTo(px2+(right?pw:0),6+ph); ctx.closePath();
     ctx.fillStyle="rgba(5,8,14,.9)"; ctx.fill();
     ctx.strokeStyle=right?"#ff7a3c":"#f5c542"; ctx.lineWidth=1.8; ctx.stroke(); ctx.clip();
-    ctx.fillStyle="rgba(255,255,255,.14)"; ctx.fillRect(px2,6+ph-14,pw,14);
+    ctx.fillStyle="rgba(255,255,255,.10)"; /* i99 attract plate track */ ctx.fillRect(px2,6+ph-14,pw,14);
     ctx.fillStyle=right?"#c33d12":"#c9971f";
     ctx.fillRect(px2,6+ph-14,pw*Math.max(0,Math.min(1,L.pos.x/race.dist)),14);
     ctx.textAlign=right?"right":"left"; var tx2=right?px2+pw-14:px2+16;
