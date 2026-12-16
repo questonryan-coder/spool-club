@@ -235,7 +235,21 @@ function hookThemeRaces(){
  window.__spoolArcade.__cyThemeHooked=true;
 }
 hookThemeRaces(); setTimeout(hookThemeRaces,1000);
-function cardHTML(){ return themeHTML()+voteHTML()+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+ttHTML()+dialHTML()+crewHTML()+shiftHTML(); }
+/* v243 TROPHY WALL — every best, one wall */
+function trophyHTML(){
+ var arc={}; try{ arc=window.__spoolArcade?window.__spoolArcade.state():{}; }catch(e){}
+ var ps={}; try{ ps=window.__spoolPinkSlip?window.__spoolPinkSlip.state():{}; }catch(e){}
+ var rows=[
+  ["🏆 Bracket titles",ps.titles||0],["🔥 Best win streak","×"+(arc.bestWinStreak||0)],
+  ["✨ Best perfect combo","×"+(arc.comboBest||0)],["🚦 Best reaction",S.bestRT?S.bestRT.toFixed(3)+"s":"—"],
+  ["🎓 Best shift streak",S.shiftBest||0],["🎯 Dial-in",S.dialLast?esc(S.dialLast):"not called yet"],
+  ["🎨 House look",esc((THEMES.filter(function(t){return t.id===(S.theme||"neon");})[0]||{}).n||"neon")]];
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ffd23f">🏆 TROPHY WALL</div>'+
+ '<div style="text-align:left;max-width:460px;margin:8px auto">'+rows.map(function(r){
+   return '<div style="display:flex;justify-content:space-between;gap:10px;padding:4px 2px;border-top:1px solid rgba(127,150,180,.25)"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>';
+ }).join("")+'</div><div class="cy-note">Earned, never bought. Fill the wall, champ.</div>';
+}
+function cardHTML(){ return themeHTML()+voteHTML()+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+ttHTML()+dialHTML()+crewHTML()+shiftHTML()+trophyHTML(); }
 function paintCard(force){
  var db=document.getElementById("drag-body"); if(!db) return;
  var card=document.getElementById("cy-card");
@@ -278,5 +292,5 @@ var raf=0;
 function soon(){ if(raf) return; raf=requestAnimationFrame(function(){ raf=0; paintCard(false); }); }
 if(window.MutationObserver) new MutationObserver(soon).observe(document.body,{childList:true,subtree:false});
 paintCard(false); setTimeout(function(){paintCard(false);},800);
-window.__spoolCycles={version:242,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
+window.__spoolCycles={version:243,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
 })();
