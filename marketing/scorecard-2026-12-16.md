@@ -566,3 +566,13 @@ skip-link reachable, VS/rocket/heritage at staging, plates
 read, dash/RPM, tree staging, SHIFT cue, 4-button deck. Test
 diag/test-v5085.js 13/13. Still not 5/5; screenshots gated,
 owner phone verdict governs.
+
+v5109 nothing blocks: car lock (opaque fullscreen), car
+dossier (opaque box + blur), attract slide (.88-.96) +
+sound pill, pad pill audited. Now all translucent slim,
+dossier blur off (device/attract/store + index belts).
+Kept (makes sense): car-lock safety read, dossier at
+garage, attract idle, pad pill off-race, plates read,
+dash/RPM, tree staging, SHIFT cue, 4-button deck. Test
+diag/test-v5109.js 15/15. Still not 5/5; screenshots
+gated, owner phone verdict governs.

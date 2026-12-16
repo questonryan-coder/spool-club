@@ -44,7 +44,7 @@ st.textContent=[
 "#dev-keys{position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:110;background:rgba(13,16,21,.62) /* v4821 keys ghost */;border:1px solid #2a3038;color:#8a93a3;border-radius:10px;min-height:44px;padding:6px 12px;cursor:pointer;font-weight:800}",
 "#dev-keys-panel{position:fixed;right:12px;bottom:66px;z-index:121;background:rgba(17,22,31,.72) /* v4893 keys panel translucent slim */;border:1px solid #f5c542;border-radius:16px;padding:16px;color:#eef2f8;display:none;max-width:min(92vw,360px);max-height:82dvh;overflow:auto}",
 "#dev-keys-panel button{min-height:46px;border-radius:11px;font-weight:900;padding:8px 12px;cursor:pointer;margin:4px 0;width:100%}",
-"#dev-car{position:fixed;inset:0;z-index:200;background:#05070d;color:#eef2f8;display:none;align-items:center;justify-content:center;text-align:center;padding:24px}",
+"#dev-car{position:fixed;inset:0;z-index:200;background:rgba(5,7,13,.82) /* v5109 car lock translucent slim, strip shows through, safety read kept */;color:#eef2f8;display:none;align-items:center;justify-content:center;text-align:center;padding:24px}",
 "#dev-car button{min-height:56px;border-radius:14px;font-weight:900;padding:12px 20px;cursor:pointer;margin:6px}"
 ].join("\n");
 document.head.appendChild(st);

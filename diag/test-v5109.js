@@ -1,0 +1,18 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),d=fs.readFileSync('device.js','utf8'),a=fs.readFileSync('attract.js','utf8'),s=fs.readFileSync('store.js','utf8');
+ok(sw.includes('spoolclub-v5109'),'sw v5109');
+ok(idx.includes('v5109 nothing blocks: car lock'),'index belt');
+ok(idx.includes('#dev-car{background:rgba(5,7,13,.82)!important}'),'car lock translucent');
+ok(idx.includes('#car-modal{backdrop-filter:none!important'),'dossier blur off');
+ok(idx.includes('#car-modal .box{background:linear-gradient(180deg,rgba(20,27,42,.82),rgba(10,14,22,.78))!important'),'dossier box translucent');
+ok(idx.includes('#attract-slide{background:linear-gradient(180deg,rgba(10,20,48,.62)'),'attract slide translucent');
+ok(idx.includes('#spool-pad-note{background:rgba(16,24,39,.62)!important'),'pad pill translucent');
+ok(d.includes('v5109 car lock translucent slim'),'device source');
+ok(a.includes('v5109 attract slide translucent slim')&&a.includes('v5109 attract sound pill translucent slim'),'attract source');
+ok(s.includes('v5109 pad pill translucent slim'),'store source');
+ok(idx.includes('attract.js?v=5109')&&idx.includes('device.js?v=5109')&&idx.includes('store.js?v=5109'),'index cache bust');
+ok(sw.includes('attract.js?v=5109')&&sw.includes('device.js?v=5109')&&sw.includes('store.js?v=5109'),'sw cache bust');
+ok(idx.includes('#46536d')&&!idx.includes('#51096d'),'flood pole intact');
+ok(idx.includes('body.race-running #drag-scene>div:has(>#dt1){opacity:.16!important'),'tree ghost retained');
+ok(!/pink[- ]slip/i.test((idx+d+a+s).replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

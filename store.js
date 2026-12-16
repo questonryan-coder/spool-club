@@ -21,7 +21,7 @@ window.addEventListener("gamepadconnected",function(e){
   var _busy=function(){var c=document.body&&document.body.classList;return c&&(c.contains("race-live")||c.contains("race-running")||c.contains("race-result")||c.contains("race-fs"));};
   if(_busy()){var _tries=0;var _wait=setInterval(function(){if(!_busy()||++_tries>240){clearInterval(_wait);if(_tries<=240)window.dispatchEvent(new Event("gamepadconnected"));}},500);return;}
   var d=document.createElement("div");d.id="spool-pad-note";d.setAttribute("role","status");
-  d.style.cssText="position:fixed;left:50%;transform:translateX(-50%);top:12px;z-index:296;background:rgba(16,24,39,.72);border:1px solid #f5c542;color:#fff;border-radius:999px;padding:8px 16px;font-weight:800;font-size:13px";
+  d.style.cssText="position:fixed;left:50%;transform:translateX(-50%);top:12px;z-index:296;background:rgba(16,24,39,.62) /* v5109 pad pill translucent slim */;border:1px solid rgba(245,197,66,.65);color:#fff;border-radius:999px;padding:6px 12px;font-weight:800;font-size:13px";
   d.textContent="🎮 Controller connected — D-pad + A to navigate, SPACE/A to shift";
   document.body.appendChild(d);setTimeout(function(){d.remove();},4200);
 });

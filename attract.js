@@ -156,7 +156,7 @@ function build(){
       '<div id="attract-title" style="font-weight:800;font-size:clamp(14px,min(3vw,4.2vh),30px);margin-top:.4vh"></div>'+
       '<div id="attract-sub" style="color:#9fb0c3;font-size:clamp(11px,min(2vw,2.8vh),19px)"></div>'+
     '</div>'+
-    '<div id="attract-slide" style="position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:15vh 16px 18vh;background:linear-gradient(180deg,rgba(10,20,48,.88),rgba(27,42,82,.72) 46%,rgba(20,26,36,.92) 78%,rgba(13,16,21,.96))"></div>'+
+    '<div id="attract-slide" style="position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:15vh 16px 18vh;background:linear-gradient(180deg,rgba(10,20,48,.62),rgba(27,42,82,.52) 46%,rgba(20,26,36,.68) 78%,rgba(13,16,21,.78)) /* v5109 attract slide translucent slim, strip shows through */"></div>'+
     '<div style="position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;'+
       'gap:12px;padding:0 3vw 3vh;pointer-events:none">'+
       '<div style="text-align:center;background:rgba(255,255,255,.96);border-radius:14px;padding:10px 10px 6px;color:#0b0f16">'+
@@ -167,7 +167,7 @@ function build(){
       '<div id="attract-tap" style="flex:1;text-align:center;font-weight:900;letter-spacing:.08em;'+
         'font-size:clamp(30px,7.5vw,84px);color:#f5c542;text-shadow:0 0 24px rgba(245,197,66,.55),0 4px 0 #7a5200">'+
         'TAP TO RACE</div>'+
-      '<div id="attract-sound" style="position:absolute;top:14px;right:14px;background:rgba(8,11,17,.78);border:1px solid #f5c542;color:#f5c542;font-weight:800;font-size:clamp(11px,1.8vw,15px);padding:6px 12px;border-radius:999px">🔇 TAP FOR SOUND</div>'+
+      '<div id="attract-sound" style="position:absolute;top:14px;right:14px;background:rgba(8,11,17,.62) /* v5109 attract sound pill translucent slim */;border:1px solid rgba(245,197,66,.65);color:#f5c542;font-weight:800;font-size:clamp(11px,1.8vw,15px);padding:4px 10px;border-radius:999px">🔇 TAP FOR SOUND</div>'+
       '<div id="attract-meta" style="text-align:center;color:#9fb0c3;font-size:clamp(11px,1.8vw,16px);max-width:150px">'+
         '🏁 90+ machines<br>earn-only coins<br>no pay-to-win</div>'+
     '</div>'+
