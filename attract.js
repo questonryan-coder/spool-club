@@ -372,7 +372,7 @@ function drawRace(now){
       ctx.fillStyle=cone; ctx.beginPath(); ctx.moveTo(fx-5,fy); ctx.lineTo(fx+5,fy);
       ctx.lineTo(vx+sd*W*0.34,H); ctx.lineTo(vx-sd*W*0.02,H); ctx.closePath(); ctx.fill();
       ctx.strokeStyle="#39445c"; ctx.lineWidth=2.4; ctx.beginPath(); ctx.moveTo(fx,hz+20); ctx.lineTo(fx,fy); ctx.stroke();
-      ctx.fillStyle="#fff8e2"; /* i96 attract lamps */ for(var r2=0;r2<2;r2++) for(var c2=0;c2<3;c2++) ctx.fillRect(fx-8+c2*6,fy-5+r2*6,4.4,4.4);
+      var _flg2=ctx.createRadialGradient(fx,fy,1,fx,fy,24);_flg2.addColorStop(0,"rgba(255,248,226,.8)");_flg2.addColorStop(1,"rgba(255,244,205,0)");ctx.fillStyle=_flg2;ctx.beginPath();ctx.arc(fx,fy,24,0,7);ctx.fill();for(var r2=0;r2<2;r2++)for(var c2=0;c2<3;c2++){var _ax=fx-6+c2*6,_ay=fy-3+r2*6,_alg=ctx.createRadialGradient(_ax-1,_ay-1,.5,_ax,_ay,3);_alg.addColorStop(0,"#fffdf4");_alg.addColorStop(1,"rgba(255,220,140,.15)");ctx.fillStyle=_alg;ctx.beginPath();ctx.arc(_ax,_ay,3,0,7);ctx.fill();} /* v4365 attract floodlight lens radial */
     }); }
   // wet road + rubber + divider
   var road=ctx.createLinearGradient(0,hz,0,H);

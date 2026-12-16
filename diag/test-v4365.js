@@ -1,0 +1,10 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),at=fs.readFileSync('attract.js','utf8');
+ok(sw.includes('spoolclub-v4365'),'sw v4365');
+ok(idx.includes('v4365 floodlight lens radial'),'race floodlight lens');
+ok(idx.includes('v4365 light-stick radial glow'),'light-stick glow');
+ok(idx.includes('v4365 near-lane tint brand pink'),'near-lane pink tint');
+ok(at.includes('v4365 attract floodlight lens radial'),'attract floodlight lens');
+ok(idx.includes('attract.js?v=4365')&&sw.includes('attract.js?v=4365'),'attract cache bust');
+ok(!/pink[- ]slip/i.test(idx.replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

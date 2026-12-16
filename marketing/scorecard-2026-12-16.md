@@ -276,3 +276,10 @@ circles; target has big glowing lenses. Race setDot: white-hot radial
 lens + double halo, unlit reset clean. Attract bulbs: radial halo
 alpha 0 edge + lens gradient, correct amber/green/red order. Test
 diag/test-v4341.js 7/7. Recapture + owner phone owed; gated.
+
+## v4365 floodlight/light-stick radial + brand tint — still NOT 5/5
+Race+attract floodlight heads: radial lens halo alpha-0 edge (was
+hard rects); crowd light-sticks radial glow; near-lane tint orange
+-> brand pink. Exhaust capture PASS at v4293 (anchored, no dash
+through flame). Test diag/test-v4365.js 7/7. Owner phone verdict
+governs; screenshots gated.

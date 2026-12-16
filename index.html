@@ -2523,12 +2523,12 @@ body.race-fs.race-result #drag-msg .timeslip td,body.race-fs.race-done #drag-msg
     g.fillStyle="rgba(8,12,20,.95)";g.fillRect(0,_crowdTop-6,W,6);
     g.strokeStyle="rgba(195,212,232,.16)";g.lineWidth=1;for(var _fn=0;_fn<3;_fn++){g.beginPath();g.moveTo(0,_barY-4-_fn*7);g.lineTo(W,_barY-4-_fn*7);g.stroke();}
     /* v4053 top banner deleted: lane plates own the top, nothing to overlap */
-    /* v228 c03 crowd light-sticks wave */ if(!REDUCED)for(var _ls=0;_ls<42;_ls++){var _lx2=((_ls*61.7)%W),_ly2=_crowdTop+8+((_ls*29)%Math.max(10,_barY-_crowdTop-14))+Math.sin(tsec*6+_ls)*2.2;g.fillStyle=_ls%3?"rgba(120,220,255,.85)":"rgba(255,190,80,.9)";g.fillRect(_lx2,_ly2,2.4,6);}
+    /* v228 c03 crowd light-sticks wave */ if(!REDUCED)for(var _ls=0;_ls<42;_ls++){var _lx2=((_ls*61.7)%W),_ly2=_crowdTop+8+((_ls*29)%Math.max(10,_barY-_crowdTop-14))+Math.sin(tsec*6+_ls)*2.2;var _lsc=_ls%3?"120,220,255":"255,190,80";var _lsg=g.createRadialGradient(_lx2+1,_ly2+3,.5,_lx2+1,_ly2+3,6);_lsg.addColorStop(0,"rgba("+_lsc+",.55)");_lsg.addColorStop(1,"rgba("+_lsc+",0)");g.fillStyle=_lsg;g.beginPath();g.arc(_lx2+1,_ly2+3,6,0,7);g.fill();g.fillStyle="rgba("+_lsc+",.9)";g.beginPath();g.ellipse(_lx2+1,_ly2+3,1.2,3.2,0,0,7);g.fill(); /* v4365 light-stick radial glow, no hard rect */}
     // floodlight poles parallax, small heads (no orbs)
     var _par2=-((px*7)%340);
     for(var _fx=_par2-340;_fx<W+340;_fx+=340){var _fy=_crowdTop-H*.10;g.strokeStyle="#46536d";g.lineWidth=3;g.beginPath();g.moveTo(_fx,_barY);g.lineTo(_fx,_fy);g.stroke();
      var _cone=g.createLinearGradient(_fx,_fy,_fx+90,H);_cone.addColorStop(0,"rgba(255,244,205,.10)");_cone.addColorStop(1,"rgba(255,244,205,0)");g.fillStyle=_cone;g.beginPath();g.moveTo(_fx-14,_fy);g.lineTo(_fx+14,_fy);g.lineTo(_fx+150,H);g.lineTo(_fx-70,H);g.closePath();g.fill();
-     g.fillStyle="#fff8e2";/* v3421 flare no shadowBlur */for(var _r=0;_r<2;_r++)for(var _c=0;_c<4;_c++)g.fillRect(_fx-13+_c*7,_fy-5+_r*6,5,4);g.shadowBlur=0;g.strokeStyle="rgba(255,244,205,.28)";g.lineWidth=1.4;g.beginPath();g.moveTo(_fx-34,_fy);g.lineTo(_fx+34,_fy);g.stroke();} /* v228 c04 flood flare */
+     var _flg=g.createRadialGradient(_fx,_fy,1,_fx,_fy,30);_flg.addColorStop(0,"rgba(255,248,226,.85)");_flg.addColorStop(.35,"rgba(255,244,205,.28)");_flg.addColorStop(1,"rgba(255,244,205,0)");g.fillStyle=_flg;g.beginPath();g.arc(_fx,_fy,30,0,7);g.fill();for(var _r=0;_r<2;_r++)for(var _c=0;_c<4;_c++){var _lx=_fx-10.5+_c*7,_ly=_fy-3+_r*6,_lg2=g.createRadialGradient(_lx-1,_ly-1,.5,_lx,_ly,3.4);_lg2.addColorStop(0,"#fffdf4");_lg2.addColorStop(.6,"#fff2c8");_lg2.addColorStop(1,"rgba(255,220,140,.15)");g.fillStyle=_lg2;g.beginPath();g.arc(_lx,_ly,3.4,0,7);g.fill();} /* v4365 floodlight lens radial halo alpha 0 edge, no hard rects */ var _fls=g.createLinearGradient(_fx-38,_fy,_fx+38,_fy);_fls.addColorStop(0,"rgba(255,244,205,0)");_fls.addColorStop(.5,"rgba(255,244,205,.30)");_fls.addColorStop(1,"rgba(255,244,205,0)");g.strokeStyle=_fls;g.lineWidth=1.4;g.beginPath();g.moveTo(_fx-38,_fy);g.lineTo(_fx+38,_fy);g.stroke();} /* v228 c04 flood flare */
     // barrier wall boards scrolling: checker / twin-turbo logo
     var _bh=_trackY-_barY, _segW=tallScene?150:190, _off=-((px*11)%(_segW*2));
     for(var _sx=_off-_segW*2,_i=0;_sx<W+_segW;_sx+=_segW,_i++){
@@ -2540,7 +2540,7 @@ body.race-fs.race-result #drag-msg .timeslip td,body.race-fs.race-done #drag-msg
     // asphalt two lanes
     var _as=g.createLinearGradient(0,_trackY,0,H);_as.addColorStop(0,"#171e2c");_as.addColorStop(.4,"#0d1320");_as.addColorStop(1,"#04060b"); /* v233 darker asphalt */g.fillStyle=_as;g.fillRect(0,_trackY,W,H-_trackY);
     var _rivBase=H*(tallScene?0.605:0.635), _youBase=H*(tallScene?0.845:0.875), _midY=(_rivBase+_youBase)/2+H*.012; /* v227 lanes spread */
-    g.fillStyle="rgba(70,110,180,.13)";g.fillRect(0,_trackY,W,_midY-_trackY);g.fillStyle="rgba(255,122,26,.07)";g.fillRect(0,_midY,W,H-_midY);
+    g.fillStyle="rgba(70,110,180,.13)";g.fillRect(0,_trackY,W,_midY-_trackY);g.fillStyle="rgba(255,46,166,.06)";g.fillRect(0,_midY,W,H-_midY); /* v4365 near-lane tint brand pink */
     /* v228 c06 asphalt patches + wet streaks */ var _po=-((px*13)%260);for(var _pxx=_po-260;_pxx<W+260;_pxx+=260){g.fillStyle="rgba(0,0,0,.20)";g.beginPath();g.ellipse(_pxx+90,_trackY+(H-_trackY)*.42,74,9,0,0,7);g.fill();g.fillStyle="rgba(170,210,255,.07)";g.fillRect(_pxx+30,_trackY+8,3,H-_trackY-16);g.fillRect(_pxx+180,_trackY+8,2,H-_trackY-16);}
     /* v228 c07 lane edge glow */ g.strokeStyle="rgba(77,163,255,.55)"; /* v3421 lane glow no shadowBlur */g.beginPath();g.moveTo(0,_trackY+3);g.lineTo(W,_trackY+3);g.stroke();g.strokeStyle="rgba(255,140,50,.5)";g.beginPath();g.moveTo(0,H-4);g.lineTo(W,H-4);g.stroke();g.shadowBlur=0; /* v4053 crew strip dressing: rival accent underglow row + marquee edge, no shadowBlur */ try{var _ca=window.__crewAccent; /* cached, no per-frame style read */if(_ca){g.globalAlpha=.85;g.strokeStyle=_ca;g.lineWidth=2.4;g.beginPath();g.moveTo(0,_midY);g.lineTo(W,_midY);g.stroke();g.globalAlpha=.35;g.lineWidth=6;g.beginPath();g.moveTo(0,_barY-2);g.lineTo(W,_barY-2);g.stroke();g.globalAlpha=1;g.lineWidth=1;}}catch(e){}
     // rubber strips + lane lines + dashes scrolling
@@ -4590,7 +4590,7 @@ document.addEventListener("DOMContentLoaded", function(){
 </script>
 <script src="cloudsave.js?v=4269"></script>
 <script src="leaderboard.js?v=289"></script>
-<script src="attract.js?v=4341"></script>
+<script src="attract.js?v=4365"></script>
 <script src="polish.js?v=289"></script>
 <script src="racefs.js?v=4269"></script>
 <script src="xbox.js?v=4269"></script>
