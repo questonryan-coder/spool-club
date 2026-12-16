@@ -97,7 +97,21 @@ function hookDial(){
  window.__spoolArcade.__cyHooked=true;
 }
 hookDial(); setTimeout(hookDial,900);
-function cardHTML(){ return ttHTML()+dialHTML(); }
+/* v237 CREW GARAGE — rival dossiers, know who you're racing */
+var CREW=[
+ {n:"MIA \u201cBOOST\u201d REYES",c:"NEON CREW",car:"Boosted street coupe",style:"Leaves HARD, shifts early, lives on the holeshot.",weak:"Beat her reaction and she chases — mistakes follow.",col:"#37e6ff"},
+ {n:"DEX \u201cDIAL-IN\u201d PARK",c:"SLIP SYNDICATE",car:"Bracket-tuned sedan",style:"Runs his number every pass. Ice cold, metronome shifts.",weak:"Run YOUR number cleaner. Dial-In Challenge is his kryptonite.",col:"#ffd23f"},
+ {n:"RICKY \u201cSLIP\u201d VALDEZ",c:"TURBO KING",car:"Pink-slip legend machine",style:"Full send, late shifts, nitrous like he stole it.",weak:"Perfect shifts + clean launch. He overcooks the top end.",col:"#ff2ea6"}];
+function crewHTML(){
+ var ps={}; try{ ps=window.__spoolPinkSlip?window.__spoolPinkSlip.state():{}; }catch(e){}
+ var ix=S.crewIx||0, r=CREW[ix%3];
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:'+r.col+'">👥 CREW GARAGE</div>'+
+ '<div style="font-weight:900;font-size:19px;margin-top:6px">'+esc(r.n)+' <span style="color:'+r.col+'">· '+esc(r.c)+'</span></div>'+
+ '<div class="cy-note">🏎️ '+esc(r.car)+'<br>Style: '+esc(r.style)+'<br><b style="color:#37d67a">How to beat them:</b> '+esc(r.weak)+'</div>'+
+ '<div class="cy-note">Bracket night '+(ps.night||1)+' · Titles won: '+(ps.titles||0)+(ps.active?' · <b style="color:#ff2ea6">BRACKET LIVE — pot '+ps.pot+'</b>':'')+'</div>'+
+ '<button type="button" id="cy-crew-next">NEXT RIVAL ▶</button>';
+}
+function cardHTML(){ return ttHTML()+dialHTML()+crewHTML(); }
 function paintCard(force){
  var db=document.getElementById("drag-body"); if(!db) return;
  var card=document.getElementById("cy-card");
@@ -114,11 +128,13 @@ function paintCard(force){
    if(sl) sl.addEventListener("input",function(){ S.dial=+sl.value; save();
      var v=document.getElementById("cy-dial-val"); if(v) v.textContent=Number(S.dial).toFixed(2)+"s"; });
    if(arm) arm.addEventListener("click",function(){ S.dialArmed=+(S.dial||12.60); save(); paintCard(true);
-     var db=document.getElementById("drag-body"); if(db) db.scrollIntoView({behavior:"smooth",block:"start"}); }); }
+     var db=document.getElementById("drag-body"); if(db) db.scrollIntoView({behavior:"smooth",block:"start"}); });
+   var cn=card.querySelector("#cy-crew-next");
+   if(cn) cn.addEventListener("click",function(){ S.crewIx=((S.crewIx||0)+1)%3; save(); paintCard(true); }); }
 }
 var raf=0;
 function soon(){ if(raf) return; raf=requestAnimationFrame(function(){ raf=0; paintCard(false); }); }
 if(window.MutationObserver) new MutationObserver(soon).observe(document.body,{childList:true,subtree:false});
 paintCard(false); setTimeout(function(){paintCard(false);},800);
-window.__spoolCycles={version:236,state:function(){return JSON.parse(JSON.stringify(S));}};
+window.__spoolCycles={version:237,state:function(){return JSON.parse(JSON.stringify(S));}};
 })();
