@@ -1,5 +1,5 @@
 // Spool Club service worker — fresh drops daily, media cached for speed and offline.
-const CACHE = 'spoolclub-v4149';
+const CACHE = 'spoolclub-v4173';
 const SHELL = ['./', './index.html', './logo.js?v=4149', './cars.js?v=289', './cloudsave.js?v=4149', './leaderboard.js?v=289', './attract.js?v=4149', './polish.js?v=289', './racefs.js?v=4149', './xbox.js?v=4149', './music.js?v=289', './physics.js?v=289', './sfx.js?v=289', './device.js?v=289', './store.js?v=4149', './panel.js?v=4149', './pinkslip.js?v=4149', './cycles.js?v=4149', './arcade.js?v=4149', './showroom.js?v=4149', './watch.html', './privacy.html', './terms.html', './art/qr-spoolclub.png','./art/logo-primary.webp', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/icon-144.png'];
 self.addEventListener('install', function(e){

@@ -427,7 +427,7 @@ function drawRace(now){
       ctx.globalAlpha=.20; ctx.scale(1,-0.36); /* i98 attract reflection */ ctx.drawImage(im,-cw/2,-ih,cw,ih); ctx.restore();
       /* v4149 attract exhaust BEHIND sprite, base hidden: tapered jet at tailpipe, blue you / orange rival */
       if(rt>-1.2){var _ek=rt<0?0.7+0.5*Math.abs(Math.sin(now/90+L.sd)):Math.max(.35,1.5-rt*.35);
-       var _ex=cx-L.sd*cw*0.20,_ey=by-ih*0.14,_el=Math.min(cw*0.34,cw*0.30*_ek),_ew=Math.min(ih*0.20,cw*0.045*_ek); /* v4053 attract exhaust capped, anchored, in-lane */
+       var _ex=cx-L.sd*cw*0.20,_ey=by-ih*0.18 /* v4173 attract tip at 82% sprite height, matches race EXH_TIP */,_el=Math.min(cw*0.34,cw*0.30*_ek),_ew=Math.min(ih*0.20,cw*0.045*_ek); /* v4053 attract exhaust capped, anchored, in-lane */
        var _eg=ctx.createLinearGradient(_ex,_ey,_ex-L.sd*_el,_ey);
        if(L.sd<0){_eg.addColorStop(0,"rgba(255,255,255,0)");_eg.addColorStop(.18,"rgba(210,238,255,.98)");_eg.addColorStop(.45,"rgba(140,200,255,.9)");_eg.addColorStop(1,"rgba(70,150,255,0)");}
        else{_eg.addColorStop(0,"rgba(255,248,225,0)");_eg.addColorStop(.18,"rgba(255,248,225,.98)");_eg.addColorStop(.5,"rgba(255,150,45,.9)");_eg.addColorStop(1,"rgba(255,90,40,0)");}

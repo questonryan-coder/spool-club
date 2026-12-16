@@ -1,0 +1,15 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),at=fs.readFileSync('attract.js','utf8'),cy=fs.readFileSync('cycles.js','utf8');
+ok(sw.includes('spoolclub-v4173'),'sw v4173');
+ok(idx.includes('"supra":[0.102,0.802]')&&idx.includes('"nissanz":[0.124,0.718]'),'tips at bumper-bottom height supra/nissanz');
+ok(idx.includes('"z32":[0.127,0.815]')&&idx.includes('"raptor":[0.111,0.854]'),'outlier fx fixed z32/raptor (was .29/.355)');
+ok(idx.includes('v4173 crop-aware exact tailpipe'),'crop-aware tip mapping');
+ok(idx.includes('Math.min(0.96,t[1]/_crop)'),'fy through drawn crop');
+ok(at.includes('v4173 attract tip at 82%'),'attract tip height aligned');
+ok(!cy.includes('#ff7a1a'),'chrome theme brand pink, no orange');
+ok(cy.includes('#ff2ea6'),'cycles pink present');
+const m=JSON.parse(idx.match(/var EXH_TIP=(\{.*?\}); \/\* v4173/)[1]);
+ok(Object.keys(m).length===95,'95 car tips');
+ok(Object.values(m).every(v=>v[0]>=0&&v[0]<=0.2&&v[1]>=0.5&&v[1]<=0.88),'all tips in sane range');
+ok(!/pink[- ]slip/i.test(idx.replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

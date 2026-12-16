@@ -204,3 +204,16 @@ palette-correct. Brand: panel cab-logo CLUB orange->pink (last
 leftover). Attract jet drawn behind sprite, base hidden.
 Test diag/test-v4149.js 12/12. Recapture enlarged crops + owner
 phone owed; screenshots gated.
+
+## v4173 exhaust tip recompute + brand — still NOT 5/5
+Audit of v4149 EXH_TIP: fy sat mid-bumper (Supra .685, tip ~15px
+above exhaust at landscape scale) and fx outliers (z32 .29, raptor
+.355, rs6 .234 — shadow/wheel picks). Recomputed all 95 from sprite
+alpha: fx = rear-edge quartile in 45-78% body band, fy = 84% of
+alpha-bbox height (Supra .102/.802, Nissan Z .124/.718, z32
+.127/.815, raptor .111/.854). _tipXY now crop-aware (fy/cropF,
+.97 side / .80 cut) instead of raw-image approx. Attract jet tip
+raised to 82% sprite height. Brand: cycles chrome-theme orange
+accents -> pink #ff2ea6 (remaining #ff7a1a = cones/N2O/fire button,
+legit). Test diag/test-v4173.js 11/11. Recapture enlarged crops +
+owner phone owed; screenshots gated.
