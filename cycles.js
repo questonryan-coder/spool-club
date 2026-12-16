@@ -264,7 +264,63 @@ function missionHTML(){
  '<div style="font-weight:900;font-size:19px;margin-top:6px">'+m.t+'</div>'+
  '<div class="cy-note">'+m.d+'</div>';
 }
-function cardHTML(){ return themeHTML()+voteHTML()+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+ttHTML()+dialHTML()+crewHTML()+shiftHTML()+trophyHTML()+missionHTML(); }
+
+/* v245 PASS LOG — last six slips + consistency, because brackets are won on repeatability */
+function passLogHTML(){
+ var log=S.passLog||[];
+ if(!log.length) return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#37e6ff">🧾 PASS LOG</div><div class="cy-note">Your last six passes land here. Consistency wins brackets.</div>';
+ var ets=log.map(function(r){return r.et;}), avg=ets.reduce(function(a,b){return a+b;},0)/ets.length;
+ var sd=Math.sqrt(ets.reduce(function(a,b){return a+(b-avg)*(b-avg);},0)/ets.length);
+ var rows=log.map(function(r){return '<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 2px;border-top:1px solid rgba(127,150,180,.25)"><span>'+(r.win?'🏆 WIN':'💨 LOSS')+' · '+esc(r.car||'Your car')+'</span><b>'+Number(r.et).toFixed(2)+'s @ '+Math.round(r.mph||0)+' mph</b></div>';}).join("");
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#37e6ff">🧾 PASS LOG</div>'+
+ '<div style="text-align:left;max-width:460px;margin:8px auto">'+rows+'</div>'+
+ '<div class="cy-note">Average <b>'+avg.toFixed(2)+'s</b> · consistency ±'+sd.toFixed(3)+'s '+(sd<0.08?'— BRACKET MACHINE 🎯':sd<0.2?'— getting repeatable':'— wild swings, dial carefully')+'</div>';
+}
+/* v246 RIVALRY METER — head-to-head record against every rival name */
+function rivalryHTML(){
+ var rec=S.rivalry||{}, names=Object.keys(rec);
+ if(!names.length) return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ff2ea6">⚔️ RIVALRY METER</div><div class="cy-note">Race somebody. Every grudge gets tracked.</div>';
+ names.sort(function(a,b){return (rec[b].w+rec[b].l)-(rec[a].w+rec[a].l);});
+ var rows=names.slice(0,5).map(function(n){var r=rec[n];return '<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 2px;border-top:1px solid rgba(127,150,180,.25)"><span>'+esc(n)+'</span><b>'+r.w+'W – '+r.l+'L '+(r.w>r.l?'👑':r.l>r.w?'😤':'🤝')+'</b></div>';}).join("");
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ff2ea6">⚔️ RIVALRY METER</div><div style="text-align:left;max-width:460px;margin:8px auto">'+rows+'</div><div class="cy-note">Losing a grudge? Run it back until the crown flips.</div>';
+}
+function hookPassLog(){
+ if(!window.__spoolArcade||window.__spoolArcade.__cyLogHooked) return;
+ var orig=window.__spoolArcade.finish;
+ window.__spoolArcade.finish=function(run){
+  var note=orig(run)||"";
+  try{ if(run&&run.counts&&run.et>0){
+   S.passLog=S.passLog||[]; S.passLog.unshift({win:!!run.win,et:Math.round(run.et*100)/100,mph:run.mph||0,car:run.car||"",rival:run.rival||""}); S.passLog=S.passLog.slice(0,6);
+   if(run.rival){ S.rivalry=S.rivalry||{}; var r=S.rivalry[run.rival]=S.rivalry[run.rival]||{w:0,l:0}; if(run.win)r.w++; else r.l++;
+     note+="<br>⚔️ Rivalry vs <b>"+esc(run.rival)+"</b>: "+r.w+"W – "+r.l+"L"+(r.w===r.l?" — dead even. One more settles it.":""); }
+   save(); setTimeout(function(){paintCard(true);},80);
+  }}catch(e){}
+  return note;
+ };
+ window.__spoolArcade.__cyLogHooked=true;
+}
+hookPassLog(); setTimeout(hookPassLog,1100);
+/* v247 GARAGE GOALS — the road from street racer to Turbo King */
+function goalsHTML(){
+ var arc={}; try{arc=window.__spoolArcade?window.__spoolArcade.state():{};}catch(e){}
+ var ps={}; try{ps=window.__spoolPinkSlip?window.__spoolPinkSlip.state():{};}catch(e){}
+ var themeRaces=Object.keys(S.themeRaces||{}).reduce(function(a,k){return a+(S.themeRaces[k]||0);},0);
+ var goals=[
+  ["🚦 Sub-0.200 reaction",!!(S.bestRT&&S.bestRT<0.2)],
+  ["🎓 Shift School ×3", (S.shiftBest||0)>=3],
+  ["🎯 Dial-in called close", /DEAD ON|Close/.test(S.dialLast||"")],
+  ["🔥 Win streak ×3", (arc.bestWinStreak||0)>=3],
+  ["✨ Perfect combo ×3", (arc.comboBest||0)>=3],
+  ["🏁 Pink-slip title", (ps.titles||0)>=1],
+  ["🎨 Raced 3 looks", Object.keys(S.themeRaces||{}).length>=3],
+  ["🧾 Six passes logged", (S.passLog||[]).length>=6]];
+ var done=goals.filter(function(g){return g[1];}).length, pct=Math.round(done/goals.length*100);
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ffd23f">🛣️ GARAGE GOALS</div>'+
+ '<div style="height:16px;background:#1a2233;border:2px solid #2a3342;border-radius:999px;overflow:hidden;max-width:460px;margin:8px auto"><div style="height:100%;width:'+pct+'%;background:linear-gradient(90deg,#ff2ea6,#ffd23f,#37d67a)"></div></div>'+
+ '<div class="cy-note"><b>'+done+'/'+goals.length+' complete · '+pct+'%</b> '+(pct===100?'— TURBO KING STATUS 👑':'— next goal is waiting, champ')+'</div>'+
+ '<div style="text-align:left;max-width:460px;margin:8px auto">'+goals.map(function(g){return '<div style="padding:3px 2px;border-top:1px solid rgba(127,150,180,.25)">'+(g[1]?'✅':'⬜')+' '+g[0]+'</div>';}).join("")+'</div>';
+}
+function cardHTML(){ return themeHTML()+voteHTML()+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+ttHTML()+dialHTML()+crewHTML()+shiftHTML()+trophyHTML()+missionHTML()+passLogHTML()+rivalryHTML()+goalsHTML(); }
 function paintCard(force){
  var db=document.getElementById("drag-body"); if(!db) return;
  var card=document.getElementById("cy-card");
@@ -307,5 +363,5 @@ var raf=0;
 function soon(){ if(raf) return; raf=requestAnimationFrame(function(){ raf=0; paintCard(false); }); }
 if(window.MutationObserver) new MutationObserver(soon).observe(document.body,{childList:true,subtree:false});
 paintCard(false); setTimeout(function(){paintCard(false);},800);
-window.__spoolCycles={version:244,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
+window.__spoolCycles={version:247,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
 })();
