@@ -1,0 +1,210 @@
+// Spool Club PINK-SLIP BRACKET v234 — owner concept (2026-12-16):
+// neon pink/cyan side-view arcade, bracket nights, named rival crew,
+// taunt bubble, tuning readout, concept cabinet buttons. Wager is
+// Spool Coins only — you never lose your car. Store builds: free entry.
+(function(){
+"use strict";
+var KEY="spoolclub_pinkslip_v1";
+var STORE=/[?&](store|console|xbox)=1/.test(location.search||"")||/[?&]source=store/.test(location.search||"");
+function load(){ try{ var s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&typeof s==="object") return s; }catch(e){}
+ return {active:false,round:0,wager:0,pot:0,night:1,titles:0,last:""}; }
+var S=load();
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+var ROUNDS=[
+ {name:"QUARTER FINAL",driver:"MIA “BOOST” REYES",crew:"NEON CREW",taunt:"YOU BRING THAT TO MY TRACK??"},
+ {name:"SEMI FINAL",driver:"DEX “DIAL-IN” PARK",crew:"SLIP SYNDICATE",taunt:"I CALLED MY ET. YOU'RE ALREADY BEAT."},
+ {name:"THE FINAL",driver:"RICKY “SLIP” VALDEZ",crew:"TURBO KING",taunt:"I'M TAKING YOUR SLIP AND YOUR PRIDE!"}
+];
+function round(){ return ROUNDS[Math.min(S.round,2)]; }
+
+var css=[
+"body.race-live,body.race-result{background:#070312}",
+"#ps-banner{position:fixed;top:0;left:0;right:0;z-index:98;display:none;align-items:center;justify-content:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 4px) 10px 4px;pointer-events:none;font-weight:900;font-style:italic;letter-spacing:.04em}",
+"body.race-live #ps-banner,body.race-result #ps-banner{display:flex}",
+"#ps-banner .ps-title{color:#ff2ea6;font-size:clamp(15px,4.2vw,26px);text-shadow:0 0 14px rgba(255,46,166,.9),0 2px 0 #000;white-space:nowrap}",
+"#ps-banner .ps-sub{color:#37e6ff;font-size:clamp(10px,2.6vw,14px);text-shadow:0 0 10px rgba(55,230,255,.8),0 2px 0 #000;white-space:nowrap}",
+"#ps-banner .ps-logo{font-size:clamp(13px,3.4vw,20px);color:#e8ecf1;text-shadow:0 2px 0 #000}",
+"#ps-banner .ps-logo .to{width:.78em;height:.78em;vertical-align:-.08em}",
+"#ps-banner .ps-logo .logo-club{color:#ff2ea6}",
+"#ps-taunt{position:fixed;z-index:98;right:10px;top:calc(env(safe-area-inset-top,0px) + 44px);max-width:min(300px,62vw);display:none;background:#fff;color:#111;border:3px solid #111;border-radius:16px;padding:10px 12px;font-weight:900;font-style:italic;font-size:clamp(13px,3.6vw,18px);line-height:1.15;box-shadow:6px 6px 0 rgba(255,46,166,.85);pointer-events:none}",
+"#ps-taunt b{color:#e6007e}",
+"#ps-taunt .ps-driver{display:block;margin-top:6px;font-size:11px;letter-spacing:.08em;color:#444}",
+"body.ps-staging #ps-taunt{display:block;animation:psPop .28s ease-out}",
+"@keyframes psPop{0%{transform:scale(.7) rotate(2deg)}100%{transform:scale(1) rotate(-1deg)}}",
+"#ps-tune{position:fixed;z-index:98;left:10px;bottom:calc(var(--cab-h,150px) + 10px);display:none;background:rgba(5,10,20,.88);border:2px solid #37e6ff;border-radius:12px;padding:7px 10px;color:#c8f6ff;font-size:12px;font-weight:800;line-height:1.5;pointer-events:none;box-shadow:0 0 16px rgba(55,230,255,.45)}",
+"#ps-tune b{color:#ff2ea6;letter-spacing:.08em}",
+"body.race-live #ps-tune{display:block}",
+"@media(max-width:640px){#ps-tune{display:none!important}body.race-live #ps-tune{display:none!important}}",
+/* concept cabinet: SELECT silver, UP/DOWN cyan-black, SHIFT red H, NITROUS blue */
+"#cab-panel{background:repeating-linear-gradient(45deg,rgba(255,46,166,.05) 0 6px,transparent 6px 12px),linear-gradient(180deg,#1a0b2e 0%,#0d0618 55%,#05030c 100%)!important;border-top:3px solid #ff2ea6!important;box-shadow:0 -14px 34px rgba(0,0,0,.6),0 -2px 26px rgba(255,46,166,.55),inset 0 1px 0 rgba(255,255,255,.18)!important}",
+"#cab-panel::after{border-color:rgba(55,230,255,.35)!important}",
+".cab-blue{background:radial-gradient(circle at 36% 28%,#ffffff,#c9d4e2 55%,#7d8aa0)!important;color:#2a3342!important}",
+".cab-black{background:radial-gradient(circle at 38% 30%,#1c3a4a,#0a1622 55%,#04090f)!important;color:#37e6ff!important;text-shadow:0 0 12px rgba(55,230,255,.9)}",
+".cab-amber{background:radial-gradient(circle at 36% 28%,#ffb3a7,#e83a2e 55%,#8f1408)!important;color:#fff!important}",
+".cab-red{background:radial-gradient(circle at 36% 28%,#8fd0ff,#1e7fe0 55%,#0b3d8f)!important;color:#eaf6ff!important}",
+".cab-lab.blue{color:#e8ecf1!important}.cab-lab.black{color:#37e6ff!important}.cab-lab.amber{color:#ff5040!important}.cab-lab.red{color:#5db1ff!important}",
+".cab-sub{display:block;font-size:9px;letter-spacing:.1em;color:#9fb0c3;font-weight:800;text-align:center;margin-top:-2px}",
+/* bracket card */
+"#ps-card{margin:0 0 12px;background:linear-gradient(180deg,#160a2e,#0a0518);border:2px solid #ff2ea6;border-radius:16px;padding:14px;box-shadow:0 0 26px rgba(255,46,166,.35);color:#e8ecf1;text-align:center}",
+"#ps-card .ps-h{font-weight:900;font-style:italic;font-size:clamp(20px,5vw,28px);color:#ff2ea6;text-shadow:0 0 16px rgba(255,46,166,.8),0 2px 0 #000;letter-spacing:.03em}",
+"#ps-card .ps-vs{color:#37e6ff;font-weight:900;margin:4px 0}",
+"#ps-card .ps-note{color:#9fb0c3;font-size:13px;margin:6px 0}",
+"#ps-card .ps-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}",
+"#ps-card button{min-height:48px;padding:0 18px;border-radius:999px;font-weight:900;font-size:15px;cursor:pointer;border:2px solid #37e6ff;background:#0a1622;color:#37e6ff}",
+"#ps-card button.ps-go{border-color:#ff2ea6;background:linear-gradient(180deg,#ff2ea6,#b3006b);color:#fff;box-shadow:0 6px 20px rgba(255,46,166,.5)}",
+"#ps-card button:disabled{opacity:.4;cursor:default}",
+"#ps-card button:focus-visible{outline:3px solid #37e6ff;outline-offset:3px}",
+".ps-ladder{display:flex;gap:6px;justify-content:center;margin:10px 0 2px;flex-wrap:wrap}",
+".ps-rung{border:1px solid #2a3342;border-radius:10px;padding:6px 10px;font-size:12px;font-weight:800;color:#9fb0c3}",
+".ps-rung.on{border-color:#ff2ea6;color:#fff;background:rgba(255,46,166,.18);box-shadow:0 0 12px rgba(255,46,166,.5)}",
+".ps-rung.done{border-color:#37d67a;color:#b6ffd2}",
+"@media(prefers-reduced-motion:reduce){body.ps-staging #ps-taunt{animation:none}}"
+].join("\n");
+var st=document.createElement("style"); st.textContent=css; document.head.appendChild(st);
+
+var banner=document.createElement("div"); banner.id="ps-banner"; banner.setAttribute("aria-hidden","true");
+document.body.appendChild(banner);
+var tauntEl=document.createElement("div"); tauntEl.id="ps-taunt"; tauntEl.setAttribute("aria-hidden","true");
+document.body.appendChild(tauntEl);
+var tuneEl=document.createElement("div"); tuneEl.id="ps-tune"; tuneEl.setAttribute("aria-hidden","true");
+document.body.appendChild(tuneEl);
+
+function coins(){ return window.__spoolCoins?window.__spoolCoins.bal():0; }
+function paintBanner(){
+ var r=round();
+ banner.innerHTML='<span class="ps-logo">'+(window.SpoolLogo?SpoolLogo.html():"SPOOL CLUB")+'</span>'+
+  '<span class="ps-title">🏁 PINK-SLIP BRACKET</span>'+
+  '<span class="ps-sub">'+(S.active?esc(r.name)+" · NIGHT "+S.night+" · POT "+S.pot+(STORE?" SLIPS":" COINS"):"WINNER TAKES THE SLIP")+'</span>';
+ tauntEl.innerHTML="“"+esc(r.taunt).replace(/TRACK|SLIP|ET/g,function(m){return "<b>"+m+"</b>";})+"”"+
+  '<span class="ps-driver">'+esc(r.driver)+" · "+esc(r.crew)+"</span>";
+}
+function paintTune(){
+ var sel=document.getElementById("drag-car"), id=sel?sel.value:"";
+ var t=[0,0,0];
+ try{ if(window.__spoolTune&&id) t=window.__spoolTune.get(id); }catch(e){}
+ var psi=18+t[2]*2, gear=t[0]>0?"SHORT +"+t[0]:(t[0]<0?"LONG "+t[0]:"STOCK");
+ var mix=50+t[2]*8, launch=5200+t[1]*150;
+ tuneEl.innerHTML="<b>🔧 TUNING</b><br>TURBO "+psi+" PSI · GEARING "+gear+"<br>NITROUS "+mix+"/"+(100-mix)+" · LAUNCH "+launch+" RPM<br>BOOST = MONEY";
+}
+function cardHTML(){
+ var r=round(), bal=coins();
+ var h='<div class="ps-h">🏁 PINK-SLIP BRACKET</div>';
+ h+='<div class="ps-vs">YOU vs '+esc(r.driver)+' · '+esc(r.crew)+'</div>';
+ h+='<div class="ps-ladder">'+ROUNDS.map(function(x,i){
+   return '<span class="ps-rung'+(S.active&&i===S.round?" on":(S.active&&i<S.round?" done":""))+'">'+esc(x.name)+"<br>"+esc(x.driver.split(" ")[0])+"</span>";
+ }).join("")+"</div>";
+ if(S.active){
+  h+='<div class="ps-note"><b style="color:#ffd23f">'+esc(r.name)+" · NIGHT "+S.night+"</b> — pot <b>"+S.pot+(STORE?" slips":" coins")+"</b>. Win to advance, win the Final to take the pot"+(STORE?"":" + the slip")+". Lose and the bracket ends. Your car is never on the line — coins only.</div>";
+  h+='<div class="ps-note">Stage it on the Drag Strip below. '+esc(r.driver)+': “'+esc(r.taunt)+'”</div>';
+  h+='<div class="ps-row"><button type="button" id="ps-quit">Walk away (forfeit pot)</button></div>';
+ } else {
+  h+='<div class="ps-note">Three rounds, three named rivals, one pot. '+(STORE?"Free entry — win slips and bragging rights.":"Wager coins, pot doubles down the ladder.")+' Tuning, taunts and crew included. Your car is never on the line.</div>';
+  if(S.titles) h+='<div class="ps-note">🏆 Bracket titles: <b>'+S.titles+"</b>"+(S.last?" · "+esc(S.last):"")+"</div>";
+  else if(S.last) h+='<div class="ps-note">'+esc(S.last)+"</div>";
+  if(STORE){
+   h+='<div class="ps-row"><button type="button" class="ps-go" id="ps-enter" data-w="0">ENTER THE BRACKET — FREE</button></div>';
+  } else {
+   h+='<div class="ps-row">'+[10,25,50].map(function(w){
+     return '<button type="button" class="ps-go" id="ps-enter-'+w+'" data-w="'+w+'" '+(bal<w?"disabled":"")+">ENTER · "+w+" COINS</button>";
+   }).join("")+"</div>";
+   h+='<div class="ps-note">Balance: '+bal+' coins · Three wins pays 8× your entry.</div>';
+  }
+ }
+ return h;
+}
+function paintCard(){
+ var db=document.getElementById("drag-body"); if(!db) return;
+ var card=document.getElementById("ps-card");
+ if(!card){
+  card=document.createElement("div"); card.id="ps-card";
+  card.setAttribute("aria-label","Pink-Slip Bracket");
+  db.parentNode.insertBefore(card,db);
+ }
+ var html=cardHTML();
+ if(card.__html!==html){ card.__html=html; card.innerHTML=html; wireCard(card); }
+}
+function wireCard(card){
+ card.querySelectorAll("[data-w]").forEach(function(b){
+  b.addEventListener("click",function(){
+   var w=+b.getAttribute("data-w");
+   if(!STORE&&window.__spoolCoins&&!window.__spoolCoins.add(-w)) return;
+   S.active=true; S.round=0; S.wager=w; S.pot=STORE?100:w*2; S.last=""; save();
+   paintAll();
+   var db=document.getElementById("drag-body");
+   if(db) db.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+ });
+ var q=card.querySelector("#ps-quit");
+ if(q) q.addEventListener("click",function(){
+  S.active=false; S.last="Walked away in the "+round().name+" — pot forfeited."; S.round=0; S.pot=0; save(); paintAll();
+ });
+}
+function paintAll(){ paintBanner(); paintTune(); paintCard(); }
+
+/* staging detection for taunt bubble: race-live + drag button says stage/burnout */
+function stagingTick(){
+ var live=document.body.classList.contains("race-live");
+ var btn=document.getElementById("drag-btn");
+ var lab=btn?(btn.textContent||""):"";
+ var staging=live&&/STAGE|BURNOUT|HEAT|LAUNCH/i.test(lab)&&!/SHIFT/i.test(lab);
+ document.body.classList.toggle("ps-staging",!!staging);
+ if(live) paintTune();
+}
+var raf=0;
+function soon(){ if(raf) return; raf=requestAnimationFrame(function(){ raf=0; stagingTick(); paintCard(); }); }
+if(window.MutationObserver) new MutationObserver(soon).observe(document.body,{attributes:true,attributeFilter:["class"],childList:true,subtree:false});
+setInterval(stagingTick,700);
+
+/* concept button glyphs + sublabels */
+function dressPanel(){
+ var btns=document.querySelectorAll("#cab-panel .cab-btn");
+ var glyphs=["","↕","H","🧴"], subs=["START / MENU","TUNE / CHANGE","HIT ON GREEN!","HOLD TO SPRAY!"];
+ btns.forEach(function(b,i){
+  if(glyphs[i]) b.textContent=glyphs[i];
+  var unit=b.parentNode;
+  if(unit&&!unit.querySelector(".cab-sub")){
+   var s=document.createElement("div"); s.className="cab-sub"; s.textContent=subs[i]||"";
+   unit.appendChild(s);
+  }
+ });
+}
+dressPanel(); setTimeout(dressPanel,600);
+
+/* bracket advance on race finish (wraps arcade finish, note appended) */
+function hookFinish(){
+ if(!window.__spoolArcade||window.__spoolArcade.__psHooked) return;
+ var orig=window.__spoolArcade.finish;
+ window.__spoolArcade.finish=function(run){
+  var note=orig(run)||"";
+  try{
+   if(S.active&&run&&run.counts){
+    var r=round();
+    if(run.win){
+     if(S.round>=2){
+      var pay=S.pot+(STORE?100:S.wager*2);
+      if(!STORE&&window.__spoolCoins) window.__spoolCoins.add(pay);
+      S.titles=(S.titles||0)+1; S.active=false; S.round=0; S.pot=0; S.night=(S.night||1)+1;
+      S.last="🏆 BRACKET CHAMPION — beat "+r.driver+" and took "+pay+(STORE?" slips":" coins")+"!";
+      note+="<br>🏁 <b>PINK-SLIP BRACKET CHAMPION!</b> You took "+r.driver.split(" ")[0]+"'s slip + <b>"+pay+(STORE?" slips":" coins")+"</b>. LOUD! FAST! OBNOXIOUS!";
+      try{ if(window.__spoolArcade.chant) window.__spoolArcade.chant("win"); }catch(e){}
+     } else {
+      S.round+=1; S.pot+=STORE?100:S.wager*2;
+      note+="<br>🏁 <b>"+esc(r.name)+" WON</b> — "+esc(r.driver)+" hands over the slip. Next: <b>"+esc(round().name)+" vs "+esc(round().driver)+"</b>, pot now "+S.pot+(STORE?" slips":" coins")+".";
+     }
+    } else {
+     S.active=false; S.last="Eliminated in the "+r.name+" by "+r.driver+".";
+     note+="<br>🏁 <b>BRACKET OVER</b> — "+esc(r.driver)+" keeps the slip. Run it back, champ.";
+     S.round=0; S.pot=0;
+    }
+    save(); setTimeout(paintAll,50);
+   }
+  }catch(e){}
+  return note;
+ };
+ window.__spoolArcade.__psHooked=true;
+}
+hookFinish(); setTimeout(hookFinish,800);
+paintAll(); setTimeout(paintAll,800);
+window.__spoolPinkSlip={version:234,state:function(){ return JSON.parse(JSON.stringify(S)); },rounds:ROUNDS};
+})();

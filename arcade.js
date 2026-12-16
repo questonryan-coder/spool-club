@@ -187,7 +187,7 @@ function tesla(kind){
  return kind;
 }
 paintFire();
-window.__spoolArcade={version:233,state:function(){ return JSON.parse(JSON.stringify(S)); },
+window.__spoolArcade={version:234,state:function(){ return JSON.parse(JSON.stringify(S)); },
  taunt:taunt,combo:combo,chant:chant,finish:finish,ceremony:ceremony,
  qualifies:qualifies,tableHTML:tableHTML,tesla:tesla,
  scores:function(){ return S.scores.slice(); }};
