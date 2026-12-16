@@ -102,7 +102,7 @@ function el(id){return document.getElementById(id);}
 var __taggedDb=null,__taggedScene=null;
 function tag(){
  var db=el("drag-body"); if(!db) return;
- if(__taggedDb===db&&__taggedScene===el("drag-scene")&&el("fs-exit")&&el("fs-hint")) return; /* v3349 tag cache: render() swaps scene node, that re-tags */
+ if(__taggedDb===db&&__taggedScene===el("drag-scene")&&el("fs-exit")&&el("fs-hint")) return; /* v3361 tag cache: render() swaps scene node, that re-tags */
  var card=db.parentElement; if(card) card.classList.add("race-card");
  ["drag-scene","drag-progress","drag-dash","drag-msg","drag-btn","nos-btn"].forEach(function(id){
   var n=el(id); if(n&&n.parentElement===db) n.classList.add("fs-keep");
@@ -185,7 +185,7 @@ var obs=new MutationObserver(function(){
 });
 function boot(){
  tag();
- var db=el("drag-body"); if(db)obs.observe(db,{childList:true,subtree:true}); /* v3349 no characterData: clock text every frame fired tag() every frame */
+ var db=el("drag-body"); if(db)obs.observe(db,{childList:true,subtree:true}); /* v3361 no characterData: clock text every frame fired tag() every frame */
  // Capture phase + stop: in fullscreen WE own race keys. index.html has its
  // own Space/N handler; without this, one laptop keypress shifted twice.
  document.addEventListener("keydown",function(e){
