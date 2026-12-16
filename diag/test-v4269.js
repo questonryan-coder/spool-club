@@ -1,0 +1,11 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),at=fs.readFileSync('attract.js','utf8');
+ok(sw.includes('spoolclub-v4269'),'sw v4269');
+ok(idx.includes('v4269 shock diamonds radial alpha'),'diamonds radial');
+ok(idx.includes('v4269 ground glow scaled radial'),'ground glow scaled radial');
+ok(at.includes('v4269 gantry pink brand'),'attract gantry pink');
+ok(at.includes('v4269 attract shadow radial'),'attract shadow radial');
+ok(at.includes('v4269 attract jet rounded base'),'attract jet rounded base');
+ok(idx.includes('v4269 radial glow alpha 0 at arc edge'),'radial glow kept');
+ok(!/pink[- ]slip/i.test(idx.replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

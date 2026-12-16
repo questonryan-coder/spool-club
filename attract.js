@@ -399,7 +399,7 @@ function drawRace(now){
   var gw=Math.min(W*0.36,460), gx=vx-gw/2, gy=hz-H*0.14;
   ctx.fillStyle="#2b3852"; /* i97 attract gantry */ ctx.fillRect(gx,gy,6,hz-gy+8); ctx.fillRect(gx+gw-6,gy,6,hz-gy+8);
   ctx.fillStyle="rgba(8,11,18,.97)"; ctx.fillRect(gx-5,gy-19,gw+10,21);
-  ctx.strokeStyle="rgba(245,197,66,.95)"; ctx.lineWidth=1.6; ctx.strokeRect(gx-5,gy-19,gw+10,21);
+  ctx.strokeStyle="rgba(255,46,166,.95)"; ctx.lineWidth=1.6; ctx.strokeRect(gx-5,gy-19,gw+10,21); /* v4269 gantry pink brand */
   ctx.textAlign="center"; ctx.font="italic 900 "+Math.max(10,Math.min(17,W*0.024))+"px system-ui";
   if(window.SpoolLogo)SpoolLogo.draw(ctx,vx,gy-4,Math.max(10,Math.min(17,W*0.024))); /* v211 both O turbos attract gantry */
   var t=((now-race.t0)/1000)*race.scale, treeT=1.2, rt=t-treeT;
@@ -420,7 +420,7 @@ function drawRace(now){
     var cw=Math.min(roadHalf(baseY)*(tall?0.82:0.51),W*(tall?0.40:0.24),360)*depth;
     var cx=vx+L.sd*roadHalf(baseY)*0.5*depth, by=baseY-Math.max(0,-rel)*1.1;
     var im=imgFor(L.car);
-    ctx.fillStyle="rgba(0,0,0,.5)"; ctx.beginPath(); ctx.ellipse(cx,by+3,cw*0.46,5,0,0,7); ctx.fill();
+    var _shg=ctx.createRadialGradient(0,0,1,0,0,cw*0.46);_shg.addColorStop(0,"rgba(0,0,0,.5)");_shg.addColorStop(1,"rgba(0,0,0,0)");ctx.save();ctx.translate(cx,by+3);ctx.scale(1,5/(cw*0.46));ctx.fillStyle=_shg;ctx.beginPath();ctx.arc(0,0,cw*0.46,0,7);ctx.fill();ctx.restore(); /* v4269 attract shadow radial, no hard ellipse */
     if(im&&im.complete&&im.naturalWidth){
       var ih=cw*im.naturalHeight/im.naturalWidth*0.82;
       ctx.save(); ctx.translate(cx,by); if(L.sd>0) ctx.scale(-1,1); ctx.transform(1,0,-0.07,1,0,0);
@@ -433,7 +433,7 @@ function drawRace(now){
        else{_eg.addColorStop(0,"rgba(255,248,225,0)");_eg.addColorStop(.18,"rgba(255,248,225,.98)");_eg.addColorStop(.5,"rgba(255,150,45,.9)");_eg.addColorStop(1,"rgba(255,90,40,0)");}
        ctx.fillStyle=_eg;ctx.beginPath();ctx.moveTo(_ex,_ey-_ew);
        ctx.quadraticCurveTo(_ex-L.sd*_el*.55,_ey-_ew*1.5,_ex-L.sd*_el,_ey);
-       ctx.quadraticCurveTo(_ex-L.sd*_el*.55,_ey+_ew*1.5,_ex,_ey+_ew);ctx.closePath();ctx.fill();}
+       ctx.quadraticCurveTo(_ex-L.sd*_el*.55,_ey+_ew*1.5,_ex,_ey+_ew);ctx.quadraticCurveTo(_ex+L.sd*_ew*.9,_ey,_ex,_ey-_ew);ctx.closePath();ctx.fill();} /* v4269 attract jet rounded base overlaps body */
       ctx.save(); ctx.translate(cx,by); if(L.sd>0) ctx.scale(-1,1); ctx.transform(1,0,-0.07,1,0,0);
       ctx.drawImage(im,-cw/2,-ih,cw,ih); ctx.restore();
       if(L.car.id==="hazardcrx"&&rt>-0.5&&rt<3.2){

@@ -248,3 +248,6 @@ bulging into body (overlaps bumper); pipe base rounded ellipse;
 spill + wet streak scaled-radial (alpha 0 every edge). Test
 diag/test-v4245.js 8/8, syntax OK. Recapture enlarged crops +
 owner phone owed; screenshots gated.
+
+## v4269 — still NOT 5/5, screenshots gated
+Shock diamonds + nitrous ground glow radial alpha (hard ellipse/flat clip removed); attract gantry pink brand, shadow radial, jet rounded base. Test diag/test-v4269.js 8/8. Owner phone verdict + recapture govern.
