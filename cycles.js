@@ -298,7 +298,7 @@ function todayHTML(){ var n=(S.raceDays||{})[dayKey()]||0;
  return '<div class="cy-note">📆 TODAY: <b>'+n+' race'+(n===1?'':'s')+'</b>'+(n>=5?' — full session 🔥':n?' — keep rolling':' — first pass starts it')+'</div>'; }
 function consistencyHTML(){ var a=lifeAvg(),sd=lifeSd(); if(!a) return "";
  return '<div class="cy-note">🎯 LIFETIME CONSISTENCY: avg <b>'+a.toFixed(2)+'s</b>'+(sd!=null?' ±'+sd.toFixed(3)+'s':'')+(sd!=null&&sd<0.15?' — BRACKET MACHINE 🎯':'')+'</div>'; }
-function loop5HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v757, still rolling.</div>'; }
+function loop5HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v769, still rolling.</div>'; }
 /* v245 PASS LOG — last six slips + consistency, because brackets are won on repeatability */
 function passLogHTML(){
  var log=S.passLog||[];
@@ -1794,10 +1794,36 @@ function trapTruthHTML(){ var t=trapTruth(),body;
  '<div class="cy-note" id="cy-traptruth-msg" aria-live="polite"></div>'; }
 function batch757HTML(){ return trapTruthHTML(); }
 
+/* v758-v769 WEEKDAY WARRIOR — which day of the week do YOU win? */
+function weekdayRows(){ var log=(S.passLog||[]).filter(function(r){return r.ts&&isFinite(r.ts);});
+ var names=["SUNDAY","MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY"];
+ return names.map(function(name,d){ var rows=log.filter(function(r){return new Date(r.ts).getDay()===d;});
+  var w=rows.filter(function(r){return r.win;}).length;
+  var best=rows.length?Math.min.apply(null,rows.map(function(r){return r.et;})):null;
+  return {label:name,n:rows.length,w:w,winPct:rows.length?Math.round(w/rows.length*100):null,best:best,today:d===new Date().getDay()}; }); }
+function weekdayText(){ var rows=weekdayRows(),tot=rows.reduce(function(a,r){return a+r.n;},0);
+ if(!tot) return "SPOOL CLUB WEEKDAY WARRIOR\nNo timed passes yet — race through the week and find your day.\nRace me: spoolclubcars.com";
+ return "SPOOL CLUB WEEKDAY WARRIOR — "+tot+" timed passes\n"+rows.filter(function(r){return r.n;}).map(function(r){
+  return r.label+(r.today?" (today)":"")+": "+r.w+"W/"+(r.n-r.w)+"L ("+r.winPct+"%) · best "+r.best.toFixed(2)+"s"; }).join("\n")+"\nRace me: spoolclubcars.com"; }
+function weekdayHTML(){ var rows=weekdayRows(),tot=rows.reduce(function(a,r){return a+r.n;},0),body;
+ if(!tot) body='<div class="cy-note">No timed passes in the log yet. Race on different days and this card crowns your winning weekday — from your slips, not vibes.</div>';
+ else { var live=rows.filter(function(r){return r.n>=2;});
+  var king=live.slice().sort(function(a,b){return b.winPct-a.winPct||b.n-a.n;})[0];
+  var today=rows.filter(function(r){return r.today;})[0];
+  body=(king?'<div class="cy-note">👑 Your day: <b>'+king.label+'</b> — '+king.winPct+'% wins across '+king.n+' passes.</div>':'<div class="cy-note">Log 2+ passes on one weekday and your day gets crowned.</div>')+
+  (today&&today.n?'<div class="cy-note">Today is <b>'+today.label+'</b>: '+today.w+'W/'+(today.n-today.w)+'L on the book'+(king&&today.label===king.label?' — your crown day. Defend it. 🔥':'.')+'</div>':'<div class="cy-note">No passes logged on a <b>'+(today?today.label:'today')+'</b> yet — virgin territory, champ.</div>')+
+  rows.filter(function(r){return r.n;}).map(function(r){ return '<div class="cy-note" style="display:flex;justify-content:space-between;gap:10px;text-align:left"><span><b>'+r.label+'</b>'+(r.today?' 📍':'')+'</span><span>'+r.w+'W/'+(r.n-r.w)+'L · '+r.winPct+'% · best '+r.best.toFixed(2)+'s</span></div>'; }).join("")+
+  '<div class="cy-note">From the timestamps on your last '+(S.passLog||[]).length+' logged passes. Small samples lie — race more, know more.</div>'; }
+ return '<hr style="border-color:#ffd23f;margin:14px 0"><div class="cy-h" style="color:#ffd23f">📅 WEEKDAY WARRIOR</div>'+body+
+ '<button type="button" id="cy-weekday-copy">COPY WEEKDAY WARRIOR</button>'+
+ '<button type="button" class="cy-go" id="cy-weekday-race">🏁 OWN TODAY</button>'+
+ '<div class="cy-note" id="cy-weekday-msg" aria-live="polite"></div>'; }
+function batch769HTML(){ return weekdayHTML(); }
+
 function cardHTML(){
  if(S.focus) return navHTML()+raceNightHTML()+nextHTML()+tonightHTML()+ladderHTML()+lifeHTML()+dailyGoalHTML()+focusHTML()+keysHTML()+loop5HTML();
  if(S.compact) return navHTML()+sec("ladder",tonightHTML()+ladderHTML())+lifeHTML()+todayHTML()+dailyGoalHTML()+bragHTML()+'<div class="cy-note">Compact mode — full card is one tap up top.</div>';
- return navHTML()+sec("look",themeHTML()+voteHTML())+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+sec("train",ttHTML()+dialHTML()+shiftHTML()+nitroHTML()+burnoutHTML())+sec("crew",crewHTML())+sec("wall",trophyHTML()+missionHTML()+goalsHTML()+milestoneHTML()+checkinHTML()+winnerHTML())+sec("log",passLogHTML()+rivalryHTML()+pbHTML()+weekHTML())+sec("coach",coachHTML()+calloutHTML()+predictHTML()+rematchHTML())+sec("ladder",ladderHTML()+tonightHTML()+fridayHTML())+nextHTML()+trackHTML()+chaseHTML()+chantHTML()+respectHTML()+coinHTML()+distHTML()+gradeHTML()+spotHTML()+calmHTML()+oathHTML()+qualHTML()+trapHTML()+planHTML()+formHTML()+momentumHTML()+pickHTML()+noteHTML()+focusHTML()+exportHTML()+resetHTML()+reactHTML()+winRateHTML()+scoutHTML()+spreadHTML()+trapTrendHTML()+rotationHTML()+owlHTML()+comebackHTML()+bestPassHTML()+pledgeHTML()+keysHTML()+photoHTML()+shiftGradeHTML()+burnGradeHTML()+nitroGradeHTML()+dialRecHTML()+loyaltyHTML()+streakHTML()+respect2HTML()+rematch2HTML()+targetHTML()+lifeHTML()+todayHTML()+consistencyHTML()+batch565HTML()+batch577HTML()+batch589HTML()+batch601HTML()+batch613HTML()+batch625HTML()+batch637HTML()+batch649HTML()+batch661HTML()+batch673HTML()+batch685HTML()+batch697HTML()+batch709HTML()+batch721HTML()+batch733HTML()+batch745HTML()+batch757HTML()+foldHTML("deep","📊 DEEP STATS — TAP TO OPEN",batch349HTML()+batch361HTML()+batch373HTML()+batch385HTML()+batch409HTML()+batch433HTML()+batch445HTML()+sessionWLHTML()+batch457HTML()+batch469HTML()+batch481HTML()+batch493HTML()+batch505HTML()+batch517HTML()+batch529HTML()+batch541HTML()+batch553HTML())+loop5HTML()+bigTextHTML()+bragHTML(); }
+ return navHTML()+sec("look",themeHTML()+voteHTML())+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+sec("train",ttHTML()+dialHTML()+shiftHTML()+nitroHTML()+burnoutHTML())+sec("crew",crewHTML())+sec("wall",trophyHTML()+missionHTML()+goalsHTML()+milestoneHTML()+checkinHTML()+winnerHTML())+sec("log",passLogHTML()+rivalryHTML()+pbHTML()+weekHTML())+sec("coach",coachHTML()+calloutHTML()+predictHTML()+rematchHTML())+sec("ladder",ladderHTML()+tonightHTML()+fridayHTML())+nextHTML()+trackHTML()+chaseHTML()+chantHTML()+respectHTML()+coinHTML()+distHTML()+gradeHTML()+spotHTML()+calmHTML()+oathHTML()+qualHTML()+trapHTML()+planHTML()+formHTML()+momentumHTML()+pickHTML()+noteHTML()+focusHTML()+exportHTML()+resetHTML()+reactHTML()+winRateHTML()+scoutHTML()+spreadHTML()+trapTrendHTML()+rotationHTML()+owlHTML()+comebackHTML()+bestPassHTML()+pledgeHTML()+keysHTML()+photoHTML()+shiftGradeHTML()+burnGradeHTML()+nitroGradeHTML()+dialRecHTML()+loyaltyHTML()+streakHTML()+respect2HTML()+rematch2HTML()+targetHTML()+lifeHTML()+todayHTML()+consistencyHTML()+batch565HTML()+batch577HTML()+batch589HTML()+batch601HTML()+batch613HTML()+batch625HTML()+batch637HTML()+batch649HTML()+batch661HTML()+batch673HTML()+batch685HTML()+batch697HTML()+batch709HTML()+batch721HTML()+batch733HTML()+batch745HTML()+batch757HTML()+batch769HTML()+foldHTML("deep","📊 DEEP STATS — TAP TO OPEN",batch349HTML()+batch361HTML()+batch373HTML()+batch385HTML()+batch409HTML()+batch433HTML()+batch445HTML()+sessionWLHTML()+batch457HTML()+batch469HTML()+batch481HTML()+batch493HTML()+batch505HTML()+batch517HTML()+batch529HTML()+batch541HTML()+batch553HTML())+loop5HTML()+bigTextHTML()+bragHTML(); }
 function paintCard(force){
  var db=document.getElementById("drag-body"); if(!db) return;
  var card=document.getElementById("cy-card");
@@ -1955,6 +1981,8 @@ function paintCard(force){
    var str=card.querySelector("#cy-stale-race"); if(str) str.addEventListener("click",function(){ var db=document.getElementById("drag-body"); if(db) db.scrollIntoView({behavior:S.reduceMotion?"auto":"smooth",block:"start"}); });
    var ttc=card.querySelector("#cy-traptruth-copy"); if(ttc) ttc.addEventListener("click",function(){ var txt=trapTruthText(),m=document.getElementById("cy-traptruth-msg"); if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){if(m)m.textContent="📋 Trap truth copied, champ.";},function(){if(m)m.textContent=txt;}); else if(m)m.textContent=txt; });
    var ttr=card.querySelector("#cy-traptruth-race"); if(ttr) ttr.addEventListener("click",function(){ var db=document.getElementById("drag-body"); if(db) db.scrollIntoView({behavior:S.reduceMotion?"auto":"smooth",block:"start"}); });
+   var wdc=card.querySelector("#cy-weekday-copy"); if(wdc) wdc.addEventListener("click",function(){ var txt=weekdayText(),m=document.getElementById("cy-weekday-msg"); if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){if(m)m.textContent="📋 Weekday warrior copied, champ.";},function(){if(m)m.textContent=txt;}); else if(m)m.textContent=txt; });
+   var wdr=card.querySelector("#cy-weekday-race"); if(wdr) wdr.addEventListener("click",function(){ var db=document.getElementById("drag-body"); if(db) db.scrollIntoView({behavior:S.reduceMotion?"auto":"smooth",block:"start"}); });
    var nx=card.querySelector("#cy-next"); if(nx) nx.addEventListener("click",function(){ var db4=document.getElementById("drag-body"); if(db4) db4.scrollIntoView({behavior:"smooth",block:"start"}); });
    var ch=card.querySelector("#cy-chant"); if(ch) ch.addEventListener("click",function(){ S.chants=(S.chants||0)+1; save(); paintCard(true); try{ if(window.__spoolArcade&&window.__spoolArcade.chant) window.__spoolArcade.chant("win"); }catch(e){} });
    var rp=card.querySelector("#cy-respect"); if(rp) rp.addEventListener("click",function(){ S.respect=(S.respect||0)+1; save(); paintCard(true); });
@@ -1993,5 +2021,5 @@ if(!window.__cyKeys){ window.__cyKeys=true; document.addEventListener("keydown",
  else if(k==="t"){ applyTheme(THEMES[(new Date().getDate()+new Date().getMonth())%THEMES.length].id); paintCard(true); }
 }); }
 paintCard(false); setTimeout(function(){paintCard(false);},800);
-window.__spoolCycles={version:757,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
+window.__spoolCycles={version:769,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
 })();
