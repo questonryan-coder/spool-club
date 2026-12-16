@@ -1,0 +1,16 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),pn=fs.readFileSync('panel.js','utf8'),cy=fs.readFileSync('cycles.js','utf8'),xb=fs.readFileSync('xbox.js','utf8');
+ok(sw.includes('spoolclub-v5205'),'sw v5205');
+ok(idx.includes('v5205 nothing blocks: cabinet deck'),'index belt');
+ok(idx.includes('#cab-panel{background:linear-gradient(180deg,rgba(46,54,70,.88)'),'deck belt');
+ok(pn.includes('v5205 deck translucent slim'),'deck source');
+ok(!pn.includes('#2e3646 0%,#171c26'),'deck opaque gone');
+ok(cy.includes('v5205 future deck translucent slim'),'future deck source');
+ok(idx.includes('body.cy-future #cab-panel{background:linear-gradient(180deg,rgba(244,250,255,.88)'),'future deck belt');
+ok(xb.includes('v5205 achievement toast translucent slim'),'toast source');
+ok(idx.includes('#xb-toast{background:rgba(16,24,39,.62)!important'),'toast belt');
+ok(idx.includes('#install-btn{background:linear-gradient(180deg,rgba(93,177,255,.88)'),'install belt');
+ok(idx.includes('#46536d')&&!idx.includes('#52056d'),'flood pole intact');
+ok(idx.includes('body.race-running #drag-scene>div:has(>#dt1){opacity:.16!important'),'tree ghost retained');
+ok(!/pink[- ]slip/i.test(idx.replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

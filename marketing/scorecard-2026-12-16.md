@@ -605,3 +605,13 @@ initials read, offline notice off-race, plates read,
 dash/RPM, tree staging, SHIFT cue, 4-button deck.
 Test diag/test-v5181.js 12/12. Still not 5/5;
 screenshots gated, owner phone verdict governs.
+
+v5205 nothing blocks: cabinet deck (opaque gradient,
+future theme opaque), achievement toast (.78), install
+button (opaque) audited. Now all translucent slim
+(panel/cycles/xbox + index belts); buttons stay opaque
+for control read. Kept (makes sense): 4-button deck,
+achievement off-race, install off-race, plates read,
+dash/RPM, tree staging, SHIFT cue. Test
+diag/test-v5205.js 13/13. Still not 5/5; screenshots
+gated, owner phone verdict governs.

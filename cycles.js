@@ -180,7 +180,7 @@ var themeCss=[
 "body.cy-future #cy-card .cy-h{color:#0077cc;text-shadow:none}",
 "body.cy-future #cy-card .cy-note{color:#33506e}",
 "body.cy-future #ps-card{background:rgba(255,255,255,.88);border-color:#37c8ff;color:#0a1c30}",
-"body.cy-future #cab-panel{background:linear-gradient(180deg,#f4faff,#d6ecff)!important;border-top-color:#37c8ff!important}",
+"body.cy-future #cab-panel{background:linear-gradient(180deg,rgba(244,250,255,.88),rgba(214,236,255,.84))!important /* v5205 future deck translucent slim */;border-top-color:#37c8ff!important}",
 "body.cy-future.race-live,body.cy-future.race-result{background:linear-gradient(180deg,#dff2ff,#9fd4ff 55%,#eaf7ff)}",
 "body.cy-chrome{background:repeating-linear-gradient(180deg,#111 0 3px,#181818 3px 6px) fixed}",
 "body.cy-chrome #cy-card{background:linear-gradient(180deg,rgba(42,47,56,.82),rgba(16,19,24,.78));border:3px solid #c9d4e2;box-shadow:0 0 0 2px rgba(201,212,226,.7),0 0 16px rgba(255,140,0,.28)} /* v5157 theme card translucent slim */",
