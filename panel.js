@@ -15,7 +15,7 @@ var css=[
 // keeps the stage. Same panel post-race (race-result + drag in view):
 // SELECT pair stays, SHIFT = RACE AGAIN, NITROUS dimmed.
 "#cab-panel{display:none;transform:none;transition:none}" /* v167 SHIFT target pinned: same fixed geometry live->result, never relocates */,
-"body.race-live #cab-panel,body.race-result.cab-inview #cab-panel{display:flex;position:fixed;left:0;right:0;bottom:0;height:var(--cab-h,248px);box-sizing:border-box;z-index:96;justify-content:center;gap:clamp(14px,4.5vw,64px);align-items:center;padding:8px max(20px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));background:repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 6px,transparent 6px 12px),repeating-linear-gradient(-45deg,rgba(255,255,255,.02) 0 6px,transparent 6px 12px),linear-gradient(180deg,#2e3646 0%,#171c26 8%,#10141d 55%,#070a10 100%);border-top:3px solid #f5c542;box-shadow:0 -14px 34px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -18px 30px rgba(0,0,0,.55);pointer-events:none}",
+"body.race-live #cab-panel,body.race-fs #cab-panel,body.race-result.cab-inview #cab-panel{display:flex;position:fixed;left:0;right:0;bottom:0;height:var(--cab-h,248px);box-sizing:border-box;z-index:96;justify-content:center;gap:clamp(14px,4.5vw,64px);align-items:center;padding:8px max(20px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));background:repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 6px,transparent 6px 12px),repeating-linear-gradient(-45deg,rgba(255,255,255,.02) 0 6px,transparent 6px 12px),linear-gradient(180deg,#2e3646 0%,#171c26 8%,#10141d 55%,#070a10 100%);border-top:3px solid #f5c542;box-shadow:0 -14px 34px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -18px 30px rgba(0,0,0,.55);pointer-events:none}",
 "#cab-panel::before{content:'SPOOL CLUB\A INSERT COIN \u00b7 1 CREDIT';white-space:pre;position:absolute;left:16px;bottom:10px;font-weight:900;letter-spacing:.14em;font-size:clamp(9px,1.5vw,14px);line-height:1.5;color:#e8ecf1;text-shadow:0 1px 0 rgba(0,0,0,.8);pointer-events:none}",
 "@media(max-width:760px){#cab-panel::before{display:none}}",
 "body.race-result #cab-panel::before{content:'SHIFT = RACE AGAIN'}",
@@ -77,7 +77,9 @@ function select(dir){
 }
 var actions=[function(){select(-1);},function(){select(1);},function(){press("drag-btn");},function(){press("nos-btn");}];
 btns.forEach(function(b,i){
- b.addEventListener("pointerdown",function(e){e.preventDefault();click();actions[i]();});
+ b.addEventListener("pointerdown",function(e){e.preventDefault();if(b.__held)return;b.__held=true;b.__pointerFired=true;click();actions[i]();}); /* v205 hold = one press */
+ ["pointerup","pointercancel","pointerleave"].forEach(function(t){b.addEventListener(t,function(){b.__held=false;});});
+ b.addEventListener("click",function(e){e.preventDefault();if(b.__pointerFired){b.__pointerFired=false;return;}click();actions[i]();});
 });
 // post-race: same cabinet, only while the drag deck is on screen
 function cabInview(){
@@ -93,5 +95,5 @@ function cabInview(){
 window.addEventListener("scroll",cabInview,{passive:true});
 window.addEventListener("resize",cabInview);
 setInterval(cabInview,250);cabInview();
-window.__spoolPanel={version:204};
+window.__spoolPanel={version:205};
 })();

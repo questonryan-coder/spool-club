@@ -93,7 +93,8 @@ st.textContent=[
 "body.race-fs #drag-body>#drag-msg{display:none!important}",
 "body.race-fs.race-done #drag-body>#drag-msg,body.race-fs.race-result #drag-body>#drag-msg{display:block!important;position:absolute!important;left:10px!important;right:auto!important;width:auto!important;max-width:min(520px,72%)!important;bottom:calc(var(--cab-h,150px) + 50px)!important;z-index:10;max-height:min(46dvh,340px)!important;overflow-y:auto!important;margin:0!important}",
 "@media (orientation:landscape) and (max-height:560px){body.race-fs #drag-body>#fs-exit{min-height:28px!important;padding:2px 10px!important}body.race-fs #drag-body>#drag-call{min-height:14px!important;font-size:11px!important;padding:0 8px!important}}",
-"@media (orientation:portrait){body.race-fs #drag-body>#drag-dash{max-width:calc(100dvw - 20px)!important}body.race-fs #drag-body>#drag-dash svg{width:38px!important}body.race-fs #drag-mph{font-size:20px!important}}"
+"@media (orientation:portrait){body.race-fs #drag-body>#drag-dash{max-width:calc(100dvw - 20px)!important}body.race-fs #drag-body>#drag-dash svg{width:38px!important}body.race-fs #drag-mph{font-size:20px!important}}",
+"body.race-fs{--cab-btn:clamp(48px,min(15vw,13dvh),88px)!important;--cab-h:calc(var(--cab-btn) + 54px)!important;overflow:hidden!important}body.race-fs .race-card{position:fixed!important;inset:0!important;width:100dvw!important;height:100dvh!important;max-width:100dvw!important;max-height:100dvh!important;overflow:hidden!important}body.race-fs #drag-body{width:100dvw!important;height:100dvh!important;max-width:100dvw!important;max-height:100dvh!important;box-sizing:border-box!important;overflow:hidden!important}body.race-fs #cab-panel{display:flex!important;height:var(--cab-h)!important;max-height:34dvh!important}body.race-fs #drag-scene{min-height:0!important;min-width:0!important}" /* v205 popout fits viewport every state */
 ].join("\n");
 document.head.appendChild(st);
 function el(id){return document.getElementById(id);}
@@ -227,5 +228,5 @@ function padLoop(){
  }
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
-window.__spoolRaceFs={version:204,enter:enter,exit:exit,isFs:isFs,kiosk:KIOSK,isPhone:isPhone,crazyGames:CG,store:STORE};
+window.__spoolRaceFs={version:205,enter:enter,exit:exit,isFs:isFs,kiosk:KIOSK,isPhone:isPhone,crazyGames:CG,store:STORE};
 })();
