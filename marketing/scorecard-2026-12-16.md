@@ -782,3 +782,14 @@ art backing, plates, dash/RPM, tree staging/ghost
 racing, SHIFT cue, 4-button deck. Test
 diag/test-v5565.js. Still not 5/5; screenshots
 gated, owner phone verdict governs.
+
+v5589 smartest rights + nothing blocks: factual real-car
+homage kept in free game; Tesla/Starman and real-builder/
+movie/record homage naming fictionalized; Terms/footer
+strengthened; in-game merch leads original/generic and
+direct real-car merch/card promotion removed pending
+replacement/pause externally. Dash/shop/giveaway/orbital
+surfaces translucent .82. Art audit honest: small badges/
+trade dress remain in some front/rear art; not zero-risk,
+no own-all-rights claim. Test diag/test-v5589.js. Still
+not 5/5; screenshots gated, owner phone verdict governs.

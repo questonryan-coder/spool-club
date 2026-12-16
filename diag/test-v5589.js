@@ -1,0 +1,21 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),cars=fs.readFileSync('cars.js','utf8'),terms=fs.readFileSync('terms.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),audit=fs.readFileSync('marketing/rights-risk-reduction-2026-12-16.md','utf8');
+const shipped=idx+cars+terms;
+ok(sw.includes('spoolclub-v5589')&&idx.includes('cars.js?v=5589')&&sw.includes('cars.js?v=5589'),'v5589 cache');
+ok(!/Tesla|TESLA|STARMAN|Starman Roadster|Starman flyby|Starman stays/.test(shipped),'no Tesla/Starman visible copy (internal save IDs retained)');
+ok(cars.includes('Orbital Roadster Rocket')&&idx.includes('Orbital Pilot'),'orbital fictionalized');
+ok(!/Salvanos|Hass-Serafini|Blendzall|Ack Attack|Lightning Bolt|Don Vesco|Palm City|ThrustSSC|Spirit of Australia|SCMaglev|IndyCar|Mowabusa|Guinness/.test(shipped),'builder/movie/record names fictionalized');
+ok(cars.includes('Inline-Six Twin-Turbo Monster')&&cars.includes('Twin-Engine Streamliner'),'original homage names present');
+ok(terms.includes('unofficial fan-made game')&&terms.includes('plain text only')&&terms.includes('does not claim ownership'),'terms strengthened');
+ok(idx.includes('unofficial fan-made collector')&&idx.includes('No affiliation, sponsorship or endorsement'),'footer strengthened');
+ok(!/products\/(ferrari|toyota|nissan|mazda)|f40-vs-mc20|spool-club-2027-calendar|aFa8wPaW/.test(idx),'real-car merch promotion removed');
+ok(idx.includes('Original twin-turbo crest')&&idx.includes('Generic turbo + crew designs lead'),'original merch leads');
+ok(audit.includes('not a claim of zero risk')&&audit.includes('flagged for replacement or pause'),'audit honest');
+ok(idx.includes('rgba(26,34,51,.82)')&&idx.includes('rgba(20,25,34,.82)'),'dash translucent');
+ok(!idx.includes('background:#0d1015;border:1px solid'),'shop cards translucent');
+ok(idx.includes('#46536d')&&!idx.includes('#55896d'),'flood pole intact');
+ok(idx.includes('body.race-running #drag-scene>div:has(>#dt1){opacity:.16!important'),'tree ghost retained');
+let d=0,nested=0;for(const m of idx.matchAll(/<\/?style\b[^>]*>/g)){if(m[0].startsWith('</'))d--;else{if(d)nested++;d++;}}
+ok(d===0&&nested===0,'style tags balanced');
+ok(!/pink[- ]slip/i.test(idx.replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);
