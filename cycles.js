@@ -111,7 +111,40 @@ function crewHTML(){
  '<div class="cy-note">Bracket night '+(ps.night||1)+' · Titles won: '+(ps.titles||0)+(ps.active?' · <b style="color:#ff2ea6">BRACKET LIVE — pot '+ps.pot+'</b>':'')+'</div>'+
  '<button type="button" id="cy-crew-next">NEXT RIVAL ▶</button>';
 }
-function cardHTML(){ return ttHTML()+dialHTML()+crewHTML(); }
+/* v238 SHIFT SCHOOL — nail the perfect-shift window */
+var ss={run:false,pos:0,dir:1,raf:0,streak:0};
+function shiftHTML(){
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#37d67a">🎓 SHIFT SCHOOL</div>'+
+ '<div class="cy-note">The needle sweeps — smash SHIFT inside the green. Perfect = streak. Three perfects = COMBO school champ.</div>'+
+ '<div style="position:relative;height:30px;background:#1a0b0b;border:2px solid #2a3342;border-radius:999px;overflow:hidden;margin:10px auto;max-width:460px">'+
+ '<div style="position:absolute;left:72%;width:14%;top:0;bottom:0;background:rgba(55,214,122,.75)"></div>'+
+ '<div style="position:absolute;left:86%;width:14%;top:0;bottom:0;background:rgba(255,59,48,.65)"></div>'+
+ '<div id="cy-needle" style="position:absolute;left:0;top:0;bottom:0;width:6px;background:#fff;box-shadow:0 0 12px #fff"></div></div>'+
+ '<div id="cy-shift-msg" aria-live="polite" style="font-weight:900;font-size:18px;color:#ffd23f;min-height:26px">'+(ss.msg||'READY?')+'</div>'+
+ '<div class="cy-note">Best streak: <b>'+(S.shiftBest||0)+'</b>'+(S.shiftPlays?' · '+S.shiftPlays+' shifts':'')+'</div>'+
+ '<button type="button" class="cy-go" id="cy-shift-start">START SWEEP</button>'+
+ '<button type="button" id="cy-shift-hit">⚙️ SHIFT!</button>';
+}
+function ssTick(){
+ if(!ss.run) return;
+ ss.pos+=ss.dir*1.9; if(ss.pos>=100){ss.pos=100;ss.dir=-1;} if(ss.pos<=0){ss.pos=0;ss.dir=1;}
+ var n=document.getElementById("cy-needle"); if(n) n.style.left="calc("+ss.pos+"% - 3px)";
+ ss.raf=requestAnimationFrame(ssTick);
+}
+function ssStart(){ ss.run=true; ss.pos=0; ss.dir=1; ss.msg="SWEEPING… hit the green!"; paintCard(true);
+ cancelAnimationFrame(ss.raf); ss.raf=requestAnimationFrame(ssTick); }
+function ssHit(){
+ if(!ss.run) return; ss.run=false; cancelAnimationFrame(ss.raf);
+ S.shiftPlays=(S.shiftPlays||0)+1;
+ if(ss.pos>=72&&ss.pos<=86){ ss.streak++; ss.msg="✨ PERFECT SHIFT ×"+ss.streak+"!";
+   if(ss.streak>(S.shiftBest||0)) S.shiftBest=ss.streak;
+   if(ss.streak>=3){ try{ if(window.__spoolArcade&&window.__spoolArcade.chant) window.__spoolArcade.chant("win"); }catch(e){} ss.msg+=" COMBO CHAMP! 📣"; }
+ } else if(ss.pos>86){ ss.streak=0; ss.msg="🔴 REDLINE! Too late — engine hates you."; }
+ else { ss.streak=0; ss.msg="🐌 SHORT SHIFT at "+Math.round(ss.pos)+"%. Wait for the green."; }
+ save(); paintCard(true);
+ var n=document.getElementById("cy-needle"); if(n) n.style.left="calc("+ss.pos+"% - 3px)";
+}
+function cardHTML(){ return ttHTML()+dialHTML()+crewHTML()+shiftHTML(); }
 function paintCard(force){
  var db=document.getElementById("drag-body"); if(!db) return;
  var card=document.getElementById("cy-card");
@@ -130,11 +163,14 @@ function paintCard(force){
    if(arm) arm.addEventListener("click",function(){ S.dialArmed=+(S.dial||12.60); save(); paintCard(true);
      var db=document.getElementById("drag-body"); if(db) db.scrollIntoView({behavior:"smooth",block:"start"}); });
    var cn=card.querySelector("#cy-crew-next");
-   if(cn) cn.addEventListener("click",function(){ S.crewIx=((S.crewIx||0)+1)%3; save(); paintCard(true); }); }
+   if(cn) cn.addEventListener("click",function(){ S.crewIx=((S.crewIx||0)+1)%3; save(); paintCard(true); });
+   var ssa=card.querySelector("#cy-shift-start"),ssh=card.querySelector("#cy-shift-hit");
+   if(ssa) ssa.addEventListener("click",ssStart);
+   if(ssh) ssh.addEventListener("click",ssHit); }
 }
 var raf=0;
 function soon(){ if(raf) return; raf=requestAnimationFrame(function(){ raf=0; paintCard(false); }); }
 if(window.MutationObserver) new MutationObserver(soon).observe(document.body,{childList:true,subtree:false});
 paintCard(false); setTimeout(function(){paintCard(false);},800);
-window.__spoolCycles={version:237,state:function(){return JSON.parse(JSON.stringify(S));}};
+window.__spoolCycles={version:238,state:function(){return JSON.parse(JSON.stringify(S));}};
 })();
