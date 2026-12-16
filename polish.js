@@ -20,7 +20,7 @@ requestAnimationFrame(fpsLoop);
 var st=document.createElement("style");
 st.textContent=".lowfx .staging,.lowfx .dragshake,.lowfx .crowdjump{animation:none!important}"+
 ".lowfx *{text-shadow:none!important}"+
-"#spool-tut{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;width:min(560px,calc(100vw - 24px));box-sizing:border-box;z-index:80;background:rgba(13,16,21,.78) /* v4797 tutorial translucent slim, strip shows through */;border:1px solid rgba(245,197,66,.65);border-radius:14px;padding:10px 14px;color:#e8ecf1;box-shadow:0 6px 22px rgba(0,0,0,.4);font-family:system-ui,sans-serif}"+
+"#spool-tut{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;width:min(560px,calc(100vw - 24px));box-sizing:border-box;z-index:80;background:rgba(13,16,21,.78) /* v4797 tutorial translucent slim, strip shows through */;border:1px solid rgba(245,197,66,.65);border-radius:14px;padding:10px 14px;color:#e8ecf1;box-shadow:0 4px 12px rgba(0,0,0,.28) /* v5373 tutorial shadow slim */;font-family:system-ui,sans-serif}"+
 "body.race-live #spool-tut,body.race-running #spool-tut,body.race-result #spool-tut,body.race-fs #spool-tut{display:none!important} /* v4797 tutorial never covers staging/pass/result slip */"+
 "#spool-tut b{color:#f5c542}#spool-tut button{background:#f5c542;color:#111;border:0;font-weight:800;padding:10px 18px;border-radius:10px;margin-top:10px;cursor:pointer}"+
 "#spool-trust{text-align:center;color:#9aa3ad;font-size:12.5px;padding:18px 12px 28px;font-family:system-ui,sans-serif}"+

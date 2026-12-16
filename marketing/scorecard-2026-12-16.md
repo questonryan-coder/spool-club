@@ -687,3 +687,17 @@ progress rail, exit corner, result read, plates, tree
 staging/ghost racing, SHIFT cue, 4-button deck. Test
 diag/test-v5349.js 13/13. Still not 5/5; screenshots
 gated, owner phone verdict governs.
+
+v5373 nothing blocks: Crew Bracket cabinet deck was an
+unconditional opaque purple gradient injected after the
+index belt, overriding the v5205 translucent deck on every
+race and covering the near lane. Now scoped to bracket
+(ps-active) and translucent .88/.84, normal grey deck
+restored; future bracket card .88→.82, theme bracket
+glows, fire glow, tutorial/banner shadows, panel inset
+all slimmed (pinkslip/cycles/arcade/polish/device/panel
+sources + index belt, cache-bust v5373). Kept (makes
+sense): bracket identity, 4-button deck opaque buttons,
+plates, dash/RPM, tree staging/ghost racing, SHIFT cue.
+Test diag/test-v5373.js. Still not 5/5; screenshots
+gated, owner phone verdict governs.
