@@ -132,8 +132,8 @@ function pressNos(){var b=el("nos-btn"); if(b&&b.style.display!=="none")b.click(
 // grid row, controls never covered; EXIT anytime, RACE AGAIN re-enters)
 function maybeEnter(e){
  var t=e.target;
- if(t&&t.id==="drag-btn"&&/STAGE|RACE AGAIN/.test(t.textContent||"")) enter(KIOSK||(window.innerWidth>=900&&!isPhone()));
- if(t&&t.id==="rematch-btn") enter(KIOSK);
+ if(t&&t.id==="drag-btn"&&/STAGE|RACE AGAIN/.test(t.textContent||"")) enter(true) /* v195 fullscreen popout DEFAULT race every device; CG neutralized in enter, store layout-only */;
+ if(t&&t.id==="rematch-btn") enter(true);
 }
 document.addEventListener("pointerdown",maybeEnter,true); // v156: tap-down starts race + rebuilds button before click
 document.addEventListener("click",function(e){
@@ -201,5 +201,5 @@ function padLoop(){
  }
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
-window.__spoolRaceFs={version:192,enter:enter,exit:exit,isFs:isFs,kiosk:KIOSK,isPhone:isPhone,crazyGames:CG,store:STORE};
+window.__spoolRaceFs={version:195,enter:enter,exit:exit,isFs:isFs,kiosk:KIOSK,isPhone:isPhone,crazyGames:CG,store:STORE};
 })();
