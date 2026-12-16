@@ -298,7 +298,7 @@ function todayHTML(){ var n=(S.raceDays||{})[dayKey()]||0;
  return '<div class="cy-note">📆 TODAY: <b>'+n+' race'+(n===1?'':'s')+'</b>'+(n>=5?' — full session 🔥':n?' — keep rolling':' — first pass starts it')+'</div>'; }
 function consistencyHTML(){ var a=lifeAvg(),sd=lifeSd(); if(!a) return "";
  return '<div class="cy-note">🎯 LIFETIME CONSISTENCY: avg <b>'+a.toFixed(2)+'s</b>'+(sd!=null?' ±'+sd.toFixed(3)+'s':'')+(sd!=null&&sd<0.15?' — BRACKET MACHINE 🎯':'')+'</div>'; }
-function loop5HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v601, still rolling.</div>'; }
+function loop5HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v613, still rolling.</div>'; }
 /* v245 PASS LOG — last six slips + consistency, because brackets are won on repeatability */
 function passLogHTML(){
  var log=S.passLog||[];
@@ -1428,11 +1428,40 @@ function formHTML(){ var st=currentStreak(),w=weekStats(),sc=schoolAccuracy(),m=
  '<div class="cy-note" id="cy-form-msg" aria-live="polite"></div>'; }
 function batch601HTML(){ return formHTML(); }
 
+/* v602-v613 RECORD BOARD — every personal best on one board, honest empty slots */
+function recordRows(){ seedLifetime(); var L=S.life||{},log=S.passLog||[];
+ var bestPass=log.length?log.slice().sort(function(a,b){return a.et-b.et;})[0]:null;
+ var trapPass=log.filter(function(r){return r.mph>0;}).sort(function(a,b){return b.mph-a.mph;})[0]||null;
+ var fastWin=log.filter(function(r){return r.win;}).sort(function(a,b){return a.et-b.et;})[0]||null;
+ var rec=S.rivalry||{},rks=Object.keys(rec);
+ var topRival=rks.length?rks.slice().sort(function(a,b){return rec[b].w-rec[a].w;})[0]:null;
+ function when(r){ return r&&r.ts?" · "+new Date(r.ts).toLocaleDateString():""; }
+ return [
+  ["⏱️ Best ET",L.bestET?L.bestET.toFixed(2)+"s"+(bestPass&&Math.abs(bestPass.et-L.bestET)<0.005&&bestPass.car?" in "+bestPass.car+when(bestPass):""):"— not set"],
+  ["🚀 Best trap",L.bestTrap?Math.round(L.bestTrap)+" mph"+(trapPass&&Math.abs(trapPass.mph-L.bestTrap)<0.5&&trapPass.car?" in "+trapPass.car+when(trapPass):""):"— not set"],
+  ["⚡ Best reaction",S.bestRT?Number(S.bestRT).toFixed(3)+"s":"— train the tree"],
+  ["🔥 Best win streak",L.bestStreak?L.bestStreak+" wins":"— win one, start one"],
+  ["🏆 Fastest win",fastWin?fastWin.et.toFixed(2)+"s"+(fastWin.car?" in "+fastWin.car:"")+(fastWin.rival?" vs "+fastWin.rival:""):"— no win logged yet"],
+  ["⚔️ Most wins vs one rival",topRival&&rec[topRival].w?rec[topRival].w+" vs "+topRival+" ("+rec[topRival].w+"W–"+rec[topRival].l+"L)":"— no scalp yet"],
+  ["🎯 Dial dead-ons",(S.dialTries||0)?(S.dialDead||0)+" of "+S.dialTries+" tries":"— arm a dial"],
+  ["🎓 Best shift combo",S.shiftBest?"×"+S.shiftBest:"— shift school awaits"],
+  ["📅 Check-in streak",S.checkinStreak?S.checkinStreak+" day"+(S.checkinStreak===1?"":"s"):"— check in today"]
+ ]; }
+function recordText(){ return "SPOOL CLUB RECORD BOARD\n"+recordRows().map(function(r){return r[0]+": "+r[1];}).join("\n")+"\nBeat me: spoolclubcars.com"; }
+function recordHTML(){ var rows=recordRows(),set=rows.filter(function(r){return r[1].indexOf("—")!==0;}).length;
+ return '<hr style="border-color:#ffd23f;margin:14px 0"><div class="cy-h" style="color:#ffd23f">🏅 RECORD BOARD</div>'+
+ '<div class="cy-note"><b>'+set+' of '+rows.length+' records set.</b> Every empty slot is a target with your name on it.</div>'+
+ rows.map(function(r){ return '<div class="cy-note" style="display:flex;justify-content:space-between;gap:10px;text-align:left"><span>'+r[0]+'</span><b style="text-align:right">'+esc(r[1])+'</b></div>'; }).join("")+
+ '<button type="button" id="cy-record-copy">COPY RECORD BOARD</button>'+
+ '<button type="button" class="cy-go" id="cy-record-race">🏁 BREAK A RECORD</button>'+
+ '<div class="cy-note" id="cy-record-msg" aria-live="polite"></div>'; }
+function batch613HTML(){ return recordHTML(); }
+
 
 function cardHTML(){
  if(S.focus) return navHTML()+raceNightHTML()+nextHTML()+tonightHTML()+ladderHTML()+lifeHTML()+dailyGoalHTML()+focusHTML()+keysHTML()+loop5HTML();
  if(S.compact) return navHTML()+sec("ladder",tonightHTML()+ladderHTML())+lifeHTML()+todayHTML()+dailyGoalHTML()+bragHTML()+'<div class="cy-note">Compact mode — full card is one tap up top.</div>';
- return navHTML()+sec("look",themeHTML()+voteHTML())+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+sec("train",ttHTML()+dialHTML()+shiftHTML()+nitroHTML()+burnoutHTML())+sec("crew",crewHTML())+sec("wall",trophyHTML()+missionHTML()+goalsHTML()+milestoneHTML()+checkinHTML()+winnerHTML())+sec("log",passLogHTML()+rivalryHTML()+pbHTML()+weekHTML())+sec("coach",coachHTML()+calloutHTML()+predictHTML()+rematchHTML())+sec("ladder",ladderHTML()+tonightHTML()+fridayHTML())+nextHTML()+trackHTML()+chaseHTML()+chantHTML()+respectHTML()+coinHTML()+distHTML()+gradeHTML()+spotHTML()+calmHTML()+oathHTML()+qualHTML()+trapHTML()+planHTML()+formHTML()+momentumHTML()+pickHTML()+noteHTML()+focusHTML()+exportHTML()+resetHTML()+reactHTML()+winRateHTML()+scoutHTML()+spreadHTML()+trapTrendHTML()+rotationHTML()+owlHTML()+comebackHTML()+bestPassHTML()+pledgeHTML()+keysHTML()+photoHTML()+shiftGradeHTML()+burnGradeHTML()+nitroGradeHTML()+dialRecHTML()+loyaltyHTML()+streakHTML()+respect2HTML()+rematch2HTML()+targetHTML()+lifeHTML()+todayHTML()+consistencyHTML()+batch565HTML()+batch577HTML()+batch589HTML()+batch601HTML()+foldHTML("deep","📊 DEEP STATS — TAP TO OPEN",batch349HTML()+batch361HTML()+batch373HTML()+batch385HTML()+batch409HTML()+batch433HTML()+batch445HTML()+sessionWLHTML()+batch457HTML()+batch469HTML()+batch481HTML()+batch493HTML()+batch505HTML()+batch517HTML()+batch529HTML()+batch541HTML()+batch553HTML())+loop5HTML()+bigTextHTML()+bragHTML(); }
+ return navHTML()+sec("look",themeHTML()+voteHTML())+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+sec("train",ttHTML()+dialHTML()+shiftHTML()+nitroHTML()+burnoutHTML())+sec("crew",crewHTML())+sec("wall",trophyHTML()+missionHTML()+goalsHTML()+milestoneHTML()+checkinHTML()+winnerHTML())+sec("log",passLogHTML()+rivalryHTML()+pbHTML()+weekHTML())+sec("coach",coachHTML()+calloutHTML()+predictHTML()+rematchHTML())+sec("ladder",ladderHTML()+tonightHTML()+fridayHTML())+nextHTML()+trackHTML()+chaseHTML()+chantHTML()+respectHTML()+coinHTML()+distHTML()+gradeHTML()+spotHTML()+calmHTML()+oathHTML()+qualHTML()+trapHTML()+planHTML()+formHTML()+momentumHTML()+pickHTML()+noteHTML()+focusHTML()+exportHTML()+resetHTML()+reactHTML()+winRateHTML()+scoutHTML()+spreadHTML()+trapTrendHTML()+rotationHTML()+owlHTML()+comebackHTML()+bestPassHTML()+pledgeHTML()+keysHTML()+photoHTML()+shiftGradeHTML()+burnGradeHTML()+nitroGradeHTML()+dialRecHTML()+loyaltyHTML()+streakHTML()+respect2HTML()+rematch2HTML()+targetHTML()+lifeHTML()+todayHTML()+consistencyHTML()+batch565HTML()+batch577HTML()+batch589HTML()+batch601HTML()+batch613HTML()+foldHTML("deep","📊 DEEP STATS — TAP TO OPEN",batch349HTML()+batch361HTML()+batch373HTML()+batch385HTML()+batch409HTML()+batch433HTML()+batch445HTML()+sessionWLHTML()+batch457HTML()+batch469HTML()+batch481HTML()+batch493HTML()+batch505HTML()+batch517HTML()+batch529HTML()+batch541HTML()+batch553HTML())+loop5HTML()+bigTextHTML()+bragHTML(); }
 function paintCard(force){
  var db=document.getElementById("drag-body"); if(!db) return;
  var card=document.getElementById("cy-card");
@@ -1559,6 +1588,8 @@ function paintCard(force){
    var scr=card.querySelector("#cy-scout-race"); if(scr) scr.addEventListener("click",function(){ var db=document.getElementById("drag-body"); if(db) db.scrollIntoView({behavior:S.reduceMotion?"auto":"smooth",block:"start"}); });
    var fcp=card.querySelector("#cy-form-copy"); if(fcp) fcp.addEventListener("click",function(){ var txt=formText(),m=document.getElementById("cy-form-msg"); if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){if(m)m.textContent="📋 Form report copied, champ.";},function(){if(m)m.textContent=txt;}); else if(m)m.textContent=txt; });
    var frc=card.querySelector("#cy-form-race"); if(frc) frc.addEventListener("click",function(){ var db=document.getElementById("drag-body"); if(db) db.scrollIntoView({behavior:S.reduceMotion?"auto":"smooth",block:"start"}); });
+   var rbc=card.querySelector("#cy-record-copy"); if(rbc) rbc.addEventListener("click",function(){ var txt=recordText(),m=document.getElementById("cy-record-msg"); if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){if(m)m.textContent="📋 Record board copied, champ.";},function(){if(m)m.textContent=txt;}); else if(m)m.textContent=txt; });
+   var rbr=card.querySelector("#cy-record-race"); if(rbr) rbr.addEventListener("click",function(){ var db=document.getElementById("drag-body"); if(db) db.scrollIntoView({behavior:S.reduceMotion?"auto":"smooth",block:"start"}); });
    var nx=card.querySelector("#cy-next"); if(nx) nx.addEventListener("click",function(){ var db4=document.getElementById("drag-body"); if(db4) db4.scrollIntoView({behavior:"smooth",block:"start"}); });
    var ch=card.querySelector("#cy-chant"); if(ch) ch.addEventListener("click",function(){ S.chants=(S.chants||0)+1; save(); paintCard(true); try{ if(window.__spoolArcade&&window.__spoolArcade.chant) window.__spoolArcade.chant("win"); }catch(e){} });
    var rp=card.querySelector("#cy-respect"); if(rp) rp.addEventListener("click",function(){ S.respect=(S.respect||0)+1; save(); paintCard(true); });
@@ -1597,5 +1628,5 @@ if(!window.__cyKeys){ window.__cyKeys=true; document.addEventListener("keydown",
  else if(k==="t"){ applyTheme(THEMES[(new Date().getDate()+new Date().getMonth())%THEMES.length].id); paintCard(true); }
 }); }
 paintCard(false); setTimeout(function(){paintCard(false);},800);
-window.__spoolCycles={version:601,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
+window.__spoolCycles={version:613,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
 })();
