@@ -906,6 +906,19 @@ body.lowfx #shift-cue,body.lowfx #drag-progress,body.lowfx .cab-btn{animation:no
  body:not(.race-live):not(.race-result) #drag-scene{min-height:46dvh}
  .jumpbar,.jump{scrollbar-width:none}
 }
+</style><style>/* v3265 arcade cabinet layout: marquee / mode select / race first */
+header{padding:10px 0 2px!important}
+header .heroart{display:none!important}
+header .tag{font-size:13px!important;margin:2px 0 0!important}
+header .stats{margin:8px 0 2px!important}
+header .stat{padding:4px 10px!important}
+#jumpbar{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;overflow:visible!important;padding:10px 0 4px}
+#jumpbar a{display:flex;align-items:center;justify-content:center;min-height:52px;font-weight:900;font-style:italic;letter-spacing:.04em;text-align:center;border-radius:12px}
+#jumpbar a.mode-race{grid-column:1/-1;min-height:60px;font-size:20px;background:linear-gradient(180deg,#ff2ea6,#b3006b)!important;color:#fff!important;border-color:#ff2ea6!important}
+#modelinks{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:2px 0 8px}
+#modelinks a{font-size:12.5px;color:var(--mut);padding:8px 10px;min-height:36px;display:inline-flex;align-items:center}
+.sec{scroll-margin-top:14px}
+@media(orientation:portrait){body:not(.race-live):not(.race-result) #drag-scene{min-height:52dvh}}
 </style></head>
 <body>
 <a class="skip-link" href="#drop-card">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
@@ -936,19 +949,13 @@ body.lowfx #shift-cue,body.lowfx #drag-progress,body.lowfx .cab-btn{animation:no
   <div id="ios-hint" style="display:none;text-align:right;color:var(--mut);font-size:12.5px;margin-top:6px">To install on iPhone: tap Share, then “Add to Home Screen”.</div>
 <div style="text-align:right;margin-top:8px"><button type="button" id="install-btn" style="display:none;background:linear-gradient(180deg,#5db1ff,#1663c7);color:#fff;font-weight:700;font-size:13.5px;min-height:44px;padding:6px 14px;border-radius:10px;margin-right:8px">📲 Install the app</button><button type="button" id="mute-btn" aria-label="Toggle sound" style="background:none;color:var(--mut);font-size:13px;min-height:44px;padding:4px 8px"></button></div>
  </header>
- <nav id="jumpbar" aria-label="Spool Club sections"><a href="#drop-card">Drop</a><a href="#battle">Battle</a><a href="#drag-body">Drag Strip</a><a href="#heritage-card">🏮 Heritage Duel</a><a href="#pricestreak-body">Price Streak</a><a href="#garage">Garage</a><a href="#showroom360">🔄 360°</a><a href="#pitcrew">Pit Crew</a><a href="#vault">Vault</a><a href="#insert-coin">🪙 Insert Coin</a><a href="#clubhouse-store">🛍️ Shop</a><a href="#crew">⭐ Crew</a></nav>
+ <nav id="jumpbar" aria-label="Spool Club mode select"><a class="mode-race" href="#drag-body">🏁 RACE</a><a href="#ps-card">🩷 PINK SLIP</a><a href="#garage">🚗 GARAGE</a><a href="#drop-card">📅 DAILY DROP</a><a href="#cy-card">🏁 CLUBHOUSE</a><a href="#clubhouse-store">🛍️ SHOP</a><a href="#insert-coin">🪙 INSERT COIN</a></nav>
+ <div id="modelinks"><a href="#battle">Battle</a><a href="#heritage-card">🏮 Heritage Duel</a><a href="#pricestreak-body">Price Streak</a><a href="#showroom360">🔄 360°</a><a href="#pitcrew">Pit Crew</a><a href="#vault">Vault</a><a href="#crew">⭐ Crew</a></div>
 
- <section id="top3gear" aria-label="Top 3 gear">
-  <h2>🏁 CLUB FAVORITES</h2>
-  <div class="t3sub" id="t3sub">Tap a card to grab yours</div>
-  <div class="t3grid">
-   <a class="t3card" href="https://built-to-boost-shop.fourthwall.com/products/toyota-supra-mk4-turbo-tee" target="_blank" rel="noopener"><span class="t3rank">#1</span><img src="merch/top3/supra-tee.jpg" alt="Supra Mk4 Turbo Tee" loading="lazy"><span class="t3name">Supra Mk4 Tee</span><span class="t3note">Skyline GT-R + more in store</span><span class="t3price">$40</span></a>
-   <a class="t3card" href="https://built-to-boost-shop.fourthwall.com/collections/spool-club" target="_blank" rel="noopener"><span class="t3rank">#2</span><img src="merch/top3/zr1x-tee.jpg" alt="ZR1X Monster King Tee" loading="lazy"><span class="t3name">ZR1X Monster King Tee</span><span class="t3note">Front + back spec sheet</span><span class="t3price">$40</span></a>
-   <a class="t3card" href="https://built-to-boost-shop.fourthwall.com/products/f40-vs-mc20-drag-strip-desk-mat" target="_blank" rel="noopener"><span class="t3rank">#3</span><img src="merch/top3/desk-mat.jpg" alt="F40 vs MC20 Drag Strip Desk Mat" loading="lazy"><span class="t3name">F40 vs MC20 Desk Mat</span><span class="t3note">Drag Strip desk mat</span><span class="t3price">$40</span></a>
-  </div>
-  <!-- SEASONAL DECEMBER BANNER: retire in January -->
-  <a class="calbanner" href="https://built-to-boost-shop.fourthwall.com/products/spool-club-2027-calendar" target="_blank" rel="noopener"><img src="merch/top3/calendar.jpg" alt="Spool Club 2027 Calendar" loading="lazy"><span><span class="cb-t">🎄 SPOOL CLUB 2027 CALENDAR — $30</span><span class="cb-s">12 months of legendary twin-turbos · The gift for the car guy who has everything</span></span></a>
- </section>
+ <div class="sec">
+  <h2>🏁 Drag Strip — real cars, real quarter mile</h2>
+  <div class="card"><div style="padding:16px" id="drag-body"></div></div>
+ </div>
 
  <div class="sec">
   <h2>Today's Drop</h2>
@@ -983,11 +990,6 @@ body.lowfx #shift-cue,body.lowfx #drag-progress,body.lowfx .cab-btn{animation:no
  </div>
 
  <div class="sec">
- <div class="sec">
-  <h2>🏁 Drag Strip — real cars, real quarter mile</h2>
-  <div class="card"><div style="padding:16px" id="drag-body"></div></div>
- </div>
-
   <h2>📖 Club Record Book</h2>
   <div id="recordbook"></div>
 
@@ -1039,6 +1041,18 @@ body.lowfx #shift-cue,body.lowfx #drag-progress,body.lowfx .cab-btn{animation:no
   <p style="color:var(--mut);font-size:12.5px;margin:10px 0 0;text-align:center">Secure checkout by Stripe. After paying you return here and the coins drop in — keep this browser's save backed up (cloud sign-in or save code below) so they follow you to every device.</p>
  </div>
 
+ <section id="top3gear" aria-label="Top 3 gear">
+  <h2>🏁 CLUB FAVORITES</h2>
+  <div class="t3sub" id="t3sub">Tap a card to grab yours</div>
+  <div class="t3grid">
+   <a class="t3card" href="https://built-to-boost-shop.fourthwall.com/products/toyota-supra-mk4-turbo-tee" target="_blank" rel="noopener"><span class="t3rank">#1</span><img src="merch/top3/supra-tee.jpg" alt="Supra Mk4 Turbo Tee" loading="lazy"><span class="t3name">Supra Mk4 Tee</span><span class="t3note">Skyline GT-R + more in store</span><span class="t3price">$40</span></a>
+   <a class="t3card" href="https://built-to-boost-shop.fourthwall.com/collections/spool-club" target="_blank" rel="noopener"><span class="t3rank">#2</span><img src="merch/top3/zr1x-tee.jpg" alt="ZR1X Monster King Tee" loading="lazy"><span class="t3name">ZR1X Monster King Tee</span><span class="t3note">Front + back spec sheet</span><span class="t3price">$40</span></a>
+   <a class="t3card" href="https://built-to-boost-shop.fourthwall.com/products/f40-vs-mc20-drag-strip-desk-mat" target="_blank" rel="noopener"><span class="t3rank">#3</span><img src="merch/top3/desk-mat.jpg" alt="F40 vs MC20 Drag Strip Desk Mat" loading="lazy"><span class="t3name">F40 vs MC20 Desk Mat</span><span class="t3note">Drag Strip desk mat</span><span class="t3price">$40</span></a>
+  </div>
+  <!-- SEASONAL DECEMBER BANNER: retire in January -->
+  <a class="calbanner" href="https://built-to-boost-shop.fourthwall.com/products/spool-club-2027-calendar" target="_blank" rel="noopener"><img src="merch/top3/calendar.jpg" alt="Spool Club 2027 Calendar" loading="lazy"><span><span class="cb-t">🎄 SPOOL CLUB 2027 CALENDAR — $30</span><span class="cb-s">12 months of legendary twin-turbos · The gift for the car guy who has everything</span></span></a>
+ </section>
+
  <div class="sec" id="clubhouse-store">
   <h2>🛍️ The Clubhouse Store</h2>
   <p style="color:var(--mut);font-size:13.5px;margin:0 0 12px">The club's own shop at Built to Boost — car on the front, spec sheet on the back. The game stays free; this is just where the shirts live.</p>
@@ -1089,7 +1103,7 @@ body.lowfx #shift-cue,body.lowfx #drag-progress,body.lowfx .cab-btn{animation:no
 
  <footer>
   Spool Club is a fan-made collector's club from Built to Boost. Car names and model marks belong to their makers.<br>
-  Specs are factory figures. Auction notes are notable public sales, rounded. Your garage and streak live only on this device.
+  Specs are factory figures. Auction notes are notable public sales, rounded. Your garage and streak save on this device and ride your cloud save / save code.
  </footer>
 </div>
 
@@ -3639,9 +3653,11 @@ body.lowfx #shift-cue,body.lowfx #drag-progress,body.lowfx .cab-btn{animation:no
    window.__lastSlip="\u{1F3C1} Spool Club Drag Racer V100 \u2014 "+pick.name+" vs "+rival.name+": "+(win?"WIN":"loss")+" by "+mov.toFixed(2)+"s \u00b7 ET "+myET.toFixed(2)+"s"+(mph?" @ "+mph.toFixed(0)+" mph":"")+" \u00b7 R/T "+rtFmt()+". One twin-turbo legend drops every day: https://spoolclubcars.com";
    var dm2=el("drag-msg");
    if(dm2){ var rb2=document.createElement("div"); rb2.style.cssText="display:flex;gap:8px;margin-top:12px";
-    rb2.innerHTML='<button id="rematch-btn" class="btn-collect" style="flex:1;min-height:48px;font-size:15px">\u{1F501} REMATCH \u2014 same rival</button><button id="share-slip" class="btn-pass" style="flex:1;min-height:48px;font-size:15px">\u{1F4E4} Share timeslip</button>';
+    rb2.style.flexWrap="wrap"; rb2.innerHTML='<button id="rematch-btn" class="btn-collect" style="flex:1 1 40%;min-height:48px;font-size:15px">\u{1F501} REMATCH</button><button id="change-car-btn" class="btn-pass" style="flex:1 1 40%;min-height:48px;font-size:15px">\u{1F697} CHANGE CAR</button><button id="menu-btn" class="btn-pass" style="flex:1 1 40%;min-height:48px;font-size:15px">\u{1F3C1} MENU</button><button id="share-slip" class="btn-pass" style="flex:1 1 40%;min-height:48px;font-size:15px">\u{1F4E4} Share timeslip</button>';
     dm2.appendChild(rb2);
     var rmb=el("rematch-btn"); if(rmb) rmb.addEventListener("click",function(){ keepRival=true; phase="idle"; onTap(); });
+    var ccb=el("change-car-btn"); if(ccb) ccb.addEventListener("click",function(){ document.body.classList.remove("race-result","race-live","race-finish-hold","cab-inview"); render("Pick your weapon \u2014 then stage it."); var sel=el("drag-car"); var db3=el("drag-body"); if(db3) db3.scrollIntoView({block:"start"}); if(sel) sel.focus(); });
+    var mnb=el("menu-btn"); if(mnb) mnb.addEventListener("click",function(){ document.body.classList.remove("race-result","race-live","race-finish-hold","cab-inview"); render("Back at the cabinet \u2014 pick a mode."); var jb=el("jumpbar"); if(jb) jb.scrollIntoView({block:"start"}); });
     var ssb=el("share-slip"); if(ssb) ssb.addEventListener("click",function(){ shareText(window.__lastSlip||"","Spool Club timeslip",ssb); });
    }
    if(window.__renderRecordBook) window.__renderRecordBook(); // v156 book reflects this run immediately
@@ -4335,7 +4351,7 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="store.js?v=289"></script>
 <script src="panel.js?v=289"></script>
 <script src="pinkslip.js?v=289"></script>
-<script src="cycles.js?v=3253"></script>
+<script src="cycles.js?v=3265"></script>
 <script src="showroom.js?v=289"></script>
 </body>
 </html>
