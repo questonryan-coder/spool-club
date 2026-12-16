@@ -350,8 +350,8 @@ function drawRace(now){
     for(var fn=0;fn<3;fn++){ ctx.beginPath(); ctx.moveTo(sd<0?0:W,H*0.52-fn*7); ctx.lineTo(vx+sd*W*0.085,hz-3-fn*3); ctx.stroke(); }
   });
   /* v4053 ultimate target: city skyline + neon turbo sign behind crowd */
-  for(var _b=0;_b<26;_b++){var _bx=W*_b/26,_bh=H*(0.09+0.13*Math.abs(Math.sin(_b*2.7))),_bw=W/26-3;
-   ctx.fillStyle="#101c3d" /* v4053 skyline visible above crowd */;ctx.fillRect(_bx,hz-_bh,_bw,_bh);
+  for(var _b=0;_b<26;_b++){var _bx=W*_b/26,_bh=H*(0.16+0.17*Math.abs(Math.sin(_b*2.7))) /* v4077 skyline rises above crowd */,_bw=W/26-3;
+   ctx.fillStyle="rgba(13,22,48,.88)" /* v4077 skyline silhouette, crowd shows through base */;ctx.fillRect(_bx,hz-_bh,_bw,_bh);
    ctx.fillStyle="rgba(255,205,120,.8)";for(var _w2=0;_w2<6;_w2++){if((_b*7+_w2*3)%4)ctx.fillRect(_bx+3+((_b+_w2)%3)*5,hz-_bh+5+_w2*7,2,2.6);}}
   ctx.save();ctx.strokeStyle="rgba(80,190,255,.95)";ctx.lineWidth=2.4;ctx.shadowColor="rgba(80,190,255,.9)";ctx.shadowBlur=14;
   var _nx=W*0.09,_ny=hz-H*0.17,_nr=Math.min(34,W*0.045);
@@ -445,12 +445,7 @@ function drawRace(now){
           ctx.fillStyle=hg; ctx.beginPath(); ctx.moveTo(ox2-bw2,sy2);
           ctx.quadraticCurveTo(ox2-bw2*1.5,sy2-fh2*0.55,ox2-L.sd*cw*0.05*hk,sy2-fh2);
           ctx.quadraticCurveTo(ox2+bw2*1.5,sy2-fh2*0.55,ox2+bw2,sy2); ctx.closePath(); ctx.fill(); }
-      } else if(rt>0&&rt<2.2){
-        [-0.2,0.2].forEach(function(eo){ var ex=cx+eo*cw, fl=Math.min(ih*0.55,cw*(0.12+0.08*(0.5+0.5*Math.sin(now/32+eo*17)))*(L.car.monster?1.35:1)) /* v4053 capped */ /* v209 attract flame smooth */;
-          var fg=ctx.createLinearGradient(0,by-4,0,by-4+fl);
-          fg.addColorStop(0,"rgba(255,240,200,.95)"); fg.addColorStop(0.4,L.sd<0?"rgba(90,170,255,.9)":"rgba(255,140,50,.9)"); fg.addColorStop(1,"rgba(255,90,40,0)");
-          ctx.fillStyle=fg; ctx.beginPath(); ctx.moveTo(ex-cw*0.035,by-4); ctx.lineTo(ex+eo*cw*0.35,by-4+fl); ctx.lineTo(ex+cw*0.035,by-4); ctx.closePath(); ctx.fill(); });
-      }
+      } /* v4077 attract single tapered jet only, double-flame triangles deleted */
     }
     // angular lane plate
     var pw=tall?Math.min(170,W*0.36):Math.min(300,Math.max(140,Math.min(W*0.42,(W-20)/2))), ph=Math.max(52,Math.min(76,H*0.11));

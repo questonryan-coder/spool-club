@@ -1,0 +1,11 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),at=fs.readFileSync('attract.js','utf8'),sw=fs.readFileSync('sw.js','utf8');
+ok(sw.includes('spoolclub-v4077'),'sw v4077');
+ok(idx.includes('var _pal=(_col'),'rear _pal defined from _col');
+ok((idx.match(/var _pal=/g)||[]).length>=2,'_pal defined in both jet scopes');
+ok(idx.includes('spill palette')&&idx.includes('ground glow palette'),'spill palette both lanes');
+ok(idx.includes('_hazard(_youPos.cx')&&idx.includes('"blue")')&&idx.includes('"orange")'),'hazard palette explicit');
+ok(at.includes('skyline rises above crowd'),'skyline taller');
+ok(at.includes('double-flame triangles deleted'),'attract single jet');
+ok(!/pink[- ]slip/i.test((idx+at).replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

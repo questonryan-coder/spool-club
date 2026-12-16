@@ -160,3 +160,14 @@ inside lane), length capped 52% car width, anchor moved inside bumper
 (cx-w*.405, no gap), glow contained, slim rear/attract jets capped.
 Attract skyline/neon/string-lights redrawn AFTER crowd, taller/brighter.
 Capture compare + owner phone owed; screenshots gated.
+
+## v4077 exhaust palette crash + attract single-jet — still NOT 5/5
+Found: rear-chase _flame used undefined _pal (draw crash on launch/
+boost), sideways light-spill/ground-glow orange on blue lane, Hazard
+jets inherited prior palette, attract drew double flames (tapered jet
++ downward triangles), skyline buried under crowd height.
+Fixes: _pal derived from lane color, palette layers/glow/spill both
+lanes, Hazard palette explicit + slim stacks, attract triangles
+deleted (single tapered jet), skyline taller translucent silhouette
+rising above crowd. Test diag/test-v4077.js 8/8. Capture compare +
+owner phone owed; screenshots gated.

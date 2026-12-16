@@ -1288,10 +1288,10 @@ body.race-fs.race-result #drag-msg .timeslip td,body.race-fs.race-done #drag-msg
   <div id="sting-sub" style="color:#f5c542;letter-spacing:.14em;font-size:13px;margin-top:3px">IN YOUR GARAGE</div>
  </div>
 </div>
-<script src="logo.js?v=4053"></script>
+<script src="logo.js?v=4077"></script>
 <script src="cars.js?v=289"></script>
 <script src="physics.js?v=289"></script>
-<script src="arcade.js?v=4053"></script>
+<script src="arcade.js?v=4077"></script>
 <script>
 (function(){
  "use strict";
@@ -2643,8 +2643,8 @@ body.race-fs.race-result #drag-msg .timeslip td,body.race-fs.race-done #drag-msg
      if(Math.random()<0.45*k)cvSpawn(x+dx*fl*.92,y+dy*fl*.92,dx*30+(Math.random()-.5)*20,dy*26-18-Math.random()*20,1.0,7,"rgba(165,170,180,.34)",22); /* v4053 smoke billow at tip, target fireball */
      var _core=g.createRadialGradient(x,y,0,x,y,wid*.85);_core.addColorStop(0,"rgba(255,255,255,"+(0.85*Math.min(1,k))+")");_core.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=_core;g.beginPath();g.arc(x,y,wid*.85,0,7);g.fill(); /* v4053 bright pipe core */
     }
-    function _hazard(cx,baseY,w,h,k){var _sx=cx+w*.30,_sy=baseY-h*.72;
-     for(var _s=0;_s<4;_s++){var _ox=_sx+(_s-1.5)*w*.022;
+    function _hazard(cx,baseY,w,h,k,pal){_jetPal=pal||"orange"; /* v4077 hazard palette explicit, no inherit */var _sx=cx+w*.30,_sy=baseY-h*.72;
+     _jetMaxWid=Math.max(6,h*.16);for(var _s=0;_s<4;_s++){var _ox=_sx+(_s-1.5)*w*.022; /* v4077 stack jets slim */
       _jet(_ox,_sy,h*(1.55-Math.abs(_s-1.5)*.18)*k,-0.16,-0.987,k,_s*1.7);} /* hood stacks UP, rearward lean */
      _jetMaxWid=Math.max(7,h*.30);_jet(cx-w*.40,baseY-h*.09,Math.min(w*.44,w*.34*k),-1,0.04,Math.min(1.2,k),9.1);} /* v4053 low side exhaust anchored+capped */
     /* v4053 EXHAUST FIRE (owner target): rich layered flames every phase,
@@ -2657,10 +2657,10 @@ body.race-fs.race-result #drag-msg .timeslip td,body.race-fs.race-done #drag-msg
      if(!_lowFx){var _rg=g.createLinearGradient(cx-w*.38,0,cx-w*.38-_len,0);_rg.addColorStop(0,pal==="blue"?"rgba(120,190,255,"+(0.30*Math.min(1,k))+")":"rgba(255,150,60,"+(0.30*Math.min(1,k))+")");_rg.addColorStop(1,pal==="blue"?"rgba(70,150,255,0)":"rgba(255,110,40,0)");g.fillStyle=_rg;g.beginPath();g.ellipse(cx-w*.38-_len*.42,baseY+5,_len*.46,4.5,0,0,7);g.fill();}
      _jet(cx-w*.405,_ty,_len,-1,-0.02,Math.min(1.35,0.55+0.45*k),seed); /* v4053 anchor overlaps bumper body: no detached gap */
      if(dual&&!_lowFx)_jet(cx-w*.405,_ty+3,_len*.66,-1,0.05,Math.min(1.15,0.45+0.4*k),seed+2.9); /* dual-tip monsters/hypers */
-     if(k>0.55&&!_lowFx){var _gg2=g.createRadialGradient(cx-w*.46,baseY+2,2,cx-w*.46,baseY+2,w*.36);_gg2.addColorStop(0,"rgba(255,140,50,"+(0.20*Math.min(1,k))+")");_gg2.addColorStop(1,"rgba(255,110,40,0)");g.fillStyle=_gg2;g.beginPath();g.ellipse(cx-w*.46,baseY+2,w*.36,8,0,0,7);g.fill();} /* flame light spill on asphalt, scales with fire */
+     if(k>0.55&&!_lowFx){var _gg2=g.createRadialGradient(cx-w*.46,baseY+2,2,cx-w*.46,baseY+2,w*.36);_gg2.addColorStop(0,pal==="blue"?"rgba(110,180,255,"+(0.20*Math.min(1,k))+")":"rgba(255,140,50,"+(0.20*Math.min(1,k))+")");_gg2.addColorStop(1,pal==="blue"?"rgba(70,150,255,0)":"rgba(255,110,40,0)"); /* v4077 spill palette */g.fillStyle=_gg2;g.beginPath();g.ellipse(cx-w*.46,baseY+2,w*.36,8,0,0,7);g.fill();} /* flame light spill on asphalt, scales with fire */
      if(k>1.15&&!_lowFx){ /* nitrous/launch shock diamonds + ground glow */
       for(var _dm=1;_dm<=3;_dm++){var _dx2=cx-w*.405-_len*(0.22*_dm);g.fillStyle="rgba(220,240,255,"+(0.75-0.18*_dm)+")";g.beginPath();g.ellipse(_dx2,_ty+_len*0.02*_dm,_len*0.05,_len*0.03,0,0,7);g.fill();} /* v4053 diamonds on jet axis */
-      var _gg=g.createRadialGradient(cx-w*.5,baseY+2,2,cx-w*.5,baseY+2,w*.42);_gg.addColorStop(0,"rgba(255,140,50,.34)");_gg.addColorStop(1,"rgba(255,110,40,0)");g.fillStyle=_gg;g.beginPath();g.ellipse(cx-w*.5,baseY+2,w*.42,9,0,0,7);g.fill();}}
+      var _gg=g.createRadialGradient(cx-w*.5,baseY+2,2,cx-w*.5,baseY+2,w*.42);_gg.addColorStop(0,pal==="blue"?"rgba(110,180,255,.34)":"rgba(255,140,50,.34)");_gg.addColorStop(1,pal==="blue"?"rgba(70,150,255,0)":"rgba(255,110,40,0)"); /* v4077 ground glow palette */g.fillStyle=_gg;g.beginPath();g.ellipse(cx-w*.5,baseY+2,w*.42,9,0,0,7);g.fill();}}
     function _flameK(isYou){
      var _st=(phase==="burnout"||phase.indexOf("tree")===0||phase==="greenwait");
      var _rc=isYou?P:R, _seed=isYou?0:2.4;
@@ -2679,9 +2679,9 @@ body.race-fs.race-result #drag-msg .timeslip td,body.race-fs.race-done #drag-msg
      return _k;}
     if(!REDUCED){
      var _yk=_flameK(true)*(pick.monster||pick.thruster?1.25:1), _rk=_flameK(false)*(rival.monster?1.25:1);
-     if(pick.id==="hazardcrx")_hazard(_youPos.cx,_youBase-(_youPos.lift||0),_youPos.w,_youPos.h,Math.max(.5,_yk*.8));
+     if(pick.id==="hazardcrx")_hazard(_youPos.cx,_youBase-(_youPos.lift||0),_youPos.w,_youPos.h,Math.max(.5,_yk*.8),"blue");
      else _exhaust(_youPos.cx,_youBase-(_youPos.lift||0),_youPos.w,_yk,1.7,!!(pick.monster||pick.hyper),_youPos.h,"blue");
-     if(rival.id==="hazardcrx")_hazard(_rivPos.cx,_rivBase,_rivPos.w,_rivPos.h,Math.max(.5,_rk*.8));
+     if(rival.id==="hazardcrx")_hazard(_rivPos.cx,_rivBase,_rivPos.w,_rivPos.h,Math.max(.5,_rk*.8),"orange");
      else _exhaust(_rivPos.cx,_rivBase,_rivPos.w,_rk,4.9,!!(rival.monster||rival.hyper),_rivPos.h,"orange");}
     /* anti-lag crackle: staging pops throw sparks both lanes */
     if(!REDUCED&&(phase==="burnout"||phase.indexOf("tree")===0)&&Math.random()<0.5){var _ax=Math.random()<0.5?_youPos:_rivPos,_ab=_ax===_youPos?_youBase:_rivBase;cvSpawn(_ax.cx-_ax.w*.41,_ab-6,-120-Math.random()*130,-6-Math.random()*30,.26,5,["rgba(255,190,80,.95)","rgba(140,200,255,.95)","rgba(255,248,225,.95)"][Math.floor(Math.random()*3)],-6);}
@@ -3056,13 +3056,13 @@ body.race-fs.race-result #drag-msg .timeslip td,body.race-fs.race-done #drag-msg
       stacks at the front of the car shoot fire UP (blue base, orange/
       yellow tips, like its art), plus the low side-exhaust jet. Never
       rear-exhaust-only for Hazard. */
-   function _flame(_cx,_baseY,_w,_big,_col,_dir){ /* v233 layered rear jets toward camera */
+   function _flame(_cx,_baseY,_w,_big,_col,_dir){ var _pal=(_col&&_col.indexOf("90,170")>=0)?"blue":"orange"; /* v4077 rear palette blue you/orange rival, _pal was undefined (draw crash) */
     [-0.20,0.20].forEach(function(_eo){ var _ex2=_cx+_eo*_w,_ey2=_baseY-4;
      var _fl2=Math.min(_w*0.30,_w*(0.13+0.06*(0.5+0.5*Math.sin(tsec*31+_eo*17)))*(_big?1.3:1)); /* v4053 rear jet capped */
      var _gl=g.createRadialGradient(_ex2,_ey2+_fl2*.3,1,_ex2,_ey2+_fl2*.3,_fl2*.8);
-     _gl.addColorStop(0,"rgba(255,170,70,.40)");_gl.addColorStop(1,"rgba(255,90,40,0)");
+     if(_pal==="blue"){_gl.addColorStop(0,"rgba(150,205,255,.40)");_gl.addColorStop(1,"rgba(70,150,255,0)");}else{_gl.addColorStop(0,"rgba(255,170,70,.40)");_gl.addColorStop(1,"rgba(255,90,40,0)");} /* v4077 palette glow */
      g.fillStyle=_gl;g.beginPath();g.arc(_ex2,_ey2+_fl2*.3,_fl2*.8,0,7);g.fill();
-     [[1,"rgba(255,90,30,.55)"],[0.7,"rgba(255,150,45,.85)"],[0.44,"rgba(255,214,90,.95)"],[0.22,"rgba(255,248,225,.98)"]].forEach(function(_L){
+     (_pal==="blue"?[[1,"rgba(70,150,255,.55)"],[0.7,"rgba(140,200,255,.85)"],[0.44,"rgba(210,238,255,.95)"],[0.22,"rgba(255,255,255,.98)"]]:[[1,"rgba(255,90,30,.55)"],[0.7,"rgba(255,150,45,.85)"],[0.44,"rgba(255,214,90,.95)"],[0.22,"rgba(255,248,225,.98)"]]).forEach(function(_L){
       var _ll=_fl2*_L[0],_lw=_w*0.038*(0.5+_L[0]);
       var _fg=g.createLinearGradient(0,_ey2,0,_ey2+_ll);
       _fg.addColorStop(0,_L[0]<0.3?"rgba(190,228,255,.98)":_L[1]);_fg.addColorStop(1,_pal==="blue"?"rgba(70,150,255,0)":"rgba(255,90,40,0)");
@@ -4557,7 +4557,7 @@ body.race-fs.race-result #drag-msg .timeslip td,body.race-fs.race-done #drag-msg
 
 <script>
 // PWA: service worker + install prompt
-if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=4053").then(function(r){r.update();}).catch(function(){}); }); }
+if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=4077").then(function(r){r.update();}).catch(function(){}); }); }
 var deferredPrompt = null;
 window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredPrompt = e; var b = document.getElementById("install-btn"); if (b) b.style.display = "inline-block"; });
 window.addEventListener("appinstalled", function(){ var b = document.getElementById("install-btn"); if (b) b.style.display = "none"; });
@@ -4569,20 +4569,20 @@ document.addEventListener("DOMContentLoaded", function(){
   if (isIOS && !standalone) { var h = document.getElementById("ios-hint"); if (h) h.style.display = "block"; }
 });
 </script>
-<script src="cloudsave.js?v=4053"></script>
+<script src="cloudsave.js?v=4077"></script>
 <script src="leaderboard.js?v=289"></script>
-<script src="attract.js?v=4053"></script>
+<script src="attract.js?v=4077"></script>
 <script src="polish.js?v=289"></script>
-<script src="racefs.js?v=4053"></script>
-<script src="xbox.js?v=4053"></script>
+<script src="racefs.js?v=4077"></script>
+<script src="xbox.js?v=4077"></script>
 <script src="music.js?v=289"></script>
 <script src="sfx.js?v=289"></script>
 <script src="device.js?v=289"></script>
-<script src="store.js?v=4053"></script>
-<script src="panel.js?v=4053"></script>
-<script src="pinkslip.js?v=4053"></script>
-<script src="cycles.js?v=4053"></script>
-<script src="showroom.js?v=4053"></script>
+<script src="store.js?v=4077"></script>
+<script src="panel.js?v=4077"></script>
+<script src="pinkslip.js?v=4077"></script>
+<script src="cycles.js?v=4077"></script>
+<script src="showroom.js?v=4077"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */
 (function(){
 "use strict";
