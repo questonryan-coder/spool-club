@@ -37,8 +37,8 @@ var css=[
 ".arc-table div{display:flex;justify-content:space-between;gap:10px;padding:4px 2px;border-top:1px solid #1c2431}",
 "@media(prefers-reduced-motion:reduce){#arcade-fire.on,#arcade-combo.pop,#arcade-chant.on{animation:none}}",
 "body.reduced-motion #arcade-fire.on,body.reduced-motion #arcade-combo.pop,body.reduced-motion #arcade-chant.on{animation:none}",
-"body.race-live #arcade-fire,body.race-live #arcade-chant{display:none!important} /* v3325 one banner at a time: combo owns race, fire/chant wait */",
-"@media(orientation:landscape) and (max-height:600px){#arcade-combo{top:86px;left:10px;font-size:13px;padding:5px 11px}#arcade-fire{top:86px;right:10px;font-size:13px}#arcade-chant{bottom:auto;top:70px;font-size:16px}}" /* v3325 pills below lane plates, never on them */
+"body.race-live #arcade-fire,body.race-live #arcade-chant{display:none!important} /* v3337 one banner at a time: combo owns race, fire/chant wait */",
+"@media(orientation:landscape) and (max-height:600px){#arcade-combo{top:86px;left:10px;font-size:13px;padding:5px 11px}#arcade-fire{top:86px;right:10px;font-size:13px}#arcade-chant{bottom:auto;top:70px;font-size:16px}}" /* v3337 pills below lane plates, never on them */
 ].join("\n");
 var st=document.createElement("style"); st.textContent=css; document.head.appendChild(st);
 function pill(id){ var d=document.createElement("div"); d.id=id; d.setAttribute("aria-hidden","true"); document.body.appendChild(d); return d; }
@@ -189,7 +189,7 @@ function tesla(kind){
  return kind;
 }
 paintFire();
-window.__spoolArcade={version:3325,state:function(){ return JSON.parse(JSON.stringify(S)); },
+window.__spoolArcade={version:3337,state:function(){ return JSON.parse(JSON.stringify(S)); },
  taunt:taunt,combo:combo,chant:chant,finish:finish,ceremony:ceremony,
  qualifies:qualifies,tableHTML:tableHTML,tesla:tesla,
  scores:function(){ return S.scores.slice(); }};
