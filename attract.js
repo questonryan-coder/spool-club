@@ -383,7 +383,18 @@ function drawRace(now){
       ctx.fillStyle="rgba(0,0,0,.45)";
       ctx.beginPath(); ctx.ellipse(cx+lw/2,carY+ih+3,lw*0.46,Math.max(4,ih*0.07),0,0,7); ctx.fill();
       ctx.drawImage(im,cx,carY,lw,ih);
-      if(rt>0&&rt<2.2){ var _fl=lw*(0.30+Math.random()*0.2)*(L.car.monster?1.7:1), _fy2=carY+ih-8;
+      if(L.car.id==="hazardcrx"&&rt>-0.5&&rt<3.2){ /* v189 Hazard: hood-stack flames UP front + side exhaust */
+       var _hk=(rt>0&&rt<2.2)?1.15:0.55, _sx2=cx+lw*0.760, _sy2=carY+ih*0.50;
+       for(var _s2=0;_s2<4;_s2++){ var _ox2=_sx2+(_s2-1.5)*lw*0.022, _fh2=ih*(0.75+Math.random()*0.6)*_hk, _bw2=lw*0.02;
+        var _hg=ctx.createLinearGradient(0,_sy2,0,_sy2-_fh2);
+        _hg.addColorStop(0,"rgba(140,200,255,.95)"); _hg.addColorStop(0.3,"rgba(255,140,50,.95)"); _hg.addColorStop(0.7,"rgba(255,205,80,.85)"); _hg.addColorStop(1,"rgba(255,90,40,0)");
+        ctx.fillStyle=_hg; ctx.beginPath(); ctx.moveTo(_ox2-_bw2,_sy2);
+        ctx.quadraticCurveTo(_ox2-_bw2*1.5,_sy2-_fh2*0.55,_ox2-lw*0.05*_hk,_sy2-_fh2);
+        ctx.quadraticCurveTo(_ox2+_bw2*1.5,_sy2-_fh2*0.55,_ox2+_bw2,_sy2); ctx.closePath(); ctx.fill(); }
+       var _el2=lw*0.3*_hk, _eg2=ctx.createLinearGradient(cx+lw*0.10,0,cx+lw*0.10-_el2,0);
+       _eg2.addColorStop(0,"rgba(190,225,255,.95)"); _eg2.addColorStop(1,"rgba(255,120,50,0)");
+       ctx.fillStyle=_eg2; ctx.beginPath(); ctx.moveTo(cx+lw*0.10,carY+ih-12); ctx.lineTo(cx+lw*0.10-_el2,carY+ih-8); ctx.lineTo(cx+lw*0.10,carY+ih-4); ctx.closePath(); ctx.fill();
+      } else if(rt>0&&rt<2.2){ var _fl=lw*(0.30+Math.random()*0.2)*(L.car.monster?1.7:1), _fy2=carY+ih-8;
        var _fg=ctx.createLinearGradient(cx,0,cx-_fl,0);
        _fg.addColorStop(0,"rgba(255,240,200,.95)"); _fg.addColorStop(0.4,i?"rgba(255,140,50,.9)":"rgba(90,170,255,.9)"); _fg.addColorStop(1,"rgba(255,90,40,0)");
        ctx.fillStyle=_fg; ctx.beginPath(); ctx.moveTo(cx+4,_fy2-6); ctx.lineTo(cx-_fl,_fy2); ctx.lineTo(cx+4,_fy2+6); ctx.closePath(); ctx.fill(); } /* v188 attract flame jets */
