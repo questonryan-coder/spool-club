@@ -1,0 +1,13 @@
+const fs=require('fs');let n=0,f=0;const a=(c,m)=>{n++;if(!c){f++;console.log('FAIL',m)}};
+const h=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
+a(sw.includes('spoolclub-v179'),'SW v179');
+a(!h.includes('?v=178')&&h.includes('cars.js?v=179'),'cache-bust');
+a(!h.includes('/* v176 transparent')&&!h.includes('/* v176 upside'),'leaked CSS comments gone');
+a(!/> \/\*/.test(h),'no leaked comment text in HTML strings');
+a(h.includes('id="roadster2"')&&h.includes('art/cut/roadster2.webp?v=179')&&h.includes('transform:scaleY(-1)'),'stage2 upside-down white wedge flyby');
+a(h.includes('if(_st===4||_st===1) return'),'stage2 only after Starman');
+a(h.includes('v179 portrait slip')&&h.includes('overflow-y:auto!important'),'slip scroll safety');
+a(h.includes('clamp(64px,10dvh,110px)'),'scene yields to slip');
+a(h.includes('#drag-dash{display:none!important}'),'dash yields portrait result');
+a(fs.existsSync('art/cut/roadster2.webp')&&fs.statSync('art/cut/roadster2.webp').size>1000,'roadster art present');
+console.log((n-f)+'/'+n+' v179 tests pass');process.exit(f?1:0);
