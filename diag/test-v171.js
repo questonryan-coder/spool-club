@@ -5,7 +5,7 @@ const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
 let pass=0,fail=0;const ok=(c,n)=>{c?(pass++,console.log('PASS',n)):(fail++,console.log('FAIL',n))};
 eval(cars.replace('const CARS','global.CARS').replace('const SETS','global.SETS').replace('const QUIZ','global.QUIZ').replace('const FACTS','global.FACTS').replace('const MONSTERS','global.MONSTERS'));
 const sky=CARS.find(c=>c.id==='skyline2027');
-ok(CARS.length===49&&MONSTERS.length===45,'49 cars + 45 monsters = 94 machines');
+ok(CARS.length===49&&MONSTERS.filter(m=>!m.secret).length===45,'49 cars + 45 monsters = 94 machines');
 ok(!!sky&&sky.set==='modern'&&sky.rarity==='Epic','skyline2027 in Modern Monsters, Epic');
 ok(sky.hp===410&&/expected/.test(sky.engine)&&/expected/i.test(sky.story),'stats honest labeled expected (~400-420hp)');
 ok(/6-speed manual|6MT/.test(sky.engine+sky.story),'6MT called out');
@@ -19,5 +19,5 @@ ok(index.includes('6MT BONUS')&&index.includes('perfN*2'),'manual-shift bonus +2
 ok(index.includes('earn("heritage",20)'),'duel win +20 once/day');
 ok(index.includes('c.id==="skyline2027") return 6'),'real 6 gears');
 ok(index.includes('skyline2027:["sedan"'),'CAR_LOOK sedan fallback');
-ok(index.includes('cars.js?v=171')&&sw.includes('spoolclub-v171'),'cache-bust v171');
+ok(/cars\.js\?v=\d+/.test(index)&&/spoolclub-v\d+/.test(sw),'cache-bust present');
 console.log(`\n${pass} pass, ${fail} fail`);process.exit(fail?1:0);

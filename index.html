@@ -639,8 +639,8 @@ html{scroll-padding-top:76px}
   <div id="sting-sub" style="color:#f5c542;letter-spacing:.14em;font-size:13px;margin-top:3px">IN YOUR GARAGE</div>
  </div>
 </div>
-<script src="cars.js?v=173"></script>
-<script src="physics.js?v=173"></script>
+<script src="cars.js?v=174"></script>
+<script src="physics.js?v=174"></script>
 <script>
 (function(){
  "use strict";
@@ -926,14 +926,14 @@ html{scroll-padding-top:76px}
    var doneSet = got===all.length; if(doneSet){ setsDone++; if(!setBonus[k]){ setBonus[k]=true; save("spoolclub_setbonus",setBonus); coins.bal+=100; save("spoolclub_coins",coins); var scx=document.getElementById("st-coins"); if(scx) scx.textContent=coins.bal; } }
    sh+='<div class="setrow"><div class="top"><b>'+esc(SETS[k].name)+(doneSet?' <span style="color:var(--gold)">★ COMPLETE · +100 COINS</span>':'')+'</b><span>'+got+' / '+all.length+'</span></div><div class="bar"><i style="width:'+Math.round(got/all.length*100)+'%'+(doneSet?';background:linear-gradient(90deg,#8a6d1f,#f5c542)':'')+'"></i></div></div>';
  });
- var mAll=MONSTERS.filter(function(m){return !m.bike&&!m.cls;}).length, mGot=MONSTERS.filter(function(m){return !m.bike&&!m.cls&&inGarage(m.id);}).length, mDone=(mGot===mAll);
+ var mAll=MONSTERS.filter(function(m){return !m.bike&&!m.cls&&!m.secret;}).length, mGot=MONSTERS.filter(function(m){return !m.bike&&!m.cls&&inGarage(m.id);}).length, mDone=(mGot===mAll);
  if(mDone){ setsDone++; if(!setBonus["monster"]){ setBonus["monster"]=true; save("spoolclub_setbonus",setBonus); coins.bal+=100; save("spoolclub_coins",coins); var scm=document.getElementById("st-coins"); if(scm) scm.textContent=coins.bal; } }
  sh+='<div class="setrow"><div class="top"><b>👻 Monster Class <span style="color:var(--mut);font-weight:600">· CONCEPT BUILDS</span>'+(mDone?' <span style="color:var(--gold)">★ COMPLETE · +100 COINS</span>':'')+'</b><span>'+mGot+' / '+mAll+'</span></div><div class="bar"><i style="width:'+Math.round(mGot/mAll*100)+'%;'+(mDone?'background:linear-gradient(90deg,#8a6d1f,#f5c542)':'background:linear-gradient(90deg,#5e35b1,#b388ff)')+'"></i></div><div style="font-size:12px;color:var(--mut);margin-top:4px">Fantasy builds that never rolled out of any factory — the King, the golden chase, the exhibitions and the Vault trio. Counted apart from the five real sets, completed exactly the same way.</div></div>';
- var bAll=MONSTERS.filter(function(m){return m.bike;}).length, bGot=MONSTERS.filter(function(m){return m.bike&&inGarage(m.id);}).length, bDone=(bGot===bAll);
+ var bAll=MONSTERS.filter(function(m){return m.bike&&!m.secret;}).length, bGot=MONSTERS.filter(function(m){return m.bike&&inGarage(m.id);}).length, bDone=(bGot===bAll);
  if(bDone){ setsDone++; if(!setBonus["bike"]){ setBonus["bike"]=true; save("spoolclub_setbonus",setBonus); coins.bal+=100; save("spoolclub_coins",coins); var scb=document.getElementById("st-coins"); if(scb) scb.textContent=coins.bal; } }
  sh+='<div class="setrow"><div class="top"><b>🏍️ Two-Wheel Twin Monsters <span style="color:var(--mut);font-weight:600">· REAL TWIN-TURBO MACHINES + 1 CONCEPT</span>'+(bDone?' <span style="color:var(--gold)">★ COMPLETE · +100 COINS</span>':'')+'</b><span>'+bGot+' / '+bAll+'</span></div><div class="bar"><i style="width:'+Math.round(bGot/bAll*100)+'%;'+(bDone?'background:linear-gradient(90deg,#8a6d1f,#f5c542)':'background:linear-gradient(90deg,#0d5c63,#2dd4bf)')+'"></i></div><div style="font-size:12px;color:var(--mut);margin-top:4px">Ack Attack, Lightning Bolt and the twin-turbo legends — unlock them in the Vault below. Narrow wheelie-launch zone: perfect launches pay, greedy ones loop.</div></div>';
  var CLSMETA={chariot:["🐎 Twin-Jet Chariots","Cable sway launch, 500 mph class top end."],hover:["🛸 Hover Monsters","No wheelspin, floaty launch."],rig:["🏜️ Wasteland Rigs","Unstoppable momentum, slow launch."],legend:["🌃 Turbo-Boost Legends","Turbo-boost jump on clean nitrous."],kart:["🏎️ Kart Monsters","Violent launch, tiny top end."],topfuel:["🔥 Top Fuel Dragsters","11,000 hp exhibition violence."],rocket:["🚀 Rocket Cars","Supersonic homage, mile kings."],truck:["🛻 Monster Trucks","66-inch tires, building-fall launch."],formula:["🏁 Formula / Indy Cornering","Grip and launch control."],boat:["🚤 Fastest Boats","317 mph water record homage."],train:["🚄 Fastest Trains","357-375 mph rail homage."],absurd:["🤪 Absurd Records","Snowmobile, mower, bar stool. Real records."]};
- Object.keys(CLSMETA).forEach(function(k){ var all=MONSTERS.filter(function(m){return m.cls===k;}); if(!all.length) return; var got=all.filter(function(m){return inGarage(m.id);}).length; var done=got===all.length;
+ Object.keys(CLSMETA).forEach(function(k){ var all=MONSTERS.filter(function(m){return m.cls===k&&!m.secret;}); if(!all.length) return; var got=all.filter(function(m){return inGarage(m.id);}).length; var done=got===all.length;
   if(done&&!setBonus["cls_"+k]){ setBonus["cls_"+k]=true; save("spoolclub_setbonus",setBonus); coins.bal+=100; save("spoolclub_coins",coins); var scx2=document.getElementById("st-coins"); if(scx2) scx2.textContent=coins.bal; }
   sh+='<div class="setrow"><div class="top"><b>'+CLSMETA[k][0]+(done?' <span style="color:var(--gold)">★ COMPLETE · +100 COINS</span>':'')+'</b><span>'+got+' / '+all.length+'</span></div><div class="bar"><i style="width:'+Math.round(got/all.length*100)+'%;background:linear-gradient(90deg,#5e35b1,#2dd4bf)"></i></div><div style="font-size:12px;color:var(--mut);margin-top:4px">'+CLSMETA[k][1]+' Unlock in the Vault.</div></div>'; });
  document.getElementById("sets").innerHTML=sh;
@@ -1236,7 +1236,7 @@ html{scroll-padding-top:76px}
  // ===== Monster Vault (v38): concept one-offs, 300 coins each — fantasy builds, never the real roster =====
  (function(){
   var v2=document.getElementById("vault"); if(!v2||typeof MONSTERS==="undefined") return;
-  var mv=MONSTERS.filter(function(m){ return m.role==="vault"; });
+  var mv=MONSTERS.filter(function(m){ return m.role==="vault"&&!m.secret; });
   if(!mv.length) return;
   var mh='<div style="margin-top:16px"><div style="font-weight:800;font-size:16px">\u{1F47B} THE MONSTER VAULT</div><p style="color:var(--mut);font-size:13.5px;margin:4px 0 10px">Concept one-offs — fantasy builds that never rolled out of any factory. They race in the Monster class at their stated concept numbers and never touch the real roster or its sets.</p><div class="mini-grid">';
   mv.forEach(function(m){
@@ -1245,7 +1245,7 @@ html{scroll-padding-top:76px}
   });
   mh+='</div></div>';
   v2.insertAdjacentHTML("beforeend",mh);
-  var bk=MONSTERS.filter(function(m){ return m.bike; });
+  var bk=MONSTERS.filter(function(m){ return m.bike&&!m.secret; });
   var bh2='<div style="margin-top:16px"><div style="font-weight:800;font-size:16px">🏍️ TWO-WHEEL TWIN MONSTERS</div><p style="color:var(--mut);font-size:13.5px;margin:4px 0 10px">The fastest twin-turbo machines on two wheels — Ack Attack, Lightning Bolt, the compound Hayabusa and friends. Real machines, homage entries, original art. They race Monsters and each other; the launch zone is a wheelie tightrope.</p><div class="mini-grid">';
   bk.forEach(function(m){
    var own=inGarage(m.id);
@@ -1258,7 +1258,7 @@ html{scroll-padding-top:76px}
    coins.bal-=bc.price; save("spoolclub_coins",coins); garage.push({id:bid,day:di,monster:true,bike:true}); save("spoolclub_garage",garage); playSting(bc,false);
   });});
   var CLSHOP={chariot:"🐎 TWIN-JET CHARIOTS",hover:"🛸 HOVER MONSTERS",rig:"🏜️ WASTELAND RIGS",legend:"🌃 TURBO-BOOST LEGENDS",kart:"🏎️ KART MONSTERS",topfuel:"🔥 TOP FUEL DRAGSTERS",rocket:"🚀 ROCKET CARS",truck:"🛻 MONSTER TRUCKS",formula:"🏁 FORMULA / INDY",boat:"🚤 FASTEST BOATS",train:"🚄 FASTEST TRAINS",absurd:"🤪 ABSURD RECORDS"};
-  Object.keys(CLSHOP).forEach(function(k){ var list=MONSTERS.filter(function(m){return m.cls===k;}); if(!list.length) return;
+  Object.keys(CLSHOP).forEach(function(k){ var list=MONSTERS.filter(function(m){return m.cls===k&&!m.secret;}); if(!list.length) return;
    var ch='<div style="margin-top:16px"><div style="font-weight:800;font-size:16px">'+CLSHOP[k]+'</div><div class="mini-grid">';
    list.forEach(function(m){ var own=inGarage(m.id);
     ch+='<div class="mini monster">'+(m.art?'<img loading="lazy" decoding="async" src="'+m.art+'" alt="">':'')+'<span class="r monster">MONSTER CLASS</span><b>'+esc(m.name)+'</b><span>'+m.hp+' hp · top '+m.top+' mph</span><div class="f" style="color:#2dd4bf">¼ ≈ '+effET(m).toFixed(2)+'s @ '+m.trap+' mph</div>'+(own?'<div class="f" style="color:var(--gold)">✓ IN YOUR GARAGE</div>':'<div style="margin-top:9px"><button class="btn-collect bk-btn" data-id="'+m.id+'" style="min-height:44px;font-size:14px;width:100%;background:linear-gradient(180deg,#b388ff,#5e35b1);color:#fff" '+(coins.bal<m.price?'disabled':'')+'>UNLOCK · '+m.price+' COINS</button></div>')+'</div>'; });
@@ -1460,7 +1460,7 @@ html{scroll-padding-top:76px}
   var pick=mine[0];
   var week=Math.floor(di/7);
   if(ladder.week!==week){ ladder={rung:0,week:week,cleared:false}; save("spoolclub_ladder",ladder); }
-  function gearsFor(c){ if(c&&c.id==="skyline2027") return 6; /* v171 real 6MT */ if(c&&c.bike) return 6; var y=parseInt((c.years||"1990").slice(0,4),10); if(y<=1992) return 5; if(y<=2004) return c.hp>400?6:5; if(y<=2014) return c.hp>550?7:6; return c.hp>700?8:7; }
+  function gearsFor(c){ if(c&&c.id==="roadster2") return 4; /* v174 thruster stages */ if(c&&c.id==="skyline2027") return 6; /* v171 real 6MT */ if(c&&c.bike) return 6; var y=parseInt((c.years||"1990").slice(0,4),10); if(y<=1992) return 5; if(y<=2004) return c.hp>400?6:5; if(y<=2014) return c.hp>550?7:6; return c.hp>700?8:7; }
   function shiftsFor(c){ return gearsFor(c)-1; }
   function launchZone(c){ var st=56+(c.hp%13); var w=(typeof trackToday!=="undefined"&&trackToday==="WET")?9:((typeof trackToday!=="undefined"&&trackToday==="PREPPED")?20:14); w+=(-tuneOf(c.id)[1])*0.8; if(c.bike) w*=(c.awd?1.05:(c.pod?0.75:0.55)); if(c.hover) w*=1.6; if(c.sway) w*=0.5; if(c.kart) w*=0.7; if(c.awd&&!c.bike) w*=1.3; w=Math.max(5,w); return [Math.round(st+7-w/2), Math.round(st+7+w/2)]; }
   // ===== v123 control upgrade: burnout heat, per-class nitrous window, class meter =====
@@ -1506,7 +1506,7 @@ html{scroll-padding-top:76px}
    if(mkMode){ rival=monsterKingCar(); rivalTuned=1; return; }
    if(kingMode){ rival=isMonsterClass(pick)?monsterKingCar():kingCarOf(); rivalTuned=1; return; }
    if(p2Mode==="ghost"){ rival=pick; rivalTuned=1; return; }
-   var mClass=isMonsterClass(pick); var sorted=(mClass?MONSTERS:CARS).slice().sort(function(a,b){ return etPerf(a.zero)-etPerf(b.zero); });
+   var mClass=isMonsterClass(pick); var sorted=(mClass?MONSTERS.filter(function(m){return !m.secret;}):CARS).slice().sort(function(a,b){ return etPerf(a.zero)-etPerf(b.zero); });
    function poolPos(){ for(var i=0;i<sorted.length;i++) if(sorted[i].id===pick.id) return i; var ez=effZero(pick),pos=sorted.length-1; for(var j=0;j<sorted.length;j++) if(ez<=sorted[j].zero){ pos=j; break; } return pos; }
    if(p2Mode){
     var pp=poolPos();
@@ -2121,7 +2121,13 @@ html{scroll-padding-top:76px}
    h+='<div style="font-size:13px;color:var(--mut);margin:5px 0 8px"><b style="color:#e8ecf1">Grandkid vs legend:</b> drive the <b style="color:#e8ecf1">2027 Skyline</b> (twin-turbo V6, real 6-speed manual, specs expected) against the <b style="color:#e8ecf1">R34 GT-R</b> under the four rings. No ownership needed. <b style="color:#f5c542">6MT bonus: +2 coins per perfect shift</b>, paid at the stripe. Win the duel once a day: <b style="color:#f5c542">+20 coins</b>.</div>';
    h+=heritageMode?'<button id="heritage-exit" class="btn-pass" style="width:100%;min-height:44px">← Leave the duel</button>':'<button id="heritage-btn" class="btn-collect" style="width:100%;min-height:44px;background:linear-gradient(180deg,#5db1ff,#1b4fa0);color:#fff">🏮 HERITAGE DUEL — 2027 vs R34</button>';
    h+='</div>';
-   // Daily loaner battle
+    // v174 Orbital Catch quest card
+    var _os=orbitalStage(), _ost=["","Stage 1/3 — chord-catch the Starman flyby at burnout (every 3rd race). Trophy only: he stays in orbit.","Stage 2/3 — chord-catch Roadster 2.0 flying upside down mid-race (every 2nd run).","Stage 3/3 — THE PERFECT RUN: perfect launch + every shift PERFECT + perfect nitrous window + chord-catch the flyby (it comes every race now). Unlocks the drivable Roadster 2.0 HOVER secret machine.","COMPLETE — Roadster 2.0 is in your garage. Red button = thruster burst. Starman remains orbital."][_os];
+    h+='<div style="background:linear-gradient(180deg,#1a1030,#0d1015);border:1px solid #f5c542;border-radius:10px;padding:10px 12px;margin-top:10px;text-align:center">';
+    h+='<div style="font-size:11px;letter-spacing:2px;color:#f5c542;font-weight:800">🛸 ORBITAL CATCH · SECRET QUEST</div>';
+    h+='<div style="font-size:13px;color:var(--mut);margin:5px 0 4px">'+_ost+'</div>';
+    h+='<div style="font-size:12.5px;color:#e8ecf1">Catch = <b style="color:#f5c542">SHIFT + NITROUS together</b> — both panel buttons, both keys, both controller buttons, both cabinet buttons. Same chord on every device. Tapping the Tesla no longer works.</div></div>';
+    // Daily loaner battle
    var lc=loanerCar(), loanerWon=!!coins.earned[tk+":loaner"];
    h+='<div style="background:#0d1015;border:1px solid #2a3038;border-radius:10px;padding:10px 12px;margin-top:10px;text-align:center">';
    h+='<div style="font-size:11px;letter-spacing:2px;color:#37d67a;font-weight:800">🎲 DAILY BATTLE · LOANER CAR</div>';
@@ -2388,10 +2394,10 @@ html{scroll-padding-top:76px}
    var nb0=el("nos-btn"); if(nb0) bindTap(nb0,function(){
     if(phase!=="racing"||nosUsed||!P||!P.launched) return; nosUsed=true; nb0.style.display="none";
     var pct=curPct; // v156 live sweep value at tap-down
-    var z=nosWindow(pick,gear); var m=el("drag-msg"); var zc2=(z[0]+z[1])/2, nosPerfect=Math.abs(pct-zc2)<=3;
+    var z=nosWindow(pick,gear); var m=el("drag-msg"); var zc2=(z[0]+z[1])/2, nosPerfect=Math.abs(pct-zc2)<=3; orbitalRun.nosPerfect=!!(nosPerfect&&pct>=z[0]&&pct<=z[1]); /* v174 */
     var nt=loanerMode?0:tuneOf(pick.id)[2];
-    if(pct>=z[0]&&pct<=z[1]){ P.boostF=(pick.hyper?1.55:(pick.jump?1.45:1.35))+nt*0.03+(nosPerfect?0.03:0); if(pick.jump){ var jy=el('drag-you'); if(jy){ jy.style.transition='transform .55s ease-out'; jy.style.transform='translateY(-34px) rotate(-4deg)'; setTimeout(function(){ jy.style.transform=''; },560); } } P.boostStart=simT; P.boostTill=simT+(0.9-nt*0.09); nosNote=pick.hyper?"HYPERTHRUST: full burn":(pick.jump?"TURBO BOOST JUMP!":(nosPerfect?"Nitrous: PERFECT window":"Nitrous: clean burn")); dragPop(nosPerfect?"\u{1F525} PERFECT WINDOW!":"\u{1F525} CLEAN BURN!","#7cc4ff"); if(m) m.innerHTML="\u{1F525} NITROUS \u2014 "+(nosPerfect?"dead center of the window!":"clean burn!")+" It surges."; }
-    else { P.boostF=1.15+nt*0.02; P.boostStart=simT; P.boostTill=simT+(0.7-nt*0.06); P.dragF=0.85; P.dragTill=simT+1.1; nosNote="Nitrous: rough burn"; dragPop("\u{1F525} ROUGH BURN","#ff9d5c"); try{ tone(220,90,0.16,"sawtooth",0.05); setTimeout(function(){ tone(180,80,0.14,"sawtooth",0.045); },170); }catch(e){} if(m) m.innerHTML="\u{1F525} NITROUS \u2014 rough burn: it coughs after the hit. Hit it inside the orange nitrous window for a clean burn."; }
+    if(pct>=z[0]&&pct<=z[1]){ P.boostF=(pick.thruster?1.58:(pick.hyper?1.55:(pick.jump?1.45:1.35)))+nt*0.03+(nosPerfect?0.03:0); /* v174 thruster burst */ if(pick.jump){ var jy=el('drag-you'); if(jy){ jy.style.transition='transform .55s ease-out'; jy.style.transform='translateY(-34px) rotate(-4deg)'; setTimeout(function(){ jy.style.transform=''; },560); } } P.boostStart=simT; P.boostTill=simT+(0.9-nt*0.09); nosNote=pick.thruster?(nosPerfect?"THRUSTER BURST: perfect vector":"THRUSTER BURST: clean burn"):(pick.hyper?"HYPERTHRUST: full burn":(pick.jump?"TURBO BOOST JUMP!":(nosPerfect?"Nitrous: PERFECT window":"Nitrous: clean burn"))); dragPop(nosPerfect?"\u{1F525} PERFECT WINDOW!":"\u{1F525} CLEAN BURN!","#7cc4ff"); if(m) m.innerHTML="\u{1F525} NITROUS \u2014 "+(nosPerfect?"dead center of the window!":"clean burn!")+" It surges."; }
+    else { P.boostF=pick.thruster?1.0:1.15+nt*0.02; P.boostStart=simT; P.boostTill=simT+(0.7-nt*0.06); P.dragF=pick.thruster?0.68:0.85; P.dragTill=simT+(pick.thruster?1.4:1.1); nosNote=pick.thruster?"THRUSTER MISFIRE — burst bites, red-light risk":"Nitrous: rough burn"; /* v174 mistimed thruster punishes */ dragPop("\u{1F525} ROUGH BURN","#ff9d5c"); try{ tone(220,90,0.16,"sawtooth",0.05); setTimeout(function(){ tone(180,80,0.14,"sawtooth",0.045); },170); }catch(e){} if(m) m.innerHTML="\u{1F525} NITROUS \u2014 rough burn: it coughs after the hit. Hit it inside the orange nitrous window for a clean burn."; }
     try{ spoolSound(); }catch(e){}
     engNos(); addTrauma(0.35); buzz([20,30,60]);
     dragShakeSmoke();
@@ -2692,7 +2698,19 @@ html{scroll-padding-top:76px}
     }
    }
    msg+="<br><span style='font-size:13px;color:var(--mut)'>"+launchNote+(nosNote?" \u00b7 \u{1F525} "+nosNote:"")+" \u00b7 Reaction "+rtFmt()+" \u00b7 "+gearsFor(pick)+" gears</span>";
-   if(r2Pending){ msg+="<br><span style='font-size:13px'>\u{1F6F8} <b>YOU CAUGHT THE ROADSTER 2.0</b> \u2014 mid-race, upside down, naturally. Trophy card is under your garage.</span>"; r2Pending=false; }
+   if(r2Pending){ msg+="<br><span style='font-size:13px'>\u{1F6F8} <b>YOU CAUGHT THE ROADSTER 2.0</b> \u2014 mid-race, upside down, naturally. Trophy card is under your garage. ORBITAL CATCH stage 2 done \u2014 stage 3 is the perfect run.</span>"; r2Pending=false; }
+   if(orbitalStage()===3&&counts){ /* v174 perfect-run verdict */
+    if(orbitalPerfect(orbitalRun,shiftGrades,shiftsFor(pick))){
+     roadster.orbital={unlocked:true,on:new Date().toISOString().slice(0,10)}; save("spoolclub_roadster2",roadster);
+     if(!garage.some(function(g){return g.id==="roadster2";})){ garage.push({id:"roadster2",on:roadster.orbital.on}); save("spoolclub_garage",garage); }
+     var _rc=anyCar("roadster2"); if(_rc&&!mine.some(function(c){return c.id==="roadster2";})) mine.push(_rc);
+     msg+="<br><span style='font-size:15px'>\u{1F6F8} <b>ORBITAL CATCH COMPLETE!</b> Perfect launch, every shift PERFECT, perfect nitrous, chord catch mid-flyby \u2014 the <b>Tesla Roadster 2.0 HOVER</b> is yours to DRIVE. It is in your car list now; red button fires the thruster burst. Starman stays in orbit.</span>";
+     try{ coinSound(); }catch(e){} buzz([60,40,60,40,120]);
+    } else if(orbitalRun.chord){
+     var _miss=[]; if(!orbitalRun.launchPerfect)_miss.push("launch not perfect"); if(!orbitalRun.nosPerfect)_miss.push("nitrous not dead-center"); if(!(shiftGrades.length===shiftsFor(pick)&&shiftGrades.every(function(g){return g==="PERFECT";})))_miss.push("shifts not all PERFECT");
+     msg+="<br><span style='font-size:13px'>\u{1F6F8} <b>Orbital Catch:</b> chord caught, run not perfect \u2014 "+_miss.join(" \u00b7 ")+". The Roadster slips back to orbit. It flies every race now; perfection is the only gate.</span>";
+    }
+   }
    msg+=slipHTML(win,mov,lengths);
    var finPX=P.x, finRX=R.x, finGX=G?G.x:-1;
    keepRival=true; render(msg); keepRival=false;
@@ -2718,16 +2736,52 @@ html{scroll-padding-top:76px}
    var ce2=el("st-coins"); if(ce2) ce2.textContent=coins.bal;
   }
   var smTimer=null;
+  // ===== v174 ORBITAL CATCH: SHIFT+NITROUS chord quest, every device =====
+  // All inputs funnel into drag-btn (SHIFT) / nos-btn (NITROUS) taps:
+  // touch panel, in-flow buttons, keyboard (device.js), controller
+  // (racefs.js gamepad), Pi GPIO cabinet buttons (mapped to keys).
+  // bindTap gates both during a flyby: first press held 220ms awaiting
+  // its chord partner; partner cancels both (no shift/nitrous spent)
+  // and catches. Lone press executes after the hold.
+  var orbitalFly=null, chordHold=null;
+  var orbitalRun={launchPerfect:false,nosPerfect:false,chord:false};
+  function orbitalStage(){ if(roadster.orbital&&roadster.orbital.unlocked) return 4; if(starman.caught&&roadster.caught) return 3; if(starman.caught) return 2; return 1; }
+  function orbitalPerfect(run,grades,need){ return !!(run&&run.chord&&run.launchPerfect&&run.nosPerfect&&need>0&&grades&&grades.length===need&&grades.every(function(g){return g==="PERFECT";})); }
+  function orbitalFlyStart(kind,ms){
+   orbitalFly={kind:kind,until:performance.now()+ms};
+   document.body.classList.add("orbital-flyby");
+   var nb=el("nos-btn"); if(nb){ nb.style.display="block"; nb.textContent="\u{1F6F8} CATCH \u2014 press WITH SHIFT, together!"; }
+   dragPop("\u{1F6F8} TESLA FLYBY \u2014 SHIFT + NITROUS TOGETHER!","#f5c542");
+   announcer("\u{1F6F8} Tesla flyby! SHIFT plus NITROUS together to catch!");
+   buzz([30,40,30]);
+   setTimeout(function(){ if(orbitalFly&&orbitalFly.kind===kind&&performance.now()>=orbitalFly.until-50){ orbitalFly=null; document.body.classList.remove("orbital-flyby");
+     var n2=el("nos-btn"); if(n2){ if(phase!=="racing"||nosUsed) n2.style.display="none"; else n2.textContent="\u{1F525} NITROUS \u2014 one shot, fire in the orange window"; } } },ms+60);
+  }
+  function orbitalChord(){
+   if(!orbitalFly) return false;
+   var kind=orbitalFly.kind; orbitalFly=null; document.body.classList.remove("orbital-flyby");
+   var nb=el("nos-btn"); if(nb&&(phase!=="racing"||nosUsed)) nb.style.display="none";
+   if(kind==="starman"){ catchStarman(); }
+   else if(orbitalStage()===3){ orbitalRun.chord=true; var img=el("roadster2"); if(img) img.style.display="none";
+     dragPop("\u{1F6F8} CHORD CATCH!","#f5c542"); announcer("\u{1F6F8} Chord catch! Now finish the perfect run.");
+     var m=el("drag-msg"); if(m) m.innerHTML="\u{1F6F8} <b>CHORD CATCH!</b> The Roadster is in your hands \u2014 now earn it: perfect launch, every shift PERFECT, perfect nitrous. Finish perfect and it is yours to drive.";
+   } else { catchRoadster(); }
+   return true;
+  }
+  window.__spoolOrbital={stage:orbitalStage,chord:orbitalChord,perfect:orbitalPerfect,
+   flyby:function(){return orbitalFly?orbitalFly.kind:null;},
+   run:function(){return {launchPerfect:orbitalRun.launchPerfect,nosPerfect:orbitalRun.nosPerfect,chord:orbitalRun.chord};}};
   function maybeStarman(){
    starman.races=(starman.races||0)+1; save("spoolclub_starman",starman);
-   var go=(!starman.caught&&starman.races===3)||(Math.random()<0.02);
+   var go=!starman.caught&&(starman.races%3===0); /* v174 stage 1: every 3rd race until chord-caught */
    if(!go) return;
    var img=el("starman"); if(!img) return;
    starman.seen=(starman.seen||0)+1; save("spoolclub_starman",starman);
    img.style.display="block"; img.style.transition="none"; img.style.left="-30%";
    void img.offsetWidth;
    img.style.transition="left 2.4s linear"; img.style.left="104%";
-   img.onclick=function(){ catchStarman(); };
+   img.onclick=null; /* v174 tap no longer catches: SHIFT+NITROUS chord only */
+   orbitalFlyStart("starman",2400);
    if(smTimer) clearTimeout(smTimer);
    smTimer=setTimeout(function(){ var i2=el("starman"); if(i2) i2.style.display="none"; },2650);
   }
@@ -2735,8 +2789,9 @@ html{scroll-padding-top:76px}
    if(starman.caught) return;
    var img=el("starman"); if(!img||img.style.display==="none") return;
    starman.caught=true; starman.caughtOn=new Date().toISOString().slice(0,10); save("spoolclub_starman",starman);
+   var _si=el("starman"); if(_si) _si.style.display="none";
    try{ coinSound(); }catch(e){}
-   var m=el("drag-msg"); if(m) m.innerHTML="\u{1F680} <b>YOU CAUGHT THE STARMAN ROADSTER!</b> Zero turbos, no air, full orbit \u2014 the club\u2019s one electric intruder is yours. Trophy card is under your garage.";
+   var m=el("drag-msg"); if(m) m.innerHTML="\u{1F680} <b>YOU CAUGHT THE STARMAN ROADSTER!</b> Zero turbos, no air, full orbit \u2014 the club\u2019s one electric intruder is yours. Trophy card is under your garage. ORBITAL CATCH stage 1 done \u2014 he stays in orbit, trophy only. Next: Roadster 2.0, upside down.";
    renderGarageStarman();
   }
   function renderGarageStarman(){
@@ -2751,8 +2806,8 @@ html{scroll-padding-top:76px}
   }
   renderGarageStarman();
   function maybeRoadster(){
-   if(roadster.caught) return;
-   var go=(roadster.runs===2)||(Math.random()<0.02);
+   var _st=orbitalStage(); if(_st===4||_st===1) return;
+   var go=(_st===3)||(roadster.runs%2===0); /* v174 stage2 every 2nd run; stage3 flyby every race, perfection is the gate */
    if(!go) return;
    if(r2Timer) clearTimeout(r2Timer);
    r2Timer=setTimeout(function(){
@@ -2761,7 +2816,8 @@ html{scroll-padding-top:76px}
     img.style.display="block"; img.style.transition="none"; img.style.left="-30%";
     void img.offsetWidth;
     img.style.transition="left 2.2s linear"; img.style.left="104%";
-    img.onclick=function(){ catchRoadster(); };
+    img.onclick=null; /* v174 chord only */
+    orbitalFlyStart("roadster",2200);
     setTimeout(function(){ var i2=el("roadster2"); if(i2) i2.style.display="none"; },2450);
    },900);
   }
@@ -2792,10 +2848,20 @@ html{scroll-padding-top:76px}
   // keyboard/assistive tech (detail===0), deduped against the pointer tap.
   function bindTap(elm,fn){
    if(!elm) return;
-   elm.addEventListener("pointerdown",function(ev){ elm.__tapAt=performance.now(); fn(ev); });
+   var act=elm.id==="drag-btn"?"shift":(elm.id==="nos-btn"?"nos":null); /* v174 chord gate */
+   function fire(ev){
+    if(act&&orbitalFly){
+     if(chordHold&&chordHold.act!==act){ clearTimeout(chordHold.timer); chordHold=null; orbitalChord(); return; }
+     if(chordHold) return;
+     chordHold={act:act,timer:setTimeout(function(){ chordHold=null; fn(ev); },220)};
+     return;
+    }
+    fn(ev);
+   }
+   elm.addEventListener("pointerdown",function(ev){ elm.__tapAt=performance.now(); fire(ev); });
    elm.addEventListener("click",function(ev){
     if(ev.detail>0&&elm.__tapAt&&performance.now()-elm.__tapAt<700) return; // same tap, already handled
-    fn(ev);
+    fire(ev);
    });
   }
   var autoLaunched=false, burnLockUntil=0, lastBurnTap=0;
@@ -2803,7 +2869,7 @@ html{scroll-padding-top:76px}
    if(phase==="idle"||phase==="done"||phase==="foul"){
     if(!STORE_MODE&&p2Mode==="wager"&&coins.bal<wagerStake){ render("🪙 Not enough coins to stake "+wagerStake+" — balance is "+coins.bal+". Pick a smaller stake or win a few first."); return; }
     if(p2Mode==="ghost"&&!bestET[pick.id]){ render("👻 No personal best in the "+esc(pick.name)+" yet — set one in a standard quarter-mile race, then come hunt it."); return; }
-    clr(); autoLaunched=false; gear=0; shiftStreak=0; maxStreak=0; shiftGrades=[]; reactMs=-1; nosUsed=false; nosNote=""; burnHeat=45; burnGrade=""; burnBonus=0; foulWarned=false; curPct=0; needle=30; oscDir=1; greenAt=0; phase="burnout"; document.body.classList.remove("race-result"); document.body.classList.remove("race-finish-hold"); document.body.classList.add("race-live"); ENG_DEEP=!!(pick&&pick.monster); ENG_CYL=engArchetype(pick&&pick.engine); var _cls=clsOf(pick); if(_cls==="topfuel"){ENG_DEEP=true;ENG_CYL=8;} else if(_cls==="kart"||_cls==="absurd")ENG_CYL=2; else if(_cls==="bike")ENG_CYL=4; else if(_cls==="rocket"||_cls==="chariot"||_cls==="hover")ENG_CYL=12; else if(_cls==="boat"||_cls==="rig"||_cls==="truck"||_cls==="train")ENG_DEEP=true; engInit(); try{crowdSwell();}catch(e){}
+    clr(); autoLaunched=false; gear=0; shiftStreak=0; maxStreak=0; shiftGrades=[]; reactMs=-1; nosUsed=false; nosNote=""; orbitalRun={launchPerfect:false,nosPerfect:false,chord:false}; /* v174 */ burnHeat=45; burnGrade=""; burnBonus=0; foulWarned=false; curPct=0; needle=30; oscDir=1; greenAt=0; phase="burnout"; document.body.classList.remove("race-result"); document.body.classList.remove("race-finish-hold"); document.body.classList.add("race-live"); ENG_DEEP=!!(pick&&pick.monster); ENG_CYL=engArchetype(pick&&pick.engine); var _cls=clsOf(pick); if(_cls==="topfuel"){ENG_DEEP=true;ENG_CYL=8;} else if(_cls==="kart"||_cls==="absurd")ENG_CYL=2; else if(_cls==="bike")ENG_CYL=4; else if(_cls==="rocket"||_cls==="chariot"||_cls==="hover")ENG_CYL=12; else if(_cls==="boat"||_cls==="rig"||_cls==="truck"||_cls==="train")ENG_DEEP=true; engInit(); try{crowdSwell();}catch(e){}
     render("\u{1F525} BURNOUT \u2014 TAP the button to heat it into the green (65\u201388%). Overcook past 95% and you smoke out. Then launch on GREEN.");
     var sy=el("drag-you"); if(sy) sy.classList.add("staging");
     maybeStarman();
@@ -2836,6 +2902,7 @@ html{scroll-padding-top:76px}
    if(phase==="greenwait"){
     reactMs=Math.round(Math.max(0,((ev&&ev.timeStamp)?ev.timeStamp:performance.now())-greenAt)); /* v160 quantize once */
     var z=launchZone(pick);
+    orbitalRun.launchPerfect=!autoLaunched&&needle>=z[0]&&needle<=z[1]; /* v174 perfect launch = needle in zone, own hand */
     var launchF=1, launchDur=0;
     if(pick.hover){ if(needle>=z[0]&&needle<=z[1]){ launchF=1.0; launchDur=900; launchNote="🛸 Floaty hover launch — no wheelspin, ever"; launchSmokeAmt=0.05; } else { launchF=0.92; launchDur=900; launchNote="🛸 Hover drift launch"; launchSmokeAmt=0.1; } }
     else if(pick.sway){ var sway=(Math.random()-0.5)*14; if(needle+sway>=z[0]&&needle+sway<=z[1]){ launchF=1.05; launchDur=1000; launchNote="🐎 Cable sway caught — clean chariot launch"; launchSmokeAmt=0.4; } else { launchF=0.68; launchDur=1300; launchNote="🐎 Cable sway launch — engines arguing"; launchSmokeAmt=0.8; } }
@@ -3150,7 +3217,7 @@ html{scroll-padding-top:76px}
   if(!setBonus._achSeeded){ ACH.forEach(function(a){ if(a[3]) achGot[a[0]]=tk; }); setBonus._ach=achGot; setBonus._achSeeded=true; save("spoolclub_setbonus",setBonus); }
   renderTrophies();
   // collection overall progress above sets
-  if(setsEl){ var allCars=CARS.length+MONSTERS.length;
+  if(setsEl){ var allCars=CARS.length+MONSTERS.filter(function(m){return !m.secret;}).length; /* v174 secret not in collection count */
    var pct=Math.round(garage.length/allCars*100);
    var nx=CARS[(di+1)%CARS.length];
    setsEl.insertAdjacentHTML("beforebegin",'<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:5px"><b>Collection</b><span style="color:var(--mut)">'+garage.length+' / '+allCars+' cars · '+pct+'%</span></div><div class="bar"><i style="width:'+pct+'%;background:linear-gradient(90deg,#8a6d1f,#f5c542)"></i></div><div style="font-size:12.5px;color:var(--mut);margin-top:5px">Next drop tomorrow: <b style="color:var(--text)">'+esc(nx.name)+'</b>'+(inGarage(nx.id)?' — already in your garage':' — new to your garage')+'</div></div>'); }
@@ -3302,7 +3369,7 @@ html{scroll-padding-top:76px}
 
 <script>
 // PWA: service worker + install prompt
-if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=173").then(function(r){r.update();}).catch(function(){}); }); }
+if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=174").then(function(r){r.update();}).catch(function(){}); }); }
 var deferredPrompt = null;
 window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredPrompt = e; var b = document.getElementById("install-btn"); if (b) b.style.display = "inline-block"; });
 window.addEventListener("appinstalled", function(){ var b = document.getElementById("install-btn"); if (b) b.style.display = "none"; });
@@ -3314,16 +3381,16 @@ document.addEventListener("DOMContentLoaded", function(){
   if (isIOS && !standalone) { var h = document.getElementById("ios-hint"); if (h) h.style.display = "block"; }
 });
 </script>
-<script src="cloudsave.js?v=173"></script>
-<script src="leaderboard.js?v=173"></script>
-<script src="attract.js?v=173"></script>
-<script src="polish.js?v=173"></script>
-<script src="racefs.js?v=173"></script>
-<script src="xbox.js?v=173"></script>
-<script src="music.js?v=173"></script>
-<script src="sfx.js?v=173"></script>
-<script src="device.js?v=173"></script>
-<script src="store.js?v=173"></script>
-<script src="panel.js?v=173"></script>
+<script src="cloudsave.js?v=174"></script>
+<script src="leaderboard.js?v=174"></script>
+<script src="attract.js?v=174"></script>
+<script src="polish.js?v=174"></script>
+<script src="racefs.js?v=174"></script>
+<script src="xbox.js?v=174"></script>
+<script src="music.js?v=174"></script>
+<script src="sfx.js?v=174"></script>
+<script src="device.js?v=174"></script>
+<script src="store.js?v=174"></script>
+<script src="panel.js?v=174"></script>
 </body>
 </html>
