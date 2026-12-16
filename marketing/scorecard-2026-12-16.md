@@ -1,0 +1,26 @@
+# Spool Club 5/5 scorecard — Dec 16, 2026 (v3517)
+Owner law: every attribute 5/5 before screenshots. No screenshot
+replacement (14-slot manifest) until all 5/5 or owner waives.
+Scores from evidence only: owner phone screenshots (freeze/overlap,
+pre-fix), itch live captures (clean race, popout fills frame),
+live-byte verification, stub tests. Owner phone verdict on current
+build NOT yet received — nothing visual/performance scores 5 without it.
+
+| Attribute | Score | Evidence | To reach 5/5 |
+|---|---|---|---|
+| Layout | 4/5 | Mode screens live; home = marquee+mode+strip | Owner phone first-screen verdict |
+| Overlap | 3/5 | Banner/taunt/tuning gated to bracket; one message; results panel. Unproven on owner phone | Owner landscape race+results screenshots clean |
+| Performance/freeze | 3/5 | Per-frame filters/blur/observers/sync removed v3349-v3517; freeze cause never proven | Owner phone full race, no freeze |
+| Race feel | 3/5 | Shift tick, DOOR TO DOOR, heartbeat, perfect streak; owner scored feel 3/10 Dec 15 | Owner player verdict after clean race |
+| Art | 3/5 | 96 machines side/front/rear; sprites vs target-concept depth gap | Bigger hero cars / v2 art pass |
+| Device fit | 3/5 | Tiers portrait/landscape/short/foldable/TV; popout verified itch | Owner phone + tablet/TV spot checks |
+| Results | 4/5 | Clean timeslip panel, REMATCH/CHANGE CAR/MENU, CONTINUE countdown | Owner results screenshot |
+| Doors/navigation | 4/5 | Arcade screens, sticky MENU, back-button, deep links | Owner navigation walk |
+| Sound | 3/5 | Engine/shift tick/heartbeat wired; attract silent till tap; owner unconfirmed | Owner tap-to-race sound verdict |
+| Save/progress | 4/5 | Cloud save, SPOOL1 code, carry-over; sync pauses mid-race | Cross-device restore proof |
+
+Lowest first: overlap/performance/feel/art/device/sound (3/5).
+This batch (v3494-v3517) attacked performance: meter/HUD element
+caching, heartbeat change-only, progress dots off calc(), bars
+transform-only, nos class change-only. Test diag/test-v3517.js 11/11.
+Screenshot manifest stays OWED, not replaced, per owner law.

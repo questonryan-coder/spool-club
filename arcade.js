@@ -224,7 +224,7 @@ function stopCont(){ if(contTimer)clearInterval(contTimer); contTimer=0; contEl.
 /* v3469 CONTINUE ends: no interaction reset (capture clicks reset it to 11 forever); SHIFT rematch / MENU buttons remain the exits */
 if(window.MutationObserver) new MutationObserver(flowTick).observe(document.body,{attributes:true,attributeFilter:["class","data-arcade-screen"],childList:true,subtree:false});
 flowTick();
-window.__spoolArcade={version:3493,state:function(){ return JSON.parse(JSON.stringify(S)); },
+window.__spoolArcade={version:3517,state:function(){ return JSON.parse(JSON.stringify(S)); },
  taunt:taunt,combo:combo,chant:chant,finish:finish,ceremony:ceremony,
  qualifies:qualifies,tableHTML:tableHTML,tesla:tesla,
  scores:function(){ return S.scores.slice(); }};
