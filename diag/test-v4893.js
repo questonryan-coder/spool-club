@@ -1,0 +1,13 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),dv=fs.readFileSync('device.js','utf8');
+ok(sw.includes('spoolclub-v4893'),'sw v4893');
+ok(dv.includes('body.race-result #dev-keys-panel')&&dv.includes('body.race-fs #dev-keys-panel'),'keys panel hard-off result/fs');
+ok(dv.includes('background:rgba(17,22,31,.72)')&&dv.includes('v4893 keys panel translucent slim'),'keys panel translucent slim');
+ok(idx.includes('v4893 nothing blocks')&&idx.includes('body.race-result #car-modal')&&idx.includes('body.race-result #dev-keys-panel'),'index belt keys/dossier');
+ok(idx.includes('background:rgba(4,6,10,.62)')&&idx.includes('backdrop-filter:blur(2px)'),'dossier backdrop translucent slim');
+ok(idx.includes('win sting (full-screen + reload) defers off staging/pass/result'),'sting defers off pass');
+ok(idx.includes('device.js?v=4893')&&sw.includes('device.js?v=4893'),'cache bust');
+ok(idx.includes('#46536d')&&!idx.includes('#48936d'),'flood pole intact');
+ok(idx.includes('body.race-running #drag-scene>div:has(>#dt1){opacity:.16!important'),'tree ghost retained');
+ok(!/pink[- ]slip/i.test((idx+dv).replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

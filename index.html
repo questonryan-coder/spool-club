@@ -193,7 +193,7 @@ body.race-live #drag-msg,body.race-fs #drag-msg{font-style:italic;font-weight:80
  .trophy.got{opacity:1;border-color:#8a6d1f;box-shadow:0 0 16px rgba(245,197,66,.14)}
  .trophy b{font-size:14.5px;display:block}
  .trophy span{font-size:12px;color:var(--mut);line-height:1.45;display:block;margin-top:2px}
- #car-modal{position:fixed;inset:0;background:rgba(4,6,10,.82);z-index:80;display:none;align-items:center;justify-content:center;padding:16px}
+ #car-modal{position:fixed;inset:0;background:rgba(4,6,10,.62) /* v4893 dossier backdrop translucent, garage shows through */;z-index:80;display:none;align-items:center;justify-content:center;padding:16px}
  #car-modal .box{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;max-width:480px;width:100%;max-height:92vh;overflow:auto}
  .mini{cursor:pointer}
  @media (prefers-reduced-motion: reduce){
@@ -898,7 +898,7 @@ body.race-live #drag-call,body.race-fs #drag-call{animation:v228pop .28s ease-ou
 .cab-btn{transition:transform .06s ease,filter .12s ease}.cab-btn:active{transform:translateY(3px) scale(.96);filter:brightness(1.35)}
 body.race-live .cab-btn.shift,body.race-fs .cab-btn.shift{animation:v228glow 1.1s ease-in-out infinite}
 .mini{transition:transform .15s ease,border-color .15s ease}.mini:hover,.mini:focus-visible{transform:translateY(-3px)}
-#car-modal{backdrop-filter:blur(5px)}
+#car-modal{backdrop-filter:blur(2px)} /* v4893 dossier blur slim */
 #sr-stage{box-shadow:inset 0 0 60px rgba(46,124,246,.25),0 10px 30px rgba(0,0,0,.45)}
 .btn-collect:active{transform:translateY(2px)}
 @media(prefers-reduced-motion:reduce){#shift-cue,#drag-progress,body.race-live .cab-btn.shift{animation:none!important}.mini{transition:none}}
@@ -1146,6 +1146,8 @@ body.race-live #spool-tut,body.race-running #spool-tut,body.race-result #spool-t
 body.race-live #store-note,body.race-running #store-note,body.race-result #store-note,body.race-fs #store-note,body.race-running #spool-pad-note,body.race-result #spool-pad-note,body.race-fs #spool-pad-note,body.race-running #xb-offline,body.race-result #xb-offline,body.race-fs #xb-offline{display:none!important}
 /* v4869 nothing blocks: toast/coinfloat never over staging/pass/result slip */
 body.race-live .toast,body.race-running .toast,body.race-result .toast,body.race-fs .toast,body.race-live .coinfloat,body.race-running .coinfloat,body.race-result .coinfloat,body.race-fs .coinfloat{display:none!important}
+/* v4893 nothing blocks: keys panel + car dossier never over staging/pass/result slip */
+body.race-live #dev-keys-panel,body.race-running #dev-keys-panel,body.race-result #dev-keys-panel,body.race-fs #dev-keys-panel,body.race-live #car-modal,body.race-running #car-modal,body.race-result #car-modal,body.race-fs #car-modal{display:none!important}
 /* v4821 nothing blocks: system chrome never returns over result slip/deck */
 body.race-live #dev-banner,body.race-running #dev-banner,body.race-result #dev-banner,body.race-fs #dev-banner,body.race-live #xb-toast,body.race-running #xb-toast,body.race-result #xb-toast,body.race-fs #xb-toast,body.race-live #xb-bar,body.race-running #xb-bar,body.race-result #xb-bar,body.race-live #attract-btn,body.race-running #attract-btn,body.race-result #attract-btn,body.race-fs #attract-btn{display:none!important}
 </style></head>
@@ -4230,6 +4232,8 @@ body.race-live #dev-banner,body.race-running #dev-banner,body.race-result #dev-b
 
  // ===== Win sting: plays on every collect / vault unlock, then the page reloads into the saved state =====
  function playSting(c, golden){
+  var _sc=document.body&&document.body.classList; /* v4893 nothing blocks: win sting (full-screen + reload) defers off staging/pass/result, never kills a pass */
+  if(_sc&&(_sc.contains("race-live")||_sc.contains("race-running")||_sc.contains("race-result")||_sc.contains("race-fs"))){ setTimeout(function(){playSting(c,golden);},1500); return; }
   try{ if(window.__spoolSfx){ window.__spoolSfx.unlock(); window.__spoolSfx.coin(); } }catch(e){}
   var ov=document.getElementById("sting"), v=document.getElementById("sting-vid");
   if(!ov||!v){ location.reload(); return; }
@@ -4652,7 +4656,7 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="xbox.js?v=4845"></script>
 <script src="music.js?v=289"></script>
 <script src="sfx.js?v=289"></script>
-<script src="device.js?v=4821"></script>
+<script src="device.js?v=4893"></script>
 <script src="store.js?v=4845"></script>
 <script src="panel.js?v=4269"></script>
 <script src="pinkslip.js?v=4725"></script>

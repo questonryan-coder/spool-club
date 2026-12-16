@@ -466,3 +466,16 @@ burned, expiry counts visible seconds), toast translucent
 slim. Kept (makes sense): plates read, dash/RPM, tree staging,
 SHIFT cue, 4-button deck. Test diag/test-v4869.js 10/10.
 Still not 5/5; screenshots gated, owner phone verdict governs.
+
+v4893 nothing blocks: keys panel + car dossier + win sting audited
+— keys panel hard-off only race-live/running, so an open panel
+returned over the result slip; car dossier backdrop .82+blur5
+opaque with no race-state guard; win sting full-screen + reload
+had no guard and could kill a pass. Now keys panel/dossier
+hard-off staging/pass/result/fs (device + index belts), panel
+.86 -> .72, dossier backdrop .62/blur2, sting defers off
+staging/pass/result/fs. Kept (makes sense): Keys corner button
+at result, dossier in garage, sting on collect, plates read,
+dash/RPM, tree staging, SHIFT cue, 4-button deck. Test
+diag/test-v4893.js 10/10. Still not 5/5; screenshots gated,
+owner phone verdict governs.
