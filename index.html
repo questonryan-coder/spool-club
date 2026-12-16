@@ -2195,6 +2195,9 @@ body.lowfx #shift-cue,body.lowfx #drag-progress,body.lowfx .cab-btn{animation:no
    var fb=cvImg("art/cut/"+car.id+".webp?v=156"); // fallback art while primary loads/fails
    return (fb.complete&&fb.naturalWidth)?fb:im; }
   function cvCarSrc(car){ return car.sideArt||("art/cut/"+car.id+".webp?v=156"); }
+  /* v2173 preload race art at staging: fresh itch loads raced before side
+     art arrived and lanes showed blue/red fallback rectangles (v2137 shot) */
+  function cvPreload(car){ if(!car) return; cvImg(cvCarSrc(car)); cvImg("art/cut/"+car.id+".webp?v=156"); }
   /* v190 REAR-CHASE: rear 3/4 art per machine (art/rear/<id>.webp, generated
      from owner art/specs/colors, magenta-keyed transparent). Race view uses
      rear art when loaded; side art is the instant fallback, never empty lane. */
@@ -3234,7 +3237,7 @@ body.lowfx #shift-cue,body.lowfx #drag-progress,body.lowfx .cab-btn{animation:no
   }
   function render(msg){
    if(phase==="idle"||phase==="foul") clearRaceState();
-   if(!keepRival) pickRival();
+   if(!keepRival) pickRival(); cvPreload(pick); cvPreload(rival); /* v2173 art ready before staging */
    var banked = dragState[tk]==="win";
    var lz=launchZone(pick);
    var optsList=mine.some(function(c){return c.id===pick.id;})?mine:[pick].concat(mine); var opts=optsList.map(function(c){ var be=bestET[c.id]; return '<option value="'+c.id+'"'+(c.id===pick.id?' selected':'')+'>'+esc(c.name)+' (0\u201360 '+effZero(c).toFixed(1)+'s'+(hasMonster(c)?' \u00b7 \u{1F47B} MONSTER — '+esc(monsterTech(c)[0]):(isAlpha(c)?' \u00b7 \u{1F451} ALPHA':(modStage(c.id)?(c.monster?' \u00b7 MAP '+modStage(c.id):' \u00b7 STG '+modStage(c.id)):'')))+((isElite(c.id)||isApex(c.id))?' \u00b7 '+(c.monster?'\u{1F47B} APEX':'\u2B50 ELITE'):'')+(be?' \u00b7 best '+be.toFixed(2)+'s':'')+')</option>'; }).join("");
@@ -3840,7 +3843,7 @@ body.lowfx #shift-cue,body.lowfx #drag-progress,body.lowfx .cab-btn{animation:no
     else { launchF=0.86-0.10*(PHYS.machineProfile?PHYS.machineProfile(pick).grip:1); launchDur=900; launchNote="\u{1F4A8} Wheelspin off the line"; /* v198 low grip spins harder */ launchSmokeAmt=1; }
     if(autoLaunched) launchNote="😴 Slept on the tree — auto-launch (revs were "+(launchNote.indexOf("Perfect")>=0?"perfect":launchNote.indexOf("Decent")>=0?"decent":launchNote.indexOf("Wheelspin")>=0?"overcooked":"bogged")+", reaction was not)"; /* v166 slept+decent reconciled */
     addTrauma(0.5); setShiftFlash(false); buzz(launchNote.indexOf("Perfect")>=0&&!autoLaunched?[25,40,25]:30);
-    if(!keepRival) pickRival(); keepRival=false;
+    if(!keepRival) pickRival(); keepRival=false; cvPreload(pick); cvPreload(rival); /* v2173 */
     var myTune=loanerMode?[0,0,0]:tuneOf(pick.id);
     var _pm=machOf(pick,effZero(pick)), myA0=_pm.A0;
     P=newRacer(myA0,pick.top*(1-myTune[0]*0.008), reactMs/1000,_pm.prof); P.gearsCount=gearsFor(pick);
@@ -4323,7 +4326,7 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="store.js?v=289"></script>
 <script src="panel.js?v=289"></script>
 <script src="pinkslip.js?v=289"></script>
-<script src="cycles.js?v=2161"></script>
+<script src="cycles.js?v=2173"></script>
 <script src="showroom.js?v=289"></script>
 </body>
 </html>
