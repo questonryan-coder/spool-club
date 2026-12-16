@@ -282,6 +282,9 @@ document.addEventListener("visibilitychange",function(){
 // --- race scene ---
 var imgCache={};
 function imgFor(car){
+  var rearSrc="art/rear/"+car.id+".webp?v=190"; /* v190 rear-chase attract, side fallback */
+  if(!imgCache[rearSrc]){ var rim=new Image(); rim.src=rearSrc; imgCache[rearSrc]=rim; }
+  if(imgCache[rearSrc].complete&&imgCache[rearSrc].naturalWidth) return imgCache[rearSrc];
   var src=car.sideArt||car.art; if(!src) return null;
   if(!imgCache[src]){ var im=new Image(); im.src=src; imgCache[src]=im; }
   var im=imgCache[src];
@@ -376,15 +379,15 @@ function drawRace(now){
     // machine art (transparent cutout, never a photo card)
     var im=imgFor(L.car);
     if(im&&im.complete&&im.naturalWidth){
-      var ih=Math.min(lw*im.naturalHeight/im.naturalWidth,laneH*0.62);
+      var ih=Math.min(lw*im.naturalHeight/im.naturalWidth,laneH*0.78); /* v190 rear art taller */
       // v183 car rides just under its nameplate/spec, not bottom-anchored
       // a lane-height away — both machines read together in every mode.
       var carY=Math.min(L.y+laneH-6-ih,L.y+Math.max(44,H*0.055));
       ctx.fillStyle="rgba(0,0,0,.45)";
       ctx.beginPath(); ctx.ellipse(cx+lw/2,carY+ih+3,lw*0.46,Math.max(4,ih*0.07),0,0,7); ctx.fill();
       ctx.drawImage(im,cx,carY,lw,ih);
-      if(L.car.id==="hazardcrx"&&rt>-0.5&&rt<3.2){ /* v189 Hazard: hood-stack flames UP front + side exhaust */
-       var _hk=(rt>0&&rt<2.2)?1.15:0.55, _sx2=cx+lw*0.760, _sy2=carY+ih*0.50;
+      if(L.car.id==="hazardcrx"&&rt>-0.5&&rt<3.2){ /* v190 Hazard rear: hood-stack flames UP over roof + side exhaust */
+       var _hk=(rt>0&&rt<2.2)?1.15:0.55, _sx2=cx+lw*0.800, _sy2=carY+ih*0.16;
        for(var _s2=0;_s2<4;_s2++){ var _ox2=_sx2+(_s2-1.5)*lw*0.022, _fh2=ih*(0.75+Math.random()*0.6)*_hk, _bw2=lw*0.02;
         var _hg=ctx.createLinearGradient(0,_sy2,0,_sy2-_fh2);
         _hg.addColorStop(0,"rgba(140,200,255,.95)"); _hg.addColorStop(0.3,"rgba(255,140,50,.95)"); _hg.addColorStop(0.7,"rgba(255,205,80,.85)"); _hg.addColorStop(1,"rgba(255,90,40,0)");
