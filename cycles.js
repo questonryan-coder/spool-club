@@ -298,7 +298,7 @@ function todayHTML(){ var n=(S.raceDays||{})[dayKey()]||0;
  return '<div class="cy-note">📆 TODAY: <b>'+n+' race'+(n===1?'':'s')+'</b>'+(n>=5?' — full session 🔥':n?' — keep rolling':' — first pass starts it')+'</div>'; }
 function consistencyHTML(){ var a=lifeAvg(),sd=lifeSd(); if(!a) return "";
  return '<div class="cy-note">🎯 LIFETIME CONSISTENCY: avg <b>'+a.toFixed(2)+'s</b>'+(sd!=null?' ±'+sd.toFixed(3)+'s':'')+(sd!=null&&sd<0.15?' — BRACKET MACHINE 🎯':'')+'</div>'; }
-function loop5HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v1177, still rolling.</div>'; }
+function loop5HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v1189, still rolling.</div>'; }
 /* v245 PASS LOG — last six slips + consistency, because brackets are won on repeatability */
 function passLogHTML(){
  var log=S.passLog||[];
@@ -2800,10 +2800,37 @@ function sameCarHTML(){ var t=sameCarStreak(),body;
  '<div class="cy-note" id="cy-samecar-msg" aria-live="polite"></div>'; }
 function batch1177HTML(){ return sameCarHTML(); }
 
+/* v1178-v1189 RIVAL HOP — first pass against a new rival vs staying on the same rival */
+function rivalHop(){ var log=(S.passLog||[]).filter(function(r){return isFinite(r.et)&&r.et>0&&r.rival&&isFinite(r.ts);}).slice().sort(function(a,b){return a.ts-b.ts;});
+ if(log.length<10) return null;
+ var hop=[],stay=[],counts={};
+ log.forEach(function(r,i){ counts[r.rival]=(counts[r.rival]||0)+1; if(i===0) return; (r.rival!==log[i-1].rival?hop:stay).push(r); });
+ if(hop.length<3||stay.length<3) return null;
+ function side(a){var w=a.filter(function(r){return r.win;}).length;return{n:a.length,wins:w,winPct:w/a.length*100,avgEt:a.reduce(function(x,r){return x+r.et;},0)/a.length};}
+ var H=side(hop),T=side(stay),d=H.winPct-T.winPct;
+ var top=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a];})[0];
+ var verdict=d>=20?"\u{1F407} Fresh-meat hunter — first pass on a new rival wins "+Math.round(H.winPct)+"% vs "+Math.round(T.winPct)+"% staying on the same rival. New names do not rattle you; rotate the field.":
+  d<=-20?"\u{1F9F2} Rematch racer — staying on the same rival wins "+Math.round(T.winPct)+"% vs "+Math.round(H.winPct)+"% on a fresh name. You read a rival fast; run it back.":
+  "\u2696\uFE0F No hop effect — "+Math.round(H.winPct)+"% on a fresh rival, "+Math.round(T.winPct)+"% on a rematch. The name in the other lane is not the variable.";
+ return {hop:H,stay:T,delta:d,top:top,topN:counts[top],verdict:verdict}; }
+function rivalHopText(){ var t=rivalHop();
+ if(!t) return "SPOOL CLUB RIVAL HOP\nLog 10+ passes mixing rematches and fresh rivals and your hop record appears.\nRace me: spoolclubcars.com";
+ return "SPOOL CLUB RIVAL HOP\nFresh rival: "+Math.round(t.hop.winPct)+"% wins ("+t.hop.wins+" of "+t.hop.n+") \u00B7 rematch: "+Math.round(t.stay.winPct)+"% ("+t.stay.wins+" of "+t.stay.n+") \u00B7 most faced "+t.top+" x"+t.topN+"\n"+t.verdict+"\nRace me: spoolclubcars.com"; }
+function rivalHopHTML(){ var t=rivalHop(),body;
+ if(!t) body='<div class="cy-note">Log ten-plus passes mixing rematches and fresh rivals — this card checks whether a new name in the other lane sharpens you or a rematch does.</div>';
+ else body='<div class="cy-note">\u{1F407} Fresh rival: <b>'+Math.round(t.hop.winPct)+'% wins</b> ('+t.hop.wins+' of '+t.hop.n+'), avg '+t.hop.avgEt.toFixed(2)+'s.</div>'+
+  '<div class="cy-note">\u{1F501} Rematch, same rival: <b>'+Math.round(t.stay.winPct)+'% wins</b> ('+t.stay.wins+' of '+t.stay.n+'), avg '+t.stay.avgEt.toFixed(2)+'s \u00B7 hop edge '+(t.delta>=0?'+':'')+Math.round(t.delta)+' pts \u00B7 most faced <b>'+esc(t.top)+'</b> x'+t.topN+'.</div>'+
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, in run order.</div>';
+ return '<hr style="border-color:#69f0ae;margin:14px 0"><div class="cy-h" style="color:#69f0ae">\u{1F407} RIVAL HOP</div>'+body+
+ '<button type="button" id="cy-rivalhop-copy">COPY RIVAL HOP</button>'+
+ '<button type="button" class="cy-go" id="cy-rivalhop-race">\u{1F3C1} HOP THE FIELD</button>'+
+ '<div class="cy-note" id="cy-rivalhop-msg" aria-live="polite"></div>'; }
+function batch1189HTML(){ return rivalHopHTML(); }
+
 function cardHTML(){
  if(S.focus) return navHTML()+raceNightHTML()+nextHTML()+tonightHTML()+ladderHTML()+lifeHTML()+dailyGoalHTML()+focusHTML()+keysHTML()+loop5HTML();
  if(S.compact) return navHTML()+sec("ladder",tonightHTML()+ladderHTML())+lifeHTML()+todayHTML()+dailyGoalHTML()+bragHTML()+'<div class="cy-note">Compact mode — full card is one tap up top.</div>';
- return navHTML()+sec("look",themeHTML()+voteHTML())+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+sec("train",ttHTML()+dialHTML()+shiftHTML()+nitroHTML()+burnoutHTML())+sec("crew",crewHTML())+sec("wall",trophyHTML()+missionHTML()+goalsHTML()+milestoneHTML()+checkinHTML()+winnerHTML())+sec("log",passLogHTML()+rivalryHTML()+pbHTML()+weekHTML())+sec("coach",coachHTML()+calloutHTML()+predictHTML()+rematchHTML())+sec("ladder",ladderHTML()+tonightHTML()+fridayHTML())+nextHTML()+trackHTML()+chaseHTML()+chantHTML()+respectHTML()+coinHTML()+distHTML()+gradeHTML()+spotHTML()+calmHTML()+oathHTML()+qualHTML()+trapHTML()+planHTML()+formHTML()+momentumHTML()+pickHTML()+noteHTML()+focusHTML()+exportHTML()+resetHTML()+reactHTML()+winRateHTML()+scoutHTML()+spreadHTML()+trapTrendHTML()+rotationHTML()+owlHTML()+comebackHTML()+bestPassHTML()+pledgeHTML()+keysHTML()+photoHTML()+shiftGradeHTML()+burnGradeHTML()+nitroGradeHTML()+dialRecHTML()+loyaltyHTML()+streakHTML()+respect2HTML()+rematch2HTML()+targetHTML()+lifeHTML()+todayHTML()+consistencyHTML()+batch1141HTML()+batch1153HTML()+batch1165HTML()+batch1177HTML()+foldHTML("deep","📊 DEEP STATS — TAP TO OPEN",batch1129HTML()+batch1117HTML()+batch1093HTML()+batch1105HTML()+batch1069HTML()+batch1081HTML()+batch1045HTML()+batch1057HTML()+batch1021HTML()+batch1033HTML()+batch997HTML()+batch1009HTML()+batch973HTML()+batch985HTML()+batch925HTML()+batch937HTML()+batch949HTML()+batch961HTML()+batch817HTML()+batch829HTML()+batch841HTML()+batch853HTML()+batch865HTML()+batch877HTML()+batch889HTML()+batch901HTML()+batch913HTML()+batch697HTML()+batch709HTML()+batch721HTML()+batch733HTML()+batch745HTML()+batch757HTML()+batch769HTML()+batch781HTML()+batch793HTML()+batch805HTML()+batch565HTML()+batch577HTML()+batch589HTML()+batch601HTML()+batch613HTML()+batch625HTML()+batch637HTML()+batch649HTML()+batch661HTML()+batch673HTML()+batch685HTML()+batch349HTML()+batch361HTML()+batch373HTML()+batch385HTML()+batch409HTML()+batch433HTML()+batch445HTML()+sessionWLHTML()+batch457HTML()+batch469HTML()+batch481HTML()+batch493HTML()+batch505HTML()+batch517HTML()+batch529HTML()+batch541HTML()+batch553HTML())+loop5HTML()+bigTextHTML()+bragHTML(); }
+ return navHTML()+sec("look",themeHTML()+voteHTML())+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+sec("train",ttHTML()+dialHTML()+shiftHTML()+nitroHTML()+burnoutHTML())+sec("crew",crewHTML())+sec("wall",trophyHTML()+missionHTML()+goalsHTML()+milestoneHTML()+checkinHTML()+winnerHTML())+sec("log",passLogHTML()+rivalryHTML()+pbHTML()+weekHTML())+sec("coach",coachHTML()+calloutHTML()+predictHTML()+rematchHTML())+sec("ladder",ladderHTML()+tonightHTML()+fridayHTML())+nextHTML()+trackHTML()+chaseHTML()+chantHTML()+respectHTML()+coinHTML()+distHTML()+gradeHTML()+spotHTML()+calmHTML()+oathHTML()+qualHTML()+trapHTML()+planHTML()+formHTML()+momentumHTML()+pickHTML()+noteHTML()+focusHTML()+exportHTML()+resetHTML()+reactHTML()+winRateHTML()+scoutHTML()+spreadHTML()+trapTrendHTML()+rotationHTML()+owlHTML()+comebackHTML()+bestPassHTML()+pledgeHTML()+keysHTML()+photoHTML()+shiftGradeHTML()+burnGradeHTML()+nitroGradeHTML()+dialRecHTML()+loyaltyHTML()+streakHTML()+respect2HTML()+rematch2HTML()+targetHTML()+lifeHTML()+todayHTML()+consistencyHTML()+batch1141HTML()+batch1153HTML()+batch1165HTML()+batch1177HTML()+batch1189HTML()+foldHTML("deep","📊 DEEP STATS — TAP TO OPEN",batch1129HTML()+batch1117HTML()+batch1093HTML()+batch1105HTML()+batch1069HTML()+batch1081HTML()+batch1045HTML()+batch1057HTML()+batch1021HTML()+batch1033HTML()+batch997HTML()+batch1009HTML()+batch973HTML()+batch985HTML()+batch925HTML()+batch937HTML()+batch949HTML()+batch961HTML()+batch817HTML()+batch829HTML()+batch841HTML()+batch853HTML()+batch865HTML()+batch877HTML()+batch889HTML()+batch901HTML()+batch913HTML()+batch697HTML()+batch709HTML()+batch721HTML()+batch733HTML()+batch745HTML()+batch757HTML()+batch769HTML()+batch781HTML()+batch793HTML()+batch805HTML()+batch565HTML()+batch577HTML()+batch589HTML()+batch601HTML()+batch613HTML()+batch625HTML()+batch637HTML()+batch649HTML()+batch661HTML()+batch673HTML()+batch685HTML()+batch349HTML()+batch361HTML()+batch373HTML()+batch385HTML()+batch409HTML()+batch433HTML()+batch445HTML()+sessionWLHTML()+batch457HTML()+batch469HTML()+batch481HTML()+batch493HTML()+batch505HTML()+batch517HTML()+batch529HTML()+batch541HTML()+batch553HTML())+loop5HTML()+bigTextHTML()+bragHTML(); }
 function paintCard(force){
  var db=document.getElementById("drag-body"); if(!db) return;
  var card=document.getElementById("cy-card");
@@ -3069,5 +3096,5 @@ if(!window.__cyKeys){ window.__cyKeys=true; document.addEventListener("keydown",
  else if(k==="t"){ applyTheme(THEMES[(new Date().getDate()+new Date().getMonth())%THEMES.length].id); paintCard(true); }
 }); }
 paintCard(false); setTimeout(function(){paintCard(false);},800);
-window.__spoolCycles={version:1177,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
+window.__spoolCycles={version:1189,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
 })();
