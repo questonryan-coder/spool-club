@@ -1117,6 +1117,11 @@ body.race-live .rpmwrap>div:first-child,body.race-fs .rpmwrap>div:first-child{he
 #drag-progress{background:rgba(5,8,14,.5)!important;border-color:rgba(255,255,255,.1)!important} /* v4605 progress rail translucent */
 #cab-panel{box-shadow:0 -6px 18px rgba(0,0,0,.35)!important} /* v4605 deck shadow light */
 body.race-live.orbital-flyby #sky{height:44px!important} /* v4605 flyby strip slim */
+/* v4629 nothing blocks: shift label only when actionable, tree housing + exit ghost */
+#drag-rpmlab{transition:opacity .18s}
+#drag-scene>div:has(>#dt1){background:rgba(5,8,14,.55)!important} /* v4629 tree housing translucent, staging readable */
+body.race-fs #drag-body>#fs-exit{opacity:.48!important} /* v4629 exit ghost corner */
+body.race-fs #drag-body>#fs-exit:hover,body.race-fs #drag-body>#fs-exit:focus-visible{opacity:1!important}
 </style></head>
 <body>
 <a class="skip-link" href="#drop-card" data-goto="drop">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
@@ -1317,7 +1322,7 @@ body.race-live.orbital-flyby #sky{height:44px!important} /* v4605 flyby strip sl
 <script src="logo.js?v=4269"></script>
 <script src="cars.js?v=289"></script>
 <script src="physics.js?v=289"></script>
-<script src="arcade.js?v=4605"></script>
+<script src="arcade.js?v=4629"></script>
 <script>
 (function(){
  "use strict";
@@ -3685,7 +3690,7 @@ body.race-live.orbital-flyby #sky{height:44px!important} /* v4605 flyby strip sl
     setRpm(pct);
     engSet(pct);
     var zNow=shiftZone(pick,gear);
-    setShiftFlash(pct>=zNow[0]&&pct<=zNow[1]); var _sl=el("drag-rpmlab"); if(_sl){ var _st=pct>=zNow[0]&&pct<=zNow[1]?"⬆⬆ SHIFT NOW! ⬆⬆":(pct>=zNow[0]-20&&pct<zNow[0]?"GET READY… shift zone coming":"SHIFT ZONE — tap SHIFT in the green"); if(_sl.textContent!==_st){_sl.textContent=_st; _sl.style.color=pct>=zNow[0]&&pct<=zNow[1]?"#37d67a":(pct>=zNow[0]-20?"#f5c542":""); _sl.style.fontWeight="900"; if(_st.indexOf("SHIFT NOW")>=0&&window.__zoneCueGear!==gear){window.__zoneCueGear=gear; try{tone(1560,1560,0.05,"square",0.022);}catch(e){}} } } /* v3445 label writes + zone-entry tick once per gear */ var nw=nosWindow(pick,gear); var nb3=el("nos-btn"); if(nb3&&nb3.style.display!=="none"){ var _nc="btn-collect"+((pct>=nw[0]&&pct<=nw[1])?" zonehot":""); if(nb3.className!==_nc) nb3.className=_nc; } /* v4053 class write on change only */
+    setShiftFlash(pct>=zNow[0]&&pct<=zNow[1]); var _sl=el("drag-rpmlab"); if(_sl){ var _st=pct>=zNow[0]&&pct<=zNow[1]?"⬆⬆ SHIFT NOW! ⬆⬆":(pct>=zNow[0]-20&&pct<zNow[0]?"GET READY… shift zone coming":"SHIFT ZONE — tap SHIFT in the green"); if(_sl.textContent!==_st){_sl.textContent=_st; _sl.style.color=pct>=zNow[0]&&pct<=zNow[1]?"#37d67a":(pct>=zNow[0]-20?"#f5c542":""); _sl.style.fontWeight="900"; _sl.style.opacity=_st.indexOf("SHIFT NOW")>=0?"1":(_st.indexOf("GET READY")>=0?".8":"0"); /* v4629 label only when actionable, never sits over near lane */ if(_st.indexOf("SHIFT NOW")>=0&&window.__zoneCueGear!==gear){window.__zoneCueGear=gear; try{tone(1560,1560,0.05,"square",0.022);}catch(e){}} } } /* v3445 label writes + zone-entry tick once per gear */ var nw=nosWindow(pick,gear); var nb3=el("nos-btn"); if(nb3&&nb3.style.display!=="none"){ var _nc="btn-collect"+((pct>=nw[0]&&pct<=nw[1])?" zonehot":""); if(nb3.className!==_nc) nb3.className=_nc; } /* v4053 class write on change only */
     var nze=el("nos-zone"); if(nze){ var nzk=nosUsed?"off":nw[0]+"/"+nw[1]; if(nze.__k!==nzk){nze.__k=nzk; if(nosUsed) nze.style.display="none"; else { nze.style.display="block"; nze.style.left=nw[0]+"%"; nze.style.width=(nw[1]-nw[0])+"%"; } } } /* v3445 nos zone writes only on change */
     if(pct>=100){ doShift(true); }
    }
@@ -3720,7 +3725,7 @@ body.race-live.orbital-flyby #sky{height:44px!important} /* v4605 flyby strip sl
    gear++; if(P) P.curGear=gear; sweepStart=0; sweepSim=-1;
    var m=el("drag-msg"); if(m){ m.innerHTML=note; m.style.opacity="1"; clearTimeout(window.__msgFade); window.__msgFade=setTimeout(function(){ if(typeof phase!=="undefined"&&phase==="racing") m.style.opacity="0"; },1600); } /* v4533 shift note fades, pop already said it */
    var g=el("drag-gear");
-   if(gear>=shiftsFor(pick)){ setGearUI(gearsFor(pick),gearsFor(pick)); if(g) g.textContent="TOP END"; var lab=el("drag-rpmlab"); if(lab) lab.textContent="All gears used \u2014 ride it out"; setRpm(100); var bb=el("drag-btn"); if(bb) bb.textContent="\u{1F3C1} FLAT OUT"; }
+   if(gear>=shiftsFor(pick)){ setGearUI(gearsFor(pick),gearsFor(pick)); if(g) g.textContent="TOP END"; var lab=el("drag-rpmlab"); if(lab){ lab.textContent="All gears used \u2014 ride it out"; lab.style.opacity="0"; } /* v4629 top-end note never blocks */ setRpm(100); var bb=el("drag-btn"); if(bb) bb.textContent="\u{1F3C1} FLAT OUT"; }
    else { var nz=shiftZone(pick,gear); setTachZone(nz); var zone=el("drag-zone"); if(zone){ zone.style.left=nz[0]+"%"; zone.style.width=(nz[1]-nz[0])+"%"; } setGearUI(gear+1,gearsFor(pick)); setRpm(0); gearRev(gearDur(gear)); }
   }
   function resultStage(delayMs){ /* v160 post-race scene alive; v167 scroll delayed so the stripe crossing is seen before the slip */
@@ -4181,7 +4186,7 @@ body.race-live.orbital-flyby #sky{height:44px!important} /* v4605 flyby strip sl
     gearRev(gearDur(0));
     var sz=shiftZone(pick,0), zone=el("drag-zone"); setTachZone(sz);
     if(zone){ zone.style.left=sz[0]+"%"; zone.style.width=(sz[1]-sz[0])+"%"; }
-    var lab=el("drag-rpmlab"); if(lab) lab.textContent=pick.name+" shift zone \u2014 it tightens every gear";
+    var lab=el("drag-rpmlab"); if(lab){ lab.textContent=pick.name+" shift zone \u2014 it tightens every gear"; lab.style.opacity="1"; } /* v4629 staging label full, racing label actionable-only */
     setGearUI(1,gearsFor(pick));
     var m=el("drag-msg"); if(m){ m.style.opacity="1"; clearTimeout(window.__msgFade); window.__msgFade=setTimeout(function(){ if(typeof phase!=="undefined"&&phase==="racing") m.style.opacity="0"; },2200); } if(m) m.innerHTML=launchNote+(burnGrade?" · burnout "+burnGrade:"")+" \u2014 GO!"; dragPop("R/T "+rtFmt()+(reactMs<200?(launchNote.indexOf("Bogged")>=0?" \u2014 ELITE reaction, bogged launch":launchNote.indexOf("Wheelspin")>=0?" \u2014 ELITE reaction, wheelspin":" \u2014 ELITE!"):reactMs<320?" \u2014 sharp":reactMs<500?"":" \u2014 sleepy"),reactMs<320?"#37d67a":"#f5c542");
     el("drag-btn").textContent="\u2B06\uFE0F SHIFT!";
@@ -4616,14 +4621,14 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="leaderboard.js?v=289"></script>
 <script src="attract.js?v=4437"></script>
 <script src="polish.js?v=289"></script>
-<script src="racefs.js?v=4605"></script>
+<script src="racefs.js?v=4629"></script>
 <script src="xbox.js?v=4269"></script>
 <script src="music.js?v=289"></script>
 <script src="sfx.js?v=289"></script>
 <script src="device.js?v=289"></script>
 <script src="store.js?v=4269"></script>
 <script src="panel.js?v=4269"></script>
-<script src="pinkslip.js?v=4605"></script>
+<script src="pinkslip.js?v=4629"></script>
 <script src="cycles.js?v=4269"></script>
 <script src="showroom.js?v=4269"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */

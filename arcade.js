@@ -13,13 +13,13 @@ function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){retur
 
 var css=[
 "#arcade-fire,#arcade-combo,#arcade-chant{position:fixed;z-index:97;pointer-events:none;font-weight:900;letter-spacing:.06em;border-radius:999px;padding:6px 14px;text-shadow:0 2px 0 #000;opacity:0;transition:opacity .25s}",
-"#arcade-fire{top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;background:linear-gradient(180deg,rgba(120,30,0,.92),rgba(60,10,0,.92));border:2px solid #ff7a1a;color:#ffd23f;font-size:17px;box-shadow:0 0 22px rgba(255,110,0,.75)}",
+"#arcade-fire{top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;background:linear-gradient(180deg,rgba(120,30,0,.68),rgba(60,10,0,.68) /* v4629 fire translucent */);border:2px solid #ff7a1a;color:#ffd23f;font-size:17px;box-shadow:0 0 22px rgba(255,110,0,.75)}",
 "#arcade-fire.on{opacity:1;animation:arcFire .5s ease-in-out infinite alternate}",
 "@keyframes arcFire{from{transform:scale(1) rotate(-1deg)}to{transform:scale(1.09) rotate(1deg)}}",
 "#arcade-combo{top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;background:linear-gradient(180deg,rgba(6,60,30,.68),rgba(4,32,18,.68));border:1px solid rgba(55,214,122,.8);color:#b6ffd2;font-size:16px;box-shadow:0 0 12px rgba(55,214,122,.35) /* v4581 combo translucent */}",
 "#arcade-combo.on{opacity:1}#arcade-combo.pop{animation:arcPop .3s ease-out}",
 "@keyframes arcPop{0%{transform:scale(1.45)}100%{transform:scale(1)}}",
-"#arcade-chant{left:50%;transform:translateX(-50%);bottom:calc(var(--cab-h,0px) + 18px);background:rgba(5,8,14,.85);border:2px solid #f5c542;color:#ffe27a;font-size:clamp(17px,4.5vw,26px);white-space:nowrap}",
+"#arcade-chant{left:50%;transform:translateX(-50%);bottom:calc(var(--cab-h,0px) + 18px);background:rgba(5,8,14,.68);border:2px solid #f5c542 /* v4629 chant translucent */;color:#ffe27a;font-size:clamp(17px,4.5vw,26px);white-space:nowrap}",
 "#arcade-chant.on{opacity:1;animation:arcChant .34s ease-in-out 6 alternate}",
 "@keyframes arcChant{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.08)}}",
 "#arcade-ceremony{position:fixed;inset:0;z-index:220;display:flex;align-items:center;justify-content:center;background:rgba(3,5,10,.82);padding:16px}",
@@ -39,7 +39,7 @@ var css=[
 "body.reduced-motion #arcade-fire.on,body.reduced-motion #arcade-combo.pop,body.reduced-motion #arcade-chant.on{animation:none}",
 "#arcade-continue{border-color:var(--crew-accent,#f5c542)!important;box-shadow:0 0 18px var(--crew-glow,transparent)}",
 "body.race-live #arcade-fire,body.race-live #arcade-chant{display:none!important} /* v3421 one banner at a time */",
-"body.race-live #arcade-combo{top:auto;left:8px;bottom:calc(var(--cab-h,120px) + 52px);font-size:12px;padding:4px 10px;opacity:0}body.race-live #arcade-combo.on{opacity:.92} /* v4461 combo off lane plate, edge above deck */",
+"body.race-live #arcade-combo{top:auto;left:8px;bottom:calc(var(--cab-h,120px) + 52px);font-size:12px;padding:4px 10px;opacity:0}body.race-live #arcade-combo.on{opacity:.78} /* v4629 combo ghost edge */ /* v4461 combo off lane plate, edge above deck */",
 "@media(orientation:landscape) and (max-height:600px){#arcade-combo{top:auto;bottom:calc(var(--cab-h,120px) + 52px);left:8px;font-size:12px;padding:4px 10px}#arcade-fire{top:86px;right:10px;font-size:13px}#arcade-chant{bottom:auto;top:70px;font-size:16px}}", /* v3421 pills below lane plates, never on them */
 "#arcade-continue{position:fixed;z-index:98;left:50%;transform:translateX(-50%);bottom:calc(var(--cab-h,120px) + 14px);background:rgba(5,8,14,.92);border:2px solid #f5c542;color:#ffe27a;font-weight:900;letter-spacing:.05em;border-radius:999px;padding:8px 18px;font-size:15px;pointer-events:none;opacity:0;transition:opacity .25s}",
 "#arcade-continue.on{opacity:1}",

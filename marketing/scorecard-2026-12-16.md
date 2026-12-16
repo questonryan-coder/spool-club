@@ -360,3 +360,11 @@ bg .85 -> .5; deck shadow -18px/.65 -> -6px/.35; Tesla flyby
 strip 56px -> 44px. Kept (makes sense): lane plates, dash/RPM
 read, tree staging, shift cue, 4-button deck. Test
 diag/test-v4605.js 8/8. Still not 5/5; screenshots gated.
+
+v4629 nothing blocks: portrait shift label sat center over near lane
+whole pass -> opacity only when actionable (SHIFT NOW 1, GET READY
+.8, else 0; staging full, top-end hidden); tree housing .92 -> .55
+translucent; EXIT .72 -> .48 ghost (hover/focus full); arcade
+fire/chant .92/.85 -> .68, combo .92 -> .78. Kept (makes sense):
+lane plates, dash/RPM, tree staging, SHIFT cue, 4-button deck.
+Test diag/test-v4629.js 9/9. Still not 5/5; screenshots gated.

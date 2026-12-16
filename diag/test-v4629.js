@@ -1,0 +1,12 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),rf=fs.readFileSync('racefs.js','utf8'),ar=fs.readFileSync('arcade.js','utf8');
+ok(sw.includes('spoolclub-v4629'),'sw v4629');
+ok(idx.includes('v4629 label only when actionable')&&idx.includes('_sl.style.opacity=_st.indexOf("SHIFT NOW")>=0?"1"'),'shift label actionable only');
+ok(idx.includes('top-end note never blocks')&&idx.includes('staging label full'),'topend hidden staging full');
+ok(idx.includes('tree housing translucent')&&idx.includes('background:rgba(5,8,14,.55)!important'),'tree housing translucent');
+ok(idx.includes('exit ghost corner')&&idx.includes('opacity:.48!important')&&idx.includes('#fs-exit:hover'),'exit ghost hover full');
+ok(rf.includes('v4629 exit ghost')&&rf.includes('opacity:.48}'),'racefs exit ghost');
+ok(ar.includes('v4629 fire translucent')&&ar.includes('v4629 chant translucent')&&ar.includes('combo ghost edge'),'fire chant combo translucent');
+ok(['arcade','racefs','pinkslip'].every(s=>idx.includes(s+'.js?v=4629')&&sw.includes(s+'.js?v=4629')),'cache bust');
+ok(!/pink[- ]slip/i.test(idx.replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);
