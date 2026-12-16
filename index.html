@@ -1461,7 +1461,7 @@ body.race-fs.race-result #drag-body>#drag-msg,body.race-fs.race-done #drag-body>
  </div>
 </div>
 <script src="logo.js?v=4269"></script>
-<script src="cars.js?v=5589"></script>
+<script src="cars.js?v=5613"></script>
 <script src="physics.js?v=289"></script>
 <script src="arcade.js?v=5421"></script>
 <script>
@@ -2576,7 +2576,7 @@ body.race-fs.race-result #drag-body>#drag-msg,body.race-fs.race-done #drag-body>
   /* v190 REAR-CHASE: rear 3/4 art per machine (art/rear/<id>.webp, generated
      from owner art/specs/colors, magenta-keyed transparent). Race view uses
      rear art when loaded; side art is the instant fallback, never empty lane. */
-  function cvRearSrc(car){ return "art/rear/"+car.id+".webp?v=289"; }
+  function cvRearSrc(car){ return "art/rear/"+car.id+".webp?v=5613"; }
   function cvRearImg(car){ var im=cvImg(cvRearSrc(car)); return (im.complete&&im.naturalWidth)?im:null; }
   // Paint: hue-rotate ONLY saturated pixels of the car's own art — tires,
   // glass, black trim and the original wheels are never touched.

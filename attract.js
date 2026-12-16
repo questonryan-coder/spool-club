@@ -288,7 +288,7 @@ document.addEventListener("visibilitychange",function(){
 // --- race scene ---
 var imgCache={};
 function imgFor(car){
-  var rearSrc="art/rear/"+car.id+".webp?v=215"; /* v190 rear-chase attract, side fallback */
+  var rearSrc="art/rear/"+car.id+".webp?v=5613"; /* v190 rear-chase attract, side fallback */
   if(!imgCache[rearSrc]){ var rim=new Image(); rim.src=rearSrc; imgCache[rearSrc]=rim; }
   if(imgCache[rearSrc].complete&&imgCache[rearSrc].naturalWidth) return imgCache[rearSrc];
   var src=car.sideArt||car.art; if(!src) return null;

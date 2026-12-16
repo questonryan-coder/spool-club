@@ -47,3 +47,13 @@ paid likeness products.
   generic turbo source-art provenance and AI-authorship ownership are not
   proven.
 - Counsel review is still the gate before paid console/Steam scale.
+
+## v5613 emblem pass
+All 96 front, 96 rear, and 96 side shipped sprites were contact-sheet audited.
+Clearest remaining brand lettering was the Raptor grille and tailgate; both now
+carry original SPOOL lettering instead of manufacturer lettering, with sprite
+dimensions and alpha preserved. Small grille/tail/fender emblems remain on some
+factual-homage cars (including Mercedes/Audi/Maserati/Ferrari/Alfa/Cadillac/
+Subaru/Nissan/Ford/Bentley examples); automated patching was rejected where it
+produced visible smearing. Those need clean regeneration before paid scale.
+This is risk reduction, not zero risk.
