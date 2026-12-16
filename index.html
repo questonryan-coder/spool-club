@@ -906,7 +906,7 @@ body.lowfx #shift-cue,body.lowfx #drag-progress,body.lowfx .cab-btn{animation:no
  body:not(.race-live):not(.race-result) #drag-scene{min-height:46dvh}
  .jumpbar,.jump{scrollbar-width:none}
 }
-</style><style>/* v3337 arcade cabinet layout: marquee / mode select / race first */
+</style><style>/* v3349 arcade cabinet layout: marquee / mode select / race first */
 header{padding:10px 0 2px!important}
 header .heroart{display:none!important}
 header .tag{font-size:13px!important;margin:2px 0 0!important}
@@ -919,7 +919,7 @@ header .stat{padding:4px 10px!important}
 #modelinks a{font-size:12.5px;color:var(--mut);padding:8px 10px;min-height:36px;display:inline-flex;align-items:center}
 .sec{scroll-margin-top:14px}
 @media(orientation:portrait){body:not(.race-live):not(.race-result) #drag-scene{min-height:52dvh}}
-</style><style>/* v3337 arcade mode screens: one screen at a time, back button, no scroll-to-panel */
+</style><style>/* v3349 arcade mode screens: one screen at a time, back button, no scroll-to-panel */
 [data-screen][hidden],#jumpbar[hidden],#modelinks[hidden]{display:none!important}
 .screen-bar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:12px;padding:10px 0;background:linear-gradient(180deg,#0a0c10 78%,transparent)}
 .screen-back{min-height:52px;padding:0 20px;border-radius:12px;border:2px solid #37e6ff;background:#0a1622;color:#37e6ff;font-weight:900;font-style:italic;font-size:16px;cursor:pointer}
@@ -939,7 +939,7 @@ header .stat{padding:4px 10px!important}
  #drag-body{padding:10px!important}
  html,body{overflow-x:hidden}
 }
-</style><style>/* v3337 arcade marquee + mode deck below the strip */
+</style><style>/* v3349 arcade marquee + mode deck below the strip */
 header{border-top:3px solid #f5c542;box-shadow:0 -3px 18px rgba(245,197,66,.45)}
 header .logo{filter:drop-shadow(0 0 14px rgba(255,140,0,.45))}
 #jumpbar{position:static!important;background:none!important;border-bottom:0!important}
@@ -948,7 +948,7 @@ header .logo{filter:drop-shadow(0 0 14px rgba(255,140,0,.45))}
 #jumpbar a:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.55)}
 #jumpbar a.mode-race{background:linear-gradient(180deg,#ff5db8,#b3006b)!important;border-color:#ff8fca!important;text-shadow:0 2px 0 rgba(0,0,0,.45)}
 @media(prefers-reduced-motion:reduce){header .logo{filter:none}}
-</style><style>/* v3337 race screen phone fit: marquee + strip + stage on first screen */
+</style><style>/* v3349 race screen phone fit: marquee + strip + stage on first screen */
 @media(orientation:portrait) and (max-width:520px){
  header .tag{display:none!important}
  header{padding-top:6px!important}
@@ -956,15 +956,15 @@ header .logo{filter:drop-shadow(0 0 14px rgba(255,140,0,.45))}
  body:not(.race-live):not(.race-result) #drag-scene{min-height:44dvh!important}
  #drag-body{padding:8px!important}
 }
-</style><style>/* v3337 landscape race HUD declutter (owner phone 11:41): one banner, clean results */
+</style><style>/* v3349 landscape race HUD declutter (owner phone 11:41): one banner, clean results */
 @media(orientation:landscape) and (max-height:600px){
  body.race-live #drag-call,body.race-fs #drag-body>#drag-call{top:66px!important;width:min(40%,460px)!important;max-width:min(40%,460px)!important;font-size:12px!important;line-height:1.25!important;background:rgba(5,8,14,.88);border:1px solid rgba(120,170,255,.45);border-radius:999px;padding:4px 12px!important}
  body.race-live #drag-msg{max-width:34%!important;font-size:12px!important}
 }
-body.race-fs.race-result #drag-body>#drag-dash,body.race-fs.race-done #drag-body>#drag-dash,body.race-fs.race-result #drag-body>#drag-call,body.race-fs.race-done #drag-body>#drag-call,body.race-fs.race-result #drag-body>.rpmwrap,body.race-fs.race-done #drag-body>.rpmwrap{display:none!important} /* v3337 results: slip owns the panel, dash/call/rpm gone */
+body.race-fs.race-result #drag-body>#drag-dash,body.race-fs.race-done #drag-body>#drag-dash,body.race-fs.race-result #drag-body>#drag-call,body.race-fs.race-done #drag-body>#drag-call,body.race-fs.race-result #drag-body>.rpmwrap,body.race-fs.race-done #drag-body>.rpmwrap{display:none!important} /* v3349 results: slip owns the panel, dash/call/rpm gone */
 body.race-fs.race-result #drag-body>#drag-msg,body.race-fs.race-done #drag-body>#drag-msg{background:rgba(6,9,16,.96)!important;border:1px solid rgba(245,197,66,.55);border-radius:14px;padding:10px 14px!important;max-width:min(620px,calc(100dvw - 140px))!important;max-height:min(52dvh,360px)!important;box-shadow:0 18px 44px rgba(0,0,0,.65)}
 @media(orientation:landscape) and (max-height:600px){body.race-fs.race-result #drag-body>#drag-msg,body.race-fs.race-done #drag-body>#drag-msg{max-height:calc(100dvh - var(--cab-h,150px) - 24px)!important;font-size:12.5px!important}}
-</style><style>/* v3337 minimal race surface (owner: minimal surface, deep underneath) */
+</style><style>/* v3349 minimal race surface (owner: minimal surface, deep underneath) */
 @media(orientation:landscape) and (max-height:600px){
  body.race-live #drag-rpmlab,body.race-live #fs-hint,body.race-live #drag-mute{display:none!important}
  body.race-live #drag-dash{gap:8px!important;padding:2px 10px!important}
@@ -972,6 +972,13 @@ body.race-fs.race-result #drag-body>#drag-msg,body.race-fs.race-done #drag-body>
  body.race-live #drag-gap{font-size:11px!important}
  body.race-live #drag-clock{font-size:10.5px!important}
 }
+</style><style>/* v3349 all-device arcade: 48px targets, TV focus, deck safe area */
+body.race-result:not(.race-fs) #rematch-btn,body.race-result:not(.race-fs) #share-slip{min-height:48px!important}
+#result-exit{min-height:48px!important}
+.arc-arrow{min-height:48px!important}
+@media(min-width:1600px){:focus-visible{outline:4px solid #f5c542!important;outline-offset:3px}}
+#cab-panel{padding-bottom:max(6px,env(safe-area-inset-bottom))}
+body.race-live{overscroll-behavior:none}
 </style></head>
 <body>
 <a class="skip-link" href="#drop-card" data-goto="drop">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
@@ -1171,7 +1178,7 @@ body.race-fs.race-result #drag-body>#drag-msg,body.race-fs.race-done #drag-body>
 <script src="logo.js?v=289"></script>
 <script src="cars.js?v=289"></script>
 <script src="physics.js?v=289"></script>
-<script src="arcade.js?v=3337"></script>
+<script src="arcade.js?v=3349"></script>
 <script>
 (function(){
  "use strict";
@@ -2232,9 +2239,9 @@ body.race-fs.race-result #drag-body>#drag-msg,body.race-fs.race-done #drag-body>
   function rtSec(){ return Math.round(reactMs)/1000; } function rtFmt(){ return rtSec().toFixed(3)+"s"; } function rtFmtR(){ return (Math.round(R.react*1000)/1000).toFixed(3)+"s"; } /* v160 single-source R/T: quantized once at launch, 3dp everywhere */
   var annAt=0,annQueue=null,annTimer=0;
  function announcer(txt){ var c=el("drag-call"); if(!c) return;
-  if(typeof phase!=="undefined"&&phase==="racing"&&!/🏁|WIN|PHOTO/.test(txt)) return; /* v3337 minimal surface: no commentary mid-race; combo pill is the one message */
+  if(typeof phase!=="undefined"&&phase==="racing"&&!/🏁|WIN|PHOTO/.test(txt)) return; /* v3349 minimal surface: no commentary mid-race; combo pill is the one message */
   var now=performance.now();
-  if(now-annAt<1400&&c.textContent){ annQueue=txt; /* v3337 commentary queue: never stack/overwrite instantly */
+  if(now-annAt<1400&&c.textContent){ annQueue=txt; /* v3349 commentary queue: never stack/overwrite instantly */
    if(!annTimer) annTimer=setTimeout(function(){ annTimer=0; var q=annQueue; annQueue=null; if(q)announcer(q); },1450-(now-annAt));
    return; }
   annAt=now; annQueue=null; c.textContent=txt; c.classList.remove("callpop"); void c.offsetWidth; c.classList.add("callpop"); }
@@ -2332,7 +2339,7 @@ body.race-fs.race-result #drag-body>#drag-msg,body.race-fs.race-done #drag-body>
   }
   function cvSpawn(x,y,vx,vy,life,size,color,grow){
    if(REDUCED&&cvParts.length>40) return;
-   if(cvParts.length>((window.innerHeight<600&&window.innerWidth>window.innerHeight)?140:220)) cvParts.shift(); /* v3337 particle cap tightens on short landscape */
+   if(cvParts.length>((window.innerHeight<600&&window.innerWidth>window.innerHeight)?140:220)) cvParts.shift(); /* v3349 particle cap tightens on short landscape */
    cvParts.push({x:x,y:y,vx:vx,vy:vy,life:life,t:0,size:size,color:color,grow:grow||0});
   }
   function startCanvas(){ window.__spoolStartCanvas=startCanvas; /* v199 popout repaint at new size */
@@ -2351,7 +2358,7 @@ body.race-fs.race-result #drag-body>#drag-msg,body.race-fs.race-done #drag-body>
   }
   function drawScene(cv,dt,tsec){
    var scene=el("drag-scene"); if(!scene) return;
-   var W0=Math.round(scene.clientWidth)||360, H0=Math.round(scene.clientHeight)||198, dpr=Math.max(1,Math.min(2,window.devicePixelRatio||1,Math.sqrt(((H0<600||document.body.classList.contains("lowfx"))?1350000:2200000)/Math.max(1,W0*H0)) /* v3337 short-landscape/lowfx pixel cap: fewer pixels, same composition */));
+   var W0=Math.round(scene.clientWidth)||360, H0=Math.round(scene.clientHeight)||198, dpr=Math.max(1,Math.min(2,window.devicePixelRatio||1,Math.sqrt(((H0<600||document.body.classList.contains("lowfx"))?1350000:2200000)/Math.max(1,W0*H0)) /* v3349 short-landscape/lowfx pixel cap: fewer pixels, same composition */));
    if(cv.width!==Math.round(W0*dpr)||cv.height!==Math.round(H0*dpr)){ cv.width=Math.round(W0*dpr); cv.height=Math.round(H0*dpr); }
    // v128: scene art is composed on a 198px logical stage; scale the whole
    // stage to the real height so fullscreen/desktop keeps the composition
@@ -2569,7 +2576,7 @@ body.race-fs.race-result #drag-body>#drag-msg,body.race-fs.race-done #drag-body>
     function _plateMPH(_rc,_live){return(_rc&&_rc.doneET>0&&_rc.spM&&_rc.spM[_fin]!==undefined)?_rc.spM[_fin]:_live;}
     _plate(6,false,"LANE 1",pick,_plateET(P),_plateMPH(P,mph),"#f5c542","#c9971f",px/DIST);
     _plate(W-_pw-6,true,"LANE 2",rival,_plateET(R),_plateMPH(R,(R?R.v*2.23694:0)),"#ff7a3c","#c33d12",rx/DIST);
-    if(W>560&&H>190&&!document.body.classList.contains("ps-active")){g.save();g.textAlign="center";g.shadowColor="rgba(0,0,0,.8)";g.shadowBlur=6; /* v3337 center logo yields to bracket banner */
+    if(W>560&&H>190&&!document.body.classList.contains("ps-active")){g.save();g.textAlign="center";g.shadowColor="rgba(0,0,0,.8)";g.shadowBlur=6; /* v3349 center logo yields to bracket banner */
      if(window.SpoolLogo)SpoolLogo.draw(g,W/2,40,Math.min(44,W*.046),{slashes:true});g.shadowBlur=0;g.font="800 8px system-ui,sans-serif";g.fillStyle="#c8d4e6";g.fillText("A R C A D E   D R A G   R A C I N G",W/2,56);g.restore();g.textAlign="left";}
     if(reactMs>=0){g.save();g.font="italic 900 13px system-ui,sans-serif";var _rt="REACTION "+(reactMs/1000).toFixed(3).replace(/^0/,""),_rw=g.measureText(_rt).width+22,_ry=H-104;g.fillStyle="rgba(5,8,14,.92)";g.beginPath();g.rect(10,_ry-16,_rw,23);g.fill();g.strokeStyle="#37c8ff";g.lineWidth=1.6;g.stroke();g.fillStyle="#eef3fb";g.fillText(_rt,21,_ry);g.restore();} /* v227 reaction pill clear */
     return;
@@ -3460,7 +3467,7 @@ body.race-fs.race-result #drag-body>#drag-msg,body.race-fs.race-done #drag-body>
     if(!callFlags[cl]&&Math.max(P.x,R.x)>=cd){ callFlags[cl]=true; splitCall(cl); }
    }
    hudFrame++;
-   if(hudFrame%2===0){ /* v3337 HUD text/progress at ~30Hz; physics+canvas full rate */
+   if(hudFrame%2===0){ /* v3349 HUD text/progress at ~30Hz; physics+canvas full rate */
    function progLeft(x){ return "calc(10px + "+Math.max(0,Math.min(1,x/DIST)).toFixed(4)+" * (100% - 20px))"; } /* dots never clip bar edges */
    var py2=el("prog-you"); if(py2) py2.style.left=progLeft(P.x);
    var pr2=el("prog-riv"); if(pr2) pr2.style.left=progLeft(R.x);
@@ -4404,19 +4411,19 @@ document.addEventListener("DOMContentLoaded", function(){
 </script>
 <script src="cloudsave.js?v=289"></script>
 <script src="leaderboard.js?v=289"></script>
-<script src="attract.js?v=3337"></script>
+<script src="attract.js?v=3349"></script>
 <script src="polish.js?v=289"></script>
-<script src="racefs.js?v=3337"></script>
+<script src="racefs.js?v=3349"></script>
 <script src="xbox.js?v=289"></script>
 <script src="music.js?v=289"></script>
 <script src="sfx.js?v=289"></script>
 <script src="device.js?v=289"></script>
 <script src="store.js?v=289"></script>
-<script src="panel.js?v=3337"></script>
-<script src="pinkslip.js?v=3337"></script>
-<script src="cycles.js?v=3337"></script>
+<script src="panel.js?v=3349"></script>
+<script src="pinkslip.js?v=3349"></script>
+<script src="cycles.js?v=3349"></script>
 <script src="showroom.js?v=289"></script>
-<script>/* v3337 arcade mode screens — true screens, browser-back, RACE stages */
+<script>/* v3349 arcade mode screens — true screens, browser-back, RACE stages */
 (function(){
 "use strict";
 var TITLES={pink:"\u{1F97D} PINK SLIP BRACKET",drop:"\u{1F4C5} DAILY DROP",games:"\u{1F579}\uFE0F SIDE GAMES",garage:"\u{1F697} GARAGE",clubhouse:"\u{1F3C1} CLUBHOUSE",shop:"\u{1F6CD}\uFE0F PRIZE COUNTER"};

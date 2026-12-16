@@ -37,8 +37,12 @@ var css=[
 ".arc-table div{display:flex;justify-content:space-between;gap:10px;padding:4px 2px;border-top:1px solid #1c2431}",
 "@media(prefers-reduced-motion:reduce){#arcade-fire.on,#arcade-combo.pop,#arcade-chant.on{animation:none}}",
 "body.reduced-motion #arcade-fire.on,body.reduced-motion #arcade-combo.pop,body.reduced-motion #arcade-chant.on{animation:none}",
-"body.race-live #arcade-fire,body.race-live #arcade-chant{display:none!important} /* v3337 one banner at a time: combo owns race, fire/chant wait */",
-"@media(orientation:landscape) and (max-height:600px){#arcade-combo{top:86px;left:10px;font-size:13px;padding:5px 11px}#arcade-fire{top:86px;right:10px;font-size:13px}#arcade-chant{bottom:auto;top:70px;font-size:16px}}" /* v3337 pills below lane plates, never on them */
+"body.race-live #arcade-fire,body.race-live #arcade-chant{display:none!important} /* v3349 one banner at a time: combo owns race, fire/chant wait */",
+"@media(orientation:landscape) and (max-height:600px){#arcade-combo{top:86px;left:10px;font-size:13px;padding:5px 11px}#arcade-fire{top:86px;right:10px;font-size:13px}#arcade-chant{bottom:auto;top:70px;font-size:16px}}", /* v3349 pills below lane plates, never on them */
+"#arcade-continue{position:fixed;z-index:98;left:50%;transform:translateX(-50%);bottom:calc(var(--cab-h,120px) + 14px);background:rgba(5,8,14,.92);border:2px solid #f5c542;color:#ffe27a;font-weight:900;letter-spacing:.05em;border-radius:999px;padding:8px 18px;font-size:15px;pointer-events:none;opacity:0;transition:opacity .25s}",
+"#arcade-continue.on{opacity:1}",
+"@media(orientation:landscape) and (max-height:600px){#arcade-continue{left:auto;right:12px;transform:none;bottom:calc(var(--cab-h,120px) + 10px);font-size:13px;padding:6px 13px}}",
+"@media(prefers-reduced-motion:reduce){#arcade-continue{transition:none}}"
 ].join("\n");
 var st=document.createElement("style"); st.textContent=css; document.head.appendChild(st);
 function pill(id){ var d=document.createElement("div"); d.id=id; d.setAttribute("aria-hidden","true"); document.body.appendChild(d); return d; }
@@ -189,7 +193,34 @@ function tesla(kind){
  return kind;
 }
 paintFire();
-window.__spoolArcade={version:3337,state:function(){ return JSON.parse(JSON.stringify(S)); },
+
+/* v3349 arcade flow: attract -> mode -> car -> race -> results ->
+   continue countdown/rematch -> initials if earned -> menu/attract.
+   Clubhouse is the service menu, shop the prize counter (mode screens).
+   Flow state is published on body[data-flow]; countdown resets on any
+   interaction so reading the slip is never yanked away. */
+var contEl=pill("arcade-continue"), contN=0, contTimer=0, flowLast="";
+function flowTick(){
+ var b=document.body, scr=b.getAttribute("data-arcade-screen")||"home";
+ var flow=document.getElementById("arcade-ceremony")?"initials"
+  :b.classList.contains("race-result")||b.classList.contains("race-done")?"continue"
+  :b.classList.contains("race-live")?"race"
+  :document.getElementById("attract-overlay")?"attract"
+  :scr==="race"?"car":scr==="home"?"mode":"menu";
+ if(flow!==flowLast){ flowLast=flow; b.setAttribute("data-flow",flow); }
+ if(flow==="continue"&&!contTimer){ contN=12; contEl.classList.add("on");
+  contEl.textContent="CONTINUE? "+contN+" · SHIFT = REMATCH";
+  contTimer=setInterval(function(){ contN--;
+   if(!document.body.classList.contains("race-result")&&!document.body.classList.contains("race-done")){ stopCont(); return; }
+   if(contN<=0){ stopCont(); var x=document.getElementById("fs-exit")||document.getElementById("result-exit"); if(x)x.click(); return; }
+   contEl.textContent="CONTINUE? "+contN+" · SHIFT = REMATCH"; },1000); }
+ if(flow!=="continue"&&contTimer) stopCont();
+}
+function stopCont(){ if(contTimer)clearInterval(contTimer); contTimer=0; contEl.classList.remove("on"); }
+["pointerdown","keydown"].forEach(function(ev){ document.addEventListener(ev,function(){ if(contTimer)contN=12; },{passive:true}); });
+if(window.MutationObserver) new MutationObserver(flowTick).observe(document.body,{attributes:true,attributeFilter:["class","data-arcade-screen"],childList:true,subtree:false});
+flowTick();
+window.__spoolArcade={version:3349,state:function(){ return JSON.parse(JSON.stringify(S)); },
  taunt:taunt,combo:combo,chant:chant,finish:finish,ceremony:ceremony,
  qualifies:qualifies,tableHTML:tableHTML,tesla:tesla,
  scores:function(){ return S.scores.slice(); }};
