@@ -323,3 +323,11 @@ reaction/rival/letterbox shrunk; flyby strip slimmer. Kept (makes
 sense): tree, lane plates, dash/RPM, staging taunt/tune (shrunk),
 split/START signage, edge vignette. Test diag/test-v4461.js 10/10.
 Owner phone verdict governs; screenshots gated.
+
+## v4485 nothing-blocks canvas boards — still NOT 5/5
+Owner law continued: split boards opaque .94 -> slim translucent
+.52 at track top edge; YOUR BEST ghost pills .96 -> .55 both
+views; reaction pill .78 -> .45; START board .96 -> .55.
+Kept (makes sense): tree, lane plates, dash/RPM, edge indicators.
+Test diag/test-v4485.js 8/8. Owner phone verdict governs;
+screenshots gated.

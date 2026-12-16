@@ -1,0 +1,11 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
+ok(sw.includes('spoolclub-v4485'),'sw v4485');
+ok(idx.includes('v4485 split label slim translucent'),'split slim');
+ok((idx.match(/v4485 ghost pill translucent/g)||[]).length===2,'ghost pills translucent both views');
+ok(idx.includes('v4485 reaction translucent'),'reaction translucent');
+ok(idx.includes('v4485 START translucent'),'START translucent');
+ok(['arcade','racefs','pinkslip'].every(s=>idx.includes(s+'.js?v=4485')&&sw.includes(s+'.js?v=4485')),'cache bust');
+ok(!idx.includes('rgba(8,11,18,.94)'),'no opaque split board');
+ok(!/pink[- ]slip/i.test(idx.replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);
