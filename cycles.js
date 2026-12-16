@@ -144,7 +144,57 @@ function ssHit(){
  save(); paintCard(true);
  var n=document.getElementById("cy-needle"); if(n) n.style.left="calc("+ss.pos+"% - 3px)";
 }
-function cardHTML(){ return ttHTML()+dialHTML()+crewHTML()+shiftHTML(); }
+
+/* v239 THEME GARAGE — owner loves 4 concepts, trial/error best.
+   Blend: pink-slip neon / desert sunset / 2030 future / retro chrome.
+   One tap re-skins cards, banner, cabinet panel, race backdrop. */
+var THEMES=[
+ {id:"neon",n:"🏁 PINK-SLIP NEON",d:"Hot pink + cyan night bracket"},
+ {id:"desert",n:"🌵 DESERT SUNSET",d:"Golden hour, saguaro silhouettes, dust"},
+ {id:"future",n:"🛸 2030 FUTURE",d:"Clean glass, ice blue, holograms"},
+ {id:"chrome",n:"🪩 RETRO CHROME",d:"Silver, orange, 80s arcade cabinet"}];
+var themeCss=[
+"body.cy-desert{background:linear-gradient(180deg,#2b1055 0%,#7597de 0,#ff7e47 34%,#ffb347 55%,#3a1c2e 100%) fixed}",
+"body.cy-desert #cy-card{background:linear-gradient(180deg,rgba(58,28,46,.96),rgba(26,12,24,.97));border-color:#ffb347;box-shadow:0 0 26px rgba(255,140,60,.55)}",
+"body.cy-desert #cy-card .cy-h{color:#ffb347;text-shadow:0 0 16px rgba(255,150,60,.9),0 2px 0 #000}",
+"body.cy-desert #ps-card{border-color:#ff7e47;box-shadow:0 0 26px rgba(255,126,71,.5)}",
+"body.cy-desert #cab-panel{border-top-color:#ffb347!important;box-shadow:0 -14px 34px rgba(0,0,0,.6),0 -2px 26px rgba(255,150,60,.55)!important}",
+"body.cy-desert.race-live,body.cy-desert.race-result{background:linear-gradient(180deg,#40124d,#ff7e47 46%,#2a0f22 78%)}",
+"body.cy-future{background:linear-gradient(180deg,#e8f4ff,#bfe0ff 40%,#eef7ff) fixed;color:#0a1c30}",
+"body.cy-future #cy-card{background:rgba(255,255,255,.82);border-color:#37c8ff;color:#0a1c30;box-shadow:0 10px 34px rgba(55,160,255,.35);backdrop-filter:blur(8px)}",
+"body.cy-future #cy-card .cy-h{color:#0077cc;text-shadow:none}",
+"body.cy-future #cy-card .cy-note{color:#33506e}",
+"body.cy-future #ps-card{background:rgba(255,255,255,.88);border-color:#37c8ff;color:#0a1c30}",
+"body.cy-future #cab-panel{background:linear-gradient(180deg,#f4faff,#d6ecff)!important;border-top-color:#37c8ff!important}",
+"body.cy-future.race-live,body.cy-future.race-result{background:linear-gradient(180deg,#dff2ff,#9fd4ff 55%,#eaf7ff)}",
+"body.cy-chrome{background:repeating-linear-gradient(180deg,#111 0 3px,#181818 3px 6px) fixed}",
+"body.cy-chrome #cy-card{background:linear-gradient(180deg,#2a2f38,#101318);border:3px solid #c9d4e2;box-shadow:0 0 0 3px #111,0 0 26px rgba(255,140,0,.45)}",
+"body.cy-chrome #cy-card .cy-h{color:#e8ecf1;text-shadow:2px 2px 0 #ff7a1a,-1px -1px 0 #37c8ff}",
+"body.cy-chrome #ps-card{border-color:#ff7a1a;box-shadow:0 0 26px rgba(255,122,26,.5)}",
+"body.cy-chrome #cab-panel{border-top:4px solid #c9d4e2!important;box-shadow:0 -6px 0 #ff7a1a,0 -16px 34px rgba(0,0,0,.7)!important}",
+"body.cy-chrome.race-live,body.cy-chrome.race-result{background:#0b0d12}",
+".cy-themes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}",
+".cy-themes button{flex:1 1 42%;min-height:56px}",
+".cy-themes button.on{outline:3px solid #ffd23f;outline-offset:2px}",
+"@media(prefers-reduced-motion:reduce){body[class*=cy-]{background-attachment:scroll}}"
+].join("\n");
+var tst=document.createElement("style"); tst.textContent=themeCss; document.head.appendChild(tst);
+function applyTheme(id){
+ if(!THEMES.some(function(t){return t.id===id;})) id="neon";
+ S.theme=id; save();
+ THEMES.forEach(function(t){ document.body.classList.toggle("cy-"+t.id,t.id===id&&id!=="neon"); });
+ return id;
+}
+function themeHTML(){
+ var cur=S.theme||"neon";
+ return '<div class="cy-h">🎨 THEME GARAGE</div>'+
+ '<div class="cy-note">Four looks, one club. Trial and error — tap one, race it, keep the winner. Applies to cards, banner, cabinet + race backdrop.</div>'+
+ '<div class="cy-themes">'+THEMES.map(function(t){
+   return '<button type="button" data-theme="'+t.id+'" class="'+(t.id===cur?'cy-go on':'')+'" aria-pressed="'+(t.id===cur)+'">'+t.n+'<br><span style="font-size:11px;font-weight:700;opacity:.85">'+t.d+'</span></button>';
+ }).join("")+'</div>';
+}
+applyTheme(S.theme||"neon");
+function cardHTML(){ return themeHTML()+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+ttHTML()+dialHTML()+crewHTML()+shiftHTML(); }
 function paintCard(force){
  var db=document.getElementById("drag-body"); if(!db) return;
  var card=document.getElementById("cy-card");
@@ -166,11 +216,15 @@ function paintCard(force){
    if(cn) cn.addEventListener("click",function(){ S.crewIx=((S.crewIx||0)+1)%3; save(); paintCard(true); });
    var ssa=card.querySelector("#cy-shift-start"),ssh=card.querySelector("#cy-shift-hit");
    if(ssa) ssa.addEventListener("click",ssStart);
-   if(ssh) ssh.addEventListener("click",ssHit); }
+   if(ssh) ssh.addEventListener("click",ssHit);
+   card.querySelectorAll("[data-theme]").forEach(function(b){ b.addEventListener("click",function(){
+     applyTheme(b.getAttribute("data-theme")); S.themeTries=S.themeTries||{}; S.themeTries[S.theme]=(S.themeTries[S.theme]||0)+1; save(); paintCard(true);
+     try{ if(window.__spoolSfx&&window.__spoolSfx.fanfare) window.__spoolSfx.fanfare(); }catch(e){}
+   }); }); }
 }
 var raf=0;
 function soon(){ if(raf) return; raf=requestAnimationFrame(function(){ raf=0; paintCard(false); }); }
 if(window.MutationObserver) new MutationObserver(soon).observe(document.body,{childList:true,subtree:false});
 paintCard(false); setTimeout(function(){paintCard(false);},800);
-window.__spoolCycles={version:238,state:function(){return JSON.parse(JSON.stringify(S));}};
+window.__spoolCycles={version:239,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
 })();
