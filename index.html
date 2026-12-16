@@ -2198,6 +2198,10 @@ body.lowfx #shift-cue,body.lowfx #drag-progress,body.lowfx .cab-btn{animation:no
   /* v2173 preload race art at staging: fresh itch loads raced before side
      art arrived and lanes showed blue/red fallback rectangles (v2137 shot) */
   function cvPreload(car){ if(!car) return; cvImg(cvCarSrc(car)); cvImg("art/cut/"+car.id+".webp?v=156"); }
+  /* v2269 art gate: staging waits for both sprites to decode (2.5s cap)
+     so a fresh load never races blue/red fallback rectangles */
+  function cvArtReady(car){ if(!car) return true; var im=cvCarImg(car); return !!(im&&im.complete&&im.naturalWidth); }
+  function cvDecode(car){ if(!car) return Promise.resolve(); return Promise.all([cvCarSrc(car),"art/cut/"+car.id+".webp?v=156"].map(function(src){ var im=cvImg(src); return (im.decode?im.decode().catch(function(){}):Promise.resolve()); })); }
   /* v190 REAR-CHASE: rear 3/4 art per machine (art/rear/<id>.webp, generated
      from owner art/specs/colors, magenta-keyed transparent). Race view uses
      rear art when loaded; side art is the instant fallback, never empty lane. */
@@ -2394,7 +2398,11 @@ body.lowfx #shift-cue,body.lowfx #drag-progress,body.lowfx .cab-btn{animation:no
       if(isYou&&typeof hasMonster==="function"&&hasMonster(car)){g.shadowColor="rgba(255,130,50,.75)";g.shadowBlur=10;}
       g.drawImage(img,0,0,iw,srcH,-w/2,-h,w,h);g.shadowBlur=0;g.filter="none";
       /* v229 detached red dot + headlight wedge DELETED: synthetic lights anchored to image-box edge floated behind/ahead of inset car bodies (owner screenshot 18920); art carries its own lights */
-     }else{g.fillStyle=isYou?"#2e7cf6":"#e5484d";g.fillRect(-w/2,-h*.45,w,h*.3);}
+     }else{ /* v2269 silhouette, never a rectangle, while art loads */
+      g.fillStyle=isYou?"#2e7cf6":"#e5484d";
+      g.beginPath();g.moveTo(-w/2,-h*0.18);g.lineTo(-w*0.42,-h*0.52);g.lineTo(-w*0.14,-h*0.58);g.lineTo(-w*0.02,-h*0.92);g.lineTo(w*0.24,-h*0.92);g.lineTo(w*0.40,-h*0.55);g.lineTo(w/2,-h*0.42);g.lineTo(w/2,-h*0.18);g.closePath();g.fill();
+      g.fillStyle="#0d1015";[-w*0.30,w*0.30].forEach(function(_wx){g.beginPath();g.arc(_wx,-h*0.16,h*0.17,0,7);g.fill();});
+      g.fillStyle="#c7cedb";[-w*0.30,w*0.30].forEach(function(_wx){g.beginPath();g.arc(_wx,-h*0.16,h*0.07,0,7);g.fill();}); }
      g.restore();
      return{cx:cx,w:w,h:h,lift:rollLift,rollK:rollK};
     }
@@ -3791,6 +3799,7 @@ body.lowfx #shift-cue,body.lowfx #drag-progress,body.lowfx .cab-btn{animation:no
   var autoLaunched=false, burnLockUntil=0, lastBurnTap=0;
   function onTap(ev){
    if(phase==="idle"||phase==="done"||phase==="foul"){
+    if(!window.__artGate&&!(cvArtReady(pick)&&cvArtReady(rival))){ window.__artGate=true; cvPreload(pick); cvPreload(rival); var _ab=el("drag-btn"); if(_ab) _ab.textContent="\u23F3 LOADING ART\u2026"; Promise.race([Promise.all([cvDecode(pick),cvDecode(rival)]),new Promise(function(r){setTimeout(r,2500);})]).then(function(){ window.__artGate=false; if(phase==="idle"||phase==="done"||phase==="foul") onTap(ev); }); return; } /* v2269 decode gate */
     if(!STORE_MODE&&p2Mode==="wager"&&coins.bal<wagerStake){ render("🪙 Not enough coins to stake "+wagerStake+" — balance is "+coins.bal+". Pick a smaller stake or win a few first."); return; }
     if(p2Mode==="ghost"&&!bestET[pick.id]){ render("👻 No personal best in the "+esc(pick.name)+" yet — set one in a standard quarter-mile race, then come hunt it."); return; }
     clr(); clearRaceState(); autoLaunched=false; gear=0; shiftStreak=0; maxStreak=0; shiftGrades=[]; reactMs=-1; nosUsed=false; nosNote=""; orbitalRun={launchPerfect:false,nosPerfect:false,chord:false}; /* v174 */ burnHeat=45; burnGrade=""; burnBonus=0; foulWarned=false; curPct=0; needle=30; oscDir=1; greenAt=0; phase="burnout"; document.body.classList.remove("race-result"); document.body.classList.remove("race-finish-hold"); document.body.classList.add("race-live"); ENG_DEEP=!!(pick&&pick.monster); ENG_CYL=engArchetype(pick&&pick.engine); var _cls=clsOf(pick); if(_cls==="topfuel"){ENG_DEEP=true;ENG_CYL=8;} else if(_cls==="kart"||_cls==="absurd")ENG_CYL=2; else if(_cls==="bike")ENG_CYL=4; else if(_cls==="rocket"||_cls==="chariot"||_cls==="hover")ENG_CYL=12; else if(_cls==="boat"||_cls==="rig"||_cls==="truck"||_cls==="train")ENG_DEEP=true; engInit(); try{crowdSwell();}catch(e){}
@@ -4326,7 +4335,7 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="store.js?v=289"></script>
 <script src="panel.js?v=289"></script>
 <script src="pinkslip.js?v=289"></script>
-<script src="cycles.js?v=2257"></script>
+<script src="cycles.js?v=2269"></script>
 <script src="showroom.js?v=289"></script>
 </body>
 </html>
