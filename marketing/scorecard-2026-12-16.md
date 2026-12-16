@@ -24,3 +24,17 @@ This batch (v3494-v3517) attacked performance: meter/HUD element
 caching, heartbeat change-only, progress dots off calc(), bars
 transform-only, nos class change-only. Test diag/test-v3517.js 11/11.
 Screenshot manifest stays OWED, not replaced, per owner law.
+
+## Re-capture verdict (v3517 capture) — FAIL, incomplete fix not cache
+Live sw.js matched repo v3517, so failures were incomplete fixes:
+mode select not first (PRESS START + header stats top 38%), center
+logo behind Lane 2 plate, HUD wrap, cab sublabels clipped, timeslip
+clipped at 1/4 MPH, CONTINUE persisting over Garage (cycles 2-11).
+Vault + MENU passed. Layout/overlap/device/results/doors remain
+below 5/5. v3541 class fixes: home header compact (stats/tag/streak
+hidden on home), center race logo deleted both draw sites, cabinet
+reserve btn+88px, dash nowrap/ellipsis, result slip max-height above
+panel + landscape compact slip, CONTINUE display gated to
+data-flow=continue + timer dies on screen change, SW register
+cache-busted (was sw.js?v=289). Awaiting cache-busted re-capture;
+screenshots still NOT replaced.
