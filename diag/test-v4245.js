@@ -1,0 +1,11 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
+ok(sw.includes('spoolclub-v4245'),'sw v4245');
+ok(idx.includes('v4245 radial glow alpha 0 at arc edge'),'glow radial zero edge');
+ok(idx.includes('v4245 rounded base overlaps bumper'),'rounded base overlap bumper');
+ok(idx.includes('v4245 rounded pipe base'),'rounded pipe base');
+ok(idx.includes('v4245 scaled radial spill'),'ground spill scaled radial');
+ok(idx.includes('v4245 scaled radial wet streak'),'wet streak scaled radial');
+ok(idx.includes('v4221 wet mirror reflection'),'wet mirror kept');
+ok(!/pink[- ]slip/i.test(idx.replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);

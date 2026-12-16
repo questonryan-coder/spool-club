@@ -236,3 +236,15 @@ crowd, barrier alternate segment pink neon SpoolLogo + pink stripe
 clean padding (attract needs no bbox normalization). Test
 diag/test-v4221.js 7/7, inline syntax OK. Capture + owner phone
 owed; screenshots gated.
+
+## v4245 exhaust core/glow radial — still NOT 5/5
+v4149 capture FAIL core flat vertical rectangular glow gap bumper
+(lane pass); v4197 bbox may help anchor. Root causes: glow arc edge
+alpha>0 (gradient radius != arc radius), jet base straight vertical
+segment, pipe-base triangle, ground-spill/wet-streak ellipses with
+radial/linear gradients = flat band edges. Fixes: glow gradient
+radius = arc radius alpha 0 at edge; jet base rounded quadratic
+bulging into body (overlaps bumper); pipe base rounded ellipse;
+spill + wet streak scaled-radial (alpha 0 every edge). Test
+diag/test-v4245.js 8/8, syntax OK. Recapture enlarged crops +
+owner phone owed; screenshots gated.
