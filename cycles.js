@@ -597,9 +597,58 @@ function spotHTML(){ var log=S.passLog||[]; if(!log.length) return "";
  return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ff7e47">🔦 GARAGE SPOTLIGHT</div><div class="cy-note"><b>'+esc(best.car||'Your car')+'</b> holds your fastest slip: '+Number(best.et).toFixed(2)+'s @ '+Math.round(best.mph||0)+' mph.</div>'; }
 /* v277 CLUBHOUSE v277 — loop keeps rolling */
 function loopHTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v277, still rolling.</div>'; }
+
+/* v278 QUALIFYING — best-three average seeds your bracket spot */
+function qualHTML(){ var log=(S.passLog||[]).slice().sort(function(a,b){return a.et-b.et;});
+ if(log.length<3) return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#37e6ff">🏁 QUALIFYING</div><div class="cy-note">Three logged passes set your qualifying average. '+(3-log.length)+' to go.</div>';
+ var avg=log.slice(0,3).reduce(function(a,r){return a+r.et;},0)/3;
+ var seed=avg<9?"#1 SEED — TOP OF THE LADDER 👑":avg<11?"TOP-HALF SEED 🔥":avg<13?"MID-PACK SEED — dangerous":"UNDERDOG SEED — nobody sees you coming 😤";
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#37e6ff">🏁 QUALIFYING</div><div class="cy-note">Best-three average <b>'+avg.toFixed(3)+'s</b><br><b style="color:#ffd23f">'+seed+'</b></div>'; }
+/* v279 TRAP SPEED CLUB — mph tiers, top-end respect */
+function trapHTML(){ var log=S.passLog||[]; if(!log.length) return "";
+ var best=Math.max.apply(null,log.map(function(r){return r.mph||0;}));
+ var tier=best>=180?"🚀 180 CLUB":best>=150?"⚡ 150 CLUB":best>=130?"🔥 130 CLUB":best>=115?"🏎️ 115 CLUB":"🌱 CHASING 115";
+ var next=[115,130,150,180,200].filter(function(t){return best<t;})[0];
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ff7e47">💨 TRAP SPEED CLUB</div><div class="cy-note">Best trap <b>'+Math.round(best)+' mph</b> · <b>'+tier+'</b>'+(next?' · '+(next-Math.round(best))+' mph to the next club':' · LEGEND TERRITORY 👑')+'</div>'; }
+/* v280 SESSION PLAN — tonight, in order, no wandering */
+function planHTML(){ var today=new Date().toISOString().slice(0,10);
+ var steps=[["✅ Check in",S.checkinLast===today],["🚦 Tree Trainer",(S.ttPlays||0)>0],["🎓 Shift School",(S.shiftPlays||0)>0],["🧾 Log a pass",(S.passLog||[]).length>0],["🎨 Vote a look",Object.keys(S.themeVotes||{}).length>0]];
+ var done=steps.filter(function(x){return x[1];}).length;
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#37d67a">🗓️ SESSION PLAN</div><div class="cy-note"><b>'+done+'/'+steps.length+'</b> — '+(done===steps.length?'full session, champ. Bracket time 🏁':'work the list, top to bottom.')+'</div><div style="text-align:left;max-width:420px;margin:8px auto">'+steps.map(function(x){return '<div style="padding:3px 2px;border-top:1px solid rgba(127,150,180,.25)">'+(x[1]?'✅':'⬜')+' '+x[0].slice(2)+'</div>';}).join("")+'</div>'; }
+/* v281 FORM GRAPH — last six ETs as bars, trend at a glance */
+function formHTML(){ var log=(S.passLog||[]).slice().reverse(); if(log.length<2) return "";
+ var ets=log.map(function(r){return r.et;}),lo=Math.min.apply(null,ets),hi=Math.max.apply(null,ets),span=Math.max(.01,hi-lo);
+ var trend=log[log.length-1].et<log[0].et?"📈 TRENDING FASTER":log[log.length-1].et>log[0].et?"📉 TRENDING SLOWER — coach time":"➡️ FLAT FORM";
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#37e6ff">📊 FORM GRAPH</div><div style="display:flex;gap:8px;justify-content:center;align-items:flex-end;height:76px;max-width:420px;margin:8px auto">'+log.map(function(r){var h=18+Math.round((1-(r.et-lo)/span)*46);return '<div style="flex:1;text-align:center"><div style="font-size:11px;font-weight:900">'+Number(r.et).toFixed(2)+'</div><div style="height:'+h+'px;border-radius:8px 8px 0 0;background:'+(r.win?'linear-gradient(180deg,#37d67a,#ffd23f)':'#ff2ea6')+'"></div></div>';}).join("")+'</div><div class="cy-note"><b>'+trend+'</b> · green = win, pink = loss, newest right</div>'; }
+/* v282 MOMENTUM — last-three verdict */
+function momentumHTML(){ var log=S.passLog||[]; if(log.length<3) return "";
+ var w=log.slice(0,3).filter(function(r){return r.win;}).length;
+ var msg=w===3?"🔥🔥🔥 THREE STRAIGHT — UNTOUCHABLE":w===2?"🔥 2 of last 3 — heating up":w===1?"⚖️ 1 of last 3 — one clean pass flips it":"🧊 0 of last 3 — drop a rung, bank a win";
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ffd23f">🌊 MOMENTUM</div><div class="cy-note" style="font-size:17px"><b>'+msg+'</b></div>'; }
+/* v283 CREW PICK — tonight's recommended grudge */
+function pickHTML(){ var rec=S.rivalry||{},names=Object.keys(rec);
+ if(!names.length) return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ff2ea6">🎲 CREW PICK</div><div class="cy-note">Race a rival and the crew picks your next grudge.</div>';
+ names.sort(function(a,b){return (rec[b].l-rec[b].w)-(rec[a].l-rec[a].w);});
+ var n=names[0];
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ff2ea6">🎲 CREW PICK</div><div class="cy-note">Crew says run <b>'+esc(n)+'</b> ('+rec[n].w+'W–'+rec[n].l+'L) — '+(rec[n].l>rec[n].w?'revenge is due 😤':'defend the crown 👑')+'.</div>'; }
+/* v284 TUNE NOTE — your setup, in your words, kept */
+function noteHTML(){ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#9fb0c3">📝 TUNE NOTE</div><div class="cy-note">Boost, gearing, bottle — write what worked.</div><input id="cy-note" type="text" maxlength="90" value="'+esc(S.tuneNote||"")+'" placeholder="e.g. 28psi, short 3rd, spray late" aria-label="Tune note" style="width:min(440px,92%);min-height:48px;border-radius:12px;border:2px solid #2a3342;background:#0a1622;color:#e8ecf1;padding:0 14px;font-size:16px"><div class="cy-note" id="cy-note-msg" aria-live="polite">'+(S.tuneNote?'Saved: <b>'+esc(S.tuneNote)+'</b>':'')+'</div>'; }
+/* v285 FOCUS MODE — race brain only, zero hunting */
+function focusHTML(){ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#37d67a">🎯 FOCUS MODE</div><div class="cy-note">Next action + fight card + ladder. Nothing else.</div><button type="button" class="'+(S.focus?'cy-go':'')+'" id="cy-focus">'+(S.focus?'SHOW FULL CLUBHOUSE':'ENTER FOCUS MODE')+'</button>'; }
+/* v286 KEYBOARD — cabinet keys for desktop racers */
+function keysHTML(){ return '<div class="cy-note">⌨️ Keys: <b>C</b> compact · <b>F</b> focus · <b>T</b> tonight\'s look</div>'; }
+/* v287 EXPORT LOG — your slips, copyable */
+function exportHTML(){ if(!(S.passLog||[]).length) return "";
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#37e6ff">💾 EXPORT LOG</div><div class="cy-note">Copy your last six slips as text.</div><button type="button" id="cy-export">COPY PASS LOG</button><div class="cy-note" id="cy-export-msg" aria-live="polite"></div>'; }
+function exportText(){ return "SPOOL CLUB PASS LOG\n"+(S.passLog||[]).map(function(r){return (r.win?"WIN":"LOSS")+" "+Number(r.et).toFixed(2)+"s @ "+Math.round(r.mph||0)+" mph — "+(r.car||"car")+(r.rival?" vs "+r.rival:"");}).join("\n")+"\nspoolclubcars.com"; }
+/* v288 RESET CLUBHOUSE — two-tap, cycles state only, garage untouched */
+function resetHTML(){ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#9fb0c3">🧹 CLUBHOUSE RESET</div><div class="cy-note">Clears clubhouse stats only. Cars, coins, garage untouched.</div><button type="button" id="cy-reset">'+(S.__resetArm?'TAP AGAIN TO CONFIRM':'RESET CLUBHOUSE STATS')+'</button>'; }
+/* v289 CLUBHOUSE v289 — loop keeps rolling */
+function loop2HTML(){ return '<div class="cy-note" style="margin-top:10px">♾️ Analyze · Improve · Upgrade — loop v289, still rolling.</div>'; }
 function cardHTML(){
+ if(S.focus) return navHTML()+nextHTML()+tonightHTML()+ladderHTML()+focusHTML()+keysHTML()+loop2HTML();
  if(S.compact) return navHTML()+sec("ladder",tonightHTML()+ladderHTML())+bragHTML()+'<div class="cy-note">Compact mode — full card is one tap up top.</div>';
- return navHTML()+sec("look",themeHTML()+voteHTML())+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+sec("train",ttHTML()+dialHTML()+shiftHTML()+nitroHTML()+burnoutHTML())+sec("crew",crewHTML())+sec("wall",trophyHTML()+missionHTML()+goalsHTML()+milestoneHTML()+checkinHTML()+winnerHTML())+sec("log",passLogHTML()+rivalryHTML()+pbHTML()+weekHTML())+sec("coach",coachHTML()+calloutHTML()+predictHTML()+rematchHTML())+sec("ladder",ladderHTML()+tonightHTML()+fridayHTML())+nextHTML()+trackHTML()+chaseHTML()+chantHTML()+respectHTML()+coinHTML()+distHTML()+gradeHTML()+spotHTML()+calmHTML()+oathHTML()+loopHTML()+bigTextHTML()+bragHTML(); }
+ return navHTML()+sec("look",themeHTML()+voteHTML())+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+sec("train",ttHTML()+dialHTML()+shiftHTML()+nitroHTML()+burnoutHTML())+sec("crew",crewHTML())+sec("wall",trophyHTML()+missionHTML()+goalsHTML()+milestoneHTML()+checkinHTML()+winnerHTML())+sec("log",passLogHTML()+rivalryHTML()+pbHTML()+weekHTML())+sec("coach",coachHTML()+calloutHTML()+predictHTML()+rematchHTML())+sec("ladder",ladderHTML()+tonightHTML()+fridayHTML())+nextHTML()+trackHTML()+chaseHTML()+chantHTML()+respectHTML()+coinHTML()+distHTML()+gradeHTML()+spotHTML()+calmHTML()+oathHTML()+qualHTML()+trapHTML()+planHTML()+formHTML()+momentumHTML()+pickHTML()+noteHTML()+focusHTML()+exportHTML()+resetHTML()+keysHTML()+loopHTML()+loop2HTML()+bigTextHTML()+bragHTML(); }
 function paintCard(force){
  var db=document.getElementById("drag-body"); if(!db) return;
  var card=document.getElementById("cy-card");
@@ -677,6 +726,15 @@ function paintCard(force){
    var ch=card.querySelector("#cy-chant"); if(ch) ch.addEventListener("click",function(){ S.chants=(S.chants||0)+1; save(); paintCard(true); try{ if(window.__spoolArcade&&window.__spoolArcade.chant) window.__spoolArcade.chant("win"); }catch(e){} });
    var rp=card.querySelector("#cy-respect"); if(rp) rp.addEventListener("click",function(){ S.respect=(S.respect||0)+1; save(); paintCard(true); });
    var cm=card.querySelector("#cy-calm"); if(cm) cm.addEventListener("click",function(){ S.calm=!S.calm; save(); paintCard(true); });
+
+   var fo=card.querySelector("#cy-focus"); if(fo) fo.addEventListener("click",function(){ S.focus=!S.focus; save(); paintCard(true); });
+   var nt=card.querySelector("#cy-note"); if(nt) nt.addEventListener("change",function(){ S.tuneNote=nt.value.slice(0,90); save(); var m=document.getElementById("cy-note-msg"); if(m) m.innerHTML=S.tuneNote?"Saved: <b>"+esc(S.tuneNote)+"</b>":""; });
+   var ex=card.querySelector("#cy-export"); if(ex) ex.addEventListener("click",function(){ var txt=exportText(),m=document.getElementById("cy-export-msg");
+     if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){ if(m)m.textContent="📋 Copied, champ."; },function(){ if(m)m.textContent=txt; });
+     else if(m) m.textContent=txt; });
+   var rs=card.querySelector("#cy-reset"); if(rs) rs.addEventListener("click",function(){
+     if(!S.__resetArm){ S.__resetArm=true; paintCard(true); setTimeout(function(){ if(S.__resetArm){S.__resetArm=false;paintCard(true);} },4000); return; }
+     var keepTheme=S.theme; S={theme:keepTheme}; save(); applyTheme(keepTheme); paintCard(true); });
    var shb=card.querySelector("#cy-share");
    if(shb) shb.addEventListener("click",function(){ var txt=bragText(),msg=document.getElementById("cy-brag-msg");
      if(navigator.share) navigator.share({title:"Spool Club",text:txt,url:"https://spoolclubcars.com"}).catch(function(){});
@@ -686,6 +744,14 @@ function paintCard(force){
 var raf=0;
 function soon(){ if(raf) return; raf=requestAnimationFrame(function(){ raf=0; paintCard(false); }); }
 if(window.MutationObserver) new MutationObserver(soon).observe(document.body,{childList:true,subtree:false});
+
+if(!window.__cyKeys){ window.__cyKeys=true; document.addEventListener("keydown",function(e){
+ var t=e.target; if(t&&(/INPUT|TEXTAREA|SELECT/.test(t.tagName||"")||t.isContentEditable)) return;
+ if(e.metaKey||e.ctrlKey||e.altKey) return; var k=(e.key||"").toLowerCase();
+ if(k==="c"){ S.compact=!S.compact; save(); paintCard(true); }
+ else if(k==="f"){ S.focus=!S.focus; save(); paintCard(true); }
+ else if(k==="t"){ applyTheme(THEMES[(new Date().getDate()+new Date().getMonth())%THEMES.length].id); paintCard(true); }
+}); }
 paintCard(false); setTimeout(function(){paintCard(false);},800);
-window.__spoolCycles={version:277,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
+window.__spoolCycles={version:289,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
 })();
