@@ -1,0 +1,22 @@
+const fs=require('fs');let n=0,f=0;const a=(c,m)=>{n++;if(!c){f++;console.log('FAIL',m)}};
+const h=fs.readFileSync('index.html','utf8'),at=fs.readFileSync('attract.js','utf8'),sw=fs.readFileSync('sw.js','utf8'),pn=fs.readFileSync('panel.js','utf8'),rf=fs.readFileSync('racefs.js','utf8');
+a(sw.includes('spoolclub-v210')&&h.includes('racefs.js?v=210')&&!h.includes('?v=209'),'v210 cache');
+a(pn.includes('version:210')&&rf.includes('version:210'),'panel/racefs 210');
+a(h.includes('v210 PORTRAIT RECOMPOSE')&&h.includes('tallScene?H*0.34:H*0.51'),'flat horizon 34 portrait, 51 landscape');
+a(h.includes('Math.pow(_t,tallScene?0.78:1.12)'),'portrait road growth');
+// geometry: portrait W=430 H=770
+const W=430,H=770,hz=H*0.34,base=H*0.74,t=(base-hz)/(H-hz),half=W*(0.035+0.62*Math.pow(t,0.78));
+const cw=Math.min(half*0.82,W*0.40),c1=W/2-half*0.5,c2=W/2+half*0.5;
+a(Math.abs(hz/H-0.34)<1e-9&&Math.abs(base/H-0.74)<1e-9,'hz/base fractions');
+a(half*2/W>0.88&&half*2/W<0.94,'road ~91%W at base '+(half*2/W).toFixed(3));
+a(cw/W>0.35&&cw/W<0.39,'car ~37%W '+(cw/W).toFixed(3));
+a(c1/W>0.25&&c1/W<0.29&&c2/W>0.71&&c2/W<0.75,'centers 27/73');
+a((c2-c1-cw)/W>0.06,'center gap clear '+((c2-c1-cw)/W).toFixed(3));
+a(c1-cw/2>0&&c2+cw/2<W,'cars contained');
+a(h.includes('_crowdBot=tallScene?_hz+H*0.13'),'crowd ends behind barrier');
+a(h.includes('cones outside barrier, never on cars'),'cones off cars');
+a(h.includes('body.race-live #drag-progress,body.race-fs #drag-progress{display:none!important}\n body.race-live #drag-body'),'progress hidden final layer');
+a(h.includes('bottom:calc(var(--cab-h) + 40px)'),'dash band');
+a(at.includes('v210 attract portrait recompose parity'),'attract parity');
+a(h.includes('var laneMirror=isRear&&!isYou;'),'angles retained');
+console.log(`test-v210 ${n-f}/${n}`);process.exit(f?1:0);

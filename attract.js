@@ -282,7 +282,7 @@ document.addEventListener("visibilitychange",function(){
 // --- race scene ---
 var imgCache={};
 function imgFor(car){
-  var rearSrc="art/rear/"+car.id+".webp?v=209"; /* v190 rear-chase attract, side fallback */
+  var rearSrc="art/rear/"+car.id+".webp?v=210"; /* v190 rear-chase attract, side fallback */
   if(!imgCache[rearSrc]){ var rim=new Image(); rim.src=rearSrc; imgCache[rearSrc]=rim; }
   if(imgCache[rearSrc].complete&&imgCache[rearSrc].naturalWidth) return imgCache[rearSrc];
   var src=car.sideArt||car.art; if(!src) return null;
@@ -326,8 +326,8 @@ function drawRace(now){
   var sky=ctx.createLinearGradient(0,0,0,H*0.52);
   sky.addColorStop(0,"#02040c"); sky.addColorStop(.6,"#081226"); sky.addColorStop(1,"#14203c");
   ctx.fillStyle=sky; ctx.fillRect(0,0,W,H);
-  var vx=W/2, hz=H*0.46, baseY=H*0.78;
-  function roadHalf(y){ var t=Math.max(0,Math.min(1,(y-hz)/Math.max(1,H-hz))); return W*(0.035+0.62*Math.pow(t,1.12)); }
+  var tall=H>W*0.72, vx=W/2, hz=H*(tall?0.34:0.46), baseY=H*(tall?0.74:0.78); /* v210 attract portrait recompose parity */
+  function roadHalf(y){ var t=Math.max(0,Math.min(1,(y-hz)/Math.max(1,H-hz))); return W*(0.035+0.62*Math.pow(t,tall?0.78:1.12)); }
   function quad(x1,y1,x2,y2,x3,y3,x4,y4,f){ ctx.fillStyle=f; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.lineTo(x3,y3); ctx.lineTo(x4,y4); ctx.closePath(); ctx.fill(); }
   // crowd grandstands both sides behind fence
   [-1,1].forEach(function(sd){
@@ -394,7 +394,7 @@ function drawRace(now){
   var lead=Math.max(posA.x,posB.x);
   [{car:race.A,pos:posA,sd:-1},{car:race.B,pos:posB,sd:1}].forEach(function(L){
     var rel=L.pos.x-lead, depth=Math.max(0.45,Math.min(1,1+rel*0.012));
-    var cw=Math.min(roadHalf(baseY)*0.51,W*0.24,360)*depth;
+    var cw=Math.min(roadHalf(baseY)*(tall?0.82:0.51),W*(tall?0.40:0.24),360)*depth;
     var cx=vx+L.sd*roadHalf(baseY)*0.5*depth, by=baseY-Math.max(0,-rel)*1.1;
     var im=imgFor(L.car);
     ctx.fillStyle="rgba(0,0,0,.5)"; ctx.beginPath(); ctx.ellipse(cx,by+3,cw*0.46,5,0,0,7); ctx.fill();
