@@ -152,7 +152,7 @@ function build(){
     '<canvas id="attract-cv" style="position:absolute;inset:0;width:100%;height:100%"></canvas>'+
     '<div style="position:absolute;top:0;left:0;right:0;text-align:center;padding:2.2vh 12px 0;pointer-events:none">'+
       '<div id="attract-logo" style="font-weight:900;letter-spacing:.14em;font-size:clamp(20px,min(5.2vw,7vh),54px);'+
-        'font-style:italic;color:#eef3fb;text-shadow:0 3px 14px rgba(0,0,0,.8)">'+(window.SpoolLogo?SpoolLogo.html():'SPOOL CLUB')+'</div>'+
+        'font-style:italic;color:#eef3fb;text-shadow:0 3px 14px rgba(0,0,0,.8)">'+'<img src="art/logo-primary.webp" alt="Spool Club" style="width:min(340px,68vw);max-height:24dvh;object-fit:contain;height:auto;display:block;margin:0 auto">'+'</div>'+
       '<div id="attract-title" style="font-weight:800;font-size:clamp(14px,min(3vw,4.2vh),30px);margin-top:.4vh"></div>'+
       '<div id="attract-sub" style="color:#9fb0c3;font-size:clamp(11px,min(2vw,2.8vh),19px)"></div>'+
     '</div>'+
@@ -428,7 +428,7 @@ function drawRace(now){
     }
     // angular lane plate
     var pw=tall?Math.min(170,W*0.36):Math.min(300,Math.max(140,Math.min(W*0.42,(W-20)/2))), ph=Math.max(52,Math.min(76,H*0.11));
-    var py=tall?Math.max(104,H*0.155):((W-2*pw-12)<440?Math.min(118,H*0.30):6); /* v3861 minimal attract: plates below logo/event header, never over it */
+    var py=tall?Math.max(176,H*0.24):Math.min(226,H*0.34); /* v3885 plates below primary logo header */ /* v3885 minimal attract: plates below logo/event header, never over it */
     var px2=L.sd<0?6:W-pw-6, right=L.sd>0;
     ctx.save(); ctx.beginPath();
     ctx.moveTo(px2+(right?pw:0),py); ctx.lineTo(px2+(right?0:pw-16),py);

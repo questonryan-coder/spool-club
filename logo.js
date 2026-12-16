@@ -1,10 +1,10 @@
 // SPOOL CLUB brand law (owner Dec 15 + Dec 16 concept): BOTH O's are turbos, everywhere.
-// v3861 owner target: O letters are ACTUAL detailed turbochargers (volute/outlet/inlet/wheel).
+// v3885 owner target: O letters are ACTUAL detailed turbochargers (volute/outlet/inlet/wheel).
 // One shared mark: DOM inline SVG + canvas draw, same geometry/colors. Exactly 2 turbos/logo.
 (function(){
 "use strict";
 function turboSVG(cls){
- /* v3861 ACTUAL turbocharger O: volute snail housing, tangential
+ /* v3885 ACTUAL turbocharger O: volute snail housing, tangential
     outlet pipe + flange, inlet bell, 9-blade compressor wheel,
     housing bolts, hex hub nut. Thick outlines = readable small. */
  return '<svg class="'+(cls||"to")+'" viewBox="0 0 120 100" aria-hidden="true" focusable="false"><path d="M64 34 L102 10 L114 28 L80 48 Z" fill="#aebdd2" stroke="#141c2a" stroke-width="4" stroke-linejoin="round"/><path d="M70 32 L102 14" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".8"/><ellipse cx="108" cy="19" rx="9" ry="12" transform="rotate(38 108 19)" fill="#39465c" stroke="#e8eef6" stroke-width="3.5"/><ellipse cx="108" cy="19" rx="4.5" ry="7.5" transform="rotate(38 108 19)" fill="#05080e"/><circle cx="47" cy="56" r="41" fill="#8fa2ba" stroke="#141c2a" stroke-width="5"/><path d="M47 15 A41 41 0 1 1 12 78 A34 34 0 1 0 47 22" fill="none" stroke="#e8eef6" stroke-width="5" opacity=".75"/><path d="M14 40 A36 36 0 0 1 58 21" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".9"/><circle cx="81.7" cy="67.3" r="3.4" fill="#2b3648" stroke="#e8eef6" stroke-width="1.6"/><circle cx="54.6" cy="91.7" r="3.4" fill="#2b3648" stroke="#e8eef6" stroke-width="1.6"/><circle cx="19.9" cy="80.4" r="3.4" fill="#2b3648" stroke="#e8eef6" stroke-width="1.6"/><circle cx="12.3" cy="44.7" r="3.4" fill="#2b3648" stroke="#e8eef6" stroke-width="1.6"/><circle cx="39.4" cy="20.3" r="3.4" fill="#2b3648" stroke="#e8eef6" stroke-width="1.6"/><circle cx="74.1" cy="31.6" r="3.4" fill="#2b3648" stroke="#e8eef6" stroke-width="1.6"/><circle cx="47" cy="56" r="31" fill="#5b6c84" stroke="#141c2a" stroke-width="4"/><circle cx="47" cy="56" r="27" fill="#0a101c" stroke="#dbe7f5" stroke-width="3"/><path d="M47.0 49.0 Q54.9 32.3 61.4 41.4 Q51.2 49.1 47.0 49.0 Z" fill="#dbe7f5" stroke="#22304a" stroke-width="2.2"/><path d="M51.5 50.6 Q68.3 42.9 67.4 54.1 Q54.6 53.4 51.5 50.6 Z" fill="#dbe7f5" stroke="#22304a" stroke-width="2.2"/><path d="M53.9 54.8 Q71.7 59.6 63.9 67.7 Q54.5 59.0 53.9 54.8 Z" fill="#dbe7f5" stroke="#22304a" stroke-width="2.2"/><path d="M53.1 59.5 Q63.6 74.7 52.4 75.8 Q50.8 63.1 53.1 59.5 Z" fill="#dbe7f5" stroke="#22304a" stroke-width="2.2"/><path d="M49.4 62.6 Q47.7 81.0 38.4 74.6 Q45.4 63.9 49.4 62.6 Z" fill="#dbe7f5" stroke="#22304a" stroke-width="2.2"/><path d="M44.6 62.6 Q31.5 75.6 28.5 64.8 Q40.7 61.0 44.6 62.6 Z" fill="#dbe7f5" stroke="#22304a" stroke-width="2.2"/><path d="M40.9 59.5 Q22.5 61.1 27.2 50.8 Q39.0 55.8 40.9 59.5 Z" fill="#dbe7f5" stroke="#22304a" stroke-width="2.2"/><path d="M40.1 54.8 Q25.0 44.1 35.2 39.3 Q41.0 50.7 40.1 54.8 Z" fill="#dbe7f5" stroke="#22304a" stroke-width="2.2"/><path d="M42.5 50.6 Q37.8 32.8 48.7 35.6 Q45.8 48.0 42.5 50.6 Z" fill="#dbe7f5" stroke="#22304a" stroke-width="2.2"/><circle cx="47" cy="56" r="10" fill="#c9d4e2" stroke="#141c2a" stroke-width="3"/><path d="M47 49 L53 52.5 L53 59.5 L47 63 L41 59.5 L41 52.5 Z" fill="#ff7a1a" stroke="#141c2a" stroke-width="2.4"/><circle cx="47" cy="56" r="2.6" fill="#141c2a"/></svg>';
@@ -13,7 +13,7 @@ function html(cls){ /* SP + turbo + turbo + L CLUB, screen-reader name kept */
  return '<span class="spool-logo" role="img" aria-label="Spool Club"><span class="logo-sp">SP</span>'+turboSVG(cls)+turboSVG(cls)+'<span class="logo-sp">L</span> <span class="logo-club">CLUB</span></span>';
 }
 function turbo(ctx,cx,cy,r){
- /* v3861 canvas twin of the SVG turbo: outlet, volute, inlet, wheel */
+ /* v3885 canvas twin of the SVG turbo: outlet, volute, inlet, wheel */
  ctx.save(); var u=r/41, ox=cx-47*u, oy=cy-56*u;
  function P(x,y){return [ox+x*u,oy+y*u];}
  function poly(pts,fill,stroke,lw){ctx.beginPath();pts.forEach(function(p,i){var q=P(p[0],p[1]);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.lineWidth=Math.max(1,lw*u);ctx.strokeStyle=stroke;ctx.stroke();}}
@@ -70,5 +70,5 @@ function draw(ctx,cx,baseline,px,opts){ /* both O turbos, centered on cx */
  if(opts.club!==false){ ctx.fillStyle=opts.clubCol||chrome(ctx,baseline,px,true); ctx.fillText(" CLUB",x,baseline); }
  ctx.restore(); return w;
 }
-window.SpoolLogo={turboSVG:turboSVG,html:html,turbo:turbo,measure:measure,draw:draw,version:3861};
+window.SpoolLogo={turboSVG:turboSVG,html:html,turbo:turbo,measure:measure,draw:draw,version:3885};
 })();
