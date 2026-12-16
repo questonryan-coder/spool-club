@@ -47,9 +47,12 @@ document.body.appendChild(panel);
 var btns=panel.querySelectorAll(".cab-btn");
 var actx=null;
 function click(){
+ try{ if(window.__spoolUnlockAudio)window.__spoolUnlockAudio(); }catch(e){}
  try{
+  var muted=false; try{ muted=!!JSON.parse(localStorage.getItem("spoolclub_muted")||"false"); }catch(e){}
+  if(muted) throw 0;
   actx=actx||new (window.AudioContext||window.webkitAudioContext)();
-  if(actx.state==="suspended")actx.resume();
+  if(actx.state==="suspended"||actx.state==="interrupted"){ var p=actx.resume(); if(p&&p.catch)p.catch(function(){}); }
   var o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime;
   o.type="square";o.frequency.setValueAtTime(2100,t);o.frequency.exponentialRampToValueAtTime(700,t+.045);
   g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.0001,t+.05);
@@ -85,5 +88,5 @@ function cabInview(){
 window.addEventListener("scroll",cabInview,{passive:true});
 window.addEventListener("resize",cabInview);
 setInterval(cabInview,250);cabInview();
-window.__spoolPanel={version:13};
+window.__spoolPanel={version:186};
 })();

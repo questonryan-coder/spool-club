@@ -1,4 +1,4 @@
-// Spool Club v131 — full synthesized sound pack. 100% original WebAudio,
+// Spool Club v186 — full synthesized sound pack. 100% original WebAudio,
 // no samples. Autoplay-compliant: context is created/resumed only inside
 // calls that originate from user interaction or an already-unlocked race.
 // Respects the global mute (spoolclub_muted) on every cue. Writes nothing.
@@ -13,13 +13,13 @@ function ensure(){
   if(!AC) return null;
   try{
    ctx=new AC();
-   master=ctx.createGain(); master.gain.value=0.9;
+   master=ctx.createGain(); master.gain.value=1.0;
    var comp=ctx.createDynamicsCompressor();
    comp.threshold.value=-16; comp.ratio.value=6; comp.attack.value=0.003; comp.release.value=0.16;
    master.connect(comp); comp.connect(ctx.destination);
   }catch(e){ ctx=null; return null; }
  }
- if(ctx.state==="suspended") ctx.resume();
+ if(ctx.state==="suspended"||ctx.state==="interrupted"){ try{ var p=ctx.resume(); if(p&&p.catch)p.catch(function(){}); }catch(e){} }
  return ctx;
 }
 function env(g,t,peak,dur,att){
@@ -55,7 +55,8 @@ function noise(dur,peak,ftype,f0,f1,delay,q){
  return true;
 }
 var S={
- version:131,
+ version:186,
+ unlock:function(){ var c=ensure(); return c?c.state:"none"; },
  // menu click: short filtered tick, throttled so mash-clicks stay classy
  click:function(){
   var now=Date.now(); if(now-lastClick<60) return false; lastClick=now;
@@ -133,5 +134,10 @@ document.addEventListener("click",function(e){
  if(t.id==="drag-btn"||t.id==="nos-btn"||t.id==="mute-btn"||t.id==="music-btn") return;
  S.click();
 },true);
+// v186 backup unlock if music.js ever fails to load: capture phase,
+// before attract overlay stopPropagation.
+["pointerdown","keydown"].forEach(function(ev){
+ document.addEventListener(ev,function(){ S.unlock(); },{passive:true,capture:true});
+});
 window.__spoolSfx=S;
 })();

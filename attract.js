@@ -1,4 +1,4 @@
-// Spool Club — ATTRACT MODE (v184): arcade idle showcase, 2 cars racing.
+// Spool Club — ATTRACT MODE (v186): arcade idle showcase, 2 cars racing.
 // Rotating exhibition races across classes + high-score slide + QR door.
 // Website hero demo and future Pi arcade kiosk (?kiosk=1 / ?attract=1).
 // Exhibition only: never touches save, coins, ladder, or leaderboards.
@@ -167,6 +167,7 @@ function build(){
       '<div id="attract-tap" style="flex:1;text-align:center;font-weight:900;letter-spacing:.08em;'+
         'font-size:clamp(30px,7.5vw,84px);color:#f5c542;text-shadow:0 0 24px rgba(245,197,66,.55),0 4px 0 #7a5200">'+
         'TAP TO RACE</div>'+
+      '<div id="attract-sound" style="position:absolute;top:14px;right:14px;background:rgba(8,11,17,.78);border:1px solid #f5c542;color:#f5c542;font-weight:800;font-size:clamp(11px,1.8vw,15px);padding:6px 12px;border-radius:999px">🔇 TAP FOR SOUND</div>'+
       '<div style="text-align:center;color:#9fb0c3;font-size:clamp(11px,1.8vw,16px);max-width:150px">'+
         '🏁 90+ machines<br>earn-only coins<br>no pay-to-win</div>'+
     '</div>'+
@@ -213,9 +214,17 @@ function raceBusy(){
   if(resultSeen && Date.now()-resultSince>=RESULT_HOLD_MS){ resultSeen=false; resultSince=0; }
   return false;
 }
+function paintSound(){
+  var chip=el("attract-sound"); if(!chip) return;
+  var muted=false; try{ muted=!!JSON.parse(localStorage.getItem("spoolclub_muted")||"false"); }catch(e){}
+  var st=null; try{ st=window.__spoolMusic&&window.__spoolMusic.state(); }catch(e){}
+  if(muted) chip.textContent="🔇 SOUND OFF IN SETTINGS";
+  else if(st&&st.unlocked&&st.ctxState==="running") chip.textContent="🔊 SOUND ON";
+  else chip.textContent="🔇 TAP FOR SOUND";
+}
 function start(){
   if(state!=="off" || document.hidden || raceBusy() || !introGone()) return;
-  build(); preloadCard();
+  build(); preloadCard(); paintSound();
   root.style.display="block";
   document.documentElement.style.overflow="hidden";
   nextRace();
@@ -231,6 +240,9 @@ function exit(byInput){
   // Kiosk: the exit tap is a user gesture — take fullscreen for the cabinet.
   if(byInput && KIOSK && !document.fullscreenElement && document.documentElement.requestFullscreen){
     try{ var p=document.documentElement.requestFullscreen(); if(p&&p.catch)p.catch(function(){}); }catch(e){}
+  }
+  if(byInput){ // v186 the tap IS the audio unlock gesture — sound on for the race it stages
+    try{ if(window.__spoolUnlockAudio) window.__spoolUnlockAudio(); }catch(e){}
   }
   if(byInput){ // v170 TAP TO RACE: one tap stages, never lands on homepage
     var suppressUntil=Date.now()+900;
@@ -294,7 +306,7 @@ function nextRace(){
   el("attract-sub").textContent=m.sub+" — exhibition, no coins on the line";
   el("attract-slide").style.display="none";
   cv.style.display="block";
-  imgFor(A); imgFor(B);
+  imgFor(A); imgFor(B); paintSound();
   // exhibition sound only if audio already unlocked by a prior tap (autoplay policy)
   try{ if(window.__spoolMusic) window.__spoolMusic.attractCue({scale:race.scale,etA:pA.et,etB:pB.et}); }catch(e){}
   raf=requestAnimationFrame(drawRace);

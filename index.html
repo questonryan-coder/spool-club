@@ -711,8 +711,8 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
   <div id="sting-sub" style="color:#f5c542;letter-spacing:.14em;font-size:13px;margin-top:3px">IN YOUR GARAGE</div>
  </div>
 </div>
-<script src="cars.js?v=185"></script>
-<script src="physics.js?v=185"></script>
+<script src="cars.js?v=186"></script>
+<script src="physics.js?v=186"></script>
 <script>
 (function(){
  "use strict";
@@ -1405,7 +1405,7 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
  function engCut(){ try{ if(window.__spoolMusic) window.__spoolMusic.duck(500); }catch(e){} if(!engGain||dragMuted()) return;
   try{ var t=AC?AC.currentTime:0; engGain.gain.cancelScheduledValues(t);
    engGain.gain.setTargetAtTime(0.006,t,0.012);
-   engGain.gain.setTargetAtTime(0.085,t+0.10,0.03); }catch(e){}
+   engGain.gain.setTargetAtTime(0.13,t+0.10,0.03); }catch(e){}
   try{ tone(120,55,0.09,"sine",0.16); tone(1500,700,0.05,"square",0.025); }catch(e){} }
  function engNos(){ try{ if(window.__spoolMusic) window.__spoolMusic.duck(900); }catch(e){} if(dragMuted()) return;
   try{ var c=actx(); if(!c) return; var dur=0.55, buf=c.createBuffer(1,c.sampleRate*dur,c.sampleRate), d=buf.getChannelData(0);
@@ -1417,11 +1417,12 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
    src.connect(f); f.connect(g); g.connect(c.destination); src.start(); }catch(e){} }
  function engInit(){
+  try{ if(window.__spoolUnlockAudio) window.__spoolUnlockAudio(); }catch(e){} /* v186 staging tap unlocks every ctx */
   try{ if(window.__spoolMusic) window.__spoolMusic.duck(2500); }catch(e){}
   if(dragMuted()) return;
   var c=null; try{ c=actx(); }catch(e){}
   if(!c) return;
-  if(engOsc){ try{ engGain.gain.setTargetAtTime(0.05,c.currentTime,0.05); }catch(e){} return; }
+  if(engOsc){ try{ engGain.gain.setTargetAtTime(0.09,c.currentTime,0.05); }catch(e){} return; }
   try{
    engOsc=c.createOscillator(); engOsc.type="sawtooth"; engOsc.frequency.value=70;
    engOsc2=c.createOscillator(); engOsc2.type="square"; engOsc2.frequency.value=36;
@@ -1439,7 +1440,7 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
    engNoiseGain=c.createGain(); engNoiseGain.gain.value=0.012;
    engNoise.connect(nf); nf.connect(engNoiseGain); engNoiseGain.connect(c.destination);
    engOsc.start(); engOsc2.start(); engOsc3.start(); engNoise.start();
-   engGain.gain.setTargetAtTime(0.05,c.currentTime,0.08);
+   engGain.gain.setTargetAtTime(0.09,c.currentTime,0.08);
   }catch(e){ engOsc=null; engOsc2=null; engGain=null; }
  }
  function engSet(pct){
@@ -1458,7 +1459,7 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
    if(engNoiseGain) engNoiseGain.gain.setTargetAtTime(0.008+p*0.00045,t,0.06);
    var drive=1+Math.round(p/12); // load-driven distortion, stepped to avoid curve churn
    if(engShaper&&drive!==engDrive){ engDrive=drive; engShaper.curve=engDriveCurve(drive); }
-   var lvl=0.04+p*0.0006;
+   var lvl=0.07+p*0.0009; /* v186 audible on laptop speakers */
    if(p>=96) lvl*=((Math.sin(t*2*Math.PI*14)>0)?1:0.22); // limiter bounce ~14 Hz
    if(engGain) engGain.gain.setTargetAtTime(lvl,t,0.012);
   }catch(e){}
@@ -2420,7 +2421,7 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
    h+='<div style="align-self:center;font-weight:800;font-size:17px;color:var(--mut)">VS</div>';
    h+='<div style="flex:1;background:#0d1015;border:1px solid #e5484d;border-radius:10px;padding:9px;text-align:center">'+(rival.art?'<img src="'+rival.art+'" style="width:100%;max-width:150px;border-radius:7px;margin-bottom:6px">':'<div style="font-size:34px">\u{1F697}</div>')+'<div style="font-weight:700;font-size:14.5px">'+(p2Mode==="ghost"?"👻 YOUR GHOST \u00b7 ":(p2Mode==="wager"?"🪙 CHALLENGE \u00b7 ":(p2Mode==="streak"?"🔥 STREAK \u00b7 ":(p2Mode==="reg"?"⚔️ REGULATION \u00b7 ":(p2Mode==="barn"?"🏚️ BARN RIVAL \u00b7 ":(loanerMode?"🎲 LOANER \u00b7 ":(shareMode?"👻 FRIEND GHOST \u00b7 ":(eventMode?"📅 EVENT RIVAL \u00b7 ":(cupMode?"🏆 CUP RIVAL \u00b7 ":(mkMode?"\u{1F47B} MONSTER KING \u00b7 ":(kingMode?"\u{1F451} THE KING \u00b7 ":"\u{1F7E5} ")))))))))))+esc(rival.name)+'</div><div style="font-size:12px;color:var(--mut)">'+esc(rival.engine)+'<br>'+rival.hp+' hp \u00b7 0\u201360 '+rival.zero+'s \u00b7 top '+rival.top+' mph<br>'+(rival.monster?('Concept \u00bc \u2248 '+rival.et.toFixed(2)+'s @ '+rival.trap+' mph'):('Real \u00bc \u2248 '+rivETe.toFixed(2)+'s @ '+trapEst(rival.zero)+' mph'))+(rivalWeak()?'<br><span style="color:#ffb35c">'+rivalWeak().lab+' — '+rivalWeak().desc+'</span>':'')+(rivalTuned<1?'<br>\u{1F527} TUNED rival \u2014 your mods drew a quicker car':'')+'</div></div>';
    h+='</div>';
-   h+='<div id="sky" style="position:relative;height:78px;border-radius:8px;margin-bottom:8px;overflow:hidden;background:radial-gradient(ellipse at 72% 18%,#16233f 0%,#05070d 62%);border:1px solid #232833"><span style="position:absolute;top:8px;left:12%;color:#9db8dd;font-size:10px">\u2726</span><span style="position:absolute;top:26px;left:38%;color:#5f7899;font-size:8px">\u2726</span><span style="position:absolute;top:6px;left:64%;color:#9db8dd;font-size:9px">\u2726</span><span style="position:absolute;top:30px;left:86%;color:#5f7899;font-size:8px">\u2726</span><div id="tesla-streak"></div><img loading="lazy" decoding="async" id="starman" src="art/cut/starman.webp?v=185" alt="Starman Roadster" style="position:absolute;top:4px;left:-30%;height:64px;width:auto;display:none;filter:drop-shadow(0 0 10px rgba(46,124,246,.8))"><img loading="lazy" decoding="async" id="roadster2" src="art/cut/roadster2.webp?v=185" alt="Tesla Roadster Rocket" style="position:absolute;top:4px;left:-30%;height:64px;width:auto;display:none;transform:scaleY(-1);filter:drop-shadow(0 0 10px rgba(245,166,35,.8))">'+((starman.caught||roadster.caught)?'<span style="position:absolute;right:8px;bottom:5px;font-size:10px;color:#f5c542">'+(starman.caught?"\u{1F680} STARMAN ":"")+(roadster.caught?"\u{1F6F8} ROADSTER ROCKET":"")+'IN YOUR GARAGE</span>':'')+'</div>';
+   h+='<div id="sky" style="position:relative;height:78px;border-radius:8px;margin-bottom:8px;overflow:hidden;background:radial-gradient(ellipse at 72% 18%,#16233f 0%,#05070d 62%);border:1px solid #232833"><span style="position:absolute;top:8px;left:12%;color:#9db8dd;font-size:10px">\u2726</span><span style="position:absolute;top:26px;left:38%;color:#5f7899;font-size:8px">\u2726</span><span style="position:absolute;top:6px;left:64%;color:#9db8dd;font-size:9px">\u2726</span><span style="position:absolute;top:30px;left:86%;color:#5f7899;font-size:8px">\u2726</span><div id="tesla-streak"></div><img loading="lazy" decoding="async" id="starman" src="art/cut/starman.webp?v=186" alt="Starman Roadster" style="position:absolute;top:4px;left:-30%;height:64px;width:auto;display:none;filter:drop-shadow(0 0 10px rgba(46,124,246,.8))"><img loading="lazy" decoding="async" id="roadster2" src="art/cut/roadster2.webp?v=186" alt="Tesla Roadster Rocket" style="position:absolute;top:4px;left:-30%;height:64px;width:auto;display:none;transform:scaleY(-1);filter:drop-shadow(0 0 10px rgba(245,166,35,.8))">'+((starman.caught||roadster.caught)?'<span style="position:absolute;right:8px;bottom:5px;font-size:10px;color:#f5c542">'+(starman.caught?"\u{1F680} STARMAN ":"")+(roadster.caught?"\u{1F6F8} ROADSTER ROCKET":"")+'IN YOUR GARAGE</span>':'')+'</div>';
    h+='<div style="text-align:center;font-size:13.5px;color:var(--mut)">YOUR CAR \u00b7 '+gearsFor(pick)+' GEARS \u00b7 '+distLab()+'</div>';
    h+='<div style="text-align:center;font-size:12.5px;color:var(--mut);margin:2px 0 8px">'+TRACK_TXT[trackToday]+'</div>';
    h+='<select id="drag-car" aria-label="Choose your drag car" style="width:100%;margin:6px 0 12px;padding:11px;border-radius:10px;background:#0d1015;color:#e8ecf1;border:1px solid #232833;font-size:15px">'+opts+'</select>';
@@ -2951,7 +2952,7 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
    var d=document.createElement("div");
    d.id="roadster-card";
    d.style.cssText="margin-top:12px;background:#0d1015;border:1px solid #f5c542;border-radius:12px;padding:12px;text-align:center";
-   d.innerHTML='<img src="art/cut/roadster2.webp?v=185" style="width:100%;max-width:340px;margin-bottom:8px;transform:scaleY(-1)"><div style="font-weight:800;font-size:16px">\u{1F6F8} TESLA ROADSTER ROCKET</div><div style="font-size:12.5px;color:var(--mut)">HOVER CLASS \u00b7 EASTER EGG TROPHY<br>Turbos: NONE \u00b7 ROCKET trim: 1 seat, invite-only \u00b7 0\u201360 target under 0.59s claimed \u00b7 Full-perimeter thrusters, 600L tank \u00b7 Top speed above 230 mph claimed \u00b7 Range 310\u2013320 mi est.<br>Trim ladder: Performance under 1.6s, no thrusters \u00b7 Thrust under 0.9s, rear thrusters 200L \u00b7 Rocket under 0.59s, 600L<br>Caught flying upside down \u00b7 caught '+(roadster.caughtOn||"")+'</div>';
+   d.innerHTML='<img src="art/cut/roadster2.webp?v=186" style="width:100%;max-width:340px;margin-bottom:8px;transform:scaleY(-1)"><div style="font-weight:800;font-size:16px">\u{1F6F8} TESLA ROADSTER ROCKET</div><div style="font-size:12.5px;color:var(--mut)">HOVER CLASS \u00b7 EASTER EGG TROPHY<br>Turbos: NONE \u00b7 ROCKET trim: 1 seat, invite-only \u00b7 0\u201360 target under 0.59s claimed \u00b7 Full-perimeter thrusters, 600L tank \u00b7 Top speed above 230 mph claimed \u00b7 Range 310\u2013320 mi est.<br>Trim ladder: Performance under 1.6s, no thrusters \u00b7 Thrust under 0.9s, rear thrusters 200L \u00b7 Rocket under 0.59s, 600L<br>Caught flying upside down \u00b7 caught '+(roadster.caughtOn||"")+'</div>';
    var anchor=el("starman-card")||g;
    anchor.parentNode.insertBefore(d,anchor.nextSibling);
   }
@@ -2997,10 +2998,10 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
     timers.push(setTimeout(function(){ if(phase!=="tree1") return;
      setDot("dtS2","#ffd97a"); // stage bulb: both lit = staged
      var m1=el("drag-msg"); if(m1) m1.innerHTML="STAGED \u2014 hold the needle in the green, launch on GREEN."; },2300));
-    timers.push(setTimeout(function(){ setDot("dt1","#f5a623"); phase="tree2"; try{ tone(440,440,0.09,"sine",0.05); }catch(e){} },2850));
-    timers.push(setTimeout(function(){ setDot("dt2","#f5a623"); phase="tree3"; try{ tone(440,440,0.09,"sine",0.05); }catch(e){} },3350));
-    timers.push(setTimeout(function(){ setDot("dt3","#f5a623"); phase="greenwait"; try{ tone(440,440,0.09,"sine",0.05); }catch(e){} },3850));
-    timers.push(setTimeout(function(){ greenAt=performance.now(); raceStart=greenAt; setDot("dtg","#37d67a"); el("drag-btn").textContent="\u{1F7E2} LAUNCH!"; timers.push(setTimeout(function(){ if(phase==="greenwait"&&greenAt){ autoLaunched=true; onTap(); } },2000)) /* v167 launch window 2.0s: human tap never beaten by auto-launch */; try{ tone(880,880,0.14,"sine",0.06); }catch(e){} },4350+Math.random()*400));
+    timers.push(setTimeout(function(){ setDot("dt1","#f5a623"); phase="tree2"; try{ tone(440,440,0.09,"sine",0.09); }catch(e){} },2850));
+    timers.push(setTimeout(function(){ setDot("dt2","#f5a623"); phase="tree3"; try{ tone(440,440,0.09,"sine",0.09); }catch(e){} },3350));
+    timers.push(setTimeout(function(){ setDot("dt3","#f5a623"); phase="greenwait"; try{ tone(440,440,0.09,"sine",0.09); }catch(e){} },3850));
+    timers.push(setTimeout(function(){ greenAt=performance.now(); raceStart=greenAt; setDot("dtg","#37d67a"); el("drag-btn").textContent="\u{1F7E2} LAUNCH!"; timers.push(setTimeout(function(){ if(phase==="greenwait"&&greenAt){ autoLaunched=true; onTap(); } },2000)) /* v167 launch window 2.0s: human tap never beaten by auto-launch */; try{ tone(880,880,0.14,"sine",0.11); }catch(e){} },4350+Math.random()*400));
     return;
    }
    if(phase==="burnout"){ lastBurnTap=performance.now(); burnHeat=Math.min(110,burnHeat+9); buzz(12); addTrauma(0.06); classMeter(); try{ if(window.__spoolSfx){ window.__spoolSfx.burnout(burnHeat); if(burnHeat>=65&&burnHeat<=88) window.__spoolSfx.sticky(); } }catch(e){} return; }
@@ -3425,7 +3426,8 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
  // ===== sound: tiny synthesized effects, no audio files, mute remembered =====
  var muted=false; try{ muted=JSON.parse(localStorage.getItem("spoolclub_muted")||"false"); }catch(e){}
  var AC=null;
- function actx(){ if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(AC&&AC.state==="suspended")AC.resume(); return AC; }
+ function actx(){ if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(AC&&(AC.state==="suspended"||AC.state==="interrupted")){ try{ var p=AC.resume(); if(p&&p.catch)p.catch(function(){}); }catch(e){} } return AC; }
+ window.__spoolRaceAudio={unlock:function(){ if(!muted) actx(); },state:function(){ return {muted:muted,ctxState:AC?AC.state:"none"}; }}; /* v186 central unlock reaches race engine ctx */
  function tone(f0,f1,dur,type,vol,delay){ if(muted)return; var c=actx(); if(!c)return; var t=c.currentTime+(delay||0); var o=c.createOscillator(), g=c.createGain(); o.type=type||"sine"; o.frequency.setValueAtTime(Math.max(f0,1),t); o.frequency.exponentialRampToValueAtTime(Math.max(f1,1),t+dur); g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol||0.1,t+0.03); g.gain.exponentialRampToValueAtTime(0.0001,t+dur); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+dur+0.05); }
  function spoolSound(){ tone(280,2400,0.7,"sawtooth",0.04); tone(560,3100,0.7,"sine",0.07); tone(1900,320,0.16,"sine",0.05,0.72); }
  function coinSound(){ tone(1318,1318,0.09,"square",0.045); tone(1760,1760,0.16,"square",0.045,0.09); }
@@ -3434,7 +3436,7 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
  var muteBtn=document.getElementById("mute-btn");
  function paintMute(){ muteBtn.textContent=muted?"🔇 Sound: Off":"🔊 Sound: On"; }
  paintMute();
- muteBtn.addEventListener("click",function(){ muted=!muted; try{ localStorage.setItem("spoolclub_muted",JSON.stringify(muted)); }catch(e){} paintMute(); if(!muted) blipSound(); });
+ muteBtn.addEventListener("click",function(){ muted=!muted; try{ localStorage.setItem("spoolclub_muted",JSON.stringify(muted)); }catch(e){} paintMute(); if(!muted){ try{ if(window.__spoolUnlockAudio)window.__spoolUnlockAudio(); }catch(e){} blipSound(); } });
 
 
 })();
@@ -3484,7 +3486,7 @@ body.race-result:not(.race-fs) #result-exit{display:block;align-self:flex-end}
 
 <script>
 // PWA: service worker + install prompt
-if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=185").then(function(r){r.update();}).catch(function(){}); }); }
+if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v=186").then(function(r){r.update();}).catch(function(){}); }); }
 var deferredPrompt = null;
 window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredPrompt = e; var b = document.getElementById("install-btn"); if (b) b.style.display = "inline-block"; });
 window.addEventListener("appinstalled", function(){ var b = document.getElementById("install-btn"); if (b) b.style.display = "none"; });
@@ -3496,16 +3498,16 @@ document.addEventListener("DOMContentLoaded", function(){
   if (isIOS && !standalone) { var h = document.getElementById("ios-hint"); if (h) h.style.display = "block"; }
 });
 </script>
-<script src="cloudsave.js?v=185"></script>
-<script src="leaderboard.js?v=185"></script>
-<script src="attract.js?v=185"></script>
-<script src="polish.js?v=185"></script>
-<script src="racefs.js?v=185"></script>
-<script src="xbox.js?v=185"></script>
-<script src="music.js?v=185"></script>
-<script src="sfx.js?v=185"></script>
-<script src="device.js?v=185"></script>
-<script src="store.js?v=185"></script>
-<script src="panel.js?v=185"></script>
+<script src="cloudsave.js?v=186"></script>
+<script src="leaderboard.js?v=186"></script>
+<script src="attract.js?v=186"></script>
+<script src="polish.js?v=186"></script>
+<script src="racefs.js?v=186"></script>
+<script src="xbox.js?v=186"></script>
+<script src="music.js?v=186"></script>
+<script src="sfx.js?v=186"></script>
+<script src="device.js?v=186"></script>
+<script src="store.js?v=186"></script>
+<script src="panel.js?v=186"></script>
 </body>
 </html>

@@ -1,4 +1,10 @@
-// Spool Club v129 — arcade racer music + attract sound.
+// Spool Club v186 — arcade racer music + attract sound + CENTRAL AUDIO UNLOCK.
+// v186 root cause (owner laptop, silent attract): unlock listeners were
+// bubble-phase on window, but the attract overlay stops propagation in
+// capture phase — TAP TO RACE never reached them, so music/attract cues
+// stayed locked forever. Unlock now runs window-CAPTURE (before the
+// overlay), retries resume on every gesture until running, unlocks the
+// race + sfx contexts too, and revs once as audible proof on attract tap.
 // 100% original synthesized WebAudio (chiptune/synthwave loop composed for
 // this game; no samples, no copyrighted material). Autoplay-policy
 // compliant: nothing sounds until the first user interaction unlocks the
@@ -18,7 +24,7 @@ function silenced(){ return musicMuted||globalMuted(); }
 var ctx=null, master=null, musicGain=null, unlocked=false, playing=false;
 var schedTimer=0, step=0, nextTime=0;
 var BPM=132, STEP_DUR=60/BPM/4;           // 16th notes
-var MUSIC_VOL=0.15, DUCK_VOL=0.045;       // balanced under engine (~0.05-0.10 + noise)
+var MUSIC_VOL=0.22, DUCK_VOL=0.06;       // balanced under engine (~0.05-0.10 + noise)
 var duckUntil=0;
 
 // Original progression: Am – F – C – G, one bar each, synthwave drive.
@@ -118,16 +124,23 @@ function scheduleStep(s,t){
 }
 function scheduler(){
   if(!playing||!ctx) return;
+  if(nextTime<ctx.currentTime-0.25) nextTime=ctx.currentTime+0.06; // v186 no catch-up burst after suspend
   var ahead=lowFx()?0.18:0.12;
   while(nextTime<ctx.currentTime+ahead){
     if(!silenced()) scheduleStep(step,nextTime);
     step=(step+1)%64; nextTime+=STEP_DUR;
   }
 }
+function resumeCtx(){
+  if(!ctx) return;
+  if(ctx.state==="suspended"||ctx.state==="interrupted"){
+    try{ var p=ctx.resume(); if(p&&p.catch)p.catch(function(){}); }catch(e){}
+  }
+}
 function startMusic(){
   if(playing||!unlocked||silenced()) return;
   if(!ensureCtx()) return;
-  if(ctx.state==="suspended") ctx.resume();
+  resumeCtx();
   playing=true; step=0; nextTime=ctx.currentTime+0.06;
   clearInterval(schedTimer);
   schedTimer=setInterval(scheduler,lowFx()?50:25);
@@ -153,7 +166,7 @@ function duck(ms){
 // tree ambers at 0.3/0.6/0.9, green 1.2, nitrous window rt 2.6-3.5.
 function attractCue(info){
   if(!unlocked||silenced()||!ensureCtx()) return false;
-  if(ctx.state==="suspended") ctx.resume();
+  resumeCtx();
   var scale=(info&&info.scale)||1;
   var t0=ctx.currentTime+0.05;
   var at=function(raceClock){ return t0+raceClock/scale; };
@@ -176,19 +189,38 @@ function attractCue(info){
 }
 
 // --- unlock on first interaction (autoplay policy) ---
+// v186: CAPTURE phase on window — runs before the attract overlay's
+// capture stopPropagation, so TAP TO RACE / any key / panel press all
+// unlock. Retryable: every gesture re-resumes until ctx is running
+// (a rejected resume no longer bricks sound for the session).
+var revved=false;
 function unlock(){
-  if(unlocked) return;
+  var first=!unlocked;
   unlocked=true;
-  if(ensureCtx()&&ctx.state==="suspended") ctx.resume();
+  ensureCtx(); resumeCtx();
+  try{ if(window.__spoolSfx&&window.__spoolSfx.unlock) window.__spoolSfx.unlock(); }catch(e){}
+  try{ if(window.__spoolRaceAudio&&window.__spoolRaceAudio.unlock) window.__spoolRaceAudio.unlock(); }catch(e){}
   startMusic();
   paintBtn();
+  // Audible proof on the attract tap: one engine rev + coin, once.
+  if(first&&!revved&&ctx&&!silenced()){
+    var at=document.getElementById("attract");
+    if(at&&at.style.display==="block"){
+      revved=true;
+      var t=ctx.currentTime+0.02;
+      osc("sawtooth",70,t,0.42,0.13,master,340);
+      osc("square",1318,t+0.30,0.09,0.05,master);
+      osc("square",1760,t+0.39,0.16,0.05,master);
+    }
+  }
 }
-["pointerdown","touchstart","mousedown","keydown"].forEach(function(ev){
-  window.addEventListener(ev,unlock,{passive:true});
+["pointerdown","touchstart","mousedown","keydown","click"].forEach(function(ev){
+  window.addEventListener(ev,unlock,{passive:true,capture:true});
 });
+window.__spoolUnlockAudio=unlock;
 document.addEventListener("visibilitychange",function(){
   if(document.hidden){ stopMusic(); if(ctx&&ctx.state==="running") ctx.suspend(); }
-  else if(unlocked){ if(ctx&&ctx.state==="suspended") ctx.resume(); startMusic(); }
+  else if(unlocked){ resumeCtx(); startMusic(); }
 });
 
 // --- music toggle button, beside the existing sound mute ---
@@ -208,20 +240,20 @@ function addBtn(){
     musicMuted=!musicMuted;
     try{ localStorage.setItem(MUSIC_KEY,JSON.stringify(musicMuted)); }catch(e){}
     paintBtn();
-    if(musicMuted) stopMusic(); else { unlocked=true; startMusic(); }
+    if(musicMuted) stopMusic(); else unlock();
   });
   mute.parentNode.insertBefore(btn,mute);
   paintBtn();
   // global mute also silences music live
   mute.addEventListener("click",function(){
-    setTimeout(function(){ if(globalMuted()) stopMusic(); else if(unlocked) startMusic(); },0);
+    setTimeout(function(){ if(globalMuted()) stopMusic(); else unlock(); },0);
   });
 }
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",addBtn);
 else addBtn();
 
 window.__spoolMusic={
-  version:129, unlock:unlock, duck:duck, attractCue:attractCue,
+  version:186, unlock:unlock, duck:duck, attractCue:attractCue,
   start:startMusic, stop:stopMusic,
   state:function(){ return {unlocked:unlocked,playing:playing,musicMuted:musicMuted,
     globalMuted:globalMuted(),ctxState:ctx?ctx.state:"none",
