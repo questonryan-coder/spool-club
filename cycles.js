@@ -63,7 +63,41 @@ function ttLaunch(){
  paintCard(true);
  try{ if(pb&&window.__spoolArcade&&window.__spoolArcade.chant) window.__spoolArcade.chant("win"); }catch(e){}
 }
-function cardHTML(){ return ttHTML(); }
+/* v236 DIAL-IN — call your ET like Dex. Closest call pays. */
+var STORE=/[?&](store|console|xbox)=1/.test(location.search||"")||/[?&]source=store/.test(location.search||"");
+function dialHTML(){
+ var d=S.dial||12.60;
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ffd23f">🎯 DIAL-IN CHALLENGE</div>'+
+ '<div class="cy-note">Dex \u201cDial-In\u201d Park style: call your ET before the race. Within 0.05s = <b>DEAD ON</b>'+(STORE?'':' +25 coins')+'; within 0.15s = close'+(STORE?'':' +10 coins')+'.</div>'+
+ '<div id="cy-dial-val" style="font-size:30px;font-weight:900;color:#ffd23f">'+Number(d).toFixed(2)+'s</div>'+
+ '<input type="range" id="cy-dial" min="7" max="20" step="0.01" value="'+d+'" aria-label="Dial-in ET seconds" style="width:min(420px,90%);accent-color:#ff2ea6;min-height:44px">'+
+ '<div class="cy-note">'+(S.dialArmed?'<b style="color:#37d67a">DIALED IN at '+Number(S.dialArmed).toFixed(2)+'s — go race!</b>':(S.dialLast||'Set it, arm it, race the Drag Strip.'))+'</div>'+
+ '<button type="button" class="cy-go" id="cy-arm">'+(S.dialArmed?'RE-ARM DIAL':'ARM MY DIAL')+'</button>';
+}
+function hookDial(){
+ if(!window.__spoolArcade||window.__spoolArcade.__cyHooked) return;
+ var orig=window.__spoolArcade.finish;
+ window.__spoolArcade.finish=function(run){
+  var note=orig(run)||"";
+  try{ if(run&&run.counts&&run.et>0&&S.dialArmed){
+   var diff=Math.abs(run.et-S.dialArmed), dial=S.dialArmed; S.dialArmed=0;
+   if(diff<=0.05){ if(!STORE&&window.__spoolCoins) window.__spoolCoins.add(25);
+     S.dialLast="🎯 DEAD ON! Dialed "+dial.toFixed(2)+", ran "+run.et.toFixed(2)+".";
+     note+="<br>🎯 <b>DIAL-IN DEAD ON!</b> Called "+dial.toFixed(2)+"s, ran "+run.et.toFixed(2)+"s"+(STORE?"":' — <b>+25 coins</b>')+". Dex is SWEATING.";
+     try{ if(window.__spoolArcade.chant) window.__spoolArcade.chant("win"); }catch(e){}
+   } else if(diff<=0.15){ if(!STORE&&window.__spoolCoins) window.__spoolCoins.add(10);
+     S.dialLast="🎯 Close! Dialed "+dial.toFixed(2)+", ran "+run.et.toFixed(2)+" ("+diff.toFixed(2)+" off).";
+     note+="<br>🎯 <b>DIAL-IN CLOSE</b> — "+diff.toFixed(2)+"s off your call"+(STORE?"":' — <b>+10 coins</b>')+".";
+   } else { S.dialLast="🎯 Dialed "+dial.toFixed(2)+", ran "+run.et.toFixed(2)+" ("+diff.toFixed(2)+" off). Run it back.";
+     note+="<br>🎯 Dial-in missed by "+diff.toFixed(2)+"s — call it tighter next pass."; }
+   save(); setTimeout(function(){paintCard(true);},60);
+  }}catch(e){}
+  return note;
+ };
+ window.__spoolArcade.__cyHooked=true;
+}
+hookDial(); setTimeout(hookDial,900);
+function cardHTML(){ return ttHTML()+dialHTML(); }
 function paintCard(force){
  var db=document.getElementById("drag-body"); if(!db) return;
  var card=document.getElementById("cy-card");
@@ -75,11 +109,16 @@ function paintCard(force){
  if(force||card.__html!==html){ card.__html=html; card.innerHTML=html;
    var a=card.querySelector("#cy-start"),b=card.querySelector("#cy-launch");
    if(a) a.addEventListener("click",ttStart);
-   if(b) b.addEventListener("click",ttLaunch); }
+   if(b) b.addEventListener("click",ttLaunch);
+   var sl=card.querySelector("#cy-dial"),arm=card.querySelector("#cy-arm");
+   if(sl) sl.addEventListener("input",function(){ S.dial=+sl.value; save();
+     var v=document.getElementById("cy-dial-val"); if(v) v.textContent=Number(S.dial).toFixed(2)+"s"; });
+   if(arm) arm.addEventListener("click",function(){ S.dialArmed=+(S.dial||12.60); save(); paintCard(true);
+     var db=document.getElementById("drag-body"); if(db) db.scrollIntoView({behavior:"smooth",block:"start"}); }); }
 }
 var raf=0;
 function soon(){ if(raf) return; raf=requestAnimationFrame(function(){ raf=0; paintCard(false); }); }
 if(window.MutationObserver) new MutationObserver(soon).observe(document.body,{childList:true,subtree:false});
 paintCard(false); setTimeout(function(){paintCard(false);},800);
-window.__spoolCycles={version:235,state:function(){return JSON.parse(JSON.stringify(S));}};
+window.__spoolCycles={version:236,state:function(){return JSON.parse(JSON.stringify(S));}};
 })();
