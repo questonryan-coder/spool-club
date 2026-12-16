@@ -21,7 +21,7 @@ var css=[
 "body.race-result #cab-panel::before{content:'SHIFT = RACE AGAIN'}",
 ".cab-black{background:radial-gradient(circle at 38% 30%,#5a6474,#232833 55%,#0a0d13);color:#fff}",
 ".cab-lab.black{color:#dfe8f5}",
-"#cab-panel::after{content:'';position:absolute;inset:7px;border:1px solid rgba(245,197,66,.22);border-radius:14px;pointer-events:none}",
+"#cab-panel::after{content:'';position:absolute;inset:7px;border:1px solid rgba(245,198,66,.22);border-radius:14px;pointer-events:none}",
 ".cab-col{display:contents}",
 ".cab-unit{display:flex;flex-direction:column;align-items:center;gap:5px;pointer-events:auto;position:relative;z-index:1}",
 ".cab-btn{width:var(--cab-btn,clamp(60px,16vw,92px));height:var(--cab-btn,clamp(60px,16vw,92px));border-radius:50%;border:0;cursor:pointer;position:relative;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;box-shadow:0 0 0 5px #111,0 0 0 7px #2c2c2c,0 10px 22px rgba(0,0,0,.65),inset 0 -10px 14px rgba(0,0,0,.4),inset 0 8px 12px rgba(255,255,255,.5);transition:transform .05s,box-shadow .05s;font-size:clamp(20px,5vw,30px);font-weight:900}",
@@ -93,5 +93,5 @@ function cabInview(){
 window.addEventListener("scroll",cabInview,{passive:true});
 window.addEventListener("resize",cabInview);
 setInterval(cabInview,250);cabInview();
-window.__spoolPanel={version:197};
+window.__spoolPanel={version:198};
 })();

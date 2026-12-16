@@ -18,7 +18,7 @@
 // codes (SCG1) and board entries stay valid; submissions tag phys:2.
 (function(root){
 "use strict";
-var PHYS_VERSION=2;
+var PHYS_VERSION=3; /* v198 per-machine profiles */
 
 // Per-class profile. vk: power-falloff speed (m/s). kd: aero drag coeff.
 // trac: traction cap m/s^2 at rest; wt: weight-transfer/downforce growth
@@ -50,6 +50,31 @@ var DIMS={
 };
 function clsOf(c){ if(!c) return "car"; return c.cls||(c.bike?"bike":(c.kart?"kart":"car")); }
 function profile(c){ return CLASS[clsOf(c)]||CLASS.car; }
+// v198 PER-MACHINE physics: grip/wheelie/shift/nitrous/aero/powerband derived
+// from the machine's own hp, weight, top speed, drivetrain + engine character.
+// machine() solver re-anchors 0-60 + quarter ET, so balance/ghosts hold while
+// HOW each machine launches, shifts, sprays and pulls top-end differs.
+function machineProfile(c){
+ var base=profile(c), p={}, k; for(k in base) p[k]=base[k];
+ if(!c||!c.hp) { p.grip=1;p.wheelie=1;p.shift=1;p.nos=1; return p; }
+ var wt=c.wt||3200, pw=c.hp/(wt/1000);              // hp per tonne
+ var pwN=Math.max(0.35,Math.min(2.6,pw/320));        // 320hp/t = 1.0
+ var eng=String(c.engine||"").toLowerCase();
+ var turbo=/turbo/.test(eng), rotary=/rotary/.test(eng), blown=/supercharg|blower/.test(eng);
+ var ev=/electric|motor|thruster/.test(eng)||c.thruster;
+ p.grip=Math.max(0.72,Math.min(1.38,(c.awd?1.22:1)*(c.bike?0.82:1)*(0.88+0.14*Math.min(1.6,pwN))));
+ p.wheelie=Math.max(0.25,Math.min(1.9,(c.bike?1.8:(c.awd||ev?0.35:0.75+0.45*pwN))*(wt<2600?1.15:1)));
+ p.shift=Math.max(0.7,Math.min(1.35,ev?1.3:(rotary?1.25:(turbo?0.88:(blown?1.05:1.0)))));
+ p.nos=Math.max(0.7,Math.min(1.4,ev?0.75:(turbo?1.25:(blown?1.15:1.0))));
+ p.trac=base.trac*p.grip;
+ p.wt=base.wt*(0.7+0.5*Math.min(1.5,pwN));
+ p.kd=base.kd*Math.max(0.55,Math.min(1.7,190/Math.max(90,c.top||150))); // slippery top-end cars
+ p.pb=base.pb*(rotary?1.8:(turbo?1.5:(ev?0.3:1)));
+ p.nosRamp=base.nosRamp*(turbo?0.75:(ev?1.6:1));
+ p.launchTau=base.launchTau*Math.max(0.6,Math.min(1.8,wt/3200))*(ev?0.5:1);
+ p.launchSoft=Math.max(0.03,Math.min(0.65,base.launchSoft*(2-p.grip)));
+ return p;
+}
 
 // True relative scale, compressed for playability: display width factor
 // vs a 4.6 m car, exponent 0.55, clamped so a train reads huge and a kart
@@ -141,7 +166,7 @@ function legacyET(zero,top,dist){ var A0=legacySolve(zero,top),cap=top*0.44704,v
 // while traction/drag/powerband/launch shape the run between anchors.
 var _machCache={};
 function machine(zero,top,car){
- var base=profile(car), key=clsOf(car)+"|"+zero+"|"+top;
+ var base=machineProfile(car), key=(car&&car.id||clsOf(car))+"|"+zero+"|"+top+"|"+(car&&car.hp)+"|"+(car&&car.wt);
  if(_machCache[key]) return _machCache[key];
  if(top*0.44704<26.8){ var sp={}; for(var kk in base) sp[kk]=base[kk]; sp.vk=26; sp.kd=0.00018; sp.trac=999; sp.launchSoft=0; sp.pb=0; var sA=legacySolve(zero,top); _machCache[key]={A0:sA,prof:sp,vkScale:1,et:simTo(sA,top,1,402.34,0,sp).t,target:legacyET(zero,top,402.34)}; return _machCache[key]; }
  var target=legacyET(zero,top,402.34), lo=0.08, hi=3.2, best=null;
@@ -156,7 +181,7 @@ function machine(zero,top,car){
  _machCache[key]=best; return best;
 }
 var api={version:131,PHYS_VERSION:PHYS_VERSION,CLASS:CLASS,clsOf:clsOf,profile:profile,
- scaleOf:scaleOf,powerband:powerband,gearAt:gearAt,accelAt:accelAt,
+ scaleOf:scaleOf,machineProfile:machineProfile,powerband:powerband,gearAt:gearAt,accelAt:accelAt,
  boostFactor:boostFactor,simTo:simTo,solveA0:solveA0,machine:machine,legacyET:legacyET,STEP:1/240};
 if(typeof module!=="undefined"&&module.exports) module.exports=api;
 root.__spoolPhys=api;
