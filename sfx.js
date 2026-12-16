@@ -55,7 +55,7 @@ function noise(dur,peak,ftype,f0,f1,delay,q){
  return true;
 }
 var S={
- version:186,
+ version:224,
  unlock:function(){ var c=ensure(); return c?c.state:"none"; },
  // menu click: short filtered tick, throttled so mash-clicks stay classy
  click:function(){
@@ -63,7 +63,7 @@ var S={
   return tone("square",1250,900,0.045,0.028)&&noise(0.03,0.015,"highpass",4000,4000,0);
  },
  coin:function(){ return tone("square",1318,1318,0.09,0.05)&&tone("square",1760,1760,0.18,0.05,0.09)&&tone("sine",2637,2637,0.22,0.025,0.09); },
- unlock:function(){
+ fanfare:function(){ /* v224 was duplicate unlock: every gesture played arpeggio */
   var ok=tone("square",523,523,0.12,0.055);
   tone("square",659,659,0.12,0.055,0.11); tone("square",784,784,0.14,0.055,0.22);
   tone("square",1046,1046,0.34,0.06,0.34); tone("sine",1568,2093,0.4,0.03,0.34);
@@ -123,7 +123,7 @@ var S={
   return tone("sine",900+p*22,1500+p*30,0.26,0.016+0.00025*p)&&
          noise(0.22,0.012,"bandpass",2600+p*30,3400+p*36,0,5);
  },
- state:function(){ return {muted:muted(),ctxState:ctx?ctx.state:"none",heartbeat:!!heartTimer}; }
+ state:function(){ return {muted:muted(),ctxState:ctx?ctx.state:"none",heartbeat:!!heartTimer,version:224}; }
 };
 // Menu clicks: every button except the race controls (they have their own
 // engine/shift/nitrous voices) gets the tick. Capture phase, passive.

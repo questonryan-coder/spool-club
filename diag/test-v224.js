@@ -1,0 +1,11 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>c?p++:(f++,console.log('FAIL',n));
+const sfx=fs.readFileSync('sfx.js','utf8'),sr=fs.readFileSync('showroom.js','utf8'),pa=fs.readFileSync('panel.js','utf8'),at=fs.readFileSync('attract.js','utf8'),h=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
+ok((sfx.match(/ unlock:function/g)||[]).length===1,'sfx unlock once');
+ok(sfx.includes('fanfare:function'),'fanfare renamed');
+ok(sr.includes('prefers-reduced-motion')&&sr.includes('IntersectionObserver'),'showroom motion/perf');
+ok(sr.includes('aria-valuemax="360"'),'showroom slider aria');
+ok(!pa.includes('setInterval(cabInview'),'panel no interval');
+ok(at.includes('proof:function')&&at.includes('sound chip truth'),'attract proof');
+ok(h.includes('mute silences engine'),'mute engine');
+ok(h.includes('panel.js?v=224')&&h.includes('attract.js?v=224'),'script versions');
+console.log(`test-v224 ${p}/${p+f}`);process.exit(f?1:0);

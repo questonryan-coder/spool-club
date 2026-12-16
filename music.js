@@ -253,7 +253,7 @@ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded"
 else addBtn();
 
 window.__spoolMusic={
-  version:186, unlock:unlock, duck:duck, attractCue:attractCue,
+  version:224, unlock:unlock, duck:duck, attractCue:attractCue,
   start:startMusic, stop:stopMusic,
   state:function(){ return {unlocked:unlocked,playing:playing,musicMuted:musicMuted,
     globalMuted:globalMuted(),ctxState:ctx?ctx.state:"none",

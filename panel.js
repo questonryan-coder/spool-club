@@ -79,7 +79,7 @@ function select(dir){
 }
 var actions=[function(){select(-1);},function(){select(1);},function(){press("drag-btn");},function(){press("nos-btn");}];
 btns.forEach(function(b,i){
- b.addEventListener("pointerdown",function(e){e.preventDefault();if(b.__held)return;b.__held=true;b.__pointerFired=true;click();actions[i]();}); /* v205 hold = one press */
+ b.addEventListener("pointerdown",function(e){e.preventDefault();try{b.focus({preventScroll:true});}catch(_){}if(b.__held)return;b.__held=true;b.__pointerFired=true;click();actions[i]();}); /* v205 hold = one press */
  ["pointerup","pointercancel","pointerleave"].forEach(function(t){b.addEventListener(t,function(){b.__held=false;});});
  b.addEventListener("click",function(e){e.preventDefault();if(b.__pointerFired){b.__pointerFired=false;return;}click();actions[i]();});
 });
@@ -94,8 +94,10 @@ function cabInview(){
  document.body.classList.toggle("drag-inview",inview); /* v162 dock hidden whenever drag deck on screen: STAGE IT + bottom nav clear pre-race */
  document.body.classList.toggle("cab-inview",inview&&document.body.classList.contains("race-result"));
 }
-window.addEventListener("scroll",cabInview,{passive:true});
-window.addEventListener("resize",cabInview);
-setInterval(cabInview,250);cabInview();
-window.__spoolPanel={version:220};
+var cabRaf=0;function cabSoon(){if(cabRaf)return;cabRaf=requestAnimationFrame(function(){cabRaf=0;cabInview();});} /* v224 no forever interval */
+window.addEventListener("scroll",cabSoon,{passive:true});
+window.addEventListener("resize",cabSoon);
+if(window.MutationObserver)new MutationObserver(cabSoon).observe(document.body,{attributes:true,attributeFilter:["class"]});
+cabInview();
+window.__spoolPanel={version:224};
 })();
