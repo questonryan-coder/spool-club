@@ -1,0 +1,85 @@
+// Spool Club CYCLES — analyze/improve/upgrade loop (owner 2026-12-16).
+// Side-view arcade, pink-slip concept direction. Additive only.
+(function(){
+"use strict";
+var KEY="spoolclub_cycles_v1";
+function load(){ try{ var s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&typeof s==="object") return s; }catch(e){}
+ return {}; }
+var S=load(); function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+var css=[
+"#cy-card{margin:0 0 12px;background:linear-gradient(180deg,#0a1626,#050a14);border:2px solid #37e6ff;border-radius:16px;padding:14px;box-shadow:0 0 22px rgba(55,230,255,.3);color:#e8ecf1;text-align:center}",
+"#cy-card .cy-h{font-weight:900;font-style:italic;font-size:clamp(19px,5vw,26px);color:#37e6ff;text-shadow:0 0 14px rgba(55,230,255,.8),0 2px 0 #000}",
+"#cy-card .cy-note{color:#9fb0c3;font-size:13px;margin:6px 0}",
+"#cy-card button{min-height:48px;padding:0 18px;border-radius:999px;font-weight:900;font-size:15px;cursor:pointer;border:2px solid #37e6ff;background:#0a1622;color:#37e6ff;margin:4px}",
+"#cy-card button.cy-go{border-color:#ff2ea6;background:linear-gradient(180deg,#ff2ea6,#b3006b);color:#fff}",
+"#cy-card button:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}",
+".cy-tree{display:flex;gap:10px;justify-content:center;margin:10px 0}",
+".cy-bulb{width:34px;height:34px;border-radius:50%;background:#1a2233;border:3px solid #2a3342}",
+".cy-bulb.amber{background:#ffb300;box-shadow:0 0 22px #ffb300}",
+".cy-bulb.green{background:#37d67a;box-shadow:0 0 26px #37d67a}",
+".cy-bulb.red{background:#ff3b30;box-shadow:0 0 26px #ff3b30}",
+"#cy-rt{font-size:clamp(22px,6vw,34px);font-weight:900;font-style:italic;color:#ffd23f;text-shadow:0 2px 0 #000;min-height:40px}",
+"@media(prefers-reduced-motion:reduce){#cy-card *{animation:none!important;transition:none!important}}"
+].join("\n");
+var st=document.createElement("style"); st.textContent=css; document.head.appendChild(st);
+
+/* v235 TREE TRAINER — practice the holeshot between races.
+   Amber-amber-amber-GREEN, tap as fast as you can. Best RT kept. */
+var tt={phase:"idle",t0:0,timers:[]};
+function ttHTML(){
+ var best=S.bestRT?("Best reaction: <b style='color:#ffd23f'>"+S.bestRT.toFixed(3)+"s</b>"+(S.bestRT<0.15?" — PRO TREE MATERIAL! 🔥":S.bestRT<0.25?" — sharp!":"")):"No time yet — set one, champ.";
+ return '<div class="cy-h">🚦 TREE TRAINER</div>'+
+ '<div class="cy-note">Holeshots win pink slips. Watch the ambers, smash LAUNCH on GREEN. Jump early = red light.</div>'+
+ '<div class="cy-tree"><span class="cy-bulb" id="cy-b0"></span><span class="cy-bulb" id="cy-b1"></span><span class="cy-bulb" id="cy-b2"></span><span class="cy-bulb" id="cy-bg"></span></div>'+
+ '<div id="cy-rt" aria-live="polite">'+(tt.msg||"READY?")+'</div>'+
+ '<div class="cy-note">'+best+(S.ttPlays?" · "+S.ttPlays+" tries":"")+'</div>'+
+ '<button type="button" class="cy-go" id="cy-start">START THE TREE</button>'+
+ '<button type="button" id="cy-launch">🚀 LAUNCH!</button>';
+}
+function bulbs(cls){ [0,1,2].forEach(function(i){ var b=document.getElementById("cy-b"+i); if(b) b.className="cy-bulb"+(cls[i]?" "+cls[i]:""); });
+ var g=document.getElementById("cy-bg"); if(g) g.className="cy-bulb"+(cls[3]?" "+cls[3]:""); }
+function ttClear(){ tt.timers.forEach(clearTimeout); tt.timers=[]; }
+function ttStart(){
+ ttClear(); tt.phase="staging"; tt.msg="STAGED… watch the ambers 👀"; paintCard(true);
+ var gap=450+Math.random()*250;
+ [0,1,2].forEach(function(i){ tt.timers.push(setTimeout(function(){
+   var c=["","","",""]; for(var j=0;j<=i;j++) c[j]="amber"; bulbs(c);
+   try{ if(window.__spoolSfx&&window.__spoolSfx.beep) window.__spoolSfx.beep(440); }catch(e){}
+ },600+i*gap)); });
+ tt.timers.push(setTimeout(function(){
+   tt.phase="green"; tt.t0=performance.now(); bulbs(["amber","amber","amber","green"]);
+   var rt=document.getElementById("cy-rt"); if(rt) rt.textContent="GREEN! GO GO GO!!!";
+   try{ if(window.__spoolSfx&&window.__spoolSfx.beep) window.__spoolSfx.beep(880); }catch(e){}
+ },600+3*gap));
+}
+function ttLaunch(){
+ if(tt.phase==="staging"){ ttClear(); tt.phase="idle"; tt.msg="🔴 RED LIGHT! You jumped. Ricky is laughing.";
+   bulbs(["red","red","red","red"]); S.ttPlays=(S.ttPlays||0)+1; save(); setTimeout(function(){paintCard(true);},900); return; }
+ if(tt.phase!=="green") return;
+ var rt=(performance.now()-tt.t0)/1000; tt.phase="idle"; S.ttPlays=(S.ttPlays||0)+1;
+ var pb=!S.bestRT||rt<S.bestRT; if(pb) S.bestRT=Math.round(rt*1000)/1000; save();
+ tt.msg="⚡ "+rt.toFixed(3)+"s"+(pb?" — NEW BEST! 🏆":rt<0.15?" — PRO! 🔥":rt<0.25?" — sharp!":" — again, faster!");
+ paintCard(true);
+ try{ if(pb&&window.__spoolArcade&&window.__spoolArcade.chant) window.__spoolArcade.chant("win"); }catch(e){}
+}
+function cardHTML(){ return ttHTML(); }
+function paintCard(force){
+ var db=document.getElementById("drag-body"); if(!db) return;
+ var card=document.getElementById("cy-card");
+ if(!card){ card=document.createElement("div"); card.id="cy-card"; card.setAttribute("aria-label","Tree Trainer");
+   var ps=document.getElementById("ps-card");
+   if(ps&&ps.parentNode) ps.parentNode.insertBefore(card,ps.nextSibling);
+   else db.parentNode.insertBefore(card,db); }
+ var html=cardHTML();
+ if(force||card.__html!==html){ card.__html=html; card.innerHTML=html;
+   var a=card.querySelector("#cy-start"),b=card.querySelector("#cy-launch");
+   if(a) a.addEventListener("click",ttStart);
+   if(b) b.addEventListener("click",ttLaunch); }
+}
+var raf=0;
+function soon(){ if(raf) return; raf=requestAnimationFrame(function(){ raf=0; paintCard(false); }); }
+if(window.MutationObserver) new MutationObserver(soon).observe(document.body,{childList:true,subtree:false});
+paintCard(false); setTimeout(function(){paintCard(false);},800);
+window.__spoolCycles={version:235,state:function(){return JSON.parse(JSON.stringify(S));}};
+})();
