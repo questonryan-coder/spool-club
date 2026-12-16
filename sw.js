@@ -1,6 +1,6 @@
 // Spool Club service worker — fresh drops daily, media cached for speed and offline.
-const CACHE = 'spoolclub-v199';
-const SHELL = ['./', './index.html', './cars.js?v=199', './cloudsave.js?v=199', './leaderboard.js?v=199', './attract.js?v=199', './polish.js?v=199', './racefs.js?v=199', './xbox.js?v=199', './music.js?v=199', './physics.js?v=199', './sfx.js?v=199', './device.js?v=199', './store.js?v=199', './panel.js?v=199', './showroom.js?v=199', './watch.html', './privacy.html', './terms.html', './art/qr-spoolclub.png', './manifest.webmanifest',
+const CACHE = 'spoolclub-v200';
+const SHELL = ['./', './index.html', './cars.js?v=200', './cloudsave.js?v=200', './leaderboard.js?v=200', './attract.js?v=200', './polish.js?v=200', './racefs.js?v=200', './xbox.js?v=200', './music.js?v=200', './physics.js?v=200', './sfx.js?v=200', './device.js?v=200', './store.js?v=200', './panel.js?v=200', './showroom.js?v=200', './watch.html', './privacy.html', './terms.html', './art/qr-spoolclub.png', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/icon-144.png', './art/hero.jpg'];
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(SHELL); }).then(function(){ return self.skipWaiting(); }));
