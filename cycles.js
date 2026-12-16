@@ -7,7 +7,7 @@ function load(){ try{ var s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&
  return {}; }
 var S=load(); try{ if(!sessionStorage.getItem("cy_sess_start")) sessionStorage.setItem("cy_sess_start",Date.now()); }catch(e){}
 /* v447 STATE SANITIZE — corrupt/legacy entries never poison stats with NaN */
-(function(){ if(Array.isArray(S.passLog)) S.passLog=S.passLog.filter(function(r){return r&&isFinite(r.et)&&r.et>2&&r.et<60;}).map(function(r){r.et=+r.et;r.mph=isFinite(r.mph)?Math.max(0,Math.min(400,+r.mph)):0;r.win=!!r.win;return r;}).slice(0,30); else if(S.passLog) S.passLog=[];
+(function(){ if(Array.isArray(S.passLog)) S.passLog=S.passLog.filter(function(r){return r&&isFinite(r.et)&&r.et>2&&r.et<60;}).map(function(r){r.et=+r.et;r.mph=isFinite(r.mph)?Math.max(0,Math.min(400,+r.mph)):0;r.win=!!r.win;return r;}).slice(0,60); else if(S.passLog) S.passLog=[];
  if(S.rivalry&&typeof S.rivalry==="object") Object.keys(S.rivalry).forEach(function(k){var r=S.rivalry[k]; if(!r||!isFinite(r.w)||!isFinite(r.l)) delete S.rivalry[k]; else {r.w=Math.max(0,r.w|0);r.l=Math.max(0,r.l|0);}});
  if(S.raceDays&&typeof S.raceDays==="object") Object.keys(S.raceDays).forEach(function(k){ if(!isFinite(S.raceDays[k])||S.raceDays[k]<0) delete S.raceDays[k]; });
  if(S.life&&(!isFinite(S.life.races)||S.life.races<0)) delete S.life; })();
@@ -302,7 +302,7 @@ function loop5HTML(){ return '<div class="cy-note" style="margin-top:10px">♾�
 /* v245 PASS LOG — last six slips + consistency, because brackets are won on repeatability */
 function passLogHTML(){
  var log=S.passLog||[];
- if(!log.length) return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#37e6ff">🧾 PASS LOG</div><div class="cy-note">Your last 30 passes land here (latest 10 shown). Consistency wins brackets.</div>';
+ if(!log.length) return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#37e6ff">🧾 PASS LOG</div><div class="cy-note">Your last 60 passes land here (latest 10 shown). Consistency wins brackets.</div>';
  var ets=log.map(function(r){return r.et;}), avg=ets.reduce(function(a,b){return a+b;},0)/ets.length;
  var sd=Math.sqrt(ets.reduce(function(a,b){return a+(b-avg)*(b-avg);},0)/ets.length);
  var filt=S.logFilter||'all', q=String(S.logQuery||'').toLowerCase(), shown=log.filter(function(r){return (filt==='all'||(filt==='win'?r.win:!r.win))&&(!q||String(r.car||'').toLowerCase().indexOf(q)>=0||String(r.rival||'').toLowerCase().indexOf(q)>=0);}); if(S.logSort==='fast')shown=shown.slice().sort(function(a,b){return a.et-b.et;}); else if(S.logSort==='trap')shown=shown.slice().sort(function(a,b){return (b.mph||0)-(a.mph||0);}); var rows=shown.slice(0,10).map(function(r){return '<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 2px;border-top:1px solid rgba(127,150,180,.25)"><span>'+(r.win?'🏆 WIN':'💨 LOSS')+' · '+esc(r.car||'Your car')+'</span><b>'+Number(r.et).toFixed(2)+'s @ '+Math.round(r.mph||0)+' mph</b></div>';}).join("");
@@ -325,7 +325,7 @@ function hookPassLog(){
  window.__spoolArcade.finish=function(run){
   var note=orig(run)||"";
   try{ if(run&&run.counts&&run.et>0){
-   seedLifetime(); S.passLog=S.passLog||[]; S.passLog.unshift({ts:Date.now(),win:!!run.win,et:Math.round(run.et*100)/100,mph:run.mph||0,car:run.car||"",rival:run.rival||""}); S.passLog=S.passLog.slice(0,30); recordLife(S.passLog[0]);
+   seedLifetime(); S.passLog=S.passLog||[]; S.passLog.unshift({ts:Date.now(),win:!!run.win,et:Math.round(run.et*100)/100,mph:run.mph||0,car:run.car||"",rival:run.rival||""}); S.passLog=S.passLog.slice(0,60); recordLife(S.passLog[0]);
    if(run.rival){ S.rivalry=S.rivalry||{}; var r=S.rivalry[run.rival]=S.rivalry[run.rival]||{w:0,l:0}; if(run.win)r.w++; else r.l++;
      note+="<br>⚔️ Rivalry vs <b>"+esc(run.rival)+"</b>: "+r.w+"W – "+r.l+"L"+(r.w===r.l?" — dead even. One more settles it.":""); }
    try{ var sn=(+sessionStorage.getItem("cy_sess_races")||0)+1; sessionStorage.setItem("cy_sess_races",sn); var swk=run.win?"cy_sess_wins":"cy_sess_losses"; sessionStorage.setItem(swk,(+sessionStorage.getItem(swk)||0)+1); var sb=+sessionStorage.getItem("cy_sess_best")||0; if(!sb||run.et<sb)sessionStorage.setItem("cy_sess_best",run.et); }catch(e){} S.raceDays=S.raceDays||{}; var dk=dayKey(); S.raceDays[dk]=(S.raceDays[dk]||0)+1; save(); setTimeout(function(){paintCard(true);},80);
@@ -676,7 +676,7 @@ function focusHTML(){ return '<hr style="border-color:#1c2a3d;margin:14px 0"><di
 function keysHTML(){ return '<div class="cy-note">⌨️ Keys: <b>C</b> compact · <b>F</b> focus · <b>D</b> deep stats · <b>T</b> tonight\'s look · <b>H</b> high contrast · <b>M</b> motion · <b>+</b> text size</div>'; }
 /* v287 EXPORT LOG — your slips, copyable */
 function exportHTML(){ if(!(S.passLog||[]).length) return "";
- return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#37e6ff">💾 EXPORT LOG</div><div class="cy-note">Copy your last 30 slips as text.</div><button type="button" id="cy-export">COPY PASS LOG</button><button type="button" id="cy-csv">⬇️ DOWNLOAD CSV</button><div class="cy-note" id="cy-export-msg" aria-live="polite"></div>'; }
+ return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#37e6ff">💾 EXPORT LOG</div><div class="cy-note">Copy your last 60 slips as text.</div><button type="button" id="cy-export">COPY PASS LOG</button><button type="button" id="cy-csv">⬇️ DOWNLOAD CSV</button><div class="cy-note" id="cy-export-msg" aria-live="polite"></div>'; }
 function exportText(){ seedLifetime(); return "SPOOL CLUB PASS LOG — lifetime "+((S.life&&S.life.races)||0)+" races, "+((S.life&&S.life.wins)||0)+" wins\n"+(S.passLog||[]).map(function(r){return (r.win?"WIN":"LOSS")+" "+Number(r.et).toFixed(2)+"s @ "+Math.round(r.mph||0)+" mph — "+(r.car||"car")+(r.rival?" vs "+r.rival:"");}).join("\n")+(S.dialTries?"\nDial: "+(S.dialDead||0)+" dead-on, "+(S.dialClose||0)+" close of "+S.dialTries:"")+(S.dailyGoal?"\nDaily goal: "+((S.raceDays||{})[dayKey()]||0)+"/"+S.dailyGoal:"")+(S.etTarget?"\nET target: "+Number(S.etTarget).toFixed(2)+"s":"")+"\nspoolclubcars.com"; }
 /* v288 RESET CLUBHOUSE — two-tap, cycles state only, garage untouched */
 function resetHTML(){ var has=false; try{has=!!localStorage.getItem(KEY+"_backup");}catch(e){}
@@ -1229,7 +1229,7 @@ function themeWeekHTML(){ var wk=Math.floor(Date.now()/604800000),t=THEMES[wk%TH
 function readinessText(){ return "SPOOL CLUB READY — "+(S.bestRT?"RT "+Number(S.bestRT).toFixed(3)+"s":"no RT yet")+(S.dialArmed?" · dial "+Number(S.dialArmed).toFixed(2)+"s":"")+(S.callout?" · callout "+S.callout:"")+"\nspoolclubcars.com"; }
 function importLogData(data){ var rows=Array.isArray(data)?data:(data&&Array.isArray(data.passLog)?data.passLog:null); if(!rows) return -1;
  var clean=rows.filter(function(r){return r&&isFinite(r.et)&&r.et>2&&r.et<60;}).map(function(r){return {ts:+r.ts||Date.now(),win:!!r.win,et:Math.round(+r.et*100)/100,mph:Math.max(0,Math.min(400,+r.mph||0)),car:String(r.car||"").slice(0,60),rival:String(r.rival||"").slice(0,60)};});
- S.passLog=clean.concat(S.passLog||[]).sort(function(a,b){return (b.ts||0)-(a.ts||0);}).slice(0,30); save(); return clean.length; }
+ S.passLog=clean.concat(S.passLog||[]).sort(function(a,b){return (b.ts||0)-(a.ts||0);}).slice(0,60); save(); return clean.length; }
 function batch517HTML(){ return storageHTML()+keysHelpHTML()+goalEtaHTML()+pbAgeHTML()+closestRivalHTML()+winningCarHTML()+themeWeekHTML()+
  '<button type="button" id="cy-backup">⬇️ DOWNLOAD BACKUP</button><button type="button" id="cy-import-btn">⬆️ IMPORT LOG JSON</button><input type="file" id="cy-import" accept="application/json,.json" aria-label="Import pass log JSON" style="display:none">'+
  '<button type="button" id="cy-readycopy">COPY READINESS</button><button type="button" id="cy-keyshelp">⌨️ KEYS HELP</button><button type="button" id="cy-print">🖨️ PRINT CLUBHOUSE</button>'+
@@ -1957,7 +1957,7 @@ function pbProgHTML(){ var t=pbProgression(),body;
  if(!t) body='<div class="cy-note">Log two passes and this card charts every time you lowered your own best — car, date, and the size of each bite.</div>';
  else { var rows=t.steps.slice(-4).map(function(s){ return '<div class="cy-note">'+(s.gain?'⬇️ <b>'+s.et.toFixed(2)+'s</b> (−'+s.gain.toFixed(2)+'s)':'🏁 <b>'+s.et.toFixed(2)+'s</b> first mark')+' · '+esc(s.car)+(s.ts?' · '+new Date(s.ts).toLocaleDateString():'')+'</div>'; }).join("");
   body='<div class="cy-note">From <b>'+t.first.toFixed(2)+'s</b> to <b>'+t.best.toFixed(2)+'s</b> — <b>'+t.gain.toFixed(2)+'s</b> found across '+t.n+' logged passes.</div>'+rows+
-  '<div class="cy-note"><b>'+t.verdict+'</b></div><div class="cy-note">Scope: last 30 logged passes only — older PBs live in your lifetime best.</div>'; }
+  '<div class="cy-note"><b>'+t.verdict+'</b></div><div class="cy-note">Scope: last 60 logged passes only — older PBs live in your lifetime best.</div>'; }
  return '<hr style="border-color:#37d67a;margin:14px 0"><div class="cy-h" style="color:#37d67a">📉 PB PROGRESSION</div>'+body+
  '<button type="button" id="cy-pbprog-copy">COPY PB PROGRESSION</button>'+
  '<button type="button" class="cy-go" id="cy-pbprog-race">🏁 LOWER THE MARK</button>'+
@@ -2053,7 +2053,7 @@ function carConsText(){ var t=carConsistency();
 function carConsHTML(){ var t=carConsistency(),body;
  if(!t) body='<div class="cy-note">Log two or more passes in the same car and this card finds your bracket weapon — the ride that repeats its ET.</div>';
  else body=t.rows.map(function(r){ return '<div class="cy-note">🏎️ <b>'+esc(r.car)+'</b> — ±'+r.sd.toFixed(2)+'s over '+r.n+' passes · avg '+r.avg.toFixed(2)+'s · best '+r.best.toFixed(2)+'s · '+r.wins+'-'+(r.n-r.wins)+'</div>'; }).join("")+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: last 30 logged passes, cars with 2+ passes only.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: last 60 logged passes, cars with 2+ passes only.</div>';
  return '<hr style="border-color:#4da3ff;margin:14px 0"><div class="cy-h" style="color:#4da3ff">🎯 CAR CONSISTENCY</div>'+body+
  '<button type="button" id="cy-carcons-copy">COPY CAR CONSISTENCY</button>'+
  '<button type="button" class="cy-go" id="cy-carcons-race">🏁 RUN THE WEAPON</button>'+
@@ -2082,7 +2082,7 @@ function sweetText(){ var t=sweetSpot();
 function sweetHTML(){ var t=sweetSpot(),body;
  if(!t) body='<div class="cy-note">Log six or more passes and this card maps which ET band your wins actually live in.</div>';
  else body=t.bands.map(function(b){ return '<div class="cy-note">🎯 <b>'+esc(b.name)+'</b> — '+b.w+'-'+(b.n-b.w)+' · '+b.pct+'% wins</div>'; }).join("")+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: last 30 logged passes, split into ET thirds.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: last 60 logged passes, split into ET thirds.</div>';
  return '<hr style="border-color:#ffd23f;margin:14px 0"><div class="cy-h" style="color:#ffd23f">🍯 SWEET SPOT</div>'+body+
  '<button type="button" id="cy-sweet-copy">COPY SWEET SPOT</button>'+
  '<button type="button" class="cy-go" id="cy-sweet-race">🏁 HIT THE WINDOW</button>'+
@@ -2111,7 +2111,7 @@ function paceHTML(){ var t=paceTrend(),body;
  if(!t) body='<div class="cy-note">Log six or more passes and this card draws your ET trend line — quicker, flat, or drifting.</div>';
  else body='<div class="cy-note">🕰️ Older half: avg <b>'+t.oldAvg.toFixed(2)+'s</b> · '+t.oldWin+'% wins</div>'+
   '<div class="cy-note">🔥 Recent half: avg <b>'+t.newAvg.toFixed(2)+'s</b> · '+t.newWin+'% wins · '+(t.delta<=0?'▼ '+Math.abs(t.delta).toFixed(2)+'s quicker':'▲ '+t.delta.toFixed(2)+'s slower')+'</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: last 30 logged passes, oldest to newest.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: last 60 logged passes, oldest to newest.</div>';
  return '<hr style="border-color:#37d67a;margin:14px 0"><div class="cy-h" style="color:#37d67a">📉 PACE TREND</div>'+body+
  '<button type="button" id="cy-pace-copy">COPY PACE TREND</button>'+
  '<button type="button" class="cy-go" id="cy-pace-race">🏁 BEND THE LINE</button>'+
@@ -2141,7 +2141,7 @@ function volHTML(){ var t=volatility(),body;
  else body='<div class="cy-note">📊 Swing index: <b>±'+t.sd.toFixed(2)+'s</b> around '+t.avg.toFixed(2)+'s avg · mean pass-to-pass swing '+t.meanSwing.toFixed(2)+'s</div>'+
   '<div class="cy-note">💥 Biggest jump: '+t.big.toFixed(2)+'s ('+t.from.et.toFixed(2)+'s → '+t.to.et.toFixed(2)+'s in <b>'+esc(t.to.car||"your car")+'</b>)</div>'+
   '<div class="cy-note">🧊 Calmest 3-pass window: '+t.calm.spread.toFixed(2)+'s spread, avg '+t.calm.avg.toFixed(2)+'s in <b>'+esc(t.calm.car)+'</b></div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: last 30 logged passes, oldest to newest.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: last 60 logged passes, oldest to newest.</div>';
  return '<hr style="border-color:#ff8a3d;margin:14px 0"><div class="cy-h" style="color:#ff8a3d">🎢 VOLATILITY INDEX</div>'+body+
  '<button type="button" id="cy-vol-copy">COPY VOLATILITY INDEX</button>'+
  '<button type="button" class="cy-go" id="cy-vol-race">🏁 TAME THE SWING</button>'+
@@ -2172,7 +2172,7 @@ function comebackClockHTML(){ var t=comebackClock(),body;
  else { body=t.answers.length?'<div class="cy-note">⚡ Fastest answer: <b>'+t.fmt(t.answers[0].hrs)+'</b> — lost to <b>'+esc(t.answers[0].loss.rival||"a rival")+'</b>, answered in <b>'+esc(t.answers[0].win.car||"your car")+'</b></div>'+
    '<div class="cy-note">🕰️ Average comeback: '+t.fmt(t.avg)+' over '+t.answers.length+' answered loss(es)'+(t.answers.length>1?' · slowest '+t.fmt(t.answers[t.answers.length-1].hrs):'')+'</div>':
    '<div class="cy-note">No answered loss in the log yet.</div>';
-  body+='<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: last 30 logged passes with timestamps.</div>'; }
+  body+='<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: last 60 logged passes with timestamps.</div>'; }
  return '<hr style="border-color:#ff4da6;margin:14px 0"><div class="cy-h" style="color:#ff4da6">⏱️ COMEBACK CLOCK</div>'+body+
  '<button type="button" id="cy-come-copy">COPY COMEBACK CLOCK</button>'+
  '<button type="button" class="cy-go" id="cy-come-race">🏁 ANSWER IT NOW</button>'+
@@ -2198,7 +2198,7 @@ function trapLadderText(){ var t=trapLadder();
 function trapLadderHTML(){ var t=trapLadder(),body;
  if(!t) body='<div class="cy-note">Log four or more passes and this card charts every time you raised your own top trap speed.</div>';
  else { var rows=t.steps.slice(-5).map(function(s,i,a){ return '<div class="cy-note">'+(i===a.length-1?'👑':'🪜')+' <b>'+s.mph+' mph</b>'+(s.gain?' (+'+s.gain+')':' (first mark)')+' in <b>'+esc(s.car)+'</b>'+(s.win?' · won that pass':'')+'</div>'; }).join("");
-  body=rows+'<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: last 30 logged passes, oldest to newest.</div>'; }
+  body=rows+'<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: last 60 logged passes, oldest to newest.</div>'; }
  return '<hr style="border-color:#37c8ff;margin:14px 0"><div class="cy-h" style="color:#37c8ff">🚀 TRAP LADDER</div>'+body+
  '<button type="button" id="cy-traplad-copy">COPY TRAP LADDER</button>'+
  '<button type="button" class="cy-go" id="cy-traplad-race">🏁 NEXT RUNG</button>'+
@@ -2232,7 +2232,7 @@ function restHTML(){ var t=restRust(),body;
  if(!t) body='<div class="cy-note">Race on three or more different days — with at least one real break — and this card tells you if rest sharpens you or rusts you.</div>';
  else body='<div class="cy-note">🌴 First pass after 2+ days off: avg <b>'+t.rested.avg.toFixed(2)+'s</b> · '+t.rested.winPct+'% wins ('+t.rested.n+' return(s))</div>'+
   '<div class="cy-note">🔁 First pass on back-to-back days: avg <b>'+t.b2b.avg.toFixed(2)+'s</b> · '+t.b2b.winPct+'% wins ('+t.b2b.n+')</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: first logged pass of each race day, last 30 passes.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: first logged pass of each race day, last 60 passes.</div>';
  return '<hr style="border-color:#9be15d;margin:14px 0"><div class="cy-h" style="color:#9be15d">🌴 REST &amp; RUST</div>'+body+
  '<button type="button" id="cy-rest-copy">COPY REST &amp; RUST</button>'+
  '<button type="button" class="cy-go" id="cy-rest-race">🏁 SHAKE THE RUST</button>'+
@@ -2262,7 +2262,7 @@ function shapeHTML(){ var t=sessionShape(),body;
  if(!t) body='<div class="cy-note">Log six or more passes with at least a couple of three-pass days, and this card charts whether you warm up, fade, or run the same all session.</div>';
  else { var labels=["1️⃣ Pass 1 (opener)","2️⃣ Pass 2","3️⃣ Pass 3+ (deep session)"];
   body=t.buckets.map(function(b,i){ return b.n?'<div class="cy-note">'+labels[i]+': avg <b>'+b.avg.toFixed(2)+'s</b> · best '+b.best.toFixed(2)+'s · '+b.winPct+'% wins ('+b.n+')</div>':''; }).join("")+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: pass order within each race day, last 30 logged passes.</div>'; }
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: pass order within each race day, last 60 logged passes.</div>'; }
  return '<hr style="border-color:#ff8a5c;margin:14px 0"><div class="cy-h" style="color:#ff8a5c">📈 SESSION SHAPE</div>'+body+
  '<button type="button" id="cy-shape-copy">COPY SESSION SHAPE</button>'+
  '<button type="button" class="cy-go" id="cy-shape-race">🏁 FIND YOUR WINDOW</button>'+
@@ -2297,7 +2297,7 @@ function firstWinHTML(){ var t=firstWinClock(),body;
  else body='<div class="cy-note">⏱️ First win after <b>'+t.avg.toFixed(1)+' passes</b> on average ('+t.winDays+' winning day(s) of '+t.days+')</div>'+
   '<div class="cy-note">🚦 Instant-win openers: <b>'+t.instant+'</b> · slowest first win: pass '+t.slowest+(t.winless?' · winless days: '+t.winless:'')+'</div>'+
   (t.pending?'<div class="cy-note">🔔 Today is still winless after '+t.pending+' pass(es) — the clock is ticking.</div>':'')+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: race days in your last 30 logged passes.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: race days in your last 60 logged passes.</div>';
  return '<hr style="border-color:#ffd166;margin:14px 0"><div class="cy-h" style="color:#ffd166">⏱️ FIRST-WIN CLOCK</div>'+body+
  '<button type="button" id="cy-firstwin-copy">COPY FIRST-WIN CLOCK</button>'+
  '<button type="button" class="cy-go" id="cy-firstwin-race">🏁 BEAT THE CLOCK</button>'+
@@ -2326,7 +2326,7 @@ function switchHTML(){ var t=switchCost(),body;
  if(!t) body='<div class="cy-note">Log eight or more passes and switch cars a few times — this card prices the pass right after a switch against staying in the same seat.</div>';
  else body='<div class="cy-note">🔑 Same car again: avg <b>'+t.stay.avg.toFixed(2)+'s</b> · best '+t.stay.best.toFixed(2)+'s · '+t.stay.winPct+'% wins ('+t.stay.n+')</div>'+
   '<div class="cy-note">🔀 First pass after a switch: avg <b>'+t.swap.avg.toFixed(2)+'s</b> · best '+t.swap.best.toFixed(2)+'s · '+t.swap.winPct+'% wins ('+t.swap.n+')</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: consecutive passes in your last 30 logged slips.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: consecutive passes in your last 60 logged slips.</div>';
  return '<hr style="border-color:#7ee0ff;margin:14px 0"><div class="cy-h" style="color:#7ee0ff">🔀 SWITCH COST</div>'+body+
  '<button type="button" id="cy-switch-copy">COPY SWITCH COST</button>'+
  '<button type="button" class="cy-go" id="cy-switch-race">🏁 PICK YOUR SEAT</button>'+
@@ -2359,7 +2359,7 @@ function lengthHTML(){ var t=sessionLength(),body;
  if(!t) body='<div class="cy-note">Race a couple of short strike days and a couple of four-plus-pass grind days — this card tells you which session length makes you quicker.</div>';
  else body='<div class="cy-note">⚡ Short days (1–2 passes): avg <b>'+t.short.avg.toFixed(2)+'s</b> · best '+t.short.best.toFixed(2)+'s · '+t.short.winPct+'% wins ('+t.short.days+' days, '+t.short.n+' passes)</div>'+
   '<div class="cy-note">🏁 Long days (4+ passes): avg <b>'+t.long.avg.toFixed(2)+'s</b> · best '+t.long.best.toFixed(2)+'s · '+t.long.winPct+'% wins ('+t.long.days+' days, '+t.long.n+' passes)</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: race days in your last 30 logged passes; 3-pass days sit this one out.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: race days in your last 60 logged passes; 3-pass days sit this one out.</div>';
  return '<hr style="border-color:#c792ff;margin:14px 0"><div class="cy-h" style="color:#c792ff">📏 SESSION LENGTH</div>'+body+
  '<button type="button" id="cy-length-copy">COPY SESSION LENGTH</button>'+
  '<button type="button" class="cy-go" id="cy-length-race">🏁 SET THE SESSION</button>'+
@@ -2389,7 +2389,7 @@ function weaponHTML(){ var t=mainWeapon(),body;
  if(!t) body='<div class="cy-note">Log ten-plus passes across a few cars — this card tells you if your most-raced car is really your fastest weapon.</div>';
  else body='<div class="cy-note">🗡️ Main weapon <b>'+esc(t.main)+'</b>: '+t.share+'% of your logged passes · avg <b>'+t.a.avg.toFixed(2)+'s</b> · best '+t.a.best.toFixed(2)+'s · '+t.a.winPct+'% wins ('+t.a.n+' passes)</div>'+
   '<div class="cy-note">🧰 Rest of garage: avg <b>'+t.b.avg.toFixed(2)+'s</b> · best '+t.b.best.toFixed(2)+'s · '+t.b.winPct+'% wins ('+t.b.n+' passes)</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes.</div>';
  return '<hr style="border-color:#ff8fa3;margin:14px 0"><div class="cy-h" style="color:#ff8fa3">🗡️ MAIN WEAPON</div>'+body+
  '<button type="button" id="cy-weapon-copy">COPY MAIN WEAPON</button>'+
  '<button type="button" class="cy-go" id="cy-weapon-race">🏁 RUN THE WEAPON</button>'+
@@ -2437,7 +2437,7 @@ function frontierHTML(){ var t=frontierPasses(),body;
  else body='<div class="cy-note">🌐 <b>'+t.front.length+' frontier slip'+(t.front.length===1?'':'s')+'</b> of '+t.n+' logged ('+t.wins+' won) — nothing you have run beats them on both clocks.</div>'+
   '<div class="cy-note">⚡ Quickest corner: <b>'+t.quick.et.toFixed(2)+'s @ '+Math.round(t.quick.mph)+' mph</b>'+(t.quick.car?' — '+esc(t.quick.car):'')+'</div>'+
   '<div class="cy-note">🚀 Trap corner: <b>'+t.trap.et.toFixed(2)+'s @ '+Math.round(t.trap.mph)+' mph</b>'+(t.trap.car?' — '+esc(t.trap.car):'')+'</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes.</div>';
  return '<hr style="border-color:#69f0ae;margin:14px 0"><div class="cy-h" style="color:#69f0ae">🌐 FRONTIER PASSES</div>'+body+
  '<button type="button" id="cy-frontier-copy">COPY FRONTIER PASSES</button>'+
  '<button type="button" class="cy-go" id="cy-frontier-race">🏁 PUSH THE FRONTIER</button>'+
@@ -2464,7 +2464,7 @@ function mpsHTML(){ var t=mphPerSecond(),body;
  if(!t) body='<div class="cy-note">Log six-plus passes with trap speeds — this card measures how much mph you earn for every second on the clock.</div>';
  else body='<div class="cy-note">🚀 Best index: <b>'+t.best._mps.toFixed(2)+' mph per second</b> — '+t.best.et.toFixed(2)+'s @ '+Math.round(t.best.mph)+' mph'+(t.best.car?' in '+esc(t.best.car):'')+'</div>'+
   '<div class="cy-note">📊 Average '+t.all.toFixed(2)+' mph/s across '+t.n+' slips'+(t.wins&&t.losses?' · wins '+t.wa.toFixed(2)+' vs losses '+t.la.toFixed(2):'')+'</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes.</div>';
  return '<hr style="border-color:#82b1ff;margin:14px 0"><div class="cy-h" style="color:#82b1ff">🚀 MPH PER SECOND</div>'+body+
  '<button type="button" id="cy-mps-copy">COPY MPH PER SECOND</button>'+
  '<button type="button" class="cy-go" id="cy-mps-race">🏁 EARN THE MPH</button>'+
@@ -2491,7 +2491,7 @@ function speedTellsHTML(){ var t=speedTells(),body;
  if(!t) body='<div class="cy-note">Log six-plus passes with trap speeds — this card checks whether your mph actually predicts your ET, or whether the race is decided elsewhere.</div>';
  else body='<div class="cy-note">🔮 Trap-vs-ET correlation: <b>'+t.corr.toFixed(2)+'</b> across '+t.n+' slips — each extra mph is worth about <b>'+Math.abs(t.slope).toFixed(3)+'s</b> on your book.</div>'+
   '<div class="cy-note">🚀 Fastest trap on file: <b>'+Math.round(t.fast.mph)+' mph</b> on a '+t.fast.et.toFixed(2)+'s slip'+(t.fast.car?' in '+esc(t.fast.car):'')+'.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes.</div>';
  return '<hr style="border-color:#b388ff;margin:14px 0"><div class="cy-h" style="color:#b388ff">🔮 SPEED TELLS</div>'+body+
  '<button type="button" id="cy-speedtells-copy">COPY SPEED TELLS</button>'+
  '<button type="button" class="cy-go" id="cy-speedtells-race">🏁 MAKE SPEED TELL</button>'+
@@ -2519,7 +2519,7 @@ function garageMixHTML(){ var t=garageMix(),body;
  if(!t) body='<div class="cy-note">Log six-plus passes — this card measures your real rotation: how many cars your log effectively uses, not just how many names appear.</div>';
  else body=(t.cars?'<div class="cy-note">🏎️ Effective garage: <b>'+t.cars.eff.toFixed(1)+' cars</b> out of '+t.cars.raw+' logged — top seat <b>'+esc(t.cars.top)+'</b> at '+Math.round(t.cars.topShare*100)+'% ('+t.cars.topN+' of '+t.cars.n+' slips).</div>':'')+
   (t.rivals?'<div class="cy-note">⚔️ Effective rivals: <b>'+t.rivals.eff.toFixed(1)+'</b> out of '+t.rivals.raw+' faced — most-run <b>'+esc(t.rivals.top)+'</b> at '+Math.round(t.rivals.topShare*100)+'%.</div>':'')+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes.</div>';
  return '<hr style="border-color:#ff8a65;margin:14px 0"><div class="cy-h" style="color:#ff8a65">🌈 GARAGE MIX</div>'+body+
  '<button type="button" id="cy-gmix-copy">COPY GARAGE MIX</button>'+
  '<button type="button" class="cy-go" id="cy-gmix-race">🏁 MIX THE GARAGE</button>'+
@@ -2548,7 +2548,7 @@ function outlierHTML(){ var t=outlierAudit(),body;
  if(!t) body='<div class="cy-note">Log eight-plus passes — this card audits the freak slips: how much of your book is repeatable pace and how much is lightning.</div>';
  else body='<div class="cy-note">\u{1F50D} <b>'+t.freaks+' freak slip'+(t.freaks===1?'':'s')+'</b> of '+t.n+' logged ('+Math.round(t.share*100)+'%) — average '+t.mean.toFixed(2)+'s \u00B1'+t.sd.toFixed(2)+'s.</div>'+
   '<div class="cy-note">\u26A1 Fastest: <b>'+t.fast.et.toFixed(2)+'s</b> ('+t.fastZ.toFixed(1)+'\u03C3 under average)'+(t.fast.car?' in '+esc(t.fast.car):'')+' \u00B7 slowest '+t.slow.et.toFixed(2)+'s'+(t.slow.car?' in '+esc(t.slow.car):'')+'.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes.</div>';
  return '<hr style="border-color:#ff5252;margin:14px 0"><div class="cy-h" style="color:#ff5252">\u{1F50D} OUTLIER AUDIT</div>'+body+
  '<button type="button" id="cy-outlier-copy">COPY OUTLIER AUDIT</button>'+
  '<button type="button" class="cy-go" id="cy-outlier-race">\u{1F3C1} BACK UP THE FREAK</button>'+
@@ -2574,7 +2574,7 @@ function trapConvHTML(){ var t=trapConversion(),body;
  if(!t) body='<div class="cy-note">Log nine-plus passes with trap speeds — this card checks whether your fastest traps actually convert into wins.</div>';
  else body='<div class="cy-note">\u{1F680} Fastest-third traps (avg '+Math.round(t.top.avgMph)+' mph): <b>'+Math.round(t.top.winPct)+'% wins</b> ('+t.top.wins+' of '+t.top.n+').</div>'+
   '<div class="cy-note">\u{1F422} Slowest-third traps (avg '+Math.round(t.bot.avgMph)+' mph): <b>'+Math.round(t.bot.winPct)+'% wins</b> ('+t.bot.wins+' of '+t.bot.n+') \u00B7 conversion gap '+(t.delta>=0?'+':'')+Math.round(t.delta)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes.</div>';
  return '<hr style="border-color:#69f0ae;margin:14px 0"><div class="cy-h" style="color:#69f0ae">\u{1F3AF} TRAP CONVERSION</div>'+body+
  '<button type="button" id="cy-trapconv-copy">COPY TRAP CONVERSION</button>'+
  '<button type="button" class="cy-go" id="cy-trapconv-race">\u{1F3C1} CONVERT THE MPH</button>'+
@@ -2603,7 +2603,7 @@ function rhythmHTML(){ var t=rhythmCheck(),body;
  if(!t) body='<div class="cy-note">Log ten-plus passes — this card measures whether a quick slip predicts the next one, or every pass is a coin flip.</div>';
  else body='<div class="cy-note">\u{1F3B5} Lag-1 ET correlation: <b>r='+t.lag1.toFixed(2)+'</b> across '+t.n+' slips (average '+t.mean.toFixed(2)+'s).</div>'+
   '<div class="cy-note">After a quicker-than-average pass: next slip averages <b>'+t.q.avgEt.toFixed(2)+'s</b>, '+Math.round(t.q.winPct)+'% wins ('+t.q.n+'). After a slower one: <b>'+t.s.avgEt.toFixed(2)+'s</b>, '+Math.round(t.s.winPct)+'% wins ('+t.s.n+').</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, in run order.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, in run order.</div>';
  return '<hr style="border-color:#40c4ff;margin:14px 0"><div class="cy-h" style="color:#40c4ff">\u{1F3B5} RHYTHM CHECK</div>'+body+
  '<button type="button" id="cy-rhythm-copy">COPY RHYTHM CHECK</button>'+
  '<button type="button" class="cy-go" id="cy-rhythm-race">\u{1F3C1} FIND THE GROOVE</button>'+
@@ -2631,7 +2631,7 @@ function headroomText(){ var t=headroomBoard();
 function headroomHTML(){ var t=headroomBoard(),body;
  if(!t) body='<div class="cy-note">Log two-plus passes in any car — this board ranks your garage by untapped pace: the gap between each car\u2019s average slip and its best.</div>';
  else body=t.cars.map(function(c){ return '<div class="cy-note">\u{1F3CE}\uFE0F <b>'+esc(c.car)+'</b> — best '+c.best.toFixed(2)+'s, avg '+c.avg.toFixed(2)+'s, <b>'+c.head.toFixed(2)+'s headroom</b> ('+c.n+' slips, '+Math.round(c.winPct)+'% wins).</div>'; }).join('')+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, cars with 2+ slips.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, cars with 2+ slips.</div>';
  return '<hr style="border-color:#ff4081;margin:14px 0"><div class="cy-h" style="color:#ff4081">\u{1F4C8} HEADROOM BOARD</div>'+body+
  '<button type="button" id="cy-headroom-copy">COPY HEADROOM BOARD</button>'+
  '<button type="button" class="cy-go" id="cy-headroom-race">\u{1F3C1} COLLECT THE HEADROOM</button>'+
@@ -2656,7 +2656,7 @@ function winTaxHTML(){ var t=winTax(),body;
  if(!t) body='<div class="cy-note">Log three-plus wins and three-plus losses — this card measures what a win costs you: are your wins your quick slips, or slow ones the rival handed you?</div>';
  else body='<div class="cy-note">\u{1F3C6} Winning slips: avg <b>'+t.W.avg.toFixed(2)+'s</b>, best '+t.W.best.toFixed(2)+'s ('+t.W.n+' wins'+(t.W.avgMph?', avg '+Math.round(t.W.avgMph)+' mph':'')+').</div>'+
   '<div class="cy-note">\u{1F4C9} Losing slips: avg <b>'+t.L.avg.toFixed(2)+'s</b>, best '+t.L.best.toFixed(2)+'s ('+t.L.n+' losses'+(t.L.avgMph?', avg '+Math.round(t.L.avgMph)+' mph':'')+') \u00B7 win tax <b>'+t.tax.toFixed(2)+'s</b>.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes.</div>';
  return '<hr style="border-color:#ffd740;margin:14px 0"><div class="cy-h" style="color:#ffd740">\u{1F9FE} WIN TAX</div>'+body+
  '<button type="button" id="cy-wintax-copy">COPY WIN TAX</button>'+
  '<button type="button" class="cy-go" id="cy-wintax-race">\u{1F3C1} EARN THE WIN</button>'+
@@ -2684,7 +2684,7 @@ function fieldHTML(){ var t=fieldSplit(),body;
  if(!t) body='<div class="cy-note">Face one rival three-plus times, with three-plus passes against everyone else — this card checks whether one name is taxing your whole book.</div>';
  else body='<div class="cy-note">\u{1F3AF} Vs <b>'+esc(t.top)+'</b> (your most-faced rival): <b>'+Math.round(t.V.winPct)+'% wins</b> ('+t.V.wins+' of '+t.V.n+'), avg '+t.V.avg.toFixed(2)+'s.</div>'+
   '<div class="cy-note">\u{1F465} Vs the field: <b>'+Math.round(t.F.winPct)+'% wins</b> ('+t.F.wins+' of '+t.F.n+'), avg '+t.F.avg.toFixed(2)+'s \u00B7 split '+(t.delta>=0?'+':'')+Math.round(t.delta)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes.</div>';
  return '<hr style="border-color:#b388ff;margin:14px 0"><div class="cy-h" style="color:#b388ff">\u{1F465} FIELD SPLIT</div>'+body+
  '<button type="button" id="cy-field-copy">COPY FIELD SPLIT</button>'+
  '<button type="button" class="cy-go" id="cy-field-race">\u{1F3C1} RUN THE FIELD</button>'+
@@ -2710,7 +2710,7 @@ function secondCarHTML(){ var t=secondCarEdge(),body;
  if(!t) body='<div class="cy-note">Log two-plus passes in two different cars — this card checks whether your backup is secretly sharper than your main weapon.</div>';
  else body='<div class="cy-note">\u{1F451} Main: <b>'+esc(t.main.car)+'</b> — '+Math.round(t.main.winPct)+'% wins, avg '+t.main.avg.toFixed(2)+'s, best '+t.main.best.toFixed(2)+'s ('+t.main.n+' slips).</div>'+
   '<div class="cy-note">\u{1F525} Second: <b>'+esc(t.second.car)+'</b> — '+Math.round(t.second.winPct)+'% wins, avg '+t.second.avg.toFixed(2)+'s, best '+t.second.best.toFixed(2)+'s ('+t.second.n+' slips) \u00B7 edge '+(t.delta>=0?'+':'')+Math.round(t.delta)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, cars with 2+ slips, ranked by passes.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, cars with 2+ slips, ranked by passes.</div>';
  return '<hr style="border-color:#69f0ae;margin:14px 0"><div class="cy-h" style="color:#69f0ae">\u{1F525} SECOND-CAR EDGE</div>'+body+
  '<button type="button" id="cy-secondcar-copy">COPY SECOND-CAR EDGE</button>'+
  '<button type="button" class="cy-go" id="cy-secondcar-race">\u{1F3C1} RUN THE BACKUP</button>'+
@@ -2737,7 +2737,7 @@ function closingHTML(){ var t=closingKick(),body;
  if(!t) body='<div class="cy-note">Log eight-plus passes with trap speeds — this card measures your closing kick: when your mph beats your own median, do the wins follow?</div>';
  else body='<div class="cy-note">\u{1F680} Above your median trap (<b>'+Math.round(t.med)+' mph</b>): <b>'+Math.round(t.H.winPct)+'% wins</b> ('+t.H.wins+' of '+t.H.n+'), avg '+Math.round(t.H.avgMph)+' mph, avg '+t.H.avgEt.toFixed(2)+'s.</div>'+
   '<div class="cy-note">\u{1F422} At/below median: <b>'+Math.round(t.L.winPct)+'% wins</b> ('+t.L.wins+' of '+t.L.n+'), avg '+Math.round(t.L.avgMph)+' mph, avg '+t.L.avgEt.toFixed(2)+'s \u00B7 kick '+(t.delta>=0?'+':'')+Math.round(t.delta)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes with trap speeds.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes with trap speeds.</div>';
  return '<hr style="border-color:#ff9100;margin:14px 0"><div class="cy-h" style="color:#ff9100">\u{1F680} CLOSING KICK</div>'+body+
  '<button type="button" id="cy-closing-copy">COPY CLOSING KICK</button>'+
  '<button type="button" class="cy-go" id="cy-closing-race">\u{1F3C1} FEED THE TOP END</button>'+
@@ -2765,7 +2765,7 @@ function bestThreeHTML(){ var t=bestOfThree(),body;
  if(!t) body='<div class="cy-note">Log nine-plus passes — this card groups your slips into best-of-three sets, the way bracket nights actually run, and checks whether you win sets or just singles.</div>';
  else body='<div class="cy-note">\u{1F3C6} Sets: <b>'+t.won+' won of '+t.sets+'</b> ('+Math.round(t.setWin)+'%) \u00B7 single passes '+Math.round(t.passWin)+'% \u00B7 set edge '+(t.delta>=0?'+':'')+Math.round(t.delta)+' pts.</div>'+
   (t.wonEt!=null&&t.lostEt!=null?'<div class="cy-note">Avg ET in sets you won: '+t.wonEt.toFixed(2)+'s \u00B7 sets you lost: '+t.lostEt.toFixed(2)+'s.</div>':'')+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, grouped in run order.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, grouped in run order.</div>';
  return '<hr style="border-color:#40c4ff;margin:14px 0"><div class="cy-h" style="color:#40c4ff">\u{1F3C6} BEST-OF-THREE</div>'+body+
  '<button type="button" id="cy-bestthree-copy">COPY BEST-OF-THREE</button>'+
  '<button type="button" class="cy-go" id="cy-bestthree-race">\u{1F3C1} WIN THE SET</button>'+
@@ -2793,7 +2793,7 @@ function sameCarHTML(){ var t=sameCarStreak(),body;
  if(!t) body='<div class="cy-note">Log ten-plus passes including a run of three-plus in one car — this card checks whether settling into a car sharpens you or makes you stale.</div>';
  else body='<div class="cy-note">\u{1F525} Third-plus straight pass in one car: <b>'+Math.round(t.deep.winPct)+'% wins</b> ('+t.deep.wins+' of '+t.deep.n+'), avg '+t.deep.avgEt.toFixed(2)+'s.</div>'+
   '<div class="cy-note">\u{1F331} First two in a run: <b>'+Math.round(t.fresh.winPct)+'% wins</b> ('+t.fresh.wins+' of '+t.fresh.n+'), avg '+t.fresh.avgEt.toFixed(2)+'s \u00B7 streak edge '+(t.delta>=0?'+':'')+Math.round(t.delta)+' pts \u00B7 longest run '+t.longest.n+' in <b>'+esc(t.longest.car)+'</b>.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, in run order.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, in run order.</div>';
  return '<hr style="border-color:#b388ff;margin:14px 0"><div class="cy-h" style="color:#b388ff">\u{1F525} SAME-CAR STREAK</div>'+body+
  '<button type="button" id="cy-samecar-copy">COPY SAME-CAR STREAK</button>'+
  '<button type="button" class="cy-go" id="cy-samecar-race">\u{1F3C1} STAY IN THE CAR</button>'+
@@ -2820,7 +2820,7 @@ function rivalHopHTML(){ var t=rivalHop(),body;
  if(!t) body='<div class="cy-note">Log ten-plus passes mixing rematches and fresh rivals — this card checks whether a new name in the other lane sharpens you or a rematch does.</div>';
  else body='<div class="cy-note">\u{1F407} Fresh rival: <b>'+Math.round(t.hop.winPct)+'% wins</b> ('+t.hop.wins+' of '+t.hop.n+'), avg '+t.hop.avgEt.toFixed(2)+'s.</div>'+
   '<div class="cy-note">\u{1F501} Rematch, same rival: <b>'+Math.round(t.stay.winPct)+'% wins</b> ('+t.stay.wins+' of '+t.stay.n+'), avg '+t.stay.avgEt.toFixed(2)+'s \u00B7 hop edge '+(t.delta>=0?'+':'')+Math.round(t.delta)+' pts \u00B7 most faced <b>'+esc(t.top)+'</b> x'+t.topN+'.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, in run order.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, in run order.</div>';
  return '<hr style="border-color:#69f0ae;margin:14px 0"><div class="cy-h" style="color:#69f0ae">\u{1F407} RIVAL HOP</div>'+body+
  '<button type="button" id="cy-rivalhop-copy">COPY RIVAL HOP</button>'+
  '<button type="button" class="cy-go" id="cy-rivalhop-race">\u{1F3C1} HOP THE FIELD</button>'+
@@ -2846,7 +2846,7 @@ function weekendHTML(){ var t=weekendForm(),body;
  if(!t) body='<div class="cy-note">Log ten-plus passes across weekends and weekdays — this card splits your slips by the calendar to find when you really race best.</div>';
  else body='<div class="cy-note">\u{1F389} Weekend passes: <b>'+Math.round(t.weekend.winPct)+'% wins</b> ('+t.weekend.wins+' of '+t.weekend.n+'), avg '+t.weekend.avgEt.toFixed(2)+'s, best '+t.weekend.bestEt.toFixed(2)+'s.</div>'+
   '<div class="cy-note">\u{1F4BC} Weekday passes: <b>'+Math.round(t.weekday.winPct)+'% wins</b> ('+t.weekday.wins+' of '+t.weekday.n+'), avg '+t.weekday.avgEt.toFixed(2)+'s, best '+t.weekday.bestEt.toFixed(2)+'s \u00B7 weekend edge '+(t.delta>=0?'+':'')+Math.round(t.delta)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, by local calendar day.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, by local calendar day.</div>';
  return '<hr style="border-color:#ffd54f;margin:14px 0"><div class="cy-h" style="color:#ffd54f">\u{1F389} WEEKEND FORM</div>'+body+
  '<button type="button" id="cy-weekend-copy">COPY WEEKEND FORM</button>'+
  '<button type="button" class="cy-go" id="cy-weekend-race">\u{1F3C1} RACE THE WEEKEND</button>'+
@@ -2896,7 +2896,7 @@ function trapFloorHTML(){ var t=trapFloor(),body;
  if(!t) body='<div class="cy-note">Log three-plus wins and three-plus losses — this card finds the slowest trap speed that still won and the fastest that still lost.</div>';
  else body='<div class="cy-note">\u{1F3C6} Slowest winning trap: <b>'+t.floor.toFixed(1)+' mph</b> \u00B7 wins average '+t.avgW.toFixed(1)+' mph ('+t.wins+' wins).</div>'+
   '<div class="cy-note">\u{1F494} Fastest losing trap: <b>'+t.ceiling.toFixed(1)+' mph</b> \u00B7 losses average '+t.avgL.toFixed(1)+' mph ('+t.losses+' losses) \u00B7 floor gap '+(t.gap>=0?'+':'')+t.gap.toFixed(1)+' mph.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes with trap speeds.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes with trap speeds.</div>';
  return '<hr style="border-color:#4fc3f7;margin:14px 0"><div class="cy-h" style="color:#4fc3f7">\u{1F6AA} TRAP FLOOR</div>'+body+
  '<button type="button" id="cy-trapfloor-copy">COPY TRAP FLOOR</button>'+
  '<button type="button" class="cy-go" id="cy-trapfloor-race">\u{1F3C1} RAISE THE FLOOR</button>'+
@@ -2923,7 +2923,7 @@ function etCeilingHTML(){ var t=etCeiling(),body;
  if(!t) body='<div class="cy-note">Log three-plus wins and three-plus losses — this card finds the slowest ET that still won and the quickest that still lost.</div>';
  else body='<div class="cy-note">\u{1F3C6} Slowest winning ET: <b>'+t.ceil.toFixed(2)+'s</b> \u00B7 wins average '+t.avgW.toFixed(2)+'s ('+t.wins+' wins).</div>'+
   '<div class="cy-note">\u{1F494} Quickest losing ET: <b>'+t.floor.toFixed(2)+'s</b> \u00B7 losses average '+t.avgL.toFixed(2)+'s ('+t.losses+' losses) \u00B7 ceiling gap '+(t.gap>=0?'+':'')+t.gap.toFixed(2)+'s.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes.</div>';
  return '<hr style="border-color:#ba68c8;margin:14px 0"><div class="cy-h" style="color:#ba68c8">\u{1F9F1} ET CEILING</div>'+body+
  '<button type="button" id="cy-etceiling-copy">COPY ET CEILING</button>'+
  '<button type="button" class="cy-go" id="cy-etceiling-race">\u{1F3C1} BREAK THE CEILING</button>'+
@@ -2949,7 +2949,7 @@ function paybackHTML(){ var t=paybackLedger(),body;
  if(!t) body='<div class="cy-note">Log ten-plus passes with repeat rivals — this card checks whether you collect payback after a rival beats you, or only defend wins.</div>';
  else body='<div class="cy-note">\u{1F525} Payback chance (rival won last meeting): <b>'+Math.round(t.revenge.winPct)+'% wins</b> ('+t.revenge.wins+' of '+t.revenge.n+'), avg '+t.revenge.avgEt.toFixed(2)+'s.</div>'+
   '<div class="cy-note">\u{1F6E1}\uFE0F Defending (you won last meeting): <b>'+Math.round(t.defend.winPct)+'% wins</b> ('+t.defend.wins+' of '+t.defend.n+'), avg '+t.defend.avgEt.toFixed(2)+'s \u00B7 payback edge '+(t.delta>=0?'+':'')+Math.round(t.delta)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, repeat rivals only.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, repeat rivals only.</div>';
  return '<hr style="border-color:#ff5252;margin:14px 0"><div class="cy-h" style="color:#ff5252">\u{1F4D2} PAYBACK LEDGER</div>'+body+
  '<button type="button" id="cy-payback-copy">COPY PAYBACK LEDGER</button>'+
  '<button type="button" class="cy-go" id="cy-payback-race">\u{1F3C1} COLLECT THE PAYBACK</button>'+
@@ -2974,7 +2974,7 @@ function lossSwitchHTML(){ var t=lossSwitch(),body;
  if(!t) body='<div class="cy-note">Log losses followed by three switch-car passes and three stay-put passes — this card checks which answer actually works for you.</div>';
  else body='<div class="cy-note">\u{1F500} Switch cars after a loss: <b>'+Math.round(t.sw.winPct)+'% wins</b> ('+t.sw.wins+' of '+t.sw.n+'), avg '+t.sw.avgEt.toFixed(2)+'s.</div>'+
   '<div class="cy-note">\u{1FA91} Stay in the same car: <b>'+Math.round(t.stay.winPct)+'% wins</b> ('+t.stay.wins+' of '+t.stay.n+'), avg '+t.stay.avgEt.toFixed(2)+'s \u00B7 switch edge '+(t.delta>=0?'+':'')+Math.round(t.delta)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, pass right after a loss only.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, pass right after a loss only.</div>';
  return '<hr style="border-color:#ff9800;margin:14px 0"><div class="cy-h" style="color:#ff9800">\u{1F500} LOSS SWITCH</div>'+body+
  '<button type="button" id="cy-lossswitch-copy">COPY LOSS SWITCH</button>'+
  '<button type="button" class="cy-go" id="cy-lossswitch-race">\u{1F3C1} ANSWER THE LOSS</button>'+
@@ -3000,7 +3000,7 @@ function oneAndDoneHTML(){ var t=oneAndDone(),body;
  if(!t) body='<div class="cy-note">Log three-plus one-and-done days and three-plus passes on multi-pass days — this card checks whether your lone shot or your session groove wins more.</div>';
  else body='<div class="cy-note">\u{1F3AF} One-and-done days: <b>'+Math.round(t.single.winPct)+'% wins</b> ('+t.single.wins+' of '+t.single.n+' lone passes, '+t.sDays+' days), avg '+t.single.avgEt.toFixed(2)+'s, best '+t.single.best.toFixed(2)+'s.</div>'+
   '<div class="cy-note">\u{1F525} Multi-pass days: <b>'+Math.round(t.multi.winPct)+'% wins</b> ('+t.multi.wins+' of '+t.multi.n+' passes, '+t.mDays+' days), avg '+t.multi.avgEt.toFixed(2)+'s, best '+t.multi.best.toFixed(2)+'s \u00B7 lone-shot edge '+(t.delta>=0?'+':'')+Math.round(t.delta)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, grouped by calendar day.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, grouped by calendar day.</div>';
  return '<hr style="border-color:#26c6da;margin:14px 0"><div class="cy-h" style="color:#26c6da">\u{1F3AF} ONE-AND-DONE</div>'+body+
  '<button type="button" id="cy-oneanddone-copy">COPY ONE-AND-DONE</button>'+
  '<button type="button" class="cy-go" id="cy-oneanddone-race">\u{1F3C1} MAKE IT COUNT</button>'+
@@ -3025,7 +3025,7 @@ function winSwitchHTML(){ var t=winSwitch(),body;
  if(!t) body='<div class="cy-note">Log wins followed by three stay-put passes and three switch-car passes — this card checks whether riding the hot seat or rotating keeps your win light.</div>';
  else body='<div class="cy-note">\u{1F525} Stay in the same car after a win: <b>'+Math.round(t.stay.winPct)+'% wins</b> ('+t.stay.wins+' of '+t.stay.n+'), avg '+t.stay.avgEt.toFixed(2)+'s.</div>'+
   '<div class="cy-note">\u{1F500} Switch cars after a win: <b>'+Math.round(t.sw.winPct)+'% wins</b> ('+t.sw.wins+' of '+t.sw.n+'), avg '+t.sw.avgEt.toFixed(2)+'s \u00B7 hot-seat edge '+(t.delta>=0?'+':'')+Math.round(t.delta)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, pass right after a win only.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, pass right after a win only.</div>';
  return '<hr style="border-color:#ff7043;margin:14px 0"><div class="cy-h" style="color:#ff7043">\u{1F525} WIN SWITCH</div>'+body+
  '<button type="button" id="cy-winswitch-copy">COPY WIN SWITCH</button>'+
  '<button type="button" class="cy-go" id="cy-winswitch-race">\u{1F3C1} RIDE THE LIGHT</button>'+
@@ -3051,7 +3051,7 @@ function closersCutHTML(){ var t=closersCut(),body;
  if(!t) body='<div class="cy-note">Log three-plus multi-pass days — this card checks whether your last pass of the day is a closer or a fade.</div>';
  else body='<div class="cy-note">\u{1F319} Last pass of the day: <b>'+Math.round(t.last.winPct)+'% wins</b> ('+t.last.wins+' of '+t.last.n+' closers over '+t.days+' days), avg '+t.last.avgEt.toFixed(2)+'s, best '+t.last.best.toFixed(2)+'s.</div>'+
   '<div class="cy-note">\u2600\uFE0F Rest of the day: <b>'+Math.round(t.rest.winPct)+'% wins</b> ('+t.rest.wins+' of '+t.rest.n+'), avg '+t.rest.avgEt.toFixed(2)+'s, best '+t.rest.best.toFixed(2)+'s \u00B7 closer edge '+(t.delta>=0?'+':'')+Math.round(t.delta)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, multi-pass days only.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, multi-pass days only.</div>';
  return '<hr style="border-color:#7e57c2;margin:14px 0"><div class="cy-h" style="color:#7e57c2">\u{1F319} CLOSER\'S CUT</div>'+body+
  '<button type="button" id="cy-closerscut-copy">COPY CLOSER\'S CUT</button>'+
  '<button type="button" class="cy-go" id="cy-closerscut-race">\u{1F3C1} CLOSE THE DAY</button>'+
@@ -3077,7 +3077,7 @@ function secondPassHTML(){ var t=secondPass(),body;
  if(!t) body='<div class="cy-note">Log three-plus multi-pass days — this card checks whether pass two is where you settle in or where you cool off.</div>';
  else body='<div class="cy-note">\u{1F501} Pass two of the day: <b>'+Math.round(t.second.winPct)+'% wins</b> ('+t.second.wins+' of '+t.second.n+' over '+t.days+' days), avg '+t.second.avgEt.toFixed(2)+'s, best '+t.second.best.toFixed(2)+'s.</div>'+
   '<div class="cy-note">\u{1F3C1} Rest of the day: <b>'+Math.round(t.rest.winPct)+'% wins</b> ('+t.rest.wins+' of '+t.rest.n+'), avg '+t.rest.avgEt.toFixed(2)+'s, best '+t.rest.best.toFixed(2)+'s \u00B7 second-pass edge '+(t.delta>=0?'+':'')+Math.round(t.delta)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, multi-pass days only.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, multi-pass days only.</div>';
  return '<hr style="border-color:#26a69a;margin:14px 0"><div class="cy-h" style="color:#26a69a">\u{1F501} SECOND PASS</div>'+body+
  '<button type="button" id="cy-secondpass-copy">COPY SECOND PASS</button>'+
  '<button type="button" class="cy-go" id="cy-secondpass-race">\u{1F3C1} MAKE PASS TWO COUNT</button>'+
@@ -3105,7 +3105,7 @@ function pbPressureHTML(){ var t=pbPressure(),body;
  if(!t) body='<div class="cy-note">Log three passes that follow a new personal best — this card checks whether lightning fuels the next pass or hangs over it.</div>';
  else body='<div class="cy-note">\u{1F525} Pass after a PB: <b>'+Math.round(t.after.winPct)+'% wins</b> ('+t.after.wins+' of '+t.after.n+', '+t.pbs+' PBs in book), avg '+t.after.avgEt.toFixed(2)+'s, best '+t.after.best.toFixed(2)+'s.</div>'+
   '<div class="cy-note">\u{1F3C1} Other passes: <b>'+Math.round(t.other.winPct)+'% wins</b> ('+t.other.wins+' of '+t.other.n+'), avg '+t.other.avgEt.toFixed(2)+'s, best '+t.other.best.toFixed(2)+'s \u00B7 PB edge '+(t.delta>=0?'+':'')+Math.round(t.delta)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, PB judged inside that book.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, PB judged inside that book.</div>';
  return '<hr style="border-color:#e91e63;margin:14px 0"><div class="cy-h" style="color:#e91e63">\u{1F525} PB PRESSURE</div>'+body+
  '<button type="button" id="cy-pbpressure-copy">COPY PB PRESSURE</button>'+
  '<button type="button" class="cy-go" id="cy-pbpressure-race">\u{1F3C1} CHASE THE NEXT PB</button>'+
@@ -3130,7 +3130,7 @@ function carDebutHTML(){ var t=carDebut(),body;
  if(!t) body='<div class="cy-note">Log first passes in three different cars — this card checks whether a fresh ride wakes you up or needs seat time.</div>';
  else body='<div class="cy-note">\u{1F195} Car debuts: <b>'+Math.round(t.debut.winPct)+'% wins</b> ('+t.debut.wins+' of '+t.debut.n+' first passes across '+t.cars+' cars), avg '+t.debut.avgEt.toFixed(2)+'s, best debut '+t.debut.best.toFixed(2)+'s in '+esc(t.bestDebut.car)+'.</div>'+
   '<div class="cy-note">\u{1F3C1} Repeat passes: <b>'+Math.round(t.repeat.winPct)+'% wins</b> ('+t.repeat.wins+' of '+t.repeat.n+'), avg '+t.repeat.avgEt.toFixed(2)+'s, best '+t.repeat.best.toFixed(2)+'s \u00B7 debut edge '+(t.delta>=0?'+':'')+Math.round(t.delta)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, debut judged inside that book.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, debut judged inside that book.</div>';
  return '<hr style="border-color:#00acc1;margin:14px 0"><div class="cy-h" style="color:#00acc1">\u{1F195} CAR DEBUT</div>'+body+
  '<button type="button" id="cy-cardebut-copy">COPY CAR DEBUT</button>'+
  '<button type="button" class="cy-go" id="cy-cardebut-race">\u{1F3C1} DEBUT SOMETHING NEW</button>'+
@@ -3159,7 +3159,7 @@ function singleCarDayHTML(){ var t=singleCarDay(),body;
  if(!t) body='<div class="cy-note">Log multi-pass days both locked into one car and swapping around — this card checks whether loyalty or rotation wins your days.</div>';
  else body='<div class="cy-note">\u{1F3AF} Single-car days: <b>'+Math.round(t.single.winPct)+'% wins</b> ('+t.single.wins+' of '+t.single.n+' passes over '+t.singleDays+' days), avg '+t.single.avgEt.toFixed(2)+'s, best '+t.single.best.toFixed(2)+'s \u00B7 longest lock-in '+esc(t.loyal.car)+' ('+t.loyal.n+' passes).</div>'+
   '<div class="cy-note">\u{1F500} Swap days: <b>'+Math.round(t.mixed.winPct)+'% wins</b> ('+t.mixed.wins+' of '+t.mixed.n+' over '+t.mixedDays+' days), avg '+t.mixed.avgEt.toFixed(2)+'s, best '+t.mixed.best.toFixed(2)+'s \u00B7 loyalty edge '+(t.delta>=0?'+':'')+Math.round(t.delta)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, multi-pass days only.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, multi-pass days only.</div>';
  return '<hr style="border-color:#fb8c00;margin:14px 0"><div class="cy-h" style="color:#fb8c00">\u{1F3AF} SINGLE-CAR DAY</div>'+body+
  '<button type="button" id="cy-singlecarday-copy">COPY SINGLE-CAR DAY</button>'+
  '<button type="button" class="cy-go" id="cy-singlecarday-race">\u{1F3C1} PICK ONE AND RUN IT</button>'+
@@ -3184,7 +3184,7 @@ function rivalDebutHTML(){ var t=rivalDebut(),body;
  if(!t) body='<div class="cy-note">Log first passes against three different rivals — this card checks whether strangers or familiar faces suit you.</div>';
  else body='<div class="cy-note">\u{1F440} First meetings: <b>'+Math.round(t.debut.winPct)+'% wins</b> ('+t.debut.wins+' of '+t.debut.n+' across '+t.rivals+' rivals), avg '+t.debut.avgEt.toFixed(2)+'s, best debut '+t.debut.best.toFixed(2)+'s vs '+esc(t.bestDebut.rival)+'.</div>'+
   '<div class="cy-note">\u{1F501} Rematches: <b>'+Math.round(t.rematch.winPct)+'% wins</b> ('+t.rematch.wins+' of '+t.rematch.n+'), avg '+t.rematch.avgEt.toFixed(2)+'s, best '+t.rematch.best.toFixed(2)+'s \u00B7 debut edge '+(t.delta>=0?'+':'')+Math.round(t.delta)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, debut judged inside that book.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, debut judged inside that book.</div>';
  return '<hr style="border-color:#5e35b1;margin:14px 0"><div class="cy-h" style="color:#5e35b1">\u{1F440} RIVAL DEBUT</div>'+body+
  '<button type="button" id="cy-rivaldebut-copy">COPY RIVAL DEBUT</button>'+
  '<button type="button" class="cy-go" id="cy-rivaldebut-race">\u{1F3C1} MEET SOMEONE NEW</button>'+
@@ -3211,7 +3211,7 @@ function marathonDayHTML(){ var t=marathonDay(),body;
  if(!t) body='<div class="cy-note">Log a five-plus-pass day plus short sessions — this card checks whether volume sharpens you or freshness wins.</div>';
  else body='<div class="cy-note">\u{1F525} Marathon days: <b>'+Math.round(t.big.winPct)+'% wins</b> ('+t.big.wins+' of '+t.big.n+' passes over '+t.bigDays+' days, biggest '+t.biggest+' passes), avg '+t.big.avgEt.toFixed(2)+'s, best '+t.big.best.toFixed(2)+'s.</div>'+
   '<div class="cy-note">\u{1F3AF} Short sessions: <b>'+Math.round(t.small.winPct)+'% wins</b> ('+t.small.wins+' of '+t.small.n+' over '+t.smallDays+' days), avg '+t.small.avgEt.toFixed(2)+'s, best '+t.small.best.toFixed(2)+'s \u00B7 marathon edge '+(t.delta>=0?'+':'')+Math.round(t.delta)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, marathon = five or more passes in a day.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, marathon = five or more passes in a day.</div>';
  return '<hr style="border-color:#c62828;margin:14px 0"><div class="cy-h" style="color:#c62828">\u{1F525} MARATHON DAY</div>'+body+
  '<button type="button" id="cy-marathonday-copy">COPY MARATHON DAY</button>'+
  '<button type="button" class="cy-go" id="cy-marathonday-race">\u{1F3C1} RUN THE MARATHON</button>'+
@@ -3239,7 +3239,7 @@ function layoffReturnHTML(){ var t=layoffReturn(),body;
  if(!t) body='<div class="cy-note">Log first passes after two-plus-day breaks plus back-to-back days — this card checks whether rest sharpens you or rust sets in.</div>';
  else body='<div class="cy-note">\u{1F31E} After a break: <b>'+Math.round(t.lay.winPct)+'% wins</b> ('+t.lay.wins+' of '+t.lay.n+' return passes, longest break '+t.longest+' days), avg '+t.lay.avgEt.toFixed(2)+'s, best '+t.lay.best.toFixed(2)+'s.</div>'+
   '<div class="cy-note">\u{1F501} Back-to-back openers: <b>'+Math.round(t.reg.winPct)+'% wins</b> ('+t.reg.wins+' of '+t.reg.n+'), avg '+t.reg.avgEt.toFixed(2)+'s, best '+t.reg.best.toFixed(2)+'s \u00B7 return edge '+(t.delta>=0?'+':'')+Math.round(t.delta)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, first pass of each day only.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, first pass of each day only.</div>';
  return '<hr style="border-color:#00838f;margin:14px 0"><div class="cy-h" style="color:#00838f">\u{1F31E} LAYOFF RETURN</div>'+body+
  '<button type="button" id="cy-layoffreturn-copy">COPY LAYOFF RETURN</button>'+
  '<button type="button" class="cy-go" id="cy-layoffreturn-race">\u{1F3C1} SHAKE OFF THE RUST</button>'+
@@ -3268,7 +3268,7 @@ function rivalVarietyHTML(){ var t=rivalVariety(),body;
  if(!t) body='<div class="cy-note">Log three-plus-pass days both spread across rivals and locked on one or two — this card checks whether the wide field or the grudge suits you.</div>';
  else body='<div class="cy-note">\u{1F310} Wide-field days: <b>'+Math.round(t.wide.winPct)+'% wins</b> ('+t.wide.wins+' of '+t.wide.n+' passes over '+t.wideDays+' days, widest field '+t.widest.c+' rivals), avg '+t.wide.avgEt.toFixed(2)+'s, best '+t.wide.best.toFixed(2)+'s.</div>'+
   '<div class="cy-note">\u{1F3AF} Narrow days: <b>'+Math.round(t.narrow.winPct)+'% wins</b> ('+t.narrow.wins+' of '+t.narrow.n+' over '+t.narrowDays+' days), avg '+t.narrow.avgEt.toFixed(2)+'s, best '+t.narrow.best.toFixed(2)+'s \u00B7 variety edge '+(t.delta>=0?'+':'')+Math.round(t.delta)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, three-plus-pass days only.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, three-plus-pass days only.</div>';
  return '<hr style="border-color:#6a1b9a;margin:14px 0"><div class="cy-h" style="color:#6a1b9a">\u{1F310} RIVAL VARIETY</div>'+body+
  '<button type="button" id="cy-rivalvariety-copy">COPY RIVAL VARIETY</button>'+
  '<button type="button" class="cy-go" id="cy-rivalvariety-race">\u{1F3C1} WORK THE FIELD</button>'+
@@ -3296,7 +3296,7 @@ function sameRivalHTML(){ var t=sameRivalStreak(),body;
  if(!t) body='<div class="cy-note">Log ten-plus passes with a few three-in-a-row runs against one rival — this card checks whether you solve a rival or they solve you.</div>';
  else body='<div class="cy-note">\u{1F525} Deep in the run: <b>'+Math.round(t.deep.winPct)+'% wins</b> ('+t.deep.wins+' of '+t.deep.n+' passes), avg '+t.deep.avgEt.toFixed(2)+'s, best '+t.deep.best.toFixed(2)+'s. Longest run: '+t.longest.n+' straight vs '+esc(t.longest.rival)+'.</div>'+
   '<div class="cy-note">\u{1F440} First two looks: <b>'+Math.round(t.early.winPct)+'% wins</b> ('+t.early.wins+' of '+t.early.n+'), avg '+t.early.avgEt.toFixed(2)+'s, best '+t.early.best.toFixed(2)+'s \u00B7 streak edge '+(t.delta>=0?'+':'')+Math.round(t.delta)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, in run order.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, in run order.</div>';
  return '<hr style="border-color:#ff7043;margin:14px 0"><div class="cy-h" style="color:#ff7043">\u{1F525} SAME-RIVAL STREAK</div>'+body+
  '<button type="button" id="cy-samerival-copy">COPY SAME-RIVAL STREAK</button>'+
  '<button type="button" class="cy-go" id="cy-samerival-race">\u{1F3C1} STAY ON THEM</button>'+
@@ -3326,7 +3326,7 @@ function carVarietyHTML(){ var t=carVariety(),body;
  if(!t) body='<div class="cy-note">Log three-plus-pass days both rotating through three-plus cars and locked into one or two — this card checks whether the wide garage or the one key suits you.</div>';
  else body='<div class="cy-note">\u{1F3CE}\uFE0F Wide-garage days: <b>'+Math.round(t.wide.winPct)+'% wins</b> ('+t.wide.wins+' of '+t.wide.n+' passes over '+t.wideDays+' days, widest garage '+t.widest.c+' cars, led by '+esc(t.widest.car)+'), avg '+t.wide.avgEt.toFixed(2)+'s, best '+t.wide.best.toFixed(2)+'s.</div>'+
   '<div class="cy-note">\u{1F511} Narrow days: <b>'+Math.round(t.narrow.winPct)+'% wins</b> ('+t.narrow.wins+' of '+t.narrow.n+' over '+t.narrowDays+' days), avg '+t.narrow.avgEt.toFixed(2)+'s, best '+t.narrow.best.toFixed(2)+'s \u00B7 variety edge '+(t.delta>=0?'+':'')+Math.round(t.delta)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, three-plus-pass days only.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, three-plus-pass days only.</div>';
  return '<hr style="border-color:#69f0ae;margin:14px 0"><div class="cy-h" style="color:#69f0ae">\u{1F3CE}\uFE0F CAR VARIETY</div>'+body+
  '<button type="button" id="cy-carvariety-copy">COPY CAR VARIETY</button>'+
  '<button type="button" class="cy-go" id="cy-carvariety-race">\u{1F3C1} ROTATE THE GARAGE</button>'+
@@ -3352,7 +3352,7 @@ function matchupLockHTML(){ var t=matchupLock(),body;
  if(!t) body='<div class="cy-note">Repeat the same car against the same rival three-plus times, with three-plus passes in other pairings — this card checks whether your favorite matchup is a lock or a trap.</div>';
  else body='<div class="cy-note">\u{1F512} Repeat pairing: <b>'+esc(t.car)+' vs '+esc(t.rival)+'</b> — <b>'+Math.round(t.lock.winPct)+'% wins</b> ('+t.lock.wins+' of '+t.lock.n+'), avg '+t.lock.avgEt.toFixed(2)+'s, best '+t.lock.best.toFixed(2)+'s.</div>'+
   '<div class="cy-note">\u{1F500} Other pairings: <b>'+Math.round(t.other.winPct)+'% wins</b> ('+t.other.wins+' of '+t.other.n+'), avg '+t.other.avgEt.toFixed(2)+'s, best '+t.other.best.toFixed(2)+'s \u00B7 lock edge '+(t.delta>=0?'+':'')+Math.round(t.delta)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes.</div>';
  return '<hr style="border-color:#ffd54f;margin:14px 0"><div class="cy-h" style="color:#ffd54f">\u{1F512} MATCHUP LOCK</div>'+body+
  '<button type="button" id="cy-matchuplock-copy">COPY MATCHUP LOCK</button>'+
  '<button type="button" class="cy-go" id="cy-matchuplock-race">\u{1F3C1} RUN THE LOCK</button>'+
@@ -3378,7 +3378,7 @@ function mphPbHTML(){ var t=mphPbChase(),body;
  if(!t) body='<div class="cy-note">Set a new trap-speed personal best, then make the next pass — twice over, with three-plus ordinary passes logged — and this card checks whether big mph fuels you or haunts you.</div>';
  else body='<div class="cy-note">\u{1F680} After a trap PB ('+t.pbs+' new bests, top '+t.topMph.toFixed(1)+' mph'+(t.topCar?' in '+esc(t.topCar):'')+'): <b>'+Math.round(t.chase.winPct)+'% wins</b> ('+t.chase.wins+' of '+t.chase.n+'), avg '+t.chase.avgEt.toFixed(2)+'s, best '+t.chase.best.toFixed(2)+'s.</div>'+
   '<div class="cy-note">\u{1F3C1} Other passes: <b>'+Math.round(t.other.winPct)+'% wins</b> ('+t.other.wins+' of '+t.other.n+'), avg '+t.other.avgEt.toFixed(2)+'s, best '+t.other.best.toFixed(2)+'s \u00B7 chase edge '+(t.delta>=0?'+':'')+Math.round(t.delta)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, in run order.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, in run order.</div>';
  return '<hr style="border-color:#40c4ff;margin:14px 0"><div class="cy-h" style="color:#40c4ff">\u{1F680} MPH PB CHASE</div>'+body+
  '<button type="button" id="cy-mphpb-copy">COPY MPH PB CHASE</button>'+
  '<button type="button" class="cy-go" id="cy-mphpb-race">\u{1F3C1} CHASE THE MPH</button>'+
@@ -3407,7 +3407,7 @@ function gapTempoHTML(){ var t=gapTempo(),body;
  if(!t) body='<div class="cy-note">Log same-day passes both within fifteen minutes of the last one and two-plus hours apart, three-plus each — this card checks whether hot laps or cool-downs suit you.</div>';
  else body='<div class="cy-note">\u{1F525} Quick turnaround (15 min or less'+(t.fastest?', fastest '+Math.max(1,Math.round(t.fastest.gap))+' min'+(t.fastest.car?' in '+esc(t.fastest.car):''):'')+'): <b>'+Math.round(t.quick.winPct)+'% wins</b> ('+t.quick.wins+' of '+t.quick.n+'), avg '+t.quick.avgEt.toFixed(2)+'s, best '+t.quick.best.toFixed(2)+'s.</div>'+
   '<div class="cy-note">\u{1F9CA} Long gap (2+ hours): <b>'+Math.round(t.long.winPct)+'% wins</b> ('+t.long.wins+' of '+t.long.n+'), avg '+t.long.avgEt.toFixed(2)+'s, best '+t.long.best.toFixed(2)+'s \u00B7 tempo edge '+(t.delta>=0?'+':'')+Math.round(t.delta)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, same-day gaps only.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, same-day gaps only.</div>';
  return '<hr style="border-color:#ff5252;margin:14px 0"><div class="cy-h" style="color:#ff5252">\u{23F1}\uFE0F GAP TEMPO</div>'+body+
  '<button type="button" id="cy-gaptempo-copy">COPY GAP TEMPO</button>'+
  '<button type="button" class="cy-go" id="cy-gaptempo-race">\u{1F3C1} ROLL BACK IN</button>'+
@@ -3435,7 +3435,7 @@ function doubleheaderHTML(){ var t=doubleheader(),body;
  if(!t) body='<div class="cy-note">Log two-plus exactly-two-pass days and a longer multi-pass day — this card checks whether two clean shots or a long session suits you.</div>';
  else body='<div class="cy-note">\u{270C}\uFE0F Two-pass days: <b>'+Math.round(t.dbl.winPct)+'% wins</b> ('+t.dbl.wins+' of '+t.dbl.n+' passes over '+t.dblDays+' days'+(t.bestCar?', best in '+esc(t.bestCar):'')+'), avg '+t.dbl.avgEt.toFixed(2)+'s, best '+t.dbl.best.toFixed(2)+'s.</div>'+
   '<div class="cy-note">\u{1F3C1} Longer days: <b>'+Math.round(t.other.winPct)+'% wins</b> ('+t.other.wins+' of '+t.other.n+' over '+t.otherDays+' days), avg '+t.other.avgEt.toFixed(2)+'s, best '+t.other.best.toFixed(2)+'s \u00B7 doubleheader edge '+(t.delta>=0?'+':'')+Math.round(t.delta)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, multi-pass days only.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, multi-pass days only.</div>';
  return '<hr style="border-color:#b388ff;margin:14px 0"><div class="cy-h" style="color:#b388ff">\u{270C}\uFE0F DOUBLEHEADER</div>'+body+
  '<button type="button" id="cy-doubleheader-copy">COPY DOUBLEHEADER</button>'+
  '<button type="button" class="cy-go" id="cy-doubleheader-race">\u{1F3C1} RUN THE DOUBLE</button>'+
@@ -3463,7 +3463,7 @@ function bookendsHTML(){ var t=bookends(),body;
  if(!t) body='<div class="cy-note">Log two-plus days of three or more passes — this card checks whether you win on the bookends or burn in the middle.</div>';
  else body='<div class="cy-note">\u{1F4DA} Bookends (first + last): <b>'+Math.round(t.ends.winPct)+'% wins</b> ('+t.ends.wins+' of '+t.ends.n+' over '+t.days+' days'+(t.bestCar?', best in '+esc(t.bestCar):'')+'), avg '+t.ends.avgEt.toFixed(2)+'s, best '+t.ends.best.toFixed(2)+'s.</div>'+
   '<div class="cy-note">\u{1F525} Middle passes: <b>'+Math.round(t.mid.winPct)+'% wins</b> ('+t.mid.wins+' of '+t.mid.n+'), avg '+t.mid.avgEt.toFixed(2)+'s, best '+t.mid.best.toFixed(2)+'s \u00B7 bookend edge '+(t.delta>=0?'+':'')+Math.round(t.delta)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, days of three-plus only.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, days of three-plus only.</div>';
  return '<hr style="border-color:#69f0ae;margin:14px 0"><div class="cy-h" style="color:#69f0ae">\u{1F4DA} BOOKENDS</div>'+body+
  '<button type="button" id="cy-bookends-copy">COPY BOOKENDS</button>'+
  '<button type="button" class="cy-go" id="cy-bookends-race">\u{1F3C1} CLOSE THE BOOK</button>'+
@@ -3491,7 +3491,7 @@ function cleanSweepHTML(){ var t=cleanSweep(),body;
  if(!t) body='<div class="cy-note">Log multi-pass days with at least one all-win day and one mixed day — this card counts your clean sweeps.</div>';
  else body='<div class="cy-note">\u{1F9F9} Clean-sweep days: <b>'+t.sweepDays+' of '+(t.sweepDays+t.mixedDays)+'</b> multi-pass days ('+Math.round(t.rate)+'%)'+(t.bestCar?', best sweep pass in '+esc(t.bestCar):'')+', avg '+t.sweep.avgEt.toFixed(2)+'s, best '+t.sweep.best.toFixed(2)+'s.</div>'+
   '<div class="cy-note">\u{1F3C1} Mixed days: <b>'+Math.round(t.mixed.winPct)+'% wins</b> ('+t.mixed.wins+' of '+t.mixed.n+' over '+t.mixedDays+' days), avg '+t.mixed.avgEt.toFixed(2)+'s, best '+t.mixed.best.toFixed(2)+'s.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, multi-pass days only.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, multi-pass days only.</div>';
  return '<hr style="border-color:#40c4ff;margin:14px 0"><div class="cy-h" style="color:#40c4ff">\u{1F9F9} CLEAN SWEEP</div>'+body+
  '<button type="button" id="cy-cleansweep-copy">COPY CLEAN SWEEP</button>'+
  '<button type="button" class="cy-go" id="cy-cleansweep-race">\u{1F3C1} BRING THE BROOM</button>'+
@@ -3518,7 +3518,7 @@ function twoDayFormHTML(){ var t=twoDayForm(),body;
  if(!t) body='<div class="cy-note">Log passes on back-to-back days and on isolated days — this card checks whether momentum helps you.</div>';
  else body='<div class="cy-note">\u{1F525} Back-to-back days: <b>'+Math.round(t.run.winPct)+'% wins</b> ('+t.run.wins+' of '+t.run.n+', longest run '+t.longest+' days), avg '+t.run.avgEt.toFixed(2)+'s, best '+t.run.best.toFixed(2)+'s.</div>'+
   '<div class="cy-note">\u{1F9CA} Isolated days: <b>'+Math.round(t.iso.winPct)+'% wins</b> ('+t.iso.wins+' of '+t.iso.n+'), avg '+t.iso.avgEt.toFixed(2)+'s, best '+t.iso.best.toFixed(2)+'s.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes.</div>';
  return '<hr style="border-color:#40c4ff;margin:14px 0"><div class="cy-h" style="color:#40c4ff">\u{1F525} TWO-DAY FORM</div>'+body+
  '<button type="button" id="cy-twodayform-copy">COPY TWO-DAY FORM</button>'+
  '<button type="button" class="cy-go" id="cy-twodayform-race">\u{1F525} KEEP THE STREAK</button>'+
@@ -3545,7 +3545,7 @@ function oddEvenHTML(){ var t=oddEven(),body;
  if(!t) body='<div class="cy-note">Log multi-pass days — this card splits your odd-numbered passes from your even ones.</div>';
  else body='<div class="cy-note">\u{1F3B2} Odd passes (1st, 3rd, 5th\u2026): <b>'+Math.round(t.odd.winPct)+'% wins</b> ('+t.odd.wins+' of '+t.odd.n+')'+(t.bestCar?', best odd pass in '+esc(t.bestCar):'')+', avg '+t.odd.avgEt.toFixed(2)+'s, best '+t.odd.best.toFixed(2)+'s.</div>'+
   '<div class="cy-note">\u{1F3B2} Even passes (2nd, 4th, 6th\u2026): <b>'+Math.round(t.even.winPct)+'% wins</b> ('+t.even.wins+' of '+t.even.n+'), avg '+t.even.avgEt.toFixed(2)+'s, best '+t.even.best.toFixed(2)+'s.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, counted within each day.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, counted within each day.</div>';
  return '<hr style="border-color:#40c4ff;margin:14px 0"><div class="cy-h" style="color:#40c4ff">\u{1F3B2} ODD/EVEN PASS</div>'+body+
  '<button type="button" id="cy-oddeven-copy">COPY ODD/EVEN PASS</button>'+
  '<button type="button" class="cy-go" id="cy-oddeven-race">\u{1F3B2} ROLL THE NEXT ONE</button>'+
@@ -3572,7 +3572,7 @@ function hourHandHTML(){ var t=hourHand(),body;
  if(!t) body='<div class="cy-note">Log race days that run past half an hour \u2014 this card splits your opening passes from your later ones.</div>';
  else body='<div class="cy-note">\u{1F550} First 30 minutes: <b>'+Math.round(t.early.winPct)+'% wins</b> ('+t.early.wins+' of '+t.early.n+')'+(t.bestCar?', best opener in '+esc(t.bestCar):'')+', avg '+t.early.avgEt.toFixed(2)+'s, best '+t.early.best.toFixed(2)+'s.</div>'+
   '<div class="cy-note">\u{1F550} After 30 minutes: <b>'+Math.round(t.late.winPct)+'% wins</b> ('+t.late.wins+' of '+t.late.n+'), avg '+t.late.avgEt.toFixed(2)+'s, best '+t.late.best.toFixed(2)+'s.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, timed from each day\u2019s first pass.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, timed from each day\u2019s first pass.</div>';
  return '<hr style="border-color:#ffb74d;margin:14px 0"><div class="cy-h" style="color:#ffb74d">\u{1F550} HOUR HAND</div>'+body+
  '<button type="button" id="cy-hourhand-copy">COPY HOUR HAND</button>'+
  '<button type="button" class="cy-go" id="cy-hourhand-race">\u{1F550} BEAT THE CLOCK</button>'+
@@ -3602,7 +3602,7 @@ function staircaseDayHTML(){ var t=staircaseDay(),body;
  if(!t) body='<div class="cy-note">Log 3+-pass days \u2014 this card finds the days every single pass got quicker than the one before.</div>';
  else body='<div class="cy-note">\u{1FA9C} Staircase days ('+t.stairDays+'): <b>'+Math.round(t.stair.winPct)+'% wins</b> ('+t.stair.wins+' of '+t.stair.n+'), avg '+t.stair.avgEt.toFixed(2)+'s, best '+t.stair.best.toFixed(2)+'s'+(t.biggestDrop?', biggest drop '+t.biggestDrop.toFixed(2)+'s'+(t.bestCar?' finishing in '+esc(t.bestCar):''):'')+'.</div>'+
   '<div class="cy-note">\u{1FA9C} Other multi-pass days ('+t.otherDays+'): <b>'+Math.round(t.other.winPct)+'% wins</b> ('+t.other.wins+' of '+t.other.n+'), avg '+t.other.avgEt.toFixed(2)+'s, best '+t.other.best.toFixed(2)+'s.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes; a staircase needs 3+ passes, each quicker than the last.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes; a staircase needs 3+ passes, each quicker than the last.</div>';
  return '<hr style="border-color:#69f0ae;margin:14px 0"><div class="cy-h" style="color:#69f0ae">\u{1FA9C} STAIRCASE DAY</div>'+body+
  '<button type="button" id="cy-staircase-copy">COPY STAIRCASE DAY</button>'+
  '<button type="button" class="cy-go" id="cy-staircase-race">\u{1FA9C} STEP IT DOWN</button>'+
@@ -3631,7 +3631,7 @@ function photoFinishHTML(){ var t=photoFinish(),body;
  if(!t) body='<div class="cy-note">Log more passes — this card splits slips landing within a tenth of your median ET from the rest.</div>';
  else body='<div class="cy-note">\u{1F4F8} Tight band (\u00B10.05s of '+t.med.toFixed(2)+'s median): <b>'+Math.round(t.tight.winPct)+'% wins</b> ('+t.tight.wins+' of '+t.tight.n+(t.bestCar?', best in '+esc(t.bestCar):'')+'), avg '+t.tight.avgEt.toFixed(2)+'s, best '+t.tight.best.toFixed(2)+'s.</div>'+
   '<div class="cy-note">\u{1F4F8} Outside the band: <b>'+Math.round(t.wide.winPct)+'% wins</b> ('+t.wide.wins+' of '+t.wide.n+'), avg '+t.wide.avgEt.toFixed(2)+'s, best '+t.wide.best.toFixed(2)+'s \u00B7 tight edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, banded around your own median ET.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, banded around your own median ET.</div>';
  return '<hr style="border-color:#ff8a80;margin:14px 0"><div class="cy-h" style="color:#ff8a80">\u{1F4F8} TIGHT BAND</div>'+body+
  '<button type="button" id="cy-photofinish-copy">COPY TIGHT BAND</button>'+
  '<button type="button" class="cy-go" id="cy-photofinish-race">\u{1F3C1} WIN THE FRAME</button>'+
@@ -3660,7 +3660,7 @@ function peakHourHTML(){ var t=peakHour(),body;
  if(!t) body='<div class="cy-note">Log passes across more hours — this card finds your busiest clock hour and grades it.</div>';
  else body='<div class="cy-note">\u{1F525} Peak hour ('+esc(t.hour)+'): <b>'+Math.round(t.peak.winPct)+'% wins</b> ('+t.peak.wins+' of '+t.peak.n+(t.bestCar?', best in '+esc(t.bestCar):'')+'), avg '+t.peak.avgEt.toFixed(2)+'s, best '+t.peak.best.toFixed(2)+'s.</div>'+
   '<div class="cy-note">\u{1F525} Other hours: <b>'+Math.round(t.rest.winPct)+'% wins</b> ('+t.rest.wins+' of '+t.rest.n+'), avg '+t.rest.avgEt.toFixed(2)+'s, best '+t.rest.best.toFixed(2)+'s \u00B7 peak edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, grouped by your local clock hour.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, grouped by your local clock hour.</div>';
  return '<hr style="border-color:#ffd54f;margin:14px 0"><div class="cy-h" style="color:#ffd54f">\u{1F525} PEAK HOUR</div>'+body+
  '<button type="button" id="cy-peakhour-copy">COPY PEAK HOUR</button>'+
  '<button type="button" class="cy-go" id="cy-peakhour-race">\u{1F3C1} RACE THE PEAK</button>'+
@@ -3687,7 +3687,7 @@ function repeatSlipHTML(){ var t=repeatSlip(),body;
  if(!t) body='<div class="cy-note">Log more back-to-back passes — this card grades passes landing within 0.03s of the pass before.</div>';
  else body='<div class="cy-note">\u{1F501} Repeat slips (\u00B10.03s of previous): <b>'+Math.round(t.repeat.winPct)+'% wins</b> ('+t.repeat.wins+' of '+t.repeat.n+(t.bestCar?', best in '+esc(t.bestCar):'')+'), avg '+t.repeat.avgEt.toFixed(2)+'s, best '+t.repeat.best.toFixed(2)+'s, closest repeat '+t.closest.toFixed(2)+'s apart.</div>'+
   '<div class="cy-note">\u{1F501} Jumping slips: <b>'+Math.round(t.jump.winPct)+'% wins</b> ('+t.jump.wins+' of '+t.jump.n+'), avg '+t.jump.avgEt.toFixed(2)+'s, best '+t.jump.best.toFixed(2)+'s \u00B7 repeat edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, each compared with the pass right before it.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, each compared with the pass right before it.</div>';
  return '<hr style="border-color:#82b1ff;margin:14px 0"><div class="cy-h" style="color:#82b1ff">\u{1F501} REPEAT SLIP</div>'+body+
  '<button type="button" id="cy-repeatslip-copy">COPY REPEAT SLIP</button>'+
  '<button type="button" class="cy-go" id="cy-repeatslip-race">\u{1F3C1} RUN IT BACK</button>'+
@@ -3714,7 +3714,7 @@ function sameDayRematchHTML(){ var t=sameDayRematch(),body;
  if(!t) body='<div class="cy-note">Face the same rival twice in one day — this card grades whether round two goes better than round one.</div>';
  else body='<div class="cy-note">\u{1F94A} Same-day rematches: <b>'+Math.round(t.rematch.winPct)+'% wins</b> ('+t.rematch.wins+' of '+t.rematch.n+(t.bestRival?', best vs '+esc(t.bestRival):'')+(t.bestCar?' in '+esc(t.bestCar):'')+'), avg '+t.rematch.avgEt.toFixed(2)+'s, best '+t.rematch.best.toFixed(2)+'s.</div>'+
   '<div class="cy-note">\u{1F94A} First meetings that day: <b>'+Math.round(t.first.winPct)+'% wins</b> ('+t.first.wins+' of '+t.first.n+'), avg '+t.first.avgEt.toFixed(2)+'s, best '+t.first.best.toFixed(2)+'s \u00B7 rematch edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, grouped by rival within each local day.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, grouped by rival within each local day.</div>';
  return '<hr style="border-color:#ff80ab;margin:14px 0"><div class="cy-h" style="color:#ff80ab">\u{1F94A} SAME-DAY REMATCH</div>'+body+
  '<button type="button" id="cy-samedayrematch-copy">COPY SAME-DAY REMATCH</button>'+
  '<button type="button" class="cy-go" id="cy-samedayrematch-race">\u{1F3C1} RUN ROUND TWO</button>'+
@@ -3743,7 +3743,7 @@ function afterPBHTML(){ var t=afterPB(),body;
  if(!t) body='<div class="cy-note">Set a personal best, then log the pass after it — this card checks whether a hero slip carries you or spends you.</div>';
  else body='<div class="cy-note">\u{1F30A} Right after a PB: <b>'+Math.round(t.after.winPct)+'% wins</b> ('+t.after.wins+' of '+t.after.n+(t.bestCar?', best follow-up in '+esc(t.bestCar):'')+'), avg '+t.after.avgEt.toFixed(2)+'s, best '+t.after.best.toFixed(2)+'s.</div>'+
   '<div class="cy-note">\u{1F3C1} Other passes: <b>'+Math.round(t.other.winPct)+'% wins</b> ('+t.other.wins+' of '+t.other.n+'), avg '+t.other.avgEt.toFixed(2)+'s, best '+t.other.best.toFixed(2)+'s \u00B7 after-PB edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes; a PB is the quickest ET so far in that window.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes; a PB is the quickest ET so far in that window.</div>';
  return '<hr style="border-color:#64ffda;margin:14px 0"><div class="cy-h" style="color:#64ffda">\u{1F30A} AFTER THE PB</div>'+body+
  '<button type="button" id="cy-afterpb-copy">COPY AFTER THE PB</button>'+
  '<button type="button" class="cy-go" id="cy-afterpb-race">\u{1F3C1} RIDE THE WAVE</button>'+
@@ -3769,7 +3769,7 @@ function consecutiveRivalHTML(){ var t=consecutiveRival(),body;
  if(!t) body='<div class="cy-note">Race the same rival twice in a row, three-plus times — this card checks whether the immediate rematch helps or hurts.</div>';
  else body='<div class="cy-note">\u{1F501} Back-to-back same rival: <b>'+Math.round(t.repeat.winPct)+'% wins</b> ('+t.repeat.wins+' of '+t.repeat.n+(t.bestRival?', best vs '+esc(t.bestRival):'')+(t.bestCar?' in '+esc(t.bestCar):'')+'), avg '+t.repeat.avgEt.toFixed(2)+'s, best '+t.repeat.best.toFixed(2)+'s, longest run '+t.longest+' straight.</div>'+
   '<div class="cy-note">\u{1F500} Fresh rival: <b>'+Math.round(t.fresh.winPct)+'% wins</b> ('+t.fresh.wins+' of '+t.fresh.n+'), avg '+t.fresh.avgEt.toFixed(2)+'s, best '+t.fresh.best.toFixed(2)+'s \u00B7 repeat edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, each compared with the rival right before it.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, each compared with the rival right before it.</div>';
  return '<hr style="border-color:#ffab91;margin:14px 0"><div class="cy-h" style="color:#ffab91">\u{1F501} CONSECUTIVE RIVAL</div>'+body+
  '<button type="button" id="cy-consecutiverival-copy">COPY CONSECUTIVE RIVAL</button>'+
  '<button type="button" class="cy-go" id="cy-consecutiverival-race">\u{1F3C1} SAME LANE AGAIN</button>'+
@@ -3796,7 +3796,7 @@ function trapJumpHTML(){ var t=trapJump(),body;
  if(!t) body='<div class="cy-note">Log three-plus passes where trap speed jumps 2+ mph over the pass before, and three where it falls 2+ — this card checks whether top-end speed pays.</div>';
  else body='<div class="cy-note">\u{1F4A8} Trap up 2+ mph: <b>'+Math.round(t.up.winPct)+'% wins</b> ('+t.up.wins+' of '+t.up.n+'), avg '+t.up.avgEt.toFixed(2)+'s, best '+t.up.best.toFixed(2)+'s, biggest jump +'+Math.round(t.biggest)+' mph'+(t.bestCar?' in '+esc(t.bestCar):'')+'.</div>'+
   '<div class="cy-note">\u{1F9F2} Trap down 2+ mph: <b>'+Math.round(t.down.winPct)+'% wins</b> ('+t.down.wins+' of '+t.down.n+'), avg '+t.down.avgEt.toFixed(2)+'s, best '+t.down.best.toFixed(2)+'s \u00B7 jump edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, each trap compared with the pass right before it.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, each trap compared with the pass right before it.</div>';
  return '<hr style="border-color:#69f0ae;margin:14px 0"><div class="cy-h" style="color:#69f0ae">\u{1F4A8} TRAP JUMP</div>'+body+
  '<button type="button" id="cy-trapjump-copy">COPY TRAP JUMP</button>'+
  '<button type="button" class="cy-go" id="cy-trapjump-race">\u{1F3C1} FEED THE TOP END</button>'+
@@ -3825,7 +3825,7 @@ function dustyKeysHTML(){ var t=dustyKeys(),body;
  if(!t) body='<div class="cy-note">Bring back a car you have not driven in 3+ days, three-plus times — this card checks whether parked cars return sharp or rusty. First-ever passes in a car do not count.</div>';
  else body='<div class="cy-note">\u{1F511} Parked 3+ days: <b>'+Math.round(t.dusty.winPct)+'% wins</b> ('+t.dusty.wins+' of '+t.dusty.n+'), avg '+t.dusty.avgEt.toFixed(2)+'s, best '+t.dusty.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+', longest park '+Math.round(t.longest)+' days.</div>'+
   '<div class="cy-note">\u{1F3CE}\uFE0F Driven recently: <b>'+Math.round(t.fresh.winPct)+'% wins</b> ('+t.fresh.wins+' of '+t.fresh.n+'), avg '+t.fresh.avgEt.toFixed(2)+'s, best '+t.fresh.best.toFixed(2)+'s \u00B7 dusty edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, each car compared with the last time you drove it.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, each car compared with the last time you drove it.</div>';
  return '<hr style="border-color:#ffd54f;margin:14px 0"><div class="cy-h" style="color:#ffd54f">\u{1F511} DUSTY KEYS</div>'+body+
  '<button type="button" id="cy-dustykeys-copy">COPY DUSTY KEYS</button>'+
  '<button type="button" class="cy-go" id="cy-dustykeys-race">\u{1F3C1} TURN THE KEY</button>'+
@@ -3854,7 +3854,7 @@ function rivalReturnHTML(){ var t=rivalReturn(),body;
  if(!t) body='<div class="cy-note">Face a rival you have not seen in 3+ days, three-plus times \u2014 this card checks whether returning rivals catch you cold or you catch them. First-ever meetings do not count.</div>';
  else body='<div class="cy-note">\u{1F91D} Not seen 3+ days: <b>'+Math.round(t.back.winPct)+'% wins</b> ('+t.back.wins+' of '+t.back.n+'), avg '+t.back.avgEt.toFixed(2)+'s, best '+t.back.best.toFixed(2)+'s'+(t.bestRival?' vs '+esc(t.bestRival):'')+(t.bestCar?' in '+esc(t.bestCar):'')+', longest absence '+Math.round(t.longest)+' days.</div>'+
   '<div class="cy-note">\u{1F9E0} Faced recently: <b>'+Math.round(t.recent.winPct)+'% wins</b> ('+t.recent.wins+' of '+t.recent.n+'), avg '+t.recent.avgEt.toFixed(2)+'s, best '+t.recent.best.toFixed(2)+'s \u00B7 return edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, each rival compared with the last time you faced them.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, each rival compared with the last time you faced them.</div>';
  return '<hr style="border-color:#ff8a65;margin:14px 0"><div class="cy-h" style="color:#ff8a65">\u{1F91D} RIVAL RETURN</div>'+body+
  '<button type="button" id="cy-rivalreturn-copy">COPY RIVAL RETURN</button>'+
  '<button type="button" class="cy-go" id="cy-rivalreturn-race">\u{1F3C1} FACE THEM AGAIN</button>'+
@@ -3882,7 +3882,7 @@ function trapBandHTML(){ var t=trapBand(),body;
  if(!t) body='<div class="cy-note">Log six-plus passes with trap speeds \u2014 this card checks whether trapping near your own median speed wins more than trapping far from it.</div>';
  else body='<div class="cy-note">\u{1F3AF} Within 1 mph of median ('+t.median.toFixed(1)+' mph): <b>'+Math.round(t.inside.winPct)+'% wins</b> ('+t.inside.wins+' of '+t.inside.n+'), avg '+t.inside.avgEt.toFixed(2)+'s, best '+t.inside.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+'.</div>'+
   '<div class="cy-note">\u{1F525} Outside the band: <b>'+Math.round(t.outside.winPct)+'% wins</b> ('+t.outside.wins+' of '+t.outside.n+'), avg '+t.outside.avgEt.toFixed(2)+'s, best '+t.outside.best.toFixed(2)+'s \u00B7 band edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, median trap from those same slips.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, median trap from those same slips.</div>';
  return '<hr style="border-color:#4fc3f7;margin:14px 0"><div class="cy-h" style="color:#4fc3f7">\u{1F3AF} TRAP BAND</div>'+body+
  '<button type="button" id="cy-trapband-copy">COPY TRAP BAND</button>'+
  '<button type="button" class="cy-go" id="cy-trapband-race">\u{1F3C1} HOLD THE BAND</button>'+
@@ -3909,7 +3909,7 @@ function quickTurnHTML(){ var t=quickTurn(),body;
  if(!t) body='<div class="cy-note">Run passes within 10 minutes of each other, three-plus times \u2014 this card checks whether staying hot helps or a cool-down does.</div>';
  else body='<div class="cy-note">\u{1F525} Within 10 min: <b>'+Math.round(t.quick.winPct)+'% wins</b> ('+t.quick.wins+' of '+t.quick.n+'), avg '+t.quick.avgEt.toFixed(2)+'s, best '+t.quick.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+', fastest turn '+Math.max(1,Math.round(t.fastest))+' min.</div>'+
   '<div class="cy-note">\u{1F9CA} Longer break: <b>'+Math.round(t.rested.winPct)+'% wins</b> ('+t.rested.wins+' of '+t.rested.n+'), avg '+t.rested.avgEt.toFixed(2)+'s, best '+t.rested.best.toFixed(2)+'s \u00B7 quick edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, each compared with the pass before it.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, each compared with the pass before it.</div>';
  return '<hr style="border-color:#ff7043;margin:14px 0"><div class="cy-h" style="color:#ff7043">\u{1F525} QUICK TURN</div>'+body+
  '<button type="button" id="cy-quickturn-copy">COPY QUICK TURN</button>'+
  '<button type="button" class="cy-go" id="cy-quickturn-race">\u{1F3C1} RUN IT HOT</button>'+
@@ -3936,7 +3936,7 @@ function weekendSplitHTML(){ var t=weekendSplit(),body;
  if(!t) body='<div class="cy-note">Log three-plus weekend passes and three-plus weekday passes \u2014 this card checks whether Saturday and Sunday bring your best racing.</div>';
  else body='<div class="cy-note">\u{1F334} Weekend: <b>'+Math.round(t.wknd.winPct)+'% wins</b> ('+t.wknd.wins+' of '+t.wknd.n+'), avg '+t.wknd.avgEt.toFixed(2)+'s, best '+t.wknd.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+'.</div>'+
   '<div class="cy-note">\u{1F4BC} Weekday: <b>'+Math.round(t.wkday.winPct)+'% wins</b> ('+t.wkday.wins+' of '+t.wkday.n+'), avg '+t.wkday.avgEt.toFixed(2)+'s, best '+t.wkday.best.toFixed(2)+'s \u00B7 weekend edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, split by your local calendar day.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, split by your local calendar day.</div>';
  return '<hr style="border-color:#81c784;margin:14px 0"><div class="cy-h" style="color:#81c784">\u{1F334} WEEKEND SPLIT</div>'+body+
  '<button type="button" id="cy-weekendsplit-copy">COPY WEEKEND SPLIT</button>'+
  '<button type="button" class="cy-go" id="cy-weekendsplit-race">\u{1F3C1} RACE THE WEEKEND</button>'+
@@ -3963,7 +3963,7 @@ function monthHalfHTML(){ var t=monthHalf(),body;
  if(!t) body='<div class="cy-note">Log three-plus passes in the first half of a month and three-plus in the second half \u2014 this card checks which half of the calendar brings your best racing.</div>';
  else body='<div class="cy-note">\u{1F4C5} 1st\u201315th: <b>'+Math.round(t.first.winPct)+'% wins</b> ('+t.first.wins+' of '+t.first.n+'), avg '+t.first.avgEt.toFixed(2)+'s, best '+t.first.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+'.</div>'+
   '<div class="cy-note">\u{1F319} 16th+: <b>'+Math.round(t.second.winPct)+'% wins</b> ('+t.second.wins+' of '+t.second.n+'), avg '+t.second.avgEt.toFixed(2)+'s, best '+t.second.best.toFixed(2)+'s \u00B7 early edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, split by local day of month.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, split by local day of month.</div>';
  return '<hr style="border-color:#ba68c8;margin:14px 0"><div class="cy-h" style="color:#ba68c8">\u{1F4C5} MONTH HALF</div>'+body+
  '<button type="button" id="cy-monthhalf-copy">COPY MONTH HALF</button>'+
  '<button type="button" class="cy-go" id="cy-monthhalf-race">\u{1F3C1} RACE THE MONTH</button>'+
@@ -3991,7 +3991,7 @@ function trapSpreadHTML(){ var t=trapSpread(),body;
  if(!t) body='<div class="cy-note">Log three-plus passes within 3 mph of your best trap speed and three-plus at least 6 mph below it \u2014 this card checks whether top speed is where your wins live.</div>';
  else body='<div class="cy-note">\u{1F680} Near best trap ('+Math.round(t.bestTrap)+' mph): <b>'+Math.round(t.near.winPct)+'% wins</b> ('+t.near.wins+' of '+t.near.n+'), avg '+t.near.avgEt.toFixed(2)+'s, best '+t.near.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+'.</div>'+
   '<div class="cy-note">\u{1F3AF} 6+ mph below: <b>'+Math.round(t.far.winPct)+'% wins</b> ('+t.far.wins+' of '+t.far.n+'), avg '+t.far.avgEt.toFixed(2)+'s, best '+t.far.best.toFixed(2)+'s \u00B7 top-speed edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, split against your best trap speed in that log.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, split against your best trap speed in that log.</div>';
  return '<hr style="border-color:#ff8a65;margin:14px 0"><div class="cy-h" style="color:#ff8a65">\u{1F680} TRAP SPREAD</div>'+body+
  '<button type="button" id="cy-trapspread-copy">COPY TRAP SPREAD</button>'+
  '<button type="button" class="cy-go" id="cy-trapspread-race">\u{1F3C1} CHASE THE TRAP</button>'+
@@ -4018,7 +4018,7 @@ function stepCheckHTML(){ var t=stepCheck(),body;
  if(!t) body='<div class="cy-note">Log three-plus passes at least 0.05s quicker than the pass before them and three-plus at least 0.05s slower \u2014 this card checks whether stepping down is where your wins live.</div>';
  else body='<div class="cy-note">\u{1F4C9} Quicker than last: <b>'+Math.round(t.down.winPct)+'% wins</b> ('+t.down.wins+' of '+t.down.n+'), avg '+t.down.avgEt.toFixed(2)+'s, best '+t.down.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+', biggest step '+t.biggest.toFixed(2)+'s.</div>'+
   '<div class="cy-note">\u{1F4C8} Slower than last: <b>'+Math.round(t.up.winPct)+'% wins</b> ('+t.up.wins+' of '+t.up.n+'), avg '+t.up.avgEt.toFixed(2)+'s, best '+t.up.best.toFixed(2)+'s \u00B7 step edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, each compared with the pass right before it.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, each compared with the pass right before it.</div>';
  return '<hr style="border-color:#4fc3f7;margin:14px 0"><div class="cy-h" style="color:#4fc3f7">\u{1F4C9} STEP CHECK</div>'+body+
  '<button type="button" id="cy-stepcheck-copy">COPY STEP CHECK</button>'+
  '<button type="button" class="cy-go" id="cy-stepcheck-race">\u{1F3C1} STEP IT DOWN</button>'+
@@ -4046,7 +4046,7 @@ function decimalLuckHTML(){ var t=decimalLuck(),body;
  if(!t) body='<div class="cy-note">Log three-plus passes whose ET lands in the low half of its second (like 12.20s) and three-plus in the high half (like 12.80s) \u2014 this card checks your decimal luck, honestly.</div>';
  else body='<div class="cy-note">\u{1F340} Low half: <b>'+Math.round(t.low.winPct)+'% wins</b> ('+t.low.wins+' of '+t.low.n+'), avg '+t.low.avgEt.toFixed(2)+'s, best '+t.low.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+'.</div>'+
   '<div class="cy-note">\u{1F3B2} High half: <b>'+Math.round(t.high.winPct)+'% wins</b> ('+t.high.wins+' of '+t.high.n+'), avg '+t.high.avgEt.toFixed(2)+'s, best '+t.high.best.toFixed(2)+'s \u00B7 low-half edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts, closest to a whole second '+t.closest.et.toFixed(2)+'s.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, split by where the ET lands inside its second.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, split by where the ET lands inside its second.</div>';
  return '<hr style="border-color:#aed581;margin:14px 0"><div class="cy-h" style="color:#aed581">\u{1F340} DECIMAL LUCK</div>'+body+
  '<button type="button" id="cy-decimalluck-copy">COPY DECIMAL LUCK</button>'+
  '<button type="button" class="cy-go" id="cy-decimalluck-race">\u{1F3C1} ROLL THE DECIMAL</button>'+
@@ -4075,7 +4075,7 @@ function nemesisTaxHTML(){ var t=nemesisTax(),body;
  if(!t) body='<div class="cy-note">Face one rival three-plus times, with three-plus passes against everyone else \u2014 this card names your nemesis and prices the tax, honestly.</div>';
  else body='<div class="cy-note">\u{1F608} Vs <b>'+esc(t.nem)+'</b>: <b>'+Math.round(t.vs.winPct)+'% wins</b> ('+t.vs.wins+' of '+t.vs.n+'), avg '+t.vs.avgEt.toFixed(2)+'s, best '+t.vs.best.toFixed(2)+'s.</div>'+
   '<div class="cy-note">\u{1F465} Vs the field: <b>'+Math.round(t.field.winPct)+'% wins</b> ('+t.field.wins+' of '+t.field.n+'), avg '+t.field.avgEt.toFixed(2)+'s, best '+t.field.best.toFixed(2)+'s \u00B7 nemesis tax '+(t.tax>=0?'+':'')+Math.round(t.tax)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes; nemesis = lowest win rate among rivals faced 3+ times.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes; nemesis = lowest win rate among rivals faced 3+ times.</div>';
  return '<hr style="border-color:#ff5252;margin:14px 0"><div class="cy-h" style="color:#ff5252">\u{1F608} NEMESIS TAX</div>'+body+
  '<button type="button" id="cy-nemesistax-copy">COPY NEMESIS TAX</button>'+
  '<button type="button" class="cy-go" id="cy-nemesistax-race">\u{1F3C1} FACE THE NEMESIS</button>'+
@@ -4105,7 +4105,7 @@ function chargeLaunchHTML(){ var t=chargeLaunch(),body;
  if(!t) body='<div class="cy-note">Log eight-plus passes with trap speeds, with three-plus charge slips (above-median mph, below-median pace) and three-plus launch slips \u2014 this card checks which end of the track wins your races.</div>';
  else body='<div class="cy-note">\u{1F4A8} Charge slips: <b>'+Math.round(t.charge.winPct)+'% wins</b> ('+t.charge.wins+' of '+t.charge.n+'), avg '+t.charge.avgEt.toFixed(2)+'s at '+Math.round(t.charge.avgMph)+' mph'+(t.bestCar?', biggest charge in '+esc(t.bestCar):'')+'.</div>'+
   '<div class="cy-note">\u{1F680} Launch slips: <b>'+Math.round(t.launch.winPct)+'% wins</b> ('+t.launch.wins+' of '+t.launch.n+'), avg '+t.launch.avgEt.toFixed(2)+'s at '+Math.round(t.launch.avgMph)+' mph \u00B7 charge edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts (medians '+t.medEt.toFixed(2)+'s / '+Math.round(t.medMph)+' mph).</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, split at your own median ET and trap speed.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, split at your own median ET and trap speed.</div>';
  return '<hr style="border-color:#40c4ff;margin:14px 0"><div class="cy-h" style="color:#40c4ff">\u{1F4A8} CHARGE VS LAUNCH</div>'+body+
  '<button type="button" id="cy-chargelaunch-copy">COPY CHARGE VS LAUNCH</button>'+
  '<button type="button" class="cy-go" id="cy-chargelaunch-race">\u{1F3C1} RUN IT DOWN</button>'+
@@ -4135,7 +4135,7 @@ function rubberMatchHTML(){ var t=rubberMatch(),body;
  if(!t) body='<div class="cy-note">Log nine-plus passes with rivals named, including two-plus rubber matches (third meetings after a 1-1 split) and two-plus settled deciders \u2014 this card checks who you are when a rivalry is on the line.</div>';
  else body='<div class="cy-note">\u{1F3C6} Rubber matches: <b>'+Math.round(t.rubber.winPct)+'% wins</b> ('+t.rubber.wins+' of '+t.rubber.n+'), avg '+t.rubber.avgEt.toFixed(2)+'s, best '+t.rubber.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+(t.bestRival?' vs '+esc(t.bestRival):'')+'.</div>'+
   '<div class="cy-note">\u{1F4DC} Settled deciders: <b>'+Math.round(t.settled.winPct)+'% wins</b> ('+t.settled.wins+' of '+t.settled.n+'), avg '+t.settled.avgEt.toFixed(2)+'s \u00B7 rubber edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, in the order you ran them, rival by rival.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, in the order you ran them, rival by rival.</div>';
  return '<hr style="border-color:#ff8a65;margin:14px 0"><div class="cy-h" style="color:#ff8a65">\u{1F3C6} RUBBER MATCH</div>'+body+
  '<button type="button" id="cy-rubbermatch-copy">COPY RUBBER MATCH</button>'+
  '<button type="button" class="cy-go" id="cy-rubbermatch-race">\u{1F3C1} TAKE THE DECIDER</button>'+
@@ -4164,7 +4164,7 @@ function bracketBreakerHTML(){ var t=bracketBreaker(),body;
  if(!t) body='<div class="cy-note">Log eight-plus passes with two-plus bracket breakers \u2014 slips that first dip into a new whole second (13s into 12s, 12s into 11s) \u2014 and this card checks whether your breakthroughs win races too.</div>';
  else body='<div class="cy-note">\u{1F9F1} Bracket breakers: <b>'+Math.round(t.breakers.winPct)+'% wins</b> ('+t.breakers.wins+' of '+t.breakers.n+'), avg '+t.breakers.avgEt.toFixed(2)+'s'+(t.bracket!=null?', deepest into the <b>'+t.bracket+'s</b>':'')+(t.bestCar?' in '+esc(t.bestCar):'')+'.</div>'+
   '<div class="cy-note">\u{1F4C4} Ordinary passes: <b>'+Math.round(t.regular.winPct)+'% wins</b> ('+t.regular.wins+' of '+t.regular.n+'), avg '+t.regular.avgEt.toFixed(2)+'s \u00B7 breaker edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, in the order you ran them; the first logged pass sets the starting bracket.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, in the order you ran them; the first logged pass sets the starting bracket.</div>';
  return '<hr style="border-color:#69f0ae;margin:14px 0"><div class="cy-h" style="color:#69f0ae">\u{1F9F1} BRACKET BREAKER</div>'+body+
  '<button type="button" id="cy-bracketbreaker-copy">COPY BRACKET BREAKER</button>'+
  '<button type="button" class="cy-go" id="cy-bracketbreaker-race">\u{1F3C1} CRACK THE NEXT SECOND</button>'+
@@ -4194,7 +4194,7 @@ function mirrorPassHTML(){ var t=mirrorPass(),body;
  if(!t) body='<div class="cy-note">Log eight-plus passes across two-plus cars, with two-plus mirror passes \u2014 slips landing within 0.03s of an earlier ET set in a different car \u2014 and this card checks whether your garage echoes win.</div>';
  else body='<div class="cy-note">\u{1FA9E} Mirror passes: <b>'+Math.round(t.mirror.winPct)+'% wins</b> ('+t.mirror.wins+' of '+t.mirror.n+'), avg '+t.mirror.avgEt.toFixed(2)+'s, best '+t.mirror.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+(t.matchCar?' echoing '+esc(t.matchCar):'')+(t.closest!=null?', closest echo '+t.closest.toFixed(2)+'s':'')+'.</div>'+
   '<div class="cy-note">\u{1F4C4} Unmatched passes: <b>'+Math.round(t.plain.winPct)+'% wins</b> ('+t.plain.wins+' of '+t.plain.n+'), avg '+t.plain.avgEt.toFixed(2)+'s \u00B7 mirror edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, each slip checked against every earlier slip from a different car.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, each slip checked against every earlier slip from a different car.</div>';
  return '<hr style="border-color:#b388ff;margin:14px 0"><div class="cy-h" style="color:#b388ff">\u{1FA9E} MIRROR PASS</div>'+body+
  '<button type="button" id="cy-mirrorpass-copy">COPY MIRROR PASS</button>'+
  '<button type="button" class="cy-go" id="cy-mirrorpass-race">\u{1F3C1} ECHO THE SLIP</button>'+
@@ -4222,7 +4222,7 @@ function boomerangCarHTML(){ var t=boomerangCar(),body;
  if(!t) body='<div class="cy-note">Log nine-plus passes with cars named, including two-plus boomerang returns (A-B-A: back to the car from two passes ago) and three-plus switches to a third car \u2014 this card checks whether the quick return wins.</div>';
  else body='<div class="cy-note">\u{1FA83} Boomerang returns: <b>'+Math.round(t.boom.winPct)+'% wins</b> ('+t.boom.wins+' of '+t.boom.n+'), avg '+t.boom.avgEt.toFixed(2)+'s, best '+t.boom.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+'.</div>'+
   '<div class="cy-note">\u{1F500} Third-car switches: <b>'+Math.round(t.other.winPct)+'% wins</b> ('+t.other.wins+' of '+t.other.n+'), avg '+t.other.avgEt.toFixed(2)+'s \u00B7 boomerang edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, in the order you ran them; staying in the same car counts for neither side.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, in the order you ran them; staying in the same car counts for neither side.</div>';
  return '<hr style="border-color:#ffd54f;margin:14px 0"><div class="cy-h" style="color:#ffd54f">\u{1FA83} BOOMERANG CAR</div>'+body+
  '<button type="button" id="cy-boomerangcar-copy">COPY BOOMERANG CAR</button>'+
  '<button type="button" class="cy-go" id="cy-boomerangcar-race">\u{1F3C1} THROW IT BACK</button>'+
@@ -4251,7 +4251,7 @@ function firstBloodHTML(){ var t=firstBlood(),body;
  if(!t) body='<div class="cy-note">Log nine-plus passes with rivals named, including two-plus first wins over rivals who had beaten you before and three-plus repeat wins \u2014 this card checks whether breakthroughs run hot.</div>';
  else body='<div class="cy-note">\u{1FA78} First-blood wins: <b>'+t.first.n+'</b>, avg '+t.first.avgEt.toFixed(2)+'s, best '+t.first.best.toFixed(2)+'s'+(t.bestRival?' vs '+esc(t.bestRival):'')+(t.bestCar?' in '+esc(t.bestCar):'')+'.</div>'+
   '<div class="cy-note">\u{1F501} Repeat wins: <b>'+t.repeat.n+'</b>, avg '+t.repeat.avgEt.toFixed(2)+'s, best '+t.repeat.best.toFixed(2)+'s.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, in the order you ran them; a first win with no prior loss to that rival counts for neither side.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, in the order you ran them; a first win with no prior loss to that rival counts for neither side.</div>';
  return '<hr style="border-color:#ff5252;margin:14px 0"><div class="cy-h" style="color:#ff5252">\u{1FA78} FIRST BLOOD</div>'+body+
  '<button type="button" id="cy-firstblood-copy">COPY FIRST BLOOD</button>'+
  '<button type="button" class="cy-go" id="cy-firstblood-race">\u{1F3C1} TAKE ONE BACK</button>'+
@@ -4280,7 +4280,7 @@ function trapEchoHTML(){ var t=trapEcho(),body;
  if(!t) body='<div class="cy-note">Log nine-plus passes with cars and trap speeds named, including two-plus trap echoes (within 0.5 mph of an earlier pass in a different car) \u2014 this card checks whether the echo wins.</div>';
  else body='<div class="cy-note">\u{1F4E1} Echo passes: <b>'+Math.round(t.echo.winPct)+'% wins</b> ('+t.echo.wins+' of '+t.echo.n+'), avg '+t.echo.avgEt.toFixed(2)+'s, best '+t.echo.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+(t.closest!=null?', closest echo '+t.closest.toFixed(2)+' mph':'')+'.</div>'+
   '<div class="cy-note">\u{1F3AF} Unmatched: <b>'+Math.round(t.plain.winPct)+'% wins</b> ('+t.plain.wins+' of '+t.plain.n+'), avg '+t.plain.avgEt.toFixed(2)+'s \u00B7 echo edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, in the order you ran them.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, in the order you ran them.</div>';
  return '<hr style="border-color:#4dd0e1;margin:14px 0"><div class="cy-h" style="color:#4dd0e1">\u{1F4E1} TRAP ECHO</div>'+body+
  '<button type="button" id="cy-trapecho-copy">COPY TRAP ECHO</button>'+
  '<button type="button" class="cy-go" id="cy-trapecho-race">\u{1F3C1} ECHO THE TRAP</button>'+
@@ -4308,7 +4308,7 @@ function sandwichRivalHTML(){ var t=sandwichRival(),body;
  if(!t) body='<div class="cy-note">Log nine-plus passes with rivals named, including two-plus sandwich returns (A-B-A: back to the rival from two passes ago) and three-plus switches to a third rival \u2014 this card checks whether the quick return wins.</div>';
  else body='<div class="cy-note">\u{1F96A} Sandwich returns: <b>'+Math.round(t.sand.winPct)+'% wins</b> ('+t.sand.wins+' of '+t.sand.n+'), avg '+t.sand.avgEt.toFixed(2)+'s, best '+t.sand.best.toFixed(2)+'s'+(t.bestRival?' vs '+esc(t.bestRival):'')+(t.bestCar?' in '+esc(t.bestCar):'')+'.</div>'+
   '<div class="cy-note">\u{1F500} Third-rival switches: <b>'+Math.round(t.other.winPct)+'% wins</b> ('+t.other.wins+' of '+t.other.n+'), avg '+t.other.avgEt.toFixed(2)+'s \u00B7 sandwich edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, in the order you ran them; facing the same rival again straight away counts for neither side.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, in the order you ran them; facing the same rival again straight away counts for neither side.</div>';
  return '<hr style="border-color:#ffb74d;margin:14px 0"><div class="cy-h" style="color:#ffb74d">\u{1F96A} SANDWICH RIVAL</div>'+body+
  '<button type="button" id="cy-sandwichrival-copy">COPY SANDWICH RIVAL</button>'+
  '<button type="button" class="cy-go" id="cy-sandwichrival-race">\u{1F3C1} BACK FOR SECONDS</button>'+
@@ -4336,7 +4336,7 @@ function slipEfficiencyHTML(){ var t=slipEfficiency(),body;
  if(!t) body='<div class="cy-note">Log nine-plus passes with trap speeds \u2014 this card splits your slips by efficiency (trap mph per second of ET) and checks whether the efficient half wins.</div>';
  else body='<div class="cy-note">\u{26A1} Efficient slips: <b>'+Math.round(t.hi.winPct)+'% wins</b> ('+t.hi.wins+' of '+t.hi.n+'), avg '+t.hi.avgEt.toFixed(2)+'s, best '+t.hi.best.toFixed(2)+'s'+(t.bestCar?' \u00B7 peak '+t.bestEff.toFixed(2)+' mph/s in '+esc(t.bestCar):'')+'.</div>'+
   '<div class="cy-note">\u{1F40C} Scruffy slips: <b>'+Math.round(t.lo.winPct)+'% wins</b> ('+t.lo.wins+' of '+t.lo.n+'), avg '+t.lo.avgEt.toFixed(2)+'s \u00B7 median '+t.med.toFixed(2)+' mph/s \u00B7 efficiency edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes; efficiency is trap mph divided by ET.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes; efficiency is trap mph divided by ET.</div>';
  return '<hr style="border-color:#69f0ae;margin:14px 0"><div class="cy-h" style="color:#69f0ae">\u{26A1} SLIP EFFICIENCY</div>'+body+
  '<button type="button" id="cy-slipefficiency-copy">COPY SLIP EFFICIENCY</button>'+
  '<button type="button" class="cy-go" id="cy-slipefficiency-race">\u{1F3C1} CONVERT IT</button>'+
@@ -4363,7 +4363,7 @@ function secondSlipHTML(){ var t=secondSlip(),body;
  if(!t) body='<div class="cy-note">Log nine-plus passes across days with two-plus passes each \u2014 this card checks whether your second slip of the day is the weapon.</div>';
  else body='<div class="cy-note">\u{1F501} Second passes: <b>'+Math.round(t.second.winPct)+'% wins</b> ('+t.second.wins+' of '+t.second.n+'), avg '+t.second.avgEt.toFixed(2)+'s, best '+t.second.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+'.</div>'+
   '<div class="cy-note">\u{1F4C4} Other passes: <b>'+Math.round(t.other.winPct)+'% wins</b> ('+t.other.wins+' of '+t.other.n+'), avg '+t.other.avgEt.toFixed(2)+'s \u00B7 second-slip edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, grouped by local race day.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, grouped by local race day.</div>';
  return '<hr style="border-color:#82b1ff;margin:14px 0"><div class="cy-h" style="color:#82b1ff">\u{1F501} SECOND SLIP</div>'+body+
  '<button type="button" id="cy-secondslip-copy">COPY SECOND SLIP</button>'+
  '<button type="button" class="cy-go" id="cy-secondslip-race">\u{1F3C1} RUN PASS TWO</button>'+
@@ -4391,7 +4391,7 @@ function trapTwinHTML(){ var t=trapTwin(),body;
  if(!t) body='<div class="cy-note">Log nine-plus passes with cars and trap speeds named, including two-plus trap twins (within 0.5 mph of an earlier pass in the same car) \u2014 this card checks whether the twin wins.</div>';
  else body='<div class="cy-note">\u{1F46F} Twin passes: <b>'+Math.round(t.twin.winPct)+'% wins</b> ('+t.twin.wins+' of '+t.twin.n+'), avg '+t.twin.avgEt.toFixed(2)+'s, best '+t.twin.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+(t.closest!=null?', closest twin '+t.closest.toFixed(2)+' mph':'')+'.</div>'+
   '<div class="cy-note">\u{1F3AF} Unmatched: <b>'+Math.round(t.plain.winPct)+'% wins</b> ('+t.plain.wins+' of '+t.plain.n+'), avg '+t.plain.avgEt.toFixed(2)+'s \u00B7 twin edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, in the order you ran them.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, in the order you ran them.</div>';
  return '<hr style="border-color:#ea80fc;margin:14px 0"><div class="cy-h" style="color:#ea80fc">\u{1F46F} TRAP TWIN</div>'+body+
  '<button type="button" id="cy-traptwin-copy">COPY TRAP TWIN</button>'+
  '<button type="button" class="cy-go" id="cy-traptwin-race">\u{1F3C1} MATCH THE SPEED</button>'+
@@ -4418,7 +4418,7 @@ function thirdSlipHTML(){ var t=thirdSlip(),body;
  if(!t) body='<div class="cy-note">Log ten-plus passes across days with three-plus passes each \u2014 this card checks whether your third slip of the day is the weapon.</div>';
  else body='<div class="cy-note">\u{1F502} Third passes: <b>'+Math.round(t.third.winPct)+'% wins</b> ('+t.third.wins+' of '+t.third.n+'), avg '+t.third.avgEt.toFixed(2)+'s, best '+t.third.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+'.</div>'+
   '<div class="cy-note">\u{1F4C4} Other passes: <b>'+Math.round(t.other.winPct)+'% wins</b> ('+t.other.wins+' of '+t.other.n+'), avg '+t.other.avgEt.toFixed(2)+'s \u00B7 third-slip edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, grouped by local race day.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, grouped by local race day.</div>';
  return '<hr style="border-color:#69f0ae;margin:14px 0"><div class="cy-h" style="color:#69f0ae">\u{1F502} THIRD SLIP</div>'+body+
  '<button type="button" id="cy-thirdslip-copy">COPY THIRD SLIP</button>'+
  '<button type="button" class="cy-go" id="cy-thirdslip-race">\u{1F3C1} RUN PASS THREE</button>'+
@@ -4446,7 +4446,7 @@ function etTwinHTML(){ var t=etTwin(),body;
  if(!t) body='<div class="cy-note">Log nine-plus passes with cars named, including two-plus ET twins (within 0.03s of an earlier pass in the same car) \u2014 this card checks whether the twin wins.</div>';
  else body='<div class="cy-note">\u{1F46C} Twin passes: <b>'+Math.round(t.twin.winPct)+'% wins</b> ('+t.twin.wins+' of '+t.twin.n+'), avg '+t.twin.avgEt.toFixed(2)+'s, best '+t.twin.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+(t.closest!=null?', closest twin '+t.closest.toFixed(3)+'s':'')+'.</div>'+
   '<div class="cy-note">\u{1F3AF} Unmatched: <b>'+Math.round(t.plain.winPct)+'% wins</b> ('+t.plain.wins+' of '+t.plain.n+'), avg '+t.plain.avgEt.toFixed(2)+'s \u00B7 twin edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, in the order you ran them.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, in the order you ran them.</div>';
  return '<hr style="border-color:#ffd740;margin:14px 0"><div class="cy-h" style="color:#ffd740">\u{1F46C} ET TWIN</div>'+body+
  '<button type="button" id="cy-ettwin-copy">COPY ET TWIN</button>'+
  '<button type="button" class="cy-go" id="cy-ettwin-race">\u{1F3C1} MATCH THE NUMBER</button>'+
@@ -4473,7 +4473,7 @@ function fourthSlipHTML(){ var t=fourthSlip(),body;
  if(!t) body='<div class="cy-note">Log twelve-plus passes across days with four-plus passes each \u2014 this card checks whether your fourth slip of the day is the weapon.</div>';
  else body='<div class="cy-note">\u{1F525} Fourth passes: <b>'+Math.round(t.fourth.winPct)+'% wins</b> ('+t.fourth.wins+' of '+t.fourth.n+'), avg '+t.fourth.avgEt.toFixed(2)+'s, best '+t.fourth.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+'.</div>'+
   '<div class="cy-note">\u{1F4C4} Other passes: <b>'+Math.round(t.other.winPct)+'% wins</b> ('+t.other.wins+' of '+t.other.n+'), avg '+t.other.avgEt.toFixed(2)+'s \u00B7 fourth-slip edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, grouped by local race day.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, grouped by local race day.</div>';
  return '<hr style="border-color:#ffab40;margin:14px 0"><div class="cy-h" style="color:#ffab40">\u{1F525} FOURTH SLIP</div>'+body+
  '<button type="button" id="cy-fourthslip-copy">COPY FOURTH SLIP</button>'+
  '<button type="button" class="cy-go" id="cy-fourthslip-race">\u{1F3C1} RUN PASS FOUR</button>'+
@@ -4501,7 +4501,7 @@ function rivalTwinHTML(){ var t=rivalTwin(),body;
  if(!t) body='<div class="cy-note">Log nine-plus passes with rivals named, including two-plus rival twins (within 0.03s of an earlier pass against the same rival) \u2014 this card checks whether the twin wins.</div>';
  else body='<div class="cy-note">\u{1F46C} Twin passes: <b>'+Math.round(t.twin.winPct)+'% wins</b> ('+t.twin.wins+' of '+t.twin.n+'), avg '+t.twin.avgEt.toFixed(2)+'s, best '+t.twin.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+(t.bestRival?' vs '+esc(t.bestRival):'')+(t.closest!=null?', closest twin '+t.closest.toFixed(3)+'s':'')+'.</div>'+
   '<div class="cy-note">\u{1F3AF} Unmatched: <b>'+Math.round(t.plain.winPct)+'% wins</b> ('+t.plain.wins+' of '+t.plain.n+'), avg '+t.plain.avgEt.toFixed(2)+'s \u00B7 twin edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, in the order you ran them.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, in the order you ran them.</div>';
  return '<hr style="border-color:#ea80fc;margin:14px 0"><div class="cy-h" style="color:#ea80fc">\u{1F46C} RIVAL TWIN</div>'+body+
  '<button type="button" id="cy-rivaltwin-copy">COPY RIVAL TWIN</button>'+
  '<button type="button" class="cy-go" id="cy-rivaltwin-race">\u{1F3C1} SAME RIVAL, SAME NUMBER</button>'+
@@ -4528,7 +4528,7 @@ function fifthSlipHTML(){ var t=fifthSlip(),body;
  if(!t) body='<div class="cy-note">Log fifteen-plus passes across days with five-plus passes each \u2014 this card checks whether your fifth slip of the day is the weapon.</div>';
  else body='<div class="cy-note">\u{1F525} Fifth passes: <b>'+Math.round(t.fifth.winPct)+'% wins</b> ('+t.fifth.wins+' of '+t.fifth.n+'), avg '+t.fifth.avgEt.toFixed(2)+'s, best '+t.fifth.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+'.</div>'+
   '<div class="cy-note">\u{1F4C4} Other passes: <b>'+Math.round(t.other.winPct)+'% wins</b> ('+t.other.wins+' of '+t.other.n+'), avg '+t.other.avgEt.toFixed(2)+'s \u00B7 fifth-slip edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, grouped by local race day.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, grouped by local race day.</div>';
  return '<hr style="border-color:#ff7043;margin:14px 0"><div class="cy-h" style="color:#ff7043">\u{1F525} FIFTH SLIP</div>'+body+
  '<button type="button" id="cy-fifthslip-copy">COPY FIFTH SLIP</button>'+
  '<button type="button" class="cy-go" id="cy-fifthslip-race">\u{1F3C1} RUN PASS FIVE</button>'+
@@ -4556,7 +4556,7 @@ function rivalTrapTwinHTML(){ var t=rivalTrapTwin(),body;
  if(!t) body='<div class="cy-note">Log nine-plus passes with rivals and trap speeds named, including two-plus rival trap twins (within 0.5 mph of an earlier pass against the same rival) \u2014 this card checks whether the twin wins.</div>';
  else body='<div class="cy-note">\u{1F46C} Twin passes: <b>'+Math.round(t.twin.winPct)+'% wins</b> ('+t.twin.wins+' of '+t.twin.n+'), avg '+t.twin.avgEt.toFixed(2)+'s, best '+t.twin.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+(t.bestRival?' vs '+esc(t.bestRival):'')+(t.closest!=null?', closest twin '+t.closest.toFixed(2)+' mph':'')+'.</div>'+
   '<div class="cy-note">\u{1F3AF} Unmatched: <b>'+Math.round(t.plain.winPct)+'% wins</b> ('+t.plain.wins+' of '+t.plain.n+'), avg '+t.plain.avgEt.toFixed(2)+'s \u00B7 twin edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, in the order you ran them.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, in the order you ran them.</div>';
  return '<hr style="border-color:#69f0ae;margin:14px 0"><div class="cy-h" style="color:#69f0ae">\u{1F46C} RIVAL TRAP TWIN</div>'+body+
  '<button type="button" id="cy-rivaltraptwin-copy">COPY RIVAL TRAP TWIN</button>'+
  '<button type="button" class="cy-go" id="cy-rivaltraptwin-race">\u{1F3C1} SAME RIVAL, SAME SPEED</button>'+
@@ -4583,7 +4583,7 @@ function sixthSlipHTML(){ var t=sixthSlip(),body;
  if(!t) body='<div class="cy-note">Log fifteen-plus passes across days with six-plus passes each \u2014 this card checks whether your sixth slip of the day is the weapon.</div>';
  else body='<div class="cy-note">\u{1F525} Sixth passes: <b>'+Math.round(t.sixth.winPct)+'% wins</b> ('+t.sixth.wins+' of '+t.sixth.n+'), avg '+t.sixth.avgEt.toFixed(2)+'s, best '+t.sixth.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+'.</div>'+
   '<div class="cy-note">\u{1F4C4} Other passes: <b>'+Math.round(t.other.winPct)+'% wins</b> ('+t.other.wins+' of '+t.other.n+'), avg '+t.other.avgEt.toFixed(2)+'s \u00B7 sixth-slip edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, grouped by local race day.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, grouped by local race day.</div>';
  return '<hr style="border-color:#ff7043;margin:14px 0"><div class="cy-h" style="color:#ff7043">\u{1F525} SIXTH SLIP</div>'+body+
  '<button type="button" id="cy-sixthslip-copy">COPY SIXTH SLIP</button>'+
  '<button type="button" class="cy-go" id="cy-sixthslip-race">\u{1F3C1} RUN PASS SIX</button>'+
@@ -4611,7 +4611,7 @@ function matchupTwinHTML(){ var t=matchupTwin(),body;
  if(!t) body='<div class="cy-note">Log nine-plus passes with cars and rivals named, including two-plus matchup twins (within 0.03s of an earlier pass in the same car against the same rival) \u2014 this card checks whether the twin wins.</div>';
  else body='<div class="cy-note">\u{1F46C} Twin passes: <b>'+Math.round(t.twin.winPct)+'% wins</b> ('+t.twin.wins+' of '+t.twin.n+'), avg '+t.twin.avgEt.toFixed(2)+'s, best '+t.twin.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+(t.bestRival?' vs '+esc(t.bestRival):'')+(t.closest!=null?', closest twin '+t.closest.toFixed(3)+'s':'')+'.</div>'+
   '<div class="cy-note">\u{1F3AF} Unmatched: <b>'+Math.round(t.plain.winPct)+'% wins</b> ('+t.plain.wins+' of '+t.plain.n+'), avg '+t.plain.avgEt.toFixed(2)+'s \u00B7 twin edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, in the order you ran them.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, in the order you ran them.</div>';
  return '<hr style="border-color:#69f0ae;margin:14px 0"><div class="cy-h" style="color:#69f0ae">\u{1F46C} MATCHUP TWIN</div>'+body+
  '<button type="button" id="cy-matchuptwin-copy">COPY MATCHUP TWIN</button>'+
  '<button type="button" class="cy-go" id="cy-matchuptwin-race">\u{1F3C1} SAME MATCHUP, SAME NUMBER</button>'+
@@ -4638,7 +4638,7 @@ function seventhSlipHTML(){ var t=seventhSlip(),body;
  if(!t) body='<div class="cy-note">Log fifteen-plus passes across days with seven-plus passes each \u2014 this card checks whether your seventh slip of the day is the weapon.</div>';
  else body='<div class="cy-note">\u{1F525} Seventh passes: <b>'+Math.round(t.seventh.winPct)+'% wins</b> ('+t.seventh.wins+' of '+t.seventh.n+'), avg '+t.seventh.avgEt.toFixed(2)+'s, best '+t.seventh.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+'.</div>'+
   '<div class="cy-note">\u{1F4C4} Other passes: <b>'+Math.round(t.other.winPct)+'% wins</b> ('+t.other.wins+' of '+t.other.n+'), avg '+t.other.avgEt.toFixed(2)+'s \u00B7 seventh-slip edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, grouped by local race day.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, grouped by local race day.</div>';
  return '<hr style="border-color:#ff7043;margin:14px 0"><div class="cy-h" style="color:#ff7043">\u{1F525} SEVENTH SLIP</div>'+body+
  '<button type="button" id="cy-seventhslip-copy">COPY SEVENTH SLIP</button>'+
  '<button type="button" class="cy-go" id="cy-seventhslip-race">\u{1F3C1} RUN PASS SEVEN</button>'+
@@ -4666,7 +4666,7 @@ function matchupTrapTwinHTML(){ var t=matchupTrapTwin(),body;
  if(!t) body='<div class="cy-note">Log nine-plus passes with cars, rivals and trap speeds named, including two-plus matchup trap twins (within 0.5 mph of an earlier pass in the same car against the same rival) \u2014 this card checks whether the twin wins.</div>';
  else body='<div class="cy-note">\u{1F46C} Twin passes: <b>'+Math.round(t.twin.winPct)+'% wins</b> ('+t.twin.wins+' of '+t.twin.n+'), avg '+t.twin.avgEt.toFixed(2)+'s, best '+t.twin.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+(t.bestRival?' vs '+esc(t.bestRival):'')+(t.closest!=null?', closest twin '+t.closest.toFixed(2)+' mph':'')+'.</div>'+
   '<div class="cy-note">\u{1F3AF} Unmatched: <b>'+Math.round(t.plain.winPct)+'% wins</b> ('+t.plain.wins+' of '+t.plain.n+'), avg '+t.plain.avgEt.toFixed(2)+'s \u00B7 twin edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, in the order you ran them.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, in the order you ran them.</div>';
  return '<hr style="border-color:#69f0ae;margin:14px 0"><div class="cy-h" style="color:#69f0ae">\u{1F46C} MATCHUP TRAP TWIN</div>'+body+
  '<button type="button" id="cy-matchuptraptwin-copy">COPY MATCHUP TRAP TWIN</button>'+
  '<button type="button" class="cy-go" id="cy-matchuptraptwin-race">\u{1F3C1} SAME MATCHUP, SAME SPEED</button>'+
@@ -4693,7 +4693,7 @@ function eighthSlipHTML(){ var t=eighthSlip(),body;
  if(!t) body='<div class="cy-note">Log sixteen-plus passes across days with eight-plus passes each \u2014 this card checks whether your eighth slip of the day is the weapon.</div>';
  else body='<div class="cy-note">\u{1F525} Eighth passes: <b>'+Math.round(t.eighth.winPct)+'% wins</b> ('+t.eighth.wins+' of '+t.eighth.n+'), avg '+t.eighth.avgEt.toFixed(2)+'s, best '+t.eighth.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+'.</div>'+
   '<div class="cy-note">\u{1F4C4} Other passes: <b>'+Math.round(t.other.winPct)+'% wins</b> ('+t.other.wins+' of '+t.other.n+'), avg '+t.other.avgEt.toFixed(2)+'s \u00B7 eighth-slip edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, grouped by local race day.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, grouped by local race day.</div>';
  return '<hr style="border-color:#ff7043;margin:14px 0"><div class="cy-h" style="color:#ff7043">\u{1F525} EIGHTH SLIP</div>'+body+
  '<button type="button" id="cy-eighthslip-copy">COPY EIGHTH SLIP</button>'+
  '<button type="button" class="cy-go" id="cy-eighthslip-race">\u{1F3C1} RUN PASS EIGHT</button>'+
@@ -4722,7 +4722,7 @@ function dayTwinHTML(){ var t=dayTwin(),body;
  if(!t) body='<div class="cy-note">Log nine-plus passes including two-plus day twins (ET within 0.03s of an earlier pass the same day) \u2014 this card checks whether the twin wins.</div>';
  else body='<div class="cy-note">\u{1F46C} Twin passes: <b>'+Math.round(t.twin.winPct)+'% wins</b> ('+t.twin.wins+' of '+t.twin.n+'), avg '+t.twin.avgEt.toFixed(2)+'s, best '+t.twin.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+(t.closest!=null?', closest twin '+t.closest.toFixed(3)+'s':'')+'.</div>'+
   '<div class="cy-note">\u{1F3AF} Unmatched: <b>'+Math.round(t.plain.winPct)+'% wins</b> ('+t.plain.wins+' of '+t.plain.n+'), avg '+t.plain.avgEt.toFixed(2)+'s \u00B7 twin edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, grouped by local race day.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, grouped by local race day.</div>';
  return '<hr style="border-color:#69f0ae;margin:14px 0"><div class="cy-h" style="color:#69f0ae">\u{1F46C} DAY TWIN</div>'+body+
  '<button type="button" id="cy-daytwin-copy">COPY DAY TWIN</button>'+
  '<button type="button" class="cy-go" id="cy-daytwin-race">\u{1F3C1} SAME DAY, SAME NUMBER</button>'+
@@ -4749,7 +4749,7 @@ function ninthSlipHTML(){ var t=ninthSlip(),body;
  if(!t) body='<div class="cy-note">Log eighteen-plus passes across days with nine-plus passes each \u2014 this card checks whether your ninth slip of the day is the weapon.</div>';
  else body='<div class="cy-note">\u{1F525} Ninth passes: <b>'+Math.round(t.ninth.winPct)+'% wins</b> ('+t.ninth.wins+' of '+t.ninth.n+'), avg '+t.ninth.avgEt.toFixed(2)+'s, best '+t.ninth.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+'.</div>'+
   '<div class="cy-note">\u{1F4C4} Other passes: <b>'+Math.round(t.other.winPct)+'% wins</b> ('+t.other.wins+' of '+t.other.n+'), avg '+t.other.avgEt.toFixed(2)+'s \u00B7 ninth-slip edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, grouped by local race day.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, grouped by local race day.</div>';
  return '<hr style="border-color:#ff7043;margin:14px 0"><div class="cy-h" style="color:#ff7043">\u{1F525} NINTH SLIP</div>'+body+
  '<button type="button" id="cy-ninthslip-copy">COPY NINTH SLIP</button>'+
  '<button type="button" class="cy-go" id="cy-ninthslip-race">\u{1F3C1} RUN PASS NINE</button>'+
@@ -4778,7 +4778,7 @@ function dayTrapTwinHTML(){ var t=dayTrapTwin(),body;
  if(!t) body='<div class="cy-note">Log nine-plus passes including two-plus day trap twins (trap speed within 0.5 mph of an earlier pass the same day) \u2014 this card checks whether the twin wins.</div>';
  else body='<div class="cy-note">\u{1F46C} Twin passes: <b>'+Math.round(t.twin.winPct)+'% wins</b> ('+t.twin.wins+' of '+t.twin.n+'), avg '+t.twin.avgEt.toFixed(2)+'s, best '+t.twin.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+(t.closest!=null?', closest twin '+t.closest.toFixed(2)+' mph':'')+'.</div>'+
   '<div class="cy-note">\u{1F3AF} Unmatched: <b>'+Math.round(t.plain.winPct)+'% wins</b> ('+t.plain.wins+' of '+t.plain.n+'), avg '+t.plain.avgEt.toFixed(2)+'s \u00B7 twin edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, grouped by local race day.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, grouped by local race day.</div>';
  return '<hr style="border-color:#69f0ae;margin:14px 0"><div class="cy-h" style="color:#69f0ae">\u{1F46C} DAY TRAP TWIN</div>'+body+
  '<button type="button" id="cy-daytraptwin-copy">COPY DAY TRAP TWIN</button>'+
  '<button type="button" class="cy-go" id="cy-daytraptwin-race">\u{1F3C1} SAME DAY, SAME SPEED</button>'+
@@ -4805,7 +4805,7 @@ function tenthSlipHTML(){ var t=tenthSlip(),body;
  if(!t) body='<div class="cy-note">Log twenty-plus passes across days with ten-plus passes each \u2014 this card checks whether your tenth slip of the day is the weapon.</div>';
  else body='<div class="cy-note">\u{1F525} Tenth passes: <b>'+Math.round(t.tenth.winPct)+'% wins</b> ('+t.tenth.wins+' of '+t.tenth.n+'), avg '+t.tenth.avgEt.toFixed(2)+'s, best '+t.tenth.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+'.</div>'+
   '<div class="cy-note">\u{1F4C4} Other passes: <b>'+Math.round(t.other.winPct)+'% wins</b> ('+t.other.wins+' of '+t.other.n+'), avg '+t.other.avgEt.toFixed(2)+'s \u00B7 tenth-slip edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, grouped by local race day.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, grouped by local race day.</div>';
  return '<hr style="border-color:#ff7043;margin:14px 0"><div class="cy-h" style="color:#ff7043">\u{1F525} TENTH SLIP</div>'+body+
  '<button type="button" id="cy-tenthslip-copy">COPY TENTH SLIP</button>'+
  '<button type="button" class="cy-go" id="cy-tenthslip-race">\u{1F3C1} RUN PASS TEN</button>'+
@@ -4834,7 +4834,7 @@ function weekTwinHTML(){ var t=weekTwin(),body;
  if(!t) body='<div class="cy-note">Log nine-plus passes including two-plus week twins (ET within 0.03s of an earlier pass the same week) \u2014 this card checks whether the twin wins.</div>';
  else body='<div class="cy-note">\u{1F46C} Twin passes: <b>'+Math.round(t.twin.winPct)+'% wins</b> ('+t.twin.wins+' of '+t.twin.n+'), avg '+t.twin.avgEt.toFixed(2)+'s, best '+t.twin.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+(t.closest!=null?', closest twin '+t.closest.toFixed(3)+'s':'')+'.</div>'+
   '<div class="cy-note">\u{1F3AF} Unmatched: <b>'+Math.round(t.plain.winPct)+'% wins</b> ('+t.plain.wins+' of '+t.plain.n+'), avg '+t.plain.avgEt.toFixed(2)+'s \u00B7 twin edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, grouped by local race week (Mon-Sun).</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, grouped by local race week (Mon-Sun).</div>';
  return '<hr style="border-color:#69f0ae;margin:14px 0"><div class="cy-h" style="color:#69f0ae">\u{1F46C} WEEK TWIN</div>'+body+
  '<button type="button" id="cy-weektwin-copy">COPY WEEK TWIN</button>'+
  '<button type="button" class="cy-go" id="cy-weektwin-race">\u{1F3C1} SAME WEEK, SAME NUMBER</button>'+
@@ -4861,7 +4861,7 @@ function eleventhSlipHTML(){ var t=eleventhSlip(),body;
  if(!t) body='<div class="cy-note">Log twenty-two-plus passes across days with eleven-plus passes each \u2014 this card checks whether your eleventh slip of the day is the weapon.</div>';
  else body='<div class="cy-note">\u{1F525} Eleventh passes: <b>'+Math.round(t.eleventh.winPct)+'% wins</b> ('+t.eleventh.wins+' of '+t.eleventh.n+'), avg '+t.eleventh.avgEt.toFixed(2)+'s, best '+t.eleventh.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+'.</div>'+
   '<div class="cy-note">\u{1F4C4} Other passes: <b>'+Math.round(t.other.winPct)+'% wins</b> ('+t.other.wins+' of '+t.other.n+'), avg '+t.other.avgEt.toFixed(2)+'s \u00B7 eleventh-slip edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, grouped by local race day.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, grouped by local race day.</div>';
  return '<hr style="border-color:#ff7043;margin:14px 0"><div class="cy-h" style="color:#ff7043">\u{1F525} ELEVENTH SLIP</div>'+body+
  '<button type="button" id="cy-eleventhslip-copy">COPY ELEVENTH SLIP</button>'+
  '<button type="button" class="cy-go" id="cy-eleventhslip-race">\u{1F3C1} RUN PASS ELEVEN</button>'+
@@ -4890,7 +4890,7 @@ function weekTrapTwinHTML(){ var t=weekTrapTwin(),body;
  if(!t) body='<div class="cy-note">Log nine-plus passes including two-plus week trap twins (trap speed within 0.5 mph of an earlier pass the same week) \u2014 this card checks whether the twin wins.</div>';
  else body='<div class="cy-note">\u{1F46C} Twin passes: <b>'+Math.round(t.twin.winPct)+'% wins</b> ('+t.twin.wins+' of '+t.twin.n+'), avg '+t.twin.avgEt.toFixed(2)+'s, best '+t.twin.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+(t.closest!=null?', closest twin '+t.closest.toFixed(2)+' mph':'')+'.</div>'+
   '<div class="cy-note">\u{1F3AF} Unmatched: <b>'+Math.round(t.plain.winPct)+'% wins</b> ('+t.plain.wins+' of '+t.plain.n+'), avg '+t.plain.avgEt.toFixed(2)+'s \u00B7 twin edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, grouped by local race week (Mon-Sun).</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, grouped by local race week (Mon-Sun).</div>';
  return '<hr style="border-color:#69f0ae;margin:14px 0"><div class="cy-h" style="color:#69f0ae">\u{1F46C} WEEK TRAP TWIN</div>'+body+
  '<button type="button" id="cy-weektraptwin-copy">COPY WEEK TRAP TWIN</button>'+
  '<button type="button" class="cy-go" id="cy-weektraptwin-race">\u{1F3C1} SAME WEEK, SAME SPEED</button>'+
@@ -4917,7 +4917,7 @@ function twelfthSlipHTML(){ var t=twelfthSlip(),body;
  if(!t) body='<div class="cy-note">Log twenty-four-plus passes across days with twelve-plus passes each \u2014 this card checks whether your twelfth slip of the day is the weapon.</div>';
  else body='<div class="cy-note">\u{1F525} Twelfth passes: <b>'+Math.round(t.twelfth.winPct)+'% wins</b> ('+t.twelfth.wins+' of '+t.twelfth.n+'), avg '+t.twelfth.avgEt.toFixed(2)+'s, best '+t.twelfth.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+'.</div>'+
   '<div class="cy-note">\u{1F4C4} Other passes: <b>'+Math.round(t.other.winPct)+'% wins</b> ('+t.other.wins+' of '+t.other.n+'), avg '+t.other.avgEt.toFixed(2)+'s \u00B7 twelfth-slip edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, grouped by local race day.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, grouped by local race day.</div>';
  return '<hr style="border-color:#ff7043;margin:14px 0"><div class="cy-h" style="color:#ff7043">\u{1F525} TWELFTH SLIP</div>'+body+
  '<button type="button" id="cy-twelfthslip-copy">COPY TWELFTH SLIP</button>'+
  '<button type="button" class="cy-go" id="cy-twelfthslip-race">\u{1F3C1} RUN PASS TWELVE</button>'+
@@ -4946,7 +4946,7 @@ function monthTwinHTML(){ var t=monthTwin(),body;
  if(!t) body='<div class="cy-note">Log nine-plus passes including two-plus month twins (ET within 0.03s of an earlier pass the same month) \u2014 this card checks whether the twin wins.</div>';
  else body='<div class="cy-note">\u{1F46C} Twin passes: <b>'+Math.round(t.twin.winPct)+'% wins</b> ('+t.twin.wins+' of '+t.twin.n+'), avg '+t.twin.avgEt.toFixed(2)+'s, best '+t.twin.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+(t.closest!=null?', closest twin '+t.closest.toFixed(3)+'s':'')+'.</div>'+
   '<div class="cy-note">\u{1F3AF} Unmatched: <b>'+Math.round(t.plain.winPct)+'% wins</b> ('+t.plain.wins+' of '+t.plain.n+'), avg '+t.plain.avgEt.toFixed(2)+'s \u00B7 twin edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, grouped by local race month.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, grouped by local race month.</div>';
  return '<hr style="border-color:#69f0ae;margin:14px 0"><div class="cy-h" style="color:#69f0ae">\u{1F46C} MONTH TWIN</div>'+body+
  '<button type="button" id="cy-monthtwin-copy">COPY MONTH TWIN</button>'+
  '<button type="button" class="cy-go" id="cy-monthtwin-race">\u{1F3C1} SAME MONTH, SAME NUMBER</button>'+
@@ -4973,7 +4973,7 @@ function thirteenthSlipHTML(){ var t=thirteenthSlip(),body;
  if(!t) body='<div class="cy-note">Log twenty-six-plus passes across days with thirteen-plus passes each \u2014 this card checks whether your thirteenth slip of the day is the weapon.</div>';
  else body='<div class="cy-note">\u{1F525} Thirteenth passes: <b>'+Math.round(t.thirteenth.winPct)+'% wins</b> ('+t.thirteenth.wins+' of '+t.thirteenth.n+'), avg '+t.thirteenth.avgEt.toFixed(2)+'s, best '+t.thirteenth.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+'.</div>'+
   '<div class="cy-note">\u{1F4C4} Other passes: <b>'+Math.round(t.other.winPct)+'% wins</b> ('+t.other.wins+' of '+t.other.n+'), avg '+t.other.avgEt.toFixed(2)+'s \u00B7 thirteenth-slip edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, grouped by local race day.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, grouped by local race day.</div>';
  return '<hr style="border-color:#ff7043;margin:14px 0"><div class="cy-h" style="color:#ff7043">\u{1F525} THIRTEENTH SLIP</div>'+body+
  '<button type="button" id="cy-thirteenthslip-copy">COPY THIRTEENTH SLIP</button>'+
  '<button type="button" class="cy-go" id="cy-thirteenthslip-race">\u{1F3C1} RUN PASS THIRTEEN</button>'+
@@ -5002,7 +5002,7 @@ function monthTrapTwinHTML(){ var t=monthTrapTwin(),body;
  if(!t) body='<div class="cy-note">Log nine-plus passes including two-plus month trap twins (trap speed within 0.5 mph of an earlier pass the same month) \u2014 this card checks whether the twin wins.</div>';
  else body='<div class="cy-note">\u{1F46C} Twin passes: <b>'+Math.round(t.twin.winPct)+'% wins</b> ('+t.twin.wins+' of '+t.twin.n+'), avg '+t.twin.avgEt.toFixed(2)+'s, best '+t.twin.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+(t.closest!=null?', closest twin '+t.closest.toFixed(1)+' mph':'')+'.</div>'+
   '<div class="cy-note">\u{1F3AF} Unmatched: <b>'+Math.round(t.plain.winPct)+'% wins</b> ('+t.plain.wins+' of '+t.plain.n+'), avg '+t.plain.avgEt.toFixed(2)+'s \u00B7 twin edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, grouped by local race month.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, grouped by local race month.</div>';
  return '<hr style="border-color:#69f0ae;margin:14px 0"><div class="cy-h" style="color:#69f0ae">\u{1F46C} MONTH TRAP TWIN</div>'+body+
  '<button type="button" id="cy-monthtraptwin-copy">COPY MONTH TRAP TWIN</button>'+
  '<button type="button" class="cy-go" id="cy-monthtraptwin-race">\u{1F3C1} SAME MONTH, SAME SPEED</button>'+
@@ -5030,7 +5030,7 @@ function fourteenthSlipHTML(){ var t=fourteenthSlip(),body;
  if(!t) body='<div class="cy-note">Log twenty-eight-plus passes across days with fourteen-plus passes each \u2014 this card checks whether your fourteenth slip of the day is the weapon.</div>';
  else body='<div class="cy-note">\u{1F525} Fourteenth passes: <b>'+Math.round(t.fourteenth.winPct)+'% wins</b> ('+t.fourteenth.wins+' of '+t.fourteenth.n+'), avg '+t.fourteenth.avgEt.toFixed(2)+'s, best '+t.fourteenth.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+'.</div>'+
   '<div class="cy-note">\u{1F4C4} Other passes: <b>'+Math.round(t.other.winPct)+'% wins</b> ('+t.other.wins+' of '+t.other.n+'), avg '+t.other.avgEt.toFixed(2)+'s \u00B7 fourteenth-slip edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, grouped by local race day.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, grouped by local race day.</div>';
  return '<hr style="border-color:#ff5252;margin:14px 0"><div class="cy-h" style="color:#ff5252">\u{1F525} FOURTEENTH SLIP</div>'+body+
  '<button type="button" id="cy-fourteenthslip-copy">COPY FOURTEENTH SLIP</button>'+
  '<button type="button" class="cy-go" id="cy-fourteenthslip-race">\u{1F3C1} RUN PASS FIFTEEN</button>'+
@@ -5060,7 +5060,7 @@ function yearTwinHTML(){ var t=yearTwin(),body;
  if(!t) body='<div class="cy-note">Log nine-plus passes including two-plus year twins (ET within 0.03s of an earlier pass the same year) \u2014 this card checks whether the twin wins.</div>';
  else body='<div class="cy-note">\u{1F46C} Twin passes: <b>'+Math.round(t.twin.winPct)+'% wins</b> ('+t.twin.wins+' of '+t.twin.n+'), avg '+t.twin.avgEt.toFixed(2)+'s, best '+t.twin.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+(t.closest!=null?', closest twin '+t.closest.toFixed(3)+'s':'')+'.</div>'+
   '<div class="cy-note">\u{1F3AF} Unmatched: <b>'+Math.round(t.plain.winPct)+'% wins</b> ('+t.plain.wins+' of '+t.plain.n+'), avg '+t.plain.avgEt.toFixed(2)+'s \u00B7 twin edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, grouped by local race year.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, grouped by local race year.</div>';
  return '<hr style="border-color:#69f0ae;margin:14px 0"><div class="cy-h" style="color:#69f0ae">\u{1F46C} YEAR TWIN</div>'+body+
  '<button type="button" id="cy-yeartwin-copy">COPY YEAR TWIN</button>'+
  '<button type="button" class="cy-go" id="cy-yeartwin-race">\u{1F3C1} SAME YEAR, SAME NUMBER</button>'+
@@ -5087,7 +5087,7 @@ function fifteenthSlipHTML(){ var t=fifteenthSlip(),body;
  if(!t) body='<div class="cy-note">Log thirty-plus passes across days with fifteen-plus passes each \u2014 this card checks whether your fifteenth slip of the day is the weapon.</div>';
  else body='<div class="cy-note">\u{1F525} Fifteenth passes: <b>'+Math.round(t.fifteenth.winPct)+'% wins</b> ('+t.fifteenth.wins+' of '+t.fifteenth.n+'), avg '+t.fifteenth.avgEt.toFixed(2)+'s, best '+t.fifteenth.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+'.</div>'+
   '<div class="cy-note">\u{1F4C4} Other passes: <b>'+Math.round(t.other.winPct)+'% wins</b> ('+t.other.wins+' of '+t.other.n+'), avg '+t.other.avgEt.toFixed(2)+'s \u00B7 fifteenth-slip edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, grouped by local race day.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, grouped by local race day.</div>';
  return '<hr style="border-color:#ff5252;margin:14px 0"><div class="cy-h" style="color:#ff5252">\u{1F525} FIFTEENTH SLIP</div>'+body+
  '<button type="button" id="cy-fifteenthslip-copy">COPY FIFTEENTH SLIP</button>'+
  '<button type="button" class="cy-go" id="cy-fifteenthslip-race">\u{1F3C1} RUN PASS FIFTEEN</button>'+
@@ -5116,19 +5116,47 @@ function yearTrapTwinHTML(){ var t=yearTrapTwin(),body;
  if(!t) body='<div class="cy-note">Log nine-plus passes including two-plus year trap twins (trap speed within 0.5 mph of an earlier pass the same year) \u2014 this card checks whether the twin wins.</div>';
  else body='<div class="cy-note">\u{1F46C} Twin passes: <b>'+Math.round(t.twin.winPct)+'% wins</b> ('+t.twin.wins+' of '+t.twin.n+'), avg '+t.twin.avgEt.toFixed(2)+'s, best '+t.twin.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+(t.closest!=null?', closest twin '+t.closest.toFixed(1)+' mph':'')+'.</div>'+
   '<div class="cy-note">\u{1F3AF} Unmatched: <b>'+Math.round(t.plain.winPct)+'% wins</b> ('+t.plain.wins+' of '+t.plain.n+'), avg '+t.plain.avgEt.toFixed(2)+'s \u00B7 twin edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
-  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 30 logged passes, grouped by local race year.</div>';
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, grouped by local race year.</div>';
  return '<hr style="border-color:#69f0ae;margin:14px 0"><div class="cy-h" style="color:#69f0ae">\u{1F46C} YEAR TRAP TWIN</div>'+body+
  '<button type="button" id="cy-yeartraptwin-copy">COPY YEAR TRAP TWIN</button>'+
  '<button type="button" class="cy-go" id="cy-yeartraptwin-race">\u{1F3C1} SAME YEAR, SAME SPEED</button>'+
  '<div class="cy-note" id="cy-yeartraptwin-msg" aria-live="polite"></div>'; }
 function batch2185HTML(){ return yearTrapTwinHTML(); }
 
+/* v2186-v2197 SIXTEENTH SLIP — sixteenth pass of each race day vs every other pass (pass log deepened 30 to 60 so this card can trigger) */
+function sixteenthSlip(){ var log=(S.passLog||[]).filter(function(r){return isFinite(r.et)&&r.et>0&&r.ts;}).slice().sort(function(a,b){return (a.ts||0)-(b.ts||0);});
+ if(log.length<32) return null;
+ var counts={},sixteenth=[],other=[],bestSixteenth=null;
+ log.forEach(function(r){ var d=new Date(r.ts),k=d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate(); counts[k]=(counts[k]||0)+1;
+  if(counts[k]===16){ sixteenth.push(r); if(!bestSixteenth||r.et<bestSixteenth.et)bestSixteenth=r; } else other.push(r); });
+ if(sixteenth.length<2||other.length<3) return null;
+ function side(a){var w=a.filter(function(r){return r.win;}).length;return{n:a.length,wins:w,winPct:w/a.length*100,avgEt:a.reduce(function(x,r){return x+r.et;},0)/a.length,best:Math.min.apply(null,a.map(function(r){return r.et;}))};}
+ var A=side(sixteenth),B=side(other),edge=A.winPct-B.winPct;
+ var verdict=edge>=15?"\u{1F525} Sixteenth-slip weapon \u2014 pass sixteen of the day wins "+Math.round(A.winPct)+"% vs "+Math.round(B.winPct)+"% for the rest. Marathon session, still sharp."
+  :edge<=-15?"\u{1F634} Sixteenth-slip fade \u2014 pass sixteen takes only "+Math.round(A.winPct)+"% vs "+Math.round(B.winPct)+"% for the rest. Sixteen deep the edge is gone; bank the session earlier."
+  :"\u2696\uFE0F No sixteenth-slip effect \u2014 sixteenth passes win "+Math.round(A.winPct)+"%, the rest "+Math.round(B.winPct)+"%. Pass number sixteen is just another slip.";
+ return {sixteenth:A,other:B,edge:edge,bestCar:bestSixteenth?bestSixteenth.car:"",verdict:verdict}; }
+function sixteenthSlipText(){ var t=sixteenthSlip();
+ if(!t) return "SPOOL CLUB SIXTEENTH SLIP\nRace sixteen-plus passes a day and your sixteenth-slip record appears here.\nRace me: spoolclubcars.com";
+ return "SPOOL CLUB SIXTEENTH SLIP\nSixteenth passes: "+Math.round(t.sixteenth.winPct)+"% wins ("+t.sixteenth.wins+" of "+t.sixteenth.n+") \u00B7 other passes: "+Math.round(t.other.winPct)+"% ("+t.other.wins+" of "+t.other.n+")\n"+t.verdict+"\nRace me: spoolclubcars.com"; }
+function sixteenthSlipHTML(){ var t=sixteenthSlip(),body;
+ if(!t) body='<div class="cy-note">Log thirty-two-plus passes across days with sixteen-plus passes each \u2014 this card checks whether your sixteenth slip of the day is the weapon. Your pass log now keeps the last 60 passes.</div>';
+ else body='<div class="cy-note">\u{1F525} Sixteenth passes: <b>'+Math.round(t.sixteenth.winPct)+'% wins</b> ('+t.sixteenth.wins+' of '+t.sixteenth.n+'), avg '+t.sixteenth.avgEt.toFixed(2)+'s, best '+t.sixteenth.best.toFixed(2)+'s'+(t.bestCar?' in '+esc(t.bestCar):'')+'.</div>'+
+  '<div class="cy-note">\u{1F4C4} Other passes: <b>'+Math.round(t.other.winPct)+'% wins</b> ('+t.other.wins+' of '+t.other.n+'), avg '+t.other.avgEt.toFixed(2)+'s \u00B7 sixteenth-slip edge '+(t.edge>=0?'+':'')+Math.round(t.edge)+' pts.</div>'+
+  '<div class="cy-note"><b>'+esc(t.verdict)+'</b></div><div class="cy-note">Scope: your last 60 logged passes, grouped by local race day.</div>';
+ return '<hr style="border-color:#ff5252;margin:14px 0"><div class="cy-h" style="color:#ff5252">\u{1F525} SIXTEENTH SLIP</div>'+body+
+ '<button type="button" id="cy-sixteenthslip-copy">COPY SIXTEENTH SLIP</button>'+
+ '<button type="button" class="cy-go" id="cy-sixteenthslip-race">\u{1F3C1} RUN PASS SIXTEEN</button>'+
+ '<div class="cy-note" id="cy-sixteenthslip-msg" aria-live="polite"></div>'; }
+function batch2197HTML(){ return sixteenthSlipHTML(); }
+
+
 
 
 function cardHTML(){
  if(S.focus) return navHTML()+raceNightHTML()+nextHTML()+tonightHTML()+ladderHTML()+lifeHTML()+dailyGoalHTML()+focusHTML()+keysHTML()+loop5HTML();
  if(S.compact) return navHTML()+sec("ladder",tonightHTML()+ladderHTML())+lifeHTML()+todayHTML()+dailyGoalHTML()+bragHTML()+'<div class="cy-note">Compact mode — full card is one tap up top.</div>';
- return navHTML()+sec("look",themeHTML()+voteHTML())+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+sec("train",ttHTML()+dialHTML()+shiftHTML()+nitroHTML()+burnoutHTML())+sec("crew",crewHTML())+sec("wall",trophyHTML()+missionHTML()+goalsHTML()+milestoneHTML()+checkinHTML()+winnerHTML())+sec("log",passLogHTML()+rivalryHTML()+pbHTML()+weekHTML())+sec("coach",coachHTML()+calloutHTML()+predictHTML()+rematchHTML())+sec("ladder",ladderHTML()+tonightHTML()+fridayHTML())+nextHTML()+trackHTML()+chaseHTML()+chantHTML()+respectHTML()+coinHTML()+distHTML()+gradeHTML()+spotHTML()+calmHTML()+oathHTML()+qualHTML()+trapHTML()+planHTML()+formHTML()+momentumHTML()+pickHTML()+noteHTML()+focusHTML()+exportHTML()+resetHTML()+reactHTML()+winRateHTML()+scoutHTML()+spreadHTML()+trapTrendHTML()+rotationHTML()+owlHTML()+comebackHTML()+bestPassHTML()+pledgeHTML()+keysHTML()+photoHTML()+shiftGradeHTML()+burnGradeHTML()+nitroGradeHTML()+dialRecHTML()+loyaltyHTML()+streakHTML()+respect2HTML()+rematch2HTML()+targetHTML()+lifeHTML()+todayHTML()+consistencyHTML()+batch2149HTML()+batch2161HTML()+batch2173HTML()+batch2185HTML()+foldHTML("deep","📊 DEEP STATS — TAP TO OPEN",batch2137HTML()+batch2125HTML()+batch2113HTML()+batch2101HTML()+batch2089HTML()+batch2077HTML()+batch2065HTML()+batch2053HTML()+batch2041HTML()+batch2029HTML()+batch2017HTML()+batch2005HTML()+batch1993HTML()+batch1981HTML()+batch1969HTML()+batch1957HTML()+batch1945HTML()+batch1933HTML()+batch1921HTML()+batch1909HTML()+batch1897HTML()+batch1885HTML()+batch1873HTML()+batch1861HTML()+batch1849HTML()+batch1837HTML()+batch1825HTML()+batch1813HTML()+batch1801HTML()+batch1789HTML()+batch1777HTML()+batch1765HTML()+batch1753HTML()+batch1741HTML()+batch1729HTML()+batch1717HTML()+batch1705HTML()+batch1693HTML()+batch1681HTML()+batch1669HTML()+batch1657HTML()+batch1645HTML()+batch1633HTML()+batch1621HTML()+batch1609HTML()+batch1597HTML()+batch1585HTML()+batch1573HTML()+batch1561HTML()+batch1549HTML()+batch1537HTML()+batch1525HTML()+batch1513HTML()+batch1501HTML()+batch1489HTML()+batch1477HTML()+batch1465HTML()+batch1453HTML()+batch1441HTML()+batch1429HTML()+batch1417HTML()+batch1405HTML()+batch1393HTML()+batch1381HTML()+batch1369HTML()+batch1357HTML()+batch1345HTML()+batch1333HTML()+batch1321HTML()+batch1309HTML()+batch1297HTML()+batch1285HTML()+batch1273HTML()+batch1261HTML()+batch1249HTML()+batch1237HTML()+batch1225HTML()+batch1213HTML()+batch1201HTML()+batch1189HTML()+batch1177HTML()+batch1165HTML()+batch1141HTML()+batch1153HTML()+batch1129HTML()+batch1117HTML()+batch1093HTML()+batch1105HTML()+batch1069HTML()+batch1081HTML()+batch1045HTML()+batch1057HTML()+batch1021HTML()+batch1033HTML()+batch997HTML()+batch1009HTML()+batch973HTML()+batch985HTML()+batch925HTML()+batch937HTML()+batch949HTML()+batch961HTML()+batch817HTML()+batch829HTML()+batch841HTML()+batch853HTML()+batch865HTML()+batch877HTML()+batch889HTML()+batch901HTML()+batch913HTML()+batch697HTML()+batch709HTML()+batch721HTML()+batch733HTML()+batch745HTML()+batch757HTML()+batch769HTML()+batch781HTML()+batch793HTML()+batch805HTML()+batch565HTML()+batch577HTML()+batch589HTML()+batch601HTML()+batch613HTML()+batch625HTML()+batch637HTML()+batch649HTML()+batch661HTML()+batch673HTML()+batch685HTML()+batch349HTML()+batch361HTML()+batch373HTML()+batch385HTML()+batch409HTML()+batch433HTML()+batch445HTML()+sessionWLHTML()+batch457HTML()+batch469HTML()+batch481HTML()+batch493HTML()+batch505HTML()+batch517HTML()+batch529HTML()+batch541HTML()+batch553HTML())+loop5HTML()+bigTextHTML()+bragHTML(); }
+ return navHTML()+sec("look",themeHTML()+voteHTML())+"<hr style=\"border-color:#1c2a3d;margin:14px 0\">"+sec("train",ttHTML()+dialHTML()+shiftHTML()+nitroHTML()+burnoutHTML())+sec("crew",crewHTML())+sec("wall",trophyHTML()+missionHTML()+goalsHTML()+milestoneHTML()+checkinHTML()+winnerHTML())+sec("log",passLogHTML()+rivalryHTML()+pbHTML()+weekHTML())+sec("coach",coachHTML()+calloutHTML()+predictHTML()+rematchHTML())+sec("ladder",ladderHTML()+tonightHTML()+fridayHTML())+nextHTML()+trackHTML()+chaseHTML()+chantHTML()+respectHTML()+coinHTML()+distHTML()+gradeHTML()+spotHTML()+calmHTML()+oathHTML()+qualHTML()+trapHTML()+planHTML()+formHTML()+momentumHTML()+pickHTML()+noteHTML()+focusHTML()+exportHTML()+resetHTML()+reactHTML()+winRateHTML()+scoutHTML()+spreadHTML()+trapTrendHTML()+rotationHTML()+owlHTML()+comebackHTML()+bestPassHTML()+pledgeHTML()+keysHTML()+photoHTML()+shiftGradeHTML()+burnGradeHTML()+nitroGradeHTML()+dialRecHTML()+loyaltyHTML()+streakHTML()+respect2HTML()+rematch2HTML()+targetHTML()+lifeHTML()+todayHTML()+consistencyHTML()+batch2161HTML()+batch2173HTML()+batch2185HTML()+batch2197HTML()+foldHTML("deep","📊 DEEP STATS — TAP TO OPEN",batch2149HTML()+batch2137HTML()+batch2125HTML()+batch2113HTML()+batch2101HTML()+batch2089HTML()+batch2077HTML()+batch2065HTML()+batch2053HTML()+batch2041HTML()+batch2029HTML()+batch2017HTML()+batch2005HTML()+batch1993HTML()+batch1981HTML()+batch1969HTML()+batch1957HTML()+batch1945HTML()+batch1933HTML()+batch1921HTML()+batch1909HTML()+batch1897HTML()+batch1885HTML()+batch1873HTML()+batch1861HTML()+batch1849HTML()+batch1837HTML()+batch1825HTML()+batch1813HTML()+batch1801HTML()+batch1789HTML()+batch1777HTML()+batch1765HTML()+batch1753HTML()+batch1741HTML()+batch1729HTML()+batch1717HTML()+batch1705HTML()+batch1693HTML()+batch1681HTML()+batch1669HTML()+batch1657HTML()+batch1645HTML()+batch1633HTML()+batch1621HTML()+batch1609HTML()+batch1597HTML()+batch1585HTML()+batch1573HTML()+batch1561HTML()+batch1549HTML()+batch1537HTML()+batch1525HTML()+batch1513HTML()+batch1501HTML()+batch1489HTML()+batch1477HTML()+batch1465HTML()+batch1453HTML()+batch1441HTML()+batch1429HTML()+batch1417HTML()+batch1405HTML()+batch1393HTML()+batch1381HTML()+batch1369HTML()+batch1357HTML()+batch1345HTML()+batch1333HTML()+batch1321HTML()+batch1309HTML()+batch1297HTML()+batch1285HTML()+batch1273HTML()+batch1261HTML()+batch1249HTML()+batch1237HTML()+batch1225HTML()+batch1213HTML()+batch1201HTML()+batch1189HTML()+batch1177HTML()+batch1165HTML()+batch1141HTML()+batch1153HTML()+batch1129HTML()+batch1117HTML()+batch1093HTML()+batch1105HTML()+batch1069HTML()+batch1081HTML()+batch1045HTML()+batch1057HTML()+batch1021HTML()+batch1033HTML()+batch997HTML()+batch1009HTML()+batch973HTML()+batch985HTML()+batch925HTML()+batch937HTML()+batch949HTML()+batch961HTML()+batch817HTML()+batch829HTML()+batch841HTML()+batch853HTML()+batch865HTML()+batch877HTML()+batch889HTML()+batch901HTML()+batch913HTML()+batch697HTML()+batch709HTML()+batch721HTML()+batch733HTML()+batch745HTML()+batch757HTML()+batch769HTML()+batch781HTML()+batch793HTML()+batch805HTML()+batch565HTML()+batch577HTML()+batch589HTML()+batch601HTML()+batch613HTML()+batch625HTML()+batch637HTML()+batch649HTML()+batch661HTML()+batch673HTML()+batch685HTML()+batch349HTML()+batch361HTML()+batch373HTML()+batch385HTML()+batch409HTML()+batch433HTML()+batch445HTML()+sessionWLHTML()+batch457HTML()+batch469HTML()+batch481HTML()+batch493HTML()+batch505HTML()+batch517HTML()+batch529HTML()+batch541HTML()+batch553HTML())+loop5HTML()+bigTextHTML()+bragHTML(); }
 function paintCard(force){
  var db=document.getElementById("drag-body"); if(!db) return;
  var card=document.getElementById("cy-card");
@@ -5526,6 +5554,8 @@ function paintCard(force){
    var _r=card.querySelector("#cy-fifteenthslip-race"); if(_r) _r.addEventListener("click",function(){ var db=document.getElementById("drag-body"); if(db) db.scrollIntoView({behavior:S.reduceMotion?"auto":"smooth",block:"start"}); });
    var _c=card.querySelector("#cy-yeartraptwin-copy"); if(_c) _c.addEventListener("click",function(){ var txt=yearTrapTwinText(),m=document.getElementById("cy-yeartraptwin-msg"); if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){if(m)m.textContent="\u{1F4CB} Year Trap Twin copied, champ.";},function(){if(m)m.textContent=txt;}); else if(m)m.textContent=txt; });
    var _r=card.querySelector("#cy-yeartraptwin-race"); if(_r) _r.addEventListener("click",function(){ var db=document.getElementById("drag-body"); if(db) db.scrollIntoView({behavior:S.reduceMotion?"auto":"smooth",block:"start"}); });
+   var _c=card.querySelector("#cy-sixteenthslip-copy"); if(_c) _c.addEventListener("click",function(){ var txt=sixteenthSlipText(),m=document.getElementById("cy-sixteenthslip-msg"); if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){if(m)m.textContent="\u{1F4CB} Sixteenth Slip copied, champ.";},function(){if(m)m.textContent=txt;}); else if(m)m.textContent=txt; });
+   var _r=card.querySelector("#cy-sixteenthslip-race"); if(_r) _r.addEventListener("click",function(){ var db=document.getElementById("drag-body"); if(db) db.scrollIntoView({behavior:S.reduceMotion?"auto":"smooth",block:"start"}); });
    var nx=card.querySelector("#cy-next"); if(nx) nx.addEventListener("click",function(){ var db4=document.getElementById("drag-body"); if(db4) db4.scrollIntoView({behavior:"smooth",block:"start"}); });
    var ch=card.querySelector("#cy-chant"); if(ch) ch.addEventListener("click",function(){ S.chants=(S.chants||0)+1; save(); paintCard(true); try{ if(window.__spoolArcade&&window.__spoolArcade.chant) window.__spoolArcade.chant("win"); }catch(e){} });
    var rp=card.querySelector("#cy-respect"); if(rp) rp.addEventListener("click",function(){ S.respect=(S.respect||0)+1; save(); paintCard(true); });
@@ -5564,5 +5594,5 @@ if(!window.__cyKeys){ window.__cyKeys=true; document.addEventListener("keydown",
  else if(k==="t"){ applyTheme(THEMES[(new Date().getDate()+new Date().getMonth())%THEMES.length].id); paintCard(true); }
 }); }
 paintCard(false); setTimeout(function(){paintCard(false);},800);
-window.__spoolCycles={version:2185,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
+window.__spoolCycles={version:2197,state:function(){return JSON.parse(JSON.stringify(S));},themes:THEMES,applyTheme:applyTheme};
 })();
