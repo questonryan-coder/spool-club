@@ -625,3 +625,14 @@ bracket/cycle identity off-strip, show/crew boards at garage,
 hint keys landscape fs, plates read, dash/RPM, tree staging,
 SHIFT cue, 4-button deck. Test diag/test-v5229.js 12/12.
 Still not 5/5; screenshots gated, owner phone verdict governs.
+
+v5253 nothing blocks: mode-select tiles + RACE tile
+(opaque gradients), card base (opaque panel vars),
+dossier box source (opaque panel vars), modelink tiles,
+marquee glow (.45) audited. Now all translucent slim
+(index source + belt); race tile .88 entry read kept.
+Kept (makes sense): mode select below strip, RACE entry,
+plates read, dash/RPM, tree staging, SHIFT cue,
+4-button deck. Test diag/test-v5253.js 11/11.
+Still not 5/5; screenshots gated, owner phone verdict
+governs.

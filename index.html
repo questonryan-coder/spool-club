@@ -109,7 +109,7 @@ body.race-live #drag-msg,body.race-fs #drag-msg{font-style:italic;font-weight:80
  .stat span{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.8px}
  .sec{margin-top:26px}
  .sec h2{font-size:13px;letter-spacing:2px;color:var(--mut);text-transform:uppercase;margin-bottom:10px}
- .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;overflow:hidden}
+ .card{background:linear-gradient(180deg,rgba(23,27,36,.82),rgba(18,21,28,.78));border:1px solid var(--line);border-radius:18px;overflow:hidden} /* v5253 card base translucent slim */
  .card.legendary{border-color:#8a6d1f;box-shadow:0 0 28px rgba(245,197,66,.16)}
  .card.epic{border-color:#4c3480;box-shadow:0 0 22px rgba(139,92,246,.14)}
  .card.golden{border-color:var(--gold);box-shadow:0 0 34px rgba(245,197,66,.38)}
@@ -194,7 +194,7 @@ body.race-live #drag-msg,body.race-fs #drag-msg{font-style:italic;font-weight:80
  .trophy b{font-size:14.5px;display:block}
  .trophy span{font-size:12px;color:var(--mut);line-height:1.45;display:block;margin-top:2px}
  #car-modal{position:fixed;inset:0;background:rgba(4,6,10,.62) /* v4893 dossier backdrop translucent, garage shows through */;z-index:80;display:none;align-items:center;justify-content:center;padding:16px}
- #car-modal .box{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;max-width:480px;width:100%;max-height:92vh;overflow:auto}
+ #car-modal .box{background:linear-gradient(180deg,rgba(23,27,36,.82),rgba(18,21,28,.78)); /* v5253 dossier box source translucent slim */border:1px solid var(--line);border-radius:18px;max-width:480px;width:100%;max-height:92vh;overflow:auto}
  .mini{cursor:pointer}
  @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important;scroll-behavior:auto !important}
@@ -944,13 +944,13 @@ header .stat{padding:4px 10px!important}
  html,body{overflow-x:hidden}
 }
 </style><style>/* v3421 arcade marquee + mode deck below the strip */
-header{border-top:3px solid #f5c542;box-shadow:0 -3px 18px rgba(245,197,66,.45)}
+header{border-top:3px solid #f5c542;box-shadow:0 -3px 12px rgba(245,197,66,.28)} /* v5253 marquee glow slim */
 header .logo{filter:drop-shadow(0 0 14px rgba(255,46,166,.45)) drop-shadow(0 0 4px rgba(255,210,63,.35))}
 #jumpbar{position:static!important;background:none!important;border-bottom:0!important}
 #jumpbar::before{content:'\25B6 SELECT MODE \25C0';grid-column:1/-1;text-align:center;font-weight:900;font-style:italic;letter-spacing:.22em;font-size:13px;color:#f5c542;text-shadow:0 0 12px rgba(245,197,66,.6);padding-top:6px}
-#jumpbar a{background:linear-gradient(180deg,#1a2130,#0d1017)!important;border:2px solid #2c3648!important;color:#e8ecf1!important;box-shadow:0 4px 0 rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14)}
+#jumpbar a{background:linear-gradient(180deg,rgba(26,33,48,.82),rgba(13,16,23,.78))!important;border:2px solid rgba(44,54,72,.82)!important;color:#e8ecf1!important;box-shadow:0 4px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.14)} /* v5253 mode tiles translucent slim */
 #jumpbar a:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.55)}
-#jumpbar a.mode-race{background:linear-gradient(180deg,#ff5db8,#b3006b)!important;border-color:#ff8fca!important;text-shadow:0 2px 0 rgba(0,0,0,.45)}
+#jumpbar a.mode-race{background:linear-gradient(180deg,rgba(255,93,184,.88),rgba(179,0,107,.88))!important; /* v5253 race tile translucent slim, entry read kept */border-color:#ff8fca!important;text-shadow:0 2px 0 rgba(0,0,0,.45)}
 @media(prefers-reduced-motion:reduce){header .logo{filter:none}}
 </style><style>/* v3421 race screen phone fit: marquee + strip + stage on first screen */
 @media(orientation:portrait) and (max-width:520px){
@@ -1210,6 +1210,12 @@ body.cy-future #cab-panel{background:linear-gradient(180deg,rgba(244,250,255,.88
 #cy-card{background:linear-gradient(180deg,rgba(10,22,38,.82),rgba(5,10,20,.78))!important;box-shadow:0 0 16px rgba(55,230,255,.24)!important}
 #spool-show,#spool-crew-board{background:linear-gradient(180deg,rgba(255,46,136,.10),rgba(5,8,14,.82))!important}
 body.race-fs #fs-hint b{background:rgba(20,25,34,.62)!important;border-color:rgba(42,48,56,.62)!important}
+/* v5253 nothing blocks: mode tiles/race tile/card base/modelink tiles translucent slim, marquee glow slim */
+#jumpbar a{background:linear-gradient(180deg,rgba(26,33,48,.82),rgba(13,16,23,.78))!important;box-shadow:0 4px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.14)!important}
+#jumpbar a.mode-race{background:linear-gradient(180deg,rgba(255,93,184,.88),rgba(179,0,107,.88))!important}
+.card{background:linear-gradient(180deg,rgba(23,27,36,.82),rgba(18,21,28,.78))!important}
+#modelinks a{background:rgba(13,16,21,.62)!important}
+header{box-shadow:0 -3px 12px rgba(245,197,66,.28)!important}
 </style></head>
 <body>
 <a class="skip-link" href="#drop-card" data-goto="drop">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>

@@ -1,0 +1,14 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
+ok(sw.includes('spoolclub-v5253'),'sw v5253');
+ok(idx.includes('v5253 nothing blocks: mode tiles/race tile/card base'),'index belt');
+ok(idx.includes('#jumpbar a{background:linear-gradient(180deg,rgba(26,33,48,.82),rgba(13,16,23,.78))!important')&&!idx.includes('linear-gradient(180deg,#1a2130,#0d1017)'),'mode tiles translucent');
+ok(idx.includes('rgba(255,93,184,.88),rgba(179,0,107,.88)')&&!idx.includes('linear-gradient(180deg,#ff5db8,#b3006b)'),'race tile translucent');
+ok(idx.includes('.card{background:linear-gradient(180deg,rgba(23,27,36,.82),rgba(18,21,28,.78))!important}')&&!idx.includes('var(--panel2),var(--panel)'),'card base translucent');
+ok(idx.includes('#modelinks a{background:rgba(13,16,21,.62)!important}'),'modelink tiles translucent');
+ok(idx.includes('header{box-shadow:0 -3px 12px rgba(245,197,66,.28)!important}')&&!idx.includes('0 -3px 18px rgba(245,197,66,.45)'),'marquee glow slim');
+ok(idx.includes('#46536d')&&!idx.includes('#52536d'),'flood pole intact');
+ok(idx.includes('body.race-running #drag-scene>div:has(>#dt1){opacity:.16!important'),'tree ghost retained');
+ok(idx.includes('body.race-running #jumpbar,body.race-fs #jumpbar'),'jumpbar hard-off racing retained');
+ok(!/pink[- ]slip/i.test(idx.replace(/pinkslip/gi,'')),'no pink-slip wording');
+console.log(p+'/'+(p+f));process.exit(f?1:0);
