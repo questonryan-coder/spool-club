@@ -22,6 +22,7 @@ st.textContent=".lowfx .staging,.lowfx .dragshake,.lowfx .crowdjump{animation:no
 ".lowfx *{text-shadow:none!important}"+
 "#spool-tut{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;width:min(560px,calc(100vw - 96px));box-sizing:border-box;z-index:80;background:rgba(13,16,21,.78) /* v4797 tutorial translucent slim, strip shows through */;border:1px solid rgba(245,197,66,.65);border-radius:14px;padding:10px 14px;color:#e8ecf1;box-shadow:0 4px 12px rgba(0,0,0,.28) /* v5373 tutorial shadow slim */;font-family:system-ui,sans-serif}"+
 "body.race-live #spool-tut,body.race-running #spool-tut,body.race-result #spool-tut,body.race-fs #spool-tut{display:none!important} /* v4797 tutorial never covers staging/pass/result slip */"+
+"body.p2-expanded:not(.attract-on) #spool-tut,body.attract-on #spool-tut{display:none!important} /* v9333 onboarding suppressed in attract + CHALLENGER modal, returns after */"+
 "#spool-tut b{color:#f5c542}#spool-tut button{background:#f5c542;color:#111;border:0;font-weight:800;padding:10px 18px;border-radius:10px;margin-top:10px;cursor:pointer}"+
 "#spool-trust{text-align:center;color:#9aa3ad;font-size:12.5px;padding:18px 12px 28px;font-family:system-ui,sans-serif}"+
 "#spool-trust a{color:#cfe0f5}"+
@@ -32,7 +33,7 @@ st.textContent=".lowfx .staging,.lowfx .dragshake,.lowfx .crowdjump{animation:no
 "#cab-panel .cab-btn:active{transform:translateY(3px) scale(.97);filter:brightness(1.25)}"; /* v8997 tactile press */ /* pager-safe even if exposed */
 document.head.appendChild(st);
 // --- onboarding: 20s first-race tutorial, no account wall, skippable ---
-function tutBlocked(){ var b=document.body&&document.body.classList; return !!(b&&(b.contains("race-live")||b.contains("race-running")||b.contains("race-result")||b.contains("race-fs"))); } /* v4797 */
+function tutBlocked(){ var b=document.body&&document.body.classList; return !!(b&&(b.contains("race-live")||b.contains("race-running")||b.contains("race-result")||b.contains("race-fs")||b.contains("attract-on")||(b.contains("p2-expanded")&&!b.contains("attract-on")))); } /* v4797 + v9309 CHALLENGER modal: defer creation, pause expiry while hidden */
 function tutorial(tries){
  try{ if(localStorage.getItem(TUT_KEY)) return; }catch(e){ return; }
  if(tutBlocked()){ if((tries|0)<120) setTimeout(function(){tutorial((tries|0)+1);},1000); return; } /* v4797 defer off the strip, never land mid-pass */
