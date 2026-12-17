@@ -1,4 +1,4 @@
-/* v7101 PHONE WHEELS (owner phone Dec 16 23:39, Supra 99mph / Bentley
+/* v7221 PHONE WHEELS (owner Dec 17 00:07 RX-7/F40 at 101/122mph: black solid discs — arc average diluted spokes, gamma 1.35 crushed them). Blur = max(lighten) composite of arc rotations blended over average: bright spoke streaks survive at full brightness, gamma 0.85 lifts. v7101 PHONE WHEELS (owner phone Dec 16 23:39, Supra 99mph / Bentley
    113mph: flat grey discs): the 360deg angular-average blur washed silver
    spokes + dark gaps into one mid-grey disc (24 discrete rotations also
    aliased into a mandala rosette) and averaged intruding fender paint into
@@ -82,15 +82,20 @@ function bake(car,e,img,iw,ih){
    var bc=document.createElement('canvas');bc.width=bc.height=S;
    var bcx=bc.getContext('2d');
    bcx.fillStyle='#101216';bcx.beginPath();bcx.arc(S/2,S/2,S/2,0,7);bcx.fill(); /* v6885 rubber under blur: rim never see-through */
+   var mc=document.createElement('canvas');mc.width=mc.height=S;var mcx=mc.getContext('2d');
+   mcx.fillStyle='#101216';mcx.beginPath();mcx.arc(S/2,S/2,S/2,0,7);mcx.fill();
    for(var k=0;k<17;k++){bcx.save();bcx.globalAlpha=1/(k+1);bcx.translate(S/2,S/2); /* v6669 sequential true average */
-    bcx.rotate((k*5-40)*Math.PI/180);bcx.drawImage(c,-S/2,-S/2);bcx.restore();}
-   var bim2=bcx.getImageData(0,0,S,S),bp2=bim2.data;
+    bcx.rotate((k*5-40)*Math.PI/180);bcx.drawImage(c,-S/2,-S/2);bcx.restore();
+    mcx.save();mcx.globalCompositeOperation='lighten';mcx.translate(S/2,S/2); /* v7221 brightest spoke pass wins */
+    mcx.rotate((k*5-40)*Math.PI/180);mcx.drawImage(c,-S/2,-S/2);mcx.restore();}
+   var bim2=bcx.getImageData(0,0,S,S),bp2=bim2.data,mp=mcx.getImageData(0,0,S,S).data;
+   for(var q=0;q<bp2.length;q+=4){for(var ch=0;ch<3;ch++){var o3=q+ch;bp2[o3]=Math.min(255,mp[o3]>150?Math.max(bp2[o3]*1.1,mp[o3]*0.72):bp2[o3]*1.1); /* bright spokes only, no silver hubcap */}}
    for(var j2=0;j2<S;j2++)for(var i2=0;i2<S;i2++){var u2=(i2-S/2)/(S/2),v2=(j2-S/2)/(S/2),r2=Math.sqrt(u2*u2+v2*v2),o2=(j2*S+i2)*4;
     if(r2>1){bp2[o2+3]=0;continue;}
     /* gamma: diluted spoke-average drops dark, symmetric lip/hub rings keep */
-    bp2[o2]=255*Math.pow(bp2[o2]/255,1.35);bp2[o2+1]=255*Math.pow(bp2[o2+1]/255,1.35);bp2[o2+2]=255*Math.pow(bp2[o2+2]/255,1.35);
+    bp2[o2]=255*Math.pow(bp2[o2]/255,1.0);bp2[o2+1]=255*Math.pow(bp2[o2+1]/255,1.0);bp2[o2+2]=255*Math.pow(bp2[o2+2]/255,1.0); /* v7221 lift, never crush */
     /* tire sidewall ring always dark rubber; kills averaged fender paint */
-    if(r2>0.88){var t2=Math.min(1,(r2-0.88)/0.08);
+    if(r2>0.82){var t2=Math.min(1,(r2-0.82)/0.07);
      bp2[o2]=bp2[o2]*(1-t2)+13*t2;bp2[o2+1]=bp2[o2+1]*(1-t2)+14*t2;bp2[o2+2]=bp2[o2+2]*(1-t2)+17*t2;}
     if(r2>0.975)bp2[o2+3]*=(1-r2)/0.025;}
    bcx.putImageData(bim2,0,0);

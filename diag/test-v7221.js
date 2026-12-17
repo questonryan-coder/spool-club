@@ -1,0 +1,15 @@
+const fs=require('fs');let n=0,f=0;const ok=(c,m)=>{n++;if(!c){f++;console.log('FAIL',m)}};
+const w=fs.readFileSync('wheels.js','utf8'),s=fs.readFileSync('screens.js','utf8'),i=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
+ok(w.includes("globalCompositeOperation='lighten'"),'max composite');
+ok(!w.includes('pow(bp2[o2]/255,1.35)'),'no gamma crush');
+ok(w.includes('mp[o3]>150'),'bright spoke threshold');
+ok(w.includes('r2>0.82'),'tire ring');
+ok(s.includes('getComputedStyle(intro).display'),'intro computed check');
+ok(!s.includes('intro.offsetParent!==null'),'offsetParent bug gone');
+ok(s.includes('#brand-night{display:none!important}'),'brand pill off phone');
+ok(s.includes('bottom:calc(74px'),'pager clears challenger');
+ok(s.includes('c.offsetTop+c.offsetHeight'),'blank page guard');
+ok(i.includes('wheels.js?v=7221')&&i.includes('screens.js?v=7221'),'version bumps');
+ok(sw.includes('spoolclub-v7221'),'sw cache');
+ok(!i.includes('gapL.toFixed(1)+" lengths"'),'gap text short');
+console.log(`test-v7221 ${n-f}/${n}`);process.exit(f?1:0);

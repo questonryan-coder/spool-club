@@ -1,4 +1,4 @@
-/* v7077 SECTIONS FILL SCREEN, NO SCROLL (owner Dec 16: "sections should
+/* v7221 PHONE SCREENS (owner Dec 17: pager over startup — intro is fixed so offsetParent is null, check computed display+rect; brand pill covered logo on phone, hidden (nav already says DRAG STRIP NIGHT); pager clears challenger pill; blank-page guard clamps index to real content bottom; phone header compact). v7077 SECTIONS FILL SCREEN, NO SCROLL (owner Dec 16: "sections should
    fill a screen and be separated by screen not scroll"; UP/DOWN flips).
    Arcade model: each of the six doors is a full-viewport screen; content
    taller than one screen flips by whole screens (UP/DOWN pager, arrow
@@ -30,7 +30,8 @@ var css=document.createElement("style");css.textContent=
 "#page-pager button{min-width:64px;min-height:48px;padding:8px 10px;border-radius:12px;border:2px solid #37c8ff;background:rgba(10,18,36,.94);color:#fff;font-weight:900;font-size:13px;cursor:pointer;touch-action:manipulation}"+
 "#page-pager button:disabled{opacity:.35;cursor:default}"+
 "#page-count{background:rgba(5,8,16,.9);border:1px solid #ff2ea6;color:#ffd23f;font-weight:900;font-size:12px;letter-spacing:.08em;padding:4px 10px;border-radius:999px}"+
-"body.race-live #page-pager,body.race-fs #page-pager,body.attract-on #page-pager,body.initials-open #page-pager{display:none!important}";
+"body.race-live #page-pager,body.race-fs #page-pager,body.attract-on #page-pager,body.initials-open #page-pager{display:none!important}"+
+"@media(max-width:640px){#brand-night{display:none!important}header .tag{display:none!important}header .logo img{max-height:10dvh}#page-pager{bottom:calc(74px + env(safe-area-inset-bottom));right:8px}#page-pager button{min-width:56px;min-height:44px}#fs-exit,#result-exit{max-width:calc(100vw - 28px)!important;margin-right:12px!important;box-sizing:border-box!important}}";
 document.head.appendChild(css);
 
 /* Build stage: group every [data-screen] element by door, in DOM order. */
@@ -66,7 +67,9 @@ function cur(){return document.body.getAttribute("data-arcade-screen")||"home";}
 function racing(){var c=document.body.classList;return c.contains("race-live")||c.contains("race-fs")||c.contains("attract-on");}
 function measure(p){
  var h=stage.clientHeight||1;
- p.count=Math.max(1,Math.ceil(p.track.scrollHeight/h-0.02));
+ var bottom=0;for(var i=0;i<p.track.children.length;i++){var c=p.track.children[i];bottom=Math.max(bottom,c.offsetTop+c.offsetHeight);}
+ var content=Math.min(p.track.scrollHeight,bottom>0?bottom:p.track.scrollHeight);
+ p.count=Math.max(1,Math.ceil(content/h-0.02)); /* v7221 never flip past real content into a blank screen */
  if(p.index>p.count-1)p.index=p.count-1;
  if(p.index<0)p.index=0;
 }
@@ -85,7 +88,7 @@ function apply(){
  if(p){
   countEl.textContent=(p.index+1)+" / "+p.count;
   upBtn.disabled=p.index<=0;downBtn.disabled=p.index>=p.count-1;
-  var intro=document.getElementById("intro");var introOn=intro&&intro.style.display!=="none"&&!intro.hidden&&intro.offsetParent!==null;
+  var intro=document.getElementById("intro");var introOn=!!(intro&&!intro.hidden&&getComputedStyle(intro).display!=="none"&&intro.getBoundingClientRect().height>40); /* v7221 fixed intro: offsetParent always null */
   pager.hidden=p.count<2||racing()||introOn;
  }
  stage.scrollTop=0;window.scrollTo(0,0);
