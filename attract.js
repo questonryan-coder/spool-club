@@ -159,7 +159,7 @@ function build(){
      machines, INSERT COIN left, proportional four-button deck center,
      Player 2 contained bottom-right. Race/mechanics/save untouched. */
   root.innerHTML=
-    '<video id="attract-video" src="attract.mp4?v=6885" loop playsinline preload="auto" aria-hidden="true"></video>'+
+    '<video id="attract-video" src="attract.mp4?v=6909" loop playsinline preload="auto" aria-hidden="true"></video>'+
     '<canvas id="attract-cv"></canvas>'+
     '<div id="attract-head">'+
       '<div id="attract-logo"><img src="art/logo-primary-alpha.webp" alt="Spool Club"></div>'+
