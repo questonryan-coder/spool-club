@@ -226,7 +226,7 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
      var sx2=Math.cos(sang)*srad,sy2=Math.sin(sang)*srad*0.52;
      if(sp===0)g.moveTo(sx2,sy2);else g.lineTo(sx2,sy2);}
     g.closePath();
-    /* v9597 navy core, cyan/magenta double border (SHIFT SNAP match) */
+    /* v9621 navy core, cyan/magenta double border (SHIFT SNAP match) */
     var bg=g.createRadialGradient(0,0,br*0.1,0,0,br);
     bg.addColorStop(0,'#16203a');bg.addColorStop(.65,'#0b0e17');bg.addColorStop(1,'#0b0e17');
     g.fillStyle=bg;g.fill();
