@@ -62,7 +62,7 @@ function draw(){
  function put(im,f,op){ if(im.getAttribute("src")!==f.src)im.setAttribute("src",f.src);
    im.style.opacity=op; im.style.transform="scaleX("+(f.flip*squash)+")"; }
  put(imA,FR[i],t<0.5?1:0); put(imB,FR[j],t<0.5?0:1); /* v3493 no crossfade ghost wheels: one frame at a time */
- badge.textContent=(ALL[idx]&&ALL[idx].id==="roadster2"?"🛸 ORBITAL PILOT ABOARD · ":"")+(t<0.5?FR[i]:FR[j]).label;
+ badge.textContent=(ALL[idx]&&ALL[idx].id==="roadster2"?"⚪ WHITE ROADSTER · DRIVABLE · WINNABLE · ":"")+(t<0.5?FR[i]:FR[j]).label;
  deg.textContent=Math.round(a)+"° / 360°";
  stage.setAttribute("aria-valuenow",Math.round(a)); stage.setAttribute("aria-valuetext",Math.round(a)+" degrees, "+badge.textContent);
 }

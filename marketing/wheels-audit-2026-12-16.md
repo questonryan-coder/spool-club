@@ -100,3 +100,10 @@ Centers/radii from side-sprite alpha ground-contact clusters; overrides where bo
 | z32 | RWD | 2 | override(merged-body art) | [[0.27, 0.04], [0.72, 0.04]] |
 | zr1 | RWD | 2 | override(merged-body art) | [[0.26, 0.04], [0.74, 0.04]] |
 | zr1xv4e | RWD | 2 | override(merged-body art) | [[0.288, 0.04], [0.702, 0.04]] |
+
+## v6237 pixel-perfect pass (Dec 16, 2026 late)
+- All 96 machines circle-fit to side sprites (diag/wheels-align.py, alpha edge + tire darkness + rim contrast + ground contact), 202 wheels, format [cxFx, cyFy, rFx].
+- Every fit eyeballed on 4 contact sheets; ~24 constrained refits + manual overrides (hazardcrx, needles x6, rigs x3, reins single front wheel, f8/fordgt/m720/mc20/sf90/sho/vector/z32/venomf5/xj220/zr1 family, roadster2 both wheels).
+- Draw maps through exact sprite box + natural size, ellipse spokes/hub at fitted center, no 1.15 radius fudge, no guessed center-Y. Dark rim well + bright spokes + rotating rim dashes for visibility at speed.
+- Motion proof (composite render, same fitted geometry, NOT a live capture): marketing/wheels-motion-proof-v6237-2026-12-16.gif/.mp4 — RWD/FWD/AWD/dragster/motorcycle/needle/rig/white Tesla.
+- Honest gap: generic 5-spoke overlay, not each car's own rim design; owner phone/laptop verdict governs.
