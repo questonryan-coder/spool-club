@@ -1,0 +1,16 @@
+const fs=require('fs');let pass=0,fail=0;const ok=(n,c)=>{c?pass++:fail++;console.log((c?'PASS':'FAIL')+' '+n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),wh=fs.readFileSync('wheels.js','utf8');
+ok('sw v9069',sw.includes('spoolclub-v9069'));ok('wheels v9069',idx.includes('wheels.js?v=9069')&&sw.includes('wheels.js?v=9069'));
+ok('black cavity fill deleted',!wh.includes("rcx.fillStyle='#07080a'"));
+ok('fixed glint arcs deleted',wh.includes('fixed top-right/bottom-left glint C-arcs DELETED')&&!wh.includes("arc(0,0,rimR*0.99,-1.05"));
+ok('metallic base sampled',wh.includes('_base=_pick(0.42)')&&wh.includes('gunmetal stays visible'));
+ok('uneven wedges',wh.includes('_wedges=[[0.10,0.66,1]'));
+ok('rotor stationary',wh.includes('stationary brake rotor/caliper'));
+ok('tire charcoal gradient',wh.includes("'#262930'")&&wh.includes("'#0b0c0f'"));
+ok('sheen tick rotating',wh.includes('rotating sidewall sheen tick'));
+ok('lumen hubless exempt',wh.includes("_hubless=(car.id==='lumentrail')")&&wh.includes('hubless hollow center'));
+ok('lumen plasma arc',wh.includes('plasma hot-spot, rotates'));
+ok('telemetry raised 8px',idx.includes('bottom:calc(var(--cab-h) + 54px)')&&idx.includes('bottom:calc(var(--cab-h) + 32px)'));
+ok('anchors tinted',wh.includes('anchors tinted from sampled rim metal'));
+ok('back locked',idx.includes('nav.js?v=8685'));ok('juice locked',idx.includes('juice.js?v=9021'));
+console.log(pass+'/'+(pass+fail));process.exit(fail?1:0);
