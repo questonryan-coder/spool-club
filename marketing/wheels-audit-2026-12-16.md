@@ -107,3 +107,6 @@ Centers/radii from side-sprite alpha ground-contact clusters; overrides where bo
 - Draw maps through exact sprite box + natural size, ellipse spokes/hub at fitted center, no 1.15 radius fudge, no guessed center-Y. Dark rim well + bright spokes + rotating rim dashes for visibility at speed.
 - Motion proof (composite render, same fitted geometry, NOT a live capture): marketing/wheels-motion-proof-v6237-2026-12-16.gif/.mp4 — RWD/FWD/AWD/dragster/motorcycle/needle/rig/white Tesla.
 - Honest gap: generic 5-spoke overlay, not each car's own rim design; owner phone/laptop verdict governs.
+
+## v6309 femto-subpixel pass
+- All 202 wheels bilinear-sampled ellipse refinement, bounded ±0.75 sprite px / radii ±4% from eyeballed v6237 fits; 6-decimal [cx,cy,rx,ry] tuples. Roadster rim ellipse locked. Detector drift beyond bounds rejected by construction. Proof: marketing/wheels-subpixel-proof-v6309-2026-12-16.jpg (composite).
