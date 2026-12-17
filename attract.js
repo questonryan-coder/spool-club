@@ -421,7 +421,7 @@ function drawRace(now){
   {var ocyc=((now-race.t0)/1000)%9;
    var op=qs.get("orbital")==="peak"?0.5:(ocyc<4.2?ocyc/4.2:-1);
    if(op>=0){if(!drawRace._orb){drawRace._orb=new Image();drawRace._orb.src="art/cut/roadster2.webp?v=5973";}
-    var oi=drawRace._orb,ow=Math.min(300,W*(land?0.155:0.42)),oh=ow*0.34;
+    var oi=drawRace._orb,ow=Math.min(340,W*(land?0.185:0.46)),oh=ow*0.34; /* v6093 mandatory barrel-roll flyby, pilot visible */
     var baseY=horizon-H*0.125;
     var arc=function(q){return{x:-W*0.16+q*W*1.32,y:baseY-Math.sin(q*Math.PI)*H*0.065};};
     var pt=arc(op),ox=pt.x,oy=pt.y;
