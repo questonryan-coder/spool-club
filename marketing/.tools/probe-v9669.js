@@ -1,0 +1,15 @@
+const puppeteer=require('puppeteer-core');const path=require('path');const {spawn}=require('child_process');
+const root=path.resolve(__dirname,'../..');const exe=path.join(__dirname,'chrome-headless-shell/linux-161.0.8218.0/chrome-headless-shell-linux64/chrome-headless-shell');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{const s=spawn('python3',['-m','http.server','9671','--bind','127.0.0.1'],{cwd:root,stdio:'ignore'});await wait(700);
+const b=await puppeteer.launch({executablePath:exe,args:['--no-sandbox','--disable-gpu','--disable-dev-shm-usage']});
+const p=await b.newPage();await p.setViewport({width:412,height:915,isMobile:true,hasTouch:true,deviceScaleFactor:2});
+await p.evaluateOnNewDocument(()=>{try{localStorage.setItem('spoolclub_welcomed','true')}catch(e){}});
+await p.goto('http://127.0.0.1:9671/',{waitUntil:'domcontentloaded'});await wait(2400);
+await p.evaluate(()=>{const e=document.getElementById('enter-btn');if(e)e.click();});await wait(1300);
+await p.evaluate(()=>{const sel=document.getElementById('drag-car');if(sel){sel.value='rx7';sel.dispatchEvent(new Event('change',{bubbles:true}));}});
+await wait(900);
+const r=await p.evaluate(()=>{const q=id=>document.getElementById(id);const R=e=>{if(!e)return null;const x=e.getBoundingClientRect();return {top:+x.top.toFixed(1),bottom:+x.bottom.toFixed(1),h:+x.height.toFixed(1)}};
+ const cue=q('shift-cue');cue.style.opacity='1';
+ return {cue:R(cue),dash:R(q('drag-dash')),scene:R(q('drag-scene')),body:R(q('drag-body')),rpm:R(document.querySelector('.rpmwrap')),cueParent:cue.parentElement.id||cue.parentElement.className,op:(cue.offsetParent||{}).id||(cue.offsetParent||{}).className};});
+console.log(JSON.stringify(r,null,1));await b.close();s.kill();})().catch(e=>{console.error(e);process.exit(1)});

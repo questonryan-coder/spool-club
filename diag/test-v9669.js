@@ -1,0 +1,12 @@
+const fs=require('fs');let p=0,f=0;const ok=(n,c)=>{c?p++:f++;console.log((c?'PASS':'FAIL')+' '+n)};
+const idx=fs.readFileSync('index.html','utf8'),rf=fs.readFileSync('racefs.js','utf8');
+ok('sw v9669',fs.readFileSync('sw.js','utf8').includes('spoolclub-v9669'));
+ok('SHIFT! down 3px rule',idx.includes('#shift-cue{bottom:calc(3% - 3px)!important}'));
+ok('EXIT top:44% index',idx.includes('body.race-fs #drag-body>#fs-exit{top:44%!important}'));
+ok('EXIT top:44% racefs',rf.includes('top:44%!important'));
+ok('EXIT 56% gone racefs',!rf.includes('top:56%!important'));
+ok('showroom front 9669',fs.readFileSync('showroom.js','utf8').includes('art/front/"+c.id+".webp?v=9669'));
+ok('capture exit/best exists',fs.existsSync('marketing/local-v9669-live-exit-best-412x915-2026-12-17.png'));
+ok('capture shiftcue exists',fs.existsSync('marketing/local-v9669-live-shiftcue-412x915-2026-12-17.png'));
+ok('parked untouched',fs.readFileSync('wheels.js','utf8').includes('parked:true,original:true,extraction:false'));
+console.log(p+'/'+(p+f));process.exit(f?1:0);

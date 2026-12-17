@@ -1282,6 +1282,9 @@ body.race-live .rpmwrap,body.race-fs #drag-body>.rpmwrap{left:10px!important;rig
 body.race-live .rpmwrap>div:last-child,body.race-fs .rpmwrap>div:last-child{position:absolute!important;left:0!important;right:0!important;bottom:14px!important;margin:0!important;font-size:10px!important;line-height:1.2!important;text-align:center!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 body.race-fs #drag-body>#fs-exit{grid-area:auto!important;top:56%!important;bottom:auto!important;right:6px!important;left:auto!important;transform:translateY(-50%)!important;opacity:.48!important;z-index:13!important} /* v5637 EXIT off Lane 2 plate, right-edge ghost */
 body.race-fs #drag-body>#fs-exit{right:12px!important;max-width:calc(100dvw - 24px)!important;box-sizing:border-box!important;white-space:nowrap!important} /* v7317 EXIT never clips phone edge (owner shots) */
+/* v9669 HUD polish (owner phone audit 2026-12-17): SHIFT! nudged down 3px so its italic caps clear the telemetry/dash top border; EXIT RACE raised from 56% to the top-right of the track (44%) so the pill never passes over the YOUR BEST ghost marker (~58% band) */
+#shift-cue{bottom:calc(3% - 3px)!important}
+body.race-fs #drag-body>#fs-exit{top:44%!important}
 #drag-popwrap{position:absolute;inset:0;z-index:40;pointer-events:none} /* v9213 callouts top HUD above tree */ .dragpop{z-index:41!important} .dragpop{top:29%!important;left:34%!important;width:52%!important;max-width:52%!important;font-size:clamp(14px,3vw,20px)!important} /* v5637 pops in sky band, never tree/plates/cars */
 @media(orientation:portrait){.dragpop{top:29%!important}}
 #drag-scene>div:has(>#dt1){left:64%!important;top:38%!important;transform:translateX(-50%) scale(1.18)!important;background:rgba(5,8,14,.55)!important;border:1px solid rgba(255,210,63,.25)!important;border-radius:10px!important;padding:4px 5px 0!important;z-index:8!important} /* v5637 big lit tree, target divider */
@@ -1590,7 +1593,7 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
 </div>
 <script src="logo.js?v=6861"></script>
 <script src="cars.js?v=9045"></script>
-<script src="physics.js?v=7317"></script><script src="wheels.js?v=9645"></script><script src="hazardfx.js?v=8877"></script><script src="juice.js?v=9141"></script>
+<script src="physics.js?v=7317"></script><script src="wheels.js?v=9669"></script><script src="hazardfx.js?v=8877"></script><script src="juice.js?v=9141"></script>
 <script src="arcade.js?v=6549"></script>
 <script>
 (function(){
@@ -2704,7 +2707,7 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
   /* v190 REAR-CHASE: rear 3/4 art per machine (art/rear/<id>.webp, generated
      from owner art/specs/colors, magenta-keyed transparent). Race view uses
      rear art when loaded; side art is the instant fallback, never empty lane. */
-  function cvRearSrc(car){ return "art/rear/"+car.id+".webp?v=9645"; }
+  function cvRearSrc(car){ return "art/rear/"+car.id+".webp?v=9669"; }
   function cvRearImg(car){ var im=cvImg(cvRearSrc(car)); return (im.complete&&im.naturalWidth)?im:null; }
   // Paint: hue-rotate ONLY saturated pixels of the car's own art — tires,
   // glass, black trim and the original wheels are never touched.
@@ -4978,9 +4981,9 @@ document.addEventListener("DOMContentLoaded", function(){
 </script>
 <script src="cloudsave.js?v=5517"></script>
 <script src="leaderboard.js?v=7461"></script>
-<script src="attract.js?v=9645"></script>
+<script src="attract.js?v=9669"></script>
 <script src="polish.js?v=9333"></script>
-<script src="racefs.js?v=7533"></script>
+<script src="racefs.js?v=9669"></script>
 <script src="xbox.js?v=8685"></script>
 <script src="music.js?v=5805"></script>
 <script src="sfx.js?v=5805"></script>
@@ -4996,8 +4999,8 @@ window.__spoolLoadCycles=load;
 if("requestIdleCallback" in window)requestIdleCallback(load,{timeout:2500});else setTimeout(load,1800);
 })();
 </script>
-<script src="showroom.js?v=9645"></script>
-<script src="qr.js?v=6261"></script><script src="phonejoin.js?v=9645"></script><script src="nav.js?v=9645"></script>
+<script src="showroom.js?v=9669"></script>
+<script src="qr.js?v=6261"></script><script src="phonejoin.js?v=9669"></script><script src="nav.js?v=9669"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */
 (function(){
 "use strict";
