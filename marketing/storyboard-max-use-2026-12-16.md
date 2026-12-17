@@ -72,3 +72,14 @@ PRESS START · low trackside launch · red distant unmanned drift, no roll ·
 white blue jets · tiny 2D peek only · INSERT COIN pulse + one QR ·
 SELECT/UP-DOWN/SHIFT/NITROUS · real scores · boxes overlay video ·
 sound on every video (ffprobe-verified) · owner phone/laptop verdict governs.
+
+## v6933 car-identity fix (owner Dec 16, 2026: "cars are sideways and not sure what 1 of the cars is or maybe both")
+Beat-2 plate regenerated from the actual game car art as identity references:
+camera behind the cars, launching AWAY down the lanes toward the gantry
+(not side-profile/sideways across frame). Left = white wedge, gold canopy,
+red light bar, quad thrusters, blue jets. Right = dark carbon-purple Jesko
+long-tail, wraparound canopy, side scoop, purple underglow. No baked text/
+logo on the plate (blank gantry banner; primary logo overlays in DOM/key art).
+All beat-2 derivatives rebuilt: plate, OG, hero/poster/boxart/wide/reel
+cover, attract video beat 2 (audio muxed, ffprobe-verified), cabinet +
+portrait cuts. Key art remains NOT a store screenshot.
