@@ -1578,7 +1578,7 @@ body.race-result #drag-msg,body.race-fs.race-result #drag-body>#drag-msg{max-hei
 </div>
 <script src="logo.js?v=4269"></script>
 <script src="cars.js?v=5733"></script>
-<script src="physics.js?v=289"></script><script src="wheels.js?v=6381"></script>
+<script src="physics.js?v=289"></script><script src="wheels.js?v=6405"></script>
 <script src="arcade.js?v=6261"></script>
 <script>
 (function(){
@@ -2895,9 +2895,11 @@ body.race-result #drag-msg,body.race-fs.race-result #drag-body>#drag-msg{max-hei
        var _rf=g.createLinearGradient(0,2,0,h*.42);_rf.addColorStop(0,"rgba(10,14,22,0)");_rf.addColorStop(1,"rgba(10,14,22,.82)") /* v4221 */;g.fillStyle=_rf;g.fillRect(-w*.32,2,w*.82,h*.42); /* v4293 reflection fade clear of flame */}
       if(isYou&&p2Mode==="barn"){var _bp=barnState().parts;g.globalAlpha=.72+_bp/12*.28; /* v3421 barn dim via alpha, no per-frame canvas filter */}
       /* v3421 monster glow = underglow ellipse only, no shadowBlur on sprite */
-      g.drawImage(img,srcX,srcY,srcW,srcH,-w/2,-h,w,h);g.shadowBlur=0;g.filter="none";
+      var _composed=false;
       if(window.SpoolWheels&&!isGhost){var _rc=isYou?P:R,_lmph=(_rc&&_rc.launched)?_rc.v*2.23694:0,_age=_rc?simT-(_rc.react||0):9;
-       SpoolWheels.draw(g,car,w,h,_sb,{mph:_lmph,burnout:phase==="burnout",slip:(_rc&&_rc.launched&&_age<1.1)?Math.max(0,1-_age/1.1):0,nitro:isYou?(P&&P.boostTill>simT):(racingNow&&_age>2.2&&_age<3.1),dt:dt,mirror:_mirror,lane:isYou?"you":"riv",reduced:REDUCED,brake:phase==="done"},iw,ih,img);} /* v6261 pixel-perfect drivetrain wheel spin */
+       _composed=SpoolWheels.drawCar(g,car,w,h,_sb,{mph:_lmph,burnout:phase==="burnout",slip:(_rc&&_rc.launched&&_age<1.1)?Math.max(0,1-_age/1.1):0,nitro:isYou?(P&&P.boostTill>simT):(racingNow&&_age>2.2&&_age<3.1),dt:dt,mirror:_mirror,lane:isYou?"you":"riv",reduced:REDUCED,brake:phase==="done"},iw,ih,img);} /* v6405 baked whole tire+rim layers, no overlay */
+      if(!_composed)g.drawImage(img,srcX,srcY,srcW,srcH,-w/2,-h,w,h);
+      g.shadowBlur=0;g.filter="none";
       /* v229 detached red dot + headlight wedge DELETED: synthetic lights anchored to image-box edge floated behind/ahead of inset car bodies (owner screenshot 18920); art carries its own lights */
      }else{ /* v2269 silhouette, never a rectangle, while art loads */
       g.fillStyle="rgba(10,14,22,.72)"; g.strokeStyle=isYou?"rgba(46,124,246,.9)":"rgba(229,72,77,.9)"; g.lineWidth=2; /* v5277 loading ghost: dark translucent + lane outline, never flat red/blue covering the track */
@@ -4931,7 +4933,7 @@ document.addEventListener("DOMContentLoaded", function(){
 </script>
 <script src="cloudsave.js?v=5517"></script>
 <script src="leaderboard.js?v=5565"></script>
-<script src="attract.js?v=6381"></script>
+<script src="attract.js?v=6405"></script>
 <script src="polish.js?v=5373"></script>
 <script src="racefs.js?v=6261"></script>
 <script src="xbox.js?v=5445"></script>
