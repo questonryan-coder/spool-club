@@ -1,4 +1,7 @@
-/* v9453 EXTRACTION/OVERLAY RIPPED ENTIRELY (owner Dec17): untouched
+/* v9741 GROUNDED ARCADE (owner Dec17): pitch/squat pivoting on the
+   rear contact patch, tailpipe backfire burst, tapered tire wake +
+   wet sheen, deepened motion contact shadow. Wheel law UNCHANGED.
+   v9453 EXTRACTION/OVERLAY RIPPED ENTIRELY (owner Dec17): untouched
    sprite ALWAYS underneath, original wheels never punched/extracted/
    replaced. FX cover ONLY burnout/motion: 0-15 parked/staging clean,
    burnout smoke bury, 15-75 opaque comic plumes/ribbons, 75+ manga
@@ -6,6 +9,9 @@
    AWD twin vortex, FWD front wake. No procedural wheel exists. */
 window.SpoolWheels=(function(){
 var DATA={"ackattack":{"d":"rwd","w":[[0.153571,0.681388,0.062857,0.277603],[0.8,0.700315,0.062857,0.277603]]},"alpina":{"d":"rwd","w":[[0.201429, 0.739726, 0.068571, 0.219178], [0.815714, 0.739726, 0.070000, 0.223744]]},"amggt":{"d":"rwd","w":[[0.196429,0.743405,0.069286,0.232614],[0.825,0.743405,0.069286,0.232614]]},"apexformula":{"d":"awd","w":[[0.083571,0.670391,0.073571,0.293296],[0.762857,0.675978,0.073571,0.273743]]},"bandit1216":{"d":"rwd","w":[[0.132857,0.744311,0.125,0.23427],[0.874286,0.759036,0.120714,0.226238]]},"bentley":{"d":"awd","w":[[0.205714,0.740476,0.07,0.233333],[0.841429,0.740476,0.07,0.233333]]},"biturbo":{"d":"rwd","w":[[0.189286, 0.756098, 0.062857, 0.214634], [0.760714, 0.756098, 0.062857, 0.214634]]},"blendzall":{"d":"rwd","w":[[0.22,0.7368,0.066,0.2043],[0.8,0.743,0.058,0.1796]]},"callaway":{"d":"rwd","w":[[0.214286,0.732468,0.071429,0.25974],[0.789286,0.732468,0.071429,0.25974]]},"carbonwraith":{"d":"rwd","w":[[0.195,0.669697,0.074286,0.315152],[0.78,0.678788,0.071429,0.30303]]},"chromerig":{"d":"awd","w":[[0.0775,0.87,0.0589,0.128],[0.2175,0.87,0.0589,0.128],[0.7825,0.85,0.0554,0.120]]},"cosmo":{"d":"rwd","w":[[0.217857, 0.742188, 0.067857, 0.247396], [0.803571, 0.742188, 0.067857, 0.247396]]},"crimsoncapsule":{"d":"awd","w":[[0.112857,0.719141,0.105000,0.262970],[0.887143,0.715564,0.103571,0.259392]]},"crushking":{"d":"awd","w":[[0.158571,0.708092,0.117143,0.238439],[0.838571,0.708092,0.117143,0.238439]]},"crxdrag":{"d":"awd","w":[[0.2335,0.744,0.0885,0.242],[0.815,0.7415,0.079,0.2265]]},"ct6v":{"d":"rwd","w":[[0.202857,0.740831,0.062857,0.215159],[0.842857,0.740831,0.063571,0.217604]]},"dawnscanner":{"d":"rwd","w":[[0.145,0.6667,0.062,0.246],[0.688,0.6667,0.062,0.246]]},"dbs":{"d":"rwd","w":[[0.160714,0.721154,0.075,0.252404],[0.821429,0.721154,0.075,0.252404]]},"driftfang":{"d":"none","w":[]},"dunereins":{"d":"rwd","w":[[0.864286,0.697279,0.110714,0.263605]]},"f40":{"d":"rwd","w":[[0.2, 0.765, 0.072, 0.28], [0.79, 0.765, 0.072, 0.28]]},"f488":{"d":"rwd","w":[[0.167, 0.76, 0.068, 0.245], [0.8, 0.76, 0.068, 0.245]]},"f8":{"d":"rwd","w":[[0.175,0.72,0.075,0.272],[0.785,0.714,0.073,0.266]]},"floatfang":{"d":"none","w":[]},"fordgt":{"d":"rwd","w":[[0.175, 0.6944, 0.0714, 0.2778], [0.7929, 0.6944, 0.0714, 0.2778]]},"giulia":{"d":"rwd","w":[[0.192857,0.732143,0.078571,0.245536],[0.824286,0.729911,0.079286,0.247768]]},"gto288":{"d":"rwd","w":[[0.2, 0.727, 0.075, 0.2679], [0.7786, 0.727, 0.075, 0.2679]]},"gto3000":{"d":"awd","w":[[0.214286,0.742574,0.073571,0.25495],[0.789286,0.742574,0.073571,0.25495]]},"hassserafini":{"d":"rwd","w":[[0.127143,0.710078,0.117143,0.254264],[0.877143,0.751938,0.108571,0.235659]]},"hazardcrx":{"d":"awd","w":[[0.1865,0.761,0.0825,0.234],[0.7725,0.760,0.0805,0.233]]},"hydrofang":{"d":"none","w":[]},"indyapex":{"d":"awd","w":[[0.085714,0.668508,0.075,0.298343],[0.77,0.676796,0.077143,0.276243]]},"jesko":{"d":"rwd","w":[[0.182143,0.698492,0.084286,0.296482],[0.790714,0.698492,0.077143,0.271357]]},"jeskov4e":{"d":"awd","w":[[0.159445,0.678499,0.075518,0.3155],[0.723012,0.696111,0.071009,0.2946]]},"jetkart":{"d":"rwd","w":[[0.138,0.7557,0.076,0.2476],[0.8,0.7752,0.068,0.2215]]},"legacyb4":{"d":"awd","w":[[0.198571, 0.739726, 0.067857, 0.216895], [0.805714, 0.739726, 0.067857, 0.216895]]},"lightningbolt":{"d":"rwd","w":[[0.198571,0.658307,0.075714,0.332288],[0.78,0.658307,0.067143,0.294671]]},"lumentrail":{"d":"rwd","w":[[0.140,0.660,0.135,0.332],[0.858,0.660,0.135,0.332]]},"m4":{"d":"awd","w":[[0.2,0.7471,0.070714,0.229698],[0.828571,0.7471,0.070714,0.229698]]},"m5g90":{"d":"awd","w":[[0.205714, 0.734266, 0.071429, 0.2331], [0.841429, 0.734266, 0.072857, 0.237762]]},"m720":{"d":"rwd","w":[[0.157857,0.712531,0.085714,0.29484],[0.796429,0.712531,0.08,0.275184]]},"machneedle":{"d":"rwd","w":[[0.214286,0.925373,0.020000,0.083582],[0.257143,0.925373,0.020000,0.083582],[0.300000,0.925373,0.020000,0.083582],[0.585714,0.925373,0.020000,0.083582],[0.625000,0.925373,0.020000,0.083582],[0.664286,0.925373,0.020000,0.083582]]},"maglevneedle":{"d":"none","w":[]},"mc20":{"d":"rwd","w":[[0.153571,0.716113,0.078571,0.28133],[0.796429,0.716113,0.078571,0.28133]]},"mowmonster":{"d":"rwd","w":[[0.242857,0.794183,0.077143,0.201342,0.60],[0.846429,0.82774,0.051429,0.138702,0.74]]},"mudking":{"d":"awd","w":[[0.161429,0.714491,0.118571,0.241033],[0.845714,0.714491,0.117143,0.241033]]},"nightforge":{"d":"rwd","w":[[0.180714,0.678873,0.076429,0.301408],[0.785,0.701408,0.07,0.276056]]},"nightscanner":{"d":"rwd","w":[[0.1375,0.695,0.0696,0.277],[0.6725,0.69,0.0671,0.267]]},"nissanz":{"d":"rwd","w":[[0.2, 0.761364, 0.073571, 0.234091], [0.807143, 0.761364, 0.073571, 0.234091]]},"nitromonster":{"d":"rwd","w":[[0.075714,0.596491,0.072857,0.357895],[0.915714,0.778947,0.030000,0.147368],[0.885714,0.649123,0.021429,0.105263]]},"nitroqueen":{"d":"rwd","w":[[0.089286,0.617761,0.065714,0.355212],[0.907143,0.752896,0.028571,0.154440],[0.878571,0.648649,0.017857,0.096525]]},"p1":{"d":"rwd","w":[[0.1607, 0.6789, 0.0714, 0.2611], [0.7857, 0.6789, 0.0714, 0.2611]]},"p959":{"d":"awd","w":[[0.209,0.75,0.064,0.21],[0.799,0.74,0.064,0.21]]},"p993":{"d":"awd","w":[[0.217857,0.757991,0.074286,0.237443],[0.787143,0.757991,0.074286,0.237443]]},"p996":{"d":"awd","w":[[0.198571, 0.742991, 0.069286, 0.226636], [0.766429, 0.742991, 0.069286, 0.226636]]},"p997":{"d":"awd","w":[[0.203571,0.733491,0.074286,0.245283],[0.785714,0.733491,0.074286,0.245283]]},"phantom":{"d":"rwd","w":[[0.182143,0.647975,0.069286,0.302181],[0.782143,0.660436,0.064286,0.280374]]},"podroller":{"d":"awd","w":[[0.135714,0.677632,0.127143,0.292763],[0.890714,0.685855,0.117857,0.271382]]},"r32":{"d":"awd","w":[[0.2,0.763723,0.067857,0.22673],[0.792857,0.763723,0.067857,0.22673]]},"r33":{"d":"awd","w":[[0.207143,0.751773,0.072857,0.241135],[0.8,0.751773,0.072857,0.241135]]},"r34":{"d":"awd","w":[[0.2, 0.768, 0.064, 0.219], [0.844, 0.768, 0.064, 0.219]]},"r35":{"d":"awd","w":[[0.184749,0.730221,0.078816,0.2582],[0.805504,0.717671,0.080038,0.2629]]},"railneedle":{"d":"rwd","w":[[0.2,0.864662,0.021429,0.105263],[0.252143,0.864662,0.021429,0.105263],[0.304286,0.864662,0.021429,0.105263],[0.535714,0.864662,0.021429,0.105263],[0.59,0.864662,0.021429,0.105263],[0.645,0.864662,0.021429,0.105263]]},"raptor":{"d":"awd","w":[[0.203571, 0.761523, 0.078571, 0.220441], [0.846429, 0.761523, 0.078571, 0.220441]]},"roadster2":{"d":"awd","w":[[0.20928,0.66944,0.07973,0.32222],[0.80206,0.68333,0.07595,0.30694]]},"rs6":{"d":"awd","w":[[0.205714, 0.75576, 0.070714, 0.228111], [0.832143, 0.75576, 0.070714, 0.228111]]},"rx7":{"d":"rwd","w":[[0.216, 0.772, 0.066, 0.228], [0.827, 0.772, 0.066, 0.228]]},"s8":{"d":"awd","w":[[0.214286,0.737101,0.071429,0.2457],[0.821429,0.734644,0.071429,0.2457]]},"saleens7tt":{"d":"rwd","w":[[0.196333,0.686278,0.078333,0.3125],[0.807667,0.686278,0.073224,0.2926]]},"saltreins":{"d":"rwd","w":[[0.853571,0.780201,0.08,0.187919]]},"salvanoscbx":{"d":"rwd","w":[[0.122857,0.725904,0.12,0.253012],[0.87,0.75,0.112857,0.237952]]},"sf90":{"d":"awd","w":[[0.168,0.72,0.073,0.272],[0.783,0.71,0.07,0.262]]},"sho":{"d":"awd","w":[[0.214286,0.760369,0.062857,0.202765],[0.817143,0.751152,0.063571,0.205069]]},"skyline2027":{"d":"rwd","w":[[0.2,0.751843,0.063571,0.218673],[0.811429,0.742015,0.064286,0.22113]]},"sl65":{"d":"rwd","w":[[0.194286, 0.729017, 0.067857, 0.227818], [0.814286, 0.729017, 0.067857, 0.227818]]},"snowkart":{"d":"rwd","w":[[0.153571,0.711009,0.084286,0.270642],[0.760714,0.711009,0.077143,0.247706]]},"soarer":{"d":"rwd","w":[[0.205714, 0.725537, 0.065714, 0.219570], [0.815714, 0.725537, 0.065714, 0.219570]]},"sonicneedle":{"d":"rwd","w":[[0.139286,0.933333,0.015714,0.058667],[0.171429,0.933333,0.015714,0.058667],[0.203571,0.933333,0.015714,0.058667],[0.482143,0.933333,0.015714,0.058667],[0.514286,0.933333,0.015714,0.058667],[0.546429,0.933333,0.015714,0.058667]]},"sonicpursuit":{"d":"rwd","w":[[0.139286,0.760814,0.125,0.222646],[0.857143,0.760814,0.122857,0.21883]]},"stackrig":{"d":"awd","w":[[0.1275,0.845,0.0629,0.1408],[0.2625,0.8475,0.0596,0.1336],[0.75,0.845,0.0629,0.1408]]},"stagea":{"d":"awd","w":[[0.221429, 0.773893, 0.065714, 0.214452], [0.814286, 0.773893, 0.065714, 0.214452]]},"stoolracer":{"d":"rwd","w":[[0.242857,0.837104,0.077143,0.162896,0.60],[0.846429,0.871041,0.051429,0.122172,0.74]]},"stormarc":{"d":"rwd","w":[[0.202143,0.680723,0.072143,0.304217],[0.79,0.689759,0.07,0.295181]]},"superkart":{"d":"rwd","w":[[0.16,0.6887,0.076,0.2517],[0.78,0.7119,0.07,0.2318]]},"supra":{"d":"rwd","w":[[0.207927,0.739246,0.080595,0.2723],[0.813955,0.728708,0.078096,0.2627]]},"turbos992":{"d":"awd","w":[[0.2036, 0.7209, 0.0857, 0.2791], [0.8, 0.7209, 0.0857, 0.2791]]},"twinfang":{"d":"rwd","w":[[0.128571,0.636204,0.121429,0.298770],[0.894286,0.685413,0.100000,0.246046]]},"vector":{"d":"rwd","w":[[0.196429,0.679775,0.075,0.294944],[0.782143,0.674157,0.072857,0.286517]]},"venomf5":{"d":"rwd","w":[[0.157857,0.662162,0.08,0.302703],[0.786429,0.67027,0.077143,0.291892]]},"voltkart":{"d":"rwd","w":[[0.185714,0.737789,0.070714,0.254499],[0.755714,0.763496,0.061429,0.22108]]},"wagoneer":{"d":"awd","w":[[0.214286,0.771429,0.08,0.213333],[0.828571,0.771429,0.08,0.213333]]},"wavefang":{"d":"none","w":[]},"xj220":{"d":"rwd","w":[[0.19,0.695,0.061,0.245],[0.795,0.685,0.057,0.23]]},"z32":{"d":"rwd","w":[[0.2,0.736077,0.068571,0.232446],[0.8,0.736077,0.068571,0.232446]]},"zr1":{"d":"rwd","w":[[0.167857,0.706667,0.078571,0.293333],[0.782143,0.706667,0.078571,0.293333]]},"zr1xv4e":{"d":"awd","w":[[0.197857,0.645161,0.064286,0.26393],[0.790714,0.651026,0.06,0.246334]]}};
+/* v9741 exhaust tip anchors — same per-sprite data as index EXH_TIP (v4173) */
+var EXH={"biturbo":[0.005,0.84],"gto288":[0.005,0.84],"p959":[0.005,0.84],"f40":[0.005,0.84],"callaway":[0.005,0.84],"xj220":[0.005,0.84],"r32":[0.005,0.84],"r33":[0.005,0.84],"r34":[0.005,0.84],"supra":[0.102,0.802],"rx7":[0.005,0.84],"z32":[0.005,0.84],"gto3000":[0.005,0.84],"p993":[0.005,0.84],"p996":[0.005,0.84],"f488":[0.005,0.84],"amggt":[0.005,0.84],"rs6":[0.005,0.84],"m4":[0.005,0.84],"bentley":[0.005,0.84],"r35":[0.105,0.731],"turbos992":[0.005,0.84],"m720":[0.005,0.84],"fordgt":[0.005,0.84],"zr1":[0.005,0.84],"nissanz":[0.005,0.84],"raptor":[0.005,0.84],"sf90":[0.005,0.84],"m5g90":[0.005,0.84],"p1":[0.005,0.84],"cosmo":[0.005,0.84],"stagea":[0.005,0.84],"legacyb4":[0.005,0.84],"alpina":[0.005,0.84],"vector":[0.005,0.84],"soarer":[0.005,0.84],"sl65":[0.005,0.84],"f8":[0.005,0.84],"mc20":[0.005,0.84],"giulia":[0.005,0.84],"dbs":[0.005,0.84],"p997":[0.005,0.84],"s8":[0.005,0.84],"jesko":[0.005,0.84],"venomf5":[0.005,0.84],"wagoneer":[0.005,0.84],"ct6v":[0.005,0.84],"sho":[0.005,0.84],"skyline2027":[0.005,0.84],"saleens7tt":[0.002,0.84],"zr1xv4e":[0.03,0.78],"jeskov4e":[0.061,0.725],"hazardcrx":[0.672,0.256],"phantom":[0.005,0.84],"crxdrag":[0.02,0.72],"stormarc":[0.005,0.84],"carbonwraith":[0.005,0.84],"nightforge":[0.005,0.84],"bandit1216":[0.54,0.88],"salvanoscbx":[0.314,0.82],"hassserafini":[0.307,0.915],"lightningbolt":[0.03,0.58],"ackattack":[0.02,0.58],"twinfang":[0.243,0.86],"podroller":[0.42,0.82],"crimsoncapsule":[0.154,0.814],"lumentrail":[0.564,0.888],"sonicpursuit":[0.082,0.32],"dunereins":[0.01,0.425],"saltreins":[0.01,0.5],"floatfang":[0.01,0.42],"driftfang":[0.01,0.35],"stackrig":[0.51,0.02],"chromerig":[0.52,0.02],"nightscanner":[0.21,0.86],"dawnscanner":[0.205,0.75],"superkart":[0.14,0.36],"blendzall":[0.015,0.46],"jetkart":[0.20,0.42],"voltkart":[0.01,0.55],"nitromonster":[0.10,0.06],"nitroqueen":[0.14,0.10],"sonicneedle":[0.01,0.52],"machneedle":[0.01,0.55],"crushking":[0.03,0.47],"mudking":[0.03,0.47],"apexformula":[0.01,0.70],"indyapex":[0.01,0.70],"hydrofang":[0.01,0.42],"wavefang":[0.01,0.40],"maglevneedle":[0.01,0.50],"railneedle":[0.01,0.52],"snowkart":[0.01,0.45],"mowmonster":[0.01,0.55],"stoolracer":[0.01,0.55],"roadster2":[0.020,0.720]};
+var _dive={}; /* v9741 per-lane finish-decel dive, integrated from st.dt */
 function driven(d,idx,n){
  if(d==='awd')return true;
  if(d==='fwd')return n>3?idx>=n-3:idx===n-1;
@@ -17,14 +23,78 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
  st=st||{};iw=iw||img.naturalWidth||img.width;ih=ih||img.naturalHeight||img.height;
  var mph=Math.max(0,st.mph||0),burn=!!st.burnout;
  var bw=Math.max(.01,box[2]-box[0]),bh=Math.max(.01,box[3]-box[1]);
- /* UNTOUCHED SPRITE, always, exactly as authored */
+ if(mph<1.5&&!burn&&!(st.launchAge<0.12)&&!(st.slip>0.02)){ /* PARKED LAW: untouched sprite, zero overlay — but a car inside the launch instant (burst window / slip) is LAUNCHING, not parked: full FX path so backfire+pitch+vortex engage from frame one instead of popping in at 1.5 MPH */
+  g.drawImage(img,box[0]*iw,box[1]*ih,bw*iw,bh*ih,-w/2,-h,w,h);
+  window.__comicCover={mph:0,parked:true,original:true,extraction:false};
+  window.__groundFX={parked:true,pitch:0,squat:0,wake:0,shadow:0,backfire:false};return true;}
+ var e=car&&DATA[car.id];
+ /* v9741 wheel screen geometry up front (same math as the FX loop) */
+ var Ws=[];
+ if(e&&e.w.length){var _ed=e;if(st.drivetrain)_ed={d:st.drivetrain,w:e.w};
+  e.w.forEach(function(wh,idx){
+   var cx=-w/2+((wh[0]-box[0])/bw)*w,cy=-h+((wh[1]-box[1])/bh)*h;
+   var rx=wh[2]*w/bw,ry0=wh[3]?wh[3]*h/bh:rx,ry=rx;cy=cy+ry0-rx;
+   if(rx>=3)Ws.push({cx:cx,cy:cy,rx:rx,ry:ry,idx:idx,drv:driven(_ed.d,idx,e.w.length),wy:cy+ry});});}
+ function _sm9741(a,b,x){var t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);}
+ var red9741=st.reduced?0.5:1, dt9741=Math.max(0.001,Math.min(0.05,st.dt||1/60));
+ /* --- v9741 chassis dynamics: launch/shift nose-up, finish dive --- */
+ var lAge=(typeof st.launchAge==='number')?st.launchAge:9;
+ var lEnv=lAge<0.14?Math.max(0,lAge/0.14):Math.max(0,1-Math.max(0,lAge-0.14)/0.85);
+ var pitchLaunch=1.5*lEnv;
+ var sAge=(typeof st.shiftAge==='number')?st.shiftAge:9;
+ var pitchShift=(sAge<0.30&&(st.shiftPerfect||st.shiftGood))?1.3*Math.sin(Math.PI*sAge/0.30):0;
+ var dKey=(st.lane||'')+':'+(car?car.id:'');
+ var dv=_dive[dKey]||0, dvTgt=st.brake?-0.85:0;
+ dv+=(dvTgt-dv)*Math.min(1,dt9741*7); _dive[dKey]=dv;
+ var pitchDeg=Math.max(-0.9,Math.min(1.5,(pitchLaunch+pitchShift)*red9741+dv*(st.reduced?0.5:1)));
+ var squatPx=(pitchLaunch+pitchShift>0.02)?(2.2*lEnv+1.4*(pitchShift/1.3||0))*red9741:0;
+ /* --- v9741 ground plane (unrotated, drawn under the sprite) --- */
+ var spd9741=_sm9741(40,120,mph);
+ var wakeA=Ws.length?(0.15+0.20*spd9741):0; /* alpha 0.15-0.35 band */
+ var shA=0.55+0.35*_sm9741(2,60,mph); /* motion contact core, up to 0.90 */
+ if(Ws.length){
+  for(var _wi=0;_wi<Ws.length;_wi++){var W0=Ws[_wi];
+   if(mph>40&&W0.drv){ /* tapered translucent tire wake + wet sheen */
+    var wkLen=W0.rx*(2.2+3.4*spd9741), wkH=Math.max(4,W0.ry*0.52), wkA=wakeA*(st.reduced?0.7:1);
+    var wg2=g.createLinearGradient(W0.cx-wkLen,0,W0.cx,0);
+    wg2.addColorStop(0,'rgba(168,188,214,0)');wg2.addColorStop(.55,'rgba(168,188,214,'+(wkA*0.55).toFixed(3)+')');wg2.addColorStop(1,'rgba(178,198,220,'+wkA.toFixed(3)+')');
+    g.fillStyle=wg2;g.beginPath();
+    g.moveTo(W0.cx-wkLen,W0.wy-wkH*0.30);g.lineTo(W0.cx,W0.wy-wkH);
+    g.lineTo(W0.cx,W0.wy-0.5);g.lineTo(W0.cx-wkLen,W0.wy-0.5);g.closePath();g.fill();
+    var sg2=g.createLinearGradient(W0.cx-wkLen,0,W0.cx,0);
+    sg2.addColorStop(0,'rgba(140,170,205,0)');sg2.addColorStop(1,'rgba(150,180,215,'+(wkA*0.45).toFixed(3)+')');
+    g.fillStyle=sg2;g.beginPath();
+    g.moveTo(W0.cx-wkLen,W0.wy+1);g.lineTo(W0.cx,W0.wy+1);
+    g.lineTo(W0.cx,W0.wy+1+wkH*0.38);g.lineTo(W0.cx-wkLen,W0.wy+1+wkH*0.16);g.closePath();g.fill();}
+   /* deepened contact shadow core under the tire */
+   var shg=g.createRadialGradient(W0.cx,W0.wy+1.5,0,W0.cx,W0.wy+1.5,W0.rx*1.3);
+   shg.addColorStop(0,'rgba(0,0,0,'+shA.toFixed(3)+')');shg.addColorStop(.7,'rgba(0,0,0,'+(shA*0.55).toFixed(3)+')');shg.addColorStop(1,'rgba(0,0,0,0)');
+   g.save();g.translate(W0.cx,W0.wy+1.5);g.scale(1,Math.max(2.5,W0.ry*0.15)/(W0.rx*1.3));g.translate(-W0.cx,-(W0.wy+1.5));
+   g.fillStyle=shg;g.beginPath();g.arc(W0.cx,W0.wy+1.5,W0.rx*1.3,0,7);g.fill();g.restore();}
+  if(Ws.length>1){ /* bottom-edge occlusion band on the ground line only */
+   var _x0=Ws[0].cx-Ws[0].rx*0.9,_x1=Ws[Ws.length-1].cx+Ws[Ws.length-1].rx*0.9,_wyB=Ws[0].wy;
+   var obg=g.createLinearGradient(0,_wyB-0.5,0,_wyB+5);
+   obg.addColorStop(0,'rgba(0,0,0,'+(0.34*_sm9741(2,40,mph)).toFixed(3)+')');obg.addColorStop(1,'rgba(0,0,0,0)');
+   g.fillStyle=obg;g.fillRect(Math.min(_x0,_x1),_wyB-0.5,Math.abs(_x1-_x0),5.5);}}
+ /* UNTOUCHED SPRITE under a rear-contact-patch pivot pitch (body only) */
+ var piv=Ws.length?Ws[0]:{cx:-w*0.30,cy:0,ry:0,wy:0};
+ for(var _pi2=1;_pi2<Ws.length;_pi2++)if(Ws[_pi2].cx<piv.cx)piv=Ws[_pi2];
+ g.save();
+ g.translate(piv.cx,piv.wy);g.rotate(-pitchDeg*Math.PI/180);g.translate(-piv.cx,-piv.wy+squatPx);
  g.drawImage(img,box[0]*iw,box[1]*ih,bw*iw,bh*ih,-w/2,-h,w,h);
- if(mph<1.5&&!burn){window.__comicCover={mph:0,parked:true,original:true,extraction:false};return true;}
- var e=car&&DATA[car.id];if(!e||!e.w.length)return true;
+ g.restore();
+ /* --- v9741 tailpipe backfire burst: launch + PERFECT/GOOD shifts --- */
+ var bfAge=9;
+ if(lAge<bfAge)bfAge=lAge;
+ if(sAge<bfAge&&(st.shiftPerfect||st.shiftGood))bfAge=sAge;
+ var bfOn=bfAge<0.12&&!!e;
+
+ window.__groundFX={parked:false,pitch:+pitchDeg.toFixed(2),squat:+squatPx.toFixed(1),wake:+(mph>40?wakeA:0).toFixed(2),shadow:+shA.toFixed(2),backfire:bfOn,lane:st.lane||''};
+ if(!e||!e.w.length)return true;
  if(st.drivetrain)e={d:st.drivetrain,w:e.w};
  var now=performance.now()*0.001,red=st.reduced?0.45:1;
  function sm(a,b,x){var t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);}
- var mid=sm(2,10,mph)*(1-sm(72,88,mph)),hi=sm(70,88,mph);
+ var mid=Math.max(sm(2,10,mph)*(1-sm(72,88,mph)),(st.slip||0)*0.88),hi=sm(70,88,mph); /* v9741 launch slip buries driven wheels from frame one */
  function puff(x,y,r,al,ink,tint){var pg=g.createRadialGradient(x-r*.25,y-r*.3,r*.1,x,y,r);
   if(tint){pg.addColorStop(0,'rgba(0,240,255,'+al+')');pg.addColorStop(.55,'rgba(0,240,255,'+(al*.55)+')');
   pg.addColorStop(.85,'rgba(11,14,23,'+(al*.65)+')');pg.addColorStop(1,'rgba(11,14,23,0)');}
@@ -281,7 +351,109 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
    g.beginPath();g.ellipse(W.cx,W.cy,W.rx*(.7+sw*1.5),W.ry*(.7+sw*1.1),0,Math.PI*.65,Math.PI*1.75);g.stroke();g.restore();
   }
  });
- window.__comicCover={mph:Math.round(mph),mid:+mid.toFixed(2),hi:+hi.toFixed(2),drv:e.d,burn:burn,extraction:false};
+ /* --- v9741 NORTH STAR burial (owner reference c8): vortex veil over
+    BOTH arches in motion, contact-patch spark fountain on launch/hard
+    shifts, aero ribbons off the rear at 80+. Parked never reaches here. --- */
+ var sf9741=_sm9741(2,30,mph), vortexA=0, vortexMin=1;
+ if(sf9741>0.02||burn||(st.slip||0)>0.02){
+  for(var _vi=0;_vi<Ws.length;_vi++){var WV=Ws[_vi];
+   /* OWNER LAW Dec17: EVERY wheel hidden in motion, all drivetrains —
+      vortex veil is visibility, drivetrain only picks spark/smoke origin */
+   var aV=0.25+0.30*sf9741;
+   if((st.slip||0)>0.02)aV=Math.max(aV,WV.drv?0.65*(st.slip||0):0.55*Math.min(1,(st.slip||0)*1.3));
+   if(burn&&WV.drv)aV=Math.max(aV,0.55);
+   aV*=red; if(aV<0.03)continue; vortexA=Math.max(vortexA,aV); vortexMin=Math.min(vortexMin,aV);
+   var vg=g.createRadialGradient(WV.cx,WV.cy,WV.rx*0.08,WV.cx,WV.cy,WV.rx*1.45);
+   vg.addColorStop(0,'rgba(172,188,208,'+Math.min(0.92,aV*1.65).toFixed(3)+')');
+   vg.addColorStop(.5,'rgba(128,148,175,'+Math.min(0.85,aV*1.50).toFixed(3)+')');
+   vg.addColorStop(.85,'rgba(96,114,140,'+Math.min(0.65,aV*1.15).toFixed(3)+')');
+   vg.addColorStop(1,'rgba(96,114,140,0)');
+   g.fillStyle=vg;g.beginPath();g.ellipse(WV.cx,WV.cy,WV.rx*1.45,WV.ry*1.45,0,0,7);g.fill();
+   var vc2=g.createRadialGradient(WV.cx,WV.cy,0,WV.cx,WV.cy,WV.rx*1.02);
+   vc2.addColorStop(0,'rgba(84,100,126,'+Math.min(0.60,aV*0.95).toFixed(3)+')');
+   vc2.addColorStop(1,'rgba(84,100,126,0)');
+   g.fillStyle=vc2;g.beginPath();g.ellipse(WV.cx,WV.cy,WV.rx*1.02,WV.ry*1.02,0,0,7);g.fill();
+   g.save();g.lineCap='round';
+   for(var _vj=0;_vj<3;_vj++){var va=now*(7+_vj*1.7)+WV.idx*2.3+_vj*2.1;
+    g.strokeStyle='rgba(215,226,240,'+(aV*(0.8-_vj*0.18)).toFixed(3)+')';
+    g.lineWidth=Math.max(2,WV.rx*(0.16-_vj*0.035));
+    g.beginPath();g.arc(WV.cx,WV.cy,WV.rx*(0.92-_vj*0.20),va,va+3.4);g.stroke();
+    g.strokeStyle='rgba(96,112,138,'+(aV*0.5).toFixed(3)+')';
+    g.lineWidth=Math.max(1.6,WV.rx*0.10);
+    g.beginPath();g.arc(WV.cx,WV.cy,WV.rx*(0.80-_vj*0.20),va+3.9,va+5.6);g.stroke();}
+   g.restore();
+   g.fillStyle='rgba(8,10,15,'+(aV*0.30).toFixed(3)+')';
+   g.beginPath();g.ellipse(WV.cx,WV.cy+WV.ry*0.55,WV.rx*1.05,WV.ry*0.5,0,Math.PI*0.08,Math.PI*0.92);g.fill();}
+ }
+ /* spark fountain: launch + PERFECT/GOOD shifts, driven patches */
+ var sparkEnv=lAge<0.9?(1-lAge/0.9):((sAge<0.35&&(st.shiftPerfect||st.shiftGood))?(1-sAge/0.35):0);
+ var sparkOn=sparkEnv>0.02&&Ws.some(function(W){return W.drv;});
+ if(sparkOn){
+  var emitters=Ws.filter(function(W){return W.drv;});
+  var prim=emitters[0];
+  emitters.forEach(function(W){if(e.d==='fwd'?W.cx>prim.cx:W.cx<prim.cx)prim=W;});
+  emitters.forEach(function(W){
+   var inten=(W===prim?1:0.5)*sparkEnv*red; if(inten<=0.02)return;
+   g.save();g.lineCap='round';
+   for(var _si=0;_si<16;_si++){
+    var sd=Math.sin(_si*131.7+Math.floor(now*16)*47.3+W.idx*23)*.5+.5;
+    var sd2=Math.sin(_si*57.9+Math.floor(now*16)*31.1)*.5+.5;
+    var sx0=W.cx-W.rx*0.55, sy0=W.wy-1, sl2=W.rx*(0.7+sd*1.9)*Math.min(1,sparkEnv+0.3);
+    var col=_si%4===0?'255,255,255':(_si%3===0?'245,184,65':'255,150,50');
+    g.strokeStyle='rgba('+col+','+(inten*(0.55+sd*0.45)).toFixed(3)+')';
+    g.lineWidth=Math.max(1,W.rx*0.028);
+    g.beginPath();g.moveTo(sx0,sy0);g.lineTo(sx0-sl2,sy0-sd2*W.ry*0.16+(sd-0.5)*2);g.stroke();}
+   var hg2=g.createRadialGradient(W.cx-W.rx*0.4,W.wy-1,0,W.cx-W.rx*0.4,W.wy-1,W.rx*0.8);
+   hg2.addColorStop(0,'rgba(255,230,170,'+(0.5*inten).toFixed(3)+')');
+   hg2.addColorStop(.5,'rgba(245,184,65,'+(0.30*inten).toFixed(3)+')');
+   hg2.addColorStop(1,'rgba(245,184,65,0)');
+   g.fillStyle=hg2;g.beginPath();g.ellipse(W.cx-W.rx*0.4,W.wy-1,W.rx*0.8,W.ry*0.22,0,0,7);g.fill();
+   g.restore();});
+ }
+ /* aero wake ribbons off the rear, 80+ */
+ var ribOn=mph>=80;
+ if(ribOn){
+  var rEnv=_sm9741(80,120,mph), rCols=['0,240,255','255,30,138','10,12,18','0,240,255','255,30,138'];
+  var spX=piv.cx-piv.rx*0.85, spY=-h*0.78;
+  g.save();g.lineCap='round';
+  for(var _ri=0;_ri<5;_ri++){
+   var ry2=spY+_ri*h*0.085, rLen=w*0.10+w*(0.34+_ri*0.055)*rEnv;
+   var wav=Math.sin(now*13+_ri*1.9)*h*0.02, cc=rCols[_ri];
+   var rg3=g.createLinearGradient(spX-rLen,0,spX,0);
+   rg3.addColorStop(0,'rgba('+cc+',0)');rg3.addColorStop(.6,'rgba('+cc+','+(0.30*rEnv).toFixed(3)+')');rg3.addColorStop(1,'rgba('+cc+','+(0.62*rEnv).toFixed(3)+')');
+   g.strokeStyle=rg3;g.lineWidth=Math.max(1.6,h*(0.030-_ri*0.003));
+   g.beginPath();g.moveTo(spX-rLen,ry2+wav*1.6);
+   g.quadraticCurveTo(spX-rLen*0.45,ry2-wav,spX,ry2+Math.sin(now*17+_ri)*2);g.stroke();}
+  g.restore();
+ }
+ /* v9741 backfire burst drawn LAST — on top of smoke/vortex, never buried */
+ if(bfOn&&car){
+  var tip=(car&&EXH[car.id])||[0.102,0.802];
+  var tx=-w/2+((tip[0]-box[0])/bw)*w+w*0.012, ty=-h+((tip[1]-box[1])/bh)*h;
+  var bEnv=Math.pow(Math.max(0,1-bfAge/0.12),0.6)*red9741, bR=h*0.30*(0.55+0.45*bEnv);
+  tx-=bR*1.15; ty-=bR*0.30;
+  var bgh=g.createRadialGradient(tx,ty,0,tx,ty,bR*1.7);
+  bgh.addColorStop(0,'rgba(8,8,16,'+(0.42*bEnv).toFixed(3)+')');
+  bgh.addColorStop(1,'rgba(8,8,16,0)');
+  g.fillStyle=bgh;g.beginPath();g.arc(tx,ty,bR*1.7,0,7);g.fill();
+  var bgx=g.createRadialGradient(tx,ty,0,tx,ty,bR*1.5);
+  bgx.addColorStop(0,'rgba(255,248,225,'+(0.98*bEnv).toFixed(3)+')');
+  bgx.addColorStop(.35,'rgba(255,196,64,'+(0.97*bEnv).toFixed(3)+')');
+  bgx.addColorStop(.7,'rgba(255,116,22,'+(0.88*bEnv).toFixed(3)+')');
+  bgx.addColorStop(1,'rgba(255,90,30,0)');
+  g.fillStyle=bgx;g.beginPath();g.arc(tx,ty,bR*1.5,0,7);g.fill();
+  g.save();g.lineCap='round';
+  for(var _sp=0;_sp<7;_sp++){var _sa2=(_sp-3)*0.34, _sl=bR*(1.30+((_sp*37)%3)*0.26)*bEnv;
+   g.strokeStyle='rgba(10,10,18,'+(0.55*bEnv).toFixed(3)+')';g.lineWidth=Math.max(2.6,bR*0.16);
+   g.beginPath();g.moveTo(tx,ty);g.lineTo(tx-Math.cos(_sa2)*_sl,ty+Math.sin(_sa2)*_sl);g.stroke();
+   g.strokeStyle=_sp%2?'rgba(255,196,64,'+(0.97*bEnv).toFixed(3)+')':'rgba(255,116,22,'+(0.97*bEnv).toFixed(3)+')';
+   g.lineWidth=Math.max(1.4,bR*0.09);
+   g.beginPath();g.moveTo(tx,ty);g.lineTo(tx-Math.cos(_sa2)*_sl,ty+Math.sin(_sa2)*_sl);g.stroke();}
+  g.restore();
+  g.fillStyle='rgba(255,255,255,'+(0.95*bEnv).toFixed(3)+')';
+  g.beginPath();g.arc(tx,ty,Math.max(1.6,bR*0.20),0,7);g.fill();}
+ if(window.__groundFX){window.__groundFX.vortex=+vortexA.toFixed(2);window.__groundFX.vortexMin=+(vortexMin===1?0:vortexMin).toFixed(2);window.__groundFX.sparks=!!sparkOn;window.__groundFX.ribbons=!!ribOn;}
+ window.__comicCover={mph:Math.round(mph),mid:+mid.toFixed(2),hi:+hi.toFixed(2),drv:e.d,burn:burn,extraction:false,pitch:window.__groundFX?window.__groundFX.pitch:0,wake:window.__groundFX?window.__groundFX.wake:0,shadow:window.__groundFX?window.__groundFX.shadow:0,backfire:!!(window.__groundFX&&window.__groundFX.backfire),vortex:window.__groundFX?window.__groundFX.vortex:0,sparks:!!sparkOn,ribbons:!!ribOn};
  return true;
 }
 function draw(g,car,w,h,box,st,iw,ih,img){return drawCar(g,car,w,h,box,st,iw,ih,img);}
