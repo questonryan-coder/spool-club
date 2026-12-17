@@ -4962,7 +4962,7 @@ document.addEventListener("DOMContentLoaded", function(){
 });
 </script>
 <script src="cloudsave.js?v=5517"></script>
-<script src="leaderboard.js?v=7437"></script>
+<script src="leaderboard.js?v=7461"></script>
 <script src="attract.js?v=7197"></script>
 <script src="polish.js?v=5373"></script>
 <script src="racefs.js?v=6261"></script>
@@ -4975,7 +4975,7 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="pinkslip.js?v=7173"></script>
 <script>/* v7437 startup: 1.1MB Clubhouse stats engine loads on idle/first input, never blocks first race. Placeholder keeps clubhouse screen tagging/visibility correct before it arrives. */
 (function(){var done=false;var card=document.createElement("div");card.id="cy-card";card.setAttribute("data-screen","clubhouse");card.setAttribute("aria-label","Spool Club Clubhouse");card.innerHTML='<div style="text-align:center;color:#9fb0c3;padding:18px">Loading clubhouse records…</div>';var db=document.getElementById("drag-body");var sec=db&&db.closest?db.closest(".sec"):null;if(sec&&sec.parentNode)sec.parentNode.insertBefore(card,sec.nextSibling);else if(db&&db.parentNode)db.parentNode.insertBefore(card,db);
-function load(){if(done)return;done=true;var sc=document.createElement("script");sc.src="cycles.js?v=7437";sc.async=true;document.body.appendChild(sc);}
+function load(){if(done)return;done=true;var sc=document.createElement("script");sc.src="cycles.js?v=7461";sc.async=true;document.body.appendChild(sc);}
 window.__spoolLoadCycles=load;
 ["pointerdown","keydown","touchstart"].forEach(function(ev){addEventListener(ev,load,{once:true,passive:true});});
 if("requestIdleCallback" in window)requestIdleCallback(load,{timeout:2500});else setTimeout(load,1800);
