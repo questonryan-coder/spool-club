@@ -1302,6 +1302,7 @@ footer .foot-logo{width:min(220px,55vw);display:block;margin:0 auto 8px;mix-blen
 .club-doors a{display:block;padding:14px;border-radius:14px;background:linear-gradient(180deg,rgba(16,26,51,.82),rgba(7,11,24,.82));border:1px solid #2b3a5f;color:#eef3fb;text-decoration:none}
 .club-doors b{display:block;font-size:16px;margin-bottom:4px}.club-doors span{color:var(--mut);font-size:13px}
 body.race-live .club-doors,body.race-fs .club-doors{display:none!important}
+body.race-running #drag-call,body.race-running #drag-body>#drag-call{display:none!important} /* v5685 ticker hard-off during pass, never migrates over plates/tree/cars */
 </style></head>
 <body>
 <a class="skip-link" href="#drop-card" data-goto="drop">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
@@ -4807,7 +4808,7 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="leaderboard.js?v=5565"></script>
 <script src="attract.js?v=5109"></script>
 <script src="polish.js?v=5373"></script>
-<script src="racefs.js?v=5637"></script>
+<script src="racefs.js?v=5685"></script>
 <script src="xbox.js?v=5445"></script>
 <script src="music.js?v=4989"></script>
 <script src="sfx.js?v=289"></script>
