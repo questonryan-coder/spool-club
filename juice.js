@@ -23,7 +23,6 @@ var Juice={
    var map={launch:'VROOOOM!',perfect:'SHIFT SNAP!',shift:'KRA-KOOM!',nitro:'BOOST!!',finish:'KRA-KOOM!'};
    if(!map[kind])return;
    S.callTxt=map[kind]; S.callKind=kind; S.callT=now()/1000; S.surgeT=S.callT; S.burstT=S.callT; S.callN++;
-   if(kind==='perfect'||kind==='nitro'){try{window.__spoolWheelFlash={t:now(),kind:kind};}catch(e){}} /* v9141 white-hot torque-ring */
  },
  shake:function(kind){
    S.lastKind=kind; if(S.counts[kind]!==undefined)S.counts[kind]++; Juice.callout(kind);
