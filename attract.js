@@ -148,61 +148,50 @@ function build(){
   root.style.cssText="position:fixed;inset:0;z-index:9999;background:rgba(5,7,12,.82);color:#e8ecf1; /* v5157 attract root translucent slim */"+
     "font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow:hidden;cursor:pointer;"+
     "display:none;user-select:none;-webkit-user-select:none;touch-action:manipulation";
+  /* v5925 attract hero = owner target hierarchy: huge logo top-left,
+     Night pill top-right, large mode pills, checker, side-profile scene,
+     reserved INSERT COIN/PRESS/credits rows, huge four-button deck.
+     No QR/stat/plate/title clutter, nothing behind buttons. */
   root.innerHTML=
     '<canvas id="attract-cv" style="position:absolute;inset:0;width:100%;height:100%"></canvas>'+
-    '<div style="position:absolute;top:0;left:0;right:0;text-align:center;padding:2.2vh 12px 0;pointer-events:none">'+
-      '<div id="attract-logo" style="font-weight:900;letter-spacing:.14em;font-size:clamp(20px,min(5.2vw,7vh),54px);'+
-        'font-style:italic;color:#eef3fb;text-shadow:0 3px 14px rgba(0,0,0,.8)">'+'<img src="art/logo-primary.webp" alt="Spool Club" style="width:min(340px,68vw);max-height:24dvh;object-fit:contain;height:auto;display:block;margin:0 auto;mix-blend-mode:screen">'+'</div>'+
-      '<div id="attract-title" style="font-weight:800;font-size:clamp(14px,min(3vw,4.2vh),30px);margin-top:.4vh"></div>'+
-      '<div id="attract-sub" style="color:#9fb0c3;font-size:clamp(11px,min(2vw,2.8vh),19px)"></div>'+
-      /* v5877 attract target locked Dec 16: Drag Strip/Night pill, four mode pills, Twin-Turbo Night checker strip */
-      '<div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:.6vh">'+
-        '<span style="border:1.5px solid #ff2ea6;border-radius:999px;padding:2px 12px;font-weight:900;font-size:clamp(10px,2vw,15px);color:#fff;background:rgba(10,14,24,.72)">DRAG STRIP 🏁 NIGHT</span></div>'+
-      '<div class="attract-pills" style="display:flex;justify-content:center;gap:6px;flex-wrap:nowrap;margin-top:6px">'+
-        '<span style="border:1.5px solid #2a3a5c;border-radius:999px;padding:4px 14px;font-weight:800;font-size:clamp(11px,2.2vw,17px);background:rgba(10,18,36,.78)">🌀 Drop</span>'+
-        '<span style="border:1.5px solid #2a3a5c;border-radius:999px;padding:4px 14px;font-weight:800;font-size:clamp(11px,2.2vw,17px);background:rgba(10,18,36,.78)">Battle</span>'+
-        '<span style="border:1.5px solid #f5c542;border-radius:999px;padding:4px 14px;font-weight:900;font-size:clamp(11px,2.2vw,17px);color:#f5c542;background:rgba(10,18,36,.85)">Drag Strip</span>'+
-        '<span style="border:1.5px solid #37c8ff;border-radius:999px;padding:4px 14px;font-weight:800;font-size:clamp(11px,2.2vw,17px);color:#bfeaff;background:rgba(8,32,72,.85)">🏮 Heritage Duel</span></div>'+
-      '<div style="margin:7px auto 0;max-width:860px;height:16px;border-radius:4px;overflow:hidden;display:flex;align-items:center;justify-content:center;'+
-        'background:repeating-conic-gradient(#e8ecf1 0% 25%,#0a0d13 0% 50%) 0 0/16px 16px">'+
-        '<span style="background:#0a0d13;color:#f5c542;font-weight:900;letter-spacing:.14em;font-size:clamp(9px,1.8vw,13px);padding:1px 14px">★ SPOOL CLUB ★ TWIN-TURBO NIGHT ★</span></div>'+
+    '<div id="attract-head" style="position:absolute;top:0;left:0;right:0;padding:1.2vh 2vw 0;pointer-events:none">'+
+      '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">'+
+        '<div id="attract-logo"><img src="art/logo-primary.webp" alt="Spool Club" style="height:16dvh;width:auto;max-width:62vw;object-fit:contain;object-position:left top;display:block;mix-blend-mode:screen"></div>'+
+        '<span style="flex:none;margin-top:1vh;border:2px solid #ff2ea6;border-radius:10px;padding:5px 16px;font-weight:900;font-style:italic;font-size:clamp(12px,2.2vw,24px);color:#fff;background:linear-gradient(90deg,rgba(30,8,40,.92),rgba(8,20,50,.92));box-shadow:0 0 16px rgba(255,46,166,.55)">DRAG STRIP 🏁 <span style="color:#ff5fc0">NIGHT</span></span></div>'+
+      '<div id="attract-title" style="display:none"></div><div id="attract-sub" style="display:none"></div>'+
+      '<div class="attract-pills" style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.2vw;margin-top:.6vh">'+
+        '<span style="text-align:center;border:2px solid #2a4a7c;border-radius:16px;padding:1.1vh 4px;font-weight:900;font-size:clamp(13px,2.6vw,30px);background:rgba(6,18,42,.88)">🌀 Drop</span>'+
+        '<span style="text-align:center;border:2px solid #2a4a7c;border-radius:16px;padding:1.1vh 4px;font-weight:900;font-size:clamp(13px,2.6vw,30px);background:rgba(6,18,42,.88)">Battle</span>'+
+        '<span style="text-align:center;border:2px solid #f5c542;border-radius:16px;padding:1.1vh 4px;font-weight:900;font-size:clamp(13px,2.6vw,30px);background:rgba(10,18,36,.92)">Drag <span style="color:#f5c542">Strip</span></span>'+
+        '<span style="text-align:center;border:2px solid #37c8ff;border-radius:16px;padding:1.1vh 4px;font-weight:900;font-size:clamp(13px,2.6vw,30px);color:#dff4ff;background:linear-gradient(180deg,#1477e8,#0a3f9e);box-shadow:0 0 18px rgba(55,150,255,.75)">🏮 Heritage Duel</span></div>'+
+      '<div style="margin:1vh -2vw 0;height:20px;display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(#e8ecf1 0% 25%,#0a0d13 0% 50%) 0 0/18px 18px;border-top:2px solid #000;border-bottom:2px solid #000">'+
+        '<span style="background:#0a0d13;color:#f5c542;font-weight:900;letter-spacing:.14em;font-size:clamp(10px,1.9vw,17px);padding:2px 18px;border:1px solid #f5c542">★ SPOOL CLUB ★ TWIN-TURBO NIGHT ★</span></div>'+
     '</div>'+
-    '<div id="attract-slide" style="position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:15vh 16px 18vh;background:linear-gradient(180deg,rgba(10,20,48,.62),rgba(27,42,82,.52) 46%,rgba(20,26,36,.68) 78%,rgba(13,16,21,.78)) /* v5109 attract slide translucent slim, strip shows through */"></div>'+
-    '<div id="attract-foot" style="position:absolute;left:0;right:0;bottom:clamp(96px,17vh,150px);display:flex;align-items:flex-end;justify-content:space-between;'+
-      'gap:12px;padding:0 3vw 1vh;pointer-events:none">'+
-      '<div id="attract-qr" style="text-align:center;background:rgba(255,255,255,.92);border-radius:14px /* v5157 QR card translucent slim, scan contrast kept */;padding:10px 10px 6px;color:#0b0f16">'+
-        '<img src="art/qr-spoolclub.png" alt="QR code for spoolclubcars.com" width="104" height="104" style="display:block;image-rendering:pixelated">'+
-        '<div style="font-weight:800;font-size:12px;margin-top:4px">SCAN · RACE FREE</div>'+
-        '<div style="font-size:11px;color:#445">spoolclubcars.com</div>'+
-      '</div>'+
-      '<div id="attract-tap" style="flex:1;text-align:center;font-weight:900;letter-spacing:.08em;'+
-        'font-size:clamp(30px,7.5vw,84px);color:#f5c542;text-shadow:0 0 24px rgba(245,197,66,.55),0 4px 0 #7a5200">'+
-        '<div style="font-style:italic;background:linear-gradient(180deg,#fff3b0,#f5c542 45%,#ff8a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(245,166,35,.65))">INSERT COIN</div>'+
-        '<div style="display:inline-block;border:2px solid #37c8ff;border-radius:999px;padding:2px 22px;font-size:clamp(15px,3.4vw,34px);letter-spacing:.12em;color:#fff;background:rgba(6,14,28,.78);text-shadow:0 0 12px rgba(55,200,255,.8)">PRESS START <span style="color:#37c8ff">· TAP TO RACE</span></div>'+
-        '<div style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:4px">'+
-        '<span id="attract-credits" style="font-size:clamp(12px,2.2vw,22px);letter-spacing:.18em;color:#e8ecf1;text-shadow:none">CREDITS 00</span>'+
-        '<span style="font-size:clamp(12px,2.2vw,22px);letter-spacing:.18em;color:#37d67a;text-shadow:none">FREE RACE AVAILABLE</span></div></div>'+ /* v5877 gold INSERT COIN + press-start pill + credits/free-race row, never a paywall */
-      '<div id="attract-sound" style="position:fixed;top:14px;right:14px;z-index:2;background:rgba(8,11,17,.62) /* v5109 attract sound pill translucent slim */;border:1px solid rgba(245,197,66,.65);color:#f5c542;font-weight:800;font-size:clamp(11px,1.8vw,15px);padding:4px 10px;border-radius:999px">🔇 TAP FOR SOUND</div>'+
-      '<div id="attract-meta" style="text-align:center;color:#9fb0c3;font-size:clamp(11px,1.8vw,16px);max-width:150px">'+
-        '🏁 96 machines<br>coins earn free daily<br>no pay-to-win</div>'+
-    '</div>'+
-    /* v5877 exactly four chrome/carbon arcade buttons, visual deck only */
-    '<div id="attract-deck" style="position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-evenly;align-items:flex-end;'+
-      'padding:6px 2vw calc(6px + env(safe-area-inset-bottom));pointer-events:none;'+
-      'background:linear-gradient(180deg,rgba(10,12,18,0),rgba(10,12,18,.88) 38%)">'+
-      [['#e8ecf1','#8a94a6','SELECT','START / MENU','#f5c542'],['#1b2a44','#0a1220','UP/DOWN','TUNE / CHANGE','#37c8ff'],
-       ['#e8261c','#7a0d08','SHIFT','HIT ON GREEN','#ff5a4e'],['#1c6fe8','#0a2a66','NITROUS','HOLD TO SPRAY','#37c8ff']].map(function(b){
-        return '<div style="text-align:center"><div style="width:clamp(52px,11vw,92px);height:clamp(52px,11vw,92px);border-radius:50%;margin:0 auto;'+
-        'background:radial-gradient(circle at 35% 28%,#ffffffcc,transparent 42%),radial-gradient(circle at 50% 55%,'+b[0]+','+b[1]+' 78%);'+
-        'border:4px solid #c8d2e0;box-shadow:0 0 0 3px #141a26,0 6px 18px rgba(0,0,0,.75),inset 0 -8px 14px rgba(0,0,0,.45)"></div>'+
-        '<div style="font-weight:900;letter-spacing:.08em;font-size:clamp(11px,2.4vw,20px);color:'+b[4]+';text-shadow:0 2px 6px #000">'+b[2]+'</div>'+
-        '<div style="font-weight:700;font-size:clamp(8px,1.6vw,12px);color:#c8d2e0;text-shadow:0 1px 4px #000">'+b[3]+'</div></div>';}).join("")+
-    '</div>'+
-    '<style>@keyframes attractBlink{0%,100%{opacity:1}50%{opacity:.25}}'+
-    '#attract-tap{animation:attractBlink 1.1s steps(1) infinite}'+
-    '@media (max-height:620px){#attract img{width:54px;height:54px}#attract-tap{font-size:clamp(22px,6vw,44px)!important}}'+
-    '@media (max-width:700px){#attract-qr{display:none}.attract-pills span{padding:3px 8px!important;font-size:11px!important}#attract-slide{padding-top:36vh!important}#attract img{width:64px;height:64px}#attract-sub{display:none}#attract-meta{display:none}#attract-logo{font-size:clamp(22px,8vw,40px)!important}#attract-title{font-size:clamp(13px,4.2vw,20px)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:94vw;margin-left:auto;margin-right:auto}}'+
-    '@media (min-width:701px){#attract-tap{font-size:clamp(30px,4.2vw,54px)!important}#attract-foot{bottom:104px!important}}@media (prefers-reduced-motion:reduce){#attract-tap{animation:none}}</style>';
+    '<div id="attract-slide" style="position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:24vh 16px 30vh;background:rgba(5,8,16,.72);z-index:2"></div>'+
+    '<div id="attract-sound" style="display:none"></div>'+
+    /* reserved footer rows in normal flow: credits can never hide behind deck */
+    '<div id="attract-foot" style="position:absolute;left:0;right:0;bottom:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(4,6,12,0),rgba(4,6,12,.88) 22%,#05070c 55%)">'+
+      '<div id="attract-tap" style="text-align:center;font-weight:900;letter-spacing:.04em;line-height:1.02;padding:1.2vh 2vw 0">'+
+        '<div id="attract-insert" style="font-style:italic;font-size:clamp(42px,9.5vw,118px);background:linear-gradient(180deg,#fff7c0,#ffd23c 38%,#ff8a00 72%,#ff5a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(255,150,20,.75)) drop-shadow(0 4px 0 rgba(90,40,0,.9))">INSERT COIN</div>'+
+        '<div id="attract-press" style="display:inline-block;margin-top:.7vh;border:2px solid #37c8ff;border-radius:999px;padding:.55vh 34px;font-size:clamp(16px,3.6vw,38px);letter-spacing:.08em;color:#fff;background:rgba(6,14,28,.9);box-shadow:0 0 18px rgba(55,200,255,.45)">◀ PRESS START <span style="color:#37c8ff">/ TAP TO RACE</span> ▶</div>'+
+        '<div id="attract-creditrow" style="display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:.8vh auto 0;padding:0 4vw;font-size:clamp(13px,2.4vw,26px);letter-spacing:.14em">'+
+        '<span id="attract-credits" style="color:#e8ecf1">CREDITS <b style="font-size:1.35em">00</b></span>'+
+        '<span style="color:#37d67a;font-weight:900">FREE RACE AVAILABLE</span></div></div>'+
+      '<div id="attract-deck" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom))">'+
+      [['#f4f7fb','#8a94a6','SELECT','START / MENU','#f5c542',''],['#16263f','#050b16','UP/DOWN','TUNE / CHANGE','#37c8ff','⇅'],
+       ['#ff2a1e','#7a0d08','SHIFT','HIT ON RED!','#ff6a5e','H'],['#1c7cff','#062a66','NITROUS','HOLD TO SPRAY!','#37c8ff','🧴']].map(function(b){
+        return '<div style="text-align:center;border-radius:18px;padding:8px 2px 6px;background:repeating-linear-gradient(45deg,#141a26 0 6px,#0a0e16 6px 12px);border:2px solid #39445c;box-shadow:inset 0 0 0 2px #05070c,0 0 14px rgba(55,200,255,.18)">'+
+        '<div class="attract-btn" style="width:min(16vw,11dvh,132px);height:min(16vw,11dvh,132px);border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:clamp(24px,4.5vw,52px);color:#fff;text-shadow:0 2px 8px #000;'+
+        'background:radial-gradient(circle at 35% 26%,#ffffffd9,transparent 42%),radial-gradient(circle at 50% 58%,'+b[0]+','+b[1]+' 80%);'+
+        'border:5px solid #d7e0ec;box-shadow:0 0 0 4px #141a26,0 8px 20px rgba(0,0,0,.8),inset 0 -10px 16px rgba(0,0,0,.5)">'+b[5]+'</div>'+
+        '<div style="font-weight:900;font-style:italic;letter-spacing:.05em;font-size:clamp(14px,3vw,34px);color:'+b[4]+';text-shadow:0 2px 6px #000">'+b[2]+'</div>'+
+        '<div style="font-weight:800;font-size:clamp(9px,1.8vw,16px);color:#e8ecf1;text-shadow:0 1px 4px #000">'+b[3]+'</div></div>';}).join("")+
+      '</div></div>'+
+    '<style>@keyframes attractBlink{0%,100%{opacity:1}55%{opacity:.72}}'+
+    '#attract-tap{animation:attractBlink 1.15s ease-in-out infinite}'+
+    '@media (max-width:700px){#attract-logo img{height:13.5dvh!important;width:auto!important;max-width:60vw!important}.attract-pills{gap:5px!important}.attract-pills span{font-size:12px!important;padding:8px 1px!important;border-radius:11px!important}#attract-deck{gap:4px!important;padding:6px 4px!important}}'+
+    '@media (min-aspect-ratio:1/1){#attract-logo img{height:14.5dvh!important;width:auto!important;max-width:44vw!important}.attract-pills span{font-size:clamp(14px,2vw,24px)!important;padding:.55vh 4px!important}#attract-insert{font-size:clamp(38px,4.3vw,58px)!important}#attract-press{font-size:clamp(15px,2vw,27px)!important;margin-top:.3vh!important}#attract-creditrow{font-size:clamp(13px,1.7vw,22px)!important;margin-top:.3vh!important}.attract-btn{width:min(8vw,9.5dvh)!important;height:min(8vw,9.5dvh)!important}#attract-deck>div>div:nth-child(2){font-size:clamp(14px,2vw,24px)!important}#attract-deck>div>div:nth-child(3){font-size:11px!important}#attract-deck>div{padding:5px 2px 4px!important}}'+
+    '@media (prefers-reduced-motion:reduce){#attract-tap{animation:none}}</style>';
   document.body.appendChild(root);
   cv=root.querySelector("#attract-cv"); ctx=cv.getContext("2d");
   // Any input exits — capture phase so nothing underneath ever sees it.
@@ -244,7 +233,7 @@ function raceBusy(){
 function paintCredits(){ /* v5853 existing balance only; purchase stays in shop */
   var c=el("attract-credits"); if(!c) return;
   var bal=0; try{ bal=+(JSON.parse(localStorage.getItem("spoolclub_coins")||"{}").bal)||0; }catch(e){}
-  c.textContent="CREDITS "+String(bal).padStart(2,"0");
+  c.innerHTML="CREDITS <b style=\"font-size:1.35em\">"+String(bal).padStart(2,"0")+"</b>";
 }
 function paintSound(){
   var chip=el("attract-sound"); if(!chip) return;
@@ -332,7 +321,12 @@ function imgFor(car){
   var fb2=imgCache[fbSrc];
   return (fb2.complete&&fb2.naturalWidth)?fb2:im;
 }
-function preloadCard(){ var m=CARD[cardIdx%CARD.length]; var a=byId(m.a),b=byId(m.b); if(a)imgFor(a); if(b)imgFor(b); } /* v3421 preload next matchup only, not all 16 cars */
+function imgSide(car){ /* v5925 attract hero side-profile only */
+  var src=car.sideArt||car.art; if(!src) return imgFor(car);
+  if(!imgCache[src]){ var im=new Image(); im.src=src; imgCache[src]=im; }
+  var im=imgCache[src]; return (im.complete&&im.naturalWidth)?im:imgFor(car);
+}
+function preloadCard(){ var m=CARD[cardIdx%CARD.length]; var a=byId(m.a),b=byId(m.b); if(a)imgSide(a); if(b)imgSide(b); } /* v3421 preload next matchup only, not all 16 cars */
 function nextRace(){
   if(state==="off" && !root) return;
   state="race"; clearTimers();
@@ -347,7 +341,7 @@ function nextRace(){
   el("attract-sub").textContent=m.sub+" — exhibition, no coins on the line";
   el("attract-slide").style.display="none";
   cv.style.display="block";
-  imgFor(A); imgFor(B); paintSound();
+  imgSide(A); imgSide(B); paintSound();
   // exhibition sound only if audio already unlocked by a prior tap (autoplay policy)
   try{ if(window.__spoolMusic) window.__spoolMusic.attractCue({scale:race.scale,etA:pA.et,etB:pB.et}); }catch(e){}
   raf=requestAnimationFrame(drawRace);
@@ -355,171 +349,123 @@ function nextRace(){
 var lastPaint=0;
 function drawRace(now){
   if(state!=="race"||!race) return;
-  if(now-lastPaint>1000){lastPaint=now;paintSound();} /* v224 sound chip truth live */
+  if(now-lastPaint>1000){lastPaint=now;paintSound();}
   var W=root.clientWidth,H=root.clientHeight,dpr=Math.max(1,Math.min(2,window.devicePixelRatio||1,Math.sqrt(2600000/Math.max(1,W*H))));
   if(cv.width!==W*dpr||cv.height!==H*dpr){ cv.width=W*dpr; cv.height=H*dpr; }
   ctx.setTransform(dpr,0,0,dpr,0,0);
-  ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality=dpr>1.5?"medium":"high";
-  /* v208 attract = target style: rear-chase, VP center, crowd sides,
-     barriers, gantry, divider tree, angular lane plates. Old stacked
-     side lanes/banner/nameplates deleted. */
-  var sky=ctx.createLinearGradient(0,0,0,H*0.52);
-  sky.addColorStop(0,"#02040c"); sky.addColorStop(.6,"#081226"); sky.addColorStop(1,"#14203c");
-  ctx.fillStyle=sky; ctx.fillRect(0,0,W,H);
-  var tall=H>W*0.72, vx=W/2, hz=H*(tall?0.34:0.46), baseY=H*(tall?0.62:0.58) /* v5877 cars clear INSERT COIN deck */; /* v210 attract portrait recompose parity */
-  function roadHalf(y){ var t=Math.max(0,Math.min(1,(y-hz)/Math.max(1,H-hz))); return W*(0.035+0.62*Math.pow(t,tall?0.78:1.12)); }
-  function quad(x1,y1,x2,y2,x3,y3,x4,y4,f){ ctx.fillStyle=f; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.lineTo(x3,y3); ctx.lineTo(x4,y4); ctx.closePath(); ctx.fill(); }
-  // crowd grandstands both sides behind fence
-  [-1,1].forEach(function(sd){
-    ctx.save(); ctx.beginPath();
-    ctx.moveTo(sd<0?0:W,H*0.20); ctx.lineTo(vx+sd*W*0.085,hz-8); ctx.lineTo(vx+sd*W*0.085,hz); ctx.lineTo(sd<0?0:W,H*0.52); ctx.closePath(); ctx.clip();
-    ctx.fillStyle="#11151f"; ctx.fillRect(sd<0?0:vx,H*0.20,W/2,H*0.34);
-    var cols=["#8a6f57","#5d6b82","#7a5a52","#96876b","#52657c","#7d6a45"];
-    for(var i=0;i<420;i++){ var cx2=(sd<0?0:vx)+((i*37)%Math.max(10,W/2)), cy2=H*0.21+((i*53)%Math.max(10,H*0.30));
-      ctx.globalAlpha=.88; /* i95 attract crowd */ ctx.fillStyle=cols[i%cols.length]; ctx.beginPath(); ctx.arc(cx2,cy2,2,0,7); ctx.fill(); }
-    for(var _pl=0;_pl<26;_pl++){var _px3=(sd<0?0:vx)+((_pl*61)%Math.max(10,W/2)),_py3=H*0.23+((_pl*47)%Math.max(10,H*0.26)),_pg=ctx.createRadialGradient(_px3,_py3,0,_px3,_py3,5);_pg.addColorStop(0,"rgba(220,240,255,.85)");_pg.addColorStop(1,"rgba(220,240,255,0)");ctx.fillStyle=_pg;ctx.beginPath();ctx.arc(_px3,_py3,5,0,7);ctx.fill();} /* v4413 attract crowd phone lights radial */
-    ctx.globalAlpha=1; ctx.restore();
-    ctx.strokeStyle="rgba(190,205,225,.4)"; ctx.lineWidth=1;
-    for(var fn=0;fn<3;fn++){ ctx.beginPath(); ctx.moveTo(sd<0?0:W,H*0.52-fn*7); ctx.lineTo(vx+sd*W*0.085,hz-3-fn*3); ctx.stroke(); }
-  });
-  /* v5757 epic Orbital cameo: roadster crosses the attract sky upside
-     down every ~9s with jet trail — trailer/attract soul, never blocks cars */
-  {var _oc=(now/1000)%9; if(_oc<2.4){ if(!drawRace._orb){drawRace._orb=new Image();drawRace._orb.src="art/cut/roadster2.webp?v=289";}
-    var _oi=drawRace._orb,_op=_oc/2.4,_ox=-W*0.22+_op*W*1.44,_oy=H*0.10+Math.sin(_op*Math.PI)*-H*0.035,_ow=Math.min(190,W*0.30),_oh=_ow*0.34;
-    ctx.save();var _tr=ctx.createLinearGradient(_ox-_ow*0.9,_oy,_ox,_oy);_tr.addColorStop(0,"rgba(120,200,255,0)");_tr.addColorStop(1,"rgba(160,220,255,.55)");ctx.fillStyle=_tr;
-    ctx.beginPath();ctx.moveTo(_ox-_ow*0.9,_oy);ctx.lineTo(_ox-_ow*0.08,_oy-_oh*0.16);ctx.lineTo(_ox-_ow*0.08,_oy+_oh*0.16);ctx.closePath();ctx.fill();
-    if(_oi.complete&&_oi.naturalWidth){ctx.translate(_ox,_oy);ctx.scale(1,-1);ctx.shadowColor="rgba(245,166,35,.85)";ctx.shadowBlur=16;ctx.drawImage(_oi,-_ow/2,-_oh/2,_ow,_oh);}
+  ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high";
+  /* v5925 SIDE-PROFILE attract hero (owner target): wet night meet,
+     skyline/crowd/string lights/neon signs/big tree, two LARGE cars.
+     Scene band sits between header and reserved footer rows. */
+  var land=W>H;
+  var headEl=el("attract-head"),footEl=el("attract-foot");
+  var sceneTop=headEl?headEl.getBoundingClientRect().bottom:H*0.27;
+  var sceneBot=footEl?footEl.getBoundingClientRect().top:H*0.64;
+  var skyTop=sceneTop, horizon=sceneTop+(sceneBot-sceneTop)*0.54;
+  var sky=ctx.createLinearGradient(0,0,0,horizon);
+  sky.addColorStop(0,"#02030a");sky.addColorStop(.55,"#07102c");sky.addColorStop(1,"#1b0f3a");
+  ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+  // stars
+  ctx.fillStyle="#cfe6ff";for(var st=0;st<90;st++){ctx.globalAlpha=.25+.55*Math.abs(Math.sin(st*3.1+now/1600));ctx.fillRect((st*173)%W,skyTop+((st*97)%Math.max(20,horizon-skyTop-H*0.12)),1.6,1.6);}ctx.globalAlpha=1;
+  // Orbital upside-down jet trail across sky
+  {var oc=(now/1000)%9;if(oc<3.2){if(!drawRace._orb){drawRace._orb=new Image();drawRace._orb.src="art/cut/roadster2.webp?v=289";}
+    var oi=drawRace._orb,op=oc/3.2,ox=-W*0.18+op*W*1.36,oy=skyTop+H*0.075-Math.sin(op*Math.PI)*H*0.02,ow=Math.min(280,W*0.34),oh=ow*0.34;
+    ctx.save();var tr=ctx.createLinearGradient(ox-ow*1.7,oy+oh*.5,ox,oy);
+    tr.addColorStop(0,"rgba(80,160,255,0)");tr.addColorStop(.55,"rgba(255,46,166,.55)");tr.addColorStop(.82,"rgba(255,170,40,.9)");tr.addColorStop(1,"rgba(190,235,255,.95)");
+    ctx.fillStyle=tr;ctx.beginPath();ctx.moveTo(ox-ow*1.7,oy+oh*.62);ctx.lineTo(ox-ow*.1,oy-oh*.14);ctx.lineTo(ox-ow*.05,oy+oh*.2);ctx.closePath();ctx.fill();
+    if(oi.complete&&oi.naturalWidth){ctx.translate(ox,oy);ctx.rotate(-.16);ctx.scale(1,-1);ctx.shadowColor="rgba(120,200,255,.9)";ctx.shadowBlur=18;ctx.drawImage(oi,-ow/2,-oh/2,ow,oh);}
     ctx.restore();}}
-  /* v4053 ultimate target: city skyline + neon turbo sign behind crowd */
-  for(var _b=0;_b<26;_b++){var _bx=W*_b/26,_bh=H*(0.16+0.17*Math.abs(Math.sin(_b*2.7))) /* v4077 skyline rises above crowd */,_bw=W/26-3;
-   ctx.fillStyle="rgba(13,22,48,.88)" /* v4077 skyline silhouette, crowd shows through base */;ctx.fillRect(_bx,hz-_bh,_bw,_bh);
-   for(var _w2=0;_w2<6;_w2++){if((_b*7+_w2*3)%4){ctx.fillStyle=_w2%4?"rgba(255,205,120,.85)":"rgba(140,220,255,.85)";ctx.globalAlpha=.4+.5*Math.abs(Math.sin(_b*2.3+_w2*1.7+now/2400));ctx.fillRect(_bx+3+((_b+_w2)%3)*5,hz-_bh+5+_w2*7,2,2.6);}}ctx.globalAlpha=1;} /* v4389 attract skyline windows twinkle */
-  ctx.save();ctx.strokeStyle="rgba(80,190,255,.95)";ctx.lineWidth=2.4;ctx.shadowColor="rgba(80,190,255,.9)";ctx.shadowBlur=14;
-  var _nx=W*0.09,_ny=hz-H*0.17,_nr=Math.min(34,W*0.045);
-  ctx.beginPath();ctx.arc(_nx,_ny,_nr,0,7);ctx.stroke();ctx.beginPath();ctx.arc(_nx,_ny,_nr*.55,0,7);ctx.stroke();
-  for(var _bl=0;_bl<7;_bl++){var _ba=_bl*Math.PI*2/7+now/900;ctx.beginPath();ctx.moveTo(_nx,_ny);ctx.lineTo(_nx+Math.cos(_ba)*_nr*.55,_ny+Math.sin(_ba)*_nr*.55);ctx.stroke();}
+  // skyline
+  for(var b=0;b<30;b++){var bx=W*b/30,bh=(horizon-sceneTop)*(0.28+0.42*Math.abs(Math.sin(b*2.63))),bw=W/30-3;
+    ctx.fillStyle=b%3?"rgba(10,16,42,.96)":"rgba(24,12,52,.96)";ctx.fillRect(bx,horizon-bh,bw,bh);
+    ctx.fillStyle="rgba(255,46,166,.5)";ctx.fillRect(bx,horizon-bh,bw,1.5);
+    for(var w2=0;w2<8;w2++){if((b*7+w2*3)%4){ctx.fillStyle=w2%3?"rgba(255,205,120,.9)":"rgba(140,220,255,.9)";
+      ctx.globalAlpha=.45+.5*Math.abs(Math.sin(b*2.1+w2+now/2200));ctx.fillRect(bx+3+((b+w2)%3)*Math.max(3,bw/4),horizon-bh+5+w2*Math.max(5,bh/9),2.4,3);}}ctx.globalAlpha=1;
+    if(b%7===3){ctx.fillStyle=Math.sin(now/420+b)>0?"#ff3355":"rgba(255,51,85,.25)";ctx.beginPath();ctx.arc(bx+bw/2,horizon-bh-4,3,0,7);ctx.fill();}}
+  // neon turbo sign left + SPOOL CLUB sign right
+  ctx.save();var nx=W*0.075,ny=horizon-H*0.145,nr=Math.min(52,W*0.055);
+  ctx.strokeStyle="rgba(80,200,255,.95)";ctx.lineWidth=3;ctx.shadowColor="rgba(80,200,255,.95)";ctx.shadowBlur=18;
+  ctx.strokeRect(nx-nr,ny-nr,nr*2,nr*2);ctx.beginPath();ctx.arc(nx,ny,nr*.62,0,7);ctx.stroke();ctx.beginPath();ctx.arc(nx,ny,nr*.3,0,7);ctx.stroke();
+  for(var bl=0;bl<7;bl++){var ba=bl*Math.PI*2/7+now/1100;ctx.beginPath();ctx.moveTo(nx,ny);ctx.lineTo(nx+Math.cos(ba)*nr*.62,ny+Math.sin(ba)*nr*.62);ctx.stroke();}
+  ctx.font="italic 900 "+Math.max(15,Math.min(40,W*0.034))+"px system-ui";ctx.textAlign="right";
+  ctx.shadowColor="rgba(255,46,166,.95)";ctx.fillStyle="#ff5fc0";ctx.fillText("SPOOL",W*0.985,horizon-H*0.15);
+  ctx.fillStyle="#37c8ff";ctx.shadowColor="rgba(55,200,255,.95)";ctx.fillText("CLUB",W*0.985,horizon-H*0.15+Math.max(20,Math.min(46,W*0.042)));
+  ctx.restore();ctx.textAlign="left";
+  // string lights + fence + crowd band
+  ctx.save();for(var sl=0;sl<56;sl++){var sx=W*sl/55,sy=horizon-H*0.075+Math.sin(sl*.85)*5;
+    var col=sl%3?"255,214,140":"140,220,255",g=ctx.createRadialGradient(sx,sy,0,sx,sy,7);
+    g.addColorStop(0,"rgba("+col+",.98)");g.addColorStop(.35,"rgba("+col+",.42)");g.addColorStop(1,"rgba("+col+",0)");
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(sx,sy,7,0,7);ctx.fill();}
+  ctx.strokeStyle="rgba(190,205,225,.35)";ctx.lineWidth=1;
+  for(var fn=0;fn<4;fn++){ctx.beginPath();ctx.moveTo(0,horizon-H*0.062+fn*6);ctx.lineTo(W,horizon-H*0.062+fn*6);ctx.stroke();}
   ctx.restore();
-  /* v4053 attract target: pink neon SPOOL CLUB sign + string lights */
-  ctx.save();ctx.font="italic 900 "+Math.max(13,Math.min(26,W*0.032))+"px system-ui";ctx.textAlign="center";
-  ctx.shadowColor="rgba(255,46,166,.95)";ctx.shadowBlur=16;ctx.fillStyle="#ff5fc0";
-  ctx.fillText("SPOOL CLUB",W*0.86,hz-H*0.13);ctx.restore();ctx.textAlign="left";
-  ctx.save();for(var _sl=0;_sl<42;_sl++){var _sx3=W*_sl/42,_sy3=hz-H*0.055+Math.sin(_sl*0.9)*4;
-   var _abc=_sl%3?"255,214,140":"140,220,255",_abg=ctx.createRadialGradient(_sx3,_sy3,0,_sx3,_sy3,5.5);_abg.addColorStop(0,"rgba("+_abc+",.95)");_abg.addColorStop(.35,"rgba("+_abc+",.4)");_abg.addColorStop(1,"rgba("+_abc+",0)");ctx.fillStyle=_abg;ctx.beginPath();ctx.arc(_sx3,_sy3,5.5,0,7);ctx.fill();}ctx.restore(); /* v4389 attract string bulb radial glow */
-  // floodlight pairs receding
-  for(var fp=0;fp<4;fp++){ var ft=fp/3, fy=hz-H*0.30+ft*H*0.19, fxo=W*(0.075+ft*0.30);
-    [-1,1].forEach(function(sd){ var fx=vx+sd*fxo;
-      var cone=ctx.createLinearGradient(fx,fy,vx+sd*W*0.1,H);
-      cone.addColorStop(0,"rgba(255,244,205,.16)"); cone.addColorStop(1,"rgba(255,244,205,0)");
-      ctx.fillStyle=cone; ctx.beginPath(); ctx.moveTo(fx-5,fy); ctx.lineTo(fx+5,fy);
-      ctx.lineTo(vx+sd*W*0.34,H); ctx.lineTo(vx-sd*W*0.02,H); ctx.closePath(); ctx.fill();
-      ctx.strokeStyle="#39445c"; ctx.lineWidth=2.4; ctx.beginPath(); ctx.moveTo(fx,hz+20); ctx.lineTo(fx,fy); ctx.stroke();
-      var _flg2=ctx.createRadialGradient(fx,fy,1,fx,fy,24);_flg2.addColorStop(0,"rgba(255,248,226,.8)");_flg2.addColorStop(1,"rgba(255,244,205,0)");ctx.fillStyle=_flg2;ctx.beginPath();ctx.arc(fx,fy,24,0,7);ctx.fill();for(var r2=0;r2<2;r2++)for(var c2=0;c2<3;c2++){var _ax=fx-6+c2*6,_ay=fy-3+r2*6,_alg=ctx.createRadialGradient(_ax-1,_ay-1,.5,_ax,_ay,3);_alg.addColorStop(0,"#fffdf4");_alg.addColorStop(1,"rgba(255,220,140,.15)");ctx.fillStyle=_alg;ctx.beginPath();ctx.arc(_ax,_ay,3,0,7);ctx.fill();} /* v4365 attract floodlight lens radial */
-    }); }
-  // wet road + rubber + divider
-  var road=ctx.createLinearGradient(0,hz,0,H);
-  road.addColorStop(0,"#232d40"); road.addColorStop(.4,"#161d2b"); road.addColorStop(1,"#0a0e16");
-  quad(vx-roadHalf(hz),hz,vx+roadHalf(hz),hz,vx+roadHalf(H),H,vx-roadHalf(H),H,road);
-  /* v5877 wet neon reflection streaks on attract asphalt */
-  [["255,46,166",-0.62],["55,200,255",-0.30],["245,197,66",0.34],["255,46,166",0.66]].forEach(function(ns){
-    var wg=ctx.createLinearGradient(0,hz,0,H); wg.addColorStop(0,"rgba("+ns[0]+",0)"); wg.addColorStop(1,"rgba("+ns[0]+",.20)");
-    quad(vx+(ns[1]-0.035)*roadHalf(hz),hz,vx+(ns[1]+0.035)*roadHalf(hz),hz,vx+(ns[1]+0.07)*roadHalf(H),H,vx+(ns[1]-0.07)*roadHalf(H),H,wg); });
-  [-1,1].forEach(function(sd){ [-0.17,0.17].forEach(function(lo){ var f=sd*0.5+lo;
-    quad(vx+(f-0.035)*roadHalf(hz),hz,vx+(f+0.035)*roadHalf(hz),hz,vx+(f+0.055)*roadHalf(H),H,vx+(f-0.055)*roadHalf(H),H,"rgba(5,6,9,.55)"); }); });
-  [-0.07,0.07].forEach(function(f){ ctx.strokeStyle="rgba(235,240,248,.5)"; ctx.lineWidth=1.8; ctx.beginPath(); ctx.moveTo(vx+f*roadHalf(hz),hz); ctx.lineTo(vx+f*roadHalf(H),H); ctx.stroke(); }); /* v209 attract inner lane paint */
-  quad(vx-3,hz,vx+3,hz,vx+W*0.03,H,vx-W*0.03,H,"#454e5e");
-  [-1,1].forEach(function(sd){ ctx.strokeStyle="rgba(245,197,66,.9)"; ctx.lineWidth=2.4; ctx.beginPath();
-    ctx.moveTo(vx+sd*3,hz); ctx.lineTo(vx+sd*W*0.03,H); ctx.stroke();
-    ctx.strokeStyle="rgba(235,240,248,.65)"; ctx.beginPath();
-    ctx.moveTo(vx+sd*roadHalf(hz),hz); ctx.lineTo(vx+sd*roadHalf(H),H); ctx.stroke(); });
-  // barrier boards receding
-  [-1,1].forEach(function(sd){ for(var sg=0;sg<5;sg++){ var t0=sg/5,t1=(sg+1)/5;
-    var y0=hz+Math.pow(t0,1.55)*(H-hz), y1=hz+Math.pow(t1,1.55)*(H-hz);
-    var x0=vx+sd*roadHalf(y0), x1=vx+sd*roadHalf(y1), h0=5+t0*30, h1=5+t1*30, out=sd*(6+t0*16);
-    quad(x0,y0-h0,x1,y1-h1,x1+out,y1,x0+out*0.6,y0,sg%2?"rgba(16,20,30,.98)":"rgba(10,12,18,.98)");
-    if(sg%2&&t1>0.5){ ctx.save(); ctx.fillStyle="#eef3fb"; ctx.font="italic 900 "+Math.max(7,13*t1)+"px system-ui";
-      ctx.textAlign="center"; ctx.translate((x0+x1)/2+out*0.4,(y0+y1)/2-(h0+h1)*0.28);
-      ctx.rotate(Math.atan2((y1-h1)-(y0-h0),x1-x0)); if(window.SpoolLogo)SpoolLogo.draw(ctx,0,0,Math.max(7,13*t1)); /* v211 both O turbos attract barrier */ ctx.restore(); ctx.textAlign="left"; }
-  } });
-  // gantry (landscape only; portrait header carries logo/pills)
-  if(H>900){
-  var gw=Math.min(W*0.36,460), gx=vx-gw/2, gy=hz-H*0.14;
-  ctx.fillStyle="#2b3852"; /* i97 attract gantry */ ctx.fillRect(gx,gy,6,hz-gy+8); ctx.fillRect(gx+gw-6,gy,6,hz-gy+8);
-  ctx.fillStyle="rgba(8,11,18,.97)"; ctx.fillRect(gx-5,gy-19,gw+10,21);
-  ctx.strokeStyle="rgba(255,46,166,.95)"; ctx.lineWidth=1.6; ctx.strokeRect(gx-5,gy-19,gw+10,21); /* v4269 gantry pink brand */
-  ctx.textAlign="center"; ctx.font="italic 900 "+Math.max(10,Math.min(17,W*0.024))+"px system-ui";
-  if(window.SpoolLogo)SpoolLogo.draw(ctx,vx,gy-4,Math.max(10,Math.min(17,W*0.024))); /* v211 both O turbos attract gantry */
-  }
-  var t=((now-race.t0)/1000)*race.scale, treeT=1.2, rt=t-treeT;
-  // tree on divider
-  var tx=vx, ty=hz-H*0.085;
-  var _tpg=ctx.createLinearGradient(tx-3,0,tx+3,0);_tpg.addColorStop(0,"#11151f");_tpg.addColorStop(.5,"#3a465e");_tpg.addColorStop(1,"#11151f");ctx.fillStyle=_tpg;ctx.fillRect(tx-1.5,ty-6,3,H*0.085+10); /* v4437 attract tree pole vertical gradient (was horizontal bar) */
-  var _bulb=function(by,lit,col){ var br=Math.max(9,H*0.018); if(lit){ var hg=ctx.createRadialGradient(tx,by,1,tx,by,br*3.2); hg.addColorStop(0,col+"cc"); hg.addColorStop(1,col+"00"); ctx.fillStyle=hg; ctx.beginPath(); ctx.arc(tx,by,br*3.2,0,7); ctx.fill(); var lg=ctx.createRadialGradient(tx-br*.3,by-br*.3,1,tx,by,br); lg.addColorStop(0,"#fffbe8"); lg.addColorStop(.45,col); lg.addColorStop(1,"rgba(0,0,0,.5)"); ctx.fillStyle=lg; } else ctx.fillStyle="#333c4d"; ctx.beginPath(); ctx.arc(tx,by,br,0,7); ctx.fill(); }; /* v4341 attract tree lens halo radial alpha 0 edge */
-  var _tsp=Math.max(24,H*0.042); /* v5877 proper big lit tree housing */
-  ctx.fillStyle="rgba(8,11,18,.92)"; ctx.strokeStyle="rgba(245,197,66,.75)"; ctx.lineWidth=1.6;
-  ctx.beginPath(); ctx.roundRect(tx-Math.max(16,H*0.03),ty-_tsp*0.62,Math.max(32,H*0.06),_tsp*4.3,8); ctx.fill(); ctx.stroke();
-  for(var s=0;s<3;s++) _bulb(ty+s*_tsp,(rt<0&&t>0.3+s*0.3),"#f5c542");
-  _bulb(ty+3*_tsp,rt>=0,"#37d67a");
-  ctx.beginPath(); ctx.arc(tx,ty+4*_tsp,Math.max(9,H*0.018),0,7);
-  ctx.fillStyle="#3a1620"; ctx.fill(); /* v4053 tree red bulb, correct order */
-  // cars rear-chase: depth from real gap, equal at beam
-  var posA=posAt(race.pA,Math.max(0,rt)), posB=posAt(race.pB,Math.max(0,rt));
-  var lead=Math.max(posA.x,posB.x);
-  [{car:race.A,pos:posA,sd:-1},{car:race.B,pos:posB,sd:1}].forEach(function(L){
-    var rel=L.pos.x-lead, depth=Math.max(0.45,Math.min(1,1+rel*0.012));
-    var cw=Math.min(roadHalf(baseY)*(tall?0.82:0.51),W*(tall?0.40:0.24),360)*depth;
-    var cx=vx+L.sd*roadHalf(baseY)*0.5*depth, by=baseY-Math.max(0,-rel)*1.1;
-    var im=imgFor(L.car);
-    var _shg=ctx.createRadialGradient(0,0,1,0,0,cw*0.46);_shg.addColorStop(0,"rgba(0,0,0,.5)");_shg.addColorStop(1,"rgba(0,0,0,0)");ctx.save();ctx.translate(cx,by+3);ctx.scale(1,5/(cw*0.46));ctx.fillStyle=_shg;ctx.beginPath();ctx.arc(0,0,cw*0.46,0,7);ctx.fill();ctx.restore(); /* v4269 attract shadow radial, no hard ellipse */
-    if(im&&im.complete&&im.naturalWidth){
-      var ih=cw*im.naturalHeight/im.naturalWidth*0.82;
-      ctx.save(); ctx.translate(cx,by); if(L.sd>0) ctx.scale(-1,1); ctx.transform(1,0,-0.07,1,0,0);
-      ctx.globalAlpha=.20; ctx.scale(1,-0.36); /* i98 attract reflection */ ctx.drawImage(im,-cw/2,-ih,cw,ih); ctx.restore();
-      /* v4149 attract exhaust BEHIND sprite, base hidden: tapered jet at tailpipe, blue you / orange rival */
-      if(rt>-1.2){var _ek=rt<0?0.7+0.5*Math.abs(Math.sin(now/90+L.sd)):Math.max(.35,1.5-rt*.35);
-       var _ex=cx-L.sd*cw*0.20,_ey=by-ih*0.18 /* v4173 attract tip at 82% sprite height, matches race EXH_TIP */,_el=Math.min(cw*0.34,cw*0.30*_ek),_ew=Math.min(ih*0.20,cw*0.045*_ek); /* v4053 attract exhaust capped, anchored, in-lane */
-       var _eg=ctx.createLinearGradient(_ex,_ey,_ex-L.sd*_el,_ey);
-       if(L.sd<0){_eg.addColorStop(0,"rgba(255,255,255,0)");_eg.addColorStop(.18,"rgba(210,238,255,.98)");_eg.addColorStop(.45,"rgba(140,200,255,.9)");_eg.addColorStop(1,"rgba(70,150,255,0)");}
-       else{_eg.addColorStop(0,"rgba(255,248,225,0)");_eg.addColorStop(.18,"rgba(255,248,225,.98)");_eg.addColorStop(.5,"rgba(255,150,45,.9)");_eg.addColorStop(1,"rgba(255,90,40,0)");}
-       ctx.fillStyle=_eg;ctx.beginPath();ctx.moveTo(_ex,_ey-_ew);
-       ctx.quadraticCurveTo(_ex-L.sd*_el*.55,_ey-_ew*1.5,_ex-L.sd*_el,_ey);
-       ctx.quadraticCurveTo(_ex-L.sd*_el*.55,_ey+_ew*1.5,_ex,_ey+_ew);ctx.quadraticCurveTo(_ex+L.sd*_ew*.9,_ey,_ex,_ey-_ew);ctx.closePath();ctx.fill();} /* v4269 attract jet rounded base overlaps body */
-      ctx.save(); ctx.translate(cx,by); if(L.sd>0) ctx.scale(-1,1); ctx.transform(1,0,-0.07,1,0,0);
-      ctx.drawImage(im,-cw/2,-ih,cw,ih); ctx.restore();
-      if(L.car.id==="hazardcrx"&&rt>-0.5&&rt<3.2){
-        var hk=(rt>0&&rt<2.2)?1.15:0.55, sx2=cx+L.sd*cw*0.30, sy2=by-ih*0.86;
-        for(var s2=0;s2<4;s2++){ var ox2=sx2+(s2-1.5)*cw*0.022, fh2=ih*(0.85+0.5*(0.5+0.5*Math.sin(now/37+s2*1.7)))*hk, bw2=cw*0.027 /* v209 attract Hazard plume smooth */;
-          var hg=ctx.createLinearGradient(0,sy2,0,sy2-fh2);
-          hg.addColorStop(0,"rgba(140,200,255,.95)"); hg.addColorStop(0.3,"rgba(255,140,50,.95)");
-          hg.addColorStop(0.7,"rgba(255,205,80,.85)"); hg.addColorStop(1,"rgba(255,90,40,0)");
-          ctx.fillStyle=hg; ctx.beginPath(); ctx.moveTo(ox2-bw2,sy2);
-          ctx.quadraticCurveTo(ox2-bw2*1.5,sy2-fh2*0.55,ox2-L.sd*cw*0.05*hk,sy2-fh2);
-          ctx.quadraticCurveTo(ox2+bw2*1.5,sy2-fh2*0.55,ox2+bw2,sy2); ctx.closePath(); ctx.fill(); }
-      } /* v4077 attract single tapered jet only, double-flame triangles deleted */
-    }
-    // angular lane plate
-    var pw=tall?Math.min(170,W*0.36):Math.min(300,Math.max(140,Math.min(W*0.42,(W-20)/2))), ph=Math.max(52,Math.min(76,H*0.11));
-    var py=tall?Math.max(330,H*0.40):Math.min(226,H*0.34); /* v5877 plates below pills/checker header */ /* v4053 plates below primary logo header */ /* v4053 minimal attract: plates below logo/event header, never over it */
-    var px2=L.sd<0?6:W-pw-6, right=L.sd>0;
-    ctx.save(); ctx.beginPath();
-    ctx.moveTo(px2+(right?pw:0),py); ctx.lineTo(px2+(right?0:pw-16),py);
-    ctx.lineTo(px2+(right?0:pw),py+ph*0.55); ctx.lineTo(px2+(right?16:pw),py+ph);
-    ctx.lineTo(px2+(right?pw:0),py+ph); ctx.closePath();
-    ctx.fillStyle="rgba(5,8,14,.9)"; ctx.fill();
-    ctx.strokeStyle=right?"#ff7a3c":"#f5c542"; ctx.lineWidth=1.8; ctx.stroke(); ctx.clip();
-    ctx.fillStyle="rgba(255,255,255,.10)"; /* i99 attract plate track */ ctx.fillRect(px2,py+ph-14,pw,14);
-    ctx.fillStyle=right?"#c33d12":"#c9971f";
-    ctx.fillRect(px2,py+ph-14,pw*Math.max(0,Math.min(1,L.pos.x/race.dist)),14);
-    ctx.textAlign=right?"right":"left"; var tx2=right?px2+pw-14:px2+16;
-    ctx.fillStyle="#dfe8f5"; ctx.font="900 9px system-ui"; ctx.fillText(right?"LANE 2":"LANE 1",tx2,py+ph*0.24);
-    ctx.fillStyle="#fff"; ctx.font="900 15px system-ui";
-    ctx.fillText("ET "+Math.max(0,rt).toFixed(3),tx2,py+ph*0.55);
-    ctx.fillStyle="#37c8ff"; ctx.font="900 12px system-ui";
-    ctx.fillText("MPH "+(L.pos.v*2.23694).toFixed(1),tx2,py+ph*0.82);
-    ctx.fillStyle="#0a0d13"; ctx.font="900 9px system-ui";
-    var nm=String(L.car.name||"").toUpperCase();
-    while(nm.length>4&&ctx.measureText(nm).width>pw-30) nm=nm.slice(0,-2)+"\u2026";
-    ctx.fillText(nm,right?px2+pw-16:px2+16,py+ph-3.5);
-    ctx.restore(); ctx.textAlign="left";
+  var crowdTop=horizon-H*0.058,crowdH=H*0.058;
+  ctx.fillStyle="#0d1120";ctx.fillRect(0,crowdTop,W,crowdH);
+  var cols=["#c9a07a","#8a6f57","#5d6b82","#b08968","#7a5a52","#96876b","#ff5fc0","#37c8ff"];
+  for(var i=0;i<520;i++){var cx=((i*47+((i*i*13)%29))%W),cy=crowdTop+4+(((i*61+((i*37)%17))%Math.max(8,crowdH-6)));
+    ctx.globalAlpha=.85;ctx.fillStyle="#1c2436";ctx.fillRect(cx-3,cy+2,6,7);ctx.fillStyle=cols[i%cols.length];ctx.beginPath();ctx.arc(cx,cy,Math.max(2.2,W*0.0022),0,7);ctx.fill();
+    if(i%17===0){ctx.fillStyle="rgba(220,240,255,.95)";ctx.fillRect(cx+3,cy-7,2.4,4);}}
+  ctx.globalAlpha=1;
+  // barrier banners
+  ctx.fillStyle="#11131c";ctx.fillRect(0,horizon,W,H*0.035);
+  ctx.font="italic 900 "+Math.max(11,Math.min(24,W*0.02))+"px system-ui";
+  ctx.fillStyle="#ff5fc0";ctx.fillText("SPOOL CLUB  FULL SEND!",W*0.025,horizon+H*0.026);
+  ctx.textAlign="right";ctx.fillText(W<700?"TWIN TURBO!":"SPOOL CLUB  TWIN TURBO!",W*0.975,horizon+H*0.026);ctx.textAlign="left";
+  // wet asphalt lanes (horizontal, side profile)
+  var roadTop=horizon+H*0.035,roadBot=sceneBot+H*0.015;
+  var road=ctx.createLinearGradient(0,roadTop,0,roadBot);
+  road.addColorStop(0,"#1a2030");road.addColorStop(.45,"#0d1220");road.addColorStop(1,"#05070c");
+  ctx.fillStyle=road;ctx.fillRect(0,roadTop,W,roadBot-roadTop);
+  [["255,46,166",.10],["55,200,255",.32],["245,197,66",.55],["255,120,40",.78],["55,200,255",.93]].forEach(function(ns){
+    var wg=ctx.createLinearGradient(0,roadTop,0,roadBot);wg.addColorStop(0,"rgba("+ns[0]+",.13)");wg.addColorStop(1,"rgba("+ns[0]+",0)");
+    ctx.fillStyle=wg;ctx.fillRect(W*ns[1],roadTop,W*0.009,roadBot-roadTop);});
+  var laneH=(roadBot-roadTop)/2;
+  [roadTop+laneH,roadBot-4].forEach(function(ly){ctx.strokeStyle="rgba(235,240,248,.55)";ctx.lineWidth=2;
+    ctx.setLineDash([26,20]);ctx.beginPath();ctx.moveTo(0,ly);ctx.lineTo(W,ly);ctx.stroke();ctx.setLineDash([]);});
+  // cones
+  [.015,.985].forEach(function(fx){var cx2=W*fx,cy2=roadTop+laneH*0.92;ctx.fillStyle="#ff6a1a";
+    ctx.beginPath();ctx.moveTo(cx2,cy2-22);ctx.lineTo(cx2+11,cy2);ctx.lineTo(cx2-11,cy2);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#fff";ctx.fillRect(cx2-6,cy2-11,12,4);});
+  var t=((now-race.t0)/1000)*race.scale,treeT=1.2,rt=t-treeT;
+  // BIG tree right, housing + 60' board
+  var tx=W*0.795,ty=horizon-Math.max(24,Math.min(42,H*0.045,W*0.055))*4.55,tsp=Math.max(24,Math.min(42,H*0.045,W*0.055)),br=Math.max(11,Math.min(19,H*0.022,W*0.032));
+  ctx.fillStyle="#11151f";ctx.fillRect(tx-5,ty-8,10,roadTop-ty+8);
+  ctx.fillStyle="rgba(8,11,18,.96)";ctx.strokeStyle="rgba(245,197,66,.85)";ctx.lineWidth=2;
+  ctx.beginPath();ctx.roundRect(tx-br*1.7,ty-tsp*.62,br*3.4,tsp*4.45,10);ctx.fill();ctx.stroke();
+  ctx.fillStyle="#0a0d13";ctx.strokeStyle="#f5c542";ctx.beginPath();ctx.roundRect(tx-24,ty-tsp*1.35,48,26,5);ctx.fill();ctx.stroke();
+  ctx.fillStyle="#fff";ctx.font="900 16px system-ui";ctx.textAlign="center";ctx.fillText("60'",tx,ty-tsp*1.35+18);ctx.textAlign="left";
+  var bulb=function(by,lit,col){if(lit){var hg=ctx.createRadialGradient(tx,by,1,tx,by,br*3.4);
+      hg.addColorStop(0,col+"dd");hg.addColorStop(1,col+"00");ctx.fillStyle=hg;ctx.beginPath();ctx.arc(tx,by,br*3.4,0,7);ctx.fill();
+      var lg=ctx.createRadialGradient(tx-br*.3,by-br*.3,1,tx,by,br);lg.addColorStop(0,"#fffbe8");lg.addColorStop(.45,col);lg.addColorStop(1,"rgba(0,0,0,.45)");ctx.fillStyle=lg;}
+    else ctx.fillStyle="#2c3548";ctx.beginPath();ctx.arc(tx,by,br,0,7);ctx.fill();
+    ctx.strokeStyle="rgba(0,0,0,.7)";ctx.stroke();};
+  for(var s2=0;s2<3;s2++)bulb(ty+s2*tsp,(rt<0&&t>0.3+s2*0.3),"#f5c542");
+  bulb(ty+3*tsp,rt>=0,"#37d67a");
+  ctx.beginPath();ctx.arc(tx,ty+4*tsp,br,0,7);ctx.fillStyle="#3a1620";ctx.fill();
+  // two LARGE side-profile machines, far lane then near lane
+  var posA=posAt(race.pA,Math.max(0,rt)),posB=posAt(race.pB,Math.max(0,rt));
+  [{car:race.B,pos:posB,lane:0,hot:"140,200,255"},{car:race.A,pos:posA,lane:1,hot:"255,150,45"}].forEach(function(L){
+    var prog=Math.max(0,Math.min(1,L.pos.x/race.dist));
+    var cw=Math.min(W*(land?0.58:0.86),760),im=imgSide(L.car);
+    var ih=im&&im.naturalWidth?cw*im.naturalHeight/im.naturalWidth:cw*0.32;
+    ih=Math.min(ih,laneH*1.9,H*0.20);cw=Math.min(W*(land?0.70:0.88),ih*(im&&im.naturalWidth?im.naturalWidth/im.naturalHeight:3.1));ih=cw/(im&&im.naturalWidth?im.naturalWidth/im.naturalHeight:3.1);
+    var shake=rt<0?Math.sin(now/38+L.lane*2)*1.6:0;
+    var x=W*0.08+prog*W*0.26+shake,base=roadTop+laneH*(L.lane+0.92);
+    // wet reflection + shadow
+    ctx.save();ctx.globalAlpha=.28;ctx.translate(x,base+4);ctx.scale(1,-0.42);
+    if(im&&im.complete&&im.naturalWidth)ctx.drawImage(im,0,-ih,cw,ih);ctx.restore();
+    ctx.save();ctx.fillStyle="rgba(0,0,0,.55)";ctx.beginPath();ctx.ellipse(x+cw/2,base+3,cw*.46,7,0,0,7);ctx.fill();ctx.restore();
+    // exhaust fire behind rear (left), anchored, lane-contained
+    var ek=rt<0?0.85+0.45*Math.abs(Math.sin(now/85+L.lane)):Math.max(.4,1.55-rt*.32);
+    var ex=x+cw*0.18,ey=base-ih*0.22,el=cw*0.34*Math.min(ek,1.15),ew=ih*0.16*Math.min(ek,1.15);
+    var eg=ctx.createLinearGradient(ex-el,ey,ex,ey);
+    eg.addColorStop(0,"rgba(255,90,40,0)");eg.addColorStop(.45,"rgba("+L.hot+",.75)");eg.addColorStop(.8,"rgba(255,205,90,.98)");eg.addColorStop(1,"rgba(255,255,240,.98)");
+    ctx.fillStyle=eg;ctx.beginPath();ctx.moveTo(ex,ey-ew);
+    ctx.quadraticCurveTo(ex-el*.55,ey-ew*1.7,ex-el,ey);
+    ctx.quadraticCurveTo(ex-el*.55,ey+ew*1.7,ex,ey+ew);ctx.closePath();ctx.fill();
+    ctx.fillStyle="rgba(220,235,255,.35)";ctx.beginPath();ctx.ellipse(ex-el*.72,ey-ew*.4,el*.30,ew*.85,0,0,7);ctx.fill();
+    if(im&&im.complete&&im.naturalWidth){ctx.save();ctx.shadowColor="rgba(0,0,0,.8)";ctx.shadowBlur=14;
+      ctx.drawImage(im,x,base-ih,cw,ih);ctx.restore();}
   });
   var done = rt>=Math.max(race.pA.et,race.pB.et)+0.4;
   if(done){
