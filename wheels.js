@@ -144,7 +144,7 @@ function bake(car,e,img,iw,ih){
     if(r>0.995)continue;
     var o=(j*bw+i)*4,R=bp[o],G=bp[o+1],B=bp[o+2];
     var mx=Math.max(R,G,B),mn=Math.min(R,G,B),sat=mx-mn;
-    if(r>0.72&&v<-0.18&&sat>78)continue; /* v9405 fender paint only (saturated); bright chrome rim lip punched, was white arch ring */
+    if(r>0.72&&v<-0.18&&sat>78)continue; /* v9429 fender paint only (saturated); bright chrome rim lip punched, was white arch ring */
     if(r>0.86){bp[o]=11;bp[o+1]=12;bp[o+2]=14;bp[o+3]=255;}else bp[o+3]=0; /* v8781 arch backfill ring #0b0c0e, center open for wheel (full fill hid wheels) */
    }
   });
@@ -163,6 +163,10 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
  var bk=bake(car,e,img,iw,ih); if(!bk)return false;
  st=st||{};
  var mph=Math.max(0,st.mph||0),burn=!!st.burnout,dt=Math.min(.05,st.dt||.016);
+ /* v9429 OWNER: before movement NO wheel overlay at all. Parked/staging
+    (mph<1.5, no burnout) returns false -> caller draws ORIGINAL sprite,
+    wheels untouched. Procedural exists only buried under FX in motion. */
+ if(mph<1.5&&!burn){window.__comicCover={mph:0,parked:true,original:true};return false;}
  var key=st.lane||'you'; if(!ang[key])ang[key]={}; if(!heat[key])heat[key]={};
  if(!smoke[key])smoke[key]=[];
  var bw2=Math.max(.01,box[2]-box[0]),bh2=Math.max(.01,box[3]-box[1]);
@@ -234,7 +238,7 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
   g.strokeStyle='rgba(0,0,0,0.55)';g.lineWidth=Math.max(1,rx*0.05);
   g.beginPath();g.arc(0,0,rx*0.80,0,7);g.stroke(); /* sidewall/rim separation groove */
   g.restore();
-  /* v9405 procedural tire only: baked scanline strips DELETED (they carried the chrome-donut rim under the blur) */
+  /* v9429 procedural tire only: baked scanline strips DELETED (they carried the chrome-donut rim under the blur) */
   /* wrinkle ripple: driven tire under launch torque, sinusoidal sidewall */
   if(drv&&wrinkle>0.25&&mph<45){g.save();g.translate(cx,cy+ry*(1-sq));g.scale(bulge,sq);
    g.strokeStyle='rgba(190,200,215,'+(0.28*wrinkle)+')';g.lineWidth=Math.max(1,rx*0.03);
@@ -271,7 +275,7 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
    if(streak<=0.02)paint(_wk.rim,1,a);
    else for(var _bi=-4;_bi<=4;_bi++)paint(_wk.rim,_bi===0?(1-0.62*streak):streak*(0.24-0.028*Math.abs(_bi)),a+_bi/4*1.5*streak/2);
   }else{
-   /* v9405 OWNER-APPROVED PROCEDURAL WHEEL REPLACEMENT (Dec17 10:17-10:18
+   /* v9429 OWNER-APPROVED PROCEDURAL WHEEL REPLACEMENT (Dec17 10:17-10:18
       phone: chrome donut/bullseye, spoke mush). Arch shadow punched,
       procedural dark tire, 0-20 clean 5-spoke gunmetal (never chrome),
       20+ radial metallic disc: highlight fan + barrel, spokes gone. */
@@ -301,7 +305,7 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
    if(discT>0.02){ /* 20+ radial metallic disc + highlight fan */
     g.save();g.globalAlpha=discT;
     var dg=g.createRadialGradient(-rimR*0.35,-rimR*0.4,rimR*0.05,0,0,rimR);
-    dg.addColorStop(0,'#646c78');dg.addColorStop(0.35,'#3d434d');dg.addColorStop(0.7,'#20242b');dg.addColorStop(0.92,'#3a404a');dg.addColorStop(1,'#14171c');
+    dg.addColorStop(0,'#232833');dg.addColorStop(0.35,'#12161d');dg.addColorStop(0.7,'#090c11');dg.addColorStop(0.92,'#171d27');dg.addColorStop(1,'#05070a'); /* v9429 gray disc DELETED: near-black comic core, FX covers it */
     g.fillStyle=dg;g.beginPath();g.arc(0,0,rimR*0.99,0,7);g.fill();
     g.rotate(dir*a*0.55);
     for(var fi=0;fi<18;fi++){var fa=fi/18*Math.PI*2;
@@ -332,7 +336,7 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
     g.restore();
    }
    /* lip + hub always, muted */
-   g.strokeStyle='rgba(150,160,175,0.75)';g.lineWidth=Math.max(1.2,rimR*0.045);
+   g.strokeStyle='rgba(90,105,128,0.55)';g.lineWidth=Math.max(1.2,rimR*0.045);
    g.beginPath();g.arc(0,0,rimR*0.985,0,7);g.stroke();
    g.strokeStyle='rgba(0,0,0,0.55)';g.lineWidth=Math.max(1,rimR*0.03);
    g.beginPath();g.arc(0,0,rimR*0.93,0,7);g.stroke();
@@ -363,6 +367,81 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
  /* baked body over the wheels: fender arch covers tire top, as built */
  var sx=box[0]*bk.body.width,sy=box[1]*bk.body.height;
  g.drawImage(bk.body,sx,sy,bw2*bk.body.width,bh2*bk.body.height,-w/2,-h,w,h);
+
+ /* v9429 OWNER COMIC FX WHEEL COVER (Dec17): wheels buried, not displayed.
+    0-15 static clean / burnout smoke bury; 15-75 opaque comic plumes+
+    ribbons cover wells; 75+ manga speed bands/underglow/shockwave wash.
+    RWD rear wall+sparks, front wind; AWD twin vortex; FWD front wake. */
+ (function(){var now=performance.now()*0.001,red=st.reduced?0.45:1;
+  function sm(a,b,x){var t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);}
+  var mid=sm(2,10,mph)*(1-sm(72,88,mph)) /* cover from launch, procedural never naked */,hi=sm(70,88,mph);
+  function puff(x,y,r,al,ink){var pg=g.createRadialGradient(x-r*.25,y-r*.3,r*.1,x,y,r);
+   pg.addColorStop(0,'rgba(245,249,255,'+al+')');pg.addColorStop(.55,'rgba(203,216,232,'+(al*.92)+')');
+   pg.addColorStop(.85,'rgba(148,166,190,'+(al*.75)+')');pg.addColorStop(1,'rgba(148,166,190,0)');
+   g.fillStyle=pg;g.beginPath();g.ellipse(x,y,r*1.25,r*.78,0,0,7);g.fill();
+   if(ink){g.strokeStyle='rgba(10,14,22,'+(al*.35)+')';g.lineWidth=Math.max(1.2,r*.045);
+    g.beginPath();g.ellipse(x,y,r*1.18,r*.72,0,Math.PI*.15,Math.PI*1.05);g.stroke();}}
+  function plume(W,al,scale){ /* opaque wall covering lower 75% of well, trailing back */
+   for(var i=0;i<9;i++){var t=i/8,ph=Math.sin(now*7+i*2.4+W.idx*5)*W.ry*.07;
+    puff(W.cx-W.rx*(0.05+t*2.0*scale),W.cy+W.ry*(0.72-t*0.95)+ph,W.rx*(0.70-t*0.22),al*(1-t*.30),i%2===0);}
+   for(var i2=0;i2<6;i2++)puff(W.cx+W.rx*(0.55-i2*.28),W.cy+W.ry*(0.68-i2*.26),W.rx*.58,al*.95,i2%2===1);puff(W.cx,W.cy-W.ry*.15,W.rx*.66,al,true);puff(W.cx-W.rx*.35,W.cy+W.ry*.25,W.rx*.72,al,false);
+   /* thick comic ribbons */
+   g.save();g.lineCap='round';
+   for(var rI=0;rI<4;rI++){var y0=W.cy+W.ry*(0.15+rI*.24),len=W.rx*(2.4+rI*.5);
+    var lg=g.createLinearGradient(W.cx-len,0,W.cx+W.rx*.6,0);
+    lg.addColorStop(0,'rgba(190,215,240,0)');lg.addColorStop(.6,'rgba(225,238,252,'+(al*.55)+')');lg.addColorStop(1,'rgba(255,255,255,'+(al*.8)+')');
+    g.strokeStyle=lg;g.lineWidth=Math.max(2,W.rx*(.16-rI*.025));
+    g.beginPath();g.moveTo(W.cx-len,y0+Math.sin(now*9+rI*2)*3);
+    g.quadraticCurveTo(W.cx-len*.4,y0-4,W.cx+W.rx*.55,y0);g.stroke();}
+   g.restore();}
+  function wind(W,al){g.save();g.lineCap='round';
+   for(var i=0;i<6;i++){var y0=W.cy-W.ry*.55+i*W.ry*.22,len=W.rx*(2.2+((i*37)%3)*.7);
+    var lg=g.createLinearGradient(W.cx-len,0,W.cx+W.rx,0);
+    lg.addColorStop(0,'rgba(0,240,255,0)');lg.addColorStop(.7,'rgba(160,240,255,'+(al*.5)+')');lg.addColorStop(1,'rgba(255,255,255,'+(al*.75)+')');
+    g.strokeStyle=lg;g.lineWidth=Math.max(1.4,W.rx*.045);
+    g.beginPath();g.moveTo(W.cx-len,y0);g.lineTo(W.cx+W.rx*.9,y0-2);g.stroke();}
+   g.restore();}
+  function sparks(W,al){g.save();g.lineCap='round';
+   for(var i=0;i<14;i++){var sd=Math.sin(i*127.1+Math.floor(now*14)*39.7+W.idx*17)*.5+.5;
+    var x0=W.cx-W.rx*(.4+sd*1.8),y0=W.cy+W.ry*(.75-sd*.5);
+    g.strokeStyle=i%3?'rgba(255,190,60,'+(al*.9)+')':'rgba(255,240,180,'+al+')';
+    g.lineWidth=Math.max(1.2,W.rx*.03);g.beginPath();g.moveTo(x0,y0);g.lineTo(x0-W.rx*.35,y0+W.ry*.08);g.stroke();}
+   g.restore();}
+  function vortex(W,al){g.save();g.lineCap='round';
+   for(var i=0;i<3;i++){g.strokeStyle='rgba(210,235,255,'+(al*(.65-i*.15))+')';
+    g.lineWidth=Math.max(2,W.rx*(.13-i*.03));
+    g.beginPath();g.arc(W.cx,W.cy,W.rx*(.95-i*.18),now*9+i*2.1,now*9+i*2.1+3.6);g.stroke();}
+   g.restore();}
+  _velWheels.forEach(function(W){
+   if(burn&&W.drv)plume(W,0.96*red,0.8); /* burnout bury even at 0 */
+   if(mid>0.02){var al=mid*red;
+    if(e.d==='awd'){plume(W,al*.92,1);vortex(W,al);}
+    else if(W.drv){plume(W,al,1.15);if(e.d==='rwd')sparks(W,al);} /* FWD front wake = plume */
+    else wind(W,al);}
+   if(hi>0.02){var al2=hi*red;
+    /* underglow wash */
+    var ug=g.createRadialGradient(W.cx,W.cy+W.ry*.85,0,W.cx,W.cy+W.ry*.85,W.rx*1.9);
+    ug.addColorStop(0,'rgba(0,240,255,'+(al2*.5)+')');ug.addColorStop(.55,'rgba(255,46,166,'+(al2*.28)+')');ug.addColorStop(1,'rgba(255,46,166,0)');
+    g.fillStyle=ug;g.beginPath();g.ellipse(W.cx,W.cy+W.ry*.85,W.rx*1.9,W.ry*.42,0,0,7);g.fill();
+    if(W.drv||e.d==='awd')plume(W,al2*.75,1.3);else wind(W,al2);
+    /* manga speed bands slicing the whole wheel */
+    g.save();
+    var cols=['255,255,255','0,240,255','255,46,166','255,210,63'];
+    for(var bi=0;bi<7;bi++){var by=W.cy-W.ry*.85+bi*W.ry*.28+Math.sin(now*16+bi*2.7+W.idx)*2;
+     var bl=W.rx*(3.2+((bi*53)%4)*.8),bx=W.cx+W.rx*1.05;
+     var bg2=g.createLinearGradient(bx-bl,0,bx,0),c=cols[bi%4];
+     bg2.addColorStop(0,'rgba('+c+',0)');bg2.addColorStop(.55,'rgba('+c+','+(al2*.55)+')');bg2.addColorStop(1,'rgba('+c+','+(al2*.95)+')');
+     g.fillStyle=bg2;g.beginPath();
+     g.moveTo(bx-bl,by);g.lineTo(bx,by-W.ry*.055);g.lineTo(bx,by+W.ry*.055);g.closePath();g.fill();}
+    g.restore();
+    /* shockwave ring */
+    var sw=((now*1.6+W.idx*.5)%1);
+    g.save();g.strokeStyle='rgba(255,255,255,'+(al2*(1-sw)*.8)+')';
+    g.lineWidth=Math.max(1.5,W.rx*.06*(1-sw)+1);
+    g.beginPath();g.ellipse(W.cx,W.cy,W.rx*(.7+sw*1.5),W.ry*(.7+sw*1.1),0,Math.PI*.65,Math.PI*1.75);g.stroke();g.restore(); /* arc only, never full ring */
+   }});
+  window.__comicCover={mph:Math.round(mph),mid:+mid.toFixed(2),hi:+hi.toFixed(2),drv:e.d,burn:burn};
+ })();
  /* v9237 HEAT HAZE: wavy translucent columns rising off DRIVEN contact
     patches under load (burnout/launch/<70mph), reduced-motion scaled */
  (function(){if(st.reduced)return;

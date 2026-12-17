@@ -528,7 +528,7 @@ body.race-live #drag-body{position:relative!important;grid-template-columns:1fr!
 body.race-live #drag-call{position:absolute!important;top:6px;left:50%;transform:translateX(-50%);z-index:9;width:min(46%,520px);pointer-events:none;text-shadow:0 2px 8px #000}
 body.race-live #drag-scene{grid-area:scene}
 body.race-live #drag-progress{grid-area:progress;height:14px!important;margin:0 8px!important}
-body.race-live #global-back,body.race-fs #global-back{top:44%!important} /* v9405 BACK mid-left clear lanes/continue */
+body.race-live #global-back,body.race-fs #global-back{top:44%!important} /* v9429 BACK mid-left clear lanes/continue */
 body.race-live #drag-clock,body.race-live #drag-gap{white-space:nowrap!important;font-size:11px!important} /* v8877 dash text never wraps/clips */ /* v8877 BACK clear of LANE plates + taunt */
 body.race-live #drag-dash{display:flex!important;min-width:118px;overflow:visible!important;white-space:nowrap;position:absolute!important;right:10px;bottom:calc(var(--cab-h) + 54px); /* v9069 telemetry raised 8px clear of deck bezel */ /* v8877 MPH never clipped behind rpm/UP-DOWN */z-index:9;padding:2px 10px!important;gap:6px!important;background:rgba(8,11,18,.72)!important;border-color:rgba(245,197,66,.45)!important;border-radius:8px!important}
 body.race-live #drag-dash svg{width:44px!important}
@@ -1590,7 +1590,7 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
 </div>
 <script src="logo.js?v=6861"></script>
 <script src="cars.js?v=9045"></script>
-<script src="physics.js?v=7317"></script><script src="wheels.js?v=9405"></script><script src="hazardfx.js?v=8877"></script><script src="juice.js?v=9141"></script>
+<script src="physics.js?v=7317"></script><script src="wheels.js?v=9429"></script><script src="hazardfx.js?v=8877"></script><script src="juice.js?v=9141"></script>
 <script src="arcade.js?v=6549"></script>
 <script>
 (function(){
@@ -2704,7 +2704,7 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
   /* v190 REAR-CHASE: rear 3/4 art per machine (art/rear/<id>.webp, generated
      from owner art/specs/colors, magenta-keyed transparent). Race view uses
      rear art when loaded; side art is the instant fallback, never empty lane. */
-  function cvRearSrc(car){ return "art/rear/"+car.id+".webp?v=9405"; }
+  function cvRearSrc(car){ return "art/rear/"+car.id+".webp?v=9429"; }
   function cvRearImg(car){ var im=cvImg(cvRearSrc(car)); return (im.complete&&im.naturalWidth)?im:null; }
   // Paint: hue-rotate ONLY saturated pixels of the car's own art — tires,
   // glass, black trim and the original wheels are never touched.
@@ -4978,7 +4978,7 @@ document.addEventListener("DOMContentLoaded", function(){
 </script>
 <script src="cloudsave.js?v=5517"></script>
 <script src="leaderboard.js?v=7461"></script>
-<script src="attract.js?v=9405"></script>
+<script src="attract.js?v=9429"></script>
 <script src="polish.js?v=9333"></script>
 <script src="racefs.js?v=7533"></script>
 <script src="xbox.js?v=8685"></script>
@@ -4996,8 +4996,8 @@ window.__spoolLoadCycles=load;
 if("requestIdleCallback" in window)requestIdleCallback(load,{timeout:2500});else setTimeout(load,1800);
 })();
 </script>
-<script src="showroom.js?v=9405"></script>
-<script src="qr.js?v=6261"></script><script src="phonejoin.js?v=9405"></script><script src="nav.js?v=9405"></script>
+<script src="showroom.js?v=9429"></script>
+<script src="qr.js?v=6261"></script><script src="phonejoin.js?v=9429"></script><script src="nav.js?v=9429"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */
 (function(){
 "use strict";

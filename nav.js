@@ -34,7 +34,7 @@ var css=document.createElement("style");css.textContent=
 "#global-back:active{transform:scale(.96)}"+
 "#global-back::before{content:'';display:inline-block;margin-right:8px;border:6px solid transparent;border-right:9px solid #37c8ff;border-left:0;vertical-align:-1px}"+ /* CSS arrow: glyph fonts drop the triangle on some phones */
 "body.race-live #global-back,body.race-running #global-back,body.race-fs #global-back,body.race-result #global-back,body.attract-on #global-back{min-height:40px;min-width:0;padding:7px 11px;font-size:13px;background:rgba(10,18,36,.78)}"+
-"body.race-live #global-back,body.race-running #global-back,body.race-fs #global-back{top:44%}body.race-result #global-back{top:calc(env(safe-area-inset-top,0px) + 64px)} /* v9405 BACK clear of lane plates + continue */"+ /* below lane plates + taunt banner, over crowd: never covers ET/MPH or lanes */
+"body.race-live #global-back,body.race-running #global-back,body.race-fs #global-back{top:44%}body.race-result #global-back{top:calc(env(safe-area-inset-top,0px) + 64px)} /* v9429 BACK clear of lane plates + continue */"+ /* below lane plates + taunt banner, over crowd: never covers ET/MPH or lanes */
 "body:has(#intro:not(.gone)) #global-back{display:none!important}"+ /* press-start is the front door; nowhere behind it */
 "@media(max-width:520px){#global-back{min-width:96px;font-size:14px}}";
 document.head.appendChild(css);

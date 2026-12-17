@@ -1,0 +1,11 @@
+const fs=require('fs');let p=0,f=0;const ok=(n,c)=>{c?p++:f++;console.log((c?'PASS':'FAIL')+' '+n)};
+const wh=fs.readFileSync('wheels.js','utf8'),idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
+ok('sw v9429',sw.includes('spoolclub-v9429'));
+ok('wheels cache',idx.includes('wheels.js?v=9429'));
+ok('parked original gate',wh.includes('before movement NO wheel overlay')&&wh.includes('parked:true,original:true'));
+ok('comic cover',wh.includes('COMIC FX WHEEL COVER')&&wh.includes('manga speed bands'));
+ok('drivetrain variants',wh.includes('twin vortex')||wh.includes('vortex(W,al)'));
+ok('gray disc deleted',wh.includes('gray disc DELETED')&&!wh.includes("'#646c78'"));
+ok('cover from launch',wh.includes('cover from launch, procedural never naked'));
+ok('burnout bury',wh.includes('burnout bury even at 0'));
+console.log(p+'/'+(p+f));process.exit(f?1:0);

@@ -248,7 +248,7 @@ function build(){
    '#attract-video{display:none!important}'+
    '#attract[data-beat="2"] #attract-foot,#attract[data-beat="4"] #attract-foot{opacity:1!important;transform:none!important}'+
    '#attract[data-beat="4"] #attract-slide{display:none!important}'+
-   'body.attract-on #global-back{display:none!important}'+ /* v9333 tap is the exit, no BACK over attract */'body.attract-on #p2join-card.p2-collapsed{top:calc(10px + env(safe-area-inset-top))!important;bottom:auto!important;left:auto!important;right:8px!important}'+ /* v9381 pill docked top-right corner, never over BEAT THE CREW */'#attract[data-beat="2"] #attract-night,#attract[data-beat="4"] #attract-night{display:none!important}'+ /* v9381 night pill yields corner to CHALLENGER */'/* v9405 pill header-docked all beats */'+'#attract[data-beat="1"] .attract-pills{display:none!important}'+
+   'body.attract-on #global-back{display:none!important}'+ /* v9333 tap is the exit, no BACK over attract */'body.attract-on #p2join-card.p2-collapsed{top:calc(10px + env(safe-area-inset-top))!important;bottom:auto!important;left:auto!important;right:8px!important}'+ /* v9381 pill docked top-right corner, never over BEAT THE CREW */'#attract[data-beat="2"] #attract-night,#attract[data-beat="4"] #attract-night{display:none!important}'+ /* v9381 night pill yields corner to CHALLENGER */'/* v9429 pill header-docked all beats */'+'#attract[data-beat="1"] .attract-pills{display:none!important}'+
    '@media (orientation:portrait){#attract[data-beat="2"] #attract-logo img,#attract[data-beat="4"] #attract-logo img{width:34vw;max-height:12dvh}}';
   root.appendChild(_bs);
   document.body.appendChild(root);
