@@ -1,0 +1,11 @@
+const fs=require('fs');let p=0,f=0;const ok=(n,c)=>{c?p++:f++;console.log((c?'PASS':'FAIL')+' '+n)};
+const wh=fs.readFileSync('wheels.js','utf8'),idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
+ok('sw v9453',sw.includes('spoolclub-v9453'));
+ok('wheels cache',idx.includes('wheels.js?v=9453'));
+ok('extraction ripped',wh.includes('EXTRACTION/OVERLAY RIPPED')&&!wh.includes('function bake')&&!wh.includes('5-spoke')&&!wh.includes('getImageData'));
+ok('untouched sprite always',wh.includes('UNTOUCHED SPRITE, always'));
+ok('parked original',wh.includes('parked:true,original:true,extraction:false'));
+ok('fx only motion',wh.includes('manga')&&wh.includes('plume(W'));
+ok('drivetrain',wh.includes('vortex(W,al)')&&wh.includes('sparks(W,al)')&&wh.includes('wind(W,al)'));
+ok('small file',wh.split('\n').length<130);
+console.log(p+'/'+(p+f));process.exit(f?1:0);
