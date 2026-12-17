@@ -13,8 +13,8 @@ var KIOSK = qs.get("kiosk") === "1" || ATTRACT_Q;
 var IDLE_MS = ATTRACT_Q ? 0 : (KIOSK ? 4000 : 60000); // v168 ?attract=1 autoplays immediately; website 60s, kiosk 4s
 var REARM_MS = qs.get("kiosk") === "1" ? 4000 : 60000; // after an exit tap, never instantly re-trap the player
 var SLIDE_MS = 7000;                     // legacy slide dwell (superseded by loop)
-var LOOP_MS = 16000, BEAT_MS = 4000;     // v6693 storyboard blueprint: 16s loop, 4 beats x 4s
-function beatAt(ms){ return Math.min(4, Math.floor(((ms%LOOP_MS)+LOOP_MS)%LOOP_MS/BEAT_MS)+1); }
+var LOOP_MS = 20000, BEAT_MS = 4000;     // v9765: 20s loop, 5 beats x 4s (v6693 16s/4-beat + hero showcase beat)
+function beatAt(ms){ return Math.min(5, Math.floor(((ms%LOOP_MS)+LOOP_MS)%LOOP_MS/BEAT_MS)+1); }
 var DIST = {"8":201.17,"4":402.34,"2":804.67,"1":1609.34};
 var DIST_LAB = {"8":"1/8 MILE","4":"1/4 MILE","2":"1/2 MILE","1":"1 MILE"};
 
@@ -22,7 +22,26 @@ var DIST_LAB = {"8":"1/8 MILE","4":"1/4 MILE","2":"1/2 MILE","1":"1 MILE"};
 var CARD = [ /* v9333 Canvas2D attract demo: Hazard vs Stormarc, Roadster flyby beat 3 */
   {a:"hazardcrx", b:"stormarc", d:"4", title:"HAZARD vs STORMARC", sub:"AWD zoomies vs twin-arc plasma, quarter mile"}
 ];
-var BEAT_NAMES=["","title","demo","flyby","rival-split"]; /* v9333 4-beat state machine */
+var BEAT_NAMES=["","title","demo","flyby","rival-split","heroes"]; /* v9765 5-beat state machine (heroes appended, beats 1-4 untouched) */
+
+/* v9765 HERO SHOWCASE (Style Pass step 1): the five Dec 17 hero renders as
+   attract cards. Generic archetype captions only — no real model names.
+   Accent colors strictly from the locked palette. */
+var HEROES=[
+ {img:"art/heroes/hero-fwd-hatch.webp?v=9765", name:"FWD HOT HATCH", sub:"FRONT-DRIVE FURY", c:"#00f0ff"},
+ {img:"art/heroes/hero-rwd-muscle.webp?v=9765", name:"RWD MUSCLE", sub:"REAR-DRIVE THUNDER", c:"#f5b841"},
+ {img:"art/heroes/hero-topfuel.webp?v=9765", name:"TOP FUEL", sub:"NITRO AT FULL SEND", c:"#ff1e8a"},
+ {img:"art/heroes/hero-c8-rwd.webp?v=9765", name:"MID-ENGINE RWD", sub:"REAR-BIASED STORM", c:"#ff1e8a"},
+ {img:"art/heroes/hero-c8-awd.webp?v=9765", name:"MID-ENGINE AWD", sub:"TWIN-VORTEX LAUNCH", c:"#00f0ff"}
+];
+var HERO_MS=800; /* per-card dwell inside the 4s heroes beat */
+function heroCardAt(bt){ if(REDUCED) return 0; var n=Math.floor(bt/HERO_MS)%HEROES.length; return n<0?n+HEROES.length:n; }
+/* v9765 ROADSTER ROLL BAKE: 12 frames, roll spans q 0.12..0.88 of the flyby
+   beat (frame 3 = roof pass, 6 = inverted flank, 9 = underside pass). */
+var ROLL_N=12, ROLL_SRC=[];
+for(var _ri=0;_ri<ROLL_N;_ri++) ROLL_SRC.push("art/attract/roll/roll-"+("0"+_ri).slice(-2)+".webp?v=9765");
+function rollFrameAt(q){ if(REDUCED) return 0; if(q<=0.12||q>=0.88) return 0;
+  return Math.min(ROLL_N-1, Math.floor(((q-0.12)/0.76)*ROLL_N)); }
 
 function esc(s){ return String(s==null?"":s).replace(/[&<>\"']/g,function(ch){
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]; }); }
@@ -234,6 +253,7 @@ function build(){
    '#attract[data-beat="2"] .attract-pills,#attract[data-beat="2"] #attract-checker,#attract[data-beat="4"] .attract-pills,#attract[data-beat="4"] #attract-checker{opacity:0;transform:translateY(-14px)}'+
    '#attract[data-beat="2"] #attract-foot{opacity:0;transform:translateY(30px)}'+
    '#attract[data-beat="3"] #attract-head,#attract[data-beat="3"] #attract-foot,#attract[data-beat="3"] #attract-phase{opacity:0!important}'+
+   '#attract[data-beat="5"] #attract-head,#attract[data-beat="5"] #attract-foot,#attract[data-beat="5"] #attract-phase{opacity:0!important}'+ /* v9765 heroes beat: full-screen cards */
    '#attract[data-beat="4"] #attract-slide{display:flex!important;justify-content:flex-end;align-items:center;padding:9vh 2vw 23vh;background:transparent!important;pointer-events:none}'+
    '@media (orientation:portrait){#attract[data-beat="1"] #attract-logo img{width:94vw;max-height:36dvh}'+
    '#attract[data-beat="1"] .attract-pills{left:3vw;bottom:15vh;width:94vw}'+
@@ -393,8 +413,11 @@ function imgAngle(car,view){ /* v6741 3D cinematic 3/4 art, never side profile *
   if(!imgCache[src]){ var im=new Image(); im.src=src; imgCache[src]=im; }
   var im=imgCache[src]; return (im.complete&&im.naturalWidth)?im:null;
 }
+function imgSrc(src){ if(!imgCache[src]){ var im=new Image(); im.src=src; imgCache[src]=im; } return imgCache[src]; }
 function preloadCard(){ var m=CARD[cardIdx%CARD.length]; var a=byId(m.a),b=byId(m.b); if(a)imgSide(a); if(b)imgSide(b);
   var r=byId("roadster2"); if(r)imgSide(r);
+  HEROES.forEach(function(h){ imgSrc(h.img); }); ROLL_SRC.forEach(function(s){ imgSrc(s); }); /* v9765 */
+  imgSrc("art/logo-primary-alpha.webp");
   ["mia","dex","ricky"].forEach(function(n){ var src="art/crew/"+n+".webp"; if(!imgCache[src]){var im=new Image();im.src=src;imgCache[src]=im;} }); } /* v9333 */ /* v3421 preload next matchup only, not all 16 cars */
 function nextRace(){
   if(state==="off" && !root) return;
@@ -760,11 +783,23 @@ function drawFlyby(now,bt){
     ctx.strokeStyle=jg;ctx.lineWidth=7;ctx.shadowColor="rgba(80,170,255,.9)";ctx.shadowBlur=16;
     ctx.beginPath();ctx.moveTo(cx-cw*0.30,jy);ctx.lineTo(cx-cw*0.30-jl,jy+(j-1.5)*7);ctx.stroke();}
   ctx.restore();
-  ctx.save();ctx.translate(cx,cy);
-  if(!REDUCED){var _rc=Math.cos(q*Math.PI*2);ctx.scale(1,(_rc<0?-1:1)*(0.55+0.45*Math.abs(_rc)));} /* barrel roll, never flattened */
-  ctx.translate(-cx,-cy);
-  drawCarAt(car,cx,cy+cw*0.12,cw,184,{nitro:true,lane:"attR"},"140,200,255",true);
-  ctx.restore();
+  /* v9765 ground shadow: planted on the track plane (far lane line), shrinks
+     and fades as the car lifts on its arc — the separation sells the height */
+  var lift=Math.sin(q*Math.PI), shW=cw*0.82*(1-0.42*lift), shY=H*0.868;
+  ctx.save();ctx.globalAlpha=0.52-0.30*lift;
+  ctx.fillStyle="#000";ctx.beginPath();ctx.ellipse(cx,shY,shW/2,Math.max(5,shW*0.055),0,0,7);ctx.fill();ctx.restore();
+  /* v9765 BAKED BARREL ROLL: 12-frame sequence replaces the flat 2D scale
+     trick — side / roof pass / inverted flank / underside pass / side,
+     squash + shade + smear baked in (diag/make-v9765-art.py). Falls back to
+     the live sprite until the frames land so the flyby never blanks. */
+  var _rf=imgSrc(ROLL_SRC[rollFrameAt(q)]), baseY=cy+cw*0.12;
+  if(_rf.complete&&_rf.naturalWidth){
+    var fh=cw*_rf.naturalHeight/_rf.naturalWidth;
+    ctx.save();ctx.shadowColor="rgba(120,200,255,.55)";ctx.shadowBlur=18;
+    ctx.drawImage(_rf,cx-cw/2,baseY-fh,cw,fh);ctx.restore();
+  } else {
+    drawCarAt(car,cx,baseY,cw,184,{nitro:true,lane:"attR"},"140,200,255",true);
+  }
   comicCallout("SONIC BOOM!",W/2,H*0.20,"#00f0ff",Math.min(1.05,W/400),Math.min(1,bt/450));
   ctx.save();ctx.textAlign="center";ctx.font="900 italic "+Math.max(15,Math.min(24,W*0.045))+"px system-ui";
   ctx.shadowBlur=16;ctx.shadowColor="rgba(80,170,255,.9)";ctx.fillStyle="#dff2ff";
@@ -809,9 +844,58 @@ function drawRivalSplit(now,bt){
   var ph=el("attract-phase"); if(ph)ph.style.opacity="0";
 }
 
+function drawHeroes(now,bt){
+  var s=cvSetup(),W=s.W,H=s.H;
+  var g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,"#05070f");g.addColorStop(.55,"#0b0e17");g.addColorStop(1,"#05070f");
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  for(var i=0;i<90;i++){ var sx=(i*197.3)%W, sy=(i*89.7)%(H*0.5);
+    ctx.globalAlpha=.14+((i*29)%50)/100; ctx.fillStyle=i%13?"#fff":"#9fe4ff"; ctx.fillRect(sx,sy,2,2); }
+  ctx.globalAlpha=1;
+  /* original logo, top center */
+  var lg=imgSrc("art/logo-primary-alpha.webp");
+  if(lg.complete&&lg.naturalWidth){ var lw=Math.min(W*0.52,340), lh=lw*lg.naturalHeight/lg.naturalWidth;
+    ctx.save();ctx.shadowColor="rgba(0,0,0,.7)";ctx.shadowBlur=12;
+    ctx.drawImage(lg,(W-lw)/2,H*0.055,lw,lh);ctx.restore(); }
+  var idx=heroCardAt(bt), fade=0, nIdx=idx;
+  if(!REDUCED){ var slot=bt%HERO_MS; if(slot>HERO_MS-150){ fade=(slot-(HERO_MS-150))/150; nIdx=(idx+1)%HEROES.length; } }
+  var mx=W*0.045, cardW=W-2*mx, cardH=cardW*523/1100; /* baked card aspect */
+  var cardY=H*0.5-cardH/2-H*0.03;
+  var settle=REDUCED?1:(0.965+0.035*Math.min(1,(bt%HERO_MS)/110));
+  function card(k,alpha){
+    var hd=HEROES[k], im=imgSrc(hd.img); if(!im.complete||!im.naturalWidth) return;
+    ctx.save();ctx.globalAlpha=alpha;ctx.translate(W/2,cardY+cardH/2);ctx.scale(settle,settle);ctx.translate(-W/2,-(cardY+cardH/2));
+    ctx.save();ctx.beginPath();ctx.roundRect(mx,cardY,cardW,cardH,14);ctx.clip();
+    ctx.drawImage(im,mx,cardY,cardW,cardH);ctx.restore();
+    ctx.save();ctx.lineWidth=3;ctx.strokeStyle=hd.c;ctx.shadowColor=hd.c;ctx.shadowBlur=16;
+    ctx.beginPath();ctx.roundRect(mx,cardY,cardW,cardH,14);ctx.stroke();ctx.restore();
+    /* caption bar: navy pill, palette accent name, white sub — canvas text
+       only (no generated text baked into art), fitted, never clipped */
+    var capY=cardY+cardH+14, capH=Math.max(46,H*0.058), capW=Math.min(cardW,430), capX=(W-capW)/2;
+    ctx.fillStyle="rgba(11,14,23,.94)";ctx.strokeStyle=hd.c;ctx.lineWidth=2;
+    ctx.beginPath();ctx.roundRect(capX,capY,capW,capH,10);ctx.fill();ctx.stroke();
+    ctx.textAlign="center";ctx.textBaseline="alphabetic";
+    var nm=fitLine(ctx,hd.name,capW-28,"900 italic",Math.max(17,Math.min(24,capH*0.42)));
+    ctx.font="900 italic "+nm.size+"px system-ui";ctx.fillStyle=hd.c;
+    ctx.fillText(nm.label,W/2,capY+capH*0.44);
+    var sb=fitLine(ctx,hd.sub,capW-28,"800",Math.max(11,Math.min(15,capH*0.27)));
+    ctx.font="800 "+sb.size+"px system-ui";ctx.fillStyle="#fff";
+    ctx.fillText(sb.label,W/2,capY+capH*0.78);
+    ctx.restore();
+  }
+  card(idx,1); if(fade>0) card(nIdx,fade);
+  /* progress dots, palette only */
+  ctx.save();ctx.textAlign="center";
+  for(var d=0;d<HEROES.length;d++){ var dx=W/2+(d-(HEROES.length-1)/2)*22, dy=cardY+cardH+14+Math.max(46,H*0.058)+26;
+    ctx.beginPath();ctx.arc(dx,dy,d===idx?6:4,0,7);
+    ctx.fillStyle=d===idx?HEROES[d].c:"rgba(232,236,241,.35)";ctx.fill(); }
+  ctx.restore();
+  var ph=el("attract-phase"); if(ph)ph.style.opacity="0";
+}
+
 function drawRace(now){
   if(state!=="race"||!race) return;
-  var lt=(now-race.loopT0)%LOOP_MS, beat=beatAt(now-race.loopT0); /* v9333 canvas clock, 16s loop */
+  var _ltms=now-race.loopT0, lt=((_ltms%LOOP_MS)+LOOP_MS)%LOOP_MS, beat=beatAt(_ltms); /* v9765 lt normalized like beatAt: a stale-timestamp frame after nextRace/seek can carry now<loopT0 — raw % goes negative in JS and poisoned bt for every beat (beats 1-4 clamped it away; the heroes index exposed it) */
   if(lt<race.lastLt-250){ nextRace(); return; } race.lastLt=lt; /* v6885 jitter-proof wrap */
   if(beat!==race.beat){ race.beat=beat; onBeat(beat); }
   var bt=lt-(beat-1)*BEAT_MS;
@@ -819,6 +903,7 @@ function drawRace(now){
   if(beat===2){ drawDemo(now,bt); raf=requestAnimationFrame(drawRace); return; }
   if(beat===3){ drawFlyby(now,bt); raf=requestAnimationFrame(drawRace); return; }
   if(beat===4){ drawRivalSplit(now,bt); raf=requestAnimationFrame(drawRace); return; } /* v9333 */
+  if(beat===5){ drawHeroes(now,bt); raf=requestAnimationFrame(drawRace); return; } /* v9765 hero showcase */
   /* v6741 beat 4 ONLY: sneak peek at the actual 2D drag race, finish line, two coolest cars */
   var rnow=beat===4?race.t0+(2.8+Math.max(race.pA.et,race.pB.et)+0.25)/race.scale*1000:now; /* v6717 freeze at finish */
   if(now-lastPaint>1000){lastPaint=now;paintSound();}
@@ -1105,6 +1190,8 @@ if(KIOSK){
 }
 window.__spoolAttract={start:start,exit:function(){exit(false);},
   state:function(){return state;},card:CARD,runPass:runPass,byId:byId,
+  heroes:HEROES,heroCardAt:heroCardAt,rollFrameAt:rollFrameAt,rollSrc:ROLL_SRC, /* v9765 */
+  loopLt:function(){ return race?(performance.now()-race.loopT0)%LOOP_MS:-1; }, /* v9765 capture/diag probe */
   results:function(){return results;},loopMs:LOOP_MS,beatMs:BEAT_MS,beatAt:beatAt,beat:function(){return race?race.beat:0;},beatName:function(){return BEAT_NAMES[race?race.beat:0]||"";},
   seek:function(ms){ if(!race)return false; race.loopT0=performance.now()-ms; race.lastLt=0; race.beat=0; return true; },layout:layoutCalc,fitPlate:fitPlate,attractQ:ATTRACT_Q,raceBusy:raceBusy,resultHoldMs:RESULT_HOLD_MS,proof:function(){var m=null,s=null,r=null;try{m=window.__spoolMusic&&window.__spoolMusic.state();}catch(e){}try{s=window.__spoolSfx&&window.__spoolSfx.state();}catch(e){}try{r=window.__spoolRaceAudio&&window.__spoolRaceAudio.state();}catch(e){}return{state:state,chip:(el("attract-sound")||{}).textContent||"",music:m,sfx:s,race:r};}}; /* v224 TAP TO RACE sound proof */
 if(ATTRACT_Q){ booted=true; start(); } else armIdle(); // v169 cold ?attract=1 starts synchronously, no intro/timer race
