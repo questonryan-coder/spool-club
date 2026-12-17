@@ -22,6 +22,7 @@ var css=document.createElement("style");css.textContent=
 ".screen-page{height:100%;overflow:hidden}"+
 ".screen-page[hidden]{display:none!important}"+
 ".page-track{transition:transform .35s ease;will-change:transform}"+
+"body.race-fs .page-track,body.race-live .page-track{transform:none!important;will-change:auto!important}"+ /* v7533 will-change:transform made track the containing block for fixed race-card: card sat at wrap padding x=10, EXIT/Lane2/dash clipped right edge on phone */
 "@media(prefers-reduced-motion:reduce){.page-track{transition:none}}"+
 ".screen-page .sec{min-height:100%;margin-top:0;padding-top:14px;box-sizing:border-box}"+
 ".screen-page .screen-bar{position:static!important}"+

@@ -1,0 +1,16 @@
+const fs=require('fs');let p=0,f=0;const t=(n,c)=>{c?p++:(f++,console.log('FAIL',n))};
+const sc=fs.readFileSync('screens.js','utf8'),pa=fs.readFileSync('panel.js','utf8'),rf=fs.readFileSync('racefs.js','utf8'),idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
+t('track containing block off in race',sc.includes('body.race-fs .page-track,body.race-live .page-track{transform:none!important;will-change:auto!important}'));
+t('panel portrait unit padding slim',pa.includes('.cab-unit{padding:6px 4px 5px;box-sizing:border-box;min-width:0}'));
+t('panel portrait gap/pad slim',pa.includes('#cab-panel{gap:8px;padding-left:6px;padding-right:6px}'));
+t('call wraps',rf.includes('white-space:normal!important;overflow-wrap:anywhere!important;pointer-events:none;z-index:11')&&!rf.includes('text-overflow:ellipsis'));
+t('dash clears rpm label',rf.includes('bottom:calc(var(--cab-h,150px) + 54px)!important'));
+t('msg above dash',rf.includes('bottom:calc(var(--cab-h,150px) + 132px)!important'));
+t('short landscape rpm label off',rf.includes('body.race-fs .fs-rpm>div:last-child{display:none!important}'));
+t('exit rule kept',rf.includes('right:6px!important')&&rf.includes('EXIT RACE'));
+t('index refs v7533',idx.includes('racefs.js?v=7533')&&idx.includes('panel.js?v=7533')&&idx.includes('screens.js?v=7533'));
+t('sw v7533',sw.includes('spoolclub-v7533')&&sw.includes('racefs.js?v=7533')&&sw.includes('screens.js?v=7533'));
+t('locked logo',idx.includes('logo-primary'));t('four buttons',pa.includes('SELECT')&&pa.includes('UP / DOWN')&&pa.includes('SHIFT')&&pa.includes('NITROUS'));
+t('index call wraps whole',idx.includes('white-space:normal!important;overflow:hidden!important;overflow-wrap:anywhere!important;background:rgba(5,8,14,.62)'));
+t('coin plate hidden short landscape',pa.includes('@media(max-height:560px){#cab-panel::before,.cab-logo{display:none}}'));
+console.log(`v7533 ${p}/${p+f}`);process.exit(f?1:0);
