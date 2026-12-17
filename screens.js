@@ -1,0 +1,158 @@
+/* v7077 SECTIONS FILL SCREEN, NO SCROLL (owner Dec 16: "sections should
+   fill a screen and be separated by screen not scroll"; UP/DOWN flips).
+   Arcade model: each of the six doors is a full-viewport screen; content
+   taller than one screen flips by whole screens (UP/DOWN pager, arrow
+   keys, wheel, swipe) — never a scrollbar, never clipped/unreachable
+   (the v6525 pagination failure). Locked parts untouched: race, exhaust,
+   wheels, logo, six doors, four buttons, attract. Race-live/fs/result
+   clears the track transform so position:fixed race-card stays viewport. */
+(function(){"use strict";
+var wrap=document.querySelector(".wrap");if(!wrap)return;
+var css=document.createElement("style");css.textContent=
+"html,body{height:100dvh!important;overflow:hidden!important}"+
+"body{padding-bottom:0!important}"+
+".wrap{height:100dvh;display:flex;flex-direction:column;overflow:hidden}"+
+".wrap>header,.wrap>#arcade-nav,.wrap>#jumpbar{flex:none}"+
+"header .logo img{max-height:13dvh;width:auto!important;max-width:min(560px,86vw)}"+
+"body.subpage header .logo img{max-height:11dvh}"+
+"#jumpbar{gap:6px!important;padding:6px 0 2px!important}#jumpbar a{min-height:44px!important;font-size:13px!important}#jumpbar a.mode-race{min-height:48px!important;font-size:17px!important}"+
+"#arcade-nav{padding:5px 10px!important}#arcade-nav button{min-height:44px!important;padding:6px 12px!important}"+
+"body:not(.race-live):not(.race-fs) #screen-race #drag-scene{min-height:0!important;height:min(34dvh,330px)!important}"+
+"#screen-stage{flex:1;min-height:0;position:relative;overflow:hidden}"+
+".screen-page{height:100%;overflow:hidden}"+
+".screen-page[hidden]{display:none!important}"+
+".page-track{transition:transform .35s ease;will-change:transform}"+
+"@media(prefers-reduced-motion:reduce){.page-track{transition:none}}"+
+".screen-page .sec{min-height:100%;margin-top:0;padding-top:14px;box-sizing:border-box}"+
+".screen-page .screen-bar{position:static!important}"+
+"#page-pager{position:fixed;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:9600;display:flex;flex-direction:column;align-items:center;gap:6px}"+
+"#page-pager[hidden]{display:none!important}"+
+"#page-pager button{min-width:64px;min-height:48px;padding:8px 10px;border-radius:12px;border:2px solid #37c8ff;background:rgba(10,18,36,.94);color:#fff;font-weight:900;font-size:13px;cursor:pointer;touch-action:manipulation}"+
+"#page-pager button:disabled{opacity:.35;cursor:default}"+
+"#page-count{background:rgba(5,8,16,.9);border:1px solid #ff2ea6;color:#ffd23f;font-weight:900;font-size:12px;letter-spacing:.08em;padding:4px 10px;border-radius:999px}"+
+"body.race-live #page-pager,body.race-fs #page-pager,body.attract-on #page-pager,body.initials-open #page-pager{display:none!important}";
+document.head.appendChild(css);
+
+/* Build stage: group every [data-screen] element by door, in DOM order. */
+var stage=document.createElement("div");stage.id="screen-stage";
+var first=wrap.querySelector("[data-screen]");
+if(first)wrap.insertBefore(stage,first);else wrap.appendChild(stage);
+var pages={},order=[];
+wrap.querySelectorAll("[data-screen]").forEach(function(el){
+ var name=el.getAttribute("data-screen");
+ if(!pages[name]){
+  var page=document.createElement("div");page.className="screen-page";page.setAttribute("data-page-screen",name);
+  var track=document.createElement("div");track.className="page-track";
+  page.appendChild(track);stage.appendChild(page);
+  pages[name]={page:page,track:track,index:0,count:1};
+  order.push(name);
+ }
+ pages[name].track.appendChild(el);
+});
+/* Late arrivals (cycles card etc.) join their door's track. */
+function adopt(){
+ wrap.querySelectorAll(":scope > [data-screen]").forEach(function(el){
+  var name=el.getAttribute("data-screen");
+  if(pages[name])pages[name].track.appendChild(el);
+ });
+}
+
+var pager=document.createElement("div");pager.id="page-pager";pager.setAttribute("aria-label","Screen pages");
+pager.innerHTML='<button type="button" id="page-up" aria-label="Previous screen">▲ UP</button><div id="page-count" role="status">1 / 1</div><button type="button" id="page-down" aria-label="Next screen">▼ DOWN</button>';
+document.body.appendChild(pager);
+var upBtn=pager.querySelector("#page-up"),downBtn=pager.querySelector("#page-down"),countEl=pager.querySelector("#page-count");
+
+function cur(){return document.body.getAttribute("data-arcade-screen")||"home";}
+function racing(){var c=document.body.classList;return c.contains("race-live")||c.contains("race-fs")||c.contains("attract-on");}
+function measure(p){
+ var h=stage.clientHeight||1;
+ p.count=Math.max(1,Math.ceil(p.track.scrollHeight/h-0.02));
+ if(p.index>p.count-1)p.index=p.count-1;
+ if(p.index<0)p.index=0;
+}
+function apply(){
+ adopt();
+ var name=cur();
+ order.forEach(function(n){
+  var p=pages[n],on=n===name;
+  p.page.hidden=!on;
+  if(on){
+   measure(p);
+   p.track.style.transform=(racing()||p.index===0)?"none":"translateY("+(-p.index*stage.clientHeight)+"px)";
+  }
+ });
+ var p=pages[name];
+ if(p){
+  countEl.textContent=(p.index+1)+" / "+p.count;
+  upBtn.disabled=p.index<=0;downBtn.disabled=p.index>=p.count-1;
+  var intro=document.getElementById("intro");var introOn=intro&&intro.style.display!=="none"&&!intro.hidden&&intro.offsetParent!==null;
+  pager.hidden=p.count<2||racing()||introOn;
+ }
+ stage.scrollTop=0;window.scrollTo(0,0);
+}
+function flip(d){
+ if(racing())return;
+ var p=pages[cur()];if(!p)return;
+ measure(p);
+ var next=Math.min(p.count-1,Math.max(0,p.index+d));
+ if(next!==p.index){p.index=next;apply();}
+}
+upBtn.onclick=function(){flip(-1);};
+downBtn.onclick=function(){flip(1);};
+
+document.addEventListener("keydown",function(e){
+ if(racing()||/INPUT|TEXTAREA|SELECT/.test((e.target&&e.target.tagName)||""))return;
+ if(e.key==="ArrowDown"||e.key==="PageDown"){e.preventDefault();flip(1);}
+ else if(e.key==="ArrowUp"||e.key==="PageUp"){e.preventDefault();flip(-1);}
+});
+var wheelAcc=0,wheelLock=0;
+stage.addEventListener("wheel",function(e){
+ if(racing())return;
+ e.preventDefault();
+ var now=Date.now();if(now<wheelLock)return;
+ wheelAcc+=e.deltaY;
+ if(Math.abs(wheelAcc)>60){flip(wheelAcc>0?1:-1);wheelAcc=0;wheelLock=now+400;}
+},{passive:false});
+var touchY=null,swiped=false;
+stage.addEventListener("touchstart",function(e){touchY=e.touches[0].clientY;swiped=false;},{passive:true});
+stage.addEventListener("touchend",function(e){
+ if(touchY===null||racing())return;
+ var dy=touchY-e.changedTouches[0].clientY;touchY=null;
+ if(Math.abs(dy)>70){swiped=true;flip(dy>0?1:-1);}
+},{passive:true});
+stage.addEventListener("click",function(e){
+ if(swiped){e.preventDefault();e.stopPropagation();swiped=false;}
+},true);
+
+/* scrollIntoView = flip to the screen-page holding the target. */
+var origSIV=Element.prototype.scrollIntoView;
+Element.prototype.scrollIntoView=function(opts){
+ var scr=this.closest?this.closest("[data-screen]"):null;
+ if(scr&&scr.getAttribute("data-screen")!==cur()&&window.__spoolScreen){
+  window.__spoolScreen(scr.getAttribute("data-screen"),true);
+ }
+ var p=pages[cur()];
+ if(p&&p.track.contains(this)){
+  var h=stage.clientHeight||1;
+  var top=this.getBoundingClientRect().top-p.track.getBoundingClientRect().top;
+  p.index=Math.min(p.count-1,Math.max(0,Math.floor(top/h)));
+  apply();return;
+ }
+ if(!scr)return origSIV.call(this,opts);
+};
+
+/* Recompute on screen/race change, resize, and content growth. */
+var pending=false;
+function soon(){if(pending)return;pending=true;requestAnimationFrame(function(){pending=false;apply();});}
+new MutationObserver(function(muts){
+ for(var i=0;i<muts.length;i++){
+  if(muts[i].type==="attributes"){soon();return;}
+ }
+ soon();
+}).observe(document.body,{attributes:true,attributeFilter:["data-arcade-screen","class"]});
+new MutationObserver(soon).observe(stage,{childList:true,subtree:true});
+addEventListener("resize",soon);
+addEventListener("orientationchange",function(){setTimeout(apply,120);});
+apply();setTimeout(apply,300);setTimeout(apply,1200);
+window.__spoolPages={flip:flip,apply:apply,state:function(){var p=pages[cur()];return p?{screen:cur(),page:p.index+1,pages:p.count}:null;}};
+})();
