@@ -127,7 +127,10 @@ stage.addEventListener("click",function(e){
  if(swiped){e.preventDefault();e.stopPropagation();swiped=false;}
 },true);
 
-/* scrollIntoView = flip to the screen-page holding the target. */
+/* scrollIntoView = flip to the screen-page holding the target.
+   v7245 Jesko switch break: target in another door measured while its
+   page was hidden (rect 0) -> landed page 1 / stale blank instead of
+   the race card. Unhide+measure first, offsetTop chain (transform-free). */
 var origSIV=Element.prototype.scrollIntoView;
 Element.prototype.scrollIntoView=function(opts){
  var scr=this.closest?this.closest("[data-screen]"):null;
@@ -136,8 +139,9 @@ Element.prototype.scrollIntoView=function(opts){
  }
  var p=pages[cur()];
  if(p&&p.track.contains(this)){
-  var h=stage.clientHeight||1;
-  var top=this.getBoundingClientRect().top-p.track.getBoundingClientRect().top;
+  apply();measure(p);
+  var h=stage.clientHeight||1,top=0,n=this;
+  while(n&&n!==p.track&&n!==stage){top+=n.offsetTop||0;n=n.offsetParent;}
   p.index=Math.min(p.count-1,Math.max(0,Math.floor(top/h)));
   apply();return;
  }

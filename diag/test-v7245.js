@@ -1,0 +1,10 @@
+const fs=require('fs');let n=0,f=0;const ok=(c,m)=>{n++;if(!c){f++;console.log('FAIL',m)}};
+const s=fs.readFileSync('screens.js','utf8'),i=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
+ok(s.includes('apply();measure(p);'),'unhide+measure before scroll flip');
+ok(s.includes('n.offsetTop||0'),'offsetTop chain transform-free');
+ok(!s.includes('this.getBoundingClientRect().top-p.track.getBoundingClientRect().top'),'hidden-rect bug gone');
+ok(i.includes('var _db=el("drag-car")'),'switch lands on car select/race card');
+ok(i.includes('var db=el2("drag-car")'),'garage race-this-car lands on race card');
+ok(i.includes('screens.js?v=7245'),'version bump');
+ok(sw.includes('spoolclub-v7245')&&sw.includes('screens.js?v=7245'),'sw cache+shell');
+console.log(`test-v7245 ${n-f}/${n}`);process.exit(f?1:0);
