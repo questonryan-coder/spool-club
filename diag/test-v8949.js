@@ -1,0 +1,16 @@
+const fs=require('fs');let p=0,f=0;const t=(n,c)=>{c?p++:(f++,console.log('FAIL',n))};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),wh=fs.readFileSync('wheels.js','utf8');
+t('wheels v8949',idx.includes('wheels.js?v=8949')&&sw.includes('wheels.js?v=8949')&&sw.includes('spoolclub-v8949'));
+t('streak speed-driven full by 35',wh.includes('(mph-8)/27'));
+t('streak not slip-keyed',!wh.includes('(om-6)/38'));
+t('no dominant center spoke',wh.includes('rk<19')&&wh.includes('0.10+0.30*_tap')&&!wh.includes('rk===3?1:0.38'));
+t('75deg arc',wh.includes('75deg streak arc'));
+t('dim wedges dark gaps',wh.includes('lum>62?0.92:0.07'));
+t('reduced never freezes angle',wh.includes('st.reduced?Math.min(8,omVis):omVis')&&!wh.includes('moving&&!st.reduced'));
+t('valve stem marker',wh.includes('valve stem'));
+t('streak debug exposed',wh.includes('window.__wheelStreak'));
+t('hazardfx locked v8877',idx.includes('hazardfx.js?v=8877'));
+t('back intact',fs.readFileSync('nav.js','utf8').includes('global-back'));
+for(const s of ['35','80','90','90b','115'])t('capture '+s,fs.statSync(`marketing/local-v8949-live-${s}-412x915-2026-12-17.png`).size>400000);
+for(const s of ['90','90b','115'])t('crop '+s,fs.existsSync(`marketing/local-v8949-live-${s}-wheelcrop-2026-12-17.png`));
+console.log(`v8949 ${p}/${p+f}`);process.exit(f?1:0);

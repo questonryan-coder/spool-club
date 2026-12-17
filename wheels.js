@@ -107,14 +107,20 @@ function bake(car,e,img,iw,ih){
    /* v8757 pre-baked rim streak at bake/selection: 7 micro-steps over 30deg,
       contrast threshold snaps mid greys to bright spokes / dark gaps */
    var rc=document.createElement('canvas');rc.width=rc.height=S;var rcx=rc.getContext('2d');
+   /* v8949 NO DOMINANT CENTER SPOKE (owner Dec17 08:14: 91->96mph spokes
+      read 100% identical/static): old bake drew center step alpha 1.0 with
+      0.38 ghosts, so one crisp factory spoke dominated and rotation was
+      invisible at phone size. Now 13 tapered steps over 60deg, max alpha
+      0.55, no crisp spoke anywhere in the streak disc. */
+   rcx.fillStyle='#0a0b0d';rcx.beginPath();rcx.arc(S/2,S/2,S*ratioUsed/2,0,7);rcx.fill();
    rcx.save();rcx.beginPath();rcx.arc(S/2,S/2,S*ratioUsed/2,0,7);rcx.clip();
-   for(var rk=0;rk<7;rk++){rcx.save();rcx.globalAlpha=rk===3?1:0.38;rcx.translate(S/2,S/2);
-    rcx.rotate((rk-3)*0.145); /* v8877 50deg streak arc */rcx.drawImage(c,-S/2,-S/2);rcx.restore();}
+   for(var rk=0;rk<19;rk++){var _tap=1-Math.abs(rk-9)/10;rcx.save();rcx.globalAlpha=0.10+0.30*_tap;rcx.translate(S/2,S/2);
+    rcx.rotate((rk-9)*0.0698); /* 75deg streak arc, 4deg steps */rcx.drawImage(c,-S/2,-S/2);rcx.restore();}
    rcx.restore();
    var rim=rcx.getImageData(0,0,S,S),rp=rim.data;
    for(var rq=0;rq<rp.length;rq+=4){if(rp[rq+3]<10)continue;
     var lum=(rp[rq]+rp[rq+1]+rp[rq+2])/3;
-    var f=lum>95?1.10:0.30; /* v8877 deeper gap contrast */ /* threshold: spokes bright, gaps near-black */
+    var f=lum>62?0.92:0.07; /* v8949 motion-blur read: dim smeared wedges, gaps near-black, never crisp chrome */
     rp[rq]=Math.min(255,rp[rq]*f);rp[rq+1]=Math.min(255,rp[rq+1]*f);rp[rq+2]=Math.min(255,rp[rq+2]*f);}
    rcx.putImageData(rim,0,0);
    /* radial alpha-feather mask ~2px anti-aliased rim edge */
@@ -188,7 +194,10 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
   if(st.brake)om*=0.55;
   var k=car.id+idx;
   var omVis=Math.min(16.5,om<=13?om:13+3.5*Math.log(1+(om-13)/13)); /* v8877 alias-free: 24rad/s=23deg/frame matched 5-spoke symmetry and read FROZEN live (owner Dec17 07:58); 16.5 cap = 16deg/frame, rotation always visible, no wagon-wheel */ /* v8709 visual spin capped ~31rad/s: direction true, no wagon-wheel reverse/alias strobe */
-  if(moving&&!st.reduced)ang[key][k]=(ang[key][k]||0)+omVis*dt;
+  /* v8949 reduced-motion no longer FREEZES wheel angle (frozen spokes on a
+     racing car reads broken, owner Dec17 08:14): rotation is core gameplay
+     motion like the car itself; reduced caps it slower, never zero. */
+  if(moving)ang[key][k]=(ang[key][k]||0)+(st.reduced?Math.min(8,omVis):omVis)*dt;
   var a=ang[key][k]||0;
   heat[key][k]=Math.max(0,Math.min(1,(heat[key][k]||0)+(((burn&&drv)||slipRatio>.35||st.brake)?dt*.55:-dt*.22)));
   var ht=heat[key][k];
@@ -250,10 +259,17 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
   if(drv&&(burn||slipRatio>0.28)&&sq<0.97){g.save();
    g.fillStyle='rgba(5,5,6,0.55)';g.beginPath();
    g.ellipse(cx-rx*0.9,cy+ry*sq-1,rx*0.85,Math.max(1.5,ry*0.045),0,0,7);g.fill();g.restore();}
-  /* v8757 rim crossfade crisp<->pre-baked streak by angular velocity */
+  /* v8949 rim crossfade crisp<->pre-baked streak driven by CAR SPEED /
+     angular velocity, NEVER slip: full streak by 35mph and sustained to
+     top speed even when tires are hooked up and slip ~0 in top gear
+     (owner audit hypothesis Dec17 08:14 — audited: old formula keyed om
+     which includes slip but stays huge at speed; speed keying removes
+     any doubt and any small-wheel/large-radius edge case). Burnout
+     driven wheels streak full while stationary. */
   var rimR=rx*(bk.wheels[idx].ratio||0.68);
-  var streak=Math.max(0,Math.min(1,(om-6)/38)); /* v8877 streak by ~35mph, crisp factory spokes gone at speed */
+  var streak=(burn&&drv)?1:Math.max(0,Math.min(1,(mph-8)/27));
   streak=streak*streak*(3-2*streak);
+  window.__wheelStreak={id:car.id,idx:idx,mph:Math.round(mph),streak:+streak.toFixed(3),angle:+a.toFixed(3),om:Math.round(om)};
   g.save();g.translate(cx,cy+ry*(1-sq));g.scale(1,sq);
   g.beginPath();g.arc(0,0,rimR,0,7);g.clip();g.translate(-cx,-(cy+ry*(1-sq)));
   if(streak<0.98)paint(bk.wheels[idx].sharp,1-streak,a);
@@ -268,9 +284,13 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
   g.fillStyle='#14161a';g.beginPath();g.arc(0,0,rx*0.17,0,7);g.fill();
   g.strokeStyle='rgba(200,210,225,0.7)';g.lineWidth=Math.max(1,rx*0.025);
   g.beginPath();g.arc(0,0,rx*0.17,0,7);g.stroke();
-  g.fillStyle='rgba(215,224,238,0.95)';
+  g.fillStyle='rgba(230,238,250,0.98)';
   for(var li=0;li<5;li++){var la=dir*a+li*Math.PI*2/5;
-   g.beginPath();g.arc(Math.cos(la)*rx*0.105,Math.sin(la)*rx*0.105,Math.max(1,rx*0.028),0,7);g.fill();}
+   g.beginPath();g.arc(Math.cos(la)*rx*0.105,Math.sin(la)*rx*0.105,Math.max(1.3,rx*0.038),0,7);g.fill();}
+  /* v8949 valve stem: one real rotating marker at rim edge — frame-to-frame
+     rotation is unmistakable even where spoke symmetry aliases */
+  g.strokeStyle='rgba(235,242,252,'+(0.95-streak*0.35)+')';g.lineWidth=Math.max(1.4,rx*0.045);
+  g.beginPath();g.arc(0,0,rimR*0.86,dir*a-0.10,dir*a+0.10);g.stroke();
   g.restore();
   if(drv&&(burn||slipRatio>.28)&&smoke[key].length<46 /* v7317 smoke past mu peak */&&Math.random()<.75)
    smoke[key].push({x:cx-rx*.5,y:cy+ry*.55,vx:-26-Math.random()*30,vy:-14-Math.random()*22,r:rx*.34,life:1});
