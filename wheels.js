@@ -37,7 +37,7 @@ function driven(d,idx,n){
    static wheel — the rotating layer IS the wheel. High speed crossfades
    to an angular-average blur disc of that same whole tire+rim. */
 function bake(car,e,img,iw,ih){
- var key=car.id+'_'+iw+'x'+ih; if(baked[key])return baked[key];
+ var key=car.id+'_'+iw+'x'+ih+'_'+((img&&img._paintKey)||(img&&img.src)||''); if(baked[key])return baked[key]; /* v8877 paint variants bake separately, never stale-color body */
  if(bakeFailAt[key]&&Date.now()-bakeFailAt[key]<600)return null; /* v6981 throttled retry while sprite decodes */
  if(!img||!(img.naturalWidth||img.width))return null;
  try{
@@ -109,12 +109,12 @@ function bake(car,e,img,iw,ih){
    var rc=document.createElement('canvas');rc.width=rc.height=S;var rcx=rc.getContext('2d');
    rcx.save();rcx.beginPath();rcx.arc(S/2,S/2,S*ratioUsed/2,0,7);rcx.clip();
    for(var rk=0;rk<7;rk++){rcx.save();rcx.globalAlpha=rk===3?1:0.38;rcx.translate(S/2,S/2);
-    rcx.rotate((rk-3)*0.0873);rcx.drawImage(c,-S/2,-S/2);rcx.restore();}
+    rcx.rotate((rk-3)*0.145); /* v8877 50deg streak arc */rcx.drawImage(c,-S/2,-S/2);rcx.restore();}
    rcx.restore();
    var rim=rcx.getImageData(0,0,S,S),rp=rim.data;
    for(var rq=0;rq<rp.length;rq+=4){if(rp[rq+3]<10)continue;
     var lum=(rp[rq]+rp[rq+1]+rp[rq+2])/3;
-    var f=lum>95?1.18:0.42; /* threshold: spokes bright, gaps near-black */
+    var f=lum>95?1.10:0.30; /* v8877 deeper gap contrast */ /* threshold: spokes bright, gaps near-black */
     rp[rq]=Math.min(255,rp[rq]*f);rp[rq+1]=Math.min(255,rp[rq+1]*f);rp[rq+2]=Math.min(255,rp[rq+2]*f);}
    rcx.putImageData(rim,0,0);
    /* radial alpha-feather mask ~2px anti-aliased rim edge */
@@ -187,7 +187,7 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
   var om=burn?(drv?52:0):v*(1+slipRatio)/rM;
   if(st.brake)om*=0.55;
   var k=car.id+idx;
-  var omVis=Math.min(24,om<=18?om:18+6*Math.log(1+(om-18)/18)); /* clamp <=0.40 rad/frame strobe prevention */ /* v8709 visual spin capped ~31rad/s: direction true, no wagon-wheel reverse/alias strobe */
+  var omVis=Math.min(16.5,om<=13?om:13+3.5*Math.log(1+(om-13)/13)); /* v8877 alias-free: 24rad/s=23deg/frame matched 5-spoke symmetry and read FROZEN live (owner Dec17 07:58); 16.5 cap = 16deg/frame, rotation always visible, no wagon-wheel */ /* v8709 visual spin capped ~31rad/s: direction true, no wagon-wheel reverse/alias strobe */
   if(moving&&!st.reduced)ang[key][k]=(ang[key][k]||0)+omVis*dt;
   var a=ang[key][k]||0;
   heat[key][k]=Math.max(0,Math.min(1,(heat[key][k]||0)+(((burn&&drv)||slipRatio>.35||st.brake)?dt*.55:-dt*.22)));
@@ -199,12 +199,12 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
      squats/rear lifts; AWD both bite. transfer = load onto driven axle. */
   var axleLoad=e.d==='awd'?transfer*0.8:(drv?transfer*1.4:-transfer*0.9);
   var load=Math.min(1,(burn&&drv?0.8:0)+Math.min(1,slipRatio)*0.5+mph/260+axleLoad);
-  var sq=1-0.045*Math.max(0,load)-(drv?0.09*wrinkle:0);
+  var sq=1-0.10*Math.max(0,load)-(drv?0.13*wrinkle:0); /* v8877 squash visible live, was 0.045 invisible */
   if(!drv&&e.d!=='awd'&&transfer>0.05)sq=Math.min(1.03,sq+transfer*0.06); /* non-driven lift */
-  sq=Math.max(0.86,sq);
+  sq=Math.max(0.84,sq);
   /* contact patch shadow under the tire */
-  g.save();g.fillStyle='rgba(0,0,0,.62)';
-  g.beginPath();g.ellipse(cx,cy+ry*sq-1,rx*(0.72+0.30*Math.max(0,load)+(drv?0.22*wrinkle:0))*(1+Math.max(0,1-sq)*1.4),Math.max(2,ry*0.10),0,0,7);g.fill(); /* v7317 wrinkle grows contact patch */
+  g.save();g.fillStyle='rgba(0,0,0,.80)';
+  g.beginPath();g.ellipse(cx,cy+ry*sq-1,rx*(1.02+0.45*Math.max(0,load)+(drv?0.30*wrinkle:0))*(1+Math.max(0,1-sq)*1.6),Math.max(2.5,ry*0.13),0,0,7);g.fill(); /* v8877 contact patch reads live */ /* v7317 wrinkle grows contact patch */
   if(ht>0.08){var gr=g.createRadialGradient(cx,cy,rx*.1,cx,cy,rx*.85);
    gr.addColorStop(0,'rgba(255,120,30,'+(0.5*ht)+')');gr.addColorStop(1,'rgba(255,60,10,0)');
    g.fillStyle=gr;g.beginPath();g.ellipse(cx,cy,rx*.85,ry*.85,0,0,7);g.fill();}
@@ -252,7 +252,7 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
    g.ellipse(cx-rx*0.9,cy+ry*sq-1,rx*0.85,Math.max(1.5,ry*0.045),0,0,7);g.fill();g.restore();}
   /* v8757 rim crossfade crisp<->pre-baked streak by angular velocity */
   var rimR=rx*(bk.wheels[idx].ratio||0.68);
-  var streak=Math.max(0,Math.min(1,(om-10)/55));
+  var streak=Math.max(0,Math.min(1,(om-6)/38)); /* v8877 streak by ~35mph, crisp factory spokes gone at speed */
   streak=streak*streak*(3-2*streak);
   g.save();g.translate(cx,cy+ry*(1-sq));g.scale(1,sq);
   g.beginPath();g.arc(0,0,rimR,0,7);g.clip();g.translate(-cx,-(cy+ry*(1-sq)));
