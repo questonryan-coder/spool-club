@@ -196,7 +196,7 @@ setInterval(function(){ if(S.active&&document.body.classList.contains("race-live
 /* concept button glyphs + sublabels */
 function dressPanel(){
  var btns=document.querySelectorAll("#cab-panel .cab-btn");
- var glyphs=["","↕","H","🧴"], subs=["START / MENU","TUNE / CHANGE","HIT ON GREEN!","HOLD TO SPRAY!"];
+ var glyphs=["","▲▼","H","🔥"], subs=["START / MENU","TUNE / CHANGE","HIT ON GREEN!","HOLD TO SPRAY!"];
  btns.forEach(function(b,i){
   if(glyphs[i]) b.textContent=glyphs[i];
   var unit=b.parentNode;

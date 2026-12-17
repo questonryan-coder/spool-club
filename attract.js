@@ -166,7 +166,7 @@ function build(){
       '<span id="attract-night">DRAG STRIP <i class="attract-chk" aria-hidden="true"></i> <b>NIGHT</b></span>'+
       '<div id="attract-title"></div><div id="attract-sub"></div>'+
       '<div class="attract-pills" aria-label="Modes">'+
-        '<span>'+(window.SpoolIcons?SpoolIcons.svg("turbo"):"")+' Drop</span><span>Battle</span><span class="on">Drag <b>Strip</b></span><span class="heritage">'+(window.SpoolIcons?SpoolIcons.svg("flame"):"")+' Heritage Duel</span></div>'+
+        '<span>Drop</span><span>Battle</span><span class="on">Drag <b>Strip</b></span><span class="heritage">'+(window.SpoolIcons?SpoolIcons.svg("flame"):"")+' Heritage Duel</span></div>'+
       '<div id="attract-checker"><span>★ TWIN-TURBO NIGHT ★</span></div>'+
     '</div>'+
     '<div id="attract-phase" aria-hidden="true"></div>'+
@@ -176,7 +176,7 @@ function build(){
         '<div id="attract-press">◀ PRESS START <span>/ TAP TO RACE</span> ▶</div>'+
         '<div id="attract-creditrow"><span id="attract-credits">CREDITS <b>00</b></span><span class="free">FREE RACE AVAILABLE</span></div></div>'+
       '<div id="attract-deck">'+
-      [['#f4f7fb','#8a94a6','SELECT','START / MENU','#f5c542','<i class="attract-pearl"></i>'],['#16263f','#050b16','UP/DOWN','TUNE / CHANGE','#37c8ff','⇅'],
+      [['#f4f7fb','#8a94a6','SELECT','START / MENU','#f5c542','<i class="attract-pearl"></i>'],['#16263f','#050b16','UP/DOWN','TUNE / CHANGE','#37c8ff','▲▼'],
        ['#ff2a1e','#7a0d08','SHIFT','HIT ON RED!','#ff6a5e','H'],['#1c7cff','#062a66','NITROUS','HOLD TO SPRAY!','#5db1ff','<svg class="attract-bottle" viewBox="0 0 32 32" aria-hidden="true"><path d="M13 3h6v4l3 3v16a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3V10l3-3zM10 16h12M16 26c-2-2-2-4 0-6 2 2 2 4 0 6z"/></svg>']].map(function(b){
         return '<div class="attract-deckcell"><div class="attract-btn" style="background:radial-gradient(circle at 35% 26%,#ffffffd9,transparent 42%),radial-gradient(circle at 50% 58%,'+b[0]+','+b[1]+' 80%)">'+b[5]+'</div>'+
         '<div class="attract-decklabel" style="color:'+b[4]+'">'+b[2]+'</div><div class="attract-decksub">'+b[3]+'</div></div>';}).join("")+

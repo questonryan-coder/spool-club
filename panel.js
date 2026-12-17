@@ -27,6 +27,7 @@ var css=[
 ".cab-unit{display:flex;flex-direction:column;align-items:center;gap:5px;pointer-events:auto;position:relative;z-index:1}",
 ".cab-btn{width:var(--cab-btn,clamp(60px,16vw,92px));height:var(--cab-btn,clamp(60px,16vw,92px));border-radius:50%;border:0;cursor:pointer;position:relative;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;box-shadow:0 0 0 4px #0a0a0c,0 0 0 7px #aeb9ca /* i90 bezel bright */,0 0 0 9px #232833,0 12px 24px rgba(0,0,0,.7),inset 0 -10px 14px rgba(0,0,0,.4),inset 0 8px 12px rgba(255,255,255,.5);transition:transform .04s,box-shadow .04s /* i91 button travel snappy */;font-size:clamp(20px,5vw,30px);font-weight:900}",
 ".cab-btn:active,.cab-btn.pressed{transform:translateY(4px) scale(.97);box-shadow:0 0 0 5px #111,0 0 0 7px #2c2c2c,0 3px 8px rgba(0,0,0,.65),inset 0 -4px 8px rgba(0,0,0,.45),inset 0 5px 8px rgba(255,255,255,.35)}",
+".cab-btn .sp-ic{width:1.5em;height:1.5em;margin:0;vertical-align:middle}",
 ".cab-btn:focus-visible{outline:3px solid #37c8ff;outline-offset:10px /* i92 panel focus */}",
 ".cab-blue{background:radial-gradient(circle at 36% 28%,#8fd0ff /* i93 blue button highlight */,#1e7fe0 55%,#0b4d8f);color:#eaf6ff}",
 ".cab-amber{background:radial-gradient(circle at 36% 28%,#ffeba8 /* i94 amber highlight */,#f5a623 55%,#b96a00);color:#2a1800}",
@@ -51,9 +52,9 @@ panel.setAttribute("aria-label","Arcade control panel: select up, select down, s
 panel.innerHTML=
  '<div class="cab-logo"><img src="art/logo-primary-alpha.webp" alt="Spool Club"></div>'+
  unit("cab-blue","SELECT","blue","●","SELECT UP — previous car, rival or menu item")+
- unit("cab-black","UP / DOWN","black","↕","SELECT DOWN — next car, rival or menu item")+
+ unit("cab-black","UP / DOWN","black","▲▼","SELECT DOWN — next car, rival or menu item")+
  unit("cab-amber","SHIFT","amber","H","SHIFT — amber button: burnout, launch, shift gears")+
- unit("cab-red","NITROUS","red","♨","NITROUS — red button: one shot");
+ unit("cab-red","NITROUS","red","🔥","NITROUS — red button: one shot");
 document.body.appendChild(panel);
 var btns=panel.querySelectorAll(".cab-btn");
 var actx=null;
