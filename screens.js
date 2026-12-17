@@ -16,7 +16,7 @@ var css=document.createElement("style");css.textContent=
 "header .logo img{max-height:13dvh;width:auto!important;max-width:min(560px,86vw)}"+
 "body.subpage header .logo img{max-height:11dvh}"+
 "#jumpbar{gap:6px!important;padding:6px 0 2px!important}#jumpbar a{min-height:44px!important;font-size:13px!important}#jumpbar a.mode-race{min-height:48px!important;font-size:17px!important}"+
-"#arcade-nav{padding:5px 10px!important}#arcade-nav button{min-height:44px!important;padding:6px 12px!important}"+
+"#arcade-nav{padding:5px 10px 5px 112px!important} /* v8685 reserve BACK pill zone: MENU never hides behind it */#arcade-nav button{min-height:44px!important;padding:6px 12px!important}"+
 "body:not(.race-live):not(.race-fs) #screen-race #drag-scene{min-height:0!important;height:min(34dvh,330px)!important}"+
 "#screen-stage{flex:1;min-height:0;position:relative;overflow:hidden}"+
 ".screen-page{height:100%;overflow:hidden}"+
@@ -94,7 +94,7 @@ function apply(){
   var intro=document.getElementById("intro");var introOn=!!(intro&&!intro.hidden&&getComputedStyle(intro).display!=="none"&&intro.getBoundingClientRect().height>40); /* v7221 fixed intro: offsetParent always null */
   pager.hidden=p.count<2||racing()||introOn;
  }
- stage.scrollTop=0;window.scrollTo(0,0);
+ stage.scrollTop=0;window.scrollTo(0,0);wrap.scrollTop=0;if(document.documentElement)document.documentElement.scrollTop=0;if(document.body)document.body.scrollTop=0; /* v8685 shell scroll reset: BACK pill/nav never leave viewport */
 }
 function flip(d){
  if(racing())return;
@@ -153,6 +153,7 @@ Element.prototype.scrollIntoView=function(opts){
   p.shift=Math.max(0,Math.min(h*0.92,Math.min(want,maxOff)-p.index*h));
   apply();return;
  }
+ if(this.id==="global-back"||this.id==="page-pager"||this.id==="cab-panel"||this.id==="arcade-nav")return; /* v8685 fixed chrome: already in viewport, native scroll would shove the shell */
  if(!scr)return origSIV.call(this,opts);
 };
 

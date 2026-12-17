@@ -94,15 +94,21 @@ function select(dir){
  var scope=racing?(document.getElementById("drag-body")||document):document;
  var list=Array.prototype.slice.call(scope.querySelectorAll("button,a[href],select,input,[tabindex]"))
   .filter(function(n){return n.offsetParent!==null&&!n.disabled&&!panel.contains(n)&&n.id!=="drag-btn"&&n.id!=="nos-btn";});
+ /* v8685 BACK always reachable on the four buttons: pill leads the
+    UP/DOWN cycle in every state (fixed element: offsetParent lies) */
+ var gb=document.getElementById("global-back");
+ if(gb&&list.indexOf(gb)<0)list.unshift(gb);
  if(!list.length)return;
  var i=list.indexOf(document.activeElement);
  var n=list[(i+dir+list.length)%list.length]||list[0];
- n.focus();n.scrollIntoView({block:"nearest",behavior:"smooth"});
+ try{n.focus({preventScroll:true});}catch(_){n.focus();}
+ if(n.id!=="global-back")n.scrollIntoView({block:"nearest",behavior:"smooth"});
 }
 var lastFocus=null;
 document.addEventListener("focusin",function(e){ if(e.target&&!panel.contains(e.target)) lastFocus=e.target; });
 function confirmSelect(){
  var racing=document.body.classList.contains("race-live")&&!document.body.classList.contains("race-result");
+ if(lastFocus&&lastFocus.id==="global-back"&&document.contains(lastFocus)){ lastFocus.click(); return; } /* v8685 SELECT on BACK always goes back, even mid-pass */
  if(lastFocus&&document.contains(lastFocus)&&lastFocus.offsetParent!==null&&!lastFocus.disabled&&lastFocus.id!=="drag-btn"&&lastFocus.id!=="nos-btn"){ lastFocus.click(); return; }
  if(racing) return; /* SELECT never interrupts a live pass */
  var rm=document.getElementById("rematch-btn");
@@ -136,5 +142,5 @@ window.addEventListener("scroll",cabSoon,{passive:true});
 window.addEventListener("resize",cabSoon);
 if(window.MutationObserver)new MutationObserver(cabSoon).observe(document.body,{attributes:true,attributeFilter:["class"]});
 cabInview();
-window.__spoolPanel={version:3885};
+window.__spoolPanel={version:8685};
 })();

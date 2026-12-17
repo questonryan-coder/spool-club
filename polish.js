@@ -24,7 +24,9 @@ st.textContent=".lowfx .staging,.lowfx .dragshake,.lowfx .crowdjump{animation:no
 "body.race-live #spool-tut,body.race-running #spool-tut,body.race-result #spool-tut,body.race-fs #spool-tut{display:none!important} /* v4797 tutorial never covers staging/pass/result slip */"+
 "#spool-tut b{color:#f5c542}#spool-tut button{background:#f5c542;color:#111;border:0;font-weight:800;padding:10px 18px;border-radius:10px;margin-top:10px;cursor:pointer}"+
 "#spool-trust{text-align:center;color:#9aa3ad;font-size:12.5px;padding:18px 12px 28px;font-family:system-ui,sans-serif}"+
-"#spool-trust a{color:#cfe0f5}";
+"#spool-trust a{color:#cfe0f5}"+
+"body.subpage #spool-trust,body.race-live #spool-trust,body.race-running #spool-trust,body.race-result #spool-trust,body.race-fs #spool-trust,body.attract-on #spool-trust{display:none!important}"+ /* v8685 footer never surfaces inside a door under the pager (owner screenshot) */
+"#spool-trust{padding-right:92px}"; /* pager-safe even if exposed */
 document.head.appendChild(st);
 // --- onboarding: 20s first-race tutorial, no account wall, skippable ---
 function tutBlocked(){ var b=document.body&&document.body.classList; return !!(b&&(b.contains("race-live")||b.contains("race-running")||b.contains("race-result")||b.contains("race-fs"))); } /* v4797 */

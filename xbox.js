@@ -138,7 +138,7 @@ function move(dir){
  if(best)setFocus(best);
 }
 function activate(){if(cur&&!document.body.classList.contains("race-fs"))cur.click();}
-function back(){document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",code:"Escape",bubbles:true}));}
+function back(){if(window.__spoolBack)window.__spoolBack();else document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",code:"Escape",bubbles:true}));} /* v8685 gamepad B = central BACK */
 document.addEventListener("keydown",function(e){
  if(document.body.classList.contains("race-fs"))return;
  var map={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down"};

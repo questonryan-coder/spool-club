@@ -95,12 +95,12 @@ function resetKeys(){ keys=JSON.parse(JSON.stringify(KEY_DEFAULTS)); lsSet("spoo
 function press(id){var b=el(id);if(b&&b.style.display!=="none"){b.click();return true;}return false;}
 function deckInView(){ var db=el("drag-body"); if(!db) return false; var r=db.getBoundingClientRect(); return r.bottom>0&&r.top<window.innerHeight; }
 function selectMove(dir){
- var list=Array.prototype.slice.call(document.querySelectorAll("button,a[href],select,input,[tabindex]"))
-  .filter(function(n){return n.offsetParent!==null&&!n.disabled&&n.style.display!=="none"&&n.id!=="dev-keys";});
+ var list=focusables().filter(function(n){return n.id!=="dev-keys";});
  if(!list.length)return;
  var i=list.indexOf(document.activeElement);
  var n=list[(i+dir+list.length)%list.length]||list[0];
- n.focus(); n.scrollIntoView({block:"nearest",behavior:"smooth"});
+ try{n.focus({preventScroll:true});}catch(_){n.focus();}
+ if(n.id!=="global-back")n.scrollIntoView({block:"nearest",behavior:"smooth"}); /* v8685 */
 }
 function doAction(act,e){
  var live=document.body.classList.contains("race-live");
@@ -112,9 +112,8 @@ function doAction(act,e){
    else if(b&&/STAGE IT|RACE AGAIN/.test(b.textContent||"")&&deckInView()) b.click();
    else if(document.activeElement&&document.activeElement!==document.body) document.activeElement.click();
    return true; }
- if(act==="back"){ var fx=el("fs-exit");
-   if(fx&&fx.offsetParent!==null) fx.click();
-   else { var ev=new KeyboardEvent("keydown",{key:"Escape",code:"Escape",bubbles:true}); ev.__spoolSynthetic=true; document.dispatchEvent(ev); }
+ if(act==="back"){ if(window.__spoolBack)window.__spoolBack(); /* v8685 one central BACK: overlay > attract > popout > race > previous screen */
+   else { var fx=el("fs-exit"); if(fx&&fx.offsetParent!==null) fx.click(); }
    return true; }
  return false;
 }
@@ -188,7 +187,9 @@ function maybeInstall(tries){
 // ---------- TV remote D-pad ----------
 function focusables(){
  return Array.prototype.slice.call(document.querySelectorAll("button,a[href],select,input,[tabindex]"))
-  .filter(function(n){return n.offsetParent!==null&&!n.disabled&&n.style.display!=="none";});
+  .filter(function(n){if(n.disabled||n.style.display==="none")return false;
+   if(n.id==="global-back"){var r=n.getBoundingClientRect();return r.width>0&&r.height>0;} /* v8685 fixed BACK: geometry, offsetParent lies */
+   return n.offsetParent!==null;});
 }
 function moveFocus(dir){
  var list=focusables();if(!list.length)return;
@@ -200,14 +201,14 @@ function moveFocus(dir){
   var primary=dir==="right"?dx:dir==="left"?-dx:dir==="down"?dy:-dy;
   var cross=Math.abs(dir==="left"||dir==="right"?dy:dx);
   if(primary>8){var score=primary+cross*2.2;if(score<bestScore){bestScore=score;best=n;}}});
- if(best){best.focus();best.scrollIntoView({block:"nearest",behavior:"smooth"});}
+ if(best){try{best.focus({preventScroll:true});}catch(_){best.focus();}if(best.id!=="global-back")best.scrollIntoView({block:"nearest",behavior:"smooth"});} /* v8685 */
 }
 document.addEventListener("keydown",function(e){
  if(!isTV)return;
  var map={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down"};
  if(map[e.key]&&!document.body.classList.contains("race-fs")){e.preventDefault();moveFocus(map[e.key]);}
  else if(e.key==="Enter"&&document.activeElement&&document.activeElement!==document.body){/* native click */}
- else if(e.key==="Backspace"||e.key==="BrowserBack"||e.keyCode===461){e.preventDefault();document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",code:"Escape",bubbles:true}));}
+ else if(e.key==="Backspace"||e.key==="BrowserBack"||e.keyCode===461){e.preventDefault();if(window.__spoolBack)window.__spoolBack();} /* v8685 TV back = central BACK */
 });
 
 // ---------- car parked attract-only guard ----------

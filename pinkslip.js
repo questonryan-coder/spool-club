@@ -36,7 +36,7 @@ var css=[
 "#ps-banner .ps-logo img{height:2.6em;width:auto;display:block}", /* v6861 primary logo asset only */
 "#ps-taunt{position:fixed;z-index:98;right:10px;top:calc(env(safe-area-inset-top,0px) + 86px);max-width:min(260px,58vw);display:none;background:rgba(255,255,255,.82) /* v4917 taunt translucent slim */;color:#111;border:2px solid rgba(17,17,17,.82);border-radius:14px;padding:8px 10px;font-weight:900;font-style:italic;font-size:clamp(12px,3.2vw,16px);line-height:1.15;box-shadow:4px 4px 0 rgba(255,46,166,.55);pointer-events:none}",
 "#ps-taunt b{color:#e6007e}",
-"#ps-taunt .ps-driver{display:block;margin-top:6px;font-size:11px;letter-spacing:.08em;color:#444}",
+"#ps-taunt .ps-driver{display:block;margin-top:6px;font-size:11px;letter-spacing:.08em;color:#2b2b2b;font-weight:800}", /* v8685 contrast on light bubble */
 "body.ps-active.ps-staging #ps-taunt{display:block;animation:psPop .28s ease-out}",
 "@keyframes psPop{0%{transform:scale(.7) rotate(2deg)}100%{transform:scale(1) rotate(-1deg)}}",
 "#ps-tune{position:fixed;z-index:98;left:10px;bottom:calc(var(--cab-h,150px) + 10px);display:none;background:rgba(5,10,20,.68) /* v4917 tuning translucent slim */;border:2px solid #37e6ff;border-radius:12px;padding:5px 8px;color:#c8f6ff;font-size:11px;font-weight:800;line-height:1.5;pointer-events:none;box-shadow:0 0 16px rgba(55,230,255,.45)}",
@@ -58,7 +58,7 @@ var css=[
 "#ps-card{margin:0 0 12px;background:linear-gradient(180deg,rgba(22,10,46,.82),rgba(10,5,24,.78)) /* v5229 bracket card translucent slim, strip/menu shows through */;border:2px solid #ff2ea6;border-radius:16px;padding:14px;box-shadow:0 0 18px rgba(255,46,166,.28);color:#e8ecf1;text-align:center}",
 "#ps-card .ps-h{font-weight:900;font-style:italic;font-size:clamp(20px,5vw,28px);color:#ff2ea6;text-shadow:0 0 16px rgba(255,46,166,.8),0 2px 0 #000;letter-spacing:.03em}",
 "#ps-card .ps-vs{color:#37e6ff;font-weight:900;margin:4px 0}",
-"#ps-card .ps-note{color:#9fb0c3;font-size:13px;margin:6px 0}",
+"#ps-card .ps-note{color:#c7d5e8;font-size:13px;margin:6px 0}", /* v8685 contrast on dark card */
 "#ps-card .ps-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}",
 "#ps-card button{min-height:48px;padding:0 18px;border-radius:999px;font-weight:900;font-size:15px;cursor:pointer;border:2px solid #37e6ff;background:rgba(10,22,34,.82) /* v5469 bracket button translucent */;color:#37e6ff}",
 "#ps-card button.ps-go{border-color:rgba(255,46,166,.88);background:linear-gradient(180deg,rgba(255,46,166,.88),rgba(179,0,107,.88)) /* v5445 bracket GO translucent slim */;color:#fff;box-shadow:0 4px 12px rgba(255,46,166,.32)}",
@@ -79,6 +79,9 @@ var css=[
 ".ps-tunebar{height:8px;border-radius:99px;background:rgba(28,36,49,.62);overflow:hidden;margin:3px 0 7px}.ps-tunebar i{display:block;height:100%;background:linear-gradient(90deg,#37e6ff,#ff2ea6)}",
 "@media(max-width:640px){.ps-stage{grid-template-columns:1fr}.ps-portrait,.ps-dial{width:72px;height:72px}}",
 "#ps-card{overflow:hidden;box-sizing:border-box;max-width:100%}#ps-card .ps-stage{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);align-items:start}#ps-card .ps-stage>div{min-width:0}#ps-card .ps-bubble{margin-top:6px;overflow-wrap:anywhere}#ps-card .ps-portrait,#ps-card .ps-dial{max-width:100%}@media(max-width:900px){#ps-card .ps-stage{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}#ps-card .ps-stage>div:last-child{grid-column:1/-1}}@media(max-width:640px){#ps-card .ps-stage{grid-template-columns:1fr}#ps-card .ps-bubble:after{display:none}} /* v5637 bracket card contained: bubble/portrait/tuning never clip or overlap title */",
+/* v8685 dial labels never wrap over the circle; card bottom clears the pager so matchup/actions never clip under it */
+".ps-dial-lab{font-size:9.5px;letter-spacing:.05em;color:#c7d5e8;white-space:nowrap;line-height:1.1}.ps-dial-val{font-size:24px;line-height:1.05}.ps-dial-sub{font-size:9px;color:#37e6ff;white-space:nowrap;line-height:1.1}",
+"@media(max-width:640px){.ps-dial{width:104px;height:104px}#ps-card{padding-bottom:132px}#ps-card .ps-ladder,#ps-card .ps-note{padding-right:72px}} /* pager zone: ladder/scout text never under UP/DOWN */",
 "body.ps-active.ps-staging #ps-banner{top:calc(env(safe-area-inset-top,0px) + 88px);max-width:min(88vw,560px)}body.ps-active.ps-staging #ps-taunt{top:calc(env(safe-area-inset-top,0px) + 132px);max-width:min(300px,62vw)}body.ps-active.ps-staging #ps-tune{left:10px;bottom:calc(var(--cab-h,150px) + 122px);max-width:min(300px,62vw)}@media(orientation:landscape){body.ps-active.ps-staging #ps-banner{top:calc(env(safe-area-inset-top,0px) + clamp(92px,19dvh,138px))}body.ps-active.ps-staging #ps-taunt{top:calc(env(safe-area-inset-top,0px) + clamp(136px,27dvh,182px))}} /* v5637 bracket staging soul below plates, pass hard-off retained */",
 ].join("\n");
 var st=document.createElement("style"); st.textContent=css; document.head.appendChild(st);
@@ -114,8 +117,8 @@ function cardHTML(){
  var _sel=document.getElementById("drag-car"),_tid=_sel?_sel.value:"",_t=[0,0,0]; try{ if(window.__spoolTune&&_tid)_t=window.__spoolTune.get(_tid); }catch(e){}
  var _psi=18+_t[2]*2,_launch=5200+_t[1]*150;
  h+='<div class="ps-stage" style="--ps-accent:'+(th.accent||"#ff2ea6")+';--ps-glow:'+(th.glow||"")+'"><div><img class="ps-portrait" src="'+esc(r.img||"")+'" alt="'+esc(r.driver)+' portrait" style="border:3px solid '+(th.accent||"#ff2ea6")+'"><div class="ps-note" style="text-align:center"><b>'+esc(r.driver)+'</b><br>'+esc(r.crew)+' · '+esc(r.home||"")+'<br>'+esc(th.sig||"")+'<br><span class="ps-bpm">♪ '+(th.bpm||120)+' BPM THEME</span></div></div>'+
- '<div class="ps-bubble">“'+esc(tauntFor(r))+'”<div style="font-size:11px;color:#444;margin-top:5px">WINNER TAKES THE POT · '+(STORE?"POINTS":"COINS")+' ONLY</div></div>'+
- '<div><div class="ps-dial"><span style="font-size:10px;color:#9fb0c3">LAUNCH RPM</span><span style="font-size:20px">'+_launch+'</span><span style="font-size:10px;color:#37e6ff">'+_psi+' PSI · BOOST READY</span></div><div class="ps-note">🔧 TUNING<div class="ps-tunebar"><i style="width:'+Math.min(96,40+_psi*2)+'%"></i></div>Turbo '+_psi+' PSI · Gearing · Nitrous · Launch '+_launch+'<br>BOOST = MONEY</div></div></div>';
+ '<div class="ps-bubble">“'+esc(tauntFor(r))+'”<div style="font-size:11px;color:#2b2b2b;font-weight:800;margin-top:5px">WINNER TAKES THE POT · '+(STORE?"POINTS":"COINS")+' ONLY</div></div>'+
+ '<div><div class="ps-dial"><span class="ps-dial-lab">LAUNCH RPM</span><span class="ps-dial-val">'+_launch+'</span><span class="ps-dial-sub">'+_psi+' PSI READY</span></div><div class="ps-note">🔧 TUNING<div class="ps-tunebar"><i style="width:'+Math.min(96,40+_psi*2)+'%"></i></div>Turbo '+_psi+' PSI · Gearing · Nitrous · Launch '+_launch+'<br>BOOST = MONEY</div></div></div>';
  h+='<div class="ps-vs">YOU vs '+esc(r.driver)+' · '+esc(r.crew)+' · '+esc(r.name)+' · NIGHT '+S.night+'</div>';
  h+='<div class="ps-ladder">'+ROUNDS.map(function(x,i){
    return '<span class="ps-rung'+(S.active&&i===S.round?" on":(S.active&&i<S.round?" done":""))+'">'+esc(x.name)+"<br>"+esc(x.driver.split(" ")[0])+"</span>";

@@ -11,6 +11,7 @@ window.SPOOL_STORE=STORE;
 // --- always-on input hardening (Store + web): Esc closes overlays, gamepad notice
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"){
+    if(window.__spoolBack)return; /* v8685 central BACK owns Escape; no double-handling */
     document.querySelectorAll(".overlay,.modal,[data-overlay]").forEach(function(el){
       if(el.offsetParent!==null){var c=el.querySelector("[data-close],.close,button");if(c)c.click();}
     });
