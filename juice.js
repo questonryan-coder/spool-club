@@ -1,4 +1,4 @@
-/* v9117 COMIC-NEON LOUD + v9021 STAGE 2 parallax/beats/cut-ins + v8997 ARCADE JUICE — owner exact spec Dec17 08:28:
+/* v9141 torque-ring flash hook + v9117 COMIC-NEON LOUD + v9021 STAGE 2 parallax/beats/cut-ins + v8997 ARCADE JUICE — owner exact spec Dec17 08:28:
    launch camera kick 6-10px X, spring damping .82;
    >100MPH/N2O vertical micro-shake +-1-1.5px, track/car canvas only,
    never HUD/buttons (DOM untouched);
@@ -23,6 +23,7 @@ var Juice={
    var map={launch:'VROOOOM!',perfect:'SHIFT SNAP!',shift:'KRA-KOOM!',nitro:'BOOST!!',finish:'KRA-KOOM!'};
    if(!map[kind])return;
    S.callTxt=map[kind]; S.callKind=kind; S.callT=now()/1000; S.surgeT=S.callT; S.burstT=S.callT; S.callN++;
+   if(kind==='perfect'||kind==='nitro'){try{window.__spoolWheelFlash={t:now(),kind:kind};}catch(e){}} /* v9141 white-hot torque-ring */
  },
  shake:function(kind){
    S.lastKind=kind; if(S.counts[kind]!==undefined)S.counts[kind]++; Juice.callout(kind);

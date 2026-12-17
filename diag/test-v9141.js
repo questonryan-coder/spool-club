@@ -1,0 +1,18 @@
+const fs=require('fs');let pass=0,fail=0;const ok=(n,c)=>{c?pass++:fail++;console.log((c?'PASS':'FAIL')+' '+n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),wh=fs.readFileSync('wheels.js','utf8'),ju=fs.readFileSync('juice.js','utf8');
+ok('sw v9141',sw.includes('spoolclub-v9141'));
+ok('wheels+juice cache-bust',idx.includes('wheels.js?v=9141')&&idx.includes('juice.js?v=9141')&&sw.includes('wheels.js?v=9141')&&sw.includes('juice.js?v=9141'));
+ok('spool-core header',wh.includes('v9141 SPOOL-CORE SIGNATURE WHEEL'));
+ok('unique rim 0-25',wh.includes('var _core=mph>25')&&wh.includes('paint(bk.wheels[idx].sharp,1,a)'));
+ok('deep-dish barrel',wh.includes('deep-dish barrel: dark graphic cavity'));
+ok('4 comic crescents uneven',wh.includes('_cr=[[0,1.18],[1.66,0.84],[3.08,1.02],[4.68,0.70]]'));
+ok('crescents rotate wheelAngle',wh.includes('var st0=dir*a+c[0]'));
+ok('accent tinted classes',wh.includes("'#ff7a1a'")&&wh.includes("'#ffb02e'")&&wh.includes("'#22d8ff'"));
+ok('glowing brake core stationary',wh.includes('glowing brake core, stationary')&&wh.includes('stationary caliper'));
+ok('torque-ring rpm arc',wh.includes('TORQUE-RING telemetry')&&wh.includes('rpm*Math.PI*2'));
+ok('white-hot flash shockwave',wh.includes("g.strokeStyle=_flash>0.25?'#ffffff':_acc")&&wh.includes('expanding shockwave ring'));
+ok('juice flash hook perfect+nitro',ju.includes("kind==='perfect'||kind==='nitro'")&&ju.includes('__spoolWheelFlash'));
+ok('lumen hubless exempt',wh.includes('Lumen exempt: hollow center')&&wh.includes("_hubless=(car.id==='lumentrail')"));
+ok('core debug state',wh.includes('window.__spoolCore='));
+ok('back locked',idx.includes('nav.js?v=8685'));
+console.log(pass+'/'+(pass+fail));process.exit(fail?1:0);
