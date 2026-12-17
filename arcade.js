@@ -261,7 +261,7 @@ function ceremony(run,tries){
   '<button type="button" class="arc-save" id="arc-save">💾 SAVE INITIALS</button>'+
   '<button type="button" class="arc-skip" id="arc-skip">Skip</button>'+
   (S.scores.length?'<div class="arc-table">'+tableHTML(5)+'</div>':'')+'</div>';
- document.body.appendChild(wrap);
+ document.body.appendChild(wrap); document.body.classList.add("initials-open"); /* v5949 initials separate from timeslip */
  try{ if(window.__spoolSfx&&window.__spoolSfx.fanfare) window.__spoolSfx.fanfare(); }catch(e){}
  var CH="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
  function paint(){ letters.forEach(function(ch,i){ document.getElementById("arc-l"+i).textContent=ch; }); }
@@ -272,7 +272,7 @@ function ceremony(run,tries){
    letters[i]=CH[(ix+d+CH.length)%CH.length]; paint();
   });
  });
- function close(){ wrap.remove(); document.removeEventListener("keydown",keys,true); }
+ function close(){ document.body.classList.remove("initials-open"); wrap.remove(); document.removeEventListener("keydown",keys,true); }
  function commit(){
   S.ini=letters.join("");
   S.scores.push({ini:S.ini,et:Math.round(run.et*100)/100,mph:Math.round(run.mph*10)/10,

@@ -51,10 +51,10 @@ var panel=document.createElement("div");panel.id="cab-panel";
 panel.setAttribute("aria-label","Arcade control panel: select up, select down, shift, nitrous");
 panel.innerHTML=
  '<div class="cab-logo">'+(window.SpoolLogo?SpoolLogo.html():"SPOOL CLUB")+'</div>'+
- unit("cab-blue","SELECT","blue","","SELECT UP — previous car, rival or menu item")+
+ unit("cab-blue","SELECT","blue","●","SELECT UP — previous car, rival or menu item")+
  unit("cab-black","UP / DOWN","black","↕","SELECT DOWN — next car, rival or menu item")+
- unit("cab-amber","SHIFT","amber","","SHIFT — amber button: burnout, launch, shift gears")+
- unit("cab-red","NITROUS","red","","NITROUS — red button: one shot");
+ unit("cab-amber","SHIFT","amber","H","SHIFT — amber button: burnout, launch, shift gears")+
+ unit("cab-red","NITROUS","red","♨","NITROUS — red button: one shot");
 document.body.appendChild(panel);
 var btns=panel.querySelectorAll(".cab-btn");
 var actx=null;

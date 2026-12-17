@@ -19,9 +19,9 @@ button{border:0;border-radius:50%;aspect-ratio:1;max-height:34dvh;justify-self:c
  box-shadow:0 0 0 4px #05070a,0 0 0 7px #d7e1ee,0 12px 24px rgba(0,0,0,.7),inset 0 -10px 14px rgba(0,0,0,.4),inset 0 8px 12px rgba(255,255,255,.45)}
 button:active{transform:scale(.96)}
 #btn-select{background:radial-gradient(circle at 38% 30%,#fff,#c9d4e2 55%,#7e8da1);color:#141c2a}
-#btn-updown{background:radial-gradient(circle at 38% 30%,#7cc4ff,#1663c7 60%,#0b2c52)}
-#btn-shift{background:radial-gradient(circle at 38% 30%,#ffb03a,#f58a23 60%,#9a4a00)}
-#btn-nitro{background:radial-gradient(circle at 38% 30%,#ff7ad9,#e5484d 60%,#7a0f2e)}
+#btn-updown{background:radial-gradient(circle at 38% 30%,#3a4356,#11161f 55%,#04060a);color:#37c8ff}
+#btn-shift{background:radial-gradient(circle at 38% 30%,#ffb3a7,#e83a2e 55%,#8f1408)}
+#btn-nitro{background:radial-gradient(circle at 38% 30%,#8fd0ff,#1e7fe0 55%,#0b3d8f)}
 .row{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
 input{font-size:18px;letter-spacing:.2em;text-transform:uppercase;text-align:center;width:120px;
  min-height:48px;border-radius:12px;border:2px solid #2b3a5f;background:#0a0f1c;color:#ffd23f;font-weight:900}
@@ -29,7 +29,7 @@ input{font-size:18px;letter-spacing:.2em;text-transform:uppercase;text-align:cen
  background:linear-gradient(180deg,#ffd23f,#f5a623);color:#2a1800}
 .foot{text-align:center;color:#9aa5b5;font-size:12px;margin-top:10px}
 </style></head><body>
-<img class="logo" src="art/logo-primary.webp" alt="Spool Club">
+<img class="logo" src="art/logo-primary-alpha.webp" alt="Spool Club">
 <h1>🆚 PLAYER 2 CONTROLLER</h1>
 <div class="sub">Watch the big screen. Your phone is the four-button deck.</div>
 <div id="status">Enter the room code from the host screen.</div>
@@ -41,14 +41,14 @@ input{font-size:18px;letter-spacing:.2em;text-transform:uppercase;text-align:cen
 <div id="rpmwrap" hidden><div id="rpm"></div></div>
 <div id="gear"></div>
 <div class="deck" id="deck" hidden>
- <button id="btn-select" type="button">SELECT<br><small>car</small></button>
- <button id="btn-updown" type="button">UP/DOWN<br><small>pick</small></button>
- <button id="btn-shift" type="button">SHIFT<br><small>launch + gears</small></button>
- <button id="btn-nitro" type="button">NITROUS<br><small>spray</small></button>
+ <button id="btn-select" type="button">●<br>SELECT<br><small>car</small></button>
+ <button id="btn-updown" type="button">↕<br>UP/DOWN<br><small>pick</small></button>
+ <button id="btn-shift" type="button">H<br>SHIFT<br><small>launch + gears</small></button>
+ <button id="btn-nitro" type="button">🧴<br>NITROUS<br><small>spray</small></button>
 </div>
 <div class="foot">First challenger race free · credits &amp; records carry with your save ·
  <a href="./" style="color:#ffd23f">solo race instead</a></div>
-<script src="phonejoin.js?v=5901"></script>
+<script src="phonejoin.js?v=5949"></script>
 <script>
 (function(){
 "use strict";
