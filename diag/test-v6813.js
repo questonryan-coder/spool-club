@@ -1,0 +1,14 @@
+const fs=require('fs');let n=0,f=0;const ok=(c,m)=>{n++;if(!c){f++;console.log('FAIL',m)}};
+const idx=fs.readFileSync('index.html','utf8'),at=fs.readFileSync('attract.js','utf8'),cars=fs.readFileSync('cars.js','utf8'),sw=fs.readFileSync('sw.js','utf8');
+ok(!idx.includes('"medium"'),'no medium smoothing');
+ok(at.includes('59,900 MPH'),'red speed 59900');
+ok(at.includes('HOVERS + DRIFTS'),'hover drift label');
+ok(at.includes('roadster2-red.webp?v=6813'),'red cache bust');
+ok(cars.includes('.webp?v=6813')&&!cars.includes('?v=156'),'side cache bust');
+ok(sw.includes('spoolclub-v6813'),'sw v6813');
+ok(fs.statSync('art/side/roadster2-red.webp').size>50000,'red sprite present');
+const {execSync}=require('child_process');
+const dims=execSync("python3 -c \"from PIL import Image;print(Image.open('art/front/supra.webp').size[0],Image.open('art/side/roadster2-red.webp').size[0])\"").toString().trim().split(' ').map(Number);
+ok(dims[0]>=680,'front 2x upscale '+dims[0]);
+ok(dims[1]===1286,'red dimensions unchanged (wheel fit safe)');
+console.log(`test-v6813 ${n-f}/${n}`);process.exit(f?1:0);

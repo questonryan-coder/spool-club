@@ -343,7 +343,7 @@ document.addEventListener("visibilitychange",function(){
 // --- race scene ---
 var imgCache={};
 function imgFor(car){
-  var rearSrc="art/rear/"+car.id+".webp?v=5613"; /* v190 rear-chase attract, side fallback */
+  var rearSrc="art/rear/"+car.id+".webp?v=6813"; /* v190 rear-chase attract, side fallback */
   if(!imgCache[rearSrc]){ var rim=new Image(); rim.src=rearSrc; imgCache[rearSrc]=rim; }
   if(imgCache[rearSrc].complete&&imgCache[rearSrc].naturalWidth) return imgCache[rearSrc];
   var src=car.sideArt||car.art; if(!src) return null;
@@ -439,10 +439,10 @@ function drawSpace(now,bt){ /* v6693 beat 3: red orbital barrel-roll flyby, Eart
     ctx.fillRect(ex+Math.cos(ca)*cr,ey+Math.sin(ca)*cr,2.4,2.4); }
   ctx.globalAlpha=1;
   var q=REDUCED?0.5:Math.max(0,Math.min(1,bt/BEAT_MS));
-  if(!drawSpace._orb){ drawSpace._orb=new Image(); drawSpace._orb.src="art/side/roadster2-red.webp?v=6789" /* v6789 RED = OLD ORIGINAL first-gen Roadster shape (small open-top convertible), never the white wedge recolored */; }
+  if(!drawSpace._orb){ drawSpace._orb=new Image(); drawSpace._orb.src="art/side/roadster2-red.webp?v=6813" /* v6789 RED = OLD ORIGINAL first-gen Roadster shape (small open-top convertible), never the white wedge recolored */; }
   var oi=drawSpace._orb, land=W>H, ow=Math.min(118,W*0.085), oh=ow*((oi.naturalHeight&&oi.naturalWidth)?oi.naturalHeight/oi.naturalWidth:0.29); /* v6741 RED = distant spec only, never hero, never drivable */
   var arc=function(p){ return {x:W*0.18+p*W*0.64, y:H*0.30-Math.sin(p*Math.PI)*H*0.07}; }; /* distant drift across sky */
-  var pt=arc(q);
+  var pt=arc(q); pt.y+=REDUCED?0:Math.sin(q*Math.PI*4)*H*0.008; /* v6813 red hovers: gentle bob while drifting, unmanned */
   /* v6765 RED IS UNMANNED: no barrel roll, no corkscrew, no jets — a
      spacesuit mannequin aboard a dummy payload drifting in heliocentric
      orbit (NASA/JPL 2018-017A). Only a faint sunlit dust wake. */
@@ -454,7 +454,7 @@ function drawSpace(now,bt){ /* v6693 beat 3: red orbital barrel-roll flyby, Eart
   ctx.restore();
   if(oi.complete&&oi.naturalWidth){
     var tumble=REDUCED?0.12:Math.sin(q*Math.PI*2)*0.22; /* slow unmanned tumble, never a flown roll */
-    ctx.save(); ctx.translate(pt.x,pt.y); ctx.rotate(tumble);
+    ctx.save(); ctx.translate(pt.x,pt.y); ctx.rotate(tumble); ctx.scale(REDUCED?1:1-Math.abs(Math.sin(q*Math.PI*2))*0.06,1); /* v6813 slow yaw drift */
     ctx.shadowColor="rgba(120,200,255,.9)"; ctx.shadowBlur=22;
     ctx.drawImage(oi,-ow/2,-oh/2,ow,oh);
     /* spacesuit mannequin in the driver seat: white helmet + suit torso */
@@ -469,7 +469,7 @@ function drawSpace(now,bt){ /* v6693 beat 3: red orbital barrel-roll flyby, Eart
   ctx.shadowBlur=18; ctx.shadowColor="rgba(255,70,60,.9)"; ctx.fillStyle="#ffd9d4";
   ctx.fillText("RED ORBITAL ROADSTER — A DISTANT SPEC",W/2,H*0.92);
   ctx.font="800 "+Math.max(12,Math.min(19,W*0.014))+"px system-ui"; ctx.fillStyle="#9fe4ff";
-  ctx.fillText("UNMANNED · SPACESUIT MANNEQUIN ABOARD · SHOW ONLY",W/2,H*0.92+30);
+  ctx.fillText("UNMANNED · SPACESUIT MANNEQUIN ABOARD · HOVERS + DRIFTS AT 59,900 MPH · SHOW ONLY",W/2,H*0.92+30);
   ctx.restore();
 }
 
