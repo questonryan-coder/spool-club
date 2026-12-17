@@ -1,4 +1,4 @@
-/* v8709 WHEELS (owner Dec 17 07:36: silver discs, cant publish): blur-disc method DELETED class-wide all 96 — sharp tire+rim always, dark rubber underlay, alpha spoke-streak ghosts behind at speed, visual spin capped no reverse. v7317 TIRE PHYSICS VISUALS (owner research Dec 17): driven wheel surface speed = ground speed x (1+slip ratio) from the Pacejka model in physics.js — peak grip at 12% slip, real spin past it; sidewall wrinkle squashes the driven tire and grows its contact patch under launch load, front unloads/lifts with weight transfer; smoke only when slip is past the grip peak. v7269 CINEMATIC CARS (owner Dec 17 02:24: video cars are much better and realistic — gameplay quality to video quality). Saleen S7 TT, Jesko V4-E, GT-R R35, Supra Mk4 regenerated photoreal cinematic 2048px side profiles, chroma-keyed, 1400px sprites (was 620px), tire-measured wheel circles eyeballed on proof. Remaining roster still 620px — same treatment owed car by car. v7221 PHONE WHEELS (owner Dec 17 00:07 RX-7/F40 at 101/122mph: black solid discs — arc average diluted spokes, gamma 1.35 crushed them). Blur = max(lighten) composite of arc rotations blended over average: bright spoke streaks survive at full brightness, gamma 0.85 lifts. v7101 PHONE WHEELS (owner phone Dec 16 23:39, Supra 99mph / Bentley
+/* v8781 EXTRACTION + v8757 CANVAS WHEEL STACK + v8733 PRO WHEEL SPEC + v8709 WHEELS (owner Dec 17 07:36: silver discs, cant publish): blur-disc method DELETED class-wide all 96 — sharp tire+rim always, dark rubber underlay, alpha spoke-streak ghosts behind at speed, visual spin capped no reverse. v7317 TIRE PHYSICS VISUALS (owner research Dec 17): driven wheel surface speed = ground speed x (1+slip ratio) from the Pacejka model in physics.js — peak grip at 12% slip, real spin past it; sidewall wrinkle squashes the driven tire and grows its contact patch under launch load, front unloads/lifts with weight transfer; smoke only when slip is past the grip peak. v7269 CINEMATIC CARS (owner Dec 17 02:24: video cars are much better and realistic — gameplay quality to video quality). Saleen S7 TT, Jesko V4-E, GT-R R35, Supra Mk4 regenerated photoreal cinematic 2048px side profiles, chroma-keyed, 1400px sprites (was 620px), tire-measured wheel circles eyeballed on proof. Remaining roster still 620px — same treatment owed car by car. v7221 PHONE WHEELS (owner Dec 17 00:07 RX-7/F40 at 101/122mph: black solid discs — arc average diluted spokes, gamma 1.35 crushed them). Blur = max(lighten) composite of arc rotations blended over average: bright spoke streaks survive at full brightness, gamma 0.85 lifts. v7101 PHONE WHEELS (owner phone Dec 16 23:39, Supra 99mph / Bentley
    113mph: flat grey discs): the 360deg angular-average blur washed silver
    spokes + dark gaps into one mid-grey disc (24 discrete rotations also
    aliased into a mandala rosette) and averaged intruding fender paint into
@@ -52,6 +52,7 @@ function bake(car,e,img,iw,ih){
   var _op=0,_lit=0,_n=0;
   for(var _o=0;_o<bp.length;_o+=16){_n++;if(bp[_o+3]>200){_op++;if(Math.max(bp[_o],bp[_o+1],bp[_o+2])>40)_lit++;}}
   if(_op<_n*0.03||_lit<_n*0.003){bakeFailAt[key]=Date.now();return null;}
+  var ratio=car.bike?0.55:(car.monster?0.42:((car.hyper||['f40','f488','f8','p1','mc20','jesko','venomf5','saleens7tt','fordgt','dbs','m720','sf90','gto288','vector','xj220'].indexOf(car.id)>=0)?0.78:0.68)); /* v8781 innerRimRatio per class */
   var wheels=e.w.map(function(wh){
    var S=384,c=document.createElement('canvas');c.width=c.height=S;
    var x=c.getContext('2d');
@@ -78,7 +79,38 @@ function bake(car,e,img,iw,ih){
    }
    x.putImageData(im,0,0);
    /* v8709 BLUR DISC DELETED (owner Dec 17 07:36 RX-7/F40: silver hubcap discs at speed). Arc-average+lighten filled spoke gaps with brightest spoke = solid disc. No averaged disc anywhere: sharp wheel + alpha streak ghosts over dark rubber, gaps stay dark. */
-   return {sharp:c};
+   /* v8757 pre-baked rim streak at bake/selection: 7 micro-steps over 30deg,
+      contrast threshold snaps mid greys to bright spokes / dark gaps */
+   var rc=document.createElement('canvas');rc.width=rc.height=S;var rcx=rc.getContext('2d');
+   rcx.save();rcx.beginPath();rcx.arc(S/2,S/2,S*ratio/2,0,7);rcx.clip();
+   for(var rk=0;rk<7;rk++){rcx.save();rcx.globalAlpha=rk===3?1:0.38;rcx.translate(S/2,S/2);
+    rcx.rotate((rk-3)*0.0873);rcx.drawImage(c,-S/2,-S/2);rcx.restore();}
+   rcx.restore();
+   var rim=rcx.getImageData(0,0,S,S),rp=rim.data;
+   for(var rq=0;rq<rp.length;rq+=4){if(rp[rq+3]<10)continue;
+    var lum=(rp[rq]+rp[rq+1]+rp[rq+2])/3;
+    var f=lum>95?1.18:0.42; /* threshold: spokes bright, gaps near-black */
+    rp[rq]=Math.min(255,rp[rq]*f);rp[rq+1]=Math.min(255,rp[rq+1]*f);rp[rq+2]=Math.min(255,rp[rq+2]*f);}
+   rcx.putImageData(rim,0,0);
+   /* radial alpha-feather mask ~2px anti-aliased rim edge */
+   rcx.globalCompositeOperation='destination-in';
+   var fg=rcx.createRadialGradient(S/2,S/2,S*ratio/2-3,S/2,S/2,S*ratio/2);
+   fg.addColorStop(0,'rgba(0,0,0,1)');fg.addColorStop(1,'rgba(0,0,0,0)');
+   rcx.fillStyle=fg;rcx.beginPath();rcx.arc(S/2,S/2,S*ratio/2,0,7);rcx.fill();
+   rcx.globalCompositeOperation='source-over';
+   /* extraction health: perimeter occlusion + mid-spoke luminance variance */
+   (function(){var per=[],mid=[];
+    for(var ha=0;ha<64;ha++){var th=ha/64*Math.PI*2;
+     var px=Math.round(S/2+Math.cos(th)*S*0.47),py=Math.round(S/2+Math.sin(th)*S*0.47);
+     var o=(py*S+px)*4;per.push([p[o],p[o+1],p[o+2]]);
+     var mx2=Math.round(S/2+Math.cos(th)*S*ratio*0.25),my2=Math.round(S/2+Math.sin(th)*S*ratio*0.25);
+     var o2=(my2*S+mx2)*4;mid.push((p[o2]+p[o2+1]+p[o2+2])/3);}
+    var bright=per.filter(function(c){return Math.max(c[0],c[1],c[2])>140;}).length/64;
+    var mean=mid.reduce(function(a,b){return a+b;},0)/64;
+    var variance=mid.reduce(function(a,b){return a+(b-mean)*(b-mean);},0)/64;
+    if(bright>0.35||variance<180){window.__wheelHealth=window.__wheelHealth||[];
+     window.__wheelHealth.push({id:car.id,ratio:ratio,perimeterBright:+bright.toFixed(2),midVariance:Math.round(variance)});}})();
+   return {sharp:c,rimStreak:rc,ratio:ratio};
   });
   /* punch wheel discs out of the body, preserving fender/body paint */
   e.w.forEach(function(wh){
@@ -91,7 +123,7 @@ function bake(car,e,img,iw,ih){
     var o=(j*bw+i)*4,R=bp[o],G=bp[o+1],B=bp[o+2];
     var mx=Math.max(R,G,B),mn=Math.min(R,G,B),sat=mx-mn;
     if(r>0.72&&v<-0.18&&(mx>118||sat>78))continue; /* fender stays */
-    bp[o+3]=0;
+    if(r>0.86){bp[o]=11;bp[o+1]=12;bp[o+2]=14;bp[o+3]=255;}else bp[o+3]=0; /* v8781 arch backfill ring #0b0c0e, center open for wheel (full fill hid wheels) */
    }
   });
   bx.putImageData(bim,0,0);
@@ -128,7 +160,7 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
   var om=burn?(drv?52:0):v*(1+slipRatio)/rM;
   if(st.brake)om*=0.55;
   var k=car.id+idx;
-  var omVis=om<=26?om:26+7*Math.log(1+(om-26)/26); /* v8709 visual spin capped ~31rad/s: direction true, no wagon-wheel reverse/alias strobe */
+  var omVis=Math.min(24,om<=18?om:18+6*Math.log(1+(om-18)/18)); /* clamp <=0.40 rad/frame strobe prevention */ /* v8709 visual spin capped ~31rad/s: direction true, no wagon-wheel reverse/alias strobe */
   if(moving&&!st.reduced)ang[key][k]=(ang[key][k]||0)+omVis*dt;
   var a=ang[key][k]||0;
   heat[key][k]=Math.max(0,Math.min(1,(heat[key][k]||0)+(((burn&&drv)||slipRatio>.35||st.brake)?dt*.55:-dt*.22)));
@@ -142,7 +174,7 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
   sq=Math.max(0.86,sq);
   /* contact patch shadow under the tire */
   g.save();g.fillStyle='rgba(0,0,0,.62)';
-  g.beginPath();g.ellipse(cx,cy+ry*sq-1,rx*(0.72+0.30*Math.max(0,load)+(drv?0.22*wrinkle:0)),Math.max(2,ry*0.10),0,0,7);g.fill(); /* v7317 wrinkle grows contact patch */
+  g.beginPath();g.ellipse(cx,cy+ry*sq-1,rx*(0.72+0.30*Math.max(0,load)+(drv?0.22*wrinkle:0))*(1+Math.max(0,1-sq)*1.4),Math.max(2,ry*0.10),0,0,7);g.fill(); /* v7317 wrinkle grows contact patch */
   if(ht>0.08){var gr=g.createRadialGradient(cx,cy,rx*.1,cx,cy,rx*.85);
    gr.addColorStop(0,'rgba(255,120,30,'+(0.5*ht)+')');gr.addColorStop(1,'rgba(255,60,10,0)');
    g.fillStyle=gr;g.beginPath();g.ellipse(cx,cy,rx*.85,ry*.85,0,0,7);g.fill();}
@@ -152,17 +184,64 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
   function paint(src,alpha,ang){if(alpha<=0.01)return;g.save();g.globalAlpha=alpha;
    g.translate(cx,cy+ry*(1-sq));g.scale(1,sq);g.rotate(dir*ang);
    g.drawImage(src,-rx,-ry,rx*2,ry*2);g.restore();}
-  /* v8709 dark rubber underlay (tire always black, gaps never see-through),
-     then spoke-streak ghosts BEHIND the sharp wheel at speed: alpha ghosts
-     streak the spokes while gaps stay dark — never an averaged disc. */
+  /* v8733 PRO WHEEL SPEC (owner Dec 17 07:39): tire and rim SEPARATE.
+     Tire: static dark radial-gradient sidewall, never blurred/rotated,
+     non-rotating specular on upper shoulder, bottom pinned to road,
+     horizontal bulge under squash. Rim: procedural polar streak —
+     sharp wheel clipped to rim radius, alpha ghosts capped ~30deg arc
+     regardless RPM, framed by sharp outer lip + hub/lug anchors. */
+  var bulge=1+Math.max(0,1-sq)*0.85;
+  g.save();g.translate(cx,cy+ry*(1-sq));g.scale(bulge,sq);
+  var tg=g.createRadialGradient(0,0,rx*0.55,0,0,rx);
+  tg.addColorStop(0,'#17181c');tg.addColorStop(0.78,'#101114');tg.addColorStop(0.93,'#1b1c20');tg.addColorStop(1,'#08090b');
+  g.fillStyle=tg;g.beginPath();g.arc(0,0,rx*0.995,0,7);g.fill();
+  g.strokeStyle='rgba(210,220,235,0.20)';g.lineWidth=Math.max(1,rx*0.035);
+  g.beginPath();g.arc(0,0,rx*0.90,-2.45,-1.15);g.stroke(); /* static shoulder specular */
+  g.strokeStyle='rgba(0,0,0,0.55)';g.lineWidth=Math.max(1,rx*0.05);
+  g.beginPath();g.arc(0,0,rx*0.80,0,7);g.stroke(); /* sidewall/rim separation groove */
+  g.restore();
+  /* v8757 non-rotating deformed tire: 14 horizontal scanline strips from
+     baked wheel, bottom locked to ground, bottom 30% widened by bulge,
+     wrinkle X-offset on lower slices. Rubber NEVER rotates. */
+  (function(){var src=bk.wheels[idx].sharp,groundY=Math.round(cy+ry*sq),topY=groundY-ry*2*sq,NS=14;
+   for(var si=0;si<NS;si++){var p0=si/NS,p1=(si+1)/NS;
+    var sy0=p0*384,sh=384/NS,dy=topY+p0*ry*2*sq,dh=ry*2*sq/NS+0.6;
+    var widen=p0>0.7?1+Math.max(0,1-sq)*1.6*Math.sin((p0-0.7)/0.3*Math.PI/2):1;
+    var xoff=(drv&&wrinkle>0.25&&p0>0.55)?Math.sin(p0*22+a*4)*rx*0.035*wrinkle:0;
+    g.save();g.beginPath();g.rect(cx-rx*1.25,dy,rx*2.5,dh);g.clip();
+    g.drawImage(src,0,sy0,384,sh,cx-rx*widen+xoff,dy,rx*2*widen,dh);g.restore();}})();
+  /* wrinkle ripple: driven tire under launch torque, sinusoidal sidewall */
+  if(drv&&wrinkle>0.25&&mph<45){g.save();g.translate(cx,cy+ry*(1-sq));g.scale(bulge,sq);
+   g.strokeStyle='rgba(190,200,215,'+(0.28*wrinkle)+')';g.lineWidth=Math.max(1,rx*0.03);
+   for(var wi=0;wi<5;wi++){var wa=0.55+wi*0.34;g.beginPath();
+    g.arc(0,0,rx*(0.84+0.05*Math.sin(wi*2.1+a*3)),wa,wa+0.20);g.stroke();}
+   g.restore();}
+  /* rubber mark only from squashed driven patch */
+  if(drv&&(burn||slipRatio>0.28)&&sq<0.97){g.save();
+   g.fillStyle='rgba(5,5,6,0.55)';g.beginPath();
+   g.ellipse(cx-rx*0.9,cy+ry*sq-1,rx*0.85,Math.max(1.5,ry*0.045),0,0,7);g.fill();g.restore();}
+  /* v8757 rim crossfade crisp<->pre-baked streak by angular velocity */
+  var rimR=rx*(bk.wheels[idx].ratio||0.68);
+  var streak=Math.max(0,Math.min(1,(om-10)/55));
+  streak=streak*streak*(3-2*streak);
   g.save();g.translate(cx,cy+ry*(1-sq));g.scale(1,sq);
-  g.fillStyle='#0c0d10';g.beginPath();g.arc(0,0,rx*0.995,0,7);g.fill();g.restore();
-  var streak=Math.max(0,Math.min(1,(om-14)/70));
-  if(streak>0.02&&moving){var step=0.05+0.15*streak;
-   paint(bk.wheels[idx].sharp,0.30*streak,a-step*3);
-   paint(bk.wheels[idx].sharp,0.42*streak,a-step*2);
-   paint(bk.wheels[idx].sharp,0.55*streak,a-step);}
-  paint(bk.wheels[idx].sharp,1,a);
+  g.beginPath();g.arc(0,0,rimR,0,7);g.clip();g.translate(-cx,-(cy+ry*(1-sq)));
+  if(streak<0.98)paint(bk.wheels[idx].sharp,1-streak,a);
+  if(streak>0.02)paint(bk.wheels[idx].rimStreak,streak,a);
+  g.restore();
+  /* sharp anchors: outer barrel lip + hub/lug ring, never blurred */
+  g.save();g.translate(cx,cy+ry*(1-sq));g.scale(1,sq);
+  g.strokeStyle='rgba(225,232,242,0.85)';g.lineWidth=Math.max(1.2,rx*0.045);
+  g.beginPath();g.arc(0,0,rimR,0,7);g.stroke();
+  g.strokeStyle='rgba(20,22,26,0.9)';g.lineWidth=Math.max(1,rx*0.03);
+  g.beginPath();g.arc(0,0,rimR*0.93,0,7);g.stroke();
+  g.fillStyle='#14161a';g.beginPath();g.arc(0,0,rx*0.17,0,7);g.fill();
+  g.strokeStyle='rgba(200,210,225,0.7)';g.lineWidth=Math.max(1,rx*0.025);
+  g.beginPath();g.arc(0,0,rx*0.17,0,7);g.stroke();
+  g.fillStyle='rgba(215,224,238,0.95)';
+  for(var li=0;li<5;li++){var la=dir*a+li*Math.PI*2/5;
+   g.beginPath();g.arc(Math.cos(la)*rx*0.105,Math.sin(la)*rx*0.105,Math.max(1,rx*0.028),0,7);g.fill();}
+  g.restore();
   if(drv&&(burn||slipRatio>.28)&&smoke[key].length<46 /* v7317 smoke past mu peak */&&Math.random()<.75)
    smoke[key].push({x:cx-rx*.5,y:cy+ry*.55,vx:-26-Math.random()*30,vy:-14-Math.random()*22,r:rx*.34,life:1});
  });
