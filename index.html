@@ -1286,12 +1286,28 @@ body.race-fs #drag-body>#fs-exit{grid-area:auto!important;top:56%!important;bott
 @media(orientation:portrait){header .logo img,#intro img{width:100dvw!important;mix-blend-mode:screen!important;max-width:none!important;margin-left:calc(50% - 50dvw)!important}header{padding-top:0!important}#modelinks{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;justify-content:flex-start!important;opacity:.78}#modelinks a{flex:none!important;min-height:36px!important}}
 #cab-panel{background:repeating-linear-gradient(45deg,rgba(255,255,255,.045) 0 5px,transparent 5px 10px),repeating-linear-gradient(-45deg,rgba(255,255,255,.035) 0 5px,transparent 5px 10px),linear-gradient(180deg,rgba(34,40,54,.94),rgba(10,13,20,.96))!important;border-top:3px solid #c9d4e2!important} /* v5637 chrome/carbon deck */
 .cab-btn{box-shadow:0 0 0 4px #05070a,0 0 0 7px #d7e1ee,0 0 0 10px #39445c,0 12px 24px rgba(0,0,0,.7),inset 0 -10px 14px rgba(0,0,0,.4),inset 0 8px 12px rgba(255,255,255,.55)!important}
+#brand-night{position:absolute;top:8px;right:8px;display:flex;gap:0;font-weight:900;font-style:italic;font-size:11px;letter-spacing:.06em;z-index:3}
+#brand-night span{padding:5px 9px;border:1px solid #ff2ea6;background:rgba(10,6,24,.82);color:#eef3fb}
+#brand-night span:first-child{border-radius:8px 0 0 8px;border-color:#5db1ff}
+#brand-night span:last-child{border-radius:0 8px 8px 0;color:#ff7ad9}
+header{position:relative}
+#modepills{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 4px}
+#modepills a{display:flex;align-items:center;justify-content:center;gap:5px;min-height:48px;padding:8px 4px;border-radius:14px;background:linear-gradient(180deg,#101a33,#070b18);border:1px solid #2b3a5f;color:#eef3fb;font-weight:800;font-size:clamp(12px,3.4vw,16px);text-decoration:none;text-align:center}
+#modepills a.on{border-color:#f5c542;box-shadow:0 0 0 1px #f5c542 inset}
+#modepills a.hot{background:linear-gradient(180deg,#2e7cf6,#0b3f9e);border-color:#7cc0ff;box-shadow:0 0 16px rgba(46,124,246,.55)}
+#twin-strip{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0 0;padding:5px 8px;font-weight:900;font-style:italic;letter-spacing:.08em;font-size:clamp(11px,3vw,14px);color:#ffd23f;background:repeating-conic-gradient(#0a0d14 0 25%,#e8ecf1 0 50%) 0 0/18px 18px;border-block:2px solid #ffd23f}
+#twin-strip b{background:#0a0d14;padding:2px 12px;border-radius:4px}
+footer .foot-logo{width:min(220px,55vw);display:block;margin:0 auto 8px;mix-blend-mode:screen}
+.club-doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0}
+.club-doors a{display:block;padding:14px;border-radius:14px;background:linear-gradient(180deg,rgba(16,26,51,.82),rgba(7,11,24,.82));border:1px solid #2b3a5f;color:#eef3fb;text-decoration:none}
+.club-doors b{display:block;font-size:16px;margin-bottom:4px}.club-doors span{color:var(--mut);font-size:13px}
+body.race-live .club-doors,body.race-fs .club-doors{display:none!important}
 </style></head>
 <body>
 <a class="skip-link" href="#drop-card" data-goto="drop">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
 
 <div id="intro">
- <video id="intro-video" src="intro.mp4" poster="art/hero.jpg" playsinline preload="metadata"></video>
+ <video id="intro-video" src="intro.mp4" poster="art/logo-primary.webp" playsinline preload="metadata"></video>
  <div class="shade"></div>
  <div class="ui" id="intro-ui">
   <div class="logo"><img src="art/logo-primary.webp" alt="Spool Club — Arcade Drag Racing" style="width:min(560px,86vw);height:auto;display:block;margin:0 auto"></div>
@@ -1302,6 +1318,7 @@ body.race-fs #drag-body>#fs-exit{grid-area:auto!important;top:56%!important;bott
 </div>
 <div class="wrap">
  <header>
+  <div id="brand-night" aria-hidden="true"><span>DRAG STRIP 🏁</span><span>NIGHT</span></div>
   <div class="logo"><img src="art/logo-primary.webp" alt="Spool Club — Arcade Drag Racing" style="width:min(560px,86vw);height:auto;display:block;margin:0 auto"></div>
   <div class="tag">One legendary twin-turbo car drops every day. Collect it. Keep the streak.</div>
   <div class="stats">
@@ -1318,9 +1335,11 @@ body.race-fs #drag-body>#fs-exit{grid-area:auto!important;top:56%!important;bott
 
  <nav id="jumpbar" aria-label="Spool Club mode select"><a class="mode-race" id="mode-race" href="#drag-body" data-goto="home">🏁 RACE</a><a href="#ps-card" data-goto="pink">🩷 CREW BRACKET</a><a href="#garage" data-goto="garage">🚗 GARAGE</a><a href="#drop-card" data-goto="drop">📅 DAILY DROP</a><a href="#cy-card" data-goto="clubhouse">🏁 CLUBHOUSE</a><a href="#clubhouse-store" data-goto="shop">🛍️ SHOP</a><a href="#insert-coin" data-goto="shop">🪙 INSERT COIN</a></nav>
  <div id="modelinks"><a href="#battle" data-goto="games">Battle</a><a href="#heritage-card" data-goto="home" data-scroll="heritage-card">🏮 Heritage Duel</a><a href="#pricestreak-body" data-goto="games">Price Streak</a><a href="#showroom360" data-goto="garage">🔄 360°</a><a href="#pitcrew" data-goto="garage">Pit Crew</a><a href="#vault" data-goto="garage">Vault</a><a href="#crew" data-goto="shop">⭐ Crew</a></div>
+<nav id="modepills" aria-label="Spool Club modes"><a href="#drop-card" data-goto="drop">🌀 Drop</a><a href="#battle" data-goto="games">Battle</a><a class="on" href="#drag-body" data-goto="home">Drag Strip</a><a class="hot" href="#heritage-card" data-goto="home" data-scroll="heritage-card">🏮 Heritage Duel</a></nav>
 
  <div class="sec" data-screen="home" id="screen-race">
   <h2>🏁 Drag Strip — real cars, real quarter mile</h2>
+  <div id="twin-strip" aria-hidden="true"><b>★ SPOOL CLUB ★ TWIN-TURBO NIGHT ★</b></div>
   <div class="card"><div style="padding:16px" id="drag-body"></div></div>
  </div>
 
@@ -1358,6 +1377,11 @@ body.race-fs #drag-body>#fs-exit{grid-area:auto!important;top:56%!important;bott
  </div>
 
  <div class="sec" data-screen="clubhouse">
+  <nav class="club-doors" aria-label="More from the club family">
+   <a href="https://built-to-boost-shop.fourthwall.com/collections/spool-club?utm_source=spoolclub&utm_medium=clubhouse-door" target="_blank" rel="noopener" data-door="built-to-boost"><b>🌀 Built to Boost — Prize Counter</b><span>Original twin-turbo gear, crew designs and the club badge.</span></a>
+   <a href="https://bananarcade.com/?utm_source=spoolclub&utm_medium=clubhouse-door" target="_blank" rel="noopener" data-door="banana-arcade"><b>🍌 Banana Arcade</b><span>More arcade cabinets from the same family — free in your browser.</span></a>
+   <a href="https://auraflowfocus.com/?utm_source=spoolclub&utm_medium=night-door" target="_blank" rel="noopener" data-door="auraflow-focus"><b>🌙 AuraFlow Focus</b><span>After the night meet: real places to step inside for sleep, focus and study.</span></a>
+  </nav>
   <h2>📖 Club Record Book</h2>
   <div id="recordbook"></div>
 
@@ -1462,8 +1486,10 @@ body.race-fs #drag-body>#fs-exit{grid-area:auto!important;top:56%!important;bott
  </section>
 
  <footer data-screen="home">
+  <img class="foot-logo" src="art/logo-primary.webp" alt="Spool Club" loading="lazy">
   Spool Club is an unofficial fan-made collector's club from Built to Boost. Manufacturer and model names are used only in plain text to identify the real machines discussed; all marks, logos and trade dress belong to their owners. No affiliation, sponsorship or endorsement is implied.<br>
-  Specs are published factory figures where available; concept machines are original fantasy builds. Auction notes are notable public sales, rounded. Your garage and streak save on this device and ride your cloud save / save code.
+  Specs are published factory figures where available; concept machines are original fantasy builds. Auction notes are notable public sales, rounded. More from the family: <a href="https://bananarcade.com/?utm_source=spoolclub&utm_medium=footer-door" target="_blank" rel="noopener" data-door="banana-arcade-footer">Banana Arcade</a> · <a href="https://auraflowfocus.com/?utm_source=spoolclub&utm_medium=footer-door" target="_blank" rel="noopener" data-door="auraflow-footer">AuraFlow Focus</a> · <a href="https://built-to-boost-shop.fourthwall.com/collections/spool-club?utm_source=spoolclub&utm_medium=footer-door" target="_blank" rel="noopener" data-door="built-to-boost-footer">Built to Boost</a>.<br>
+  Your garage and streak save on this device and ride your cloud save / save code.
  </footer>
 </div>
 

@@ -811,3 +811,8 @@ plate/dash/tree overlap; still not target 5/5 (scene soul,
 crowd/skyline density, wet asphalt, exhaust scale, home
 four-pill hierarchy owed). Test diag/test-v5637.js 14/14.
 Screenshots gated, owner phone verdict governs.
+
+v5661 brand sweep: literal portrait hierarchy (Night pill,
+four mode pills, Twin-Turbo strip), logo on trailer/watch/
+terms/privacy/footer, associated family doors. Capture
+home2 verified pills; still not 5/5, screenshots gated.
