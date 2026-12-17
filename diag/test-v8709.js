@@ -1,0 +1,14 @@
+const fs=require('fs');let n=0,f=0;const t=(name,ok)=>{n++;if(!ok){f++;console.log('FAIL',name);}};
+const w=fs.readFileSync('wheels.js','utf8'),idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
+t('no blur disc bake',!w.includes('blur:bc')&&!w.includes("globalCompositeOperation='lighten'"));
+t('no arc average loop',!w.includes('k*5-40'));
+t('sharp always painted full',w.includes('paint(bk.wheels[idx].sharp,1,a)'));
+t('dark rubber underlay',w.includes("fillStyle='#0c0d10'"));
+t('streak ghosts behind',w.includes('a-step*3')&&w.includes('0.55*streak'));
+t('visual spin capped',w.includes('omVis')&&w.includes('26+7*Math.log'));
+t('cache bust wheels',idx.includes('wheels.js?v=8709')&&sw.includes('wheels.js?v=8709'));
+t('sw cache v8709',sw.includes('spoolclub-v8709'));
+t('merch actual tiles', (idx.match(/actual\.jpg/g)||[]).length===4);
+for(const m of ['founding-tee','founding-hoodie','badge-sticker','phantom-tee'])t('merch img '+m,fs.existsSync('merch/'+m+'-actual.jpg'));
+t('back pill intact',idx.includes('global-back')||fs.readFileSync('nav.js','utf8').includes('global-back'));
+console.log(`test-v8709 ${n-f}/${n}`);process.exit(f?1:0);

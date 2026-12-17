@@ -1,4 +1,4 @@
-/* v7317 TIRE PHYSICS VISUALS (owner research Dec 17): driven wheel surface speed = ground speed x (1+slip ratio) from the Pacejka model in physics.js — peak grip at 12% slip, real spin past it; sidewall wrinkle squashes the driven tire and grows its contact patch under launch load, front unloads/lifts with weight transfer; smoke only when slip is past the grip peak. v7269 CINEMATIC CARS (owner Dec 17 02:24: video cars are much better and realistic — gameplay quality to video quality). Saleen S7 TT, Jesko V4-E, GT-R R35, Supra Mk4 regenerated photoreal cinematic 2048px side profiles, chroma-keyed, 1400px sprites (was 620px), tire-measured wheel circles eyeballed on proof. Remaining roster still 620px — same treatment owed car by car. v7221 PHONE WHEELS (owner Dec 17 00:07 RX-7/F40 at 101/122mph: black solid discs — arc average diluted spokes, gamma 1.35 crushed them). Blur = max(lighten) composite of arc rotations blended over average: bright spoke streaks survive at full brightness, gamma 0.85 lifts. v7101 PHONE WHEELS (owner phone Dec 16 23:39, Supra 99mph / Bentley
+/* v8709 WHEELS (owner Dec 17 07:36: silver discs, cant publish): blur-disc method DELETED class-wide all 96 — sharp tire+rim always, dark rubber underlay, alpha spoke-streak ghosts behind at speed, visual spin capped no reverse. v7317 TIRE PHYSICS VISUALS (owner research Dec 17): driven wheel surface speed = ground speed x (1+slip ratio) from the Pacejka model in physics.js — peak grip at 12% slip, real spin past it; sidewall wrinkle squashes the driven tire and grows its contact patch under launch load, front unloads/lifts with weight transfer; smoke only when slip is past the grip peak. v7269 CINEMATIC CARS (owner Dec 17 02:24: video cars are much better and realistic — gameplay quality to video quality). Saleen S7 TT, Jesko V4-E, GT-R R35, Supra Mk4 regenerated photoreal cinematic 2048px side profiles, chroma-keyed, 1400px sprites (was 620px), tire-measured wheel circles eyeballed on proof. Remaining roster still 620px — same treatment owed car by car. v7221 PHONE WHEELS (owner Dec 17 00:07 RX-7/F40 at 101/122mph: black solid discs — arc average diluted spokes, gamma 1.35 crushed them). Blur = max(lighten) composite of arc rotations blended over average: bright spoke streaks survive at full brightness, gamma 0.85 lifts. v7101 PHONE WHEELS (owner phone Dec 16 23:39, Supra 99mph / Bentley
    113mph: flat grey discs): the 360deg angular-average blur washed silver
    spokes + dark gaps into one mid-grey disc (24 discrete rotations also
    aliased into a mandala rosette) and averaged intruding fender paint into
@@ -77,29 +77,8 @@ function bake(car,e,img,iw,ih){
     if(r>0.975)p[o+3]*=(1-r)/0.025; /* feathered tire edge */
    }
    x.putImageData(im,0,0);
-   /* v7101 ARC-average blur disc of the WHOLE tire+rim (-40..+40deg):
-      360deg average = flat grey disc on phone; arc keeps spoke streaks */
-   var bc=document.createElement('canvas');bc.width=bc.height=S;
-   var bcx=bc.getContext('2d');
-   bcx.fillStyle='#101216';bcx.beginPath();bcx.arc(S/2,S/2,S/2,0,7);bcx.fill(); /* v6885 rubber under blur: rim never see-through */
-   var mc=document.createElement('canvas');mc.width=mc.height=S;var mcx=mc.getContext('2d');
-   mcx.fillStyle='#101216';mcx.beginPath();mcx.arc(S/2,S/2,S/2,0,7);mcx.fill();
-   for(var k=0;k<17;k++){bcx.save();bcx.globalAlpha=1/(k+1);bcx.translate(S/2,S/2); /* v6669 sequential true average */
-    bcx.rotate((k*5-40)*Math.PI/180);bcx.drawImage(c,-S/2,-S/2);bcx.restore();
-    mcx.save();mcx.globalCompositeOperation='lighten';mcx.translate(S/2,S/2); /* v7221 brightest spoke pass wins */
-    mcx.rotate((k*5-40)*Math.PI/180);mcx.drawImage(c,-S/2,-S/2);mcx.restore();}
-   var bim2=bcx.getImageData(0,0,S,S),bp2=bim2.data,mp=mcx.getImageData(0,0,S,S).data;
-   for(var q=0;q<bp2.length;q+=4){for(var ch=0;ch<3;ch++){var o3=q+ch;bp2[o3]=Math.min(255,mp[o3]>150?Math.max(bp2[o3]*1.1,mp[o3]*0.72):bp2[o3]*1.1); /* bright spokes only, no silver hubcap */}}
-   for(var j2=0;j2<S;j2++)for(var i2=0;i2<S;i2++){var u2=(i2-S/2)/(S/2),v2=(j2-S/2)/(S/2),r2=Math.sqrt(u2*u2+v2*v2),o2=(j2*S+i2)*4;
-    if(r2>1){bp2[o2+3]=0;continue;}
-    /* gamma: diluted spoke-average drops dark, symmetric lip/hub rings keep */
-    bp2[o2]=255*Math.pow(bp2[o2]/255,1.0);bp2[o2+1]=255*Math.pow(bp2[o2+1]/255,1.0);bp2[o2+2]=255*Math.pow(bp2[o2+2]/255,1.0); /* v7221 lift, never crush */
-    /* tire sidewall ring always dark rubber; kills averaged fender paint */
-    if(r2>0.82){var t2=Math.min(1,(r2-0.82)/0.07);
-     bp2[o2]=bp2[o2]*(1-t2)+13*t2;bp2[o2+1]=bp2[o2+1]*(1-t2)+14*t2;bp2[o2+2]=bp2[o2+2]*(1-t2)+17*t2;}
-    if(r2>0.975)bp2[o2+3]*=(1-r2)/0.025;}
-   bcx.putImageData(bim2,0,0);
-   return {sharp:c,blur:bc};
+   /* v8709 BLUR DISC DELETED (owner Dec 17 07:36 RX-7/F40: silver hubcap discs at speed). Arc-average+lighten filled spoke gaps with brightest spoke = solid disc. No averaged disc anywhere: sharp wheel + alpha streak ghosts over dark rubber, gaps stay dark. */
+   return {sharp:c};
   });
   /* punch wheel discs out of the body, preserving fender/body paint */
   e.w.forEach(function(wh){
@@ -149,7 +128,8 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
   var om=burn?(drv?52:0):v*(1+slipRatio)/rM;
   if(st.brake)om*=0.55;
   var k=car.id+idx;
-  if(moving&&!st.reduced)ang[key][k]=(ang[key][k]||0)+om*dt;
+  var omVis=om<=26?om:26+7*Math.log(1+(om-26)/26); /* v8709 visual spin capped ~31rad/s: direction true, no wagon-wheel reverse/alias strobe */
+  if(moving&&!st.reduced)ang[key][k]=(ang[key][k]||0)+omVis*dt;
   var a=ang[key][k]||0;
   heat[key][k]=Math.max(0,Math.min(1,(heat[key][k]||0)+(((burn&&drv)||slipRatio>.35||st.brake)?dt*.55:-dt*.22)));
   var ht=heat[key][k];
@@ -157,9 +137,9 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
      unloads (taller, lighter patch). idx 0 = rear in DATA order. */
   var isRear=idx===0, transfer=tire?tire.transfer:0, wrinkle=tire?tire.wrinkle:0;
   var load=Math.min(1,(burn?0.8:0)+Math.min(1,slipRatio)*0.5+mph/260+(isRear?transfer*1.4:-transfer*0.9));
-  var sq=1-0.045*Math.max(0,load)-(drv?0.05*wrinkle:0);
+  var sq=1-0.045*Math.max(0,load)-(drv?0.09*wrinkle:0);
   if(!isRear&&transfer>0.05)sq=Math.min(1.03,sq+transfer*0.06); /* front lift */
-  sq=Math.max(0.90,sq);
+  sq=Math.max(0.86,sq);
   /* contact patch shadow under the tire */
   g.save();g.fillStyle='rgba(0,0,0,.62)';
   g.beginPath();g.ellipse(cx,cy+ry*sq-1,rx*(0.72+0.30*Math.max(0,load)+(drv?0.22*wrinkle:0)),Math.max(2,ry*0.10),0,0,7);g.fill(); /* v7317 wrinkle grows contact patch */
@@ -169,12 +149,20 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
   g.restore();
   /* whole tire+rim, one rotating piece; blur disc crossfade at speed
      (sharp <~12mph, dissolved >~45mph, no wagon-wheel reverse) */
-  var blurK=Math.max(0,Math.min(1,(om-18)/52));blurK=blurK*blurK*(3-2*blurK);
   function paint(src,alpha,ang){if(alpha<=0.01)return;g.save();g.globalAlpha=alpha;
    g.translate(cx,cy+ry*(1-sq));g.scale(1,sq);g.rotate(dir*ang);
    g.drawImage(src,-rx,-ry,rx*2,ry*2);g.restore();}
-  paint(bk.wheels[idx].blur,1,a*0.15); /* v6885 opaque base; v7101 arc streaks rotate slow, no strobe/reverse */
-  paint(bk.wheels[idx].sharp,1-blurK,a);
+  /* v8709 dark rubber underlay (tire always black, gaps never see-through),
+     then spoke-streak ghosts BEHIND the sharp wheel at speed: alpha ghosts
+     streak the spokes while gaps stay dark — never an averaged disc. */
+  g.save();g.translate(cx,cy+ry*(1-sq));g.scale(1,sq);
+  g.fillStyle='#0c0d10';g.beginPath();g.arc(0,0,rx*0.995,0,7);g.fill();g.restore();
+  var streak=Math.max(0,Math.min(1,(om-14)/70));
+  if(streak>0.02&&moving){var step=0.05+0.15*streak;
+   paint(bk.wheels[idx].sharp,0.30*streak,a-step*3);
+   paint(bk.wheels[idx].sharp,0.42*streak,a-step*2);
+   paint(bk.wheels[idx].sharp,0.55*streak,a-step);}
+  paint(bk.wheels[idx].sharp,1,a);
   if(drv&&(burn||slipRatio>.28)&&smoke[key].length<46 /* v7317 smoke past mu peak */&&Math.random()<.75)
    smoke[key].push({x:cx-rx*.5,y:cy+ry*.55,vx:-26-Math.random()*30,vy:-14-Math.random()*22,r:rx*.34,life:1});
  });
