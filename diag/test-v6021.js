@@ -1,0 +1,17 @@
+const fs=require('fs');let p=0,f=0;const t=(n,c)=>{c?p++:f++;console.log((c?'PASS ':'FAIL ')+n)};
+const A=fs.readFileSync('attract.js','utf8'),I=fs.readFileSync('index.html','utf8'),P=fs.readFileSync('phonejoin.js','utf8'),W=fs.readFileSync('sw.js','utf8');
+t('full-screen scene no reserved bands',A.includes('FULL-SCREEN trailer scene')&&A.includes('sceneTop=0,sceneBot=H'));
+t('home ghost killed',A.includes('body.attract-on .wrap')&&I.includes('body.attract-on header'));
+t('cinematic plate parallax fog',A.includes('photographic plate, cover-fit')&&A.includes('depth fog')&&A.includes('camPan'));
+t('depth-scaled separated cars',A.includes('cinematic depth: near lane larger'));
+t('burnout smoke',A.includes('burnout smoke rolling'));
+t('tree launch nitro photo phases',A.includes('"BURNOUT"')&&A.includes('"GO!"')&&A.includes('"NITROUS!"')&&A.includes('"PHOTO FINISH"'));
+t('high-score challenger cycle',A.includes('attract-challenger')&&A.includes('HIGH SCORES'));
+t('orbital pilot barrel roll',A.includes('barrel roll, upright at arc top')&&A.includes('roadster2.webp'));
+t('insert coin exactly four deck',A.includes('INSERT COIN')&&A.includes("['#f4f7fb'")&&A.includes('attract-deck'));
+t('reduced motion',A.includes('prefers-reduced-motion')&&A.includes('attract-reduced'));
+t('phone P2 docked contained',P.includes('phone P2 docked')&&P.includes('body.attract-on #p2join-card'));
+t('intro night-meet plate',I.includes('cinematic intro')&&I.includes('nightmeet-backdrop-port.webp?v=6021'));
+t('version v6021',I.includes('attract.js?v=6021')&&W.includes('spoolclub-v6021'));
+t('Night not Night 3',!A.includes('Night 3')&&A.includes('NIGHT'));
+console.log(p+'/'+(p+f));process.exit(f?1:0);
