@@ -1,0 +1,15 @@
+const fs=require('fs');let pass=0,fail=0;const ok=(n,c)=>{c?pass++:fail++;console.log((c?'PASS':'FAIL')+' '+n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),j=fs.readFileSync('juice.js','utf8');
+ok('sw v9117',sw.includes('spoolclub-v9117'));
+ok('juice cache-bust',idx.includes('juice.js?v=9117'));
+ok('wheels v9069 kept',idx.includes('wheels.js?v=9069'));
+['VROOOOM!','KRA-KOOM!','SHIFT SNAP!','BOOST!!'].forEach(t=>ok('callout '+t,j.includes(t)));
+ok('halftone burst',j.includes('halftone burst'));
+ok('chromatic split',j.includes('#00e5ff')&&j.includes('#ff2ea6'));
+ok('skew transform',j.includes('g.transform(1,0,-0.22,1,0,0)'));
+ok('speech bubble tail',j.includes('y+ch+13'));
+ok('finish callout',j.includes('callout("finish")'));
+ok('reduced-motion static',j.includes('var pop=red?1'));
+ok('exaggerated pitch',j.includes('2.6*Math.sin'));
+ok('upper band only',j.includes('Math.max(150,H*0.38)'));
+console.log(pass+'/'+(pass+fail));process.exit(fail?1:0);
