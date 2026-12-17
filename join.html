@@ -19,7 +19,10 @@ button{border:0;border-radius:50%;aspect-ratio:1;max-height:34dvh;justify-self:c
  box-shadow:0 0 0 4px #05070a,0 0 0 7px #d7e1ee,0 12px 24px rgba(0,0,0,.7),inset 0 -10px 14px rgba(0,0,0,.4),inset 0 8px 12px rgba(255,255,255,.45)}
 button:active{transform:scale(.96)}
 #btn-select{background:radial-gradient(circle at 38% 30%,#fff,#c9d4e2 55%,#7e8da1);color:#141c2a}
-#btn-updown{background:radial-gradient(circle at 38% 30%,#3a4356,#11161f 55%,#04060a);color:#37c8ff}
+.updown{width:min(42vw,190px);max-height:34dvh;aspect-ratio:1;justify-self:center;border-radius:50%;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 4px #05070a,0 0 0 7px #d7e1ee,0 12px 24px rgba(0,0,0,.7)}
+.updown button{width:100%;height:50%;aspect-ratio:auto;max-height:none;border-radius:0;box-shadow:inset 0 8px 12px rgba(255,255,255,.35),inset 0 -6px 10px rgba(0,0,0,.45);background:radial-gradient(circle at 38% 30%,#3a4356,#11161f 55%,#04060a);color:#37c8ff;font-size:30px}
+#btn-up{border-bottom:3px solid rgba(215,225,238,.9)}#btn-down{border-top:3px solid rgba(0,0,0,.9)}
+.updown-lab{text-align:center;font-weight:900;margin-top:-8px}.updown-lab small{display:block;color:#9aa5b5}
 #btn-shift{background:radial-gradient(circle at 38% 30%,#ffb3a7,#e83a2e 55%,#8f1408)}
 #btn-nitro{background:radial-gradient(circle at 38% 30%,#8fd0ff,#1e7fe0 55%,#0b3d8f)}
 .row{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
@@ -42,7 +45,7 @@ input{font-size:18px;letter-spacing:.2em;text-transform:uppercase;text-align:cen
 <div id="gear"></div>
 <div class="deck" id="deck" hidden>
  <button id="btn-select" type="button">●<br>SELECT<br><small>car</small></button>
- <button id="btn-updown" type="button">▲▼<br>UP/DOWN<br><small>pick</small></button>
+ <div><div class="updown" role="group" aria-label="UP DOWN half buttons"><button id="btn-up" type="button" aria-label="UP — previous pick">▲</button><button id="btn-down" type="button" aria-label="DOWN — next pick">▼</button></div><div class="updown-lab">UP/DOWN<small>pick</small></div></div>
  <button id="btn-shift" type="button">H<br>SHIFT<br><small>launch + gears</small></button>
  <button id="btn-nitro" type="button">🔥<br>NITROUS<br><small>spray</small></button>
 </div>
@@ -105,10 +108,9 @@ function join(){
 document.getElementById("joinbtn").addEventListener("click",join);
 if(roomEl.value.length===4)join();
 /* four buttons only — SHIFT doubles as launch (arcade law) */
-var lastUp=0;
 document.getElementById("btn-select").addEventListener("pointerdown",function(e){e.preventDefault();sendInput("select");});
-document.getElementById("btn-updown").addEventListener("pointerdown",function(e){e.preventDefault();
-  var now=Date.now();sendInput(now-lastUp<450?"down":"up");lastUp=now;});
+document.getElementById("btn-up").addEventListener("pointerdown",function(e){e.preventDefault();sendInput("up");});
+document.getElementById("btn-down").addEventListener("pointerdown",function(e){e.preventDefault();sendInput("down");});
 document.getElementById("btn-shift").addEventListener("pointerdown",function(e){e.preventDefault();
   sendInput(phase==="racing"?"shift":"launch");});
 document.getElementById("btn-nitro").addEventListener("pointerdown",function(e){e.preventDefault();sendInput("nitro");});

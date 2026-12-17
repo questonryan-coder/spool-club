@@ -196,11 +196,10 @@ setInterval(function(){ if(S.active&&document.body.classList.contains("race-live
 /* concept button glyphs + sublabels */
 function dressPanel(){
  var btns=document.querySelectorAll("#cab-panel .cab-btn");
- var glyphs=["","▲▼","H","🔥"], subs=["START / MENU","TUNE / CHANGE","HIT ON GREEN!","HOLD TO SPRAY!"];
- btns.forEach(function(b,i){
-  if(glyphs[i]) b.textContent=glyphs[i];
-  var unit=b.parentNode;
-  if(unit&&!unit.querySelector(".cab-sub")){
+ var glyphs=["","▲","▼","H","🔥"], subs=["START / MENU","TUNE / CHANGE","HIT ON GREEN!","HOLD TO SPRAY!"];
+ btns.forEach(function(b,i){ if(glyphs[i]) b.textContent=glyphs[i]; });
+ document.querySelectorAll("#cab-panel .cab-unit").forEach(function(unit,i){
+  if(!unit.querySelector(".cab-sub")){
    var s=document.createElement("div"); s.className="cab-sub"; s.textContent=subs[i]||"";
    unit.appendChild(s);
   }

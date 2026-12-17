@@ -1,7 +1,8 @@
 // Spool Club digital cabinet panel — v194 CONCEPT LAYOUT (owner image):
 // single centered row of 4 big round convex buttons — blue SELECT,
-// black UP/DOWN, amber SHIFT, red NITROUS — labels below, INSERT COIN
-// corner plate. Same 4 actions: SELECT=up, UP/DOWN=down, SHIFT, NITROUS.
+// black UP/DOWN (two half-buttons in one round unit), amber SHIFT,
+// blue NITROUS — labels below, INSERT COIN corner plate. Four logical
+// controls: SELECT confirms, top half = UP, bottom half = DOWN.
 // Panel is the visible control during race-live; it presses the real
 // #drag-btn / #nos-btn so all race logic stays single-sourced.
 (function(){
@@ -28,6 +29,11 @@ var css=[
 ".cab-btn{width:var(--cab-btn,clamp(60px,16vw,92px));height:var(--cab-btn,clamp(60px,16vw,92px));border-radius:50%;border:0;cursor:pointer;position:relative;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;box-shadow:0 0 0 4px #0a0a0c,0 0 0 7px #aeb9ca /* i90 bezel bright */,0 0 0 9px #232833,0 12px 24px rgba(0,0,0,.7),inset 0 -10px 14px rgba(0,0,0,.4),inset 0 8px 12px rgba(255,255,255,.5);transition:transform .04s,box-shadow .04s /* i91 button travel snappy */;font-size:clamp(20px,5vw,30px);font-weight:900}",
 ".cab-btn:active,.cab-btn.pressed{transform:translateY(4px) scale(.97);box-shadow:0 0 0 5px #111,0 0 0 7px #2c2c2c,0 3px 8px rgba(0,0,0,.65),inset 0 -4px 8px rgba(0,0,0,.45),inset 0 5px 8px rgba(255,255,255,.35)}",
 ".cab-btn .sp-ic{width:1.5em;height:1.5em;margin:0;vertical-align:middle}",
+".cab-split{width:var(--cab-btn,clamp(60px,16vw,92px));height:var(--cab-btn,clamp(60px,16vw,92px));border-radius:50%;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 4px #0a0a0c,0 0 0 7px #aeb9ca,0 0 0 9px #232833,0 12px 24px rgba(0,0,0,.7)}",
+".cab-half{width:100%!important;height:50%!important;border-radius:0;box-shadow:inset 0 8px 12px rgba(255,255,255,.35),inset 0 -6px 10px rgba(0,0,0,.45);font-size:clamp(19px,5.2vw,28px);text-shadow:0 0 10px rgba(55,200,255,.95),0 2px 3px #000;line-height:1;display:flex;align-items:center;justify-content:center;padding:0}",
+".cab-half.up{border-bottom:2px solid rgba(215,225,238,.85)}",
+".cab-half.down{border-top:2px solid rgba(0,0,0,.85)}",
+".cab-half:active,.cab-half.pressed{transform:none;filter:brightness(1.45)}",
 ".cab-btn:focus-visible{outline:3px solid #37c8ff;outline-offset:10px /* i92 panel focus */}",
 ".cab-blue{background:radial-gradient(circle at 36% 28%,#8fd0ff /* i93 blue button highlight */,#1e7fe0 55%,#0b4d8f);color:#eaf6ff}",
 ".cab-amber{background:radial-gradient(circle at 36% 28%,#ffeba8 /* i94 amber highlight */,#f5a623 55%,#b96a00);color:#2a1800}",
@@ -48,11 +54,17 @@ function unit(cls,lab,labCls,glyph,aria){
  return '<div class="cab-unit"><button type="button" class="cab-btn '+cls+'" aria-label="'+aria+'">'+glyph+'</button><div class="cab-lab '+labCls+'">'+lab+'</div></div>';
 }
 var panel=document.createElement("div");panel.id="cab-panel";
-panel.setAttribute("aria-label","Arcade control panel: select up, select down, shift, nitrous");
+panel.setAttribute("aria-label","Arcade control panel: select, up half, down half, shift, nitrous");
+function unitSplit(){
+ return '<div class="cab-unit"><div class="cab-split" role="group" aria-label="UP DOWN half buttons">'+
+  '<button type="button" class="cab-btn cab-black cab-half up" aria-label="UP — previous car, rival or menu item">▲</button>'+
+  '<button type="button" class="cab-btn cab-black cab-half down" aria-label="DOWN — next car, rival or menu item">▼</button>'+
+  '</div><div class="cab-lab black">UP / DOWN</div></div>';
+}
 panel.innerHTML=
  '<div class="cab-logo"><img src="art/logo-primary-alpha.webp" alt="Spool Club"></div>'+
- unit("cab-blue","SELECT","blue","●","SELECT UP — previous car, rival or menu item")+
- unit("cab-black","UP / DOWN","black","▲▼","SELECT DOWN — next car, rival or menu item")+
+ unit("cab-blue","SELECT","blue","●","SELECT — confirm highlighted item, start or menu")+
+ unitSplit()+
  unit("cab-amber","SHIFT","amber","H","SHIFT — amber button: burnout, launch, shift gears")+
  unit("cab-red","NITROUS","red","🔥","NITROUS — red button: one shot");
 document.body.appendChild(panel);
@@ -86,7 +98,18 @@ function select(dir){
  var n=list[(i+dir+list.length)%list.length]||list[0];
  n.focus();n.scrollIntoView({block:"nearest",behavior:"smooth"});
 }
-var actions=[function(){select(-1);},function(){select(1);},function(){press("drag-btn");},function(){press("nos-btn");}];
+var lastFocus=null;
+document.addEventListener("focusin",function(e){ if(e.target&&!panel.contains(e.target)) lastFocus=e.target; });
+function confirmSelect(){
+ var racing=document.body.classList.contains("race-live")&&!document.body.classList.contains("race-result");
+ if(lastFocus&&document.contains(lastFocus)&&lastFocus.offsetParent!==null&&!lastFocus.disabled&&lastFocus.id!=="drag-btn"&&lastFocus.id!=="nos-btn"){ lastFocus.click(); return; }
+ if(racing) return; /* SELECT never interrupts a live pass */
+ var rm=document.getElementById("rematch-btn");
+ if(rm&&rm.offsetParent!==null){ rm.click(); return; }
+ var db=document.getElementById("drag-btn");
+ if(db&&/STAGE IT|RACE AGAIN/.test(db.textContent||"")) db.click();
+}
+var actions=[confirmSelect,function(){select(-1);},function(){select(1);},function(){press("drag-btn");},function(){press("nos-btn");}];
 btns.forEach(function(b,i){
  b.addEventListener("pointerdown",function(e){e.preventDefault();try{b.focus({preventScroll:true});}catch(_){}if(b.__held)return;b.__held=true;b.__pointerFired=true;click();actions[i]();}); /* v205 hold = one press */
  ["pointerup","pointercancel","pointerleave"].forEach(function(t){b.addEventListener(t,function(){b.__held=false;});});
