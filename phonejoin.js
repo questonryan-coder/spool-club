@@ -1,4 +1,4 @@
-// Spool Club Player 2 phone-join (v5949) — public option, owner-approved.
+// Spool Club Player 2 phone-join (v6141) — public option, owner-approved.
 // Owner law: 1P flawless first; P2 joins only by phone, all devices.
 // Host authoritative, inputs only, timestamped + capped compensation.
 // Transport: Supabase Realtime broadcast, raw Phoenix protocol, no SDK.
@@ -78,7 +78,7 @@ window.SpoolJoinTransport=transport;
 
 // ---------- host (public by default; ?p2=0 opts this device out) ----------
 var qs=new URLSearchParams(location.search);
-var enabled=qs.get("p2")!=="0"; /* v5949 visible public 2P option: attract/home/results */
+var enabled=qs.get("p2")!=="0"; /* v6141 visible public 2P option: attract/home/results */
 try{ if(qs.get("p2")==="0"){enabled=false;localStorage.setItem("spoolclub_p2join","0");}
   else if(qs.get("p2")==="1"){enabled=true;localStorage.removeItem("spoolclub_p2join");}
   else if(localStorage.getItem("spoolclub_p2join")==="0")enabled=false;
@@ -93,31 +93,31 @@ function persist(){ try{localStorage.setItem("spoolclub_p2join_save",JSON.string
 
 var card=document.createElement("div"); card.id="p2join-card";
 card.setAttribute("role","complementary"); card.setAttribute("aria-label","Player 2 phone join");
-card.innerHTML='<style>#p2join-card{position:fixed;right:10px;bottom:10px;z-index:10001;'+
+card.className='p2-collapsed';card.innerHTML='<style>#p2join-card{position:fixed;right:10px;bottom:10px;z-index:10001;'+
  'background:rgba(7,11,24,.94);border:2px solid #ff2ea6;border-radius:16px;padding:9px 11px;'+
  'color:#eef3fb;font:800 13px system-ui,sans-serif;text-align:center;width:178px;box-sizing:border-box;'+
  'box-shadow:0 10px 30px rgba(0,0,0,.65),0 0 18px rgba(255,46,166,.35)}'+
  'body.race-live #p2join-card,body.race-running #p2join-card,body.initials-open #p2join-card,body:has(#intro:not(.gone)) #p2join-card{display:none!important}'+
- 'body.attract-on #p2join-card{top:auto;bottom:12px;right:12px;width:140px;max-width:calc(100vw - 24px);padding:7px 8px;font-size:11px;z-index:10002;overflow-wrap:anywhere}body.attract-on #p2join-card canvas{width:64px;height:64px}body.attract-on #p2join-card .code{font-size:20px}body.attract-challenger #p2join-card{box-shadow:0 10px 30px rgba(0,0,0,.65),0 0 34px rgba(255,46,166,.65)} /* v6117 P2 contained bottom-right reserve, never clipped/deck */'+
+ 'body.attract-on #p2join-card{top:auto;bottom:12px;right:12px;width:140px;max-width:calc(100vw - 24px);padding:7px 8px;font-size:11px;z-index:10002;overflow-wrap:anywhere}body.attract-on #p2join-card canvas{width:64px;height:64px}body.attract-on #p2join-card .code{font-size:20px}body.attract-challenger #p2join-card{box-shadow:0 10px 30px rgba(0,0,0,.65),0 0 34px rgba(255,46,166,.65)} /* v6141 P2 contained bottom-right reserve, never clipped/deck */'+
  'body.race-result #p2join-card{top:10px;bottom:auto;transform:scale(.84);transform-origin:top right}'+
- '#p2join-card canvas{width:88px;height:88px;background:#fff;border-radius:10px;display:block;margin:5px auto}'+
+ '#p2join-card.p2-collapsed{width:auto!important;padding:0!important;border-radius:99px}#p2join-card.p2-collapsed .p2-body{display:none}#p2join-card .p2-toggle{min-height:48px!important;border-radius:99px!important;background:linear-gradient(90deg,#ff2ea6,#7b2ff7)!important;color:#fff!important;padding:10px 16px!important;font-size:14px;white-space:nowrap}body.attract-on #p2join-card.p2-collapsed{width:auto!important} /* v6141 P2 docked collapsible, never covers content */'+'#p2join-card canvas{width:88px;height:88px;background:#fff;border-radius:10px;display:block;margin:5px auto}'+
  '@keyframes p2joinPulse{0%,100%{box-shadow:0 10px 30px rgba(0,0,0,.65),0 0 14px rgba(255,46,166,.30)}50%{box-shadow:0 10px 30px rgba(0,0,0,.65),0 0 30px rgba(255,46,166,.65)}}#p2join-card{animation:p2joinPulse 1.8s ease-in-out infinite}@media(prefers-reduced-motion:reduce){#p2join-card{animation:none}}'+'#p2join-card .code{font-size:25px;line-height:1.05;letter-spacing:.22em;color:#ffd23f;font-weight:900}'+
  '#p2join-card .free{color:#37d67a;font-size:11px;letter-spacing:.06em}'+
  '#p2join-card button{min-height:44px;border-radius:10px;border:0;padding:8px 12px;'+
  'font-weight:900;background:linear-gradient(180deg,#ffd23f,#f5a623);color:#2a1800;cursor:pointer}'+
  '@media(max-width:560px){#p2join-card{right:8px;bottom:8px;width:122px;padding:6px 7px;font-size:11px}#p2join-card canvas{width:54px;height:54px}body.attract-on #p2join-card{top:25.5%;bottom:auto;right:8px;width:104px;padding:5px;font-size:10px}body.attract-on #p2join-card canvas{width:48px;height:48px}body.race-result #p2join-card{transform:scale(.72)}body:not(.attract-on):not(.race-live):not(.race-result){padding-bottom:150px}#p2join-card{width:108px}#p2join-card canvas{width:46px;height:46px}#p2join-card .code{font-size:18px}} /* v6021 phone P2 docked, home scrolls clear */</style>'+
- '<div style="color:#ff7ad9;letter-spacing:.08em">🆚 CHALLENGER?</div>'+
+ '<button type="button" class="p2-toggle" id="p2join-toggle" aria-expanded="false">🆚 CHALLENGER? '+code+'</button><div class="p2-body">'+'<div style="color:#ff7ad9;letter-spacing:.08em">🆚 CHALLENGER?</div>'+
  '<div>SCAN TO RACE</div><canvas id="p2join-qr" width="208" height="208" role="img" aria-label="QR code to join as Player 2"></canvas>'+
  '<div class="code">'+code+'</div><div class="free">FIRST CHALLENGER RACE FREE</div><div style="font-size:10.5px;color:#9aa5b5">Scan or enter code · no split-screen</div>'+
  '<div id="p2join-status" style="margin-top:6px">Waiting for Player 2…</div>'+
- '<div id="p2join-actions"></div>';
+ '<div id="p2join-actions"></div></div>';
 function drawQr(){ try{ var cv=document.getElementById("p2join-qr"); if(!cv||typeof qrcode==="undefined")return;
   var q=qrcode(0,"M"); q.addData("https://spoolclubcars.com/join.html?room="+code); q.make();
   var n=q.getModuleCount(),g=cv.getContext("2d"),cell=cv.width/(n+4);
   g.fillStyle="#fff";g.fillRect(0,0,cv.width,cv.height);g.fillStyle="#0a0d13";
   for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(q.isDark(y,x))g.fillRect((x+2)*cell,(y+2)*cell,Math.ceil(cell),Math.ceil(cell));
  }catch(e){} }
-function mount(){ document.body.appendChild(card); drawQr(); }
+function mount(){ document.body.appendChild(card); drawQr(); var tg=document.getElementById("p2join-toggle"); tg.onclick=function(){ var c=card.classList.toggle("p2-collapsed"); tg.setAttribute("aria-expanded",String(!c)); tg.textContent=c?"🆚 CHALLENGER? "+code:"✕ HIDE CHALLENGER"; }; setInterval(function(){ if(document.body.classList.contains("attract-on")&&card.classList.contains("p2-collapsed")&&!card.dataset.userCollapsed){card.classList.remove("p2-collapsed");tg.setAttribute("aria-expanded","true");tg.textContent="✕ HIDE CHALLENGER";} },800); tg.addEventListener("click",function(){card.dataset.userCollapsed=card.classList.contains("p2-collapsed")?"1":"";}); }
 if(document.body)mount(); else document.addEventListener("DOMContentLoaded",mount);
 function status(t){ var e=document.getElementById("p2join-status"); if(e)e.textContent=t; }
 function actions(html){ var e=document.getElementById("p2join-actions"); if(e)e.innerHTML=html; }

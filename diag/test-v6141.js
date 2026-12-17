@@ -1,0 +1,12 @@
+const fs=require('fs');let n=0,f=0;const ok=(c,m)=>{n++;if(!c){f++;console.log('FAIL',m)}};
+const I=fs.readFileSync('index.html','utf8'),P=fs.readFileSync('phonejoin.js','utf8'),W=fs.readFileSync('sw.js','utf8');
+ok(I.includes('boot-splash')&&I.includes('LOADING THE NIGHT MEET'),'branded loading');
+ok(P.includes('p2-collapsed')&&P.includes('p2join-toggle'),'P2 collapsible docked');
+ok(I.includes('MutationObserver(sync)')&&I.includes('data-arcade-screen'),'subpage sync pushState');
+ok(I.includes('.screen-bar{position:sticky'),'sticky menu bar');
+ok(I.includes('[data-screen="games"]')&&I.includes('nightmeet-backdrop'),'side games art cards');
+ok(I.includes('_plate(10,false')&&I.includes('_plate(W-_pw-10,true'),'plates inset contained');
+ok(W.includes('spoolclub-v6141')&&I.includes('phonejoin.js?v=6141'),'cache bust');
+ok(!I.includes('Night 3'),'Night not Night 3');
+ok(I.includes('checkout-loading')&&I.includes('Opening secure Stripe checkout')&&I.includes('BACK TO THE STRIP'),'branded checkout + return');
+console.log(`v6141 ${n-f}/${n}`);process.exit(f?1:0);
