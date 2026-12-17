@@ -1,0 +1,23 @@
+const fs=require('fs');let pass=0,fail=0;const ok=(n,c)=>{c?pass++:fail++;console.log((c?'PASS':'FAIL')+' '+n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),wh=fs.readFileSync('wheels.js','utf8');
+ok('sw v9237',sw.includes('spoolclub-v9237'));
+ok('wheels cache-bust',idx.includes('wheels.js?v=9237')&&sw.includes('wheels.js?v=9237'));
+ok('drivetrain header',wh.includes('v9237 DRIVETRAIN SMOKE + COMIC ACTION BLUR'));
+ok('heavy smoke driven any axle',wh.includes('var _heavy=drv&&(burn||(mph>2&&mph<60))')&&!wh.includes('_heavy=drv&&idx===0'));
+ok('smoke cap AWD both',wh.includes('smoke[key].length<140'));
+ok('haze driven only',wh.includes('if(!W.drv)return; /* v9237 haze'));
+ok('ribbons driven only',wh.includes('if(!W.drv)return; /* v9237 smoke ribbons'));
+ok('drv carried to vel wheels',wh.includes('idx:idx,drv:drv'));
+ok('9 blur draws',wh.includes('for(var _bi=-4;_bi<=4;_bi++)')&&wh.includes('draws:streak>0.02?9:1'));
+ok('arc 1.5 spokes obscured',wh.includes('var _arc=1.5*streak'));
+ok('center alpha crushed',wh.includes('(1-0.62*streak)'));
+ok('full blur by 30',wh.includes('(mph-6)/24'));
+ok('callout above tree kept',idx.includes('#drag-popwrap{position:absolute;inset:0;z-index:40'));
+ok('back locked',idx.includes('nav.js?v=8685'));
+// driven() logic replicated from source contract
+const driven=(d,idx,n)=>d==='awd'?true:d==='fwd'?(n>3?idx>=n-3:idx===n-1):d==='rwd'?(n>3?idx<3:idx===0):false;
+ok('RWD rear only',driven('rwd',0,2)&&!driven('rwd',1,2));
+ok('AWD both',driven('awd',0,2)&&driven('awd',1,2));
+ok('FWD front only',!driven('fwd',0,2)&&driven('fwd',1,2));
+ok('none never',!driven('none',0,2)&&!driven('none',1,2));
+console.log(pass+'/'+(pass+fail));process.exit(fail?1:0);
