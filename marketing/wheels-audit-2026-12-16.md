@@ -1,6 +1,6 @@
 # Wheels audit v6213 — 96 machines
 
-Centers/radii from side-sprite alpha ground-contact clusters; overrides where body merges with ground shadow; hover/boat/maglev/rocket = no wheels (thrust/buoyancy). Driven: RWD rear, FWD front (Hazard/CR-X drag), AWD both. Burnout: driven spin, non-driven still. Slip/nitro overspeed driven only.
+Centers/radii from side-sprite alpha ground-contact clusters; overrides where body merges with ground shadow; hover/boat/maglev/rocket = no wheels (thrust/buoyancy). Driven: RWD rear, CR-X builds AWD all wheels (owner correction v6429; no FWD machines remain), AWD both. Burnout: driven spin, non-driven still. Slip/nitro overspeed driven only.
 
 | id | drive | wheels | source | [centerFx,radiusFx] |
 |---|---|---|---|---|
