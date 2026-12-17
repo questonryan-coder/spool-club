@@ -1,0 +1,14 @@
+const fs=require('fs');let n=0,f=0;const ok=(c,m)=>{n++;if(!c){f++;console.log('FAIL',m)}};
+global.window={};require('../wheels.js');const W=window.SpoolWheels,D=W.DATA;
+const I=fs.readFileSync('index.html','utf8'),A=fs.readFileSync('attract.js','utf8'),S=fs.readFileSync('sw.js','utf8');
+ok(Object.keys(D).length===96,'96 machines audited');
+ok(D.supra.d==='rwd'&&D.hazardcrx.d==='fwd'&&D.r34.d==='awd'&&D.floatfang.d==='none','drivetrain truth');
+ok(W.driven('rwd',0,2)&&!W.driven('rwd',1,2),'RWD rear only');
+ok(W.driven('fwd',1,2)&&!W.driven('fwd',0,2),'FWD front only');
+ok(W.driven('awd',0,2)&&W.driven('awd',1,2),'AWD both');
+ok(Object.values(D).every(e=>e.d==='none'?e.w.length===0:e.w.length>=2),'wheels or none');
+ok(Object.values(D).every(e=>e.w.every(w=>w[0]>0.03&&w[0]<0.97&&w[1]>=0.02&&w[1]<=0.09)),'centers/radii sane');
+ok(I.includes('wheels.js?v=6213')&&I.includes('SpoolWheels.draw')&&I.includes('burnout:phase==="burnout"'),'race wired');
+ok(A.includes('SpoolWheels.draw'),'attract wired');
+ok(S.includes('spoolclub-v6213')&&S.includes('wheels.js?v=6213'),'cache bust');
+console.log(`v6213 ${n-f}/${n}`);process.exit(f?1:0);
