@@ -1,0 +1,16 @@
+const fs=require('fs');let n=0,f=0;const t=(name,ok)=>{n++;if(!ok){f++;console.log('FAIL',name);}};
+const w=fs.readFileSync('wheels.js','utf8'),idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
+t('true truck list',w.includes("TRUE_TRUCK=['crushking','mudking'"));
+t('monster styled not 0.42',!w.includes('car.monster?0.42'));
+t('bike tight 0.45',w.includes('car.bike?0.45'));
+t('bike heavy feather',w.includes('car.bike?14:3'));
+t('rim lip detection',w.includes('bright rim-lip radius detection')&&w.includes('__wheelRatios'));
+t('detection scoped monster-styled',w.includes('car.monster&&TRUE_TRUCK.indexOf(car.id)<0'));
+t('fwd driven axle load',w.includes('driven-axle load')&&w.includes("e.d==='awd'?transfer*0.8:(drv?"));
+t('fwd harness override only',w.includes('st.drivetrain')&&w.includes('roster DATA untouched'));
+t('roster rx7 still rwd',w.includes('"rx7":{"d":"rwd"'));
+t('cache bust v8805',idx.includes('wheels.js?v=8805')&&sw.includes('wheels.js?v=8805')&&sw.includes('spoolclub-v8805'));
+t('no blur disc',!w.includes('blur:bc'));
+t('back intact',fs.readFileSync('nav.js','utf8').includes('global-back'));
+for(const p of ['marketing/wheels-gate-v8805-strip-412x915-2026-12-17.png','marketing/wheels-gate-v8805-launch-412x915-2026-12-17.png'])t('capture '+p,fs.existsSync(p)&&fs.statSync(p).size>50000);
+console.log(`test-v8805 ${n-f}/${n}`);process.exit(f?1:0);

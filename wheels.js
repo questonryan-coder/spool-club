@@ -1,4 +1,4 @@
-/* v8781 EXTRACTION + v8757 CANVAS WHEEL STACK + v8733 PRO WHEEL SPEC + v8709 WHEELS (owner Dec 17 07:36: silver discs, cant publish): blur-disc method DELETED class-wide all 96 — sharp tire+rim always, dark rubber underlay, alpha spoke-streak ghosts behind at speed, visual spin capped no reverse. v7317 TIRE PHYSICS VISUALS (owner research Dec 17): driven wheel surface speed = ground speed x (1+slip ratio) from the Pacejka model in physics.js — peak grip at 12% slip, real spin past it; sidewall wrinkle squashes the driven tire and grows its contact patch under launch load, front unloads/lifts with weight transfer; smoke only when slip is past the grip peak. v7269 CINEMATIC CARS (owner Dec 17 02:24: video cars are much better and realistic — gameplay quality to video quality). Saleen S7 TT, Jesko V4-E, GT-R R35, Supra Mk4 regenerated photoreal cinematic 2048px side profiles, chroma-keyed, 1400px sprites (was 620px), tire-measured wheel circles eyeballed on proof. Remaining roster still 620px — same treatment owed car by car. v7221 PHONE WHEELS (owner Dec 17 00:07 RX-7/F40 at 101/122mph: black solid discs — arc average diluted spokes, gamma 1.35 crushed them). Blur = max(lighten) composite of arc rotations blended over average: bright spoke streaks survive at full brightness, gamma 0.85 lifts. v7101 PHONE WHEELS (owner phone Dec 16 23:39, Supra 99mph / Bentley
+/* v8805 WHEEL GATE FLAGS (owner audit Dec 17 07:47): monster ratio split (0.42 true oversized trucks only, monster-styled supercars 0.68/hyper 0.78 + bright rim-lip radius detection), bike extraction tightened 0.45 heavy feather (fork/rotor/swingarm never in rotating crop), FWD driven-axle squash/streak/smoke generalized. v8781 EXTRACTION + v8757 CANVAS WHEEL STACK + v8733 PRO WHEEL SPEC + v8709 WHEELS (owner Dec 17 07:36: silver discs, cant publish): blur-disc method DELETED class-wide all 96 — sharp tire+rim always, dark rubber underlay, alpha spoke-streak ghosts behind at speed, visual spin capped no reverse. v7317 TIRE PHYSICS VISUALS (owner research Dec 17): driven wheel surface speed = ground speed x (1+slip ratio) from the Pacejka model in physics.js — peak grip at 12% slip, real spin past it; sidewall wrinkle squashes the driven tire and grows its contact patch under launch load, front unloads/lifts with weight transfer; smoke only when slip is past the grip peak. v7269 CINEMATIC CARS (owner Dec 17 02:24: video cars are much better and realistic — gameplay quality to video quality). Saleen S7 TT, Jesko V4-E, GT-R R35, Supra Mk4 regenerated photoreal cinematic 2048px side profiles, chroma-keyed, 1400px sprites (was 620px), tire-measured wheel circles eyeballed on proof. Remaining roster still 620px — same treatment owed car by car. v7221 PHONE WHEELS (owner Dec 17 00:07 RX-7/F40 at 101/122mph: black solid discs — arc average diluted spokes, gamma 1.35 crushed them). Blur = max(lighten) composite of arc rotations blended over average: bright spoke streaks survive at full brightness, gamma 0.85 lifts. v7101 PHONE WHEELS (owner phone Dec 16 23:39, Supra 99mph / Bentley
    113mph: flat grey discs): the 360deg angular-average blur washed silver
    spokes + dark gaps into one mid-grey disc (24 discrete rotations also
    aliased into a mandala rosette) and averaged intruding fender paint into
@@ -52,7 +52,11 @@ function bake(car,e,img,iw,ih){
   var _op=0,_lit=0,_n=0;
   for(var _o=0;_o<bp.length;_o+=16){_n++;if(bp[_o+3]>200){_op++;if(Math.max(bp[_o],bp[_o+1],bp[_o+2])>40)_lit++;}}
   if(_op<_n*0.03||_lit<_n*0.003){bakeFailAt[key]=Date.now();return null;}
-  var ratio=car.bike?0.55:(car.monster?0.42:((car.hyper||['f40','f488','f8','p1','mc20','jesko','venomf5','saleens7tt','fordgt','dbs','m720','sf90','gto288','vector','xj220'].indexOf(car.id)>=0)?0.78:0.68)); /* v8781 innerRimRatio per class */
+  /* v8805 ratio split: 0.42 ONLY true oversized-tire trucks/rigs; lifted
+     monster-styled supercars (Jesko V4-E, Hazard, ZR1X...) keep alloy
+     0.68, hyper 0.78. Bikes 0.45 tight hub/spoke ring. */
+  var TRUE_TRUCK=['crushking','mudking','stackrig','chromerig','podroller','nitromonster','nitroqueen'];
+  var ratio=car.bike?0.45:(TRUE_TRUCK.indexOf(car.id)>=0?0.42:((car.hyper||['f40','f488','f8','p1','mc20','jesko','venomf5','saleens7tt','fordgt','dbs','m720','sf90','gto288','vector','xj220'].indexOf(car.id)>=0)?0.78:0.68));
   var wheels=e.w.map(function(wh){
    var S=384,c=document.createElement('canvas');c.width=c.height=S;
    var x=c.getContext('2d');
@@ -78,11 +82,32 @@ function bake(car,e,img,iw,ih){
     if(r>0.975)p[o+3]*=(1-r)/0.025; /* feathered tire edge */
    }
    x.putImageData(im,0,0);
+   /* v8805 bright rim-lip radius detection: radial luminance-variance
+      profile; outermost ring still carrying spoke variance = rim edge.
+      Corrects class ratio when alloy clearly extends past it (or tall
+      sidewall clearly ends inside it). Bikes stay tight 0.45. */
+   var ratioUsed=ratio;
+   if(!car.bike){var prof=[];
+    for(var pr=0.34;pr<=0.90;pr+=0.04){var vals=[];
+     for(var pa=0;pa<72;pa++){var th2=pa/72*Math.PI*2;
+      var px2=Math.round(S/2+Math.cos(th2)*S*pr/2),py2=Math.round(S/2+Math.sin(th2)*S*pr/2);
+      var oo=(py2*S+px2)*4;vals.push((p[oo]+p[oo+1]+p[oo+2])/3);}
+     var mn2=vals.reduce(function(a,b){return a+b;},0)/72;
+     prof.push([pr,vals.reduce(function(a,b){return a+(b-mn2)*(b-mn2);},0)/72]);}
+    var peak=Math.max.apply(null,prof.map(function(q){return q[1];}));
+    var edge=0;prof.forEach(function(q){if(q[1]>Math.max(220,peak*0.16))edge=q[0];});
+    /* detection only rescues monster-styled cars stuck at 0.68 (tread
+       lugs/sidewall lettering fake variance on true trucks + street
+       cars already gate-passed: never override those) */
+    if(car.monster&&TRUE_TRUCK.indexOf(car.id)<0&&edge>ratio+0.06)ratioUsed=Math.min(0.78,edge);
+   }
+   window.__wheelRatios=window.__wheelRatios||[];
+   window.__wheelRatios.push({id:car.id,base:ratio,used:+ratioUsed.toFixed(2)});
    /* v8709 BLUR DISC DELETED (owner Dec 17 07:36 RX-7/F40: silver hubcap discs at speed). Arc-average+lighten filled spoke gaps with brightest spoke = solid disc. No averaged disc anywhere: sharp wheel + alpha streak ghosts over dark rubber, gaps stay dark. */
    /* v8757 pre-baked rim streak at bake/selection: 7 micro-steps over 30deg,
       contrast threshold snaps mid greys to bright spokes / dark gaps */
    var rc=document.createElement('canvas');rc.width=rc.height=S;var rcx=rc.getContext('2d');
-   rcx.save();rcx.beginPath();rcx.arc(S/2,S/2,S*ratio/2,0,7);rcx.clip();
+   rcx.save();rcx.beginPath();rcx.arc(S/2,S/2,S*ratioUsed/2,0,7);rcx.clip();
    for(var rk=0;rk<7;rk++){rcx.save();rcx.globalAlpha=rk===3?1:0.38;rcx.translate(S/2,S/2);
     rcx.rotate((rk-3)*0.0873);rcx.drawImage(c,-S/2,-S/2);rcx.restore();}
    rcx.restore();
@@ -94,23 +119,24 @@ function bake(car,e,img,iw,ih){
    rcx.putImageData(rim,0,0);
    /* radial alpha-feather mask ~2px anti-aliased rim edge */
    rcx.globalCompositeOperation='destination-in';
-   var fg=rcx.createRadialGradient(S/2,S/2,S*ratio/2-3,S/2,S/2,S*ratio/2);
+   var feather=car.bike?14:3; /* v8805 bike heavy feather */
+   var fg=rcx.createRadialGradient(S/2,S/2,Math.max(4,S*ratioUsed/2-feather),S/2,S/2,S*ratioUsed/2);
    fg.addColorStop(0,'rgba(0,0,0,1)');fg.addColorStop(1,'rgba(0,0,0,0)');
-   rcx.fillStyle=fg;rcx.beginPath();rcx.arc(S/2,S/2,S*ratio/2,0,7);rcx.fill();
+   rcx.fillStyle=fg;rcx.beginPath();rcx.arc(S/2,S/2,S*ratioUsed/2,0,7);rcx.fill();
    rcx.globalCompositeOperation='source-over';
    /* extraction health: perimeter occlusion + mid-spoke luminance variance */
    (function(){var per=[],mid=[];
     for(var ha=0;ha<64;ha++){var th=ha/64*Math.PI*2;
      var px=Math.round(S/2+Math.cos(th)*S*0.47),py=Math.round(S/2+Math.sin(th)*S*0.47);
      var o=(py*S+px)*4;per.push([p[o],p[o+1],p[o+2]]);
-     var mx2=Math.round(S/2+Math.cos(th)*S*ratio*0.25),my2=Math.round(S/2+Math.sin(th)*S*ratio*0.25);
+     var mx2=Math.round(S/2+Math.cos(th)*S*ratioUsed*0.25),my2=Math.round(S/2+Math.sin(th)*S*ratioUsed*0.25);
      var o2=(my2*S+mx2)*4;mid.push((p[o2]+p[o2+1]+p[o2+2])/3);}
     var bright=per.filter(function(c){return Math.max(c[0],c[1],c[2])>140;}).length/64;
     var mean=mid.reduce(function(a,b){return a+b;},0)/64;
     var variance=mid.reduce(function(a,b){return a+(b-mean)*(b-mean);},0)/64;
     if(bright>0.35||variance<180){window.__wheelHealth=window.__wheelHealth||[];
      window.__wheelHealth.push({id:car.id,ratio:ratio,perimeterBright:+bright.toFixed(2),midVariance:Math.round(variance)});}})();
-   return {sharp:c,rimStreak:rc,ratio:ratio};
+   return {sharp:c,rimStreak:rc,ratio:ratioUsed};
   });
   /* punch wheel discs out of the body, preserving fender/body paint */
   e.w.forEach(function(wh){
@@ -136,6 +162,7 @@ function bake(car,e,img,iw,ih){
    Returns true if composed; caller falls back to the raw sprite. */
 function drawCar(g,car,w,h,box,st,iw,ih,img){
  var e=car&&DATA[car.id]; if(!e||!e.w.length||!img||!(img.naturalWidth||img.width))return false;
+ if(st&&st.drivetrain)e={d:st.drivetrain,w:e.w}; /* v8805 test-harness drivetrain override only, roster DATA untouched */
  iw=iw||img.naturalWidth||img.width; ih=ih||img.naturalHeight||img.height;
  var bk=bake(car,e,img,iw,ih); if(!bk)return false;
  st=st||{};
@@ -168,9 +195,12 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
   /* v7317 weight transfer: driven/rear tire squashes + wrinkles, front
      unloads (taller, lighter patch). idx 0 = rear in DATA order. */
   var isRear=idx===0, transfer=tire?tire.transfer:0, wrinkle=tire?tire.wrinkle:0;
-  var load=Math.min(1,(burn?0.8:0)+Math.min(1,slipRatio)*0.5+mph/260+(isRear?transfer*1.4:-transfer*0.9));
+  /* v8805 driven-axle load: RWD rear squats/front lifts; FWD front
+     squats/rear lifts; AWD both bite. transfer = load onto driven axle. */
+  var axleLoad=e.d==='awd'?transfer*0.8:(drv?transfer*1.4:-transfer*0.9);
+  var load=Math.min(1,(burn&&drv?0.8:0)+Math.min(1,slipRatio)*0.5+mph/260+axleLoad);
   var sq=1-0.045*Math.max(0,load)-(drv?0.09*wrinkle:0);
-  if(!isRear&&transfer>0.05)sq=Math.min(1.03,sq+transfer*0.06); /* front lift */
+  if(!drv&&e.d!=='awd'&&transfer>0.05)sq=Math.min(1.03,sq+transfer*0.06); /* non-driven lift */
   sq=Math.max(0.86,sq);
   /* contact patch shadow under the tire */
   g.save();g.fillStyle='rgba(0,0,0,.62)';

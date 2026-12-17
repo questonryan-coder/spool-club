@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#14161c;color:#fff;font:700 13px system-ui">
+<canvas id="c" width="412" height="915"></canvas>
+<script src="../../wheels.js"></script>
+<script>
+const q=new URLSearchParams(location.search), mode=q.get('mode')||'strip';
+const rows = mode==='strip' ? [
+ ['jeskov4e','MONSTER-STYLED Jesko V4-E 115 (alloy must streak)',{mph:115,tire:{slip:.1,transfer:.15,wrinkle:.2}},{monster:1,hyper:1}],
+ ['hazardcrx','MONSTER-STYLED Hazard AWD burnout',{mph:0,burnout:true,tire:{slip:.7,transfer:.2,wrinkle:.6}},{monster:1}],
+ ['crushking','TRUE TRUCK Crush King 60 (0.42 tall sidewall)',{mph:60,tire:{slip:.15,transfer:.2,wrinkle:.4}},{monster:1}],
+ ['bandit1216','BIKE Bandit 90 (0.45 tight, fork static)',{mph:90,tire:{slip:.12,transfer:.2,wrinkle:.3}},{monster:1,bike:1}],
+ ['twinfang','BIKE TwinFang launch wrinkle',{mph:14,tire:{slip:.4,transfer:.3,wrinkle:.95}},{monster:1,bike:1}],
+ ['sonicpursuit','BIKE Sonic Pursuit 115',{mph:115,tire:{slip:.1,transfer:.15,wrinkle:.2}},{monster:1,bike:1}],
+] : [
+ ['rx7','FWD HARNESS RX-7 burnout: FRONT squash/streak/smoke',{mph:0,burnout:true,drivetrain:'fwd',tire:{slip:.8,transfer:.3,wrinkle:.9}},{}],
+ ['rx7','FWD HARNESS RX-7 launch 18 front lead',{mph:18,drivetrain:'fwd',tire:{slip:.4,transfer:.32,wrinkle:.9}},{}],
+ ['rx7','RWD RX-7 LAUNCH rear patch widen/squat',{mph:12,tire:{slip:.45,transfer:.38,wrinkle:1}},{}],
+ ['rx7','RWD RX-7 30MPH track line grounded',{mph:30,tire:{slip:.18,transfer:.25,wrinkle:.6}},{}],
+ ['f40','RWD F40 30MPH grounded',{mph:30,tire:{slip:.15,transfer:.22,wrinkle:.5}},{}],
+ ['rx7','RX-7 staging 0 grounded no perch',{mph:0,tire:{slip:0,transfer:0,wrinkle:0}},{}],
+];
+async function load(src){const i=new Image();i.src=src;await i.decode();return i;}
+(async()=>{
+ const imgs={}; for(const [id] of rows) if(!imgs[id]) imgs[id]=await load('../../art/side/'+id+'.webp');
+ const g=document.getElementById('c').getContext('2d');
+ for(let frame=0;frame<55;frame++){
+  g.fillStyle='#14161c';g.fillRect(0,0,412,915);
+  rows.forEach(([id,label,st,flags],r)=>{
+   const y=26+r*148,img=imgs[id];let w=384,h=w*img.naturalHeight/img.naturalWidth;if(h>118){h=118;w=h*img.naturalWidth/img.naturalHeight;}
+   g.fillStyle='#ffd23f';g.fillText(label,12,y);
+   g.save();g.translate(206,y+14+h);
+   const wd=SpoolWheels.DATA[id].w, groundFrac=Math.max(...wd.map(x=>x[1]+(x[3]||x[2])));
+   const gy=-h+groundFrac*h;
+   g.fillStyle='#3a4152';g.fillRect(-200,gy,400,3); /* track line at contact patch */
+   g.fillStyle='#ffd23f';g.fillRect(-200,gy,400,1);
+   SpoolWheels.drawCar(g,Object.assign({id},flags),w,h,[0,0,1,1],Object.assign({dt:1/60,lane:mode+id+r},st),img.naturalWidth,img.naturalHeight,img);
+   g.restore();
+  });
+  await new Promise(r=>requestAnimationFrame(r));
+ }
+ console.log('RATIOS',JSON.stringify(window.__wheelRatios||[]));
+ console.log('HEALTH',JSON.stringify(window.__wheelHealth||[]));
+ document.title='READY';
+})();
+</script>
