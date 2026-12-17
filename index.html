@@ -1588,7 +1588,7 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
 </div>
 <script src="logo.js?v=6861"></script>
 <script src="cars.js?v=7941"></script>
-<script src="physics.js?v=7317"></script><script src="wheels.js?v=8805"></script>
+<script src="physics.js?v=7317"></script><script src="wheels.js?v=8805"></script><script src="hazardfx.js?v=8853"></script>
 <script src="arcade.js?v=6549"></script>
 <script>
 (function(){
@@ -2702,7 +2702,7 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
   /* v190 REAR-CHASE: rear 3/4 art per machine (art/rear/<id>.webp, generated
      from owner art/specs/colors, magenta-keyed transparent). Race view uses
      rear art when loaded; side art is the instant fallback, never empty lane. */
-  function cvRearSrc(car){ return "art/rear/"+car.id+".webp?v=8829"; }
+  function cvRearSrc(car){ return "art/rear/"+car.id+".webp?v=8853"; }
   function cvRearImg(car){ var im=cvImg(cvRearSrc(car)); return (im.complete&&im.naturalWidth)?im:null; }
   // Paint: hue-rotate ONLY saturated pixels of the car's own art — tires,
   // glass, black trim and the original wheels are never touched.
@@ -2893,7 +2893,7 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
     if(_startX>-60&&_startX<W+60){g.fillStyle="rgba(255,255,255,.92)";g.fillRect(_startX,_trackY,4,H-_trackY);g.fillStyle="#37d67a";g.fillRect(_startX-2,_trackY,8,5);} /* v5949 START line only, label never over cars */
     var SPRITE_BOX={"biturbo":[0.0,0.0,1.0,1.0],"gto288":[0.0,0.0,1.0,1.0],"p959":[0.0,0.0,1.0,1.0],"f40":[0.0,0.0,1.0,1.0],"callaway":[0.0,0.0,1.0,1.0],"xj220":[0.0,0.0,1.0,1.0],"r32":[0.0,0.0,1.0,1.0],"r33":[0.0,0.0,1.0,1.0],"r34":[0.0,0.0,1.0,1.0],"supra":[0.1,0.048,0.9,0.939],"rx7":[0.0,0.0,1.0,1.0],"z32":[0.0,0.0,1.0,1.0],"gto3000":[0.0,0.0,1.0,1.0],"p993":[0.0,0.0,1.0,1.0],"p996":[0.0,0.0,1.0,1.0],"f488":[0.0,0.0,1.0,1.0],"amggt":[0.0,0.0,1.0,1.0],"rs6":[0.0,0.0,1.0,1.0],"m4":[0.0,0.0,1.0,1.0],"bentley":[0.0,0.0,1.0,1.0],"r35":[0.103,0.043,0.895,0.862],"turbos992":[0.0,0.0,1.0,1.0],"m720":[0.0,0.0,1.0,1.0],"fordgt":[0.0,0.0,1.0,1.0],"zr1":[0.0,0.0,1.0,1.0],"nissanz":[0.0,0.0,1.0,1.0],"raptor":[0.0,0.0,1.0,1.0],"sf90":[0.0,0.0,1.0,1.0],"m5g90":[0.0,0.0,1.0,1.0],"p1":[0.0,0.0,1.0,1.0],"cosmo":[0.0,0.0,1.0,1.0],"stagea":[0.0,0.0,1.0,1.0],"legacyb4":[0.0,0.0,1.0,1.0],"alpina":[0.0,0.0,1.0,1.0],"vector":[0.0,0.0,1.0,1.0],"soarer":[0.0,0.0,1.0,1.0],"sl65":[0.0,0.0,1.0,1.0],"f8":[0.0,0.0,1.0,1.0],"mc20":[0.0,0.0,1.0,1.0],"giulia":[0.0,0.0,1.0,1.0],"dbs":[0.0,0.0,1.0,1.0],"p997":[0.0,0.0,1.0,1.0],"s8":[0.0,0.0,1.0,1.0],"jesko":[0.0,0.0,1.0,1.0],"venomf5":[0.0,0.0,1.0,1.0],"wagoneer":[0.0,0.0,1.0,1.0],"ct6v":[0.0,0.0,1.0,1.0],"sho":[0.0,0.0,1.0,1.0],"skyline2027":[0.0,0.0,1.0,1.0],"saleens7tt":[0.0,0.0,1.0,1.0],"zr1xv4e":[0.0,0.0,1.0,1.0],"jeskov4e":[0.056,0.0,0.96,0.863],"hazardcrx":[0.0,0.0,1.0,1.0],"phantom":[0.0,0.0,1.0,1.0],"crxdrag":[0.0,0.0,1.0,1.0],"stormarc":[0.0,0.0,1.0,1.0],"carbonwraith":[0.0,0.0,1.0,1.0],"nightforge":[0.0,0.0,1.0,1.0],"bandit1216":[0.0,0.0,1.0,1.0],"salvanoscbx":[0.0,0.0,1.0,1.0],"hassserafini":[0.0,0.0,1.0,1.0],"lightningbolt":[0.0,0.0,1.0,1.0],"ackattack":[0.0,0.0,1.0,1.0],"twinfang":[0.0,0.0,1.0,1.0],"podroller":[0.0,0.0,1.0,1.0],"crimsoncapsule":[0.0,0.0,1.0,1.0],"lumentrail":[0.0,0.0,1.0,1.0],"sonicpursuit":[0.0,0.0,1.0,1.0],"dunereins":[0.0,0.0,1.0,1.0],"saltreins":[0.0,0.0,1.0,1.0],"floatfang":[0.0,0.0,1.0,1.0],"driftfang":[0.0,0.0,1.0,1.0],"stackrig":[0.0,0.0,1.0,1.0],"chromerig":[0.0,0.0,1.0,1.0],"nightscanner":[0.0,0.0,1.0,1.0],"dawnscanner":[0.0,0.0,1.0,1.0],"superkart":[0.0,0.0,1.0,1.0],"blendzall":[0.0,0.0,1.0,1.0],"jetkart":[0.0,0.0,1.0,1.0],"voltkart":[0.0,0.0,1.0,1.0],"nitromonster":[0.0,0.0,1.0,1.0],"nitroqueen":[0.0,0.0,1.0,1.0],"sonicneedle":[0.0,0.0,1.0,1.0],"machneedle":[0.0,0.0,1.0,1.0],"crushking":[0.0,0.0,1.0,1.0],"mudking":[0.0,0.0,1.0,1.0],"apexformula":[0.0,0.0,1.0,1.0],"indyapex":[0.0,0.0,1.0,1.0],"hydrofang":[0.0,0.0,1.0,1.0],"wavefang":[0.0,0.0,1.0,1.0],"maglevneedle":[0.0,0.0,1.0,1.0],"railneedle":[0.0,0.0,1.0,1.0],"snowkart":[0.0,0.0,1.0,1.0],"mowmonster":[0.0,0.0,1.0,1.0],"stoolracer":[0.0,0.0,1.0,1.0],"roadster2":[0.0,0.0,1.0,1.0]}; /* v4197 alpha-bbox sprite normalization all 96: padding removed, wheels planted, hero cars bigger */
     function _spriteBox(car){return (car&&SPRITE_BOX[car.id])||[0,0,1,1];} /* v4197 */
-    var EXH_TIP={"biturbo":[0.005,0.84],"gto288":[0.005,0.84],"p959":[0.005,0.84],"f40":[0.005,0.84],"callaway":[0.005,0.84],"xj220":[0.005,0.84],"r32":[0.005,0.84],"r33":[0.005,0.84],"r34":[0.005,0.84],"supra":[0.102,0.802],"rx7":[0.005,0.84],"z32":[0.005,0.84],"gto3000":[0.005,0.84],"p993":[0.005,0.84],"p996":[0.005,0.84],"f488":[0.005,0.84],"amggt":[0.005,0.84],"rs6":[0.005,0.84],"m4":[0.005,0.84],"bentley":[0.005,0.84],"r35":[0.105,0.731],"turbos992":[0.005,0.84],"m720":[0.005,0.84],"fordgt":[0.005,0.84],"zr1":[0.005,0.84],"nissanz":[0.005,0.84],"raptor":[0.005,0.84],"sf90":[0.005,0.84],"m5g90":[0.005,0.84],"p1":[0.005,0.84],"cosmo":[0.005,0.84],"stagea":[0.005,0.84],"legacyb4":[0.005,0.84],"alpina":[0.005,0.84],"vector":[0.005,0.84],"soarer":[0.005,0.84],"sl65":[0.005,0.84],"f8":[0.005,0.84],"mc20":[0.005,0.84],"giulia":[0.005,0.84],"dbs":[0.005,0.84],"p997":[0.005,0.84],"s8":[0.005,0.84],"jesko":[0.005,0.84],"venomf5":[0.005,0.84],"wagoneer":[0.005,0.84],"ct6v":[0.005,0.84],"sho":[0.005,0.84],"skyline2027":[0.005,0.84],"saleens7tt":[0.002,0.84],"zr1xv4e":[0.03,0.78],"jeskov4e":[0.061,0.725],"hazardcrx":[0.76,0.03],"phantom":[0.005,0.84],"crxdrag":[0.02,0.68],"stormarc":[0.005,0.84],"carbonwraith":[0.005,0.84],"nightforge":[0.005,0.84],"bandit1216":[0.54,0.88],"salvanoscbx":[0.314,0.82],"hassserafini":[0.307,0.915],"lightningbolt":[0.03,0.58],"ackattack":[0.02,0.58],"twinfang":[0.243,0.86],"podroller":[0.42,0.82],"crimsoncapsule":[0.154,0.814],"lumentrail":[0.564,0.888],"sonicpursuit":[0.082,0.32],"dunereins":[0.01,0.425],"saltreins":[0.01,0.5],"floatfang":[0.01,0.42],"driftfang":[0.01,0.35],"stackrig":[0.51,0.02],"chromerig":[0.52,0.02],"nightscanner":[0.21,0.86],"dawnscanner":[0.205,0.75],"superkart":[0.14,0.36],"blendzall":[0.015,0.46],"jetkart":[0.20,0.42],"voltkart":[0.01,0.55],"nitromonster":[0.10,0.06],"nitroqueen":[0.14,0.10],"sonicneedle":[0.01,0.52],"machneedle":[0.01,0.55],"crushking":[0.03,0.47],"mudking":[0.03,0.47],"apexformula":[0.01,0.70],"indyapex":[0.01,0.70],"hydrofang":[0.01,0.42],"wavefang":[0.01,0.40],"maglevneedle":[0.01,0.50],"railneedle":[0.01,0.52],"snowkart":[0.01,0.45],"mowmonster":[0.01,0.55],"stoolracer":[0.01,0.55],"roadster2":[0.020,0.720]}; /* v4173 per-car exhaust tip: rear-edge fx + 84% body-height fy from sprite alpha, all 96 */
+    var EXH_TIP={"biturbo":[0.005,0.84],"gto288":[0.005,0.84],"p959":[0.005,0.84],"f40":[0.005,0.84],"callaway":[0.005,0.84],"xj220":[0.005,0.84],"r32":[0.005,0.84],"r33":[0.005,0.84],"r34":[0.005,0.84],"supra":[0.102,0.802],"rx7":[0.005,0.84],"z32":[0.005,0.84],"gto3000":[0.005,0.84],"p993":[0.005,0.84],"p996":[0.005,0.84],"f488":[0.005,0.84],"amggt":[0.005,0.84],"rs6":[0.005,0.84],"m4":[0.005,0.84],"bentley":[0.005,0.84],"r35":[0.105,0.731],"turbos992":[0.005,0.84],"m720":[0.005,0.84],"fordgt":[0.005,0.84],"zr1":[0.005,0.84],"nissanz":[0.005,0.84],"raptor":[0.005,0.84],"sf90":[0.005,0.84],"m5g90":[0.005,0.84],"p1":[0.005,0.84],"cosmo":[0.005,0.84],"stagea":[0.005,0.84],"legacyb4":[0.005,0.84],"alpina":[0.005,0.84],"vector":[0.005,0.84],"soarer":[0.005,0.84],"sl65":[0.005,0.84],"f8":[0.005,0.84],"mc20":[0.005,0.84],"giulia":[0.005,0.84],"dbs":[0.005,0.84],"p997":[0.005,0.84],"s8":[0.005,0.84],"jesko":[0.005,0.84],"venomf5":[0.005,0.84],"wagoneer":[0.005,0.84],"ct6v":[0.005,0.84],"sho":[0.005,0.84],"skyline2027":[0.005,0.84],"saleens7tt":[0.002,0.84],"zr1xv4e":[0.03,0.78],"jeskov4e":[0.061,0.725],"hazardcrx":[0.672,0.256],"phantom":[0.005,0.84],"crxdrag":[0.02,0.72],"stormarc":[0.005,0.84],"carbonwraith":[0.005,0.84],"nightforge":[0.005,0.84],"bandit1216":[0.54,0.88],"salvanoscbx":[0.314,0.82],"hassserafini":[0.307,0.915],"lightningbolt":[0.03,0.58],"ackattack":[0.02,0.58],"twinfang":[0.243,0.86],"podroller":[0.42,0.82],"crimsoncapsule":[0.154,0.814],"lumentrail":[0.564,0.888],"sonicpursuit":[0.082,0.32],"dunereins":[0.01,0.425],"saltreins":[0.01,0.5],"floatfang":[0.01,0.42],"driftfang":[0.01,0.35],"stackrig":[0.51,0.02],"chromerig":[0.52,0.02],"nightscanner":[0.21,0.86],"dawnscanner":[0.205,0.75],"superkart":[0.14,0.36],"blendzall":[0.015,0.46],"jetkart":[0.20,0.42],"voltkart":[0.01,0.55],"nitromonster":[0.10,0.06],"nitroqueen":[0.14,0.10],"sonicneedle":[0.01,0.52],"machneedle":[0.01,0.55],"crushking":[0.03,0.47],"mudking":[0.03,0.47],"apexformula":[0.01,0.70],"indyapex":[0.01,0.70],"hydrofang":[0.01,0.42],"wavefang":[0.01,0.40],"maglevneedle":[0.01,0.50],"railneedle":[0.01,0.52],"snowkart":[0.01,0.45],"mowmonster":[0.01,0.55],"stoolracer":[0.01,0.55],"roadster2":[0.020,0.720]}; /* v4173 per-car exhaust tip: rear-edge fx + 84% body-height fy from sprite alpha, all 96 */
     function _tipXY(car,cx,baseY,w,h){var t=(car&&EXH_TIP[car.id])||[0.102,0.802],b=_spriteBox(car);return{x:cx+(((t[0]-b[0])/Math.max(.01,b[2]-b[0]))-0.5)*w,y:baseY-h+Math.max(0,Math.min(0.96,(t[1]-b[1])/Math.max(.01,b[3]-b[1])))*h};} /* v4197 bbox-aware exact tailpipe: tip maps through normalized sprite, wheels at base */
     function _sideImg(car,isYou){var hue=isYou?paintOf(car.id):0;return hue?paintProcess(cvCarSrc(car),hue):cvCarImg(car);}
     function _drawSide(car,cx,baseY,w,alpha,isYou,isGhost){
@@ -2910,6 +2910,11 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
       var _tgt2=((R&&R.launched&&(simT-R.react)<.9)?3.2:((R&&R.launched)?.6:0))*(PHYS.machineProfile?PHYS.machineProfile(car).wheelie:1);
       if(R&&R.launched&&PHYS.tireState)_tgt2+=PHYS.tireState(car,R.prof,R.v,R.A0/(1+R.v/(R.prof.vk||26)),0.74).transfer*4.5; /* v7317 */
       pitchRivV+=((_tgt2-pitchRiv)*90-pitchRivV*11)*dt;pitchRiv+=pitchRivV*dt;squat=pitchRiv;}
+     if(car.id==="hazardcrx"){ /* v8853 engine torque rock 1-2deg + rev micro-vibration */
+      var _hage=isYou?(P&&P.launched?simT-(P.react||0):9):(R&&R.launched?simT-(R.react||0):9);
+      if(_hage<0.55)squat+=1.8*Math.sin(_hage/0.55*Math.PI);
+      if(isYou&&cvShiftFlame>0&&tsec-cvShiftFlame<0.30)squat+=1.4*Math.sin((tsec-cvShiftFlame)/0.30*Math.PI);
+      if(phase==="burnout"||phase.indexOf("tree")===0||phase==="greenwait")jit+=Math.sin(tsec*92)*0.65; }
      var rollLift=0,rollFlip=1,rollK=0;
      if(isYou&&!isGhost&&car.thruster&&!REDUCED&&(phase==="racing"||phase==="done")){var _rp=(simT-cvRollStart)/.92;if(_rp>=0&&_rp<1){var _re=_rp-.22*Math.sin(_rp*Math.PI*2)/(Math.PI*2);rollFlip=Math.cos(_re*Math.PI*2);if(Math.abs(rollFlip)<.02)rollFlip=rollFlip<0?-.02:.02;rollK=Math.sin(_rp*Math.PI);rollLift=rollK*rollK*(h*.95+20);squat*=1-rollK;jit*=1-rollK;}}
      g.save();g.globalAlpha=alpha;
@@ -2981,10 +2986,10 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
      if(Math.random()<0.16*k)cvSpawn(x+dx*fl*.92,y+dy*fl*.92,dx*30+(Math.random()-.5)*20,dy*26-18-Math.random()*20,0.8,5,"rgba(165,170,180,.18)",16); /* v7005 tip smoke light: flame reads first, never fog */
      var _cox=x+dx*wid*.9,_coy=y+dy*wid*.9,_core=g.createRadialGradient(_cox,_coy,0,_cox,_coy,wid*.45);_core.addColorStop(0,"rgba(255,255,255,"+(0.32*Math.min(1,k))+")");_core.addColorStop(.55,"rgba(255,255,255,"+(0.12*Math.min(1,k))+")");_core.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=_core;g.beginPath();g.arc(_cox,_coy,wid*.45,0,7); /* v7005 core never fogs the flame */g.fill(); /* v4149 rounded alpha-faded core at tip, never flat-cut by sprite */
     }
-    function _hazard(cx,baseY,w,h,k,pal){_jetPal=pal||"orange"; /* v4077 hazard palette explicit, no inherit */var _sx=cx+w*.30,_sy=baseY-h*.72;
-     _jetMaxWid=Math.max(6,h*.16);for(var _s=0;_s<4;_s++){var _ox=_sx+(_s-1.5)*w*.022; /* v4077 stack jets slim */
-      _jet(_ox,_sy,h*(1.55-Math.abs(_s-1.5)*.18)*k,-0.16,-0.987,k,_s*1.7);} /* hood stacks UP, rearward lean */
-     _jetMaxWid=Math.max(5,Math.min(h*.13,(_youBase-_rivBase)*.16));var _ht=_tipXY({id:"hazardcrx"},cx,baseY,w,h);_jet(_ht.x+w*.035,Math.min(_ht.y-h*.07,baseY-h*.20), /* v4293 hazard anchor raised overlap */Math.min(w*.44,w*.34*k),-1,-0.06,Math.min(1.2,k),9.1);} /* v4053 low side exhaust anchored+capped */
+    function _hazard(cx,baseY,w,h,k,pal,isYou){ /* v8853 quad zoomies + wastegate, anchors on true CR-X sprite */
+     if(window.SpoolHazard){var _sa=cvShiftFlame>0?tsec-cvShiftFlame:9;
+      SpoolHazard.drawBehind(g,cx,baseY,w,h,{k:k,t:tsec,dt:dt,phase:phase,lane:isYou?"you":"riv",shiftAge:isYou?_sa:9,shiftPerfect:isYou&&cvShiftPerfect,nitro:isYou?(P&&P.boostTill>simT):(racingNow&&simT>2.2&&simT<3.1),rpmPct:curPct/100,nosArmed:isYou&&!nosUsed&&phase==="racing",lowFx:_lowFx,reduced:REDUCED});}
+     else{_jetPal=pal||"orange";_jet(cx+w*.22,baseY-h*.74,h*1.4*k,-0.16,-0.987,k,1.7);} }
     /* v4053 EXHAUST FIRE (owner target): rich layered flames every phase,
        both lanes — staging rev pops, burnout, launch, shift pop, nitrous.
        Perf: 2 jets max (+Hazard stacks), gradients only, no shadowBlur,
@@ -3017,13 +3022,16 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
      return _k;}
     if(!REDUCED){
      var _yk=_flameK(true)*(pick.monster||pick.thruster?1.25:1), _rk=_flameK(false)*(rival.monster?1.25:1);
-     if(pick.id==="hazardcrx")_hazard(_youGeom.cx,_youBase,_youGeom.w,_youGeom.h,Math.max(.5,_yk*.8),"blue");
+     if(pick.id==="hazardcrx")_hazard(_youGeom.cx,_youBase,_youGeom.w,_youGeom.h,Math.max(.5,_yk*.8),"blue",true);
      else _exhaust(_youGeom.cx,_youBase,_youGeom.w,_yk,1.7,!!(pick.monster||pick.hyper||pick.thruster),_youGeom.h,"blue",pick); /* v6765 quad blue jets */
-     if(rival.id==="hazardcrx")_hazard(_rivGeom.cx,_rivBase,_rivGeom.w,_rivGeom.h,Math.max(.5,_rk*.8),"orange");
+     if(rival.id==="hazardcrx")_hazard(_rivGeom.cx,_rivBase,_rivGeom.w,_rivGeom.h,Math.max(.5,_rk*.8),"orange",false);
      else _exhaust(_rivGeom.cx,_rivBase,_rivGeom.w,_rk,4.9,!!(rival.monster||rival.hyper||rival.thruster),_rivGeom.h,rival.thruster?"blue":"orange",rival);} /* v6765 white Tesla blue jets in either lane */
     var _rivPos=_drawSide(rival,_rivCx,_rivBase,_rivW,1,false,false);
     if(racingNow&&Math.abs(_rivCx-_rivPos.cx)>8){var _dir=_rivCx>_rivPos.cx?1:-1;g.save();g.fillStyle="rgba(255,138,138,.85)";g.font="900 12px system-ui,sans-serif" /* v4581 rival edge slim */;g.textAlign=_dir>0?"right":"left";g.fillText(_dir>0?"RIVAL ▶":"◀ RIVAL",_dir>0?W-10:10,_rivBase-_rivPos.h-12);g.restore();} /* v225 clamped rival never lies: edge indicator */
     var _youPos=_drawSide(pick,_youCx,_youBase,_youW,1,true,false);
+    if(window.SpoolHazard&&!REDUCED){var _hsa=cvShiftFlame>0?tsec-cvShiftFlame:9;
+     if(rival.id==="hazardcrx")SpoolHazard.drawOver(g,_rivPos.cx,_rivBase,_rivPos.w,_rivPos.h,{k:_rk,t:tsec,dt:dt,phase:phase,lane:"riv",nitro:racingNow&&simT>2.2&&simT<3.1});
+     if(pick.id==="hazardcrx")SpoolHazard.drawOver(g,_youPos.cx,_youBase,_youPos.w,_youPos.h,{k:_yk,t:tsec,dt:dt,phase:phase,lane:"you",shiftAge:_hsa,shiftPerfect:cvShiftPerfect,nitro:P&&P.boostTill>simT,rpmPct:curPct/100,nosArmed:!nosUsed&&phase==="racing"});} /* v8853 glow/spinner/livery over sprite */
 
     /* anti-lag crackle: staging pops throw sparks both lanes */
     if(!REDUCED&&(phase==="burnout"||phase.indexOf("tree")===0)&&Math.random()<0.5){var _ax=Math.random()<0.5?_youPos:_rivPos,_ab=_ax===_youPos?_youBase:_rivBase;cvSpawn(_tipXY(_ax===_youPos?pick:rival,_ax.cx,_ab,_ax.w,_ax.h).x,_tipXY(_ax===_youPos?pick:rival,_ax.cx,_ab,_ax.w,_ax.h).y, /* v4149 crackle at tailpipe */-120-Math.random()*130,-6-Math.random()*30,.26,5,["rgba(255,190,80,.95)","rgba(140,200,255,.95)","rgba(255,248,225,.95)"][Math.floor(Math.random()*3)],-6);}
@@ -4964,7 +4972,7 @@ document.addEventListener("DOMContentLoaded", function(){
 </script>
 <script src="cloudsave.js?v=5517"></script>
 <script src="leaderboard.js?v=7461"></script>
-<script src="attract.js?v=8829"></script>
+<script src="attract.js?v=8853"></script>
 <script src="polish.js?v=8685"></script>
 <script src="racefs.js?v=7533"></script>
 <script src="xbox.js?v=8685"></script>
@@ -4982,7 +4990,7 @@ window.__spoolLoadCycles=load;
 if("requestIdleCallback" in window)requestIdleCallback(load,{timeout:2500});else setTimeout(load,1800);
 })();
 </script>
-<script src="showroom.js?v=8829"></script>
+<script src="showroom.js?v=8853"></script>
 <script src="qr.js?v=6261"></script><script src="phonejoin.js?v=6261"></script><script src="nav.js?v=8685"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */
 (function(){
