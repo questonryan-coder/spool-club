@@ -55,7 +55,7 @@ function bake(car,e,img,iw,ih){
    /* angular-average blur disc of the WHOLE tire+rim (24 rotations) */
    var bc=document.createElement('canvas');bc.width=bc.height=S;
    var bcx=bc.getContext('2d');
-   for(var k=0;k<24;k++){bcx.save();bcx.globalAlpha=1/24;bcx.translate(S/2,S/2);
+   for(var k=0;k<24;k++){bcx.save();bcx.globalAlpha=1/(k+1);bcx.translate(S/2,S/2); /* v6669 sequential true average: 1/24 stacking left disc 64% alpha = pale ghost wheel at speed */
     bcx.rotate(k*Math.PI/12);bcx.drawImage(c,-S/2,-S/2);bcx.restore();}
    return {sharp:c,blur:bc};
   });
@@ -131,10 +131,15 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
  var sx=box[0]*bk.body.width,sy=box[1]*bk.body.height;
  g.drawImage(bk.body,sx,sy,bw2*bk.body.width,bh2*bk.body.height,-w/2,-h,w,h);
  var sm=smoke[key];
- for(var i=sm.length-1;i>=0;i--){var p=sm[i];p.life-=dt*1.15;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=dt*26;
+ for(var i=sm.length-1;i>=0;i--){var p=sm[i];p.life-=dt*1.15;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=dt*17;
   if(p.life<=0){sm.splice(i,1);continue;}
-  g.save();g.fillStyle='rgba(222,232,242,'+(0.30*p.life)+')';
-  g.beginPath();g.ellipse(p.x,p.y,p.r,p.r*.72,-.4,0,7);g.fill();g.restore();}
+  /* v6669 smoke = soft radial puff, never flat hard-edged ghost disc */
+  g.save();g.translate(p.x,p.y);g.scale(1,.72);
+  var pg=g.createRadialGradient(0,0,0,0,0,p.r);
+  pg.addColorStop(0,'rgba(222,232,242,'+(0.17*p.life)+')');
+  pg.addColorStop(.55,'rgba(222,232,242,'+(0.08*p.life)+')');
+  pg.addColorStop(1,'rgba(222,232,242,0)');
+  g.fillStyle=pg;g.beginPath();g.arc(0,0,p.r,0,7);g.fill();g.restore();}
  return true;
 }
 /* legacy entry: compose only (no overlay paint on a static wheel) */
