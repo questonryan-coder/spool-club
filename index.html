@@ -1592,7 +1592,7 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
 </div>
 <script src="logo.js?v=6861"></script>
 <script src="cars.js?v=9045"></script>
-<script src="physics.js?v=9717"></script><script src="wheels.js?v=9741"></script><script src="hazardfx.js?v=8877"></script><script src="juice.js?v=9141"></script>
+<script src="physics.js?v=9717"></script><script src="wheels.js?v=9789"></script><script src="hazardfx.js?v=8877"></script><script src="juice.js?v=9141"></script>
 <script src="arcade.js?v=6549"></script>
 <script>
 (function(){
@@ -3030,11 +3030,9 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
     function _flameK(isYou){
      var _st=(phase==="burnout"||phase.indexOf("tree")===0||phase==="greenwait"||phase==="idle"||phase==="foul");
      var _rc=isYou?P:R, _seed=isYou?0:2.4;
-     if(_st){ /* v7005 GOOD-PARTS LOCK: exhaust pops in EVERY staging phase incl idle (owner: keep good parts) */
-      var _rev=0.5+0.5*Math.sin(tsec*(isYou?11:9.3)+_seed);
-      var _pop=Math.pow(Math.max(0,Math.sin(tsec*(isYou?23:19)+_seed*3)),6);
-      return (phase==="burnout"?0.72:phase==="idle"?0.55:0.62)+0.42*_rev+0.90*_pop;}
-     if(!_rc||!_rc.launched) return phase==="done"?0.45:0;
+     if(_st){ /* v9789 PARKED LAW (owner Dec17, supersedes the v7005 staging-pops lock AND the old burnout exception): a car at 0 MPH in staging shows NOTHING but the car and its static shadow/reflection — zero exhaust FX in EVERY staging phase (idle, burnout, tree, greenwait, foul), same law as the wheels.js parked gate. The burnout phase is still 0 MPH; its flames/smoke were exactly what the owner's staging capture flagged. Launch/shift/nitro behavior below is unchanged. */
+      return 0;}
+     if(!_rc||!_rc.launched) return 0; /* v9789: never launched = parked, even in done (was 0.45 flame in done) */
      var _age=simT-(_rc.react||0), _k=0.34+0.14*(0.5+0.5*Math.sin(tsec*27+_seed)); /* cruise lick */
      if(_age<1.1)_k=Math.max(_k,1.55*(1-_age/1.1)+0.45); /* launch fireball decay */
      if(isYou&&cvShiftFlame>0){var _sa=tsec-cvShiftFlame;if(_sa<0.30)_k=Math.max(_k,(cvShiftPerfect?1.5:1.05)*(1-_sa/0.30)+0.3);}
@@ -3045,10 +3043,12 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
      return _k;}
     if(!REDUCED){
      var _yk=_flameK(true)*(pick.monster||pick.thruster?1.25:1), _rk=_flameK(false)*(rival.monster?1.25:1);
-     if(pick.id==="hazardcrx")_hazard(_youGeom.cx,_youBase,_youGeom.w,_youGeom.h,Math.max(.5,_yk*.8),"blue",true);
-     else _exhaust(_youGeom.cx,_youBase,_youGeom.w,_yk,1.7,!!(pick.monster||pick.hyper||pick.thruster),_youGeom.h,"blue",pick); /* v6765 quad blue jets */
-     if(rival.id==="hazardcrx")_hazard(_rivGeom.cx,_rivBase,_rivGeom.w,_rivGeom.h,Math.max(.5,_rk*.8),"orange",false);
-     else _exhaust(_rivGeom.cx,_rivBase,_rivGeom.w,_rk,4.9,!!(rival.monster||rival.hyper||rival.thruster),_rivGeom.h,rival.thruster?"blue":"orange",rival);} /* v6765 white Tesla blue jets in either lane */
+     if(_yk>0.03){ /* v9789: Hazard's Math.max(.5,...) floor must not resurrect flames on a parked car — FX calls only exist when k says the car is working */
+      if(pick.id==="hazardcrx")_hazard(_youGeom.cx,_youBase,_youGeom.w,_youGeom.h,Math.max(.5,_yk*.8),"blue",true);
+      else _exhaust(_youGeom.cx,_youBase,_youGeom.w,_yk,1.7,!!(pick.monster||pick.hyper||pick.thruster),_youGeom.h,"blue",pick);} /* v6765 quad blue jets */
+     if(_rk>0.03){
+      if(rival.id==="hazardcrx")_hazard(_rivGeom.cx,_rivBase,_rivGeom.w,_rivGeom.h,Math.max(.5,_rk*.8),"orange",false);
+      else _exhaust(_rivGeom.cx,_rivBase,_rivGeom.w,_rk,4.9,!!(rival.monster||rival.hyper||rival.thruster),_rivGeom.h,rival.thruster?"blue":"orange",rival);}} /* v6765 white Tesla blue jets in either lane */
     var _rivPos=_drawSide(rival,_rivCx,_rivBase,_rivW,1,false,false);
     if(racingNow&&Math.abs(_rivCx-_rivPos.cx)>8){var _dir=_rivCx>_rivPos.cx?1:-1;g.save();g.fillStyle="rgba(255,138,138,.85)";g.font="900 12px system-ui,sans-serif" /* v4581 rival edge slim */;g.textAlign=_dir>0?"right":"left";g.fillText(_dir>0?"RIVAL ▶":"◀ RIVAL",_dir>0?W-10:10,_rivBase-_rivPos.h-12);g.restore();} /* v225 clamped rival never lies: edge indicator */
     var _youPos=_drawSide(pick,_youCx,_youBase,_youW,1,true,false);
@@ -3056,12 +3056,14 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
      if(rival.id==="hazardcrx")SpoolHazard.drawOver(g,_rivPos.cx,_rivBase,_rivPos.w,_rivPos.h,{k:_rk,t:tsec,dt:dt,phase:phase,lane:"riv",nitro:racingNow&&simT>2.2&&simT<3.1});
      if(pick.id==="hazardcrx")SpoolHazard.drawOver(g,_youPos.cx,_youBase,_youPos.w,_youPos.h,{k:_yk,t:tsec,dt:dt,phase:phase,lane:"you",shiftAge:_hsa,shiftPerfect:cvShiftPerfect,nitro:P&&P.boostTill>simT,rpmPct:curPct/100,nosArmed:!nosUsed&&phase==="racing"});} /* v8853 glow/spinner/livery over sprite */
 
-    /* anti-lag crackle: staging pops throw sparks both lanes */
-    if(!REDUCED&&(phase==="burnout"||phase.indexOf("tree")===0)&&Math.random()<0.5){var _ax=Math.random()<0.5?_youPos:_rivPos,_ab=_ax===_youPos?_youBase:_rivBase;cvSpawn(_tipXY(_ax===_youPos?pick:rival,_ax.cx,_ab,_ax.w,_ax.h).x,_tipXY(_ax===_youPos?pick:rival,_ax.cx,_ab,_ax.w,_ax.h).y, /* v4149 crackle at tailpipe */-120-Math.random()*130,-6-Math.random()*30,.26,5,["rgba(255,190,80,.95)","rgba(140,200,255,.95)","rgba(255,248,225,.95)"][Math.floor(Math.random()*3)],-6);}
+    /* v9789 PARKED LAW: the anti-lag crackle (burnout-phase tailpipe sparks,
+       both lanes) is RETIRED with the rest of the staging FX — sparks off a
+       parked car's tailpipe are exhaust FX at 0 MPH. Shift-pop sparks below
+       are racing events and stay. */
     /* shift pop sparks */ if(cvShiftFlame>0&&tsec-cvShiftFlame<.12&&!REDUCED)for(var _sp2=0;_sp2<(_lowFx?2:4);_sp2++)cvSpawn(_tipXY(pick,_youPos.cx,_youBase,_youPos.w,_youPos.h).x,_tipXY(pick,_youPos.cx,_youBase,_youPos.w,_youPos.h).y, /* v4149 shift sparks at tailpipe */-160-Math.random()*110,(Math.random()-.5)*44,.30,6,["rgba(255,190,80,.95)","rgba(255,248,225,.95)","rgba(140,200,255,.95)"][_sp2%3],-8);
     // particles sideways
     var _rtp=_tipXY(pick,_youPos.cx,_youBase,_youPos.w,_youPos.h),_rearX=_rtp.x+_youPos.w*.035,_rearY=Math.min(_rtp.y-_youPos.h*.07,_youBase-_youPos.h*.20)-(_youPos.lift||0); /* v4293 particles raised with anchor */ /* v4149 smoke/nitrous particles at tailpipe height */
-    if(phase==="burnout")for(var _bs=0;_bs<3;_bs++)cvSpawn(_rearX+(Math.random()-.5)*14,_rearY,-30-Math.random()*40,-8-Math.random()*18,1.1,7,"rgba(220,226,235,.34)",24);
+    /* v9789 PARKED LAW: burnout-phase tire-smoke spawns RETIRED (0 MPH staging = zero FX; this cloud was the white smoke behind the RX-7 in the owner's staging capture). */
     if(P&&P.launched&&P.v<26&&simT<1.6&&Math.random()<launchSmokeAmt)for(var _s2=0;_s2<2;_s2++)cvSpawn(_rearX,_rearY,-50-Math.random()*60,-10-Math.random()*22,1.15,11,"rgba(215,220,228,.55)",34) /* v228 c11 launch smoke */;
     if(P&&P.boostTill>simT&&P.launched){for(var _f=0;_f<7;_f++)cvSpawn(_rearX,_rearY+2,-170-Math.random()*120,(Math.random()-.5)*30,.34,7,["rgba(255,120,40,.92)","rgba(255,205,80,.95)","rgba(120,190,255,.95)","rgba(255,248,225,.95)"][_f%4],-6);if(Math.random()<.5)cvSpawn(_rearX-46,_rearY-4,-60-Math.random()*40,-16-Math.random()*14,.9,6,"rgba(150,155,165,.28)",15);} /* v233 nitrous layered + smoke */
     if(_youPos.rollK>.05)for(var _f4=0;_f4<3;_f4++)cvSpawn(_rearX,_rearY-_youPos.h*.3,-170-Math.random()*90,(Math.random()-.5)*30,.42,6,"rgba(140,220,255,.85)",-4);
@@ -3472,23 +3474,23 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
    if(!REDUCED){
     var _stage=(phase==="burnout"||phase==="tree1"||phase==="tree2"||phase==="tree3"||phase==="greenwait");
     if(pick.id==="hazardcrx"){
-     var _yk=_stage?0.78:(P&&P.launched?(P.boostTill>simT?1.5:(simT<0.8?1.25:0.9)):(phase==="done"?0.5:0));
+     var _yk=(P&&P.launched?(P.boostTill>simT?1.5:(simT<0.8?1.25:0.9)):(phase==="done"&&P&&P.launched?0.5:0)); /* v9789 PARKED LAW: staging-phase Hazard flames retired (was _stage?0.78 — flames on a parked car) */
      if(_yk>0) _hazardFlames(youPos.cx,youBaseY-(youPos.lift||0),youPos.w,youPos.h,_yk,youPos.dir);
     } else if(P&&P.launched&&(P.boostTill>simT||simT<0.8)) _flame(youPos.cx,youBaseY-(youPos.lift||0),youPos.w,!!(pick.monster||pick.thruster),"rgba(90,170,255,.9)",youPos.dir);
     if(rival.id==="hazardcrx"){
-     var _rk=_stage?0.78:(R&&R.launched?((simT-R.react)<0.8?1.25:0.9+0.18*(0.5+0.5*Math.sin(tsec*23))):(phase==="done"?0.5:0));
+     var _rk=(R&&R.launched?((simT-R.react)<0.8?1.25:0.9+0.18*(0.5+0.5*Math.sin(tsec*23))):(phase==="done"&&R&&R.launched?0.5:0)); /* v9789 PARKED LAW: same gate as player */
      if(_rk>0) _hazardFlames(rivPos.cx,rivBaseY2,rivPos.w,rivPos.h,_rk,rivPos.dir);
     } else if(R&&R.launched&&((simT-R.react)<0.8||(racingNow&&Math.sin(tsec*17)>0.25))) _flame(rivPos.cx,rivBaseY2,rivPos.w,!!(rival.monster||rival.thruster),rival.thruster?"rgba(90,170,255,.9)":"rgba(255,140,50,.9)",rivPos.dir); /* v6765 blue jets rival too */
    }
    if(cvWinParty>0&&!REDUCED){ cvWinParty-=dt; for(var cf=0;cf<4;cf++) /* i86 confetti perf */ cvSpawn(Math.random()*W,-6,(Math.random()-0.5)*40,60+Math.random()*80,1.6,3.2,["rgba(245,197,66,.95)","rgba(55,214,122,.95)","rgba(77,163,255,.95)","rgba(255,93,93,.95)"][cf%4],0); }
    // particle spawns
    var rearX=youPos.cx-(youPos.dir||1)*youPos.w*0.36, rearY=youBaseY-6-(youPos.lift||0); /* v187 trail glued to airborne sill, full lift */
-   if(phase==="burnout"){
-    for(var bs=0;bs<3;bs++) cvSpawn(rearX+(Math.random()-0.5)*16,rearY,(Math.random()-0.5)*34,20+Math.random()*34,1.1,7, /* v209 pass9 smoke toward camera */"rgba(220,226,235,.34)",24); // v156 softer burnout smoke
-   }
-   if(phase==="tree1"||phase==="tree2"||phase==="tree3"||phase==="greenwait"){
-    if(Math.random()<0.5) cvSpawn(rearX+(Math.random()-0.5)*12,youBaseY-4,(Math.random()-0.5)*26,16+Math.random()*24,0.7,5,"rgba(190,200,215,.5)",14);
-   }
+   /* v9789 PARKED LAW: this renderer's burnout-phase smoke spawns RETIRED too (0 MPH staging = zero FX, both renderers). */
+   /* v9789 PARKED LAW: the tree-phase idle smoke puffs behind the player car
+      are RETIRED — a parked car at 0 MPH shows no exhaust FX of any kind.
+      (This white cloud was the last staging FX standing after the flame
+      gates; it read as exhaust smoke behind the RX-7 in the v9765/v9789
+      staging captures.) */
    if(P&&P.launched&&P.v<26&&simT<1.6&&Math.random()<launchSmokeAmt){
     var nSmoke=launchSmokeAmt>0.8?4:(launchSmokeAmt>0.35?2:1); // clean launch = almost no smoke
     for(var s2=0;s2<nSmoke;s2++) cvSpawn(rearX+(Math.random()-0.5)*18,rearY,(Math.random()-0.5)*52,30+Math.random()*44,1.1,9,"rgba(215,220,228,.55)",30);
@@ -5003,7 +5005,7 @@ document.addEventListener("DOMContentLoaded", function(){
 </script>
 <script src="cloudsave.js?v=5517"></script>
 <script src="leaderboard.js?v=7461"></script>
-<script src="attract.js?v=9765"></script>
+<script src="attract.js?v=9789"></script>
 <script src="polish.js?v=9333"></script>
 <script src="racefs.js?v=9693"></script>
 <script src="xbox.js?v=8685"></script>

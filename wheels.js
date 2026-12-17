@@ -3,8 +3,8 @@
    wet sheen, deepened motion contact shadow. Wheel law UNCHANGED.
    v9453 EXTRACTION/OVERLAY RIPPED ENTIRELY (owner Dec17): untouched
    sprite ALWAYS underneath, original wheels never punched/extracted/
-   replaced. FX cover ONLY burnout/motion: 0-15 parked/staging clean,
-   burnout smoke bury, 15-75 opaque comic plumes/ribbons, 75+ manga
+   replaced. FX cover motion only: parked/staging (incl. the burnout
+   phase, v9789) clean, 15-75 opaque comic plumes/ribbons, 75+ manga
    speed bands/underglow/shockwave. RWD rear wall+sparks/front wind,
    AWD twin vortex, FWD front wake. No procedural wheel exists. */
 window.SpoolWheels=(function(){
@@ -23,7 +23,7 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
  st=st||{};iw=iw||img.naturalWidth||img.width;ih=ih||img.naturalHeight||img.height;
  var mph=Math.max(0,st.mph||0),burn=!!st.burnout;
  var bw=Math.max(.01,box[2]-box[0]),bh=Math.max(.01,box[3]-box[1]);
- if(mph<1.5&&!burn&&!(st.launchAge<0.12)&&!(st.slip>0.02)){ /* PARKED LAW: untouched sprite, zero overlay — but a car inside the launch instant (burst window / slip) is LAUNCHING, not parked: full FX path so backfire+pitch+vortex engage from frame one instead of popping in at 1.5 MPH */
+ if(mph<1.5&&!(st.launchAge<0.12)&&!(st.slip>0.02)){ /* PARKED LAW: untouched sprite, zero overlay — but a car inside the launch instant (burst window / slip) is LAUNCHING, not parked: full FX path so backfire+pitch+vortex engage from frame one instead of popping in at 1.5 MPH. v9789 (owner Dec17): the old !burn exception is RETIRED — the burnout phase is still 0 MPH in staging, and the owner's staging capture showed its smoke/plume pouring off a parked car. At standstill EVERY staging phase (idle, burnout, tree, greenwait) is parked: sprite + static shadow only. Burnout feedback lives in the meter/popups/sound, not in FX on the car. */
   g.drawImage(img,box[0]*iw,box[1]*ih,bw*iw,bh*ih,-w/2,-h,w,h);
   window.__comicCover={mph:0,parked:true,original:true,extraction:false};
   window.__groundFX={parked:true,pitch:0,squat:0,wake:0,shadow:0,backfire:false};return true;}

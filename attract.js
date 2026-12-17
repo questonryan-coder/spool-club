@@ -28,18 +28,18 @@ var BEAT_NAMES=["","title","demo","flyby","rival-split","heroes"]; /* v9765 5-be
    attract cards. Generic archetype captions only — no real model names.
    Accent colors strictly from the locked palette. */
 var HEROES=[
- {img:"art/heroes/hero-fwd-hatch.webp?v=9765", name:"FWD HOT HATCH", sub:"FRONT-DRIVE FURY", c:"#00f0ff"},
- {img:"art/heroes/hero-rwd-muscle.webp?v=9765", name:"RWD MUSCLE", sub:"REAR-DRIVE THUNDER", c:"#f5b841"},
- {img:"art/heroes/hero-topfuel.webp?v=9765", name:"TOP FUEL", sub:"NITRO AT FULL SEND", c:"#ff1e8a"},
- {img:"art/heroes/hero-c8-rwd.webp?v=9765", name:"MID-ENGINE RWD", sub:"REAR-BIASED STORM", c:"#ff1e8a"},
- {img:"art/heroes/hero-c8-awd.webp?v=9765", name:"MID-ENGINE AWD", sub:"TWIN-VORTEX LAUNCH", c:"#00f0ff"}
+ {img:"art/heroes/hero-fwd-hatch.webp?v=9789", name:"FWD HOT HATCH", sub:"FRONT-DRIVE FURY", c:"#00f0ff"},
+ {img:"art/heroes/hero-rwd-muscle.webp?v=9789", name:"RWD MUSCLE", sub:"REAR-DRIVE THUNDER", c:"#f5b841"},
+ {img:"art/heroes/hero-topfuel.webp?v=9789", name:"TOP FUEL", sub:"NITRO AT FULL SEND", c:"#ff1e8a"},
+ {img:"art/heroes/hero-c8-rwd.webp?v=9789", name:"MID-ENGINE RWD", sub:"REAR-BIASED STORM", c:"#ff1e8a"},
+ {img:"art/heroes/hero-c8-awd.webp?v=9789", name:"MID-ENGINE AWD", sub:"TWIN-VORTEX LAUNCH", c:"#00f0ff"}
 ];
 var HERO_MS=800; /* per-card dwell inside the 4s heroes beat */
 function heroCardAt(bt){ if(REDUCED) return 0; var n=Math.floor(bt/HERO_MS)%HEROES.length; return n<0?n+HEROES.length:n; }
 /* v9765 ROADSTER ROLL BAKE: 12 frames, roll spans q 0.12..0.88 of the flyby
    beat (frame 3 = roof pass, 6 = inverted flank, 9 = underside pass). */
 var ROLL_N=12, ROLL_SRC=[];
-for(var _ri=0;_ri<ROLL_N;_ri++) ROLL_SRC.push("art/attract/roll/roll-"+("0"+_ri).slice(-2)+".webp?v=9765");
+for(var _ri=0;_ri<ROLL_N;_ri++) ROLL_SRC.push("art/attract/roll/roll-"+("0"+_ri).slice(-2)+".webp?v=9789");
 function rollFrameAt(q){ if(REDUCED) return 0; if(q<=0.12||q>=0.88) return 0;
   return Math.min(ROLL_N-1, Math.floor(((q-0.12)/0.76)*ROLL_N)); }
 
@@ -140,11 +140,18 @@ function fitPlate(ctx,W,H,trackL,name,speedTxt){
           speedTxt:speedTxt,sSize:sSize,sW:sW,speedX:speedX,specAvail:Math.max(40,speedX-sW-18-trackL)};
 }
 function fitLine(ctx,txt,avail,weight,size){
+  /* v9789: scale with a safety margin, then keep SHRINKING before ever
+     chopping letters. The v9765 one-step scale landed within a hair of
+     avail and sub-pixel rounding pushed it over, so the flyby caption
+     shipped as "…WINNAB…". Ellipsis is the last resort only. */
   ctx.font=weight+" "+size+"px system-ui";
   var w=ctx.measureText(txt).width;
-  if(w>avail){ size=Math.max(9,size*avail/w); ctx.font=weight+" "+size+"px system-ui"; }
-  var label=txt;
-  while(label.length>4 && ctx.measureText(label).width>avail) label=label.slice(0,-2)+"\u2026";
+  if(w>avail&&w>0){ size=Math.max(9,size*(avail*0.985)/w); ctx.font=weight+" "+size+"px system-ui"; w=ctx.measureText(txt).width; }
+  var guard=0;
+  while(w>avail&&size>9&&guard++<12){ size*=0.94; ctx.font=weight+" "+size+"px system-ui"; w=ctx.measureText(txt).width; }
+  var label=txt; guard=0;
+  while(label.length>4&&guard++<80&&ctx.measureText(label).width>avail) label=label.slice(0,-2);
+  if(label!==txt)label=label+"\u2026";
   return {label:label,size:size,w:ctx.measureText(label).width};
 }
 
@@ -253,7 +260,8 @@ function build(){
    '#attract[data-beat="2"] .attract-pills,#attract[data-beat="2"] #attract-checker,#attract[data-beat="4"] .attract-pills,#attract[data-beat="4"] #attract-checker{opacity:0;transform:translateY(-14px)}'+
    '#attract[data-beat="2"] #attract-foot{opacity:0;transform:translateY(30px)}'+
    '#attract[data-beat="3"] #attract-head,#attract[data-beat="3"] #attract-foot,#attract[data-beat="3"] #attract-phase{opacity:0!important}'+
-   '#attract[data-beat="5"] #attract-head,#attract[data-beat="5"] #attract-foot,#attract[data-beat="5"] #attract-phase{opacity:0!important}'+ /* v9765 heroes beat: full-screen cards */
+   '#attract[data-beat="5"] #attract-head,#attract[data-beat="5"] #attract-phase{opacity:0!important}'+ /* v9789 heroes beat: head yields to the canvas logo, but the FOOT STAYS LIT — owner Dec17: INSERT COIN / PRESS START / credits / deck must stay clearly legible through the card beat; the call to action never goes dark in attract */
+   '#attract[data-beat="5"] #attract-foot{opacity:1!important;transform:none!important}'+
    '#attract[data-beat="4"] #attract-slide{display:flex!important;justify-content:flex-end;align-items:center;padding:9vh 2vw 23vh;background:transparent!important;pointer-events:none}'+
    '@media (orientation:portrait){#attract[data-beat="1"] #attract-logo img{width:94vw;max-height:36dvh}'+
    '#attract[data-beat="1"] .attract-pills{left:3vw;bottom:15vh;width:94vw}'+
@@ -520,11 +528,13 @@ function drawSpace(now,bt){ /* v6693 beat 3: red orbital barrel-roll flyby, Eart
     ctx.restore();
   }
   ctx.save(); ctx.textAlign="center";
-  ctx.font="900 italic "+Math.max(15,Math.min(26,W*0.020))+"px system-ui";
+  var _fs1=fitLine(ctx,"RED ORBITAL ROADSTER — A DISTANT SPEC",W*0.94,"900 italic",Math.max(15,Math.min(26,W*0.020))); /* v9789 fitted */
+  ctx.font="900 italic "+_fs1.size+"px system-ui";
   ctx.shadowBlur=18; ctx.shadowColor="rgba(255,70,60,.9)"; ctx.fillStyle="#ffd9d4";
-  ctx.fillText("RED ORBITAL ROADSTER — A DISTANT SPEC",W/2,H*0.92);
-  ctx.font="800 "+Math.max(12,Math.min(19,W*0.014))+"px system-ui"; ctx.fillStyle="#9fe4ff";
-  ctx.fillText("UNMANNED · SPACESUIT MANNEQUIN ABOARD · HOVERS + DRIFTS AT 59,900 MPH · SHOW ONLY",W/2,H*0.92+30);
+  ctx.fillText(_fs1.label,W/2,H*0.92);
+  var _fs2=fitLine(ctx,"UNMANNED · SPACESUIT MANNEQUIN ABOARD · HOVERS + DRIFTS AT 59,900 MPH · SHOW ONLY",W*0.94,"800",Math.max(12,Math.min(19,W*0.014))); /* v9789 fitted: 84 chars ran off both edges at phone width */
+  ctx.font="800 "+_fs2.size+"px system-ui"; ctx.fillStyle="#9fe4ff";
+  ctx.fillText(_fs2.label,W/2,H*0.92+30);
   ctx.restore();
 }
 
@@ -600,9 +610,10 @@ function drawCinematic(now,lt,beat){ /* v6741 ATTRACT IS 3D HIGH QUALITY: cinema
         ctx.beginPath();ctx.moveTo(slx,sly);ctx.lineTo(slx-W*0.07,sly);ctx.stroke();}}
   });
   if(beat===1){ ctx.save();ctx.textAlign="center";
-    ctx.font="900 italic "+Math.max(14,Math.min(24,W*0.018))+"px system-ui";
+    var _fc1=fitLine(ctx,"ORBITAL ROADSTER — DRIVABLE · WINNABLE · FLIES ON BLUE JETS",land?W*0.48:W*0.94,"900 italic",Math.max(14,Math.min(24,W*0.018))); /* v9789 fitted to its half of the frame in landscape, full width in portrait */
+    ctx.font="900 italic "+_fc1.size+"px system-ui";
     ctx.shadowBlur=14;ctx.shadowColor="rgba(255,190,80,.9)";ctx.fillStyle="#fff3d6";
-    ctx.fillText("ORBITAL ROADSTER — DRIVABLE · WINNABLE · FLIES ON BLUE JETS",W*(land?0.27:0.5),H*(land?0.945:0.885));ctx.restore(); }
+    ctx.fillText(_fc1.label,W*(land?0.27:0.5),H*(land?0.945:0.885));ctx.restore(); }
   if(beat===2){ /* tree right, ambers then green, timer */
     var tx=W*0.92,tsp=Math.max(18,Math.min(30,H*0.04)),br=tsp*0.44,ty=H*0.34;
     ctx.fillStyle="#11151f";ctx.fillRect(tx-6,ty-8,12,H*0.52);
@@ -801,9 +812,11 @@ function drawFlyby(now,bt){
     drawCarAt(car,cx,baseY,cw,184,{nitro:true,lane:"attR"},"140,200,255",true);
   }
   comicCallout("SONIC BOOM!",W/2,H*0.20,"#00f0ff",Math.min(1.05,W/400),Math.min(1,bt/450));
-  ctx.save();ctx.textAlign="center";ctx.font="900 italic "+Math.max(15,Math.min(24,W*0.045))+"px system-ui";
+  ctx.save();ctx.textAlign="center";
+  var _fc9=fitLine(ctx,"ORBITAL ROADSTER — DRIVABLE · WINNABLE",W*0.94,"900 italic",Math.max(15,Math.min(24,W*0.045))); /* v9789 fitted: v9765 ran off the right edge at 412 wide */
+  ctx.font="900 italic "+_fc9.size+"px system-ui";
   ctx.shadowBlur=16;ctx.shadowColor="rgba(80,170,255,.9)";ctx.fillStyle="#dff2ff";
-  ctx.fillText("ORBITAL ROADSTER — DRIVABLE · WINNABLE",W/2,H*0.64);ctx.restore();
+  ctx.fillText(_fc9.label,W/2,H*0.64);ctx.restore();
   var ph=el("attract-phase"); if(ph)ph.style.opacity="0";
 }
 function drawRivalSplit(now,bt){
@@ -860,7 +873,13 @@ function drawHeroes(now,bt){
   var idx=heroCardAt(bt), fade=0, nIdx=idx;
   if(!REDUCED){ var slot=bt%HERO_MS; if(slot>HERO_MS-150){ fade=(slot-(HERO_MS-150))/150; nIdx=(idx+1)%HEROES.length; } }
   var mx=W*0.045, cardW=W-2*mx, cardH=cardW*523/1100; /* baked card aspect */
-  var cardY=H*0.5-cardH/2-H*0.03;
+  /* v9789: the foot is LIT on this beat now — the card stack (card + caption
+     + dots) must live in the band between the logo and the foot, shrinking
+     the card on short/landscape screens instead of sliding under the deck.
+     Portrait phones: the band is roomy, geometry unchanged from v9765. */
+  var capH9=Math.max(46,H*0.058), bandTop=H*0.185, bandBot=H*0.70;
+  if(cardH>bandBot-bandTop-14-capH9-38){ cardH=Math.max(56,bandBot-bandTop-14-capH9-38); cardW=cardH*1100/523; mx=(W-cardW)/2; }
+  var cardY=Math.max(bandTop,Math.min(H*0.5-cardH/2-H*0.03,bandBot-(cardH+14+capH9+38)));
   var settle=REDUCED?1:(0.965+0.035*Math.min(1,(bt%HERO_MS)/110));
   function card(k,alpha){
     var hd=HEROES[k], im=imgSrc(hd.img); if(!im.complete||!im.naturalWidth) return;
