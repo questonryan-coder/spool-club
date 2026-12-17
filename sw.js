@@ -1,5 +1,5 @@
 // Spool Club service worker — fresh drops daily, media cached for speed and offline.
-const CACHE = 'spoolclub-v7893';
+const CACHE = 'spoolclub-v7917';
 const SHELL = ['./', './index.html', './icons.js?v=7149','./logo.js?v=6861', './cars.js?v=7725', './cloudsave.js?v=5517', './leaderboard.js?v=7461', './attract.js?v=7197', './polish.js?v=5373', './racefs.js?v=7533', './xbox.js?v=5445', './music.js?v=5805', './physics.js?v=7317','./wheels.js?v=7725', './sfx.js?v=5805', './device.js?v=5373', './store.js?v=6645', './panel.js?v=7533', './pinkslip.js?v=7173', './arcade.js?v=6549', './showroom.js?v=7293', './qr.js?v=6261', './phonejoin.js?v=6261','./nav.js?v=6861','./screens.js?v=7533', './join.html', './watch.html', './trailer.html', './privacy.html', './terms.html', './art/qr-spoolclub.png','./art/logo-primary-alpha.webp','./manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/icon-144.png']; /* v7461 lean precache: code+logo+icons only. cycles.js (1.1MB idle engine) and all scene/crew/storyboard art runtime-cache on first use via SWR below — precaching them defeated the v7437 idle-load and cost ~4MB install bandwidth. Duplicates removed. */
 self.addEventListener('install', function(e){
