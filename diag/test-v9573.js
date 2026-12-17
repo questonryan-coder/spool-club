@@ -1,0 +1,16 @@
+const fs=require('fs');let p=0,f=0;const ok=(n,c)=>{c?p++:f++;console.log((c?'PASS':'FAIL')+' '+n)};
+ok('sw v9573',fs.readFileSync('sw.js','utf8').includes('spoolclub-v9573'));
+ok('index wheels 9573',fs.readFileSync('index.html','utf8').includes('wheels.js?v=9573'));
+const w=fs.readFileSync('wheels.js','utf8');
+const seg=w.slice(w.indexOf('v9573'),w.indexOf("car.id==='machneedle'"));
+ok('additive plume',seg.includes("globalCompositeOperation='lighter'"));
+ok('tapered cone tip',seg.includes('tipX')&&seg.includes('coreTip'));
+ok('ground ribbon >100',seg.includes('sm(100,185,mph)')&&seg.includes('ground-ribbon'));
+ok('nose shock-cone, no chevron draw',seg.includes('shock-cone')&&!seg.includes('cI<9'));
+ok('chute ribs flutter',seg.includes('panels=')&&seg.includes('flut'));
+ok('435 trap burst',seg.includes("'435 MPH'")&&seg.includes("'TRAP!'")&&seg.includes('trap-burst'));
+ok('palette navy gold cyan magenta',seg.includes('#0b0e17')&&seg.includes('#f5b841')&&seg.includes('#00f0ff')&&seg.includes('#ff1e8a'));
+ok('no rainbow chute',!seg.includes("['#ff1e8a','#f5b841','#00f0ff'"));
+ok('parked untouched',w.includes('parked:true,original:true,extraction:false'));
+ok('capture exists',fs.existsSync('marketing/local-v9573-needle-0-200-435-2026-12-17.png'));
+console.log(p+'/'+(p+f));process.exit(f?1:0);
