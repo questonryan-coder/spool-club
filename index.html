@@ -1304,6 +1304,9 @@ footer .foot-logo{width:min(220px,55vw);display:block;margin:0 auto 8px;mix-blen
 body.race-live .club-doors,body.race-fs .club-doors{display:none!important}
 body.race-running #drag-call,body.race-running #drag-body>#drag-call{display:none!important} /* v5685 ticker hard-off during pass, never migrates over plates/tree/cars */
 #modelinks{display:none!important} /* v5709 simple/effective: mode pills replace duplicate modelinks row */
+#sky .orbital-ring{position:absolute;top:50%;left:50%;width:14px;height:14px;border:3px solid #ffd23f;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;animation:orbitalRing .7s ease-out forwards}
+@keyframes orbitalRing{to{width:340px;height:120px;opacity:0}}
+body.race-live.orbital-flyby #sky{background:radial-gradient(ellipse at 72% 18%,#24365e 0%,#05070d 62%)!important}
 </style></head>
 <body>
 <a class="skip-link" href="#drop-card" data-goto="drop">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
@@ -1504,7 +1507,7 @@ body.race-running #drag-call,body.race-running #drag-body>#drag-call{display:non
  </div>
 </div>
 <script src="logo.js?v=4269"></script>
-<script src="cars.js?v=5613"></script>
+<script src="cars.js?v=5733"></script>
 <script src="physics.js?v=289"></script>
 <script src="arcade.js?v=5421"></script>
 <script>
@@ -4174,7 +4177,7 @@ body.race-running #drag-call,body.race-running #drag-body>#drag-call{display:non
   }
   function orbitalChord(){
    if(!orbitalFly) return false;
-   var kind=orbitalFly.kind; orbitalFly=null; document.body.classList.remove("orbital-flyby"); var _st2=el("tesla-streak"); if(_st2)_st2.style.display="none";
+   var kind=orbitalFly.kind; orbitalFly=null; try{var _sky=el("sky"); if(_sky){var _ring=document.createElement("div");_ring.className="orbital-ring";_sky.appendChild(_ring);setTimeout(function(){_ring.remove();},750);} if(window.__spoolArcade)window.__spoolArcade.tesla("catch"); buzz([80,40,120]);}catch(e){} /* v5733 epic catch ring+fanfare, sky strip only */ document.body.classList.remove("orbital-flyby"); var _st2=el("tesla-streak"); if(_st2)_st2.style.display="none";
    var nb=el("nos-btn"); if(nb&&(phase!=="racing"||nosUsed)) nb.style.display="none";
    if(kind==="starman"){ catchStarman(); }
    else if(orbitalStage()===3){ orbitalRun.chord=true; var img=el("roadster2"); if(img) img.style.display="none";
