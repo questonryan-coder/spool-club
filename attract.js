@@ -134,6 +134,15 @@ var state="off";            // off | race | slide
 var lap=0, cardIdx=0, race=null, results=[];
 var lastInput=Date.now(), idleTimer=0;
 var REDUCED=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches); /* v6021 cinematic attract, reduced-motion safe */
+var vid=null, vidOn=false; /* v6837 high-quality video attract; boxes are DOM above it */
+function vidStart(){ if(!vid||REDUCED){vidOn=false;if(cv)cv.style.display="block";return;}
+  try{vid.currentTime=0;}catch(e){}
+  var unlocked=false; try{var st=window.__spoolMusic&&window.__spoolMusic.state();unlocked=!!(st&&st.unlocked&&st.ctxState==="running");}catch(e){}
+  vid.muted=!unlocked; /* sound when audio already unlocked; muted autoplay otherwise */
+  var pr=vid.play();
+  if(pr&&pr.catch)pr.catch(function(){ vid.muted=true; var p2=vid.play(); if(p2&&p2.catch)p2.catch(function(){vidOn=false;if(cv)cv.style.display="block";}); });
+}
+function vidStop(){ if(vid){try{vid.pause();}catch(e){}} }
 
 function build(){
   if(root) return;
@@ -150,6 +159,7 @@ function build(){
      machines, INSERT COIN left, proportional four-button deck center,
      Player 2 contained bottom-right. Race/mechanics/save untouched. */
   root.innerHTML=
+    '<video id="attract-video" src="attract.mp4?v=6837" loop playsinline preload="auto" aria-hidden="true"></video>'+
     '<canvas id="attract-cv"></canvas>'+
     '<div id="attract-head">'+
       '<div id="attract-logo"><img src="art/logo-primary-alpha.webp" alt="Spool Club"></div>'+
@@ -172,7 +182,8 @@ function build(){
         '<div class="attract-decklabel" style="color:'+b[4]+'">'+b[2]+'</div><div class="attract-decksub">'+b[3]+'</div></div>';}).join("")+
       '</div></div>'+
     '<style>'+
-    '#attract-cv{position:absolute;inset:0;width:100%;height:100%}'+
+    '#attract-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;background:#02040a}'+ /* v6837 video attract; DOM boxes overlay it */
+    '#attract-cv{position:absolute;inset:0;width:100%;height:100%;z-index:1}'+
     '#attract-head{position:absolute;inset:0 0 auto 0;z-index:5;pointer-events:none;padding:1vh 1.4vw 0;background:linear-gradient(180deg,rgba(2,4,10,.42),transparent 78%)}'+
     '#attract-logo img{display:block;width:min(47vw,680px);height:auto;max-height:31dvh;object-fit:contain;object-position:left top;mix-blend-mode:screen;filter:drop-shadow(0 8px 24px rgba(0,0,0,.65))}'+
     '#attract-night{position:absolute;top:2.2vh;right:1.6vw;border:2px solid #ff2ea6;border-radius:12px;padding:8px 20px;font-weight:900;font-style:italic;font-size:clamp(18px,2vw,30px);background:rgba(10,8,34,.88);box-shadow:0 0 20px rgba(255,46,166,.55)}#attract-night b{color:#ff5fc0}.attract-chk{display:inline-block;width:1.15em;height:.8em;vertical-align:-.08em;background:repeating-conic-gradient(#fff 0 25%,#0a0d13 0 50%) 0 0/8px 8px;border:1px solid #000}.attract-pills .sp-ic{width:1.25em;height:1.25em;flex:none}.attract-pearl{width:52%;height:52%;border-radius:50%;border:3px solid rgba(90,104,128,.65);box-shadow:inset 0 3px 6px #fff,inset 0 -5px 8px rgba(90,104,128,.55)}.attract-bottle{width:58%;height:58%;fill:none;stroke:#eaf6ff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(55,200,255,.9))}'+
@@ -228,6 +239,9 @@ function build(){
   root.appendChild(_bs);
   document.body.appendChild(root);
   cv=root.querySelector("#attract-cv"); ctx=cv.getContext("2d");
+  vid=root.querySelector("#attract-video");
+  if(vid){ vid.addEventListener("playing",function(){vidOn=true;cv.style.display="none";});
+    vid.addEventListener("error",function(){vidOn=false;cv.style.display="block";},true); }
   // Any input exits — capture phase so nothing underneath ever sees it.
   ["pointerdown","touchstart","mousedown","keydown","wheel"].forEach(function(ev){
     root.addEventListener(ev,function(e){ e.preventDefault(); e.stopPropagation(); exit(true); },{capture:true,passive:false});
@@ -294,7 +308,7 @@ var exitAt=0;
 function exit(byInput){
   if(state==="off" || Date.now()-exitAt<400) return;
   exitAt=Date.now();
-  state="off"; clearTimers();
+  state="off"; clearTimers(); vidStop();
   if(root) root.style.display="none";document.body.classList.remove("attract-on","attract-challenger");
   document.documentElement.style.overflow="";
   lastInput=Date.now(); armIdle();
@@ -381,10 +395,10 @@ function nextRace(){
   el("attract-title").textContent=m.title+" · "+DIST_LAB[m.d];
   el("attract-sub").textContent=m.sub+" — exhibition, no coins on the line";
   el("attract-slide").style.display="none";
-  cv.style.display="block";
+  cv.style.display=vidOn?"none":"block"; vidStart();
   imgSide(A); imgSide(B); paintSound();
   // exhibition sound only if audio already unlocked by a prior tap (autoplay policy)
-  later(function(){ try{ if(window.__spoolMusic) window.__spoolMusic.attractCue({scale:0.6,etA:pA.et,etB:pB.et}); }catch(e){} },5650); /* v6717 tree beeps on ambers */
+  later(function(){ try{ if(window.__spoolMusic&&!(vidOn&&vid&&!vid.muted)) window.__spoolMusic.attractCue({scale:0.6,etA:pA.et,etB:pB.et}); }catch(e){} },5650); /* v6717 tree beeps on ambers */
   raf=requestAnimationFrame(drawRace);
 }
 var lastPaint=0;
@@ -578,6 +592,11 @@ function drawRace(now){
   var lt=(now-race.loopT0)%LOOP_MS, beat=beatAt(now-race.loopT0); /* v6693 16s blueprint clock */
   if(lt<race.lastLt){ nextRace(); return; } race.lastLt=lt;
   if(beat!==race.beat){ race.beat=beat; onBeat(beat); }
+  if(vidOn){ /* v6837 video is the picture; INSERT COIN/challenger/deck/P2 boxes overlay it */
+    var _ph2=el("attract-phase");
+    if(_ph2){var _pt=beat===2?(lt<5650?"BURNOUT":(lt<6650?"STAGE…":"GO!")):(beat===4?"PHOTO FINISH":"");
+      if(_ph2.textContent!==_pt)_ph2.textContent=_pt; _ph2.style.opacity=_pt?"1":"0";}
+    raf=requestAnimationFrame(drawRace); return; }
   if(beat===1||beat===2){ drawCinematic(now,lt,beat); raf=requestAnimationFrame(drawRace); return; } /* v6741 3D beats */
   if(beat===3){ drawSpace(now,lt-2*BEAT_MS); raf=requestAnimationFrame(drawRace); return; }
   /* v6741 beat 4 ONLY: sneak peek at the actual 2D drag race, finish line, two coolest cars */
