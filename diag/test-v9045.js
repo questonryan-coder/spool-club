@@ -1,0 +1,16 @@
+const fs=require('fs');let pass=0,fail=0;const ok=(n,c)=>{c?pass++:fail++;console.log((c?'PASS':'FAIL')+' '+n)};
+const idx=fs.readFileSync('index.html','utf8'),pj=fs.readFileSync('phonejoin.js','utf8'),jn=fs.readFileSync('join.html','utf8'),ca=fs.readFileSync('cars.js','utf8'),sw=fs.readFileSync('sw.js','utf8'),wh=fs.readFileSync('wheels.js','utf8');
+ok('sw v9045',sw.includes('spoolclub-v9045'));ok('phonejoin v9045',idx.includes('phonejoin.js?v=9045')&&jn.includes('phonejoin.js?v=9045'));
+ok('lumen rider sprite',ca.includes('art/side/lumentrail.webp?v=9045'));
+ok('lumen wheels remeasured',wh.includes('"lumentrail":{"d":"rwd","w":[[0.140,0.660,0.135,0.332],[0.858,0.660,0.135,0.332]]}'));
+ok('qr scannable 112',pj.includes('width:112px;height:112px'));
+ok('card left dock above deck',pj.includes('left:8px;right:auto;bottom:calc(88px'));
+ok('heartbeat host',pj.includes('tp.broadcast("hb"'));ok('heartbeat join',jn.includes('ev==="hb"'));
+ok('reconnect states',pj.includes('RECONNECTING')&&jn.includes('RECONNECTING'));
+ok('link indicator',pj.includes('p2join-link')&&jn.includes('id="link"'));
+ok('lane2 sync hud',jn.includes('LANE 2 · ')&&jn.includes('pickName'));
+ok('no emoji p2',!/[🆚🔥🏆]/.test(pj+jn));
+ok('validator cap kept',pj.includes('COMP_CAP_MS=150'));ok('assist disconnect kept',pj.includes('car finishes on assist'));
+ok('four buttons join',(jn.match(/btn-(select|up|down|shift|nitro)/g)||[]).length>=5);
+ok('back locked',idx.includes('nav.js?v=8685'));ok('juice locked',idx.includes('juice.js?v=9021'));
+console.log(pass+'/'+(pass+fail));process.exit(fail?1:0);

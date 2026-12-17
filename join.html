@@ -4,7 +4,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <style>
 body{margin:0;background:linear-gradient(rgba(5,7,12,.82),rgba(5,7,12,.92)),url(art/storyboard/beat4-photo-finish.webp) center/cover fixed #05070c;color:#eef3fb;font-family:system-ui,sans-serif;
- min-height:100dvh;display:flex;flex-direction:column;padding:14px;box-sizing:border-box}
+ min-height:100dvh;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));box-sizing:border-box;overscroll-behavior:none;touch-action:manipulation}
 .logo{width:min(300px,78vw);display:block;margin:2px auto 6px}
 h1{font-size:20px;text-align:center;margin:4px 0}.sub{text-align:center;color:#9aa5b5;font-size:13px}
 #status{text-align:center;font-weight:800;color:#ffd23f;min-height:22px;margin:8px 0}
@@ -35,25 +35,25 @@ input{font-size:18px;letter-spacing:.2em;text-transform:uppercase;text-align:cen
 .foot{text-align:center;color:#9aa5b5;font-size:12px;margin-top:10px}
 </style><script src="icons.js?v=7149"></script></head><body>
 <img class="logo" src="art/logo-primary-alpha.webp" alt="Spool Club">
-<h1>🆚 PLAYER 2 CONTROLLER</h1>
+<h1>PLAYER 2 CONTROLLER</h1>
 <div class="sub">Watch the big screen. Your phone is the four-button deck.</div>
 <div id="status">Enter the room code from the host screen.</div>
 <div class="row" id="joinrow">
  <input id="room" maxlength="4" autocomplete="off" autocapitalize="characters" aria-label="Room code">
  <button id="joinbtn" type="button">JOIN AS PLAYER 2</button>
 </div>
-<div id="lane" hidden>YOU ARE LANE 2</div>
+<div id="lane" hidden>YOU ARE LANE 2</div><div id="link" style="text-align:center;font-size:11px;font-weight:900;letter-spacing:.08em;color:#ffd23f">LINK: CONNECTING</div>
 <div id="rpmwrap" hidden><div id="rpm"></div></div>
 <div id="gear"></div>
 <div class="deck" id="deck" hidden>
  <button id="btn-select" type="button">●<br>SELECT<br><small>car</small></button>
  <div><div class="updown" role="group" aria-label="UP DOWN half buttons"><button id="btn-up" type="button" aria-label="UP — previous pick">▲</button><button id="btn-down" type="button" aria-label="DOWN — next pick">▼</button></div><div class="updown-lab">UP/DOWN<small>pick</small></div></div>
  <button id="btn-shift" type="button">H<br>SHIFT<br><small>launch + gears</small></button>
- <button id="btn-nitro" type="button">🔥<br>NITROUS<br><small>spray</small></button>
+ <button id="btn-nitro" type="button">NITROUS<br><small>spray</small></button>
 </div>
 <div class="foot">First challenger race free · credits &amp; records carry with your save ·
  <a href="./" style="color:#ffd23f">solo race instead</a></div>
-<script src="phonejoin.js?v=6141"></script>
+<script src="phonejoin.js?v=9045"></script>
 <script>
 (function(){
 "use strict";
@@ -62,7 +62,8 @@ var roomEl=document.getElementById("room"),statusEl=document.getElementById("sta
 roomEl.value=(qs.get("room")||"").toUpperCase().slice(0,4);
 var name="PLAYER 2";
 try{name=(localStorage.getItem("spoolclub_p2_name")||name).slice(0,16);}catch(e){}
-var tp=null,seq=0,offset=0,samples=[],phase="idle",joined=false;
+var tp=null,seq=0,offset=0,samples=[],phase="idle",joined=false,lastHb=0; /* v9045 heartbeat/link state */
+function link(t,c){var e=document.getElementById("link");if(e){e.textContent="LINK: "+t;e.style.color=c||"#37d67a";}}
 function status(t){statusEl.textContent=t;}
 function buzz(p){try{if(navigator.vibrate)navigator.vibrate(p);}catch(e){}}
 function sendInput(kind){
@@ -76,7 +77,8 @@ function join(){
   if(tp)tp.close();
   seq=0;samples=[];joined=false;
   status("Connecting to room "+code+"…");
-  tp=window.SpoolJoinTransport(code,function(ev,p){
+  tp=window.SpoolJoinTransport(code,function(ev,p){ lastHb=Date.now();
+    if(ev==="hb"){link(joined?"LIVE":"WAITING FOR HOST");return;}
     if(ev==="pong"){samples.push({t0:p.t0,t1:p.t1,t2:Date.now()});
       if(samples.length>=5)offset=window.SpoolJoinPure.clockOffset(samples);return;}
     if(ev==="welcome"){joined=true;
@@ -86,25 +88,26 @@ function join(){
       document.getElementById("deck").hidden=false;
       status(p.free?"You're in — first race FREE! Pick your car, watch the tree.":
         "You're in! Watch the big screen, SHIFT on green.");
-      buzz([40,60,40]);return;}
+      link("LIVE");buzz([40,60,40]);return;}
     if(ev==="state"){
       var prev=phase;phase=p.phase||phase;
       document.getElementById("rpm").style.width=
         Math.min(100,Math.round((p.rMph||0)/2))+"%";
       document.getElementById("gear").textContent=
-        (p.rivalName?p.rivalName+" · ":"")+(p.rMph||0)+" mph · gear "+((p.rGear||0)+1)+
+        "LANE 2 · "+(p.rivalName?p.rivalName+" · ":"")+(p.rMph||0)+" mph · gear "+((p.rGear||0)+1)+(p.pickName?" · vs "+p.pickName:"")+
         (phase==="greenwait"?" · WAIT FOR GREEN…":phase==="racing"?" · GO! SHIFT!":"");
       if(prev!=="racing"&&phase==="racing")buzz([60,40,60]);
       if(phase==="done")status("Race done — rematch from the host screen, you stay Lane 2.");
       return;}
-    if(ev==="result"){status(p.p2Won?"🏆 YOU WIN! Winner stays on.":"Host takes it — scan stays live, run it back.");
+    if(ev==="result"){status(p.p2Won?"YOU WIN! Winner stays on.":"Host takes it — scan stays live, run it back.");
       buzz(p.p2Won?[80,60,80,60,160]:60);return;}
   },function(st){
     if(st==="joined"){tp.broadcast("hello",{name:name});
       status("Connected — waiting for host to accept…");
       for(var i=0;i<5;i++)(function(i){setTimeout(function(){
         tp.broadcast("ping",{t0:Date.now()});},i*180);})(i);}
-    if(st==="closed"&&joined)status("Connection dropped — rejoining… same code, same lane.");
+    if(st==="reconnecting"){link("RECONNECTING","#ffd23f");status("Connection dropped — rejoining… same code, same lane.");}
+    if(st==="closed"){link("OFFLINE","#e5484d");status("Link closed — tap JOIN to retry the same code.");}
   });
 }
 document.getElementById("joinbtn").addEventListener("click",join);
@@ -116,6 +119,6 @@ document.getElementById("btn-down").addEventListener("pointerdown",function(e){e
 document.getElementById("btn-shift").addEventListener("pointerdown",function(e){e.preventDefault();
   sendInput(phase==="racing"?"shift":"launch");});
 document.getElementById("btn-nitro").addEventListener("pointerdown",function(e){e.preventDefault();sendInput("nitro");});
-setInterval(function(){if(tp&&joined)tp.broadcast("ping",{t0:Date.now()});},4000); /* heartbeat + clock */
+setInterval(function(){if(tp&&joined)tp.broadcast("ping",{t0:Date.now()}); if(joined&&lastHb&&Date.now()-lastHb>9000)link("HOST QUIET — HOLDING LANE","#ffd23f");},4000); /* v9045 heartbeat + clock + stale link */
 })();
 </script></body></html>
