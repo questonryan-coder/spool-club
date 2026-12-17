@@ -17,7 +17,7 @@ host.innerHTML=
 +'<select id="sr-car" aria-label="Choose machine for 360 showroom" style="width:100%;margin:10px 0;padding:11px;border-radius:10px;background:rgba(13,16,21,.82);color:#e8ecf1;border:1px solid #232833;font-size:15px">'
 +ALL.map(function(c,i){var lock=c.secret&&!owned(c.id);return '<option value="'+i+'">'+(owned(c.id)?"✓ ":"")+(lock?"🔒 Secret machine — Orbital Catch":esc(c.name))+'</option>';}).join("")
 +'</select>'
-+'<div id="sr-stage" role="slider" aria-label="360 degree turntable, drag or use arrow keys" aria-valuemin="0" aria-valuemax="360" aria-valuenow="45" tabindex="0" style="position:relative;height:min(52vw,340px,62vh);min-height:210px;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 82%,rgba(46,124,246,.35),transparent 55%),linear-gradient(180deg,#0b1220,#05070d);touch-action:pan-y;cursor:grab;outline:none">'
++'<div id="sr-stage" role="slider" aria-label="360 degree turntable, drag or use arrow keys" aria-valuemin="0" aria-valuemax="360" aria-valuenow="45" tabindex="0" style="position:relative;height:min(52vw,340px,62vh);min-height:210px;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 82%,rgba(46,124,246,.35),transparent 55%),linear-gradient(180deg,rgba(5,8,16,.25),rgba(5,8,16,.72)),url(art/nightmeet-backdrop-land.webp?v=5973) center/cover; /* v5973 showroom night-meet */touch-action:pan-y;cursor:grab;outline:none">'
 +'<div style="position:absolute;left:8%;right:8%;bottom:9%;height:34px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.75),transparent 70%)"></div>'
 +'<div style="position:absolute;left:12%;right:12%;bottom:7%;height:54px;border-radius:50%;border:2px solid rgba(245,197,66,.55);box-shadow:0 0 24px rgba(46,124,246,.5) inset"></div>'
 +'<img id="sr-a" alt="" draggable="false" style="position:absolute;inset:0;margin:auto;max-width:92%;max-height:88%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 14px 18px rgba(0,0,0,.65))">'
@@ -52,7 +52,7 @@ function setCar(i){
  FR=frames(c); preload();
  document.getElementById("sr-name").textContent=lock?"🔒 Secret machine":c.name+(owned(c.id)?"  ✓ IN YOUR GARAGE":"");
  document.getElementById("sr-spec").textContent=lock?"Earn it in the Orbital Catch — then spin it here.":(c.hp+" hp · 0–60 "+c.zero+"s · top "+c.top+" mph · "+(c.years||""));
- imA.style.filter=imB.style.filter=lock?"blur(14px) brightness(.55) drop-shadow(0 14px 18px rgba(0,0,0,.65))":"drop-shadow(0 14px 18px rgba(0,0,0,.65))"; imA.alt=imB.alt=lock?"Secret machine":c.name; /* v224 blur art only, badge readable */
+ stage.style.boxShadow=c.id==="roadster2"?"inset 0 0 0 3px rgba(255,210,63,.85),inset 0 0 64px rgba(255,170,40,.45)":""; /* v5973 Orbital gold-ring showroom, pilot visible */ imA.style.filter=imB.style.filter=lock?"blur(14px) brightness(.55) drop-shadow(0 14px 18px rgba(0,0,0,.65))":"drop-shadow(0 14px 18px rgba(0,0,0,.65))"; imA.alt=imB.alt=lock?"Secret machine":c.name; /* v224 blur art only, badge readable */
  draw();
 }
 function draw(){
@@ -62,7 +62,7 @@ function draw(){
  function put(im,f,op){ if(im.getAttribute("src")!==f.src)im.setAttribute("src",f.src);
    im.style.opacity=op; im.style.transform="scaleX("+(f.flip*squash)+")"; }
  put(imA,FR[i],t<0.5?1:0); put(imB,FR[j],t<0.5?0:1); /* v3493 no crossfade ghost wheels: one frame at a time */
- badge.textContent=(t<0.5?FR[i]:FR[j]).label;
+ badge.textContent=(ALL[idx]&&ALL[idx].id==="roadster2"?"🛸 ORBITAL PILOT ABOARD · ":"")+(t<0.5?FR[i]:FR[j]).label;
  deg.textContent=Math.round(a)+"° / 360°";
  stage.setAttribute("aria-valuenow",Math.round(a)); stage.setAttribute("aria-valuetext",Math.round(a)+" degrees, "+badge.textContent);
 }

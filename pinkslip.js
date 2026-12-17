@@ -13,13 +13,13 @@ var S=load();
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
 var ROUNDS=[
- {name:"QUARTER FINAL",driver:"MIA “BOOST” REYES",crew:"NEON CREW",style:"All boost, all bravado — sprays early and dares you to follow",weak:"Early spray: stay close, her nitrous coughs mid-track",
+ {name:"QUARTER FINAL",img:"art/crew/mia.webp?v=5973",home:"NEON STRIP · PINK UNDERGLOW",driver:"MIA “BOOST” REYES",crew:"NEON CREW",style:"All boost, all bravado — sprays early and dares you to follow",weak:"Early spray: stay close, her nitrous coughs mid-track",
   taunts:["YOU BRING THAT TO MY TRACK??","BOOST IS A PERSONALITY. MINE'S LOUDER.","CATCH ME IF YOUR TURBOS WAKE UP!"],
   theme:{accent:"#ff2ea6",glow:"rgba(255,46,166,.6)",bpm:134,dress:"pink neon underglow, show-and-go stance judging",sig:"boosted tuner coupe",winMood:"pink trophy confetti",loseMood:"neon flicker, rematch dare"},winLine:"Mia: “Okay. Okay! Run it back sometime, champ.”",loseLine:"Mia: “Told you. My track, my pot.”"},
- {name:"SEMI FINAL",driver:"DEX “DIAL-IN” PARK",crew:"DIAL SYNDICATE",style:"A calculator with a helmet — same ET every pass, ice cold",weak:"Lazy top end: punish his shifts after half-track",
+ {name:"SEMI FINAL",img:"art/crew/dex.webp?v=5973",home:"DIAL STRIP · CYAN DATA GRID",driver:"DEX “DIAL-IN” PARK",crew:"DIAL SYNDICATE",style:"A calculator with a helmet — same ET every pass, ice cold",weak:"Lazy top end: punish his shifts after half-track",
   taunts:["I CALLED MY ET. YOU'RE ALREADY BEAT.","VARIANCE IS FOR OTHER PEOPLE.","MY NUMBER IS PRINTED. YOURS IS A DRAFT."],
   theme:{accent:"#37e6ff",glow:"rgba(55,230,255,.55)",bpm:104,dress:"cyan data-grid banners, precision lighting",sig:"dialed bracket machine",winMood:"cyan trophy scan",loseMood:"model recalibrates"},winLine:"Dex: “...Recalculating. That was not in the model.”",loseLine:"Dex: “As computed. Precisely as computed.”"},
- {name:"THE FINAL",driver:"RICKY “KING” VALDEZ",crew:"TURBO KING",style:"The king of the bracket — elite tree, no stumbles, full song",weak:"No weakness on paper. Beat him on reaction or don't beat him",
+ {name:"THE FINAL",img:"art/crew/ricky.webp?v=5973",home:"KING STRIP · GOLD TROPHY ROW",driver:"RICKY “KING” VALDEZ",crew:"TURBO KING",style:"The king of the bracket — elite tree, no stumbles, full song",weak:"No weakness on paper. Beat him on reaction or don't beat him",
   taunts:["I'M TAKING THE POT AND YOUR PRIDE!","THREE ROUNDS TO ME. ONE ROUND HOME.","KINGS DON'T CHASE. THEY COLLECT."],
   theme:{accent:"#ffd23f",glow:"rgba(255,210,63,.65)",bpm:122,dress:"gold crown banners, trophy row",sig:"king-spec hero car",winMood:"gold crown trophy",loseMood:"crown stays lit"},winLine:"Ricky: “Take the pot. You earned the crown tonight.”",loseLine:"Ricky: “The bracket stays mine. Come back hungrier.”"}
 ];
@@ -72,7 +72,7 @@ var css=[
 "@media(prefers-reduced-motion:reduce){body.ps-staging #ps-taunt{animation:none}}",
 /* v4053 rich staging/VS: portrait + quote bubble + tuning + dial, race stays clean */
 ".ps-stage{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:10px 0;text-align:left}",
-".ps-portrait{width:92px;height:92px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;font-style:italic;color:#0a0e16;margin:0 auto;box-shadow:0 0 14px var(--ps-glow,rgba(255,46,166,.35))}",
+".ps-portrait{width:104px;height:132px;object-fit:cover;object-position:top; /* v5973 original crew portraits */border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;font-style:italic;color:#0a0e16;margin:0 auto;box-shadow:0 0 14px var(--ps-glow,rgba(255,46,166,.35))}",
 ".ps-bubble{position:relative;background:rgba(255,255,255,.82) /* v4917 taunt translucent slim */;color:#111;border:2px solid rgba(17,17,17,.82);border-radius:14px;padding:8px 10px;font-weight:900;font-style:italic;box-shadow:3px 3px 0 var(--ps-accent,#ff2ea6);font-size:clamp(14px,3.6vw,19px);line-height:1.15}",
 ".ps-bubble:after{content:'';position:absolute;left:-14px;top:34px;border:7px solid transparent;border-right:9px solid rgba(255,255,255,.82);filter:drop-shadow(-1px 0 0 rgba(17,17,17,.62)) /* v5469 bubble arrow matches translucent bubble */}",
 ".ps-bpm{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:99px;border:1px solid var(--ps-accent,#ff2ea6);color:var(--ps-accent,#ff2ea6);font-size:10.5px;font-weight:900;letter-spacing:.06em}",
@@ -97,7 +97,7 @@ function paintBanner(){
  banner.innerHTML='<span class="ps-logo">'+(window.SpoolLogo?SpoolLogo.html():"SPOOL CLUB")+'</span>'+
   '<span class="ps-title">🏁 CREW BRACKET</span>'+
   '<span class="ps-sub">'+(S.active?esc(r.name)+" · NIGHT "+S.night+" · POT "+S.pot+(STORE?" POINTS":" COINS"):"WINNER TAKES THE POT")+'</span>';
- tauntEl.innerHTML="“"+esc(tauntFor(r)).replace(/TRACK|SLIP|ET|BOOST|KINGS/g,function(m){return "<b>"+m+"</b>";})+"”"+
+ tauntEl.innerHTML='<img src="'+esc(r.img||"")+'" alt="" style="float:left;width:44px;height:56px;object-fit:cover;object-position:top;border-radius:9px;margin-right:8px;border:2px solid '+(r.theme?r.theme.accent:"#ff2ea6")+'">'+"“"+esc(tauntFor(r)).replace(/TRACK|SLIP|ET|BOOST|KINGS/g,function(m){return "<b>"+m+"</b>";})+"”"+
   '<span class="ps-driver">'+esc(r.driver)+" · "+esc(r.crew)+"</span>";
 }
 function paintTune(){
@@ -114,7 +114,7 @@ function cardHTML(){
  var th=r.theme||{}, ini=r.driver.split(" ").map(function(w){return w[0];}).join("").slice(0,2);
  var _sel=document.getElementById("drag-car"),_tid=_sel?_sel.value:"",_t=[0,0,0]; try{ if(window.__spoolTune&&_tid)_t=window.__spoolTune.get(_tid); }catch(e){}
  var _psi=18+_t[2]*2,_launch=5200+_t[1]*150;
- h+='<div class="ps-stage" style="--ps-accent:'+(th.accent||"#ff2ea6")+';--ps-glow:'+(th.glow||"")+'"><div><div class="ps-portrait" style="background:linear-gradient(160deg,'+(th.accent||"#ff2ea6")+',#ffd23f)">'+esc(ini)+'</div><div class="ps-note" style="text-align:center"><b>'+esc(r.driver)+'</b><br>'+esc(r.crew)+' · '+esc(th.sig||"")+'<br><span class="ps-bpm">♪ '+(th.bpm||120)+' BPM THEME</span></div></div>'+
+ h+='<div class="ps-stage" style="--ps-accent:'+(th.accent||"#ff2ea6")+';--ps-glow:'+(th.glow||"")+'"><div><img class="ps-portrait" src="'+esc(r.img||"")+'" alt="'+esc(r.driver)+' portrait" style="border:3px solid '+(th.accent||"#ff2ea6")+'"><div class="ps-note" style="text-align:center"><b>'+esc(r.driver)+'</b><br>'+esc(r.crew)+' · '+esc(r.home||"")+'<br>'+esc(th.sig||"")+'<br><span class="ps-bpm">♪ '+(th.bpm||120)+' BPM THEME</span></div></div>'+
  '<div class="ps-bubble">“'+esc(tauntFor(r))+'”<div style="font-size:11px;color:#444;margin-top:5px">WINNER TAKES THE POT · '+(STORE?"POINTS":"COINS")+' ONLY</div></div>'+
  '<div><div class="ps-dial"><span style="font-size:10px;color:#9fb0c3">LAUNCH RPM</span><span style="font-size:20px">'+_launch+'</span><span style="font-size:10px;color:#37e6ff">'+_psi+' PSI · BOOST READY</span></div><div class="ps-note">🔧 TUNING<div class="ps-tunebar"><i style="width:'+Math.min(96,40+_psi*2)+'%"></i></div>Turbo '+_psi+' PSI · Gearing · Nitrous · Launch '+_launch+'<br>BOOST = MONEY</div></div></div>';
  h+='<div class="ps-vs">YOU vs '+esc(r.driver)+' · '+esc(r.crew)+' · '+esc(r.name)+' · NIGHT '+S.night+'</div>';
