@@ -1576,7 +1576,7 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
  </div>
 </div>
 <script src="logo.js?v=4269"></script>
-<script src="cars.js?v=6621"></script>
+<script src="cars.js?v=6765"></script>
 <script src="physics.js?v=289"></script><script src="wheels.js?v=6669"></script>
 <script src="arcade.js?v=6549"></script>
 <script>
@@ -3000,9 +3000,9 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
     if(!REDUCED){
      var _yk=_flameK(true)*(pick.monster||pick.thruster?1.25:1), _rk=_flameK(false)*(rival.monster?1.25:1);
      if(pick.id==="hazardcrx")_hazard(_youGeom.cx,_youBase,_youGeom.w,_youGeom.h,Math.max(.5,_yk*.8),"blue");
-     else _exhaust(_youGeom.cx,_youBase,_youGeom.w,_yk,1.7,!!(pick.monster||pick.hyper),_youGeom.h,"blue",pick);
+     else _exhaust(_youGeom.cx,_youBase,_youGeom.w,_yk,1.7,!!(pick.monster||pick.hyper||pick.thruster),_youGeom.h,"blue",pick); /* v6765 quad blue jets */
      if(rival.id==="hazardcrx")_hazard(_rivGeom.cx,_rivBase,_rivGeom.w,_rivGeom.h,Math.max(.5,_rk*.8),"orange");
-     else _exhaust(_rivGeom.cx,_rivBase,_rivGeom.w,_rk,4.9,!!(rival.monster||rival.hyper),_rivGeom.h,"orange",rival);}
+     else _exhaust(_rivGeom.cx,_rivBase,_rivGeom.w,_rk,4.9,!!(rival.monster||rival.hyper||rival.thruster),_rivGeom.h,rival.thruster?"blue":"orange",rival);} /* v6765 white Tesla blue jets in either lane */
     var _rivPos=_drawSide(rival,_rivCx,_rivBase,_rivW,1,false,false);
     if(racingNow&&Math.abs(_rivCx-_rivPos.cx)>8){var _dir=_rivCx>_rivPos.cx?1:-1;g.save();g.fillStyle="rgba(255,138,138,.85)";g.font="900 12px system-ui,sans-serif" /* v4581 rival edge slim */;g.textAlign=_dir>0?"right":"left";g.fillText(_dir>0?"RIVAL ▶":"◀ RIVAL",_dir>0?W-10:10,_rivBase-_rivPos.h-12);g.restore();} /* v225 clamped rival never lies: edge indicator */
     var _youPos=_drawSide(pick,_youCx,_youBase,_youW,1,true,false);
@@ -3428,7 +3428,7 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
     if(rival.id==="hazardcrx"){
      var _rk=_stage?0.78:(R&&R.launched?((simT-R.react)<0.8?1.25:0.9+0.18*(0.5+0.5*Math.sin(tsec*23))):(phase==="done"?0.5:0));
      if(_rk>0) _hazardFlames(rivPos.cx,rivBaseY2,rivPos.w,rivPos.h,_rk,rivPos.dir);
-    } else if(R&&R.launched&&((simT-R.react)<0.8||(racingNow&&Math.sin(tsec*17)>0.25))) _flame(rivPos.cx,rivBaseY2,rivPos.w,!!rival.monster,"rgba(255,140,50,.9)",rivPos.dir);
+    } else if(R&&R.launched&&((simT-R.react)<0.8||(racingNow&&Math.sin(tsec*17)>0.25))) _flame(rivPos.cx,rivBaseY2,rivPos.w,!!(rival.monster||rival.thruster),rival.thruster?"rgba(90,170,255,.9)":"rgba(255,140,50,.9)",rivPos.dir); /* v6765 blue jets rival too */
    }
    if(cvWinParty>0&&!REDUCED){ cvWinParty-=dt; for(var cf=0;cf<4;cf++) /* i86 confetti perf */ cvSpawn(Math.random()*W,-6,(Math.random()-0.5)*40,60+Math.random()*80,1.6,3.2,["rgba(245,197,66,.95)","rgba(55,214,122,.95)","rgba(77,163,255,.95)","rgba(255,93,93,.95)"][cf%4],0); }
    // particle spawns
@@ -3444,9 +3444,9 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
     for(var s2=0;s2<nSmoke;s2++) cvSpawn(rearX+(Math.random()-0.5)*18,rearY,(Math.random()-0.5)*52,30+Math.random()*44,1.1,9,"rgba(215,220,228,.55)",30);
    }
    if(P&&P.boostTill>simT&&P.launched){
-    for(var f2=0;f2<4;f2++) cvSpawn(rearX+(Math.random()-0.5)*14,rearY+2,(Math.random()-0.5)*36,150+Math.random()*110,0.34,8,Math.random()<0.5?"rgba(255,140,50,.9)":"rgba(90,170,255,.9)",-6);
+    for(var f2=0;f2<4;f2++) cvSpawn(rearX+(Math.random()-0.5)*14,rearY+2,(Math.random()-0.5)*36,150+Math.random()*110,0.34,8,pick.thruster?"rgba(90,190,255,.95)":(Math.random()<0.5?"rgba(255,140,50,.9)":"rgba(90,170,255,.9)"),-6);
    }
-   if(youPos.rollK>0.05){ for(var f4=0;f4<3;f4++) cvSpawn(rearX-(youPos.dir||1)*youPos.w*0.18,rearY-youPos.h*0.3,-150-Math.random()*90,(Math.random()-0.5)*30,0.42,6,"rgba(140,220,255,.85)",-4); } if(pick.thruster&&P&&P.boostTill>simT&&!REDUCED){ for(var f5=0;f5<4;f5++) cvSpawn(rearX-(youPos.dir||1)*youPos.w*0.05,rearY-youPos.h*0.28,-220-Math.random()*160,(Math.random()-0.5)*46,0.7,10,"rgba(240,248,255,.55)",-10); } /* v6261 white cold-gas thruster smoke (video) */ /* v187 cyan thruster ribbon traces the roll arc */
+   if(youPos.rollK>0.05){ for(var f4=0;f4<3;f4++) cvSpawn(rearX-(youPos.dir||1)*youPos.w*0.18,rearY-youPos.h*0.3,-150-Math.random()*90,(Math.random()-0.5)*30,0.42,6,"rgba(140,220,255,.85)",-4); } if(pick.thruster&&P&&P.boostTill>simT&&!REDUCED){ for(var f5=0;f5<4;f5++) cvSpawn(rearX-(youPos.dir||1)*youPos.w*0.05,rearY-youPos.h*0.28,-220-Math.random()*160,(Math.random()-0.5)*46,0.7,10,"rgba(110,195,255,.9)",-10); } /* v6765 BLUE jet particles, as in the video — not white smoke */ /* v187 cyan thruster ribbon traces the roll arc */
    if(cvShiftFlame>0&&tsec-cvShiftFlame<0.3){
     for(var f3=0;f3<3;f3++) cvSpawn(rearX+(Math.random()-0.5)*12,rearY+2,(Math.random()-0.5)*30,130+Math.random()*90,0.26,7,cvShiftPerfect?"rgba(120,190,255,.95)":"rgba(255,160,60,.95)",-5);
    }
@@ -4335,7 +4335,7 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
    var d=document.createElement("div");
    d.id="roadster-card";
    d.style.cssText="margin-top:12px;background:rgba(13,16,21,.82);border:1px solid #f5c542;border-radius:12px;padding:12px;text-align:center";
-   d.innerHTML='<img src="art/side/roadster2-red.webp?v=6261" alt="Distant red orbital roadster spec" style="width:100%;max-width:180px;height:64px;object-fit:contain;margin-bottom:8px;transform:scaleY(-1)"><div style="font-weight:800;font-size:16px">🔴 RED ORBITAL ROADSTER · SHOW ONLY — NOT DRIVABLE</div><div style="font-size:12.5px;color:var(--mut)">SHOW ONLY \u00b7 OUTER SPACE FLYBY \u00b7 NEVER A PRIZE CAR<br>The white Tesla Roadster is drivable + winnable in the ground lanes<br>Spotted flying upside down \u00b7 caught '+(roadster.caughtOn||"")+'</div>';
+   d.innerHTML='<img src="art/side/roadster2-red.webp?v=6261" alt="Distant red orbital roadster spec" style="width:100%;max-width:180px;height:64px;object-fit:contain;margin-bottom:8px;transform:scaleY(-1)"><div style="font-weight:800;font-size:16px">🔴 RED ORBITAL ROADSTER · SHOW ONLY — NOT DRIVABLE</div><div style="font-size:12.5px;color:var(--mut)">SHOW ONLY \u00b7 UNMANNED IN SPACE \u00b7 SPACESUIT MANNEQUIN ABOARD \u00b7 NEVER A PRIZE CAR<br>The white Tesla Roadster is drivable + winnable and flies on blue jets<br>Spotted drifting upside down \u00b7 caught '+(roadster.caughtOn||"")+'</div>';
    var anchor=el("starman-card")||g;
    anchor.parentNode.insertBefore(d,anchor.nextSibling);
   }
@@ -4945,7 +4945,7 @@ document.addEventListener("DOMContentLoaded", function(){
 </script>
 <script src="cloudsave.js?v=5517"></script>
 <script src="leaderboard.js?v=5565"></script>
-<script src="attract.js?v=6741"></script>
+<script src="attract.js?v=6765"></script>
 <script src="polish.js?v=5373"></script>
 <script src="racefs.js?v=6261"></script>
 <script src="xbox.js?v=5445"></script>

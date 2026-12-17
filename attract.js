@@ -443,29 +443,33 @@ function drawSpace(now,bt){ /* v6693 beat 3: red orbital barrel-roll flyby, Eart
   var oi=drawSpace._orb, land=W>H, ow=Math.min(118,W*0.085), oh=ow*0.25; /* v6741 RED = distant spec only, never hero, never drivable */
   var arc=function(p){ return {x:W*0.18+p*W*0.64, y:H*0.30-Math.sin(p*Math.PI)*H*0.07}; }; /* distant drift across sky */
   var pt=arc(q);
+  /* v6765 RED IS UNMANNED: no barrel roll, no corkscrew, no jets — a
+     spacesuit mannequin aboard a dummy payload drifting in heliocentric
+     orbit (NASA/JPL 2018-017A). Only a faint sunlit dust wake. */
   ctx.save(); ctx.lineCap="round";
-  for(var strand=0;strand<2;strand++) for(var k=2;k<130;k++){
-    var p=q-k*0.0038; if(p<0)break;
-    var hp=arc(p), fade=1-k/130, amp=H*0.045*(k/130), ph=k*0.62-now/70+strand*Math.PI;
-    var p2=Math.max(0,q-(k-2)*0.0038), hp2=arc(p2), ph2=(k-2)*0.62-now/70+strand*Math.PI, amp2=H*0.045*((k-2)/130);
-    ctx.strokeStyle=strand?"rgba(255,90,60,"+(0.85*fade)+")":"rgba(70,190,255,"+(0.9*fade)+")";
-    ctx.lineWidth=Math.max(1,6*fade); ctx.shadowColor=strand?"rgba(255,90,60,.8)":"rgba(70,190,255,.85)"; ctx.shadowBlur=12*fade;
-    ctx.beginPath(); ctx.moveTo(hp.x+Math.cos(ph)*amp*0.45,hp.y+Math.sin(ph)*amp);
-    ctx.lineTo(hp2.x+Math.cos(ph2)*amp2*0.45,hp2.y+Math.sin(ph2)*amp2); ctx.stroke();
-  }
+  for(var k=2;k<46;k++){ var p=q-k*0.0038; if(p<0)break; var hp=arc(p),fade=1-k/46;
+    ctx.strokeStyle="rgba(190,215,255,"+(0.28*fade)+")"; ctx.lineWidth=Math.max(1,2.4*fade);
+    var p2=Math.max(0,q-(k-2)*0.0038),hp2=arc(p2);
+    ctx.beginPath();ctx.moveTo(hp.x,hp.y);ctx.lineTo(hp2.x,hp2.y);ctx.stroke(); }
   ctx.restore();
   if(oi.complete&&oi.naturalWidth){
-    var roll=REDUCED?0:(q-0.5)*Math.PI*2, sy2=Math.cos(roll); if(Math.abs(sy2)<0.16)sy2=sy2<0?-0.16:0.16;
-    ctx.save(); ctx.translate(pt.x,pt.y); ctx.rotate(-Math.cos(q*Math.PI)*0.28); ctx.scale(1,sy2);
+    var tumble=REDUCED?0.12:Math.sin(q*Math.PI*2)*0.22; /* slow unmanned tumble, never a flown roll */
+    ctx.save(); ctx.translate(pt.x,pt.y); ctx.rotate(tumble);
     ctx.shadowColor="rgba(120,200,255,.9)"; ctx.shadowBlur=22;
-    ctx.drawImage(oi,-ow/2,-oh/2,ow,oh); ctx.restore();
+    ctx.drawImage(oi,-ow/2,-oh/2,ow,oh);
+    /* spacesuit mannequin in the driver seat: white helmet + suit torso */
+    ctx.shadowBlur=0; var mx=ow*0.02,my=-oh*0.30,mr=Math.max(3,ow*0.045);
+    ctx.fillStyle="#f2f5f9";ctx.beginPath();ctx.arc(mx,my,mr,0,7);ctx.fill();
+    ctx.fillStyle="#1a2436";ctx.beginPath();ctx.arc(mx+mr*0.35,my-mr*0.1,mr*0.55,0,7);ctx.fill();
+    ctx.fillStyle="#e8edf4";ctx.beginPath();ctx.ellipse(mx-mr*0.2,my+mr*1.5,mr*0.95,mr*1.25,0.25,0,7);ctx.fill();
+    ctx.restore();
   }
   ctx.save(); ctx.textAlign="center";
   ctx.font="900 italic "+Math.max(15,Math.min(26,W*0.020))+"px system-ui";
   ctx.shadowBlur=18; ctx.shadowColor="rgba(255,70,60,.9)"; ctx.fillStyle="#ffd9d4";
   ctx.fillText("RED ORBITAL ROADSTER — A DISTANT SPEC",W/2,H*0.92);
   ctx.font="800 "+Math.max(12,Math.min(19,W*0.014))+"px system-ui"; ctx.fillStyle="#9fe4ff";
-  ctx.fillText("BARREL ROLL FLYBY · SHOW ONLY · MANNEQUIN PILOT",W/2,H*0.92+30);
+  ctx.fillText("UNMANNED · SPACESUIT MANNEQUIN ABOARD · SHOW ONLY",W/2,H*0.92+30);
   ctx.restore();
 }
 
@@ -525,6 +529,18 @@ function drawCinematic(now,lt,beat){ /* v6741 ATTRACT IS 3D HIGH QUALITY: cinema
     ctx.fillStyle="rgba(0,0,0,.6)";ctx.beginPath();ctx.ellipse(cx,base+3,cw*.44,8,0,0,7);ctx.fill();ctx.restore();
     ctx.save();ctx.shadowColor="rgba(0,0,0,.85)";ctx.shadowBlur=18;
     ctx.drawImage(im,cx-cw/2+shake,base-ch,cw,ch);ctx.restore();
+    if(beat===2&&idx===0&&!REDUCED){ /* v6765 WHITE flies on BLUE cold-gas jets (video) */
+      var jk=lt<5650?0.35:(lt<6650?0.55:1), jx=cx-cw*0.30, jy=base-ch*0.30;
+      for(var jj=0;jj<4;jj++){ var jl=cw*(0.16+0.30*jk)*(0.85+0.3*Math.sin(now/26+jj*1.7)), jw2=cw*0.020;
+        var jg=ctx.createLinearGradient(jx,0,jx-jl,0);
+        jg.addColorStop(0,"rgba(255,255,255,.98)");jg.addColorStop(.25,"rgba(140,205,255,.95)");
+        jg.addColorStop(.65,"rgba(60,140,255,.75)");jg.addColorStop(1,"rgba(50,120,255,0)");
+        ctx.fillStyle=jg;ctx.shadowColor="rgba(80,170,255,.9)";ctx.shadowBlur=16;
+        ctx.beginPath();ctx.moveTo(jx,jy+(jj-1.5)*ch*0.085-jw2);
+        ctx.quadraticCurveTo(jx-jl*0.6,jy+(jj-1.5)*ch*0.11,jx-jl,jy+(jj-1.5)*ch*0.13);
+        ctx.quadraticCurveTo(jx-jl*0.6,jy+(jj-1.5)*ch*0.11+jw2*1.6,jx,jy+(jj-1.5)*ch*0.085+jw2);
+        ctx.closePath();ctx.fill(); }
+      ctx.shadowBlur=0; }
     if(beat===2&&ease>0&&!REDUCED){ctx.strokeStyle="rgba(200,235,255,.35)";ctx.lineWidth=2;
       for(var sl=0;sl<6;sl++){var sly=base-ch*(0.2+sl*0.15),slx=cx-cw/2-((now/2.5+sl*151)%Math.max(90,W*0.18));
         ctx.beginPath();ctx.moveTo(slx,sly);ctx.lineTo(slx-W*0.07,sly);ctx.stroke();}}
@@ -532,7 +548,7 @@ function drawCinematic(now,lt,beat){ /* v6741 ATTRACT IS 3D HIGH QUALITY: cinema
   if(beat===1){ ctx.save();ctx.textAlign="center";
     ctx.font="900 italic "+Math.max(14,Math.min(24,W*0.018))+"px system-ui";
     ctx.shadowBlur=14;ctx.shadowColor="rgba(255,190,80,.9)";ctx.fillStyle="#fff3d6";
-    ctx.fillText("WHITE TESLA — DRIVABLE · WINNABLE · GROUND LANES",W*(land?0.27:0.5),H*(land?0.945:0.885));ctx.restore(); }
+    ctx.fillText("WHITE TESLA — DRIVABLE · WINNABLE · FLIES ON BLUE JETS",W*(land?0.27:0.5),H*(land?0.945:0.885));ctx.restore(); }
   if(beat===2){ /* tree right, ambers then green, timer */
     var tx=W*0.92,tsp=Math.max(18,Math.min(30,H*0.04)),br=tsp*0.44,ty=H*0.34;
     ctx.fillStyle="#11151f";ctx.fillRect(tx-6,ty-8,12,H*0.52);

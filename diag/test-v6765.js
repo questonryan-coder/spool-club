@@ -1,0 +1,14 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:(f++,console.log('FAIL',n))};
+const A=fs.readFileSync('attract.js','utf8'),I=fs.readFileSync('index.html','utf8'),C=fs.readFileSync('cars.js','utf8'),S=fs.readFileSync('sw.js','utf8');
+ok(!A.includes('BARREL ROLL FLYBY'),'red no barrel roll label');
+ok(A.includes('UNMANNED · SPACESUIT MANNEQUIN ABOARD'),'red unmanned mannequin label');
+ok(!A.includes('strand'),'corkscrew trails gone');
+ok(A.includes('spacesuit mannequin in the driver seat'),'mannequin drawn');
+ok(A.includes('FLIES ON BLUE JETS'),'white blue jets label');
+ok(A.includes('WHITE flies on BLUE cold-gas jets'),'cinematic blue jets');
+ok(I.includes('rival.thruster?"blue":"orange"'),'rival-lane white blue');
+ok(I.includes('BLUE jet particles'),'blue particles not white smoke');
+ok(C.includes('flies on blue cold-gas jets'),'cars story blue jets');
+ok(C.includes('spacesuited mannequin'),'red mannequin story kept');
+ok(S.includes('v6765')&&I.includes('attract.js?v=6765'),'cache bust');
+console.log(`v6765 ${p}/${p+f}`);process.exit(f?1:0);
