@@ -1,4 +1,13 @@
-/* v6981 INVISIBLE-CARS FIX (owner laptop itch photo Dec 16 23:04: both cars
+/* v7101 PHONE WHEELS (owner phone Dec 16 23:39, Supra 99mph / Bentley
+   113mph: flat grey discs): the 360deg angular-average blur washed silver
+   spokes + dark gaps into one mid-grey disc (24 discrete rotations also
+   aliased into a mandala rosette) and averaged intruding fender paint into
+   a colored outer ring. Blur disc is now an ARC average (-40..+40deg, like
+   a real exposure): spoke streaks survive, rim lip/hub rings stay, gamma
+   1.35 drops the diluted mid-grey, outer ring r>0.88 forced dark rubber
+   (tire sidewall always reads). Arc disc rotates at 0.15x wheel angle in
+   drawCar so streaks move without wagon-wheel strobing. Sharp wheel,
+   bake guard, exhaust untouched. v6981 INVISIBLE-CARS FIX (owner laptop itch photo Dec 16 23:04: both cars
    gone, only black discs): bake ran on a not-yet-decoded sprite whose pixels
    read transparent; v6885 solid-rubber rule turned the wheel discs opaque
    black, the body stayed invisible, and the poisoned bake was cached for the
@@ -68,15 +77,22 @@ function bake(car,e,img,iw,ih){
     if(r>0.975)p[o+3]*=(1-r)/0.025; /* feathered tire edge */
    }
    x.putImageData(im,0,0);
-   /* angular-average blur disc of the WHOLE tire+rim (24 rotations) */
+   /* v7101 ARC-average blur disc of the WHOLE tire+rim (-40..+40deg):
+      360deg average = flat grey disc on phone; arc keeps spoke streaks */
    var bc=document.createElement('canvas');bc.width=bc.height=S;
    var bcx=bc.getContext('2d');
    bcx.fillStyle='#101216';bcx.beginPath();bcx.arc(S/2,S/2,S/2,0,7);bcx.fill(); /* v6885 rubber under blur: rim never see-through */
-   for(var k=0;k<24;k++){bcx.save();bcx.globalAlpha=1/(k+1);bcx.translate(S/2,S/2); /* v6669 sequential true average: 1/24 stacking left disc 64% alpha = pale ghost wheel at speed */
-    bcx.rotate(k*Math.PI/12);bcx.drawImage(c,-S/2,-S/2);bcx.restore();}
+   for(var k=0;k<17;k++){bcx.save();bcx.globalAlpha=1/(k+1);bcx.translate(S/2,S/2); /* v6669 sequential true average */
+    bcx.rotate((k*5-40)*Math.PI/180);bcx.drawImage(c,-S/2,-S/2);bcx.restore();}
    var bim2=bcx.getImageData(0,0,S,S),bp2=bim2.data;
    for(var j2=0;j2<S;j2++)for(var i2=0;i2<S;i2++){var u2=(i2-S/2)/(S/2),v2=(j2-S/2)/(S/2),r2=Math.sqrt(u2*u2+v2*v2),o2=(j2*S+i2)*4;
-    if(r2>1)bp2[o2+3]=0; else if(r2>0.975)bp2[o2+3]*=(1-r2)/0.025;}
+    if(r2>1){bp2[o2+3]=0;continue;}
+    /* gamma: diluted spoke-average drops dark, symmetric lip/hub rings keep */
+    bp2[o2]=255*Math.pow(bp2[o2]/255,1.35);bp2[o2+1]=255*Math.pow(bp2[o2+1]/255,1.35);bp2[o2+2]=255*Math.pow(bp2[o2+2]/255,1.35);
+    /* tire sidewall ring always dark rubber; kills averaged fender paint */
+    if(r2>0.88){var t2=Math.min(1,(r2-0.88)/0.08);
+     bp2[o2]=bp2[o2]*(1-t2)+13*t2;bp2[o2+1]=bp2[o2+1]*(1-t2)+14*t2;bp2[o2+2]=bp2[o2+2]*(1-t2)+17*t2;}
+    if(r2>0.975)bp2[o2+3]*=(1-r2)/0.025;}
    bcx.putImageData(bim2,0,0);
    return {sharp:c,blur:bc};
   });
@@ -140,11 +156,11 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
   /* whole tire+rim, one rotating piece; blur disc crossfade at speed
      (sharp <~12mph, dissolved >~45mph, no wagon-wheel reverse) */
   var blurK=Math.max(0,Math.min(1,(om-18)/52));blurK=blurK*blurK*(3-2*blurK);
-  function paint(src,alpha){if(alpha<=0.01)return;g.save();g.globalAlpha=alpha;
-   g.translate(cx,cy+ry*(1-sq));g.scale(1,sq);g.rotate(dir*a);
+  function paint(src,alpha,ang){if(alpha<=0.01)return;g.save();g.globalAlpha=alpha;
+   g.translate(cx,cy+ry*(1-sq));g.scale(1,sq);g.rotate(dir*ang);
    g.drawImage(src,-rx,-ry,rx*2,ry*2);g.restore();}
-  paint(bk.wheels[idx].blur,1); /* v6885 opaque base first */
-  paint(bk.wheels[idx].sharp,1-blurK);
+  paint(bk.wheels[idx].blur,1,a*0.15); /* v6885 opaque base; v7101 arc streaks rotate slow, no strobe/reverse */
+  paint(bk.wheels[idx].sharp,1-blurK,a);
   if(drv&&(burn||slip>.4)&&smoke[key].length<46&&Math.random()<.75)
    smoke[key].push({x:cx-rx*.5,y:cy+ry*.55,vx:-26-Math.random()*30,vy:-14-Math.random()*22,r:rx*.34,life:1});
  });
