@@ -152,32 +152,57 @@ function build(){
     '<canvas id="attract-cv" style="position:absolute;inset:0;width:100%;height:100%"></canvas>'+
     '<div style="position:absolute;top:0;left:0;right:0;text-align:center;padding:2.2vh 12px 0;pointer-events:none">'+
       '<div id="attract-logo" style="font-weight:900;letter-spacing:.14em;font-size:clamp(20px,min(5.2vw,7vh),54px);'+
-        'font-style:italic;color:#eef3fb;text-shadow:0 3px 14px rgba(0,0,0,.8)">'+'<img src="art/logo-primary.webp" alt="Spool Club" style="width:min(340px,68vw);max-height:24dvh;object-fit:contain;height:auto;display:block;margin:0 auto">'+'</div>'+
+        'font-style:italic;color:#eef3fb;text-shadow:0 3px 14px rgba(0,0,0,.8)">'+'<img src="art/logo-primary.webp" alt="Spool Club" style="width:min(340px,68vw);max-height:24dvh;object-fit:contain;height:auto;display:block;margin:0 auto;mix-blend-mode:screen">'+'</div>'+
       '<div id="attract-title" style="font-weight:800;font-size:clamp(14px,min(3vw,4.2vh),30px);margin-top:.4vh"></div>'+
       '<div id="attract-sub" style="color:#9fb0c3;font-size:clamp(11px,min(2vw,2.8vh),19px)"></div>'+
+      /* v5877 attract target locked Dec 16: Drag Strip/Night pill, four mode pills, Twin-Turbo Night checker strip */
+      '<div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:.6vh">'+
+        '<span style="border:1.5px solid #ff2ea6;border-radius:999px;padding:2px 12px;font-weight:900;font-size:clamp(10px,2vw,15px);color:#fff;background:rgba(10,14,24,.72)">DRAG STRIP 🏁 NIGHT</span></div>'+
+      '<div class="attract-pills" style="display:flex;justify-content:center;gap:6px;flex-wrap:nowrap;margin-top:6px">'+
+        '<span style="border:1.5px solid #2a3a5c;border-radius:999px;padding:4px 14px;font-weight:800;font-size:clamp(11px,2.2vw,17px);background:rgba(10,18,36,.78)">🌀 Drop</span>'+
+        '<span style="border:1.5px solid #2a3a5c;border-radius:999px;padding:4px 14px;font-weight:800;font-size:clamp(11px,2.2vw,17px);background:rgba(10,18,36,.78)">Battle</span>'+
+        '<span style="border:1.5px solid #f5c542;border-radius:999px;padding:4px 14px;font-weight:900;font-size:clamp(11px,2.2vw,17px);color:#f5c542;background:rgba(10,18,36,.85)">Drag Strip</span>'+
+        '<span style="border:1.5px solid #37c8ff;border-radius:999px;padding:4px 14px;font-weight:800;font-size:clamp(11px,2.2vw,17px);color:#bfeaff;background:rgba(8,32,72,.85)">🏮 Heritage Duel</span></div>'+
+      '<div style="margin:7px auto 0;max-width:860px;height:16px;border-radius:4px;overflow:hidden;display:flex;align-items:center;justify-content:center;'+
+        'background:repeating-conic-gradient(#e8ecf1 0% 25%,#0a0d13 0% 50%) 0 0/16px 16px">'+
+        '<span style="background:#0a0d13;color:#f5c542;font-weight:900;letter-spacing:.14em;font-size:clamp(9px,1.8vw,13px);padding:1px 14px">★ SPOOL CLUB ★ TWIN-TURBO NIGHT ★</span></div>'+
     '</div>'+
     '<div id="attract-slide" style="position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:15vh 16px 18vh;background:linear-gradient(180deg,rgba(10,20,48,.62),rgba(27,42,82,.52) 46%,rgba(20,26,36,.68) 78%,rgba(13,16,21,.78)) /* v5109 attract slide translucent slim, strip shows through */"></div>'+
-    '<div style="position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;'+
-      'gap:12px;padding:0 3vw 3vh;pointer-events:none">'+
-      '<div style="text-align:center;background:rgba(255,255,255,.92);border-radius:14px /* v5157 QR card translucent slim, scan contrast kept */;padding:10px 10px 6px;color:#0b0f16">'+
+    '<div id="attract-foot" style="position:absolute;left:0;right:0;bottom:clamp(96px,17vh,150px);display:flex;align-items:flex-end;justify-content:space-between;'+
+      'gap:12px;padding:0 3vw 1vh;pointer-events:none">'+
+      '<div id="attract-qr" style="text-align:center;background:rgba(255,255,255,.92);border-radius:14px /* v5157 QR card translucent slim, scan contrast kept */;padding:10px 10px 6px;color:#0b0f16">'+
         '<img src="art/qr-spoolclub.png" alt="QR code for spoolclubcars.com" width="104" height="104" style="display:block;image-rendering:pixelated">'+
         '<div style="font-weight:800;font-size:12px;margin-top:4px">SCAN · RACE FREE</div>'+
         '<div style="font-size:11px;color:#445">spoolclubcars.com</div>'+
       '</div>'+
       '<div id="attract-tap" style="flex:1;text-align:center;font-weight:900;letter-spacing:.08em;'+
         'font-size:clamp(30px,7.5vw,84px);color:#f5c542;text-shadow:0 0 24px rgba(245,197,66,.55),0 4px 0 #7a5200">'+
-        '<div style="font-size:clamp(13px,2.6vw,26px);letter-spacing:.34em;color:#e8ecf1">INSERT COIN</div>'+
-        'PRESS START'+
-        '<div id="attract-credits" style="font-size:clamp(12px,2.2vw,22px);letter-spacing:.18em;color:#37d67a;text-shadow:none">FREE PLAY · TAP TO RACE</div></div>'+ /* v5853 arcade attract: insert coin + press start, free play explicit, never a paywall */
-      '<div id="attract-sound" style="position:absolute;top:14px;right:14px;background:rgba(8,11,17,.62) /* v5109 attract sound pill translucent slim */;border:1px solid rgba(245,197,66,.65);color:#f5c542;font-weight:800;font-size:clamp(11px,1.8vw,15px);padding:4px 10px;border-radius:999px">🔇 TAP FOR SOUND</div>'+
+        '<div style="font-style:italic;background:linear-gradient(180deg,#fff3b0,#f5c542 45%,#ff8a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(245,166,35,.65))">INSERT COIN</div>'+
+        '<div style="display:inline-block;border:2px solid #37c8ff;border-radius:999px;padding:2px 22px;font-size:clamp(15px,3.4vw,34px);letter-spacing:.12em;color:#fff;background:rgba(6,14,28,.78);text-shadow:0 0 12px rgba(55,200,255,.8)">PRESS START <span style="color:#37c8ff">· TAP TO RACE</span></div>'+
+        '<div style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:4px">'+
+        '<span id="attract-credits" style="font-size:clamp(12px,2.2vw,22px);letter-spacing:.18em;color:#e8ecf1;text-shadow:none">CREDITS 00</span>'+
+        '<span style="font-size:clamp(12px,2.2vw,22px);letter-spacing:.18em;color:#37d67a;text-shadow:none">FREE RACE AVAILABLE</span></div></div>'+ /* v5877 gold INSERT COIN + press-start pill + credits/free-race row, never a paywall */
+      '<div id="attract-sound" style="position:fixed;top:14px;right:14px;z-index:2;background:rgba(8,11,17,.62) /* v5109 attract sound pill translucent slim */;border:1px solid rgba(245,197,66,.65);color:#f5c542;font-weight:800;font-size:clamp(11px,1.8vw,15px);padding:4px 10px;border-radius:999px">🔇 TAP FOR SOUND</div>'+
       '<div id="attract-meta" style="text-align:center;color:#9fb0c3;font-size:clamp(11px,1.8vw,16px);max-width:150px">'+
-        '🏁 90+ machines<br>coins earn free daily<br>no pay-to-win</div>'+
+        '🏁 96 machines<br>coins earn free daily<br>no pay-to-win</div>'+
+    '</div>'+
+    /* v5877 exactly four chrome/carbon arcade buttons, visual deck only */
+    '<div id="attract-deck" style="position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-evenly;align-items:flex-end;'+
+      'padding:6px 2vw calc(6px + env(safe-area-inset-bottom));pointer-events:none;'+
+      'background:linear-gradient(180deg,rgba(10,12,18,0),rgba(10,12,18,.88) 38%)">'+
+      [['#e8ecf1','#8a94a6','SELECT','START / MENU','#f5c542'],['#1b2a44','#0a1220','UP/DOWN','TUNE / CHANGE','#37c8ff'],
+       ['#e8261c','#7a0d08','SHIFT','HIT ON GREEN','#ff5a4e'],['#1c6fe8','#0a2a66','NITROUS','HOLD TO SPRAY','#37c8ff']].map(function(b){
+        return '<div style="text-align:center"><div style="width:clamp(52px,11vw,92px);height:clamp(52px,11vw,92px);border-radius:50%;margin:0 auto;'+
+        'background:radial-gradient(circle at 35% 28%,#ffffffcc,transparent 42%),radial-gradient(circle at 50% 55%,'+b[0]+','+b[1]+' 78%);'+
+        'border:4px solid #c8d2e0;box-shadow:0 0 0 3px #141a26,0 6px 18px rgba(0,0,0,.75),inset 0 -8px 14px rgba(0,0,0,.45)"></div>'+
+        '<div style="font-weight:900;letter-spacing:.08em;font-size:clamp(11px,2.4vw,20px);color:'+b[4]+';text-shadow:0 2px 6px #000">'+b[2]+'</div>'+
+        '<div style="font-weight:700;font-size:clamp(8px,1.6vw,12px);color:#c8d2e0;text-shadow:0 1px 4px #000">'+b[3]+'</div></div>';}).join("")+
     '</div>'+
     '<style>@keyframes attractBlink{0%,100%{opacity:1}50%{opacity:.25}}'+
     '#attract-tap{animation:attractBlink 1.1s steps(1) infinite}'+
     '@media (max-height:620px){#attract img{width:54px;height:54px}#attract-tap{font-size:clamp(22px,6vw,44px)!important}}'+
-    '@media (max-width:700px){#attract img{width:64px;height:64px}#attract-sub{display:none}#attract-meta{display:none}#attract-logo{font-size:clamp(22px,8vw,40px)!important}#attract-title{font-size:clamp(13px,4.2vw,20px)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}'+
-    '@media (prefers-reduced-motion:reduce){#attract-tap{animation:none}}</style>';
+    '@media (max-width:700px){#attract-qr{display:none}.attract-pills span{padding:3px 8px!important;font-size:11px!important}#attract-slide{padding-top:36vh!important}#attract img{width:64px;height:64px}#attract-sub{display:none}#attract-meta{display:none}#attract-logo{font-size:clamp(22px,8vw,40px)!important}#attract-title{font-size:clamp(13px,4.2vw,20px)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:94vw;margin-left:auto;margin-right:auto}}'+
+    '@media (min-width:701px){#attract-tap{font-size:clamp(30px,4.2vw,54px)!important}#attract-foot{bottom:104px!important}}@media (prefers-reduced-motion:reduce){#attract-tap{animation:none}}</style>';
   document.body.appendChild(root);
   cv=root.querySelector("#attract-cv"); ctx=cv.getContext("2d");
   // Any input exits — capture phase so nothing underneath ever sees it.
@@ -219,7 +244,7 @@ function raceBusy(){
 function paintCredits(){ /* v5853 existing balance only; purchase stays in shop */
   var c=el("attract-credits"); if(!c) return;
   var bal=0; try{ bal=+(JSON.parse(localStorage.getItem("spoolclub_coins")||"{}").bal)||0; }catch(e){}
-  c.textContent=bal>0?("CREDITS \u{1FA99} "+bal+" \u00B7 FREE PLAY \u00B7 TAP TO RACE"):"FREE PLAY \u00B7 TAP TO RACE";
+  c.textContent="CREDITS "+String(bal).padStart(2,"0");
 }
 function paintSound(){
   var chip=el("attract-sound"); if(!chip) return;
@@ -341,7 +366,7 @@ function drawRace(now){
   var sky=ctx.createLinearGradient(0,0,0,H*0.52);
   sky.addColorStop(0,"#02040c"); sky.addColorStop(.6,"#081226"); sky.addColorStop(1,"#14203c");
   ctx.fillStyle=sky; ctx.fillRect(0,0,W,H);
-  var tall=H>W*0.72, vx=W/2, hz=H*(tall?0.34:0.46), baseY=H*(tall?0.74:0.78); /* v210 attract portrait recompose parity */
+  var tall=H>W*0.72, vx=W/2, hz=H*(tall?0.34:0.46), baseY=H*(tall?0.62:0.58) /* v5877 cars clear INSERT COIN deck */; /* v210 attract portrait recompose parity */
   function roadHalf(y){ var t=Math.max(0,Math.min(1,(y-hz)/Math.max(1,H-hz))); return W*(0.035+0.62*Math.pow(t,tall?0.78:1.12)); }
   function quad(x1,y1,x2,y2,x3,y3,x4,y4,f){ ctx.fillStyle=f; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.lineTo(x3,y3); ctx.lineTo(x4,y4); ctx.closePath(); ctx.fill(); }
   // crowd grandstands both sides behind fence
@@ -394,6 +419,10 @@ function drawRace(now){
   var road=ctx.createLinearGradient(0,hz,0,H);
   road.addColorStop(0,"#232d40"); road.addColorStop(.4,"#161d2b"); road.addColorStop(1,"#0a0e16");
   quad(vx-roadHalf(hz),hz,vx+roadHalf(hz),hz,vx+roadHalf(H),H,vx-roadHalf(H),H,road);
+  /* v5877 wet neon reflection streaks on attract asphalt */
+  [["255,46,166",-0.62],["55,200,255",-0.30],["245,197,66",0.34],["255,46,166",0.66]].forEach(function(ns){
+    var wg=ctx.createLinearGradient(0,hz,0,H); wg.addColorStop(0,"rgba("+ns[0]+",0)"); wg.addColorStop(1,"rgba("+ns[0]+",.20)");
+    quad(vx+(ns[1]-0.035)*roadHalf(hz),hz,vx+(ns[1]+0.035)*roadHalf(hz),hz,vx+(ns[1]+0.07)*roadHalf(H),H,vx+(ns[1]-0.07)*roadHalf(H),H,wg); });
   [-1,1].forEach(function(sd){ [-0.17,0.17].forEach(function(lo){ var f=sd*0.5+lo;
     quad(vx+(f-0.035)*roadHalf(hz),hz,vx+(f+0.035)*roadHalf(hz),hz,vx+(f+0.055)*roadHalf(H),H,vx+(f-0.055)*roadHalf(H),H,"rgba(5,6,9,.55)"); }); });
   [-0.07,0.07].forEach(function(f){ ctx.strokeStyle="rgba(235,240,248,.5)"; ctx.lineWidth=1.8; ctx.beginPath(); ctx.moveTo(vx+f*roadHalf(hz),hz); ctx.lineTo(vx+f*roadHalf(H),H); ctx.stroke(); }); /* v209 attract inner lane paint */
@@ -411,21 +440,26 @@ function drawRace(now){
       ctx.textAlign="center"; ctx.translate((x0+x1)/2+out*0.4,(y0+y1)/2-(h0+h1)*0.28);
       ctx.rotate(Math.atan2((y1-h1)-(y0-h0),x1-x0)); if(window.SpoolLogo)SpoolLogo.draw(ctx,0,0,Math.max(7,13*t1)); /* v211 both O turbos attract barrier */ ctx.restore(); ctx.textAlign="left"; }
   } });
-  // gantry
+  // gantry (landscape only; portrait header carries logo/pills)
+  if(H>900){
   var gw=Math.min(W*0.36,460), gx=vx-gw/2, gy=hz-H*0.14;
   ctx.fillStyle="#2b3852"; /* i97 attract gantry */ ctx.fillRect(gx,gy,6,hz-gy+8); ctx.fillRect(gx+gw-6,gy,6,hz-gy+8);
   ctx.fillStyle="rgba(8,11,18,.97)"; ctx.fillRect(gx-5,gy-19,gw+10,21);
   ctx.strokeStyle="rgba(255,46,166,.95)"; ctx.lineWidth=1.6; ctx.strokeRect(gx-5,gy-19,gw+10,21); /* v4269 gantry pink brand */
   ctx.textAlign="center"; ctx.font="italic 900 "+Math.max(10,Math.min(17,W*0.024))+"px system-ui";
   if(window.SpoolLogo)SpoolLogo.draw(ctx,vx,gy-4,Math.max(10,Math.min(17,W*0.024))); /* v211 both O turbos attract gantry */
+  }
   var t=((now-race.t0)/1000)*race.scale, treeT=1.2, rt=t-treeT;
   // tree on divider
   var tx=vx, ty=hz-H*0.085;
   var _tpg=ctx.createLinearGradient(tx-3,0,tx+3,0);_tpg.addColorStop(0,"#11151f");_tpg.addColorStop(.5,"#3a465e");_tpg.addColorStop(1,"#11151f");ctx.fillStyle=_tpg;ctx.fillRect(tx-1.5,ty-6,3,H*0.085+10); /* v4437 attract tree pole vertical gradient (was horizontal bar) */
-  var _bulb=function(by,lit,col){ var br=Math.max(5,H*0.011); if(lit){ var hg=ctx.createRadialGradient(tx,by,1,tx,by,br*3.2); hg.addColorStop(0,col+"cc"); hg.addColorStop(1,col+"00"); ctx.fillStyle=hg; ctx.beginPath(); ctx.arc(tx,by,br*3.2,0,7); ctx.fill(); var lg=ctx.createRadialGradient(tx-br*.3,by-br*.3,1,tx,by,br); lg.addColorStop(0,"#fffbe8"); lg.addColorStop(.45,col); lg.addColorStop(1,"rgba(0,0,0,.5)"); ctx.fillStyle=lg; } else ctx.fillStyle="#333c4d"; ctx.beginPath(); ctx.arc(tx,by,br,0,7); ctx.fill(); }; /* v4341 attract tree lens halo radial alpha 0 edge */
-  for(var s=0;s<3;s++) _bulb(ty+s*Math.max(14,H*0.028),(rt<0&&t>0.3+s*0.3),"#f5c542");
-  _bulb(ty+3*Math.max(14,H*0.028),rt>=0,"#37d67a");
-  ctx.beginPath(); ctx.arc(tx,ty+4*Math.max(14,H*0.028),Math.max(5,H*0.011),0,7);
+  var _bulb=function(by,lit,col){ var br=Math.max(9,H*0.018); if(lit){ var hg=ctx.createRadialGradient(tx,by,1,tx,by,br*3.2); hg.addColorStop(0,col+"cc"); hg.addColorStop(1,col+"00"); ctx.fillStyle=hg; ctx.beginPath(); ctx.arc(tx,by,br*3.2,0,7); ctx.fill(); var lg=ctx.createRadialGradient(tx-br*.3,by-br*.3,1,tx,by,br); lg.addColorStop(0,"#fffbe8"); lg.addColorStop(.45,col); lg.addColorStop(1,"rgba(0,0,0,.5)"); ctx.fillStyle=lg; } else ctx.fillStyle="#333c4d"; ctx.beginPath(); ctx.arc(tx,by,br,0,7); ctx.fill(); }; /* v4341 attract tree lens halo radial alpha 0 edge */
+  var _tsp=Math.max(24,H*0.042); /* v5877 proper big lit tree housing */
+  ctx.fillStyle="rgba(8,11,18,.92)"; ctx.strokeStyle="rgba(245,197,66,.75)"; ctx.lineWidth=1.6;
+  ctx.beginPath(); ctx.roundRect(tx-Math.max(16,H*0.03),ty-_tsp*0.62,Math.max(32,H*0.06),_tsp*4.3,8); ctx.fill(); ctx.stroke();
+  for(var s=0;s<3;s++) _bulb(ty+s*_tsp,(rt<0&&t>0.3+s*0.3),"#f5c542");
+  _bulb(ty+3*_tsp,rt>=0,"#37d67a");
+  ctx.beginPath(); ctx.arc(tx,ty+4*_tsp,Math.max(9,H*0.018),0,7);
   ctx.fillStyle="#3a1620"; ctx.fill(); /* v4053 tree red bulb, correct order */
   // cars rear-chase: depth from real gap, equal at beam
   var posA=posAt(race.pA,Math.max(0,rt)), posB=posAt(race.pB,Math.max(0,rt));
@@ -464,7 +498,7 @@ function drawRace(now){
     }
     // angular lane plate
     var pw=tall?Math.min(170,W*0.36):Math.min(300,Math.max(140,Math.min(W*0.42,(W-20)/2))), ph=Math.max(52,Math.min(76,H*0.11));
-    var py=tall?Math.max(176,H*0.24):Math.min(226,H*0.34); /* v4053 plates below primary logo header */ /* v4053 minimal attract: plates below logo/event header, never over it */
+    var py=tall?Math.max(330,H*0.40):Math.min(226,H*0.34); /* v5877 plates below pills/checker header */ /* v4053 plates below primary logo header */ /* v4053 minimal attract: plates below logo/event header, never over it */
     var px2=L.sd<0?6:W-pw-6, right=L.sd>0;
     ctx.save(); ctx.beginPath();
     ctx.moveTo(px2+(right?pw:0),py); ctx.lineTo(px2+(right?0:pw-16),py);

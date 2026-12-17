@@ -1,0 +1,16 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const at=fs.readFileSync('attract.js','utf8'),idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
+ok(sw.includes('spoolclub-v5877'),'v5877 cache');
+ok(idx.includes('attract.js?v=5877'),'cache-bust');
+ok(at.includes('DRAG STRIP 🏁 NIGHT')&&!at.includes('NIGHT 3'),'Night not Night 3');
+ok(['Drop','Battle','Drag Strip','Heritage Duel'].every(x=>at.includes(x)),'four mode pills');
+ok(at.includes('TWIN-TURBO NIGHT')&&at.includes('repeating-conic-gradient'),'checker strip');
+ok(at.includes('INSERT COIN')&&at.includes('PRESS START')&&at.includes('TAP TO RACE'),'insert coin press start');
+ok(at.includes('FREE RACE AVAILABLE')&&at.includes('CREDITS '),'credits + free race');
+ok(!/buy\.stripe|INSERT COIN · \$/.test(at),'no purchase in attract');
+ok(at.includes('attract-deck')&&['SELECT','UP/DOWN','SHIFT','NITROUS'].every(x=>at.includes(x)),'four-button deck');
+ok(at.includes('roundRect')&&at.includes('Math.max(9,H*0.018)'),'big lit tree housing');
+ok(at.includes('wet neon reflection'),'wet asphalt streaks');
+ok(at.includes('roadster2.webp'),'orbital flyby');
+ok(fs.existsSync('marketing/attract-target-2026-12-16.webp'),'target locked');
+console.log(p+'/'+(p+f));process.exit(f?1:0);
