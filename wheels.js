@@ -144,7 +144,7 @@ function bake(car,e,img,iw,ih){
     if(r>0.995)continue;
     var o=(j*bw+i)*4,R=bp[o],G=bp[o+1],B=bp[o+2];
     var mx=Math.max(R,G,B),mn=Math.min(R,G,B),sat=mx-mn;
-    if(r>0.72&&v<-0.18&&(mx>118||sat>78))continue; /* fender stays */
+    if(r>0.72&&v<-0.18&&sat>78)continue; /* v9405 fender paint only (saturated); bright chrome rim lip punched, was white arch ring */
     if(r>0.86){bp[o]=11;bp[o+1]=12;bp[o+2]=14;bp[o+3]=255;}else bp[o+3]=0; /* v8781 arch backfill ring #0b0c0e, center open for wheel (full fill hid wheels) */
    }
   });
@@ -234,16 +234,7 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
   g.strokeStyle='rgba(0,0,0,0.55)';g.lineWidth=Math.max(1,rx*0.05);
   g.beginPath();g.arc(0,0,rx*0.80,0,7);g.stroke(); /* sidewall/rim separation groove */
   g.restore();
-  /* v8757 non-rotating deformed tire: 14 horizontal scanline strips from
-     baked wheel, bottom locked to ground, bottom 30% widened by bulge,
-     wrinkle X-offset on lower slices. Rubber NEVER rotates. */
-  (function(){var src=bk.wheels[idx].sharp,groundY=Math.round(cy+ry*sq),topY=groundY-ry*2*sq,NS=14;
-   for(var si=0;si<NS;si++){var p0=si/NS,p1=(si+1)/NS;
-    var sy0=p0*384,sh=384/NS,dy=topY+p0*ry*2*sq,dh=ry*2*sq/NS+0.6;
-    var widen=p0>0.7?1+Math.max(0,1-sq)*1.6*Math.sin((p0-0.7)/0.3*Math.PI/2):1;
-    var xoff=(drv&&wrinkle>0.25&&p0>0.55)?Math.sin(p0*22+a*4)*rx*0.035*wrinkle:0;
-    g.save();g.beginPath();g.rect(cx-rx*1.25,dy,rx*2.5,dh);g.clip();
-    g.drawImage(src,0,sy0,384,sh,cx-rx*widen+xoff,dy,rx*2*widen,dh);g.restore();}})();
+  /* v9405 procedural tire only: baked scanline strips DELETED (they carried the chrome-donut rim under the blur) */
   /* wrinkle ripple: driven tire under launch torque, sinusoidal sidewall */
   if(drv&&wrinkle>0.25&&mph<45){g.save();g.translate(cx,cy+ry*(1-sq));g.scale(bulge,sq);
    g.strokeStyle='rgba(190,200,215,'+(0.28*wrinkle)+')';g.lineWidth=Math.max(1,rx*0.03);
@@ -274,21 +265,85 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
   var _wk=bk.wheels[idx];
   var _vel=st.reduced?0.35:1;
   var _rib=mph>40?Math.min(1,(mph-40)/45)*_vel:0;
-  var _strk=mph>70?Math.min(1,(mph-70)/40)*_vel:0; /* v9213 ground streaks 70+ */
-  window.__realRim={id:car.id,mph:Math.round(mph),angle:+a.toFixed(3),streak:+streak.toFixed(2),ribbon:+_rib.toFixed(2),groundStreak:+_strk.toFixed(2),draws:streak>0.02?9:1};
-  g.save();g.translate(cx,cy+ry*(1-sq));g.scale(1,sq);
-  if(!_wk.hubless){g.fillStyle='rgba(8,9,12,'+(0.55+0.45*streak)+')';
-   g.beginPath();g.arc(0,0,rimR*1.01,0,7);g.fill();} /* dark tire mask, gaps stay dark */
-  g.restore();
-  if(streak<=0.02){
-   paint(_wk.rim,1,a);
+  var _strk=mph>70?Math.min(1,(mph-70)/40)*_vel:0;
+  window.__realRim={id:car.id,mph:Math.round(mph),angle:+a.toFixed(3),streak:+streak.toFixed(2),ribbon:+_rib.toFixed(2),groundStreak:+_strk.toFixed(2),procedural:true};
+  if(_wk.hubless){ /* Lumen hubless ring identity kept */
+   if(streak<=0.02)paint(_wk.rim,1,a);
+   else for(var _bi=-4;_bi<=4;_bi++)paint(_wk.rim,_bi===0?(1-0.62*streak):streak*(0.24-0.028*Math.abs(_bi)),a+_bi/4*1.5*streak/2);
   }else{
-   var _arc=1.5*streak; /* v9237 comic action blur: 86deg arc, spokes obscured at speed */
-   for(var _bi=-4;_bi<=4;_bi++){
-    var _off=_bi/4*_arc/2;
-    var _al=_bi===0?(1-0.62*streak):streak*(0.24-0.028*Math.abs(_bi));
-    paint(_wk.rim,_al,a+_off);
+   /* v9405 OWNER-APPROVED PROCEDURAL WHEEL REPLACEMENT (Dec17 10:17-10:18
+      phone: chrome donut/bullseye, spoke mush). Arch shadow punched,
+      procedural dark tire, 0-20 clean 5-spoke gunmetal (never chrome),
+      20+ radial metallic disc: highlight fan + barrel, spokes gone. */
+   var discT=burn&&drv?1:Math.max(0,Math.min(1,(mph-14)/12)); discT=discT*discT*(3-2*discT);
+   g.save();g.translate(cx,cy+ry*(1-sq));g.scale(bulge,sq);
+   /* arch shadow hole */
+   var ag=g.createRadialGradient(0,0,rx*0.55,0,0,rx*1.04);
+   ag.addColorStop(0,'rgba(4,5,7,0.96)');ag.addColorStop(0.82,'rgba(4,5,7,0.92)');ag.addColorStop(1,'rgba(4,5,7,0)');
+   g.fillStyle=ag;g.beginPath();g.arc(0,0,rx*1.04,0,7);g.fill();
+   /* procedural tire: near-black sidewall, bead + shoulder, tread ticks rotate faint */
+   var tg2=g.createRadialGradient(-rx*0.25,-rx*0.3,rx*0.3,0,0,rx);
+   tg2.addColorStop(0,'#191b1f');tg2.addColorStop(0.68,'#101216');tg2.addColorStop(0.9,'#1a1d22');tg2.addColorStop(1,'#07080a');
+   g.fillStyle=tg2;g.beginPath();g.arc(0,0,rx*0.995,0,7);g.fill();
+   g.strokeStyle='rgba(200,212,228,0.13)';g.lineWidth=Math.max(1,rx*0.03);
+   g.beginPath();g.arc(0,0,rx*0.92,-2.5,-1.2);g.stroke();
+   g.strokeStyle='rgba(0,0,0,0.7)';g.lineWidth=Math.max(1,rx*0.045);
+   g.beginPath();g.arc(0,0,rimR*1.06,0,7);g.stroke(); /* bead seat */
+   if(discT<0.9){g.save();g.rotate(dir*a);g.strokeStyle='rgba(160,170,185,'+(0.10*(1-discT))+')';g.lineWidth=Math.max(1,rx*0.025);
+    for(var ti=0;ti<24;ti++){var ta=ti/24*Math.PI*2;g.beginPath();g.moveTo(Math.cos(ta)*rx*0.94,Math.sin(ta)*rx*0.94);g.lineTo(Math.cos(ta+0.06)*rx*0.985,Math.sin(ta+0.06)*rx*0.985);g.stroke();}g.restore();}
+   /* barrel */
+   var bg=g.createRadialGradient(-rimR*0.3,-rimR*0.35,rimR*0.1,0,0,rimR);
+   bg.addColorStop(0,'#2b2f36');bg.addColorStop(0.55,'#171a1f');bg.addColorStop(0.88,'#22262d');bg.addColorStop(1,'#0c0e11');
+   g.fillStyle=bg;g.beginPath();g.arc(0,0,rimR,0,7);g.fill();
+   /* brake disc behind spokes, dull */
+   g.fillStyle='rgba(105,112,122,0.5)';g.beginPath();g.arc(0,0,rimR*0.62,0,7);g.fill();
+   g.fillStyle='rgba(20,22,26,0.85)';g.beginPath();g.arc(0,0,rimR*0.30,0,7);g.fill();
+   if(discT>0.02){ /* 20+ radial metallic disc + highlight fan */
+    g.save();g.globalAlpha=discT;
+    var dg=g.createRadialGradient(-rimR*0.35,-rimR*0.4,rimR*0.05,0,0,rimR);
+    dg.addColorStop(0,'#646c78');dg.addColorStop(0.35,'#3d434d');dg.addColorStop(0.7,'#20242b');dg.addColorStop(0.92,'#3a404a');dg.addColorStop(1,'#14171c');
+    g.fillStyle=dg;g.beginPath();g.arc(0,0,rimR*0.99,0,7);g.fill();
+    g.rotate(dir*a*0.55);
+    for(var fi=0;fi<18;fi++){var fa=fi/18*Math.PI*2;
+     g.fillStyle=fi%2?'rgba(215,226,240,0.06)':'rgba(0,0,0,0.09)';
+     g.beginPath();g.moveTo(0,0);g.arc(0,0,rimR*0.97,fa,fa+0.30);g.closePath();g.fill();}
+    g.restore();
+    g.save();g.globalAlpha=discT;
+    g.strokeStyle='rgba(225,235,248,0.35)';g.lineWidth=Math.max(1,rimR*0.05);
+    g.beginPath();g.arc(0,0,rimR*0.86,-2.6,-1.5);g.stroke(); /* static specular fan */
+    g.strokeStyle='rgba(225,235,248,0.16)';g.lineWidth=Math.max(1,rimR*0.09);
+    g.beginPath();g.arc(0,0,rimR*0.62,-2.4,-1.7);g.stroke();
+    g.strokeStyle='rgba(0,0,0,0.45)';g.lineWidth=Math.max(1,rimR*0.06);
+    g.beginPath();g.arc(0,0,rimR*0.80,0.5,1.6);g.stroke();
+    g.restore();
    }
+   if(discT<0.98){ /* 0-20 clean 5-spoke gunmetal */
+    g.save();g.globalAlpha=1-discT;g.rotate(dir*a);
+    for(var si2=0;si2<5;si2++){g.save();g.rotate(si2/5*Math.PI*2);
+     var sg=g.createLinearGradient(0,-rimR,0,0);
+     sg.addColorStop(0,'#7d8592');sg.addColorStop(0.5,'#565e6a');sg.addColorStop(1,'#333943');
+     g.fillStyle=sg;g.beginPath();
+     g.moveTo(-rimR*0.13,-rimR*0.16);g.lineTo(-rimR*0.085,-rimR*0.94);
+     g.quadraticCurveTo(0,-rimR*1.0,rimR*0.085,-rimR*0.94);
+     g.lineTo(rimR*0.13,-rimR*0.16);g.quadraticCurveTo(0,-rimR*0.08,-rimR*0.13,-rimR*0.16);g.fill();
+     g.strokeStyle='rgba(230,238,250,0.28)';g.lineWidth=Math.max(1,rimR*0.022);
+     g.beginPath();g.moveTo(-rimR*0.085,-rimR*0.92);g.lineTo(-rimR*0.11,-rimR*0.2);g.stroke();
+     g.restore();}
+    g.restore();
+   }
+   /* lip + hub always, muted */
+   g.strokeStyle='rgba(150,160,175,0.75)';g.lineWidth=Math.max(1.2,rimR*0.045);
+   g.beginPath();g.arc(0,0,rimR*0.985,0,7);g.stroke();
+   g.strokeStyle='rgba(0,0,0,0.55)';g.lineWidth=Math.max(1,rimR*0.03);
+   g.beginPath();g.arc(0,0,rimR*0.93,0,7);g.stroke();
+   var hg=g.createRadialGradient(-rimR*0.06,-rimR*0.07,1,0,0,rimR*0.24);
+   hg.addColorStop(0,'#6a727f');hg.addColorStop(1,'#23272e');
+   g.fillStyle=hg;g.beginPath();g.arc(0,0,rimR*0.23,0,7);g.fill();
+   g.save();g.rotate(dir*a);g.fillStyle='rgba(12,14,17,0.9)';
+   for(var li=0;li<5;li++){var la=li/5*Math.PI*2;g.beginPath();g.arc(Math.cos(la)*rimR*0.145,Math.sin(la)*rimR*0.145,Math.max(1,rimR*0.035),0,7);g.fill();}
+   g.restore();
+   g.fillStyle='rgba(10,12,15,0.95)';g.beginPath();g.arc(0,0,rimR*0.07,0,7);g.fill();
+   g.restore();
   }
   /* v8973 faint air/dust streaks streaming off tire bottoms 80+mph */
   if(chat>0){g.save();g.lineCap='round';
