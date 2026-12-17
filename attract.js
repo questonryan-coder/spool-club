@@ -159,7 +159,7 @@ function build(){
      machines, INSERT COIN left, proportional four-button deck center,
      Player 2 contained bottom-right. Race/mechanics/save untouched. */
   root.innerHTML=
-    '<video id="attract-video" src="attract.mp4?v=6837" loop playsinline preload="auto" aria-hidden="true"></video>'+
+    '<video id="attract-video" src="attract.mp4?v=6885" loop playsinline preload="auto" aria-hidden="true"></video>'+
     '<canvas id="attract-cv"></canvas>'+
     '<div id="attract-head">'+
       '<div id="attract-logo"><img src="art/logo-primary-alpha.webp" alt="Spool Club"></div>'+
@@ -235,13 +235,18 @@ function build(){
    '@media (orientation:portrait){#attract[data-beat="1"] #attract-logo img{width:94vw;max-height:36dvh}'+
    '#attract[data-beat="1"] .attract-pills{left:3vw;bottom:15vh;width:94vw}'+
    '#attract[data-beat="1"] #attract-checker{width:94vw}'+
-   '#attract[data-beat="4"] #attract-slide{justify-content:center;align-items:flex-end;padding:8vh 3vw 27vh}}';
+   '#attract[data-beat="4"] #attract-slide{justify-content:center;align-items:flex-end;padding:8vh 3vw 27vh}}'+
+   /* v6885 VIDEO IS THE PICTURE: no duplicate DOM logo/pills/checker/night-pill over baked video; boxes only on beat 4 end card */
+   '#attract.vid-on #attract-head,#attract.vid-on #attract-phase{display:none!important}'+
+   '#attract.vid-on[data-beat="1"] #attract-foot,#attract.vid-on[data-beat="2"] #attract-foot,#attract.vid-on[data-beat="3"] #attract-foot{opacity:0!important;transform:translateY(30px);pointer-events:none}'+
+   '#attract.vid-on[data-beat="4"] #attract-foot{opacity:1!important;transform:none}'+
+   '@media (orientation:portrait){#attract-video{object-fit:contain;object-position:center 38%}}';
   root.appendChild(_bs);
   document.body.appendChild(root);
   cv=root.querySelector("#attract-cv"); ctx=cv.getContext("2d");
   vid=root.querySelector("#attract-video");
-  if(vid){ vid.addEventListener("playing",function(){vidOn=true;cv.style.display="none";});
-    vid.addEventListener("error",function(){vidOn=false;cv.style.display="block";},true); }
+  if(vid){ vid.addEventListener("playing",function(){vidOn=true;cv.style.display="none";root.classList.add('vid-on');}); /* v6885 */
+    vid.addEventListener("error",function(){vidOn=false;cv.style.display="block";root.classList.remove('vid-on');},true); }
   // Any input exits — capture phase so nothing underneath ever sees it.
   ["pointerdown","touchstart","mousedown","keydown","wheel"].forEach(function(ev){
     root.addEventListener(ev,function(e){ e.preventDefault(); e.stopPropagation(); exit(true); },{capture:true,passive:false});
@@ -589,12 +594,11 @@ function drawCinematic(now,lt,beat){ /* v6741 ATTRACT IS 3D HIGH QUALITY: cinema
 function drawRace(now){
   if(state!=="race"||!race) return;
   var lt=(now-race.loopT0)%LOOP_MS, beat=beatAt(now-race.loopT0); /* v6693 16s blueprint clock */
-  if(lt<race.lastLt){ nextRace(); return; } race.lastLt=lt;
+  if(vidOn&&vid&&vid.readyState>=2&&isFinite(vid.currentTime)){ lt=(vid.currentTime*1000)%LOOP_MS; beat=beatAt(lt); } /* v6885 boxes sync to actual video frame, never drift */
+  if(lt<race.lastLt-250){ nextRace(); return; } race.lastLt=lt; /* v6885 jitter-proof wrap */
   if(beat!==race.beat){ race.beat=beat; onBeat(beat); }
   if(vidOn){ /* v6837 video is the picture; INSERT COIN/challenger/deck/P2 boxes overlay it */
-    var _ph2=el("attract-phase");
-    if(_ph2){var _pt=beat===2?(lt<5650?"BURNOUT":(lt<6650?"STAGE…":"GO!")):(beat===4?"PHOTO FINISH":"");
-      if(_ph2.textContent!==_pt)_ph2.textContent=_pt; _ph2.style.opacity=_pt?"1":"0";}
+    var _ph2=el("attract-phase"); if(_ph2)_ph2.style.opacity="0"; /* v6885 video carries its own calls */
     raf=requestAnimationFrame(drawRace); return; }
   if(beat===1||beat===2){ drawCinematic(now,lt,beat); raf=requestAnimationFrame(drawRace); return; } /* v6741 3D beats */
   if(beat===3){ drawSpace(now,lt-2*BEAT_MS); raf=requestAnimationFrame(drawRace); return; }

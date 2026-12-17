@@ -1,4 +1,4 @@
-/* v6597 ROOT CAUSE: v6549/v6573 fits were eyeballed off the rim, not the tire — centers 17-26px off, radius ~14px small, so the baked disc cropped the tire and the hub orbited. True fit = bottom-half dark-tire circle fit on 1455x360 sprite (top is fender-occluded): rear(304.5,241,r116) front(1167,246,r110.5); bottom rows y335-355 match circle width to ~2px. Dead 5th field dropped. v6453 CR-X electric wheel motors AWD all-wheel burnout; v6405 BAKED WHOLE TIRE+RIM LAYERS, NO OVERLAY: body layer = sprite with wheels removed (fender kept), wheel layer = whole original tire+rim disc rotating under fender, speed blur at high omega. v6381 blur/direction/caliper; v6357 physics: every center/radius circle-fit to the side sprite
+/* v6885 WHEEL PASS: no rotating see-through wedges (fender/caliper/low-alpha pixels become solid rubber, never transparent holes), blur disc prefilled rubber + painted UNDER sharp so mid-speed crossfade stays opaque (no ghost), true CIRCLE paint bottom-aligned (ellipse data wobbled), 384px bake. v6597 ROOT CAUSE: v6549/v6573 fits were eyeballed off the rim, not the tire — centers 17-26px off, radius ~14px small, so the baked disc cropped the tire and the hub orbited. True fit = bottom-half dark-tire circle fit on 1455x360 sprite (top is fender-occluded): rear(304.5,241,r116) front(1167,246,r110.5); bottom rows y335-355 match circle width to ~2px. Dead 5th field dropped. v6453 CR-X electric wheel motors AWD all-wheel burnout; v6405 BAKED WHOLE TIRE+RIM LAYERS, NO OVERLAY: body layer = sprite with wheels removed (fender kept), wheel layer = whole original tire+rim disc rotating under fender, speed blur at high omega. v6381 blur/direction/caliper; v6357 physics: every center/radius circle-fit to the side sprite
    (diag/wheels-align.py + eyeballed contact sheets + manual overrides, audit in
    marketing/wheels-audit-2026-12-16.md). w=[[cxFx,cyFy,rFx]...] rear->front in
    sprite space; d=drivetrain rwd/fwd/awd/none. Draw maps through the exact
@@ -23,12 +23,12 @@ function bake(car,e,img,iw,ih){
  var key=car.id+'_'+iw+'x'+ih; if(baked[key])return baked[key];
  if(!img||!(img.naturalWidth||img.width))return null;
  try{
-  var bw=Math.min(760,iw),bh=Math.max(1,Math.round(bw*ih/iw));
+  var bw=Math.min(1100,iw),bh=Math.max(1,Math.round(bw*ih/iw));
   var body=document.createElement('canvas');body.width=bw;body.height=bh;
   var bx=body.getContext('2d');bx.drawImage(img,0,0,bw,bh);
   var bim=bx.getImageData(0,0,bw,bh),bp=bim.data;
   var wheels=e.w.map(function(wh){
-   var S=192,c=document.createElement('canvas');c.width=c.height=S;
+   var S=384,c=document.createElement('canvas');c.width=c.height=S;
    var x=c.getContext('2d');
    x.translate(S/2,S/2);
    x.scale((S/2)/(wh[2]*iw),(S/2)/((wh[3]||wh[2])*ih));
@@ -41,22 +41,27 @@ function bake(car,e,img,iw,ih){
     /* fender/body paint intruding into the disc (bright or saturated,
        upper arc) is NOT tire: make it transparent so the body layer's
        fender shows and never rotates */
-    if(r>0.72&&v<-0.18&&(mx>118||sat>78)){p[o+3]=0;continue;}
+    if(r>0.72&&v<-0.18&&(mx>118||sat>78)){p[o]=14;p[o+1]=15;p[o+2]=18;p[o+3]=255;continue;} /* v6885 solid rubber, never a rotating hole; body fender covers top */
     /* brake caliper is fixed to the car, not the wheel: desaturate */
-    if(sat>70&&mx>70&&r>0.25&&r<0.82){var gy=(R+G+B)/3;p[o]=gy*.55+18;p[o+1]=gy*.55+20;p[o+2]=gy*.55+26;}
+    if(sat>70&&mx>70&&r>0.25&&r<0.82){p[o]=26;p[o+1]=28;p[o+2]=34;} /* v6885 caliper gone, dark hub metal */
     /* outer ring is tire tread/sidewall: stray bright paint/shadow
        becomes rubber, tread texture already dark stays untouched */
     if(r>0.86&&(mx>105||sat>55)){var t=Math.min(1,(r-0.86)/0.12);
      p[o]=R*(1-t)+(16+22*(1-r))*t;p[o+1]=G*(1-t)+(17+23*(1-r))*t;p[o+2]=B*(1-t)+(20+26*(1-r))*t;}
-    if(p[o+3]<235&&r<0.97)p[o+3]=235; /* solid tire, no see-through holes */
+    if(p[o+3]<235&&r<0.97){var _dk=p[o+3]/235;p[o]=p[o]*_dk+12*(1-_dk);p[o+1]=p[o+1]*_dk+13*(1-_dk);p[o+2]=p[o+2]*_dk+16*(1-_dk);p[o+3]=255;} /* v6885 solid tire, background RGB never pale patch */
     if(r>0.975)p[o+3]*=(1-r)/0.025; /* feathered tire edge */
    }
    x.putImageData(im,0,0);
    /* angular-average blur disc of the WHOLE tire+rim (24 rotations) */
    var bc=document.createElement('canvas');bc.width=bc.height=S;
    var bcx=bc.getContext('2d');
+   bcx.fillStyle='#101216';bcx.beginPath();bcx.arc(S/2,S/2,S/2,0,7);bcx.fill(); /* v6885 rubber under blur: rim never see-through */
    for(var k=0;k<24;k++){bcx.save();bcx.globalAlpha=1/(k+1);bcx.translate(S/2,S/2); /* v6669 sequential true average: 1/24 stacking left disc 64% alpha = pale ghost wheel at speed */
     bcx.rotate(k*Math.PI/12);bcx.drawImage(c,-S/2,-S/2);bcx.restore();}
+   var bim2=bcx.getImageData(0,0,S,S),bp2=bim2.data;
+   for(var j2=0;j2<S;j2++)for(var i2=0;i2<S;i2++){var u2=(i2-S/2)/(S/2),v2=(j2-S/2)/(S/2),r2=Math.sqrt(u2*u2+v2*v2),o2=(j2*S+i2)*4;
+    if(r2>1)bp2[o2+3]=0; else if(r2>0.975)bp2[o2+3]*=(1-r2)/0.025;}
+   bcx.putImageData(bim2,0,0);
    return {sharp:c,blur:bc};
   });
   /* punch wheel discs out of the body, preserving fender/body paint */
@@ -96,7 +101,7 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
   var drv=driven(e.d,idx,e.w.length);
   var cx=-w/2+((wh[0]-box[0])/bw2)*w;
   var cy=-h+((wh[1]-box[1])/bh2)*h;
-  var rx=wh[2]*w/bw2,ry=wh[3]?wh[3]*h/bh2:wh[2]*iw*h/(bh2*ih);
+  var rx=wh[2]*w/bw2,ry0=wh[3]?wh[3]*h/bh2:rx,ry=rx; cy=cy+ry0-rx; /* v6885 true circle, contact patch unchanged */
   if(rx<3)return;
   var rM=Math.max(.18,rx/w*4.6);
   var slip=drv?((st.slip||0)*0.85+(st.nitro?0.07:0)):0;
@@ -122,8 +127,8 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
   function paint(src,alpha){if(alpha<=0.01)return;g.save();g.globalAlpha=alpha;
    g.translate(cx,cy+ry*(1-sq));g.scale(1,sq);g.rotate(dir*a);
    g.drawImage(src,-rx,-ry,rx*2,ry*2);g.restore();}
+  paint(bk.wheels[idx].blur,1); /* v6885 opaque base first */
   paint(bk.wheels[idx].sharp,1-blurK);
-  paint(bk.wheels[idx].blur,blurK);
   if(drv&&(burn||slip>.4)&&smoke[key].length<46&&Math.random()<.75)
    smoke[key].push({x:cx-rx*.5,y:cy+ry*.55,vx:-26-Math.random()*30,vy:-14-Math.random()*22,r:rx*.34,life:1});
  });
