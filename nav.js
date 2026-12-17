@@ -15,7 +15,7 @@ var css=document.createElement("style");css.textContent=
 "#arcade-nav button{min-height:48px;padding:10px 16px;border-radius:12px;border:2px solid #37c8ff;background:#0a1224;color:#fff;font-weight:900;font-size:15px;cursor:pointer}"+
 "#arcade-nav .crumb{flex:1;text-align:center;font-weight:900;font-style:italic;letter-spacing:.08em;color:#ffd23f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"+
 "#arcade-nav .crumb small{display:block;color:#9fb4d8;font-size:11px;letter-spacing:.18em}"+
-"body.race-live #arcade-nav,body.race-running #arcade-nav,body.attract-on #arcade-nav,body.initials-open #arcade-nav{display:none!important}"+
+"body.race-live #arcade-nav,body.race-running #arcade-nav,body.race-result #arcade-nav,body.race-fs #arcade-nav,body.attract-on #arcade-nav,body.initials-open #arcade-nav,body.race-live #feature-map,body.race-running #feature-map,body.race-result #feature-map,body.race-fs #feature-map,body.attract-on #feature-map,body.initials-open #feature-map,body.race-live #jumpbar,body.race-running #jumpbar,body.race-result #jumpbar,body.race-fs #jumpbar,body.attract-on #jumpbar,body.race-live #modepills,body.race-running #modepills,body.race-fs #modepills{display:none!important} /* v6381 SELECT MODE never over race (itch embed) */"+
 "#feature-map{max-width:1180px;margin:14px auto;padding:0 12px;box-sizing:border-box}"+
 "#feature-map h2{text-align:center;color:#ffd23f;font-style:italic;letter-spacing:.14em;margin:8px 0}"+
 "#feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}"+
@@ -66,10 +66,11 @@ var css=document.createElement("style");css.textContent=
 ".fit-page{display:none!important}.fit-page.page-on{display:block!important;max-height:calc(100dvh - 235px);overflow:hidden!important}"+
 "@media(max-height:600px){.fit-page.page-on{max-height:calc(100dvh - 175px)}}"+
 "body.race-live .fit-page.page-on,body.race-running .fit-page.page-on{max-height:none}"+
+"body.race-live .fit-page:has(#drag-body),body.race-running .fit-page:has(#drag-body),body.race-result .fit-page:has(#drag-body),body.race-fs .fit-page:has(#drag-body){display:block!important;max-height:none!important;overflow:visible!important} /* v6381 pagination must never hide the race section: SELECT MODE page was covering/blanking race in itch embed */"+
 "#page-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:9600;display:flex;gap:10px;align-items:center;background:rgba(5,8,16,.92);border:2px solid #ffd23f;border-radius:99px;padding:6px 10px}"+
 "#page-bar button{min-width:52px;min-height:48px;border-radius:99px;border:2px solid #37c8ff;background:#0a1224;color:#fff;font-weight:900;font-size:17px;cursor:pointer}"+
 "#page-bar span{color:#ffd23f;font-weight:900;min-width:64px;text-align:center}"+
-"body.race-live #page-bar,body.race-running #page-bar,body.attract-on #page-bar,body.initials-open #page-bar{display:none!important}";
+"body.race-live #page-bar,body.race-running #page-bar,body.race-result #page-bar,body.race-fs #page-bar,body.attract-on #page-bar,body.initials-open #page-bar{display:none!important}";
 document.head.appendChild(css);
 var bar=document.createElement("div");bar.id="page-bar";
 bar.innerHTML='<button type="button" id="page-prev" aria-label="Previous page">◀</button><span id="page-num">1 / 1</span><button type="button" id="page-next" aria-label="Next page">▶</button>';

@@ -1,0 +1,11 @@
+const fs=require('fs');let n=0,f=0;const ok=(c,m)=>{n++;if(!c){f++;console.log('FAIL',m)}};
+const w=fs.readFileSync('wheels.js','utf8'),nav=fs.readFileSync('nav.js','utf8'),idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
+ok(nav.includes('body.race-live #feature-map')&&nav.includes('body.race-fs #feature-map'),'SELECT MODE grid hidden race');
+ok(nav.includes('.fit-page:has(#drag-body)')&&nav.includes('display:block!important'),'pagination never hides race section');
+ok(nav.includes('body.race-result #jumpbar')&&nav.includes('body.race-live #modepills'),'jumpbar/pills hidden race');
+ok(w.includes('blur method speed-dependent')&&w.includes('blurLayer')&&w.includes('angular average'),'speed-dependent blur disc original rim');
+ok(w.includes('st.mirror?-1:1')&&idx.includes('mirror:_mirror'),'mirrored sprite direction forward');
+ok(w.includes('brake caliper must not rotate'),'caliper fixed');
+ok(w.includes('r>0.88'),'rotating layer rim only, fender static');
+ok(idx.includes('wheels.js?v=6381')&&idx.includes('nav.js?v=6381')&&sw.includes('spoolclub-v6381'),'cache bust');
+console.log((n-f)+'/'+n+' v6381 tests pass');process.exit(f?1:0);
