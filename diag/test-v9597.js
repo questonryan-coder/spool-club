@@ -1,0 +1,16 @@
+const fs=require('fs');let p=0,f=0;const ok=(n,c)=>{c?p++:f++;console.log((c?'PASS':'FAIL')+' '+n)};
+ok('sw v9597',fs.readFileSync('sw.js','utf8').includes('spoolclub-v9597'));
+ok('index wheels 9597',fs.readFileSync('index.html','utf8').includes('wheels.js?v=9597'));
+const w=fs.readFileSync('wheels.js','utf8');
+const a=w.indexOf('435 TRAP comic burst');const seg=w.slice(a,w.indexOf('window.__needleFX',a));
+ok('navy core gradient',seg.includes("bg.addColorStop(.65,'#0b0e17')")&&seg.includes('g.fillStyle=bg'));
+ok('no gold fill burst',!seg.includes("g.fillStyle='#f5b841';g.fill()"));
+ok('cyan outer border',seg.includes("g.strokeStyle='#00f0ff';g.lineWidth=Math.max(3.5"));
+ok('magenta inner border',seg.includes("g.strokeStyle='#ff1e8a';g.lineWidth=Math.max(2.5"));
+ok('gold 435 text',seg.includes("g.fillStyle='#f5b841';g.fillText('435 MPH'"));
+ok('white TRAP text',seg.includes("g.fillStyle='#ffffff';g.fillText('TRAP!'"));
+ok('cyan/magenta offsets kept',seg.includes("g.fillStyle='#00f0ff';g.fillText('435 MPH',h*")&&seg.includes("g.fillStyle='#ff1e8a';g.fillText('TRAP!',h*"));
+ok('trap-burst stage',w.includes("'trap-burst'"));
+ok('parked untouched',w.includes('parked:true,original:true,extraction:false'));
+ok('capture exists',fs.existsSync('marketing/local-v9597-needle-0-200-435-2026-12-17.png'));
+console.log(p+'/'+(p+f));process.exit(f?1:0);
