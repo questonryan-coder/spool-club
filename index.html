@@ -1307,6 +1307,16 @@ body.race-running #drag-call,body.race-running #drag-body>#drag-call{display:non
 #sky .orbital-ring{position:absolute;top:50%;left:50%;width:14px;height:14px;border:3px solid #ffd23f;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;animation:orbitalRing .7s ease-out forwards}
 @keyframes orbitalRing{to{width:340px;height:120px;opacity:0}}
 body.race-live.orbital-flyby #sky{background:radial-gradient(ellipse at 72% 18%,#24365e 0%,#05070d 62%)!important}
+
+/* v5901 logo law: ONE big hero turbo-O logo per surface, contained + dominant;
+   duplicates behind/over it removed (intro opaque, pills/tag/stats off non-home) */
+header .logo img{width:min(560px,86vw,63.75dvh)!important;height:auto!important;display:block;margin:0 auto;mix-blend-mode:screen}
+#intro{background:#05070a!important} /* opaque: header logo never stacks through intro */
+#intro .ui .logo img{width:min(520px,86vw,67.5dvh)!important;height:auto!important;margin:0 auto;mix-blend-mode:screen}
+body:not([data-arcade-screen="home"]) #modepills,body:not([data-arcade-screen="home"]) header .tag,body:not([data-arcade-screen="home"]) header .stats,body:not([data-arcade-screen="home"]) #jumpbar{display:none!important}
+body:not([data-arcade-screen="home"]) header .logo img{width:min(440px,80vw,48.75dvh)!important}
+@media(orientation:portrait){header .logo img,#intro .ui .logo img{width:min(560px,94vw)!important;max-width:94vw!important;margin-left:auto!important;margin-right:auto!important}}
+footer .foot-logo{width:min(200px,50vw);height:auto}
 </style></head>
 <body>
 <a class="skip-link" href="#drop-card" data-goto="drop">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
@@ -4287,7 +4297,7 @@ body.race-live.orbital-flyby #sky{background:radial-gradient(ellipse at 72% 18%,
     if(!(cvArtReady(pick)&&cvArtReady(rival))){ window.__artGate=true; var _gp=pick,_gr=rival,_ab=el("drag-btn"),_gt=_ab?_ab.textContent:"RACE"; cvPreload(_gp); cvPreload(_gr); if(_ab) _ab.textContent="\u23F3 LOADING ART\u2026"; var _gw=0; (function _gwait(){ if(pick!==_gp||rival!==_gr){ _gp=pick; _gr=rival; _gw=0; cvPreload(_gp); cvPreload(_gr); } /* v5301 matchup changed while loading: gate the new cars, never the old pair */ if((cvArtReady(_gp)&&cvArtReady(_gr))||_gw>=8000){ window.__artGate=false; if(phase==="idle"||phase==="done"||phase==="foul") onTap(ev); else if(_ab&&/LOADING ART/.test(_ab.textContent)) _ab.textContent=_gt; return; } _gw+=120; if(_gw%1200<120){ cvPreload(_gp); cvPreload(_gr); } setTimeout(_gwait,120); })(); return; } /* v5277 art gate waits for real sprites (8s cap, retry preload): fresh itch rival raced as flat red silhouette past the old 2.5s cap */
     if(!STORE_MODE&&p2Mode==="wager"&&coins.bal<wagerStake){ render("🪙 Not enough coins to stake "+wagerStake+" — balance is "+coins.bal+". Pick a smaller stake or win a few first."); return; }
     if(p2Mode==="ghost"&&!bestET[pick.id]){ render("👻 No personal best in the "+esc(pick.name)+" yet — set one in a standard quarter-mile race, then come hunt it."); return; }
-    clr(); clearRaceState(); autoLaunched=false; gear=0; shiftStreak=0; maxStreak=0; shiftGrades=[]; reactMs=-1; nosUsed=false; nosNote=""; orbitalRun={launchPerfect:false,nosPerfect:false,chord:false}; /* v174 */ burnHeat=45; burnGrade=""; burnBonus=0; foulWarned=false; curPct=0; needle=30; oscDir=1; greenAt=0; phase="burnout"; document.body.classList.remove("race-result"); document.body.classList.remove("race-finish-hold"); document.body.classList.remove("race-running"); document.body.classList.add("race-live"); ENG_DEEP=!!(pick&&pick.monster); ENG_CYL=engArchetype(pick&&pick.engine); var _cls=clsOf(pick); if(_cls==="topfuel"){ENG_DEEP=true;ENG_CYL=8;} else if(_cls==="kart"||_cls==="absurd")ENG_CYL=2; else if(_cls==="bike")ENG_CYL=4; else if(_cls==="rocket"||_cls==="chariot"||_cls==="hover")ENG_CYL=12; else if(_cls==="boat"||_cls==="rig"||_cls==="truck"||_cls==="train")ENG_DEEP=true; engInit(); try{crowdSwell();}catch(e){}
+    clr(); clearRaceState(); if(window.__spoolP2)window.__spoolP2.reset(); autoLaunched=false; gear=0; shiftStreak=0; maxStreak=0; shiftGrades=[]; reactMs=-1; nosUsed=false; nosNote=""; orbitalRun={launchPerfect:false,nosPerfect:false,chord:false}; /* v174 */ burnHeat=45; burnGrade=""; burnBonus=0; foulWarned=false; curPct=0; needle=30; oscDir=1; greenAt=0; phase="burnout"; document.body.classList.remove("race-result"); document.body.classList.remove("race-finish-hold"); document.body.classList.remove("race-running"); document.body.classList.add("race-live"); ENG_DEEP=!!(pick&&pick.monster); ENG_CYL=engArchetype(pick&&pick.engine); var _cls=clsOf(pick); if(_cls==="topfuel"){ENG_DEEP=true;ENG_CYL=8;} else if(_cls==="kart"||_cls==="absurd")ENG_CYL=2; else if(_cls==="bike")ENG_CYL=4; else if(_cls==="rocket"||_cls==="chariot"||_cls==="hover")ENG_CYL=12; else if(_cls==="boat"||_cls==="rig"||_cls==="truck"||_cls==="train")ENG_DEEP=true; engInit(); try{crowdSwell();}catch(e){}
     render("\u{1F525} BURNOUT \u2014 TAP the button to heat it into the green (65\u201388%). Overcook past 95% and you smoke out. Then launch on GREEN.");
     try{ if(window.__spoolArcade) announcer(window.__spoolArcade.taunt(rival.name)); }catch(e){} /* v232 rival taunt */
     maybeStarman();
@@ -4348,12 +4358,13 @@ body.race-live.orbital-flyby #sky{background:radial-gradient(ellipse at 72% 18%,
     var _rm=machOf(rival), rivA0=_rm.A0*(2-rivalTuned)*0.94*(0.99+Math.random()*0.02); // club driver: a human leaves ~6% on the table vs the car's best possible
     R=newRacer(rivA0,rival.top, 0.25+Math.random()*0.30,_rm.prof); R.topF=rival.stream?3.0:(rival.rig?1.25:(rival.bike?1.12:1)); // human reaction, not a robot's
     R.stumbles=[{at:1.5+Math.random()*3,done:false},{at:4.5+Math.random()*3,done:false}];
+    if(window.__p2Armed&&window.__spoolP2)window.__spoolP2.raceStart(R); /* v5901 human Lane 2: no AI stumbles/reaction */
     R.dragF=(window.__spoolCond?window.__spoolCond.grip(2):1); R.dragTill=0.9; /* v233 lane 2 grip */
-    if(FIRST_RACE&&!kingMode&&!mkMode){ R.react+=0.22; R.dragF=0.86; R.dragTill=0.9; }
+    if(FIRST_RACE&&!kingMode&&!mkMode&&!window.__p2Armed){ R.react+=0.22; R.dragF=0.86; R.dragTill=0.9; }
     if(kingMode){ R.A0=_rm.A0; R.react=0.10; R.stumbles=[]; }
     if(mkMode){ R.A0=_rm.A0*MK_MUL; R.react=0.10; R.stumbles=[]; }
     var wk2=rivalWeak();
-    if(wk2&&!kingMode&&!mkMode){ if(wk2.k==="slowrt") R.react+=0.18; else if(wk2.k==="wheelspin"){ R.dragF=0.80; R.dragTill=0.9; } else if(wk2.k==="earlyspray") R.stumbles.push({at:1.2,done:false}); else if(wk2.k==="lateshift"){ R.stumbles.push({at:2.2,done:false}); R.stumbles.push({at:5.2,done:false}); } } // the Monster King: endurance map — detuned to last, still a monster // the King: full song, elite 0.10s reaction, never stumbles
+    if(wk2&&!kingMode&&!mkMode&&!window.__p2Armed){ if(wk2.k==="slowrt") R.react+=0.18; else if(wk2.k==="wheelspin"){ R.dragF=0.80; R.dragTill=0.9; } else if(wk2.k==="earlyspray") R.stumbles.push({at:1.2,done:false}); else if(wk2.k==="lateshift"){ R.stumbles.push({at:2.2,done:false}); R.stumbles.push({at:5.2,done:false}); } } // the Monster King: endurance map — detuned to last, still a monster // the King: full song, elite 0.10s reaction, never stumbles
     if(p2Mode==="ghost"&&bestET[pick.id]){
      var gTarget=bestET[pick.id]*(1-ghostPct/100), ggLo=0.85, ggHi=1.45, ggMid=1;
      for(var ggi=0;ggi<14;ggi++){ ggMid=(ggLo+ggHi)/2; if(simTo(myA0,pick.top,ggMid,DIST,0,_pm.prof).t>gTarget) ggLo=ggMid; else ggHi=ggMid; }
@@ -4389,6 +4400,51 @@ body.race-live.orbital-flyby #sky{background:radial-gradient(ellipse at 72% 18%,
    }
    if(phase==="racing"&&gear<shiftsFor(pick)){ doShift(false); }
   }
+
+  /* v5901 Player 2 phone-join hooks — host authoritative, inputs only.
+     Solo path untouched: every branch requires window.__p2Armed. */
+  var p2LaunchTs=0,p2Gear=0,p2Nitro=false,p2Foul=false;
+  window.__spoolP2={
+   state:function(){return {phase:phase,simT:simT,
+     greenAt:greenAt?Date.now()-(performance.now()-greenAt):0,
+     pick:pick&&pick.id,rival:rival&&rival.id,rivalName:rival&&rival.name,
+     rGear:R?(R.curGear||0):0,rMph:R?R.v*2.23694:0,
+     win:(phase==="done"&&P&&R)?(P.doneAbs<=R.doneAbs):null};},
+   setRival:function(id){ if(phase!=="idle"&&phase!=="done"&&phase!=="foul")return false;
+     var c=anyCar(id); if(!c)return false; rival=c; rivalTuned=1; keepRival=true;
+     cvPreload(rival); render("\u{1F19A} CHALLENGER in Lane 2 — "+esc(c.name)+". Stage it when ready."); return true; },
+   cycleRival:function(dir){ if(phase!=="idle"&&phase!=="done"&&phase!=="foul")return false;
+     var sorted=CARS.slice().sort(function(a,b){return etPerf(a.zero)-etPerf(b.zero);});
+     var i=0; for(var j=0;j<sorted.length;j++)if(rival&&sorted[j].id===rival.id)i=j;
+     i=(i+dir+sorted.length)%sorted.length; return this.setRival(sorted[i].id); },
+   raceStart:function(rc){ p2Gear=0; p2Nitro=false; rc.stumbles=[]; rc.skill=1;
+     var gw=greenAt?Date.now()-(performance.now()-greenAt):0;
+     if(p2Foul){ rc.react=0.9; rc.dragF=0.8; rc.dragTill=0.9; }
+     else if(p2LaunchTs&&gw){ rc.react=Math.min(1.25,Math.max(0.05,(p2LaunchTs-gw)/1000)); }
+     else rc.react=0.45; /* assist until/if P2 launch lands */ },
+   input:function(kind,effTs){
+     if(kind==="select"||kind==="up"){ this.cycleRival(1); return; }
+     if(kind==="down"){ this.cycleRival(-1); return; }
+     if(kind==="launch"){ p2LaunchTs=effTs;
+       var gw=greenAt?Date.now()-(performance.now()-greenAt):0;
+       if(gw&&effTs<gw-30){ p2Foul=true; if(R){R.react=0.9;R.dragF=0.8;R.dragTill=0.9;} return; }
+       if(R&&phase==="racing"&&gw){ R.react=Math.min(1.25,Math.max(0.05,(effTs-gw)/1000)); }
+       return; }
+     if(kind==="assist"){ if(R){ if(!R.launched)R.react=Math.max(R.react,0.45);
+       R.stumbles=[{at:simT+1.5,done:false},{at:simT+4,done:false}]; } return; }
+     if(!R||phase!=="racing"||!R.launched)return;
+     if(kind==="shift"){ var th=[0.32,0.50,0.66,0.80,0.90],ratio=R.cap?R.v/R.cap:0;
+       var want=th[Math.min(p2Gear,th.length-1)],d=Math.abs(ratio-want);
+       if(d>=0.10){ R.penF=0.86; R.penTill=simT+0.65; }
+       else if(d>=0.04){ R.penF=0.94; R.penTill=simT+0.45; }
+       p2Gear++; R.curGear=p2Gear; return; }
+     if(kind==="nitro"&&!p2Nitro){ p2Nitro=true; var r2=R.cap?R.v/R.cap:0;
+       if(r2>=0.35&&r2<=0.75){ R.boostF=1.30; }
+       else { R.boostF=1.15; R.dragF=0.9; R.dragTill=simT+0.9; }
+       R.boostStart=simT; R.boostTill=simT+0.9; return; }
+   },
+   reset:function(){ p2LaunchTs=0; p2Gear=0; p2Nitro=false; p2Foul=false; }
+  };
   render("Stage it. A real quarter mile against a real car from the roster, matched to yours \u2014 leave on green, shift in your car\u2019s own zone, and take home the timeslip.");
   if(ROCKET_DEMO) setTimeout(function(){ var _db=document.getElementById("drag-body"); if(_db) _db.scrollIntoView({block:"start"}); },60); /* v185 capture-ready */
  })();
@@ -4825,6 +4881,7 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="pinkslip.js?v=5637"></script>
 <script src="cycles.js?v=5517"></script>
 <script src="showroom.js?v=5493"></script>
+<script src="phonejoin.js?v=5901"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */
 (function(){
 "use strict";

@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Spool Club — Player 2 Controller</title>
+<link rel="icon" href="icons/icon-192.png">
+<style>
+body{margin:0;background:#05070c;color:#eef3fb;font-family:system-ui,sans-serif;
+ min-height:100dvh;display:flex;flex-direction:column;padding:14px;box-sizing:border-box}
+.logo{width:min(300px,78vw);display:block;margin:2px auto 6px;mix-blend-mode:screen}
+h1{font-size:20px;text-align:center;margin:4px 0}.sub{text-align:center;color:#9aa5b5;font-size:13px}
+#status{text-align:center;font-weight:800;color:#ffd23f;min-height:22px;margin:8px 0}
+#lane{text-align:center;font-weight:900;letter-spacing:.1em;color:#ff7ad9}
+#rpmwrap{height:18px;background:#141c2a;border-radius:9px;overflow:hidden;margin:10px 0 4px}
+#rpm{height:100%;width:0;background:linear-gradient(90deg,#37d67a,#ffd23f,#e5484d);transition:width .12s}
+#gear{text-align:center;color:#9aa5b5;font-size:13px;min-height:18px}
+[hidden]{display:none!important}
+.deck{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+button{border:0;border-radius:50%;aspect-ratio:1;max-height:34dvh;justify-self:center;width:min(42vw,190px);
+ font:900 19px system-ui,sans-serif;color:#fff;cursor:pointer;touch-action:manipulation;
+ box-shadow:0 0 0 4px #05070a,0 0 0 7px #d7e1ee,0 12px 24px rgba(0,0,0,.7),inset 0 -10px 14px rgba(0,0,0,.4),inset 0 8px 12px rgba(255,255,255,.45)}
+button:active{transform:scale(.96)}
+#btn-select{background:radial-gradient(circle at 38% 30%,#fff,#c9d4e2 55%,#7e8da1);color:#141c2a}
+#btn-updown{background:radial-gradient(circle at 38% 30%,#7cc4ff,#1663c7 60%,#0b2c52)}
+#btn-shift{background:radial-gradient(circle at 38% 30%,#ffb03a,#f58a23 60%,#9a4a00)}
+#btn-nitro{background:radial-gradient(circle at 38% 30%,#ff7ad9,#e5484d 60%,#7a0f2e)}
+.row{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+input{font-size:18px;letter-spacing:.2em;text-transform:uppercase;text-align:center;width:120px;
+ min-height:48px;border-radius:12px;border:2px solid #2b3a5f;background:#0a0f1c;color:#ffd23f;font-weight:900}
+#joinbtn{border-radius:14px;aspect-ratio:auto;width:auto;min-height:52px;padding:10px 22px;
+ background:linear-gradient(180deg,#ffd23f,#f5a623);color:#2a1800}
+.foot{text-align:center;color:#9aa5b5;font-size:12px;margin-top:10px}
+</style></head><body>
+<img class="logo" src="art/logo-primary.webp" alt="Spool Club">
+<h1>🆚 PLAYER 2 CONTROLLER</h1>
+<div class="sub">Watch the big screen. Your phone is the four-button deck.</div>
+<div id="status">Enter the room code from the host screen.</div>
+<div class="row" id="joinrow">
+ <input id="room" maxlength="4" autocomplete="off" autocapitalize="characters" aria-label="Room code">
+ <button id="joinbtn" type="button">JOIN AS PLAYER 2</button>
+</div>
+<div id="lane" hidden>YOU ARE LANE 2</div>
+<div id="rpmwrap" hidden><div id="rpm"></div></div>
+<div id="gear"></div>
+<div class="deck" id="deck" hidden>
+ <button id="btn-select" type="button">SELECT<br><small>car</small></button>
+ <button id="btn-updown" type="button">UP/DOWN<br><small>pick</small></button>
+ <button id="btn-shift" type="button">SHIFT<br><small>launch + gears</small></button>
+ <button id="btn-nitro" type="button">NITROUS<br><small>spray</small></button>
+</div>
+<div class="foot">First challenger race free · credits &amp; records carry with your save ·
+ <a href="./" style="color:#ffd23f">solo race instead</a></div>
+<script src="phonejoin.js?v=5901"></script>
+<script>
+(function(){
+"use strict";
+var qs=new URLSearchParams(location.search);
+var roomEl=document.getElementById("room"),statusEl=document.getElementById("status");
+roomEl.value=(qs.get("room")||"").toUpperCase().slice(0,4);
+var name="PLAYER 2";
+try{name=(localStorage.getItem("spoolclub_p2_name")||name).slice(0,16);}catch(e){}
+var tp=null,seq=0,offset=0,samples=[],phase="idle",joined=false;
+function status(t){statusEl.textContent=t;}
+function buzz(p){try{if(navigator.vibrate)navigator.vibrate(p);}catch(e){}}
+function sendInput(kind){
+  if(!tp||!joined)return;
+  tp.broadcast("input",{kind:kind,seq:++seq,ts:Date.now()+offset});
+  buzz(kind==="shift"?25:12);
+}
+function join(){
+  var code=roomEl.value.trim().toUpperCase();
+  if(code.length!==4){status("Room code is 4 characters — check the host screen.");return;}
+  if(tp)tp.close();
+  seq=0;samples=[];joined=false;
+  status("Connecting to room "+code+"…");
+  tp=window.SpoolJoinTransport(code,function(ev,p){
+    if(ev==="pong"){samples.push({t0:p.t0,t1:p.t1,t2:Date.now()});
+      if(samples.length>=5)offset=window.SpoolJoinPure.clockOffset(samples);return;}
+    if(ev==="welcome"){joined=true;
+      document.getElementById("joinrow").hidden=true;
+      document.getElementById("lane").hidden=false;
+      document.getElementById("rpmwrap").hidden=false;
+      document.getElementById("deck").hidden=false;
+      status(p.free?"You're in — first race FREE! Pick your car, watch the tree.":
+        "You're in! Watch the big screen, SHIFT on green.");
+      buzz([40,60,40]);return;}
+    if(ev==="state"){
+      var prev=phase;phase=p.phase||phase;
+      document.getElementById("rpm").style.width=
+        Math.min(100,Math.round((p.rMph||0)/2))+"%";
+      document.getElementById("gear").textContent=
+        (p.rivalName?p.rivalName+" · ":"")+(p.rMph||0)+" mph · gear "+((p.rGear||0)+1)+
+        (phase==="greenwait"?" · WAIT FOR GREEN…":phase==="racing"?" · GO! SHIFT!":"");
+      if(prev!=="racing"&&phase==="racing")buzz([60,40,60]);
+      if(phase==="done")status("Race done — rematch from the host screen, you stay Lane 2.");
+      return;}
+    if(ev==="result"){status(p.p2Won?"🏆 YOU WIN! Winner stays on.":"Host takes it — scan stays live, run it back.");
+      buzz(p.p2Won?[80,60,80,60,160]:60);return;}
+  },function(st){
+    if(st==="joined"){tp.broadcast("hello",{name:name});
+      status("Connected — waiting for host to accept…");
+      for(var i=0;i<5;i++)(function(i){setTimeout(function(){
+        tp.broadcast("ping",{t0:Date.now()});},i*180);})(i);}
+    if(st==="closed"&&joined)status("Connection dropped — rejoining… same code, same lane.");
+  });
+}
+document.getElementById("joinbtn").addEventListener("click",join);
+if(roomEl.value.length===4)join();
+/* four buttons only — SHIFT doubles as launch (arcade law) */
+var lastUp=0;
+document.getElementById("btn-select").addEventListener("pointerdown",function(e){e.preventDefault();sendInput("select");});
+document.getElementById("btn-updown").addEventListener("pointerdown",function(e){e.preventDefault();
+  var now=Date.now();sendInput(now-lastUp<450?"down":"up");lastUp=now;});
+document.getElementById("btn-shift").addEventListener("pointerdown",function(e){e.preventDefault();
+  sendInput(phase==="racing"?"shift":"launch");});
+document.getElementById("btn-nitro").addEventListener("pointerdown",function(e){e.preventDefault();sendInput("nitro");});
+setInterval(function(){if(tp&&joined)tp.broadcast("ping",{t0:Date.now()});},4000); /* heartbeat + clock */
+})();
+</script></body></html>

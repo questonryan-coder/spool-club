@@ -1,0 +1,172 @@
+// Spool Club Player 2 phone-join (v5901) — Phase 0/1, flagged.
+// Owner law: 1P flawless first; P2 joins only by phone, all devices.
+// Host authoritative, inputs only, timestamped + capped compensation.
+// Transport: Supabase Realtime broadcast, raw Phoenix protocol, no SDK.
+(function(){
+"use strict";
+var SUPA="ecnawhabavqcajxfrjkd.supabase.co";
+var ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjbmF3aGFiYXZxY2FqeGZyamtkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNjEzMTgsImV4cCI6MjExMjgzNzMxOH0.ED4oBEFVJiYcNWI_wttiNka7oHFUhdTukDXB5VsJCVQ";
+var KINDS={select:1,up:1,down:1,launch:1,shift:1,nitro:1,ready:1};
+var COMP_CAP_MS=150; /* v5901 latency compensation cap: laggy/lying client cannot buy reaction time */
+
+// ---------- pure logic (node-tested, simulated two-client) ----------
+function roomCode(rng){ var A="ABCDEFGHJKMNPQRSTUVWXYZ23456789",s="",r=rng||Math.random;
+  for(var i=0;i<4;i++)s+=A[Math.floor(r()*A.length)]; return s; }
+function median(a){ if(!a.length)return 0; var b=a.slice().sort(function(x,y){return x-y;});
+  return b[Math.floor(b.length/2)]; }
+/* NTP-style offset: samples {t0 client send, t1 host recv, t2 client recv} (wall ms) */
+function clockOffset(samples){ return median(samples.map(function(s){
+  return s.t1-(s.t0+s.t2)/2; })); }
+/* Effective tap time on host clock: claimed ts, compensation capped. */
+function effectiveTs(claimedTs,arrivalTs,cap){ cap=cap||COMP_CAP_MS;
+  if(claimedTs>arrivalTs+50)return arrivalTs;          /* future claim: no credit */
+  return Math.max(claimedTs,arrivalTs-cap); }          /* backdating capped */
+/* Anti-cheat gate: whitelist, monotonic seq, rate limit, ts sanity. Inputs only. */
+function makeValidator(){ var lastSeq=-1,times=[];
+  return function(inp,arrivalTs){
+    if(!inp||!KINDS[inp.kind])return {ok:false,why:"kind"};
+    if(typeof inp.seq!=="number"||inp.seq<=lastSeq)return {ok:false,why:"seq"};
+    if(typeof inp.ts!=="number"||arrivalTs-inp.ts>5000||inp.ts-arrivalTs>1000)
+      return {ok:false,why:"ts"};
+    times=times.filter(function(t){return arrivalTs-t<1000;});
+    if(times.length>=8)return {ok:false,why:"rate"};
+    lastSeq=inp.seq; times.push(arrivalTs);
+    return {ok:true,effTs:effectiveTs(inp.ts,arrivalTs)};
+  }; }
+/* Deterministic audit: same input log + green time -> same grades, every time. */
+function gradeLog(log,greenTs){
+  var out={react:null,foul:false,shifts:0,nitro:false,inputs:log.length};
+  log.forEach(function(i){
+    if(i.kind==="launch"&&out.react===null){
+      out.react=(i.effTs-greenTs)/1000; out.foul=out.react<0; }
+    if(i.kind==="shift")out.shifts++;
+    if(i.kind==="nitro")out.nitro=true; });
+  return out; }
+var PURE={roomCode:roomCode,median:median,clockOffset:clockOffset,
+  effectiveTs:effectiveTs,makeValidator:makeValidator,gradeLog:gradeLog,
+  COMP_CAP_MS:COMP_CAP_MS,KINDS:KINDS};
+if(typeof module!=="undefined"&&module.exports){module.exports=PURE;return;}
+if(typeof window==="undefined")return;
+window.SpoolJoinPure=PURE;
+
+// ---------- transport: raw Phoenix channels over Supabase Realtime ----------
+function transport(code,onMsg,onStatus){
+  var topic="realtime:race-"+code,ws=null,ref=0,closed=false,hb=null,retry=0;
+  function send(event,payload){ if(ws&&ws.readyState===1)
+    ws.send(JSON.stringify({topic:topic,event:event,payload:payload,ref:String(++ref)})); }
+  function connect(){
+    ws=new WebSocket("wss://"+SUPA+"/realtime/v1/websocket?apikey="+ANON+"&vsn=1.0.0");
+    ws.onopen=function(){ retry=0;
+      send("phx_join",{config:{broadcast:{self:false,ack:false},presence:{key:"x"}}});
+      hb=setInterval(function(){ if(ws&&ws.readyState===1)ws.send(JSON.stringify(
+        {topic:"phoenix",event:"heartbeat",payload:{},ref:String(++ref)})); },25000);
+      onStatus&&onStatus("open"); };
+    ws.onmessage=function(e){ try{ var m=JSON.parse(e.data);
+      if(m.event==="broadcast"&&m.payload)onMsg(m.payload.event,m.payload.payload||{});
+      if(m.event==="phx_reply"&&m.payload&&m.payload.status==="ok")onStatus&&onStatus("joined");
+    }catch(err){} };
+    ws.onclose=function(){ clearInterval(hb); onStatus&&onStatus("closed");
+      if(!closed&&retry<6){ retry++; setTimeout(connect,Math.min(8000,800*retry)); } };
+    ws.onerror=function(){ try{ws.close();}catch(e){} };
+  }
+  connect();
+  return { broadcast:function(event,payload){
+      send("broadcast",{type:"broadcast",event:event,payload:payload}); },
+    close:function(){ closed=true; clearInterval(hb); try{ws&&ws.close();}catch(e){} } };
+}
+window.SpoolJoinTransport=transport;
+
+// ---------- host (flagged: ?p2=1, kiosk, or localStorage opt-in) ----------
+var qs=new URLSearchParams(location.search);
+var enabled=qs.get("p2")==="1"||qs.get("kiosk")==="1";
+try{ if(localStorage.getItem("spoolclub_p2join")==="1")enabled=true;
+  if(qs.get("p2")==="1")localStorage.setItem("spoolclub_p2join","1");
+  if(qs.get("p2")==="0"){enabled=false;localStorage.removeItem("spoolclub_p2join");}
+}catch(e){}
+if(!enabled||qs.get("join")||/join\.html$/.test(location.pathname))return; /* controller page never hosts */ /* solo path untouched when flag off */
+
+var code=roomCode(), validate=makeValidator(), log=[], p2=null, accepted=false,
+    races=0, lastSeen=0, assistSent=false, lastPhase="", hostPay=false;
+var save={name:"",wins:0,races:0};
+try{ save=Object.assign(save,JSON.parse(localStorage.getItem("spoolclub_p2join_save")||"{}")); }catch(e){}
+function persist(){ try{localStorage.setItem("spoolclub_p2join_save",JSON.stringify(save));}catch(e){} }
+
+var card=document.createElement("div"); card.id="p2join-card";
+card.setAttribute("role","complementary"); card.setAttribute("aria-label","Player 2 phone join");
+card.innerHTML='<style>#p2join-card{position:fixed;right:10px;bottom:10px;z-index:70;'+
+ 'background:rgba(7,11,24,.92);border:2px solid #ff2ea6;border-radius:16px;padding:10px 12px;'+
+ 'color:#eef3fb;font:700 13px system-ui,sans-serif;text-align:center;max-width:210px;'+
+ 'box-shadow:0 10px 30px rgba(0,0,0,.6)}'+
+ 'body.race-live #p2join-card,body.race-running #p2join-card,body.race-fs #p2join-card{display:none!important}'+
+ '#p2join-card img{width:104px;height:104px;background:#fff;border-radius:10px;display:block;margin:6px auto}'+
+ '#p2join-card .code{font-size:24px;letter-spacing:.22em;color:#ffd23f;font-weight:900}'+
+ '#p2join-card button{min-height:44px;border-radius:10px;border:0;padding:8px 14px;'+
+ 'font-weight:900;background:linear-gradient(180deg,#ffd23f,#f5a623);color:#2a1800;cursor:pointer}'+
+ '@media(max-width:560px){#p2join-card{max-width:168px}#p2join-card img{width:84px;height:84px}}</style>'+
+ '<div style="color:#ff7ad9;letter-spacing:.08em">🆚 CHALLENGER?</div>'+
+ '<div>SCAN TO RACE</div><img alt="QR code to join as Player 2" '+
+ 'src="https://api.qrserver.com/v1/create-qr-code/?size=208x208&margin=6&data='+
+ encodeURIComponent("https://spoolclubcars.com/join.html?room="+code)+'">'+
+ '<div class="code">'+code+'</div><div style="font-size:11px;color:#9aa5b5">spoolclubcars.com/join.html</div>'+
+ '<div id="p2join-status" style="margin-top:6px">Waiting for Player 2…</div>'+
+ '<div id="p2join-actions"></div>';
+function mount(){ document.body.appendChild(card); }
+if(document.body)mount(); else document.addEventListener("DOMContentLoaded",mount);
+function status(t){ var e=document.getElementById("p2join-status"); if(e)e.textContent=t; }
+function actions(html){ var e=document.getElementById("p2join-actions"); if(e)e.innerHTML=html; }
+
+var tp=transport(code,function(ev,p){
+  lastSeen=Date.now();
+  if(ev==="hello"){ p2={name:String(p.name||"PLAYER 2").slice(0,16)}; save.name=p2.name; persist();
+    if(!accepted){ status(p2.name+" wants Lane 2!");
+      actions('<button id="p2join-accept" type="button">ACCEPT CHALLENGER</button>');
+      document.getElementById("p2join-accept").onclick=function(){ accepted=true;
+        window.__p2Armed=true; actions("");
+        status("🆚 "+p2.name+" in Lane 2 — first race FREE. Stage it!");
+        tp.broadcast("welcome",{free:races===0,name:p2.name}); };
+    } else tp.broadcast("welcome",{free:races===0,name:p2.name,rejoin:true});
+    return; }
+  if(ev==="ping"){ tp.broadcast("pong",{t0:p.t0,t1:Date.now()}); return; }
+  if(ev==="input"&&accepted){
+    var v=validate(p,Date.now());
+    if(!v.ok)return; /* anti-cheat: dropped, never argued */
+    log.push({kind:p.kind,effTs:v.effTs,seq:p.seq});
+    if(window.__spoolP2)window.__spoolP2.input(p.kind,v.effTs);
+    return; }
+},function(){});
+
+setInterval(function(){
+  var st=window.__spoolP2?window.__spoolP2.state():null; if(!st)return;
+  if(accepted)tp.broadcast("state",{phase:st.phase,simT:st.simT,greenAt:st.greenAt,
+    rival:st.rival,rivalName:st.rivalName,rGear:st.rGear,rMph:Math.round(st.rMph),
+    free:races===0,win:st.win});
+  if(st.phase!==lastPhase){
+    if(st.phase==="burnout"&&accepted){ /* race starting: credits design wired safe */
+      assistSent=false; log=[];
+      if(races>0&&hostPay&&window.__spoolCoins)window.__spoolCoins.add(-1);
+      status("🆚 "+(p2?p2.name:"P2")+" racing"+(races===0?" — FREE first race":"")+"!");
+    }
+    if(st.phase==="done"&&accepted){ races++; save.races++;
+      if(st.win===false)save.wins++; persist();
+      tp.broadcast("result",{p2Won:st.win===false,log:log.length});
+      status("🆚 "+(p2?p2.name:"P2")+" "+(st.win===false?"WINS":"loses")+
+        " · P2 wins "+save.wins+"/"+save.races+" · scan stays live for rematch");
+      var a=document.getElementById("p2join-actions");
+      if(a&&!document.getElementById("p2join-hostpay"))a.innerHTML=
+        '<label style="font-size:11px;color:#9aa5b5"><input type="checkbox" id="p2join-hostpay"> host pays 1 credit/race</label>';
+      var hp=document.getElementById("p2join-hostpay");
+      if(hp)hp.onchange=function(){hostPay=hp.checked;};
+    }
+    lastPhase=st.phase;
+  }
+  /* disconnect: safe finish, never freeze */
+  if(accepted&&lastSeen&&Date.now()-lastSeen>6000&&!assistSent&&
+     (st.phase==="racing"||st.phase==="greenwait")){
+    assistSent=true;
+    if(window.__spoolP2)window.__spoolP2.input("assist",Date.now());
+    status("P2 disconnected — car finishes on assist. Rejoin: same code, 60s.");
+  }
+},250);
+window.__spoolP2Join={code:code,accepted:function(){return accepted;},
+  log:function(){return log.slice();}};
+})();
