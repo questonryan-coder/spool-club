@@ -20,13 +20,16 @@ requestAnimationFrame(fpsLoop);
 var st=document.createElement("style");
 st.textContent=".lowfx .staging,.lowfx .dragshake,.lowfx .crowdjump{animation:none!important}"+
 ".lowfx *{text-shadow:none!important}"+
-"#spool-tut{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;width:min(560px,calc(100vw - 24px));box-sizing:border-box;z-index:80;background:rgba(13,16,21,.78) /* v4797 tutorial translucent slim, strip shows through */;border:1px solid rgba(245,197,66,.65);border-radius:14px;padding:10px 14px;color:#e8ecf1;box-shadow:0 4px 12px rgba(0,0,0,.28) /* v5373 tutorial shadow slim */;font-family:system-ui,sans-serif}"+
+"#spool-tut{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;width:min(560px,calc(100vw - 96px));box-sizing:border-box;z-index:80;background:rgba(13,16,21,.78) /* v4797 tutorial translucent slim, strip shows through */;border:1px solid rgba(245,197,66,.65);border-radius:14px;padding:10px 14px;color:#e8ecf1;box-shadow:0 4px 12px rgba(0,0,0,.28) /* v5373 tutorial shadow slim */;font-family:system-ui,sans-serif}"+
 "body.race-live #spool-tut,body.race-running #spool-tut,body.race-result #spool-tut,body.race-fs #spool-tut{display:none!important} /* v4797 tutorial never covers staging/pass/result slip */"+
 "#spool-tut b{color:#f5c542}#spool-tut button{background:#f5c542;color:#111;border:0;font-weight:800;padding:10px 18px;border-radius:10px;margin-top:10px;cursor:pointer}"+
 "#spool-trust{text-align:center;color:#9aa3ad;font-size:12.5px;padding:18px 12px 28px;font-family:system-ui,sans-serif}"+
 "#spool-trust a{color:#cfe0f5}"+
 "body.subpage #spool-trust,body.race-live #spool-trust,body.race-running #spool-trust,body.race-result #spool-trust,body.race-fs #spool-trust,body.attract-on #spool-trust{display:none!important}"+ /* v8685 footer never surfaces inside a door under the pager (owner screenshot) */
-"#spool-trust{padding-right:92px}"; /* pager-safe even if exposed */
+"#spool-trust{padding-right:92px}"+
+"#cab-panel{background:linear-gradient(180deg,#1a2030,#0a0d16 60%,#05070d)!important;border-top:2px solid rgba(180,200,230,.35)!important}"+
+"#cab-panel .cab-btn{box-shadow:0 0 0 3px #0a0c10,0 0 0 5px rgba(200,215,235,.75),0 0 0 7px rgba(70,85,110,.9),0 10px 22px rgba(0,0,0,.75),inset 0 -12px 18px rgba(0,0,0,.45),inset 0 10px 14px rgba(255,255,255,.55),0 0 26px rgba(120,200,255,.35)!important} /* v8997 metallic bezel + illuminated pushbutton */"+
+"#cab-panel .cab-btn:active{transform:translateY(3px) scale(.97);filter:brightness(1.25)}"; /* v8997 tactile press */ /* pager-safe even if exposed */
 document.head.appendChild(st);
 // --- onboarding: 20s first-race tutorial, no account wall, skippable ---
 function tutBlocked(){ var b=document.body&&document.body.classList; return !!(b&&(b.contains("race-live")||b.contains("race-running")||b.contains("race-result")||b.contains("race-fs"))); } /* v4797 */

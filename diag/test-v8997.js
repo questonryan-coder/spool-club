@@ -1,0 +1,16 @@
+const fs=require('fs');let pass=0,fail=0;const ok=(n,c)=>{c?pass++:fail++;console.log((c?'PASS':'FAIL')+' '+n)};
+const idx=fs.readFileSync('index.html','utf8'),j=fs.readFileSync('juice.js','utf8'),sc=fs.readFileSync('screens.js','utf8'),ps=fs.readFileSync('pinkslip.js','utf8'),po=fs.readFileSync('polish.js','utf8'),sw=fs.readFileSync('sw.js','utf8');
+ok('juice loaded v8997',idx.includes('juice.js?v=8997'));ok('sw cache v8997',sw.includes('spoolclub-v8997'));
+ok('spring damping .82',j.includes('0.82*Math.sqrt'));ok('launch impulse',j.includes('kv-=520'));
+ok('microshake 1.25',j.includes('1.25'));ok('hitstop 46/36',j.includes('perfect?46:36'));
+ok('ring 120ms',j.includes('0.12'));ok('flash .14',j.includes('rgba(255,255,255,.14)'));
+ok('pitch 1.5',j.includes('1.5*Math.sin'));ok('speed lines 16/12',j.includes('lowFx?12:16'));
+ok('zoom 1.025',j.includes('1.025'));ok('vignette lighter',j.includes('"lighter"'));
+ok('reduced respect',j.includes('prefers-reduced-motion'));
+ok('events wired',idx.includes('SpoolJuice.shake("launch")')&&idx.includes('SpoolJuice.hitStop(cvShiftPerfect)'));
+ok('overlay draw',idx.includes('SpoolJuice.draw(g,W,H'));
+ok('pager zone',sc.includes('.screen-page{padding-right:70px'));
+ok('bracket dark navy',ps.includes('#141b38'));
+ok('deck bezel',po.includes('metallic bezel'));ok('wet reflections',idx.includes('v8997 wet magenta'));
+ok('contact shadow 050608',idx.includes('rgba(5,6,8,'));
+console.log(pass+'/'+(pass+fail));process.exit(fail?1:0);

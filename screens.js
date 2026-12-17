@@ -34,7 +34,7 @@ var css=document.createElement("style");css.textContent=
 "#page-pager button:disabled{opacity:.38;cursor:default}"+
 "#page-count{background:rgba(5,8,16,.96);color:#ffd23f;font-weight:900;font-size:11px;letter-spacing:.08em;padding:2px 0;text-align:center;border-top:2px solid rgba(255,255,255,.85);border-bottom:2px solid rgba(255,255,255,.85)}"+
 "body.race-live #page-pager,body.race-fs #page-pager,body.attract-on #page-pager,body.initials-open #page-pager{display:none!important}"+
-"@media(max-width:640px){#brand-night{display:none!important}header .tag{display:none!important}header .logo img{max-height:10dvh}#page-pager{bottom:calc(74px + env(safe-area-inset-bottom));right:8px;width:62px}#page-pager button{min-height:42px}#fs-exit,#result-exit{max-width:calc(100vw - 28px)!important;margin-right:12px!important;box-sizing:border-box!important}}";
+"@media(max-width:640px){.screen-page{padding-right:70px;box-sizing:border-box}.screen-page .sec{box-sizing:border-box}#drag-scene{margin-right:-62px!important} /* v8997 pager zone: lobby text/Prize CTA/Garage title/Clubhouse card never under floating UP/DOWN; race scene full width */#brand-night{display:none!important}header .tag{display:none!important}header .logo img{max-height:10dvh}#page-pager{bottom:calc(74px + env(safe-area-inset-bottom));right:8px;width:62px}#page-pager button{min-height:42px}#fs-exit,#result-exit{max-width:calc(100vw - 28px)!important;margin-right:12px!important;box-sizing:border-box!important}}";
 document.head.appendChild(css);
 
 /* Build stage: group every [data-screen] element by door, in DOM order. */
