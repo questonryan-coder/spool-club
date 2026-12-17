@@ -248,7 +248,7 @@ function build(){
    '#attract-video{display:none!important}'+
    '#attract[data-beat="2"] #attract-foot,#attract[data-beat="4"] #attract-foot{opacity:1!important;transform:none!important}'+
    '#attract[data-beat="4"] #attract-slide{display:none!important}'+
-   'body.attract-on #global-back{display:none!important}'+ /* v9333 tap is the exit, no BACK over attract */'body.attract-on #p2join-card.p2-collapsed{top:64px!important;bottom:auto!important;left:auto!important;right:8px!important}'+ /* v9333 pill clear of deck */'body[data-attract-beat="1"] #p2join-card.p2-collapsed,body[data-attract-beat="3"] #p2join-card.p2-collapsed{top:auto!important;bottom:calc(18px + env(safe-area-inset-bottom))!important}'+'#attract[data-beat="1"] .attract-pills{display:none!important}'+
+   'body.attract-on #global-back{display:none!important}'+ /* v9333 tap is the exit, no BACK over attract */'body.attract-on #p2join-card.p2-collapsed{top:calc(10px + env(safe-area-inset-top))!important;bottom:auto!important;left:auto!important;right:8px!important}'+ /* v9381 pill docked top-right corner, never over BEAT THE CREW */'#attract[data-beat="2"] #attract-night,#attract[data-beat="4"] #attract-night{display:none!important}'+ /* v9381 night pill yields corner to CHALLENGER */'body[data-attract-beat="1"] #p2join-card.p2-collapsed,body[data-attract-beat="3"] #p2join-card.p2-collapsed{top:auto!important;bottom:calc(18px + env(safe-area-inset-bottom))!important}'+'#attract[data-beat="1"] .attract-pills{display:none!important}'+
    '@media (orientation:portrait){#attract[data-beat="2"] #attract-logo img,#attract[data-beat="4"] #attract-logo img{width:34vw;max-height:12dvh}}';
   root.appendChild(_bs);
   document.body.appendChild(root);
@@ -735,7 +735,7 @@ function drawDemo(now,bt){
   for(var i=0;i<3;i++)bulb(ty+i*tsp,bt>=250+i*250&&rt<0,"#f5c542");
   bulb(ty+3*tsp,rt>=0,"#37d67a");
   if(rt>=0&&rt<0.85)comicCallout("VROOOOM!",W/2,H*0.27,"#f5b841",Math.min(1.05,W/400),1-rt/0.85);
-  else if(rt>=1.2&&rt<2.0)comicCallout("SHIFT SNAP!",W/2,H*0.27,"#00f0ff",Math.min(1.05,W/400),1-(rt-1.2)/0.8);
+  else if(rt>=1.2&&rt<2.0)comicCallout("SHIFT SNAP!",W/2-15,H*0.27 /* v9381 15px left, clear of tree */,"#00f0ff",Math.min(1.05,W/400),1-(rt-1.2)/0.8);
   else if(rt>=2.0&&rt<2.9)comicCallout("BOOST!!",W/2,H*0.27,"#ff1e8a",Math.min(1.05,W/400),1-(rt-2.0)/0.9);
   var ph=el("attract-phase");
   if(ph){var t=rt<0?"BURNOUT":(rt<0.7?"GO!":"");if(ph.textContent!==t)ph.textContent=t;ph.style.opacity=t?"1":"0";}

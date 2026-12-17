@@ -1,0 +1,10 @@
+const fs=require('fs');let p=0,f=0;const ok=(n,c)=>{c?p++:f++;console.log((c?'PASS':'FAIL')+' '+n)};
+const at=fs.readFileSync('attract.js','utf8'),idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
+ok('sw v9381',sw.includes('spoolclub-v9381'));
+ok('attract cache 9381',idx.includes('attract.js?v=9381')&&sw.includes('./attract.js?v=9381'));
+ok('SHIFT SNAP 15px left',at.includes('comicCallout("SHIFT SNAP!",W/2-15,H*0.27'));
+ok('pill top-right corner',at.includes('body.attract-on #p2join-card.p2-collapsed{top:calc(10px + env(safe-area-inset-top))!important;bottom:auto!important;left:auto!important;right:8px!important}'));
+ok('night pill hidden beats2/4',at.includes('#attract[data-beat="2"] #attract-night,#attract[data-beat="4"] #attract-night{display:none!important}'));
+ok('beats1/3 pill bottom kept',at.includes('body[data-attract-beat="1"] #p2join-card.p2-collapsed,body[data-attract-beat="3"] #p2join-card.p2-collapsed{top:auto!important;bottom:calc(18px'));
+ok('monster v9357 kept',idx.includes('showroom.js?v=9357'));
+console.log(p+'/'+(p+f));process.exit(f?1:0);
