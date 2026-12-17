@@ -166,10 +166,12 @@ function build(){
       '</div>'+
       '<div id="attract-tap" style="flex:1;text-align:center;font-weight:900;letter-spacing:.08em;'+
         'font-size:clamp(30px,7.5vw,84px);color:#f5c542;text-shadow:0 0 24px rgba(245,197,66,.55),0 4px 0 #7a5200">'+
-        'TAP TO RACE</div>'+
+        '<div style="font-size:clamp(13px,2.6vw,26px);letter-spacing:.34em;color:#e8ecf1">INSERT COIN</div>'+
+        'PRESS START'+
+        '<div id="attract-credits" style="font-size:clamp(12px,2.2vw,22px);letter-spacing:.18em;color:#37d67a;text-shadow:none">FREE PLAY · TAP TO RACE</div></div>'+ /* v5853 arcade attract: insert coin + press start, free play explicit, never a paywall */
       '<div id="attract-sound" style="position:absolute;top:14px;right:14px;background:rgba(8,11,17,.62) /* v5109 attract sound pill translucent slim */;border:1px solid rgba(245,197,66,.65);color:#f5c542;font-weight:800;font-size:clamp(11px,1.8vw,15px);padding:4px 10px;border-radius:999px">🔇 TAP FOR SOUND</div>'+
       '<div id="attract-meta" style="text-align:center;color:#9fb0c3;font-size:clamp(11px,1.8vw,16px);max-width:150px">'+
-        '🏁 90+ machines<br>earn-only coins<br>no pay-to-win</div>'+
+        '🏁 90+ machines<br>coins earn free daily<br>no pay-to-win</div>'+
     '</div>'+
     '<style>@keyframes attractBlink{0%,100%{opacity:1}50%{opacity:.25}}'+
     '#attract-tap{animation:attractBlink 1.1s steps(1) infinite}'+
@@ -214,6 +216,11 @@ function raceBusy(){
   if(resultSeen && Date.now()-resultSince>=RESULT_HOLD_MS){ resultSeen=false; resultSince=0; }
   return false;
 }
+function paintCredits(){ /* v5853 existing balance only; purchase stays in shop */
+  var c=el("attract-credits"); if(!c) return;
+  var bal=0; try{ bal=+(JSON.parse(localStorage.getItem("spoolclub_coins")||"{}").bal)||0; }catch(e){}
+  c.textContent=bal>0?("CREDITS \u{1FA99} "+bal+" \u00B7 FREE PLAY \u00B7 TAP TO RACE"):"FREE PLAY \u00B7 TAP TO RACE";
+}
 function paintSound(){
   var chip=el("attract-sound"); if(!chip) return;
   var muted=false; try{ muted=!!JSON.parse(localStorage.getItem("spoolclub_muted")||"false"); }catch(e){}
@@ -230,7 +237,7 @@ function screenBlocked(){
 }
 function start(){
   if(state!=="off" || document.hidden || raceBusy() || !introGone() || screenBlocked()) return;
-  build(); preloadCard(); paintSound();
+  build(); preloadCard(); paintSound(); paintCredits();
   root.style.display="block";
   document.documentElement.style.overflow="hidden";
   nextRace();
@@ -544,13 +551,13 @@ function showSlide(){
       h+='<div style="color:#9fb0c3;padding:2vh 0">First exhibition pass coming up…</div>';
     }
     h+='<div style="color:#9fb0c3;margin-top:1.4vh;font-size:clamp(12px,2vw,17px)">'+
-       '90+ machines · karts to rocket cars · daily drop · earn-only coins</div>';
+       '90+ machines · karts to rocket cars · daily drop · coins earn free daily</div>';
   }
   h+='</div>';
   slide.innerHTML=h;
   slide.style.display="flex";
   el("attract-title").textContent="A R C A D E   D R A G   R A C I N G"; /* v231 concept subtitle, logo above carries both turbos */
-  el("attract-sub").textContent="Scan the code or tap anywhere to race free";
+  el("attract-sub").textContent="Scan the code or tap anywhere to race free"; paintCredits();
   lap++;
   later(function(){ if(state!=="off") nextRace(); },SLIDE_MS);
 }

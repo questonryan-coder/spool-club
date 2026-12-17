@@ -1,0 +1,10 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:f++;console.log((c?'PASS':'FAIL'),n)};
+const at=fs.readFileSync('attract.js','utf8'),idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
+ok(sw.includes('spoolclub-v5853'),'v5853 cache');
+ok(idx.includes('attract.js?v=5853'),'cache-bust');
+ok(at.includes('INSERT COIN')&&at.includes('PRESS START'),'arcade attract copy');
+ok(at.includes('FREE PLAY'),'free play explicit');
+ok(at.includes('attract-credits')&&at.includes('spoolclub_coins'),'credits balance existing only');
+ok(!at.includes('earn-only coins'),'stale earn-only copy gone');
+ok(!/buy\.stripe|INSERT COIN · \$/.test(at),'no purchase in attract');
+console.log(p+'/'+(p+f));process.exit(f?1:0);
