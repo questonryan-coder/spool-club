@@ -1,0 +1,10 @@
+const fs=require('fs');let pass=0,fail=0;const ok=(n,c)=>{c?pass++:fail++;console.log((c?'PASS':'FAIL')+' '+n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
+ok('sw v9093',sw.includes('spoolclub-v9093'));
+ok('stale $12 cards price gone',!idx.includes('$12<span'));
+ok('cards redesign honest',idx.includes('redesigned around original crew'));
+ok('no calendar merch copy',!/2027 Calendar|calendar \$30/i.test(idx));
+ok('footer disclaimer',idx.includes('unofficial fan-made'));
+ok('storefront original only',idx.includes('Original twin-turbo gear'));
+ok('wheels v9069 kept',idx.includes('wheels.js?v=9069'));
+console.log(pass+'/'+(pass+fail));process.exit(fail?1:0);
