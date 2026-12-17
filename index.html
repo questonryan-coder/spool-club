@@ -1357,7 +1357,7 @@ body.race-running #drag-popwrap{display:none!important} /* v5949 reaction pop ne
 #attract{background:radial-gradient(ellipse at 50% 0%,#16264c 0%,#070d1d 48%,#02040a 100%)!important} /* v5949 opaque: home never ghosts through attract/slide */
 #attract-slide{background:rgba(3,5,10,.88)!important}
 body:has(#attract[style*="display: block"]) #spool-tut{display:none!important}
-#jumpbar{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+#jumpbar{grid-template-columns:repeat(6,minmax(0,1fr))!important} /* v6645 six combined doors */
 #jumpbar a{font-size:12px!important;min-height:46px!important}
 #modepills a{min-height:58px!important;font-size:clamp(15px,1.6vw,20px)!important;border-width:2px!important}
 body:not([data-arcade-screen="home"]) #streak-bar,body:not([data-arcade-screen="home"]) #recap{display:none!important}
@@ -1431,9 +1431,7 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
 <div style="text-align:right;margin-top:8px"><button type="button" id="install-btn" style="display:none;background:linear-gradient(180deg,#5db1ff,#1663c7);color:#fff;font-weight:700;font-size:13.5px;min-height:44px;padding:6px 14px;border-radius:10px;margin-right:8px">📲 Install the app</button><button type="button" id="mute-btn" aria-label="Toggle sound" style="background:none;color:var(--mut);font-size:13px;min-height:44px;padding:4px 8px"></button></div>
  </header>
 
- <nav id="jumpbar" aria-label="Spool Club mode select"><a class="mode-race" id="mode-race" href="#drag-body" data-goto="home">🏁 RACE</a><a href="#ps-card" data-goto="pink">🩷 CREW BRACKET</a><a href="#garage" data-goto="garage">🚗 GARAGE</a><a href="#drop-card" data-goto="drop">📅 DAILY DROP</a><a href="#cy-card" data-goto="clubhouse">🏁 CLUBHOUSE</a><a href="#clubhouse-store" data-goto="shop">🛍️ SHOP</a><a href="#insert-coin" data-goto="shop">🪙 INSERT COIN</a></nav>
- <div id="modelinks"><a href="#battle" data-goto="games">Battle</a><a href="#heritage-card" data-goto="home" data-scroll="heritage-card">🏮 Heritage Duel</a><a href="#pricestreak-body" data-goto="games">Price Streak</a><a href="#showroom360" data-goto="garage">🔄 360°</a><a href="#pitcrew" data-goto="garage">Pit Crew</a><a href="#vault" data-goto="garage">Vault</a><a href="#crew" data-goto="shop">⭐ Crew</a></div>
-<nav id="modepills" aria-label="Spool Club modes"><a href="#drop-card" data-goto="drop">🌀 Drop</a><a href="#battle" data-goto="games">Battle</a><a class="on" href="#drag-body" data-goto="home">Drag Strip</a><a class="hot" href="#heritage-card" data-goto="home" data-scroll="heritage-card">🏮 Heritage Duel</a></nav>
+ <nav id="jumpbar" aria-label="Spool Club mode select"><a class="mode-race" id="mode-race" href="#drag-body" data-goto="home">🏁 RACE</a><a href="#ps-card" data-goto="pink">🩷 CREW BRACKET</a><a href="#garage" data-goto="garage">🚗 GARAGE</a><a href="#drop-card" data-goto="drop">📅 DAILY DROP</a><a href="#cy-card" data-goto="clubhouse">🏁 CLUBHOUSE</a><a href="#insert-coin" data-goto="shop">🛍️ PRIZE COUNTER</a></nav>
 
  <div class="sec" data-screen="home" id="screen-race">
   <h2>🏁 Drag Strip — real cars, real quarter mile</h2>
@@ -1453,28 +1451,20 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
   <div id="tomorrow-teaser"></div>
  </div>
 
- <div class="sec" data-screen="games">
-  <h2>Head-to-Head — which one do you drive?</h2>
+ <div class="sec" data-screen="clubhouse">
+  <h2>Clubhouse Side Games — Head-to-Head</h2>
   <div class="battle" id="battle"></div>
   <div class="vs" id="battle-note">TAP THE ONE YOU'D DRIVE</div>
- </div>
 
- <div class="sec" data-screen="games">
   <h2>🧠 Paddock Quiz</h2>
   <div class="card"><div style="padding:16px" id="quiz-body"></div></div>
- </div>
 
- <div class="sec" data-screen="games">
   <h2>⚔️ Spec Showdown</h2>
   <div class="card"><div style="padding:16px" id="showdown-body"></div></div>
- </div>
 
- <div class="sec" data-screen="games">
   <h2>💲 Price Streak</h2>
   <div class="card"><div style="padding:16px" id="pricestreak-body"></div></div>
- </div>
 
- <div class="sec" data-screen="clubhouse">
   <nav class="club-doors" aria-label="More from the club family">
    <a href="https://built-to-boost-shop.fourthwall.com/collections/spool-club?utm_source=spoolclub&utm_medium=clubhouse-door" target="_blank" rel="noopener" data-door="built-to-boost"><b>🌀 Built to Boost — Prize Counter</b><span>Original twin-turbo gear, crew designs and the club badge.</span></a>
    <a href="https://bananarcade.com/?utm_source=spoolclub&utm_medium=clubhouse-door" target="_blank" rel="noopener" data-door="banana-arcade"><b>🍌 Banana Arcade</b><span>More arcade cabinets from the same family — free in your browser.</span></a>
@@ -1483,8 +1473,6 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
   <h2>📖 Club Record Book</h2>
   <div id="recordbook"></div>
 
-  <h2>Collection Sets</h2>
-  <div id="sets"></div>
  </div>
 
  <div class="sec" data-screen="garage">
@@ -1496,14 +1484,10 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
   <div id="leaderboard"></div>
   <div id="car-dossier"></div>
   <div id="monster-dossier"></div>
- </div>
-
- <div class="sec" data-screen="garage">
+  <h2>Collection Sets</h2>
+  <div id="sets"></div>
   <h2>🧰 Pit Crew Service Bay</h2>
   <div id="pitcrew"></div>
- </div>
-
- <div class="sec" data-screen="garage">
   <h2>The Vault — second chances</h2>
   <div id="vault"></div>
  </div>
@@ -1529,21 +1513,9 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
    </div>
   </div>
   <p style="color:var(--mut);font-size:12.5px;margin:10px 0 0;text-align:center">Sold by Spool Club (Queston Safety Systems LLC) · secure checkout by Stripe. After paying you return here and the coins drop in — keep this browser's save backed up (cloud sign-in or save code below) so they follow you to every device.</p>
- </div>
 
- <section data-screen="shop" id="top3gear" aria-label="Top 3 gear">
-  <h2>🏁 CLUB FAVORITES</h2>
-  <div class="t3sub" id="t3sub">Tap a card to grab yours</div>
-  <div class="t3grid">
-   <a class="t3card" href="https://built-to-boost-shop.fourthwall.com/products/spool-club-founding-member-tee" target="_blank" rel="noopener"><span class="t3rank">#1</span><img src="merch/founding-member.png" alt="Spool Club Founding Member Tee" loading="lazy"><span class="t3name">Founding Member Tee</span><span class="t3note">Original twin-turbo crest</span><span class="t3price">$40</span></a>
-   <a class="t3card" href="https://built-to-boost-shop.fourthwall.com/products/spool-club-badge-sticker" target="_blank" rel="noopener"><span class="t3rank">#2</span><img src="merch/badge.png" alt="Spool Club Badge Sticker" loading="lazy"><span class="t3name">Club Badge Sticker</span><span class="t3note">Original turbo badge</span><span class="t3price">$10</span></a>
-   <a class="t3card" href="https://built-to-boost-shop.fourthwall.com/collections/spool-club" target="_blank" rel="noopener"><span class="t3rank">#3</span><img src="merch/founding-member.png" alt="Spool Club original gear" loading="lazy"><span class="t3name">Original Club Gear</span><span class="t3note">Generic turbo + crew designs lead</span><span class="t3price">Shop</span></a>
-  </div>
-  <!-- SEASONAL DECEMBER BANNER: retire in January -->
- </section>
-
- <div class="sec" data-screen="shop" id="clubhouse-store">
-  <h2>🛍️ The Clubhouse Store</h2>
+  <div id="clubhouse-store">
+  <h2>🛍️ Prize Counter — Gear</h2>
   <p style="color:var(--mut);font-size:13.5px;margin:0 0 12px">Original Spool Club and generic twin-turbo gear leads the shop. Existing real-car designs are being replaced or paused; the game stays free.</p>
   <div id="merch-giveaway"></div>
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">
@@ -1556,9 +1528,8 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
    <b>See the whole collection →</b>
    <span>Founding Member gear, original Monster-class designs, generic twin-turbo gear and the badge — all at Built to Boost.</span>
   </a>
- </div>
-
- <section data-screen="shop" id="crew" style="max-width:640px;margin:26px auto 0;padding:0 14px">
+  </div>
+  <div id="crew" style="max-width:640px;margin:26px auto 0;padding:0 14px">
   <h2 style="text-align:center;letter-spacing:.14em;font-size:19px;margin:0 0 4px">🏁 JOIN THE CREW</h2>
   <p style="text-align:center;color:var(--muted,#9aa3ad);margin:0 0 14px;font-size:13.5px">Spool Club is free forever. The Crew keeps the lights on — and gets the goods.</p>
   <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
@@ -1581,7 +1552,8 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
    <h3 style="margin:0 0 6px;font-size:15px;letter-spacing:.1em">⭐ SUPPORTERS WALL</h3>
    <p style="font-size:13.5px;color:var(--muted,#9aa3ad);margin:0">Be the first name on this wall.</p>
   </div>
- </section>
+  </div>
+ </div>
 
  <footer data-screen="home">
   <img class="foot-logo" src="art/logo-primary-alpha.webp" alt="Spool Club" loading="lazy">
@@ -4963,16 +4935,16 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="music.js?v=5805"></script>
 <script src="sfx.js?v=5805"></script>
 <script src="device.js?v=5373"></script>
-<script src="store.js?v=6549"></script>
+<script src="store.js?v=6645"></script>
 <script src="panel.js?v=6261"></script>
 <script src="pinkslip.js?v=6261"></script>
 <script src="cycles.js?v=6261"></script>
 <script src="showroom.js?v=6261"></script>
-<script src="qr.js?v=6261"></script><script src="phonejoin.js?v=6261"></script><script src="nav.js?v=6621"></script>
+<script src="qr.js?v=6261"></script><script src="phonejoin.js?v=6261"></script><script src="nav.js?v=6645"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */
 (function(){
 "use strict";
-var TITLES={pink:"\u{1F97D} CREW BRACKET",drop:"\u{1F4C5} DAILY DROP",games:"\u{1F579}\uFE0F SIDE GAMES",garage:"\u{1F697} GARAGE",clubhouse:"\u{1F3C1} CLUBHOUSE",shop:"\u{1F6CD}\uFE0F PRIZE COUNTER"};
+var TITLES={pink:"\u{1F97D} CREW BRACKET",drop:"\u{1F4C5} DAILY DROP",garage:"\u{1F697} GARAGE",clubhouse:"\u{1F3C1} CLUBHOUSE",shop:"\u{1F6CD}\uFE0F PRIZE COUNTER"};
 var current="home";
 var race=document.getElementById("screen-race");
 var ps=document.getElementById("ps-card");
@@ -4988,8 +4960,8 @@ function show(name,push){
  if(name!=="home"&&!TITLES[name])name="home";
  current=name;document.body.setAttribute("data-arcade-screen",name);
  document.querySelectorAll("[data-screen]").forEach(function(el){el.hidden=el.getAttribute("data-screen")!==name;});
- var nav=document.getElementById("jumpbar"),ml=document.getElementById("modelinks");
- if(nav)nav.hidden=name!=="home";if(ml)ml.hidden=name!=="home";
+ var nav=document.getElementById("jumpbar");
+ if(nav)nav.hidden=name!=="home";
  window.scrollTo(0,0);
  if(push){try{history.pushState(null,"",name==="home"?"#race":"#"+name);}catch(e){}}
 }
@@ -4998,7 +4970,7 @@ var orig=Element.prototype.scrollIntoView;
 Element.prototype.scrollIntoView=function(opts){
  var scr=this.closest?this.closest("[data-screen]"):null;
  if(scr&&scr.getAttribute("data-screen")!==current){show(scr.getAttribute("data-screen"),true);return;}
- if((this.id==="jumpbar"||this.id==="modelinks")&&current!=="home"){show("home",true);return;}
+ if(this.id==="jumpbar"&&current!=="home"){show("home",true);return;}
  return orig.call(this,opts);
 };
 function stageRace(){
@@ -5019,7 +4991,7 @@ document.addEventListener("click",function(e){
   if(t2&&t2.closest){var scr=t2.closest("[data-screen]");
    if(scr){e.preventDefault();show(scr.getAttribute("data-screen"),true);}}}
 });
-var map={race:"home",pink:"pink",drop:"drop",games:"games",garage:"garage",clubhouse:"clubhouse",shop:"shop","drag-body":"home","ps-card":"pink","drop-card":"drop","cy-card":"clubhouse","clubhouse-store":"shop","insert-coin":"shop",battle:"games","pricestreak-body":"games",showroom360:"garage",pitcrew:"garage",vault:"garage",crew:"shop"};
+var map={race:"home",pink:"pink",drop:"drop",games:"clubhouse",garage:"garage",clubhouse:"clubhouse",shop:"shop","drag-body":"home","ps-card":"pink","drop-card":"drop","cy-card":"clubhouse","clubhouse-store":"shop","insert-coin":"shop",battle:"clubhouse","pricestreak-body":"clubhouse",showroom360:"garage",pitcrew:"garage",vault:"garage",crew:"shop"};
 if(window.addEventListener)window.addEventListener("popstate",function(){show(map[(location.hash||"").replace("#","")]||"home",false);});
 show(map[(location.hash||"").replace("#","")]||"home",false);
 })();
@@ -5042,5 +5014,5 @@ addEventListener("hashchange",sync);addEventListener("popstate",sync);document.a
 #intro .ui p{font-weight:800;text-shadow:0 2px 10px #000}
 #enter-btn{background:linear-gradient(180deg,#fff3b0,#ffd23f 42%,#ff8a00)!important;color:#241300!important;border:2px solid #fff3b0!important;box-shadow:0 0 28px rgba(255,170,30,.65),0 8px 24px rgba(0,0,0,.7)!important;font-style:italic}
 body.attract-on header,body.attract-on nav,body.attract-on footer{display:none!important}
-</style><style>/* v6141 itch embed nav: sticky menu, side-games art cards, contained plates */.screen-bar{position:sticky!important;top:0;z-index:9000;background:linear-gradient(180deg,rgba(5,8,16,.96),rgba(5,8,16,.88));backdrop-filter:blur(6px);padding:8px 4px;border-bottom:2px solid rgba(255,46,166,.55)}.screen-back{min-height:48px!important;min-width:118px;font-size:17px!important}[data-screen="games"] .sec,[data-screen="games"].sec{border:1px solid rgba(55,200,255,.35);border-radius:16px;background:linear-gradient(160deg,rgba(20,26,44,.92),rgba(7,10,20,.94)),url(art/nightmeet-backdrop-land.webp?v=6261) center 70%/cover;padding:14px;margin:12px 0}.battle button,.battle .card{min-height:118px;background:linear-gradient(180deg,rgba(10,14,26,.72),rgba(10,14,26,.94)),url(art/nightmeet-backdrop-land.webp?v=6261) center 78%/cover!important;border:2px solid rgba(255,210,63,.5)!important;border-radius:14px!important;color:#fff!important}.quiz-opt{min-height:56px!important;background:linear-gradient(90deg,rgba(255,46,166,.18),rgba(55,200,255,.14))!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:12px!important}body.subpage{padding-bottom:24px!important}</style><div id="checkout-loading" hidden role="alertdialog" aria-label="Opening secure checkout"><style>#checkout-loading{position:fixed;inset:0;z-index:21000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(2,4,10,.5),rgba(2,4,10,.92)),url(art/nightmeet-backdrop-land.webp?v=6261) center/cover;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:22px;box-sizing:border-box}#checkout-loading[hidden]{display:none}#checkout-loading img{width:min(460px,84vw)}#checkout-loading .chk{width:min(460px,84vw);height:14px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/28px 14px;border:2px solid #ffd23f}#checkout-loading .bar{width:min(420px,82vw);height:14px;border:2px solid #ff2ea6;border-radius:99px;overflow:hidden;background:rgba(0,0,0,.65)}#checkout-loading .bar i{display:block;height:100%;width:45%;background:linear-gradient(90deg,#ffd23f,#ff2ea6,#37c8ff);animation:bootload 1s ease-in-out infinite alternate}#checkout-loading button{min-height:52px;padding:12px 22px;border-radius:12px;border:2px solid #37c8ff;background:#0a1224;color:#fff;font-weight:900;font-size:16px}</style><img src="art/logo-primary-alpha.webp" alt="Spool Club"><div class="chk"></div><h2 style="margin:0;color:#ffd23f;font-style:italic">INSERT COIN…</h2><div class="bar"><i></i></div><p id="checkout-status" style="font-weight:800;margin:0">Opening secure Stripe checkout…</p><p style="color:#c8d4e6;margin:0">Sold by Spool Club (Queston Safety Systems LLC)<br>After payment you return here and coins drop into your garage.</p><button type="button" id="checkout-cancel">◀ STAY IN THE CLUB</button></div><script>/* v6141 branded checkout loading, clear status, return path */(function(){var ov=document.getElementById("checkout-loading"),st=document.getElementById("checkout-status"),timer=null;document.getElementById("checkout-cancel").onclick=function(){clearTimeout(timer);ov.hidden=true;};document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"]');if(!a)return;e.preventDefault();ov.hidden=false;st.textContent="Opening secure Stripe checkout — "+(a.textContent||"").trim()+"…";timer=setTimeout(function(){st.textContent="Heading to Stripe… you will return to Spool Club after payment.";location.href=a.href;},1100);});var claim=document.getElementById("coin-claim");if(claim&&claim.style.display!=="none"&&claim.textContent){claim.innerHTML+=" <br><a href=\"#drag-body\" data-goto=\"home\" style=\"display:inline-block;margin-top:10px;background:#ffd23f;color:#241300;padding:12px 18px;border-radius:10px;font-weight:900;text-decoration:none\">🏁 BACK TO THE STRIP — RACE</a>";}})();</script></body>
+</style><style>/* v6141 itch embed nav: sticky menu, side-games art cards, contained plates */.screen-bar{position:sticky!important;top:0;z-index:9000;background:linear-gradient(180deg,rgba(5,8,16,.96),rgba(5,8,16,.88));backdrop-filter:blur(6px);padding:8px 4px;border-bottom:2px solid rgba(255,46,166,.55)}.screen-back{min-height:48px!important;min-width:118px;font-size:17px!important}[data-screen="clubhouse"].sec{border:1px solid rgba(55,200,255,.35);border-radius:16px;background:linear-gradient(160deg,rgba(20,26,44,.92),rgba(7,10,20,.94)),url(art/nightmeet-backdrop-land.webp?v=6261) center 70%/cover;padding:14px;margin:12px 0}.battle button,.battle .card{min-height:118px;background:linear-gradient(180deg,rgba(10,14,26,.72),rgba(10,14,26,.94)),url(art/nightmeet-backdrop-land.webp?v=6261) center 78%/cover!important;border:2px solid rgba(255,210,63,.5)!important;border-radius:14px!important;color:#fff!important}.quiz-opt{min-height:56px!important;background:linear-gradient(90deg,rgba(255,46,166,.18),rgba(55,200,255,.14))!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:12px!important}body.subpage{padding-bottom:24px!important}</style><div id="checkout-loading" hidden role="alertdialog" aria-label="Opening secure checkout"><style>#checkout-loading{position:fixed;inset:0;z-index:21000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(2,4,10,.5),rgba(2,4,10,.92)),url(art/nightmeet-backdrop-land.webp?v=6261) center/cover;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:22px;box-sizing:border-box}#checkout-loading[hidden]{display:none}#checkout-loading img{width:min(460px,84vw)}#checkout-loading .chk{width:min(460px,84vw);height:14px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/28px 14px;border:2px solid #ffd23f}#checkout-loading .bar{width:min(420px,82vw);height:14px;border:2px solid #ff2ea6;border-radius:99px;overflow:hidden;background:rgba(0,0,0,.65)}#checkout-loading .bar i{display:block;height:100%;width:45%;background:linear-gradient(90deg,#ffd23f,#ff2ea6,#37c8ff);animation:bootload 1s ease-in-out infinite alternate}#checkout-loading button{min-height:52px;padding:12px 22px;border-radius:12px;border:2px solid #37c8ff;background:#0a1224;color:#fff;font-weight:900;font-size:16px}</style><img src="art/logo-primary-alpha.webp" alt="Spool Club"><div class="chk"></div><h2 style="margin:0;color:#ffd23f;font-style:italic">INSERT COIN…</h2><div class="bar"><i></i></div><p id="checkout-status" style="font-weight:800;margin:0">Opening secure Stripe checkout…</p><p style="color:#c8d4e6;margin:0">Sold by Spool Club (Queston Safety Systems LLC)<br>After payment you return here and coins drop into your garage.</p><button type="button" id="checkout-cancel">◀ STAY IN THE CLUB</button></div><script>/* v6141 branded checkout loading, clear status, return path */(function(){var ov=document.getElementById("checkout-loading"),st=document.getElementById("checkout-status"),timer=null;document.getElementById("checkout-cancel").onclick=function(){clearTimeout(timer);ov.hidden=true;};document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"]');if(!a)return;e.preventDefault();ov.hidden=false;st.textContent="Opening secure Stripe checkout — "+(a.textContent||"").trim()+"…";timer=setTimeout(function(){st.textContent="Heading to Stripe… you will return to Spool Club after payment.";location.href=a.href;},1100);});var claim=document.getElementById("coin-claim");if(claim&&claim.style.display!=="none"&&claim.textContent){claim.innerHTML+=" <br><a href=\"#drag-body\" data-goto=\"home\" style=\"display:inline-block;margin-top:10px;background:#ffd23f;color:#241300;padding:12px 18px;border-radius:10px;font-weight:900;text-decoration:none\">🏁 BACK TO THE STRIP — RACE</a>";}})();</script></body>
 </html>
