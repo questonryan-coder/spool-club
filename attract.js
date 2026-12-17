@@ -159,7 +159,7 @@ function build(){
      machines, INSERT COIN left, proportional four-button deck center,
      Player 2 contained bottom-right. Race/mechanics/save untouched. */
   root.innerHTML=
-    '<video id="attract-video" src="attract.mp4?v=6933" loop playsinline preload="auto" aria-hidden="true"></video>'+
+    '<video id="attract-video" src="attract.mp4?v=6957" loop playsinline preload="auto" aria-hidden="true"></video>'+
     '<canvas id="attract-cv"></canvas>'+
     '<div id="attract-head">'+
       '<div id="attract-logo"><img src="art/logo-primary-alpha.webp" alt="Spool Club"></div>'+
@@ -498,7 +498,7 @@ function drawCinematic(now,lt,beat){ /* v6741 ATTRACT IS 3D HIGH QUALITY: cinema
   if(cv.width!==W*dpr||cv.height!==H*dpr){ cv.width=W*dpr; cv.height=H*dpr; }
   ctx.setTransform(dpr,0,0,dpr,0,0); ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high";
   var land=W>H, horizon=H*(land?0.60:0.54);
-  if(!drawRace._plate){drawRace._plate=new Image();drawRace._plate.src=land?"art/nightmeet-backdrop-land.webp?v=6717":"art/nightmeet-backdrop-port.webp?v=6717";}
+  if(!drawRace._plate){drawRace._plate=new Image();drawRace._plate.src=land?"art/nightmeet-backdrop-land.webp?v=6957":"art/nightmeet-backdrop-port.webp?v=6957";}
   var pl=drawRace._plate, push=REDUCED?1:(1.05+0.07*Math.min(1,lt/8000));
   ctx.fillStyle="#02040a";ctx.fillRect(0,0,W,H);
   if(pl.complete&&pl.naturalWidth){ var dw=W*1.16*push,dh=H*1.10*push;
@@ -630,7 +630,7 @@ function drawRace(now){
   { /* v6717 STORYBOARD PLATE: photographic night meet (sky/skyline/crowd/
        string lights), cropped above its road so lanes stay flat side-profile.
        Slow push-in + tracking parallax = camera, not a slideshow. */
-   if(!drawRace._plate){drawRace._plate=new Image();drawRace._plate.src=land?"art/nightmeet-backdrop-land.webp?v=6717":"art/nightmeet-backdrop-port.webp?v=6717";}
+   if(!drawRace._plate){drawRace._plate=new Image();drawRace._plate.src=land?"art/nightmeet-backdrop-land.webp?v=6957":"art/nightmeet-backdrop-port.webp?v=6957";}
    var _pl=drawRace._plate,_push=REDUCED?1:(1.04+0.05*Math.min(1,lt/8000));
    var _avg0=Math.max(0,Math.min(1,((posAt(race.pA,Math.max(0,((now-race.t0)/1000)*race.scale-2.8)).x)/race.dist)));
    var _pan=REDUCED?0:(-_avg0*W*0.055 - Math.min(1,lt/4000)*W*0.012);

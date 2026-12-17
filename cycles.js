@@ -113,9 +113,9 @@ function hookDial(){
 hookDial(); setTimeout(hookDial,900);
 /* v237 CREW GARAGE — rival dossiers, know who you're racing */
 var CREW=[
- {n:"MIA \u201cBOOST\u201d REYES",img:"art/crew/mia.webp?v=5973",home:"Neon Strip",talk:"Boost is a personality. Mine is louder.",c:"NEON CREW",car:"Boosted street coupe",style:"Leaves HARD, shifts early, lives on the holeshot.",weak:"Beat her reaction and she chases — mistakes follow.",col:"#37e6ff"},
- {n:"DEX \u201cDIAL-IN\u201d PARK",img:"art/crew/dex.webp?v=5973",home:"Dial Strip",talk:"I called my ET. You are already beat.",c:"DIAL SYNDICATE",car:"Bracket-tuned sedan",style:"Runs his number every pass. Ice cold, metronome shifts.",weak:"Run YOUR number cleaner. Dial-In Challenge is his kryptonite.",col:"#ffd23f"},
- {n:"RICKY \u201cKING\u201d VALDEZ",img:"art/crew/ricky.webp?v=5973",home:"King Strip",talk:"Kings do not chase. They collect.",c:"TURBO KING",car:"Crew Bracket legend machine",style:"Full send, late shifts, nitrous like he stole it.",weak:"Perfect shifts + clean launch. He overcooks the top end.",col:"#ff2ea6"}];
+ {n:"MIA \u201cBOOST\u201d REYES",img:"art/crew/mia.webp?v=6957",home:"Neon Strip",talk:"Boost is a personality. Mine is louder.",c:"NEON CREW",car:"Boosted street coupe",style:"Leaves HARD, shifts early, lives on the holeshot.",weak:"Beat her reaction and she chases — mistakes follow.",col:"#37e6ff"},
+ {n:"DEX \u201cDIAL-IN\u201d PARK",img:"art/crew/dex.webp?v=6957",home:"Dial Strip",talk:"I called my ET. You are already beat.",c:"DIAL SYNDICATE",car:"Bracket-tuned sedan",style:"Runs his number every pass. Ice cold, metronome shifts.",weak:"Run YOUR number cleaner. Dial-In Challenge is his kryptonite.",col:"#ffd23f"},
+ {n:"RICKY \u201cKING\u201d VALDEZ",img:"art/crew/ricky.webp?v=6957",home:"King Strip",talk:"Kings do not chase. They collect.",c:"TURBO KING",car:"Crew Bracket legend machine",style:"Full send, late shifts, nitrous like he stole it.",weak:"Perfect shifts + clean launch. He overcooks the top end.",col:"#ff2ea6"}];
 function crewHTML(){
  var ps={}; try{ ps=window.__spoolPinkSlip?window.__spoolPinkSlip.state():{}; }catch(e){}
  var ix=S.crewIx||0, r=CREW[ix%3];

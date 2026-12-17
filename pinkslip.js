@@ -13,13 +13,13 @@ var S=load();
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
 var ROUNDS=[
- {name:"QUARTER FINAL",img:"art/crew/mia.webp?v=5973",home:"NEON STRIP · PINK UNDERGLOW",driver:"MIA “BOOST” REYES",crew:"NEON CREW",style:"All boost, all bravado — sprays early and dares you to follow",weak:"Early spray: stay close, her nitrous coughs mid-track",
+ {name:"QUARTER FINAL",img:"art/crew/mia.webp?v=6957",home:"NEON STRIP · PINK UNDERGLOW",driver:"MIA “BOOST” REYES",crew:"NEON CREW",style:"All boost, all bravado — sprays early and dares you to follow",weak:"Early spray: stay close, her nitrous coughs mid-track",
   taunts:["YOU BRING THAT TO MY TRACK??","BOOST IS A PERSONALITY. MINE'S LOUDER.","CATCH ME IF YOUR TURBOS WAKE UP!"],
   theme:{accent:"#ff2ea6",glow:"rgba(255,46,166,.6)",bpm:134,dress:"pink neon underglow, show-and-go stance judging",sig:"boosted tuner coupe",winMood:"pink trophy confetti",loseMood:"neon flicker, rematch dare"},winLine:"Mia: “Okay. Okay! Run it back sometime, champ.”",loseLine:"Mia: “Told you. My track, my pot.”"},
- {name:"SEMI FINAL",img:"art/crew/dex.webp?v=5973",home:"DIAL STRIP · CYAN DATA GRID",driver:"DEX “DIAL-IN” PARK",crew:"DIAL SYNDICATE",style:"A calculator with a helmet — same ET every pass, ice cold",weak:"Lazy top end: punish his shifts after half-track",
+ {name:"SEMI FINAL",img:"art/crew/dex.webp?v=6957",home:"DIAL STRIP · CYAN DATA GRID",driver:"DEX “DIAL-IN” PARK",crew:"DIAL SYNDICATE",style:"A calculator with a helmet — same ET every pass, ice cold",weak:"Lazy top end: punish his shifts after half-track",
   taunts:["I CALLED MY ET. YOU'RE ALREADY BEAT.","VARIANCE IS FOR OTHER PEOPLE.","MY NUMBER IS PRINTED. YOURS IS A DRAFT."],
   theme:{accent:"#37e6ff",glow:"rgba(55,230,255,.55)",bpm:104,dress:"cyan data-grid banners, precision lighting",sig:"dialed bracket machine",winMood:"cyan trophy scan",loseMood:"model recalibrates"},winLine:"Dex: “...Recalculating. That was not in the model.”",loseLine:"Dex: “As computed. Precisely as computed.”"},
- {name:"THE FINAL",img:"art/crew/ricky.webp?v=5973",home:"KING STRIP · GOLD TROPHY ROW",driver:"RICKY “KING” VALDEZ",crew:"TURBO KING",style:"The king of the bracket — elite tree, no stumbles, full song",weak:"No weakness on paper. Beat him on reaction or don't beat him",
+ {name:"THE FINAL",img:"art/crew/ricky.webp?v=6957",home:"KING STRIP · GOLD TROPHY ROW",driver:"RICKY “KING” VALDEZ",crew:"TURBO KING",style:"The king of the bracket — elite tree, no stumbles, full song",weak:"No weakness on paper. Beat him on reaction or don't beat him",
   taunts:["I'M TAKING THE POT AND YOUR PRIDE!","THREE ROUNDS TO ME. ONE ROUND HOME.","KINGS DON'T CHASE. THEY COLLECT."],
   theme:{accent:"#ffd23f",glow:"rgba(255,210,63,.65)",bpm:122,dress:"gold crown banners, trophy row",sig:"king-spec hero car",winMood:"gold crown trophy",loseMood:"crown stays lit"},winLine:"Ricky: “Take the pot. You earned the crown tonight.”",loseLine:"Ricky: “The bracket stays mine. Come back hungrier.”"}
 ];
