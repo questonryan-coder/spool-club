@@ -1,4 +1,4 @@
-/* v7221 PHONE SCREENS (owner Dec 17: pager over startup — intro is fixed so offsetParent is null, check computed display+rect; brand pill covered logo on phone, hidden (nav already says DRAG STRIP NIGHT); pager clears challenger pill; blank-page guard clamps index to real content bottom; phone header compact). v7077 SECTIONS FILL SCREEN, NO SCROLL (owner Dec 16: "sections should
+/* v7293 pager = one compact UP/DOWN half-button unit (owner Dec 17 showroom shots: two big separate buttons covered the footer). v7221 PHONE SCREENS (owner Dec 17: pager over startup — intro is fixed so offsetParent is null, check computed display+rect; brand pill covered logo on phone, hidden (nav already says DRAG STRIP NIGHT); pager clears challenger pill; blank-page guard clamps index to real content bottom; phone header compact). v7077 SECTIONS FILL SCREEN, NO SCROLL (owner Dec 16: "sections should
    fill a screen and be separated by screen not scroll"; UP/DOWN flips).
    Arcade model: each of the six doors is a full-viewport screen; content
    taller than one screen flips by whole screens (UP/DOWN pager, arrow
@@ -25,13 +25,15 @@ var css=document.createElement("style");css.textContent=
 "@media(prefers-reduced-motion:reduce){.page-track{transition:none}}"+
 ".screen-page .sec{min-height:100%;margin-top:0;padding-top:14px;box-sizing:border-box}"+
 ".screen-page .screen-bar{position:static!important}"+
-"#page-pager{position:fixed;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:9600;display:flex;flex-direction:column;align-items:center;gap:6px}"+
+"#page-pager{position:fixed;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:9600;display:flex;flex-direction:column;align-items:stretch;width:68px;border-radius:16px;overflow:hidden;border:2px solid rgba(255,255,255,.35);box-shadow:0 6px 18px rgba(0,0,0,.6)}"+
 "#page-pager[hidden]{display:none!important}"+
-"#page-pager button{min-width:64px;min-height:48px;padding:8px 10px;border-radius:12px;border:2px solid #37c8ff;background:rgba(10,18,36,.94);color:#fff;font-weight:900;font-size:13px;cursor:pointer;touch-action:manipulation}"+
-"#page-pager button:disabled{opacity:.35;cursor:default}"+
-"#page-count{background:rgba(5,8,16,.9);border:1px solid #ff2ea6;color:#ffd23f;font-weight:900;font-size:12px;letter-spacing:.08em;padding:4px 10px;border-radius:999px}"+
+"#page-pager button{min-height:44px;padding:6px 4px;border:0;color:#fff;font-weight:900;font-size:12.5px;cursor:pointer;touch-action:manipulation}"+
+"#page-up{background:radial-gradient(circle at 50% 0%,#aee6ff,#0e7fd6 75%);text-shadow:0 0 8px #37c8ff}"+
+"#page-down{background:radial-gradient(circle at 50% 100%,#ffb3e2,#c2188f 75%);text-shadow:0 0 8px #ff2ea6}"+
+"#page-pager button:disabled{opacity:.38;cursor:default}"+
+"#page-count{background:rgba(5,8,16,.96);color:#ffd23f;font-weight:900;font-size:11px;letter-spacing:.08em;padding:2px 0;text-align:center;border-top:2px solid rgba(255,255,255,.85);border-bottom:2px solid rgba(255,255,255,.85)}"+
 "body.race-live #page-pager,body.race-fs #page-pager,body.attract-on #page-pager,body.initials-open #page-pager{display:none!important}"+
-"@media(max-width:640px){#brand-night{display:none!important}header .tag{display:none!important}header .logo img{max-height:10dvh}#page-pager{bottom:calc(74px + env(safe-area-inset-bottom));right:8px}#page-pager button{min-width:56px;min-height:44px}#fs-exit,#result-exit{max-width:calc(100vw - 28px)!important;margin-right:12px!important;box-sizing:border-box!important}}";
+"@media(max-width:640px){#brand-night{display:none!important}header .tag{display:none!important}header .logo img{max-height:10dvh}#page-pager{bottom:calc(74px + env(safe-area-inset-bottom));right:8px;width:62px}#page-pager button{min-height:42px}#fs-exit,#result-exit{max-width:calc(100vw - 28px)!important;margin-right:12px!important;box-sizing:border-box!important}}";
 document.head.appendChild(css);
 
 /* Build stage: group every [data-screen] element by door, in DOM order. */
@@ -45,7 +47,7 @@ wrap.querySelectorAll("[data-screen]").forEach(function(el){
   var page=document.createElement("div");page.className="screen-page";page.setAttribute("data-page-screen",name);
   var track=document.createElement("div");track.className="page-track";
   page.appendChild(track);stage.appendChild(page);
-  pages[name]={page:page,track:track,index:0,count:1};
+  pages[name]={page:page,track:track,index:0,count:1,shift:0,content:0};
   order.push(name);
  }
  pages[name].track.appendChild(el);
@@ -69,7 +71,7 @@ function measure(p){
  var h=stage.clientHeight||1;
  var bottom=0;for(var i=0;i<p.track.children.length;i++){var c=p.track.children[i];bottom=Math.max(bottom,c.offsetTop+c.offsetHeight);}
  var content=Math.min(p.track.scrollHeight,bottom>0?bottom:p.track.scrollHeight);
- p.count=Math.max(1,Math.ceil(content/h-0.02)); /* v7221 never flip past real content into a blank screen */
+ p.content=content; p.count=Math.max(1,Math.ceil(content/h-0.02)); /* v7221 never flip past real content into a blank screen */
  if(p.index>p.count-1)p.index=p.count-1;
  if(p.index<0)p.index=0;
 }
@@ -81,7 +83,7 @@ function apply(){
   p.page.hidden=!on;
   if(on){
    measure(p);
-   p.track.style.transform=(racing()||p.index===0)?"none":"translateY("+(-p.index*stage.clientHeight)+"px)";
+   var off=p.index*stage.clientHeight+(p.shift||0); p.track.style.transform=(racing()||off===0)?"none":"translateY("+(-off)+"px)";
   }
  });
  var p=pages[name];
@@ -98,7 +100,7 @@ function flip(d){
  var p=pages[cur()];if(!p)return;
  measure(p);
  var next=Math.min(p.count-1,Math.max(0,p.index+d));
- if(next!==p.index){p.index=next;apply();}
+ if(next!==p.index){p.index=next;p.shift=0;apply();}
 }
 upBtn.onclick=function(){flip(-1);};
 downBtn.onclick=function(){flip(1);};
@@ -143,6 +145,11 @@ Element.prototype.scrollIntoView=function(opts){
   var h=stage.clientHeight||1,top=0,n=this;
   while(n&&n!==p.track&&n!==stage){top+=n.offsetTop||0;n=n.offsetParent;}
   p.index=Math.min(p.count-1,Math.max(0,Math.floor(top/h)));
+  /* v7293 center the target in its page so a card taller than the
+     remaining page space (360 showroom) lands whole, not split */
+  var th=this.offsetHeight||0, want=top-Math.max(0,(h-th)/2);
+  var maxOff=Math.max(0,(p.content||0)-h);
+  p.shift=Math.max(0,Math.min(h*0.92,Math.min(want,maxOff)-p.index*h));
   apply();return;
  }
  if(!scr)return origSIV.call(this,opts);
