@@ -1,0 +1,15 @@
+const fs=require('fs');let pass=0,fail=0;const ok=(n,c)=>{c?pass++:fail++;console.log((c?'PASS':'FAIL')+' '+n)};
+const idx=fs.readFileSync('index.html','utf8'),j=fs.readFileSync('juice.js','utf8'),ca=fs.readFileSync('cars.js','utf8'),at=fs.readFileSync('attract.js','utf8'),sw=fs.readFileSync('sw.js','utf8');
+ok('juice v9021',idx.includes('juice.js?v=9021'));ok('sw v9021',sw.includes('spoolclub-v9021'));
+ok('skyline 0.1x',idx.includes('px*1.3'));ok('crowd 0.4x',idx.includes('px*5.2'));
+ok('foreground 1.4x',j.includes('px*18.2'));ok('fg cones/posts',j.includes('foreground:function'));
+ok('heat haze staging',j.includes('heat haze'));ok('strobe 1/8',j.includes('dist*0.5'));
+ok('150 streaks',j.includes('mph>=150'));ok('cutin crew',j.includes('MIA')&&j.includes('RICKY'));
+ok('lead change',j.includes('lead-you')&&j.includes('lead-riv'));
+ok('perfect cutin wired',idx.includes('cutin("perfect"'));
+ok('env wired',idx.includes('v9021 stage2 env'));
+ok('roadster renamed',ca.includes('name:"Orbital Roadster"'));
+ok('no white tesla display',!idx.includes('WHITE TESLA')&&!at.includes('WHITE TESLA')&&!ca.includes('White Tesla'));
+ok('specs honest kept',ca.includes('manufacturer-claimed concept targets'));
+ok('juice locked hitstop',j.includes('perfect?46:36'));ok('reduced respect',j.includes('prefers-reduced-motion'));
+console.log(pass+'/'+(pass+fail));process.exit(fail?1:0);

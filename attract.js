@@ -20,7 +20,7 @@ var DIST_LAB = {"8":"1/8 MILE","4":"1/4 MILE","2":"1/2 MILE","1":"1 MILE"};
 
 // Exhibition card — every class gets its moment. ids must exist in cars.js.
 var CARD = [ /* v6741 two coolest cars only: white Tesla (drivable/winnable, ground) vs Jesko V4-E */
-  {a:"roadster2", b:"jeskov4e", d:"4", title:"WHITE TESLA vs JESKO V4-E", sub:"The two coolest cars in the club, quarter mile"}
+  {a:"roadster2", b:"jeskov4e", d:"4", title:"ORBITAL ROADSTER vs JESKO V4-E", sub:"The two coolest cars in the club, quarter mile"}
 ];
 
 function esc(s){ return String(s==null?"":s).replace(/[&<>\"']/g,function(ch){
@@ -567,7 +567,7 @@ function drawCinematic(now,lt,beat){ /* v6741 ATTRACT IS 3D HIGH QUALITY: cinema
   if(beat===1){ ctx.save();ctx.textAlign="center";
     ctx.font="900 italic "+Math.max(14,Math.min(24,W*0.018))+"px system-ui";
     ctx.shadowBlur=14;ctx.shadowColor="rgba(255,190,80,.9)";ctx.fillStyle="#fff3d6";
-    ctx.fillText("WHITE TESLA — DRIVABLE · WINNABLE · FLIES ON BLUE JETS",W*(land?0.27:0.5),H*(land?0.945:0.885));ctx.restore(); }
+    ctx.fillText("ORBITAL ROADSTER — DRIVABLE · WINNABLE · FLIES ON BLUE JETS",W*(land?0.27:0.5),H*(land?0.945:0.885));ctx.restore(); }
   if(beat===2){ /* tree right, ambers then green, timer */
     var tx=W*0.92,tsp=Math.max(18,Math.min(30,H*0.04)),br=tsp*0.44,ty=H*0.34;
     ctx.fillStyle="#11151f";ctx.fillRect(tx-6,ty-8,12,H*0.52);
@@ -762,7 +762,7 @@ function drawRace(now){
       if(!_comp){ctx.save();ctx.shadowColor="rgba(0,0,0,.8)";ctx.shadowBlur=14;
       ctx.drawImage(im,x,base-ih,cw,ih);ctx.restore();}} /* v6405 baked whole tire+rim, no overlay */
     /* v6261 lane nameplate: white Tesla = ground roster only, labeled */
-    {var _lab=L.car.id==="roadster2"?"WHITE TESLA · DRIVABLE · WINNABLE":L.car.name.toUpperCase();
+    {var _lab=L.car.id==="roadster2"?"ORBITAL ROADSTER · DRIVABLE · WINNABLE":L.car.name.toUpperCase();
      ctx.save();ctx.font="900 "+Math.max(12,Math.min(19,W*0.013))+"px system-ui";
      var _lw=Math.min(cw*0.86,ctx.measureText(_lab).width+96);
      ctx.fillStyle="rgba(5,8,16,.88)";ctx.strokeStyle=L.lane?"rgba(255,150,45,.9)":"rgba(140,200,255,.9)";ctx.lineWidth=2;
