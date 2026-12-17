@@ -1271,6 +1271,21 @@ body.race-fs.race-result #drag-body>#drag-msg,body.race-fs.race-done #drag-body>
 .first-race-note{background:rgba(7,19,12,.82)!important}
 #coin-claim{background:rgba(13,43,24,.82)!important}
 .ps-tunebar{background:rgba(28,36,49,.62)!important}
+/* v5637 actual portrait gameplay composition + overlap kills (owner target): ticker below plates, exit off plate, dash/rpm/msg reserved rows, big lit tree, full-bleed home logo */
+body.race-live #drag-call,body.race-fs #drag-body>#drag-call,body.race-fs.race-live #drag-body>#drag-call{top:calc(env(safe-area-inset-top,0px) + 88px)!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(88%,560px)!important;max-width:min(88%,560px)!important;min-height:0!important;margin:0!important;padding:3px 12px!important;font-size:11.5px!important;line-height:1.25!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;background:rgba(5,8,14,.62)!important;border:1px solid rgba(255,210,63,.35)!important;border-radius:999px!important;z-index:11!important;pointer-events:none!important}
+@media(orientation:landscape){body.race-live #drag-call,body.race-fs #drag-body>#drag-call{top:calc(env(safe-area-inset-top,0px) + clamp(92px,19dvh,138px))!important;width:min(56%,560px)!important;max-width:min(56%,560px)!important}}
+body.race-live:not(.race-result) #drag-msg,body.race-fs:not(.race-result):not(.race-done) #drag-body>#drag-msg{display:none!important} /* v5637 launch/shift copy never over dash; pop+rpmlab+result carry it */
+body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{left:10px!important;right:10px!important;width:auto!important;max-width:none!important;bottom:calc(var(--cab-h,150px) + 58px)!important}
+body.race-live .rpmwrap,body.race-fs #drag-body>.rpmwrap{left:10px!important;right:10px!important;width:auto!important;bottom:calc(var(--cab-h,150px) + 6px)!important;margin:0!important}
+body.race-live .rpmwrap>div:last-child,body.race-fs .rpmwrap>div:last-child{position:absolute!important;left:0!important;right:0!important;bottom:14px!important;margin:0!important;font-size:10px!important;line-height:1.2!important;text-align:center!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+body.race-fs #drag-body>#fs-exit{grid-area:auto!important;top:56%!important;bottom:auto!important;right:6px!important;left:auto!important;transform:translateY(-50%)!important;opacity:.48!important;z-index:13!important} /* v5637 EXIT off Lane 2 plate, right-edge ghost */
+.dragpop{top:29%!important;left:34%!important;width:52%!important;max-width:52%!important;font-size:clamp(14px,3vw,20px)!important} /* v5637 pops in sky band, never tree/plates/cars */
+@media(orientation:portrait){.dragpop{top:29%!important}}
+#drag-scene>div:has(>#dt1){left:64%!important;top:38%!important;transform:translateX(-50%) scale(1.18)!important;background:rgba(5,8,14,.55)!important;border:1px solid rgba(255,210,63,.25)!important;border-radius:10px!important;padding:4px 5px 0!important;z-index:8!important} /* v5637 big lit tree, target divider */
+@media(orientation:portrait){#drag-scene>div:has(>#dt1){left:66%!important;top:36%!important;transform:translateX(-50%) scale(1.08)!important}}
+@media(orientation:portrait){header .logo img,#intro img{width:100dvw!important;mix-blend-mode:screen!important;max-width:none!important;margin-left:calc(50% - 50dvw)!important}header{padding-top:0!important}#modelinks{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;justify-content:flex-start!important;opacity:.78}#modelinks a{flex:none!important;min-height:36px!important}}
+#cab-panel{background:repeating-linear-gradient(45deg,rgba(255,255,255,.045) 0 5px,transparent 5px 10px),repeating-linear-gradient(-45deg,rgba(255,255,255,.035) 0 5px,transparent 5px 10px),linear-gradient(180deg,rgba(34,40,54,.94),rgba(10,13,20,.96))!important;border-top:3px solid #c9d4e2!important} /* v5637 chrome/carbon deck */
+.cab-btn{box-shadow:0 0 0 4px #05070a,0 0 0 7px #d7e1ee,0 0 0 10px #39445c,0 12px 24px rgba(0,0,0,.7),inset 0 -10px 14px rgba(0,0,0,.4),inset 0 8px 12px rgba(255,255,255,.55)!important}
 </style></head>
 <body>
 <a class="skip-link" href="#drop-card" data-goto="drop">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
@@ -2506,7 +2521,7 @@ body.race-fs.race-result #drag-body>#drag-msg,body.race-fs.race-done #drag-body>
   }
   function setGearUI(n,total){ /* v205 one source: tach center + dash both show gear */
    var tg=el("tach-gear"); if(tg) tg.textContent=(n>0?String(n):"\u2014");
-   var g=el("drag-gear"); if(g) g.textContent=(n>0?("GEAR "+n+" / "+total):"\u2014");
+   var g=el("drag-gear"); if(g) g.textContent=(n>0?(n+" / "+total):"\u2014") /* v5637 gear value only, no GEAR-over-GEAR stack */;
   }
   // v9 camera: your car holds frame, the world rushes past.
   function camPlace(){ /* v208 legacy DOM car/board placement deleted: canvas rear-chase owns scene */ }
@@ -2686,7 +2701,7 @@ body.race-fs.race-result #drag-body>#drag-msg,body.race-fs.race-done #drag-body>
     g.fillStyle="rgba(5,10,20,.92)"; var _par1=-((px*2.2)%180);
     for(var _bx=_par1-180;_bx<W+180;_bx+=180){g.fillStyle="rgba(5,10,20,.92)";g.fillRect(_bx,_crowdTop-18,54,20);g.fillRect(_bx+66,_crowdTop-30,34,32);g.fillRect(_bx+112,_crowdTop-12,46,14);for(var _wn=0;_wn<14;_wn++){var _wx=_bx+4+((_wn*37)%150),_wy=_crowdTop-26+((_wn*13)%22);g.fillStyle=_wn%4?"rgba(255,214,120,.75)":"rgba(140,220,255,.8)";g.globalAlpha=.35+.55*Math.abs(Math.sin(_wn*3.1+_bx));g.fillRect(_wx,_wy,2.2,2.8);}g.globalAlpha=1;} /* v4389 skyline lit windows, target city */
     /* v4221 night-meet neon turbo sign + string lights (ultimate target) */
-    {var _nx=W*.90,_ny=_crowdTop-H*.075,_nr=Math.max(11,H*.052);g.save();var _nhg=g.createRadialGradient(_nx,_ny,1,_nx,_ny,_nr*2.1);_nhg.addColorStop(0,"rgba(255,46,166,.28)");_nhg.addColorStop(.55,"rgba(55,200,255,.14)");_nhg.addColorStop(1,"rgba(55,200,255,0)");g.fillStyle=_nhg;g.beginPath();g.arc(_nx,_ny,_nr*2.1,0,7);g.fill(); /* v4389 neon sign halo radial */g.strokeStyle="rgba(55,200,255,.95)";g.lineWidth=2.2;g.beginPath();g.arc(_nx,_ny,_nr,0,7);g.stroke();g.strokeStyle="rgba(255,46,166,.95)";g.beginPath();g.arc(_nx,_ny,_nr*.62,0,7);g.stroke();for(var _tb=0;_tb<6;_tb++){var _ta=_tb*Math.PI/3+tsec*.8;g.strokeStyle="rgba(210,238,255,.9)";g.lineWidth=1.6;g.beginPath();g.moveTo(_nx+Math.cos(_ta)*_nr*.18,_ny+Math.sin(_ta)*_nr*.18);g.lineTo(_nx+Math.cos(_ta+.7)*_nr*.58,_ny+Math.sin(_ta+.7)*_nr*.58);g.stroke();}
+    {var _nx=W*.075,_ny=_barY-H*.052,_nr=Math.max(10,H*.034); /* v5637 neon turbo left skyline, clear of Lane 2 plate/MPH */g.save();var _nhg=g.createRadialGradient(_nx,_ny,1,_nx,_ny,_nr*2.1);_nhg.addColorStop(0,"rgba(255,46,166,.28)");_nhg.addColorStop(.55,"rgba(55,200,255,.14)");_nhg.addColorStop(1,"rgba(55,200,255,0)");g.fillStyle=_nhg;g.beginPath();g.arc(_nx,_ny,_nr*2.1,0,7);g.fill(); /* v4389 neon sign halo radial */g.strokeStyle="rgba(55,200,255,.95)";g.lineWidth=2.2;g.beginPath();g.arc(_nx,_ny,_nr,0,7);g.stroke();g.strokeStyle="rgba(255,46,166,.95)";g.beginPath();g.arc(_nx,_ny,_nr*.62,0,7);g.stroke();for(var _tb=0;_tb<6;_tb++){var _ta=_tb*Math.PI/3+tsec*.8;g.strokeStyle="rgba(210,238,255,.9)";g.lineWidth=1.6;g.beginPath();g.moveTo(_nx+Math.cos(_ta)*_nr*.18,_ny+Math.sin(_ta)*_nr*.18);g.lineTo(_nx+Math.cos(_ta+.7)*_nr*.58,_ny+Math.sin(_ta+.7)*_nr*.58);g.stroke();}
      g.strokeStyle="rgba(255,210,63,.55)";g.lineWidth=1;for(var _sl=0;_sl<3;_sl++){g.beginPath();for(var _sx2=0;_sx2<=W;_sx2+=24){var _sy2=_crowdTop-H*.085+_sl*7+Math.sin(_sx2/W*Math.PI*3+_sl)*4;_sx2?g.lineTo(_sx2,_sy2):g.moveTo(_sx2,_sy2);}g.stroke();for(var _sb2=12;_sb2<W;_sb2+=36){var _sby=_crowdTop-H*.085+_sl*7+Math.sin(_sb2/W*Math.PI*3+_sl)*4+3;var _sbc=["255,210,63","255,46,166","55,200,255"][(_sb2/36+_sl)%3|0],_sbg=g.createRadialGradient(_sb2,_sby,0,_sb2,_sby,5);_sbg.addColorStop(0,"rgba("+_sbc+",.95)");_sbg.addColorStop(.35,"rgba("+_sbc+",.45)");_sbg.addColorStop(1,"rgba("+_sbc+",0)");g.fillStyle=_sbg;g.beginPath();g.arc(_sb2,_sby,5,0,7);g.fill(); /* v4389 string bulb radial glow */}}g.restore();}
     // grandstand crowd full width
     g.fillStyle="#0a0f1c"; g.fillRect(0,_crowdTop,W,_barY-_crowdTop);
@@ -2921,7 +2936,7 @@ body.race-fs.race-result #drag-body>#drag-msg,body.race-fs.race-done #drag-body>
     _plate(W-_pw-6,true,"LANE 2",rival,_plateET(R),_plateMPH(R,(R?R.v*2.23694:0)),"#ff7a3c","#c33d12",rx/DIST);
     if(false) /* v4053 center logo deleted in race: marquee+panel carry brand, plates own top */{g.save();g.textAlign="center";/* v3421 no shadowBlur in race draw */ /* v3421 center logo yields to bracket banner */
      if(window.SpoolLogo)SpoolLogo.draw(g,W/2,40,Math.min(44,W*.046),{slashes:true});g.shadowBlur=0;g.font="800 8px system-ui,sans-serif";g.fillStyle="#c8d4e6";g.fillText("A R C A D E   D R A G   R A C I N G",W/2,56);g.restore();g.textAlign="left";}
-    if(reactMs>=0&&(!racingNow||simT<3.6)){g.save();g.globalAlpha=racingNow?Math.max(0,Math.min(1,(3.6-simT)/0.9)):1; /* v4557 reaction fades once read, nothing blocks */g.font="italic 900 13px system-ui,sans-serif";var _rt="REACTION "+(reactMs/1000).toFixed(3).replace(/^0/,""),_rw=g.measureText(_rt).width+22,_ry=6+_ph+24; /* v3469 reaction under lane plate, clear of 1/8 marker/progress */g.fillStyle="rgba(5,8,14,.45)";g.beginPath();g.rect(10,_ry-14,_rw,19); /* v4485 reaction translucent edge */g.fill();g.strokeStyle="#37c8ff";g.lineWidth=1.6;g.stroke();g.fillStyle="#eef3fb";g.fillText(_rt,21,_ry);g.restore();} /* v227 reaction pill clear */
+    if(reactMs>=0&&!racingNow){g.save();g.globalAlpha=1; /* v5637 reaction hard-off during pass, never covers tree/cars/lanes */g.font="italic 900 13px system-ui,sans-serif";var _rt="REACTION "+(reactMs/1000).toFixed(3).replace(/^0/,""),_rw=g.measureText(_rt).width+22,_ry=6+_ph+24; /* v3469 reaction under lane plate, clear of 1/8 marker/progress */g.fillStyle="rgba(5,8,14,.45)";g.beginPath();g.rect(10,_ry-14,_rw,19); /* v4485 reaction translucent edge */g.fill();g.strokeStyle="#37c8ff";g.lineWidth=1.6;g.stroke();g.fillStyle="#eef3fb";g.fillText(_rt,21,_ry);g.restore();} /* v227 reaction pill clear */
     return;
    }
    // sky: dusk, or full night under the floodlights (Phase 2 night track)
@@ -3394,7 +3409,7 @@ body.race-fs.race-result #drag-body>#drag-msg,body.race-fs.race-done #drag-body>
      if(window.SpoolLogo)SpoolLogo.draw(g,W/2,40,Math.min(44,W*0.046),{slashes:true}); /* v231 concept center logo */
      g.shadowBlur=0; g.font="800 8px system-ui,sans-serif"; g.fillStyle="#c8d4e6";
      g.fillText("A R C A D E   D R A G   R A C I N G",W/2,56); g.restore(); g.textAlign="left"; }
-    if(reactMs>=0&&(!racingNow||simT<3.6)){ g.save(); g.globalAlpha=racingNow?Math.max(0,Math.min(1,(3.6-simT)/0.9)):1; /* v4557 reaction fades */ g.fillStyle="#eef3fb"; g.font="900 11px system-ui,sans-serif";
+    if(reactMs>=0&&!racingNow){ g.save(); g.globalAlpha=1; /* v5637 reaction hard-off during pass (rear) */ g.fillStyle="#eef3fb"; g.font="900 11px system-ui,sans-serif";
      /* v3421 no shadowBlur in race draw */ g.font="italic 900 12px /* i87 reaction shadow perf */ system-ui,sans-serif"; var _ry=6+_ph+24; /* c18 reaction v3469 under plate, clear of markers */ /* v212 reaction above dash band */ g.fillText("REACTION "+(reactMs/1000).toFixed(3).replace(/^0/,""),14,_ry); g.fillRect(14,_ry+4,86,1.6); /* v210 reaction clear of dash band */ /* v208 target reaction bottom-left */ g.restore(); }
    }
   }
@@ -4766,14 +4781,14 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="leaderboard.js?v=5565"></script>
 <script src="attract.js?v=5109"></script>
 <script src="polish.js?v=5373"></script>
-<script src="racefs.js?v=5349"></script>
+<script src="racefs.js?v=5637"></script>
 <script src="xbox.js?v=5445"></script>
 <script src="music.js?v=4989"></script>
 <script src="sfx.js?v=289"></script>
 <script src="device.js?v=5373"></script>
 <script src="store.js?v=5109"></script>
 <script src="panel.js?v=5373"></script>
-<script src="pinkslip.js?v=5565"></script>
+<script src="pinkslip.js?v=5637"></script>
 <script src="cycles.js?v=5517"></script>
 <script src="showroom.js?v=5493"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */

@@ -793,3 +793,21 @@ surfaces translucent .82. Art audit honest: small badges/
 trade dress remain in some front/rear art; not zero-risk,
 no own-all-rights claim. Test diag/test-v5589.js. Still
 not 5/5; screenshots gated, owner phone verdict governs.
+
+v5637 overlap kills + actual portrait gameplay composition:
+reaction pill hard-off during pass both views (never covers
+tree/cars/lanes); rival taunt/announcer one-line ticker below
+lane plates; drag pops sky band left of tree; EXIT RACE
+right-edge ghost between lanes, off Lane 2 plate; neon turbo
+sign left above barrier, clear of Lane 2 MPH; launch/shift
+copy reserved row below dash, msg hard-off staging/pass;
+gear value only (no GEAR-over-GEAR); bigger lit tree housing
+staging, ghost racing retained; Crew Bracket card contained
+(bubble/portrait/tuning), staging soul below plates; chrome/
+carbon deck; portrait logo full-bleed screen-blend, mode
+links one demoted row. Local portrait capture-compare:
+plates/ticker/tree/cars/dash/launch row/deck composed, no
+plate/dash/tree overlap; still not target 5/5 (scene soul,
+crowd/skyline density, wet asphalt, exhaust scale, home
+four-pill hierarchy owed). Test diag/test-v5637.js 14/14.
+Screenshots gated, owner phone verdict governs.
