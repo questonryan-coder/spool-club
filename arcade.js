@@ -23,7 +23,7 @@ var css=[
 "#arcade-chant.on{opacity:1;animation:arcChant .34s ease-in-out 6 alternate}",
 "@keyframes arcChant{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.08)}}",
 "#arcade-ceremony{position:fixed;inset:0;z-index:220;display:flex;align-items:center;justify-content:center;background:rgba(3,5,10,.38) /* v5061 ceremony backdrop translucent slim, result strip shows through */;padding:10px}",
-".arc-card{background:linear-gradient(180deg,rgba(20,27,42,.82),rgba(10,14,22,.78)) /* v5061 ceremony card translucent slim */;border:3px solid #f5c542;border-radius:20px;box-shadow:0 0 24px rgba(245,197,66,.32),inset 0 1px 0 rgba(255,255,255,.2);padding:16px 18px;text-align:center;max-width:min(460px,94vw);max-height:calc(100dvh - 20px);overflow:auto;color:#e8ecf1}",
+".arc-card{background:linear-gradient(180deg,rgba(20,27,42,.82),rgba(10,14,22,.78)) /* v5061 ceremony card translucent slim */;border:3px solid #f5c542;border-radius:20px;box-shadow:0 0 24px rgba(245,197,66,.32),inset 0 1px 0 rgba(255,255,255,.2);padding:16px 18px;text-align:center;max-width:min(460px,94vw);max-height:calc(100dvh - 20px);overflow:hidden;color:#e8ecf1}",
 ".arc-title{font-weight:900;font-style:italic;font-size:clamp(24px,6vw,34px);color:#ffd23f;text-shadow:0 3px 0 #7a3c00,0 0 24px rgba(255,160,0,.7);letter-spacing:.03em}",
 ".arc-sub{color:#9fb0c3;font-size:14px;margin:6px 0 14px}",
 ".arc-slots{display:flex;gap:14px;justify-content:center;margin:8px 0 16px}",
@@ -36,6 +36,7 @@ var css=[
 ".arc-table{margin:14px auto 4px;max-width:340px;text-align:left;font-size:15px}",
 ".arc-table div{display:flex;justify-content:space-between;gap:10px;padding:4px 2px;border-top:1px solid #1c2431}",
 "@media(prefers-reduced-motion:reduce){#arcade-fire.on,#arcade-combo.pop,#arcade-chant.on{animation:none}}",
+"@media(max-height:560px){.arc-letter{font-size:34px;width:54px;height:52px;line-height:52px}.arc-arrow{min-height:40px}.arc-title{font-size:22px}.arc-slots{margin:4px 0 8px}.arc-table{display:none}}",
 "body.reduced-motion #arcade-fire.on,body.reduced-motion #arcade-combo.pop,body.reduced-motion #arcade-chant.on{animation:none}",
 "#arcade-continue{border-color:var(--crew-accent,#f5c542)!important;box-shadow:0 0 18px var(--crew-glow,transparent)}",
 "body.race-live #arcade-fire,body.race-live #arcade-chant{display:none!important} /* v3421 one banner at a time */",
@@ -58,14 +59,14 @@ var fireEl=pill("arcade-fire"), comboEl=pill("arcade-combo"), chantEl=pill("arca
 var comboTimer=0, chantAt=0;
 
 function paintFire(){
- if(S.winStreak>=2){ fireEl.textContent="🔥 WIN STREAK ×"+S.winStreak; fireEl.classList.add("on"); }
+ if(S.winStreak>=2){ fireEl.textContent="WIN STREAK ×"+S.winStreak; fireEl.classList.add("on"); }
  else fireEl.classList.remove("on");
  document.body.classList.toggle("spool-on-fire",S.winStreak>=3);
 }
 function combo(n){
  n=n|0;
  if(n>S.comboBest){ S.comboBest=n; save(); }
- if(n>=2){ comboEl.textContent="✨ PERFECT COMBO ×"+n; comboEl.classList.add("on");
+ if(n>=2){ comboEl.textContent="PERFECT COMBO ×"+n; comboEl.classList.add("on");
   comboEl.classList.remove("pop"); void comboEl.offsetWidth; comboEl.classList.add("pop");
   clearTimeout(comboTimer); comboTimer=setTimeout(function(){ comboEl.classList.remove("on"); },2600);
  } else comboEl.classList.remove("on");
@@ -73,7 +74,7 @@ function combo(n){
 }
 function chant(why){
  var now=Date.now(); if(now-chantAt<8000) return false; chantAt=now;
- chantEl.textContent="📣 SPOOL! SPOOL! SPOOL!";
+ chantEl.textContent="SPOOL! SPOOL! SPOOL!";
  chantEl.classList.remove("on"); void chantEl.offsetWidth; chantEl.classList.add("on");
  setTimeout(function(){ chantEl.classList.remove("on"); },2400);
  try{ if(window.__spoolSfx&&window.__spoolSfx.crowdChant) window.__spoolSfx.crowdChant(why==="win"?1:0.7); }catch(e){}
@@ -91,7 +92,7 @@ function taunt(rivalName){
  for(var i=0;i<name.length;i++) h=(h*31+name.charCodeAt(i))>>>0;
  var voice=VOICES[h%VOICES.length];
  var ix=(S.tauntIx=(S.tauntIx||0)+1); save();
- return "😤 "+name.toUpperCase()+" "+voice[ix%voice.length];
+ return name.toUpperCase()+" "+voice[ix%voice.length];
 }
 
 /* v4053 characters: every rival car has a driver persona — title,
@@ -114,7 +115,7 @@ function character(name){
 }
 function verdict(name,playerWon){
  var c=character(name);
- return "<br><span style='font-size:13.5px'>🎭 <b>"+esc(c.name.toUpperCase())+" · "+c.title+"</b> — "+esc(playerWon?c.loseLine:c.winLine)+"</span>";
+ return "<br><span style='font-size:13.5px'><b>"+esc(c.name.toUpperCase())+" · "+c.title+"</b> — "+esc(playerWon?c.loseLine:c.winLine)+"</span>";
 }
 
 /* v4053 SPOOL CREW — original rival stable (no borrowed IP): six crew
@@ -139,9 +140,9 @@ function crewRecord(name,playerWon){
  var m=crewFor(name); if(!S.crew||typeof S.crew!=="object")S.crew={};
  var r=S.crew[m.nick]||{w:0,l:0}; if(playerWon)r.w++;else r.l++; S.crew[m.nick]=r;
  var extra="";
- if(S.callout===m.nick){ S.callout=""; if(playerWon){ S.calloutWins=(S.calloutWins||0)+1; var _paid=false; try{ _paid=!!(window.__spoolCoins&&window.__spoolCoins.add(25)); }catch(e){} extra=" · 📣 <b>CALLED OUT AND DELIVERED!</b> Callout wins ×"+S.calloutWins+(_paid?" · <b>+25 coins</b> from the crew pot":""); } else extra=" · 📣 Callout answered — "+m.nick+" keeps the receipt. Call them out again."; }
+ if(S.callout===m.nick){ S.callout=""; if(playerWon){ S.calloutWins=(S.calloutWins||0)+1; var _paid=false; try{ _paid=!!(window.__spoolCoins&&window.__spoolCoins.add(25)); }catch(e){} extra=" · <b>CALLED OUT AND DELIVERED!</b> Callout wins ×"+S.calloutWins+(_paid?" · <b>+25 coins</b> from the crew":""); } else extra=" · Callout answered — "+m.nick+" keeps the receipt. Call them out again."; }
  save();
- return "<br><span style='font-size:13px'>🏁 <b style='color:"+m.color+"'>"+m.nick+"</b> · "+m.home+" — season vs you: <b>"+r.w+"–"+r.l+"</b>"+extra+"</span>";
+ return "<br><span style='font-size:13px'><b style='color:"+m.color+"'>"+m.nick+"</b> · "+m.home+" — season vs you: <b>"+r.w+"–"+r.l+"</b>"+extra+"</span>";
 }
 
 /* v4053 crew themes: per-rival tokens — colors, sting tempo, strip
@@ -166,8 +167,8 @@ function setRecord(name,playerWon){
  if(st.rival!==nick){ st.rival=nick; st.w=0; st.l=0; }
  if(playerWon) st.w++; else st.l++;
  var decided=st.w>=2||st.l>=2, champ=st.w>=2;
- var line="<br><span style='font-size:13.5px'>⚔️ <b>BEST OF 3 vs "+nick+"</b> — set <b>"+st.w+"–"+st.l+"</b>"+
-  (decided?(champ?" · 🏆 <b>SET CHAMPION!</b> Trophy mood: "+esc(themeFor(name).winMood):" · "+nick+" takes the set. "+esc(themeFor(name).loseMood)):" · "+(st.w===st.l?"winner takes the set next pass":"rematch carries the set"))+"</span>";
+ var line="<br><span style='font-size:13.5px'><b>BEST OF 3 vs "+nick+"</b> — set <b>"+st.w+"–"+st.l+"</b>"+
+  (decided?(champ?" · <b>SET CHAMPION!</b> Trophy mood: "+esc(themeFor(name).winMood):" · "+nick+" takes the set. "+esc(themeFor(name).loseMood)):" · "+(st.w===st.l?"winner takes the set next pass":"rematch carries the set"))+"</span>";
  if(decided){ S.set={rival:"",w:0,l:0}; }
  save(); return line;
 }
@@ -188,7 +189,7 @@ function showJudge(name,et){
  var n=String(name||"YOUR CAR"),h=0; for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))>>>0;
  var style=70+(h%26), speed=et>0?Math.max(55,Math.min(99,Math.round(118-et*4))):60+(h%20);
  var cls=showClass(), total=Math.round(style*cls.ws+speed*(1-cls.ws));
- var trophy=total>=90?"🏆 BEST OF SHOW":total>=82?"🥇 CLASS WINNER":total>=74?"🥈 PODIUM":"🎗️ CROWD FAVORITE";
+ var trophy=total>=90?"BEST OF SHOW":total>=82?"CLASS WINNER":total>=74?"PODIUM":"CROWD FAVORITE";
  var glow=["violet","cyan","hot pink","amber","acid green","ice white"][h%6];
  var note=style>=88?"Judges circled the stance twice.":speed>=88?"The slip did the talking.":total>=82?"Show and go, both boxes ticked.":"Crowd loved it; judges want more polish.";
  return {car:n,style:style,speed:speed,total:total,trophy:trophy,cls:cls.n,glow:glow,note:note};
@@ -203,13 +204,13 @@ function paintShow(){
  save();
  var d=document.createElement("div"); d.id="spool-show";
  d.style.cssText="border:2px solid var(--crew-accent,#ff2e88);border-radius:14px;padding:14px;margin:0 0 14px;background:linear-gradient(180deg,rgba(255,46,136,.10),rgba(5,8,14,.82) /* v5229 show/crew card translucent slim */);text-align:center";
- d.innerHTML="<div style='font-weight:900;font-style:italic;letter-spacing:.08em'>🌃 SHOW MODE · JUDGED SHOW-AND-GO</div>"+
+ d.innerHTML="<div style='font-weight:900;font-style:italic;letter-spacing:.08em'>SHOW MODE · JUDGED SHOW-AND-GO</div>"+
   "<div style='font-size:13px;color:var(--mut,#9fb0c3);margin:4px 0'>Neon underglow row · stance judged · slip judged. Style and speed, both count.</div>"+
   "<div style='font-size:18px;font-weight:900'>"+esc(j.car)+"</div>"+
   "<div style='font-size:14px'>Style <b>"+j.style+"</b> · Speed <b>"+j.speed+"</b> · Total <b>"+j.total+"</b></div>"+
   "<div style='font-size:16px;font-weight:900;color:#ffd23f;margin-top:4px'>"+j.trophy+"</div>"+
   "<div style='font-size:12.5px;color:var(--mut,#9fb0c3);margin-top:3px'>"+esc(j.cls)+" · "+esc(j.glow)+" underglow · "+esc(j.note)+"</div>"+
-  (S.showShelf&&S.showShelf.length?"<div style='font-size:12.5px;color:var(--mut,#9fb0c3);margin-top:6px'>🏆 Trophy shelf: "+S.showShelf.map(function(x){return "<b>"+esc(x.car)+"</b> "+x.total;}).join(" · ")+"</div>":"");
+  (S.showShelf&&S.showShelf.length?"<div style='font-size:12.5px;color:var(--mut,#9fb0c3);margin-top:6px'>Trophy shelf: "+S.showShelf.map(function(x){return "<b>"+esc(x.car)+"</b> "+x.total;}).join(" · ")+"</div>":"");
  host.parentNode.insertBefore(d,host);
 }
 
@@ -222,10 +223,10 @@ function paintCrewBoard(){
  var target=rows.slice().sort(function(x,y){return (x.w-x.l)-(y.w-y.l);})[0];
  var d=document.createElement("div"); d.id="spool-crew-board";
  d.style.cssText="border:2px solid #f5c542;border-radius:14px;padding:14px;margin:0 0 14px;background:linear-gradient(180deg,rgba(245,197,66,.10),rgba(5,8,14,.82) /* v5229 show/crew card translucent slim */);text-align:center";
- d.innerHTML="<div style='font-weight:900;font-style:italic;letter-spacing:.08em'>🏆 CREW CHAMPIONSHIP · SEASON BOARD</div>"+
+ d.innerHTML="<div style='font-weight:900;font-style:italic;letter-spacing:.08em'>CREW CHAMPIONSHIP · SEASON BOARD</div>"+
   "<div style='font-size:13px;color:var(--mut,#9fb0c3);margin:4px 0'>"+(played?played+" passes vs the crew this season. Best-of-3 sets move the board.":"No passes vs the crew yet — your first set starts the board.")+"</div>"+
   rows.map(function(r,i){ var t=THEMES[r.nick]||{};
-   return "<div style='max-width:460px;margin:5px auto;text-align:left'><div style='display:flex;justify-content:space-between;gap:8px;font-size:13.5px'><span><b style='color:"+r.color+"'>"+(i+1)+". "+r.nick+"</b> <span style='color:var(--mut,#9fb0c3)'>"+esc(r.home)+"</span></span><span><b>"+r.w+"–"+r.l+"</b> <span style='color:var(--mut,#9fb0c3)'>"+(t.bpm||"")+" BPM</span> <button type='button' data-callout='"+r.nick+"' style='min-height:48px;padding:4px 12px;border-radius:999px;border:2px solid "+r.color+";background:transparent;color:"+r.color+";font-weight:900;cursor:pointer'>"+(S.callout===r.nick?"📣 CALLED OUT":"CALL OUT")+"</button></span></div><div style='font-size:11.5px;color:var(--mut,#9fb0c3)'>"+esc(t.sig||"")+" · "+esc(t.style||"")+" · scouted weakness: <b>"+esc(t.weak||"")+"</b></div></div>"; }).join("")+
+   return "<div style='max-width:460px;margin:5px auto;text-align:left'><div style='display:flex;justify-content:space-between;gap:8px;font-size:13.5px'><span><b style='color:"+r.color+"'>"+(i+1)+". "+r.nick+"</b> <span style='color:var(--mut,#9fb0c3)'>"+esc(r.home)+"</span></span><span><b>"+r.w+"–"+r.l+"</b> <span style='color:var(--mut,#9fb0c3)'>"+(t.bpm||"")+" BPM</span> <button type='button' data-callout='"+r.nick+"' style='min-height:48px;padding:4px 12px;border-radius:999px;border:2px solid "+r.color+";background:transparent;color:"+r.color+";font-weight:900;cursor:pointer'>"+(S.callout===r.nick?"CALLED OUT":"CALL OUT")+"</button></span></div><div style='font-size:11.5px;color:var(--mut,#9fb0c3)'>"+esc(t.sig||"")+" · "+esc(t.style||"")+" · scouted weakness: <b>"+esc(t.weak||"")+"</b></div></div>"; }).join("")+
   (played&&target?"<div style='font-size:13px;margin-top:6px'>Next target: <b style='color:"+target.color+"'>"+target.nick+"</b> — "+esc((CREW.filter(function(m){return m.nick===target.nick;})[0]||{}).talk||"")+"</div>":"");
  host.parentNode.insertBefore(d,host);
  d.querySelectorAll("[data-callout]").forEach(function(b){ b.addEventListener("click",function(){ S.callout=S.callout===b.getAttribute("data-callout")?"":b.getAttribute("data-callout"); save(); d.remove(); paintCrewBoard(); }); });
@@ -251,14 +252,14 @@ function ceremony(run,tries){
  var wrap=document.createElement("div"); wrap.id="arcade-ceremony";
  wrap.setAttribute("role","dialog"); wrap.setAttribute("aria-modal","true");
  wrap.setAttribute("aria-label","New high score — enter your initials");
- wrap.innerHTML='<div class="arc-card"><div class="arc-title">🏆 NEW HIGH SCORE!</div>'+
+ wrap.innerHTML='<div class="arc-card"><div class="arc-title">NEW HIGH SCORE!</div>'+
   '<div class="arc-sub">'+esc(run.car)+' · '+Number(run.et).toFixed(2)+'s @ '+Math.round(run.mph)+' mph<br>Enter your initials, champion.</div>'+
   '<div class="arc-slots">'+letters.map(function(ch,i){
    return '<div class="arc-slot"><button type="button" class="arc-arrow" data-slot="'+i+'" data-dir="1" aria-label="Letter '+(i+1)+' up">▲</button>'+
    '<div class="arc-letter" id="arc-l'+i+'">'+ch+'</div>'+
    '<button type="button" class="arc-arrow" data-slot="'+i+'" data-dir="-1" aria-label="Letter '+(i+1)+' down">▼</button></div>';
   }).join("")+'</div>'+
-  '<button type="button" class="arc-save" id="arc-save">💾 SAVE INITIALS</button>'+
+  '<button type="button" class="arc-save" id="arc-save">SAVE INITIALS</button>'+
   '<button type="button" class="arc-skip" id="arc-skip">Skip</button>'+
   (S.scores.length?'<div class="arc-table">'+tableHTML(5)+'</div>':'')+'</div>';
  document.body.appendChild(wrap); document.body.classList.add("initials-open"); /* v5949 initials separate from timeslip */
@@ -309,8 +310,8 @@ var COND=(function(){
   tireCenter:function(){ return 76.5+(93-trackTemp)*0.14; }, /* cold track: heat more; hot: less */
   grip:function(lane){ return lane===2?grip2:grip1; },
   factor:function(v){ var wf=1+wind*0.0006*Math.min(1,(v||0)/40); return powerF*wf; },
-  text:function(){ return "🌡️ Track "+trackTemp+"°F · 💨 Wind "+(wind>0?"+":"")+wind+" mph"+(wind>0?" tail":wind<0?" head":"")+
-   " · 🏔️ DA "+da.toLocaleString()+" ft · Lane grip "+grip1.toFixed(3)+"/"+grip2.toFixed(3)+" · small effect — skill wins"; }
+  text:function(){ return "Track "+trackTemp+"°F · Wind "+(wind>0?"+":"")+wind+" mph"+(wind>0?" tail":wind<0?" head":"")+
+   " · DA "+da.toLocaleString()+" ft · Lane grip "+grip1.toFixed(3)+"/"+grip2.toFixed(3)+" · small effect — skill wins"; }
  };
 })();
 window.__spoolCond=COND;
@@ -320,13 +321,13 @@ function finish(run){
  if(run.counts){
   if(run.win){ S.winStreak=(S.winStreak||0)+1;
    if(S.winStreak>S.bestWinStreak) S.bestWinStreak=S.winStreak;
-   if(S.winStreak>=2) note="<br>🔥 <b>WIN STREAK ×"+S.winStreak+"</b>"+(S.winStreak>=3?" — YOU ARE ON FIRE!":"")+" Best ×"+S.bestWinStreak+".";
+   if(S.winStreak>=2) note="<br><b>WIN STREAK ×"+S.winStreak+"</b>"+(S.winStreak>=3?" — YOU ARE ON FIRE!":"")+" Best ×"+S.bestWinStreak+".";
    if(S.winStreak>=3) setTimeout(function(){ chant("win"); },900);
   } else {
-   if(S.winStreak>=2) note="<br>🔥 Win streak ends at ×"+S.winStreak+" — best ×"+S.bestWinStreak+". Run it back.";
+   if(S.winStreak>=2) note="<br>Win streak ends at ×"+S.winStreak+" — best ×"+S.bestWinStreak+". Run it back.";
    S.winStreak=0;
   }
-  if(run.combo&&run.combo>=3) note+="<br>✨ <b>PERFECT-SHIFT COMBO ×"+run.combo+"</b> — best ×"+Math.max(S.comboBest,run.combo)+".";
+  if(run.combo&&run.combo>=3) note+="<br><b>PERFECT-SHIFT COMBO ×"+run.combo+"</b> — best ×"+Math.max(S.comboBest,run.combo)+".";
   save(); paintFire();
   if(qualifies(run.et)){
    var r={et:run.et,mph:run.mph||0,car:run.car||""};

@@ -29,7 +29,7 @@ if(!STORE)return;
 document.documentElement.classList.add("spool-store");
 var css=[
 ".spool-store .store-hide{display:none!important}",
-"#store-note{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:295;pointer-events:none;transition:opacity .6s;",
+"#store-note{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:295;pointer-events:none;transition:opacity .6s}",
 "body.race-live #store-note,body.race-running #store-note,body.race-result #store-note,body:has(#spool-tut) #store-note{display:none!important} /* v4845 store note never over staging/pass/slip/deck */",
 "#store-note{background:rgba(16,24,39,.62) /* v4845 store note translucent slim */;border:1px solid rgba(58,74,107,.7);color:#dbe7ff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:12.5px;max-width:94vw;text-align:center}",
 "body.race-fs #store-note{display:none!important}"

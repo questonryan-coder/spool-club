@@ -11,6 +11,7 @@ var TILES=[
  ["🪙","INSERT COIN","500 / 1,200 coins","shop","insert-coin"],["⭐","JOIN THE CREW","Supporter · cards","shop","crew"]];
 var NAMES={home:"DRAG STRIP — NIGHT",pink:"CREW BRACKET",drop:"DAILY DROP",games:"SIDE GAMES",garage:"GARAGE",clubhouse:"CLUBHOUSE",shop:"PRIZE COUNTER"};
 var css=document.createElement("style");css.textContent=
+"body.spool-store .feature-tile[data-goto=shop],body.spool-console .feature-tile[data-goto=shop]{display:none!important}"+
 "#arcade-nav{position:sticky;top:0;z-index:9500;display:flex;gap:8px;align-items:center;padding:8px 10px;background:linear-gradient(180deg,rgba(5,8,16,.97),rgba(5,8,16,.9));backdrop-filter:blur(8px);border-bottom:2px solid #ff2ea6;box-sizing:border-box}"+
 "#arcade-nav button{min-height:48px;padding:10px 16px;border-radius:12px;border:2px solid #37c8ff;background:#0a1224;color:#fff;font-weight:900;font-size:15px;cursor:pointer}"+
 "#arcade-nav .crumb{flex:1;text-align:center;font-weight:900;font-style:italic;letter-spacing:.08em;color:#ffd23f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"+
@@ -28,7 +29,7 @@ var css=document.createElement("style");css.textContent=
 "@media(orientation:landscape) and (max-height:600px){#feature-grid{grid-template-columns:repeat(8,1fr)}.feature-tile{min-height:72px;padding:8px 4px}.feature-tile i{font-size:20px}}";
 document.head.appendChild(css);
 var bar=document.createElement("nav");bar.id="arcade-nav";bar.setAttribute("aria-label","Spool Club universal navigation");
-bar.innerHTML='<button type="button" id="nav-back">◀ BACK</button><button type="button" id="nav-home">🏠 MENU</button><div class="crumb"><small>SPOOL CLUB › SELECT MODE</small><span id="nav-crumb">DRAG STRIP — NIGHT</span></div><button type="button" id="nav-map">🗺️ ALL FEATURES</button>';
+bar.innerHTML='<button type="button" id="nav-back">◀ BACK</button><button type="button" id="nav-home">🏠 MENU</button><div class="crumb"><small>SPOOL CLUB</small><span id="nav-crumb">DRAG STRIP — NIGHT</span></div><button type="button" id="nav-map">🗺️ ALL FEATURES</button>';
 var header=document.querySelector("header");if(header)header.parentNode.insertBefore(bar,header);else document.body.insertBefore(bar,document.body.firstChild);
 var map=document.createElement("section");map.id="feature-map";map.setAttribute("data-screen","home");map.setAttribute("aria-label","All Spool Club features");
 map.innerHTML="<h2>▶ SELECT MODE ◀</h2><div id='feature-grid'>"+TILES.map(function(t){
@@ -47,7 +48,7 @@ document.getElementById("nav-map").onclick=function(){if(window.__spoolScreen)wi
 document.addEventListener("keydown",function(e){
  if(document.body.classList.contains("race-live")||document.body.classList.contains("attract-on"))return;
  if(/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||""))return;
- var tiles=[].slice.call(map.querySelectorAll(".feature-tile"));if(map.hidden||!tiles.length)return;
+ if(e.key==="Escape"&&cur()!=="home"){if(window.__spoolScreen)window.__spoolScreen("home",true);return;} var tiles=[].slice.call(map.querySelectorAll(".feature-tile"));if(map.hidden||!tiles.length)return;
  var i=tiles.indexOf(document.activeElement),cols=innerWidth>=1600||(innerWidth>innerHeight&&innerHeight<=600)?8:innerWidth<=760?2:4;
  var d={ArrowRight:1,ArrowLeft:-1,ArrowDown:cols,ArrowUp:-cols}[e.key];
  if(d!==undefined){e.preventDefault();tiles[(i<0?0:(i+d+tiles.length)%tiles.length)].focus();}

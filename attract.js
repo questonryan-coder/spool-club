@@ -18,15 +18,15 @@ var DIST_LAB = {"8":"1/8 MILE","4":"1/4 MILE","2":"1/2 MILE","1":"1 MILE"};
 
 // Exhibition card — every class gets its moment. ids must exist in cars.js.
 var CARD = [
-  {a:"supra",        b:"bentley",     d:"4", title:"🏁 TWIN-TURBO NIGHT",      sub:"Supra Mk4 Turbo vs Bentley Continental GT Speed"},
-  {a:"jeskov4e",     b:"nitroqueen",  d:"4", title:"👑 KING vs QUEEN",        sub:"Jesko Absolut V4-E takes on Top Fuel royalty"},
-  {a:"ackattack",    b:"lightningbolt",d:"1",title:"🏍️ FASTEST BIKES ON EARTH",sub:"Twin-turbo streamliners, standing mile"},
-  {a:"superkart",    b:"jetkart",     d:"4", title:"🏎️ KART CHAOS",           sub:"The fastest karts of all time, twin-turbo'd"},
-  {a:"dunereins",    b:"saltreins",   d:"1", title:"🐎 TWIN-JET CHARIOTS",    sub:"500 mph on cables. Launch control is a rumor"},
-  {a:"sonicneedle",  b:"machneedle",  d:"1", title:"🚀 ROCKET CARS",          sub:"Supersonic needles, standing mile"},
-  {a:"lumentrail",   b:"sonicpursuit",d:"4", title:"🌌 MOVIE MONSTERS",       sub:"Light-trail vs hyperthrust pursuit"},
-  {a:"crushking",    b:"stackrig",    d:"4", title:"🛻 MONSTER vs RIG",       sub:"66-inch tires meet unstoppable momentum"},
-  {a:"hydrofang",    b:"maglevneedle",d:"1", title:"🤪 FASTEST OF EVERYTHING",sub:"317 mph boat vs 375 mph maglev"}
+  {a:"supra",        b:"bentley",     d:"4", title:"TWIN-TURBO NIGHT",      sub:"Supra Mk4 Turbo vs Bentley Continental GT Speed"},
+  {a:"jeskov4e",     b:"nitroqueen",  d:"4", title:"KING vs QUEEN",        sub:"Jesko Absolut V4-E takes on Top Fuel royalty"},
+  {a:"ackattack",    b:"lightningbolt",d:"1",title:"FASTEST BIKES ON EARTH",sub:"Twin-turbo streamliners, standing mile"},
+  {a:"superkart",    b:"jetkart",     d:"4", title:"KART CHAOS",           sub:"The fastest karts of all time, twin-turbo'd"},
+  {a:"dunereins",    b:"saltreins",   d:"1", title:"TWIN-JET CHARIOTS",    sub:"500 mph on cables. Launch control is a rumor"},
+  {a:"sonicneedle",  b:"machneedle",  d:"1", title:"ROCKET CARS",          sub:"Supersonic needles, standing mile"},
+  {a:"lumentrail",   b:"sonicpursuit",d:"4", title:"MOVIE MONSTERS",       sub:"Light-trail vs hyperthrust pursuit"},
+  {a:"crushking",    b:"stackrig",    d:"4", title:"MONSTER vs RIG",       sub:"66-inch tires meet unstoppable momentum"},
+  {a:"hydrofang",    b:"maglevneedle",d:"1", title:"FASTEST OF EVERYTHING",sub:"317 mph boat vs 375 mph maglev"}
 ];
 
 function esc(s){ return String(s==null?"":s).replace(/[&<>\"']/g,function(ch){
@@ -159,10 +159,10 @@ function build(){
     '<canvas id="attract-cv"></canvas>'+
     '<div id="attract-head">'+
       '<div id="attract-logo"><img src="art/logo-primary-alpha.webp" alt="Spool Club"></div>'+
-      '<span id="attract-night">DRAG STRIP 🏁 <b>NIGHT</b></span>'+
+      '<span id="attract-night">DRAG STRIP <i class="attract-chk" aria-hidden="true"></i> <b>NIGHT</b></span>'+
       '<div id="attract-title"></div><div id="attract-sub"></div>'+
       '<div class="attract-pills" aria-label="Modes">'+
-        '<span>🌀 Drop</span><span>Battle</span><span class="on">Drag <b>Strip</b></span><span class="heritage">🏮 Heritage Duel</span></div>'+
+        '<span>'+(window.SpoolIcons?SpoolIcons.svg("turbo"):"")+' Drop</span><span>Battle</span><span class="on">Drag <b>Strip</b></span><span class="heritage">'+(window.SpoolIcons?SpoolIcons.svg("flame"):"")+' Heritage Duel</span></div>'+
       '<div id="attract-checker"><span>★ SPOOL CLUB ★ TWIN-TURBO NIGHT ★</span></div>'+
     '</div>'+
     '<div id="attract-phase" aria-hidden="true"></div>'+
@@ -172,8 +172,8 @@ function build(){
         '<div id="attract-press">◀ PRESS START <span>/ TAP TO RACE</span> ▶</div>'+
         '<div id="attract-creditrow"><span id="attract-credits">CREDITS <b>00</b></span><span class="free">FREE RACE AVAILABLE</span></div></div>'+
       '<div id="attract-deck">'+
-      [['#f4f7fb','#8a94a6','SELECT','','#f5c542',''],['#16263f','#050b16','UP/DOWN','','#37c8ff','⇅'],
-       ['#ff2a1e','#7a0d08','SHIFT','','#ff6a5e','H'],['#1c7cff','#062a66','NITROUS','','#37c8ff','🧴']].map(function(b){
+      [['#f4f7fb','#8a94a6','SELECT','START / MENU','#f5c542','<i class="attract-pearl"></i>'],['#16263f','#050b16','UP/DOWN','TUNE / CHANGE','#37c8ff','⇅'],
+       ['#ff2a1e','#7a0d08','SHIFT','HIT ON RED!','#ff6a5e','H'],['#1c7cff','#062a66','NITROUS','HOLD TO SPRAY!','#5db1ff','<svg class="attract-bottle" viewBox="0 0 32 32" aria-hidden="true"><path d="M13 3h6v4l3 3v16a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3V10l3-3zM10 16h12M16 26c-2-2-2-4 0-6 2 2 2 4 0 6z"/></svg>']].map(function(b){
         return '<div class="attract-deckcell"><div class="attract-btn" style="background:radial-gradient(circle at 35% 26%,#ffffffd9,transparent 42%),radial-gradient(circle at 50% 58%,'+b[0]+','+b[1]+' 80%)">'+b[5]+'</div>'+
         '<div class="attract-decklabel" style="color:'+b[4]+'">'+b[2]+'</div><div class="attract-decksub">'+b[3]+'</div></div>';}).join("")+
       '</div></div>'+
@@ -181,7 +181,7 @@ function build(){
     '#attract-cv{position:absolute;inset:0;width:100%;height:100%}'+
     '#attract-head{position:absolute;inset:0 0 auto 0;z-index:5;pointer-events:none;padding:1vh 1.4vw 0;background:linear-gradient(180deg,rgba(2,4,10,.42),transparent 78%)}'+
     '#attract-logo img{display:block;width:min(47vw,680px);height:auto;max-height:31dvh;object-fit:contain;object-position:left top;mix-blend-mode:screen;filter:drop-shadow(0 8px 24px rgba(0,0,0,.65))}'+
-    '#attract-night{position:absolute;top:2.2vh;right:1.6vw;border:2px solid #ff2ea6;border-radius:12px;padding:8px 20px;font-weight:900;font-style:italic;font-size:clamp(18px,2vw,30px);background:rgba(10,8,34,.88);box-shadow:0 0 20px rgba(255,46,166,.55)}#attract-night b{color:#ff5fc0}'+
+    '#attract-night{position:absolute;top:2.2vh;right:1.6vw;border:2px solid #ff2ea6;border-radius:12px;padding:8px 20px;font-weight:900;font-style:italic;font-size:clamp(18px,2vw,30px);background:rgba(10,8,34,.88);box-shadow:0 0 20px rgba(255,46,166,.55)}#attract-night b{color:#ff5fc0}.attract-chk{display:inline-block;width:1.15em;height:.8em;vertical-align:-.08em;background:repeating-conic-gradient(#fff 0 25%,#0a0d13 0 50%) 0 0/8px 8px;border:1px solid #000}.attract-pills .sp-ic{width:1.25em;height:1.25em;flex:none}.attract-pearl{width:52%;height:52%;border-radius:50%;border:3px solid rgba(90,104,128,.65);box-shadow:inset 0 3px 6px #fff,inset 0 -5px 8px rgba(90,104,128,.55)}.attract-bottle{width:58%;height:58%;fill:none;stroke:#eaf6ff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(55,200,255,.9))}'+
     '#attract-title,#attract-sub,#attract-sound{display:none}'+
     '.attract-pills{display:grid;grid-template-columns:.82fr .82fr 1fr 1.28fr;gap:10px;width:min(63vw,900px);margin-top:-.4vh}'+
     ' .attract-pills span{white-space:nowrap;display:flex;align-items:center;justify-content:center;min-height:46px;border:2px solid #2a4a7c;border-radius:17px;padding:7px 6px;font-weight:900;font-size:clamp(17px,1.65vw,25px);background:rgba(5,16,40,.90);box-shadow:0 8px 24px rgba(0,0,0,.45)}'+
@@ -189,8 +189,8 @@ function build(){
     '#attract-checker{width:min(63vw,900px);height:27px;margin-top:9px;display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(#e8ecf1 0% 25%,#0a0d13 0% 50%) 0 0/18px 18px;border:2px solid #000;box-shadow:0 8px 24px rgba(0,0,0,.5)}'+
     '#attract-checker span{background:#0a0d13;color:#f5c542;font-weight:900;letter-spacing:.13em;font-size:clamp(12px,1.25vw,18px);padding:2px 20px;border:1px solid #f5c542;white-space:nowrap}'+
     '#attract-phase{position:absolute;left:47%;top:40%;transform:translate(-50%,-50%);z-index:4;pointer-events:none;font-style:italic;font-weight:900;letter-spacing:.05em;font-size:clamp(34px,5vw,76px);color:#fff;text-shadow:0 0 26px rgba(55,200,255,.95),0 4px 0 rgba(0,0,0,.85);opacity:0;transition:opacity .18s;white-space:nowrap}'+
-    '#attract-slide{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:29vh 196px 17vh 2vw;box-sizing:border-box;background:linear-gradient(180deg,#0a1230,#05070f 62%,#0a0e18)!important;z-index:2}'+
-    '#attract-foot{position:absolute;left:0;right:0;bottom:0;z-index:5;pointer-events:none;display:grid;grid-template-columns:27vw 1fr;align-items:end;column-gap:1.2vw;padding:0 196px 1.2vh 1.6vw;box-sizing:border-box;background:linear-gradient(180deg,transparent,rgba(3,5,10,.72) 42%,rgba(3,5,10,.94))}'+
+    '#attract-slide{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:29vh 2vw 17vh;box-sizing:border-box;background:linear-gradient(180deg,#0a1230,#05070f 62%,#0a0e18)!important;z-index:2}'+
+    '#attract-foot{position:absolute;left:0;right:0;bottom:0;z-index:5;pointer-events:none;display:grid;grid-template-columns:27vw 1fr;align-items:end;column-gap:1.2vw;padding:0 1.6vw 1.2vh;box-sizing:border-box;background:linear-gradient(180deg,transparent,rgba(3,5,10,.72) 42%,rgba(3,5,10,.94))}'+
     '#attract-tap{text-align:left;font-weight:900;line-height:.98;padding:10px 14px 8px;background:linear-gradient(180deg,rgba(10,14,26,.88),rgba(3,5,10,.96));border:2px solid rgba(245,197,66,.55);border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.25)}'+
     '#attract-insert{font-style:italic;font-size:clamp(34px,3.35vw,54px);white-space:nowrap;background:linear-gradient(180deg,#fff7c0,#ffd23c 38%,#ff8a00 72%,#ff5a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(255,150,20,.75))}'+
     '#attract-press{display:inline-block;margin-top:7px;border:2px solid #37c8ff;border-radius:999px;padding:5px 22px;font-size:clamp(14px,1.35vw,20px);letter-spacing:.06em;background:rgba(6,14,28,.92);box-shadow:0 0 18px rgba(55,200,255,.45);white-space:nowrap}#attract-press span{color:#37c8ff}'+
@@ -203,7 +203,7 @@ function build(){
     '@keyframes attractDeckChase{0%,100%{box-shadow:0 0 0 4px #141a26,0 8px 20px rgba(0,0,0,.8)}50%{box-shadow:0 0 0 4px #141a26,0 0 26px rgba(245,197,66,.8),0 8px 20px rgba(0,0,0,.8)}}.attract-btn{animation:attractDeckChase 1.6s ease-in-out infinite}'+
     '#attract-deck>div:nth-child(2) .attract-btn{animation-delay:.4s}#attract-deck>div:nth-child(3) .attract-btn{animation-delay:.8s}#attract-deck>div:nth-child(4) .attract-btn{animation-delay:1.2s}'+
     'body.attract-on{overflow:hidden!important}body.attract-on .wrap,body.attract-on #intro,body.attract-on #spool-tut{visibility:hidden!important}'+
-    '@media (orientation:portrait){#attract-head{padding:1vh 3vw 0}#attract-logo img{width:min(63vw,520px);max-height:18dvh}#attract-night{top:1.4vh;right:3vw;font-size:15px;padding:6px 12px}.attract-pills{width:100%;gap:6px;margin-top:.6vh}.attract-pills span{min-height:42px;font-size:13px;border-radius:14px;padding:5px 2px}#attract-checker{width:calc(100% - 112px);height:24px;margin-top:7px}#attract-checker span{font-size:11px;padding:2px 10px}#attract-phase{left:42%;top:42%;font-size:34px}#attract-slide{padding:27vh 4vw 24vh;background:linear-gradient(180deg,#0a1230,#05070f 62%,#0a0e18)!important}#attract-foot{display:block;padding:0 3vw calc(8px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,rgba(3,5,10,.88) 30%,#03050a)}#attract-tap{text-align:center;padding-bottom:6px}#attract-insert{font-size:clamp(42px,12vw,54px)}#attract-press{font-size:14px;padding:4px 18px}#attract-creditrow{flex-direction:row;justify-content:space-between;font-size:12px;margin-top:6px}#attract-deck{gap:6px}.attract-btn{width:min(15vw,7.2dvh);height:min(15vw,7.2dvh);font-size:30px}.attract-decklabel{font-size:16px}.attract-decksub{font-size:9px}}'+
+    '@media (orientation:portrait){#attract-head{padding:1vh 3vw 0}#attract-logo img{width:min(63vw,520px);max-height:18dvh}#attract-night{top:1.4vh;right:3vw;font-size:15px;padding:6px 12px}.attract-pills{width:100%;gap:6px;margin-top:.6vh}.attract-pills span{min-height:42px;font-size:13px;border-radius:14px;padding:5px 2px}#attract-checker{width:100%;height:24px;margin-top:7px}#attract-checker span{font-size:11px;padding:2px 10px}#attract-phase{left:42%;top:42%;font-size:34px}#attract-slide{padding:27vh 4vw 24vh;background:linear-gradient(180deg,#0a1230,#05070f 62%,#0a0e18)!important}#attract-foot{display:block;padding:0 3vw calc(8px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,rgba(3,5,10,.88) 30%,#03050a)}#attract-tap{text-align:center;padding:2px 0 6px;background:none;border:0;box-shadow:none}#attract-insert{font-size:clamp(44px,13.5vw,64px);letter-spacing:.01em}#attract-press{font-size:14px;padding:4px 18px}#attract-creditrow{flex-direction:row;justify-content:space-between;font-size:12px;margin-top:6px}#attract-deck{gap:6px}.attract-btn{width:min(15vw,7.2dvh);height:min(15vw,7.2dvh);font-size:30px}.attract-decklabel{font-size:16px}.attract-decksub{font-size:9px}}'+
     'body.attract-reduced #attract-insert,body.attract-reduced .attract-btn{animation:none!important}'+
     '@media (prefers-reduced-motion:reduce){#attract-insert,.attract-btn{animation:none}}</style>';
   document.body.appendChild(root);
@@ -253,9 +253,9 @@ function paintSound(){
   var chip=el("attract-sound"); if(!chip) return;
   var muted=false; try{ muted=!!JSON.parse(localStorage.getItem("spoolclub_muted")||"false"); }catch(e){}
   var st=null; try{ st=window.__spoolMusic&&window.__spoolMusic.state(); }catch(e){}
-  if(muted) chip.textContent="🔇 SOUND OFF IN SETTINGS";
-  else if(st&&st.unlocked&&st.ctxState==="running") chip.textContent="🔊 SOUND ON";
-  else chip.textContent="🔇 TAP FOR SOUND";
+  if(muted) chip.textContent="SOUND OFF IN SETTINGS";
+  else if(st&&st.unlocked&&st.ctxState==="running") chip.textContent="SOUND ON";
+  else chip.textContent="TAP FOR SOUND";
 }
 function screenBlocked(){
   if(KIOSK) return false;
@@ -431,6 +431,16 @@ function drawRace(now){
    ctx.fillText("TWIN-TURBO",W*0.155,horizon-H*0.115);
    ctx.shadowColor="#37c8ff";ctx.fillStyle="#9fe4ff";ctx.fillText("NIGHT MEET",W*0.865,horizon-H*0.115);
    ctx.restore();
+   /* target neon turbo sign, left sky: brand snail, sky band only */
+   ctx.save();var _ts=Math.min(54,H*0.075),_tx2=W*0.075,_ty2=horizon-H*0.185;
+   ctx.strokeStyle="rgba(55,200,255,.95)";ctx.lineWidth=3;ctx.shadowColor="#37c8ff";ctx.shadowBlur=16;
+   ctx.beginPath();ctx.arc(_tx2,_ty2,_ts*0.62,0,7);ctx.stroke();
+   ctx.beginPath();ctx.arc(_tx2,_ty2,_ts*0.30,0,7);ctx.stroke();
+   for(var _tb=0;_tb<6;_tb++){var _ta=_tb*Math.PI/3+now/900;
+     ctx.beginPath();ctx.moveTo(_tx2+Math.cos(_ta)*_ts*0.30,_ty2+Math.sin(_ta)*_ts*0.30);
+     ctx.lineTo(_tx2+Math.cos(_ta+0.7)*_ts*0.60,_ty2+Math.sin(_ta+0.7)*_ts*0.60);ctx.stroke();}
+   ctx.beginPath();ctx.moveTo(_tx2+_ts*0.45,_ty2-_ts*0.45);ctx.lineTo(_tx2+_ts*1.05,_ty2-_ts*0.45);
+   ctx.lineTo(_tx2+_ts*1.05,_ty2-_ts*0.05);ctx.stroke();ctx.restore();
   }
   /* v6261 loop ramp silhouette (white Roadster reveal video): background right, never blocks lanes */
   {ctx.save();ctx.strokeStyle="rgba(120,160,220,.35)";ctx.lineWidth=Math.max(3,H*0.012);ctx.shadowColor="rgba(55,200,255,.5)";ctx.shadowBlur=12;
@@ -480,7 +490,7 @@ function drawRace(now){
       ctx.drawImage(oi,-ow/2,-oh/2,ow,oh);ctx.restore();
       /* v6261 red Orbital Pilot = sky secret, labeled, never a lane car */
       if(op>0.28&&op<0.78){ctx.save();ctx.font="900 "+Math.max(10,Math.min(13,W*0.009))+"px system-ui";ctx.textAlign="center";
-       var _ol="🔴 RED ORBITAL ROADSTER · SHOW ONLY",_ow2=ctx.measureText(_ol).width+28;
+       var _ol="RED DISTANT SPEC · SHOW ONLY",_ow2=ctx.measureText(_ol).width+28;
        ctx.fillStyle="rgba(40,4,10,.88)";ctx.strokeStyle="rgba(255,70,60,.95)";ctx.lineWidth=2;
        ctx.beginPath();ctx.roundRect(ox-_ow2/2,oy-oh*0.62-28,_ow2,26,9);ctx.fill();ctx.stroke();
        ctx.fillStyle="#ffd9d4";ctx.fillText(_ol,ox,oy-oh*0.62-10);ctx.restore();}
@@ -496,6 +506,15 @@ function drawRace(now){
    ctx.fillStyle="#39445c";ctx.fillRect(0,roadTop,W,Math.max(10,H*0.020)); /* barrier wall */
    ctx.fillStyle="rgba(255,46,166,.55)";ctx.fillRect(0,roadTop,W,3);
    ctx.fillStyle="rgba(55,200,255,.35)";ctx.fillRect(0,roadTop+Math.max(10,H*0.020)-3,W,3);
+   /* target barrier banners + edge cones, wall band only */
+   ctx.save();ctx.font="900 italic "+Math.max(11,Math.min(19,H*0.024))+"px system-ui";ctx.textAlign="left";
+   ctx.shadowBlur=10;ctx.shadowColor="rgba(255,46,166,.8)";ctx.fillStyle="#ffd7ef";
+   ctx.fillText("SPOOL CLUB FULL SEND!",W*0.035,roadTop-7);
+   ctx.textAlign="right";ctx.fillStyle="#ffe9b0";ctx.shadowColor="rgba(245,197,66,.8)";
+   ctx.fillText("SPOOL CLUB TWIN TURBO!",W*0.965,roadTop-7);ctx.restore();
+   [0.018,0.982].forEach(function(_cf){var _cx3=W*_cf,_cb=nearBase+8,_ch2=Math.max(20,H*0.045);
+     ctx.fillStyle="#e85d1e";ctx.beginPath();ctx.moveTo(_cx3,_cb-_ch2);ctx.lineTo(_cx3+11,_cb);ctx.lineTo(_cx3-11,_cb);ctx.closePath();ctx.fill();
+     ctx.fillStyle="#fff";ctx.fillRect(_cx3-6,_cb-_ch2*0.55,12,4);});
    var laneLine=function(y,col,wdt,dash,off){ctx.save();ctx.strokeStyle=col;ctx.lineWidth=wdt;
      if(dash)ctx.setLineDash(dash);ctx.lineDashOffset=off||0;
      ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();ctx.restore();};
@@ -574,15 +593,17 @@ function drawRace(now){
       if(!_comp){ctx.save();ctx.shadowColor="rgba(0,0,0,.8)";ctx.shadowBlur=14;
       ctx.drawImage(im,x,base-ih,cw,ih);ctx.restore();}} /* v6405 baked whole tire+rim, no overlay */
     /* v6261 lane nameplate: white Tesla = ground roster only, labeled */
-    {var _lab=L.car.id==="roadster2"?"⚪ WHITE TESLA · DRIVABLE · WINNABLE":L.car.name.toUpperCase();
+    {var _lab=L.car.id==="roadster2"?"WHITE TESLA · DRIVABLE · WINNABLE":L.car.name.toUpperCase();
      ctx.save();ctx.font="900 "+Math.max(12,Math.min(19,W*0.013))+"px system-ui";
-     var _lw=Math.min(cw*0.72,ctx.measureText(_lab).width+26);
+     var _lw=Math.min(cw*0.86,ctx.measureText(_lab).width+96);
      ctx.fillStyle="rgba(5,8,16,.88)";ctx.strokeStyle=L.lane?"rgba(255,150,45,.9)":"rgba(140,200,255,.9)";ctx.lineWidth=2;
      ctx.beginPath();ctx.roundRect(x+cw*0.06,base-ih-30,_lw,24,8);ctx.fill();ctx.stroke();
-     ctx.fillStyle="#fff";ctx.textAlign="left";ctx.fillText(_lab,x+cw*0.06+13,base-ih-13,_lw-22);ctx.restore();}
+     ctx.fillStyle="#fff";ctx.textAlign="left";ctx.fillText(_lab,x+cw*0.06+13,base-ih-13,Math.max(40,_lw-86));
+     ctx.fillStyle=L.lane?"#ffb35c":"#9fe4ff";ctx.textAlign="right";
+     ctx.fillText(Math.round(rt>0?(L.pos.v||0)*2.23694:0)+" MPH",x+cw*0.06+_lw-10,base-ih-13);ctx.restore();}
   });
   var ph=el("attract-phase");
-  if(ph){var ptxt=t<1.7?["MIA: FULL SEND!","DEX: CALCULATED.","RICKY: CROWN UP."][cardIdx%3]+" · BURNOUT":(rt<0?"STAGE…":(rt<0.7?"GO!":(rt>=2.0&&rt<2.6?"PERFECT SHIFT":(rt>=2.6&&rt<3.6?"NITROUS!":""))));
+  if(ph){var ptxt=t<1.7?"BURNOUT":(rt<0?"STAGE…":(rt<0.7?"GO!":(rt>=2.0&&rt<2.6?"PERFECT SHIFT":(rt>=2.6&&rt<3.6?"NITROUS!":""))));
     if(ph.textContent!==ptxt)ph.textContent=ptxt;ph.style.opacity=ptxt?"1":"0";}
   var done = rt>=Math.max(race.pA.et,race.pB.et)+0.4;
   if(done){
@@ -590,7 +611,7 @@ function drawRace(now){
     var w=winA?race.A:race.B, wp=winA?race.pA:race.pB, lp=winA?race.pB:race.pA;
     results.unshift({name:w.name,et:wp.et,mph:wp.mph,lab:DIST_LAB[race.m.d]});
     results=results.slice(0,5);
-    el("attract-title").textContent="🏆 "+w.name+" — "+wp.et.toFixed(2)+"s @ "+Math.round(wp.mph)+" mph";
+    el("attract-title").textContent=w.name+" — "+wp.et.toFixed(2)+"s @ "+Math.round(wp.mph)+" mph";
     el("attract-sub").textContent="by "+Math.abs(lp.et-wp.et).toFixed(2)+"s · exhibition pass, real physics";
     if(ph){ph.textContent="PHOTO FINISH";ph.style.opacity="1";}
     state="between";
@@ -618,7 +639,7 @@ function showSlide(){
   h+='<div style="width:min(720px,94vw);display:flex;flex-direction:column;justify-content:center;background:rgba(13,17,25,.94);border:1px solid #2a3342;'+
      'border-radius:18px;padding:3vh 4vw;text-align:center">';
   if(localRows){
-    h+='<div style="font-weight:900;font-size:clamp(20px,4vw,38px);color:#f5c542">🏆 HIGH SCORES</div>';
+    h+='<div style="font-weight:900;font-size:clamp(20px,4vw,38px);color:#f5c542">HIGH SCORES</div>';
     localRows.forEach(function(r,i){
       h+='<div style="display:flex;justify-content:space-between;gap:10px;padding:1.1vh 0;'+
          'border-top:1px solid #1c2431;font-size:clamp(14px,2.6vw,24px)">'+
@@ -627,7 +648,7 @@ function showSlide(){
     });
     h+='<div style="color:#9fb0c3;margin-top:1.4vh;font-size:clamp(12px,2vw,17px)">Beat the table. Enter your initials. Become the cabinet legend.</div>';
   } else if(rows){
-    h+='<div style="font-weight:900;font-size:clamp(20px,4vw,38px);color:#f5c542">🏆 FASTEST QUARTER — REAL RACERS</div>';
+    h+='<div style="font-weight:900;font-size:clamp(20px,4vw,38px);color:#f5c542">FASTEST QUARTER — REAL RACERS</div>';
     rows.forEach(function(r,i){
       h+='<div style="display:flex;justify-content:space-between;gap:10px;padding:1.1vh 0;'+
          'border-top:1px solid #1c2431;font-size:clamp(14px,2.6vw,24px)">'+
@@ -636,7 +657,7 @@ function showSlide(){
     });
     h+='<div style="color:#9fb0c3;margin-top:1.4vh;font-size:clamp(12px,2vw,17px)">Sign in and your best quarter posts automatically.</div>';
   } else {
-    h+='<div style="font-weight:900;font-size:clamp(20px,4vw,38px);color:#f5c542">🏆 EXHIBITION WINNERS</div>';
+    h+='<div style="font-weight:900;font-size:clamp(20px,4vw,38px);color:#f5c542">EXHIBITION WINNERS</div>';
     if(results.length){
       results.forEach(function(r,i){
         h+='<div style="display:flex;justify-content:space-between;gap:10px;padding:1.1vh 0;'+
