@@ -6,3 +6,6 @@ Claimed/unverified tops labeled in roster context: Jesko 300 (theoretical), Veno
 Expected: Skyline 2027 specs labeled expected. Monsters/bikes: concept claims, labeled, not factory.
 JDM 276 hp = gentlemen's-agreement rating (R32/R33/R34/Cosmo/Stagea/Legacy/Soarer); 112 mph = JDM limiter where shown.
 Quiz: 16 hand-written + 100 generated from audited roster (power + engine per car) = 116, answers cannot drift from specs.
+
+## Method (owner, Dec 16) — max accuracy, copyright-safe
+Facts/numbers from manufacturer/primary sources where possible, cross-checked vs reputable secondary; sources cited internally here. Claimed/estimated/theoretical labeled in roster (Jesko 300 theoretical, Venom F5 311 claimed, Vector 218 claimed, ZR1 2.3 ZTK claim, Skyline 2027 expected, JDM 276 rating + 112 limiter). All descriptions written in own words; no copied brochure/review text, photos, or art. Plain-text model identification only; no logos/badges. Uncertainty labeled, never invented: weight shown only where verified (Saleen 2,865 lb); transmission/drivetrain shown only where verified in engine line (9/50) — rest omitted rather than guessed. ET model unchanged by label-only edits.
