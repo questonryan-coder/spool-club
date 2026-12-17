@@ -2702,7 +2702,7 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
   /* v190 REAR-CHASE: rear 3/4 art per machine (art/rear/<id>.webp, generated
      from owner art/specs/colors, magenta-keyed transparent). Race view uses
      rear art when loaded; side art is the instant fallback, never empty lane. */
-  function cvRearSrc(car){ return "art/rear/"+car.id+".webp?v=8349"; }
+  function cvRearSrc(car){ return "art/rear/"+car.id+".webp?v=8373"; }
   function cvRearImg(car){ var im=cvImg(cvRearSrc(car)); return (im.complete&&im.naturalWidth)?im:null; }
   // Paint: hue-rotate ONLY saturated pixels of the car's own art — tires,
   // glass, black trim and the original wheels are never touched.
@@ -4963,7 +4963,7 @@ document.addEventListener("DOMContentLoaded", function(){
 </script>
 <script src="cloudsave.js?v=5517"></script>
 <script src="leaderboard.js?v=7461"></script>
-<script src="attract.js?v=8349"></script>
+<script src="attract.js?v=8373"></script>
 <script src="polish.js?v=5373"></script>
 <script src="racefs.js?v=7533"></script>
 <script src="xbox.js?v=5445"></script>
@@ -4981,7 +4981,7 @@ window.__spoolLoadCycles=load;
 if("requestIdleCallback" in window)requestIdleCallback(load,{timeout:2500});else setTimeout(load,1800);
 })();
 </script>
-<script src="showroom.js?v=8349"></script>
+<script src="showroom.js?v=8373"></script>
 <script src="qr.js?v=6261"></script><script src="phonejoin.js?v=6261"></script><script src="nav.js?v=6861"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */
 (function(){
