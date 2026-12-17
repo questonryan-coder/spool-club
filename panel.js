@@ -18,7 +18,7 @@ var css=[
 "body.race-live #cab-panel,body.race-fs #cab-panel,body.race-result.cab-inview #cab-panel{display:flex;position:fixed;left:0;right:0;bottom:0;height:var(--cab-h,248px);box-sizing:border-box;z-index:96;justify-content:center;gap:clamp(12px,4vw,56px) /* i88 panel gap */;align-items:center;padding:8px max(20px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));background:repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 6px,transparent 6px 12px),repeating-linear-gradient(-45deg,rgba(255,255,255,.02) 0 6px,transparent 6px 12px),linear-gradient(180deg,rgba(46,54,70,.88) 0%,rgba(23,28,38,.86) 8%,rgba(16,20,29,.84) 55%,rgba(7,10,16,.88) 100%) /* v5205 deck translucent slim, near lane shows through */;border-top:2px solid #f5c542 /* i89 panel trim */;box-shadow:0 -6px 18px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -10px 18px rgba(0,0,0,.35) /* v5373 deck inset slim */;pointer-events:none}",
 "#cab-panel::before{content:'INSERT COIN \u00b7 1 CREDIT';white-space:pre;position:absolute;left:16px;bottom:10px;font-weight:900;letter-spacing:.14em;font-size:clamp(9px,1.5vw,14px);line-height:1.5;color:#e8ecf1;text-shadow:0 1px 0 rgba(0,0,0,.8);pointer-events:none}",
 "@media(max-width:760px){#cab-panel::before,.cab-logo{display:none}}",
-".cab-logo{position:absolute;left:16px;bottom:26px;font-weight:900;font-style:italic;letter-spacing:.02em;font-size:clamp(11px,1.7vw,16px);color:#e8ecf1;pointer-events:none}.cab-logo .to{width:.74em;height:.74em;vertical-align:-.07em}.cab-logo .logo-club{color:#ff2ea6;text-shadow:0 0 8px rgba(255,46,166,.65)} /* v4149 CLUB pink brand everywhere */body.race-result .cab-logo{display:none}", /* v211 both O turbos panel logo */
+".cab-logo{position:absolute;left:16px;bottom:30px;width:clamp(84px,11vw,132px);pointer-events:none}.cab-logo img{display:block;width:100%;height:auto}body.race-result .cab-logo{display:none}", /* v6861 primary logo asset only */
 "body.race-result #cab-panel::before{content:'SHIFT = RACE AGAIN'}",
 ".cab-black{background:radial-gradient(circle at 38% 30%,#5a6474,#232833 55%,#0a0d13);color:#fff}",
 ".cab-lab.black{color:#dfe8f5}",
@@ -40,7 +40,6 @@ var css=[
 "@media(orientation:landscape) and (min-width:640px){.cab-lab{font-size:clamp(10px,1.8dvh,15px)}}",
 "@keyframes cabMarquee{0%,100%{box-shadow:0 -6px 18px rgba(0,0,0,.35),0 -2px 12px rgba(245,197,66,.18),inset 0 1px 0 rgba(255,255,255,.18)}50%{box-shadow:0 -6px 18px rgba(0,0,0,.35),0 -2px 20px rgba(255,140,0,.4),inset 0 1px 0 rgba(255,255,255,.3)}} /* v4989 marquee glow light, never creeps over near lane */",
 "body.race-live #cab-panel,body.race-fs #cab-panel{animation:cabMarquee 1.6s ease-in-out infinite;border-top-color:#ffd23f}",
-".cab-logo{text-shadow:0 0 14px rgba(255,160,0,.85),0 2px 0 #000}",
 "@media(prefers-reduced-motion:reduce){#cab-panel{animation:none!important}}"
 ].join("\n");
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
@@ -50,7 +49,7 @@ function unit(cls,lab,labCls,glyph,aria){
 var panel=document.createElement("div");panel.id="cab-panel";
 panel.setAttribute("aria-label","Arcade control panel: select up, select down, shift, nitrous");
 panel.innerHTML=
- '<div class="cab-logo">'+(window.SpoolLogo?SpoolLogo.html():"SPOOL CLUB")+'</div>'+
+ '<div class="cab-logo"><img src="art/logo-primary-alpha.webp" alt="Spool Club"></div>'+
  unit("cab-blue","SELECT","blue","●","SELECT UP — previous car, rival or menu item")+
  unit("cab-black","UP / DOWN","black","↕","SELECT DOWN — next car, rival or menu item")+
  unit("cab-amber","SHIFT","amber","H","SHIFT — amber button: burnout, launch, shift gears")+

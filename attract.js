@@ -167,7 +167,7 @@ function build(){
       '<div id="attract-title"></div><div id="attract-sub"></div>'+
       '<div class="attract-pills" aria-label="Modes">'+
         '<span>'+(window.SpoolIcons?SpoolIcons.svg("turbo"):"")+' Drop</span><span>Battle</span><span class="on">Drag <b>Strip</b></span><span class="heritage">'+(window.SpoolIcons?SpoolIcons.svg("flame"):"")+' Heritage Duel</span></div>'+
-      '<div id="attract-checker"><span>★ SPOOL CLUB ★ TWIN-TURBO NIGHT ★</span></div>'+
+      '<div id="attract-checker"><span>★ TWIN-TURBO NIGHT ★</span></div>'+
     '</div>'+
     '<div id="attract-phase" aria-hidden="true"></div>'+
     '<div id="attract-slide"></div><div id="attract-sound"></div>'+
@@ -185,7 +185,7 @@ function build(){
     '#attract-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;background:#02040a}'+ /* v6837 video attract; DOM boxes overlay it */
     '#attract-cv{position:absolute;inset:0;width:100%;height:100%;z-index:1}'+
     '#attract-head{position:absolute;inset:0 0 auto 0;z-index:5;pointer-events:none;padding:1vh 1.4vw 0;background:linear-gradient(180deg,rgba(2,4,10,.42),transparent 78%)}'+
-    '#attract-logo img{display:block;width:min(47vw,680px);height:auto;max-height:31dvh;object-fit:contain;object-position:left top;mix-blend-mode:screen;filter:drop-shadow(0 8px 24px rgba(0,0,0,.65))}'+
+    '#attract-logo img{display:block;width:min(47vw,680px);height:auto;max-height:31dvh;object-fit:contain;object-position:left top;}'+
     '#attract-night{position:absolute;top:2.2vh;right:1.6vw;border:2px solid #ff2ea6;border-radius:12px;padding:8px 20px;font-weight:900;font-style:italic;font-size:clamp(18px,2vw,30px);background:rgba(10,8,34,.88);box-shadow:0 0 20px rgba(255,46,166,.55)}#attract-night b{color:#ff5fc0}.attract-chk{display:inline-block;width:1.15em;height:.8em;vertical-align:-.08em;background:repeating-conic-gradient(#fff 0 25%,#0a0d13 0 50%) 0 0/8px 8px;border:1px solid #000}.attract-pills .sp-ic{width:1.25em;height:1.25em;flex:none}.attract-pearl{width:52%;height:52%;border-radius:50%;border:3px solid rgba(90,104,128,.65);box-shadow:inset 0 3px 6px #fff,inset 0 -5px 8px rgba(90,104,128,.55)}.attract-bottle{width:58%;height:58%;fill:none;stroke:#eaf6ff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(55,200,255,.9))}'+
     '#attract-title,#attract-sub,#attract-sound{display:none}'+
     '.attract-pills{display:grid;grid-template-columns:.82fr .82fr 1fr 1.28fr;gap:10px;width:min(63vw,900px);margin-top:-.4vh}'+
@@ -522,9 +522,8 @@ function drawCinematic(now,lt,beat){ /* v6741 ATTRACT IS 3D HIGH QUALITY: cinema
     ctx.lineWidth=2;for(var gt=W*0.24;gt<W*0.82;gt+=34){ctx.beginPath();ctx.moveTo(gt,H*0.30);ctx.lineTo(gt+34,H*0.355);ctx.stroke();}
     ctx.fillStyle="rgba(8,10,20,.94)";ctx.strokeStyle="rgba(245,197,66,.85)";
     ctx.beginPath();ctx.roundRect(W*0.40,H*0.285,W*0.27,H*0.085,8);ctx.fill();ctx.stroke();
-    ctx.font="900 italic "+Math.max(18,H*0.042)+"px system-ui";ctx.textAlign="center";
-    ctx.shadowBlur=16;ctx.shadowColor="rgba(255,46,166,.9)";ctx.fillStyle="#fff";
-    ctx.fillText("SPOOL CLUB",W*0.535,H*0.345);ctx.restore(); }
+    if(window.SpoolLogo)SpoolLogo.draw(ctx,W*0.535,H*0.368,20,{width:W*0.24}); /* v6861 primary logo only */
+    ctx.restore(); }
   cars.forEach(function(C,idx){
     var im=imgAngle(C.car,C.view); if(!im) return;
     var shrink=1-ease*0.62, cw=W*C.w*shrink, ch=cw*im.naturalHeight/im.naturalWidth;
@@ -660,9 +659,9 @@ function drawRace(now){
    /* target barrier banners + edge cones, wall band only */
    ctx.save();ctx.font="900 italic "+Math.max(11,Math.min(19,H*0.024))+"px system-ui";ctx.textAlign="left";
    ctx.shadowBlur=10;ctx.shadowColor="rgba(255,46,166,.8)";ctx.fillStyle="#ffd7ef";
-   ctx.fillText("SPOOL CLUB FULL SEND!",W*0.035,roadTop-7);
+   ctx.fillText("FULL SEND!",W*0.035,roadTop-7);
    ctx.textAlign="right";ctx.fillStyle="#ffe9b0";ctx.shadowColor="rgba(245,197,66,.8)";
-   ctx.fillText("SPOOL CLUB TWIN TURBO!",W*0.965,roadTop-7);ctx.restore();
+   ctx.fillText("TWIN TURBO!",W*0.965,roadTop-7);ctx.restore();
    [0.018,0.982].forEach(function(_cf){var _cx3=W*_cf,_cb=nearBase+8,_ch2=Math.max(20,H*0.045);
      ctx.fillStyle="#e85d1e";ctx.beginPath();ctx.moveTo(_cx3,_cb-_ch2);ctx.lineTo(_cx3+11,_cb);ctx.lineTo(_cx3-11,_cb);ctx.closePath();ctx.fill();
      ctx.fillStyle="#fff";ctx.fillRect(_cx3-6,_cb-_ch2*0.55,12,4);});
@@ -691,9 +690,8 @@ function drawRace(now){
    ctx.lineWidth=2;for(var _gt=_gx0;_gt<_gx1;_gt+=34){ctx.beginPath();ctx.moveTo(_gt,_gy);ctx.lineTo(_gt+34,_gy+H*0.055);ctx.stroke();}
    ctx.fillStyle="rgba(8,10,20,.92)";ctx.strokeStyle="rgba(245,197,66,.8)";
    ctx.beginPath();ctx.roundRect(W*0.50,_gy-6,W*0.30,H*0.075,8);ctx.fill();ctx.stroke();
-   ctx.font="900 italic "+Math.max(18,H*0.040)+"px system-ui";ctx.textAlign="center";
-   ctx.shadowBlur=16;ctx.shadowColor="rgba(255,46,166,.85)";ctx.fillStyle="#fff";
-   ctx.fillText("SPOOL CLUB",W*0.65,_gy+H*0.048);ctx.restore(); }
+   if(window.SpoolLogo)SpoolLogo.draw(ctx,W*0.65,_gy+H*0.066,20,{width:W*0.27}); /* v6861 primary logo only */
+   ctx.restore(); }
   // BIG tree right, housing + timer board (panel02: 0.00 counting)
   var tx=W*(land?0.835:0.80),tsp=Math.max(19,Math.min(32,H*0.042)),br=tsp*0.44,ty=roadTop-tsp*3.55; /* v6261 tree grounded at start line, pole through both lanes */
   ctx.fillStyle="rgba(232,236,241,.85)";ctx.fillRect(tx-2,roadTop,4,nearBase-roadTop+6); /* start line across lanes */

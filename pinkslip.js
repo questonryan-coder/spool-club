@@ -32,9 +32,8 @@ var css=[
 "body.ps-active.ps-staging #ps-banner{display:flex}" /* v4461 nothing blocks the race: bracket banner is staging identity only, gone at launch */,
 "#ps-banner .ps-title{color:#ff2ea6;font-size:clamp(15px,4.2vw,26px);text-shadow:0 0 14px rgba(255,46,166,.9),0 2px 0 #000;white-space:nowrap}",
 "@media(max-width:900px){#ps-banner .ps-logo,#ps-banner .ps-sub{display:none}}","#ps-banner .ps-sub{color:#37e6ff;font-size:clamp(10px,2.6vw,14px);text-shadow:0 0 10px rgba(55,230,255,.8),0 2px 0 #000;white-space:nowrap}",
-"#ps-banner .ps-logo{font-size:clamp(13px,3.4vw,20px);color:#e8ecf1;text-shadow:0 2px 0 #000}",
-"#ps-banner .ps-logo .to{width:.94em;height:.78em;vertical-align:-.08em}",
-"#ps-banner .ps-logo .logo-club{color:#ff2ea6}",
+"#ps-banner .ps-logo{display:inline-flex;align-items:center}",
+"#ps-banner .ps-logo img{height:2.6em;width:auto;display:block}", /* v6861 primary logo asset only */
 "#ps-taunt{position:fixed;z-index:98;right:10px;top:calc(env(safe-area-inset-top,0px) + 86px);max-width:min(260px,58vw);display:none;background:rgba(255,255,255,.82) /* v4917 taunt translucent slim */;color:#111;border:2px solid rgba(17,17,17,.82);border-radius:14px;padding:8px 10px;font-weight:900;font-style:italic;font-size:clamp(12px,3.2vw,16px);line-height:1.15;box-shadow:4px 4px 0 rgba(255,46,166,.55);pointer-events:none}",
 "#ps-taunt b{color:#e6007e}",
 "#ps-taunt .ps-driver{display:block;margin-top:6px;font-size:11px;letter-spacing:.08em;color:#444}",
@@ -94,7 +93,7 @@ document.body.appendChild(tuneEl);
 function coins(){ return window.__spoolCoins?window.__spoolCoins.bal():0; }
 function paintBanner(){
  var r=round();
- banner.innerHTML='<span class="ps-logo">'+(window.SpoolLogo?SpoolLogo.html():"SPOOL CLUB")+'</span>'+
+ banner.innerHTML='<span class="ps-logo"><img src="art/logo-primary-alpha.webp" alt="Spool Club"></span>'+
   '<span class="ps-title">🏁 CREW BRACKET</span>'+
   '<span class="ps-sub">'+(S.active?esc(r.name)+" · NIGHT "+S.night+" · POT "+S.pot+(STORE?" POINTS":" COINS"):"WINNER TAKES THE POT")+'</span>';
  tauntEl.innerHTML='<img src="'+esc(r.img||"")+'" alt="" style="float:left;width:44px;height:56px;object-fit:cover;object-position:top;border-radius:9px;margin-right:8px;border:2px solid '+(r.theme?r.theme.accent:"#ff2ea6")+'">'+"“"+esc(tauntFor(r)).replace(/TRACK|SLIP|ET|BOOST|KINGS/g,function(m){return "<b>"+m+"</b>";})+"”"+

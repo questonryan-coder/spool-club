@@ -16,13 +16,12 @@ var css=document.createElement("style");css.textContent=
 "#arcade-nav{position:sticky;top:0;z-index:9500;display:flex;gap:8px;align-items:center;padding:8px 10px;background:linear-gradient(180deg,rgba(5,8,16,.97),rgba(5,8,16,.92));border-bottom:2px solid #ff2ea6;box-sizing:border-box}"+
 "#arcade-nav button{min-height:48px;min-width:96px;padding:10px 14px;border-radius:12px;border:2px solid #37c8ff;background:#0a1224;color:#fff;font-weight:900;font-size:15px;cursor:pointer;touch-action:manipulation}"+
 "#arcade-nav .crumb{flex:1;text-align:center;font-weight:900;font-style:italic;letter-spacing:.08em;color:#ffd23f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"+
-"#arcade-nav .crumb small{display:block;color:#9fb4d8;font-size:11px;letter-spacing:.18em}"+
 "body.race-live #arcade-nav,body.race-running #arcade-nav,body.race-fs #arcade-nav,body.attract-on #arcade-nav,body.initials-open #arcade-nav{display:none!important}"+
 "@media(max-width:520px){#arcade-nav button{min-width:78px;padding:10px 8px;font-size:14px}#arcade-nav .crumb{font-size:13px}}"+
 "@media(min-width:1600px){#arcade-nav button{font-size:19px;min-height:58px}}";
 document.head.appendChild(css);
 var bar=document.createElement("nav");bar.id="arcade-nav";bar.setAttribute("aria-label","Spool Club navigation");
-bar.innerHTML='<button type="button" id="nav-back">◀ BACK</button><button type="button" id="nav-home">MENU</button><div class="crumb"><small>SPOOL CLUB</small><span id="nav-crumb">DRAG STRIP — NIGHT</span></div>';
+bar.innerHTML='<button type="button" id="nav-back">◀ BACK</button><button type="button" id="nav-home">MENU</button><div class="crumb"><span id="nav-crumb">DRAG STRIP — NIGHT</span></div>';
 var header=document.querySelector("header");
 if(header&&header.parentNode)header.parentNode.insertBefore(bar,header);
 else document.body.insertBefore(bar,document.body.firstChild);
