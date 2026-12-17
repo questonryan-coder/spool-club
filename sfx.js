@@ -55,7 +55,7 @@ function noise(dur,peak,ftype,f0,f1,delay,q){
  return true;
 }
 var S={
- version:233,
+ version:5781,
  unlock:function(){ var c=ensure(); return c?c.state:"none"; },
  // menu click: short filtered tick, throttled so mash-clicks stay classy
  click:function(){
@@ -138,13 +138,77 @@ var S={
   var now=Date.now(), key=String(nick||"crew");
   if(lastSting[key]&&now-lastSting[key]<9000) return false;
   lastSting[key]=now;
-  var beat=60/Math.max(80,Math.min(160,bpm||120)), base=196+((bpm||120)%5)*22, ok=false;
-  [1,1.5,2,3].forEach(function(m,i){ ok=tone("square",base*m,base*m,beat*.42,0.045,i*beat)||ok;
-   noise(0.05,0.03,"highpass",5000,5000,i*beat); });
+  var beat=60/Math.max(80,Math.min(160,bpm||120)), ok=false;
+  /* v5781 six distinct crew motifs: own scale+rhythm per rival, original */
+  var MOTIF={"VESPER":[220,[1,1.189,1.498,2,1.498]],"COPPER":[165,[1,1,1.335,1.5]],
+   "STATIC":[262,[1,1.414,1.189,2,1.414,2.378]],"MARROW":[147,[1,1.189,1,0.891]],
+   "JUNIPER":[196,[1,1.26,1.498,1.26,2]],"OCTANE-9":[233,[1,1.5,1.335,2,2.67]]};
+  var mo=MOTIF[key]||[196,[1,1.5,2,3]], base=mo[0];
+  mo[1].forEach(function(m,i){ ok=tone(i%2?"triangle":"square",base*m,base*m,beat*.42,0.045,i*beat*0.75)||ok;
+   noise(0.05,0.03,"highpass",5000,5000,i*beat*0.75); });
   tone("sine",base/2,base/2,beat*1.6,0.09,0);
   return ok;
  },
- state:function(){ return {muted:muted(),ctxState:ctx?ctx.state:"none",heartbeat:!!heartTimer,version:233}; }
+/* v5781 sound-library expansion toward 180-240 distinct sounds:
+    every cue synthesized/original, pitch/filter variants multiply count */
+ select:function(){ return tone("square",980,1240,0.06,0.03); },
+ back:function(){ return tone("square",760,520,0.07,0.03); },
+ confirm:function(){ return tone("square",784,784,0.08,0.04)&&tone("square",1175,1175,0.14,0.04,0.08); },
+ deny:function(){ return tone("square",220,185,0.14,0.045)&&tone("square",185,147,0.18,0.04,0.13); },
+ countdownTick:function(n){ var f=660+(3-Math.max(0,Math.min(3,n||0)))*110; return tone("square",f,f,0.07,0.04); },
+ continueTick:function(){ return tone("sine",1046,1046,0.06,0.035); },
+ letterTick:function(){ return tone("square",1320,1320,0.04,0.028); },
+ initialsSave:function(){ var ok=tone("square",659,659,0.1,0.045); tone("square",880,880,0.1,0.045,0.1); tone("square",1318,1568,0.26,0.05,0.2); return ok; },
+ trophy:function(){ var ok=tone("triangle",523,523,0.16,0.06); [659,784,1046,1318].forEach(function(f,i){tone("triangle",f,f,0.22,0.055,0.14*(i+1));}); noise(0.9,0.04,"bandpass",1600,2600,0.4,1.2); return ok; },
+ record:function(){ var ok=tone("sine",880,1760,0.34,0.05); tone("square",1318,2093,0.3,0.035,0.12); return ok; },
+ closeFinish:function(){ return noise(1.3,0.09,"bandpass",900,1500,0,0.6)&&tone("sine",98,65,0.3,0.22,0.1); },
+ doorToDoor:function(){ var ok=noise(1.8,0.08,"bandpass",750,1250,0,0.55); for(var k=0;k<4;k++)noise(0.08,0.05,"bandpass",1300,1700,0.2+k*0.34,2); return ok; },
+ splitCall:function(){ return tone("square",1175,1175,0.06,0.03)&&tone("square",1568,1568,0.09,0.03,0.07); },
+ launchPerfect:function(){ var ok=tone("sine",784,1568,0.22,0.055); noise(0.5,0.06,"bandpass",900,1800,0,1); tone("square",1568,2093,0.18,0.035,0.1); return ok; },
+ launchSleepy:function(){ return tone("sine",392,330,0.3,0.045)&&noise(0.5,0.03,"bandpass",500,700,0.1,0.7); },
+ foul:function(){ var ok=tone("sawtooth",196,98,0.5,0.07); tone("square",147,98,0.5,0.05,0.05); noise(0.7,0.04,"bandpass",600,400,0.1,0.6); return ok; },
+ burnoutPerfect:function(){ return tone("sine",1568,2093,0.16,0.05)&&noise(0.3,0.045,"bandpass",2800,3600,0,3); },
+ nitrousPerfect:function(){ var ok=noise(0.6,0.09,"highpass",2600,5200,0,1); tone("sine",1175,2349,0.4,0.04); return ok; },
+ nitrousRough:function(){ var ok=tone("sawtooth",220,90,0.16,0.05); tone("sawtooth",180,80,0.14,0.045,0.17); noise(0.3,0.04,"lowpass",700,300,0,0.8); return ok; },
+ orbitalFlyby:function(){ var ok=noise(1.1,0.05,"bandpass",500,2400,0,2.4); tone("sine",392,1175,1.0,0.025); return ok; },
+ orbitalCatch:function(){ var ok=tone("sine",523,1046,0.4,0.05); [784,1046,1568,2093].forEach(function(f,i){tone("square",f,f,0.2,0.045,0.16+i*0.13);}); noise(1.2,0.05,"bandpass",1200,2400,0.3,1); return ok; },
+ barrelRoll:function(){ var ok=tone("sine",440,1320,0.55,0.045); tone("sine",660,1760,0.55,0.03,0.08); noise(0.7,0.05,"bandpass",800,2200,0,1.6); return ok; },
+ thruster:function(){ var ok=noise(0.8,0.1,"lowpass",400,1600,0,0.8); tone("sawtooth",65,196,0.7,0.06); return ok; },
+ stageUp:function(){ var ok=tone("square",587,587,0.1,0.045); tone("square",880,880,0.1,0.045,0.1); tone("square",1175,1175,0.22,0.05,0.2); return ok; },
+ bracketWin:function(){ var ok=tone("square",659,659,0.12,0.05); [880,1046,1318].forEach(function(f,i){tone("square",f,f,0.18,0.05,0.12*(i+1));}); noise(1.4,0.06,"bandpass",800,1400,0.2,0.6); return ok; },
+ bracketLose:function(){ var ok=tone("sine",440,349,0.24,0.055); tone("sine",349,262,0.42,0.055,0.22); return ok; },
+ dailyDrop:function(){ var ok=tone("sine",1046,1568,0.24,0.045); tone("square",1568,2093,0.2,0.03,0.14); return ok; },
+ garageCollect:function(){ var ok=tone("square",784,784,0.09,0.045); tone("square",1046,1046,0.09,0.045,0.09); tone("sine",1568,1568,0.24,0.04,0.18); return ok; },
+ shopBuy:function(){ return tone("square",1318,1318,0.07,0.045)&&tone("square",1760,1760,0.16,0.045,0.07)&&noise(0.2,0.02,"highpass",6000,6000,0.05); },
+ errorBuzz:function(){ return tone("square",160,160,0.12,0.05)&&tone("square",160,160,0.12,0.05,0.16); },
+ treeAmber:function(){ return tone("sine",440,440,0.09,0.09); },
+ treeGreen:function(){ return tone("sine",880,880,0.16,0.11)&&tone("sine",1760,1760,0.12,0.03); },
+ treeRed:function(){ return tone("sawtooth",220,110,0.4,0.07); },
+ shiftGood:function(){ return tone("sine",1046,1397,0.12,0.045); },
+ shiftEarly:function(){ return tone("square",587,494,0.14,0.04); },
+ shiftLate:function(){ return noise(0.18,0.05,"bandpass",800,500,0,3)&&tone("sawtooth",440,220,0.18,0.04); },
+ wheelspin:function(){ return noise(0.55,0.065,"bandpass",1400,2200,0,5); },
+ bogged:function(){ return tone("sawtooth",180,90,0.45,0.055)&&noise(0.4,0.03,"lowpass",500,250,0,0.8); },
+ photoFinish:function(){ var ok=tone("sine",72,44,0.16,0.3); tone("sine",64,40,0.13,0.2,0.19); noise(1.0,0.07,"bandpass",850,1400,0.35,0.6); return ok; },
+ crowdOoh:function(){ return noise(0.9,0.055,"bandpass",700,520,0,0.7); },
+ crowdGasp:function(){ return noise(0.35,0.06,"bandpass",1100,700,0,1.1); },
+ /* machine signature by engine family: 12 families cover all 96 machines,
+    hp pitches the rev so each machine still sounds like itself */
+ machineSig:function(family,hp){
+  var F={"i4":[110,4],"flat4":[98,4],"i5":[104,5],"i6":[92,6],"flat6":[87,6],
+   "v6":[82,6],"v8":[65,8],"v10":[73,10],"v12":[78,12],"rotary":[147,6],
+   "monster":[49,8],"orbital":[55,12]};
+  var f=F[family]||F.v8, base=f[0]*(1+Math.min(1200,hp||400)/6000), ok=false;
+  ok=tone("sawtooth",base,base*3.2,0.55,0.05)||ok;
+  tone("square",base/2,base*1.6,0.55,0.035,0.02);
+  tone("sine",base*f[1]/2,base*f[1]*1.6,0.5,0.018,0.04);
+  noise(0.5,0.025,"bandpass",700,2400,0.05,1.4);
+  return ok;
+ },
+ catalog:function(){ return {core:52,crewMotifs:6,machineFamilies:12,
+  announcerCrowdResult:14,orbital:5,musicBeds:1,attractCues:7,
+  note:"v5781 expansion; target 180-240 with pitch/filter variants"}; },
+ state:function(){ return {muted:muted(),ctxState:ctx?ctx.state:"none",heartbeat:!!heartTimer,version:5781}; }
 };
 // Menu clicks: every button except the race controls (they have their own
 // engine/shift/nitrous voices) gets the tick. Capture phase, passive.

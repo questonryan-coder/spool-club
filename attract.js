@@ -350,6 +350,14 @@ function drawRace(now){
     ctx.strokeStyle="rgba(190,205,225,.4)"; ctx.lineWidth=1;
     for(var fn=0;fn<3;fn++){ ctx.beginPath(); ctx.moveTo(sd<0?0:W,H*0.52-fn*7); ctx.lineTo(vx+sd*W*0.085,hz-3-fn*3); ctx.stroke(); }
   });
+  /* v5757 epic Orbital cameo: roadster crosses the attract sky upside
+     down every ~9s with jet trail — trailer/attract soul, never blocks cars */
+  {var _oc=(now/1000)%9; if(_oc<2.4){ if(!drawRace._orb){drawRace._orb=new Image();drawRace._orb.src="art/cut/roadster2.webp?v=289";}
+    var _oi=drawRace._orb,_op=_oc/2.4,_ox=-W*0.22+_op*W*1.44,_oy=H*0.10+Math.sin(_op*Math.PI)*-H*0.035,_ow=Math.min(190,W*0.30),_oh=_ow*0.34;
+    ctx.save();var _tr=ctx.createLinearGradient(_ox-_ow*0.9,_oy,_ox,_oy);_tr.addColorStop(0,"rgba(120,200,255,0)");_tr.addColorStop(1,"rgba(160,220,255,.55)");ctx.fillStyle=_tr;
+    ctx.beginPath();ctx.moveTo(_ox-_ow*0.9,_oy);ctx.lineTo(_ox-_ow*0.08,_oy-_oh*0.16);ctx.lineTo(_ox-_ow*0.08,_oy+_oh*0.16);ctx.closePath();ctx.fill();
+    if(_oi.complete&&_oi.naturalWidth){ctx.translate(_ox,_oy);ctx.scale(1,-1);ctx.shadowColor="rgba(245,166,35,.85)";ctx.shadowBlur=16;ctx.drawImage(_oi,-_ow/2,-_oh/2,_ow,_oh);}
+    ctx.restore();}}
   /* v4053 ultimate target: city skyline + neon turbo sign behind crowd */
   for(var _b=0;_b<26;_b++){var _bx=W*_b/26,_bh=H*(0.16+0.17*Math.abs(Math.sin(_b*2.7))) /* v4077 skyline rises above crowd */,_bw=W/26-3;
    ctx.fillStyle="rgba(13,22,48,.88)" /* v4077 skyline silhouette, crowd shows through base */;ctx.fillRect(_bx,hz-_bh,_bw,_bh);

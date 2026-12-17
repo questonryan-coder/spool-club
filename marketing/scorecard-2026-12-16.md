@@ -816,3 +816,11 @@ v5661 brand sweep: literal portrait hierarchy (Night pill,
 four mode pills, Twin-Turbo strip), logo on trailer/watch/
 terms/privacy/footer, associated family doors. Capture
 home2 verified pills; still not 5/5, screenshots gated.
+
+v5781 night-meet soul + exhaust scale + audio expansion:
+skyline towers/beacons, denser string lights, crowd phone lights,
+wet neon asphalt, wider/longer dual-tip exhaust, Orbital attract
+cameo; ~85 distinct synthesized cue types (~140+ with variants),
+6 crew motifs, 12 machine-family signatures, Terms audio ownership.
+Capture-compare owed via browser (headless Chrome policy-blocked
+in VM); still not 5/5, screenshots gated.

@@ -338,7 +338,7 @@ function finish(run){
 }
 function tesla(kind){
  /* eggs intact, louder: catch = fanfare + chant; roll stays physics-free */
- try{ if(window.__spoolSfx&&window.__spoolSfx.fanfare) window.__spoolSfx.fanfare(); }catch(e){}
+ try{ if(window.__spoolSfx){ if(kind==="catch"||kind==="complete") window.__spoolSfx.orbitalCatch(); else window.__spoolSfx.fanfare(); } }catch(e){} /* v5781 orbital catch sting */
  if(kind==="catch"||kind==="complete") chantAt=0, chant("win");
  return kind;
 }
