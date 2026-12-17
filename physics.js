@@ -150,6 +150,34 @@ function gearAt(v,cap,p,gearCount){
  return Math.max(0,Math.min(n-1,Math.floor(f*n)));
 }
 
+// --- GEAR BAND LAW (v9717, owner gear audit Dec 17) ---
+// Player-facing gear ceilings are geometric in TRAP speed — the speed the
+// machine actually traps at in the quarter (solver sim below) — never in
+// top speed and never in elapsed time. The old index.html gearDur sweep
+// advanced gears on a clock: TOP END arrived at ~50-57% of trap with
+// ~1,050 ft still to go on 95 of 96 machines (diag/audit-gears-v9717.js).
+// Exponent 0.7 spreads bands like a real box: 1st ends near 1/3 of trap.
+// The LAST DRIVEN ceiling (index n-2) is then raised to trap/0.92 (capped
+// at top speed): you cannot run out of the last driven gear before the
+// stripe, so its shift zone (~78-97% of the band) puts TOP END entry at
+// ~85-105% of trap — a stripe-and-beyond gear, like a real top gear.
+// The final band itself runs from that entry to top speed.
+var GEAR_EXP=0.7;
+function gearCeilings(trapMph,topMph,n){
+ if(!n||n<2||!(trapMph>0)) return [];
+ var out=[],i,top=Math.max(topMph||trapMph,trapMph);
+ for(i=0;i<n-1;i++) out.push(trapMph*Math.pow((i+1)/n,GEAR_EXP));
+ out.push(top);
+ out[n-2]=Math.min(Math.max(out[n-2],trapMph/0.92),top);
+ return out;
+}
+// True in-game quarter-mile trap speed (mph): the same machine()/simTo
+// the race itself runs, skill 1, no nitrous/penalties.
+function quarterTrap(zero,top,car){
+ var m=machine(zero,top,car);
+ return simTo(m.A0,top,1,402.34,0,m.prof).v*2.23694;
+}
+
 // --- TIRE MODEL (v7317) ---
 // Longitudinal slip ratio kappa = (wheel surface speed - ground speed) /
 // ground speed. Grip follows a Pacejka "Magic Formula" shape: traction
@@ -275,7 +303,7 @@ function machine(zero,top,car){
  _machCache[key]=best; return best;
 }
 var api={version:131,PHYS_VERSION:PHYS_VERSION,CLASS:CLASS,clsOf:clsOf,profile:profile,
- scaleOf:scaleOf,machineProfile:machineProfile,powerband:powerband,gearAt:gearAt,accelAt:accelAt,
+ scaleOf:scaleOf,machineProfile:machineProfile,powerband:powerband,gearAt:gearAt,GEAR_EXP:GEAR_EXP,gearCeilings:gearCeilings,quarterTrap:quarterTrap,accelAt:accelAt,
  boostFactor:boostFactor,tireMu:tireMu,heatFactor:heatFactor,tireState:tireState,simTo:simTo,solveA0:solveA0,machine:machine,legacyET:legacyET,STEP:1/240};
 if(typeof module!=="undefined"&&module.exports) module.exports=api;
 root.__spoolPhys=api;

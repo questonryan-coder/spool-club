@@ -1592,7 +1592,7 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
 </div>
 <script src="logo.js?v=6861"></script>
 <script src="cars.js?v=9045"></script>
-<script src="physics.js?v=7317"></script><script src="wheels.js?v=9669"></script><script src="hazardfx.js?v=8877"></script><script src="juice.js?v=9141"></script>
+<script src="physics.js?v=9717"></script><script src="wheels.js?v=9669"></script><script src="hazardfx.js?v=8877"></script><script src="juice.js?v=9141"></script>
 <script src="arcade.js?v=6549"></script>
 <script>
 (function(){
@@ -2432,7 +2432,7 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
   var pick=mine[0];
   var week=Math.floor(di/7);
   if(ladder.week!==week){ ladder={rung:0,week:week,cleared:false}; save("spoolclub_ladder",ladder); }
-  function gearsFor(c){ if(c&&c.id==="roadster2") return 4; /* v174 thruster stages */ if(c&&c.id==="skyline2027") return 6; /* v171 real 6MT */ if(c&&c.bike) return 6; var y=parseInt((c.years||"1990").slice(0,4),10); if(y<=1992) return 5; if(y<=2004) return c.hp>400?6:5; if(y<=2014) return c.hp>550?7:6; return c.hp>700?8:7; }
+  function gearsFor(c){ if(c&&c.id==="roadster2") return 4; /* v174 thruster stages */ if(c&&c.id==="skyline2027") return 6; /* v171 real 6MT */ if(c&&c.monster) return ((PHYS.CLASS[clsOf(c)]||{}).gears)||6; /* v9717 monster box = its physics class box (rocket/topfuel 1 = single-speed, chariot/hover/boat/train 2, rig 6, truck 5, formula 8) — the year fallback below reads "Monster class" as NaN and handed every monster 7-8 fake gears (34/46 wrong, diag/audit-gears-v9717.js) */ if(c&&c.bike) return 6; var y=parseInt((c.years||"1990").slice(0,4),10); if(y<=1992) return 5; if(y<=2004) return c.hp>400?6:5; if(y<=2014) return c.hp>550?7:6; return c.hp>700?8:7; }
   function shiftsFor(c){ return gearsFor(c)-1; }
   function assistTier(){ try{return localStorage.getItem("spoolclub_assist")==="club"?"club":"classic";}catch(e){return "classic";} } /* v4053 CLUB assist (modern) vs CLASSIC (pro): naming + wider windows, records labeled */
   function assistMul(){ return assistTier()==="club"?1.3:1; }
@@ -2455,15 +2455,32 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
    if(phase==="tree1"||phase==="tree2"||phase==="tree3"||phase==="greenwait"){ var z=launchZone(pick); var k=clsOf(pick);
     var lab=k==="bike"?"🏍️ WHEELIE ANGLE":k==="chariot"?"🐎 CABLE SWAY":k==="hover"?"🛸 HOVER LIFT":k==="rig"?"🏜️ RIG MOMENTUM":k==="kart"?"🏎️ KART GRIP":k==="boat"?"🚤 PLANING TRIM":k==="train"?"🚄 TRACTION":"🎯 LAUNCH REVS";
     meterSet(lab+" — hold needle in green"+(burnGrade?" · burnout: "+burnGrade:""),needle,z,Math.round(needle)+"%","linear-gradient(90deg,#2e7cf6,#37d67a)"); return; }
-   if(phase==="racing"&&P){ var nz=nosUsed?null:nosWindow(pick,gear);
+   if(phase==="racing"&&P){ var nz=(nosUsed||gear>=shiftsFor(pick))?null:nosWindow(pick,gear);
     if(shiftStreak>=2){ meterSet("✨ PERFECT-SHIFT STREAK ×"+shiftStreak+" — chain bonus live, miss breaks it",Math.min(100,shiftStreak*20),null,"×"+shiftStreak,"linear-gradient(90deg,#37d67a,#f5c542)"); return; }
     if(nz){ var inW=curPct>=nz[0]&&curPct<=nz[1]; meterSet("🔥 NITROUS WINDOW ("+clsOf(pick)+") — fire in the orange"+(inW?" · NOW!":""),curPct,nz,inW?"FIRE!":Math.round(curPct)+"%","linear-gradient(90deg,#ff9d5c,#d63a3a)"); return; }
-    meterSet("🏁 TOP END — ride it out",Math.min(100,P.v*2.23694/3),null,Math.round(P.v*2.23694)+" mph","#5db1ff"); return; }
+    if(gear>=shiftsFor(pick)){ meterSet("🏁 TOP END — ride it out",Math.min(100,P.v*2.23694/3),null,Math.round(P.v*2.23694)+" mph","#5db1ff"); return; } /* v9717 TOP END label only in the final gear — it used to show in ANY gear once nitrous was spent */
+    meterSet("⬆ SHIFT — tap in the green zone",curPct,shiftZone(pick,gear),Math.round(curPct)+"%","linear-gradient(90deg,#2e7cf6,#37d67a)"); return; }
    meterSet("🎛️ CONTROLS — burnout taps · launch needle · shift streaks · nitrous window",0,null,"","#2a3038");
   }
   function shiftPointOff(c){ var e=String(c.engine||"").toLowerCase(); if(c.monster) return -6; if(e.indexOf("rotary")>=0) return 6; if(e.indexOf("turbo")>=0) return -4; if(e.indexOf("supercharg")>=0) return -2; if(/v10|v12|flat-6|flat 6/.test(e)) return 4; if(e.indexOf("v8")>=0) return 3; return 0; }
   function shiftZone(c,g){ var st=Math.max(42, 66+(c.hp%14)-g*1.2+shiftPointOff(c)-tuneOf(c.id)[0]*0.6); var w=Math.max(11, (21-g*0.9)*gearZoneMul(loanerMode?0:gearsOf(c.id,8)[g]||0)*assistMul()); return [Math.max(30,st-(assistTier()==="club"?4:0)), Math.min(97, st+w)]; } // v158 wider, readable window
-  function gearDur(g){ var sh=shiftsFor(pick); return Math.max(0.5,(etPerf(effZero(pick))*0.55/sh)*(1-g*0.05)*(1-tuneOf(pick.id)[0]*0.02)*gearDurMul(loanerMode?0:gearsOf(pick.id,8)[g]||0)); }
+  function gearDur(g){ var sh=shiftsFor(pick); if(sh<1) return 1; /* v9717 single-speed machines (rocket/topfuel) have no sweep */ return Math.max(0.5,(etPerf(effZero(pick))*0.55/sh)*(1-g*0.05)*(1-tuneOf(pick.id)[0]*0.02)*gearDurMul(loanerMode?0:gearsOf(pick.id,8)[g]||0)); } /* v9717 gearDur now feeds ONLY the gear-tone length + dyno flavour — the tach sweep itself is speed-coupled (gearBandsFor), never time */
+  // v9717 GEAR BANDS — trap-anchored, speed-coupled (owner gear audit Dec 17).
+  // ceil[g] = mph where gear g runs out (PHYS.gearCeilings, exp 0.7 on the
+  // car's true in-game trap, last driven ceiling raised to trap/0.92);
+  // tach pct = mph / ceil[gear], so the needle, the shift zone and the
+  // gear count all describe the same speed. TOP END (final gear) is
+  // entered from the last driven gear's shift zone at ~85-105% of trap —
+  // never at half trap with 1,000 ft to go again. Cached per car+stage.
+  var _bandCache={};
+  function gearBandsFor(c){
+   var n=gearsFor(c); if(n<2||!c) return null;
+   var key=c.id+"|"+effZero(c)+"|"+n;
+   if(_bandCache[key]) return _bandCache[key];
+   var trap=PHYS.quarterTrap(effZero(c),c.top,c);
+   var b={trap:trap,ceil:PHYS.gearCeilings(trap,c.top,n),n:n};
+   _bandCache[key]=b; return b;
+  }
   // --- rival: a REAL roster car, matched to yours; each ladder rung steps to a quicker real car ---
   var rival=null, rivalTuned=1;
   function rivalWeak(){
@@ -3995,9 +4012,8 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
    }
    var bar=el("drag-rpm");
    if(gear<shiftsFor(pick)&&bar&&P.launched){
-    var dur=gearDur(gear);
-    if(sweepSim<0) sweepSim=t;
-    var pct=Math.min(100,(t-sweepSim)/dur*100); curPct=pct;
+    var _gb=gearBandsFor(pick); /* v9717 speed-coupled tach: pct = mph / this gear's trap-anchored ceiling. The old time sweep (gearDur seconds per gear, speed-blind) put TOP END on screen at ~57% of trap with ~1,040 ft to go (owner capture, RX-7 56 mph) on 95/96 machines. Now the needle IS the speed in the band: it cannot run ahead of the car. */
+    var pct=_gb?Math.max(0,Math.min(100,(P.v*2.23694)/_gb.ceil[gear]*100)):0; curPct=pct;
     setRpm(pct);
     engSet(pct);
     var zNow=shiftZone(pick,gear);
@@ -4019,6 +4035,12 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
    raf=requestAnimationFrame(raceLoop);
   }
   function doShift(auto){
+   if(!auto&&P&&gear<shiftsFor(pick)){ /* v9717 RPM FLOOR — a manual tap below the floor is NOT a shift: no gear advance, no grade, just the warning. Floor = 55% of the current gear's band (or the shift-zone start when that is lower), so spam-tapping can never walk the box up to TOP END at parking-lot speed; the gear on screen is earned with speed. (No P.launched condition: a tap in the first frames after the launch click, before the first physics step flips launched, slipped through as a 0-mph SHORT shift — rig catch, capture-v9717 tap 1.) */
+    var _fl=Math.min(55,shiftZone(pick,gear)[0]);
+    if(curPct<_fl){ shiftStreak=0; buzz([20,30]); dragPop("🐢 TOO EARLY — LET IT REV!","#f5c542");
+     var _fm=el("drag-msg"); if(_fm){ _fm.innerHTML="🐢 <b>TOO EARLY</b> — that gear needs revs first. The box only shifts above "+Math.round(_fl)+"% of the band; short-shifting just bogs it."; _fm.style.opacity="1"; clearTimeout(window.__msgFade); window.__msgFade=setTimeout(function(){ if(typeof phase!=="undefined"&&phase==="racing") _fm.style.opacity="0"; },1600); }
+     return; }
+   }
    try{ tone(1500,900,0.07,"square",0.03); }catch(e){}
    engCut(); setShiftFlash(false);
    var pct=auto?100:curPct; // v156 live sweep value at tap-down
@@ -4501,8 +4523,9 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
     if(zone){ zone.style.left=sz[0]+"%"; zone.style.width=(sz[1]-sz[0])+"%"; }
     var lab=el("drag-rpmlab"); if(lab){ lab.textContent=pick.name+" shift zone \u2014 it tightens every gear"; lab.style.opacity="1"; } /* v4629 staging label full, racing label actionable-only */
     setGearUI(1,gearsFor(pick));
+    if(shiftsFor(pick)<1){ var _gg=el("drag-gear"); if(_gg) _gg.textContent="TOP END"; var _bl=el("drag-rpmlab"); if(_bl){ _bl.textContent="Single-speed \u2014 ride it out"; _bl.style.opacity="0"; } } /* v9717 rocket/topfuel: one gear, TOP END from the launch, no fake shifts */
     var m=el("drag-msg"); if(m){ m.style.opacity="1"; clearTimeout(window.__msgFade); window.__msgFade=setTimeout(function(){ if(typeof phase!=="undefined"&&phase==="racing") m.style.opacity="0"; },2200); } if(m) m.innerHTML=launchNote+(burnGrade?" · burnout "+burnGrade:"")+" \u2014 GO!"; dragPop("R/T "+rtFmt()+(reactMs<200?(launchNote.indexOf("Bogged")>=0?" \u2014 ELITE reaction, bogged launch":launchNote.indexOf("Wheelspin")>=0?" \u2014 ELITE reaction, wheelspin":" \u2014 ELITE!"):reactMs<320?" \u2014 sharp":reactMs<500?"":" \u2014 sleepy"),reactMs<320?"#37d67a":"#f5c542");
-    el("drag-btn").textContent="\u2B06\uFE0F SHIFT!";
+    el("drag-btn").textContent=shiftsFor(pick)<1?"\u{1F3C1} FLAT OUT":"\u2B06\uFE0F SHIFT!";
     var nb2=el("nos-btn"); if(nb2) nb2.style.display="block";
     roadster.runs=(roadster.runs||0)+1; save("spoolclub_roadster2",roadster);
     maybeRoadster();
