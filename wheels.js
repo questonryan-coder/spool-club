@@ -107,22 +107,43 @@ function bake(car,e,img,iw,ih){
    /* v8757 pre-baked rim streak at bake/selection: 7 micro-steps over 30deg,
       contrast threshold snaps mid greys to bright spokes / dark gaps */
    var rc=document.createElement('canvas');rc.width=rc.height=S;var rcx=rc.getContext('2d');
-   /* v8949 NO DOMINANT CENTER SPOKE (owner Dec17 08:14: 91->96mph spokes
-      read 100% identical/static): old bake drew center step alpha 1.0 with
-      0.38 ghosts, so one crisp factory spoke dominated and rotation was
-      invisible at phone size. Now 13 tapered steps over 60deg, max alpha
-      0.55, no crisp spoke anywhere in the streak disc. */
-   rcx.fillStyle='#0a0b0d';rcx.beginPath();rcx.arc(S/2,S/2,S*ratioUsed/2,0,7);rcx.fill();
+   /* v8973 ARCADE-GRADE WHEEL (owner spec Dec17 08:20): 75deg/19-step
+      muddy smear DELETED. Deep black cavity #07080a + 3-4 razor-sharp
+      high-contrast curved speed-arc strokes in the rim's own sampled
+      metallic/specular color, uneven angular spacing/length so rotation
+      snaps frame-to-frame like hand-drawn smear. No grey wash, no disc. */
+   var _met=[205,215,228],_spec=[245,248,252],_bs=[];
+   for(var _my=0;_my<S;_my+=2)for(var _mx=0;_mx<S;_mx+=2){
+    var _mu=(_mx-S/2)/(S/2),_mv=(_my-S/2)/(S/2),_mr=Math.sqrt(_mu*_mu+_mv*_mv);
+    if(_mr<ratioUsed*0.28||_mr>ratioUsed*0.97)continue;
+    var _mo=(_my*S+_mx)*4,_ml=(p[_mo]+p[_mo+1]+p[_mo+2])/3;
+    if(_ml>105)_bs.push([_ml,p[_mo],p[_mo+1],p[_mo+2]]);}
+   if(_bs.length>24){_bs.sort(function(a,b){return a[0]-b[0];});
+    var _mid=_bs[Math.floor(_bs.length*0.62)],_top=_bs[Math.floor(_bs.length*0.96)];
+    _met=[_mid[1],_mid[2],_mid[3]];_spec=[_top[1],_top[2],_top[3]];}
+   function _rgba(c,al){return 'rgba('+Math.round(c[0])+','+Math.round(c[1])+','+Math.round(c[2])+','+al+')';}
+   rcx.fillStyle='#07080a';rcx.beginPath();rcx.arc(S/2,S/2,S*ratioUsed/2,0,7);rcx.fill();
    rcx.save();rcx.beginPath();rcx.arc(S/2,S/2,S*ratioUsed/2,0,7);rcx.clip();
-   for(var rk=0;rk<19;rk++){var _tap=1-Math.abs(rk-9)/10;rcx.save();rcx.globalAlpha=0.10+0.30*_tap;rcx.translate(S/2,S/2);
-    rcx.rotate((rk-9)*0.0698); /* 75deg streak arc, 4deg steps */rcx.drawImage(c,-S/2,-S/2);rcx.restore();}
+   rcx.lineCap='round';
+   /* uneven arcs: [radiusFrac, startRad, sweepRad, widthFrac, alpha] */
+   var _arcs=[[0.84,0.15,1.45,0.14,0.98],[0.62,2.75,1.05,0.17,0.92],[0.42,4.55,1.65,0.19,0.85],[0.73,4.05,0.55,0.10,0.95]];
+   _arcs.forEach(function(ar,ai){
+    var rr=S*ratioUsed/2*ar[0],steps=26;
+    for(var si2=0;si2<steps;si2++){
+     var t0=si2/steps,t1=(si2+1)/steps;
+     var taper=Math.sin(Math.PI*Math.min(1,0.12+t0*0.95));
+     rcx.strokeStyle=_rgba(t0>0.82?_spec:_met,ar[4]*(0.25+0.75*taper));
+     rcx.lineWidth=Math.max(1.5,S*ratioUsed/2*ar[3]*(0.35+0.65*taper));
+     rcx.beginPath();rcx.arc(S/2,S/2,rr,ar[1]+ar[2]*t0,ar[1]+ar[2]*t1+0.012);rcx.stroke();}
+    /* bright snap head at arc leading end */
+    var ha=ar[1]+ar[2];
+    rcx.fillStyle=_rgba(_spec,0.98);
+    rcx.beginPath();rcx.arc(S/2+Math.cos(ha)*rr,S/2+Math.sin(ha)*rr,Math.max(2,S*ratioUsed/2*ar[3]*0.55),0,7);rcx.fill();});
+   /* dark hub cavity stays deep; thin metallic hub ring */
+   rcx.fillStyle='#07080a';rcx.beginPath();rcx.arc(S/2,S/2,S*ratioUsed*0.16,0,7);rcx.fill();
+   rcx.strokeStyle=_rgba(_met,0.8);rcx.lineWidth=Math.max(1.5,S*0.008);
+   rcx.beginPath();rcx.arc(S/2,S/2,S*ratioUsed*0.16,0,7);rcx.stroke();
    rcx.restore();
-   var rim=rcx.getImageData(0,0,S,S),rp=rim.data;
-   for(var rq=0;rq<rp.length;rq+=4){if(rp[rq+3]<10)continue;
-    var lum=(rp[rq]+rp[rq+1]+rp[rq+2])/3;
-    var f=lum>62?0.92:0.07; /* v8949 motion-blur read: dim smeared wedges, gaps near-black, never crisp chrome */
-    rp[rq]=Math.min(255,rp[rq]*f);rp[rq+1]=Math.min(255,rp[rq+1]*f);rp[rq+2]=Math.min(255,rp[rq+2]*f);}
-   rcx.putImageData(rim,0,0);
    /* radial alpha-feather mask ~2px anti-aliased rim edge */
    rcx.globalCompositeOperation='destination-in';
    var feather=car.bike?14:3; /* v8805 bike heavy feather */
@@ -229,6 +250,10 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
      horizontal bulge under squash. Rim: procedural polar streak —
      sharp wheel clipped to rim radius, alpha ghosts capped ~30deg arc
      regardless RPM, framed by sharp outer lip + hub/lug anchors. */
+  /* v8973 axle micro-chatter 80+mph: 0.5-1px wheel-only jitter,
+     independent of chassis/body (body drawn after, unmoved) */
+  var chat=Math.max(0,Math.min(1,(mph-80)/35));
+  if(chat>0){cx+=Math.sin(a*37.7+idx*2.3)*0.85*chat;cy+=Math.cos(a*43.3+idx*1.7)*0.65*chat;}
   var bulge=1+Math.max(0,1-sq)*0.85;
   g.save();g.translate(cx,cy+ry*(1-sq));g.scale(bulge,sq);
   var tg=g.createRadialGradient(0,0,rx*0.55,0,0,rx);
@@ -292,6 +317,27 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
   g.strokeStyle='rgba(235,242,252,'+(0.95-streak*0.35)+')';g.lineWidth=Math.max(1.4,rx*0.045);
   g.beginPath();g.arc(0,0,rimR*0.86,dir*a-0.10,dir*a+0.10);g.stroke();
   g.restore();
+  /* v8973 live specular glint: top-right + bottom-left outer-lip arcs
+     flickering with RPM (phase from wheel angle), additive */
+  if(streak>0.05){g.save();g.translate(cx,cy+ry*(1-sq));g.scale(1,sq);
+   g.globalCompositeOperation='lighter';g.lineCap='round';
+   var gl=Math.pow(Math.max(0,Math.sin(dir*a*7+idx*1.9)),3);
+   var gl2=Math.pow(Math.max(0,Math.sin(dir*a*7+2.6+idx*1.9)),3);
+   g.strokeStyle='rgba(255,255,255,'+(streak*(0.18+0.75*gl))+')';
+   g.lineWidth=Math.max(1.4,rx*0.055);
+   g.beginPath();g.arc(0,0,rimR*0.99,-1.05,-0.42);g.stroke();
+   g.strokeStyle='rgba(235,242,252,'+(streak*(0.12+0.6*gl2))+')';
+   g.beginPath();g.arc(0,0,rimR*0.99,2.15,2.72);g.stroke();
+   g.restore();}
+  /* v8973 faint air/dust streaks streaming off tire bottoms 80+mph */
+  if(chat>0){g.save();g.lineCap='round';
+   for(var di=0;di<3;di++){
+    var dy2=cy+ry*sq-2-di*Math.max(2,ry*0.07);
+    var dl=rx*(0.9+0.45*Math.sin(a*5+di*2.1+idx));
+    g.strokeStyle='rgba(205,215,228,'+(chat*(0.16-di*0.04))+')';
+    g.lineWidth=Math.max(1,rx*0.028);
+    g.beginPath();g.moveTo(cx-rx*0.35,dy2);g.lineTo(cx-rx*0.35-dl,dy2+di*1.5);g.stroke();}
+   g.restore();}
   if(drv&&(burn||slipRatio>.28)&&smoke[key].length<46 /* v7317 smoke past mu peak */&&Math.random()<.75)
    smoke[key].push({x:cx-rx*.5,y:cy+ry*.55,vx:-26-Math.random()*30,vy:-14-Math.random()*22,r:rx*.34,life:1});
  });
