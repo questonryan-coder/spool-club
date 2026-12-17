@@ -85,7 +85,7 @@ try{ if(qs.get("p2")==="0"){enabled=false;localStorage.setItem("spoolclub_p2join
 if(!enabled||qs.get("join")||/join\.html$/.test(location.pathname))return; /* controller page never hosts; ?p2=0 solo opt-out */
 
 var code=roomCode(), validate=makeValidator(), log=[], p2=null, accepted=false,
-    races=0, lastSeen=0, assistSent=false, lastPhase="", hostPay=false, lastHb=0; /* v9045 heartbeat */
+    races=0, lastSeen=0, assistSent=false, lastPhase="", hostPay=false, lastHb=0, p2Token=""; /* v9261 lane token */
 function link(t,c){ var e=document.getElementById("p2join-link"); if(e){e.textContent="LINK: "+t;e.style.color=c||"#37d67a";} }
 var save={name:"",wins:0,races:0};
 try{ save=Object.assign(save,JSON.parse(localStorage.getItem("spoolclub_p2join_save")||"{}")); }catch(e){}
@@ -124,14 +124,17 @@ function actions(html){ var e=document.getElementById("p2join-actions"); if(e)e.
 
 var tp=transport(code,function(ev,p){
   lastSeen=Date.now();
-  if(ev==="hello"){ p2={name:String(p.name||"PLAYER 2").slice(0,16)}; save.name=p2.name; persist();
+  if(ev==="hello"){
+    if(accepted&&(!p2Token||p.token!==p2Token)){ status("Lane 2 held — another device tried this room."); return; } /* v9261 no lane hijack */
+    p2={name:String(p.name||"PLAYER 2").slice(0,16)}; save.name=p2.name; persist();
+    validate=makeValidator(); /* v9261 rejoin seq restarts at 0: fresh validator or every input drops */
     if(!accepted){ status(p2.name+" wants Lane 2!");
       actions('<button id="p2join-accept" type="button">ACCEPT CHALLENGER</button>');
-      document.getElementById("p2join-accept").onclick=function(){ accepted=true;
+      document.getElementById("p2join-accept").onclick=function(){ accepted=true; p2Token=roomCode()+roomCode();
         window.__p2Armed=true; actions("");
         status(""+p2.name+" in Lane 2 — first race FREE. Stage it!");
-        tp.broadcast("welcome",{free:races===0,name:p2.name}); };
-    } else { tp.broadcast("welcome",{free:races===0,name:p2.name,rejoin:true}); status(p2.name+" reconnected — Lane 2 held."); link("LIVE"); }
+        tp.broadcast("welcome",{free:races===0,name:p2.name,token:p2Token}); };
+    } else { tp.broadcast("welcome",{free:races===0,name:p2.name,rejoin:true,token:p2Token}); status(p2.name+" reconnected — Lane 2 held."); link("LIVE"); }
     return; }
   if(ev==="ping"){ tp.broadcast("pong",{t0:p.t0,t1:Date.now()}); return; }
   if(ev==="input"&&accepted){
