@@ -1,0 +1,13 @@
+const fs=require('fs');let n=0,f=0;const ok=(c,m)=>{n++;if(!c){f++;ok(N.includes('fit-page')&&N.includes('page-bar')&&N.includes('100dvh'),'no scroll paginate viewport fit');
+console.log('FAIL',m)}};
+const I=fs.readFileSync('index.html','utf8'),N=fs.readFileSync('nav.js','utf8'),W=fs.readFileSync('sw.js','utf8');
+ok(N.includes('feature-grid')&&N.includes('SELECT MODE'),'mode grid');
+ok((N.match(/feature-tile/g)||[]).length>=3&&N.includes('CHALLENGER P2'),'all features tiles');
+ok(N.includes('tile-more')&&N.includes('ALL FEATURES'),'simple minimal 8 + expand');
+ok(N.includes('nav-back')&&N.includes('nav-home')&&N.includes('nav-crumb'),'back menu breadcrumb');
+ok(N.includes('ArrowDown')&&N.includes('Escape'),'SELECT focus keys');
+ok(N.includes('race-live')&&N.includes('attract-on'),'nav hidden race/attract');
+ok(I.includes('nav.js?v=6189')&&W.includes('spoolclub-v6189'),'cache bust');
+ok(!N.includes('Night 3'),'Night not Night 3');
+ok(N.includes('fit-page')&&N.includes('page-bar')&&N.includes('100dvh'),'no scroll paginate viewport fit');
+console.log(`v6189 ${n-f}/${n}`);process.exit(f?1:0);
