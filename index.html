@@ -2189,7 +2189,7 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
  if(!missed.length){ v.innerHTML='<div class="empty">Nothing in the Vault — you have every car that has dropped so far. Miss a day and its car lands here, recoverable for 50 coins.</div>'; }
  else{
    var vh='<div class="mini-grid">';
-   missed.forEach(function(c){ vh+='<div class="mini">'+(c.art?'<img loading="eager" decoding="async" src="'+c.art+'" alt="'+esc(c.name)+'">':'')+'<span class="r '+c.rarity.toLowerCase()+'">'+c.rarity.toUpperCase()+'</span><b>'+esc(c.name)+'</b><span>'+c.hp+' hp \u00b7 '+esc(c.years)+'</span><div style="margin-top:9px"><button class="btn-collect vault-btn" data-id="'+c.id+'" style="min-height:44px;font-size:14px;width:100%" '+(coins.bal<50?"disabled":"")+' >UNLOCK \u00b7 50 COINS</button></div></div>'; });
+   missed.forEach(function(c){ vh+='<div class="mini">'+(c.art?'<img loading="lazy" decoding="async" src="'+c.art+'" alt="'+esc(c.name)+'">':'')+'<span class="r '+c.rarity.toLowerCase()+'">'+c.rarity.toUpperCase()+'</span><b>'+esc(c.name)+'</b><span>'+c.hp+' hp \u00b7 '+esc(c.years)+'</span><div style="margin-top:9px"><button class="btn-collect vault-btn" data-id="'+c.id+'" style="min-height:44px;font-size:14px;width:100%" '+(coins.bal<50?"disabled":"")+' >UNLOCK \u00b7 50 COINS</button></div></div>'; });
    vh+='</div><div class="count">Earn coins: collect the daily drop (+10), win the Auction Game (+5), make your Head-to-Head pick (+2). One earn of each kind per day.</div>';
    v.innerHTML=vh;
    document.querySelectorAll(".vault-btn").forEach(function(b){ b.addEventListener("click",function(){
@@ -2208,7 +2208,7 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
   var mh='<div style="margin-top:16px"><div style="font-weight:800;font-size:16px">\u{1F47B} THE MONSTER VAULT</div><p style="color:var(--mut);font-size:13.5px;margin:4px 0 10px">Concept one-offs — fantasy builds that never rolled out of any factory. They race in the Monster class at their stated concept numbers and never touch the real roster or its sets.</p><div class="mini-grid">';
   mv.forEach(function(m){
    var own=inGarage(m.id);
-   mh+='<div class="mini monster">'+(m.art?'<img loading="eager" decoding="async" src="'+m.art+'" alt="">':'')+'<span class="r monster">MONSTER</span><b>'+esc(m.name)+'</b><span>'+m.hp+' hp \u00b7 '+esc(m.years)+'</span><div class="f" style="color:#b388ff">CONCEPT \u00bc \u2248 '+effET(m).toFixed(2)+'s @ '+m.trap+' mph</div>'+(own?'<div class="f" style="color:var(--gold)">\u2713 IN YOUR GARAGE</div>':'<div style="margin-top:9px"><button class="btn-collect mv-btn" data-id="'+m.id+'" style="min-height:44px;font-size:14px;width:100%;background:linear-gradient(180deg,#b388ff,#5e35b1);color:#fff" '+(coins.bal<300?"disabled":"")+'>UNLOCK \u00b7 300 COINS</button></div>')+'</div>';
+   mh+='<div class="mini monster">'+(m.art?'<img loading="lazy" decoding="async" src="'+m.art+'" alt="">':'')+'<span class="r monster">MONSTER</span><b>'+esc(m.name)+'</b><span>'+m.hp+' hp \u00b7 '+esc(m.years)+'</span><div class="f" style="color:#b388ff">CONCEPT \u00bc \u2248 '+effET(m).toFixed(2)+'s @ '+m.trap+' mph</div>'+(own?'<div class="f" style="color:var(--gold)">\u2713 IN YOUR GARAGE</div>':'<div style="margin-top:9px"><button class="btn-collect mv-btn" data-id="'+m.id+'" style="min-height:44px;font-size:14px;width:100%;background:linear-gradient(180deg,#b388ff,#5e35b1);color:#fff" '+(coins.bal<300?"disabled":"")+'>UNLOCK \u00b7 300 COINS</button></div>')+'</div>';
   });
   mh+='</div></div>';
   v2.insertAdjacentHTML("beforeend",mh);
@@ -2216,7 +2216,7 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
   var bh2='<div style="margin-top:16px"><div style="font-weight:800;font-size:16px">🏍️ TWO-WHEEL TWIN MONSTERS</div><p style="color:var(--mut);font-size:13.5px;margin:4px 0 10px">The fastest twin-turbo machines on two wheels — Twin-engine streamliners, the compound standing-mile build and friends. Record-mold machines, original club names and art. They race Monsters and each other; the launch zone is a wheelie tightrope.</p><div class="mini-grid">';
   bk.forEach(function(m){
    var own=inGarage(m.id);
-   bh2+='<div class="mini monster">'+(m.art?'<img loading="eager" decoding="async" src="'+m.art+'" alt="">':'')+'<span class="r monster">🏍️ TWIN MONSTER</span><b>'+esc(m.name)+'</b><span>'+m.hp+' hp · top '+m.top+' mph</span><div class="f" style="color:#2dd4bf">¼ ≈ '+effET(m).toFixed(2)+'s @ '+m.trap+' mph · '+esc(m.years)+'</div>'+(own?'<div class="f" style="color:var(--gold)">✓ IN YOUR GARAGE</div>':'<div style="margin-top:9px"><button class="btn-collect bk-btn" data-id="'+m.id+'" style="min-height:44px;font-size:14px;width:100%;background:linear-gradient(180deg,#2dd4bf,#0d5c63);color:#fff" '+(coins.bal<m.price?'disabled':'')+'>UNLOCK · '+m.price+' COINS</button></div>')+'</div>';
+   bh2+='<div class="mini monster">'+(m.art?'<img loading="lazy" decoding="async" src="'+m.art+'" alt="">':'')+'<span class="r monster">🏍️ TWIN MONSTER</span><b>'+esc(m.name)+'</b><span>'+m.hp+' hp · top '+m.top+' mph</span><div class="f" style="color:#2dd4bf">¼ ≈ '+effET(m).toFixed(2)+'s @ '+m.trap+' mph · '+esc(m.years)+'</div>'+(own?'<div class="f" style="color:var(--gold)">✓ IN YOUR GARAGE</div>':'<div style="margin-top:9px"><button class="btn-collect bk-btn" data-id="'+m.id+'" style="min-height:44px;font-size:14px;width:100%;background:linear-gradient(180deg,#2dd4bf,#0d5c63);color:#fff" '+(coins.bal<m.price?'disabled':'')+'>UNLOCK · '+m.price+' COINS</button></div>')+'</div>';
   });
   bh2+='</div></div>';
   v2.insertAdjacentHTML("beforeend",bh2);
@@ -2228,7 +2228,7 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
   Object.keys(CLSHOP).forEach(function(k){ var list=MONSTERS.filter(function(m){return m.cls===k&&!m.secret;}); if(!list.length) return;
    var ch='<div style="margin-top:16px"><div style="font-weight:800;font-size:16px">'+CLSHOP[k]+'</div><div class="mini-grid">';
    list.forEach(function(m){ var own=inGarage(m.id);
-    ch+='<div class="mini monster">'+(m.art?'<img loading="eager" decoding="async" src="'+m.art+'" alt="">':'')+'<span class="r monster">MONSTER CLASS</span><b>'+esc(m.name)+'</b><span>'+m.hp+' hp · top '+m.top+' mph</span><div class="f" style="color:#2dd4bf">¼ ≈ '+effET(m).toFixed(2)+'s @ '+m.trap+' mph</div>'+(own?'<div class="f" style="color:var(--gold)">✓ IN YOUR GARAGE</div>':'<div style="margin-top:9px"><button class="btn-collect bk-btn" data-id="'+m.id+'" style="min-height:44px;font-size:14px;width:100%;background:linear-gradient(180deg,#b388ff,#5e35b1);color:#fff" '+(coins.bal<m.price?'disabled':'')+'>UNLOCK · '+m.price+' COINS</button></div>')+'</div>'; });
+    ch+='<div class="mini monster">'+(m.art?'<img loading="lazy" decoding="async" src="'+m.art+'" alt="">':'')+'<span class="r monster">MONSTER CLASS</span><b>'+esc(m.name)+'</b><span>'+m.hp+' hp · top '+m.top+' mph</span><div class="f" style="color:#2dd4bf">¼ ≈ '+effET(m).toFixed(2)+'s @ '+m.trap+' mph</div>'+(own?'<div class="f" style="color:var(--gold)">✓ IN YOUR GARAGE</div>':'<div style="margin-top:9px"><button class="btn-collect bk-btn" data-id="'+m.id+'" style="min-height:44px;font-size:14px;width:100%;background:linear-gradient(180deg,#b388ff,#5e35b1);color:#fff" '+(coins.bal<m.price?'disabled':'')+'>UNLOCK · '+m.price+' COINS</button></div>')+'</div>'; });
    ch+='</div></div>'; v2.insertAdjacentHTML("beforeend",ch); });
   document.querySelectorAll(".bk-btn").forEach(function(b){ if(b.__wired) return; b.__wired=1; b.addEventListener("click",function(){
    var bid=b.getAttribute("data-id"); var bc=monsterById(bid); if(!bc||inGarage(bid)||coins.bal<bc.price) return;
@@ -4962,7 +4962,7 @@ document.addEventListener("DOMContentLoaded", function(){
 });
 </script>
 <script src="cloudsave.js?v=5517"></script>
-<script src="leaderboard.js?v=5565"></script>
+<script src="leaderboard.js?v=7437"></script>
 <script src="attract.js?v=7197"></script>
 <script src="polish.js?v=5373"></script>
 <script src="racefs.js?v=6261"></script>
@@ -4973,7 +4973,14 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="store.js?v=6645"></script>
 <script src="panel.js?v=7197"></script>
 <script src="pinkslip.js?v=7173"></script>
-<script src="cycles.js?v=6261"></script>
+<script>/* v7437 startup: 1.1MB Clubhouse stats engine loads on idle/first input, never blocks first race. Placeholder keeps clubhouse screen tagging/visibility correct before it arrives. */
+(function(){var done=false;var card=document.createElement("div");card.id="cy-card";card.setAttribute("data-screen","clubhouse");card.setAttribute("aria-label","Spool Club Clubhouse");card.innerHTML='<div style="text-align:center;color:#9fb0c3;padding:18px">Loading clubhouse records…</div>';var db=document.getElementById("drag-body");var sec=db&&db.closest?db.closest(".sec"):null;if(sec&&sec.parentNode)sec.parentNode.insertBefore(card,sec.nextSibling);else if(db&&db.parentNode)db.parentNode.insertBefore(card,db);
+function load(){if(done)return;done=true;var sc=document.createElement("script");sc.src="cycles.js?v=7437";sc.async=true;document.body.appendChild(sc);}
+window.__spoolLoadCycles=load;
+["pointerdown","keydown","touchstart"].forEach(function(ev){addEventListener(ev,load,{once:true,passive:true});});
+if("requestIdleCallback" in window)requestIdleCallback(load,{timeout:2500});else setTimeout(load,1800);
+})();
+</script>
 <script src="showroom.js?v=7293"></script>
 <script src="qr.js?v=6261"></script><script src="phonejoin.js?v=6261"></script><script src="nav.js?v=6861"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */

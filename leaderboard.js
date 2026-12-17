@@ -22,7 +22,7 @@ function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(
 function el(id){ return document.getElementById(id); }
 function racerTag(userId){ return "Racer " + String(userId || "").replace(/-/g,"").slice(0,4).toUpperCase(); }
 
-var tab = "overall", cache = {}, names = {};
+var tab = "overall", cache = {}, names = {}, loadInFlight = null, loadTab = null, loadSeq = 0, lastLoadAt = 0, loadOk = false;
 
 function fetchNames(rows){
   var ids = [];
@@ -92,7 +92,7 @@ function render(msg){
   h += '</div>';
   box.innerHTML = h;
   box.querySelectorAll(".lb-tab").forEach(function(b){
-    b.onclick = function(){ tab = b.getAttribute("data-tab"); render(""); load(); };
+    b.onclick = function(){ tab = b.getAttribute("data-tab"); render(""); load(true); };
   });
   box.querySelectorAll(".lb-ghost").forEach(function(b){
     b.onclick = function(){
@@ -116,16 +116,23 @@ function render(msg){
       .catch(function(){ render("Could not save that name — try again in a moment."); });
   };
 }
-function load(){
+function load(force){
   if (!ready()) return;
-  fetchBoard().then(function(rows){
-    cache[tab] = rows || [];
-    return fetchNames(cache[tab]);
-  }).then(function(){ render(""); }).catch(function(){
+  var now = Date.now();
+  if (loadInFlight && loadTab === tab) return loadInFlight;
+  if (!force && loadOk && cache[tab] && now - lastLoadAt < 30000) return;
+  var requestedTab = tab, seq = ++loadSeq;
+  loadTab = requestedTab; lastLoadAt = now;
+  loadInFlight = fetchBoard().then(function(rows){
+    cache[requestedTab] = rows || [];
+    return fetchNames(cache[requestedTab]);
+  }).then(function(){ loadOk = true; render(""); }).catch(function(){
+    loadOk = false;
     // Tables not created yet (leaderboard-setup.sql pending) = stay dark,
     // never a dead door. Re-probes on next race submit / page load.
     var box = el("leaderboard"); if (box) box.innerHTML = "";
-  });
+  }).then(function(){ if (seq === loadSeq) loadInFlight = null; });
+  return loadInFlight;
 }
 
 // Called by the game after every quarter-mile finish (index.html finish()).
@@ -143,14 +150,15 @@ window.__spoolBoardSubmit = function(run){
     api("/rest/v1/rpc/spool_submit_cup", {method:"POST",
       body: JSON.stringify({p_week: weekNow(), p_points: run.clubScore | 0})}).catch(function(){});
   }
-  setTimeout(load, 1200);
+  setTimeout(function(){ load(true); }, 1200);
 };
 
 document.addEventListener("DOMContentLoaded", function(){
   if (!ready()) { render(""); return; }
   load(); // renders only once tables answer — dark until then
-  // Session may land after cloudsave resolves whoAmI — re-check once.
-  setTimeout(load, 2500);
+  // Session may land after cloudsave resolves whoAmI — re-check only if
+  // the first probe did not already succeed (no duplicate board fetch).
+  setTimeout(function(){ if (!loadOk) load(true); }, 2500);
 });
 // Exposed for verification tests
 window.__spoolBoard = {ready:ready, weekNow:weekNow, render:render, load:load,

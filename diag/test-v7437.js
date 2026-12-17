@@ -1,0 +1,14 @@
+const fs=require('fs');let p=0,f=0;const t=(n,c)=>{c?p++:(f++,console.log('FAIL',n))};
+const idx=fs.readFileSync('index.html','utf8'),lb=fs.readFileSync('leaderboard.js','utf8'),sw=fs.readFileSync('sw.js','utf8');
+t('no eager garage art',!idx.includes('loading="eager"'));
+t('cycles not synchronous',!idx.includes('<script src="cycles.js'));
+t('cycles idle loader',idx.includes('requestIdleCallback(load,{timeout:2500})')&&idx.includes('cycles.js?v=7437'));
+t('clubhouse placeholder tagged',idx.includes('card.id="cy-card"')&&idx.includes('card.setAttribute("data-screen","clubhouse")'));
+t('first input loads cycles',idx.includes('"pointerdown","keydown","touchstart"'));
+t('leaderboard dedupe',lb.includes('loadInFlight')&&lb.includes('requestedTab'));
+t('leaderboard no duplicate success probe',lb.includes('if (!loadOk) load(true)'));
+t('leaderboard version',idx.includes('leaderboard.js?v=7437'));
+t('sw v7437',sw.includes('spoolclub-v7437')&&sw.includes('./cycles.js?v=7437'));
+t('locked logo',idx.includes('art/logo-primary-alpha.webp'));
+t('locked four buttons',idx.includes('SELECT')&&idx.includes('SHIFT')&&idx.includes('NITROUS'));
+console.log(`v7437 ${p}/${p+f}`);process.exit(f?1:0);
