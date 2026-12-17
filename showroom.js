@@ -53,8 +53,8 @@ var dotEls=STOP_LABELS.map(function(l,i){
  dots.appendChild(b); return b;
 });
 function frames(c){
- var front="art/front/"+c.id+".webp?v=8541", side=(c.sideArt||"art/side/"+c.id+".webp").split("?")[0]+"?v=8541",
-     rear="art/rear/"+c.id+".webp?v=8541", hero=c.art;
+ var front="art/front/"+c.id+".webp?v=8565", side=(c.sideArt||"art/side/"+c.id+".webp").split("?")[0]+"?v=8565",
+     rear="art/rear/"+c.id+".webp?v=8565", hero=c.art;
  /* w = turntable width fraction the car's alpha bbox is normalized to */
  return [{src:front,label:"FRONT 3/4",flip:1,w:.86},{src:hero,label:"HERO · MERCH ANGLE",flip:1,scene:1},
          {src:side,label:"SIDE",flip:1,w:.94},{src:rear,label:"REAR 3/4",flip:1,w:.88},
