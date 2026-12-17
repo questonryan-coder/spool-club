@@ -94,9 +94,11 @@ function persist(){ try{localStorage.setItem("spoolclub_p2join_save",JSON.string
 var card=document.createElement("div"); card.id="p2join-card";
 card.setAttribute("role","complementary"); card.setAttribute("aria-label","Player 2 phone join");
 card.className='p2-collapsed';card.innerHTML='<style>#p2join-card{position:fixed;right:10px;bottom:10px;z-index:10001;'+
- 'background:rgba(7,11,24,.94);border:2px solid #ff2ea6;border-radius:16px;padding:9px 11px;'+
+ 'background:rgba(11,14,23,.97);border:2px solid #ff2ea6;border-radius:16px;padding:9px 11px;'+
  'color:#eef3fb;font:800 13px system-ui,sans-serif;text-align:center;width:178px;box-sizing:border-box;'+
  'box-shadow:0 10px 30px rgba(0,0,0,.65),0 0 18px rgba(255,46,166,.35)}'+
+ '#p2join-backdrop{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.65);display:none}body.p2-expanded:not(.attract-on) #p2join-backdrop{display:block}body.race-live #p2join-backdrop,body.race-running #p2join-backdrop,body.initials-open #p2join-backdrop,body.subpage #p2join-backdrop,body:has(#intro:not(.gone)) #p2join-backdrop{display:none!important}'+
+ 'body:not(.attract-on) #p2join-card:not(.p2-collapsed){left:50%;right:auto;top:calc(68px + env(safe-area-inset-top));bottom:auto;transform:translateX(-50%);width:min(248px,calc(100vw - 32px));max-height:calc(100dvh - 84px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto;z-index:10003}body:not(.attract-on) #p2join-card:not(.p2-collapsed) .p2-toggle{width:100%;box-sizing:border-box} /* v9285 opaque modal clear of POPOUT, backdrop dims lobby */'+
  'body.race-live #p2join-card,body.race-running #p2join-card,body.initials-open #p2join-card,body:has(#intro:not(.gone)) #p2join-card{display:none!important}'+
  'body.attract-on #p2join-card{top:auto;bottom:12px;right:12px;width:168px;box-sizing:border-box;max-width:calc(100vw - 24px);padding:7px 8px;font-size:11px;z-index:10002;overflow-wrap:anywhere}body.attract-on #p2join-card canvas{width:76px;height:76px}body.attract-on #p2join-card .p2-toggle{width:100%;box-sizing:border-box;font-size:12px!important;padding:10px 8px!important;white-space:normal;line-height:1.15}body.attract-on #p2join-card .code{font-size:20px}body.attract-challenger #p2join-card{box-shadow:0 10px 30px rgba(0,0,0,.65),0 0 34px rgba(255,46,166,.65)} /* v6141 P2 contained bottom-right reserve, never clipped/deck */'+
  'body.race-result #p2join-card{top:10px;bottom:auto;transform:scale(.84);transform-origin:top right}'+
@@ -117,7 +119,9 @@ function drawQr(){ try{ var cv=document.getElementById("p2join-qr"); if(!cv||typ
   g.fillStyle="#fff";g.fillRect(0,0,cv.width,cv.height);g.fillStyle="#0a0d13";
   for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(q.isDark(y,x))g.fillRect((x+2)*cell,(y+2)*cell,Math.ceil(cell),Math.ceil(cell));
  }catch(e){} }
-function mount(){ document.body.appendChild(card); drawQr(); var tg=document.getElementById("p2join-toggle"); tg.onclick=function(){ var c=card.classList.toggle("p2-collapsed"); tg.setAttribute("aria-expanded",String(!c)); tg.textContent=c?"CHALLENGER? "+code:"✕ HIDE"; }; setInterval(function(){ if(document.body.classList.contains("attract-on")&&card.classList.contains("p2-collapsed")&&!card.dataset.userCollapsed){card.classList.remove("p2-collapsed");tg.setAttribute("aria-expanded","true");tg.textContent="✕ HIDE";} },800); tg.addEventListener("click",function(){card.dataset.userCollapsed=card.classList.contains("p2-collapsed")?"1":"";}); }
+var backdrop=document.createElement("div"); backdrop.id="p2join-backdrop"; backdrop.setAttribute("aria-hidden","true");
+function syncDrawer(){ var open=!card.classList.contains("p2-collapsed"); document.body.classList.toggle("p2-expanded",open); var tg=document.getElementById("p2join-toggle"); if(tg){tg.setAttribute("aria-expanded",String(open));tg.textContent=open?"✕ HIDE":"CHALLENGER? "+code;} }
+function mount(){ document.body.appendChild(backdrop); document.body.appendChild(card); drawQr(); var tg=document.getElementById("p2join-toggle"); tg.onclick=function(){ card.classList.toggle("p2-collapsed"); card.dataset.userCollapsed=card.classList.contains("p2-collapsed")?"1":""; syncDrawer(); }; backdrop.onclick=function(){ card.classList.add("p2-collapsed"); card.dataset.userCollapsed="1"; syncDrawer(); }; setInterval(function(){ if(document.body.classList.contains("attract-on")&&card.classList.contains("p2-collapsed")&&!card.dataset.userCollapsed){card.classList.remove("p2-collapsed");syncDrawer();} },800); syncDrawer(); }
 if(document.body)mount(); else document.addEventListener("DOMContentLoaded",mount);
 function status(t){ var e=document.getElementById("p2join-status"); if(e)e.textContent=t; }
 function actions(html){ var e=document.getElementById("p2join-actions"); if(e)e.innerHTML=html; }

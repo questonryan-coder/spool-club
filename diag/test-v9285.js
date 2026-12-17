@@ -1,0 +1,15 @@
+const fs=require('fs');let pass=0,fail=0;const ok=(n,c)=>{c?pass++:fail++;console.log((c?'PASS':'FAIL')+' '+n)};
+const pj=fs.readFileSync('phonejoin.js','utf8'),jn=fs.readFileSync('join.html','utf8'),idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
+ok('sw v9285',sw.includes('spoolclub-v9285'));
+ok('phonejoin cache-bust all',idx.includes('phonejoin.js?v=9285')&&jn.includes('phonejoin.js?v=9285')&&sw.includes('phonejoin.js?v=9285'));
+ok('opaque navy .97',pj.includes('background:rgba(11,14,23,.97)'));
+ok('backdrop dim .65',pj.includes('#p2join-backdrop{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.65)'));
+ok('backdrop only expanded non-attract',pj.includes('body.p2-expanded:not(.attract-on) #p2join-backdrop{display:block}'));
+ok('expanded modal centered top',pj.includes('body:not(.attract-on) #p2join-card:not(.p2-collapsed){left:50%')&&pj.includes('transform:translateX(-50%)'));
+ok('sync drawer body class',pj.includes('document.body.classList.toggle("p2-expanded",open)'));
+ok('backdrop click hides',pj.includes('backdrop.onclick=function(){ card.classList.add("p2-collapsed")'));
+ok('attract dock preserved',pj.includes('body.attract-on #p2join-card{top:auto;bottom:12px'));
+ok('race hides backdrop',pj.includes('body.race-live #p2join-backdrop'));
+ok('qr 112 phone kept',pj.includes('#p2join-card canvas{width:112px;height:112px}'));
+ok('lane token kept',pj.includes('p.token!==p2Token'));
+console.log(pass+'/'+(pass+fail));process.exit(fail?1:0);
