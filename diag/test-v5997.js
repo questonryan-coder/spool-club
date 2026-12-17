@@ -1,0 +1,12 @@
+const fs=require('fs');let p=0,f=0;const t=(n,c)=>{c?p++:f++;console.log((c?'PASS ':'FAIL ')+n)};
+const I=fs.readFileSync('index.html','utf8'),C=fs.readFileSync('cycles.js','utf8'),W=fs.readFileSync('sw.js','utf8');
+t('compact subpage header backdrop',I.includes('body.subpage header')&&I.includes('nightmeet-backdrop-land.webp?v=5997'));
+t('P2 hidden subpages',I.includes('body.subpage #p2join-card{display:none'));
+t('tutorial hidden subpages',I.includes('body.subpage #spool-tut'));
+t('shop cards contained dark',I.includes('.t3card img{object-fit:contain')&&!I.includes('aspect-ratio:1;object-fit:cover'));
+t('garage cars before save',I.indexOf('id="garage"')<I.indexOf('id="cloud-save"'));
+t('clubhouse direct no empty panel',C.includes('clubhouse content direct'));
+t('loop text gone',!C.includes('loop v4101'));
+t('Mia portrait bracket',fs.readFileSync('pinkslip.js','utf8').includes('art/crew/mia.webp'));
+t('version v5997',I.includes('v=5997')&&W.includes('spoolclub-v5997'));
+console.log(p+'/'+(p+f));process.exit(f?1:0);
