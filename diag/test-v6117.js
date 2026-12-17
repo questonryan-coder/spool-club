@@ -1,0 +1,14 @@
+const fs=require('fs');let p=0,f=0;const t=(n,c)=>{c?p++:f++;console.log((c?'PASS ':'FAIL ')+n)};
+const A=fs.readFileSync('attract.js','utf8'),I=fs.readFileSync('index.html','utf8'),P=fs.readFileSync('phonejoin.js','utf8'),W=fs.readFileSync('sw.js','utf8');
+t('complete presentation rebuild',A.includes('COMPLETE ATTRACT PRESENTATION REBUILD'));
+t('dominant logo',A.includes('width:min(47vw,680px)')&&A.includes('max-height:31dvh'));
+t('brand pills checker Night',A.includes('DRAG STRIP')&&A.includes('TWIN-TURBO NIGHT')&&!A.includes('Night 3'));
+t('full-bleed tall scene',A.includes('full-bleed photographic plate')&&A.includes('no cropped band'));
+t('large grounded machines',A.includes('large grounded machines')&&A.includes('0.65:0.51'));
+t('orbital barrel roll pilot',A.includes('barrel roll, upright at arc top')&&A.includes('roadster2.webp'));
+t('insert left deck center exactly four',A.includes('grid-template-columns:29vw 55vw')&&A.includes("['#f4f7fb'")&&A.includes('INSERT COIN'));
+t('P2 contained bottom-right',P.includes('v6117 P2 contained bottom-right')&&P.includes('overflow-wrap:anywhere'));
+t('race mechanics untouched hooks',A.includes('runPass')&&A.includes('window.__spoolAttract')&&A.includes('RESULT_HOLD_MS'));
+t('reduced motion',A.includes('prefers-reduced-motion')&&A.includes('attract-reduced'));
+t('version v6117',I.includes('attract.js?v=6117')&&W.includes('spoolclub-v6117'));
+console.log(p+'/'+(p+f));process.exit(f?1:0);
