@@ -159,7 +159,7 @@ function build(){
      machines, INSERT COIN left, proportional four-button deck center,
      Player 2 contained bottom-right. Race/mechanics/save untouched. */
   root.innerHTML=
-    '<video id="attract-video" src="attract.mp4?v=6957" loop playsinline preload="auto" aria-hidden="true"></video>'+
+    '<video id="attract-video" src="attract.mp4?v=7029" poster="art/storyboard/beat2-burnout-launch.webp" loop playsinline preload="auto" aria-hidden="true"></video>'+
     '<canvas id="attract-cv"></canvas>'+
     '<div id="attract-head">'+
       '<div id="attract-logo"><img src="art/logo-primary-alpha.webp" alt="Spool Club"></div>'+
@@ -246,7 +246,7 @@ function build(){
   cv=root.querySelector("#attract-cv"); ctx=cv.getContext("2d");
   vid=root.querySelector("#attract-video");
   if(vid){ vid.addEventListener("playing",function(){vidOn=true;cv.style.display="none";root.classList.add('vid-on');}); /* v6885 */
-    vid.addEventListener("error",function(){vidOn=false;cv.style.display="block";root.classList.remove('vid-on');},true); }
+    vid.addEventListener("error",function(){vidOn=false;cv.style.display="block";root.classList.remove('vid-on');},true); setTimeout(function(){if(!vidOn&&root&&root.style.display!=="none"){cv.style.display="block";root.classList.remove('vid-on');}},2500); /* v7029 baseline: attract never blank */ }
   // Any input exits — capture phase so nothing underneath ever sees it.
   ["pointerdown","touchstart","mousedown","keydown","wheel"].forEach(function(ev){
     root.addEventListener(ev,function(e){ e.preventDefault(); e.stopPropagation(); exit(true); },{capture:true,passive:false});

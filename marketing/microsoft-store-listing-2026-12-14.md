@@ -9,14 +9,14 @@ Dec 14, 2026 · v140 · Package via PWABuilder from https://spoolclubcars.com/?s
 
 ## Short description (≤1000 chars)
 Collect a legendary twin-turbo machine every day, build your dream garage,
-and drag race 93 machines — Top Fuel dragsters, streamliner bikes, karts,
+and drag race 96 machines — Top Fuel dragsters, streamliner bikes, karts,
 boats, maglev trains and Monster builds. Perfect your shifts, burn out for
 grip, spend nitrous at the right moment, and climb the leaderboards.
 Earn-only coins. Free forever. Keyboard, controller, touch and TV play.
 
 ## Features (Store bullets)
 - A new collectible machine drops every day; streaks and seasons
-- 93 machines across 12+ classes with real published specs
+- 96 machines across 12+ classes with real published specs
 - Drag racing: burnout heat, launch, perfect-shift streaks, nitrous windows
 - Garage, Vault, Monster Stages, ghost racing, leaderboards
 - Offline garage and racing; cloud save optional

@@ -1,0 +1,12 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,m)=>{c?p++:f++;console.log((c?'PASS ':'FAIL ')+m)};
+const idx=fs.readFileSync('index.html','utf8'),at=fs.readFileSync('attract.js','utf8'),sw=fs.readFileSync('sw.js','utf8');
+ok(at.includes('poster="art/storyboard/beat2-burnout-launch.webp"'),'attract poster, never blank');
+ok(at.includes('attract never blank'),'attract stall fallback');
+ok(!idx.includes("content:'START / MENU'"),'duplicate deck sublabels removed');
+ok(idx.includes('lane names never truncate'),'lane names wrap');
+ok(idx.includes('GOOD-PARTS LOCK: exhaust pops'),'locked exhaust kept');
+ok(idx.includes('wheels.js?v=6981'),'locked wheels kept');
+ok(idx.includes('art/logo-primary-alpha.webp'),'locked logo kept');
+ok(fs.existsSync('marketing/baseline-2026-12-16.md'),'baseline doc');
+ok(sw.includes('spoolclub-v7029'),'version v7029');
+console.log(p+'/'+(p+f));process.exit(f?1:0);
