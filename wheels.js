@@ -1,4 +1,4 @@
-/* v7269 CINEMATIC CARS (owner Dec 17 02:24: video cars are much better and realistic — gameplay quality to video quality). Saleen S7 TT, Jesko V4-E, GT-R R35, Supra Mk4 regenerated photoreal cinematic 2048px side profiles, chroma-keyed, 1400px sprites (was 620px), tire-measured wheel circles eyeballed on proof. Remaining roster still 620px — same treatment owed car by car. v7221 PHONE WHEELS (owner Dec 17 00:07 RX-7/F40 at 101/122mph: black solid discs — arc average diluted spokes, gamma 1.35 crushed them). Blur = max(lighten) composite of arc rotations blended over average: bright spoke streaks survive at full brightness, gamma 0.85 lifts. v7101 PHONE WHEELS (owner phone Dec 16 23:39, Supra 99mph / Bentley
+/* v7317 TIRE PHYSICS VISUALS (owner research Dec 17): driven wheel surface speed = ground speed x (1+slip ratio) from the Pacejka model in physics.js — peak grip at 12% slip, real spin past it; sidewall wrinkle squashes the driven tire and grows its contact patch under launch load, front unloads/lifts with weight transfer; smoke only when slip is past the grip peak. v7269 CINEMATIC CARS (owner Dec 17 02:24: video cars are much better and realistic — gameplay quality to video quality). Saleen S7 TT, Jesko V4-E, GT-R R35, Supra Mk4 regenerated photoreal cinematic 2048px side profiles, chroma-keyed, 1400px sprites (was 620px), tire-measured wheel circles eyeballed on proof. Remaining roster still 620px — same treatment owed car by car. v7221 PHONE WHEELS (owner Dec 17 00:07 RX-7/F40 at 101/122mph: black solid discs — arc average diluted spokes, gamma 1.35 crushed them). Blur = max(lighten) composite of arc rotations blended over average: bright spoke streaks survive at full brightness, gamma 0.85 lifts. v7101 PHONE WHEELS (owner phone Dec 16 23:39, Supra 99mph / Bentley
    113mph: flat grey discs): the 360deg angular-average blur washed silver
    spokes + dark gaps into one mid-grey disc (24 discrete rotations also
    aliased into a mandala rosette) and averaged intruding fender paint into
@@ -141,19 +141,28 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
   var rx=wh[2]*w/bw2,ry0=wh[3]?wh[3]*h/bh2:rx,ry=rx; cy=cy+ry0-rx; /* v6885 true circle, contact patch unchanged */
   if(rx<3)return;
   var rM=Math.max(.18,rx/w*4.6);
-  var slip=drv?((st.slip||0)*0.85+(st.nitro?0.07:0)):0;
-  var om=burn?(drv?52:0):v*(1+slip)/rM;
+  /* v7317 real slip ratio from tire model; legacy st.slip (0..1 launch
+     age) maps to a spin ratio only when no tire state is supplied */
+  var tire=st.tire||null;
+  var slipRatio=drv?(tire?tire.slip:((st.slip||0)*0.85+(st.nitro?0.07:0))):0;
+  var slip=slipRatio;
+  var om=burn?(drv?52:0):v*(1+slipRatio)/rM;
   if(st.brake)om*=0.55;
   var k=car.id+idx;
   if(moving&&!st.reduced)ang[key][k]=(ang[key][k]||0)+om*dt;
   var a=ang[key][k]||0;
-  heat[key][k]=Math.max(0,Math.min(1,(heat[key][k]||0)+(((burn&&drv)||slip>.35||st.brake)?dt*.55:-dt*.22)));
+  heat[key][k]=Math.max(0,Math.min(1,(heat[key][k]||0)+(((burn&&drv)||slipRatio>.35||st.brake)?dt*.55:-dt*.22)));
   var ht=heat[key][k];
-  var load=Math.min(1,(burn?0.8:0)+(st.slip||0)*0.7+mph/260);
-  var sq=1-0.045*load;
+  /* v7317 weight transfer: driven/rear tire squashes + wrinkles, front
+     unloads (taller, lighter patch). idx 0 = rear in DATA order. */
+  var isRear=idx===0, transfer=tire?tire.transfer:0, wrinkle=tire?tire.wrinkle:0;
+  var load=Math.min(1,(burn?0.8:0)+Math.min(1,slipRatio)*0.5+mph/260+(isRear?transfer*1.4:-transfer*0.9));
+  var sq=1-0.045*Math.max(0,load)-(drv?0.05*wrinkle:0);
+  if(!isRear&&transfer>0.05)sq=Math.min(1.03,sq+transfer*0.06); /* front lift */
+  sq=Math.max(0.90,sq);
   /* contact patch shadow under the tire */
   g.save();g.fillStyle='rgba(0,0,0,.62)';
-  g.beginPath();g.ellipse(cx,cy+ry*sq-1,rx*(0.72+0.30*load),Math.max(2,ry*0.10),0,0,7);g.fill();
+  g.beginPath();g.ellipse(cx,cy+ry*sq-1,rx*(0.72+0.30*Math.max(0,load)+(drv?0.22*wrinkle:0)),Math.max(2,ry*0.10),0,0,7);g.fill(); /* v7317 wrinkle grows contact patch */
   if(ht>0.08){var gr=g.createRadialGradient(cx,cy,rx*.1,cx,cy,rx*.85);
    gr.addColorStop(0,'rgba(255,120,30,'+(0.5*ht)+')');gr.addColorStop(1,'rgba(255,60,10,0)');
    g.fillStyle=gr;g.beginPath();g.ellipse(cx,cy,rx*.85,ry*.85,0,0,7);g.fill();}
@@ -166,7 +175,7 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
    g.drawImage(src,-rx,-ry,rx*2,ry*2);g.restore();}
   paint(bk.wheels[idx].blur,1,a*0.15); /* v6885 opaque base; v7101 arc streaks rotate slow, no strobe/reverse */
   paint(bk.wheels[idx].sharp,1-blurK,a);
-  if(drv&&(burn||slip>.4)&&smoke[key].length<46&&Math.random()<.75)
+  if(drv&&(burn||slipRatio>.28)&&smoke[key].length<46 /* v7317 smoke past mu peak */&&Math.random()<.75)
    smoke[key].push({x:cx-rx*.5,y:cy+ry*.55,vx:-26-Math.random()*30,vy:-14-Math.random()*22,r:rx*.34,life:1});
  });
  /* baked body over the wheels: fender arch covers tire top, as built */

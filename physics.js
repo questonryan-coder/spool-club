@@ -1,4 +1,4 @@
-// Spool Club v131 — PHYSICS v2 + true relative vehicle scale.
+// Spool Club v7317 — PHYSICS v2 + tire slip/weight-transfer/heat model (owner research Dec 17: longitudinal slip, Pacejka peak, load transfer, sidewall wrinkle, heat window) + true relative scale.
 // Pure module (browser + node diag). No save/balance writes.
 //
 // Model: each machine's launch constant A0 is still solved from its real
@@ -150,13 +150,64 @@ function gearAt(v,cap,p,gearCount){
  return Math.max(0,Math.min(n-1,Math.floor(f*n)));
 }
 
-// Core acceleration. state (optional): {tL seconds since launch, gear, gears}
+// --- TIRE MODEL (v7317) ---
+// Longitudinal slip ratio kappa = (wheel surface speed - ground speed) /
+// ground speed. Grip follows a Pacejka "Magic Formula" shape: traction
+// peaks at slight spin (kappa ~0.12, mu=1.00) then FALLS as spin grows
+// (mu 0.96 at 0.30, 0.84 at 1.0) — overpowering the tire does not just
+// cap acceleration, it loses grip into a burnout, exactly like a slick.
+function tireMu(slip){
+ var s=Math.max(0,slip||0), x=14*s;
+ return Math.sin(1.9*Math.atan(x-0.95*(x-Math.atan(x))));
+}
+var MU_PEAK=tireMu(0.12);
+// Burnout heat window: cold tires are greasy, the green zone bites,
+// smoke-out heat goes away again. Optimal (0.65-0.88) = 1.00 exactly,
+// so solver calibration (which assumes optimal heat) is untouched.
+function heatFactor(heat01){
+ var h=(heat01===undefined||heat01===null)?0.76:Math.max(0,Math.min(1.1,heat01));
+ if(h>=0.65&&h<=0.88) return 1;
+ if(h<0.65) return 0.94+0.06*(h/0.65);          // cold: -6% grip
+ return Math.max(0.90,1-0.10*((h-0.88)/0.22));  // overheated: up to -10%
+}
+// Full tire state for physics + rendering. demand = engine accel asked
+// for (m/s^2). Returns slip ratio, mu, dynamic load transfer fraction
+// (a*h_cg/(g*wheelbase) from the machine's REAL dims), driven-axle load,
+// sidewall wrinkle amount (drag slicks squat/wrinkle under launch
+// torque, growing the contact patch), and the effective grip cap.
+function tireState(car,p,v,demand,heat01){
+ p=p||CLASS.car; v=Math.max(0,v||0); demand=Math.max(0,demand||0);
+ var cap=p.trac*(1+p.wt*Math.min(1,v/28))*heatFactor(heat01);
+ var ratio=cap>0?demand/cap:0, slip;
+ if(ratio<=1) slip=0.12*Math.pow(ratio,1.5);    // climbing to the peak
+ else slip=0.12+0.88*(1-Math.exp(-(ratio-1)*1.6)); // past peak: spin grows
+ var mu=tireMu(slip);
+ var d=scaleOf(car), wb=Math.max(1.2,d.len*0.62), hcg=Math.max(0.25,d.h*0.45);
+ var aEff=Math.min(demand,cap*(mu/MU_PEAK));
+ var transfer=Math.max(0,Math.min(0.42,aEff*hcg/(9.81*wb))); // load to rear
+ var drive=(car&&car.awd)?"awd":((car&&car.fwd)?"fwd":"rwd");
+ var rearStatic=(car&&car.bike)?0.52:0.50;
+ var rearLoad=Math.min(0.92,rearStatic+transfer), frontLoad=1-rearLoad;
+ var drivenLoad=drive==="awd"?1:(drive==="fwd"?frontLoad:rearLoad);
+ // sidewall wrinkle: tall soft slicks (topfuel/legend/rig) wrinkle most;
+ // driven load + launch torque drive it, speed centrifugal growth undoes it
+ var soft=(p===CLASS.topfuel)?1:((p.trac>19)?0.7:0.45);
+ var wrinkle=Math.max(0,Math.min(1,soft*drivenLoad*Math.min(1,demand/16)*(1-Math.min(0.7,v/70))));
+ return {slip:slip,mu:mu,cap:cap,gripCap:cap*(mu/MU_PEAK),ratio:ratio,
+  transfer:transfer,rearLoad:rearLoad,frontLoad:frontLoad,drivenLoad:drivenLoad,
+  wrinkle:wrinkle,heat:heatFactor(heat01),drive:drive};
+}
+
+// Core acceleration. state (optional): {tL, gear, gears, heat01, car}
 function accelAt(A0,v,p,cap,st){
  var a=A0/(1+v/p.vk);
  a*=powerband(v,cap||v+1,p,st?st.gear:gearAt(v,cap||1,p,st&&st.gears),st&&st.gears);
  a-=p.kd*v*v;                                   // aero drag, per class
- var trac=p.trac*(1+p.wt*Math.min(1,v/28));     // weight transfer + downforce
- if(a>trac) a=trac;                             // traction cap / wheelspin ceiling
+ // Tire limit via slip curve, not a hard cap: demand past the mu peak
+ // spins the tire up and grip falls (see tireState). Solver re-anchors
+ // A0/vk under this model, so 0-60 + quarter ET calibration holds.
+ var _ts=tireState(st&&st.car,p,v,Math.max(0,a),st&&st.heat01);
+ if(a>_ts.gripCap) a=_ts.gripCap;
  if(st&&st.tL!==undefined&&st.tL<2.5){          // launch ramp (plane/load/snap)
   var ramp=1-Math.exp(-Math.max(0,st.tL)/p.launchTau);
   a*= (1-p.launchSoft)+p.launchSoft*ramp;
@@ -225,7 +276,7 @@ function machine(zero,top,car){
 }
 var api={version:131,PHYS_VERSION:PHYS_VERSION,CLASS:CLASS,clsOf:clsOf,profile:profile,
  scaleOf:scaleOf,machineProfile:machineProfile,powerband:powerband,gearAt:gearAt,accelAt:accelAt,
- boostFactor:boostFactor,simTo:simTo,solveA0:solveA0,machine:machine,legacyET:legacyET,STEP:1/240};
+ boostFactor:boostFactor,tireMu:tireMu,heatFactor:heatFactor,tireState:tireState,simTo:simTo,solveA0:solveA0,machine:machine,legacyET:legacyET,STEP:1/240};
 if(typeof module!=="undefined"&&module.exports) module.exports=api;
 root.__spoolPhys=api;
 })(typeof window!=="undefined"?window:globalThis);
