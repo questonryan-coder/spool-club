@@ -370,6 +370,10 @@ function drawRace(now){
   var W=root.clientWidth,H=root.clientHeight,dpr=Math.max(1,Math.min(2,window.devicePixelRatio||1,Math.sqrt(2600000/Math.max(1,W*H))));
   if(cv.width!==W*dpr||cv.height!==H*dpr){ cv.width=W*dpr; cv.height=H*dpr; }
   ctx.setTransform(dpr,0,0,dpr,0,0);
+  /* v6045 best-gameplay camera: punch-in on launch + nitro, settle after */
+  var _ct=((now-race.t0)/1000)*race.scale,_crt=_ct-2.8;
+  var _zoom=REDUCED?1:(1+0.055*Math.exp(-Math.pow(_crt-0.15,2)/0.08)+0.045*Math.exp(-Math.pow(_crt-3.0,2)/0.12));
+  if(_zoom>1.001){ctx.translate(W/2,H*0.58);ctx.scale(_zoom,_zoom);ctx.translate(-W/2,-H*0.58);}
   ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high";
   /* v5925 SIDE-PROFILE attract hero (owner target): wet night meet,
      skyline/crowd/string lights/neon signs/big tree, two LARGE cars.
@@ -519,7 +523,7 @@ function drawRace(now){
       ctx.drawImage(im,x,base-ih,cw,ih);ctx.restore();}
   });
   var ph=el("attract-phase");
-  if(ph){var ptxt=t<1.7?"BURNOUT":(rt<0?"STAGE…":(rt<0.7?"GO!":(rt>=2.6&&rt<3.6?"NITROUS!":"")));
+  if(ph){var ptxt=t<1.7?["MIA: FULL SEND!","DEX: CALCULATED.","RICKY: CROWN UP."][cardIdx%3]+" · BURNOUT":(rt<0?"STAGE…":(rt<0.7?"GO!":(rt>=2.0&&rt<2.6?"PERFECT SHIFT":(rt>=2.6&&rt<3.6?"NITROUS!":""))));
     if(ph.textContent!==ptxt)ph.textContent=ptxt;ph.style.opacity=ptxt?"1":"0";}
   var done = rt>=Math.max(race.pA.et,race.pB.et)+0.4;
   if(done){
