@@ -40,13 +40,53 @@ var CLASS={
  train:   {vk:52,kd:0.00008,trac:15.0,wt:0.10,launchTau:0.80,launchSoft:0.60,pb:0.01,nosRamp:0.35,gears:2,len:26.0,h:3.4},
  absurd:  {vk:18,kd:0.00020,trac:12.5,wt:0.20,launchTau:0.10,launchSoft:0.25,pb:0.06,nosRamp:0.12,gears:5,len:2.6,h:1.1}
 };
-// Real-dimension overrides where the class table would lie.
+// Real-dimension table (v7125, owner: scale all cars as accurately as
+// possible to each other). len/h in metres, factory figures for the 50
+// real cars; concept/Monster figures are honest estimates of the machine
+// as drawn (CR-X monsters use the real CR-X shell, streamliners/karts/
+// trucks use their real class dimensions). Every roster id is present —
+// no car falls back to a generic 4.6 m any more.
 var DIMS={
- ackattack:{len:5.5,h:1.0}, lightningbolt:{len:5.5,h:1.0},
- raptor:{len:5.9,h:2.0}, wagoneer:{len:5.5,h:1.9},
- rs6:{len:5.0,h:1.45}, stagea:{len:4.8,h:1.45},
- snowkart:{len:3.2,h:1.2}, mowmonster:{len:2.4,h:1.1}, stoolracer:{len:1.6,h:1.0},
- jesko:{len:4.7,h:1.21}, jeskov4e:{len:4.7,h:1.21}, zr1xv4e:{len:4.7,h:1.23}
+ biturbo:{len:4.15,h:1.31}, gto288:{len:4.29,h:1.12}, p959:{len:4.27,h:1.28},
+ f40:{len:4.36,h:1.13}, callaway:{len:4.48,h:1.19}, xj220:{len:4.93,h:1.15},
+ r32:{len:4.55,h:1.34}, r33:{len:4.68,h:1.36}, r34:{len:4.60,h:1.36},
+ supra:{len:4.52,h:1.28}, rx7:{len:4.29,h:1.23}, z32:{len:4.31,h:1.26},
+ gto3000:{len:4.58,h:1.29}, p993:{len:4.25,h:1.30}, p996:{len:4.44,h:1.30},
+ f488:{len:4.57,h:1.21}, amggt:{len:4.55,h:1.29}, rs6:{len:4.98,h:1.46},
+ m4:{len:4.79,h:1.39}, bentley:{len:4.85,h:1.39}, r35:{len:4.71,h:1.37},
+ turbos992:{len:4.54,h:1.30}, m720:{len:4.54,h:1.20}, fordgt:{len:4.76,h:1.11},
+ zr1:{len:4.73,h:1.24}, nissanz:{len:4.38,h:1.32}, raptor:{len:5.89,h:2.00},
+ sf90:{len:4.71,h:1.19}, m5g90:{len:5.10,h:1.51}, p1:{len:4.58,h:1.19},
+ cosmo:{len:4.81,h:1.31}, stagea:{len:4.80,h:1.45}, legacyb4:{len:4.63,h:1.41},
+ alpina:{len:4.72,h:1.41}, vector:{len:4.37,h:1.08}, soarer:{len:4.86,h:1.34},
+ sl65:{len:4.54,h:1.29}, f8:{len:4.61,h:1.21}, mc20:{len:4.67,h:1.22},
+ giulia:{len:4.64,h:1.44}, dbs:{len:4.71,h:1.28}, p997:{len:4.45,h:1.30},
+ s8:{len:5.19,h:1.47}, jesko:{len:4.61,h:1.21}, venomf5:{len:4.67,h:1.13},
+ wagoneer:{len:5.45,h:1.92}, ct6v:{len:5.22,h:1.47}, sho:{len:5.15,h:1.54},
+ skyline2027:{len:4.70,h:1.38}, saleens7tt:{len:4.77,h:1.04},
+ zr1xv4e:{len:4.73,h:1.24}, jeskov4e:{len:4.61,h:1.21},
+ hazardcrx:{len:3.76,h:1.27}, crxdrag:{len:3.76,h:1.27},
+ phantom:{len:4.70,h:1.18}, stormarc:{len:4.65,h:1.15},
+ carbonwraith:{len:4.72,h:1.12}, nightforge:{len:4.80,h:1.20},
+ bandit1216:{len:2.10,h:1.15}, salvanoscbx:{len:2.28,h:1.15},
+ hassserafini:{len:2.35,h:1.15}, lightningbolt:{len:5.50,h:1.00},
+ ackattack:{len:5.50,h:1.00}, twinfang:{len:2.20,h:1.10},
+ podroller:{len:2.30,h:1.05}, crimsoncapsule:{len:2.25,h:1.05},
+ lumentrail:{len:2.20,h:1.20}, sonicpursuit:{len:2.30,h:1.10},
+ dunereins:{len:6.50,h:2.10}, saltreins:{len:6.80,h:2.15},
+ floatfang:{len:5.00,h:2.00}, driftfang:{len:5.20,h:1.90},
+ stackrig:{len:10.50,h:4.00}, chromerig:{len:11.00,h:4.20},
+ nightscanner:{len:5.06,h:1.27}, dawnscanner:{len:5.06,h:1.27},
+ superkart:{len:1.90,h:0.65}, blendzall:{len:1.80,h:0.70},
+ jetkart:{len:2.00,h:0.75}, voltkart:{len:1.90,h:0.70},
+ nitromonster:{len:10.10,h:1.10}, nitroqueen:{len:10.10,h:1.10},
+ sonicneedle:{len:16.50,h:3.70}, machneedle:{len:17.50,h:3.80},
+ crushking:{len:5.20,h:3.70}, mudking:{len:5.40,h:3.80},
+ apexformula:{len:5.63,h:0.97}, indyapex:{len:5.12,h:0.97},
+ hydrofang:{len:8.60,h:2.40}, wavefang:{len:8.80,h:2.50},
+ maglevneedle:{len:26.00,h:3.40}, railneedle:{len:25.00,h:3.80},
+ snowkart:{len:3.20,h:1.20}, mowmonster:{len:2.40,h:1.10},
+ stoolracer:{len:1.60,h:1.00}, roadster2:{len:4.55,h:1.15}
 };
 function clsOf(c){ if(!c) return "car"; return c.cls||(c.bike?"bike":(c.kart?"kart":"car")); }
 function profile(c){ return CLASS[clsOf(c)]||CLASS.car; }
@@ -76,15 +116,18 @@ function machineProfile(c){
  return p;
 }
 
-// True relative scale, compressed for playability: display width factor
-// vs a 4.6 m car, exponent 0.55, clamped so a train reads huge and a kart
-// reads tiny without either leaving its lane. Height class rides along
-// for the renderer's tall-vehicle cap. Rules documented in
-// marketing/physics-scale-v131.md.
+// True relative scale (v7125): display width is the REAL length ratio vs
+// a 4.6 m reference car, linear and exact through the whole car/bike/kart
+// range (<=6.2 m: Biturbo 0.90, Supra 0.98, Bentley 1.05, Raptor 1.28,
+// bike ~0.46, kart ~0.41). Only beyond 6.2 m — dragsters, rigs, boats,
+// rocket cars, trains — does a soft exponent keep the machine inside its
+// lane while still reading huge. Height class rides along for the
+// renderer's tall-vehicle cap; sprite art carries each car's real
+// height/length proportion.
 function scaleOf(c){
  var p=profile(c), d=(c&&DIMS[c.id])||p;
- var disp=Math.pow(d.len/4.6,0.55);
- disp=Math.max(0.42,Math.min(1.85,disp));
+ var disp=d.len<=6.2 ? d.len/4.6 : (6.2/4.6)*Math.pow(d.len/6.2,0.42);
+ disp=Math.max(0.34,Math.min(1.95,disp));
  return {len:d.len,h:d.h,disp:disp,tall:d.h>=1.9};
 }
 
