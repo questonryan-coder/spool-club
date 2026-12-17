@@ -383,7 +383,7 @@ function drawRace(now){
   /* v5973 tall layered night-meet backdrop assets: photographic skyline,
      crowd silhouettes, string lights, barriers, wet asphalt. No confetti. */
   ctx.fillStyle="#02040a";ctx.fillRect(0,0,W,H);
-  /* v6237 COMPLETE SIDE-PROFILE REBUILD (storyboard): flat sky, skyline,
+  /* v6261 COMPLETE SIDE-PROFILE REBUILD (storyboard): flat sky, skyline,
      crowd and string lights in horizontal bands; lanes horizontal below.
      No perspective plate, no vanishing track — cars travel left-to-right. */
   {var sky=ctx.createLinearGradient(0,0,0,horizon);
@@ -432,6 +432,11 @@ function drawRace(now){
    ctx.shadowColor="#37c8ff";ctx.fillStyle="#9fe4ff";ctx.fillText("NIGHT MEET",W*0.865,horizon-H*0.115);
    ctx.restore();
   }
+  /* v6261 loop ramp silhouette (white Roadster reveal video): background right, never blocks lanes */
+  {ctx.save();ctx.strokeStyle="rgba(120,160,220,.35)";ctx.lineWidth=Math.max(3,H*0.012);ctx.shadowColor="rgba(55,200,255,.5)";ctx.shadowBlur=12;
+   var lx=W*0.90,ly=horizon-H*0.16,lr=H*0.15;ctx.beginPath();ctx.arc(lx,ly,lr,Math.PI*0.15,Math.PI*1.85);ctx.stroke();
+   ctx.strokeStyle="rgba(255,46,90,.45)";ctx.lineWidth=Math.max(2,H*0.006);ctx.beginPath();ctx.arc(lx,ly,lr*0.92,Math.PI*0.15,Math.PI*1.85);ctx.stroke();
+   ctx.strokeStyle="rgba(120,160,220,.25)";ctx.beginPath();ctx.moveTo(lx-lr*1.7,horizon);ctx.quadraticCurveTo(lx-lr*0.4,horizon-H*0.02,lx+lr*0.98,ly+lr*0.28);ctx.stroke();ctx.restore();}
   var shade=ctx.createLinearGradient(0,0,0,H);
   shade.addColorStop(0,"rgba(2,4,10,.58)");shade.addColorStop(.24,"rgba(2,4,10,.05)");
   shade.addColorStop(.72,"rgba(2,4,10,0)");shade.addColorStop(1,"rgba(2,4,10,.82)");
@@ -441,8 +446,8 @@ function drawRace(now){
   // (owner-approved target). Sky band only — never over cars/tree/lanes.
   {var ocyc=((now-race.t0)/1000)%9;
    var op=qs.get("orbital")==="peak"?0.5:(ocyc<4.2?ocyc/4.2:-1);
-   if(op>=0){if(!drawRace._orb){drawRace._orb=new Image();drawRace._orb.src="art/side/roadster2-red.webp?v=6237";}
-    var oi=drawRace._orb,ow=Math.min(190,W*(land?0.115:0.30)),oh=ow*0.25; /* v6237 red Tesla distant space cameo, mannequin/empty, not hero */
+   if(op>=0){if(!drawRace._orb){drawRace._orb=new Image();drawRace._orb.src="art/side/roadster2-red.webp?v=6261";}
+    var oi=drawRace._orb,ow=Math.min(190,W*(land?0.115:0.30)),oh=ow*0.25; /* v6261 red Tesla distant space cameo, mannequin/empty, not hero */
     var baseY=horizon-H*(land?0.375:0.180);
     var arc=function(q){return{x:(land?-W*0.05:-W*0.25)+q*W*(land?1.30:1.30),y:baseY-Math.sin(q*Math.PI)*H*0.075};};
     var pt=arc(op),ox=pt.x,oy=pt.y;
@@ -473,7 +478,7 @@ function drawRace(now){
       ctx.save();ctx.translate(ox,oy);ctx.rotate(pitch);ctx.scale(1,sy);
       ctx.shadowColor="rgba(120,200,255,.9)";ctx.shadowBlur=18;
       ctx.drawImage(oi,-ow/2,-oh/2,ow,oh);ctx.restore();
-      /* v6237 red Orbital Pilot = sky secret, labeled, never a lane car */
+      /* v6261 red Orbital Pilot = sky secret, labeled, never a lane car */
       if(op>0.28&&op<0.78){ctx.save();ctx.font="900 "+Math.max(10,Math.min(13,W*0.009))+"px system-ui";ctx.textAlign="center";
        var _ol="🔴 RED ORBITAL ROADSTER · SHOW ONLY",_ow2=ctx.measureText(_ol).width+28;
        ctx.fillStyle="rgba(40,4,10,.88)";ctx.strokeStyle="rgba(255,70,60,.95)";ctx.lineWidth=2;
@@ -484,7 +489,7 @@ function drawRace(now){
   /* v6117 wet track is photographic; only lane glow/reflections overlay. */
   var roadTop=horizon+H*0.012,roadBot=H*(land?0.828:0.792),laneH=(roadBot-roadTop)/2;
   var farBase=H*(land?0.695:0.660),nearBase=roadBot;
-  /* v6237 grounded side-view track: barrier, two flat lanes, lane lines */
+  /* v6261 grounded side-view track: barrier, two flat lanes, lane lines */
   {var ag=ctx.createLinearGradient(0,roadTop,0,roadBot+H*0.05);
    ag.addColorStop(0,"#232b3d");ag.addColorStop(.45,"#141a28");ag.addColorStop(1,"#070a12");
    ctx.fillStyle=ag;ctx.fillRect(0,roadTop,W,roadBot-roadTop+H*0.06);
@@ -508,7 +513,7 @@ function drawRace(now){
     ctx.fillStyle=wg;ctx.fillRect(W*ns[1],roadTop,W*0.014,roadBot-roadTop);});
   var t=((now-race.t0)/1000)*race.scale,treeT=2.8,rt=t-treeT; /* v6021 burnout+tree choreography */
   // BIG tree right, housing + 60' board
-  var tx=W*(land?0.835:0.80),tsp=Math.max(19,Math.min(32,H*0.042)),br=tsp*0.44,ty=roadTop-tsp*3.55; /* v6237 tree grounded at start line, pole through both lanes */
+  var tx=W*(land?0.835:0.80),tsp=Math.max(19,Math.min(32,H*0.042)),br=tsp*0.44,ty=roadTop-tsp*3.55; /* v6261 tree grounded at start line, pole through both lanes */
   ctx.fillStyle="rgba(232,236,241,.85)";ctx.fillRect(tx-2,roadTop,4,nearBase-roadTop+6); /* start line across lanes */
   ctx.fillStyle="#11151f";ctx.fillRect(tx-7,ty-8,14,nearBase-ty+8);ctx.fillStyle="rgba(245,197,66,.85)";ctx.fillRect(tx-7,ty-8,2,nearBase-ty+8);ctx.fillRect(tx+5,ty-8,2,nearBase-ty+8);
   ctx.fillStyle="#1a2130";ctx.strokeStyle="#f5c542";ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(tx-26,nearBase-4,52,14,5);ctx.fill();ctx.stroke(); /* tree base planted on track */
@@ -534,9 +539,9 @@ function drawRace(now){
     var depth=L.lane?1:0.78; /* v6021 cinematic depth: near lane larger */
     var cw=Math.min(W*(land?(L.lane?0.74:0.62):(L.lane?0.98:0.84)),1080),im=imgSide(L.car);
     var ar=im&&im.naturalWidth?im.naturalWidth/im.naturalHeight:3.1;
-    var ih=Math.min(cw/ar,H*(land?(L.lane?0.262:0.220):(L.lane?0.190:0.155)));cw=ih*ar; /* v6237 large centered machines */
+    var ih=Math.min(cw/ar,H*(land?(L.lane?0.262:0.220):(L.lane?0.190:0.155)));cw=ih*ar; /* v6261 large centered machines */
     var shake=(rt<0&&!REDUCED)?Math.sin(now/38+L.lane*2)*1.6:0;
-    /* v6237 action stays centered: camera tracks the pair, leader/trailer
+    /* v6261 action stays centered: camera tracks the pair, leader/trailer
        spread around center, never clustered left with empty right track */
     var avgProg=Math.max(0,Math.min(1,((posA.x+posB.x)/2)/race.dist));
     var rel=Math.max(-0.16,Math.min(0.16,(prog-avgProg)*0.85))*W;
@@ -566,8 +571,8 @@ function drawRace(now){
     if(im&&im.complete&&im.naturalWidth){ctx.save();ctx.shadowColor="rgba(0,0,0,.8)";ctx.shadowBlur=14;
       ctx.drawImage(im,x,base-ih,cw,ih);ctx.restore();
       if(window.SpoolWheels){ctx.save();ctx.translate(x+cw/2,base);
-       SpoolWheels.draw(ctx,L.car,cw,ih,[0,0,1,1],{mph:rt>0?(L.pos.v||0)*2.23694:0,burnout:t<1.7,slip:rt>0&&rt<1?1-rt:0,nitro:rt>=2.6&&rt<3.6,dt:1/60,lane:'att'+L.lane,reduced:REDUCED},im.naturalWidth,im.naturalHeight);ctx.restore();}} /* v6237 exact wheel alignment */
-    /* v6237 lane nameplate: white Tesla = ground roster only, labeled */
+       SpoolWheels.draw(ctx,L.car,cw,ih,[0,0,1,1],{mph:rt>0?(L.pos.v||0)*2.23694:0,burnout:t<1.7,slip:rt>0&&rt<1?1-rt:0,nitro:rt>=2.6&&rt<3.6,dt:1/60,lane:'att'+L.lane,reduced:REDUCED},im.naturalWidth,im.naturalHeight);ctx.restore();}} /* v6261 exact wheel alignment */
+    /* v6261 lane nameplate: white Tesla = ground roster only, labeled */
     {var _lab=L.car.id==="roadster2"?"⚪ WHITE TESLA · DRIVABLE · WINNABLE":L.car.name.toUpperCase();
      ctx.save();ctx.font="900 "+Math.max(12,Math.min(19,W*0.013))+"px system-ui";
      var _lw=Math.min(cw*0.72,ctx.measureText(_lab).width+26);
@@ -645,7 +650,7 @@ function showSlide(){
     h+='<div style="color:#9fb0c3;margin-top:1.4vh;font-size:clamp(12px,2vw,17px)">'+
        '90+ machines · karts to rocket cars · daily drop · coins earn free daily</div>';
   }
-  /* v6237 fill the board: honest open slots, never an empty card */
+  /* v6261 fill the board: honest open slots, never an empty card */
   var _shown=(localRows?localRows.length:(rows?rows.length:results.length));
   for(var _pi=_shown;_pi<5;_pi++){
     h+='<div style="display:flex;justify-content:space-between;gap:10px;padding:1.1vh 0;border-top:1px solid #1c2431;font-size:clamp(14px,2.6vw,24px);color:#5f7189">'+
@@ -654,7 +659,7 @@ function showSlide(){
   h+='<div style="margin-top:1.6vh;padding-top:1.4vh;border-top:2px solid rgba(245,197,66,.5);font-weight:900;color:#fff;font-size:clamp(13px,2vw,19px)">NEXT: '+esc(_nx.title)+' — '+esc(_nx.sub)+'</div>';
   h+='</div>';
   slide.innerHTML=h;
-  slide.style.background="linear-gradient(180deg,#0a1230,#05070f 62%,#0a0e18)"; /* v6237 no perspective plate */
+  slide.style.background="linear-gradient(180deg,#0a1230,#05070f 62%,#0a0e18)"; /* v6261 no perspective plate */
   slide.style.display="flex";
   el("attract-title").textContent="A R C A D E   D R A G   R A C I N G"; /* v231 concept subtitle, logo above carries both turbos */
   el("attract-sub").textContent="Scan the code or tap anywhere to race free"; paintCredits();
