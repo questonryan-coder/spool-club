@@ -1,0 +1,15 @@
+const fs=require('fs');let p=0,f=0;const ok=(n,c)=>{c?p++:f++;console.log((c?'PASS':'FAIL')+' '+n)};
+const idx=fs.readFileSync('index.html','utf8'),rf=fs.readFileSync('racefs.js','utf8');
+ok('sw v9693',fs.readFileSync('sw.js','utf8').includes('spoolclub-v9693'));
+ok('sw shell racefs 9693',fs.readFileSync('sw.js','utf8').includes('./racefs.js?v=9693'));
+ok('index racefs bust 9693',idx.includes('racefs.js?v=9693'));
+ok('EXIT right:27px index (+15)',idx.includes('body.race-fs #drag-body>#fs-exit{right:27px!important'));
+ok('EXIT right:21px racefs (+15)',rf.includes('right:21px!important'));
+ok('EXIT old right:12px index gone',!idx.includes('#fs-exit{right:12px!important'));
+ok('EXIT old right:6px racefs gone',!rf.includes('right:6px!important'));
+ok('EXIT top:44% kept index',idx.includes('body.race-fs #drag-body>#fs-exit{top:44%!important}'));
+ok('EXIT top:44% kept racefs',rf.includes('top:44%!important'));
+ok('SHIFT! down 3px kept',idx.includes('#shift-cue{bottom:calc(3% - 3px)!important}'));
+ok('capture exit/rival exists',fs.existsSync('marketing/local-v9693-live-exit-rival-412x915-2026-12-17.png'));
+ok('parked untouched',fs.readFileSync('wheels.js','utf8').includes('parked:true,original:true,extraction:false'));
+console.log(p+'/'+(p+f));process.exit(f?1:0);
