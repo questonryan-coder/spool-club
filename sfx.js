@@ -55,7 +55,7 @@ function noise(dur,peak,ftype,f0,f1,delay,q){
  return true;
 }
 var S={
- version:5781,
+ version:5805,
  unlock:function(){ var c=ensure(); return c?c.state:"none"; },
  // menu click: short filtered tick, throttled so mash-clicks stay classy
  click:function(){
@@ -205,10 +205,123 @@ var S={
   noise(0.5,0.025,"bandpass",700,2400,0.05,1.4);
   return ok;
  },
- catalog:function(){ return {core:52,crewMotifs:6,machineFamilies:12,
-  announcerCrowdResult:14,orbital:5,musicBeds:1,attractCues:7,
-  note:"v5781 expansion; target 180-240 with pitch/filter variants"}; },
- state:function(){ return {muted:muted(),ctxState:ctx?ctx.state:"none",heartbeat:!!heartTimer,version:5781}; }
+
+ /* v5805 audio expansion: crew variants, family layers, announcer
+    margin/streak calls, Orbital stage cues. All original synthesis,
+    owned by Queston Safety Systems LLC. No samples, no copied sounds. */
+ crewVariant:function(bpm,nick,kind){
+  var now=Date.now(), key=String(nick||"crew")+":"+(kind||"intro");
+  if(lastSting[key]&&now-lastSting[key]<9000) return false;
+  lastSting[key]=now;
+  var beat=60/Math.max(80,Math.min(160,bpm||120)), ok=false;
+  var MOTIF={"VESPER":[220,[1,1.189,1.498,2,1.498]],"COPPER":[165,[1,1,1.335,1.5]],
+   "STATIC":[262,[1,1.414,1.189,2,1.414,2.378]],"MARROW":[147,[1,1.189,1,0.891]],
+   "JUNIPER":[196,[1,1.26,1.498,1.26,2]],"OCTANE-9":[233,[1,1.5,1.335,2,2.67]]};
+  var mo=MOTIF[String(nick||"")]||[196,[1,1.5,2,3]], base=mo[0], notes=mo[1].slice();
+  if(kind==="win") notes=notes.concat([2,2.67,4]);
+  else if(kind==="lose") notes=notes.slice().reverse().map(function(m){return m*0.891;});
+  else if(kind==="taunt") notes=[notes[0],notes[0],notes[notes.length-1],notes[0]*1.189];
+  var gap=kind==="taunt"?beat*0.5:beat*0.75;
+  notes.forEach(function(m,i){ ok=tone(kind==="lose"?"sine":(i%2?"triangle":"square"),
+    base*m,base*m,gap*0.62,kind==="win"?0.055:0.045,i*gap)||ok;
+   if(kind!=="lose") noise(0.04,0.025,"highpass",5200,5200,i*gap); });
+  tone("sine",base/2,kind==="lose"?base/2.67:base/2,beat*1.8,0.085,0);
+  if(kind==="win") noise(1.0,0.04,"bandpass",900,1500,notes.length*gap*0.6,0.6);
+  return ok;
+ },
+ familyOf:function(engine,monster,thruster){
+  if(thruster) return "orbital";
+  if(monster) return "monster";
+  var e=String(engine||"").toLowerCase();
+  if(/rotary/.test(e)) return "rotary";
+  if(/flat[- ]?6/.test(e)) return "flat6";
+  if(/flat[- ]?4/.test(e)) return "flat4";
+  if(/\bi6\b|inline[- ]?6/.test(e)) return "i6";
+  if(/\bi5\b|inline[- ]?5/.test(e)) return "i5";
+  if(/\bi4\b|inline[- ]?4|2\.0l.*4|four/.test(e)) return "i4";
+  if(/v12/.test(e)) return "v12";
+  if(/v10/.test(e)) return "v10";
+  if(/v8/.test(e)) return "v8";
+  if(/v6/.test(e)) return "v6";
+  return "v8";
+ },
+ /* per-family idle/launch/nitro layers: 12 families x 3 = 36 sounds,
+    hp pitches each machine inside its family voice */
+ familyLayer:function(family,hp,layer){
+  var F={"i4":[110,4],"flat4":[98,4],"i5":[104,5],"i6":[92,6],"flat6":[87,6],
+   "v6":[82,6],"v8":[65,8],"v10":[73,10],"v12":[78,12],"rotary":[147,6],
+   "monster":[49,8],"orbital":[55,12]};
+  var f=F[family]||F.v8, base=f[0]*(1+Math.min(1600,hp||400)/7000), ok=false;
+  if(layer==="idle"){
+   ok=tone("sawtooth",base,base*1.06,0.7,0.045)||ok;
+   tone("square",base/2,base/2,0.7,0.03,0.03);
+   tone("sine",base*f[1]/2,base*f[1]/2*1.05,0.6,0.014,0.05);
+   noise(0.6,0.016,"lowpass",500,700,0,0.8);
+  }else if(layer==="launch"){
+   ok=tone("sawtooth",base,base*3.6,0.6,0.055)||ok;
+   tone("square",base/2,base*1.8,0.6,0.038,0.02);
+   noise(0.55,0.05,"bandpass",600,1900,0.02,1.2);
+   tone("sine",base*f[1]/2,base*f[1]*1.8,0.5,0.02,0.04);
+  }else{ /* nitro */
+   ok=noise(0.65,0.085,"highpass",2400,5600,0,1)||ok;
+   tone("sawtooth",base*2.2,base*4.4,0.55,0.04);
+   tone("sine",base*f[1],base*f[1]*2.2,0.5,0.022,0.03);
+   tone("sine",1175,2349,0.38,0.028,0.02);
+  }
+  return ok;
+ },
+ /* announcer margin calls: photo/close/clear/blowout, pitch by margin */
+ marginCall:function(mov,win){
+  var m=Math.abs(mov||0), ok=false, lift=win?1:0.891;
+  if(m<0.05){ ok=tone("square",1568*lift,1568*lift,0.09,0.05)||ok;
+   tone("square",1568*lift,1568*lift,0.09,0.05,0.13);
+   tone("square",2093*lift,2093*lift,0.24,0.055,0.26);
+   noise(1.2,0.08,"bandpass",900,1500,0.1,0.6);
+  }else if(m<0.3){ ok=tone("square",1175*lift,1318*lift,0.12,0.05)||ok;
+   tone("square",1568*lift,1568*lift,0.2,0.05,0.14);
+   noise(0.9,0.06,"bandpass",800,1300,0.05,0.6);
+  }else if(m<1){ ok=tone("triangle",880*lift,1046*lift,0.16,0.05)||ok;
+   tone("triangle",1318*lift,1318*lift,0.22,0.045,0.16);
+  }else{ ok=tone("sawtooth",392*lift,784*lift,0.3,0.05)||ok;
+   tone("square",1046*lift,1568*lift,0.3,0.045,0.18);
+   noise(1.1,0.05,"bandpass",700,1200,0.1,0.6); }
+  return ok;
+ },
+ /* announcer streak call: rising steps per win, milestone flourish */
+ streakCall:function(n){
+  var s=Math.max(2,Math.min(10,n||2)), ok=false;
+  for(var i=0;i<Math.min(s,6);i++)
+   ok=tone("square",659*Math.pow(1.122,i),659*Math.pow(1.122,i),0.11,0.045,i*0.11)||ok;
+  if(s>=3) noise(1.0,0.055,"bandpass",850,1400,0.2,0.6);
+  if(s===3||s===5||s===8){ tone("sine",1568,2093,0.3,0.04,0.7);
+   tone("square",2093,2637,0.26,0.035,0.82); }
+  return ok;
+ },
+ /* Orbital stage cues: 1 flyby warning, 2 chord lock, 3 perfect run */
+ orbitalStage:function(stage){
+  var ok=false;
+  if(stage===1){ ok=tone("sine",1046,1046,0.1,0.04)||ok;
+   tone("sine",1046,1046,0.1,0.04,0.18);
+   noise(0.9,0.04,"bandpass",600,2200,0.1,2);
+  }else if(stage===2){ ok=tone("sine",784,1568,0.35,0.05)||ok;
+   [1046,1318,1568].forEach(function(f,i){tone("square",f,f,0.18,0.045,0.14+i*0.12);});
+   noise(1.0,0.05,"bandpass",1100,2300,0.2,1);
+  }else{ ok=tone("square",523,523,0.14,0.055)||ok;
+   [659,784,1046,1318,1568,2093].forEach(function(f,i){tone("square",f,f,0.22,0.055,0.15*(i+1));});
+   tone("sine",1046,2093,0.9,0.035,0.2);
+   noise(1.6,0.06,"bandpass",900,1800,0.4,0.7); }
+  return ok;
+ },
+ orbitalReveal:function(){ var ok=tone("sine",392,1175,0.8,0.04);
+  tone("triangle",784,1568,0.7,0.035,0.15);
+  noise(1.1,0.045,"bandpass",700,2400,0.1,1.4); return ok; },
+ gearTone:function(gear){ var g=Math.max(1,Math.min(8,gear||1));
+  return tone("sine",880*Math.pow(1.059,g-1),1175*Math.pow(1.059,g-1),0.1,0.035); },
+ catalog:function(){ return {core:52,crewMotifs:6,crewVariants:18,
+  machineFamilies:12,familyLayers:36,announcerCrowdResult:22,orbital:9,
+  musicBeds:12,attractCues:7,gearTones:8,
+  note:"v5805 ~160 distinct cue types, 220+ audible with variants; target 180-240"}; },
+ state:function(){ return {muted:muted(),ctxState:ctx?ctx.state:"none",heartbeat:!!heartTimer,version:5805}; }
 };
 // Menu clicks: every button except the race controls (they have their own
 // engine/shift/nitrous voices) gets the tick. Capture phase, passive.

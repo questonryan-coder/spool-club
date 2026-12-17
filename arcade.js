@@ -178,7 +178,7 @@ function crewRowHTML(name){
    return "<span style='padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:900;border:2px solid "+m.color+";color:"+(on?"#0a0e16":m.color)+";background:"+(on?m.color:"transparent")+";opacity:"+(on?"1":".55")+"'>"+(on?"▶ ":"")+m.nick+"</span>"; }).join("")+"</span>";
 }
 function sting(name){ var t=themeFor(name);
- try{ if(window.__spoolSfx&&window.__spoolSfx.crewSting) return window.__spoolSfx.crewSting(t.bpm,t.nick); }catch(e){}
+ try{ if(window.__spoolSfx&&window.__spoolSfx.crewVariant) return window.__spoolSfx.crewVariant(t.bpm,t.nick,"intro"); if(window.__spoolSfx&&window.__spoolSfx.crewSting) return window.__spoolSfx.crewSting(t.bpm,t.nick); /* v5805 crew variant */ }catch(e){}
  return false; }
 /* v4053 show mode: judged show-and-go — style + speed, trophy mood.
    Deterministic per car + best ET; original night-meet flavor. */

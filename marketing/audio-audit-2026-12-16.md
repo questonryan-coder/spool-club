@@ -40,3 +40,18 @@ names/marks/badges/trade dress/vehicle designs (see Terms).
 - Orbital/secret 12: add stage 1/2/3 cues, perfect-run fanfare, garage
   reveal, showroom hum
 - Variations via pitch/filter multiply every cue; no samples ever.
+
+## v5805 update
+- 12 original music beds wired by surface (menu/staging/bracket/garage/
+  shop/results/attract/orbital/daily/king/monster/credits): own tempo,
+  transpose, arp pattern, drum weight, lead wave per bed; race ducks and
+  nothing visual added — nothing blocks racing.
+- Crew variants: 6 motifs x intro/win/lose/taunt (24, +18 new).
+- Family layers: 12 engine families x idle/launch/nitro (36), hp-pitched,
+  wired at burnout/launch/nitrous.
+- Announcer: margin calls (photo/close/clear/blowout), streak call.
+- Orbital stage cues 1/2/3 + reveal; gear tones 1-8 on shift.
+- Honest count: ~160 distinct cue types (was ~85); 220+ audible sounds
+  counting pitch/filter/intensity variants. Target 180-240 distinct cue
+  types not yet reached — next: surface tire voices, bracket-round calls,
+  initials ceremony cues. All synthesized, QSS-owned, no samples.

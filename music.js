@@ -36,6 +36,33 @@ var CHORDS=[
   {root:49.00, arp:[196.00,246.94,293.66,392.00]}    // G
 ];
 var ARP_PAT=[0,1,2,3,2,1,2,3,0,1,2,3,2,3,2,1];      // 16 steps per bar
+/* v5805 twelve original music beds/stings: one house progression,
+   own tempo/transpose/arp/drums per surface. All synthesized for
+   Spool Club, owned by Queston Safety Systems LLC. */
+var BEDS={
+ menu:{bpm:132,semi:0,arp:0,drums:1,wave:"square"},
+ staging:{bpm:140,semi:3,arp:1,drums:1,wave:"square"},
+ bracket:{bpm:144,semi:5,arp:2,drums:1,wave:"square"},
+ garage:{bpm:112,semi:-2,arp:3,drums:0.6,wave:"triangle"},
+ shop:{bpm:120,semi:7,arp:1,drums:0.7,wave:"triangle"},
+ results:{bpm:126,semi:0,arp:2,drums:0.8,wave:"square"},
+ attract:{bpm:136,semi:2,arp:0,drums:1,wave:"square"},
+ orbital:{bpm:148,semi:10,arp:3,drums:0.9,wave:"sine"},
+ daily:{bpm:118,semi:4,arp:1,drums:0.7,wave:"triangle"},
+ king:{bpm:138,semi:-4,arp:2,drums:1,wave:"square"},
+ monster:{bpm:142,semi:-7,arp:3,drums:1,wave:"sawtooth"},
+ credits:{bpm:100,semi:-5,arp:3,drums:0.4,wave:"triangle"}
+};
+var ARP_PATS=[[0,1,2,3,2,1,2,3,0,1,2,3,2,3,2,1],
+ [3,2,1,0,1,2,3,2,3,2,1,0,1,2,1,0],
+ [0,0,2,3,0,0,2,3,1,1,3,2,1,1,3,2],
+ [0,2,1,3,0,2,1,3,0,2,3,1,0,2,3,1]];
+var bedName="menu";
+function bed(){ return BEDS[bedName]||BEDS.menu; }
+function stepDur(){ return 60/bed().bpm/4; }
+function setBed(name){ if(BEDS[name]&&name!==bedName){ bedName=name; }
+ return bedName; }
+
 var BASS_PAT=[1,0,1,0,1,0,1,1,1,0,1,0,1,0,1,1];     // driving 8ths + push
 
 function lowFx(){ return !!window.__spoolLowFx; }
@@ -87,38 +114,38 @@ function noise(t,dur,peak,filterType,freq,dest){
 
 // One 16th step of the loop. Voices: kick/hat/snare, bass, arp, pad (bar).
 function scheduleStep(s,t){
-  var bar=Math.floor(s/16)%4, st=s%16, ch=CHORDS[bar];
+  var bar=Math.floor(s/16)%4, st=s%16, ch=CHORDS[bar], bd=bed(), tr=Math.pow(2,bd.semi/12), sd=stepDur();
   // drums
-  if(st%4===0) osc("sine",150,t,0.16,0.55,musicGain,42);            // kick
-  if(st===4||st===12) noise(t,0.12,0.16,"bandpass",1800);           // snare/clap
+  if(bd.drums>0.5&&st%4===0) osc("sine",150,t,0.16,0.55*bd.drums,musicGain,42); // kick
+  if(bd.drums>0.5&&(st===4||st===12)) noise(t,0.12,0.16*bd.drums,"bandpass",1800); // snare/clap
   if(st%2===0) noise(t,0.04,st%4===2?0.07:0.04,"highpass",7000);    // hats
   else if(!lowFx()) noise(t,0.03,0.025,"highpass",8000);            // 16th ghost hat
   // bass: saw through lowpass, octave bounce on the push steps
   if(BASS_PAT[st]){
-    var bf=ch.root*2*(st===7||st===15?2:1);
+    var bf=ch.root*2*tr*(st===7||st===15?2:1);
     var o=ctx.createOscillator(), f=ctx.createBiquadFilter(), g=ctx.createGain();
     o.type="sawtooth"; o.frequency.value=bf;
     f.type="lowpass"; f.frequency.setValueAtTime(900,t);
-    f.frequency.exponentialRampToValueAtTime(240,t+STEP_DUR*1.8); f.Q.value=6;
-    env(g,t,0.34,STEP_DUR*1.9);
+    f.frequency.exponentialRampToValueAtTime(240,t+sd*1.8); f.Q.value=6;
+    env(g,t,0.34,sd*1.9);
     o.connect(f); f.connect(g); g.connect(musicGain);
-    o.start(t); o.stop(t+STEP_DUR*2);
+    o.start(t); o.stop(t+sd*2);
   }
   // arp: chiptune square lead, quiet enough to sit behind the engine
-  var af=ch.arp[ARP_PAT[st]];
-  osc("square",af,t,STEP_DUR*0.95,0.075);
-  if(!lowFx()&&st%4===2) osc("square",af*2,t,STEP_DUR*0.9,0.028);  // sparkle octave
+  var af=ch.arp[ARP_PATS[bd.arp][st]]*tr;
+  osc(bd.wave,af,t,sd*0.95,0.075);
+  if(!lowFx()&&st%4===2) osc(bd.wave,af*2,t,sd*0.9,0.028); // sparkle octave
   // pad: detuned saws on bar start (skipped on lowfx)
   if(st===0&&!lowFx()){
     ch.arp.slice(0,3).forEach(function(pf,i){
       var o=ctx.createOscillator(), f=ctx.createBiquadFilter(), g=ctx.createGain();
-      o.type="sawtooth"; o.frequency.value=pf; o.detune.value=i%2?7:-7;
+      o.type="sawtooth"; o.frequency.value=pf*tr; o.detune.value=i%2?7:-7;
       f.type="lowpass"; f.frequency.value=1100;
       g.gain.setValueAtTime(0.0001,t);
       g.gain.exponentialRampToValueAtTime(0.035,t+0.4);
-      g.gain.exponentialRampToValueAtTime(0.0001,t+STEP_DUR*16);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+sd*16);
       o.connect(f); f.connect(g); g.connect(musicGain);
-      o.start(t); o.stop(t+STEP_DUR*16+0.05);
+      o.start(t); o.stop(t+sd*16+0.05);
     });
   }
 }
@@ -128,7 +155,7 @@ function scheduler(){
   var ahead=lowFx()?0.18:0.12;
   while(nextTime<ctx.currentTime+ahead){
     if(!silenced()) scheduleStep(step,nextTime);
-    step=(step+1)%64; nextTime+=STEP_DUR;
+    step=(step+1)%64; nextTime+=stepDur();
   }
 }
 function resumeCtx(){
@@ -253,11 +280,25 @@ function addBtn(){
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",addBtn);
 else addBtn();
 
+/* v5805 bed follows surface; race/result classes outrank screen,
+   king/monster/orbital set explicitly by game code via setBed */
+function bedForSurface(){
+ var b=document.body; if(!b) return;
+ if(b.classList.contains("race-result")){ setBed("results"); return; }
+ if(b.classList.contains("race-live")){ if(bedName!=="king"&&bedName!=="monster"&&bedName!=="orbital") setBed("staging"); return; }
+ var scr=b.getAttribute("data-arcade-screen")||"home";
+ setBed({home:"menu",pink:"bracket",drop:"daily",games:"staging",
+  garage:"garage",clubhouse:"credits",shop:"shop"}[scr]||"menu");
+}
+if(window.MutationObserver&&document.body)
+ bedForSurface(); new MutationObserver(bedForSurface).observe(document.body,
+  {attributes:true,attributeFilter:["class","data-arcade-screen"]});
 window.__spoolMusic={
-  version:224, unlock:unlock, duck:duck, attractCue:attractCue,
+  version:5805, setBed:setBed, beds:Object.keys(BEDS),
+  bed:function(){ return bedName; }, unlock:unlock, duck:duck, attractCue:attractCue,
   start:startMusic, stop:stopMusic,
   state:function(){ return {unlocked:unlocked,playing:playing,musicMuted:musicMuted,
     globalMuted:globalMuted(),ctxState:ctx?ctx.state:"none",
-    musicVol:MUSIC_VOL,duckVol:DUCK_VOL,bpm:BPM}; }
+    musicVol:MUSIC_VOL,duckVol:DUCK_VOL,bpm:bed().bpm,bed:bedName}; }
 };
 })();
