@@ -1589,7 +1589,7 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
 </div>
 <script src="logo.js?v=6861"></script>
 <script src="cars.js?v=6813"></script>
-<script src="physics.js?v=289"></script><script src="wheels.js?v=6885"></script>
+<script src="physics.js?v=289"></script><script src="wheels.js?v=6981"></script>
 <script src="arcade.js?v=6549"></script>
 <script>
 (function(){
@@ -2717,6 +2717,10 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
     var c=document.createElement("canvas"); c.width=img.naturalWidth; c.height=img.naturalHeight;
     var g2=c.getContext("2d"); g2.drawImage(img,0,0);
     var id2=g2.getImageData(0,0,c.width,c.height), d=id2.data;
+    /* v6981 same poison class as wheels bake: transparent readback (sprite
+       not decoded) must never cache as an invisible painted car */
+    var _op=0,_n=0; for(var _o=0;_o<d.length;_o+=16){_n++;if(d[_o+3]>200)_op++;}
+    if(_op<_n*0.03) return img;
     var a=hue*Math.PI/180, cosA=Math.cos(a), sinA=Math.sin(a);
     var m00=0.299+0.701*cosA+0.168*sinA, m01=0.587-0.587*cosA+0.330*sinA, m02=0.114-0.114*cosA-0.500*sinA;
     var m10=0.299-0.299*cosA-0.328*sinA, m11=0.587+0.413*cosA+0.035*sinA, m12=0.114-0.114*cosA+0.292*sinA;
