@@ -1,6 +1,6 @@
 # Wheels audit v6213 — 96 machines
 
-Centers/radii from side-sprite alpha ground-contact clusters; overrides where body merges with ground shadow; hover/boat/maglev/rocket = no wheels (thrust/buoyancy). Driven: RWD rear, FWD front (Hazard/CR-X drag), AWD both. Burnout: driven spin, non-driven still. Slip/nitro overspeed driven only.
+Centers/radii from side-sprite alpha ground-contact clusters; overrides where body merges with ground shadow; hover/boat/maglev/rocket = no wheels (thrust/buoyancy). Driven: RWD rear, AWD all wheels — both CR-X builds carry electric wheel motors at all four corners (owner correction v6453; no FWD machines remain). Burnout: driven spin, non-driven still. Slip/nitro overspeed driven only.
 
 | id | drive | wheels | source | [centerFx,radiusFx] |
 |---|---|---|---|---|
@@ -18,7 +18,7 @@ Centers/radii from side-sprite alpha ground-contact clusters; overrides where bo
 | cosmo | RWD | 2 | detected | [[0.263, 0.054], [0.753, 0.054]] |
 | crimsoncapsule | AWD | 2 | detected | [[0.133, 0.072], [0.869, 0.07]] |
 | crushking | AWD | 2 | override(merged-body art) | [[0.177, 0.075], [0.847, 0.075]] |
-| crxdrag | FWD | 2 | detected | [[0.351, 0.039], [0.782, 0.036]] |
+| crxdrag | AWD (electric wheel motors) | 2 | detected | [[0.351, 0.039], [0.782, 0.036]] |
 | ct6v | RWD | 2 | detected | [[0.287, 0.044], [0.757, 0.045]] |
 | dawnscanner | RWD | 2 | override(merged-body art) | [[0.24, 0.05], [0.72, 0.05]] |
 | dbs | RWD | 2 | detected | [[0.252, 0.046], [0.749, 0.047]] |
@@ -33,7 +33,7 @@ Centers/radii from side-sprite alpha ground-contact clusters; overrides where bo
 | gto288 | RWD | 2 | detected | [[0.276, 0.077], [0.689, 0.034]] |
 | gto3000 | AWD | 2 | detected | [[0.264, 0.053], [0.723, 0.05]] |
 | hassserafini | RWD | 2 | detected(outer pair) | [[0.084, 0.052], [0.844, 0.085]] |
-| hazardcrx | FWD | 2 | override(merged-body art) | [[0.24, 0.05], [0.76, 0.05]] |
+| hazardcrx | AWD (electric wheel motors) | 2 | override(merged-body art) | [[0.24, 0.05], [0.76, 0.05]] |
 | hydrofang | NONE | 0 | fallback | [] |
 | indyapex | AWD | 2 | detected | [[0.085, 0.054], [0.769, 0.054]] |
 | jesko | RWD | 2 | override(merged-body art) | [[0.237, 0.044], [0.72, 0.045]] |
