@@ -1,7 +1,7 @@
 // SPOOL CLUB — car database. Specs are factory figures; auction notes are notable public sales, rounded.
 const CARS = [
  // ===== THE PIONEERS (pre-1990 + the bridge) =====
- {id:"biturbo", sideArt:"art/side/biturbo.webp?v=6813", val:12, art:"art/biturbo.jpg", name:"Maserati Biturbo", years:"1981–1988", set:"pioneers", rarity:"Rare",
+ {id:"biturbo", sideArt:"art/side/biturbo.webp?v=7581", val:12, art:"art/biturbo.jpg", name:"Maserati Biturbo", years:"1981–1988", set:"pioneers", rarity:"Rare",
   engine:"2.0L twin-turbo V6", hp:180, tq:186, zero:6.3, top:134,
   story:"The first production twin-turbo car ever sold. Two tiny IHI turbos on a V6 in 1981 — Maserati bet the company on boost, and the whole industry followed.",
   auction:{q:"What does a clean Biturbo coupe change hands for today?", options:["Under $25k","$60–90k","$150k+"], correct:0, note:"Still one of the cheapest ways into twin-turbo history — good coupes trade under $25k."}},
@@ -59,7 +59,7 @@ const CARS = [
   engine:"3.6L twin-turbo flat-6", hp:400, tq:398, zero:4.3, top:180,
   story:"The last air-cooled Turbo. Twin turbos finally tamed the widowmaker formula with all-wheel drive — the end of an era that collectors treat like a religious artifact.",
   auction:{q:"Top public sale for a 993 Turbo?", options:["$150–200k","$280–360k","$500k+"], correct:1, note:"Turbo S cars pass $500k; the best standard Turbos have brought around $350k."}, art:"art/p993.jpg"},
- {id:"p996", sideArt:"art/side/p996.webp?v=6813", val:55, name:"Porsche 911 Turbo (996)", years:"2001–2005", set:"euro", rarity:"Rare",
+ {id:"p996", sideArt:"art/side/p996.webp?v=7581", val:55, name:"Porsche 911 Turbo (996)", years:"2001–2005", set:"euro", rarity:"Rare",
   engine:"3.6L twin-turbo flat-6 (Mezger)", hp:415, tq:415, zero:4, top:189,
   story:"The 'fried egg' headlights made it the unloved 911 — with a Le Mans-derived Mezger engine and 415 hp for used-Camry money a decade ago. The market woke up.",
   auction:{q:"What do clean 996 Turbos bring now?", options:["$35–50k","$60–85k","$110k+"], correct:1, note:"Good 6-speeds now trade $65–85k, roughly double their 2015 floor."}, art:"art/p996.jpg"},
@@ -71,7 +71,7 @@ const CARS = [
   engine:"4.0L twin-turbo V8 (M178)", hp:503, tq:479, zero:3.7, top:193,
   story:"A hot-V twin-turbo V8 behind a hood long enough to land planes on. AMG's home-built sports car, and the last of the front-engine thunder before hybrids took over.",
   auction:{q:"What do AMG GT coupes bring today?", options:["$55–75k","$90–115k","$150k+"], correct:0, note:"GT S coupes are a performance bargain in the $60–70ks. The Black Series is another universe entirely."}, art:"art/amggt.jpg"},
- {id:"rs6", sideArt:"art/side/rs6.webp?v=6813", val:75, name:"Audi RS6 Avant (C7)", years:"2013–2018", set:"euro", rarity:"Epic",
+ {id:"rs6", sideArt:"art/side/rs6.webp?v=7581", val:75, name:"Audi RS6 Avant (C7)", years:"2013–2018", set:"euro", rarity:"Epic",
   engine:"4.0L twin-turbo V8", hp:560, tq:516, zero:3.7, top:155,
   story:"A station wagon that outruns supercars, in the rain, carrying a dog. The RS6 is the answer to every 'you can't have both' argument ever made.",
   auction:{q:"What did the RS6's US arrival do to C7 values?", options:["Dropped them","Held $50–70k","Pushed past $100k"], correct:1, note:"Clean C7s hold $50–70k — strong for a decade-old wagon, and the US never got this generation new."}, art:"art/rs6.jpg"},
@@ -104,7 +104,7 @@ const CARS = [
   engine:"5.5L twin-turbo flat-plane V8 (LT7; 2.3s ZTK claim)", hp:1064, tq:828, zero:2.3, top:233,
   story:"1,064 horsepower. From a Corvette. The LT7 is the most powerful V8 ever put in an American production car — twin turbos on a flat-plane crank that revs to 8,000.",
   auction:{q:"What did the first ZR1 sell for at charity auction?", options:["$1M","$2.2M","$3.7M"], correct:2, note:"VIN 001 brought $3.7M for charity. Retail starts around $175k — if you can get one."}, art:"art/zr1.jpg"},
- {id:"nissanz", sideArt:"art/side/nissanz.webp?v=6813", val:42, name:"Nissan Z", years:"2023–present", set:"modern", rarity:"Common",
+ {id:"nissanz", sideArt:"art/side/nissanz.webp?v=7581", val:42, name:"Nissan Z", years:"2023–present", set:"modern", rarity:"Common",
   engine:"3.0L twin-turbo V6 (VR30DDTT)", hp:400, tq:350, zero:4.3, top:155,
   story:"Retro skin, modern boost: 400 twin-turbo horsepower and a manual gearbox, styled as a love letter to every Z since 1969. The everyman's twin-turbo coupe, kept alive.",
   auction:{q:"What does a new Nissan Z cost?", options:["$43–53k","$58–68k","$75k+"], correct:0, note:"It starts in the low $40ks — the cheapest 400hp twin-turbo coupe in America."}, art:"art/nissanz.jpg"},
