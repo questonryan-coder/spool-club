@@ -1,0 +1,18 @@
+const fs=require('fs');let pass=0,fail=0;const ok=(n,c)=>{c?pass++:fail++;console.log((c?'PASS':'FAIL')+' '+n)};
+const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),wh=fs.readFileSync('wheels.js','utf8');
+ok('sw v9165',sw.includes('spoolclub-v9165'));
+ok('wheels cache-bust',idx.includes('wheels.js?v=9165')&&sw.includes('wheels.js?v=9165'));
+ok('palette header',wh.includes('v9165 SPOOL-CORE PALETTE RULES'));
+ok('warm gold chrome',wh.includes("accent:'#f5b841',lip:'#dfe6ee'"));
+ok('cool cyan gunmetal',wh.includes("accent:'#00f0ff',lip:'#3a4452'"));
+ok('tuner magenta dark chrome',wh.includes("accent:'#ff1e8a',lip:'#232830'"));
+ok('hazard amber',wh.includes("car.id==='hazardcrx')return {name:'amber',accent:'#f5a623'"));
+ok('body hue sampling',wh.includes('dominant saturated hue')&&wh.includes('bins[Math.floor(h/10)%36]+=wt'));
+ok('palette baked per paint key',wh.includes('palette:_pal'));
+ok('accent from palette',wh.includes('var _acc=_pal.accent'));
+ok('brushed lip highlight',wh.includes('brushed lip highlight'));
+ok('flash capped inside lip',wh.includes('rimR*(0.92+(1-_flash)*0.10)')&&wh.includes('sidewall never covered'));
+ok('old class accents gone',!wh.includes("'#22d8ff'")&&!wh.includes("'#ff7a1a'"));
+ok('core debug palette',wh.includes('palette:_pal.name'));
+ok('back locked',idx.includes('nav.js?v=8685'));
+console.log(pass+'/'+(pass+fail));process.exit(fail?1:0);

@@ -1,4 +1,4 @@
-/* v9141 SPOOL-CORE SIGNATURE WHEEL (owner Dec17 09:20, BOTH combined): unique static rim 0-25mph, snap above 25 to deep-dish barrel + 3-4 thick comic-ink speed crescents accent-tinted rotating + glowing brake core + Torque-Ring neon arc on rim lip (RPM), white-hot flash + shockwave on green shift/nitrous. Lumen hubless exempt variant. v8805 WHEEL GATE FLAGS (owner audit Dec 17 07:47): monster ratio split (0.42 true oversized trucks only, monster-styled supercars 0.68/hyper 0.78 + bright rim-lip radius detection), bike extraction tightened 0.45 heavy feather (fork/rotor/swingarm never in rotating crop), FWD driven-axle squash/streak/smoke generalized. v8781 EXTRACTION + v8757 CANVAS WHEEL STACK + v8733 PRO WHEEL SPEC + v8709 WHEELS (owner Dec 17 07:36: silver discs, cant publish): blur-disc method DELETED class-wide all 96 — sharp tire+rim always, dark rubber underlay, alpha spoke-streak ghosts behind at speed, visual spin capped no reverse. v7317 TIRE PHYSICS VISUALS (owner research Dec 17): driven wheel surface speed = ground speed x (1+slip ratio) from the Pacejka model in physics.js — peak grip at 12% slip, real spin past it; sidewall wrinkle squashes the driven tire and grows its contact patch under launch load, front unloads/lifts with weight transfer; smoke only when slip is past the grip peak. v7269 CINEMATIC CARS (owner Dec 17 02:24: video cars are much better and realistic — gameplay quality to video quality). Saleen S7 TT, Jesko V4-E, GT-R R35, Supra Mk4 regenerated photoreal cinematic 2048px side profiles, chroma-keyed, 1400px sprites (was 620px), tire-measured wheel circles eyeballed on proof. Remaining roster still 620px — same treatment owed car by car. v7221 PHONE WHEELS (owner Dec 17 00:07 RX-7/F40 at 101/122mph: black solid discs — arc average diluted spokes, gamma 1.35 crushed them). Blur = max(lighten) composite of arc rotations blended over average: bright spoke streaks survive at full brightness, gamma 0.85 lifts. v7101 PHONE WHEELS (owner phone Dec 16 23:39, Supra 99mph / Bentley
+/* v9165 SPOOL-CORE PALETTE RULES (owner Dec17 09:26): body-hue auto-match all 96 — warm/classic champagne gold #f5b841+brushed chrome lip, cool/EV/night cyan #00f0ff+gunmetal, purple/dark tuner magenta #ff1e8a or amber-gold+dark chrome; RX-7 gold (cyan clashed red); flash ring capped inside rim lip, never covers sidewall. v9141 SPOOL-CORE SIGNATURE WHEEL (owner Dec17 09:20, BOTH combined): unique static rim 0-25mph, snap above 25 to deep-dish barrel + 3-4 thick comic-ink speed crescents accent-tinted rotating + glowing brake core + Torque-Ring neon arc on rim lip (RPM), white-hot flash + shockwave on green shift/nitrous. Lumen hubless exempt variant. v8805 WHEEL GATE FLAGS (owner audit Dec 17 07:47): monster ratio split (0.42 true oversized trucks only, monster-styled supercars 0.68/hyper 0.78 + bright rim-lip radius detection), bike extraction tightened 0.45 heavy feather (fork/rotor/swingarm never in rotating crop), FWD driven-axle squash/streak/smoke generalized. v8781 EXTRACTION + v8757 CANVAS WHEEL STACK + v8733 PRO WHEEL SPEC + v8709 WHEELS (owner Dec 17 07:36: silver discs, cant publish): blur-disc method DELETED class-wide all 96 — sharp tire+rim always, dark rubber underlay, alpha spoke-streak ghosts behind at speed, visual spin capped no reverse. v7317 TIRE PHYSICS VISUALS (owner research Dec 17): driven wheel surface speed = ground speed x (1+slip ratio) from the Pacejka model in physics.js — peak grip at 12% slip, real spin past it; sidewall wrinkle squashes the driven tire and grows its contact patch under launch load, front unloads/lifts with weight transfer; smoke only when slip is past the grip peak. v7269 CINEMATIC CARS (owner Dec 17 02:24: video cars are much better and realistic — gameplay quality to video quality). Saleen S7 TT, Jesko V4-E, GT-R R35, Supra Mk4 regenerated photoreal cinematic 2048px side profiles, chroma-keyed, 1400px sprites (was 620px), tire-measured wheel circles eyeballed on proof. Remaining roster still 620px — same treatment owed car by car. v7221 PHONE WHEELS (owner Dec 17 00:07 RX-7/F40 at 101/122mph: black solid discs — arc average diluted spokes, gamma 1.35 crushed them). Blur = max(lighten) composite of arc rotations blended over average: bright spoke streaks survive at full brightness, gamma 0.85 lifts. v7101 PHONE WHEELS (owner phone Dec 16 23:39, Supra 99mph / Bentley
    113mph: flat grey discs): the 360deg angular-average blur washed silver
    spokes + dark gaps into one mid-grey disc (24 discrete rotations also
    aliased into a mandala rosette) and averaged intruding fender paint into
@@ -183,6 +183,26 @@ function bake(car,e,img,iw,ih){
      window.__wheelHealth.push({id:car.id,ratio:ratio,perimeterBright:+bright.toFixed(2),midVariance:Math.round(variance)});}})();
    return {sharp:c,rimStreak:rc,ratio:ratioUsed,base:_base,met:_met,spec:_spec,shadow:_shadow,hubless:_hubless};
   });
+  /* v9165 body-hue palette: dominant saturated hue of the sprite body
+     (paint variants re-sample per bake key, so repaints re-match) */
+  var _pal=(function(){
+   if(car.id==='lumentrail')return {name:'cool',accent:'#00f0ff',lip:'#3a4452',hue:187};
+   if(car.id==='hazardcrx')return {name:'amber',accent:'#f5a623',lip:'#232830',hue:38};
+   var bins=new Array(36).fill(0),satW=0,opN=0,valSum=0;
+   for(var o=0;o<bp.length;o+=16){if(bp[o+3]<200)continue;opN++;
+    var R=bp[o]/255,G=bp[o+1]/255,B=bp[o+2]/255,mx=Math.max(R,G,B),mn=Math.min(R,G,B),d=mx-mn;
+    valSum+=mx;if(d<0.14||mx<0.10)continue;
+    var h=mx===R?((G-B)/d)%6:mx===G?(B-R)/d+2:(R-G)/d+4;h*=60;if(h<0)h+=360;
+    var wt=d*mx;bins[Math.floor(h/10)%36]+=wt;satW+=wt;}
+   var meanVal=opN?valSum/opN:0;
+   if(satW<opN*0.012){ /* neutral body: silver/white cool, black night-cool */
+    return {name:'cool',accent:'#00f0ff',lip:'#3a4452',hue:-1};}
+   var bi=0;for(var i=1;i<36;i++)if(bins[i]>bins[bi])bi=i;
+   var hue=bi*10+5;
+   if(hue>=345||hue<70)return {name:'warm',accent:'#f5b841',lip:'#dfe6ee',hue:hue};
+   if(hue>=260&&hue<345)return {name:'tuner',accent:'#ff1e8a',lip:'#232830',hue:hue};
+   return {name:'cool',accent:'#00f0ff',lip:'#3a4452',hue:hue};
+  })();
   /* punch wheel discs out of the body, preserving fender/body paint */
   e.w.forEach(function(wh){
    var cx=wh[0]*bw,cy=wh[1]*bh,rx=wh[2]*bw,ry=(wh[3]||wh[2])*bh;
@@ -198,7 +218,7 @@ function bake(car,e,img,iw,ih){
    }
   });
   bx.putImageData(bim,0,0);
-  baked[key]={body:body,wheels:wheels};
+  baked[key]={body:body,wheels:wheels,palette:_pal};
   return baked[key];
  }catch(err){return null;}
 }
@@ -329,14 +349,13 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
   /* v9141 SPOOL-CORE: 0-25 unique rim (sharp, rotating); >25 snap to
      signature core. Accent by class/set/id-hash: cyan EV/tuner, magma
      boost/truck, gold/crimson exotic, magenta monster. */
-  var _acc=(car.id==='lumentrail')?'#37e6ff':(car.id==='stormarc'||car.cls==='truck'||car.rig)?'#ff7a1a':
-   (car.set==='euro'||car.hyper||['f40','f488','f8','p1','mc20','sf90','gto288'].indexOf(car.id)>=0)?'#ffb02e':
-   car.monster?'#ff2ea6':car.bike?'#37c8ff':'#22d8ff';
+  var _pal=bk.palette||{name:'cool',accent:'#00f0ff',lip:'#3a4452',hue:-1};
+  var _acc=_pal.accent;
   var _core=mph>25;
   var _flashAge=9;try{var _wf=window.__spoolWheelFlash;if(_wf)_flashAge=(performance.now()-_wf.t)/1000;}catch(e){}
   if(st.flash)_flashAge=0.08;
   var _flash=_flashAge<0.38?1-_flashAge/0.38:0;
-  window.__spoolCore={id:car.id,mph:Math.round(mph),core:_core,accent:_acc,angle:+a.toFixed(3),flash:+_flash.toFixed(2)};
+  window.__spoolCore={id:car.id,mph:Math.round(mph),core:_core,accent:_acc,palette:_pal.name,lip:_pal.lip,hue:_pal.hue,angle:+a.toFixed(3),flash:+_flash.toFixed(2)};
   if(!_core){
    g.save();g.translate(cx,cy+ry*(1-sq));g.scale(1,sq);
    g.beginPath();g.arc(0,0,rimR,0,7);g.clip();g.translate(-cx,-(cy+ry*(1-sq)));
@@ -357,8 +376,10 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
     var _dg=g.createRadialGradient(0,0,rimR*0.1,0,0,rimR);
     _dg.addColorStop(0,'#05070a');_dg.addColorStop(0.62,'#0a0e14');_dg.addColorStop(0.88,'#161c26');_dg.addColorStop(1,'#232b38');
     g.fillStyle=_dg;g.beginPath();g.arc(0,0,rimR,0,7);g.fill();
-    g.strokeStyle=_rc2(_wk.base,0.95);g.lineWidth=Math.max(1.6,rimR*0.10);
+    g.strokeStyle=_pal.lip;g.lineWidth=Math.max(1.8,rimR*0.11);
     g.beginPath();g.arc(0,0,rimR*0.95,0,7);g.stroke();
+    g.strokeStyle='rgba(255,255,255,0.55)';g.lineWidth=Math.max(1,rimR*0.03);
+    g.beginPath();g.arc(0,0,rimR*0.99,Math.PI*1.05,Math.PI*1.75);g.stroke(); /* brushed lip highlight */
     g.strokeStyle='rgba(0,0,0,0.8)';g.lineWidth=Math.max(1,rimR*0.05);
     g.beginPath();g.arc(0,0,rimR*0.86,0,7);g.stroke();
     /* glowing brake core, stationary behind crescents */
@@ -397,13 +418,13 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
    var rpm=st.nitro?1:Math.max(0.12,Math.min(0.92,0.12+mph/150));
    g.strokeStyle='rgba(0,0,0,0.75)';g.lineWidth=Math.max(2,rimR*0.13);
    g.beginPath();g.arc(0,0,rimR*1.01,0,7);g.stroke();
-   g.shadowColor=_flash>0?'#fff':_acc;g.shadowBlur=_flash>0?16:9;
+   g.shadowColor=_flash>0?'#fff':_acc;g.shadowBlur=_flash>0?10:9;
    g.strokeStyle=_flash>0.25?'#ffffff':_acc;g.lineWidth=Math.max(1.8,rimR*0.085);
    g.beginPath();g.arc(0,0,rimR*1.01,-Math.PI/2,-Math.PI/2+rpm*Math.PI*2);g.stroke();
    g.shadowBlur=0;
-   if(_flash>0){g.strokeStyle='rgba(255,255,255,'+(0.75*_flash)+')';
-    g.lineWidth=Math.max(1.5,rimR*0.07*_flash+0.5);
-    g.beginPath();g.arc(0,0,rimR*(1.05+(1-_flash)*0.85),0,7);g.stroke();}
+   if(_flash>0){g.strokeStyle='rgba(255,255,255,'+(0.55*_flash)+')';
+    g.lineWidth=Math.max(1.2,rimR*0.045*_flash+0.4);
+    g.beginPath();g.arc(0,0,rimR*(0.92+(1-_flash)*0.10),0,7);g.stroke();} /* v9165 capped <=1.02 rimR: inside lip, sidewall never covered */
    g.restore();})();
   /* v9069 anchors tinted from sampled rim metal (never white ring +
      black hub bullseye); Lumen hubless gets cyan ring only, no hub */
