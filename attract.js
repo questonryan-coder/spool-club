@@ -439,8 +439,8 @@ function drawSpace(now,bt){ /* v6693 beat 3: red orbital barrel-roll flyby, Eart
     ctx.fillRect(ex+Math.cos(ca)*cr,ey+Math.sin(ca)*cr,2.4,2.4); }
   ctx.globalAlpha=1;
   var q=REDUCED?0.5:Math.max(0,Math.min(1,bt/BEAT_MS));
-  if(!drawSpace._orb){ drawSpace._orb=new Image(); drawSpace._orb.src="art/side/roadster2-red.webp?v=6261"; }
-  var oi=drawSpace._orb, land=W>H, ow=Math.min(118,W*0.085), oh=ow*0.25; /* v6741 RED = distant spec only, never hero, never drivable */
+  if(!drawSpace._orb){ drawSpace._orb=new Image(); drawSpace._orb.src="art/side/roadster2-red.webp?v=6789" /* v6789 RED = OLD ORIGINAL first-gen Roadster shape (small open-top convertible), never the white wedge recolored */; }
+  var oi=drawSpace._orb, land=W>H, ow=Math.min(118,W*0.085), oh=ow*((oi.naturalHeight&&oi.naturalWidth)?oi.naturalHeight/oi.naturalWidth:0.29); /* v6741 RED = distant spec only, never hero, never drivable */
   var arc=function(p){ return {x:W*0.18+p*W*0.64, y:H*0.30-Math.sin(p*Math.PI)*H*0.07}; }; /* distant drift across sky */
   var pt=arc(q);
   /* v6765 RED IS UNMANNED: no barrel roll, no corkscrew, no jets — a
@@ -458,7 +458,7 @@ function drawSpace(now,bt){ /* v6693 beat 3: red orbital barrel-roll flyby, Eart
     ctx.shadowColor="rgba(120,200,255,.9)"; ctx.shadowBlur=22;
     ctx.drawImage(oi,-ow/2,-oh/2,ow,oh);
     /* spacesuit mannequin in the driver seat: white helmet + suit torso */
-    ctx.shadowBlur=0; var mx=ow*0.02,my=-oh*0.30,mr=Math.max(3,ow*0.045);
+    ctx.shadowBlur=0; var mx=-ow*0.08,my=-oh*0.36,mr=Math.max(3,ow*0.045); /* v6789 mannequin sits in the original Roadster open cockpit */
     ctx.fillStyle="#f2f5f9";ctx.beginPath();ctx.arc(mx,my,mr,0,7);ctx.fill();
     ctx.fillStyle="#1a2436";ctx.beginPath();ctx.arc(mx+mr*0.35,my-mr*0.1,mr*0.55,0,7);ctx.fill();
     ctx.fillStyle="#e8edf4";ctx.beginPath();ctx.ellipse(mx-mr*0.2,my+mr*1.5,mr*0.95,mr*1.25,0.25,0,7);ctx.fill();

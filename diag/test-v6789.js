@@ -1,0 +1,11 @@
+const fs=require('fs');let p=0,f=0;const ok=(c,n)=>{c?p++:(f++,console.log('FAIL',n))};
+const A=fs.readFileSync('attract.js','utf8'),I=fs.readFileSync('index.html','utf8'),S=fs.readFileSync('sw.js','utf8');
+ok(A.includes('roadster2-red.webp?v=6789'),'attract red original sprite');
+ok(A.includes('OLD ORIGINAL first-gen Roadster shape'),'red shape law in code');
+ok(!A.includes('roadster2-red.webp?v=6261')&&!I.includes('roadster2-red.webp?v=6261'),'old wedge-recolor refs gone');
+ok(I.includes('THE OLD ORIGINAL FIRST-GENERATION ROADSTER'),'show-only card names original');
+ok(A.includes('mx=-ow*0.08'),'mannequin in open cockpit seat');
+ok(A.includes('UNMANNED · SPACESUIT MANNEQUIN ABOARD · SHOW ONLY'),'red still unmanned show-only');
+ok(fs.statSync('art/side/roadster2-red.webp').size>30000,'red sprite installed');
+ok(S.includes('spoolclub-v6789')&&I.includes('attract.js?v=6789'),'cache bust');
+console.log(`v6789 ${p}/${p+f}`);process.exit(f?1:0);
