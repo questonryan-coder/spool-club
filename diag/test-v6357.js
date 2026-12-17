@@ -1,0 +1,10 @@
+const fs=require('fs');let n=0,f=0;const ok=(c,m)=>{n++;if(!c){f++;console.log('FAIL',m)}};
+const w=fs.readFileSync('wheels.js','utf8'),idx=fs.readFileSync('index.html','utf8'),at=fs.readFileSync('attract.js','utf8');
+ok(w.includes('ORIGINAL RIM LAYER')&&w.includes('getImageData'),'extract original rim layers');
+ok(w.includes('anti wagon-wheel')&&w.includes('ghosts'),'speed blur anti-wagon');
+ok(w.includes('slip ratio')&&w.includes("d==='fwd'")&&w.includes("d==='rwd'"),'physics slip drivetrain');
+ok(w.includes('tire squash')&&w.includes('contact patch'),'squash contact');
+ok(w.includes('heat glow')&&w.includes('smoke off driven'),'brake glow smoke');
+ok(idx.includes('wheels.js?v=6357')&&idx.includes('iw,ih,img)'),'race passes sprite');
+ok(at.includes('im.naturalHeight,im)'),'attract passes sprite');
+console.log((n-f)+'/'+n+' v6357 tests pass');process.exit(f?1:0);

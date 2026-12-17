@@ -571,7 +571,7 @@ function drawRace(now){
     if(im&&im.complete&&im.naturalWidth){ctx.save();ctx.shadowColor="rgba(0,0,0,.8)";ctx.shadowBlur=14;
       ctx.drawImage(im,x,base-ih,cw,ih);ctx.restore();
       if(window.SpoolWheels){ctx.save();ctx.translate(x+cw/2,base);
-       SpoolWheels.draw(ctx,L.car,cw,ih,[0,0,1,1],{mph:rt>0?(L.pos.v||0)*2.23694:0,burnout:t<1.7,slip:rt>0&&rt<1?1-rt:0,nitro:rt>=2.6&&rt<3.6,dt:1/60,lane:'att'+L.lane,reduced:REDUCED},im.naturalWidth,im.naturalHeight);ctx.restore();}} /* v6261 exact wheel alignment */
+       SpoolWheels.draw(ctx,L.car,cw,ih,[0,0,1,1],{mph:rt>0?(L.pos.v||0)*2.23694:0,burnout:t<1.7,slip:rt>0&&rt<1?1-rt:0,nitro:rt>=2.6&&rt<3.6,dt:1/60,lane:'att'+L.lane,reduced:REDUCED,brake:rt>race.pA.et},im.naturalWidth,im.naturalHeight,im);ctx.restore();}} /* v6261 exact wheel alignment */
     /* v6261 lane nameplate: white Tesla = ground roster only, labeled */
     {var _lab=L.car.id==="roadster2"?"⚪ WHITE TESLA · DRIVABLE · WINNABLE":L.car.name.toUpperCase();
      ctx.save();ctx.font="900 "+Math.max(12,Math.min(19,W*0.013))+"px system-ui";
