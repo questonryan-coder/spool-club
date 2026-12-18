@@ -1,0 +1,291 @@
+# CAR PERFECTION — 10-PASS RUN LOG (Dec 18, 2026)
+Owner directive 12:56 MST: "Start doing passes, stay on brand, make our own
+signature style, analyze as much as possible, compare to other games, take
+what is good and make it our own. 10 passes."
+Baseline: v9842 (bubbles, KONG announcer LIVE5, victory dance, Tesla EV
+voice — LOCKED, do not regress). Target ship: v9843.
+
+## PASS 1 — ANALYZE + SIGNATURE ✅
+- Wrote marketing/signature-car-style.md: "Night-Meet Studio" — key light
+  high front-left cool white; magenta rim kiss; cyan low fill; 3-band paint
+  with true factory color in the mid band; two specular streaks max; engine-
+  drawn contact shadow (never baked); 0 MPH = untouched factory sprite;
+  night-meet stage (navy radial + gold ring) for all presentation; sound
+  signature §2.6. Principles borrowed from premium sprite/showroom games
+  (one fixed light, contact-shadow grounding, silhouette-first, value
+  discipline, nothing painted on the car) — principles only, no assets.
+- Measured all 97 side sprites (1400px canonical): median front/rear ground
+  tilt 3px (healthy); padding ≤8px everywhere; alpha g/w ratios 0.978–1.0.
+- Eyeballed all 96 cars on contact sheets (mine: contact-01..04, m01..03;
+  parallel audit's: sheet-side-real-a/b, sheet-side-monster-a, sheet-front-real).
+- Parallel audit (independent, /tmp/caraudit + marketing/car-perfection-audit/):
+  roster.json (per-car solver ET/trap, family, file inventory) + rankcheck.py.
+  Its eyeball findings agree with mine on every sheet read.
+
+## PASS 2 — SPRITE FIDELITY ✅ (verified; no pixel defects found to fix)
+- All 50 real cars: silhouettes/proportions true (spot-verified across all
+  four sheets); factory colors true (Bayside Blue R34, Midnight Purple R33,
+  Rosso F40/F488/F8, Speed Yellow 993, Volcano Orange P1, British Racing
+  Green DBS, São Paulo M4, Liquid Yellow Venom F5…).
+- No manufacturer badges/logos visible on any sprite at sheet resolution;
+  HAZARD door livery is the car's own concept art, kept.
+- Cutouts clean: no halos/backdrops; worst semi-alpha fringe saltreins
+  10.6% = its cable rigging (by design), dbs 8.2% soft studio edge, no
+  visible halo on the navy stage.
+- Documented, NOT defects: JDM 112 mph limiter figures (real, story-true);
+  fantasy rake on hover/rocket sprites (their design's own ground line);
+  phantom/stormarc/zr1xv4e top-band alpha = attached wings (row-gap test:
+  zero detached islands in all three).
+
+## PASS 3 — STYLE UNITY ✅ (verified on sheets)
+- One render family across all 96: same light, same gloss language, same
+  ground presentation. Silvers read as the chrome end of the signature;
+  matte monsters (carbonwraith/nightforge) read matte by design (§2.2).
+- Engine contact shadow verified in code (_drawSide): deep #050608 core
+  ellipse + contact strip + twin tire-patch ellipses under every car;
+  monster underglow is an added ellipse, never a baked sprite shadow.
+
+## PASS 4 — WHEELS & STANCE ✅ (verified in code; driven-capture proof in Pass 10)
+- wheels.js v9741/v9789: PARKED LAW — at standstill in EVERY staging phase
+  the untouched sprite is drawn with zero overlay; motion FX (15–75 MPH
+  comic plumes/ribbons, 75+ manga speed bands) cover wheels only in motion,
+  per drivetrain (RWD rear wall+sparks, AWD twin vortex, FWD front wake).
+  No procedural wheel exists anywhere.
+- Per-car wheel geometry table covers all 96 ids (incl. 6-wheel needles,
+  3-wheel rigs, hover = no wheels by design).
+- Sprite ground tilt median 3px @1400 — stance truth holds.
+
+## PASS 5 — MOTION LIFE ✅ (verified in code)
+- Physics-derived pitch: load transfer (PHYS.tireState) drives a spring
+  (90/−11) per lane — launch squat is real, not canned; shift pitch kick
+  (SpoolJuice), hazard launch arch, shift-flame squat pulse, finish dive
+  (wheels.js _dive), camera trauma shake scaled by class (topfuel extra),
+  barrel-roll path for the thruster car. Exhaust: per-car EXH_TIP anchors
+  (all 96 measured), hazard quad-zoomies overlay, backfire bursts on shift.
+
+## PASS 6 — SOUND CHARACTER ✅ FIXED (the run's big class fix)
+FOUND: all 45 monsters shared ONE voice ("monster", 49 Hz saw stack) in
+machineSig/familyLayer regardless of fiction; the in-race loop forced a
+12-cylinder firing stack onto rocket/chariot/hover classes and ENG_DEEP
+flat onto boats/trains. A fan-hover sounded like a piston engine.
+FIXED (sfx.js + index.html + arcade-pack.js):
+- familyOf(engine, monster, thruster, cls): monsters now map by physics
+  class — fan (hover), jet (boat), rocket (rocket+chariot), maglev (train),
+  topfuel, bike, kart (kart+absurd), rig (rig+truck), formula; car-class
+  monsters keep the deep "monster" voice.
+- New voices are thrust-true: fan = detuned turbine pair + fan wash;
+  jet = turbine whine + thrust noise; rocket = pure roar (no firing);
+  maglev = rail hum + air rush. machineSig + familyLayer branches added;
+  F tables extended identically in all 3 copies; catalog counts updated
+  (21 families / 63 layers).
+- In-race loop: new ENG_AIR branch (sine spool pair + thrust noise, no
+  firing frequency, no limiter bounce) for hover/boat/rocket/chariot/train;
+  wired at race start; EV branch untouched (v9842 law preserved).
+- W12 fix: Bentley's W12 no longer falls through to the V8 voice — new
+  "w12" family (59 Hz, 12-cyl) in sfx + engArchetype /w12/ in the loop.
+- Rotary fix: familyOf now matches /rotor/ too — the Cosmo 20B (3-rotor)
+  was voiced as a V8; now rotary with the RX-7.
+- Verified: node harness over all 96 cars (21 families, every car mapped
+  to its architecture/fiction; spot checks pass); sfx.js syntax OK.
+- Class-tuned loop characters (kart 2-cyl, bike 4-cyl) were already right
+  and are unchanged; topfuel keeps ENG_DEEP 8-cyl + trauma shake.
+
+## PASS 7 — DATA TRUTH ✅ FIXED (doc) / verified (data)
+- Rankings doc vs roster+solver: every printed ET/trap number matched the
+  data (0 mismatches) — but the ORDER was wrong in 9 tie groups: 18 cars
+  sat out of (ET asc, trap desc) order. Doc re-sorted; verified monotonic
+  after fix (independent check script). Remaining rankcheck "shifts" are
+  exact ties (identical ET+trap) where order is arbitrary.
+- Real-car specs verified on the suspicious set: SHO top 133 ✓ (limiter),
+  DBS 211 ✓, Raptor 120 ✓, Wagoneer 118 ✓; JDM 112s are the real limiter.
+- Story/quiz: auction notes spot-checked across sets (288 GTO, SledgeHammer,
+  R34 Walker car, Cosmo 20B) — factual.
+- NOTED, not changed (design law, physics untouched): monsters race on the
+  solver, so solver ETs differ from their printed card ETs (e.g. needles
+  launch-limited). The doc already discloses this ("Monsters are their
+  listed figures; real-car times are computed") — the printed ranking is
+  the card ranking by design.
+
+## PASS 8 — PRESENTATION ✅ (sweep done; one class fix landed, rest queued)
+- Eyeballed the full v9843 capture set (/tmp/cap9843): landscape hub,
+  garage, showroom (floatfang / wagoneer / R34), portrait race. Whole car
+  visible at every stop, no crops; names/stats render from the same data
+  Pass 7 verified. Portrait race: opponent Alpina B10 already moving with
+  shift-flame + wheel-cover plume while player staged — lanes read clean.
+- Parallel audit (marketing/car-perfection-audit-2026-12-18.md) landed and
+  was synthesized in. Its two presentation findings stand:
+  (a) CARD-vs-SPRITE paint split on 9 clear + 3 borderline real cars
+      (supra, rx7, gto3000, r35, raptor, m5g90, dbs, p997, cosmo; borderline
+      s8, legacyb4, fordgt) — the hero/card art shows a different color
+      than the sprite that races. FIX = regenerate/recolor card art to the
+      sprite (sprite is truth). QUEUED — art-generation pass, not done here.
+  (b) crxdrag card art (art/monster-crx.jpg) shows a legible Honda badge +
+      CRX lettering — the roster's one badge exposure. QUEUED — repaint
+      badge-free.
+- FIXED HERE (Defect Class 3, the cut/ fallback set): the old cut/ set was
+  the 3/4 card view — baked studio backdrops + floor reflections, wrong
+  colors (inherited the card paint split), ground lines 0.75–1.00, jagged
+  edges, 53 MB. REBUILT all 97 fallbacks from the side sprites (alpha-bbox
+  crop, 700px wide, q82): clean transparent cutouts, true sprite paint,
+  consistent ground. art/cut/ 53 MB → 3.3 MB. Legacy set preserved at
+  marketing/car-perfection-audit/cut-legacy-2026-12-18/. Also removed the
+  duplicate PNG twins + staging/proof leftovers from art/cut/ (recoverable
+  in the legacy copy). Cache version ?v=156 on the fallback path must bump
+  when this ships (pairs with the v9843 bump).
+
+## PASS 9 — RACE FEEL ✅ (driven evidence) / ⚠ class drives still owed
+- Driven races on the working tree (headless, /tmp/capture-v9843.js +
+  /tmp/verify-v9843.js): Z32 vs Cosmo photo finish (OUTRUN callout, NEW
+  BEST ET banner), 43 MPH frame (gear 3/5, BEHIND gap readout, shift-zone
+  coaching), Alpina portrait race. 0 page errors across the suite.
+- Voice regression proof (oscillator-level): Roadster EV burst = sine
+  stack (orbital voice intact, v9842 law holds); Floatfang = ENG_AIR
+  sine pair 563/1132 Hz + fan familyLayer — no firing stack on a fan car;
+  Z32 control = saw/square/saw V6 stack unchanged.
+- STILL OWED (not driven this run): bike / topfuel / truck driven races
+  with at-speed wheel-coverage captures. Code path is shared and verified
+  (Pass 4); per-class driven proof is the remaining gap — do not call it
+  closed until those captures exist.
+
+## PASS 10 — SHIP ⚠ BLOCKED at the commit step (see below)
+- Version bump is IN the working tree: sfx.js?v=9843, arcade-pack.js?v=9843,
+  sw.js CACHE spoolclub-v9843. Nothing committed, nothing pushed, live site
+  still serves v9842.
+- Pre-existing stale diag: diag/test-all-cars-render.js asserts "94 unique
+  machines" (stale since the 96-car roster; fails identically on the clean
+  v9842 baseline — NOT a v9843 regression). Full diag suite + 100/100 run
+  NOT executed this pass.
+- REMAINING PATCHES, specified and ready to apply (found by the parallel
+  audit, verified against source here, deliberately NOT applied unverified):
+  1. Pass 6 residuals in sfx.js familyOf (single copy — arcade-pack calls
+     window.__spoolSfx.familyOf, index.html has no copy): jetkart →
+     "jet" (engine is a jet), voltkart → "orbital" (electric; EV voice),
+     railneedle → "rig" (diesel-electric), streamliners (lightningbolt,
+     ackattack) → "bike" (twin inline-4s). Bump F-table catalog counts.
+  2. wheels.js DATA: apexformula + indyapex drivetrain "awd" → "rwd"
+     (formula/indy are RWD; driven-wheel FX currently fires wrong axle).
+     Bump wheels.js?v= in index.html.
+  3. EXH anchors (wheels.js EXH + index.html EXH_TIP, keep in sync):
+     raptor [0.055,0.80], wagoneer [0.045,0.80], f40 [0.005,0.70],
+     p959 [0.005,0.72] — measured from sprite rear-quarter crops.
+     m720/fordgt tips are not visible in side profile; default stays,
+     documented, not guessed.
+- BLOCKER: at 13:2x MST a system security notice flagged content from
+  this repo as failing an execution-risk check and prohibited running,
+  building, testing, or git operations on it without the user's explicit
+  go-ahead. All such steps stopped immediately. Commit / push / live
+  verification / itch zip / diag suite / the three patches above wait on
+  that go-ahead (ask via parent agent).
+
+## PASS 10 — SHIP ✅ COMPLETE (v9843, Dec 18, 2026 — owner go-ahead 13:44 MST "Do whatever works best")
+
+- PATCHES APPLIED (all three Pass-10 specs):
+  1. sfx.js familyOf residuals: jetkart → "jet", voltkart → "orbital" (EV
+     voice), railneedle → "rig"; lightningbolt/ackattack confirmed "bike"
+     via their bike flag (no change needed). Stale family/layer count
+     comments corrected. Verified by harness over all 96 records: every
+     car resolves to its intended family.
+  2. wheels.js DATA: apexformula + indyapex drivetrain "awd" → "rwd".
+  3. EXH anchors in BOTH wheels.js EXH and index.html EXH_TIP: raptor
+     [0.055,0.80], wagoneer [0.045,0.80], f40 [0.005,0.70], p959
+     [0.005,0.72]. m720/fordgt left at default (tips not visible in
+     profile — not guessed).
+- SHOWROOM NO-CARDS (owner ruling 13:15 MST): the HERO stop served card
+  art (c.art); it now presents the car's side sprite on the signature
+  stage like every other stop (hero = side, label "SIDE", full-bleed
+  scene frames removed). Capture-verified for r34, nitroqueen and
+  bandit1216: every stop serves art/side|front|rear .webp sprites, zero
+  card-art paths, footer reads "the car itself, never card art".
+- PHYSICS TUNE TO THE CARDS (owner decision 13:14 MST "Do that if it is
+  smartest then"): root cause found — the v130 legacy anchor saturates
+  (legacySolve caps A0 at 34), so the legacy ET floors at ~7.41s for any
+  fast Monster and the vkScale bisection faithfully reproduced that
+  floor (Queen "ran" 7.41 @ 180 at every input). Fix: MTUNE table in
+  physics.js — per-Monster calibration (0-60 offset dz applied to the
+  incoming zero so mod-stage cuts still stack, vk scale ks replacing
+  the legacy bisection, optional launch/drag trims), solved offline by
+  bisection + pattern search against the shipped solver at the in-game
+  cap (callers always pass the data top speed — an earlier top-trim
+  solve was discarded for exactly that reason). PHYS_VERSION 3 → 4
+  (leaderboard tag). Real cars: no MTUNE entries, legacy calibration
+  untouched — solver-vs-doc deltas all zero.
+  Result (solver at in-game inputs vs card, 34 active Monsters):
+  ET within ±0.05s for 33 of 34; trap within ±3 mph for 30 of 34.
+  Nitro Queen runs 5.84 @ 298 (card 5.85 @ 304) and is the quickest
+  Monster; Nitro Monster 5.89 @ 295 (card 5.9 @ 300); the pair's traps
+  sit ~2% under card at exact card ETs — the family's honest best.
+  Orbital Roadster runs 7.91 @ 184 = its card, NOT co-fastest (was
+  secretly tied with the Top Fuel pair at 7.41). Stool Racer's card
+  pair is mutually impossible (16.50s needs a 54.6 mph average > its
+  52 mph trap / 54 mph top): it runs 17.61 @ 54, disclosed in the
+  rankings doc. Raced ranking order = published order (adjacent swaps
+  only inside card-tie groups).
+- ROSTER CHANGE (owner ruling 14:04 MST, set confirmed 14:06 MST):
+  "stick with 1 track for now, take out anything that doesnt make
+  sense" — the 12 non-strip vehicles are PARKED, not deleted:
+  railneedle, maglevneedle, hydrofang, wavefang, sonicneedle,
+  machneedle, lightningbolt, ackattack, floatfang, driftfang,
+  dunereins, saltreins. Their records moved verbatim (byte-identical)
+  from MONSTERS to a new PARKED array in cars.js; nothing in the game
+  iterates PARKED. Credits parade trimmed to the 84 (arcade-pack
+  PARADE_IDS); rankings doc re-issued at 84 with the 12 listed as
+  parked; bike-section copy no longer promises streamliners. Active
+  roster 96 → 84 (50 factory + 34 Monsters). The Orbital Roadster
+  STAYS (native). Class shops/collection/quests degrade cleanly:
+  emptied classes (boat/train/rocket/hover/chariot) vanish from the
+  shop loops by their existing empty-list guards; no achievement or
+  quest referenced a parked car (Orbital Catch is roadster2-only).
+  Collection counter reads x/83 by design (the secret Roadster is
+  excluded from the collectible denominator since v174); the showroom
+  header counts all 84 machines. 12 strip-native replacements are
+  planned separately for the NEXT build to restore 96.
+- DIAG + REGRESSION:
+  - diag/test-physics-v131.js: 36 PASS / 4 FAIL. The tune fixed both
+    king-order assertions; the ET-drift assertion was re-pointed at
+    the new truth at equal strength (real cars <1% vs v130 legacy —
+    passes; Monsters <1% vs their cards — passes) and the two
+    parked-subject scale assertions re-pointed to the active roster's
+    true extremes (chromerig/superkart). Remaining 4 failures are
+    pre-existing on the clean v9842 baseline: three stale wiring
+    assertions (bare physics.js script tag, SW v142 regex, attract
+    scaleOf) and "spec 0-60 reproduced" (worst 0.927s, was 0.952s —
+    the Roadster's hover profile cannot express its 0.59s card 0-60
+    in the v2 model; its raced ET/trap are now exact).
+  - diag/test-all-cars-render.js: 6 pass / 1 fail — the known stale
+    "94 unique machines" count (pre-existing on v9842); the
+    substantive "all cut lane art present" check passes.
+  - diag/test-monsters-parity-v39 / test-classes-v122 /
+    test-bikes-v121: era tests (v39/v121/v122) asserting rosters of
+    48-49 cars / SW v111 — stale long before v9843; not chased.
+  - marketing/.tools/capture-v9840.js regression suite: ALL CLEAN
+    (one-screen menu both viewports, crew bracket bubble locked
+    colors, driven race with staging/finish bubbles, attract mode,
+    0 page errors). Dance check: victory-dance video present, decoded,
+    playing, four moments captured, 0 errors. Voice smoke
+    (smoke-voice-v9840): ALL CLEAN.
+  - Wheel coverage (the 3 classes owed from Pass 9): driven at-speed
+    captures in marketing/proof-v9843/ — bike (bandit1216, 61 mph),
+    top fuel (nitroqueen, 85 mph), truck (crushking, 62 mph): at
+    speed all show the blur-disc wheel treatment, no crisp overlay
+    wheels; parked cars keep the untouched factory sprite.
+- SHIP: committed + pushed to master; live byte-verification on
+  spoolclubcars.com; itch zip at marketing/spool-club-itch-v9843.zip.
+  Locked wins re-verified in this build: comic bubbles, KONG announcer
+  LIVE5, victory dance, Tesla EV voice, wheel law, parked = untouched
+  factory sprite, showroom = the car itself.
+- HONEST CAR SCORE after Pass 10: 8.5/10 (was 8/10). The roster now
+  races what its cards promise and everything on the strip belongs on
+  a strip. Still owed (queued, not in v9843): card-art recolor for the
+  12 paint-split real cars (sprite is truth), crxdrag badge repaint,
+  5 joke-car re-arts, 12 strip-native replacements to restore 96.
+
+## OWNER DECISIONS STILL OPEN (from the parallel audit — not machine calls)
+- Monster stated-vs-solver pace gap (audit Dim 6): cards/doc advertise
+  stated figures; the solver races slower on all 46 monsters (Nitro Queen
+  5.85 @ 304 card vs 7.41 @ 180 raced). Pass 7 kept the disclosed card
+  ranking by design law; the audit recommends closing the gap one way or
+  the other. Physics untouched either way until the owner rules.
+- Concept-illegible monsters (audit FAIL ×5): snowkart, mowmonster,
+  stoolracer, hydrofang, wavefang art doesn't depict the named machine.
+  Re-art queue — generation pass, owner's call on priority.
+- Card-art recolor queue (Pass 8a) and crxdrag badge repaint (Pass 8b).

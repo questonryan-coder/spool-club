@@ -38,13 +38,13 @@ host.innerHTML=
 +'<div id="sr-dots" style="display:flex;gap:6px;justify-content:center;margin-top:9px" role="group" aria-label="Showroom angles"></div>'
 +'<div id="sr-name" style="text-align:center;font-weight:800;font-size:16px;margin-top:7px"></div>'
 +'<div id="sr-spec" style="text-align:center;color:#9aa3ad;font-size:12.5px"></div>'
-+'<div style="text-align:center;color:#9aa3ad;font-size:11.5px;margin-top:5px">4 rendered angles, mirrored for the full turn — cards &amp; merch always use the hero angle</div></div>';
++'<div style="text-align:center;color:#9aa3ad;font-size:11.5px;margin-top:5px">4 rendered angles, mirrored for the full turn — the car itself, never card art</div></div>';
 var sel=document.getElementById("sr-car"),stage=document.getElementById("sr-stage"),
  imA=document.getElementById("sr-a"),imB=document.getElementById("sr-b"),
  badge=document.getElementById("sr-badge"),deg=document.getElementById("sr-deg"),
  dots=document.getElementById("sr-dots");
 sel.value=String(idx);
-var STOP_LABELS=["FRONT","HERO","SIDE","REAR","REAR","SIDE","HERO","FRONT"];
+var STOP_LABELS=["FRONT","SIDE","SIDE","REAR","REAR","SIDE","SIDE","FRONT"];
 var dotEls=STOP_LABELS.map(function(l,i){
  var b=document.createElement("button"); b.type="button"; b.textContent=l;
  b.setAttribute("aria-label","Go to "+l+" angle");
@@ -54,12 +54,12 @@ var dotEls=STOP_LABELS.map(function(l,i){
 });
 function frames(c){
  var front="art/front/"+c.id+".webp?v=9669", side=(c.sideArt||"art/side/"+c.id+".webp").split("?")[0]+"?v=8877",
-     rear="art/rear/"+c.id+".webp?v=9669", hero=c.art;
+     rear="art/rear/"+c.id+".webp?v=9669", hero=side; /* v9843 owner ruling (Dec 18, 2026): the showroom shows the car itself, never card art — the old HERO stop used c.art (card art); it now presents the side sprite on the stage like every other stop */
  /* w = turntable width fraction the car's alpha bbox is normalized to */
- return [{src:front,label:"FRONT 3/4",flip:1,w:.86},{src:hero,label:"HERO · MERCH ANGLE",flip:1,scene:1},
+ return [{src:front,label:"FRONT 3/4",flip:1,w:.86},{src:hero,label:"SIDE",flip:1,w:.94},
          {src:side,label:"SIDE",flip:1,w:.94},{src:rear,label:"REAR 3/4",flip:1,w:.88},
          {src:rear,label:"REAR 3/4",flip:-1,w:.88},{src:side,label:"SIDE",flip:-1,w:.94},
-         {src:hero,label:"HERO · MERCH ANGLE",flip:-1,scene:1},{src:front,label:"FRONT 3/4",flip:-1,w:.86}];
+         {src:hero,label:"SIDE",flip:-1,w:.94},{src:front,label:"FRONT 3/4",flip:-1,w:.86}];
 }
 var FR=[],meta={}; /* src -> {nw,nh,box:{x,y,w,h}|null} alpha bbox, measured once */
 function measure(src,img){

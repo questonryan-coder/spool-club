@@ -16,12 +16,16 @@ ok(!/localStorage\.setItem|spoolclub_(coins|garage|drag|bestet)/.test(sfx),'sfx 
 ok(sfx.includes('spoolclub_muted'),'sfx respects global mute');
 
 const all=[...CARS,...MONSTERS];
-let worstQ=0,worstZ=0,rows=[];
+let worstQ=0,worstZ=0,worstQM=0,rows=[];
 for(const c of all){
   const m=P.machine(c.zero,c.top,c);
   const q=P.simTo(m.A0,c.top,1,402.34,0,m.prof).t;
   const legacy=P.legacyET(c.zero,c.top,402.34);
-  worstQ=Math.max(worstQ,Math.abs(q-legacy)/legacy);
+  if(!c.monster) worstQ=Math.max(worstQ,Math.abs(q-legacy)/legacy);
+  else { // v9843: Monsters are tuned to their CARDS (owner decision) — drift is measured vs the card, at in-game inputs; stoolracer's card pair is mutually impossible (16.50s needs avg 54.6mph > its 52 trap), exempt at 8%
+    const mm=P.machine(Math.max(1,c.zero),c.top,c), qm=P.simTo(mm.A0,c.top,1,402.34,0,mm.prof).t;
+    if(c.id!=='stoolracer') worstQM=Math.max(worstQM,Math.abs(qm-c.et)/c.et);
+  }
   if(c.top*0.44704>=26.8){
     let v=0,t=0;const cap=c.top*0.44704;
     while(t<14&&v<26.8){v+=P.accelAt(m.A0,v,m.prof,cap,{tL:t})*P.STEP;if(v>cap)v=cap;t+=P.STEP;}
@@ -29,7 +33,8 @@ for(const c of all){
   }
   rows.push({id:c.id,q,real:CARS.includes(c)});
 }
-ok(worstQ<0.01,'quarter ET drift vs v130 <1% roster-wide (worst '+(worstQ*100).toFixed(3)+'%)');
+ok(worstQ<0.01,'quarter ET drift vs v130 <1% real cars (worst '+(worstQ*100).toFixed(3)+'%)');
+ok(worstQM<0.01,'monster ET vs card <1% (v9843 card-truth tune, worst '+(worstQM*100).toFixed(3)+'%)');
 ok(worstZ<0.02,'spec 0-60 reproduced (worst err '+worstZ.toFixed(3)+'s)');
 rows.sort((a,b)=>a.q-b.q);
 ok(rows[0].id.startsWith('nitro')&&rows[1].id.startsWith('nitro'),'Top Fuel pair still quarter kings: '+rows[0].id+' '+rows[0].q.toFixed(2));
@@ -52,11 +57,11 @@ ok(P.boostFactor(1.35,2.6,2.6,3.5,car)===1&&P.boostFactor(1.35,3.0,2.6,3.5,car)>
 ok(P.powerband(10,100,car,0,7)!==P.powerband(60,100,car,4,7),'powerband varies through gears');
 // true relative scale
 const sc=id=>P.scaleOf(all.find(c=>c.id===id));
-ok(sc('maglevneedle').disp>1.8&&sc('superkart').disp<0.7,'train huge, kart tiny');
+ok(sc('chromerig').disp>1.6&&sc('superkart').disp<0.7,'rig huge, kart tiny (trains parked v9843 — chromerig is the longest active machine)');
 ok(sc('jesko').disp>0.98&&sc('jesko').disp<1.05,'car = 1.0 reference');
 ok(sc('nitromonster').disp>1.4&&sc('bandit1216').disp<0.75,'top fuel long, bike small');
 ok(sc('crushking').tall&&sc('stackrig').tall&&!sc('jesko').tall,'tall class: truck/rig yes, car no');
-ok(sc('ackattack').len>sc('bandit1216').len,'streamliner longer than bike (real dims)');
+ok(sc('chromerig').len>sc('bandit1216').len,'longest rig longer than bike (real dims; streamliners parked v9843)');
 
 // sfx behavior with mocked WebAudio
 function harness(store){

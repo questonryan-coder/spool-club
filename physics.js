@@ -18,7 +18,7 @@
 // codes (SCG1) and board entries stay valid; submissions tag phys:2.
 (function(root){
 "use strict";
-var PHYS_VERSION=3; /* v198 per-machine profiles */
+var PHYS_VERSION=4; /* v198 per-machine profiles; v9843 Monster card-truth MTUNE calibration */
 
 // Per-class profile. vk: power-falloff speed (m/s). kd: aero drag coeff.
 // trac: traction cap m/s^2 at rest; wt: weight-transfer/downforce growth
@@ -286,11 +286,57 @@ function legacyET(zero,top,dist){ var A0=legacySolve(zero,top),cap=top*0.44704,v
 // profile; vkScale then reproduces the v130 quarter ET. Both anchors
 // exact => balance, best ETs, ghosts and boards carry over untouched,
 // while traction/drag/powerband/launch shape the run between anchors.
+// ===== MONSTER CARD-TRUTH TUNE (v9843 — owner decision Dec 18, 2026: tune physics to the cards) =====
+// The v130 legacy anchor cannot express the Monster cards: legacySolve caps A0 at 34, so the
+// legacy ET saturates (a 0.88s 0-60 Top Fuel car "ran" 7.41 @ 180 no matter its inputs) and every
+// Monster raced far off its stated card. MTUNE calibrates each Monster directly: a 0-60 offset
+// (dz, applied to the incoming zero so mod-stage cuts still stack on top), a vk scale (ks) that
+// replaces the legacy vkScale bisection, and optional launch/drag trims (ls/lt/kd). With MTUNE,
+// machine() output reproduces the card ET and trap (verified roster-wide at ship time).
+// Real cars carry no MTUNE entry and keep the exact legacy two-anchor calibration.
+var MTUNE={
+ zr1xv4e:{dz:-0.084,ks:0.912,kd:2.4},
+ jeskov4e:{dz:-0.111,ks:1.138,kd:1.6},
+ hazardcrx:{dz:-0.633,ks:0.24},
+ phantom:{dz:-0.43,ks:0.092,kd:1.6},
+ crxdrag:{dz:-0.642,ks:0.146},
+ stormarc:{dz:-0.285,ks:0.878,kd:3.2},
+ carbonwraith:{dz:-0.496,ks:0.085,kd:1.6},
+ nightforge:{dz:-0.229,ks:1.069,kd:3.2},
+ bandit1216:{dz:-0.416,ks:0.691,kd:2.4},
+ salvanoscbx:{dz:-0.302,ks:1.067,kd:3.2},
+ hassserafini:{dz:-0.037,ks:2.626,kd:3.2},
+ twinfang:{dz:0,ks:0.826},
+ podroller:{dz:-0.485,ks:0.395,kd:1.6},
+ crimsoncapsule:{dz:-0.118,ks:0.142,ls:0.8,lt:0.9,kd:3.2},
+ lumentrail:{dz:-0.074,ks:2.487,kd:3.2},
+ sonicpursuit:{dz:-0.007,ks:2.131,kd:1.6},
+ stackrig:{dz:-0.635,ks:0.911,ls:0.95,lt:0.9,kd:1.6},
+ chromerig:{dz:-0.548,ks:1.115,ls:0.95,lt:0.9,kd:1.6},
+ nightscanner:{dz:-0.751,ks:0.091},
+ dawnscanner:{dz:-0.531,ks:0.074,ls:0.6,lt:0.6,kd:1},
+ superkart:{dz:-0.389,ks:0.483,kd:2.4},
+ blendzall:{dz:-0.523,ks:0.082,ls:0.95,lt:0.9,kd:3.2},
+ jetkart:{dz:-0.237,ks:0.575,kd:1.6},
+ voltkart:{dz:-0.272,ks:0.166,kd:1.6},
+ nitromonster:{dz:0.28,ks:0.419,ls:0.95,lt:2,kd:0.4},
+ nitroqueen:{dz:0.252,ks:0.397,ls:0.95,lt:2,kd:0.4},
+ crushking:{dz:0.034,ks:0.053},
+ mudking:{dz:0.014,ks:0.083},
+ apexformula:{dz:-0.317,ks:0.156,ls:0.95,lt:0.9,kd:2.4},
+ indyapex:{dz:-0.074,ks:0.274,ls:0.8,lt:1.4,kd:1},
+ snowkart:{dz:-0.005,ks:0.233},
+ mowmonster:{dz:0.156,ks:0.04,kd:1.6},
+ stoolracer:{dz:-2.5},
+ roadster2:{dz:-0.025,ks:0.103,kd:1.6}
+};
 var _machCache={};
 function machine(zero,top,car){
  var base=machineProfile(car), key=(car&&car.id||clsOf(car))+"|"+zero+"|"+top+"|"+(car&&car.hp)+"|"+(car&&car.wt);
  if(_machCache[key]) return _machCache[key];
- if(top*0.44704<26.8){ var sp={}; for(var kk in base) sp[kk]=base[kk]; sp.vk=26; sp.kd=0.00018; sp.trac=999; sp.launchSoft=0; sp.pb=0; var sA=legacySolve(zero,top); _machCache[key]={A0:sA,prof:sp,vkScale:1,et:simTo(sA,top,1,402.34,0,sp).t,target:legacyET(zero,top,402.34)}; return _machCache[key]; }
+ var mt=(car&&MTUNE[car.id])||null;
+ if(top*0.44704<26.8){ var sp={}; for(var kk in base) sp[kk]=base[kk]; sp.vk=26; sp.kd=0.00018; sp.trac=999; sp.launchSoft=0; sp.pb=0; var sA=legacySolve(zero+(mt?mt.dz:0),top); _machCache[key]={A0:sA,prof:sp,vkScale:1,et:simTo(sA,top,1,402.34,0,sp).t,target:legacyET(zero,top,402.34)}; return _machCache[key]; }
+ if(mt&&mt.ks){ var mp={}; for(var mk2 in base) mp[mk2]=base[mk2]; mp.vk=base.vk*mt.ks; if(mt.ls!==undefined)mp.launchSoft=mt.ls; if(mt.lt!==undefined)mp.launchTau=mt.lt; if(mt.kd!==undefined)mp.kd=base.kd*mt.kd; var mA0=solveA0(zero+mt.dz,top,mp), mEt=simTo(mA0,top,1,402.34,0,mp).t; _machCache[key]={A0:mA0,prof:mp,vkScale:mt.ks,et:mEt,target:(car&&car.et)||mEt}; return _machCache[key]; }
  var target=legacyET(zero,top,402.34), lo=0.08, hi=3.2, best=null;
  for(var i=0;i<18;i++){
   var ks=(lo+hi)/2, p={}, k;

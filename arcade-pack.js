@@ -311,7 +311,7 @@ document.addEventListener("keydown",function(e){
    marketing/quarter-mile-rankings-all-cars.md, computed with the
    game's own physics Dec 17, 2026. Sprites are the roster's own
    side art; at speed they carry the motion-blur treatment. ---- */
-var PARADE_IDS=["nitroqueen","nitromonster","jeskov4e","nightforge","zr1xv4e","twinfang","roadster2","sonicpursuit","stormarc","hazardcrx","lumentrail","phantom","hassserafini","crxdrag","crimsoncapsule","carbonwraith","ackattack","driftfang","podroller","floatfang","salvanoscbx","lightningbolt","bandit1216","dawnscanner","apexformula","nightscanner","indyapex","dunereins","zr1","sf90","saltreins","jesko","venomf5","turbos992","hydrofang","f8","superkart","wavefang","saleens7tt","f488","p1","sonicneedle","r35","m720","fordgt","mc20","snowkart","jetkart","machneedle","p997","voltkart","dbs","blendzall","chromerig","m4","m5g90","p959","bentley","stackrig","xj220","amggt","rs6","f40","giulia","ct6v","s8","callaway","p996","vector","sl65","mudking","nissanz","p993","crushking","supra","mowmonster","gto288","skyline2027","r34","gto3000","rx7","wagoneer","railneedle","raptor","sho","r33","legacyb4","maglevneedle","r32","alpina","z32","soarer","stagea","cosmo","biturbo","stoolracer"];
+var PARADE_IDS=["nitroqueen","nitromonster","jeskov4e","nightforge","zr1xv4e","twinfang","roadster2","sonicpursuit","stormarc","hazardcrx","lumentrail","phantom","hassserafini","crxdrag","crimsoncapsule","carbonwraith","podroller","salvanoscbx","bandit1216","dawnscanner","apexformula","nightscanner","indyapex","zr1","sf90","jesko","venomf5","turbos992","f8","superkart","saleens7tt","f488","p1","r35","m720","fordgt","mc20","snowkart","jetkart","p997","voltkart","dbs","blendzall","chromerig","m4","m5g90","p959","bentley","stackrig","xj220","amggt","rs6","f40","giulia","ct6v","s8","callaway","p996","vector","sl65","mudking","nissanz","p993","crushking","supra","mowmonster","gto288","skyline2027","r34","gto3000","rx7","wagoneer","raptor","sho","r33","legacyb4","r32","alpina","z32","soarer","stagea","cosmo","biturbo","stoolracer"];
 var paradeTimer=null, paradeIdx=0;
 function carRecord(id){
  try{
@@ -335,7 +335,7 @@ function paradeRoar(id,dur){
  try{
   var S=window.__spoolSfx; if(!S||!S.paradeRoar||!S.familyOf) return;
   var rec=carRecord(id); if(!rec) return;
-  S.paradeRoar(S.familyOf(rec.engine,rec.monster,rec.thruster),rec.hp,dur,openOv===finale?0.55:1);
+  S.paradeRoar(S.familyOf(rec.engine,rec.monster,rec.thruster,rec.cls||(rec.bike?"bike":undefined)),rec.hp,dur,openOv===finale?0.55:1);
  }catch(e){}
 }
 function spawnParadeCar(){

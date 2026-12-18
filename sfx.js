@@ -222,13 +222,31 @@ var S={
  photoFinish:function(){ var ok=tone("sine",72,44,0.16,0.3); tone("sine",64,40,0.13,0.2,0.19); noise(1.0,0.07,"bandpass",850,1400,0.35,0.6); return ok; },
  crowdOoh:function(){ return noise(0.9,0.055,"bandpass",700,520,0,0.7); },
  crowdGasp:function(){ return noise(0.35,0.06,"bandpass",1100,700,0,1.1); },
- /* machine signature by engine family: 12 families cover all 96 machines,
+ /* machine signature by engine family: 21 families cover all 96 machines,
     hp pitches the rev so each machine still sounds like itself */
  machineSig:function(family,hp){
   var F={"i4":[110,4],"flat4":[98,4],"i5":[104,5],"i6":[92,6],"flat6":[87,6],
-   "v6":[82,6],"v8":[65,8],"v10":[73,10],"v12":[78,12],"rotary":[147,6],
-   "monster":[49,8],"orbital":[55,12]};
+   "v6":[82,6],"v8":[65,8],"v10":[73,10],"v12":[78,12],"w12":[59,12],"rotary":[147,6],
+   "monster":[49,8],"orbital":[55,12],"fan":[392,0],"jet":[196,0],"rocket":[98,0],
+   "maglev":[55,0],"topfuel":[41,8],"bike":[165,4],"kart":[220,1],"rig":[44,8],"formula":[123,6]};
   var f=F[family]||F.v8, base=f[0]*(1+Math.min(1200,hp||400)/6000), ok=false;
+  if(f[1]===0){ /* v9843 thrust/fan voices: a jet, a fan pod, a rocket and a
+     maglev have no firing order — turbine whine + thrust noise, never the
+     saw/square firing stack (same law the EV voice set in v9842) */
+   if(family==="fan"){ ok=tone("sine",base,base*2.6,0.6,0.045)||ok;
+    tone("sine",base*2.02,base*5.3,0.6,0.02,0.02);
+    noise(0.55,0.05,"bandpass",900,2600,0.02,1.1); return ok; }
+   if(family==="jet"){ ok=noise(0.65,0.075,"bandpass",500,3400,0,0.8)||ok;
+    tone("sine",base,base*3.4,0.6,0.028,0.03);
+    noise(0.5,0.03,"lowpass",300,300,0.05); return ok; }
+   if(family==="rocket"){ ok=noise(0.7,0.09,"lowpass",900,2400,0,0.7)||ok;
+    noise(0.6,0.05,"bandpass",300,900,0.03,0.8);
+    tone("sine",base*0.5,base*0.9,0.6,0.03,0.02); return ok; }
+   /* maglev: rail hum + air rush */
+   ok=tone("sine",base,base*1.5,0.6,0.05)||ok;
+   tone("sine",base*3,base*4.6,0.6,0.016,0.03);
+   noise(0.55,0.028,"highpass",2400,5200,0.02); return ok;
+  }
   if(family==="orbital"){ /* FEMTO-Q-3D SOUND: whine stack — an EV has no
      firing order, so no saw/square stack may sound for this family */
    var wb=base*2;
@@ -268,11 +286,32 @@ var S={
   if(kind==="win") noise(1.0,0.04,"bandpass",900,1500,notes.length*gap*0.6,0.6);
   return ok;
  },
- familyOf:function(engine,monster,thruster){
+ familyOf:function(engine,monster,thruster,cls){
   if(thruster) return "orbital";
-  if(monster) return "monster";
+  /* v9843 PASS 6 (signature sound, marketing/signature-car-style.md §2.6):
+     a monster sounds like its fiction, not one shared 49Hz stack. The
+     physics class picks the voice; jet/rocket classes are pure thrust
+     (firing stack only as a low rumble bed under the roar). cls arrives
+     as the car's raw cls field OR its bike flag (callers pass
+     car.cls||(car.bike?"bike":undefined), mirroring physics clsOf). */
+  if(monster){
+   var k=String(cls||""), e2=String(engine||"").toLowerCase();
+   if(/^jet \+/.test(e2)) return "jet"; /* v9843 residual: jetkart is a jet, not a piston kart */
+   if(/^electric record kart/.test(e2)) return "orbital"; /* v9843 residual: voltkart runs the EV voice */
+   if(k==="hover") return "fan";
+   if(k==="boat") return "jet";
+   if(k==="rocket"||k==="chariot") return "rocket";
+   if(k==="train") return /maglev/.test(e2)?"maglev":"rig"; /* v9843 residual: railneedle is diesel-electric (rig), maglevneedle stays maglev */
+   if(k==="topfuel") return "topfuel";
+   if(k==="bike") return "bike";
+   if(k==="kart"||k==="absurd") return "kart";
+   if(k==="rig"||k==="truck") return "rig";
+   if(k==="formula") return "formula";
+   return "monster";
+  }
   var e=String(engine||"").toLowerCase();
-  if(/rotary/.test(e)) return "rotary";
+  if(/rotary|rotor/.test(e)) return "rotary";
+  if(/w12/.test(e)) return "w12";
   if(/flat[- ]?6/.test(e)) return "flat6";
   if(/flat[- ]?4/.test(e)) return "flat4";
   if(/\bi6\b|inline[- ]?6/.test(e)) return "i6";
@@ -284,13 +323,37 @@ var S={
   if(/v6/.test(e)) return "v6";
   return "v8";
  },
- /* per-family idle/launch/nitro layers: 12 families x 3 = 36 sounds,
+ /* per-family idle/launch/nitro layers: 21 families x 3 = 63 sounds,
     hp pitches each machine inside its family voice */
  familyLayer:function(family,hp,layer){
   var F={"i4":[110,4],"flat4":[98,4],"i5":[104,5],"i6":[92,6],"flat6":[87,6],
-   "v6":[82,6],"v8":[65,8],"v10":[73,10],"v12":[78,12],"rotary":[147,6],
-   "monster":[49,8],"orbital":[55,12]};
+   "v6":[82,6],"v8":[65,8],"v10":[73,10],"v12":[78,12],"w12":[59,12],"rotary":[147,6],
+   "monster":[49,8],"orbital":[55,12],"fan":[392,0],"jet":[196,0],"rocket":[98,0],
+   "maglev":[55,0],"topfuel":[41,8],"bike":[165,4],"kart":[220,1],"rig":[44,8],"formula":[123,6]};
   var f=F[family]||F.v8, base=f[0]*(1+Math.min(1600,hp||400)/7000), ok=false;
+  if(f[1]===0){ /* v9843 thrust/fan family layers (idle/launch/nitro) */
+   if(family==="fan"){
+    if(layer==="idle"){ ok=tone("sine",base,base*1.04,0.7,0.04)||ok;
+     tone("sine",base*2.02,base*2.1,0.7,0.016,0.03); noise(0.6,0.02,"bandpass",800,1100,0,1.0); }
+    else if(layer==="launch"){ ok=tone("sine",base,base*2.8,0.6,0.05)||ok;
+     tone("sine",base*2.02,base*5.6,0.6,0.022,0.02); noise(0.55,0.055,"bandpass",900,2800,0.02,1.1); }
+    else{ ok=noise(0.65,0.08,"bandpass",1400,4200,0,1)||ok; tone("sine",base*2,base*3.4,0.55,0.03); }
+    return ok; }
+   if(family==="jet"){
+    if(layer==="idle"){ ok=noise(0.7,0.035,"bandpass",420,700,0,0.8)||ok; tone("sine",base,base*1.1,0.7,0.02,0.03); }
+    else if(layer==="launch"){ ok=noise(0.65,0.08,"bandpass",500,3600,0,0.8)||ok; tone("sine",base,base*3.6,0.6,0.03,0.02); }
+    else{ ok=noise(0.8,0.10,"bandpass",700,4600,0,0.8)||ok; noise(0.6,0.05,"lowpass",400,400,0.05); }
+    return ok; }
+   if(family==="rocket"){
+    if(layer==="idle"){ ok=noise(0.7,0.03,"lowpass",500,700,0,0.7)||ok; tone("sine",base*0.5,base*0.55,0.7,0.025,0.02); }
+    else if(layer==="launch"){ ok=noise(0.7,0.095,"lowpass",800,2600,0,0.7)||ok; noise(0.6,0.05,"bandpass",280,900,0.02,0.8); }
+    else{ ok=noise(0.85,0.11,"lowpass",1000,3200,0,0.7)||ok; tone("sine",base*0.5,base*0.8,0.6,0.035); }
+    return ok; }
+   /* maglev layers */
+   if(layer==="idle"){ ok=tone("sine",base,base,0.7,0.045)||ok; tone("sine",base*3,base*3,0.7,0.014,0.03); }
+   else if(layer==="launch"){ ok=tone("sine",base,base*1.6,0.6,0.05)||ok; noise(0.55,0.03,"highpass",2200,4800,0.02); }
+   else{ ok=tone("sine",base*1.5,base*2.4,0.55,0.04)||ok; noise(0.6,0.05,"highpass",3000,6400,0); }
+   return ok; }
   if(family==="orbital"){ /* FEMTO-Q-3D SOUND: the ev-thruster voice —
      dual-motor whine (detuned pair), cold-gas thruster. Params: VOICES. */
    var V=S.voiceOf({thruster:true,hp:hp});
@@ -345,7 +408,7 @@ var S={
  voiceOf:function(car){
   var id=(car&&car.id)||"";
   if(id&&S.VOICES[id]){ var v={id:id}, k; for(k in S.VOICES[id]) v[k]=S.VOICES[id][k]; return v; }
-  var fam=S.familyOf(car&&car.engine,car&&car.monster,car&&car.thruster), hp=(car&&car.hp)||400;
+  var fam=S.familyOf(car&&car.engine,car&&car.monster,car&&car.thruster,car&&(car.cls||(car.bike?"bike":undefined))), hp=(car&&car.hp)||400;
   if(fam==="orbital") return {id:id,kind:"ev-thruster",whineBase:110,subBase:55,detune:1.006,
    partials:[[1,0.5],[1.006,0.3],[2,0.22],[3,0.1],[0.5,0.25]],
    whineTop:Math.round(2400+hp*0.7),shiftDip:0.74,gears:2,shimmerHz:8200,shimmerGain:0.015,
@@ -379,8 +442,9 @@ var S={
  paradeRoar:function(family,hp,dur,vol){
   var c=ensure(); if(!c) return false;
   var F={"i4":[110,4],"flat4":[98,4],"i5":[104,5],"i6":[92,6],"flat6":[87,6],
-   "v6":[82,6],"v8":[65,8],"v10":[73,10],"v12":[78,12],"rotary":[147,6],
-   "monster":[49,8],"orbital":[55,12]};
+   "v6":[82,6],"v8":[65,8],"v10":[73,10],"v12":[78,12],"w12":[59,12],"rotary":[147,6],
+   "monster":[49,8],"orbital":[55,12],"fan":[392,0],"jet":[196,0],"rocket":[98,0],
+   "maglev":[55,0],"topfuel":[41,8],"bike":[165,4],"kart":[220,1],"rig":[44,8],"formula":[123,6]};
   var f=F[family]||F.v8;
   var h=Math.max(20,hp||400);
   var base=f[0]*(1+Math.min(1600,h)/7000);
@@ -545,7 +609,7 @@ var S={
  gearTone:function(gear){ var g=Math.max(1,Math.min(8,gear||1));
   return tone("sine",880*Math.pow(1.059,g-1),1175*Math.pow(1.059,g-1),0.1,0.035); },
  catalog:function(){ return {core:52,crewMotifs:6,crewVariants:18,
-  machineFamilies:12,familyLayers:36,announcerCrowdResult:22,orbital:9,
+  machineFamilies:21,familyLayers:63,announcerCrowdResult:22,orbital:9,
   musicBeds:12,attractCues:7,gearTones:8,
   note:"v5805 ~160 distinct cue types, 220+ audible with variants; target 180-240"}; },
  state:function(){ return {muted:muted(),ctxState:ctx?ctx.state:"none",heartbeat:!!heartTimer,version:5805}; }
