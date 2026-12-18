@@ -26,9 +26,9 @@ const PHYS=require(path.join(R,'physics.js'));
 const {CARS,MONSTERS}=new Function(fs.readFileSync(path.join(R,'cars.js'),'utf8')+';return {CARS:CARS,MONSTERS:MONSTERS};')();
 
 // --- static wiring ---
-ok('sw v9844',sw.includes('spoolclub-v9844'));
-ok('sw shell attract 9844',sw.includes('./attract.js?v=9844'));
-ok('index attract bust 9844',idx.includes('attract.js?v=9844'));
+ok('sw v9845',sw.includes('spoolclub-v9845'));
+ok('sw shell attract 9845',sw.includes('./attract.js?v=9845'));
+ok('index attract bust 9845',idx.includes('attract.js?v=9845'));
 ok('index wheels bust 9843',idx.includes('wheels.js?v=9843'));
 ok('loop is 20s / 5 beats',at.includes('var LOOP_MS = 20000, BEAT_MS = 4000')&&at.includes('Math.min(5,'));
 ok('beat names include heroes at 5',at.includes('"rival-split","heroes"'));
@@ -182,14 +182,14 @@ const fit=fs.readFileSync(path.join(R,'fit.js'),'utf8'),voi=fs.readFileSync(path
       sfx=fs.readFileSync(path.join(R,'sfx.js'),'utf8');
 ok('index: hub section present',idx.includes('id="hub-sec"')&&idx.includes('id="hub-howto"')&&idx.includes('id="hub-credits"'));
 ok('index: BEAT THE CREW trio on hub',idx.includes('id="hub-crew"')&&idx.includes('art/crew/mia.webp')&&idx.includes('art/crew/dex.webp')&&idx.includes('art/crew/ricky.webp')&&idx.includes('KING VALDEZ'));
-ok('index: new scripts busted 9837',idx.includes('fit.js?v=9837')&&idx.includes('voice.js?v=9840')&&idx.includes('arcade-pack.js?v=9844')&&idx.includes('pinkslip.js?v=9840')&&idx.includes('sfx.js?v=9843')&&idx.includes('nav.js?v=9842')&&idx.includes('showroom.js?v=9843'));
-ok('sw: shell carries new scripts',sw.includes('./fit.js?v=9837')&&sw.includes('./voice.js?v=9840')&&sw.includes('./arcade-pack.js?v=9844')&&sw.includes('./pinkslip.js?v=9840')&&sw.includes('./sfx.js?v=9843')&&sw.includes('./nav.js?v=9842')&&sw.includes('./showroom.js?v=9843'));
+ok('index: new scripts busted 9837',idx.includes('fit.js?v=9845')&&idx.includes('voice.js?v=9845')&&idx.includes('arcade-pack.js?v=9844')&&idx.includes('pinkslip.js?v=9845')&&idx.includes('sfx.js?v=9843')&&idx.includes('nav.js?v=9842')&&idx.includes('showroom.js?v=9843'));
+ok('sw: shell carries new scripts',sw.includes('./fit.js?v=9845')&&sw.includes('./voice.js?v=9845')&&sw.includes('./arcade-pack.js?v=9844')&&sw.includes('./pinkslip.js?v=9845')&&sw.includes('./sfx.js?v=9843')&&sw.includes('./nav.js?v=9842')&&sw.includes('./showroom.js?v=9843'));
 ok('fit: hub sized to stage + header leaves menu flow',fit.includes('sizeHub')&&fit.includes('header{display:none!important'));
 ok('fit: bracket card landscape grid + zoom finish',fit.includes('#ps-card{display:grid!important')&&fit.includes('#ps-card{zoom:.88'));
 ok('fit: screen bars yield on pink/drop/garage landscape',fit.includes('data-arcade-screen=\\"pink\\"')&&fit.includes('data-arcade-screen=\\"drop\\"')&&fit.includes('data-arcade-screen=\\"garage\\"'));
 
 // --- v9837: announcer voice ---
-ok('voice: all 10 callouts authored (clip lines)',['staged','ready','green','perfect','youwin','outrun','record','challenger','continueq','champion'].every(k=>voi.includes(k+':"')));
+ok('voice: all 11 callouts authored (clip lines)',['staged','ready','green','perfect','youwin','outrun','record','challenger','continueq','champion','standard'].every(k=>voi.includes(k+':"')));
 ok('voice: sound-toggle gated, KONG clips + beds wired',voi.includes('spoolclub_muted')&&voi.includes('audio/announcer-kong/')&&voi.includes('audio/beds/pits-loop.mp3')&&voi.includes('audio/beds/crowd-loop.mp3'));
 ok('voice: hooks into sfx + finish',voi.includes('__voiceHooked')&&voi.includes('perfectShift')&&voi.includes('spoolclub_voice_pb'));
 
@@ -241,5 +241,25 @@ ok('race-view law: BACK + EXIT pills off the strip during a pass',fit.includes('
 // --- v9837: fit + journey captures ---
 ok('fit captures exist (new7 set)',fs.existsSync(path.join(R,'marketing/fit-v9837/new7-portrait-pink.png'))&&fs.existsSync(path.join(R,'marketing/fit-v9837/new7-landscape-pink.png'))&&fs.existsSync(path.join(R,'marketing/fit-v9837/new7-portrait-home.png'))&&fs.existsSync(path.join(R,'marketing/fit-v9837/new7-landscape-home.png')));
 ok('journey captures exist (ending/credits/finale/dance)',['journey-ending-portrait.png','journey-credits-portrait.png','journey-finale-portrait.png','journey-dance-portrait.png'].every(f=>fs.existsSync(path.join(R,'marketing/fit-v9837',f))));
+
+// --- v9845: character integration (Nealon rung 0, Queston founder + Standard Run, Zeke tuner) ---
+const cyc=fs.readFileSync(path.join(R,'cycles.js'),'utf8'),fitSrc=fit;
+ok('v9845: portraits ship (queston/nealon/zeke crew webps)',['queston','nealon','zeke'].every(n=>fs.existsSync(path.join(R,'art/crew',n+'.webp'))));
+ok('v9845: bracket is 4 rivals in order (Nealon, Mia, Dex, Ricky)',(()=>{const o=['NEALON','MIA','DEX','RICKY'].map(n=>pin.indexOf('driver:"'+n));return o.every(i=>i>=0)&&o[0]<o[1]&&o[1]<o[2]&&o[2]<o[3];})());
+ok('v9845: bracket clamp + final gates at round 3',pin.includes('ROUNDS[Math.min(S.round,3)]')&&(pin.match(/S\.round>=3/g)||[]).length>=3);
+ok('v9845: bracket copy — four rounds, four wins pays 10x',pin.includes('Four rounds, four named rivals, one pot.')&&pin.includes('Four wins pays 10× your entry.'));
+ok('v9845: Nealon record carries the spec (Rookie Strip, First Pass, spec style/weak/talk)',pin.includes('ROOKIE STRIP')&&pin.includes('Launches like he means it. Shifts on instinct')&&pin.includes('He chases. Bait the over-rev and he gives the top end back')&&pin.includes('THE ROOKIE STAGES!')&&pin.includes('FIRST PASS — MAKE IT COUNT!'));
+ok('v9845: cycles crew dossiers = 4, Nealon first, rotation length-based',(()=>{const o=['NEALON','MIA','DEX','RICKY'].map(n=>cyc.indexOf('n:"'+n));return o.every(i=>i>=0)&&o[0]<o[1]&&o[1]<o[2]&&o[2]<o[3];})()&&cyc.includes('CREW[ix%CREW.length]')&&cyc.includes('%CREW.length'));
+ok('v9845: cycles Nealon dossier (spec talk/style/weak, Biturbo car, cyan-grey)',cyc.includes('Just got my license. Just took your slip.')&&cyc.includes('Hand-me-down twin-turbo coupe')&&cyc.includes('"#9db8c9"'));
+ok('v9845: founder card on hub (set apart, gold-white, FOUNDER tag)',idx.includes('id="hub-founder"')&&idx.includes('art/crew/queston.webp?v=9845')&&idx.includes('THE STANDARD')&&idx.includes('hub-founder-tag')&&fitSrc.includes('.hub-founder{'));
+ok('v9845: founder tap routes to the Standard Run, not the bracket',fitSrc.includes('closest("#hub-founder")')&&fitSrc.includes('__spoolStandard')&&idx.includes('window.__spoolStandard=function()'));
+ok('v9845: Standard Run wired (mode, Ford GT line at 10.55, ghost-style calibration)',idx.includes('p2Mode==="standard"')&&idx.includes('STANDARD_CAR_ID="fordgt"')&&idx.includes('STANDARD_ET=10.55')&&idx.includes('simTo(_sm3.A0,_sc2.top,sMid2,DIST,0,_sm3.prof).t>STANDARD_ET'));
+ok('v9845: Standard Run copy law (ran WITH / Standard holds)',idx.includes('You ran WITH the Standard.')&&idx.includes('The Standard holds.'));
+ok('v9845: Standard Run unranked (no club points, no board submit, practice class)',idx.includes('win&&counts&&p2Mode!=="standard"')&&idx.includes('p2Mode!=="standard"&&window.__spoolBoardSubmit')&&idx.includes('p2Mode==="standard"||shareMode'));
+ok('v9845: Zeke frames the tune surface (portrait + plate + rotating shop lines)',idx.includes('art/crew/zeke.webp?v=9845')&&idx.includes('MARLOW — TUNER')&&idx.includes('ZEKE_LINES')&&idx.includes('Torqued twice.'));
+ok('v9845: standard voice key (line + clip + shell precache)',voi.includes('standard:"The Standard rolls out. Mind your manners."')&&fs.existsSync(path.join(R,'audio/announcer-kong/standard.mp3'))&&sw.includes('./audio/announcer-kong/standard.mp3'));
+ok('v9845: attract crew rotation = 5 panels, rung order, founder last in gold-white',(()=>{const seg=at.slice(at.indexOf('function drawRivalSplit'),at.indexOf('function drawHeroes'));const o=['"NEALON"','"MIA"','"DEX"','"RICKY"','"QUESTON"'].map(n=>seg.indexOf('n:'+n));return o.every(i=>i>=0)&&o[0]<o[1]&&o[1]<o[2]&&o[2]<o[3]&&o[3]<o[4]&&seg.includes('"#ffe9a8"')&&seg.includes('pw=W/crew.length');})());
+ok('v9845: hub bracket door names all four rivals',idx.includes('Beat Nealon, Mia, Dex &amp; the King'));
+ok('v9845: grep gate — zero FULL MUTATION epithets in game source',(()=>{const bad=/Avalanche|Blackout|Deadeye|Eight Limbs|Panther|Rhino|Spider|Iguana/i;const files=['index.html'].concat(fs.readdirSync(R).filter(x=>x.endsWith('.js')));return files.every(fn=>!bad.test(fs.readFileSync(path.join(R,fn),'utf8')));})());
 
 console.log(p+'/'+(p+f));process.exit(f?1:0);

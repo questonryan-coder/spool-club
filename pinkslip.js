@@ -13,6 +13,9 @@ var S=load();
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
 var ROUNDS=[
+ {name:"FIRST PASS",img:"art/crew/nealon.webp?v=9845",home:"ROOKIE STRIP · CYAN-GREY UNDERGLOW",driver:"NEALON “FIRST PASS” RYAN",crew:"FIRST PASS",style:"Launches like he means it. Shifts on instinct — fast hands, gamer hands",weak:"He chases. Bait the over-rev and he gives the top end back",
+  taunts:["THE ROOKIE STAGES!","FIRST PASS — MAKE IT COUNT!","JUST GOT MY LICENSE. JUST TOOK YOUR SLIP!"],
+  theme:{accent:"#9db8c9",glow:"rgba(157,184,201,.55)",bpm:118,dress:"cyan-grey underglow, rookie plates still on",sig:"hand-me-down twin-turbo coupe",winMood:"rookie confetti, all heart",loseMood:"hoodie up, rematch demanded"},winLine:"Nealon: “First pass... FIRST PASS! Okay. Okay. Run it back.”",loseLine:"Nealon: “Warm-up. That was the warm-up. Again.”"},
  {name:"QUARTER FINAL",img:"art/crew/mia.webp?v=6957",home:"NEON STRIP · PINK UNDERGLOW",driver:"MIA “BOOST” REYES",crew:"NEON CREW",style:"All boost, all bravado — sprays early and dares you to follow",weak:"Early spray: stay close, her nitrous coughs mid-track",
   taunts:["YOU BRING THAT TO MY TRACK??","BOOST IS A PERSONALITY. MINE'S LOUDER.","CATCH ME IF YOUR TURBOS WAKE UP!"],
   theme:{accent:"#ff2ea6",glow:"rgba(255,46,166,.6)",bpm:134,dress:"pink neon underglow, show-and-go stance judging",sig:"boosted tuner coupe",winMood:"pink trophy confetti",loseMood:"neon flicker, rematch dare"},winLine:"Mia: “Okay. Okay! Run it back sometime, champ.”",loseLine:"Mia: “Told you. My track, my pot.”"},
@@ -23,7 +26,7 @@ var ROUNDS=[
   taunts:["I'M TAKING THE POT AND YOUR PRIDE!","THREE ROUNDS TO ME. ONE ROUND HOME.","KINGS DON'T CHASE. THEY COLLECT."],
   theme:{accent:"#ffd23f",glow:"rgba(255,210,63,.65)",bpm:122,dress:"gold crown banners, trophy row",sig:"king-spec hero car",winMood:"gold crown trophy",loseMood:"crown stays lit"},winLine:"Ricky: “Take the pot. You earned the crown tonight.”",loseLine:"Ricky: “The bracket stays mine. Come back hungrier.”"}
 ];
-function round(){ return ROUNDS[Math.min(S.round,2)]; }
+function round(){ return ROUNDS[Math.min(S.round,3)]; }
 function tauntFor(r){ var t=r.taunts||[r.taunt]; return t[(((S.night||1)-1)+S.round)%t.length]; } /* v3421 rotating taunts: fresh mouth every night */
 
 var css=[
@@ -120,7 +123,7 @@ function cardHTML(){
  if(S.lastQuote&&S.lastQuote.line){
   h+='<div class="ps-quote" style="display:flex;gap:9px;align-items:center;text-align:left;background:#101527;color:#fff;border:3px solid #00f0ff;border-radius:18px;padding:9px 12px;margin:7px 0;box-shadow:5px 5px 0 #f5b841"><img src="'+esc(S.lastQuote.img||"")+'" alt="" style="width:38px;height:48px;object-fit:cover;object-position:top;border-radius:8px"><div style="font-weight:900;font-style:italic;font-size:13.5px;line-height:1.25">“'+esc(S.lastQuote.line)+'”<div style="font-style:normal;font-size:10.5px;letter-spacing:.07em;color:#9fb0c3">— '+esc(S.lastQuote.driver)+' · '+esc(S.lastQuote.round||"")+(S.lastQuote.win?" · YOU TOOK IT":" · RIVAL TOOK IT")+'</div></div></div>';
  }
- if(S.active&&S.round>=2){
+ if(S.active&&S.round>=3){
   h+='<div class="ps-note" style="border:1px solid #ffd23f;border-radius:10px;padding:6px 9px;background:rgba(60,44,0,.35)"><b style="color:#ffd23f">👑 FINAL BOSS — RICKY “KING” VALDEZ.</b> Last rung, boss intensity: the King rolls out his king-spec hero car — the quickest machine in the club — and he does not stumble. Beat him and the bracket, the pot and the crown are yours.</div>';
  }
  var th=r.theme||{}, ini=r.driver.split(" ").map(function(w){return w[0];}).join("").slice(0,2);
@@ -139,7 +142,7 @@ function cardHTML(){
   h+='<div class="ps-note">Stage it on the Drag Strip below. '+esc(r.driver)+': “'+esc(tauntFor(r))+'”</div>';
   h+='<div class="ps-row"><button type="button" id="ps-quit">Walk away (forfeit pot)</button></div>';
  } else {
-  h+='<div class="ps-note">Three rounds, three named rivals, one pot. '+(STORE?"Free entry — win the pot and bragging rights.":"Wager coins, pot doubles down the ladder.")+' Tuning, taunts and crew included. Your car is never on the line.</div>';
+  h+='<div class="ps-note">Four rounds, four named rivals, one pot. '+(STORE?"Free entry — win the pot and bragging rights.":"Wager coins, pot doubles down the ladder.")+' Tuning, taunts and crew included. Your car is never on the line.</div>';
   if(S.titles) h+='<div class="ps-note">🏆 Bracket titles: <b>'+S.titles+"</b>"+(S.last?" · "+esc(S.last):"")+"</div>";
   else if(S.last) h+='<div class="ps-note">'+esc(S.last)+"</div>";
   if(S.entries) h+='<div class="ps-note">📋 Night '+S.night+' · '+S.entries+' entr'+(S.entries===1?"y":"ies")+' · '+S.elims+' elimination'+(S.elims===1?"":"s")+(S.bestPot?' · best pot taken <b>'+S.bestPot+(STORE?" points":" coins")+"</b>":"")+"</div>"; /* v3421 bracket record lives behind the door */
@@ -149,7 +152,7 @@ function cardHTML(){
    h+='<div class="ps-row">'+[10,25,50].map(function(w){
      return '<button type="button" class="ps-go" id="ps-enter-'+w+'" data-w="'+w+'" '+(bal<w?"disabled":"")+">ENTER · "+w+" COINS"+(S.lastWager===w?" · LAST":"")+"</button>";
    }).join("")+"</div>";
-   h+='<div class="ps-note">Balance: '+bal+' coins · Three wins pays 8× your entry.</div>';
+   h+='<div class="ps-note">Balance: '+bal+' coins · Four wins pays 10× your entry.</div>';
   }
  }
  return h;
@@ -198,7 +201,7 @@ function bossCarId(){
  }catch(e){ return null; }
 }
 function armBoss(){
- if(!(S.active&&S.round>=2)) { bossArmKey=""; return; }
+ if(!(S.active&&S.round>=3)) { bossArmKey=""; return; }
  var key="n"+(S.night||1)+"r"+S.round;
  if(bossArmKey===key) return;
  var id=bossCarId(); if(!id) return;
@@ -255,7 +258,7 @@ function hookFinish(){
     var r=round();
     S.lastQuote={driver:r.driver,img:r.img,round:r.name,line:run.win?String(r.winLine||"").replace(/^[^:]+:\s*“?/,"").replace(/”$/,""):String(r.loseLine||"").replace(/^[^:]+:\s*“?/,"").replace(/”$/,""),win:!!run.win};
     if(run.win){
-     if(S.round>=2){
+     if(S.round>=3){
       var pay=S.pot+(STORE?100:S.wager*2);
       if(!STORE&&window.__spoolCoins) window.__spoolCoins.add(pay);
       S.titles=(S.titles||0)+1; S.bestPot=Math.max(S.bestPot||0,pay); S.active=false; S.round=0; S.pot=0; S.night=(S.night||1)+1;

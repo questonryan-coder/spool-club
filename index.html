@@ -1505,7 +1505,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    <div class="hub-bar2" id="hub-bar2"></div>
    <div class="hub-doors" id="hub-doors">
     <button type="button" class="hub-door" data-door="race"><b>🏁 RACE</b><span>Stage the strip</span></button>
-    <button type="button" class="hub-door" data-door="pink"><b>💗 CREW BRACKET</b><span>Beat Mia, Dex &amp; the King</span></button>
+    <button type="button" class="hub-door" data-door="pink"><b>💗 CREW BRACKET</b><span>Beat Nealon, Mia, Dex &amp; the King</span></button>
     <button type="button" class="hub-door" data-door="garage"><b>🚗 GARAGE</b><span>Your cars &amp; showroom</span></button>
     <button type="button" class="hub-door" data-door="drop"><b>📅 DAILY DROP</b><span>Today's car &amp; auction</span></button>
     <button type="button" class="hub-door" data-door="clubhouse"><b>🏁 CLUBHOUSE</b><span>Crew, wall &amp; side games</span></button>
@@ -1518,6 +1518,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      <div class="hub-cc" style="--cc:#00f0ff"><img src="art/crew/dex.webp?v=6957" alt="Dex Dial-In Park"><div class="hub-cc-name"><b style="color:#00f0ff">DEX</b><span>DIAL-IN PARK</span></div></div>
      <div class="hub-cc" style="--cc:#f5b841"><img src="art/crew/ricky.webp?v=6957" alt="Ricky King Valdez"><div class="hub-cc-name"><b style="color:#f5b841">RICKY</b><span>KING VALDEZ</span></div></div>
     </div>
+    <div class="hub-founder" id="hub-founder" role="button" tabindex="0" aria-label="Queston The Standard Ryan, founder — run the Standard Run"><img src="art/crew/queston.webp?v=9845" alt="Queston The Standard Ryan"><div class="hub-founder-plate"><b>QUESTON</b><span>THE STANDARD</span></div><div class="hub-founder-tag">FOUNDER</div></div>
    </div>
    <div class="hub-row">
     <button type="button" class="hub-btn" id="hub-howto">❓ HOW TO PLAY</button>
@@ -2198,7 +2199,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
  // --- end Phase 3 pure logic ---
  function p2State(){
   var st=p1State.__p2;
-  if(!st){ st={reg:{level:0,wins:0},streak:{cur:0,best:0,paid:{}},wager:{wins:0,losses:0,net:0},ghost:{beaten:{}},barn:null,club:null}; p1State.__p2=st; }
+  if(!st){ st={reg:{level:0,wins:0},streak:{cur:0,best:0,paid:{}},wager:{wins:0,losses:0,net:0},ghost:{beaten:{}},standard:{runs:0,met:0},barn:null,club:null}; p1State.__p2=st; }
   return st;
  }
  function p2Save(){ save("spoolclub_drag",p1State); }
@@ -2590,7 +2591,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   function nosWindow(c,g){ var k=clsOf(c); var off={car:0,bike:14,kart:-16,topfuel:-20,rocket:18,hover:4,chariot:10,rig:16,legend:-6,truck:-10,formula:-8,boat:12,train:20,absurd:-12}[k]||0;
    var w={car:16,bike:11,kart:18,topfuel:12,rocket:10,hover:20,chariot:11,rig:14,legend:15,truck:16,formula:13,boat:13,train:10,absurd:18}[k]||16;
    var z=shiftZone(c,g), ctr=Math.max(18,Math.min(92,(z[0]+z[1])/2+off)); return [Math.round(ctr-w/2),Math.round(ctr+w/2)]; }
-  function isPractice(){ return distKey!=="4"||p2Mode==="ghost"||shareMode; }
+  function isPractice(){ return distKey!=="4"||p2Mode==="ghost"||p2Mode==="standard"||shareMode; }
   var _mF=null,_mZ=null,_mL=null,_mV=null; function meterSet(label,pct,zone,val,color){ if(!_mF||!document.body.contains(_mF)){_mF=el("ctrl-fill");_mZ=el("ctrl-zone");_mL=el("ctrl-label");_mV=el("ctrl-val");} var f=_mF,z=_mZ,l=_mL,v=_mV; if(!f) return; /* v4053 meter els cached, no per-frame lookups */
    f.style.transform="scaleX("+(Math.max(0,Math.min(100,pct))/100)+")"; if(color&&f.__c!==color){f.__c=color;f.style.background=color;} /* v3421 meter transform + cached color */
    if(z){ var zk=zone?zone[0]+"/"+zone[1]:""; if(z.__k!==zk){z.__k=zk; if(zone){ z.style.display="block"; z.style.left=zone[0]+"%"; z.style.width=Math.max(2,zone[1]-zone[0])+"%"; } else z.style.display="none"; } } /* v3445 zone writes only on change */
@@ -2629,7 +2630,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   // --- rival: a REAL roster car, matched to yours; each ladder rung steps to a quicker real car ---
   var rival=null, rivalTuned=1;
   function rivalWeak(){
-   if(!rival||kingMode||mkMode||loanerMode||shareMode||heritageMode||p2Mode==="ghost") return null;
+   if(!rival||kingMode||mkMode||loanerMode||shareMode||heritageMode||p2Mode==="ghost"||p2Mode==="standard") return null;
    var hsh=0; for(var i=0;i<rival.id.length;i++) hsh=(hsh*31+rival.id.charCodeAt(i))>>>0;
    var types=[["slowrt","🐌 Slow on the tree","leaves late — beat him on reaction"],["wheelspin","💨 Wheelspin-prone","blows the launch — jump him early"],["earlyspray","🔥 Sprays too early","nitrous coughs mid-track — stay close"],["lateshift","🐢 Lazy shifts","stumbles on shifts — punish the top end"]];
    var t=types[hsh%4]; return {k:t[0],lab:t[1],desc:t[2]};
@@ -2643,6 +2644,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    if(mkMode){ rival=monsterKingCar(); rivalTuned=1; return; }
    if(kingMode){ rival=isMonsterClass(pick)?monsterKingCar():kingCarOf(); rivalTuned=1; return; }
    if(p2Mode==="ghost"){ rival=pick; rivalTuned=1; return; }
+   if(p2Mode==="standard"){ rival=anyCar(STANDARD_CAR_ID)||pick; rivalTuned=1; return; } /* v9845 the founder line always rolls out in the Standard's car */
    var mClass=isMonsterClass(pick); var sorted=(mClass?MONSTERS.filter(function(m){return !m.secret;}):CARS).slice().sort(function(a,b){ return etPerf(a.zero)-etPerf(b.zero); });
    function poolPos(){ for(var i=0;i<sorted.length;i++) if(sorted[i].id===pick.id) return i; var ez=effZero(pick),pos=sorted.length-1; for(var j=0;j<sorted.length;j++) if(ez<=sorted[j].zero){ pos=j; break; } return pos; }
    if(p2Mode){
@@ -2807,7 +2809,8 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    return t;
   }
   var loanerMode=false, cupMode=false, eventMode=false, shareMode=false, shareGhost=null, heritageMode=false; /* v171 Heritage Duel */
-  var p2Mode="", wagerStake=10, ghostPct=2; // Phase 2: reg | streak | wager | ghost | barn
+  var p2Mode="", wagerStake=10, ghostPct=2; // Phase 2: reg | streak | wager | ghost | barn | standard
+  var STANDARD_CAR_ID="fordgt", STANDARD_ET=10.55; // v9845 the Standard: Queston's recorded founder line — Ford GT (top-quartile real car), a fixed honest mark, unranked
   var phase="idle", gear=0, shiftStreak=0, reactMs=-1, launchNote="", needle=0, oscDir=1, raf=null, timers=[], keepRival=false;
   var trauma=0, camAnchor=-1, pitchYou=0, pitchYouV=0, pitchRiv=0, pitchRivV=0;
   var shiftGrades=[], launchSmokeAmt=0.5, prevBestET=null, cvBurnoutUntil=0;
@@ -3797,10 +3800,12 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    var d=cur.t-stock.t;
    return "DYNO · "+distLab()+" predicted <b>"+cur.t.toFixed(2)+"s @ "+Math.round(cur.v*2.23694)+" mph</b> · "+(Math.abs(d)<0.005?"stock pace":(d<0?'<span style="color:#37d67a">'+d.toFixed(2)+"s vs stock</span>":'<span style="color:#ff9d5c">+'+d.toFixed(2)+"s vs stock</span>"))+"<br><span style='color:var(--mut)'>"+esc(tuneText(t))+" — free to change, every car keeps its own tune.</span>";
   }
+  var ZEKE_LINES=["Torqued twice. She's true.","I built half this grid. The other half I fixed.","Small turns. Big truths. That's tuning.","Listen first. Wrench second.","Every car talks. Most people just don't listen.","Set it honest. She'll run honest."];
   function tunePanelHTML(){
    var t=tuneOf(pick.id);
    function slider(i,lab,lo,hi){ return '<div style="display:flex;align-items:center;gap:8px;margin:7px 0"><span style="flex:0 0 118px;font-size:12.5px;text-align:left">'+lab+'</span><span style="font-size:10.5px;color:var(--mut);flex:0 0 52px;text-align:right">'+lo+'</span><input type="range" class="tune-slider" data-ti="'+i+'" min="-5" max="5" step="1" value="'+t[i]+'" aria-label="'+lab+'" style="flex:1;min-height:32px"><span style="font-size:10.5px;color:var(--mut);flex:0 0 52px;text-align:left">'+hi+'</span><b id="tune-v'+i+'" style="flex:0 0 26px">'+(t[i]>0?"+"+t[i]:t[i])+'</b></div>'; }
    var h='<div style="background:rgba(13,16,21,.82);border:1px solid #2a3038;border-radius:10px;padding:10px 12px;margin-bottom:10px;text-align:center">';
+   h+='<div style="display:flex;gap:10px;align-items:center;text-align:left;margin-bottom:9px"><img src="art/crew/zeke.webp?v=9845" alt="Zeke Marlow, club tuner" decoding="async" style="width:48px;height:62px;object-fit:cover;object-position:top;border-radius:9px;border:2px solid #1f8a70;flex:none"><div style="min-width:0"><div style="font-size:11px;letter-spacing:2px;color:#35b08a;font-weight:800">ZEKE “ZILLA” MARLOW — TUNER</div><div style="font-size:12.5px;color:var(--mut);font-style:italic;margin-top:2px">“'+ZEKE_LINES[Math.abs(di+pick.id.length)%ZEKE_LINES.length]+'”</div></div></div>';
    h+='<div style="font-size:11px;letter-spacing:2px;color:#5db1ff;font-weight:800">🔧 TUNING BAY · '+esc(pick.name)+(loanerMode?' · LOANER RACES STOCK':'')+'</div>';
    h+=slider(0,"Final Drive","long · top end","short · accel");
    h+=slider(1,"Tire Pressure","soft · grip","hard · roll");
@@ -3896,6 +3901,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      +modeBtn("streak","STREAK SHOWDOWN","best "+st.streak.best+" · 3/5/8 pays")
      +(STORE_MODE?"":modeBtn("wager","CHALLENGE","risk earned coins · win double"))
      +modeBtn("ghost","GHOST LADDER","2/5/10% faster than your PB")
+     +modeBtn("standard","STANDARD RUN","the founder's line · unranked")
      +modeBtn("barn","BARN FIND","restore this month\u2019s classic")
      +'</div>';
    if(p2Mode==="reg") h+='<div style="font-size:13px;color:var(--mut);margin-top:8px">Endless quick races, no daily cap. Every win steps the rival quicker (level <b style="color:#f5c542">'+st.reg.level+'</b>, '+st.reg.wins+' career regulation wins). Win pays <b style="color:#f5c542">+'+regPay(st.reg.level)+' coins</b>. Ladder and daily coin stay with standard races.</div>';
@@ -3908,6 +3914,10 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     var pb=bestET[pick.id];
     h+='<div style="font-size:13px;color:var(--mut);margin-top:8px">'+(pb?('Race your own best pace in the '+esc(pick.name)+' (<b style="color:#e8ecf1">'+pb.toFixed(2)+'s</b>), sharpened. Beat a tier once per car for its prize; after that it is pride and a faster PB.'):'No personal best in the '+esc(pick.name)+' yet — set one in a standard quarter-mile race first, then come hunt it.')+'</div>';
     if(pb) h+='<div style="display:flex;gap:8px;margin-top:8px">'+[2,5,10].map(function(v){ var on=ghostPct===v; var got=st.ghost.beaten[pick.id]&&st.ghost.beaten[pick.id][v]; return '<button class="ghost-btn" data-pct="'+v+'" style="flex:1;min-height:48px;border-radius:10px;cursor:pointer;font-weight:800;border:1px solid '+(on?'#f5c542':'#2a3038')+';background:'+(on?'#2a2103':'#0d1015')+';color:'+(on?'#f5c542':'#9aa3ad')+'">−'+v+'% · '+(pb*(1-v/100)).toFixed(2)+'s<br><span style="font-size:10.5px">'+(got?'✓ beaten':'win +'+ghostPay(v))+'</span></button>'; }).join("")+'</div>';
+   }
+   if(p2Mode==="standard"){
+    var sst=st.standard||{runs:0,met:0}, scn=anyCar(STANDARD_CAR_ID);
+    h+='<div style="font-size:13px;color:var(--mut);margin-top:8px">🏁 <b style="color:#ffe9a8">THE STANDARD</b> — Queston\u2019s recorded founder line in the <b style="color:#e8ecf1">'+esc(scn?scn.name:"")+'</b>: <b style="color:#e8ecf1">'+STANDARD_ET.toFixed(2)+'s</b> at the stripe. A mark, not a man you dethrone. <b style="color:#e8ecf1">Unranked</b> — no coins, no cup points, no leaderboard; the measure is the prize. Runs: '+sst.runs+' · ran with it: '+sst.met+'.</div>';
    }
    if(p2Mode==="barn"){
     var bs=barnState(), bc=anyCar(bs.car), parts=["engine rebuild","turbos","gearbox","suspension","brakes","wiring","interior","glass","chrome","paint","wheels & tires","final detail"];
@@ -3948,9 +3958,11 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     if(m==="barn"){ p2Mode="barn"; pick=anyCar(barnState().car); render("🏚️ Barn find staged: the "+esc(pick.name)+" as found. Win to earn the next part — 12 parts to showpiece."); return; }
     if(p2Mode==="barn") pick=mine[0];
     p2Mode=m;
+    if(m==="standard"){ try{ if(window.__spoolVoice) window.__spoolVoice.say("standard",{force:true}); }catch(e){} }
     render(m==="reg"?"⚔️ Regulation: endless quick races, rival steps up every win. Stage it."
       :m==="streak"?"🔥 Streak Showdown: rising rivals, one loss ends the run. Milestones at 3/5/8."
       :m==="wager"?"🪙 Wager race: stake "+wagerStake+" coins, pot pays double at the stripe."
+      :m==="standard"?"🏁 The Standard rolls out — Queston's line in the Ford GT: "+STANDARD_ET.toFixed(2)+"s. Unranked. Mind your manners."
       :"👻 Ghost Ladder: beat your own best pace, sharpened by "+ghostPct+"%.");
    }); });
    var px=el("p2-exit"); if(px) px.addEventListener("click",function(){ clr(); engStop(); if(p2Mode==="barn") pick=mine[0]; p2Mode=""; keepRival=false; phase="idle"; render("Standard races — ladder and daily coin live here."); });
@@ -3984,6 +3996,16 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     if(srcImg.complete&&srcImg.naturalWidth) swap(); else srcImg.addEventListener("load",swap);
    }
   }
+  /* v9845 hub founder card door: tapping Queston on the hub arms the
+     Standard Run and walks the player to the strip. */
+  window.__spoolStandard=function(){
+   clr(); engStop(); kingMode=false; mkMode=false; loanerMode=false; cupMode=false; eventMode=false; shareMode=false; heritageMode=false;
+   p2Mode="standard"; setDist("4"); keepRival=false; phase="idle";
+   if(window.__spoolScreen) window.__spoolScreen("home",true);
+   try{ if(window.__spoolVoice) window.__spoolVoice.say("standard",{force:true}); }catch(e){}
+   render("🏁 <b>THE STANDARD</b> — Queston's recorded line in the Ford GT: <b>"+STANDARD_ET.toFixed(2)+"s</b>. A mark, not a man you dethrone. Unranked — no coins, no leaderboard. Stage it.");
+   var db=el("drag-body"); if(db) db.scrollIntoView({behavior:"smooth",block:"start"});
+  };
   function p3PanelHTML(){
    var h="", ev=eventFor(eventMonth()), es=eventState();
    var dNow=new Date(), daysLeft=new Date(dNow.getFullYear(),dNow.getMonth()+1,0).getDate()-dNow.getDate()+1;
@@ -4052,7 +4074,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    var h=(ROCKET_DEMO?'<div id="rocket-demo-banner" style="background:linear-gradient(180deg,rgba(42,33,3,.82),rgba(13,16,21,.78)); /* v5133 rocket demo banner translucent slim */border:2px solid #f5c542;border-radius:12px;padding:10px 12px;margin-bottom:12px;text-align:center"><b style="color:#f5c542">🛸 ROCKET DEMO</b><div style="font-size:13px;color:var(--mut)">Orbital Roadster (drivable ground car) unlocked for this session only — nothing saves. SHIFT gears · red button = thruster · clean fire barrel-rolls.</div></div>':'')+heritageCardHTML(); h+='<div id="drag-vs" style="display:flex;gap:10px;align-items:stretch;margin-bottom:12px">';
    h+='<div style="flex:1;background:rgba(13,16,21,.82);border:1px solid #2e7cf6;border-radius:10px;padding:9px;text-align:center">'+(pick.art?'<img id="pick-art" alt="'+esc(pick.name)+'" decoding="async" src="'+pick.art+'" style="width:100%;max-width:150px;border-radius:7px;margin-bottom:6px">':'<div style="font-size:34px">\u{1F3CE}\uFE0F</div>')+'<div style="font-weight:700;font-size:14.5px">\u{1F7E6} '+esc(pick.name)+'</div><div style="font-size:12px;color:var(--mut)">'+esc(pick.engine)+'<br>'+pick.hp+' hp \u00b7 0\u201360 '+effZero(pick).toFixed(1)+'s \u00b7 top '+pick.top+' mph<br>'+(pick.monster?('Concept \u00bc \u2248 '+effET(pick).toFixed(2)+'s @ '+pick.trap+' mph'):('Real \u00bc \u2248 '+myETe.toFixed(2)+'s @ '+trapEst(effZero(pick))+' mph'))+(bestET[pick.id]?'<br>Your best: '+bestET[pick.id].toFixed(2)+'s'+(bestMPH[pick.id]?' @ '+bestMPH[pick.id].toFixed(0)+' mph':''):'')+'</div></div>';
    h+='<div style="align-self:center;font-weight:800;font-size:17px;color:var(--mut)">VS</div>';
-   h+='<div style="flex:1;background:rgba(13,16,21,.82);border:1px solid #e5484d;border-radius:10px;padding:9px;text-align:center">'+(rival.art?'<img alt="'+esc(rival.name)+'" decoding="async" loading="lazy" src="'+rival.art+'" style="width:100%;max-width:150px;border-radius:7px;margin-bottom:6px">':'<div style="font-size:34px">\u{1F697}</div>')+'<div style="font-weight:700;font-size:14.5px">'+(p2Mode==="ghost"?"👻 YOUR GHOST \u00b7 ":(p2Mode==="wager"?"🪙 CHALLENGE \u00b7 ":(p2Mode==="streak"?"🔥 STREAK \u00b7 ":(p2Mode==="reg"?"⚔️ REGULATION \u00b7 ":(p2Mode==="barn"?"🏚️ BARN RIVAL \u00b7 ":(loanerMode?"🎲 LOANER \u00b7 ":(shareMode?"👻 FRIEND GHOST \u00b7 ":(eventMode?"📅 EVENT RIVAL \u00b7 ":(cupMode?"🏆 CUP RIVAL \u00b7 ":(mkMode?"\u{1F47B} MONSTER KING \u00b7 ":(kingMode?"\u{1F451} THE KING \u00b7 ":"\u{1F7E5} ")))))))))))+esc(rival.name)+'</div><div style="font-size:12px;color:var(--mut)">'+esc(rival.engine)+'<br>'+rival.hp+' hp \u00b7 0\u201360 '+rival.zero+'s \u00b7 top '+rival.top+' mph<br>'+(rival.monster?('Concept \u00bc \u2248 '+rival.et.toFixed(2)+'s @ '+rival.trap+' mph'):('Real \u00bc \u2248 '+rivETe.toFixed(2)+'s @ '+trapEst(rival.zero)+' mph'))+(window.__spoolArcade&&window.__spoolArcade.character?'<br><span style="color:#ffd23f;font-weight:800">🎭 '+esc(window.__spoolArcade.character(rival.name).title)+'</span> <span style="font-style:italic">'+esc(window.__spoolArcade.character(rival.name).winLine)+'</span>'+(window.__spoolArcade.crewFor?'<br><span style="display:inline-block;margin-top:4px;padding:2px 10px;border-radius:999px;border:2px solid '+window.__spoolArcade.crewFor(rival.name).color+';color:'+window.__spoolArcade.crewFor(rival.name).color+';font-weight:900;font-size:11.5px">CREW · '+esc(window.__spoolArcade.crewFor(rival.name).nick)+' · '+esc(window.__spoolArcade.crewFor(rival.name).home)+'</span><br><span style="font-style:italic;font-size:12px">'+esc(window.__spoolArcade.crewFor(rival.name).talk)+'</span>'+(window.__spoolArcade.crewRowHTML?window.__spoolArcade.crewRowHTML(rival.name):'')+(window.__spoolArcade.themeFor?'<br><span style="font-size:11.5px;color:var(--mut)">🎧 '+window.__spoolArcade.themeFor(rival.name).bpm+' BPM · '+esc(window.__spoolArcade.themeFor(rival.name).dress)+' · '+esc(window.__spoolArcade.themeFor(rival.name).sig)+'</span>':''):''):'')+(rivalWeak()?'<br><span style="color:#ffb35c">'+rivalWeak().lab+' — '+rivalWeak().desc+'</span>':'')+(rivalTuned<1?'<br>\u{1F527} TUNED rival \u2014 your mods drew a quicker car':'')+'</div></div>';
+   h+='<div style="flex:1;background:rgba(13,16,21,.82);border:1px solid #e5484d;border-radius:10px;padding:9px;text-align:center">'+(rival.art?'<img alt="'+esc(rival.name)+'" decoding="async" loading="lazy" src="'+rival.art+'" style="width:100%;max-width:150px;border-radius:7px;margin-bottom:6px">':'<div style="font-size:34px">\u{1F697}</div>')+'<div style="font-weight:700;font-size:14.5px">'+(p2Mode==="standard"?"\U0001F3C1 THE STANDARD \u00b7 ":(p2Mode==="ghost"?"👻 YOUR GHOST \u00b7 ":(p2Mode==="wager"?"🪙 CHALLENGE \u00b7 ":(p2Mode==="streak"?"🔥 STREAK \u00b7 ":(p2Mode==="reg"?"⚔️ REGULATION \u00b7 ":(p2Mode==="barn"?"🏚️ BARN RIVAL \u00b7 ":(loanerMode?"🎲 LOANER \u00b7 ":(shareMode?"👻 FRIEND GHOST \u00b7 ":(eventMode?"📅 EVENT RIVAL \u00b7 ":(cupMode?"🏆 CUP RIVAL \u00b7 ":(mkMode?"\u{1F47B} MONSTER KING \u00b7 ":(kingMode?"\u{1F451} THE KING \u00b7 ":"\u{1F7E5} "))))))))))))+esc(rival.name)+'</div><div style="font-size:12px;color:var(--mut)">'+esc(rival.engine)+'<br>'+rival.hp+' hp \u00b7 0\u201360 '+rival.zero+'s \u00b7 top '+rival.top+' mph<br>'+(rival.monster?('Concept \u00bc \u2248 '+rival.et.toFixed(2)+'s @ '+rival.trap+' mph'):('Real \u00bc \u2248 '+rivETe.toFixed(2)+'s @ '+trapEst(rival.zero)+' mph'))+(window.__spoolArcade&&window.__spoolArcade.character?'<br><span style="color:#ffd23f;font-weight:800">🎭 '+esc(window.__spoolArcade.character(rival.name).title)+'</span> <span style="font-style:italic">'+esc(window.__spoolArcade.character(rival.name).winLine)+'</span>'+(window.__spoolArcade.crewFor?'<br><span style="display:inline-block;margin-top:4px;padding:2px 10px;border-radius:999px;border:2px solid '+window.__spoolArcade.crewFor(rival.name).color+';color:'+window.__spoolArcade.crewFor(rival.name).color+';font-weight:900;font-size:11.5px">CREW · '+esc(window.__spoolArcade.crewFor(rival.name).nick)+' · '+esc(window.__spoolArcade.crewFor(rival.name).home)+'</span><br><span style="font-style:italic;font-size:12px">'+esc(window.__spoolArcade.crewFor(rival.name).talk)+'</span>'+(window.__spoolArcade.crewRowHTML?window.__spoolArcade.crewRowHTML(rival.name):'')+(window.__spoolArcade.themeFor?'<br><span style="font-size:11.5px;color:var(--mut)">🎧 '+window.__spoolArcade.themeFor(rival.name).bpm+' BPM · '+esc(window.__spoolArcade.themeFor(rival.name).dress)+' · '+esc(window.__spoolArcade.themeFor(rival.name).sig)+'</span>':''):''):'')+(rivalWeak()?'<br><span style="color:#ffb35c">'+rivalWeak().lab+' — '+rivalWeak().desc+'</span>':'')+(rivalTuned<1?'<br>\u{1F527} TUNED rival \u2014 your mods drew a quicker car':'')+'</div></div>';
    h+='</div>';
    h+='<div id="sky" style="position:relative;height:78px;border-radius:8px;margin-bottom:8px;overflow:hidden;background:radial-gradient(ellipse at 72% 18%,#16233f 0%,#05070d 62%);border:1px solid #232833"><span style="position:absolute;top:8px;left:12%;color:#9db8dd;font-size:10px">\u2726</span><span style="position:absolute;top:26px;left:38%;color:#5f7899;font-size:8px">\u2726</span><span style="position:absolute;top:6px;left:64%;color:#9db8dd;font-size:9px">\u2726</span><span style="position:absolute;top:30px;left:86%;color:#5f7899;font-size:8px">\u2726</span><div id="orbital-streak"></div><img loading="lazy" decoding="async" id="starman" src="art/side/roadster2-red.webp?v=6813" alt="Red Orbital Pilot roadster — sky secret" style="position:absolute;top:4px;left:-30%;height:64px;width:auto;display:none;filter:drop-shadow(0 0 10px rgba(46,124,246,.8))"><img loading="lazy" decoding="async" id="roadster2" src="art/side/roadster2-red.webp?v=6813" alt="Red Orbital Pilot roadster — sky secret" style="position:absolute;top:4px;left:-30%;height:64px;width:auto;display:none;transform:scaleY(-1);filter:drop-shadow(0 0 10px rgba(245,166,35,.8))">'+((starman.caught||roadster.caught)?'<span style="position:absolute;right:8px;bottom:5px;font-size:10px;color:#f5c542">'+(starman.caught?"\u{1F680} ORBITAL PILOT ":"")+(roadster.caught?"\u{1F6F8} ORBITAL ROCKET":"")+'IN YOUR GARAGE</span>':'')+'</div>';
    h+='<div style="text-align:center;font-size:13.5px;color:var(--mut)">YOUR CAR \u00b7 '+gearsFor(pick)+' GEARS \u00b7 '+distLab()+'</div>';
@@ -4355,8 +4377,8 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    if(shareMode&&counts&&shareGhost){ if(win){ var pst3=p3State(), codeKey=String(shareGhost.code||""); if(!pst3.beatenCodes[codeKey]){ pst3.beatenCodes[codeKey]=1; coins.bal+=10; save("spoolclub_coins",coins); p3Save(); msg+="<br>👻 <b>FRIEND GHOST BEATEN</b> — "+shareGhost.et.toFixed(2)+"s hunted down. +10 coins, first time on this code."; } else msg+="<br>👻 Friend ghost beaten again — pride, and a code to send back."; } else msg+="<br>👻 The ghost holds at "+shareGhost.et.toFixed(2)+"s. Run it back."; }
    if(pick.id==="skyline2027"&&counts){ var perfN=shiftGrades.filter(function(g){return g==="PERFECT";}).length; if(perfN>0){ var mtPay=perfN*2; coins.bal+=mtPay; save("spoolclub_coins",coins); msg+="<br>🕹️ <b>6MT BONUS</b> — "+perfN+" perfect shift"+(perfN===1?"":"s")+" in the manual Skyline: +"+mtPay+" coins. Save the manuals."; } }
    if(heritageMode&&counts){ if(win){ var hg=earn("heritage",20); msg+="<br>🏮 <b>HERITAGE DUEL WON</b> — the grandkid beats the legend under the four rings."+(hg?" +20 coins!":" Already banked today — pride only."); } else msg+="<br>🏮 Heritage Duel — the R34 legend holds. The grandkid runs it back."; }
-   if(win&&counts){ var clubScore=clubAdd(10); msg+="<br>🏁 <b>CLUB CUP</b> +10 pts — your week: "+clubScore+" pts vs the club ghosts."; }
-   if(counts&&window.__spoolBoardSubmit){ try{ window.__spoolBoardSubmit({car:pick.id,carName:pick.name,tech:(hasMonster(pick)?monsterTech(pick)[0]:(pick.monster?"Monster class concept":null)),stage:modStage(pick.id),et:Math.round(myET*100)/100,mph:Math.round(mph*10)/10,rt:Math.round(reactMs)/1000,monster:isMonsterClass(pick),splits:JSON.parse(JSON.stringify(P.sp)),splitsMph:JSON.parse(JSON.stringify(P.spM)),clubScore:clubState().score,phys:PHYS.PHYS_VERSION}); }catch(e){} }
+   if(win&&counts&&p2Mode!=="standard"){ var clubScore=clubAdd(10); msg+="<br>🏁 <b>CLUB CUP</b> +10 pts — your week: "+clubScore+" pts vs the club ghosts."; }
+   if(counts&&p2Mode!=="standard"&&window.__spoolBoardSubmit){ try{ window.__spoolBoardSubmit({car:pick.id,carName:pick.name,tech:(hasMonster(pick)?monsterTech(pick)[0]:(pick.monster?"Monster class concept":null)),stage:modStage(pick.id),et:Math.round(myET*100)/100,mph:Math.round(mph*10)/10,rt:Math.round(reactMs)/1000,monster:isMonsterClass(pick),splits:JSON.parse(JSON.stringify(P.sp)),splitsMph:JSON.parse(JSON.stringify(P.spM)),clubScore:clubState().score,phys:PHYS.PHYS_VERSION}); }catch(e){} }
    if(p2Mode&&counts){
     var pst=p2State();
     if(p2Mode==="reg"){
@@ -4373,6 +4395,11 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     else if(!STORE_MODE&&p2Mode==="wager"){
      if(win){ pst.wager.wins++; pst.wager.net+=wagerStake; coins.bal+=wagerStake; msg+="<br>🪙 <b>CHALLENGE WON</b> — double paid: +"+wagerStake+" coins net ("+(wagerStake*2)+") total). Record "+pst.wager.wins+"W–"+pst.wager.losses+"L."; }
      else { pst.wager.losses++; pst.wager.net-=wagerStake; coins.bal=Math.max(0,coins.bal-wagerStake); msg+="<br>🪙 <b>CHALLENGE LOST</b> — −"+wagerStake+" coins to the seeded rival. Record "+pst.wager.wins+"W–"+pst.wager.losses+"L. Earned coins only, always."; }
+    }
+    else if(p2Mode==="standard"){
+     pst.standard=pst.standard||{runs:0,met:0}; pst.standard.runs++;
+     if(win){ pst.standard.met++; msg+="<br>🏁 <b>You ran WITH the Standard.</b> Queston's recorded line in the "+esc(rival.name)+" — "+STANDARD_ET.toFixed(2)+"s at the stripe. A mark, not a man you dethrone: the Standard stands, and today you stood with it. Unranked — the measure is the prize."; }
+     else msg+="<br>🏁 <b>The Standard holds.</b> Queston's line in the "+esc(rival.name)+" is "+STANDARD_ET.toFixed(2)+"s — unranked, nothing lost but the gap. Run it back.";
     }
     else if(p2Mode==="ghost"){
      if(win){ if(!pst.ghost.beaten[pick.id]) pst.ghost.beaten[pick.id]={};
@@ -4690,6 +4717,12 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      var gTarget=bestET[pick.id]*(1-ghostPct/100), ggLo=0.85, ggHi=1.45, ggMid=1;
      for(var ggi=0;ggi<14;ggi++){ ggMid=(ggLo+ggHi)/2; if(simTo(myA0,pick.top,ggMid,DIST,0,_pm.prof).t>gTarget) ggLo=ggMid; else ggHi=ggMid; }
      R=newRacer(myA0,pick.top,0.12,_pm.prof); R.car=pick; R.skill=ggMid; R.stumbles=[];
+    }
+    if(p2Mode==="standard"){
+     var _sc2=anyCar(STANDARD_CAR_ID)||pick, _sm3=machOf(_sc2);
+     var sLo2=0.85, sHi2=1.45, sMid2=1;
+     for(var sgi=0;sgi<14;sgi++){ sMid2=(sLo2+sHi2)/2; if(simTo(_sm3.A0,_sc2.top,sMid2,DIST,0,_sm3.prof).t>STANDARD_ET) sLo2=sMid2; else sHi2=sMid2; }
+     R=newRacer(_sm3.A0,_sc2.top,0.12,_sm3.prof); R.car=_sc2; R.skill=sMid2; R.stumbles=[];
     }
     if(shareMode&&shareGhost){
      var sA0=_rm.A0, sLo=0.7,sHi=1.6,sMid=1;
@@ -5226,7 +5259,7 @@ document.addEventListener("DOMContentLoaded", function(){
 </script>
 <script src="cloudsave.js?v=5517"></script>
 <script src="leaderboard.js?v=7461"></script>
-<script src="attract.js?v=9844"></script>
+<script src="attract.js?v=9845"></script>
 <script src="polish.js?v=9333"></script>
 <script src="racefs.js?v=9693"></script>
 <script src="xbox.js?v=8685"></script>
@@ -5235,10 +5268,10 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="device.js?v=8685"></script>
 <script src="store.js?v=8685"></script>
 <script src="panel.js?v=8685"></script>
-<script src="pinkslip.js?v=9840"></script>
+<script src="pinkslip.js?v=9845"></script>
 <script>/* v7437 startup: 1.1MB Clubhouse stats engine loads on idle/first input, never blocks first race. Placeholder keeps clubhouse screen tagging/visibility correct before it arrives. */
 (function(){var done=false;var card=document.createElement("div");card.id="cy-card";card.setAttribute("data-screen","clubhouse");card.setAttribute("aria-label","Spool Club Clubhouse");card.innerHTML='<div style="text-align:center;color:#9fb0c3;padding:18px">Loading clubhouse records…</div>';var db=document.getElementById("drag-body");var sec=db&&db.closest?db.closest(".sec"):null;if(sec&&sec.parentNode)sec.parentNode.insertBefore(card,sec.nextSibling);else if(db&&db.parentNode)db.parentNode.insertBefore(card,db);
-function load(){if(done)return;done=true;var sc=document.createElement("script");sc.src="cycles.js?v=7461";sc.async=true;document.body.appendChild(sc);}
+function load(){if(done)return;done=true;var sc=document.createElement("script");sc.src="cycles.js?v=9845";sc.async=true;document.body.appendChild(sc);}
 window.__spoolLoadCycles=load;
 ["pointerdown","keydown","touchstart"].forEach(function(ev){addEventListener(ev,load,{once:true,passive:true});});
 if("requestIdleCallback" in window)requestIdleCallback(load,{timeout:2500});else setTimeout(load,1800);
@@ -5319,5 +5352,5 @@ addEventListener("hashchange",sync);addEventListener("popstate",sync);document.a
 #intro .ui p{font-weight:800;text-shadow:0 2px 10px #000}
 #enter-btn{background:linear-gradient(180deg,#fff3b0,#ffd23f 42%,#ff8a00)!important;color:#241300!important;border:2px solid #fff3b0!important;box-shadow:0 0 28px rgba(255,170,30,.65),0 8px 24px rgba(0,0,0,.7)!important;font-style:italic}
 body.attract-on header,body.attract-on nav,body.attract-on footer{display:none!important}
-</style><style>/* v6141 itch embed nav: sticky menu, side-games art cards, contained plates */.screen-bar{position:sticky!important;top:0;z-index:9000;background:linear-gradient(180deg,rgba(5,8,16,.96),rgba(5,8,16,.88));backdrop-filter:blur(6px);padding:8px 4px;border-bottom:2px solid rgba(255,46,166,.55)}.screen-back{min-height:48px!important;min-width:118px;font-size:17px!important}[data-screen="clubhouse"].sec{border:1px solid rgba(55,200,255,.35);border-radius:16px;background:linear-gradient(160deg,rgba(20,26,44,.92),rgba(7,10,20,.94)),url(art/nightmeet-backdrop-land.webp?v=6957) center 70%/cover;padding:14px;margin:12px 0}.battle button,.battle .card{min-height:118px;background:linear-gradient(180deg,rgba(10,14,26,.72),rgba(10,14,26,.94)),url(art/nightmeet-backdrop-land.webp?v=6957) center 78%/cover!important;border:2px solid rgba(255,210,63,.5)!important;border-radius:14px!important;color:#fff!important}.quiz-opt{min-height:56px!important;background:linear-gradient(90deg,rgba(255,46,166,.18),rgba(55,200,255,.14))!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:12px!important}body.subpage{padding-bottom:24px!important}</style><div id="checkout-loading" hidden role="alertdialog" aria-label="Opening secure checkout"><style>#checkout-loading{position:fixed;inset:0;z-index:21000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(2,4,10,.5),rgba(2,4,10,.92)),url(art/nightmeet-backdrop-land.webp?v=6957) center/cover;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:22px;box-sizing:border-box}#checkout-loading[hidden]{display:none}#checkout-loading img{width:min(460px,84vw)}#checkout-loading .chk{width:min(460px,84vw);height:14px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/28px 14px;border:2px solid #ffd23f}#checkout-loading .bar{width:min(420px,82vw);height:14px;border:2px solid #ff2ea6;border-radius:99px;overflow:hidden;background:rgba(0,0,0,.65)}#checkout-loading .bar i{display:block;height:100%;width:45%;background:linear-gradient(90deg,#ffd23f,#ff2ea6,#37c8ff);animation:bootload 1s ease-in-out infinite alternate}#checkout-loading button{min-height:52px;padding:12px 22px;border-radius:12px;border:2px solid #37c8ff;background:#0a1224;color:#fff;font-weight:900;font-size:16px}</style><img src="art/logo-primary-alpha.webp" alt="Spool Club"><div class="chk"></div><h2 style="margin:0;color:#ffd23f;font-style:italic">INSERT COIN…</h2><div class="bar"><i></i></div><p id="checkout-status" style="font-weight:800;margin:0">Opening secure Stripe checkout…</p><p style="color:#c8d4e6;margin:0">Sold by Spool Club (Queston Safety Systems LLC)<br>After payment you return here and coins drop into your garage.</p><button type="button" id="checkout-cancel">◀ STAY IN THE CLUB</button></div><script>/* v6141 branded checkout loading, clear status, return path */(function(){var ov=document.getElementById("checkout-loading"),st=document.getElementById("checkout-status"),timer=null;document.getElementById("checkout-cancel").onclick=function(){clearTimeout(timer);ov.hidden=true;};document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"]');if(!a)return;e.preventDefault();ov.hidden=false;st.textContent="Opening secure Stripe checkout — "+(a.textContent||"").trim()+"…";timer=setTimeout(function(){st.textContent="Heading to Stripe… you will return to Spool Club after payment.";location.href=a.href;},1100);});var claim=document.getElementById("coin-claim");if(claim&&claim.style.display!=="none"&&claim.textContent){claim.innerHTML+=" <br><a href=\"#drag-body\" data-goto=\"home\" style=\"display:inline-block;margin-top:10px;background:#ffd23f;color:#241300;padding:12px 18px;border-radius:10px;font-weight:900;text-decoration:none\">🏁 BACK TO THE STRIP — RACE</a>";}})();</script><script src="fit.js?v=9837"></script><script src="voice.js?v=9840"></script><script src="arcade-pack.js?v=9844"></script><script src="screens.js?v=8997"></script></body>
+</style><style>/* v6141 itch embed nav: sticky menu, side-games art cards, contained plates */.screen-bar{position:sticky!important;top:0;z-index:9000;background:linear-gradient(180deg,rgba(5,8,16,.96),rgba(5,8,16,.88));backdrop-filter:blur(6px);padding:8px 4px;border-bottom:2px solid rgba(255,46,166,.55)}.screen-back{min-height:48px!important;min-width:118px;font-size:17px!important}[data-screen="clubhouse"].sec{border:1px solid rgba(55,200,255,.35);border-radius:16px;background:linear-gradient(160deg,rgba(20,26,44,.92),rgba(7,10,20,.94)),url(art/nightmeet-backdrop-land.webp?v=6957) center 70%/cover;padding:14px;margin:12px 0}.battle button,.battle .card{min-height:118px;background:linear-gradient(180deg,rgba(10,14,26,.72),rgba(10,14,26,.94)),url(art/nightmeet-backdrop-land.webp?v=6957) center 78%/cover!important;border:2px solid rgba(255,210,63,.5)!important;border-radius:14px!important;color:#fff!important}.quiz-opt{min-height:56px!important;background:linear-gradient(90deg,rgba(255,46,166,.18),rgba(55,200,255,.14))!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:12px!important}body.subpage{padding-bottom:24px!important}</style><div id="checkout-loading" hidden role="alertdialog" aria-label="Opening secure checkout"><style>#checkout-loading{position:fixed;inset:0;z-index:21000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(2,4,10,.5),rgba(2,4,10,.92)),url(art/nightmeet-backdrop-land.webp?v=6957) center/cover;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:22px;box-sizing:border-box}#checkout-loading[hidden]{display:none}#checkout-loading img{width:min(460px,84vw)}#checkout-loading .chk{width:min(460px,84vw);height:14px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/28px 14px;border:2px solid #ffd23f}#checkout-loading .bar{width:min(420px,82vw);height:14px;border:2px solid #ff2ea6;border-radius:99px;overflow:hidden;background:rgba(0,0,0,.65)}#checkout-loading .bar i{display:block;height:100%;width:45%;background:linear-gradient(90deg,#ffd23f,#ff2ea6,#37c8ff);animation:bootload 1s ease-in-out infinite alternate}#checkout-loading button{min-height:52px;padding:12px 22px;border-radius:12px;border:2px solid #37c8ff;background:#0a1224;color:#fff;font-weight:900;font-size:16px}</style><img src="art/logo-primary-alpha.webp" alt="Spool Club"><div class="chk"></div><h2 style="margin:0;color:#ffd23f;font-style:italic">INSERT COIN…</h2><div class="bar"><i></i></div><p id="checkout-status" style="font-weight:800;margin:0">Opening secure Stripe checkout…</p><p style="color:#c8d4e6;margin:0">Sold by Spool Club (Queston Safety Systems LLC)<br>After payment you return here and coins drop into your garage.</p><button type="button" id="checkout-cancel">◀ STAY IN THE CLUB</button></div><script>/* v6141 branded checkout loading, clear status, return path */(function(){var ov=document.getElementById("checkout-loading"),st=document.getElementById("checkout-status"),timer=null;document.getElementById("checkout-cancel").onclick=function(){clearTimeout(timer);ov.hidden=true;};document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"]');if(!a)return;e.preventDefault();ov.hidden=false;st.textContent="Opening secure Stripe checkout — "+(a.textContent||"").trim()+"…";timer=setTimeout(function(){st.textContent="Heading to Stripe… you will return to Spool Club after payment.";location.href=a.href;},1100);});var claim=document.getElementById("coin-claim");if(claim&&claim.style.display!=="none"&&claim.textContent){claim.innerHTML+=" <br><a href=\"#drag-body\" data-goto=\"home\" style=\"display:inline-block;margin-top:10px;background:#ffd23f;color:#241300;padding:12px 18px;border-radius:10px;font-weight:900;text-decoration:none\">🏁 BACK TO THE STRIP — RACE</a>";}})();</script><script src="fit.js?v=9845"></script><script src="voice.js?v=9845"></script><script src="arcade-pack.js?v=9844"></script><script src="screens.js?v=8997"></script></body>
 </html>

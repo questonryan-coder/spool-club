@@ -161,14 +161,24 @@ var css6=[
 ".hub-cc-name b{display:block;font-size:19px;font-style:italic;letter-spacing:.02em;text-shadow:0 2px 0 #000}",
 ".hub-cc-name span{display:block;font-size:9.5px;font-weight:800;color:#fff;letter-spacing:.06em;margin-top:1px}",
 ".hub-crew:active .hub-cc{transform:scale(.985)}",
+".hub-founder{display:flex;align-items:center;gap:9px;width:100%;box-sizing:border-box;margin-top:7px;padding:5px 9px 5px 5px;border:3px solid #ffe9a8;border-radius:10px;background:#0b0e17;box-shadow:0 0 13px rgba(255,233,168,.55),inset 0 0 0 2px #0b0e17,inset 0 0 0 4px rgba(255,233,168,.75);cursor:pointer;text-align:left}",
+".hub-founder img{width:40px;height:48px;object-fit:cover;object-position:top;border-radius:7px;flex:none;display:block}",
+".hub-founder-plate{flex:1;min-width:0;line-height:1}",
+".hub-founder-plate b{display:block;font-size:17px;font-style:italic;color:#ffe9a8;text-shadow:0 2px 0 #000;letter-spacing:.02em}",
+".hub-founder-plate span{display:block;font-size:9.5px;font-weight:800;color:#fff;letter-spacing:.06em;margin-top:1px}",
+".hub-founder-tag{flex:none;background:linear-gradient(90deg,#f5b841,#ffe9a8);color:#141414;font-size:8.5px;font-weight:900;font-style:italic;letter-spacing:.08em;padding:2px 7px;border-radius:6px;box-shadow:0 1px 0 #000}",
+"@media(orientation:landscape) and (max-height:520px){.hub-founder{margin-top:4px;padding:3px 7px 3px 3px}.hub-founder img{width:30px;height:34px}.hub-founder-plate b{font-size:14px}}",
 "@media(orientation:landscape) and (max-height:520px){.hub-crew{max-width:640px}.hub-crew-banner{font-size:11px;padding:2px 14px;margin-bottom:4px}.hub-cc img{height:52px;object-position:center 18%}.hub-cc-name b{font-size:14px}.hub-cc-name span{font-size:8px}}"
 ].join("\n");
 var st6=document.createElement("style");st6.id="fit-css-6";st6.textContent=css6;document.head.appendChild(st6);
 document.addEventListener("click",function(e){
+ var fd=e.target&&e.target.closest?e.target.closest("#hub-founder"):null;
+ if(fd){ if(window.__spoolStandard) window.__spoolStandard(); return; }
  var t=e.target&&e.target.closest?e.target.closest("#hub-crew"):null;
  if(t&&window.__spoolScreen) window.__spoolScreen("pink",true);
 });
 document.addEventListener("keydown",function(e){
+ if((e.key==="Enter"||e.key===" ")&&document.activeElement&&document.activeElement.id==="hub-founder"){ e.preventDefault(); if(window.__spoolStandard) window.__spoolStandard(); return; }
  if((e.key==="Enter"||e.key===" ")&&document.activeElement&&document.activeElement.id==="hub-crew"){ e.preventDefault(); if(window.__spoolScreen) window.__spoolScreen("pink",true); }
 });
 

@@ -432,7 +432,7 @@ function preloadCard(){ var m=CARD[cardIdx%CARD.length]; var a=byId(m.a),b=byId(
   var r=byId("roadster2"); if(r)imgSide(r);
   HEROES.forEach(function(h){ imgSrc(h.img); }); ROLL_SRC.forEach(function(s){ imgSrc(s); }); /* v9765 */
   imgSrc("art/logo-primary-alpha.webp");
-  ["mia","dex","ricky"].forEach(function(n){ var src="art/crew/"+n+".webp"; if(!imgCache[src]){var im=new Image();im.src=src;imgCache[src]=im;} }); } /* v9333 */ /* v3421 preload next matchup only, not all 16 cars */
+  ["nealon","mia","dex","ricky","queston"].forEach(function(n){ var src="art/crew/"+n+".webp"; if(!imgCache[src]){var im=new Image();im.src=src;imgCache[src]=im;} }); } /* v9333 */ /* v3421 preload next matchup only, not all 16 cars */
 function nextRace(){
   if(state==="off" && !root) return;
   state="race"; clearTimers();document.body.classList.remove("attract-challenger");
@@ -877,10 +877,12 @@ function drawFlyby(now,bt){
 function drawRivalSplit(now,bt){
   var s=cvSetup(),W=s.W,H=s.H,land=s.land;
   ctx.fillStyle="#05070c";ctx.fillRect(0,0,W,H);
-  var crew=[{n:"MIA",sub:"BOOST REYES",img:"art/crew/mia.webp",c:"#ff1e8a"},
+  var crew=[{n:"NEALON",sub:"FIRST PASS RYAN",img:"art/crew/nealon.webp",c:"#9db8c9"},
+            {n:"MIA",sub:"BOOST REYES",img:"art/crew/mia.webp",c:"#ff1e8a"},
             {n:"DEX",sub:"DIAL-IN PARK",img:"art/crew/dex.webp",c:"#00f0ff"},
-            {n:"RICKY",sub:"KING VALDEZ",img:"art/crew/ricky.webp",c:"#f5b841"}];
-  var top=H*(land?0.20:0.17),bot=H*(land?0.76:0.64),pw=W/3;
+            {n:"RICKY",sub:"KING VALDEZ",img:"art/crew/ricky.webp",c:"#f5b841"},
+            {n:"QUESTON",sub:"THE STANDARD",img:"art/crew/queston.webp",c:"#ffe9a8"}];
+  var top=H*(land?0.20:0.17),bot=H*(land?0.76:0.64),pw=W/crew.length;
   var q=REDUCED?1:Math.min(1,bt/700),ease=1-Math.pow(1-q,3);
   crew.forEach(function(C,i){
     var x=i*pw,im=imgCache[C.img];
@@ -895,10 +897,10 @@ function drawRivalSplit(now,bt){
     ctx.strokeStyle=C.c;ctx.lineWidth=3;ctx.shadowColor=C.c;ctx.shadowBlur=14;
     ctx.strokeRect(x+3,top+(1-ease)*40,pw-6,bot-top);ctx.shadowBlur=0;
     ctx.save();ctx.textAlign="center";
-    ctx.font="900 italic "+Math.max(20,Math.min(34,pw*0.24))+"px system-ui";
+    ctx.font="900 italic "+Math.max(15,Math.min(30,pw*0.21))+"px system-ui";
     ctx.lineWidth=6;ctx.strokeStyle="#000";ctx.strokeText(C.n,x+pw/2,bot-44);
     ctx.fillStyle=C.c;ctx.fillText(C.n,x+pw/2,bot-44);
-    ctx.font="800 "+Math.max(10,Math.min(14,pw*0.10))+"px system-ui";ctx.fillStyle="#fff";
+    ctx.font="800 "+Math.max(8.5,Math.min(13,pw*0.095))+"px system-ui";ctx.fillStyle="#fff";
     ctx.fillText(C.sub,x+pw/2,bot-20);ctx.restore();
   });
   comicCallout("BEAT THE CREW!",W/2,H*(land?0.13:0.115),"#ff1e8a",Math.min(1,W/430),Math.min(1,bt/450));

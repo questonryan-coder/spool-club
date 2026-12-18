@@ -33,7 +33,8 @@ var LINES={
  record:"NEW TRACK RECORD! HISTORY AT THE STRIP!",
  challenger:"A NEW CHALLENGER ROLLS UP TO THE LINE!",
  continueq:"CONTINUE?",
- champion:"CHAMPION OF THE STRIP!"
+ champion:"CHAMPION OF THE STRIP!",
+ standard:"The Standard rolls out. Mind your manners."
 };
 var KEYS=Object.keys(LINES);
 var CLIP=function(key){ return BASE+"audio/announcer-kong/"+key+".mp3"; };

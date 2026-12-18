@@ -113,12 +113,13 @@ function hookDial(){
 hookDial(); setTimeout(hookDial,900);
 /* v237 CREW GARAGE — rival dossiers, know who you're racing */
 var CREW=[
+ {n:"NEALON \u201cFIRST PASS\u201d RYAN",img:"art/crew/nealon.webp?v=9845",home:"Rookie Strip",talk:"Just got my license. Just took your slip.",c:"FIRST PASS",car:"Hand-me-down twin-turbo coupe",style:"Launches like he means it. Shifts on instinct — fast hands, gamer hands.",weak:"He chases. Bait the over-rev and he gives the top end back.",col:"#9db8c9"},
  {n:"MIA \u201cBOOST\u201d REYES",img:"art/crew/mia.webp?v=6957",home:"Neon Strip",talk:"Boost is a personality. Mine is louder.",c:"NEON CREW",car:"Boosted street coupe",style:"Leaves HARD, shifts early, lives on the holeshot.",weak:"Beat her reaction and she chases — mistakes follow.",col:"#37e6ff"},
  {n:"DEX \u201cDIAL-IN\u201d PARK",img:"art/crew/dex.webp?v=6957",home:"Dial Strip",talk:"I called my ET. You are already beat.",c:"DIAL SYNDICATE",car:"Bracket-tuned sedan",style:"Runs his number every pass. Ice cold, metronome shifts.",weak:"Run YOUR number cleaner. Dial-In Challenge is his kryptonite.",col:"#ffd23f"},
  {n:"RICKY \u201cKING\u201d VALDEZ",img:"art/crew/ricky.webp?v=6957",home:"King Strip",talk:"Kings do not chase. They collect.",c:"TURBO KING",car:"Crew Bracket legend machine",style:"Full send, late shifts, nitrous like he stole it.",weak:"Perfect shifts + clean launch. He overcooks the top end.",col:"#ff2ea6"}];
 function crewHTML(){
  var ps={}; try{ ps=window.__spoolPinkSlip?window.__spoolPinkSlip.state():{}; }catch(e){}
- var ix=S.crewIx||0, r=CREW[ix%3];
+ var ix=S.crewIx||0, r=CREW[ix%CREW.length];
  return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:'+r.col+'">👥 CREW GARAGE</div>'+
  '<div style="display:flex;gap:12px;align-items:center;margin-top:8px"><img src="'+esc(r.img||"")+'" alt="'+esc(r.n)+' portrait" style="width:92px;height:118px;object-fit:cover;object-position:top;border-radius:14px;border:3px solid '+r.col+'"><div><div style="font-weight:900;font-size:19px">'+esc(r.n)+' <span style="color:'+r.col+'">· '+esc(r.c)+'</span></div>'+
  '</div><div class="cy-note">🏠 '+esc(r.home||"")+' · 💬 '+esc(r.talk||"")+'<br>🏎️ '+esc(r.car)+'<br>Style: '+esc(r.style)+'<br><b style="color:#37d67a">How to beat them:</b> '+esc(r.weak)+'</div>'+
@@ -7617,7 +7618,7 @@ function paintCard(force){
    if(arm) arm.addEventListener("click",function(){ S.dialArmed=+(S.dial||12.60); save(); paintCard(true);
      var db=document.getElementById("drag-body"); if(db) db.scrollIntoView({behavior:"smooth",block:"start"}); });
    var cn=card.querySelector("#cy-crew-next");
-   if(cn) cn.addEventListener("click",function(){ S.crewIx=((S.crewIx||0)+1)%3; save(); paintCard(true); });
+   if(cn) cn.addEventListener("click",function(){ S.crewIx=((S.crewIx||0)+1)%CREW.length; save(); paintCard(true); });
    var ssa=card.querySelector("#cy-shift-start"),ssh=card.querySelector("#cy-shift-hit");
    if(ssa) ssa.addEventListener("click",ssStart);
    if(ssh) ssh.addEventListener("click",ssHit);
