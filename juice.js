@@ -123,9 +123,10 @@ var Juice={
    g.restore();
  },
 
- /* v9117 comic-neon loud: skewed onomatopoeia, halftone burst, thick
-    outline, cyan/magenta chromatic split. Upper band only — never over
-    cars (lower lanes), HUD plates (top), or deck (DOM below canvas). */
+ /* v9840 comic bubble system (was v9117 halftone/chromatic — retired by
+    the clean-lettering rule): skewed wide-burst onomatopoeia via
+    drawBurstText. Upper band only — never over cars (lower lanes),
+    HUD plates (top), or deck (DOM below canvas). */
  drawComic:function(g,W,H,tsec,axles,lowFx){
    var a=tsec-S.callT; if(a<0||a>0.85)return;
    var red=reduced(), p=a/0.85;
@@ -153,25 +154,48 @@ var Juice={
    var cy=Math.max(150,H*0.38);
    g.save();g.globalAlpha=alpha;g.translate(cx,cy);
    g.rotate(red?0:-0.09);g.transform(1,0,-0.22,1,0,0);g.scale(pop,pop);
-   var fs=S.callTxt.length>8?30:38;
-   g.font="italic 900 "+fs+"px system-ui,sans-serif";g.textAlign="center";g.textBaseline="middle";
-   var tw=g.measureText(S.callTxt).width;
-   /* halftone burst star */
-   g.beginPath();
-   for(var k=0;k<24;k++){var ang=k/24*Math.PI*2, rr=(k%2?0.72:1)*(tw*0.62);
-     var px2=Math.cos(ang)*rr, py2=Math.sin(ang)*rr*0.42;
-     k?g.lineTo(px2,py2):g.moveTo(px2,py2);}
-   g.closePath();g.fillStyle=S.callKind==="nitro"?"#37c8ff":"#ffd23f";g.fill();
-   g.lineWidth=4;g.strokeStyle="#0a0a12";g.stroke();
-   g.save();g.clip();g.fillStyle="rgba(10,10,18,.28)";
-   for(var dx=-tw*0.6;dx<tw*0.6;dx+=9)for(var dy=-26;dy<26;dy+=9){
-     g.beginPath();g.arc(dx+((dy/9)%2?4:0),dy,2.1,0,7);g.fill();}
-   g.restore();
-   if(!red){g.fillStyle="#00e5ff";g.fillText(S.callTxt,-3,2);
-            g.fillStyle="#ff2ea6";g.fillText(S.callTxt,3,-2);}
-   g.lineWidth=7;g.strokeStyle="#0a0a12";g.strokeText(S.callTxt,0,0);
-   g.fillStyle="#ffffff";g.fillText(S.callTxt,0,0);
+   Juice.drawBurstText(g,S.callTxt,S.callKind);
    g.restore();g.textAlign="left";g.textBaseline="alphabetic";
+ },
+ /* v9840 comic bubble system: wide flat burst — fat middle, spikes stay
+    OUTSIDE the text zone; gold burst gets the magenta echo + cream core,
+    nitro gets the magenta burst. Hype lettering: money word huge, setup
+    words small. CLEAN LETTERING: one tight shadow per word; text steps
+    down / wraps until it fits. No halftone, no chromatic split. */
+ burstPath:function(g,rx,ry){
+   g.beginPath();
+   for(var k=0;k<28;k++){var ang=k/28*Math.PI*2, rr=(k%2?0.88:1);
+     var px=Math.cos(ang)*rx*rr, py=Math.sin(ang)*ry*rr;
+     k?g.lineTo(px,py):g.moveTo(px,py);}
+   g.closePath();
+ },
+ drawBurstText:function(g,txt,kind){
+   var magenta=(kind==="nitro"), fill=magenta?"#ff1e8a":"#f5b841",
+       tc=magenta?"#ffffff":"#0b0e17", sh=magenta?"rgba(11,14,23,.45)":"rgba(255,255,255,.5)",
+       shx=magenta?2.5:-1.5, shy=magenta?2.5:-1.5;
+   var words=String(txt).split(/\s+/), mi=0;
+   words.forEach(function(w2,i){ if(w2.replace(/[^A-Za-z0-9!]/g,"").length>=words[mi].replace(/[^A-Za-z0-9!]/g,"").length) mi=i; });
+   var lines=[];
+   var top=words.slice(0,mi).join(" "), bot=words.slice(mi+1).join(" ");
+   if(top)lines.push({t:top,fs:16,money:false});
+   lines.push({t:words[mi]||txt,fs:38,money:true});
+   if(bot)lines.push({t:bot,fs:16,money:false});
+   function setF(fs){ g.font="italic 900 "+fs+"px 'Arial Black',system-ui,sans-serif"; }
+   var maxW=0, totalH=0;
+   lines.forEach(function(L){ setF(L.fs);
+     while(L.fs>11&&g.measureText(L.t).width>(L.money?300:272)){ L.fs-=2; setF(L.fs); }
+     L.w=g.measureText(L.t).width; if(L.w>maxW)maxW=L.w; totalH+=L.fs*1.12; });
+   var rx=Math.max(76,maxW/2+36), ry=Math.max(44,totalH/2+20);
+   if(!magenta){ g.save(); g.translate(6,6); Juice.burstPath(g,rx,ry); g.fillStyle="#ff1e8a"; g.fill(); g.restore(); }
+   Juice.burstPath(g,rx,ry); g.fillStyle=fill; g.fill();
+   g.lineWidth=5; g.strokeStyle="#0b0e17"; g.lineJoin="round"; g.stroke();
+   if(!magenta){ g.save(); g.scale(0.84,0.8); Juice.burstPath(g,rx,ry); g.globalAlpha*=0.8; g.fillStyle="#ffe9a8"; g.fill(); g.restore(); }
+   g.textAlign="center"; g.textBaseline="middle";
+   var y=-totalH/2;
+   lines.forEach(function(L){ var cy2=y+L.fs*0.56; setF(L.fs);
+     g.fillStyle=sh; g.fillText(L.t,shx,cy2+shy);
+     g.fillStyle=tc; g.fillText(L.t,0,cy2);
+     y+=L.fs*1.12; });
  },
 
  cutin:function(kind,rivalName){

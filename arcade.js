@@ -168,7 +168,7 @@ function setRecord(name,playerWon){
  if(playerWon) st.w++; else st.l++;
  var decided=st.w>=2||st.l>=2, champ=st.w>=2;
  var line="<br><span style='font-size:13.5px'><b>BEST OF 3 vs "+nick+"</b> — set <b>"+st.w+"–"+st.l+"</b>"+
-  (decided?(champ?" · <b>SET CHAMPION!</b> Trophy mood: "+esc(themeFor(name).winMood):" · "+nick+" takes the set. "+esc(themeFor(name).loseMood)):" · "+(st.w===st.l?"winner takes the set next pass":"rematch carries the set"))+"</span>";
+  (decided?(champ?" · <span class='spool-champ' style='display:inline-block;padding:2px 10px'><b>SET CHAMPION!</b></span> Trophy mood: "+esc(themeFor(name).winMood):" · "+nick+" takes the set. "+esc(themeFor(name).loseMood)):" · "+(st.w===st.l?"winner takes the set next pass":"rematch carries the set"))+"</span>";
  if(decided){ S.set={rival:"",w:0,l:0}; }
  save(); return line;
 }
@@ -223,7 +223,7 @@ function paintCrewBoard(){
  var target=rows.slice().sort(function(x,y){return (x.w-x.l)-(y.w-y.l);})[0];
  var d=document.createElement("div"); d.id="spool-crew-board";
  d.style.cssText="border:2px solid #f5c542;border-radius:14px;padding:14px;margin:0 0 14px;background:linear-gradient(180deg,rgba(245,197,66,.10),rgba(5,8,14,.82) /* v5229 show/crew card translucent slim */);text-align:center";
- d.innerHTML="<div style='font-weight:900;font-style:italic;letter-spacing:.08em'>CREW CHAMPIONSHIP · SEASON BOARD</div>"+
+ d.innerHTML="<div class='spool-champ' style='display:inline-block;padding:7px 16px;font-weight:900;font-style:italic;letter-spacing:.08em'>CREW CHAMPIONSHIP · SEASON BOARD</div>"+
   "<div style='font-size:13px;color:var(--mut,#9fb0c3);margin:4px 0'>"+(played?played+" passes vs the crew this season. Best-of-3 sets move the board.":"No passes vs the crew yet — your first set starts the board.")+"</div>"+
   rows.map(function(r,i){ var t=THEMES[r.nick]||{};
    return "<div style='max-width:460px;margin:5px auto;text-align:left'><div style='display:flex;justify-content:space-between;gap:8px;font-size:13.5px'><span><b style='color:"+r.color+"'>"+(i+1)+". "+r.nick+"</b> <span style='color:var(--mut,#9fb0c3)'>"+esc(r.home)+"</span></span><span><b>"+r.w+"–"+r.l+"</b> <span style='color:var(--mut,#9fb0c3)'>"+(t.bpm||"")+" BPM</span> <button type='button' data-callout='"+r.nick+"' style='min-height:48px;padding:4px 12px;border-radius:999px;border:2px solid "+r.color+";background:transparent;color:"+r.color+";font-weight:900;cursor:pointer'>"+(S.callout===r.nick?"CALLED OUT":"CALL OUT")+"</button></span></div><div style='font-size:11.5px;color:var(--mut,#9fb0c3)'>"+esc(t.sig||"")+" · "+esc(t.style||"")+" · scouted weakness: <b>"+esc(t.weak||"")+"</b></div></div>"; }).join("")+

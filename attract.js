@@ -709,22 +709,61 @@ function drawCarAt(car,cx,base,w,mph,st,hot,noReflect){
   if(!comp){ ctx.save();ctx.shadowColor="rgba(0,0,0,.8)";ctx.shadowBlur=14;
     ctx.drawImage(im,x,base-h,w,h);ctx.restore(); }
 }
+/* v9840 comic bubble system: treatments by accent — gold = wide flat
+   burst (magenta echo + cream core, navy text), magenta = magenta burst
+   (white text), cyan = standard navy callout bubble (cyan border, gold
+   hard shadow, tail). Hype lettering: money word huge, setup small.
+   FIT LAW: the shape is drawn from the words — font steps down, wraps
+   to 2 lines max, spikes stay outside the text zone. CLEAN LETTERING:
+   one tight shadow per word, no halftone inside the text zone. */
+function burstPathC(c,rx,ry){
+  c.beginPath();
+  for(var i=0;i<28;i++){var a=i/28*Math.PI*2,r=i%2?0.88:1;
+    var px=Math.cos(a)*rx*r,py=Math.sin(a)*ry*r;
+    if(i===0)c.moveTo(px,py);else c.lineTo(px,py);}
+  c.closePath();
+}
 function comicCallout(txt,x,y,color,scale,alpha){
   if(alpha<=0)return;
+  var mode=color==="#ff1e8a"?"magenta":(color==="#00f0ff"?"bubble":"gold");
   ctx.save();ctx.translate(x,y);ctx.rotate(-0.06);ctx.scale(scale,scale);ctx.globalAlpha=Math.min(1,alpha);
-  ctx.font="900 italic 34px system-ui";var tw=ctx.measureText(txt).width,rx=tw/2+26,ry=34;
-  ctx.beginPath();
-  for(var i=0;i<16;i++){var a=i/16*Math.PI*2,r=i%2?0.82:1.08;
-    var px=Math.cos(a)*rx*r,py=Math.sin(a)*ry*r;
-    if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}
-  ctx.closePath();ctx.fillStyle="#0b0e17";ctx.fill();
-  ctx.lineWidth=4;ctx.strokeStyle=color;ctx.shadowColor=color;ctx.shadowBlur=18;ctx.stroke();ctx.shadowBlur=0;
-  ctx.save();ctx.clip();ctx.fillStyle=color;ctx.globalAlpha*=0.35;
-  for(var hx=-rx;hx<rx;hx+=11)for(var hy=-ry;hy<ry;hy+=11){ctx.beginPath();ctx.arc(hx+(hy%22?5:0),hy,2.1,0,7);ctx.fill();}
-  ctx.restore();
   ctx.textAlign="center";ctx.textBaseline="middle";
-  ctx.lineWidth=7;ctx.strokeStyle="#000";ctx.strokeText(txt,0,2);
-  ctx.fillStyle="#fff";ctx.fillText(txt,0,2);
+  var words=String(txt).split(/\s+/), mi=0;
+  words.forEach(function(w2,i){ if(w2.replace(/[^A-Za-z0-9!]/g,"").length>=words[mi].replace(/[^A-Za-z0-9!]/g,"").length) mi=i; });
+  var top=words.slice(0,mi).join(" "), money=words[mi]||txt, bot=words.slice(mi+1).join(" ");
+  var lines=[];
+  if(top)lines.push({t:top,fs:15,money:false});
+  lines.push({t:money,fs:34,money:true});
+  if(bot)lines.push({t:bot,fs:15,money:false});
+  function setF(fs){ ctx.font="900 italic "+fs+"px 'Arial Black',system-ui,sans-serif"; }
+  var maxW=0,totalH=0;
+  lines.forEach(function(L){ setF(L.fs);
+    while(L.fs>11&&ctx.measureText(L.t).width>(L.money?252:232)){ L.fs-=2; setF(L.fs); }
+    L.w=ctx.measureText(L.t).width; if(L.w>maxW)maxW=L.w; totalH+=L.fs*1.12; });
+  var rx=Math.max(72,maxW/2+30), ry=Math.max(40,totalH/2+17);
+  if(mode==="gold"){
+    ctx.save();ctx.translate(6,6);burstPathC(ctx,rx,ry);ctx.fillStyle="#ff1e8a";ctx.fill();ctx.restore();
+    burstPathC(ctx,rx,ry);ctx.fillStyle="#f5b841";ctx.fill();
+    ctx.lineWidth=5;ctx.strokeStyle="#0b0e17";ctx.lineJoin="round";ctx.stroke();
+    ctx.save();ctx.scale(0.84,0.8);burstPathC(ctx,rx,ry);ctx.globalAlpha*=0.8;ctx.fillStyle="#ffe9a8";ctx.fill();ctx.restore();
+  } else if(mode==="magenta"){
+    burstPathC(ctx,rx,ry);ctx.fillStyle="#ff1e8a";ctx.fill();
+    ctx.lineWidth=5;ctx.strokeStyle="#0b0e17";ctx.lineJoin="round";ctx.stroke();
+  } else {
+    ctx.save();ctx.translate(6,6);ctx.beginPath();ctx.roundRect(-rx,-ry,rx*2,ry*2,18);ctx.fillStyle="#f5b841";ctx.fill();ctx.restore();
+    ctx.beginPath();ctx.roundRect(-rx,-ry,rx*2,ry*2,18);ctx.fillStyle="#0b0e17";ctx.fill();
+    ctx.lineWidth=4;ctx.strokeStyle="#00f0ff";ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-rx*0.42,ry-2);ctx.lineTo(-rx*0.42+13,ry+13);ctx.lineTo(-rx*0.42+24,ry-2);ctx.closePath();
+    ctx.fillStyle="#0b0e17";ctx.fill();ctx.lineWidth=4;ctx.strokeStyle="#00f0ff";ctx.stroke();
+  }
+  var tc=mode==="gold"?"#0b0e17":"#ffffff",
+      sh=mode==="gold"?"rgba(255,255,255,.5)":(mode==="magenta"?"rgba(11,14,23,.45)":"rgba(0,240,255,.4)"),
+      shx=mode==="gold"?-1.5:2.2, shy=mode==="gold"?-1.5:2.2;
+  var yy=-totalH/2;
+  lines.forEach(function(L){ var cy2=yy+L.fs*0.56; setF(L.fs);
+    ctx.fillStyle=sh; ctx.fillText(L.t,shx,cy2+shy);
+    ctx.fillStyle=tc; ctx.fillText(L.t,0,cy2);
+    yy+=L.fs*1.12; });
   ctx.restore();
 }
 function namePlate(txt,mph,x,y,col){
