@@ -723,10 +723,20 @@ function burstPathC(c,rx,ry){
     if(i===0)c.moveTo(px,py);else c.lineTo(px,py);}
   c.closePath();
 }
+var __calloutBorn={};
 function comicCallout(txt,x,y,color,scale,alpha){
-  if(alpha<=0)return;
+  if(alpha<=0){ delete __calloutBorn[txt]; return; }
+  /* v9840 behavior: every callout POPS in (overshoot scale in the first
+     ~200ms of its life), holds, then the caller's alpha curve fades it.
+     First-seen tracking per phrase gives the pop without touching the
+     call sites' timing. */
+  var now=performance.now(), born=__calloutBorn[txt];
+  if(!born||now-born>4000){ born=__calloutBorn[txt]=now; }
+  var pt=Math.min(1,(now-born)/210), c1=1.70158, c3=c1+1,
+      ef=1+c3*Math.pow(pt-1,3)+c1*Math.pow(pt-1,2),
+      popScale=pt>=1?1:(0.3+0.7*ef);
   var mode=color==="#ff1e8a"?"magenta":(color==="#00f0ff"?"bubble":"gold");
-  ctx.save();ctx.translate(x,y);ctx.rotate(-0.06);ctx.scale(scale,scale);ctx.globalAlpha=Math.min(1,alpha);
+  ctx.save();ctx.translate(x,y);ctx.rotate(-0.06);ctx.scale(scale*popScale,scale*popScale);ctx.globalAlpha=Math.min(1,alpha);
   ctx.textAlign="center";ctx.textBaseline="middle";
   var words=String(txt).split(/\s+/), mi=0;
   words.forEach(function(w2,i){ if(w2.replace(/[^A-Za-z0-9!]/g,"").length>=words[mi].replace(/[^A-Za-z0-9!]/g,"").length) mi=i; });
