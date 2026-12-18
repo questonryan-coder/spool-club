@@ -345,3 +345,15 @@ FIXED (sfx.js + index.html + arcade-pack.js):
 - SHIP: SW CACHE spoolclub-v9844; attract.js + arcade-pack.js busts at
   ?v=9844 in index + SHELL. Locked wins untouched: menu law, bubbles,
   KONG announcer LIVE5, victory dance, wheel law, Tesla EV voice.
+  - LIVE VERIFIED (Dec 18, 2026 ~15:29 MST): all five changed files
+    byte-identical on spoolclubcars.com (sha256 match: index.html,
+    attract.js, sw.js, arcade-pack.js, art/cast-poster.webp). Note for
+    future ships: the apex domain 301-redirects to www — verify with
+    curl -L or the www host, or every fetch returns a 162-byte stub.
+  - ITCH: spool-club-itch-v9844.zip built (598 entries = the v9843 set +
+    art/cast-poster.webp; 69,559,162 B; v9844 bytes verified inside).
+    Upload via the cloud-browser route is the one step this pass could
+    not execute from the build worktree — zip is staged in
+    ~/workspace/spool-club/marketing/ for the upload step (delete the
+    v9843 zip on itch, keep $0-or-donate / $3.00 suggested / Public /
+    embed 1280×720).
