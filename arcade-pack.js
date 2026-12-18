@@ -44,12 +44,8 @@ var css=[
 "@keyframes dSpin{0%,85%{transform:rotate(0deg)}93%,100%{transform:rotate(360deg)}}",
 ".dance-bounce{animation:dBounce .469s ease-in-out infinite alternate}",
 "@keyframes dBounce{from{transform:translateY(0) scale(1,1)}to{transform:translateY(-3.4dvh) scale(.99,1.015)}}",
-".dance-fig{width:min(46dvh,74vw);height:auto;display:block;filter:drop-shadow(0 10px 22px rgba(0,0,0,.6))}",
-"#dArmL{transform-box:fill-box;transform-origin:50% 6%;animation:dSwingL .938s ease-in-out infinite alternate}",
-"#dArmR{transform-box:fill-box;transform-origin:50% 6%;animation:dSwingL .938s ease-in-out infinite alternate-reverse}",
-"@keyframes dSwingL{from{transform:rotate(26deg)}to{transform:rotate(-32deg)}}",
-"#dHead{transform-box:fill-box;transform-origin:50% 92%;animation:dBob .938s ease-in-out infinite alternate}",
-"@keyframes dBob{from{transform:rotate(-3.4deg)}to{transform:rotate(3.4deg)}}",
+".dance-fig{width:auto;height:min(52dvh,118vw);max-width:82vw;display:block;border:3px solid #f5b841;border-radius:18px;box-shadow:0 0 34px rgba(245,184,65,.45),0 14px 30px rgba(0,0,0,.65);animation:dSway .938s ease-in-out infinite alternate}",
+"@keyframes dSway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}",
 ".dance-shadow{width:min(38dvh,60vw);height:3.2dvh;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%);animation:dShadow .469s ease-in-out infinite alternate}",
 "@keyframes dShadow{from{transform:scaleX(1);opacity:.85}to{transform:scaleX(.86);opacity:.6}}",
 ".dance-cap{color:#ffd23f;font-weight:900;font-style:italic;letter-spacing:.05em;font-size:clamp(17px,4.4vw,28px);text-shadow:0 0 16px rgba(245,184,65,.6),0 3px 0 #000;text-align:center}",
@@ -124,25 +120,19 @@ var credits=mk("spool-credits",
 
 /* POST-CREDITS KONG DANCE — hidden encore (owner Dec 17, 2026
    19:20 MST). Plays ONLY when the credits roll finishes naturally;
-   skipping the credits never reaches it. KONG is an original gold
-   silhouette in palette (no KONG art ships in-repo); the track is a
-   100% original in-house WebAudio composition — no samples, no
-   borrowed melody. Tap / SELECT / Esc / BACK exits to the hub. */
-var KONG_SVG='<svg class="dance-fig" viewBox="0 0 300 300" role="img" aria-label="KONG dancing">'+
- '<defs><linearGradient id="dGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".55" stop-color="#f5b841"/><stop offset="1" stop-color="#c47f17"/></linearGradient></defs>'+
- '<g id="dArmL"><path fill="url(#dGold)" stroke="#7a5200" stroke-width="3" d="M84 118 Q44 128 30 168 Q20 200 34 232 Q40 246 54 242 Q66 238 64 222 Q60 196 74 172 Q84 152 96 140 Z"/></g>'+
- '<g id="dArmR"><path fill="url(#dGold)" stroke="#7a5200" stroke-width="3" d="M216 118 Q256 128 270 168 Q280 200 266 232 Q260 246 246 242 Q234 238 236 222 Q240 196 226 172 Q216 152 204 140 Z"/></g>'+
- '<path fill="url(#dGold)" stroke="#7a5200" stroke-width="3" d="M96 286 L100 176 Q102 128 150 124 Q198 128 200 176 L204 286 L168 286 L156 214 L144 214 L132 286 Z"/>'+
- '<path fill="#ffd97a" opacity=".85" d="M118 150 Q150 138 182 150 L176 196 Q150 206 124 196 Z"/>'+
- '<g id="dHead"><path fill="url(#dGold)" stroke="#7a5200" stroke-width="3" d="M108 108 Q104 52 150 48 Q196 52 192 108 Q190 128 150 130 Q110 128 108 108 Z"/>'+
- '<path fill="#8a5a08" d="M116 84 Q150 72 184 84 L182 94 Q150 84 118 94 Z"/>'+
- '<ellipse fill="#ffe9a8" cx="150" cy="106" rx="24" ry="15"/>'+
- '<circle fill="#141414" cx="134" cy="92" r="4.4"/><circle fill="#141414" cx="166" cy="92" r="4.4"/>'+
- '<path fill="#141414" d="M140 112 Q150 117 160 112" stroke="#141414" stroke-width="3" fill="none" stroke-linecap="round"/>'+
- '<path fill="#ffd23f" stroke="#7a5200" stroke-width="2.5" d="M122 50 L130 28 L144 44 L150 22 L156 44 L170 28 L178 50 Q150 40 122 50 Z"/></g></svg>';
+   skipping the credits never reaches it. KONG is the canonical
+   warrior-king art (art/kong-canonical.webp — the declared form:
+   dark fur, white muzzle markings, worn metal shoulder guards on
+   the stone throne; owner verdict Dec 17, 2026 22:23 MST retired
+   the earlier gold-silhouette stand-in as "extremely lame" —
+   identity law: the canonical art IS KONG, anything lesser does
+   not ship). The track is a 100% original in-house WebAudio
+   composition — no samples, no borrowed melody. Tap / SELECT /
+   Esc / BACK exits to the hub. */
+var KONG_IMG='<img class="dance-fig" src="art/kong-canonical.webp" alt="KONG — the warrior-king on the stone throne" draggable="false">';
 var dance=mk("spool-dance",
  '<div class="dance-glow g1"></div><div class="dance-glow g2"></div>'+
- '<div class="dance-stage"><div class="dance-spin"><div class="dance-bounce">'+KONG_SVG+'</div></div>'+
+ '<div class="dance-stage"><div class="dance-spin"><div class="dance-bounce">'+KONG_IMG+'</div></div>'+
  '<div class="dance-shadow"></div>'+
  '<div class="dance-cap">🕺 KONG VICTORY DANCE 🦍</div>'+
  '<div class="dance-sub">You watched the whole roll — the King dances for you.<br>Hidden encore: it only plays for those who stay to the end.</div>'+
