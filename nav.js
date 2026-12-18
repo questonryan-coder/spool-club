@@ -17,7 +17,7 @@
    Locked parts untouched: exhaust, baked wheels, primary logo, six
    doors, four buttons, attract structure, Tesla roles, 96 roster. */
 (function(){"use strict";
-var NAMES={home:"DRAG STRIP — NIGHT",pink:"CREW BRACKET",drop:"DAILY DROP",garage:"GARAGE",clubhouse:"CLUBHOUSE",shop:"PRIZE COUNTER"};
+var NAMES={home:"DRAG STRIP — NIGHT",pink:"CREW BRACKET",drop:"DAILY DROP",garage:"GARAGE",clubhouse:"CLUBHOUSE",shop:"PRIZE COUNTER",games:"SIDE GAMES",quiz:"PADDOCK QUIZ",showdown:"SPEC SHOWDOWN",streak:"PRICE STREAK",battle:"HEAD-TO-HEAD"};
 var css=document.createElement("style");css.textContent=
 "html,body{height:auto!important;overflow-x:hidden!important;overflow-y:auto!important}"+
 "#arcade-nav{position:sticky;top:0;z-index:9500;display:flex;gap:8px;align-items:center;padding:8px 10px 8px 122px;background:linear-gradient(180deg,rgba(5,8,16,.97),rgba(5,8,16,.92));border-bottom:2px solid #ff2ea6;box-sizing:border-box}"+

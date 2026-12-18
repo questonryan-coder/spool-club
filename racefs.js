@@ -22,6 +22,10 @@ var STORE=/[?&](store|console|xbox)=1/.test(location.search||"")||/[?&]source=st
 // v144 classic phone race remains the DEFAULT on phones; v192 popout is
 // opt-in via the button (owner Dec 15: popout separate from rest of club).
 // No forced orientation lock on portrait phones.
+// OWNER RULING Dec 17, 2026 19:54 MST: NO fullscreen button anywhere —
+// the game is fullscreen by design. The popout toggle is never created;
+// the race already fills its full-screen page without it.
+var FS_BUTTON=false;
 function isPhone(){try{return matchMedia("(pointer:coarse)").matches&&Math.min(screen.width||999,screen.height||999)<600;}catch(e){return false;}}
 var exitTimer=null, padPrev=[], padRaf=null, nativeFs=false;
 var st=document.createElement("style");
@@ -118,7 +122,7 @@ function tag(){
   hint.innerHTML="<b>SPACE / ↑ / Q</b> SHIFT (burnout · launch · shift) &nbsp;·&nbsp; <b>N / → / A</b> NITROUS &nbsp;·&nbsp; <b>ENTER</b> start / rematch &nbsp;·&nbsp; <b>↑↓ / W S</b> select &nbsp;·&nbsp; <b>ESC</b> back &nbsp;·&nbsp; ⌨ Keys button rebinds everything &nbsp;·&nbsp; controller A=SHIFT B=NITROUS";
   db.appendChild(hint);
  }
- if(!CG&&!el("fs-toggle")&&card&&card.parentElement){
+ if(FS_BUTTON&&!CG&&!el("fs-toggle")&&card&&card.parentElement){
   var b=document.createElement("button"); b.id="fs-toggle"; b.type="button";
   b.setAttribute("aria-label","Pop out the race fullscreen, separate from the rest of Spool Club");
   b.textContent=STORE?"⛶ POPOUT RACE — race fills the screen, EXIT returns to the club":((window.matchMedia&&matchMedia("(pointer:coarse)").matches)?"⛶ POPOUT FULLSCREEN RACE — race only, EXIT returns to the club":"⛶ POPOUT FULLSCREEN RACE — SPACE shift · N nitrous · ESC exit");

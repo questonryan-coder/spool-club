@@ -6,7 +6,7 @@
 "use strict";
 var KEY="spoolclub_pinkslip_v1";
 var STORE=/[?&](store|console|xbox)=1/.test(location.search||"")||/[?&]source=store/.test(location.search||"");
-function load(){ var d={active:false,round:0,wager:0,pot:0,night:1,titles:0,last:"",entries:0,elims:0,bestPot:0,lastWager:0};
+function load(){ var d={active:false,round:0,wager:0,pot:0,night:1,titles:0,last:"",entries:0,elims:0,bestPot:0,lastWager:0,lastQuote:null};
  try{ var s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&typeof s==="object") return Object.assign(d,s); }catch(e){}
  return d; } /* v3421 bracket depth state, old saves migrate by defaults */
 var S=load();
@@ -65,7 +65,8 @@ var css=[
 "#ps-card button:disabled{opacity:.4;cursor:default}",
 "#ps-card button:focus-visible{outline:3px solid #37e6ff;outline-offset:3px}",
 ".ps-ladder{display:flex;gap:6px;justify-content:center;margin:10px 0 2px;flex-wrap:wrap}",
-".ps-rung{border:1px solid #2a3342;border-radius:10px;padding:6px 10px;font-size:12px;font-weight:800;color:#9fb0c3}",
+".ps-rung{border:1px solid #2a3342;border-radius:10px;padding:6px 10px;font-size:12px;font-weight:800;color:#9fb0c3;display:inline-flex;align-items:center;gap:6px}",
+".ps-rung-img{width:16px;height:21px;object-fit:cover;object-position:top;border-radius:4px;flex:none}",
 ".ps-rung.on{border-color:#ff2ea6;color:#fff;background:rgba(255,46,166,.18);box-shadow:0 0 12px rgba(255,46,166,.5)}",
 ".ps-rung.done{border-color:#37d67a;color:#b6ffd2}",
 "@media(prefers-reduced-motion:reduce){body.ps-staging #ps-taunt{animation:none}}",
@@ -114,6 +115,12 @@ function paintTune(){
 function cardHTML(){
  var r=round(), bal=coins();
  var h='<div class="ps-h">🏁 CREW BRACKET</div>';
+ if(S.lastQuote&&S.lastQuote.line){
+  h+='<div class="ps-quote" style="display:flex;gap:9px;align-items:center;text-align:left;background:rgba(255,255,255,.9);color:#141414;border:2px solid '+(S.lastQuote.win?"#37d67a":"#e5484d")+';border-radius:13px;padding:7px 10px;margin:7px 0;box-shadow:3px 3px 0 rgba(0,0,0,.4)"><img src="'+esc(S.lastQuote.img||"")+'" alt="" style="width:38px;height:48px;object-fit:cover;object-position:top;border-radius:8px"><div style="font-weight:900;font-style:italic;font-size:13.5px;line-height:1.25">“'+esc(S.lastQuote.line)+'”<div style="font-style:normal;font-size:10.5px;letter-spacing:.07em;color:#444">— '+esc(S.lastQuote.driver)+' · '+esc(S.lastQuote.round||"")+(S.lastQuote.win?" · YOU TOOK IT":" · RIVAL TOOK IT")+'</div></div></div>';
+ }
+ if(S.active&&S.round>=2){
+  h+='<div class="ps-note" style="border:1px solid #ffd23f;border-radius:10px;padding:6px 9px;background:rgba(60,44,0,.35)"><b style="color:#ffd23f">👑 FINAL BOSS — RICKY “KING” VALDEZ.</b> Last rung, boss intensity: the King rolls out his king-spec hero car — the quickest machine in the club — and he does not stumble. Beat him and the bracket, the pot and the crown are yours.</div>';
+ }
  var th=r.theme||{}, ini=r.driver.split(" ").map(function(w){return w[0];}).join("").slice(0,2);
  var _sel=document.getElementById("drag-car"),_tid=_sel?_sel.value:"",_t=[0,0,0]; try{ if(window.__spoolTune&&_tid)_t=window.__spoolTune.get(_tid); }catch(e){}
  var _psi=18+_t[2]*2,_launch=5200+_t[1]*150;
@@ -122,7 +129,7 @@ function cardHTML(){
  '<div><div class="ps-dial"><span class="ps-dial-lab">LAUNCH RPM</span><span class="ps-dial-val">'+_launch+'</span><span class="ps-dial-sub">'+_psi+' PSI READY</span></div><div class="ps-note">🔧 TUNING<div class="ps-tunebar"><i style="width:'+Math.min(96,40+_psi*2)+'%"></i></div>Turbo '+_psi+' PSI · Gearing · Nitrous · Launch '+_launch+'<br>BOOST = MONEY</div></div></div>';
  h+='<div class="ps-vs">YOU vs '+esc(r.driver)+' · '+esc(r.crew)+' · '+esc(r.name)+' · NIGHT '+S.night+'</div>';
  h+='<div class="ps-ladder">'+ROUNDS.map(function(x,i){
-   return '<span class="ps-rung'+(S.active&&i===S.round?" on":(S.active&&i<S.round?" done":""))+'">'+esc(x.name)+"<br>"+esc(x.driver.split(" ")[0])+"</span>";
+   return '<span class="ps-rung'+(S.active&&i===S.round?" on":(S.active&&i<S.round?" done":""))+'" style="border-color:'+((x.theme&&x.theme.accent)||"#2a3342")+'"><img class="ps-rung-img" src="'+esc(x.img||"")+'" alt="">'+esc(x.name)+"<br>"+esc(x.driver.split(" ")[0])+"</span>";
  }).join("")+"</div>";
  h+='<div class="ps-note">🔍 <b>Scout — '+esc(r.driver)+':</b> '+esc(r.style)+'.<br>⚠️ '+esc(r.weak)+'.</div>'; /* v3421 rival personality behind the pink door, never on the strip */
  if(S.active){
@@ -161,7 +168,7 @@ function wireCard(card){
   b.addEventListener("click",function(){
    var w=+b.getAttribute("data-w");
    if(!STORE&&window.__spoolCoins&&!window.__spoolCoins.add(-w)) return;
-   S.active=true; S.round=0; S.wager=w; S.pot=STORE?100:w*2; S.last=""; S.entries=(S.entries||0)+1; S.lastWager=w; save();
+   S.active=true; S.round=0; S.wager=w; S.pot=STORE?100:w*2; S.last=""; S.lastQuote=null; S.entries=(S.entries||0)+1; S.lastWager=w; save();
    paintAll();
    var db=document.getElementById("drag-body");
    if(db) db.scrollIntoView({behavior:"smooth",block:"start"});
@@ -172,7 +179,31 @@ function wireCard(card){
   S.active=false; S.last="Walked away in the "+round().name+" — pot forfeited."; S.round=0; S.pot=0; save(); paintAll();
  });
 }
-function paintAll(){ document.body.classList.toggle("ps-active",!!S.active); paintBanner(); paintTune(); paintCard(); }
+function paintAll(){ document.body.classList.toggle("ps-active",!!S.active); paintBanner(); paintTune(); paintCard(); armBoss(); }
+
+/* v9837 FINAL BOSS (owner completeness pack): the last rung is Ricky
+   at boss intensity — for THE FINAL he rolls out the quickest real
+   machine in the club (his king-spec hero car, per his theme) via the
+   P2 rival setter. Armed once per final; cleared when the round ends. */
+var bossArmKey="";
+function bossCarId(){
+ try{
+  var P=window.__spoolPhys; if(!P||typeof CARS==="undefined") return null;
+  var best=null,bet=1e9;
+  for(var i=0;i<CARS.length;i++){ var c=CARS[i]; if(!c||c.monster) continue;
+   var m=P.machine(c.zero,c.top,c); if(m&&m.et<bet){ bet=m.et; best=c.id; } }
+  return best;
+ }catch(e){ return null; }
+}
+function armBoss(){
+ if(!(S.active&&S.round>=2)) { bossArmKey=""; return; }
+ var key="n"+(S.night||1)+"r"+S.round;
+ if(bossArmKey===key) return;
+ var id=bossCarId(); if(!id) return;
+ try{
+  if(window.__spoolP2&&window.__spoolP2.setRival(id)){ bossArmKey=key; }
+ }catch(e){}
+}
 
 /* staging detection for taunt bubble: race-live + drag button says stage/burnout */
 function stagingTick(){
@@ -192,7 +223,7 @@ function soon(){ if(raf) return; raf=requestAnimationFrame(function(){ raf=0;
  var tuple=(S.active?1:0)+"|"+(live?1:0)+"|"+lab+"|"+(document.body.getAttribute("data-arcade-screen")||"");
  if(tuple===__psTuple) return; __psTuple=tuple;
  stagingTick();
- if(document.body.getAttribute("data-arcade-screen")==="pink") paintCard();
+ if(document.body.getAttribute("data-arcade-screen")==="pink"){ paintCard(); armBoss(); }
 }); }
 if(window.MutationObserver) new MutationObserver(soon).observe(document.body,{attributes:true,attributeFilter:["class","data-arcade-screen"],childList:true,subtree:false});
 setInterval(function(){ if(S.active&&document.body.classList.contains("race-live")) soon(); },700); /* staging label poll only during an entered bracket race */
@@ -220,6 +251,7 @@ function hookFinish(){
   try{
    if(S.active&&run&&run.counts){
     var r=round();
+    S.lastQuote={driver:r.driver,img:r.img,round:r.name,line:run.win?String(r.winLine||"").replace(/^[^:]+:\s*“?/,"").replace(/”$/,""):String(r.loseLine||"").replace(/^[^:]+:\s*“?/,"").replace(/”$/,""),win:!!run.win};
     if(run.win){
      if(S.round>=2){
       var pay=S.pot+(STORE?100:S.wager*2);
@@ -228,6 +260,9 @@ function hookFinish(){
       S.last="🏆 BRACKET CHAMPION — beat "+r.driver+" and took "+pay+(STORE?" points":" coins")+"!";
       note+="<br>🏁 <b>CREW BRACKET CHAMPION!</b> You took the pot + <b>"+pay+(STORE?" points":" coins")+"</b>. LOUD! FAST! OBNOXIOUS!<br>"+esc(r.winLine);
       try{ if(window.__spoolArcade.chant) window.__spoolArcade.chant("win"); }catch(e){}
+      /* v9837 champion ending sequence (arcade-pack.js renders it) */
+      try{ window.__spoolChampion={pay:pay,driver:r.driver,line:r.winLine,titles:S.titles,ts:Date.now()};
+       window.dispatchEvent(new CustomEvent("spool:champion",{detail:window.__spoolChampion})); }catch(e){}
      } else {
       S.round+=1; S.pot+=STORE?100:S.wager*2;
       note+="<br>🏁 <b>"+esc(r.name)+" WON</b> — "+esc(r.driver)+" is beaten. Next: <b>"+esc(round().name)+" vs "+esc(round().driver)+"</b>, pot now "+S.pot+(STORE?" points":" coins")+".<br>"+esc(r.winLine);

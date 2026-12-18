@@ -1,0 +1,317 @@
+/* v9837 ONE-SCREEN MENU LAW (owner Dec 17, 2026 18:53-18:55 MST):
+   "Everything in menu needs to be 1 screen, no scrolling needed and
+   work in landscape and portrait mode" + the dedicated MENU HUB
+   refinement: home IS a hub screen — small logo, the six doors
+   (#jumpbar), coins/stats, music/sound toggles, HOW TO PLAY and
+   CREDITS entries — all visible at once. Sub-screens return to the
+   hub via MENU/BACK. Method: responsive compaction, never removal.
+   The global <header> leaves the menu flow (the hub carries its
+   essentials: .stats, #streak-bar, #recap and the install/mute/music
+   row are RELOCATED into #hub-sec below, ids and listeners intact);
+   header still renders in race-live / race-fs / race-result /
+   attract states exactly as before, so staging and results are
+   untouched. Race view, physics, saves, wheels: untouched. */
+(function(){"use strict";
+var css=[
+/* ---- chrome: slim nav, header out of menu flow ---- */
+"#arcade-nav{padding-top:4px!important;padding-bottom:4px!important}",
+"#arcade-nav button{min-height:42px!important;padding:5px 12px!important}",
+"body[data-arcade-screen]:not(.race-live):not(.race-fs):not(.race-result):not(.race-running):not(.attract-on) header{display:none!important}",
+/* ---- jumpbar = the six doors, compact in both orientations ---- */
+"#jumpbar{gap:6px!important;padding:6px 8px 2px!important}",
+"#jumpbar::before{font-size:11px!important;padding-top:2px!important;letter-spacing:.18em!important}",
+"#jumpbar a{min-height:46px!important;font-size:14px!important;padding:4px 6px!important}",
+"#jumpbar a.mode-race{min-height:52px!important;font-size:19px!important}",
+"@media(orientation:landscape) and (max-height:520px){#jumpbar{grid-template-columns:1.6fr 1fr 1fr 1fr 1fr 1fr!important;padding:4px 8px!important}#jumpbar::before{display:none!important}#jumpbar a{grid-column:auto!important;min-height:42px!important;font-size:11px!important;padding:3px 4px!important;white-space:normal!important;line-height:1.08!important;overflow:hidden}#jumpbar a.mode-race{grid-column:auto!important;min-height:42px!important;font-size:15px!important}}",
+/* ---- the hub panel: exactly one stage page ---- */
+"#hub-sec{display:flex!important;align-items:center;justify-content:center;padding:10px 12px!important;box-sizing:border-box}",
+".hub-in{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;width:100%;max-width:720px;text-align:center}",
+".hub-logo{width:min(320px,60vw);max-height:19dvh;object-fit:contain;display:block}",
+".hub-stats .stats{display:flex!important;gap:7px;flex-wrap:wrap;justify-content:center;margin:0!important}",
+".hub-stats .stat{background:rgba(16,22,38,.88);border:1px solid rgba(55,200,255,.35);border-radius:12px;padding:5px 13px;min-width:70px}",
+".hub-stats .stat b{display:block;font-size:19px;color:#f5b841;line-height:1.1}",
+".hub-stats .stat span{font-size:10.5px;color:#9fb0c3;letter-spacing:.04em}",
+".hub-bar2{width:100%;max-width:560px}",
+".hub-bar2 #streak-bar{margin:0!important}",
+".hub-bar2 #recap{margin-top:4px;font-size:12.5px}",
+".hub-row{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}",
+".hub-btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid #f5b841;background:rgba(20,16,4,.9);color:#ffd23f;font-weight:900;font-size:14px;letter-spacing:.05em;cursor:pointer;touch-action:manipulation}",
+".hub-btn:active{transform:scale(.96)}",
+".hub-toggles{display:inline-flex;gap:2px;align-items:center;background:rgba(10,14,26,.85);border:1px solid #232833;border-radius:12px;padding:0 6px}",
+".hub-toggles>div{display:flex;align-items:center;gap:2px}",
+".hub-hint{font-size:12px;color:#9fb0c3;max-width:520px;line-height:1.35}",
+"@media(orientation:landscape) and (max-height:520px){.hub-in{flex-direction:row;flex-wrap:wrap;gap:6px 14px}.hub-logo{width:210px;max-height:30dvh}.hub-hint{display:none}.hub-stats .stat{padding:3px 10px;min-width:60px}.hub-stats .stat b{font-size:16px}.hub-btn{min-height:40px;padding:6px 12px;font-size:13px}}",
+"@media(max-width:640px){#hub-sec{padding-right:78px!important}}",
+"@media(orientation:landscape) and (max-height:520px){.screen-page{padding-right:76px;box-sizing:border-box}}",
+/* ---- sub-screen bars + section type compaction ---- */
+".screen-bar{padding:4px!important}",
+".screen-back{min-height:44px!important;min-width:102px!important;font-size:15px!important;padding:6px 10px!important}",
+".screen-title{font-size:clamp(16px,2.4vw,21px)!important}",
+".screen-page .sec{padding-top:8px!important}",
+".screen-page .sec>h2{font-size:clamp(17px,3.2vw,23px)!important;margin:4px 0 8px!important}",
+/* ---- CREW BRACKET card: one screen, both orientations ---- */
+"#ps-card{padding:10px 12px!important;margin:0!important}",
+"#ps-card .ps-h{font-size:clamp(19px,4.4vw,25px)!important}",
+"#ps-card .ps-note{font-size:12px!important;margin:4px 0!important;line-height:1.35!important}",
+"#ps-card .ps-vs{margin:3px 0!important;font-size:14px!important}",
+"#ps-card .ps-ladder{margin:6px 0 2px!important}",
+"#ps-card .ps-rung{padding:4px 8px!important;font-size:11px!important}",
+"#ps-card .ps-row{margin-top:7px!important}",
+"#ps-card button{min-height:44px!important}",
+"#ps-card .ps-stage{margin:7px 0!important;gap:9px!important}",
+"@media(max-width:640px){#ps-card{padding-bottom:10px!important}#ps-card .ps-ladder,#ps-card .ps-note{padding-right:0!important}}",
+"@media(orientation:landscape) and (max-height:520px){#ps-card{padding:8px 10px!important}#ps-card .ps-stage{grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center!important}#ps-card .ps-portrait{width:58px!important;height:74px!important}#ps-card .ps-dial{width:70px!important;height:70px!important}#ps-card .ps-dial-val{font-size:18px!important}#ps-card .ps-bubble{font-size:13px!important;padding:6px 8px!important}#ps-card .ps-note{font-size:11px!important}#ps-card .ps-h{font-size:18px!important}}",
+/* ---- DAILY DROP: primary card leads, art capped on short screens ---- */
+"@media(orientation:landscape) and (max-height:520px){#drop-card img{max-height:24dvh!important;object-fit:cover!important}.screen-page .sec .card{padding:10px!important}}",
+/* ---- CLUBHOUSE: battle/quiz cards compact on short screens ---- */
+"@media(orientation:landscape) and (max-height:520px){.battle button,.battle .card{min-height:76px!important}.quiz-opt{min-height:44px!important}}",
+/* ---- PRIZE COUNTER: intro + coin cards compact on short screens ---- */
+"@media(orientation:landscape) and (max-height:520px){#insert-coin>p{font-size:12px!important;line-height:1.35!important;margin-bottom:8px!important}}",
+/* ---- GARAGE: showroom head compact on short screens ---- */
+"@media(orientation:landscape) and (max-height:520px){#garage-head{margin-bottom:4px!important}}"
+].join("\n");
+var st=document.createElement("style");st.id="fit-css";st.textContent=css;document.head.appendChild(st);
+
+/* ---- round 2: measured compaction (probe-v9837 geometry) ---- */
+var css2=[
+/* HUB: exact one stage page (height set in JS below) */
+"#hub-sec{box-sizing:border-box}",
+/* CREW BRACKET portrait: 3-column stage (portrait | taunt | dial) */
+"@media(max-width:640px){#ps-card .ps-stage{grid-template-columns:minmax(0,1.15fr) minmax(0,1.25fr) minmax(0,.75fr)!important;gap:8px!important;align-items:start!important}#ps-card .ps-stage>div:last-child{grid-column:auto!important}#ps-card .ps-portrait{width:76px!important;height:96px!important}#ps-card .ps-dial{width:64px!important;height:64px!important}#ps-card .ps-dial-val{font-size:17px!important}#ps-card .ps-bubble{font-size:13.5px!important;padding:8px 10px!important}#ps-card .ps-note{font-size:11.5px!important;line-height:1.32!important}}",
+/* CREW BRACKET short landscape: card becomes 2 columns — stage left, race data right */
+"@media(orientation:landscape) and (max-height:520px){#ps-card{display:grid!important;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);column-gap:14px;align-items:start}#ps-card .ps-h{grid-column:1/-1}#ps-card>.ps-stage{grid-column:1;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,.8fr)!important;gap:8px!important}#ps-card>.ps-quote{grid-column:1}#ps-card>.ps-vs,#ps-card>.ps-ladder,#ps-card>.ps-note,#ps-card>.ps-row{grid-column:2}#ps-card .ps-portrait{width:52px!important;height:66px!important}#ps-card .ps-dial{width:62px!important;height:62px!important}#ps-card .ps-dial-val{font-size:16px!important}#ps-card .ps-bubble{font-size:12px!important;padding:5px 7px!important}#ps-card .ps-note{font-size:11px!important;line-height:1.3!important}#ps-card .ps-scout{font-size:11px!important}}",
+/* DAILY DROP portrait: art capped, specs/story tightened — collect row lands on page 1 */
+"#drop-card img.cardart{max-height:205px!important;width:100%!important;object-fit:cover!important}",
+"#drop-card .cbody{padding:12px 14px!important}",
+"#drop-card .cname{font-size:26px!important;line-height:1.12!important}",
+"#drop-card .spec{padding:7px 9px!important}#drop-card .spec b{font-size:15.5px!important}",
+"#drop-card .story{font-size:13.5px!important;line-height:1.38!important;margin:8px 0!important}",
+"#drop-card .game{padding:10px!important;margin-top:10px!important}#drop-card .game .opt{min-height:44px!important}",
+/* DAILY DROP short landscape: art column left, card body in 2 columns right */
+"@media(orientation:landscape) and (max-height:520px){#screen-drop>h2{display:none!important}#drop-card{display:grid!important;grid-template-columns:minmax(0,32%) minmax(0,1fr);grid-template-rows:auto 1fr;padding:0!important;overflow:hidden}#drop-card img.cardart{grid-column:1;grid-row:1;max-height:168px!important;height:168px}#drop-card .band{grid-column:1;grid-row:2}#drop-card .cbody{grid-column:2;grid-row:1/span 2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;align-content:start;padding:10px 12px!important}#drop-card .cname{font-size:20px!important}#drop-card .cbody>.cname,#drop-card .cbody>.cyears,#drop-card .cbody>.setname,#drop-card .cbody>.specs{grid-column:1}#drop-card .cbody>p,#drop-card .cbody>.founding,#drop-card .cbody>.actions{grid-column:2}#drop-card .cbody>.game{grid-column:1/-1}#drop-card .story{font-size:12.5px!important}#drop-card .spec{padding:5px 7px!important}#drop-card .spec b{font-size:13.5px!important}}",
+/* GARAGE showroom: stage height capped so head + showroom share page 1 */
+"#sr-stage{height:205px!important}",
+"@media(orientation:landscape) and (max-height:520px){#screen-garage>h2{display:none!important}#sr-stage{height:104px!important}#sr-car{min-height:40px!important;margin:4px 0!important;padding:6px 10px!important}}",
+/* PRIZE COUNTER: intro copy tightened */
+"#insert-coin>p{font-size:13.5px!important;line-height:1.42!important}",
+"@media(orientation:landscape) and (max-height:520px){#insert-coin>h2{display:none!important}#insert-coin>p{font-size:12px!important;line-height:1.35!important}}",
+/* CLUBHOUSE: header row tightened on short screens */
+"@media(orientation:landscape) and (max-height:520px){#cy-card .cy-h{font-size:19px!important}#cy-card .cy-note{font-size:12px!important}}"
+].join("\n");
+var st2=document.createElement("style");st2.id="fit-css-2";st2.textContent=css2;document.head.appendChild(st2);
+
+/* ---- round 3: measured fixes (probe round 2) ---- */
+var css3=[
+/* section h2s are track-level siblings, not children of the secs:
+   hide the redundant one (the screen bar already names the door) on
+   short landscape screens to win back a full row */
+"@media(orientation:landscape) and (max-height:520px){body[data-arcade-screen=\"drop\"] .page-track>h2,body[data-arcade-screen=\"garage\"] .page-track>h2,body[data-arcade-screen=\"shop\"] .page-track>h2{display:none!important}}",
+/* CREW BRACKET short landscape: enter buttons become one full-width row under both columns */
+"@media(orientation:landscape) and (max-height:520px){#ps-card>.ps-row{grid-column:1/-1!important;display:flex!important;gap:8px!important}#ps-card>.ps-row button{flex:1 1 0;min-height:44px!important}#ps-card .ps-ladder{margin:4px 0!important}#ps-card>.ps-note{margin:3px 0!important}}",
+/* DAILY DROP portrait: auction options in one row — the break lands between question and answers */
+"#drop-card .game .opts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px!important}",
+"#drop-card .game .opt{padding:7px 5px!important;font-size:13px!important;text-align:center!important}",
+/* DAILY DROP short landscape: band hugs the art, card body tightened, game flips whole */
+"@media(orientation:landscape) and (max-height:520px){#drop-card{grid-template-rows:auto auto!important;align-content:start!important}#drop-card .story{font-size:12px!important;line-height:1.32!important}#drop-card .cbody>p{font-size:12px!important}#drop-card .founding{font-size:11px!important;padding:4px 7px!important}#drop-card .spec{padding:4px 6px!important}#drop-card .actions{margin-top:6px!important}}",
+/* GARAGE: final showroom stage caps */
+"#sr-stage{height:190px!important}",
+"@media(orientation:landscape) and (max-height:520px){#sr-stage{height:84px!important}}",
+/* CLUBHOUSE: jump chips compact (the chip row is cy-card's third child) */
+"#cy-card>div:nth-child(3){display:flex!important;flex-wrap:wrap;gap:5px!important;align-items:center}",
+"#cy-card>div:nth-child(3) button{min-height:38px!important;padding:5px 9px!important;font-size:11.5px!important}",
+"@media(orientation:landscape) and (max-height:520px){#cy-card>div:nth-child(3){flex-wrap:nowrap!important}#cy-card>div:nth-child(3) button{white-space:nowrap}}"
+].join("\n");
+var st3=document.createElement("style");st3.id="fit-css-3";st3.textContent=css3;document.head.appendChild(st3);
+
+/* ---- round 4: sec-id truth (probe-secs) + pink landscape endgame ---- */
+var css4=[
+/* the drop/garage secs carry no id: address them by data-screen */
+"@media(orientation:landscape) and (max-height:520px){[data-screen=\"drop\"]>h2,[data-screen=\"garage\"]>h2:first-of-type{display:none!important}}",
+/* CREW BRACKET short landscape: the screen bar duplicates the global
+   nav (MENU + CREW BRACKET crumb) — it leaves, the card takes the room */
+"@media(orientation:landscape) and (max-height:520px){body[data-arcade-screen=\"pink\"] .screen-bar{display:none!important}#ps-card{grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr)!important;row-gap:4px!important;padding:8px 10px!important}#ps-card>.ps-ladder{grid-column:1}#ps-card>.ps-note{font-size:10.5px!important;line-height:1.26!important}#ps-card .ps-stage{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,.85fr)!important}#ps-card .ps-portrait{width:48px!important;height:60px!important}#ps-card .ps-dial{width:56px!important;height:56px!important}#ps-card .ps-dial-val{font-size:15px!important}#ps-card .ps-tune-txt{font-size:10.5px!important;line-height:1.25!important}#ps-card .ps-tune-h{font-size:10px!important}#ps-card .ps-quote{padding:5px 8px!important;font-size:12px!important}#ps-card .ps-quote img{width:30px!important;height:38px!important}}",
+/* DAILY DROP short landscape: final squeeze so the collect row lands on page 1 */
+"@media(orientation:landscape) and (max-height:520px){#drop-card .cbody{padding:8px 10px!important}#drop-card .cname{font-size:18px!important}#drop-card .cyears{font-size:12px!important}#drop-card .setname{font-size:11px!important;padding:2px 7px!important}#drop-card .specs{gap:5px!important;margin-top:6px!important}#drop-card .game{padding:8px!important}#drop-card .game h3{font-size:14px!important;margin:0 0 4px!important}#drop-card .game p{font-size:12px!important;margin:0 0 6px!important}}"
+].join("\n");
+var st4=document.createElement("style");st4.id="fit-css-4";st4.textContent=css4;document.head.appendChild(st4);
+
+/* ---- round 5: short-landscape endgame (probe round 4) ---- */
+var css5=[
+/* drop + garage bars duplicate the global nav too — out in short landscape */
+"@media(orientation:landscape) and (max-height:520px){body[data-arcade-screen=\"drop\"] .screen-bar,body[data-arcade-screen=\"garage\"] .screen-bar,body[data-arcade-screen=\"games\"] .screen-bar,body[data-arcade-screen=\"quiz\"] .screen-bar,body[data-arcade-screen=\"showdown\"] .screen-bar,body[data-arcade-screen=\"streak\"] .screen-bar,body[data-arcade-screen=\"battle\"] .screen-bar{display:none!important}}",
+/* bracket card: a breath of zoom finishes the landscape fit */
+"@media(orientation:landscape) and (max-height:520px){#ps-card{zoom:.88}}",
+/* drop card body: balanced two-column flow, auction game spans full width */
+"@media(orientation:landscape) and (max-height:520px){#drop-card .cbody{display:block!important;columns:2;column-gap:14px;padding:8px 10px!important}#drop-card .cbody>.game{column-span:all}#drop-card .cbody>*{break-inside:avoid}#drop-card .cbody>.story,#drop-card .cbody>p{break-inside:auto}#drop-card img.cardart{max-height:150px!important;height:150px}#drop-card .story{font-size:11.5px!important}#drop-card .specs{margin-top:6px!important}#drop-card .band{align-self:start!important}#drop-card .spec span{white-space:nowrap;font-size:9.5px!important;letter-spacing:0!important}}"
+].join("\n");
+var st5=document.createElement("style");st5.id="fit-css-5";st5.textContent=css5;document.head.appendChild(st5);
+
+/* ---- round 6: BEAT THE CREW trio strip on the hub (owner poster
+   target, Dec 17, 2026 19:34 MST) — the poster's composition in live
+   elements: arrow banner, three tall neon-framed crew cards in
+   magenta/cyan/gold, poster name styling (RICKY = KING VALDEZ, his
+   boss title). The strip is the bracket's front door. ---- */
+var css6=[
+".hub-crew{width:100%;max-width:560px;cursor:pointer;touch-action:manipulation}",
+".hub-crew-banner{display:inline-block;background:linear-gradient(90deg,#ff1e8a,#ff5eae);color:#141414;font-weight:900;font-style:italic;letter-spacing:.1em;font-size:12.5px;padding:3px 18px;clip-path:polygon(4% 0,96% 0,100% 50%,96% 100%,4% 100%,0 50%);margin-bottom:6px}",
+".hub-crew-cards{display:flex;gap:7px;justify-content:center}",
+".hub-cc{position:relative;flex:1;max-width:172px;border:2.5px solid var(--cc);border-radius:10px;overflow:hidden;box-shadow:0 0 13px var(--cc);background:#0b0e17}",
+".hub-cc img{width:100%;height:104px;object-fit:cover;object-position:top;display:block}",
+".hub-cc-name{position:absolute;left:0;right:0;bottom:0;padding:9px 6px 4px;background:linear-gradient(180deg,transparent,rgba(3,4,9,.88) 55%);text-align:left;line-height:1}",
+".hub-cc-name b{display:block;font-size:19px;font-style:italic;letter-spacing:.02em;text-shadow:0 2px 0 #000}",
+".hub-cc-name span{display:block;font-size:9.5px;font-weight:800;color:#fff;letter-spacing:.06em;margin-top:1px}",
+".hub-crew:active .hub-cc{transform:scale(.985)}",
+"@media(orientation:landscape) and (max-height:520px){.hub-crew{max-width:640px}.hub-crew-banner{font-size:11px;padding:2px 14px;margin-bottom:4px}.hub-cc img{height:52px;object-position:center 18%}.hub-cc-name b{font-size:14px}.hub-cc-name span{font-size:8px}}"
+].join("\n");
+var st6=document.createElement("style");st6.id="fit-css-6";st6.textContent=css6;document.head.appendChild(st6);
+document.addEventListener("click",function(e){
+ var t=e.target&&e.target.closest?e.target.closest("#hub-crew"):null;
+ if(t&&window.__spoolScreen) window.__spoolScreen("pink",true);
+});
+document.addEventListener("keydown",function(e){
+ if((e.key==="Enter"||e.key===" ")&&document.activeElement&&document.activeElement.id==="hub-crew"){ e.preventDefault(); if(window.__spoolScreen) window.__spoolScreen("pink",true); }
+});
+
+/* ---- round 7: SIDE GAMES one-screen law (owner Dec 17, 2026
+   19:48 MST: "The quiz trio should be 1 screen"). The trio + the
+   Head-to-Head moved out of the clubhouse flow into their own
+   screens behind a SIDE GAMES hub; each play surface is compacted
+   to fit the stage in both orientations — question, options and
+   score/progress all visible at once, no scrolling. ---- */
+var css7=[
+".sg-list{display:flex;flex-direction:column;gap:9px}",
+".sg-row{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:linear-gradient(160deg,rgba(23,30,52,.96),rgba(9,12,24,.97));border:1.5px solid #2a3342;border-radius:14px;padding:12px 15px;cursor:pointer;touch-action:manipulation;width:100%}",
+".sg-row b{font-size:17.5px;font-style:italic;letter-spacing:.02em;color:#fff}",
+".sg-row span{font-size:12.5px;color:#9fb0c3;font-weight:700}",
+".sg-row:active{transform:scale(.99)}",
+"[data-screen=games] .gnote{margin-top:10px}",
+/* quiz + showdown: options compact; landscape = 2-col grid */
+"[data-screen=quiz] .card>div,[data-screen=showdown] .card>div{padding:12px 14px!important}",
+"[data-screen=streak] .card>div{padding:12px 14px!important}",
+"[data-screen=streak] #pricestreak-body>p{font-size:13px!important;line-height:1.4}",
+"[data-screen=streak] #pricestreak-body img{height:118px;object-fit:cover}",
+"[data-screen=battle] .vs{margin-top:8px}",
+"@media(orientation:landscape) and (max-height:520px){",
+".sg-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}",
+".sg-row{padding:9px 12px}.sg-row b{font-size:15.5px}.sg-row span{font-size:11.5px}",
+"[data-screen=games] .gnote{margin-top:7px;font-size:12px}",
+"[data-screen=quiz] .card>div,[data-screen=showdown] .card>div,[data-screen=streak] .card>div{padding:9px 12px!important}",
+"[data-screen=quiz] #quiz-body>p,[data-screen=showdown] #showdown-body>p{font-size:14.5px!important;margin-bottom:7px!important}",
+"[data-screen=quiz] .opts,[data-screen=showdown] .opts{display:grid!important;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}",
+"[data-screen=quiz] .quiz-opt,[data-screen=showdown] .sd-opt{min-height:46px!important;font-size:14px;padding:6px 9px}",
+"[data-screen=quiz] .gnote,[data-screen=showdown] .gnote{margin-top:7px;font-size:12.5px}",
+"[data-screen=streak] #pricestreak-body>p{font-size:12px!important;line-height:1.35}",
+"[data-screen=streak] #pricestreak-body img{height:54px}",
+"[data-screen=streak] .btn-collect{padding-top:8px!important;padding-bottom:8px!important}",
+"[data-screen=battle] .battle button,[data-screen=battle] .battle .card{min-height:86px!important}",
+"}"
+].join("\n");
+var st7=document.createElement("style");st7.id="fit-css-7";st7.textContent=css7;document.head.appendChild(st7);
+document.addEventListener("click",function(e){
+ var t=e.target&&e.target.closest?e.target.closest("[data-game]"):null;
+ if(t&&window.__spoolScreen) window.__spoolScreen(t.getAttribute("data-game"),true);
+});
+
+/* ---- round 8: HUB DOORS + page chrome (owner menu architecture,
+   Dec 17, 2026 19:54 MST). The hub carries the six doors as big
+   cards (portrait 2x3, landscape 3x2) under the logo; the old
+   jumpbar strip retires (the hub IS the door page now). Every page
+   keeps the same chrome: BACK top-left (global pill), page title
+   (nav crumb), and a live COINS chip in the nav bar. ---- */
+var css8=[
+"#jumpbar{display:none!important}",
+".hub-doors{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:560px}",
+".hub-door{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;background:linear-gradient(160deg,rgba(23,30,52,.96),rgba(9,12,24,.97));border:1.5px solid #2a3342;border-radius:14px;padding:11px 13px;cursor:pointer;touch-action:manipulation}",
+".hub-door b{font-size:15.5px;font-style:italic;letter-spacing:.02em;color:#fff;white-space:nowrap}",
+".hub-door span{font-size:11px;color:#9fb0c3;font-weight:700}",
+".hub-door:active{transform:scale(.98)}",
+".hub-door[data-door=race]{border-color:#ff1e8a;box-shadow:0 0 12px rgba(255,30,138,.35)}",
+"#fit-coins{margin-left:8px;font-weight:900;font-style:italic;color:#f5b841;font-size:13.5px;white-space:nowrap;letter-spacing:.03em}",
+"@media(orientation:landscape) and (max-height:520px){.hub-doors{grid-template-columns:1fr 1fr 1fr;max-width:680px;gap:7px}.hub-door{padding:7px 11px}.hub-door b{font-size:14.5px}.hub-door span{font-size:10px}.hub-crew-banner{display:none}.hub-logo{max-height:24dvh!important}}"
+].join("\n");
+var st8=document.createElement("style");st8.id="fit-css-8";st8.textContent=css8;document.head.appendChild(st8);
+document.addEventListener("click",function(e){
+ var t=e.target&&e.target.closest?e.target.closest(".hub-door"):null;
+ if(!t)return;
+ var d=t.getAttribute("data-door");
+ if(d==="race"){ var db=document.getElementById("drag-body"); if(db)db.scrollIntoView(); }
+ else if(window.__spoolScreen) window.__spoolScreen(d,true);
+});
+/* ---- round 9: RACE-VIEW LAW (owner Dec 17, 2026 19:59 MST, from
+   his own race video): "Nothing should ever block views of the
+   race, the drag strip is open view." During staging/racing the
+   floating BACK pill leaves the strip; the EXIT RACE pill is gone
+   entirely (the popout it served no longer exists). Exiting a race
+   happens on the full-screen results page (REMATCH / CHANGE CAR /
+   MENU) — BACK returns the moment the pass ends (race-result).
+   Lane cards (ET/MPH) and the bottom control deck stay: they are
+   the frame, not the view. ---- */
+var css9=[
+"body.race-live #global-back{display:none!important}",
+"html body.race-fs #drag-body>#fs-exit,html body #fs-exit{display:none!important}"
+].join("\n");
+var st9=document.createElement("style");st9.id="fit-css-9";st9.textContent=css9;document.head.appendChild(st9);
+setInterval(function(){ var fx=document.getElementById("fs-exit"); if(fx) fx.style.setProperty("display","none","important"); },700);
+
+(function coinsChip(){
+ function build(){
+  var nav=document.getElementById("arcade-nav");
+  if(!nav||document.getElementById("fit-coins"))return;
+  var s=document.createElement("span");s.id="fit-coins";s.textContent="🪙 0";
+  nav.appendChild(s);
+ }
+ function sync(){
+  build();
+  var el=document.getElementById("fit-coins");if(!el)return;
+  try{ var c=JSON.parse(localStorage.getItem("spoolclub_coins")||"{}"); el.textContent="🪙 "+(c.bal||0); }catch(e){}
+ }
+ sync(); setInterval(sync,900);
+})();
+
+/* ---- hub sizing: the hub panel is exactly one stage page tall ---- */
+function sizeHub(){
+ var stg=document.getElementById("screen-stage"), hub=document.getElementById("hub-sec");
+ if(stg&&hub&&stg.clientHeight>0) hub.style.height=stg.clientHeight+"px";
+}
+window.addEventListener("resize",sizeHub);
+window.addEventListener("orientationchange",function(){ setTimeout(sizeHub,120); setTimeout(sizeHub,450); });
+
+/* ---- relocate header essentials into the hub (ids/listeners intact) ---- */
+function move(el,host){ if(el&&host&&el.parentNode!==host) host.appendChild(el); }
+function build(){
+ var hub=document.getElementById("hub-sec"); if(!hub) return;
+ var header=document.querySelector("header");
+ var stats=header?header.querySelector(".stats"):null;
+ move(stats,document.getElementById("hub-stats"));
+ var bar2=document.getElementById("hub-bar2");
+ move(document.getElementById("streak-bar"),bar2);
+ move(document.getElementById("recap"),bar2);
+ var mute=document.getElementById("mute-btn");
+ var tgl=document.getElementById("hub-toggles");
+ if(mute&&tgl){
+  var row=mute.parentNode; /* the install/mute row div (music btn joins it) */
+  if(row&&row.tagName==="DIV") move(row,tgl);
+ }
+}
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",build); else build();
+setTimeout(build,600); setTimeout(build,1800); /* music btn arrives async */
+setTimeout(sizeHub,350); setTimeout(sizeHub,1100); setTimeout(sizeHub,2400);
+
+/* ---- hub is the anchor: arriving home lands on hub page 1 ---- */
+function hubTop(){
+ var hub=document.getElementById("hub-sec"); if(!hub) return;
+ try{ hub.scrollIntoView({block:"start"}); }catch(e){ try{ hub.scrollIntoView(); }catch(_){} }
+}
+var lastScr=document.body.getAttribute("data-arcade-screen")||"home";
+new MutationObserver(function(){
+ var now=document.body.getAttribute("data-arcade-screen")||"home";
+ sizeHub();
+ if(now==="home"&&lastScr!=="home"){ setTimeout(hubTop,60); }
+ lastScr=now;
+}).observe(document.body,{attributes:true,attributeFilter:["data-arcade-screen"]});
+document.addEventListener("click",function(e){
+ var t=e.target&&e.target.closest?e.target.closest("#nav-home"):null;
+ if(t&&(document.body.getAttribute("data-arcade-screen")||"home")==="home") setTimeout(hubTop,60);
+});
+window.__spoolFit={version:9837,hubTop:hubTop};
+})();

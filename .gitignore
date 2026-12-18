@@ -3,3 +3,4 @@ PACK-NOTES.md
 media-generation-*.mp4
 icons/*.json
 .thumbnails/
+marketing/.tools/node_modules/
