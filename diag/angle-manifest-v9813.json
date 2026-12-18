@@ -1,0 +1,778 @@
+{
+ "biturbo": {
+  "w": 1400,
+  "h": 410,
+  "f": "art/angle/biturbo-f.webp",
+  "r": "art/angle/biturbo-r.webp",
+  "fKB": 65,
+  "rKB": 65
+ },
+ "gto288": {
+  "w": 1400,
+  "h": 392,
+  "f": "art/angle/gto288-f.webp",
+  "r": "art/angle/gto288-r.webp",
+  "fKB": 73,
+  "rKB": 75
+ },
+ "p959": {
+  "w": 1400,
+  "h": 424,
+  "f": "art/angle/p959-f.webp",
+  "r": "art/angle/p959-r.webp",
+  "fKB": 67,
+  "rKB": 67
+ },
+ "f40": {
+  "w": 1400,
+  "h": 361,
+  "f": "art/angle/f40-f.webp",
+  "r": "art/angle/f40-r.webp",
+  "fKB": 67,
+  "rKB": 68
+ },
+ "callaway": {
+  "w": 1400,
+  "h": 385,
+  "f": "art/angle/callaway-f.webp",
+  "r": "art/angle/callaway-r.webp",
+  "fKB": 58,
+  "rKB": 59
+ },
+ "xj220": {
+  "w": 1400,
+  "h": 348,
+  "f": "art/angle/xj220-f.webp",
+  "r": "art/angle/xj220-r.webp",
+  "fKB": 65,
+  "rKB": 65
+ },
+ "r32": {
+  "w": 1400,
+  "h": 419,
+  "f": "art/angle/r32-f.webp",
+  "r": "art/angle/r32-r.webp",
+  "fKB": 71,
+  "rKB": 71
+ },
+ "r33": {
+  "w": 1400,
+  "h": 423,
+  "f": "art/angle/r33-f.webp",
+  "r": "art/angle/r33-r.webp",
+  "fKB": 63,
+  "rKB": 64
+ },
+ "r34": {
+  "w": 1400,
+  "h": 409,
+  "f": "art/angle/r34-f.webp",
+  "r": "art/angle/r34-r.webp",
+  "fKB": 77,
+  "rKB": 78
+ },
+ "supra": {
+  "w": 1400,
+  "h": 415,
+  "f": "art/angle/supra-f.webp",
+  "r": "art/angle/supra-r.webp",
+  "fKB": 71,
+  "rKB": 72
+ },
+ "rx7": {
+  "w": 1400,
+  "h": 404,
+  "f": "art/angle/rx7-f.webp",
+  "r": "art/angle/rx7-r.webp",
+  "fKB": 68,
+  "rKB": 70
+ },
+ "z32": {
+  "w": 1400,
+  "h": 413,
+  "f": "art/angle/z32-f.webp",
+  "r": "art/angle/z32-r.webp",
+  "fKB": 74,
+  "rKB": 74
+ },
+ "gto3000": {
+  "w": 1400,
+  "h": 404,
+  "f": "art/angle/gto3000-f.webp",
+  "r": "art/angle/gto3000-r.webp",
+  "fKB": 59,
+  "rKB": 60
+ },
+ "p993": {
+  "w": 1400,
+  "h": 438,
+  "f": "art/angle/p993-f.webp",
+  "r": "art/angle/p993-r.webp",
+  "fKB": 66,
+  "rKB": 69
+ },
+ "p996": {
+  "w": 1400,
+  "h": 428,
+  "f": "art/angle/p996-f.webp",
+  "r": "art/angle/p996-r.webp",
+  "fKB": 70,
+  "rKB": 73
+ },
+ "f488": {
+  "w": 1400,
+  "h": 388,
+  "f": "art/angle/f488-f.webp",
+  "r": "art/angle/f488-r.webp",
+  "fKB": 72,
+  "rKB": 74
+ },
+ "amggt": {
+  "w": 1400,
+  "h": 417,
+  "f": "art/angle/amggt-f.webp",
+  "r": "art/angle/amggt-r.webp",
+  "fKB": 76,
+  "rKB": 76
+ },
+ "rs6": {
+  "w": 1400,
+  "h": 434,
+  "f": "art/angle/rs6-f.webp",
+  "r": "art/angle/rs6-r.webp",
+  "fKB": 82,
+  "rKB": 81
+ },
+ "m4": {
+  "w": 1400,
+  "h": 431,
+  "f": "art/angle/m4-f.webp",
+  "r": "art/angle/m4-r.webp",
+  "fKB": 76,
+  "rKB": 77
+ },
+ "bentley": {
+  "w": 1400,
+  "h": 420,
+  "f": "art/angle/bentley-f.webp",
+  "r": "art/angle/bentley-r.webp",
+  "fKB": 74,
+  "rKB": 74
+ },
+ "r35": {
+  "w": 1400,
+  "h": 426,
+  "f": "art/angle/r35-f.webp",
+  "r": "art/angle/r35-r.webp",
+  "fKB": 78,
+  "rKB": 80
+ },
+ "turbos992": {
+  "w": 1400,
+  "h": 430,
+  "f": "art/angle/turbos992-f.webp",
+  "r": "art/angle/turbos992-r.webp",
+  "fKB": 71,
+  "rKB": 72
+ },
+ "m720": {
+  "w": 1400,
+  "h": 407,
+  "f": "art/angle/m720-f.webp",
+  "r": "art/angle/m720-r.webp",
+  "fKB": 80,
+  "rKB": 82
+ },
+ "fordgt": {
+  "w": 1400,
+  "h": 360,
+  "f": "art/angle/fordgt-f.webp",
+  "r": "art/angle/fordgt-r.webp",
+  "fKB": 67,
+  "rKB": 70
+ },
+ "zr1": {
+  "w": 1400,
+  "h": 375,
+  "f": "art/angle/zr1-f.webp",
+  "r": "art/angle/zr1-r.webp",
+  "fKB": 72,
+  "rKB": 76
+ },
+ "nissanz": {
+  "w": 1400,
+  "h": 440,
+  "f": "art/angle/nissanz-f.webp",
+  "r": "art/angle/nissanz-r.webp",
+  "fKB": 80,
+  "rKB": 81
+ },
+ "raptor": {
+  "w": 1400,
+  "h": 499,
+  "f": "art/angle/raptor-f.webp",
+  "r": "art/angle/raptor-r.webp",
+  "fKB": 80,
+  "rKB": 80
+ },
+ "sf90": {
+  "w": 1400,
+  "h": 375,
+  "f": "art/angle/sf90-f.webp",
+  "r": "art/angle/sf90-r.webp",
+  "fKB": 69,
+  "rKB": 70
+ },
+ "m5g90": {
+  "w": 1400,
+  "h": 429,
+  "f": "art/angle/m5g90-f.webp",
+  "r": "art/angle/m5g90-r.webp",
+  "fKB": 63,
+  "rKB": 64
+ },
+ "p1": {
+  "w": 1400,
+  "h": 383,
+  "f": "art/angle/p1-f.webp",
+  "r": "art/angle/p1-r.webp",
+  "fKB": 80,
+  "rKB": 83
+ },
+ "cosmo": {
+  "w": 1400,
+  "h": 384,
+  "f": "art/angle/cosmo-f.webp",
+  "r": "art/angle/cosmo-r.webp",
+  "fKB": 61,
+  "rKB": 62
+ },
+ "stagea": {
+  "w": 1400,
+  "h": 429,
+  "f": "art/angle/stagea-f.webp",
+  "r": "art/angle/stagea-r.webp",
+  "fKB": 77,
+  "rKB": 79
+ },
+ "legacyb4": {
+  "w": 1400,
+  "h": 438,
+  "f": "art/angle/legacyb4-f.webp",
+  "r": "art/angle/legacyb4-r.webp",
+  "fKB": 69,
+  "rKB": 70
+ },
+ "alpina": {
+  "w": 1400,
+  "h": 438,
+  "f": "art/angle/alpina-f.webp",
+  "r": "art/angle/alpina-r.webp",
+  "fKB": 70,
+  "rKB": 69
+ },
+ "vector": {
+  "w": 1400,
+  "h": 356,
+  "f": "art/angle/vector-f.webp",
+  "r": "art/angle/vector-r.webp",
+  "fKB": 73,
+  "rKB": 74
+ },
+ "soarer": {
+  "w": 1400,
+  "h": 419,
+  "f": "art/angle/soarer-f.webp",
+  "r": "art/angle/soarer-r.webp",
+  "fKB": 73,
+  "rKB": 74
+ },
+ "sl65": {
+  "w": 1400,
+  "h": 417,
+  "f": "art/angle/sl65-f.webp",
+  "r": "art/angle/sl65-r.webp",
+  "fKB": 83,
+  "rKB": 84
+ },
+ "f8": {
+  "w": 1400,
+  "h": 384,
+  "f": "art/angle/f8-f.webp",
+  "r": "art/angle/f8-r.webp",
+  "fKB": 72,
+  "rKB": 75
+ },
+ "mc20": {
+  "w": 1400,
+  "h": 391,
+  "f": "art/angle/mc20-f.webp",
+  "r": "art/angle/mc20-r.webp",
+  "fKB": 63,
+  "rKB": 64
+ },
+ "giulia": {
+  "w": 1400,
+  "h": 448,
+  "f": "art/angle/giulia-f.webp",
+  "r": "art/angle/giulia-r.webp",
+  "fKB": 74,
+  "rKB": 75
+ },
+ "dbs": {
+  "w": 1400,
+  "h": 416,
+  "f": "art/angle/dbs-f.webp",
+  "r": "art/angle/dbs-r.webp",
+  "fKB": 124,
+  "rKB": 127
+ },
+ "p997": {
+  "w": 1400,
+  "h": 424,
+  "f": "art/angle/p997-f.webp",
+  "r": "art/angle/p997-r.webp",
+  "fKB": 79,
+  "rKB": 80
+ },
+ "s8": {
+  "w": 1400,
+  "h": 407,
+  "f": "art/angle/s8-f.webp",
+  "r": "art/angle/s8-r.webp",
+  "fKB": 66,
+  "rKB": 67
+ },
+ "jesko": {
+  "w": 1400,
+  "h": 398,
+  "f": "art/angle/jesko-f.webp",
+  "r": "art/angle/jesko-r.webp",
+  "fKB": 98,
+  "rKB": 101
+ },
+ "venomf5": {
+  "w": 1400,
+  "h": 370,
+  "f": "art/angle/venomf5-f.webp",
+  "r": "art/angle/venomf5-r.webp",
+  "fKB": 81,
+  "rKB": 83
+ },
+ "wagoneer": {
+  "w": 1400,
+  "h": 525,
+  "f": "art/angle/wagoneer-f.webp",
+  "r": "art/angle/wagoneer-r.webp",
+  "fKB": 78,
+  "rKB": 81
+ },
+ "ct6v": {
+  "w": 1400,
+  "h": 409,
+  "f": "art/angle/ct6v-f.webp",
+  "r": "art/angle/ct6v-r.webp",
+  "fKB": 64,
+  "rKB": 65
+ },
+ "sho": {
+  "w": 1400,
+  "h": 434,
+  "f": "art/angle/sho-f.webp",
+  "r": "art/angle/sho-r.webp",
+  "fKB": 67,
+  "rKB": 68
+ },
+ "skyline2027": {
+  "w": 1400,
+  "h": 407,
+  "f": "art/angle/skyline2027-f.webp",
+  "r": "art/angle/skyline2027-r.webp",
+  "fKB": 71,
+  "rKB": 72
+ },
+ "saleens7tt": {
+  "w": 1400,
+  "h": 352,
+  "f": "art/angle/saleens7tt-f.webp",
+  "r": "art/angle/saleens7tt-r.webp",
+  "fKB": 68,
+  "rKB": 70
+ },
+ "zr1xv4e": {
+  "w": 1400,
+  "h": 341,
+  "f": "art/angle/zr1xv4e-f.webp",
+  "r": "art/angle/zr1xv4e-r.webp",
+  "fKB": 98,
+  "rKB": 99
+ },
+ "jeskov4e": {
+  "w": 1400,
+  "h": 336,
+  "f": "art/angle/jeskov4e-f.webp",
+  "r": "art/angle/jeskov4e-r.webp",
+  "fKB": 83,
+  "rKB": 89
+ },
+ "hazardcrx": {
+  "w": 1400,
+  "h": 437,
+  "f": "art/angle/hazardcrx-f.webp",
+  "r": "art/angle/hazardcrx-r.webp",
+  "fKB": 100,
+  "rKB": 101
+ },
+ "phantom": {
+  "w": 1400,
+  "h": 321,
+  "f": "art/angle/phantom-f.webp",
+  "r": "art/angle/phantom-r.webp",
+  "fKB": 74,
+  "rKB": 73
+ },
+ "crxdrag": {
+  "w": 1400,
+  "h": 434,
+  "f": "art/angle/crxdrag-f.webp",
+  "r": "art/angle/crxdrag-r.webp",
+  "fKB": 145,
+  "rKB": 152
+ },
+ "stormarc": {
+  "w": 1400,
+  "h": 332,
+  "f": "art/angle/stormarc-f.webp",
+  "r": "art/angle/stormarc-r.webp",
+  "fKB": 108,
+  "rKB": 107
+ },
+ "carbonwraith": {
+  "w": 1400,
+  "h": 330,
+  "f": "art/angle/carbonwraith-f.webp",
+  "r": "art/angle/carbonwraith-r.webp",
+  "fKB": 98,
+  "rKB": 99
+ },
+ "nightforge": {
+  "w": 1400,
+  "h": 355,
+  "f": "art/angle/nightforge-f.webp",
+  "r": "art/angle/nightforge-r.webp",
+  "fKB": 91,
+  "rKB": 94
+ },
+ "bandit1216": {
+  "w": 1400,
+  "h": 747,
+  "f": "art/angle/bandit1216-f.webp",
+  "r": "art/angle/bandit1216-r.webp",
+  "fKB": 216,
+  "rKB": 215
+ },
+ "salvanoscbx": {
+  "w": 1400,
+  "h": 664,
+  "f": "art/angle/salvanoscbx-f.webp",
+  "r": "art/angle/salvanoscbx-r.webp",
+  "fKB": 190,
+  "rKB": 191
+ },
+ "hassserafini": {
+  "w": 1400,
+  "h": 645,
+  "f": "art/angle/hassserafini-f.webp",
+  "r": "art/angle/hassserafini-r.webp",
+  "fKB": 201,
+  "rKB": 197
+ },
+ "lightningbolt": {
+  "w": 1400,
+  "h": 319,
+  "f": "art/angle/lightningbolt-f.webp",
+  "r": "art/angle/lightningbolt-r.webp",
+  "fKB": 60,
+  "rKB": 60
+ },
+ "ackattack": {
+  "w": 1400,
+  "h": 317,
+  "f": "art/angle/ackattack-f.webp",
+  "r": "art/angle/ackattack-r.webp",
+  "fKB": 56,
+  "rKB": 61
+ },
+ "twinfang": {
+  "w": 1400,
+  "h": 569,
+  "f": "art/angle/twinfang-f.webp",
+  "r": "art/angle/twinfang-r.webp",
+  "fKB": 188,
+  "rKB": 189
+ },
+ "podroller": {
+  "w": 1400,
+  "h": 608,
+  "f": "art/angle/podroller-f.webp",
+  "r": "art/angle/podroller-r.webp",
+  "fKB": 192,
+  "rKB": 193
+ },
+ "crimsoncapsule": {
+  "w": 1400,
+  "h": 559,
+  "f": "art/angle/crimsoncapsule-f.webp",
+  "r": "art/angle/crimsoncapsule-r.webp",
+  "fKB": 155,
+  "rKB": 153
+ },
+ "lumentrail": {
+  "w": 1400,
+  "h": 570,
+  "f": "art/angle/lumentrail-f.webp",
+  "r": "art/angle/lumentrail-r.webp",
+  "fKB": 151,
+  "rKB": 152
+ },
+ "sonicpursuit": {
+  "w": 1400,
+  "h": 786,
+  "f": "art/angle/sonicpursuit-f.webp",
+  "r": "art/angle/sonicpursuit-r.webp",
+  "fKB": 275,
+  "rKB": 275
+ },
+ "dunereins": {
+  "w": 1400,
+  "h": 588,
+  "f": "art/angle/dunereins-f.webp",
+  "r": "art/angle/dunereins-r.webp",
+  "fKB": 211,
+  "rKB": 211
+ },
+ "saltreins": {
+  "w": 1400,
+  "h": 596,
+  "f": "art/angle/saltreins-f.webp",
+  "r": "art/angle/saltreins-r.webp",
+  "fKB": 258,
+  "rKB": 259
+ },
+ "floatfang": {
+  "w": 1400,
+  "h": 452,
+  "f": "art/angle/floatfang-f.webp",
+  "r": "art/angle/floatfang-r.webp",
+  "fKB": 124,
+  "rKB": 129
+ },
+ "driftfang": {
+  "w": 1400,
+  "h": 361,
+  "f": "art/angle/driftfang-f.webp",
+  "r": "art/angle/driftfang-r.webp",
+  "fKB": 94,
+  "rKB": 105
+ },
+ "stackrig": {
+  "w": 1400,
+  "h": 625,
+  "f": "art/angle/stackrig-f.webp",
+  "r": "art/angle/stackrig-r.webp",
+  "fKB": 172,
+  "rKB": 174
+ },
+ "chromerig": {
+  "w": 1400,
+  "h": 644,
+  "f": "art/angle/chromerig-f.webp",
+  "r": "art/angle/chromerig-r.webp",
+  "fKB": 163,
+  "rKB": 169
+ },
+ "nightscanner": {
+  "w": 1400,
+  "h": 352,
+  "f": "art/angle/nightscanner-f.webp",
+  "r": "art/angle/nightscanner-r.webp",
+  "fKB": 68,
+  "rKB": 65
+ },
+ "dawnscanner": {
+  "w": 1400,
+  "h": 353,
+  "f": "art/angle/dawnscanner-f.webp",
+  "r": "art/angle/dawnscanner-r.webp",
+  "fKB": 74,
+  "rKB": 72
+ },
+ "superkart": {
+  "w": 1400,
+  "h": 424,
+  "f": "art/angle/superkart-f.webp",
+  "r": "art/angle/superkart-r.webp",
+  "fKB": 133,
+  "rKB": 134
+ },
+ "blendzall": {
+  "w": 1400,
+  "h": 453,
+  "f": "art/angle/blendzall-f.webp",
+  "r": "art/angle/blendzall-r.webp",
+  "fKB": 107,
+  "rKB": 114
+ },
+ "jetkart": {
+  "w": 1400,
+  "h": 431,
+  "f": "art/angle/jetkart-f.webp",
+  "r": "art/angle/jetkart-r.webp",
+  "fKB": 123,
+  "rKB": 122
+ },
+ "voltkart": {
+  "w": 1400,
+  "h": 389,
+  "f": "art/angle/voltkart-f.webp",
+  "r": "art/angle/voltkart-r.webp",
+  "fKB": 95,
+  "rKB": 99
+ },
+ "nitromonster": {
+  "w": 1400,
+  "h": 285,
+  "f": "art/angle/nitromonster-f.webp",
+  "r": "art/angle/nitromonster-r.webp",
+  "fKB": 88,
+  "rKB": 93
+ },
+ "nitroqueen": {
+  "w": 1400,
+  "h": 259,
+  "f": "art/angle/nitroqueen-f.webp",
+  "r": "art/angle/nitroqueen-r.webp",
+  "fKB": 84,
+  "rKB": 88
+ },
+ "sonicneedle": {
+  "w": 1400,
+  "h": 375,
+  "f": "art/angle/sonicneedle-f.webp",
+  "r": "art/angle/sonicneedle-r.webp",
+  "fKB": 75,
+  "rKB": 80
+ },
+ "machneedle": {
+  "w": 1400,
+  "h": 335,
+  "f": "art/angle/machneedle-f.webp",
+  "r": "art/angle/machneedle-r.webp",
+  "fKB": 68,
+  "rKB": 74
+ },
+ "crushking": {
+  "w": 1400,
+  "h": 692,
+  "f": "art/angle/crushking-f.webp",
+  "r": "art/angle/crushking-r.webp",
+  "fKB": 166,
+  "rKB": 161
+ },
+ "mudking": {
+  "w": 1400,
+  "h": 697,
+  "f": "art/angle/mudking-f.webp",
+  "r": "art/angle/mudking-r.webp",
+  "fKB": 162,
+  "rKB": 157
+ },
+ "apexformula": {
+  "w": 1400,
+  "h": 358,
+  "f": "art/angle/apexformula-f.webp",
+  "r": "art/angle/apexformula-r.webp",
+  "fKB": 79,
+  "rKB": 82
+ },
+ "indyapex": {
+  "w": 1400,
+  "h": 362,
+  "f": "art/angle/indyapex-f.webp",
+  "r": "art/angle/indyapex-r.webp",
+  "fKB": 79,
+  "rKB": 81
+ },
+ "hydrofang": {
+  "w": 1400,
+  "h": 393,
+  "f": "art/angle/hydrofang-f.webp",
+  "r": "art/angle/hydrofang-r.webp",
+  "fKB": 117,
+  "rKB": 121
+ },
+ "wavefang": {
+  "w": 1400,
+  "h": 399,
+  "f": "art/angle/wavefang-f.webp",
+  "r": "art/angle/wavefang-r.webp",
+  "fKB": 121,
+  "rKB": 126
+ },
+ "maglevneedle": {
+  "w": 1400,
+  "h": 264,
+  "f": "art/angle/maglevneedle-f.webp",
+  "r": "art/angle/maglevneedle-r.webp",
+  "fKB": 66,
+  "rKB": 73
+ },
+ "railneedle": {
+  "w": 1400,
+  "h": 266,
+  "f": "art/angle/railneedle-f.webp",
+  "r": "art/angle/railneedle-r.webp",
+  "fKB": 67,
+  "rKB": 74
+ },
+ "snowkart": {
+  "w": 1400,
+  "h": 436,
+  "f": "art/angle/snowkart-f.webp",
+  "r": "art/angle/snowkart-r.webp",
+  "fKB": 91,
+  "rKB": 94
+ },
+ "mowmonster": {
+  "w": 1400,
+  "h": 447,
+  "f": "art/angle/mowmonster-f.webp",
+  "r": "art/angle/mowmonster-r.webp",
+  "fKB": 76,
+  "rKB": 82
+ },
+ "stoolracer": {
+  "w": 1400,
+  "h": 442,
+  "f": "art/angle/stoolracer-f.webp",
+  "r": "art/angle/stoolracer-r.webp",
+  "fKB": 74,
+  "rKB": 78
+ },
+ "roadster2": {
+  "w": 1455,
+  "h": 360,
+  "f": "art/angle/roadster2-f.webp",
+  "r": "art/angle/roadster2-r.webp",
+  "fKB": 57,
+  "rKB": 58
+ },
+ "roadster2-red": {
+  "w": 1286,
+  "h": 365,
+  "f": "art/angle/roadster2-red-f.webp",
+  "r": "art/angle/roadster2-red-r.webp",
+  "fKB": 58,
+  "rKB": 59
+ }
+}

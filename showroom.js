@@ -38,21 +38,22 @@ host.innerHTML=
 +'<div id="sr-dots" style="display:flex;gap:6px;justify-content:center;margin-top:9px" role="group" aria-label="Showroom angles"></div>'
 +'<div id="sr-name" style="text-align:center;font-weight:800;font-size:16px;margin-top:7px"></div>'
 +'<div id="sr-spec" style="text-align:center;color:#9aa3ad;font-size:12.5px"></div>'
-+'<div style="text-align:center;color:#9aa3ad;font-size:11.5px;margin-top:5px">4 rendered angles, mirrored for the full turn — cards &amp; merch always use the hero angle</div></div>';
++'<div id="sr-mode" style="text-align:center;color:#9aa3ad;font-size:11.5px;margin-top:5px">16-frame turntable ring blended from this car\'s own rendered angles + mirrors — in-between frames are morphs of one real angle, not new renders · cards &amp; merch always use the hero angle</div></div>';
 var sel=document.getElementById("sr-car"),stage=document.getElementById("sr-stage"),
  imA=document.getElementById("sr-a"),imB=document.getElementById("sr-b"),
  badge=document.getElementById("sr-badge"),deg=document.getElementById("sr-deg"),
  dots=document.getElementById("sr-dots");
 sel.value=String(idx);
-var STOP_LABELS=["FRONT","HERO","SIDE","REAR","REAR","SIDE","HERO","FRONT"];
+/* v9813: 16 ring stops x 22.5deg — dots are compact position markers */
+var STOP_LABELS=["FRONT 3/4","FRONT-SIDE","FRONT-SIDE","SIDE","SIDE-REAR","REAR-SIDE","REAR 3/4","REAR 3/4","REAR 3/4","REAR-SIDE","SIDE-REAR","SIDE","SIDE-FRONT","FRONT-SIDE","FRONT 3/4","FRONT 3/4"];
 var dotEls=STOP_LABELS.map(function(l,i){
- var b=document.createElement("button"); b.type="button"; b.textContent=l;
- b.setAttribute("aria-label","Go to "+l+" angle");
- b.style.cssText="flex:1;min-width:0;white-space:nowrap;min-height:34px;padding:5px 2px;border-radius:999px;border:1.5px solid #2e4a73;background:rgba(10,18,36,.85);color:#9aa3ad;font-size:9.5px;font-weight:800;cursor:pointer";
- b.addEventListener("click",function(){ snapTo=i*45; resumeAt=performance.now()+5000; });
+ var b=document.createElement("button"); b.type="button"; b.textContent="";
+ b.setAttribute("aria-label","Go to "+(i*22.5)+" degrees ("+l+")");
+ b.style.cssText="flex:1;min-width:0;min-height:16px;padding:0;border-radius:999px;border:1.5px solid #2e4a73;background:rgba(10,18,36,.85);cursor:pointer";
+ b.addEventListener("click",function(){ snapTo=i*22.5; resumeAt=performance.now()+5000; });
  dots.appendChild(b); return b;
 });
-function frames(c){
+function legacyFrames(c){
  var front="art/front/"+c.id+".webp?v=9669", side=(c.sideArt||"art/side/"+c.id+".webp").split("?")[0]+"?v=8877",
      rear="art/rear/"+c.id+".webp?v=9669", hero=c.art;
  /* w = turntable width fraction the car's alpha bbox is normalized to */
@@ -61,6 +62,17 @@ function frames(c){
          {src:rear,label:"REAR 3/4",flip:-1,w:.88},{src:side,label:"SIDE",flip:-1,w:.94},
          {src:hero,label:"HERO · MERCH ANGLE",flip:-1,scene:1},{src:front,label:"FRONT 3/4",flip:-1,w:.86}];
 }
+/* v9813 ring: 16 baked frames (diag/make-v9813-ring.py) on one canvas +
+   one ground line; falls back to the legacy 8-stop frames per car if a
+   ring frame fails to load. STEP = degrees per frame for draw(). */
+var ringBroken={};
+function frames(c){
+ if(ringBroken[c.id]) return legacyFrames(c);
+ var out=[];
+ for(var i=0;i<16;i++) out.push({src:"art/ring/"+c.id+"-"+(i<10?"0":"")+i+".webp?v=9813",label:STOP_LABELS[i],flip:1,w:.96,ring:1});
+ return out;
+}
+function frameStep(){ return FR.length===16?22.5:45; }
 var FR=[],meta={}; /* src -> {nw,nh,box:{x,y,w,h}|null} alpha bbox, measured once */
 function measure(src,img){
  if(meta[src]&&meta[src].box!==undefined)return;
@@ -85,6 +97,7 @@ function preload(){
   if(meta[f.src])return;
   var i=new Image(); i.decoding="async";
   i.onload=function(){ measure(f.src,i); draw(); };
+  if(f.ring){ i.onerror=function(){ var c=ALL[idx]; if(c&&!ringBroken[c.id]){ ringBroken[c.id]=1; FR=legacyFrames(c); preload(); draw(); } }; }
   i.src=f.src; meta[f.src]={loading:1};
  });
 }
@@ -122,13 +135,17 @@ function setCar(i){
  imA.style.filter=imB.style.filter=filt;
  imA.alt=imB.alt=lock?"Secret machine":c.name;
  draw();
+ /* v9813: real-3D viewer (showroom3d.js) takes over the stage for cars
+    that have a GLB model; it hides itself for turntable cars. */
+ if(window.__spool3603dHook){ try{ window.__spool3603dHook(c,stage,lock); }catch(e){} }
 }
 function draw(){
  if(!FR.length)return;
- var a=((ang%360)+360)%360, pos=a/45, i=Math.floor(pos)%8, j=(i+1)%8, t=pos-Math.floor(pos);
+ var step=frameStep(), N=FR.length;
+ var a=((ang%360)+360)%360, pos=a/step, i=Math.floor(pos)%N, j=(i+1)%N, t=pos-Math.floor(pos);
  /* hold the rendered angle clean, blend only through the boundary */
  var blend=t<.72?0:(t-.72)/.28; blend=blend*blend*(3-2*blend);
- var squash=1-0.13*Math.sin(Math.min(1,Math.max(0,(t-.6)/.4))*Math.PI);
+ var squash=1-(N===16?0.05:0.13)*Math.sin(Math.min(1,Math.max(0,(t-.6)/.4))*Math.PI);
  function put(im,f,op){
   if(im.getAttribute("src")!==f.src)im.setAttribute("src",f.src);
   layout(im,f);
@@ -140,8 +157,9 @@ function draw(){
  var cur=blend<.5?i:j;
  badge.textContent=(ALL[idx]&&ALL[idx].id==="roadster2"?"WHITE ROADSTER · DRIVABLE · WINNABLE · ":"")+FR[cur].label;
  deg.textContent=Math.round(a)+"° / 360°";
+ var dotCur=(N===16)?cur:cur*2;
  dotEls.forEach(function(b,k){
-  var on=k===cur;
+  var on=k===dotCur;
   b.style.borderColor=on?"#f5c542":"#2e4a73";
   b.style.color=on?"#f5c542":"#9aa3ad";
   b.style.background=on?"rgba(60,44,4,.9)":"rgba(10,18,36,.85)";
@@ -149,7 +167,7 @@ function draw(){
  stage.setAttribute("aria-valuenow",Math.round(a));
  stage.setAttribute("aria-valuetext",Math.round(a)+" degrees, "+badge.textContent);
 }
-function nearestStop(a){ return Math.round(a/45)*45; }
+function nearestStop(a){ var s=frameStep(); return Math.round(a/s)*s; }
 function tick(ts){
  var dt=last?Math.min(50,ts-last):16; last=ts;
  if(visible&&!document.hidden){
@@ -179,6 +197,7 @@ function spinLabel(){ spin.textContent=auto?"PAUSE SPIN":"AUTO-SPIN"; spin.setAt
 spinLabel();
 spin.addEventListener("click",function(){auto=!auto;resumeAt=0;spinLabel();});
 stage.addEventListener("pointerdown",function(e){
+ if(window.__sr3dActive)return; /* v9813: the 3D viewer owns drag on the stage */
  if(e.target.closest&&e.target.closest("button"))return;
  drag={x:e.clientX,ang:ang,t:performance.now(),lx:e.clientX,lt:performance.now()};
  vel=0; snapTo=null; stage.setPointerCapture(e.pointerId); stage.style.cursor="grabbing";

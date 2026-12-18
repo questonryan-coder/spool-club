@@ -12,6 +12,69 @@ var DATA={"ackattack":{"d":"rwd","w":[[0.153571,0.681388,0.062857,0.277603],[0.8
 /* v9741 exhaust tip anchors — same per-sprite data as index EXH_TIP (v4173) */
 var EXH={"biturbo":[0.005,0.84],"gto288":[0.005,0.84],"p959":[0.005,0.84],"f40":[0.005,0.84],"callaway":[0.005,0.84],"xj220":[0.005,0.84],"r32":[0.005,0.84],"r33":[0.005,0.84],"r34":[0.005,0.84],"supra":[0.102,0.802],"rx7":[0.005,0.84],"z32":[0.005,0.84],"gto3000":[0.005,0.84],"p993":[0.005,0.84],"p996":[0.005,0.84],"f488":[0.005,0.84],"amggt":[0.005,0.84],"rs6":[0.005,0.84],"m4":[0.005,0.84],"bentley":[0.005,0.84],"r35":[0.105,0.731],"turbos992":[0.005,0.84],"m720":[0.005,0.84],"fordgt":[0.005,0.84],"zr1":[0.005,0.84],"nissanz":[0.005,0.84],"raptor":[0.005,0.84],"sf90":[0.005,0.84],"m5g90":[0.005,0.84],"p1":[0.005,0.84],"cosmo":[0.005,0.84],"stagea":[0.005,0.84],"legacyb4":[0.005,0.84],"alpina":[0.005,0.84],"vector":[0.005,0.84],"soarer":[0.005,0.84],"sl65":[0.005,0.84],"f8":[0.005,0.84],"mc20":[0.005,0.84],"giulia":[0.005,0.84],"dbs":[0.005,0.84],"p997":[0.005,0.84],"s8":[0.005,0.84],"jesko":[0.005,0.84],"venomf5":[0.005,0.84],"wagoneer":[0.005,0.84],"ct6v":[0.005,0.84],"sho":[0.005,0.84],"skyline2027":[0.005,0.84],"saleens7tt":[0.002,0.84],"zr1xv4e":[0.03,0.78],"jeskov4e":[0.061,0.725],"hazardcrx":[0.672,0.256],"phantom":[0.005,0.84],"crxdrag":[0.02,0.72],"stormarc":[0.005,0.84],"carbonwraith":[0.005,0.84],"nightforge":[0.005,0.84],"bandit1216":[0.54,0.88],"salvanoscbx":[0.314,0.82],"hassserafini":[0.307,0.915],"lightningbolt":[0.03,0.58],"ackattack":[0.02,0.58],"twinfang":[0.243,0.86],"podroller":[0.42,0.82],"crimsoncapsule":[0.154,0.814],"lumentrail":[0.564,0.888],"sonicpursuit":[0.082,0.32],"dunereins":[0.01,0.425],"saltreins":[0.01,0.5],"floatfang":[0.01,0.42],"driftfang":[0.01,0.35],"stackrig":[0.51,0.02],"chromerig":[0.52,0.02],"nightscanner":[0.21,0.86],"dawnscanner":[0.205,0.75],"superkart":[0.14,0.36],"blendzall":[0.015,0.46],"jetkart":[0.20,0.42],"voltkart":[0.01,0.55],"nitromonster":[0.10,0.06],"nitroqueen":[0.14,0.10],"sonicneedle":[0.01,0.52],"machneedle":[0.01,0.55],"crushking":[0.03,0.47],"mudking":[0.03,0.47],"apexformula":[0.01,0.70],"indyapex":[0.01,0.70],"hydrofang":[0.01,0.42],"wavefang":[0.01,0.40],"maglevneedle":[0.01,0.50],"railneedle":[0.01,0.52],"snowkart":[0.01,0.45],"mowmonster":[0.01,0.55],"stoolracer":[0.01,0.55],"roadster2":[0.020,0.720]};
 var _dive={}; /* v9741 per-lane finish-decel dive, integrated from st.dt */
+/* v9813 HERO-GRADE OVERHAUL: micro-angle variants baked from each car's
+   own art (diag/make-v9813-art.py -> art/angle/<id>-f.webp / -r.webp),
+   blended by race state; light sweep + rim grade composited onto the
+   sprite silhouette via an offscreen pass. Parked path is BEFORE all of
+   this and stays the untouched factory sprite, zero overlay. */
+var _angCache={};
+function angImg(id,kind){
+ var src='art/angle/'+id+'-'+kind+'.webp?v=9813', im=_angCache[src];
+ if(!im){ im=new Image(); im.src=src; _angCache[src]=im; }
+ return (im.complete&&im.naturalWidth)?im:null;
+}
+function _sm9813(a,b,x){var t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);}
+/* bias: -1 = full rear-biased micro-angle, +1 = full front-biased */
+function angleBias(st){
+ st=st||{}; var mph=Math.max(0,st.mph||0), b=0;
+ var lAge=(typeof st.launchAge==='number')?st.launchAge:9;
+ if(lAge<1.05) b-= (1-lAge/1.05)*0.85;              /* launch squat: rear-biased */
+ if(st.slip) b-= Math.min(0.45,(st.slip||0)*0.5);   /* wheelspin: rear digs in */
+ b+= _sm9813(70,175,mph)*0.95;                      /* trap speed: front-biased */
+ if(st.brake) b-= 0.25;
+ if(st.reduced) b*=0.5;
+ return Math.max(-1,Math.min(1,b));
+}
+var _oc=null,_ocx=null;
+function heroComposite(g,car,img,box,iw,ih,w,h,st,bias,now){
+ /* render side sprite + micro-angle crossfade + grade + light sweep
+    into an offscreen canvas, silhouette-clipped via source-atop */
+ var W=Math.max(2,Math.ceil(w)),H=Math.max(2,Math.ceil(h));
+ if(!_oc){_oc=document.createElement('canvas');_ocx=_oc.getContext('2d');}
+ if(_oc.width!==W||_oc.height!==H){_oc.width=W;_oc.height=H;}
+ var c=_ocx; c.save(); c.clearRect(0,0,W,H); c.globalAlpha=1; c.globalCompositeOperation='source-over';
+ var bw=Math.max(.01,box[2]-box[0]),bh=Math.max(.01,box[3]-box[1]);
+ c.drawImage(img,box[0]*iw,box[1]*ih,bw*iw,bh*ih,0,0,W,H);
+ if(car&&Math.abs(bias)>0.03){
+  var v=(bias>0?st.imgF:st.imgR)||null; /* caller may pass paint-processed variants */
+  if(v&&!(v.naturalWidth||v.width))v=null;
+  if(!v)v=angImg(car.id,bias>0?'f':'r');
+  if(v){ c.globalAlpha=Math.abs(bias); c.drawImage(v,box[0]*iw,box[1]*ih,bw*iw,bh*ih,0,0,W,H); c.globalAlpha=1; }
+ }
+ c.globalCompositeOperation='source-atop';
+ /* rim grade: gold from the top-rear, cyan kiss at the nose, shade low */
+ var tg=c.createLinearGradient(0,0,W*0.25,H);
+ tg.addColorStop(0,'rgba(245,184,65,0.20)'); tg.addColorStop(0.45,'rgba(245,184,65,0)');
+ tg.addColorStop(1,'rgba(0,240,255,0.10)');
+ c.fillStyle=tg; c.fillRect(0,0,W,H);
+ var bg3=c.createLinearGradient(0,H*0.72,0,H);
+ bg3.addColorStop(0,'rgba(4,6,10,0)'); bg3.addColorStop(1,'rgba(4,6,10,0.28)');
+ c.fillStyle=bg3; c.fillRect(0,H*0.72,W,H*0.28);
+ /* light sweep: a bright band rolling over the bodywork with speed */
+ var mph=Math.max(0,st.mph||0), swEnv=_sm9813(25,95,mph)*(st.reduced?0.4:1);
+ var swX=0;
+ if(swEnv>0.02){
+  var ph=((now*(st.reduced?0.22:0.5)+mph*0.0011)%1.6)-0.3; swX=ph*W;
+  var sg=c.createLinearGradient(swX-W*0.30,0,swX+W*0.30,0);
+  sg.addColorStop(0,'rgba(255,244,214,0)');
+  sg.addColorStop(0.5,'rgba(255,244,214,'+(0.30*swEnv).toFixed(3)+')');
+  sg.addColorStop(1,'rgba(255,244,214,0)');
+  c.fillStyle=sg;
+  c.save(); c.translate(swX,0); c.rotate(0.32); c.fillRect(-W*0.34,-H*0.2,W*0.68,H*1.4); c.restore();
+ }
+ c.restore();
+ return {cv:_oc,sweep:+(swEnv.toFixed(2))};
+}
 function driven(d,idx,n){
  if(d==='awd')return true;
  if(d==='fwd')return n>3?idx>=n-3:idx===n-1;
@@ -79,9 +142,12 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
  /* UNTOUCHED SPRITE under a rear-contact-patch pivot pitch (body only) */
  var piv=Ws.length?Ws[0]:{cx:-w*0.30,cy:0,ry:0,wy:0};
  for(var _pi2=1;_pi2<Ws.length;_pi2++)if(Ws[_pi2].cx<piv.cx)piv=Ws[_pi2];
+ /* v9813: sprite composited with micro-angle blend + hero grade + sweep */
+ var bias9813=angleBias(st), now9813=performance.now()*0.001;
+ var comp9813=heroComposite(g,car,img,box,iw,ih,w,h,st,bias9813,now9813);
  g.save();
  g.translate(piv.cx,piv.wy);g.rotate(-pitchDeg*Math.PI/180);g.translate(-piv.cx,-piv.wy+squatPx);
- g.drawImage(img,box[0]*iw,box[1]*ih,bw*iw,bh*ih,-w/2,-h,w,h);
+ g.drawImage(comp9813.cv,-w/2,-h,w,h);
  g.restore();
  /* --- v9741 tailpipe backfire burst: launch + PERFECT/GOOD shifts --- */
  var bfAge=9;
@@ -452,10 +518,10 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
   g.restore();
   g.fillStyle='rgba(255,255,255,'+(0.95*bEnv).toFixed(3)+')';
   g.beginPath();g.arc(tx,ty,Math.max(1.6,bR*0.20),0,7);g.fill();}
- if(window.__groundFX){window.__groundFX.vortex=+vortexA.toFixed(2);window.__groundFX.vortexMin=+(vortexMin===1?0:vortexMin).toFixed(2);window.__groundFX.sparks=!!sparkOn;window.__groundFX.ribbons=!!ribOn;}
+ if(window.__groundFX){window.__groundFX.vortex=+vortexA.toFixed(2);window.__groundFX.vortexMin=+(vortexMin===1?0:vortexMin).toFixed(2);window.__groundFX.sparks=!!sparkOn;window.__groundFX.ribbons=!!ribOn;window.__groundFX.bias=+bias9813.toFixed(2);window.__groundFX.sweep=comp9813.sweep;}
  window.__comicCover={mph:Math.round(mph),mid:+mid.toFixed(2),hi:+hi.toFixed(2),drv:e.d,burn:burn,extraction:false,pitch:window.__groundFX?window.__groundFX.pitch:0,wake:window.__groundFX?window.__groundFX.wake:0,shadow:window.__groundFX?window.__groundFX.shadow:0,backfire:!!(window.__groundFX&&window.__groundFX.backfire),vortex:window.__groundFX?window.__groundFX.vortex:0,sparks:!!sparkOn,ribbons:!!ribOn};
  return true;
 }
 function draw(g,car,w,h,box,st,iw,ih,img){return drawCar(g,car,w,h,box,st,iw,ih,img);}
-return {DATA:DATA,draw:draw,drawCar:drawCar,driven:driven};
+return {DATA:DATA,draw:draw,drawCar:drawCar,driven:driven,angleBias:angleBias,angImg:angImg};
 })();

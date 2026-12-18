@@ -1,0 +1,386 @@
+{
+ "biturbo": {
+  "frames": 16,
+  "KB": 444
+ },
+ "gto288": {
+  "frames": 16,
+  "KB": 536
+ },
+ "p959": {
+  "frames": 16,
+  "KB": 435
+ },
+ "f40": {
+  "frames": 16,
+  "KB": 512
+ },
+ "callaway": {
+  "frames": 16,
+  "KB": 416
+ },
+ "xj220": {
+  "frames": 16,
+  "KB": 430
+ },
+ "r32": {
+  "frames": 16,
+  "KB": 484
+ },
+ "r33": {
+  "frames": 16,
+  "KB": 448
+ },
+ "r34": {
+  "frames": 16,
+  "KB": 531
+ },
+ "supra": {
+  "frames": 16,
+  "KB": 528
+ },
+ "rx7": {
+  "frames": 16,
+  "KB": 513
+ },
+ "z32": {
+  "frames": 16,
+  "KB": 501
+ },
+ "gto3000": {
+  "frames": 16,
+  "KB": 450
+ },
+ "p993": {
+  "frames": 16,
+  "KB": 488
+ },
+ "p996": {
+  "frames": 16,
+  "KB": 490
+ },
+ "f488": {
+  "frames": 16,
+  "KB": 531
+ },
+ "amggt": {
+  "frames": 16,
+  "KB": 556
+ },
+ "rs6": {
+  "frames": 16,
+  "KB": 514
+ },
+ "m4": {
+  "frames": 16,
+  "KB": 524
+ },
+ "bentley": {
+  "frames": 16,
+  "KB": 487
+ },
+ "r35": {
+  "frames": 16,
+  "KB": 545
+ },
+ "turbos992": {
+  "frames": 16,
+  "KB": 486
+ },
+ "m720": {
+  "frames": 16,
+  "KB": 536
+ },
+ "fordgt": {
+  "frames": 16,
+  "KB": 473
+ },
+ "zr1": {
+  "frames": 16,
+  "KB": 518
+ },
+ "nissanz": {
+  "frames": 16,
+  "KB": 527
+ },
+ "raptor": {
+  "frames": 16,
+  "KB": 481
+ },
+ "sf90": {
+  "frames": 16,
+  "KB": 509
+ },
+ "m5g90": {
+  "frames": 16,
+  "KB": 443
+ },
+ "p1": {
+  "frames": 16,
+  "KB": 586
+ },
+ "cosmo": {
+  "frames": 16,
+  "KB": 444
+ },
+ "stagea": {
+  "frames": 16,
+  "KB": 515
+ },
+ "legacyb4": {
+  "frames": 16,
+  "KB": 459
+ },
+ "alpina": {
+  "frames": 16,
+  "KB": 467
+ },
+ "vector": {
+  "frames": 16,
+  "KB": 502
+ },
+ "soarer": {
+  "frames": 16,
+  "KB": 461
+ },
+ "sl65": {
+  "frames": 16,
+  "KB": 529
+ },
+ "f8": {
+  "frames": 16,
+  "KB": 523
+ },
+ "mc20": {
+  "frames": 16,
+  "KB": 432
+ },
+ "giulia": {
+  "frames": 16,
+  "KB": 535
+ },
+ "dbs": {
+  "frames": 16,
+  "KB": 652
+ },
+ "p997": {
+  "frames": 16,
+  "KB": 533
+ },
+ "s8": {
+  "frames": 16,
+  "KB": 461
+ },
+ "jesko": {
+  "frames": 16,
+  "KB": 617
+ },
+ "venomf5": {
+  "frames": 16,
+  "KB": 554
+ },
+ "wagoneer": {
+  "frames": 16,
+  "KB": 472
+ },
+ "ct6v": {
+  "frames": 16,
+  "KB": 431
+ },
+ "sho": {
+  "frames": 16,
+  "KB": 463
+ },
+ "skyline2027": {
+  "frames": 16,
+  "KB": 506
+ },
+ "saleens7tt": {
+  "frames": 16,
+  "KB": 476
+ },
+ "zr1xv4e": {
+  "frames": 16,
+  "KB": 529
+ },
+ "jeskov4e": {
+  "frames": 16,
+  "KB": 614
+ },
+ "hazardcrx": {
+  "frames": 16,
+  "KB": 625
+ },
+ "phantom": {
+  "frames": 16,
+  "KB": 513
+ },
+ "crxdrag": {
+  "frames": 16,
+  "KB": 673
+ },
+ "stormarc": {
+  "frames": 16,
+  "KB": 650
+ },
+ "carbonwraith": {
+  "frames": 16,
+  "KB": 531
+ },
+ "nightforge": {
+  "frames": 16,
+  "KB": 563
+ },
+ "bandit1216": {
+  "frames": 16,
+  "KB": 589
+ },
+ "salvanoscbx": {
+  "frames": 16,
+  "KB": 649
+ },
+ "hassserafini": {
+  "frames": 16,
+  "KB": 685
+ },
+ "lightningbolt": {
+  "frames": 16,
+  "KB": 402
+ },
+ "ackattack": {
+  "frames": 16,
+  "KB": 410
+ },
+ "twinfang": {
+  "frames": 16,
+  "KB": 682
+ },
+ "podroller": {
+  "frames": 16,
+  "KB": 676
+ },
+ "crimsoncapsule": {
+  "frames": 16,
+  "KB": 704
+ },
+ "lumentrail": {
+  "frames": 16,
+  "KB": 636
+ },
+ "sonicpursuit": {
+  "frames": 16,
+  "KB": 671
+ },
+ "dunereins": {
+  "frames": 16,
+  "KB": 758
+ },
+ "saltreins": {
+  "frames": 16,
+  "KB": 909
+ },
+ "floatfang": {
+  "frames": 16,
+  "KB": 648
+ },
+ "driftfang": {
+  "frames": 16,
+  "KB": 642
+ },
+ "stackrig": {
+  "frames": 16,
+  "KB": 541
+ },
+ "chromerig": {
+  "frames": 16,
+  "KB": 506
+ },
+ "nightscanner": {
+  "frames": 16,
+  "KB": 442
+ },
+ "dawnscanner": {
+  "frames": 16,
+  "KB": 455
+ },
+ "superkart": {
+  "frames": 16,
+  "KB": 776
+ },
+ "blendzall": {
+  "frames": 16,
+  "KB": 588
+ },
+ "jetkart": {
+  "frames": 16,
+  "KB": 685
+ },
+ "voltkart": {
+  "frames": 16,
+  "KB": 516
+ },
+ "nitromonster": {
+  "frames": 16,
+  "KB": 714
+ },
+ "nitroqueen": {
+  "frames": 16,
+  "KB": 567
+ },
+ "sonicneedle": {
+  "frames": 16,
+  "KB": 427
+ },
+ "machneedle": {
+  "frames": 16,
+  "KB": 535
+ },
+ "crushking": {
+  "frames": 16,
+  "KB": 556
+ },
+ "mudking": {
+  "frames": 16,
+  "KB": 523
+ },
+ "apexformula": {
+  "frames": 16,
+  "KB": 555
+ },
+ "indyapex": {
+  "frames": 16,
+  "KB": 491
+ },
+ "hydrofang": {
+  "frames": 16,
+  "KB": 747
+ },
+ "wavefang": {
+  "frames": 16,
+  "KB": 722
+ },
+ "maglevneedle": {
+  "frames": 16,
+  "KB": 496
+ },
+ "railneedle": {
+  "frames": 16,
+  "KB": 514
+ },
+ "snowkart": {
+  "frames": 16,
+  "KB": 519
+ },
+ "mowmonster": {
+  "frames": 16,
+  "KB": 570
+ },
+ "stoolracer": {
+  "frames": 16,
+  "KB": 557
+ },
+ "roadster2": {
+  "frames": 16,
+  "KB": 415
+ }
+}

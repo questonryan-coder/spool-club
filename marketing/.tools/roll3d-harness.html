@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"../../vendor/three/three.module.min.js","three/addons/":"../../vendor/three/addons/"}}</script>
+<style>html,body{margin:0;background:transparent;overflow:hidden}</style>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/GLTFLoader.js';
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+renderer.setPixelRatio(1);
+renderer.setSize(1455, 360);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(30, 1455/360, 0.1, 100);
+cam.position.set(0.75, 0.66, 3.3);
+cam.lookAt(0, 0.44, 0);
+scene.add(new THREE.HemisphereLight(0x36466a, 0x0a0c12, 1.05));
+const key = new THREE.DirectionalLight(0xf5b841, 2.6); key.position.set(-4,-3,5); scene.add(key);
+const fill = new THREE.DirectionalLight(0x00f0ff, 1.15); fill.position.set(4,-2,2); scene.add(fill);
+const rim = new THREE.DirectionalLight(0xff1e8a, 1.6); rim.position.set(-2,4,3); scene.add(rim);
+const pivot = new THREE.Group();
+pivot.position.set(0, 0.45, 0);
+scene.add(pivot);
+new GLTFLoader().load('../../art/3d/roadster2.glb', (gltf) => {
+  const g = gltf.scene;
+  const box = new THREE.Box3().setFromObject(g);
+  const size = box.getSize(new THREE.Vector3()), ctr = box.getCenter(new THREE.Vector3());
+  const s = 4.6 / Math.max(size.x, size.y);
+  g.scale.setScalar(s);
+  g.position.set(-ctr.x*s, -box.min.y*s - 0.45, -ctr.z*s);
+  pivot.add(g);
+  window.__setRoll = (a) => { pivot.rotation.x = a; renderer.render(scene, cam); };
+  window.__setRoll(0);
+  document.title = 'READY';
+}, undefined, (e) => { document.title = 'ERR ' + e.message; });
+</script>
+</body></html>

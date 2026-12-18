@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#12041f">
 <meta name="color-scheme" content="dark">
 <script>/* v170 cold attract: decide before first paint, intro never flashes */try{if(new URLSearchParams(location.search).get("attract")==="1"||new URLSearchParams(location.search).get("rocket")==="1"){document.documentElement.className+=" attract-cold";sessionStorage.setItem("spoolclub_entered","1");window.__attractCold=true;}}catch(e){}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
 <style>html.attract-cold{background:#05070c}html.attract-cold #intro{display:none!important}html.attract-cold body{background:#05070c}/* v179 portrait slip lower rows clear sticky panel + leaked comment gone */
 @media (orientation:portrait){
  body.race-result:not(.race-fs) #drag-scene{flex:0 0 clamp(64px,10dvh,110px)!important}
@@ -1592,7 +1593,7 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
 </div>
 <script src="logo.js?v=6861"></script>
 <script src="cars.js?v=9045"></script>
-<script src="physics.js?v=9717"></script><script src="wheels.js?v=9741"></script><script src="hazardfx.js?v=8877"></script><script src="juice.js?v=9141"></script>
+<script src="physics.js?v=9717"></script><script src="wheels.js?v=9813"></script><script src="hazardfx.js?v=8877"></script><script src="juice.js?v=9141"></script>
 <script src="arcade.js?v=6549"></script>
 <script>
 (function(){
@@ -2715,7 +2716,7 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
   function cvCarSrc(car){ return car.sideArt||("art/cut/"+car.id+".webp?v=156"); }
   /* v2173 preload race art at staging: fresh itch loads raced before side
      art arrived and lanes showed blue/red fallback rectangles (v2137 shot) */
-  function cvPreload(car){ if(!car) return; cvImg(cvCarSrc(car)); cvImg("art/cut/"+car.id+".webp?v=156"); cvImg(cvRearSrc(car)); } /* v5277 preload rear too: no lane ever waits on one angle */
+  function cvPreload(car){ if(!car) return; cvImg(cvCarSrc(car)); cvImg("art/cut/"+car.id+".webp?v=156"); cvImg(cvRearSrc(car)); cvImg("art/angle/"+car.id+"-f.webp?v=9813"); cvImg("art/angle/"+car.id+"-r.webp?v=9813"); } /* v5277 preload rear too: no lane ever waits on one angle; v9813 micro-angle variants preload with the side art */
   /* v2269 art gate: staging waits for both sprites to decode (2.5s cap)
      so a fresh load never races blue/red fallback rectangles */
   function cvArtReady(car){ if(!car) return true; var im=cvCarImg(car); return !!(im&&im.complete&&im.naturalWidth); }
@@ -2948,14 +2949,14 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
      if(rollK>0||rollFlip!==1){g.translate(0,-h/2);g.scale(1,rollFlip);g.translate(0,h/2);}
      var _mirror=!car.sideArt&&!NOSE_RIGHT[car.id];if(_mirror)g.scale(-1,1);
      if(iw){
-      if(rollK<.98){g.save();g.globalAlpha=alpha*.17*(1-rollK); /* v4221 wet mirror reflection toward ultimate target; v3421 reflection: no per-frame canvas filter (freeze suspect) */g.translate(0,3);g.scale(1,-.28);g.drawImage(img,srcX,srcY,srcW,srcH,-w/2,-h,w,h);g.restore();g.filter="none";
+      if(rollK<.98){g.save();g.globalAlpha=alpha*.20*(1-rollK); /* v4221 wet mirror reflection toward ultimate target; v3421 reflection: no per-frame canvas filter (freeze suspect); v9813 hero-grade: reflection drawn in 6 horizontal slices with a wet ripple (calm at staging, livelier with speed) + parallax lag behind the body while the contact shadow above stays planted */g.translate(0,3);g.scale(1,-.28);var _rspd=isYou?(P&&P.launched?P.v*2.23694:0):(R&&R.launched?R.v*2.23694:0),_rAmp=(0.5+Math.min(2.2,_rspd/60))*(isGhost?0.4:1),_rLag=-jit*0.55;for(var _rk=0;_rk<6;_rk++){var _rdx=_rLag+Math.sin(tsec*2.3+_rk*1.7+cx*0.013)*_rAmp*(0.4+_rk*0.22);g.drawImage(img,srcX,srcY+srcH*_rk/6,srcW,srcH/6,-w/2+_rdx,-h+h*_rk/6,w,h/6+1);}g.restore();g.filter="none";
        var _rf=g.createLinearGradient(0,2,0,h*.42);_rf.addColorStop(0,"rgba(10,14,22,0)");_rf.addColorStop(1,"rgba(10,14,22,.82)") /* v4221 */;g.fillStyle=_rf;g.fillRect(-w*.32,2,w*.82,h*.42); /* v4293 reflection fade clear of flame */}
       if(isYou&&p2Mode==="barn"){var _bp=barnState().parts;g.globalAlpha=.72+_bp/12*.28; /* v3421 barn dim via alpha, no per-frame canvas filter */}
       /* v3421 monster glow = underglow ellipse only, no shadowBlur on sprite */
       var _composed=false;
       if(window.SpoolWheels&&!isGhost){var _rc=isYou?P:R,_lmph=(_rc&&_rc.launched)?_rc.v*2.23694:0,_age=_rc?simT-(_rc.react||0):9;
        var _tire=(_rc&&_rc.launched&&PHYS.tireState)?PHYS.tireState(car,_rc.prof,_rc.v,_rc.A0/(1+_rc.v/(_rc.prof.vk||26)),isYou?burnHeat/100:0.74):null; /* v7317 */
-       _composed=SpoolWheels.drawCar(g,car,w,h,_sb,{mph:_lmph,burnout:phase==="burnout",tire:_tire,slip:(_rc&&_rc.launched&&_age<1.1)?Math.max(0,1-_age/1.1):0,nitro:isYou?(P&&P.boostTill>simT):(racingNow&&_age>2.2&&_age<3.1),dt:dt,mirror:_mirror,lane:isYou?"you":"riv",reduced:REDUCED,brake:phase==="done",launchAge:(_rc&&_rc.launched)?_age:9,shiftAge:(isYou&&cvShiftFlame>0)?Math.max(0,tsec-cvShiftFlame):9,shiftPerfect:isYou&&!!cvShiftPerfect,shiftGood:isYou&&shiftGrades.length>0&&shiftGrades[shiftGrades.length-1]==="GOOD"},iw,ih,img); /* v9741 grounded-arcade state feed: launch/shift ages + grades for pitch + backfire */} /* v6453 baked whole tire+rim layers, no overlay */
+       _composed=SpoolWheels.drawCar(g,car,w,h,_sb,{mph:_lmph,burnout:phase==="burnout",tire:_tire,slip:(_rc&&_rc.launched&&_age<1.1)?Math.max(0,1-_age/1.1):0,nitro:isYou?(P&&P.boostTill>simT):(racingNow&&_age>2.2&&_age<3.1),dt:dt,mirror:_mirror,lane:isYou?"you":"riv",reduced:REDUCED,brake:phase==="done",launchAge:(_rc&&_rc.launched)?_age:9,shiftAge:(isYou&&cvShiftFlame>0)?Math.max(0,tsec-cvShiftFlame):9,shiftPerfect:isYou&&!!cvShiftPerfect,shiftGood:isYou&&shiftGrades.length>0&&shiftGrades[shiftGrades.length-1]==="GOOD",imgF:(isYou&&paintOf(car.id))?paintProcess("art/angle/"+car.id+"-f.webp?v=9813",paintOf(car.id)):null,imgR:(isYou&&paintOf(car.id))?paintProcess("art/angle/"+car.id+"-r.webp?v=9813",paintOf(car.id)):null},iw,ih,img); /* v9741 grounded-arcade state feed: launch/shift ages + grades for pitch + backfire; v9813: paint-processed micro-angle variants so a custom paint survives the angle blend */} /* v6453 baked whole tire+rim layers, no overlay */
       if(!_composed)g.drawImage(img,srcX,srcY,srcW,srcH,-w/2,-h,w,h);
       g.shadowBlur=0;g.filter="none";
       /* v229 detached red dot + headlight wedge DELETED: synthetic lights anchored to image-box edge floated behind/ahead of inset car bodies (owner screenshot 18920); art carries its own lights */
@@ -3076,6 +3077,7 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
     var _vg=g.createRadialGradient(W/2,H/2,H*.42,W/2,H/2,W*.72);_vg.addColorStop(0,"rgba(0,0,0,0)");_vg.addColorStop(1,"rgba(0,0,0,"+((tallScene?.13:.2)+Math.min(.07,mph/1400)) /* v4581 sideways vignette light */+")");g.fillStyle=_vg;g.fillRect(0,0,W,H);
     if(nitroKick){var _ng=g.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,W*.75);_ng.addColorStop(0,"rgba(80,160,255,0)");_ng.addColorStop(1,"rgba(80,160,255,.12)") /* v4581 sideways nitro edge light */;g.fillStyle=_ng;g.fillRect(0,0,W,H);}
     if(window.SpoolJuice)SpoolJuice.draw(g,W,H,tsec,!!nitroKick,_lowFx,(typeof _youPos!=="undefined"&&_youPos)?(pick.awd?[{x:_youPos.cx-_youPos.w*.32,y:_youBase-_youPos.h*.16},{x:_youPos.cx+_youPos.w*.32,y:_youBase-_youPos.h*.16}]:[{x:_youPos.cx-_youPos.w*.32,y:_youBase-_youPos.h*.16}]):null,{px:px,rx:rx,mph:mph,phase:phase,racing:racingNow,dist:DIST,rival:rival&&rival.name,youBase:_youBase}); /* v9021 stage2 env + v8997 speed lines/vignette pulse/hit flash, under plates */
+     try{ if(window.__spoolRace3dHook) window.__spoolRace3dHook({you:pick,riv:rival,P:P,R:R,phase:phase,simT:simT,tsec:tsec,px:px,rx:rx,mph:mph,dist:DIST,racing:racingNow,reduced:REDUCED}); }catch(e){} /* v9813 3D race view feed (race3d.js decides; 2D untouched when inactive) */
     // gap label
     /* v4461 canvas gap pill deleted: dash carries gap, nothing blocks far lane */
     // angular plates + center logo (both O turbos)
@@ -5003,7 +5005,7 @@ document.addEventListener("DOMContentLoaded", function(){
 </script>
 <script src="cloudsave.js?v=5517"></script>
 <script src="leaderboard.js?v=7461"></script>
-<script src="attract.js?v=9765"></script>
+<script src="attract.js?v=9813"></script>
 <script src="polish.js?v=9333"></script>
 <script src="racefs.js?v=9693"></script>
 <script src="xbox.js?v=8685"></script>
@@ -5021,7 +5023,9 @@ window.__spoolLoadCycles=load;
 if("requestIdleCallback" in window)requestIdleCallback(load,{timeout:2500});else setTimeout(load,1800);
 })();
 </script>
-<script src="showroom.js?v=9669"></script>
+<script src="showroom.js?v=9813"></script>
+<script src="showroom3d.js?v=9813"></script>
+<script src="race3d.js?v=9813"></script>
 <script src="qr.js?v=6261"></script><script src="phonejoin.js?v=9669"></script><script src="nav.js?v=9669"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */
 (function(){

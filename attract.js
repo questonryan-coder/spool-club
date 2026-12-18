@@ -42,6 +42,14 @@ var ROLL_N=12, ROLL_SRC=[];
 for(var _ri=0;_ri<ROLL_N;_ri++) ROLL_SRC.push("art/attract/roll/roll-"+("0"+_ri).slice(-2)+".webp?v=9765");
 function rollFrameAt(q){ if(REDUCED) return 0; if(q<=0.12||q>=0.88) return 0;
   return Math.min(ROLL_N-1, Math.floor(((q-0.12)/0.76)*ROLL_N)); }
+/* v9813 TRUE-3D ROLL: 14 frames rendered in Blender from the roadster2
+   GLB model (art/3d/roadster2.glb) performing a real barrel roll around
+   its longitudinal axis — wheels read by geometry. Preferred when
+   loaded; the v9765/v9789 2D bake stays as the fallback. */
+var ROLL3D_N=14, ROLL3D_SRC=[];
+for(var _rj=0;_rj<ROLL3D_N;_rj++) ROLL3D_SRC.push("art/attract/roll3d/roll3d-"+("0"+_rj).slice(-2)+".webp?v=9813");
+function roll3dFrameAt(q){ if(REDUCED) return 0; if(q<=0.12||q>=0.88) return 0;
+  return Math.min(ROLL3D_N-1, Math.floor(((q-0.12)/0.76)*ROLL3D_N)); }
 
 function esc(s){ return String(s==null?"":s).replace(/[&<>\"']/g,function(ch){
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]; }); }
@@ -416,7 +424,7 @@ function imgAngle(car,view){ /* v6741 3D cinematic 3/4 art, never side profile *
 function imgSrc(src){ if(!imgCache[src]){ var im=new Image(); im.src=src; imgCache[src]=im; } return imgCache[src]; }
 function preloadCard(){ var m=CARD[cardIdx%CARD.length]; var a=byId(m.a),b=byId(m.b); if(a)imgSide(a); if(b)imgSide(b);
   var r=byId("roadster2"); if(r)imgSide(r);
-  HEROES.forEach(function(h){ imgSrc(h.img); }); ROLL_SRC.forEach(function(s){ imgSrc(s); }); /* v9765 */
+  HEROES.forEach(function(h){ imgSrc(h.img); }); ROLL_SRC.forEach(function(s){ imgSrc(s); }); ROLL3D_SRC.forEach(function(s){ imgSrc(s); }); /* v9765 + v9813 roll3d */
   imgSrc("art/logo-primary-alpha.webp");
   ["mia","dex","ricky"].forEach(function(n){ var src="art/crew/"+n+".webp"; if(!imgCache[src]){var im=new Image();im.src=src;imgCache[src]=im;} }); } /* v9333 */ /* v3421 preload next matchup only, not all 16 cars */
 function nextRace(){
@@ -792,7 +800,8 @@ function drawFlyby(now,bt){
      trick — side / roof pass / inverted flank / underside pass / side,
      squash + shade + smear baked in (diag/make-v9765-art.py). Falls back to
      the live sprite until the frames land so the flyby never blanks. */
-  var _rf=imgSrc(ROLL_SRC[rollFrameAt(q)]), baseY=cy+cw*0.12;
+  var _r3=imgSrc(ROLL3D_SRC[roll3dFrameAt(q)]);
+  var _rf=(_r3.complete&&_r3.naturalWidth)?_r3:imgSrc(ROLL_SRC[rollFrameAt(q)]), baseY=cy+cw*0.12;
   if(_rf.complete&&_rf.naturalWidth){
     var fh=cw*_rf.naturalHeight/_rf.naturalWidth;
     ctx.save();ctx.shadowColor="rgba(120,200,255,.55)";ctx.shadowBlur=18;
@@ -1190,7 +1199,7 @@ if(KIOSK){
 }
 window.__spoolAttract={start:start,exit:function(){exit(false);},
   state:function(){return state;},card:CARD,runPass:runPass,byId:byId,
-  heroes:HEROES,heroCardAt:heroCardAt,rollFrameAt:rollFrameAt,rollSrc:ROLL_SRC, /* v9765 */
+  heroes:HEROES,heroCardAt:heroCardAt,rollFrameAt:rollFrameAt,rollSrc:ROLL_SRC,roll3dFrameAt:roll3dFrameAt,roll3dSrc:ROLL3D_SRC, /* v9765 + v9813 */
   loopLt:function(){ return race?(performance.now()-race.loopT0)%LOOP_MS:-1; }, /* v9765 capture/diag probe */
   results:function(){return results;},loopMs:LOOP_MS,beatMs:BEAT_MS,beatAt:beatAt,beat:function(){return race?race.beat:0;},beatName:function(){return BEAT_NAMES[race?race.beat:0]||"";},
   seek:function(ms){ if(!race)return false; race.loopT0=performance.now()-ms; race.lastLt=0; race.beat=0; return true; },layout:layoutCalc,fitPlate:fitPlate,attractQ:ATTRACT_Q,raceBusy:raceBusy,resultHoldMs:RESULT_HOLD_MS,proof:function(){var m=null,s=null,r=null;try{m=window.__spoolMusic&&window.__spoolMusic.state();}catch(e){}try{s=window.__spoolSfx&&window.__spoolSfx.state();}catch(e){}try{r=window.__spoolRaceAudio&&window.__spoolRaceAudio.state();}catch(e){}return{state:state,chip:(el("attract-sound")||{}).textContent||"",music:m,sfx:s,race:r};}}; /* v224 TAP TO RACE sound proof */
