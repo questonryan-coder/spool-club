@@ -96,29 +96,22 @@ var css=[
 "@keyframes dBeamR{from{transform:rotate(11deg)}to{transform:rotate(-13deg)}}",
 "#dance-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}",
 ".dance-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2dvh;z-index:2}",
-/* THE CHOREOGRAPHY — one 8-bar routine at the track's 128 BPM
-   (15s cycle, beat = 3.125%): bars 1-2 STOMP GROOVE (side steps +
-   crouch), bars 3-4 POINT & POP (hard leans, chest-pop snaps),
-   bars 5-6 SHAKE & HOP (8th-note shimmy, big hop + stomp landing),
-   bar 7 THE SPIN (full 360 into a stomp), bar 8 THE POSE (held
-   triumphant lean). Pure transforms on the canonical art — the
-   King himself is never redrawn. */
-".dance-choreo{transform-origin:50% 92%;animation:dChoreo 15s linear infinite;will-change:transform}",
-"@keyframes dChoreo{0%{transform:translate(0,0) rotate(0deg) scale(1,1)}3.125%{transform:translate(-1.4dvh,.9dvh) rotate(-2.2deg) scale(1.02,.97)}6.25%{transform:translate(-1.4dvh,-.4dvh) rotate(-1.4deg) scale(1,1)}9.375%{transform:translate(0,.9dvh) rotate(0deg) scale(1.03,.96)}12.5%{transform:translate(1.4dvh,.9dvh) rotate(2.2deg) scale(1.02,.97)}15.625%{transform:translate(1.4dvh,-.4dvh) rotate(1.4deg) scale(1,1)}18.75%{transform:translate(0,.9dvh) rotate(0deg) scale(1.03,.96)}21.875%{transform:translate(-1.4dvh,.7dvh) rotate(-2deg) scale(1.02,.97)}25%{transform:translate(0,0) rotate(0deg) scale(1,1)}28.125%{transform:translate(-2.8dvh,.4dvh) rotate(-5.5deg) scale(1.01,.99)}31.25%{transform:translate(-2.8dvh,.8dvh) rotate(-5.5deg) scale(1.03,.96)}34.375%{transform:translate(0,-1.2dvh) rotate(0deg) scale(1.06,1.04)}37.5%{transform:translate(0,.5dvh) rotate(0deg) scale(1.02,.98)}40.625%{transform:translate(2.8dvh,.4dvh) rotate(5.5deg) scale(1.01,.99)}43.75%{transform:translate(2.8dvh,.8dvh) rotate(5.5deg) scale(1.03,.96)}46.875%{transform:translate(0,-1.2dvh) rotate(0deg) scale(1.06,1.04)}50%{transform:translate(0,.4dvh) rotate(-2.6deg) scale(1.01,.99)}51.5625%{transform:translate(0,-.2dvh) rotate(2.6deg) scale(1,1)}53.125%{transform:translate(0,.4dvh) rotate(-2.6deg) scale(1.01,.99)}54.6875%{transform:translate(0,-.2dvh) rotate(2.6deg) scale(1,1)}56.25%{transform:translate(0,.4dvh) rotate(-2.6deg) scale(1.01,.99)}57.8125%{transform:translate(0,-.2dvh) rotate(2.6deg) scale(1,1)}59.375%{transform:translate(0,.4dvh) rotate(-2.6deg) scale(1.01,.99)}60.9375%{transform:translate(0,-.2dvh) rotate(2.6deg) scale(1,1)}62.5%{transform:translate(0,.3dvh) rotate(0deg) scale(1.01,.99)}65.625%{transform:translate(0,1.1dvh) rotate(0deg) scale(1.05,.93)}68.75%{transform:translate(0,-4.2dvh) rotate(-2deg) scale(.98,1.05)}71.875%{transform:translate(0,1dvh) rotate(0deg) scale(1.06,.92)}75%{transform:translate(0,1.2dvh) rotate(0deg) scale(1.04,.94)}78.125%{transform:translate(0,-.8dvh) rotate(150deg) scale(.99,1.02)}81.25%{transform:translate(0,-.4dvh) rotate(300deg) scale(1,1)}84.375%{transform:translate(0,1.1dvh) rotate(360deg) scale(1.06,.92)}87.5%{transform:translate(0,-.6dvh) rotate(360deg) scale(1,1.02)}90.625%{transform:translate(0,-.8dvh) rotate(357deg) scale(1.08,1.06)}93.75%{transform:translate(0,-.4dvh) rotate(357deg) scale(1.07,1.05)}96.875%{transform:translate(0,-.8dvh) rotate(357deg) scale(1.08,1.06)}100%{transform:translate(0,0) rotate(360deg) scale(1,1)}}",
-/* the beat layer: a squash-and-stretch stomp on every beat (.469s) */
-".dance-beat{animation:dBeat .469s cubic-bezier(.2,.7,.3,1) infinite;will-change:transform}",
-"@keyframes dBeat{0%{transform:translateY(.55dvh) scale(1.015,.975)}45%{transform:translateY(-.9dvh) scale(.995,1.02)}100%{transform:translateY(.55dvh) scale(1.015,.975)}}",
-".dance-fig{width:auto;height:min(52dvh,118vw);max-width:82vw;display:block;border:3px solid #f5b841;border-radius:18px;box-shadow:0 0 34px rgba(245,184,65,.45),0 14px 30px rgba(0,0,0,.65);animation:dSway .938s ease-in-out infinite alternate}",
-"@keyframes dSway{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}",
-".dance-base{position:relative;width:min(44dvh,68vw);height:4.6dvh;margin-top:-1.4dvh;flex:none}",
-".dance-floor{position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse,rgba(245,184,65,.34),rgba(245,184,65,0) 70%);animation:dFloor .469s ease-in-out infinite alternate}",
-"@keyframes dFloor{from{opacity:.45;transform:scaleX(.94)}to{opacity:.9;transform:scaleX(1.05)}}",
-".dance-shadow{position:absolute;left:50%;top:8%;width:82%;height:76%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%);animation:dShadow .469s ease-in-out infinite alternate}",
-"@keyframes dShadow{from{transform:translateX(-50%) scaleX(1);opacity:.85}to{transform:translateX(-50%) scaleX(.84);opacity:.55}}",
+/* THE KING HIMSELF, DANCING — a real full-body performance on
+   video (owner Dec 18, 2026: "Use kong actual dance moves, not
+   a card!"). The clip (art/kong-victory-dance) was generated
+   from KONG's canonical form: he rises from the throne, stomps,
+   chest-pops, spins and lands the victory pose. It fills the
+   screen frame edge to edge; the canonical still sits under it
+   as poster/fallback, so a clip that cannot load or play never
+   leaves a broken frame — the King is simply there, still. */
+".dance-screen{position:relative;height:min(58dvh,150vw);aspect-ratio:9/16;max-width:88vw;flex:none;border-radius:16px;overflow:hidden;background:#04060e;box-shadow:0 0 34px rgba(245,184,65,.40),0 14px 30px rgba(0,0,0,.65)}",
+".dance-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%;display:block}",
+".dance-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}",
+".dance-screen.novid .dance-vid{display:none}",
 ".dance-cap{color:#ffd23f;font-weight:900;font-style:italic;letter-spacing:.05em;font-size:clamp(17px,4.4vw,28px);text-shadow:0 0 16px rgba(245,184,65,.6),0 3px 0 #000;text-align:center;animation:dCapPop 3.75s ease-out infinite}",
 "@keyframes dCapPop{0%{transform:scale(1.14)}9%{transform:scale(1)}100%{transform:scale(1)}}",
 ".dance-sub{color:#c8d4e6;font-size:clamp(12px,2.4vw,14.5px);font-weight:700;text-align:center}",
-"@media(prefers-reduced-motion:reduce){.dance-choreo,.dance-beat,.dance-fig,.dance-shadow,.dance-floor,.dance-glow,.dance-beam,.dance-cap{animation:none}}",
+"@media(prefers-reduced-motion:reduce){.dance-glow,.dance-beam,.dance-cap{animation:none}}",
 ".roll .r-logo{width:min(300px,62vw)}",
 ".roll .r-small{color:#9fb0c3;letter-spacing:.24em;font-size:12px;font-weight:900}",
 ".roll .r-big{color:#fff;font-weight:900;font-style:italic;font-size:clamp(20px,4.6vw,32px);text-shadow:0 2px 0 #000}",
@@ -202,26 +195,46 @@ var finale=mk("spool-finale",
  '<button type="button" class="fin-encore" id="fin-encore"><img src="art/kong-canonical.webp" alt=""><span><b>KONG VICTORY DANCE</b><i>ENCORE AVAILABLE</i></span></button>'+
  '<div class="fin-controls"><button type="button" class="sp-btn gold" id="fin-home">◀ BACK TO CLUB</button><button type="button" class="sp-btn" id="fin-skip">SELECT ▸ SKIP</button></div>'+
  '<div class="parade" id="finale-lane" aria-hidden="true"></div>');
-/* KONG VICTORY DANCE — the ENCORE overlay. Restored (Dec 18, 2026)
-   behind the finale's tag only: it plays when a viewer taps the
-   tag, never on its own, and its exit returns to the finale. The
-   figure is the canonical warrior-king art (art/kong-canonical
-   .webp — the declared form), animated ONLY by transforms through
-   a beat-locked 8-bar choreography (stomp groove, point & pop,
-   shake & hop, the spin, the pose), with stage beams, a floor
-   glow and confetti bursts on the spin and the pose. The track
-   is the original in-house WebAudio composition below — every
-   sound synthesized in code, no samples, no borrowed melody. */
-var KONG_IMG='<img class="dance-fig" src="art/kong-canonical.webp" alt="KONG — the warrior-king on the stone throne" draggable="false">';
+/* KONG VICTORY DANCE — the ENCORE overlay. Behind the finale's
+   tag only: it plays when a viewer taps the tag, never on its
+   own, and its exit returns to the finale. The star is a real
+   full-body performance on video — KONG generated from his
+   canonical form (owner Dec 18, 2026: "Use kong actual dance
+   moves, not a card!"), stomping, chest-popping, spinning and
+   landing the victory pose on his throne platform, with stage
+   beams and confetti bursts over the top. The canonical still
+   under the video is the fallback if the clip can't play. The
+   track is the original in-house WebAudio composition below —
+   every sound synthesized in code, no samples, no borrowed
+   melody; the clip itself is muted in the page so the toggles
+   keep governing the sound. */
 var dance=mk("spool-dance",
  '<div class="dance-beam b1"></div><div class="dance-beam b2"></div>'+
  '<div class="dance-glow g1"></div><div class="dance-glow g2"></div>'+
  '<canvas id="dance-fx" aria-hidden="true"></canvas>'+
- '<div class="dance-stage"><div class="dance-choreo"><div class="dance-beat">'+KONG_IMG+'</div></div>'+
- '<div class="dance-base"><div class="dance-floor"></div><div class="dance-shadow"></div></div>'+
+ '<div class="dance-stage"><div class="dance-screen" id="dance-screen">'+
+ '<img class="dance-poster" src="art/kong-canonical.webp" alt="KONG — the warrior-king" draggable="false">'+
+ '<video class="dance-vid" id="dance-vid" muted loop playsinline preload="auto" poster="art/kong-canonical.webp" aria-label="KONG performing his victory dance"><source src="art/kong-victory-dance.webm" type="video/webm"><source src="art/kong-victory-dance.mp4" type="video/mp4"></video></div>'+
  '<div class="dance-cap" id="dance-cap">🕺 KONG VICTORY DANCE 🦍</div>'+
  '<div class="dance-sub">You stayed to the end of the roll — the King dances for you.<br>Hidden encore: it only plays for those who ask for it.</div>'+
  '<div class="sp-row"><button type="button" class="sp-btn gold" id="dance-exit">SELECT ▸ BACK TO THE CREDITS</button></div></div>');
+/* dance video control: play from the top when the encore opens,
+   pause whenever it closes, and if the clip cannot load or play
+   the screen falls back to the canonical still (never a broken
+   frame). The clip is muted in the page — TRK below is the sound. */
+function danceVidFallback(){ var sc=el("dance-screen"); if(sc) sc.classList.add("novid"); }
+function danceVidPlay(){
+ var v=el("dance-vid"); if(!v) return;
+ try{ v.currentTime=0; }catch(e){}
+ try{ var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){ danceVidFallback(); }); }catch(e){ danceVidFallback(); }
+}
+function danceVidStop(){ var v=el("dance-vid"); if(v){ try{ v.pause(); }catch(e){} } }
+(function(){
+ var v=el("dance-vid"); if(!v) return;
+ v.addEventListener("error",danceVidFallback);
+ var ss=v.querySelectorAll("source");
+ if(ss.length) ss[ss.length-1].addEventListener("error",danceVidFallback);
+})();
 var howto=mk("spool-howto",
  '<div class="sp-h" style="font-size:clamp(20px,4.6vw,32px)">HOW TO PLAY</div>'+
  '<div class="how-grid">'+
@@ -241,7 +254,7 @@ var howto=mk("spool-howto",
 
 var openOv=null, creditsFromEnding=false;
 function show(ov){ closeAll(); ov.classList.add("open"); openOv=ov; }
-function closeAll(){ [ending,credits,howto,finale,dance].forEach(function(o){ o.classList.remove("open"); o.classList.remove("play"); }); stopParade(); stopBed(); stopTrack(); dfxStop(); stopFinTimers(); openOv=null; }
+function closeAll(){ [ending,credits,howto,finale,dance].forEach(function(o){ o.classList.remove("open"); o.classList.remove("play"); }); stopParade(); stopBed(); stopTrack(); dfxStop(); danceVidStop(); stopFinTimers(); openOv=null; }
 function goHub(){ closeAll(); try{ if(window.__spoolScreen) window.__spoolScreen("home",true); }catch(e){} if(window.__spoolFit) setTimeout(window.__spoolFit.hubTop,80); }
 
 function showEnding(d){
@@ -589,12 +602,14 @@ function showDance(){
  dance.classList.add("open"); openOv=dance;
  startTrack();
  dfxStart();
+ danceVidPlay();
 }
 /* the dance's own exit returns to the FINALE (owner Dec 18, 2026):
    the parade and the bed pick back up under the scene. */
 function backToFinale(){
  stopTrack();
  dfxStop();
+ danceVidStop();
  dance.classList.remove("open");
  finale.classList.add("open"); openOv=finale;
  startParade();
