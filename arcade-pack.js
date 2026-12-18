@@ -33,6 +33,45 @@ var css=[
 "#spool-credits .parade img{position:absolute;left:0;bottom:12px;height:44px;width:auto;opacity:.92;filter:blur(.5px) brightness(1.07);will-change:transform;animation-name:paradeDrive;animation-timing-function:linear;animation-fill-mode:forwards}",
 "@keyframes paradeDrive{from{transform:translateX(-190px)}to{transform:translateX(106vw)}}",
 "#spool-credits .sp-skip{z-index:3}",
+/* CREDITS FINALE TABLEAU (owner Dec 17, 2026 23:21 MST — target:
+   marketing/credits-tableau-target-2026-12-17.jpg): when the roll
+   finishes naturally, the credits settle into a heroic still — the
+   canonical KONG huge beside Mia and her car under fireworks, the
+   credits text at the left, the parade still rolling along the
+   bottom, and the dance reframed as the ENCORE tag. The tableau
+   lives ABOVE the 76px parade band: one viewport, no scroll. */
+"#spool-credits .tableau{position:absolute;left:0;right:0;top:0;bottom:76px;display:none;z-index:2;grid-template-columns:43% 57%;grid-template-rows:auto 1fr auto;grid-template-areas:'head figs' 'lines figs' 'lines ctrl';column-gap:6px;padding:10px 14px 4px;box-sizing:border-box;animation:tabIn .7s ease both}",
+"#spool-credits.finale .tableau{display:grid}",
+"#spool-credits.finale .roll{visibility:hidden}",
+"#spool-credits.finale .sp-skip{display:none}",
+"@keyframes tabIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}",
+"#tab-fw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}",
+".tab-head{grid-area:head;text-align:left;z-index:2;padding-left:122px}",
+".tab-logo{height:11.5dvh;width:auto;max-width:100%;display:block}",
+".tab-banner{display:inline-block;margin-top:.8dvh;padding:.7dvh 1.6dvh;border:2px solid #ff1e8a;border-radius:10px;color:#7df3ff;font-weight:900;font-style:italic;letter-spacing:.05em;font-size:clamp(12px,2.9dvh,22px);text-shadow:0 0 12px rgba(0,240,255,.6);background:rgba(5,8,16,.55);box-shadow:0 0 16px rgba(255,30,138,.35)}",
+".tab-banner i{color:#f5b841;font-style:normal}",
+".tab-lines{grid-area:lines;z-index:2;text-align:left;align-self:start;margin-top:1dvh;line-height:1.16}",
+".tab-l{color:#7df3ff;font-weight:900;letter-spacing:.14em;font-size:clamp(9px,2.3dvh,15px);margin-top:1.1dvh}",
+".tab-l:first-child{margin-top:0}",
+".tab-n{color:#eef3fb;font-weight:900;font-size:clamp(11px,3dvh,20px)}",
+".tab-n small{color:#9fb0c3;font-weight:700;font-size:.66em;letter-spacing:.02em}",
+".tab-g{color:#f5b841;font-weight:900;font-style:italic;font-size:clamp(13px,3.6dvh,26px);text-shadow:0 0 14px rgba(245,184,65,.55),0 2px 0 #000}",
+".tab-g .with{color:#9fb0c3;font-style:normal;font-weight:900;font-size:.48em;letter-spacing:.18em;vertical-align:.4em;margin:0 .35em}",
+".tab-thanks{color:#f5b841;font-weight:900;font-style:italic;font-size:clamp(13px,3.8dvh,28px);text-shadow:0 0 16px rgba(245,184,65,.6),0 2px 0 #000;margin-top:1.3dvh}",
+".tab-small{color:#9fb0c3;letter-spacing:.18em;font-weight:900;font-size:clamp(8px,1.9dvh,12px);margin-top:.5dvh}",
+".tab-figs{grid-area:figs;position:relative;z-index:1}",
+".tab-ground{position:absolute;left:4%;right:0;bottom:-4px;height:4dvh;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.6),transparent 70%)}",
+".tab-kong{position:absolute;bottom:0;right:31%;height:64dvh;max-height:100%;width:auto;z-index:1;-webkit-mask-image:radial-gradient(ellipse 76% 84% at 50% 44%,#000 58%,transparent 97%);mask-image:radial-gradient(ellipse 76% 84% at 50% 44%,#000 58%,transparent 97%)}",
+".tab-car{position:absolute;bottom:2px;right:0;width:min(340px,46%);height:auto;z-index:2;filter:drop-shadow(0 0 14px rgba(255,30,138,.45))}",
+".tab-mia{position:absolute;bottom:0;right:15%;height:58dvh;max-height:96%;width:auto;z-index:3;-webkit-mask-image:radial-gradient(ellipse 74% 88% at 50% 42%,#000 60%,transparent 97%);mask-image:radial-gradient(ellipse 74% 88% at 50% 42%,#000 60%,transparent 97%)}",
+".tab-controls{grid-area:ctrl;z-index:3;display:flex;gap:8px;align-items:flex-end;justify-content:flex-end;flex-wrap:wrap}",
+".tab-encore{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;border:2px solid #00f0ff;background:rgba(5,10,18,.9);color:#fff;cursor:pointer;text-align:left;box-shadow:0 0 14px rgba(0,240,255,.35);animation:encPulse 1.6s ease-in-out infinite;touch-action:manipulation}",
+"@keyframes encPulse{0%,100%{box-shadow:0 0 8px rgba(0,240,255,.25)}50%{box-shadow:0 0 20px rgba(0,240,255,.6)}}",
+".tab-encore img{height:36px;width:36px;object-fit:cover;border-radius:7px;border:1px solid #f5b841}",
+".tab-encore b{display:block;font-size:12.5px;letter-spacing:.05em;line-height:1.15}",
+".tab-encore i{display:block;font-style:normal;color:#7df3ff;font-size:10px;font-weight:900;letter-spacing:.14em}",
+"@media(prefers-reduced-motion:reduce){.tab-encore{animation:none}.tableau{animation:none}}",
+"@media(orientation:portrait){#spool-credits .tableau{grid-template-columns:1fr;grid-template-rows:auto 31dvh auto auto;grid-template-areas:'head' 'figs' 'lines' 'ctrl';padding:10px 12px 4px}.tab-head{text-align:center;padding-left:0}.tab-logo{margin:0 auto;height:8.5dvh}.tab-lines{text-align:center;margin-top:.6dvh}.tab-l{margin-top:.75dvh;font-size:10.5px}.tab-n{font-size:15.5px}.tab-g{font-size:20px}.tab-thanks{font-size:19px;margin-top:.9dvh}.tab-kong{right:27%;height:30dvh}.tab-mia{right:3%;height:25dvh}.tab-car{width:min(320px,62%)}.tab-controls{justify-content:center}}",
 /* POST-CREDITS KONG DANCE (hidden encore — see showDance) */
 "#spool-dance{background:radial-gradient(ellipse at 50% 30%,rgba(245,184,65,.16),transparent 55%),linear-gradient(180deg,rgba(4,6,14,.88),rgba(4,6,14,.97)),url(art/nightmeet-backdrop-land.webp?v=6957) center/cover;overflow:hidden}",
 ".dance-glow{position:absolute;top:6%;width:34dvh;height:34dvh;border-radius:50%;filter:blur(30px);opacity:.5;pointer-events:none}",
@@ -115,6 +154,36 @@ var credits=mk("spool-credits",
  '<div class="r-gold" style="margin-top:3.5dvh">THANK YOU FOR PLAYING</div>'+
  '<div class="r-small">SPOOL CLUB · FREE FOREVER · COINS EARN, NEVER BOUGHT-OR-BUST</div>'+
  '</div>'+
+ '<div class="tableau" id="spool-tableau" aria-label="Spool Club credits — victory tableau">'+
+ '<canvas id="tab-fw" aria-hidden="true"></canvas>'+
+ '<div class="tab-head"><img class="tab-logo" src="art/logo-primary-alpha.webp" alt="Spool Club">'+
+ '<div class="tab-banner"><i>★</i> THE CREW &amp; CREDITS <i>★</i></div></div>'+
+ '<div class="tab-lines">'+
+ '<div class="tab-l">STARRING THE CREW</div>'+
+ '<div class="tab-n">MIA “BOOST” REYES <small>— Neon Crew</small></div>'+
+ '<div class="tab-n">DEX “DIAL-IN” PARK <small>— Dial Syndicate</small></div>'+
+ '<div class="tab-n">RICKY “KING” VALDEZ <small>— Turbo King</small></div>'+
+ '<div class="tab-l" style="color:#f5b841">GAME BY</div>'+
+ '<div class="tab-g">KONG <span class="with">WITH</span> ZILLA</div>'+
+ '<div class="tab-l">ANNOUNCER</div>'+
+ '<div class="tab-n">THE VOICE OF THE STRIP <small>(synthesized voice)</small></div>'+
+ '<div class="tab-l">PRODUCED BY</div>'+
+ '<div class="tab-n">QUESTON SAFETY SYSTEMS LLC</div>'+
+ '<div class="tab-l">CREATED BY</div>'+
+ '<div class="tab-g">QUESTON RYAN</div>'+
+ '<div class="tab-thanks">★ THANK YOU FOR PLAYING ★</div>'+
+ '<div class="tab-small">SPOOL CLUB · COINS EARN, NEVER BOUGHT-OR-BUST</div>'+
+ '</div>'+
+ '<div class="tab-figs"><div class="tab-ground"></div>'+
+ '<img class="tab-kong" src="art/kong-canonical.webp" alt="KONG — the warrior-king" draggable="false">'+
+ '<img class="tab-car" id="tab-car-img" alt="">'+
+ '<img class="tab-mia" src="art/crew/mia.webp" alt="Mia “Boost” Reyes" draggable="false"></div>'+
+ '<div class="tab-controls">'+
+ '<button type="button" class="tab-encore" id="tab-encore"><img src="art/kong-canonical.webp" alt=""><span><b>KONG VICTORY DANCE</b><i>ENCORE AVAILABLE</i></span></button>'+
+ '<button type="button" class="sp-btn gold" id="tab-back">◀ BACK TO CLUB</button>'+
+ '<button type="button" class="sp-btn" id="tab-skip2">SELECT ▸ SKIP</button>'+
+ '</div>'+
+ '</div>'+
  '<div class="parade" id="parade-lane" aria-hidden="true"></div>'+
  '<button type="button" class="sp-btn sp-skip" id="credits-skip">SELECT ▸ SKIP</button>');
 
@@ -160,7 +229,7 @@ var howto=mk("spool-howto",
 
 var openOv=null, creditsFromEnding=false;
 function show(ov){ closeAll(); ov.classList.add("open"); openOv=ov; }
-function closeAll(){ [ending,credits,howto,dance].forEach(function(o){ o.classList.remove("open"); o.classList.remove("play"); }); stopParade(); stopTrack(); stopCoda(); openOv=null; }
+function closeAll(){ [ending,credits,howto,dance].forEach(function(o){ o.classList.remove("open"); o.classList.remove("play"); }); credits.classList.remove("finale"); stopFireworks(); stopParade(); stopTrack(); stopCoda(); openOv=null; }
 function goHub(){ closeAll(); try{ if(window.__spoolScreen) window.__spoolScreen("home",true); }catch(e){} if(window.__spoolFit) setTimeout(window.__spoolFit.hubTop,80); }
 
 function showEnding(d){
@@ -182,10 +251,83 @@ function showCredits(){
  credits.classList.add("play");
  startParade();
 }
-/* natural finish only — the hidden encore. Skips go straight home. */
-function finishCredits(){ if(openOv!==credits) return; stopParade(); showDance(); }
+/* natural finish only — the roll settles into the finale tableau
+   (owner target Dec 17, 2026 23:21 MST); the parade keeps rolling
+   beneath it and the dance waits behind the ENCORE tag. Skips go
+   straight home and never see either. */
+function finishCredits(){ if(openOv!==credits) return; showTableau(); }
+function showTableau(){
+ if(openOv!==credits) return;
+ credits.classList.add("finale");
+ var ci=document.getElementById("tab-car-img");
+ if(ci&&!ci.src){ var sp=carSprite("hazardcrx"); if(sp) ci.src=sp; }
+ startFireworks();
+}
+function showEncore(){
+ if(openOv!==credits||!credits.classList.contains("finale")) return;
+ credits.classList.remove("finale"); stopFireworks(); stopParade(); showDance();
+}
 credits.querySelector(".roll").addEventListener("animationend",function(){ finishCredits(); });
 el("credits-skip").addEventListener("click",function(e){ e.stopPropagation(); goHub(); });
+el("tab-encore").addEventListener("click",function(e){ e.stopPropagation(); showEncore(); });
+el("tab-back").addEventListener("click",function(e){ e.stopPropagation(); goHub(); });
+el("tab-skip2").addEventListener("click",function(e){ e.stopPropagation(); goHub(); });
+
+/* ---- FINALE FIREWORKS: palette-locked canvas bursts over the
+   strip while the tableau holds (gold / cyan / magenta only).
+   Reduced motion gets a few developed still bursts, no loop. ---- */
+var FW={ctx:null,raf:0,parts:[],next:0,W:0,H:0};
+var FW_COLORS=["#f5b841","#00f0ff","#ff1e8a","#ffd23f","#7df3ff"];
+function fwSpawn(){
+ var port=FW.H>FW.W;
+ var fx=port?0.12+Math.random()*0.76:0.52+Math.random()*0.44;
+ var fy=port?0.04+Math.random()*0.18:0.05+Math.random()*0.32;
+ var col=FW_COLORS[(Math.random()*FW_COLORS.length)|0];
+ var cx=fx*FW.W, cy=fy*FW.H, n=30+((Math.random()*16)|0), base=FW.W/260;
+ for(var i=0;i<n;i++){
+  var a=(i/n)*6.2832+Math.random()*.35, sp=base*(0.35+Math.random()*1.05);
+  FW.parts.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-base*.22,life:1,dec:.007+Math.random()*.011,col:col,r:1.7+Math.random()*1.8});
+ }
+ if(FW.parts.length>420) FW.parts.splice(0,FW.parts.length-420);
+}
+function fwDraw(){
+ var ctx=FW.ctx; if(!ctx) return;
+ ctx.clearRect(0,0,FW.W,FW.H);
+ ctx.globalCompositeOperation="lighter";
+ for(var i=FW.parts.length-1;i>=0;i--){
+  var p=FW.parts[i];
+  p.x+=p.vx; p.y+=p.vy; p.vy+=FW.H/26000; p.vx*=.992; p.vy*=.992; p.life-=p.dec;
+  if(p.life<=0){ FW.parts.splice(i,1); continue; }
+  ctx.globalAlpha=Math.max(0,p.life);
+  ctx.fillStyle=p.col;
+  ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.2832); ctx.fill();
+ }
+ ctx.globalAlpha=1; ctx.globalCompositeOperation="source-over";
+}
+function fwTick(now){
+ if(!FW.ctx){ FW.raf=0; return; }
+ if(now>=FW.next){ fwSpawn(); FW.next=now+600+Math.random()*850; }
+ fwDraw();
+ FW.raf=requestAnimationFrame(fwTick);
+}
+function startFireworks(){
+ stopFireworks();
+ var cv=document.getElementById("tab-fw"); if(!cv) return;
+ var r=cv.getBoundingClientRect(); if(r.width<10) return;
+ var d=Math.min(1.5,window.devicePixelRatio||1);
+ cv.width=Math.round(r.width*d); cv.height=Math.round(r.height*d);
+ FW.ctx=cv.getContext("2d"); FW.W=cv.width; FW.H=cv.height; FW.parts=[];
+ fwSpawn(); fwSpawn();
+ var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(reduced){ for(var j=0;j<24;j++) fwDraw(); FW.ctx=null; return; }
+ FW.next=performance.now()+450;
+ FW.raf=requestAnimationFrame(fwTick);
+}
+function stopFireworks(){
+ if(FW.raf){ cancelAnimationFrame(FW.raf); FW.raf=0; }
+ if(FW.ctx){ FW.ctx.clearRect(0,0,FW.W,FW.H); }
+ FW.ctx=null; FW.parts=[];
+}
 credits.addEventListener("click",function(){ if(openOv===credits) goHub(); });
 el("howto-close").addEventListener("click",goHub);
 function showHowto(){ show(howto); }
@@ -371,5 +513,5 @@ var danceExit=document.getElementById("dance-exit");
 if(danceExit) danceExit.addEventListener("click",function(e){ e.stopPropagation(); goHub(); });
 dance.addEventListener("click",function(){ if(openOv===dance) goHub(); });
 
-window.__spoolPack={version:9837,showEnding:showEnding,showCredits:showCredits,showHowto:showHowto,showDance:showDance,finishCredits:finishCredits,startCoda:startCoda,close:goHub,open:function(){ return openOv?openOv.id:null; },parade:function(){ return {idx:paradeIdx,running:!!paradeTimer,ids:PARADE_IDS.length}; },track:function(){ return {playing:!!TRK.ctx}; },coda:function(){ var car=document.getElementById("coda-car"); return {arrived:!!(car&&car.classList.contains("arrived"))}; }};
+window.__spoolPack={version:9837,showEnding:showEnding,showCredits:showCredits,showHowto:showHowto,showDance:showDance,finishCredits:finishCredits,showTableau:showTableau,showEncore:showEncore,startCoda:startCoda,close:goHub,open:function(){ return openOv?openOv.id:null; },tableau:function(){ return credits.classList.contains("finale"); },parade:function(){ return {idx:paradeIdx,running:!!paradeTimer,ids:PARADE_IDS.length}; },track:function(){ return {playing:!!TRK.ctx}; },coda:function(){ var car=document.getElementById("coda-car"); return {arrived:!!(car&&car.classList.contains("arrived"))}; }};
 })();

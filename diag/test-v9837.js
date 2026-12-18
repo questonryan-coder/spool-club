@@ -199,6 +199,14 @@ ok('pack: dance egg + Mia coda',pak.includes('spool-dance')&&pak.includes('KONG 
 ok('pack: dance track is original synth (no samples)',pak.includes('TRK_BASS')&&!/\.mp3|\.wav|\.ogg/.test(pak));
 ok('pack: howto covers the combo',pak.includes('SHIFT + NITROUS at the same time'));
 
+// --- v9837c: credits finale tableau (owner target Dec 17, 2026 23:21) ---
+ok('tableau: markup + encore tag wired',pak.includes('id="spool-tableau"')&&pak.includes('id="tab-encore"')&&pak.includes('ENCORE AVAILABLE')&&pak.includes('THE CREW &amp; CREDITS'));
+ok('tableau: built from in-game assets (canonical KONG + Mia + her car)',pak.includes('tab-kong')&&pak.includes('art/kong-canonical.webp')&&pak.includes('art/crew/mia.webp')&&pak.includes('tab-car-img'));
+ok('tableau: natural finish settles into tableau, parade keeps rolling',pak.includes('function finishCredits(){ if(openOv!==credits) return; showTableau(); }')&&pak.includes('function showTableau()'));
+ok('tableau: dance reframed as encore (tag -> showEncore -> dance)',pak.includes('function showEncore()')&&pak.includes('showEncore:showEncore')&&pak.includes('tableau:function()'));
+ok('tableau: fireworks palette-locked canvas',pak.includes('tab-fw')&&pak.includes('FW_COLORS=["#f5b841","#00f0ff","#ff1e8a"'));
+ok('tableau captures exist',fs.existsSync(path.join(R,'marketing/credits-tableau-v9837-portrait.png'))&&fs.existsSync(path.join(R,'marketing/credits-tableau-v9837-landscape.png'))&&fs.existsSync(path.join(R,'marketing/credits-tableau-v9837-clip.mp4')));
+
 // --- v9837: parade order == quarter-mile rankings (fastest first) ---
 const md=fs.readFileSync(path.join(R,'marketing/quarter-mile-rankings-all-cars.md'),'utf8');
 const norm=s=>s.toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
