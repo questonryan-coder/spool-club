@@ -84,22 +84,41 @@ var css=[
    a viewer taps the ENCORE tag. Its own exit returns to the
    finale, not the hub. */
 "#spool-dance{background:radial-gradient(ellipse at 50% 30%,rgba(245,184,65,.16),transparent 55%),linear-gradient(180deg,rgba(4,6,14,.88),rgba(4,6,14,.97)),url(art/nightmeet-backdrop-land.webp?v=6957) center/cover;overflow:hidden}",
-".dance-glow{position:absolute;top:6%;width:34dvh;height:34dvh;border-radius:50%;filter:blur(30px);opacity:.5;pointer-events:none}",
-".dance-glow.g1{left:6%;background:#ff1e8a;animation:dPulse .469s ease-in-out infinite alternate}",
-".dance-glow.g2{right:6%;background:#00f0ff;animation:dPulse .469s ease-in-out infinite alternate-reverse}",
+".dance-glow{position:absolute;top:6%;width:34dvh;height:34dvh;border-radius:50%;filter:blur(30px);opacity:.5;pointer-events:none;z-index:0}",
+".dance-glow.g1{left:6%;background:#ff1e8a;animation:dPulse .938s ease-in-out infinite alternate}",
+".dance-glow.g2{right:6%;background:#00f0ff;animation:dPulse .938s ease-in-out infinite alternate-reverse}",
 "@keyframes dPulse{from{opacity:.28;transform:scale(.92)}to{opacity:.55;transform:scale(1.06)}}",
+/* stage light beams sweeping the King (palette-locked, screen blend) */
+".dance-beam{position:absolute;top:-14%;width:46dvh;height:86dvh;clip-path:polygon(43% 0,57% 0,100% 100%,0 100%);filter:blur(7px);mix-blend-mode:screen;opacity:.34;pointer-events:none;z-index:0;transform-origin:50% 0}",
+".dance-beam.b1{left:0;background:linear-gradient(180deg,rgba(255,30,138,.5),rgba(255,30,138,0) 72%);animation:dBeamL 3.75s ease-in-out infinite alternate}",
+".dance-beam.b2{right:0;background:linear-gradient(180deg,rgba(0,240,255,.5),rgba(0,240,255,0) 72%);animation:dBeamR 3.75s ease-in-out infinite alternate}",
+"@keyframes dBeamL{from{transform:rotate(-11deg)}to{transform:rotate(13deg)}}",
+"@keyframes dBeamR{from{transform:rotate(11deg)}to{transform:rotate(-13deg)}}",
+"#dance-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}",
 ".dance-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2dvh;z-index:2}",
-".dance-spin{animation:dSpin 7.5s linear infinite}",
-"@keyframes dSpin{0%,85%{transform:rotate(0deg)}93%,100%{transform:rotate(360deg)}}",
-".dance-bounce{animation:dBounce .469s ease-in-out infinite alternate}",
-"@keyframes dBounce{from{transform:translateY(0) scale(1,1)}to{transform:translateY(-3.4dvh) scale(.99,1.015)}}",
+/* THE CHOREOGRAPHY — one 8-bar routine at the track's 128 BPM
+   (15s cycle, beat = 3.125%): bars 1-2 STOMP GROOVE (side steps +
+   crouch), bars 3-4 POINT & POP (hard leans, chest-pop snaps),
+   bars 5-6 SHAKE & HOP (8th-note shimmy, big hop + stomp landing),
+   bar 7 THE SPIN (full 360 into a stomp), bar 8 THE POSE (held
+   triumphant lean). Pure transforms on the canonical art — the
+   King himself is never redrawn. */
+".dance-choreo{transform-origin:50% 92%;animation:dChoreo 15s linear infinite;will-change:transform}",
+"@keyframes dChoreo{0%{transform:translate(0,0) rotate(0deg) scale(1,1)}3.125%{transform:translate(-1.4dvh,.9dvh) rotate(-2.2deg) scale(1.02,.97)}6.25%{transform:translate(-1.4dvh,-.4dvh) rotate(-1.4deg) scale(1,1)}9.375%{transform:translate(0,.9dvh) rotate(0deg) scale(1.03,.96)}12.5%{transform:translate(1.4dvh,.9dvh) rotate(2.2deg) scale(1.02,.97)}15.625%{transform:translate(1.4dvh,-.4dvh) rotate(1.4deg) scale(1,1)}18.75%{transform:translate(0,.9dvh) rotate(0deg) scale(1.03,.96)}21.875%{transform:translate(-1.4dvh,.7dvh) rotate(-2deg) scale(1.02,.97)}25%{transform:translate(0,0) rotate(0deg) scale(1,1)}28.125%{transform:translate(-2.8dvh,.4dvh) rotate(-5.5deg) scale(1.01,.99)}31.25%{transform:translate(-2.8dvh,.8dvh) rotate(-5.5deg) scale(1.03,.96)}34.375%{transform:translate(0,-1.2dvh) rotate(0deg) scale(1.06,1.04)}37.5%{transform:translate(0,.5dvh) rotate(0deg) scale(1.02,.98)}40.625%{transform:translate(2.8dvh,.4dvh) rotate(5.5deg) scale(1.01,.99)}43.75%{transform:translate(2.8dvh,.8dvh) rotate(5.5deg) scale(1.03,.96)}46.875%{transform:translate(0,-1.2dvh) rotate(0deg) scale(1.06,1.04)}50%{transform:translate(0,.4dvh) rotate(-2.6deg) scale(1.01,.99)}51.5625%{transform:translate(0,-.2dvh) rotate(2.6deg) scale(1,1)}53.125%{transform:translate(0,.4dvh) rotate(-2.6deg) scale(1.01,.99)}54.6875%{transform:translate(0,-.2dvh) rotate(2.6deg) scale(1,1)}56.25%{transform:translate(0,.4dvh) rotate(-2.6deg) scale(1.01,.99)}57.8125%{transform:translate(0,-.2dvh) rotate(2.6deg) scale(1,1)}59.375%{transform:translate(0,.4dvh) rotate(-2.6deg) scale(1.01,.99)}60.9375%{transform:translate(0,-.2dvh) rotate(2.6deg) scale(1,1)}62.5%{transform:translate(0,.3dvh) rotate(0deg) scale(1.01,.99)}65.625%{transform:translate(0,1.1dvh) rotate(0deg) scale(1.05,.93)}68.75%{transform:translate(0,-4.2dvh) rotate(-2deg) scale(.98,1.05)}71.875%{transform:translate(0,1dvh) rotate(0deg) scale(1.06,.92)}75%{transform:translate(0,1.2dvh) rotate(0deg) scale(1.04,.94)}78.125%{transform:translate(0,-.8dvh) rotate(150deg) scale(.99,1.02)}81.25%{transform:translate(0,-.4dvh) rotate(300deg) scale(1,1)}84.375%{transform:translate(0,1.1dvh) rotate(360deg) scale(1.06,.92)}87.5%{transform:translate(0,-.6dvh) rotate(360deg) scale(1,1.02)}90.625%{transform:translate(0,-.8dvh) rotate(357deg) scale(1.08,1.06)}93.75%{transform:translate(0,-.4dvh) rotate(357deg) scale(1.07,1.05)}96.875%{transform:translate(0,-.8dvh) rotate(357deg) scale(1.08,1.06)}100%{transform:translate(0,0) rotate(360deg) scale(1,1)}}",
+/* the beat layer: a squash-and-stretch stomp on every beat (.469s) */
+".dance-beat{animation:dBeat .469s cubic-bezier(.2,.7,.3,1) infinite;will-change:transform}",
+"@keyframes dBeat{0%{transform:translateY(.55dvh) scale(1.015,.975)}45%{transform:translateY(-.9dvh) scale(.995,1.02)}100%{transform:translateY(.55dvh) scale(1.015,.975)}}",
 ".dance-fig{width:auto;height:min(52dvh,118vw);max-width:82vw;display:block;border:3px solid #f5b841;border-radius:18px;box-shadow:0 0 34px rgba(245,184,65,.45),0 14px 30px rgba(0,0,0,.65);animation:dSway .938s ease-in-out infinite alternate}",
-"@keyframes dSway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}",
-".dance-shadow{width:min(38dvh,60vw);height:3.2dvh;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%);animation:dShadow .469s ease-in-out infinite alternate}",
-"@keyframes dShadow{from{transform:scaleX(1);opacity:.85}to{transform:scaleX(.86);opacity:.6}}",
-".dance-cap{color:#ffd23f;font-weight:900;font-style:italic;letter-spacing:.05em;font-size:clamp(17px,4.4vw,28px);text-shadow:0 0 16px rgba(245,184,65,.6),0 3px 0 #000;text-align:center}",
+"@keyframes dSway{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}",
+".dance-base{position:relative;width:min(44dvh,68vw);height:4.6dvh;margin-top:-1.4dvh;flex:none}",
+".dance-floor{position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse,rgba(245,184,65,.34),rgba(245,184,65,0) 70%);animation:dFloor .469s ease-in-out infinite alternate}",
+"@keyframes dFloor{from{opacity:.45;transform:scaleX(.94)}to{opacity:.9;transform:scaleX(1.05)}}",
+".dance-shadow{position:absolute;left:50%;top:8%;width:82%;height:76%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%);animation:dShadow .469s ease-in-out infinite alternate}",
+"@keyframes dShadow{from{transform:translateX(-50%) scaleX(1);opacity:.85}to{transform:translateX(-50%) scaleX(.84);opacity:.55}}",
+".dance-cap{color:#ffd23f;font-weight:900;font-style:italic;letter-spacing:.05em;font-size:clamp(17px,4.4vw,28px);text-shadow:0 0 16px rgba(245,184,65,.6),0 3px 0 #000;text-align:center;animation:dCapPop 3.75s ease-out infinite}",
+"@keyframes dCapPop{0%{transform:scale(1.14)}9%{transform:scale(1)}100%{transform:scale(1)}}",
 ".dance-sub{color:#c8d4e6;font-size:clamp(12px,2.4vw,14.5px);font-weight:700;text-align:center}",
-"@media(prefers-reduced-motion:reduce){.dance-spin,.dance-bounce,.dance-fig,.dance-shadow,.dance-glow{animation:none}}",
+"@media(prefers-reduced-motion:reduce){.dance-choreo,.dance-beat,.dance-fig,.dance-shadow,.dance-floor,.dance-glow,.dance-beam,.dance-cap{animation:none}}",
 ".roll .r-logo{width:min(300px,62vw)}",
 ".roll .r-small{color:#9fb0c3;letter-spacing:.24em;font-size:12px;font-weight:900}",
 ".roll .r-big{color:#fff;font-weight:900;font-style:italic;font-size:clamp(20px,4.6vw,32px);text-shadow:0 2px 0 #000}",
@@ -187,14 +206,20 @@ var finale=mk("spool-finale",
    behind the finale's tag only: it plays when a viewer taps the
    tag, never on its own, and its exit returns to the finale. The
    figure is the canonical warrior-king art (art/kong-canonical
-   .webp — the declared form) and the track is the original
-   in-house WebAudio composition below — no samples. */
+   .webp — the declared form), animated ONLY by transforms through
+   a beat-locked 8-bar choreography (stomp groove, point & pop,
+   shake & hop, the spin, the pose), with stage beams, a floor
+   glow and confetti bursts on the spin and the pose. The track
+   is the original in-house WebAudio composition below — every
+   sound synthesized in code, no samples, no borrowed melody. */
 var KONG_IMG='<img class="dance-fig" src="art/kong-canonical.webp" alt="KONG — the warrior-king on the stone throne" draggable="false">';
 var dance=mk("spool-dance",
+ '<div class="dance-beam b1"></div><div class="dance-beam b2"></div>'+
  '<div class="dance-glow g1"></div><div class="dance-glow g2"></div>'+
- '<div class="dance-stage"><div class="dance-spin"><div class="dance-bounce">'+KONG_IMG+'</div></div>'+
- '<div class="dance-shadow"></div>'+
- '<div class="dance-cap">🕺 KONG VICTORY DANCE 🦍</div>'+
+ '<canvas id="dance-fx" aria-hidden="true"></canvas>'+
+ '<div class="dance-stage"><div class="dance-choreo"><div class="dance-beat">'+KONG_IMG+'</div></div>'+
+ '<div class="dance-base"><div class="dance-floor"></div><div class="dance-shadow"></div></div>'+
+ '<div class="dance-cap" id="dance-cap">🕺 KONG VICTORY DANCE 🦍</div>'+
  '<div class="dance-sub">You stayed to the end of the roll — the King dances for you.<br>Hidden encore: it only plays for those who ask for it.</div>'+
  '<div class="sp-row"><button type="button" class="sp-btn gold" id="dance-exit">SELECT ▸ BACK TO THE CREDITS</button></div></div>');
 var howto=mk("spool-howto",
@@ -216,7 +241,7 @@ var howto=mk("spool-howto",
 
 var openOv=null, creditsFromEnding=false;
 function show(ov){ closeAll(); ov.classList.add("open"); openOv=ov; }
-function closeAll(){ [ending,credits,howto,finale,dance].forEach(function(o){ o.classList.remove("open"); o.classList.remove("play"); }); stopParade(); stopBed(); stopTrack(); stopFinTimers(); openOv=null; }
+function closeAll(){ [ending,credits,howto,finale,dance].forEach(function(o){ o.classList.remove("open"); o.classList.remove("play"); }); stopParade(); stopBed(); stopTrack(); dfxStop(); stopFinTimers(); openOv=null; }
 function goHub(){ closeAll(); try{ if(window.__spoolScreen) window.__spoolScreen("home",true); }catch(e){} if(window.__spoolFit) setTimeout(window.__spoolFit.hubTop,80); }
 
 function showEnding(d){
@@ -361,15 +386,22 @@ el("fin-home").addEventListener("click",function(e){ e.stopPropagation(); goHub(
 el("fin-skip").addEventListener("click",function(e){ e.stopPropagation(); goHub(); });
 
 /* ---- KONG DANCE TRACK: original composition, WebAudio synth ----
-   128 BPM club groove, A minor. Four-on-the-floor kick, claps on
-   2 & 4, offbeat hats, a driving saw bass and a square lead line —
-   written for this game; no samples, no borrowed melody. Plays
-   only when BOTH toggles allow sound (sound + music). Restored
-   Dec 18, 2026 with the encore — it sounds only inside the dance. */
+   "THE KING'S VICTORY GROOVE" — written for this game (Dec 18,
+   2026), 128 BPM, A minor, arranged in 8 bars that mirror the
+   choreography: bars 1-2 the groove alone (four-on-the-floor
+   kick, claps on 2 & 4, offbeat hats, driving saw bass), bars 3-4
+   brass-style synth stabs answer the bass, bars 5-6 the square
+   lead takes the melody, bar 7 a clap-roll fill + noise riser
+   under the spin, bar 8 the big hit — crash + full stab chord —
+   into the pose, then the loop slams back to bar 1. EVERY sound
+   is synthesized in code from oscillators and a generated noise
+   buffer: no samples, no audio files, no borrowed melody, no
+   covers. Plays only when BOTH toggles allow sound (sound +
+   music), and it sounds only inside the dance. */
 var TRK={ctx:null,master:null,timer:null,step:0,nextT:0,noise:null};
 var TRK_BPM=128, TRK_STEP=60/TRK_BPM/2; /* 8th notes */
 var TRK_BASS=[45,-1,-1,45,-1,-1,45,-1,48,-1,-1,48,-1,-1,43,-1, 45,-1,-1,45,-1,-1,45,-1,50,-1,-1,50,-1,48,-1,43,-1];
-var TRK_LEAD=[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1, 69,-1,72,-1,76,-1,74,72, 69,-1,67,-1,64,-1,-1,-1];
+var TRK_LEAD=[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1, -1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1, 69,-1,72,-1,76,-1,74,72, 69,-1,67,-1,64,-1,-1,-1, -1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,69];
 function trkFreq(m){ return 440*Math.pow(2,(m-69)/12); }
 function trkNoise(ctx){
  if(TRK.noise&&TRK.noise.sampleRate===ctx.sampleRate) return TRK.noise;
@@ -415,15 +447,52 @@ function trkLead(t,m){
  o.connect(g); o2.connect(g); g.connect(TRK.master);
  o.start(t); o.stop(t+TRK_STEP*1.5); o2.start(t); o2.stop(t+TRK_STEP*1.5);
 }
+function trkStab(t,notes,big){
+ var c=TRK.ctx,f=c.createBiquadFilter(),g=c.createGain();
+ f.type="lowpass"; f.frequency.setValueAtTime(big?3400:2700,t); f.frequency.exponentialRampToValueAtTime(620,t+0.2);
+ g.gain.setValueAtTime(big?0.30:0.21,t); g.gain.exponentialRampToValueAtTime(0.001,t+(big?0.34:0.24));
+ f.connect(g); g.connect(TRK.master);
+ notes.forEach(function(m){
+  [-6,5].forEach(function(det){
+   var o=c.createOscillator(); o.type="sawtooth"; o.frequency.value=trkFreq(m); o.detune.value=det;
+   o.connect(f); o.start(t); o.stop(t+(big?0.36:0.26));
+  });
+ });
+}
+function trkCrash(t,vol){
+ var c=TRK.ctx,s=c.createBufferSource(); s.buffer=trkNoise(c);
+ var f=c.createBiquadFilter(); f.type="highpass"; f.frequency.value=5800;
+ var g=c.createGain(); g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(0.001,t+1.15);
+ s.connect(f); f.connect(g); g.connect(TRK.master); s.start(t); s.stop(t+1.2);
+}
+function trkRiser(t){
+ var c=TRK.ctx,s=c.createBufferSource(); s.buffer=trkNoise(c); s.loop=true;
+ var f=c.createBiquadFilter(); f.type="bandpass"; f.Q.value=1.4;
+ f.frequency.setValueAtTime(380,t); f.frequency.exponentialRampToValueAtTime(5400,t+1.8);
+ var g=c.createGain(); g.gain.setValueAtTime(0.001,t); g.gain.exponentialRampToValueAtTime(0.13,t+1.55); g.gain.exponentialRampToValueAtTime(0.001,t+1.86);
+ s.connect(f); f.connect(g); g.connect(TRK.master); s.start(t); s.stop(t+1.9);
+}
 function trkSchedule(){
  var c=TRK.ctx; if(!c) return;
  while(TRK.nextT<c.currentTime+0.14){
-  var s=TRK.step%64, t=TRK.nextT;
-  if(s%4===0) trkKick(t);
-  if(s%16===4||s%16===12) trkClap(t);
-  if(s%4===2) trkHat(t,false); else if(s%2===1) trkHat(t,false);
-  if(s===62) trkHat(t,true);
-  var b=TRK_BASS[s%32]; if(b>0) trkBass(t,b);
+  var s=TRK.step%64, t=TRK.nextT, bar=s>>3;
+  if(s===0) trkCrash(t,0.13);                       /* loop top: soft crash */
+  if(s===56){ trkCrash(t,0.30); trkStab(t,[57,60,64,69],true); } /* bar 8: THE HIT */
+  if(bar===6){                                       /* bar 7: fill under the spin */
+   if(s===48){ trkRiser(t); trkKick(t); }
+   if(s===50||s===52||s===54) trkKick(t);
+   if(s===48||s===50||s===52||s===53||s===54||s===55) trkClap(t);
+  } else {
+   if(s%2===0) trkKick(t);                           /* four on the floor */
+   if(s%8===2||s%8===6) trkClap(t);                  /* 2 & 4 */
+   if(s%2===1) trkHat(t,false);
+   if(s%16===15) trkHat(t,true);
+  }
+  if(bar===2||bar===3){                              /* bars 3-4: stabs answer */
+   if(s%8===3) trkStab(t,[57,60,64],false);
+   if(s%8===6) trkStab(t,[53,57,60],false);
+  }
+  var b=TRK_BASS[s%32]; if(b>0&&!(s>=52&&s<=55)) trkBass(t,b);
   var l=TRK_LEAD[s]; if(l>0) trkLead(t,l);
   TRK.step++; TRK.nextT+=TRK_STEP;
  }
@@ -449,6 +518,69 @@ function stopTrack(){
  if(TRK.timer){ clearInterval(TRK.timer); TRK.timer=null; }
  if(TRK.ctx){ try{ TRK.ctx.close(); }catch(e){} TRK.ctx=null; TRK.master=null; }
 }
+/* ---- DANCE FX: confetti + rotating hype captions, on the same
+   15s / 128 BPM clock as the choreography. Confetti bursts fire
+   when the routine reaches the spin (t=11.25s) and the pose
+   (t=13.125s), plus a welcome burst on open. Palette-locked
+   pieces, canvas-drawn — no assets. Runs even when the track is
+   muted (the dance is a visual encore too); fully off under
+   prefers-reduced-motion. Captions rotate every 2 bars. ---- */
+var DFX={raf:null,t0:0,parts:[],prev:-1,phrase:-1};
+var DFX_COLORS=["#f5b841","#00f0ff","#ff1e8a","#ffd23f","#ffffff"];
+var DFX_PHRASES=["🕺 KONG VICTORY DANCE 🦍","STOMP! SHAKE! SPIN!","THE KING TAKES HIS BOW!","VICTORY LAP — KONG STYLE!"];
+function dfxReduced(){ try{ return !!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches); }catch(e){ return false; } }
+function dfxBurst(n){
+ var cv=el("dance-fx"); if(!cv) return;
+ var W=cv.clientWidth||window.innerWidth, cx=W*(0.32+Math.random()*0.36), cy=(cv.clientHeight||window.innerHeight)*0.30;
+ for(var i=0;i<n;i++){
+  DFX.parts.push({x:cx+(Math.random()-0.5)*60,y:cy+(Math.random()-0.5)*24,
+   vx:(Math.random()-0.5)*430,vy:-(190+Math.random()*330),
+   w:5+Math.random()*5,h:7+Math.random()*7,r:Math.random()*Math.PI,
+   vr:(Math.random()-0.5)*11,c:DFX_COLORS[i%DFX_COLORS.length],life:0,max:2.4+Math.random()*1.1});
+ }
+}
+function dfxStart(){
+ dfxStop();
+ if(dfxReduced()) return;
+ var cv=el("dance-fx"); if(!cv||!cv.getContext) return;
+ var dpr=Math.min(window.devicePixelRatio||1,2);
+ cv.width=(cv.clientWidth||window.innerWidth)*dpr; cv.height=(cv.clientHeight||window.innerHeight)*dpr;
+ DFX.t0=performance.now(); DFX.prev=-1; DFX.phrase=-1; DFX.parts=[];
+ dfxBurst(30);
+ var cap=el("dance-cap"); if(cap) cap.textContent=DFX_PHRASES[0];
+ DFX.phrase=0;
+ var last=DFX.t0;
+ function frame(now){
+  var ctx=cv.getContext("2d"); if(!ctx){ DFX.raf=null; return; }
+  var dt=Math.min((now-last)/1000,0.05); last=now;
+  var ct=((now-DFX.t0)/1000)%15;
+  if(DFX.prev>=0){
+   if((DFX.prev<11.25&&ct>=11.25)||(ct<DFX.prev&&ct>=11.25)) dfxBurst(90);   /* the spin */
+   if((DFX.prev<13.125&&ct>=13.125)||(ct<DFX.prev&&ct>=13.125)) dfxBurst(130); /* the pose */
+  }
+  DFX.prev=ct;
+  var ph=Math.floor(((now-DFX.t0)/1000)/3.75)%4;
+  if(ph!==DFX.phrase){ DFX.phrase=ph; var cp=el("dance-cap"); if(cp) cp.textContent=DFX_PHRASES[ph]; }
+  ctx.clearRect(0,0,cv.width,cv.height);
+  DFX.parts=DFX.parts.filter(function(p){ return p.life<p.max; });
+  DFX.parts.forEach(function(p){
+   p.life+=dt; p.vy+=620*dt; p.vx*=0.992; p.vy*=0.994;
+   p.x+=p.vx*dt; p.y+=p.vy*dt; p.r+=p.vr*dt;
+   var a=p.life>p.max-0.5?(p.max-p.life)/0.5:1;
+   ctx.save(); ctx.translate(p.x*dpr,p.y*dpr); ctx.rotate(p.r);
+   ctx.globalAlpha=Math.max(a,0); ctx.fillStyle=p.c;
+   ctx.fillRect(-p.w*dpr/2,-p.h*dpr/2,p.w*dpr,p.h*dpr*(0.35+0.65*Math.abs(Math.sin(p.life*7+p.r))));
+   ctx.restore();
+  });
+  if(openOv===dance) DFX.raf=requestAnimationFrame(frame); else DFX.raf=null;
+ }
+ DFX.raf=requestAnimationFrame(frame);
+}
+function dfxStop(){
+ if(DFX.raf){ cancelAnimationFrame(DFX.raf); DFX.raf=null; }
+ DFX.parts=[];
+ var cv=el("dance-fx"); if(cv&&cv.getContext){ var ctx=cv.getContext("2d"); if(ctx) ctx.clearRect(0,0,cv.width,cv.height); }
+}
 /* the dance opens ONLY from the finale's ENCORE tag — never from
    the roll, never on a timer, never forced (owner Dec 18, 2026). */
 function showDance(){
@@ -456,11 +588,13 @@ function showDance(){
  closeAll();
  dance.classList.add("open"); openOv=dance;
  startTrack();
+ dfxStart();
 }
 /* the dance's own exit returns to the FINALE (owner Dec 18, 2026):
    the parade and the bed pick back up under the scene. */
 function backToFinale(){
  stopTrack();
+ dfxStop();
  dance.classList.remove("open");
  finale.classList.add("open"); openOv=finale;
  startParade();
