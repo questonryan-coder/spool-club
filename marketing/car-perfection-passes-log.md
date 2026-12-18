@@ -357,3 +357,118 @@ FIXED (sfx.js + index.html + arcade-pack.js):
     ~/workspace/spool-club/marketing/ for the upload step (delete the
     v9843 zip on itch, keep $0-or-donate / $3.00 suggested / Public /
     embed 1280×720).
+
+## PASS 12 — SHIP ✅ (v9845, Dec 18, 2026 — CHARACTER INTEGRATION, owner blanket delegation 15:44 MST "Do whatever is smartest and makes the most sense"; spec: marketing/character-integration-spec-2026-12-18.md)
+
+- NEALON "FIRST PASS" RYAN — Crew Bracket rung 0 (pinkslip.js ROUNDS
+  prepended; Mia/Dex/Ricky records byte-untouched below him). Spec record
+  verbatim: home "Rookie Strip", crew tag FIRST PASS, style/weak/talk as
+  specced ("Just got my license. Just took your slip."), car = the
+  hand-me-down twin-turbo coupe (Maserati Biturbo — slowest real car in
+  the active 84, slowest-quartile pick at build time), color cyan-grey
+  #9db8c9, taunts = the spec's text callouts ("THE ROOKIE STAGES!",
+  "FIRST PASS — MAKE IT COUNT!"). Bracket generalized honestly: round
+  clamp 2→3, FINAL-BOSS gates >=2→>=3 (3 sites), pot math untouched —
+  four rounds now pays 10x (copy updated: "Four rounds, four named
+  rivals, one pot." / "Four wins pays 10× your entry."). cycles.js CREW
+  gains his dossier (prepended; %3 → %CREW.length in both rotation
+  sites). Hub bracket door: "Beat Nealon, Mia, Dex & the King".
+- QUESTON "THE STANDARD" RYAN — founder presence + the Standard Run.
+  Hub: a gold-white founder banner row under the crew trio inside
+  #hub-crew (double-frame, FOUNDER chip, plate QUESTON / THE STANDARD),
+  visually apart from the rival cards; fit.js routes its taps/keys to
+  the Standard Run, never the bracket. (First cut as a 4th column card
+  was capture-rejected: the 232px hub column squeezed all four cards to
+  ~52px and truncated the shipped trio's name plates — the banner row
+  keeps the trio byte-identical and gives the founder the full strip
+  width.) Standard Run = new p2Mode "standard" on the ghost machinery:
+  pickRival always serves the founder car, launch calibration
+  binary-searches skill so the recorded line runs STANDARD_ET in the
+  STANDARD_CAR — Ford GT (fordgt), 10.55s, the top-quartile boundary of
+  the 50 real cars (12th of 50 by machine ET), NOT the quickest (that
+  stays the King's boss car). Disclosed in the modes panel (car + ET +
+  unranked terms). Settlement: win = "You ran WITH the Standard.", lose
+  = "The Standard holds." UNRANKED enforced in code: club-cup points and
+  leaderboard submit explicitly skip p2Mode "standard"; isPractice
+  includes it; no coins anywhere in its settlement. Runs/met tracked in
+  p2State.standard. Also a STANDARD RUN button in the modes panel (the
+  panel itself keeps the game's first-race unlock rule, same as every
+  mode; the hub banner arms the mode directly).
+- ZEKE "ZILLA" MARLOW — the tuner. tunePanelHTML header gains his
+  portrait + plate (ZEKE "ZILLA" MARLOW — TUNER, deep teal-green) + one
+  rotating shop line from ZEKE_LINES (6 lines, still register, rotates
+  by day + car). No layout change; no announcer lines; the iguana lives
+  in his portrait only (exactly one, verified by eye).
+- PORTRAITS: the three owner-approved house-style restyles encoded to
+  art/crew/{queston,nealon,zeke}.webp — 640x1080 center-crop at q86
+  (110/113/142 KB, in the shipped crew band 120–163 KB), eyeball-verified
+  against the signature sheet (compass pendant, grey hoodie, wrench +
+  exactly one iguana; gold-front / magenta-rim / cyan-fill).
+- ATTRACT: rival-split beat grows 3 → 5 panels in rung order (Nealon,
+  Mia, Dex, Ricky, Queston last in gold-white #ffe9a8), panel width now
+  W/crew.length, name/sub sizes rescaled to the narrower panels, crew
+  preload list extended. Capture-verified: all five faces + plates
+  legible, nothing clipped.
+- ANNOUNCER: 11th key `standard` — "The Standard rolls out. Mind your
+  manners." Produced in the locked voice (avocado_v2:magnus, speed 118)
+  through the documented LIVE5 chain (band-pass 320–6800, +5 dB,
+  comp −18 dB 6:1, tanh saturation, slap echo 110|230|390, wall echo
+  47|83 + 130|260|395|540|700|880, loudnorm I=−11 target + limiter).
+  The original build script's exact aecho decays do not survive;
+  decays were reconstructed and the result validated against the
+  shipped set's own measurements: integrated −12.75 LUFS (set spread
+  −14.18…−10.42), LRA 3.5 (set 2.4–3.5), TP −1.29 (set −0.77…−1.11),
+  dominant band 320–1000 Hz with ~1% energy above 6.8 kHz, 4.06s
+  stereo 44.1k MP3 128k (66,081 B). Fires on Standard Run staging from
+  both doors (hub banner + modes panel). NOT a substitute voice — the
+  locked voice and chain, measured against the shipped clips.
+- KEEPER: ships nothing, per spec (fence figure rides the track rounds).
+- DIAG + REGRESSION:
+  - diag/test-v9837.js: 123/123 ALL PASS (106 at v9844 strength — stale
+    strings updated: SW name, attract/pinkslip/voice/fit busts, voice
+    10→11 keys — plus 17 new v9845 assertions: bracket order/clamp/
+    gates/copy, cycles dossiers, founder card + routing, Standard Run
+    wiring + copy law + unranked guards, Zeke header, voice key + clip
+    + precache, attract 5-panel order, hub door copy, and the §7 grep
+    gate: zero FULL MUTATION epithets in game source).
+  - marketing/.tools/capture-characters-v9845.js (new): ALL CLEAN —
+    hub one-screen both viewports with founder banner inside frame,
+    founder tap lands on the strip with the Standard staged, Zeke
+    header loaded + plate + shop line, a DRIVEN Standard Run to the
+    stripe (settlement carried the exact lose copy; no club points),
+    modes panel disclosing car/ET/unranked, bracket card + 4-rung
+    ladder with Nealon first, a DRIVEN Nealon bracket race entered at
+    round 0 and resolved through hookFinish (lastQuote recorded with
+    his loseLine), attract rival-split captured with all five panels,
+    0 page errors. Proof: marketing/proof-v9845/.
+  - marketing/.tools/smoke-voice-v9845.js (new): ALL CLEAN — 11 lines,
+    11/11 clips decode, standard renders 4.06s/44.1k/stereo, say()
+    starts it, mute gate holds, beds under race.
+  - capture-v9840.js suite: ALL CLEAN. capture-poster-v9844.js: ALL
+    CLEAN. test-physics-v131 36/4 and test-all-cars-render 6/1 —
+    identical to the v9843/v9844 baseline (pre-existing stale
+    assertions only). Locked wins untouched: menu law, bubbles, LIVE5
+    voice, dance, Tesla EV voice, wheel law, showroom no-cards,
+    parked roster.
+- SHIP: commit b7aba687 on branch v9845-characters, pushed to
+  origin/master (Pages build for b7aba687 verified "built").
+  SW CACHE spoolclub-v9845; busts at ?v=9845 for attract/pinkslip/
+  voice/fit in index + SHELL, cycles loader ?v=9845; standard.mp3
+  added to the SHELL precache with the other announcer clips.
+  - LIVE VERIFIED (Dec 18, 2026 ~16:2x MST): all 11 changed files
+    byte-identical on spoolclubcars.com (sha256 match: index.html,
+    attract.js, cycles.js, pinkslip.js, voice.js, fit.js, sw.js,
+    art/crew/queston.webp, art/crew/nealon.webp, art/crew/zeke.webp,
+    audio/announcer-kong/standard.mp3) via curl -L.
+  - ITCH: spool-club-itch-v9845.zip built (602 entries = v9844 set +
+    the 3 crew portraits + standard.mp3; 69,977,104 B; all 11 changed
+    files byte-verified inside). Staged in
+    ~/workspace/spool-club/marketing/ for the cloud-browser upload
+    (delete the v9844 zip on itch, keep $0-or-donate / $3.00 suggested
+    / Public / embed 1280x720).
+- OWED / NOT IN THIS BUILD (per spec): Queston's in-game story copy
+  (canon transcription gap — founder ships name + epithet only);
+  Keeper fence figure + garage door (track rounds); R1 orbital-pilot
+  restyle (independent); real two-device P2 test (still genuinely
+  owed, unchanged). Owner's eye on the proof captures is the final
+  gate before "live" is said to him.
