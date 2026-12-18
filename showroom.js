@@ -92,6 +92,12 @@ function layout(im,f){
  var W=stage.clientWidth,H=stage.clientHeight; if(!W||!H)return;
  if(f.scene){ /* hero scene art: full-bleed cover, no black rectangle */
   im.style.left="0"; im.style.top="0"; im.style.width="100%"; im.style.height="100%";
+  if(H<120){ /* v9842 short stage (landscape phone, fit.js caps the stage
+     at 84px): cover would slice the car to a midsection band — contain
+     keeps the whole scene visible over the stage backdrop instead */
+   im.style.objectFit="contain"; im.style.objectPosition="50% 50%";
+   return;
+  }
   im.style.objectFit="cover"; im.style.objectPosition="50% 62%";
   return;
  }

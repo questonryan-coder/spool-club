@@ -25,6 +25,7 @@ var css=document.createElement("style");css.textContent=
 "#arcade-nav .crumb{flex:1;text-align:center;font-weight:900;font-style:italic;letter-spacing:.08em;color:#ffd23f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"+
 "body.race-live #arcade-nav,body.race-running #arcade-nav,body.race-fs #arcade-nav,body.attract-on #arcade-nav,body.initials-open #arcade-nav{display:none!important}"+
 "@media(max-width:520px){#arcade-nav{padding-left:112px}#arcade-nav button{min-width:78px;padding:10px 8px;font-size:14px}#arcade-nav .crumb{font-size:13px}}"+
+"@media(max-width:560px){#arcade-nav .crumb{display:none}}"+ /* v9842: the docked CHALLENGER pill (top-right) overlaps the centered crumb on phone widths — long titles rendered half-buried under the pill. Every sub-screen names itself in its own screen bar and home carries the logo, so the crumb leaves on narrow screens instead of clipping */
 "@media(min-width:1600px){#arcade-nav button{font-size:19px;min-height:58px}}"+
 /* the persistent BACK pill: fixed, safe-area aware, above every
    screen/overlay (checkout 21000 included), compact in race/attract

@@ -229,6 +229,15 @@ var S={
    "v6":[82,6],"v8":[65,8],"v10":[73,10],"v12":[78,12],"rotary":[147,6],
    "monster":[49,8],"orbital":[55,12]};
   var f=F[family]||F.v8, base=f[0]*(1+Math.min(1200,hp||400)/6000), ok=false;
+  if(family==="orbital"){ /* FEMTO-Q-3D SOUND: whine stack — an EV has no
+     firing order, so no saw/square stack may sound for this family */
+   var wb=base*2;
+   ok=tone("sine",wb,wb*6,0.55,0.05)||ok;
+   tone("sine",wb*1.006,wb*6.04,0.55,0.03,0.02);
+   tone("sine",base,base*2,0.55,0.035,0.02);
+   noise(0.5,0.02,"highpass",6000,6000,0.05);
+   return ok;
+  }
   ok=tone("sawtooth",base,base*3.2,0.55,0.05)||ok;
   tone("square",base/2,base*1.6,0.55,0.035,0.02);
   tone("sine",base*f[1]/2,base*f[1]*1.6,0.5,0.018,0.04);
@@ -282,6 +291,27 @@ var S={
    "v6":[82,6],"v8":[65,8],"v10":[73,10],"v12":[78,12],"rotary":[147,6],
    "monster":[49,8],"orbital":[55,12]};
   var f=F[family]||F.v8, base=f[0]*(1+Math.min(1600,hp||400)/7000), ok=false;
+  if(family==="orbital"){ /* FEMTO-Q-3D SOUND: the ev-thruster voice —
+     dual-motor whine (detuned pair), cold-gas thruster. Params: VOICES. */
+   var V=S.voiceOf({thruster:true,hp:hp});
+   if(layer==="idle"){ /* staged hum + perimeter-jet standby hiss */
+    ok=tone("sine",V.subBase,V.subBase,0.7,0.05)||ok;
+    tone("sine",V.whineBase,V.whineBase*1.05,0.7,0.028,0.03);
+    tone("sine",V.whineBase*V.detune,V.whineBase*V.detune*1.05,0.7,0.02,0.05);
+    noise(0.6,0.006,"highpass",6000,6000,0);
+   }else if(layer==="launch"){ /* whine rip + tire chirp */
+    ok=tone("sine",V.whineBase,V.whineBase*11.4,0.6,0.05)||ok;
+    tone("sine",V.whineBase*V.detune,V.whineBase*11.5,0.6,0.03,0.02);
+    tone("sine",V.subBase,V.whineBase,0.6,0.04);
+    noise(0.35,0.05,"bandpass",1150,1750,0.02,5);
+   }else{ /* thruster burst (the red button): cold gas, not nitrous */
+    ok=noise(0.5,0.10,"lowpass",V.thrusterLP[0],V.thrusterLP[1],0,0.8)||ok;
+    noise(0.9,0.085,"lowpass",V.thrusterLP[1],V.thrusterLP[2],0.45,0.8);
+    tone("sine",V.thrusterHz,V.thrusterHz*0.85,V.thrusterDur*0.85,0.09);
+    tone("sine",V.whineTop*0.9,V.whineTop,V.thrusterDur*0.8,0.028,0.03);
+   }
+   return ok;
+  }
   if(layer==="idle"){
    ok=tone("sawtooth",base,base*1.06,0.7,0.045)||ok;
    tone("square",base/2,base/2,0.7,0.03,0.03);
@@ -299,6 +329,42 @@ var S={
    tone("sine",1175,2349,0.38,0.028,0.02);
   }
   return ok;
+ },
+ /* FEMTO-Q-3D SOUND pillar (Dec 17, 2026): per-car signature voices +
+    spatial placement — owner law: "Car gets its own spacial sound."
+    voiceOf() returns a car's voice profile (authored for roadster2,
+    derived for the rest of the roster); spatialFor() is the pure race
+    spatial model — no nodes, just numbers for the race wiring.
+    Full record: art/3d/femto-q-3d-tesla/sound/ROADSTER2-VOICE-SPEC.md */
+ VOICES:{
+  roadster2:{kind:"ev-thruster",whineBase:110,subBase:55,detune:1.006,
+   partials:[[1,0.5],[1.006,0.3],[2,0.22],[3,0.1],[0.5,0.25]],
+   whineTop:3350,shiftDip:0.74,gears:2,shimmerHz:8200,shimmerGain:0.015,
+   thrusterLP:[500,2600,900],thrusterDur:1.4,thrusterHz:48}
+ },
+ voiceOf:function(car){
+  var id=(car&&car.id)||"";
+  if(id&&S.VOICES[id]){ var v={id:id}, k; for(k in S.VOICES[id]) v[k]=S.VOICES[id][k]; return v; }
+  var fam=S.familyOf(car&&car.engine,car&&car.monster,car&&car.thruster), hp=(car&&car.hp)||400;
+  if(fam==="orbital") return {id:id,kind:"ev-thruster",whineBase:110,subBase:55,detune:1.006,
+   partials:[[1,0.5],[1.006,0.3],[2,0.22],[3,0.1],[0.5,0.25]],
+   whineTop:Math.round(2400+hp*0.7),shiftDip:0.74,gears:2,shimmerHz:8200,shimmerGain:0.015,
+   thrusterLP:[500,2600,900],thrusterDur:1.4,thrusterHz:48};
+  return {id:id,kind:"ice",family:fam,hp:hp};
+ },
+ /* race spatial model: listener rides the camera on the player car;
+    gapM = rival longitudinal gap (m, + = rival ahead), relVel = rate of
+    change of the signed gap (m/s). Equal-power pan, distance gain,
+    air-absorption LP, doppler factor for the rival's tonal track. */
+ spatialFor:function(gapM,relVel){
+  var g=gapM||0, d=Math.abs(g);
+  var pan=Math.tanh(g/28)*0.8;
+  var gain=1/(1+d/30);
+  var lp=Math.max(900,Math.min(16000,16000*Math.exp(-d/160)));
+  var away=(g<0?-1:1)*(relVel||0);
+  var dop=Math.max(0.7,Math.min(1.4,343/(343+away)));
+  var ang=(pan+1)*Math.PI/4;
+  return {pan:pan,gain:gain,gainL:gain*Math.cos(ang),gainR:gain*Math.sin(ang),lp:lp,doppler:dop};
  },
  /* credits parade flyby roar: the family voice stretched across a
     full pass. The rev climbs as the car approaches, the gain swells

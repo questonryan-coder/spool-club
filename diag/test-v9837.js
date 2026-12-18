@@ -26,7 +26,7 @@ const PHYS=require(path.join(R,'physics.js'));
 const {CARS,MONSTERS}=new Function(fs.readFileSync(path.join(R,'cars.js'),'utf8')+';return {CARS:CARS,MONSTERS:MONSTERS};')();
 
 // --- static wiring ---
-ok('sw v9841',sw.includes('spoolclub-v9841'));
+ok('sw v9842',sw.includes('spoolclub-v9842'));
 ok('sw shell attract 9840',sw.includes('./attract.js?v=9840'));
 ok('index attract bust 9840',idx.includes('attract.js?v=9840'));
 ok('index wheels bust 9789',idx.includes('wheels.js?v=9789'));
@@ -174,8 +174,8 @@ const fit=fs.readFileSync(path.join(R,'fit.js'),'utf8'),voi=fs.readFileSync(path
       sfx=fs.readFileSync(path.join(R,'sfx.js'),'utf8');
 ok('index: hub section present',idx.includes('id="hub-sec"')&&idx.includes('id="hub-howto"')&&idx.includes('id="hub-credits"'));
 ok('index: BEAT THE CREW trio on hub',idx.includes('id="hub-crew"')&&idx.includes('art/crew/mia.webp')&&idx.includes('art/crew/dex.webp')&&idx.includes('art/crew/ricky.webp')&&idx.includes('KING VALDEZ'));
-ok('index: new scripts busted 9837',idx.includes('fit.js?v=9837')&&idx.includes('voice.js?v=9840')&&idx.includes('arcade-pack.js?v=9841')&&idx.includes('pinkslip.js?v=9840'));
-ok('sw: shell carries new scripts',sw.includes('./fit.js?v=9837')&&sw.includes('./voice.js?v=9840')&&sw.includes('./arcade-pack.js?v=9841')&&sw.includes('./pinkslip.js?v=9840'));
+ok('index: new scripts busted 9837',idx.includes('fit.js?v=9837')&&idx.includes('voice.js?v=9840')&&idx.includes('arcade-pack.js?v=9841')&&idx.includes('pinkslip.js?v=9840')&&idx.includes('sfx.js?v=9842')&&idx.includes('nav.js?v=9842')&&idx.includes('showroom.js?v=9842'));
+ok('sw: shell carries new scripts',sw.includes('./fit.js?v=9837')&&sw.includes('./voice.js?v=9840')&&sw.includes('./arcade-pack.js?v=9841')&&sw.includes('./pinkslip.js?v=9840')&&sw.includes('./sfx.js?v=9842')&&sw.includes('./nav.js?v=9842')&&sw.includes('./showroom.js?v=9842'));
 ok('fit: hub sized to stage + header leaves menu flow',fit.includes('sizeHub')&&fit.includes('header{display:none!important'));
 ok('fit: bracket card landscape grid + zoom finish',fit.includes('#ps-card{display:grid!important')&&fit.includes('#ps-card{zoom:.88'));
 ok('fit: screen bars yield on pink/drop/garage landscape',fit.includes('data-arcade-screen=\\"pink\\"')&&fit.includes('data-arcade-screen=\\"drop\\"')&&fit.includes('data-arcade-screen=\\"garage\\"'));

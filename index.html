@@ -2390,6 +2390,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
  function dragMuted(){ try{ return !!JSON.parse(localStorage.getItem("spoolclub_muted")||"false"); }catch(e){ return false; } }
  var engOsc=null, engOsc2=null, engOsc3=null, engNoise=null, engNoiseFlt=null, engNoiseGain=null, engFlt=null, engGain=null, engLast=-1, ENG_DEEP=false;
  var engShaper=null, ENG_CYL=8, engDrive=-1;
+ var ENG_EV=false, ENG_VOICE=null; /* v9842 FEMTO-Q-3D SOUND: orbital (EV) cars run a whine loop, never the ICE firing stack */
  function engArchetype(engine){ var e=String(engine||"").toLowerCase();
   if(/rotary|wankel/.test(e)) return 6; if(/v12|flat-12|f12/.test(e)) return 12;
   if(/v10/.test(e)) return 10; if(/v8/.test(e)) return 8;
@@ -2420,20 +2421,21 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   if(!c) return;
   if(engOsc){ try{ engGain.gain.setTargetAtTime(0.09,c.currentTime,0.05); }catch(e){} return; }
   try{
-   engOsc=c.createOscillator(); engOsc.type="sawtooth"; engOsc.frequency.value=70;
-   engOsc2=c.createOscillator(); engOsc2.type="square"; engOsc2.frequency.value=36;
-   engOsc3=c.createOscillator(); engOsc3.type="sawtooth"; engOsc3.frequency.value=105; engOsc3.detune.value=8;
-   var flt=c.createBiquadFilter(); flt.type="lowpass"; flt.frequency.value=ENG_DEEP?420:900; flt.Q.value=2; engFlt=flt;
+   var _vb=ENG_EV&&ENG_VOICE?ENG_VOICE.whineBase:110, _vs=ENG_EV&&ENG_VOICE?ENG_VOICE.subBase:55;
+   engOsc=c.createOscillator(); engOsc.type=ENG_EV?"sine":"sawtooth"; engOsc.frequency.value=ENG_EV?_vb:70;
+   engOsc2=c.createOscillator(); engOsc2.type=ENG_EV?"sine":"square"; engOsc2.frequency.value=ENG_EV?_vb*(ENG_VOICE?ENG_VOICE.detune:1.006):36;
+   engOsc3=c.createOscillator(); engOsc3.type=ENG_EV?"sine":"sawtooth"; engOsc3.frequency.value=ENG_EV?_vs:105; engOsc3.detune.value=ENG_EV?0:8;
+   var flt=c.createBiquadFilter(); flt.type="lowpass"; flt.frequency.value=ENG_EV?6000:(ENG_DEEP?420:900); flt.Q.value=ENG_EV?0.7:2; engFlt=flt;
    engGain=c.createGain(); engGain.gain.value=0.0;
    var g3=c.createGain(); g3.gain.value=0.35;
-   engShaper=c.createWaveShaper(); engShaper.curve=engDriveCurve(2); engDrive=2;
+   engShaper=c.createWaveShaper(); engShaper.curve=engDriveCurve(ENG_EV?1:2); engDrive=ENG_EV?1:2;
    engOsc.connect(flt); engOsc2.connect(flt); engOsc3.connect(g3); g3.connect(flt); flt.connect(engShaper); engShaper.connect(engGain); engGain.connect(c.destination);
    // exhaust + turbo air: looped noise, bandpass rises with revs
    var nb=c.createBuffer(1,c.sampleRate,c.sampleRate), nd=nb.getChannelData(0);
    for(var ni=0;ni<nd.length;ni++) nd[ni]=Math.random()*2-1;
    engNoise=c.createBufferSource(); engNoise.buffer=nb; engNoise.loop=true;
-   var nf=c.createBiquadFilter(); nf.type="bandpass"; nf.frequency.value=600; nf.Q.value=0.8; engNoiseFlt=nf;
-   engNoiseGain=c.createGain(); engNoiseGain.gain.value=0.012;
+   var nf=c.createBiquadFilter(); nf.type="bandpass"; nf.frequency.value=ENG_EV?6000:600; nf.Q.value=0.8; engNoiseFlt=nf;
+   engNoiseGain=c.createGain(); engNoiseGain.gain.value=ENG_EV?0.006:0.012;
    engNoise.connect(nf); nf.connect(engNoiseGain); engNoiseGain.connect(c.destination);
    engOsc.start(); engOsc2.start(); engOsc3.start(); engNoise.start();
    engGain.gain.setTargetAtTime(0.09,c.currentTime,0.08);
@@ -2444,6 +2446,21 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   var p=Math.round(Math.max(0,Math.min(100,pct)));
   if(Math.abs(p-engLast)<2&&p<96) return; engLast=p;
   try{ var t=AC?AC.currentTime:0;
+   if(ENG_EV){ /* v9842 EV whine loop: pitch is motor speed — exponential
+      from whineBase to whineTop across the needle, detuned dual-motor
+      pair + gentle sub. No firing order, no drive stepping, no limiter
+      bounce: an EV has none of those. */
+    var _V=ENG_VOICE||{whineBase:110,whineTop:3350,detune:1.006,subBase:55};
+    var _f=_V.whineBase*Math.pow(_V.whineTop/_V.whineBase,p/100);
+    engOsc.frequency.setTargetAtTime(_f,t,0.03);
+    engOsc2.frequency.setTargetAtTime(_f*_V.detune,t,0.03);
+    if(engOsc3) engOsc3.frequency.setTargetAtTime(_V.subBase*(1+p/100),t,0.03);
+    if(engFlt) engFlt.frequency.setTargetAtTime(4000+p*30,t,0.05);
+    if(engNoiseFlt) engNoiseFlt.frequency.setTargetAtTime(5000+p*30,t,0.06);
+    if(engNoiseGain) engNoiseGain.gain.setTargetAtTime(0.004+p*0.0002,t,0.06);
+    if(engGain) engGain.gain.setTargetAtTime(0.07+p*0.0009,t,0.012);
+    return;
+   }
    var rpm=ENG_DEEP?700+p*55:900+p*75;
    var fire=rpm/60*(ENG_DEEP?12:ENG_CYL)/2; // firing frequency: RPM x cylinders / 2
    var base=ENG_DEEP?fire*0.22:fire*0.5;
@@ -4586,7 +4603,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     if(!(cvArtReady(pick)&&cvArtReady(rival))){ window.__artGate=true; var _gp=pick,_gr=rival,_ab=el("drag-btn"),_gt=_ab?_ab.textContent:"RACE"; cvPreload(_gp); cvPreload(_gr); if(_ab) _ab.textContent="\u23F3 LOADING ART\u2026"; var _gw=0; (function _gwait(){ if(pick!==_gp||rival!==_gr){ _gp=pick; _gr=rival; _gw=0; cvPreload(_gp); cvPreload(_gr); } /* v5301 matchup changed while loading: gate the new cars, never the old pair */ if((cvArtReady(_gp)&&cvArtReady(_gr))||_gw>=8000){ window.__artGate=false; if(phase==="idle"||phase==="done"||phase==="foul") onTap(ev); else if(_ab&&/LOADING ART/.test(_ab.textContent)) _ab.textContent=_gt; return; } _gw+=120; if(_gw%1200<120){ cvPreload(_gp); cvPreload(_gr); } setTimeout(_gwait,120); })(); return; } /* v5277 art gate waits for real sprites (8s cap, retry preload): fresh itch rival raced as flat red silhouette past the old 2.5s cap */
     if(!STORE_MODE&&p2Mode==="wager"&&coins.bal<wagerStake){ render("🪙 Not enough coins to stake "+wagerStake+" — balance is "+coins.bal+". Pick a smaller stake or win a few first."); return; }
     if(p2Mode==="ghost"&&!bestET[pick.id]){ render("👻 No personal best in the "+esc(pick.name)+" yet — set one in a standard quarter-mile race, then come hunt it."); return; }
-    clr(); clearRaceState(); if(window.__spoolP2)window.__spoolP2.reset(); autoLaunched=false; gear=0; shiftStreak=0; maxStreak=0; shiftGrades=[]; reactMs=-1; nosUsed=false; nosNote=""; orbitalRun={launchPerfect:false,nosPerfect:false,chord:false}; /* v174 */ burnHeat=45; burnGrade=""; burnBonus=0; foulWarned=false; curPct=0; needle=30; oscDir=1; greenAt=0; phase="burnout"; document.body.classList.remove("race-result"); document.body.classList.remove("race-finish-hold"); document.body.classList.remove("race-running"); document.body.classList.add("race-live"); ENG_DEEP=!!(pick&&pick.monster); ENG_CYL=engArchetype(pick&&pick.engine); var _cls=clsOf(pick); if(_cls==="topfuel"){ENG_DEEP=true;ENG_CYL=8;} else if(_cls==="kart"||_cls==="absurd")ENG_CYL=2; else if(_cls==="bike")ENG_CYL=4; else if(_cls==="rocket"||_cls==="chariot"||_cls==="hover")ENG_CYL=12; else if(_cls==="boat"||_cls==="rig"||_cls==="truck"||_cls==="train")ENG_DEEP=true; engInit(); try{crowdSwell();}catch(e){}
+    clr(); clearRaceState(); if(window.__spoolP2)window.__spoolP2.reset(); autoLaunched=false; gear=0; shiftStreak=0; maxStreak=0; shiftGrades=[]; reactMs=-1; nosUsed=false; nosNote=""; orbitalRun={launchPerfect:false,nosPerfect:false,chord:false}; /* v174 */ burnHeat=45; burnGrade=""; burnBonus=0; foulWarned=false; curPct=0; needle=30; oscDir=1; greenAt=0; phase="burnout"; document.body.classList.remove("race-result"); document.body.classList.remove("race-finish-hold"); document.body.classList.remove("race-running"); document.body.classList.add("race-live"); ENG_DEEP=!!(pick&&pick.monster); ENG_CYL=engArchetype(pick&&pick.engine); var _cls=clsOf(pick); if(_cls==="topfuel"){ENG_DEEP=true;ENG_CYL=8;} else if(_cls==="kart"||_cls==="absurd")ENG_CYL=2; else if(_cls==="bike")ENG_CYL=4; else if(_cls==="rocket"||_cls==="chariot"||_cls==="hover")ENG_CYL=12; else if(_cls==="boat"||_cls==="rig"||_cls==="truck"||_cls==="train")ENG_DEEP=true; ENG_EV=false; ENG_VOICE=null; try{ if(window.__spoolSfx&&pick&&window.__spoolSfx.familyOf(pick.engine,pick.monster,pick.thruster)==="orbital"){ ENG_EV=true; ENG_VOICE=window.__spoolSfx.voiceOf(pick); } }catch(e){} engInit(); try{crowdSwell();}catch(e){}
     render("\u{1F525} BURNOUT \u2014 TAP the button to heat it into the green (65\u201388%). Overcook past 95% and you smoke out. Then launch on GREEN.");
     try{ if(window.__spoolArcade) announcer(window.__spoolArcade.taunt(rival.name)); }catch(e){} /* v232 rival taunt */
     maybeStarman();
@@ -5164,7 +5181,7 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="racefs.js?v=9693"></script>
 <script src="xbox.js?v=8685"></script>
 <script src="music.js?v=5805"></script>
-<script src="sfx.js?v=5805"></script>
+<script src="sfx.js?v=9842"></script>
 <script src="device.js?v=8685"></script>
 <script src="store.js?v=8685"></script>
 <script src="panel.js?v=8685"></script>
@@ -5177,8 +5194,8 @@ window.__spoolLoadCycles=load;
 if("requestIdleCallback" in window)requestIdleCallback(load,{timeout:2500});else setTimeout(load,1800);
 })();
 </script>
-<script src="showroom.js?v=9669"></script>
-<script src="qr.js?v=6261"></script><script src="phonejoin.js?v=9669"></script><script src="nav.js?v=9669"></script>
+<script src="showroom.js?v=9842"></script>
+<script src="qr.js?v=6261"></script><script src="phonejoin.js?v=9669"></script><script src="nav.js?v=9842"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */
 (function(){
 "use strict";
