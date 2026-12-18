@@ -1,6 +1,6 @@
 // journey-v9837.js — full player journey + announcer offline ear-check.
 // hub -> every door -> back -> bracket enter -> boss final -> race ->
-// champion ending -> credits + parade -> dance -> Mia coda -> hub.
+// champion ending -> credits + roaring parade -> KONG still -> Mia coda -> hub.
 // Voice: renders every callout offline and level/spectrum-checks it.
 const puppeteer = require('puppeteer-core'); const path = require('path'); const fs = require('fs'); const { spawn } = require('child_process');
 const root = path.resolve(__dirname, '../..');
@@ -118,7 +118,7 @@ function wavWrite(file, samples, sr) {
   }));
   await p.screenshot({ path: path.join(outDir, 'journey-boss-portrait.png') });
 
-  // ---- champion finish -> ending -> credits+parade -> dance -> coda -> hub ----
+  // ---- champion finish -> ending -> credits+parade -> KONG still -> coda -> hub ----
   await p.evaluate(() => { window.__spoolArcade.finish({ win: true, counts: true, et: 8.42, trap: 171, car: 'zr1', mph: 171, gear: 5 }); });
   await wait(2400);
   note('ending-open', await p.evaluate(() => window.__spoolPack.open()));
@@ -128,13 +128,9 @@ function wavWrite(file, samples, sr) {
   note('credits+parade', await p.evaluate(() => ({ open: window.__spoolPack.open(), parade: window.__spoolPack.parade(), laneImgs: document.querySelectorAll('#parade-lane img').length })));
   await p.screenshot({ path: path.join(outDir, 'journey-credits-portrait.png') });
   await p.evaluate(() => { window.__spoolPack.finishCredits(); });
-  await wait(1400);
-  note('tableau-open', await p.evaluate(() => ({ open: window.__spoolPack.open(), tableau: window.__spoolPack.tableau(), parade: window.__spoolPack.parade() })));
-  await p.screenshot({ path: path.join(outDir, 'journey-tableau-portrait.png') });
-  await p.evaluate(() => { const t = document.getElementById('tab-encore'); if (t) t.click(); });
-  await wait(900);
-  note('dance-open', await p.evaluate(() => ({ open: window.__spoolPack.open(), tableau: window.__spoolPack.tableau(), track: window.__spoolPack.track() })));
-  await p.screenshot({ path: path.join(outDir, 'journey-dance-portrait.png') });
+  await wait(1200);
+  note('kong-open', await p.evaluate(() => ({ open: window.__spoolPack.open(), still: !!document.querySelector('#spool-kong .kong-fig'), dancing: !!document.querySelector('#spool-kong .dance-fig'), roar: window.__spoolPack.roar() })));
+  await p.screenshot({ path: path.join(outDir, 'journey-kong-portrait.png') });
   await p.evaluate(() => { window.__spoolPack.startCoda(); });
   await wait(2300);
   note('coda', await p.evaluate(() => ({ open: window.__spoolPack.open(), coda: window.__spoolPack.coda(), bubble: document.getElementById('coda-bubble').classList.contains('on') })));

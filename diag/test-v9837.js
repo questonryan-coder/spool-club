@@ -170,7 +170,8 @@ ok('roadster2 roster entry untouched',!!r2&&r2.name==='Orbital Roadster'&&r2.sec
 ok('captures exist',fs.existsSync(path.join(R,'marketing/local-v9789-attract-hero-412x915-2026-12-17.png'))&&fs.existsSync(path.join(R,'marketing/local-v9789-flyby-roll-412x915-2026-12-17.png'))&&fs.existsSync(path.join(R,'marketing/local-v9789-flyby-under-412x915-2026-12-17.png'))&&fs.existsSync(path.join(R,'marketing/local-v9789-staging-parked-412x915-2026-12-17.png')));
 // --- v9837: menu overhaul wiring ---
 const fit=fs.readFileSync(path.join(R,'fit.js'),'utf8'),voi=fs.readFileSync(path.join(R,'voice.js'),'utf8'),
-      pak=fs.readFileSync(path.join(R,'arcade-pack.js'),'utf8'),pin=fs.readFileSync(path.join(R,'pinkslip.js'),'utf8');
+      pak=fs.readFileSync(path.join(R,'arcade-pack.js'),'utf8'),pin=fs.readFileSync(path.join(R,'pinkslip.js'),'utf8'),
+      sfx=fs.readFileSync(path.join(R,'sfx.js'),'utf8');
 ok('index: hub section present',idx.includes('id="hub-sec"')&&idx.includes('id="hub-howto"')&&idx.includes('id="hub-credits"'));
 ok('index: BEAT THE CREW trio on hub',idx.includes('id="hub-crew"')&&idx.includes('art/crew/mia.webp')&&idx.includes('art/crew/dex.webp')&&idx.includes('art/crew/ricky.webp')&&idx.includes('KING VALDEZ'));
 ok('index: new scripts busted 9837',idx.includes('fit.js?v=9837')&&idx.includes('voice.js?v=9837')&&idx.includes('arcade-pack.js?v=9837')&&idx.includes('pinkslip.js?v=9837'));
@@ -195,17 +196,19 @@ ok('ladder: portrait thumbs + accent frames',pin.includes('ps-rung-img')&&pin.in
 ok('pack: Created by Queston Ryan in credits',pak.includes('Queston Ryan')&&pak.includes('CREATED BY'));
 ok('pack: KONG + Zilla + QSS credits kept',pak.includes('KONG')&&pak.includes('ZILLA')&&pak.includes('QUESTON SAFETY SYSTEMS LLC')&&pak.includes('THANK YOU FOR PLAYING'));
 ok('pack: roll is 60s, parade lane present',pak.includes('spRoll 60s')&&pak.includes('parade-lane')&&pak.includes('paradeDrive'));
-ok('pack: dance egg + Mia coda',pak.includes('spool-dance')&&pak.includes('KONG VICTORY DANCE')&&pak.includes('Cute. Now do a perfect shift.')&&pak.includes('startCoda'));
-ok('pack: dance track is original synth (no samples)',pak.includes('TRK_BASS')&&!/\.mp3|\.wav|\.ogg/.test(pak));
+ok('pack: KONG still moment + Mia coda',pak.includes('spool-kong')&&pak.includes('kong-fig')&&pak.includes('Cute. Now do a perfect shift.')&&pak.includes('startCoda')&&!pak.includes('VICTORY DANCE'));
+ok('pack: parade roar wired per car, zero audio files',pak.includes('S.paradeRoar')&&pak.includes('S.familyOf(rec.engine')&&!/\.mp3|\.wav|\.ogg/.test(pak));
 ok('pack: howto covers the combo',pak.includes('SHIFT + NITROUS at the same time'));
 
-// --- v9837c: credits finale tableau (owner target Dec 17, 2026 23:21) ---
-ok('tableau: markup + encore tag wired',pak.includes('id="spool-tableau"')&&pak.includes('id="tab-encore"')&&pak.includes('ENCORE AVAILABLE')&&pak.includes('THE CREW &amp; CREDITS'));
-ok('tableau: built from in-game assets (canonical KONG + Mia + her car)',pak.includes('tab-kong')&&pak.includes('art/kong-canonical.webp')&&pak.includes('art/crew/mia.webp')&&pak.includes('tab-car-img'));
-ok('tableau: natural finish settles into tableau, parade keeps rolling',pak.includes('function finishCredits(){ if(openOv!==credits) return; showTableau(); }')&&pak.includes('function showTableau()'));
-ok('tableau: dance reframed as encore (tag -> showEncore -> dance)',pak.includes('function showEncore()')&&pak.includes('showEncore:showEncore')&&pak.includes('tableau:function()'));
-ok('tableau: fireworks palette-locked canvas',pak.includes('tab-fw')&&pak.includes('FW_COLORS=["#f5b841","#00f0ff","#ff1e8a"'));
-ok('tableau captures exist',fs.existsSync(path.join(R,'marketing/credits-tableau-v9837-portrait.png'))&&fs.existsSync(path.join(R,'marketing/credits-tableau-v9837-landscape.png'))&&fs.existsSync(path.join(R,'marketing/credits-tableau-v9837-clip.mp4')));
+// --- v9838: tableau REMOVED, dance RETIRED, parade ROARS (owner
+// Dec 18, 2026 00:16 "Nah that isnt it" + 00:58 "the kong snippet
+// suck and cars should roar") ---
+ok('credits: tableau REMOVED (owner rejected it)',!pak.includes('spool-tableau')&&!pak.includes('showTableau')&&!pak.includes('tab-encore')&&!pak.includes('FW_COLORS'));
+ok('credits: natural finish goes straight to the KONG still',pak.includes('function finishCredits(){ if(openOv!==credits) return; showKong(); }')&&pak.includes('function showKong()'));
+ok('kong: canonical still, NO dance animation anywhere',pak.includes('class="kong-fig"')&&!pak.includes('dance-bounce')&&!pak.includes('dSway')&&!pak.includes('dSpin')&&!pak.includes('coda-move'));
+ok('kong: brief 4s hold, then Mia coda',pak.includes('setTimeout(startCoda,4000)')&&pak.includes('if(openOv!==kong) return;'));
+ok('sfx: paradeRoar is a panned, hp-scaled flyby',sfx.includes('paradeRoar:function')&&sfx.includes('createStereoPanner')&&sfx.includes('setValueCurveAtTime'));
+ok('roar: per-car family + hp from roster data',pak.includes('function carRecord(id)')&&pak.includes('rec.hp,dur'));
 
 // --- v9837: parade order == quarter-mile rankings (fastest first) ---
 const md=fs.readFileSync(path.join(R,'marketing/quarter-mile-rankings-all-cars.md'),'utf8');

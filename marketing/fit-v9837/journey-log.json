@@ -1,0 +1,237 @@
+[
+ {
+  "name": "hooks",
+  "val": {
+   "fit": true,
+   "voice": true,
+   "pack": true,
+   "lines": [
+    "staged",
+    "ready",
+    "green",
+    "perfect",
+    "youwin",
+    "outrun",
+    "record",
+    "challenger",
+    "continueq",
+    "champion"
+   ],
+   "sfxHooked": true,
+   "finishHooked": true
+  }
+ },
+ {
+  "name": "voice:staged",
+  "val": {
+   "dur": 1.33,
+   "peak": 0.925,
+   "rms": 0.18,
+   "zcHz": 2443
+  }
+ },
+ {
+  "name": "voice:ready",
+  "val": {
+   "dur": 1.23,
+   "peak": 0.92,
+   "rms": 0.232,
+   "zcHz": 154
+  }
+ },
+ {
+  "name": "voice:green",
+  "val": {
+   "dur": 1.26,
+   "peak": 0.901,
+   "rms": 0.229,
+   "zcHz": 168
+  }
+ },
+ {
+  "name": "voice:perfect",
+  "val": {
+   "dur": 1.74,
+   "peak": 0.853,
+   "rms": 0.2,
+   "zcHz": 1073
+  }
+ },
+ {
+  "name": "voice:youwin",
+  "val": {
+   "dur": 1.4,
+   "peak": 0.929,
+   "rms": 0.249,
+   "zcHz": 253
+  }
+ },
+ {
+  "name": "voice:outrun",
+  "val": {
+   "dur": 1.33,
+   "peak": 0.923,
+   "rms": 0.239,
+   "zcHz": 173
+  }
+ },
+ {
+  "name": "voice:record",
+  "val": {
+   "dur": 1.53,
+   "peak": 0.934,
+   "rms": 0.242,
+   "zcHz": 195
+  }
+ },
+ {
+  "name": "voice:challenger",
+  "val": {
+   "dur": 1.73,
+   "peak": 0.936,
+   "rms": 0.258,
+   "zcHz": 458
+  }
+ },
+ {
+  "name": "voice:continueq",
+  "val": {
+   "dur": 1.46,
+   "peak": 0.871,
+   "rms": 0.229,
+   "zcHz": 276
+  }
+ },
+ {
+  "name": "voice:champion",
+  "val": {
+   "dur": 1.5,
+   "peak": 0.842,
+   "rms": 0.239,
+   "zcHz": 179
+  }
+ },
+ {
+  "name": "door:garage",
+  "val": "garage"
+ },
+ {
+  "name": "back-from:garage",
+  "val": "home"
+ },
+ {
+  "name": "door:drop",
+  "val": "drop"
+ },
+ {
+  "name": "back-from:drop",
+  "val": "home"
+ },
+ {
+  "name": "door:clubhouse",
+  "val": "clubhouse"
+ },
+ {
+  "name": "back-from:clubhouse",
+  "val": "home"
+ },
+ {
+  "name": "door:shop",
+  "val": "shop"
+ },
+ {
+  "name": "back-from:shop",
+  "val": "home"
+ },
+ {
+  "name": "howto-open",
+  "val": "spool-howto"
+ },
+ {
+  "name": "door:pink",
+  "val": "pink"
+ },
+ {
+  "name": "back-from:pink",
+  "val": "home"
+ },
+ {
+  "name": "bracket-active",
+  "val": {
+   "active": true,
+   "round": 0,
+   "wager": 10
+  }
+ },
+ {
+  "name": "boss-final",
+  "val": {
+   "banner": true,
+   "rival": "zr1",
+   "expectedBoss": "zr1"
+  }
+ },
+ {
+  "name": "ending-open",
+  "val": "spool-ending"
+ },
+ {
+  "name": "credits+parade",
+  "val": {
+   "open": "spool-credits",
+   "parade": {
+    "idx": 5,
+    "running": true,
+    "ids": 96
+   },
+   "laneImgs": 5
+  }
+ },
+ {
+  "name": "kong-open",
+  "val": {
+   "open": "spool-kong",
+   "still": true,
+   "dancing": false,
+   "roar": {
+    "ready": true,
+    "muted": false,
+    "ctxState": "running"
+   }
+  }
+ },
+ {
+  "name": "coda",
+  "val": {
+   "open": "spool-kong",
+   "coda": {
+    "arrived": true
+   },
+   "bubble": true
+  }
+ },
+ {
+  "name": "after-coda",
+  "val": {
+   "open": null,
+   "screen": "home"
+  }
+ },
+ {
+  "name": "race-phase-after-select",
+  "val": "idle"
+ },
+ {
+  "name": "race-final",
+  "val": {
+   "phase": "idle",
+   "pbKeys": [
+    "zr1"
+   ]
+  }
+ },
+ {
+  "name": "pageerrors",
+  "val": []
+ }
+]

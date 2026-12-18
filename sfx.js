@@ -270,6 +270,68 @@ var S={
   }
   return ok;
  },
+ /* credits parade flyby roar: the family voice stretched across a
+    full pass. The rev climbs as the car approaches, the gain swells
+    to a peak as it crosses center, the pitch falls away as it
+    leaves (doppler shade), and a stereo pan tracks the car left ->
+    right the whole way. Loudness is hp-scaled on a log curve: Top
+    Fuel thunders; the 40 hp Stool Racer putters past at a whisper,
+    pitched up thin like the tiny engine it is. Rides the shared
+    sfx context, so the Sound toggle (muted()) gates it exactly
+    like every other cue. No samples — same synth stack as
+    familyLayer/machineSig. */
+ paradeRoar:function(family,hp,dur){
+  var c=ensure(); if(!c) return false;
+  var F={"i4":[110,4],"flat4":[98,4],"i5":[104,5],"i6":[92,6],"flat6":[87,6],
+   "v6":[82,6],"v8":[65,8],"v10":[73,10],"v12":[78,12],"rotary":[147,6],
+   "monster":[49,8],"orbital":[55,12]};
+  var f=F[family]||F.v8;
+  var h=Math.max(20,hp||400);
+  var base=f[0]*(1+Math.min(1600,h)/7000);
+  if(h<120) base*=2.3; /* tiny engines rev high and thin */
+  var D=Math.max(1.2,dur||3.4), t=c.currentTime+0.03;
+  var peak=0.07+0.27*(Math.log(h)-Math.log(40))/(Math.log(11200)-Math.log(40));
+  peak=Math.max(0.05,Math.min(0.36,peak));
+  var out=c.createGain();
+  if(c.createStereoPanner){
+   var pn=c.createStereoPanner();
+   pn.pan.setValueAtTime(-0.92,t);
+   pn.pan.linearRampToValueAtTime(0.92,t+D);
+   out.connect(pn); pn.connect(master);
+  } else out.connect(master);
+  var g=c.createGain();
+  var N=25, curve=new Float32Array(N);
+  for(var i=0;i<N;i++){ var x=i/(N-1); curve[i]=0.0001+peak*Math.pow(Math.sin(Math.PI*Math.pow(x,0.92)),1.35); }
+  g.gain.setValueCurveAtTime(curve,t,D);
+  g.connect(out);
+  function osc(type,f0,fMid,f1,lv,dl){
+   var o=c.createOscillator(), og=c.createGain(), tt=t+(dl||0);
+   o.type=type;
+   o.frequency.setValueAtTime(Math.max(1,f0),tt);
+   o.frequency.exponentialRampToValueAtTime(Math.max(1,fMid),t+D*0.52);
+   o.frequency.exponentialRampToValueAtTime(Math.max(1,f1),t+D);
+   og.gain.value=lv;
+   o.connect(og); og.connect(g);
+   o.start(tt); o.stop(t+D+0.05);
+  }
+  osc("sawtooth",base*0.85,base*3.4,base*2.1,0.5,0);
+  osc("square",base*0.42,base*1.7,base*1.05,0.3,0.02);
+  osc("sine",base*f[1]*0.5,base*f[1]*1.7,base*f[1]*1.05,0.13,0.04);
+  if(!noiseBuf){
+   noiseBuf=c.createBuffer(1,c.sampleRate,c.sampleRate);
+   var nd=noiseBuf.getChannelData(0);
+   for(var ni=0;ni<nd.length;ni++) nd[ni]=Math.random()*2-1;
+  }
+  var ns=c.createBufferSource(); ns.buffer=noiseBuf; ns.loop=true;
+  var nf=c.createBiquadFilter(); nf.type="bandpass"; nf.Q.value=1.1;
+  nf.frequency.setValueAtTime(600,t);
+  nf.frequency.exponentialRampToValueAtTime(2500,t+D*0.52);
+  nf.frequency.exponentialRampToValueAtTime(900,t+D);
+  var ng=c.createGain(); ng.gain.value=0.16;
+  ns.connect(nf); nf.connect(ng); ng.connect(g);
+  ns.start(t); ns.stop(t+D+0.05);
+  return true;
+ },
  /* announcer margin calls: photo/close/clear/blowout, pitch by margin */
  marginCall:function(mov,win){
   var m=Math.abs(mov||0), ok=false, lift=win?1:0.891;
