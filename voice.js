@@ -1,167 +1,147 @@
-/* v9837 ANNOUNCER VOICE (owner completeness pack, Dec 17, 2026):
-   an ORIGINAL voice for Spool Club, synthesized live with the game's
-   own WebAudio pipeline (the sfx.js pattern) — no samples, no
-   recordings, no imitation of any existing announcer. A formant
-   voice (sawtooth glottis -> F1/F2/F3 resonators + fricative noise)
-   speaks hand-authored phoneme lines with a shout contour, arena
-   slap-back and a waveshaper edge. Announcer is SOUND, not music:
-   it obeys the Sound toggle (spoolclub_muted, same key sfx.js
-   reads) and stays silent when muted. Zero audio files: the whole
-   voice is this script (~10 KB), rendered per callout.
-   Callouts: STAGED… READY… GREEN! / PERFECT SHIFT! (pitch climbs
-   with the combo) / YOU WIN! / OUTRUN! / NEW RECORD! /
-   NEW CHALLENGER! / CONTINUE? / CHAMPION!
-   Offline render hook (__spoolVoice.render) exists so the diag
-   harness can render every line to WAV and level/spectrum-check it. */
+/* v9841 ANNOUNCER VOICE — KONG (owner decision, Dec 18, 2026):
+   the formant synthesizer is retired. The announcer is now KONG's
+   own real voice — the house voice (avocado_v2:magnus), recorded
+   line by line and run through the owner-approved track-PA
+   treatment: PA chain (band-pass 320Hz–6.8kHz, compression, tanh
+   saturation, slap echo) + wall echo, loudnorm −11 LUFS. The owner
+   approved the exact sound in spool-announcer-voice-LIVE5.mp3.
+   Lines are the SF-benchmarked set (marketing/announcer-phrases-
+   100-sf-benchmark.md): no pink-slip talk; the stripe is the finish
+   line, the strip is the track.
+   Announcer is SOUND, not music: it obeys the Sound toggle
+   (spoolclub_muted, same key sfx.js reads) and stays silent when
+   muted. Same __spoolVoice API as v9837 ({say, render, lines,
+   muted}) — no call sites changed.
+   BEDS: two low-level ambient loops (8-engine pits + real crowd
+   voices, EVEN level, never swelling) run under the race and
+   attract scenes only, through the same mute gate.
+   Offline render hook (__spoolVoice.render) returns the decoded
+   clip buffer so the diag harness can level/spectrum-check it. */
 (function(){"use strict";
 function muted(){ try{ return !!JSON.parse(localStorage.getItem("spoolclub_muted")||"false"); }catch(e){ return false; } }
 
-/* ---- phoneme table: formants [F1,F2,F3] Hz, kind, base gain ---- */
-var V={ /* vowels / liquids / nasals: voiced */
- AA:{f:[730,1090,2440],k:"v"}, AE:{f:[660,1720,2410],k:"v"}, EH:{f:[530,1840,2480],k:"v"},
- IH:{f:[300,2200,2960],k:"v"}, IY:{f:[270,2290,3010],k:"v"}, AH:{f:[640,1190,2390],k:"v"},
- UH:{f:[440,1020,2240],k:"v"}, UW:{f:[300,870,2240],k:"v"}, OW:{f:[570,840,2410],k:"v"},
- ER:{f:[490,1350,1690],k:"v"}, L:{f:[360,1050,2400],k:"v"}, R:{f:[410,1310,1580],k:"v"},
- M:{f:[250,1000,2400],k:"n"}, N:{f:[250,1600,2400],k:"n"}, NG:{f:[250,2300,2400],k:"n"},
- W:{f:[300,610,2200],k:"v"}, Y:{f:[240,2300,3000],k:"v"},
- AY:{f:[660,1030,2440],f2:[270,2290,3010],k:"v"}, AW:{f:[640,1190,2390],f2:[300,870,2240],k:"v"},
- OY:{f:[570,840,2410],f2:[300,2200,2960],k:"v"},
- /* fricatives: noise through a band */
- S:{f:[6200,0,0],k:"f",g:.5}, Z:{f:[5200,0,0],k:"vf",g:.4}, SH:{f:[3400,0,0],k:"f",g:.55},
- ZH:{f:[2900,0,0],k:"vf",g:.4}, F:{f:[6800,0,0],k:"f",g:.32}, V:{f:[4800,0,0],k:"vf",g:.3},
- TH:{f:[6400,0,0],k:"f",g:.26}, H:{f:[1500,0,0],k:"f",g:.2},
- /* stops: closure gap + burst, then the next vowel carries the body */
- P:{k:"s",f:[900,0,0]}, B:{k:"s",f:[800,0,0]}, T:{k:"s",f:[2600,0,0]}, D:{k:"s",f:[1900,0,0]},
- K:{k:"s",f:[1800,0,0]}, G:{k:"s",f:[2100,0,0]}, CH:{k:"s",f:[3000,0,0],fr:1}, JH:{k:"s",f:[2400,0,0],fr:1},
- "_":{k:"sil"}
-};
-/* ---- lines: [phoneme, ms, stress 0..1] ---- */
-var LINES={
- staged:[["S",95,0],["T",60,0],["AY",170,1],["JH",85,0],["D",70,0]],
- ready:[["R",60,0],["EH",115,0],["D",55,0],["IY",150,1]],
- green:[["G",65,0],["R",55,0],["IY",190,1],["N",95,0]],
- perfect:[["P",60,0],["ER",125,1],["F",80,0],["EH",90,0],["K",60,0],["T",55,0],["_",70,0],["SH",95,0],["IH",115,1],["F",75,0],["T",65,0]],
- youwin:[["Y",55,0],["UW",160,1],["_",60,0],["W",55,0],["IH",120,1],["N",100,0]],
- outrun:[["AW",150,1],["T",60,0],["R",55,0],["AH",120,0],["N",95,0]],
- record:[["N",60,0],["UW",150,1],["_",60,0],["R",55,0],["EH",105,0],["K",60,0],["ER",120,1],["D",70,0]],
- challenger:[["N",60,0],["UW",140,1],["_",60,0],["CH",90,0],["AE",130,1],["L",55,0],["IH",85,0],["N",55,0],["JH",75,0],["ER",130,0]],
- continueq:[["K",60,0],["AH",100,0],["N",55,0],["T",55,0],["IH",85,0],["N",55,0],["Y",45,0],["UW",150,1]],
- champion:[["CH",90,0],["AE",130,1],["M",65,0],["P",60,0],["IY",110,0],["AH",95,0],["N",95,0]]
-};
-function lineDur(key){ var L=LINES[key]||[]; var t=0; for(var i=0;i<L.length;i++)t+=L[i][1]; return t/1000+0.5; }
+var BASE=(function(){ try{ var s=document.currentScript; if(s&&s.src) return s.src.replace(/voice\.js(\?.*)?$/,""); }catch(e){} return ""; })();
 
-/* ---- synth core: works on live AudioContext or OfflineAudioContext ---- */
-function buildChain(ctx){
- var master=ctx.createGain(); master.gain.value=0.85;
- var shaper=ctx.createWaveShaper();
- var curve=new Float32Array(256); for(var i=0;i<256;i++){ var x=i/128-1; curve[i]=Math.tanh(2.2*x); }
- shaper.curve=curve;
- var comp=ctx.createDynamicsCompressor();
- comp.threshold.value=-12; comp.ratio.value=12; comp.attack.value=0.003; comp.release.value=0.18;
- var trim=ctx.createGain(); trim.gain.value=0.88; /* hard ceiling: no callout may clip */
- master.connect(shaper); shaper.connect(comp); comp.connect(trim); trim.connect(ctx.destination);
- var dly=ctx.createDelay(0.5); dly.delayTime.value=0.088;
- var fb=ctx.createGain(); fb.gain.value=0.22; var wet=ctx.createGain(); wet.gain.value=0.16;
- master.connect(dly); dly.connect(fb); fb.connect(dly); dly.connect(wet); wet.connect(comp);
- return master;
+/* ---- lines: key -> spoken text (files: audio/announcer-kong/<key>.mp3) ---- */
+var LINES={
+ staged:"STAGED AND READY!",
+ ready:"WATCH THE TREE!",
+ green:"GREEN! GO GO GO!",
+ perfect:"PERFECT SHIFT!",
+ youwin:"YOU WIN!",
+ outrun:"OUTRUN!",
+ record:"NEW TRACK RECORD! HISTORY AT THE STRIP!",
+ challenger:"A NEW CHALLENGER ROLLS UP TO THE LINE!",
+ continueq:"CONTINUE?",
+ champion:"CHAMPION OF THE STRIP!"
+};
+var KEYS=Object.keys(LINES);
+var CLIP=function(key){ return BASE+"audio/announcer-kong/"+key+".mp3"; };
+var BEDS=[
+ {key:"pits", url:BASE+"audio/beds/pits-loop.mp3", gain:0.16},
+ {key:"crowd", url:BASE+"audio/beds/crowd-loop.mp3", gain:0.55}
+];
+
+/* ---- clip loading: decode up front via an offline context so the
+   first callout never waits on the network ---- */
+var buffers={}, bedBuffers={}, loadState={};
+function decodeCtx(){
+ if(decodeCtx.c) return decodeCtx.c;
+ try{ decodeCtx.c=new OfflineAudioContext(1,44100,44100); }catch(e){ decodeCtx.c=null; }
+ return decodeCtx.c;
 }
-var noiseBuf=null;
-function getNoise(ctx){
- if(noiseBuf&&noiseBuf.sampleRate===ctx.sampleRate) return noiseBuf;
- var len=ctx.sampleRate*1; noiseBuf=ctx.createBuffer(1,len,ctx.sampleRate);
- var d=noiseBuf.getChannelData(0); for(var i=0;i<len;i++) d[i]=Math.random()*2-1;
- return noiseBuf;
+function loadBuf(url,store,key){
+ if(loadState[url]) return loadState[url];
+ var dc=decodeCtx();
+ var p=fetch(url).then(function(r){ if(!r.ok) throw new Error("http "+r.status); return r.arrayBuffer(); })
+ .then(function(ab){ return dc.decodeAudioData(ab); })
+ .then(function(buf){ store[key]=buf; return buf; })
+ .catch(function(){ return null; });
+ loadState[url]=p; return p;
 }
-function renderInto(ctx,out,key,opt){
- opt=opt||{};
- var L=LINES[key]; if(!L) return 0;
- var f0base=opt.f0||112, t=opt.when||0, peak=opt.gain||0.9;
- var total=0; for(var i=0;i<L.length;i++) total+=L[i][1]/1000;
- var pos=0;
- for(var s=0;s<L.length;s++){
-  var ph=L[s], def=V[ph[0]]; if(!def){ pos+=ph[1]/1000; continue; }
-  var dur=ph[1]/1000, stress=ph[2]||0;
-  var f0=f0base*(1+0.28*stress)*(1+0.10*(pos/Math.max(total,0.01))-0.16*(pos/total)*(pos/total));
-  var t0=t+pos;
-  if(def.k==="v"||def.k==="n"||def.k==="vf"){
-   var osc=ctx.createOscillator(); osc.type="sawtooth";
-   osc.frequency.setValueAtTime(f0*0.94,t0);
-   osc.frequency.linearRampToValueAtTime(f0*(stress?1.07:1.0),t0+dur*0.55);
-   osc.frequency.linearRampToValueAtTime(f0*0.92,t0+dur);
-   var og=ctx.createGain();
-   var pk=peak*(def.k==="n"?0.75:1);
-   og.gain.setValueAtTime(0.0001,t0);
-   og.gain.exponentialRampToValueAtTime(pk,t0+0.014);
-   og.gain.setValueAtTime(pk,t0+Math.max(0.014,dur-0.03));
-   og.gain.exponentialRampToValueAtTime(0.0001,t0+dur+0.012);
-   var lp=ctx.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=def.k==="n"?900:4200; lp.Q.value=0.4;
-   osc.connect(lp);
-   var gains=[1,0.55,0.26];
-   for(var fi=0;fi<3;fi++){
-    var bp=ctx.createBiquadFilter(); bp.type="bandpass"; bp.Q.value=fi===0?5.5:7;
-    var from=def.f[fi], to=def.f2?def.f2[fi]:from;
-    bp.frequency.setValueAtTime(from,t0);
-    if(def.f2) bp.frequency.linearRampToValueAtTime(to,t0+dur);
-    var fg=ctx.createGain(); fg.gain.value=gains[fi];
-    lp.connect(bp); bp.connect(fg); fg.connect(og);
-   }
-   osc.connect(og); /* a thread of raw glottis under the formants */
-   var raw=ctx.createGain(); raw.gain.value=0.12; lp.connect(raw); raw.connect(og);
-   og.connect(out);
-   osc.start(t0); osc.stop(t0+dur+0.05);
-  }
-  if(def.k==="f"||def.k==="vf"){
-   var ns=ctx.createBufferSource(); ns.buffer=getNoise(ctx); ns.loop=true;
-   ns.playbackRate.value=0.9+Math.random()*0.2;
-   var bf=ctx.createBiquadFilter(); bf.type="bandpass"; bf.frequency.value=def.f[0]; bf.Q.value=1.1;
-   var ng=ctx.createGain(); var npk=peak*(def.g||0.4);
-   ng.gain.setValueAtTime(0.0001,t0);
-   ng.gain.exponentialRampToValueAtTime(npk,t0+0.016);
-   ng.gain.setValueAtTime(npk,t0+Math.max(0.016,dur-0.025));
-   ng.gain.exponentialRampToValueAtTime(0.0001,t0+dur+0.01);
-   ns.connect(bf); bf.connect(ng); ng.connect(out);
-   ns.start(t0); ns.stop(t0+dur+0.05);
-   if(def.k==="vf"){ /* voiced fricative: low buzz under the hiss */
-    var vo=ctx.createOscillator(); vo.type="sawtooth"; vo.frequency.value=f0;
-    var vg=ctx.createGain(); vg.gain.value=0.10*peak;
-    var vlp=ctx.createBiquadFilter(); vlp.type="lowpass"; vlp.frequency.value=700;
-    vo.connect(vlp); vlp.connect(vg); vg.connect(out); vo.start(t0); vo.stop(t0+dur+0.03);
-   }
-  }
-  if(def.k==="s"){ /* stop: 34ms closure, then burst (longer if affricate) */
-   var blen=def.fr?0.075:0.02, bpk=peak*0.5;
-   var bs=ctx.createBufferSource(); bs.buffer=getNoise(ctx);
-   var bb=ctx.createBiquadFilter(); bb.type="bandpass"; bb.frequency.value=def.f[0]; bb.Q.value=1.4;
-   var bg2=ctx.createGain();
-   var bt=t0+0.034;
-   bg2.gain.setValueAtTime(0.0001,bt);
-   bg2.gain.exponentialRampToValueAtTime(bpk,bt+0.008);
-   bg2.gain.exponentialRampToValueAtTime(0.0001,bt+blen);
-   bs.connect(bb); bb.connect(bg2); bg2.connect(out);
-   bs.start(bt); bs.stop(bt+blen+0.03);
-  }
-  pos+=dur;
- }
- return total;
+function preload(){
+ for(var i=0;i<KEYS.length;i++) loadBuf(CLIP(KEYS[i]),buffers,KEYS[i]);
+ for(var j=0;j<BEDS.length;j++) loadBuf(BEDS[j].url,bedBuffers,BEDS[j].key);
 }
+var readyPromise=new Promise(function(res){
+ var tries=0;
+ (function poll(){
+  tries++;
+  var n=0; for(var i=0;i<KEYS.length;i++) if(buffers[KEYS[i]]) n++;
+  if(n>=KEYS.length||tries>120){ res(n); return; }
+  setTimeout(poll,250);
+ })();
+});
+function loadedCount(){ var n=0; for(var i=0;i<KEYS.length;i++) if(buffers[KEYS[i]]) n++; return n; }
 
 /* ---- live voice ---- */
-var AC=null, chain=null, lastSay={};
+var AC=null, master=null, lastSay={};
 function ac(){
- if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return null; } }
+ if(!AC){
+  try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return null; }
+  master=AC.createGain(); master.gain.value=0.92;
+  var comp=AC.createDynamicsCompressor(); /* ceiling for overlapping calls */
+  comp.threshold.value=-6; comp.ratio.value=4; comp.attack.value=0.003; comp.release.value=0.18;
+  master.connect(comp); comp.connect(AC.destination);
+ }
  if(AC.state==="suspended"||AC.state==="interrupted"){ var p=AC.resume(); if(p&&p.catch)p.catch(function(){}); }
- if(!chain) chain=buildChain(AC);
  return AC;
 }
 function say(key,opt){
  opt=opt||{};
+ if(!LINES[key]) return false;
  if(muted()&&!opt.force) return false;
  var now=Date.now();
  if(!opt.force&&lastSay[key]&&now-lastSay[key]<(opt.throttle||350)) return false;
  lastSay[key]=now;
  var ctx=ac(); if(!ctx) return false;
- try{ renderInto(ctx,chain,key,{when:ctx.currentTime+0.03,f0:opt.f0,gain:opt.gain}); return true; }catch(e){ return false; }
+ var buf=buffers[key];
+ if(!buf){ loadBuf(CLIP(key),buffers,key); return false; } /* still loading: honest miss, next call lands */
+ try{
+  var src=ctx.createBufferSource(); src.buffer=buf;
+  var rate=opt.rate||(opt.f0?Math.min(1.22,Math.max(0.92,opt.f0/112)):1);
+  src.playbackRate.value=rate;
+  var g=ctx.createGain(); g.gain.value=opt.gain||0.95;
+  src.connect(g); g.connect(master);
+  src.start(ctx.currentTime+0.02);
+  return true;
+ }catch(e){ return false; }
 }
+
+/* ---- ambient beds: pits + crowd voices under race / attract ---- */
+var bedNodes={}, bedsOn=false;
+function wantBeds(){
+ if(muted()) return false;
+ var b=document.body.classList;
+ return b.contains("race-live")||b.contains("attract-on");
+}
+function startBeds(){
+ var ctx=ac(); if(!ctx||ctx.state!=="running") return;
+ for(var i=0;i<BEDS.length;i++){
+  var bd=BEDS[i]; if(bedNodes[bd.key]) continue;
+  var buf=bedBuffers[bd.key]; if(!buf){ loadBuf(bd.url,bedBuffers,bd.key); continue; }
+  try{
+   var src=ctx.createBufferSource(); src.buffer=buf; src.loop=true;
+   var g=ctx.createGain(); g.gain.setValueAtTime(0.0001,ctx.currentTime);
+   g.gain.exponentialRampToValueAtTime(bd.gain,ctx.currentTime+1.2);
+   src.connect(g); g.connect(master); src.start();
+   bedNodes[bd.key]={src:src,gain:g};
+  }catch(e){}
+ }
+ bedsOn=!!(bedNodes.pits||bedNodes.crowd);
+}
+function stopBeds(){
+ if(!AC) { bedsOn=false; return; }
+ var t=AC.currentTime;
+ for(var k in bedNodes){
+  (function(n){
+   try{ n.gain.gain.cancelScheduledValues(t); n.gain.gain.setValueAtTime(Math.max(n.gain.gain.value,0.0001),t); n.gain.gain.exponentialRampToValueAtTime(0.0001,t+0.5); setTimeout(function(){ try{n.src.stop();}catch(e){} },650); }catch(e){}
+  })(bedNodes[k]);
+ }
+ bedNodes={}; bedsOn=false;
+}
+function checkBeds(){ if(wantBeds()) startBeds(); else if(bedsOn) stopBeds(); }
+setInterval(checkBeds,900);
 
 /* ---- callout triggers (wrappers/observers only; race code untouched) ---- */
 function wrapSfx(){
@@ -202,6 +182,7 @@ new MutationObserver(function(){
  if(live&&!wasLive){ say("staged",{throttle:900}); }
  if(run&&!wasRunning){ say("ready",{throttle:900}); setTimeout(function(){ say("green",{throttle:900}); },520); }
  wasLive=live; wasRunning=run;
+ checkBeds();
 }).observe(document.body,{attributes:true,attributeFilter:["class"]});
 document.addEventListener("click",function(e){
  var t=e.target&&e.target.closest?e.target.closest("#ps-card [data-w]"):null;
@@ -227,13 +208,13 @@ wrapSfx(); wrapFinish();
 var hookT=setInterval(function(){ wrapSfx(); wrapFinish(); if(window.__spoolSfx&&window.__spoolSfx.__voiceHooked&&window.__spoolArcade&&window.__spoolArcade.__voiceHooked) clearInterval(hookT); },700);
 setTimeout(function(){ clearInterval(hookT); },20000);
 
-/* offline render for the diag ear-check (levels/spectrum, no clipping) */
+/* offline render for the diag ear-check: resolves to the decoded
+   clip buffer (levels/spectrum are the recorded treatment itself) */
 function render(key){
- var sr=44100, dur=lineDur(key)+0.35;
- var off=new OfflineAudioContext(1,Math.ceil(sr*dur),sr);
- var ch=buildChain(off);
- renderInto(off,ch,key,{when:0.05});
- return off.startRendering();
+ if(!LINES[key]) return Promise.resolve(null);
+ if(buffers[key]) return Promise.resolve(buffers[key]);
+ return loadBuf(CLIP(key),buffers,key);
 }
-window.__spoolVoice={version:9837,say:say,render:render,lines:Object.keys(LINES),muted:muted};
+preload();
+window.__spoolVoice={version:9841,say:say,render:render,lines:KEYS.slice(),muted:muted,ready:readyPromise,loadedCount:loadedCount,bedsActive:function(){ return bedsOn; }};
 })();

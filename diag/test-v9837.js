@@ -26,9 +26,9 @@ const PHYS=require(path.join(R,'physics.js'));
 const {CARS,MONSTERS}=new Function(fs.readFileSync(path.join(R,'cars.js'),'utf8')+';return {CARS:CARS,MONSTERS:MONSTERS};')();
 
 // --- static wiring ---
-ok('sw v9837',sw.includes('spoolclub-v9837'));
-ok('sw shell attract 9789',sw.includes('./attract.js?v=9789'));
-ok('index attract bust 9789',idx.includes('attract.js?v=9789'));
+ok('sw v9840',sw.includes('spoolclub-v9840'));
+ok('sw shell attract 9840',sw.includes('./attract.js?v=9840'));
+ok('index attract bust 9840',idx.includes('attract.js?v=9840'));
 ok('index wheels bust 9789',idx.includes('wheels.js?v=9789'));
 ok('loop is 20s / 5 beats',at.includes('var LOOP_MS = 20000, BEAT_MS = 4000')&&at.includes('Math.min(5,'));
 ok('beat names include heroes at 5',at.includes('"rival-split","heroes"'));
@@ -174,15 +174,15 @@ const fit=fs.readFileSync(path.join(R,'fit.js'),'utf8'),voi=fs.readFileSync(path
       sfx=fs.readFileSync(path.join(R,'sfx.js'),'utf8');
 ok('index: hub section present',idx.includes('id="hub-sec"')&&idx.includes('id="hub-howto"')&&idx.includes('id="hub-credits"'));
 ok('index: BEAT THE CREW trio on hub',idx.includes('id="hub-crew"')&&idx.includes('art/crew/mia.webp')&&idx.includes('art/crew/dex.webp')&&idx.includes('art/crew/ricky.webp')&&idx.includes('KING VALDEZ'));
-ok('index: new scripts busted 9837',idx.includes('fit.js?v=9837')&&idx.includes('voice.js?v=9837')&&idx.includes('arcade-pack.js?v=9837')&&idx.includes('pinkslip.js?v=9837'));
-ok('sw: shell carries new scripts',sw.includes('./fit.js?v=9837')&&sw.includes('./voice.js?v=9837')&&sw.includes('./arcade-pack.js?v=9837')&&sw.includes('./pinkslip.js?v=9837'));
+ok('index: new scripts busted 9837',idx.includes('fit.js?v=9837')&&idx.includes('voice.js?v=9840')&&idx.includes('arcade-pack.js?v=9837')&&idx.includes('pinkslip.js?v=9840'));
+ok('sw: shell carries new scripts',sw.includes('./fit.js?v=9837')&&sw.includes('./voice.js?v=9840')&&sw.includes('./arcade-pack.js?v=9837')&&sw.includes('./pinkslip.js?v=9840'));
 ok('fit: hub sized to stage + header leaves menu flow',fit.includes('sizeHub')&&fit.includes('header{display:none!important'));
 ok('fit: bracket card landscape grid + zoom finish',fit.includes('#ps-card{display:grid!important')&&fit.includes('#ps-card{zoom:.88'));
 ok('fit: screen bars yield on pink/drop/garage landscape',fit.includes('data-arcade-screen=\\"pink\\"')&&fit.includes('data-arcade-screen=\\"drop\\"')&&fit.includes('data-arcade-screen=\\"garage\\"'));
 
 // --- v9837: announcer voice ---
-ok('voice: all 9 callouts authored',['staged','ready','green','perfect','youwin','outrun','record','challenger','continueq','champion'].every(k=>voi.includes(k+':[')));
-ok('voice: sound-toggle gated, zero audio files',voi.includes('spoolclub_muted')&&!/\.mp3|\.wav|\.ogg/.test(voi));
+ok('voice: all 10 callouts authored (clip lines)',['staged','ready','green','perfect','youwin','outrun','record','challenger','continueq','champion'].every(k=>voi.includes(k+':"')));
+ok('voice: sound-toggle gated, KONG clips + beds wired',voi.includes('spoolclub_muted')&&voi.includes('audio/announcer-kong/')&&voi.includes('audio/beds/pits-loop.mp3')&&voi.includes('audio/beds/crowd-loop.mp3'));
 ok('voice: hooks into sfx + finish',voi.includes('__voiceHooked')&&voi.includes('perfectShift')&&voi.includes('spoolclub_voice_pb'));
 
 // --- v9837: bracket boss + quotes + champion event ---
