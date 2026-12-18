@@ -2,8 +2,8 @@
 // one-screen menu law + MENU hub, Crew Bracket FINAL BOSS (Ricky at
 // boss intensity), champion ending, credits roll (Created by Queston
 // Ryan, 96-car fleet parade in quarter-mile rank order), win quotes,
-// How to Play, original announcer voice, post-credits KONG dance egg
-// + Mia drive-by coda, BEAT THE CREW poster trio on the hub.
+// How to Play, original announcer voice, credits FINALE scene with
+// Mia's coda bubble + encore-tagged KONG dance, BEAT THE CREW trio.
 // All v9789 checks below are kept as regression (attract/wheels/
 // physics/roster/art untouched by this pass).
 //  1. roll frames re-baked: wheels buried in EVERY frame (owner wheel law,
@@ -196,19 +196,19 @@ ok('ladder: portrait thumbs + accent frames',pin.includes('ps-rung-img')&&pin.in
 ok('pack: Created by Queston Ryan in credits',pak.includes('Queston Ryan')&&pak.includes('CREATED BY'));
 ok('pack: KONG + Zilla + QSS credits kept',pak.includes('KONG')&&pak.includes('ZILLA')&&pak.includes('QUESTON SAFETY SYSTEMS LLC')&&pak.includes('THANK YOU FOR PLAYING'));
 ok('pack: roll is 60s, parade lane present',pak.includes('spRoll 60s')&&pak.includes('parade-lane')&&pak.includes('paradeDrive'));
-ok('pack: KONG still moment + Mia coda',pak.includes('spool-kong')&&pak.includes('kong-fig')&&pak.includes('Cute. Now do a perfect shift.')&&pak.includes('startCoda')&&!pak.includes('VICTORY DANCE'));
+ok('pack: finale scene + Mia coda bubble',pak.includes('spool-finale')&&pak.includes('credits-finale.webp')&&pak.includes('Cute. Now do a perfect shift.')&&pak.includes('fin-bubble')&&pak.includes('QUESTON RYAN'));
 ok('pack: parade roar wired per car, zero audio files',pak.includes('S.paradeRoar')&&pak.includes('S.familyOf(rec.engine')&&!/\.mp3|\.wav|\.ogg/.test(pak));
 ok('pack: howto covers the combo',pak.includes('SHIFT + NITROUS at the same time'));
 
-// --- v9838: tableau REMOVED, dance RETIRED, parade ROARS (owner
-// Dec 18, 2026 00:16 "Nah that isnt it" + 00:58 "the kong snippet
-// suck and cars should roar") ---
-ok('credits: tableau REMOVED (owner rejected it)',!pak.includes('spool-tableau')&&!pak.includes('showTableau')&&!pak.includes('tab-encore')&&!pak.includes('FW_COLORS'));
-ok('credits: natural finish goes straight to the KONG still',pak.includes('function finishCredits(){ if(openOv!==credits) return; showKong(); }')&&pak.includes('function showKong()'));
-ok('kong: canonical still, NO dance animation anywhere',pak.includes('class="kong-fig"')&&!pak.includes('dance-bounce')&&!pak.includes('dSway')&&!pak.includes('dSpin')&&!pak.includes('coda-move'));
-ok('kong: brief 4s hold, then Mia coda',pak.includes('setTimeout(startCoda,4000)')&&pak.includes('if(openOv!==kong) return;'));
-ok('sfx: paradeRoar is a panned, hp-scaled flyby',sfx.includes('paradeRoar:function')&&sfx.includes('createStereoPanner')&&sfx.includes('setValueCurveAtTime'));
-ok('roar: per-car family + hp from roster data',pak.includes('function carRecord(id)')&&pak.includes('rec.hp,dur'));
+// --- v9839: FINALE scene + engine bed + encore-tagged dance
+// (owner Dec 18, 2026 01:32 "id rather have the ending like this
+// and maybe car noise through the beginning?") ---
+ok('credits: tableau stays REMOVED (owner rejected the collage)',!pak.includes('spool-tableau')&&!pak.includes('showTableau')&&!pak.includes('tab-encore')&&!pak.includes('FW_COLORS'));
+ok('credits: natural finish settles into the finale scene',pak.includes('function finishCredits(){ if(openOv!==credits) return; showFinale(); }')&&pak.includes('function showFinale()')&&fs.existsSync(path.join(R,'art/credits-finale.webp')));
+ok('finale: composed scene, credits text left, parade along the bottom',pak.includes('art/credits-finale.webp')&&pak.includes('THE CREW &amp; CREDITS')&&pak.includes('STARRING THE CREW')&&pak.includes('finale-lane')&&pak.includes('openOv===finale?"finale-lane":"parade-lane"'));
+ok('bed: strip engine bed under the roll from the first second',sfx.includes('stripBedStart:function')&&sfx.includes('stripBedLevel:function')&&sfx.includes('stripBedStop:function')&&pak.includes('startBed();')&&pak.includes('bedFinale()'));
+ok('encore: dance ONLY behind the tag, restored, exits to the finale',pak.includes('id="fin-encore"')&&pak.includes('ENCORE AVAILABLE')&&pak.includes('function showDance()')&&pak.includes('if(openOv!==finale) return;')&&pak.includes('dance-fig')&&pak.includes('KONG VICTORY DANCE')&&pak.includes('startTrack')&&pak.includes('backToFinale')&&!pak.includes('spool-kong')&&!pak.includes('startCoda'));
+ok('roar: panned hp-scaled flyby, per-car family + hp from roster',sfx.includes('paradeRoar:function')&&sfx.includes('createStereoPanner')&&sfx.includes('setValueCurveAtTime')&&pak.includes('function carRecord(id)')&&pak.includes('rec.hp,dur'));
 
 // --- v9837: parade order == quarter-mile rankings (fastest first) ---
 const md=fs.readFileSync(path.join(R,'marketing/quarter-mile-rankings-all-cars.md'),'utf8');
@@ -232,6 +232,6 @@ ok('race-view law: BACK + EXIT pills off the strip during a pass',fit.includes('
 
 // --- v9837: fit + journey captures ---
 ok('fit captures exist (new7 set)',fs.existsSync(path.join(R,'marketing/fit-v9837/new7-portrait-pink.png'))&&fs.existsSync(path.join(R,'marketing/fit-v9837/new7-landscape-pink.png'))&&fs.existsSync(path.join(R,'marketing/fit-v9837/new7-portrait-home.png'))&&fs.existsSync(path.join(R,'marketing/fit-v9837/new7-landscape-home.png')));
-ok('journey captures exist (ending/credits/dance/coda)',['journey-ending-portrait.png','journey-credits-portrait.png','journey-dance-portrait.png','journey-coda-portrait.png'].every(f=>fs.existsSync(path.join(R,'marketing/fit-v9837',f))));
+ok('journey captures exist (ending/credits/finale/dance)',['journey-ending-portrait.png','journey-credits-portrait.png','journey-finale-portrait.png','journey-dance-portrait.png'].every(f=>fs.existsSync(path.join(R,'marketing/fit-v9837',f))));
 
 console.log(p+'/'+(p+f));process.exit(f?1:0);

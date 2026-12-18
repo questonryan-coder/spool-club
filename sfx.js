@@ -5,6 +5,7 @@
 (function(){
 "use strict";
 var ctx=null, master=null, noiseBuf=null, heartTimer=0, lastClick=0, lastSpool=0, lastSting={};
+var bed=null; /* strip engine bed state (stripBedStart/Stop) */
 function muted(){ try{ return !!JSON.parse(localStorage.getItem("spoolclub_muted")||"false"); }catch(e){ return false; } }
 function ensure(){
  if(muted()) return null;
@@ -52,6 +53,35 @@ function noise(dur,peak,ftype,f0,f1,delay,q){
  var g=c.createGain(); env(g,t,peak,dur,0.02);
  src.connect(f); f.connect(g); g.connect(master);
  src.start(t); src.stop(t+dur+0.05);
+ return true;
+}
+/* one far-off rev for the strip bed: a family voice at distance —
+   short, quiet, fixed random pan, no doppler sweep */
+function bedRev(family,vol){
+ if(!ctx||!master||muted()) return false;
+ var F={"i4":[110,4],"flat4":[98,4],"i5":[104,5],"i6":[92,6],"flat6":[87,6],
+  "v6":[82,6],"v8":[65,8],"v10":[73,10],"v12":[78,12],"rotary":[147,6],
+  "monster":[49,8],"orbital":[55,12]};
+ var f=F[family]||F.v8, base=f[0]*1.15, t=ctx.currentTime+0.02, D=1.5+Math.random()*0.9;
+ var out=ctx.createGain(); out.gain.value=0.5+0.5*(vol||0.7);
+ if(ctx.createStereoPanner){ var pn=ctx.createStereoPanner(); pn.pan.value=-0.7+Math.random()*1.4; out.connect(pn); pn.connect(master); } else out.connect(master);
+ var g=ctx.createGain(), peak=0.085*(vol||0.7);
+ g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(peak,t+D*0.35); g.gain.exponentialRampToValueAtTime(0.0001,t+D);
+ g.connect(out);
+ function osc(type,f0,f1,lv){
+  var o=ctx.createOscillator(), og=ctx.createGain();
+  o.type=type; o.frequency.setValueAtTime(Math.max(1,f0),t); o.frequency.exponentialRampToValueAtTime(Math.max(1,f1),t+D*0.8);
+  og.gain.value=lv; o.connect(og); og.connect(g); o.start(t); o.stop(t+D+0.05);
+ }
+ osc("sawtooth",base*0.9,base*3.0,0.5);
+ osc("square",base*0.45,base*1.5,0.3);
+ if(noiseBuf){
+  var ns=ctx.createBufferSource(); ns.buffer=noiseBuf; ns.loop=true;
+  var nf=ctx.createBiquadFilter(); nf.type="bandpass"; nf.Q.value=1.1;
+  nf.frequency.setValueAtTime(500,t); nf.frequency.exponentialRampToValueAtTime(1900,t+D*0.5); nf.frequency.exponentialRampToValueAtTime(700,t+D);
+  var ng=ctx.createGain(); ng.gain.value=0.14;
+  ns.connect(nf); nf.connect(ng); ng.connect(g); ns.start(t); ns.stop(t+D+0.05);
+ }
  return true;
 }
 var S={
@@ -280,7 +310,7 @@ var S={
     sfx context, so the Sound toggle (muted()) gates it exactly
     like every other cue. No samples — same synth stack as
     familyLayer/machineSig. */
- paradeRoar:function(family,hp,dur){
+ paradeRoar:function(family,hp,dur,vol){
   var c=ensure(); if(!c) return false;
   var F={"i4":[110,4],"flat4":[98,4],"i5":[104,5],"i6":[92,6],"flat6":[87,6],
    "v6":[82,6],"v8":[65,8],"v10":[73,10],"v12":[78,12],"rotary":[147,6],
@@ -291,7 +321,7 @@ var S={
   if(h<120) base*=2.3; /* tiny engines rev high and thin */
   var D=Math.max(1.2,dur||3.4), t=c.currentTime+0.03;
   var peak=0.07+0.27*(Math.log(h)-Math.log(40))/(Math.log(11200)-Math.log(40));
-  peak=Math.max(0.05,Math.min(0.36,peak));
+  peak=Math.max(0.05,Math.min(0.36,peak))*(vol||1);
   var out=c.createGain();
   if(c.createStereoPanner){
    var pn=c.createStereoPanner();
@@ -332,6 +362,75 @@ var S={
   ns.start(t); ns.stop(t+D+0.05);
   return true;
  },
+ /* strip-at-night ENGINE BED (owner Dec 18, 2026 01:32 MST —
+    "maybe car noise through the beginning?"): a low, living bed
+    under the credits roll from its first second — three engines
+    idling in the dark at mismatched lope rates, exhaust hush
+    through a lowpass, and a far-off rev every few seconds from
+    somewhere down the pits. Same synth stack, no samples, no
+    audio files; rides the shared context, so the Sound toggle
+    gates it like every other cue. Level is a 0..1 trim: full
+    under the roll, eased down under the finale. */
+ stripBedStart:function(level){
+  var c=ensure(); if(!c) return false;
+  if(bed){ S.stripBedLevel(level); return true; }
+  var t=c.currentTime;
+  var g=c.createGain(); g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(Math.max(0.0002,0.055*(level==null?1:level)),t+1.6);
+  g.connect(master);
+  if(!noiseBuf){
+   noiseBuf=c.createBuffer(1,c.sampleRate,c.sampleRate);
+   var nd=noiseBuf.getChannelData(0);
+   for(var ni=0;ni<nd.length;ni++) nd[ni]=Math.random()*2-1;
+  }
+  var nodes=[];
+  var voices=[[65,0.50,0.9],[92,0.30,1.27],[49,0.62,0.71]];
+  voices.forEach(function(v){
+   var base=v[0];
+   var flt=c.createBiquadFilter(); flt.type="lowpass"; flt.frequency.value=320; flt.Q.value=0.6;
+   var og=c.createGain(); og.gain.value=v[1];
+   var o1=c.createOscillator(); o1.type="sawtooth"; o1.frequency.value=base;
+   var o2=c.createOscillator(); o2.type="square"; o2.frequency.value=base/2;
+   var og2=c.createGain(); og2.gain.value=0.6;
+   var lfo=c.createOscillator(); lfo.frequency.value=v[2];
+   var lg=c.createGain(); lg.gain.value=v[1]*0.38;
+   lfo.connect(lg); lg.connect(og.gain);
+   var lfo2=c.createOscillator(); lfo2.frequency.value=v[2]*0.37+0.05;
+   var lg2=c.createGain(); lg2.gain.value=base*0.03;
+   lfo2.connect(lg2); lg2.connect(o1.frequency);
+   o1.connect(flt); o2.connect(og2); og2.connect(flt); flt.connect(og); og.connect(g);
+   o1.start(t); o2.start(t); lfo.start(t); lfo2.start(t);
+   nodes.push(o1,o2,lfo,lfo2);
+  });
+  var ns=c.createBufferSource(); ns.buffer=noiseBuf; ns.loop=true;
+  var nf=c.createBiquadFilter(); nf.type="lowpass"; nf.frequency.value=220;
+  var ng=c.createGain(); ng.gain.value=0.16;
+  ns.connect(nf); nf.connect(ng); ng.connect(g); ns.start(t); nodes.push(ns);
+  bed={gain:g,nodes:nodes,timer:0};
+  var rev=function(){
+   if(!bed) return;
+   bed.timer=setTimeout(rev,3800+Math.random()*4200);
+   var FAM=["v8","i6","v10","monster","rotary"];
+   bedRev(FAM[Math.floor(Math.random()*FAM.length)],0.5+Math.random()*0.5);
+  };
+  bed.timer=setTimeout(rev,2600+Math.random()*2000);
+  return true;
+ },
+ stripBedLevel:function(level){
+  if(!bed||!ctx) return false;
+  bed.gain.gain.cancelScheduledValues(ctx.currentTime);
+  bed.gain.gain.setTargetAtTime(Math.max(0.0002,0.055*(level==null?1:level)),ctx.currentTime,0.7);
+  return true;
+ },
+ stripBedStop:function(){
+  if(!bed) return false;
+  var b=bed; bed=null;
+  if(b.timer) clearTimeout(b.timer);
+  if(ctx){ var t=ctx.currentTime; b.gain.gain.cancelScheduledValues(t); b.gain.gain.setTargetAtTime(0.0001,t,0.25); }
+  setTimeout(function(){ b.nodes.forEach(function(n){ try{ n.stop(); }catch(e){} }); try{ b.gain.disconnect(); }catch(e){} },900);
+  return true;
+ },
+ stripBedState:function(){ return {on:!!bed}; },
  /* announcer margin calls: photo/close/clear/blowout, pitch by margin */
  marginCall:function(mov,win){
   var m=Math.abs(mov||0), ok=false, lift=win?1:0.891;

@@ -1,6 +1,7 @@
 // journey-v9837.js — full player journey + announcer offline ear-check.
 // hub -> every door -> back -> bracket enter -> boss final -> race ->
-// champion ending -> credits + roaring parade -> KONG still -> Mia coda -> hub.
+// champion ending -> credits + bed + roaring parade -> FINALE scene
+// (Mia bubble) -> ENCORE dance -> back to finale -> hub.
 // Voice: renders every callout offline and level/spectrum-checks it.
 const puppeteer = require('puppeteer-core'); const path = require('path'); const fs = require('fs'); const { spawn } = require('child_process');
 const root = path.resolve(__dirname, '../..');
@@ -118,25 +119,32 @@ function wavWrite(file, samples, sr) {
   }));
   await p.screenshot({ path: path.join(outDir, 'journey-boss-portrait.png') });
 
-  // ---- champion finish -> ending -> credits+parade -> KONG still -> coda -> hub ----
+  // ---- champion finish -> ending -> credits+bed+parade -> FINALE -> encore dance -> finale -> hub ----
   await p.evaluate(() => { window.__spoolArcade.finish({ win: true, counts: true, et: 8.42, trap: 171, car: 'zr1', mph: 171, gear: 5 }); });
   await wait(2400);
   note('ending-open', await p.evaluate(() => window.__spoolPack.open()));
   await p.screenshot({ path: path.join(outDir, 'journey-ending-portrait.png') });
   await p.evaluate(() => { const c = document.getElementById('ending-credits'); if (c) c.click(); });
   await wait(2600);
-  note('credits+parade', await p.evaluate(() => ({ open: window.__spoolPack.open(), parade: window.__spoolPack.parade(), laneImgs: document.querySelectorAll('#parade-lane img').length })));
+  note('credits+parade+bed', await p.evaluate(() => ({ open: window.__spoolPack.open(), parade: window.__spoolPack.parade(), bed: window.__spoolPack.bed(), laneImgs: document.querySelectorAll('#parade-lane img').length })));
   await p.screenshot({ path: path.join(outDir, 'journey-credits-portrait.png') });
   await p.evaluate(() => { window.__spoolPack.finishCredits(); });
-  await wait(1200);
-  note('kong-open', await p.evaluate(() => ({ open: window.__spoolPack.open(), still: !!document.querySelector('#spool-kong .kong-fig'), dancing: !!document.querySelector('#spool-kong .dance-fig'), roar: window.__spoolPack.roar() })));
-  await p.screenshot({ path: path.join(outDir, 'journey-kong-portrait.png') });
-  await p.evaluate(() => { window.__spoolPack.startCoda(); });
-  await wait(2300);
-  note('coda', await p.evaluate(() => ({ open: window.__spoolPack.open(), coda: window.__spoolPack.coda(), bubble: document.getElementById('coda-bubble').classList.contains('on') })));
-  await p.screenshot({ path: path.join(outDir, 'journey-coda-portrait.png') });
-  await wait(3200);
-  note('after-coda', await p.evaluate(() => ({ open: window.__spoolPack.open(), screen: document.body.getAttribute('data-arcade-screen') })));
+  await wait(1600);
+  note('finale-open', await p.evaluate(() => ({ open: window.__spoolPack.open(), parade: window.__spoolPack.parade(), finale: window.__spoolPack.finale(), bed: window.__spoolPack.bed(), laneImgs: document.querySelectorAll('#finale-lane img').length, roar: window.__spoolPack.roar() })));
+  await p.screenshot({ path: path.join(outDir, 'journey-finale-portrait.png') });
+  await wait(1400);
+  note('finale-bubble-faded', await p.evaluate(() => ({ open: window.__spoolPack.open(), finale: window.__spoolPack.finale() })));
+  // ---- encore: the dance opens ONLY from the tag, exits back to the finale ----
+  await p.evaluate(() => { const t = document.getElementById('fin-encore'); if (t) t.click(); });
+  await wait(1400);
+  note('encore-dance', await p.evaluate(() => ({ open: window.__spoolPack.open(), dancing: !!document.querySelector('#spool-dance .dance-fig'), track: window.__spoolPack.track(), bed: window.__spoolPack.bed() })));
+  await p.screenshot({ path: path.join(outDir, 'journey-dance-portrait.png') });
+  await p.evaluate(() => { const x = document.getElementById('dance-exit'); if (x) x.click(); });
+  await wait(900);
+  note('back-to-finale', await p.evaluate(() => ({ open: window.__spoolPack.open(), parade: window.__spoolPack.parade(), bed: window.__spoolPack.bed(), track: window.__spoolPack.track() })));
+  await p.evaluate(() => { const h = document.getElementById('fin-home'); if (h) h.click(); });
+  await wait(700);
+  note('after-finale', await p.evaluate(() => ({ open: window.__spoolPack.open(), screen: document.body.getAttribute('data-arcade-screen'), bed: window.__spoolPack.bed() })));
 
   // ---- a real race via the four buttons ----
   await p.evaluate(() => { if (window.__spoolScreen) window.__spoolScreen('home', true); });

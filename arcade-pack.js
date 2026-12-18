@@ -5,7 +5,15 @@
    is a fixed one-viewport overlay: the page never scrolls. SELECT /
    tap / Esc / BACK skips the credits; everything returns to the hub.
    Story beats use only the three established crew: Mia "Boost"
-   Reyes, Dex "Dial-In" Park, Ricky "King" Valdez. */
+   Reyes, Dex "Dial-In" Park, Ricky "King" Valdez.
+   v9839 (owner Dec 18, 2026 01:32 MST): the roll now settles into
+   the FINALE — one composed scene (art/credits-finale.webp: KONG +
+   Mia at the strip, fireworks) with the live credits text at the
+   left, the fleet parade still rolling along the bottom, Mia's
+   coda as a speech bubble from the Mia in the scene, and the KONG
+   VICTORY DANCE living ONLY behind the ENCORE tag (never forced).
+   A strip-at-night engine bed (sfx.stripBed) runs under the roll
+   from its first second and eases down under the finale. */
 (function(){"use strict";
 var css=[
 ".sp-overlay{position:fixed;inset:0;z-index:15000;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;box-sizing:border-box;color:#eef3fb;font-family:inherit}",
@@ -28,44 +36,70 @@ var css=[
 /* CREDITS FLEET PARADE (owner Dec 17, 2026 19:22 MST): the whole
    roster victory-laps the bottom band, fastest first (quarter-mile
    ranking order), wheels under the at-speed motion-blur treatment */
-"#spool-credits .parade{position:absolute;left:0;right:0;bottom:0;height:76px;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,rgba(3,5,10,0),rgba(3,5,10,.52) 34%);border-top:2px solid rgba(245,184,65,.22);z-index:1}",
-"#spool-credits .parade::after{content:'';position:absolute;left:0;right:0;bottom:7px;height:4px;background:repeating-linear-gradient(90deg,rgba(245,184,65,.5) 0 26px,transparent 26px 52px)}",
-"#spool-credits .parade img{position:absolute;left:0;bottom:12px;height:44px;width:auto;opacity:.92;filter:blur(.5px) brightness(1.07);will-change:transform;animation-name:paradeDrive;animation-timing-function:linear;animation-fill-mode:forwards}",
+"#spool-credits .parade,#spool-finale .parade{position:absolute;left:0;right:0;bottom:0;height:76px;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,rgba(3,5,10,0),rgba(3,5,10,.52) 34%);border-top:2px solid rgba(245,184,65,.22);z-index:1}",
+"#spool-credits .parade::after,#spool-finale .parade::after{content:'';position:absolute;left:0;right:0;bottom:7px;height:4px;background:repeating-linear-gradient(90deg,rgba(245,184,65,.5) 0 26px,transparent 26px 52px)}",
+"#spool-credits .parade img,#spool-finale .parade img{position:absolute;left:0;bottom:12px;height:44px;width:auto;opacity:.92;filter:blur(.5px) brightness(1.07);will-change:transform;animation-name:paradeDrive;animation-timing-function:linear;animation-fill-mode:forwards}",
 "@keyframes paradeDrive{from{transform:translateX(-190px)}to{transform:translateX(106vw)}}",
 "#spool-credits .sp-skip{z-index:3}",
-/* POST-CREDITS KONG MOMENT (owner Dec 18, 2026 00:58 MST): the
-   animated dance is OUT ("the kong snippet suck", twice). What
-   remains is the canonical warrior-king STILL — arms folded on the
-   throne, no animation on the figure at all — held briefly and
-   with dignity, then Mia's drive-by coda. A fade-in is the only
-   motion the King gets. */
-"#spool-kong{background:radial-gradient(ellipse at 50% 30%,rgba(245,184,65,.16),transparent 55%),linear-gradient(180deg,rgba(4,6,14,.88),rgba(4,6,14,.97)),url(art/nightmeet-backdrop-land.webp?v=6957) center/cover;overflow:hidden}",
-".kong-glow{position:absolute;top:6%;width:34dvh;height:34dvh;border-radius:50%;filter:blur(30px);opacity:.4;pointer-events:none}",
-".kong-glow.g1{left:6%;background:#ff1e8a}",
-".kong-glow.g2{right:6%;background:#00f0ff}",
-".kong-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2dvh;z-index:2;animation:kongIn .7s ease both}",
-"@keyframes kongIn{from{opacity:0}to{opacity:1}}",
-".kong-fig{width:auto;height:min(52dvh,118vw);max-width:82vw;display:block;border:3px solid #f5b841;border-radius:18px;box-shadow:0 0 34px rgba(245,184,65,.45),0 14px 30px rgba(0,0,0,.65)}",
-".kong-shadow{width:min(38dvh,60vw);height:3.2dvh;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%)}",
-".kong-cap{color:#ffd23f;font-weight:900;font-style:italic;letter-spacing:.05em;font-size:clamp(17px,4.4vw,28px);text-shadow:0 0 16px rgba(245,184,65,.6),0 3px 0 #000;text-align:center}",
-".kong-sub{color:#c8d4e6;font-size:clamp(12px,2.4vw,14.5px);font-weight:700;text-align:center}",
-"@media(prefers-reduced-motion:reduce){.kong-stage{animation:none}}",
-/* EASTER EGG CODA: MIA DRIVE-BY (owner Dec 17, 2026 19:32 MST) */
-"#kong-coda{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}",
-".coda-car{position:absolute;right:4%;bottom:9%;width:min(300px,44vw);transform:translateX(62vw);transition:transform 1.6s cubic-bezier(.22,.9,.3,1)}",
-".coda-car.arrived{transform:translateX(0)}",
-".coda-car img{width:100%;height:auto;display:block;filter:drop-shadow(0 0 14px rgba(255,30,138,.55))}",
-".coda-car.arrived img{animation:codaIdle .5s ease-in-out infinite alternate}",
-"@keyframes codaIdle{from{transform:translateY(0)}to{transform:translateY(-1.6px)}}",
-".coda-beam{position:absolute;top:34%;width:52%;height:34%;opacity:0;transition:opacity .5s;background:linear-gradient(90deg,rgba(255,244,190,.75),rgba(255,244,190,0));clip-path:polygon(100% 18%,0 0,0 100%,100% 82%)}",
-".coda-beam.b1{right:88%;transform:rotate(2deg)}",
-".coda-beam.b2{right:88%;top:52%;transform:rotate(-3deg)}",
-".coda-car.arrived .coda-beam{opacity:.85}",
-".coda-bubble{position:absolute;right:6%;bottom:calc(9% + min(150px,23vw));max-width:min(340px,72vw);background:rgba(255,255,255,.94);color:#141414;border:2px solid #ff1e8a;border-radius:14px;padding:9px 13px;font-weight:900;font-style:italic;font-size:clamp(14px,3vw,18px);box-shadow:4px 4px 0 rgba(0,0,0,.45);opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}",
-".coda-bubble.on{opacity:1;transform:translateY(0)}",
-".coda-bubble small{display:block;font-style:normal;font-size:10.5px;letter-spacing:.07em;color:#555;margin-top:2px}",
-".coda-fade{position:absolute;inset:0;background:#000;opacity:0;transition:opacity .55s;pointer-events:none}",
-".coda-fade.on{opacity:1}",
+/* CREDITS FINALE (owner Dec 18, 2026 01:32 MST): after the parade
+   the credits settle into ONE composed scene — KONG + Mia at the
+   strip under fireworks (art/credits-finale.webp, a single scene
+   with a single light, NOT a collage) — the live credits text at
+   the left over the open strip, the fleet parade still rolling
+   along the bottom band, Mia's coda as a speech bubble from the
+   Mia in the scene, and the dance waiting behind the ENCORE tag.
+   The backdrop is right-anchored so KONG + Mia hold the frame in
+   portrait; the text rides the dark strip at the left. */
+"#spool-finale{background:#04060e url(art/credits-finale.webp) right center/cover;overflow:hidden;justify-content:center;align-items:flex-start;text-align:left;padding:0}",
+"@media(orientation:portrait){#spool-finale{background-position:72% center}}",
+".fin-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,5,10,.80) 0%,rgba(3,5,10,.48) 36%,rgba(3,5,10,0) 60%);z-index:1;pointer-events:none}",
+"@media(orientation:portrait){.fin-scrim{background:linear-gradient(180deg,rgba(3,5,10,.78) 0%,rgba(3,5,10,.42) 48%,rgba(3,5,10,0) 74%)}}",
+".fin-text{position:relative;z-index:2;margin-left:clamp(14px,4vw,54px);max-width:min(440px,48vw);display:flex;flex-direction:column;gap:.85dvh;text-align:left;padding-bottom:84px}",
+"@media(orientation:portrait){.fin-text{max-width:88vw;margin-top:-16dvh}}",
+".fin-head{align-self:flex-start;border:2px solid #ff1e8a;border-radius:10px;padding:4px 12px;color:#7df3ff;font-weight:900;letter-spacing:.06em;font-size:clamp(12px,3.2dvh,21px);background:rgba(4,6,14,.55);text-shadow:0 2px 0 #000;white-space:nowrap}",
+".fin-h{color:#00f0ff;font-weight:900;letter-spacing:.14em;font-size:clamp(11px,2.8dvh,18px);text-shadow:0 2px 0 #000;margin-top:1.1dvh}",
+".fin-h:first-of-type{margin-top:.4dvh}",
+".fin-name{color:#fff;font-weight:900;font-size:clamp(12px,2.9dvh,19px);text-shadow:0 2px 0 #000;line-height:1.15}",
+".fin-name span{color:#c8d4e6;font-weight:700;font-size:.78em;letter-spacing:.02em}",
+".fin-gold{color:#f5b841;font-weight:900;font-style:italic;font-size:clamp(16px,4.4dvh,30px);text-shadow:0 0 16px rgba(245,184,65,.6),0 3px 0 #000;line-height:1.1}",
+".fin-gold .fin-with{color:#fff;font-style:normal;font-size:.52em;letter-spacing:.18em;vertical-align:.35em}",
+".fin-thanks{color:#ffd23f;font-weight:900;letter-spacing:.05em;font-size:clamp(13px,3.4dvh,23px);text-shadow:0 0 16px rgba(245,184,65,.55),0 2px 0 #000;margin-top:1.4dvh;white-space:nowrap}",
+".fin-small{color:#9fb0c3;letter-spacing:.18em;font-size:clamp(8.5px,1.9dvh,11px);font-weight:900}",
+".fin-bubble{position:absolute;right:27%;top:12%;z-index:3;max-width:min(300px,36vw);background:rgba(255,255,255,.94);color:#141414;border:2px solid #ff1e8a;border-radius:14px;padding:9px 13px;font-weight:900;font-style:italic;font-size:clamp(13px,2.8dvh,17px);box-shadow:4px 4px 0 rgba(0,0,0,.45);opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s;pointer-events:none}",
+".fin-bubble::after{content:'';position:absolute;right:34px;bottom:-9px;width:16px;height:16px;background:inherit;border-right:2px solid #ff1e8a;border-bottom:2px solid #ff1e8a;transform:rotate(45deg) skew(8deg,8deg)}",
+".fin-bubble.on{opacity:1;transform:translateY(0)}",
+".fin-bubble small{display:block;font-style:normal;font-size:10px;letter-spacing:.07em;color:#555;margin-top:2px}",
+"@media(orientation:portrait){.fin-bubble{right:auto;left:4%;top:auto;bottom:158px;max-width:62vw}.fin-bubble::after{right:auto;left:34px;bottom:auto;top:-9px;border:none;border-left:2px solid #ff1e8a;border-top:2px solid #ff1e8a}}",
+"@media(orientation:landscape) and (max-height:520px){.fin-head{margin-left:104px}}",
+".fin-encore{position:absolute;right:12px;bottom:86px;z-index:3;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;border:2px solid #00f0ff;background:rgba(5,10,18,.9);color:#fff;cursor:pointer;text-align:left;box-shadow:0 0 14px rgba(0,240,255,.35);animation:encPulse 1.6s ease-in-out infinite;touch-action:manipulation}",
+"@keyframes encPulse{0%,100%{box-shadow:0 0 8px rgba(0,240,255,.25)}50%{box-shadow:0 0 20px rgba(0,240,255,.6)}}",
+".fin-encore img{height:36px;width:36px;object-fit:cover;border-radius:7px;border:1px solid #f5b841}",
+".fin-encore b{display:block;font-size:12.5px;letter-spacing:.05em;line-height:1.15}",
+".fin-encore i{display:block;font-style:normal;color:#7df3ff;font-size:10px;font-weight:900;letter-spacing:.14em}",
+".fin-controls{position:absolute;right:12px;bottom:max(10px,env(safe-area-inset-bottom));z-index:3;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}",
+"@media(prefers-reduced-motion:reduce){.fin-encore{animation:none}}",
+/* KONG VICTORY DANCE — the ENCORE (restored behind the finale's
+   tag only, owner Dec 18, 2026 01:32 MST). It is NEVER forced:
+   the roll and the finale play without it, and it opens only when
+   a viewer taps the ENCORE tag. Its own exit returns to the
+   finale, not the hub. */
+"#spool-dance{background:radial-gradient(ellipse at 50% 30%,rgba(245,184,65,.16),transparent 55%),linear-gradient(180deg,rgba(4,6,14,.88),rgba(4,6,14,.97)),url(art/nightmeet-backdrop-land.webp?v=6957) center/cover;overflow:hidden}",
+".dance-glow{position:absolute;top:6%;width:34dvh;height:34dvh;border-radius:50%;filter:blur(30px);opacity:.5;pointer-events:none}",
+".dance-glow.g1{left:6%;background:#ff1e8a;animation:dPulse .469s ease-in-out infinite alternate}",
+".dance-glow.g2{right:6%;background:#00f0ff;animation:dPulse .469s ease-in-out infinite alternate-reverse}",
+"@keyframes dPulse{from{opacity:.28;transform:scale(.92)}to{opacity:.55;transform:scale(1.06)}}",
+".dance-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2dvh;z-index:2}",
+".dance-spin{animation:dSpin 7.5s linear infinite}",
+"@keyframes dSpin{0%,85%{transform:rotate(0deg)}93%,100%{transform:rotate(360deg)}}",
+".dance-bounce{animation:dBounce .469s ease-in-out infinite alternate}",
+"@keyframes dBounce{from{transform:translateY(0) scale(1,1)}to{transform:translateY(-3.4dvh) scale(.99,1.015)}}",
+".dance-fig{width:auto;height:min(52dvh,118vw);max-width:82vw;display:block;border:3px solid #f5b841;border-radius:18px;box-shadow:0 0 34px rgba(245,184,65,.45),0 14px 30px rgba(0,0,0,.65);animation:dSway .938s ease-in-out infinite alternate}",
+"@keyframes dSway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}",
+".dance-shadow{width:min(38dvh,60vw);height:3.2dvh;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%);animation:dShadow .469s ease-in-out infinite alternate}",
+"@keyframes dShadow{from{transform:scaleX(1);opacity:.85}to{transform:scaleX(.86);opacity:.6}}",
+".dance-cap{color:#ffd23f;font-weight:900;font-style:italic;letter-spacing:.05em;font-size:clamp(17px,4.4vw,28px);text-shadow:0 0 16px rgba(245,184,65,.6),0 3px 0 #000;text-align:center}",
+".dance-sub{color:#c8d4e6;font-size:clamp(12px,2.4vw,14.5px);font-weight:700;text-align:center}",
+"@media(prefers-reduced-motion:reduce){.dance-spin,.dance-bounce,.dance-fig,.dance-shadow,.dance-glow{animation:none}}",
 ".roll .r-logo{width:min(300px,62vw)}",
 ".roll .r-small{color:#9fb0c3;letter-spacing:.24em;font-size:12px;font-weight:900}",
 ".roll .r-big{color:#fff;font-weight:900;font-style:italic;font-size:clamp(20px,4.6vw,32px);text-shadow:0 2px 0 #000}",
@@ -116,28 +150,53 @@ var credits=mk("spool-credits",
  '<div class="parade" id="parade-lane" aria-hidden="true"></div>'+
  '<button type="button" class="sp-btn sp-skip" id="credits-skip">SELECT ▸ SKIP</button>');
 
-/* POST-CREDITS KONG MOMENT — hidden still (owner Dec 17, 2026
-   19:20 MST egg, recut Dec 18, 2026 00:58 MST). Plays ONLY when
-   the credits roll finishes naturally; skipping the credits never
-   reaches it. The animated victory dance was retired by the
-   owner's verdict ("the kong snippet suck") — what plays now is
-   the canonical warrior-king art (art/kong-canonical.webp — the
-   declared form: dark fur, white muzzle markings, worn metal
-   shoulder guards on the stone throne) held as a STILL: no dance
-   animation, no stand-in, no sprite. A brief dignified hold, then
-   Mia's drive-by coda. Tap / SELECT / Esc / BACK exits to the hub. */
-var KONG_IMG='<img class="kong-fig" src="art/kong-canonical.webp" alt="KONG — the warrior-king on the stone throne" draggable="false">';
-var kong=mk("spool-kong",
- '<div class="kong-glow g1"></div><div class="kong-glow g2"></div>'+
- '<div class="kong-stage">'+KONG_IMG+
- '<div class="kong-shadow"></div>'+
- '<div class="kong-cap">👑 KONG</div>'+
- '<div class="kong-sub">You stayed to the end of the roll.<br>The King thanks you.</div>'+
- '<div class="sp-row"><button type="button" class="sp-btn gold" id="kong-exit">SELECT ▸ BACK TO THE CLUB</button></div></div>'+
- '<div id="kong-coda" aria-hidden="true">'+
- '<div class="coda-car" id="coda-car"><div class="coda-beam b1"></div><div class="coda-beam b2"></div><img id="coda-car-img" alt=""></div>'+
- '<div class="coda-bubble" id="coda-bubble">“Cute. Now do a perfect shift.”<small>— MIA “BOOST” REYES · NEON CREW</small></div>'+
- '<div class="coda-fade" id="coda-fade"></div></div>');
+/* CREDITS FINALE — the composed scene (owner Dec 18, 2026
+   01:32 MST). Plays ONLY when the credits roll finishes naturally;
+   skipping the credits never reaches it. One composed scene as the
+   full-bleed backdrop (art/credits-finale.webp — KONG huge, arms
+   folded, full-body Mia in her firesuit beside him with her car,
+   fireworks over the strip), the live credits text at the left,
+   the fleet parade still rolling along the bottom band, Mia's
+   coda as a speech bubble from the Mia in the scene, and the
+   ENCORE tag bottom-right. The dance itself lives in the overlay
+   after this one and opens ONLY from that tag. */
+var finale=mk("spool-finale",
+ '<div class="fin-scrim"></div>'+
+ '<div class="fin-text">'+
+ '<div class="fin-head">★ THE CREW &amp; CREDITS ★</div>'+
+ '<div class="fin-h">STARRING THE CREW</div>'+
+ '<div class="fin-name">MIA “BOOST” REYES <span>— Neon Crew</span></div>'+
+ '<div class="fin-name">DEX “DIAL-IN” PARK <span>— Dial Syndicate</span></div>'+
+ '<div class="fin-name">RICKY “KING” VALDEZ <span>— Turbo King</span></div>'+
+ '<div class="fin-h">GAME BY</div>'+
+ '<div class="fin-gold">KONG <span class="fin-with">WITH</span> ZILLA</div>'+
+ '<div class="fin-h">ANNOUNCER</div>'+
+ '<div class="fin-name">THE VOICE OF THE STRIP <span>(synthesized voice)</span></div>'+
+ '<div class="fin-h">PRODUCED BY</div>'+
+ '<div class="fin-name">QUESTON SAFETY SYSTEMS LLC</div>'+
+ '<div class="fin-h">CREATED BY</div>'+
+ '<div class="fin-name">QUESTON RYAN</div>'+
+ '<div class="fin-thanks">★ THANK YOU FOR PLAYING ★</div>'+
+ '<div class="fin-small">SPOOL CLUB · COINS EARN, NEVER BOUGHT-OR-BUST</div>'+
+ '</div>'+
+ '<div class="fin-bubble" id="fin-bubble">“Cute. Now do a perfect shift.”<small>— MIA “BOOST” REYES · NEON CREW</small></div>'+
+ '<button type="button" class="fin-encore" id="fin-encore"><img src="art/kong-canonical.webp" alt=""><span><b>KONG VICTORY DANCE</b><i>ENCORE AVAILABLE</i></span></button>'+
+ '<div class="fin-controls"><button type="button" class="sp-btn gold" id="fin-home">◀ BACK TO CLUB</button><button type="button" class="sp-btn" id="fin-skip">SELECT ▸ SKIP</button></div>'+
+ '<div class="parade" id="finale-lane" aria-hidden="true"></div>');
+/* KONG VICTORY DANCE — the ENCORE overlay. Restored (Dec 18, 2026)
+   behind the finale's tag only: it plays when a viewer taps the
+   tag, never on its own, and its exit returns to the finale. The
+   figure is the canonical warrior-king art (art/kong-canonical
+   .webp — the declared form) and the track is the original
+   in-house WebAudio composition below — no samples. */
+var KONG_IMG='<img class="dance-fig" src="art/kong-canonical.webp" alt="KONG — the warrior-king on the stone throne" draggable="false">';
+var dance=mk("spool-dance",
+ '<div class="dance-glow g1"></div><div class="dance-glow g2"></div>'+
+ '<div class="dance-stage"><div class="dance-spin"><div class="dance-bounce">'+KONG_IMG+'</div></div>'+
+ '<div class="dance-shadow"></div>'+
+ '<div class="dance-cap">🕺 KONG VICTORY DANCE 🦍</div>'+
+ '<div class="dance-sub">You stayed to the end of the roll — the King dances for you.<br>Hidden encore: it only plays for those who ask for it.</div>'+
+ '<div class="sp-row"><button type="button" class="sp-btn gold" id="dance-exit">SELECT ▸ BACK TO THE CREDITS</button></div></div>');
 var howto=mk("spool-howto",
  '<div class="sp-h" style="font-size:clamp(20px,4.6vw,32px)">HOW TO PLAY</div>'+
  '<div class="how-grid">'+
@@ -157,7 +216,7 @@ var howto=mk("spool-howto",
 
 var openOv=null, creditsFromEnding=false;
 function show(ov){ closeAll(); ov.classList.add("open"); openOv=ov; }
-function closeAll(){ [ending,credits,howto,kong].forEach(function(o){ o.classList.remove("open"); o.classList.remove("play"); }); stopParade(); stopCoda(); openOv=null; }
+function closeAll(){ [ending,credits,howto,finale,dance].forEach(function(o){ o.classList.remove("open"); o.classList.remove("play"); }); stopParade(); stopBed(); stopTrack(); stopFinTimers(); openOv=null; }
 function goHub(){ closeAll(); try{ if(window.__spoolScreen) window.__spoolScreen("home",true); }catch(e){} if(window.__spoolFit) setTimeout(window.__spoolFit.hubTop,80); }
 
 function showEnding(d){
@@ -178,15 +237,18 @@ function showCredits(){
  void credits.offsetWidth; /* restart the roll */
  credits.classList.add("play");
  startParade();
+ startBed();
 }
-/* natural finish only — the roll ends on the KONG moment: the
-   canonical still, a brief dignified hold, then Mia's coda. (The
-   Dec 17, 2026 23:21 MST finale tableau that briefly sat here was
+/* natural finish only — the roll settles into the FINALE: the
+   composed scene, the credits text at the left, the parade still
+   rolling along the bottom, Mia's bubble, the ENCORE tag. (The
+   Dec 17, 2026 23:21 MST in-game tableau that briefly sat here was
    rejected by the owner Dec 18, 2026 00:16 MST — "Nah that isnt
-   it" — and the dance it framed was retired the same morning:
-   "the kong snippet suck".) Skips go straight home and never see
-   the King or the coda. */
-function finishCredits(){ if(openOv!==credits) return; showKong(); }
+   it" — because it was a collage of cutouts; this finale is ONE
+   composed scene, and the owner directed it himself at 01:32 MST:
+   "id rather have the ending like this".) Skips go straight home
+   and never see the finale, the bubble, or the dance. */
+function finishCredits(){ if(openOv!==credits) return; showFinale(); }
 credits.querySelector(".roll").addEventListener("animationend",function(){ finishCredits(); });
 el("credits-skip").addEventListener("click",function(e){ e.stopPropagation(); goHub(); });
 
@@ -229,17 +291,18 @@ function carSprite(id){
    the car's family (from its roster engine data) at its own hp,
    panned across the stereo field with the car, swelling as it
    crosses center. sfx.paradeRoar rides the sfx context, so the
-   game's Sound toggle gates it like every other cue. */
+   game's Sound toggle gates it like every other cue. Under the
+   finale the same passes roll quieter (the scene is settling). */
 function paradeRoar(id,dur){
  try{
   var S=window.__spoolSfx; if(!S||!S.paradeRoar||!S.familyOf) return;
   var rec=carRecord(id); if(!rec) return;
-  S.paradeRoar(S.familyOf(rec.engine,rec.monster,rec.thruster),rec.hp,dur);
+  S.paradeRoar(S.familyOf(rec.engine,rec.monster,rec.thruster),rec.hp,dur,openOv===finale?0.55:1);
  }catch(e){}
 }
 function spawnParadeCar(){
- var lane=document.getElementById("parade-lane");
- if(!lane||openOv!==credits) return;
+ var lane=document.getElementById(openOv===finale?"finale-lane":"parade-lane");
+ if(!lane||(openOv!==credits&&openOv!==finale)) return;
  if(paradeIdx>=PARADE_IDS.length) paradeIdx=0; /* loop if the roll outlasts the fleet */
  var id=PARADE_IDS[paradeIdx]; paradeIdx++;
  var src=carSprite(id);
@@ -261,51 +324,152 @@ function startParade(){
 }
 function stopParade(){
  if(paradeTimer){ clearInterval(paradeTimer); paradeTimer=null; }
- var lane=document.getElementById("parade-lane");
- if(lane) lane.innerHTML="";
+ ["parade-lane","finale-lane"].forEach(function(id){ var lane=document.getElementById(id); if(lane) lane.innerHTML=""; });
 }
+/* ---- STRIP ENGINE BED (owner Dec 18, 2026 01:32 MST — "maybe
+   car noise through the beginning?"): the sfx strip bed starts
+   with the roll, swells into the parade, and eases down under
+   the finale. All three helpers ride the sfx context, so the
+   Sound toggle gates the bed like every other cue. ---- */
+function startBed(){ try{ var S=window.__spoolSfx; if(S&&S.stripBedStart) S.stripBedStart(1); }catch(e){} }
+function bedFinale(){ try{ var S=window.__spoolSfx; if(S&&S.stripBedLevel) S.stripBedLevel(0.55); }catch(e){} }
+function stopBed(){ try{ var S=window.__spoolSfx; if(S&&S.stripBedStop) S.stripBedStop(); }catch(e){} }
 
-/* ---- THE KONG MOMENT: the canonical still, held briefly ----
-   No track, no dance — the King simply IS there, arms folded,
-   while the room goes quiet after the parade. Four seconds of
-   hold, then Mia's coda rolls in. */
-function showKong(){
- show(kong);
- resetCoda();
- var ci=document.getElementById("coda-car-img");
- if(ci&&!ci.src){ var sp=carSprite("hazardcrx"); if(sp) ci.src=sp; }
- /* brief dignified hold on the still — then the coda rolls in */
- codaTimers.push(setTimeout(startCoda,4000));
-}
-/* ---- EASTER EGG CODA: MIA DRIVE-BY — a few seconds, captions only.
-   Headlights sweep in, Mia's boosted tuner coupe rolls up beside
-   KONG and idles, she gets her line, the King holds his pose
-   (he does NOT dance — owner Dec 18, 2026), cut to black, home to
-   the hub. Skippable like the rest of the egg (the kong overlay's
-   tap/Esc/BACK handlers cover it). ---- */
-var codaTimers=[];
-function codaLater(fn,ms){ codaTimers.push(setTimeout(fn,ms)); }
-function resetCoda(){
- stopCoda();
- var car=document.getElementById("coda-car"), bub=document.getElementById("coda-bubble"), fad=document.getElementById("coda-fade");
- if(car) car.classList.remove("arrived");
+/* ---- THE FINALE: the composed scene, settled ----
+   The roll hands over without a cut in the life of the place:
+   the parade timer keeps running (its spawns retarget to the
+   finale's bottom lane and its roars drop to 0.55), the engine
+   bed eases down, and Mia's bubble pops from the Mia in the
+   scene, holds a few seconds, and fades. The finale then simply
+   IS — cars rolling past under the credits — until the viewer
+   leaves by BACK TO CLUB / SKIP, or taps the ENCORE tag. */
+var finTimers=[];
+function finLater(fn,ms){ finTimers.push(setTimeout(fn,ms)); }
+function stopFinTimers(){ finTimers.forEach(clearTimeout); finTimers=[]; }
+function showFinale(){
+ if(openOv!==credits) return;
+ credits.classList.remove("open"); credits.classList.remove("play");
+ finale.classList.add("open"); openOv=finale;
+ bedFinale();
+ var bub=el("fin-bubble");
  if(bub) bub.classList.remove("on");
- if(fad) fad.classList.remove("on");
+ finLater(function(){ if(openOv===finale&&bub) bub.classList.add("on"); },900);
+ finLater(function(){ if(bub) bub.classList.remove("on"); },5800);
 }
-function stopCoda(){
- codaTimers.forEach(clearTimeout); codaTimers=[];
-}
-function startCoda(){
- if(openOv!==kong) return;
- var car=document.getElementById("coda-car"), bub=document.getElementById("coda-bubble"), fad=document.getElementById("coda-fade");
- if(car) car.classList.add("arrived");
- codaLater(function(){ if(bub) bub.classList.add("on"); },1750);
- codaLater(function(){ if(fad) fad.classList.add("on"); },3400);
- codaLater(function(){ goHub(); },4100);
-}
-var kongExit=document.getElementById("kong-exit");
-if(kongExit) kongExit.addEventListener("click",function(e){ e.stopPropagation(); goHub(); });
-kong.addEventListener("click",function(){ if(openOv===kong) goHub(); });
+el("fin-encore").addEventListener("click",function(e){ e.stopPropagation(); showDance(); });
+el("fin-home").addEventListener("click",function(e){ e.stopPropagation(); goHub(); });
+el("fin-skip").addEventListener("click",function(e){ e.stopPropagation(); goHub(); });
 
-window.__spoolPack={version:9837,showEnding:showEnding,showCredits:showCredits,showHowto:showHowto,showKong:showKong,finishCredits:finishCredits,startCoda:startCoda,close:goHub,open:function(){ return openOv?openOv.id:null; },parade:function(){ return {idx:paradeIdx,running:!!paradeTimer,ids:PARADE_IDS.length}; },roar:function(){ var S=window.__spoolSfx; return {ready:!!(S&&S.paradeRoar),muted:S?S.state().muted:null,ctxState:S?S.state().ctxState:null}; },coda:function(){ var car=document.getElementById("coda-car"); return {arrived:!!(car&&car.classList.contains("arrived"))}; }};
+/* ---- KONG DANCE TRACK: original composition, WebAudio synth ----
+   128 BPM club groove, A minor. Four-on-the-floor kick, claps on
+   2 & 4, offbeat hats, a driving saw bass and a square lead line —
+   written for this game; no samples, no borrowed melody. Plays
+   only when BOTH toggles allow sound (sound + music). Restored
+   Dec 18, 2026 with the encore — it sounds only inside the dance. */
+var TRK={ctx:null,master:null,timer:null,step:0,nextT:0,noise:null};
+var TRK_BPM=128, TRK_STEP=60/TRK_BPM/2; /* 8th notes */
+var TRK_BASS=[45,-1,-1,45,-1,-1,45,-1,48,-1,-1,48,-1,-1,43,-1, 45,-1,-1,45,-1,-1,45,-1,50,-1,-1,50,-1,48,-1,43,-1];
+var TRK_LEAD=[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1, 69,-1,72,-1,76,-1,74,72, 69,-1,67,-1,64,-1,-1,-1];
+function trkFreq(m){ return 440*Math.pow(2,(m-69)/12); }
+function trkNoise(ctx){
+ if(TRK.noise&&TRK.noise.sampleRate===ctx.sampleRate) return TRK.noise;
+ var len=ctx.sampleRate; TRK.noise=ctx.createBuffer(1,len,ctx.sampleRate);
+ var d=TRK.noise.getChannelData(0); for(var i=0;i<len;i++) d[i]=Math.random()*2-1;
+ return TRK.noise;
+}
+function trkKick(t){
+ var c=TRK.ctx,o=c.createOscillator(),g=c.createGain();
+ o.type="sine"; o.frequency.setValueAtTime(118,t); o.frequency.exponentialRampToValueAtTime(41,t+0.11);
+ g.gain.setValueAtTime(0.85,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.24);
+ o.connect(g); g.connect(TRK.master); o.start(t); o.stop(t+0.26);
+}
+function trkClap(t){
+ var c=TRK.ctx;
+ [0,0.013,0.026].forEach(function(off,i){
+  var s=c.createBufferSource(); s.buffer=trkNoise(c);
+  var f=c.createBiquadFilter(); f.type="bandpass"; f.frequency.value=1750; f.Q.value=1.1;
+  var g=c.createGain(); var peak=i===2?0.34:0.22, dec=i===2?0.17:0.05;
+  g.gain.setValueAtTime(peak,t+off); g.gain.exponentialRampToValueAtTime(0.001,t+off+dec);
+  s.connect(f); f.connect(g); g.connect(TRK.master); s.start(t+off); s.stop(t+off+dec+0.03);
+ });
+}
+function trkHat(t,open){
+ var c=TRK.ctx,s=c.createBufferSource(); s.buffer=trkNoise(c);
+ var f=c.createBiquadFilter(); f.type="highpass"; f.frequency.value=7600;
+ var g=c.createGain(); var dec=open?0.16:0.04;
+ g.gain.setValueAtTime(open?0.13:0.16,t); g.gain.exponentialRampToValueAtTime(0.001,t+dec);
+ s.connect(f); f.connect(g); g.connect(TRK.master); s.start(t); s.stop(t+dec+0.03);
+}
+function trkBass(t,m){
+ var c=TRK.ctx,o=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();
+ o.type="sawtooth"; o.frequency.value=trkFreq(m);
+ f.type="lowpass"; f.frequency.setValueAtTime(760,t); f.frequency.exponentialRampToValueAtTime(300,t+TRK_STEP*0.9);
+ g.gain.setValueAtTime(0.20,t); g.gain.exponentialRampToValueAtTime(0.001,t+TRK_STEP*0.95);
+ o.connect(f); f.connect(g); g.connect(TRK.master); o.start(t); o.stop(t+TRK_STEP);
+}
+function trkLead(t,m){
+ var c=TRK.ctx,o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain();
+ o.type="square"; o.frequency.value=trkFreq(m);
+ o2.type="square"; o2.frequency.value=trkFreq(m)*1.005;
+ g.gain.setValueAtTime(0.055,t); g.gain.setValueAtTime(0.055,t+TRK_STEP*0.7); g.gain.exponentialRampToValueAtTime(0.001,t+TRK_STEP*1.4);
+ o.connect(g); o2.connect(g); g.connect(TRK.master);
+ o.start(t); o.stop(t+TRK_STEP*1.5); o2.start(t); o2.stop(t+TRK_STEP*1.5);
+}
+function trkSchedule(){
+ var c=TRK.ctx; if(!c) return;
+ while(TRK.nextT<c.currentTime+0.14){
+  var s=TRK.step%64, t=TRK.nextT;
+  if(s%4===0) trkKick(t);
+  if(s%16===4||s%16===12) trkClap(t);
+  if(s%4===2) trkHat(t,false); else if(s%2===1) trkHat(t,false);
+  if(s===62) trkHat(t,true);
+  var b=TRK_BASS[s%32]; if(b>0) trkBass(t,b);
+  var l=TRK_LEAD[s]; if(l>0) trkLead(t,l);
+  TRK.step++; TRK.nextT+=TRK_STEP;
+ }
+}
+function soundAllowed(){
+ function j(k){ try{ return !!JSON.parse(localStorage.getItem(k)||"false"); }catch(e){ return false; } }
+ return !j("spoolclub_muted")&&!j("spoolclub_music_muted");
+}
+function startTrack(){
+ stopTrack();
+ if(!soundAllowed()) return false;
+ try{
+  TRK.ctx=new (window.AudioContext||window.webkitAudioContext)();
+  TRK.master=TRK.ctx.createGain(); TRK.master.gain.value=0.6;
+  var comp=TRK.ctx.createDynamicsCompressor(); comp.threshold.value=-14; comp.ratio.value=5;
+  TRK.master.connect(comp); comp.connect(TRK.ctx.destination);
+  TRK.step=0; TRK.nextT=TRK.ctx.currentTime+0.06;
+  TRK.timer=setInterval(trkSchedule,25); trkSchedule();
+  return true;
+ }catch(e){ return false; }
+}
+function stopTrack(){
+ if(TRK.timer){ clearInterval(TRK.timer); TRK.timer=null; }
+ if(TRK.ctx){ try{ TRK.ctx.close(); }catch(e){} TRK.ctx=null; TRK.master=null; }
+}
+/* the dance opens ONLY from the finale's ENCORE tag — never from
+   the roll, never on a timer, never forced (owner Dec 18, 2026). */
+function showDance(){
+ if(openOv!==finale) return;
+ closeAll();
+ dance.classList.add("open"); openOv=dance;
+ startTrack();
+}
+/* the dance's own exit returns to the FINALE (owner Dec 18, 2026):
+   the parade and the bed pick back up under the scene. */
+function backToFinale(){
+ stopTrack();
+ dance.classList.remove("open");
+ finale.classList.add("open"); openOv=finale;
+ startParade();
+ try{ var S=window.__spoolSfx; if(S&&S.stripBedStart) S.stripBedStart(0.55); }catch(e){}
+ var bub=el("fin-bubble"); if(bub) bub.classList.remove("on");
+}
+var danceExit=document.getElementById("dance-exit");
+if(danceExit) danceExit.addEventListener("click",function(e){ e.stopPropagation(); backToFinale(); });
+dance.addEventListener("click",function(){ if(openOv===dance) backToFinale(); });
+
+window.__spoolPack={version:9837,showEnding:showEnding,showCredits:showCredits,showHowto:showHowto,showFinale:showFinale,showDance:showDance,finishCredits:finishCredits,close:goHub,open:function(){ return openOv?openOv.id:null; },parade:function(){ return {idx:paradeIdx,running:!!paradeTimer,ids:PARADE_IDS.length}; },roar:function(){ var S=window.__spoolSfx; return {ready:!!(S&&S.paradeRoar),muted:S?S.state().muted:null,ctxState:S?S.state().ctxState:null}; },bed:function(){ var S=window.__spoolSfx; return S&&S.stripBedState?S.stripBedState():{on:false}; },track:function(){ return {playing:!!TRK.ctx}; },finale:function(){ var b=el("fin-bubble"); return {open:openOv===finale,bubble:!!(b&&b.classList.contains("on"))}; }};
 })();

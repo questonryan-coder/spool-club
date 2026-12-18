@@ -27,7 +27,7 @@
    "dur": 1.33,
    "peak": 0.925,
    "rms": 0.18,
-   "zcHz": 2443
+   "zcHz": 2388
   }
  },
  {
@@ -52,9 +52,9 @@
   "name": "voice:perfect",
   "val": {
    "dur": 1.74,
-   "peak": 0.853,
+   "peak": 0.849,
    "rms": 0.2,
-   "zcHz": 1073
+   "zcHz": 1023
   }
  },
  {
@@ -72,7 +72,7 @@
    "dur": 1.33,
    "peak": 0.923,
    "rms": 0.239,
-   "zcHz": 173
+   "zcHz": 178
   }
  },
  {
@@ -90,7 +90,7 @@
    "dur": 1.73,
    "peak": 0.936,
    "rms": 0.258,
-   "zcHz": 458
+   "zcHz": 450
   }
  },
  {
@@ -99,16 +99,16 @@
    "dur": 1.46,
    "peak": 0.871,
    "rms": 0.229,
-   "zcHz": 276
+   "zcHz": 271
   }
  },
  {
   "name": "voice:champion",
   "val": {
    "dur": 1.5,
-   "peak": 0.842,
+   "peak": 0.843,
    "rms": 0.239,
-   "zcHz": 179
+   "zcHz": 169
   }
  },
  {
@@ -176,7 +176,7 @@
   "val": "spool-ending"
  },
  {
-  "name": "credits+parade",
+  "name": "credits+parade+bed",
   "val": {
    "open": "spool-credits",
    "parade": {
@@ -184,15 +184,29 @@
     "running": true,
     "ids": 96
    },
+   "bed": {
+    "on": true
+   },
    "laneImgs": 5
   }
  },
  {
-  "name": "kong-open",
+  "name": "finale-open",
   "val": {
-   "open": "spool-kong",
-   "still": true,
-   "dancing": false,
+   "open": "spool-finale",
+   "parade": {
+    "idx": 10,
+    "running": true,
+    "ids": 96
+   },
+   "finale": {
+    "open": true,
+    "bubble": true
+   },
+   "bed": {
+    "on": true
+   },
+   "laneImgs": 3,
    "roar": {
     "ready": true,
     "muted": false,
@@ -201,20 +215,53 @@
   }
  },
  {
-  "name": "coda",
+  "name": "finale-bubble-faded",
   "val": {
-   "open": "spool-kong",
-   "coda": {
-    "arrived": true
-   },
-   "bubble": true
+   "open": "spool-finale",
+   "finale": {
+    "open": true,
+    "bubble": true
+   }
   }
  },
  {
-  "name": "after-coda",
+  "name": "encore-dance",
+  "val": {
+   "open": "spool-dance",
+   "dancing": true,
+   "track": {
+    "playing": true
+   },
+   "bed": {
+    "on": false
+   }
+  }
+ },
+ {
+  "name": "back-to-finale",
+  "val": {
+   "open": "spool-finale",
+   "parade": {
+    "idx": 2,
+    "running": true,
+    "ids": 96
+   },
+   "bed": {
+    "on": true
+   },
+   "track": {
+    "playing": false
+   }
+  }
+ },
+ {
+  "name": "after-finale",
   "val": {
    "open": null,
-   "screen": "home"
+   "screen": "home",
+   "bed": {
+    "on": false
+   }
   }
  },
  {
