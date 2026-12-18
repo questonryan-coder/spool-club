@@ -1471,6 +1471,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
 <div id="intro">
  <video id="intro-video" src="intro.mp4" playsinline preload="metadata"></video>
  <div class="shade"></div>
+ <div id="intro-poster" aria-hidden="true"><div class="ip-back"></div><img id="intro-poster-img" src="art/cast-poster.webp" alt="Spool Club — the cast: Mia, Dex, Ricky, Nealon, Zeke Marlow and the Keeper"></div>
  <div class="ui" id="intro-ui">
   <div class="logo"><img src="art/logo-primary-alpha.webp" alt="Spool Club — Arcade Drag Racing" style="width:min(560px,86vw);height:auto;display:block;margin:0 auto"></div>
   <p>One legendary twin-turbo car drops every day.<br>Welcome to the club.</p>
@@ -5131,25 +5132,60 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
 </script>
 
 
+<style>/* v9844 cast poster beat: presented full-frame on its own blurred backdrop —
+   contain-fit only, faces and the INSERT COIN lettering are never cropped or stretched */
+#intro-poster{position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;overflow:hidden;background:#05070a}
+#intro-poster.on{display:flex}
+#intro-poster .ip-back{position:absolute;inset:-48px;background:url(art/cast-poster.webp) center/cover no-repeat;filter:blur(30px) brightness(.45) saturate(1.25)}
+#intro-poster img{position:relative;display:block;max-width:100%!important;max-height:100%;width:auto!important;height:auto;margin:0!important;object-fit:contain;box-shadow:0 24px 80px rgba(0,0,0,.65)} /* !important beats the legacy portrait #intro img full-bleed rule: the poster is never stretched or offset */
+#intro.poster-on{z-index:9600} /* during the beat only: the gate lifts over the sticky #arcade-nav (z 9500) so the poster's top edge is never dimmed by the nav bar; the class is removed on dismiss */
+</style>
 <script>
 // intro gate — deliberately its own script: entry must never depend on the app script booting cleanly
 (function(){
  "use strict";
  // intro gate (plays on EVERY entry; unskippable; failsafes below keep a broken video from trapping anyone)
  var introEl=document.getElementById("intro"), introVid=document.getElementById("intro-video"), introUi=document.getElementById("intro-ui");
+ var posterEl=document.getElementById("intro-poster"), posterImg=document.getElementById("intro-poster-img");
  function openIntro(){ introEl.style.display="flex"; introEl.classList.remove("gone"); introUi.style.display="block"; try{ introVid.currentTime=0; }catch(e){} }
  var introGone=false, introLastT=-1, introStuck=0;
  // the intro is for OPENING the app only: reloads inside a session that already
  // entered (quiz/showdown answers, mod buys, the win-sting reload) skip it entirely
  try{ if(window.__attractCold||new URLSearchParams(location.search).get("attract")==="1"||new URLSearchParams(location.search).get("rocket")==="1"){ introGone=true; introEl.classList.add("gone"); introEl.style.display="none"; introVid.removeAttribute("src"); introVid.load(); } else if(sessionStorage.getItem("spoolclub_entered")==="1"){ introGone=true; introEl.classList.add("gone"); introEl.style.display="none"; } }catch(e){}
- function dismissIntro(){ if(introGone) return; introGone=true; try{ sessionStorage.setItem("spoolclub_entered","1"); }catch(e){} introEl.classList.add("gone"); try{ introVid.pause(); }catch(e){} setTimeout(function(){ introEl.style.display="none"; },700); }
+ function dismissIntro(){ if(introGone) return; introGone=true; if(posterTimer){ clearTimeout(posterTimer); posterTimer=null; } if(posterEl) posterEl.classList.remove("on"); introEl.classList.remove("poster-on"); try{ sessionStorage.setItem("spoolclub_entered","1"); }catch(e){} introEl.classList.add("gone"); try{ introVid.pause(); }catch(e){} setTimeout(function(){ introEl.style.display="none"; },700); }
+ // v9844 cast poster beat: after the welcome film ends, before the menu —
+ // one presented poster (contain-fit on its own blurred backdrop), ~3s,
+ // any input dismisses it like the rest of the intro; a poster that has
+ // not loaded can never trap the gate (grace + absolute failsafe below).
+ var posterShown=false, posterTimer=null, introCapTimer=null;
+ function showPosterBeat(){
+   if(introGone||posterShown||!posterEl||!posterImg){ dismissIntro(); return; }
+   posterShown=true;
+   if(introCapTimer){ clearTimeout(introCapTimer); introCapTimer=null; }
+   try{ introVid.pause(); }catch(e){}
+   introEl.classList.remove("playing");
+   setTimeout(function(){ if(!introGone) dismissIntro(); },5000); /* absolute failsafe */
+   var begin=function(){
+     if(introGone||posterEl.classList.contains("on")) return;
+     posterEl.classList.add("on");
+     introEl.classList.add("poster-on");
+     posterTimer=setTimeout(dismissIntro,3000);
+   };
+   if(posterImg.complete&&posterImg.naturalWidth) begin();
+   else {
+     var grace=setTimeout(function(){ if(!posterEl.classList.contains("on")) dismissIntro(); },1500);
+     posterImg.addEventListener("load",function(){ clearTimeout(grace); begin(); });
+     posterImg.addEventListener("error",function(){ clearTimeout(grace); dismissIntro(); });
+   }
+ }
  var introPlayWanted=false, introWaitTimer=null;
  document.getElementById("enter-btn").addEventListener("click",function(){
    introUi.style.display="none"; introEl.classList.add("playing"); introVid.muted=false; introPlayWanted=true;
    var p=introVid.play();
    if(p&&p.catch)p.catch(function(){ introVid.muted=true; var q=introVid.play(); if(q&&q.catch)q.catch(function(){ dismissIntro(); }); });
    // hard cap: the welcome is 10.03s — nobody waits past 11s, whatever the stream does
-   setTimeout(dismissIntro,11000);
+   // (v9844: named so the poster beat can retire it and run its own ~3s clock)
+   introCapTimer=setTimeout(dismissIntro,11000);
    // progress watchdog: a stalled stream fires neither 'ended' nor 'error', and a
    // play() stuck in limbo never unpauses — so once entry is requested, ANY 3s
    // without playhead progress lets them in, paused or not
@@ -5167,7 +5203,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    introWaitTimer=setTimeout(function(){ if(!introGone && introVid.readyState<3) dismissIntro(); },3000);
  });
  introVid.addEventListener("playing",function(){ if(introWaitTimer){ clearTimeout(introWaitTimer); introWaitTimer=null; } });
- introVid.addEventListener("ended",dismissIntro);
+ introVid.addEventListener("ended",showPosterBeat); /* v9844: film end -> cast poster beat -> menu */
  introEl.addEventListener("click",function(){ if(introPlayWanted) dismissIntro(); });
  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&introPlayWanted) dismissIntro(); }); /* v223 intro skippable */
  introVid.addEventListener("error",dismissIntro);
@@ -5190,7 +5226,7 @@ document.addEventListener("DOMContentLoaded", function(){
 </script>
 <script src="cloudsave.js?v=5517"></script>
 <script src="leaderboard.js?v=7461"></script>
-<script src="attract.js?v=9840"></script>
+<script src="attract.js?v=9844"></script>
 <script src="polish.js?v=9333"></script>
 <script src="racefs.js?v=9693"></script>
 <script src="xbox.js?v=8685"></script>
@@ -5283,5 +5319,5 @@ addEventListener("hashchange",sync);addEventListener("popstate",sync);document.a
 #intro .ui p{font-weight:800;text-shadow:0 2px 10px #000}
 #enter-btn{background:linear-gradient(180deg,#fff3b0,#ffd23f 42%,#ff8a00)!important;color:#241300!important;border:2px solid #fff3b0!important;box-shadow:0 0 28px rgba(255,170,30,.65),0 8px 24px rgba(0,0,0,.7)!important;font-style:italic}
 body.attract-on header,body.attract-on nav,body.attract-on footer{display:none!important}
-</style><style>/* v6141 itch embed nav: sticky menu, side-games art cards, contained plates */.screen-bar{position:sticky!important;top:0;z-index:9000;background:linear-gradient(180deg,rgba(5,8,16,.96),rgba(5,8,16,.88));backdrop-filter:blur(6px);padding:8px 4px;border-bottom:2px solid rgba(255,46,166,.55)}.screen-back{min-height:48px!important;min-width:118px;font-size:17px!important}[data-screen="clubhouse"].sec{border:1px solid rgba(55,200,255,.35);border-radius:16px;background:linear-gradient(160deg,rgba(20,26,44,.92),rgba(7,10,20,.94)),url(art/nightmeet-backdrop-land.webp?v=6957) center 70%/cover;padding:14px;margin:12px 0}.battle button,.battle .card{min-height:118px;background:linear-gradient(180deg,rgba(10,14,26,.72),rgba(10,14,26,.94)),url(art/nightmeet-backdrop-land.webp?v=6957) center 78%/cover!important;border:2px solid rgba(255,210,63,.5)!important;border-radius:14px!important;color:#fff!important}.quiz-opt{min-height:56px!important;background:linear-gradient(90deg,rgba(255,46,166,.18),rgba(55,200,255,.14))!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:12px!important}body.subpage{padding-bottom:24px!important}</style><div id="checkout-loading" hidden role="alertdialog" aria-label="Opening secure checkout"><style>#checkout-loading{position:fixed;inset:0;z-index:21000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(2,4,10,.5),rgba(2,4,10,.92)),url(art/nightmeet-backdrop-land.webp?v=6957) center/cover;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:22px;box-sizing:border-box}#checkout-loading[hidden]{display:none}#checkout-loading img{width:min(460px,84vw)}#checkout-loading .chk{width:min(460px,84vw);height:14px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/28px 14px;border:2px solid #ffd23f}#checkout-loading .bar{width:min(420px,82vw);height:14px;border:2px solid #ff2ea6;border-radius:99px;overflow:hidden;background:rgba(0,0,0,.65)}#checkout-loading .bar i{display:block;height:100%;width:45%;background:linear-gradient(90deg,#ffd23f,#ff2ea6,#37c8ff);animation:bootload 1s ease-in-out infinite alternate}#checkout-loading button{min-height:52px;padding:12px 22px;border-radius:12px;border:2px solid #37c8ff;background:#0a1224;color:#fff;font-weight:900;font-size:16px}</style><img src="art/logo-primary-alpha.webp" alt="Spool Club"><div class="chk"></div><h2 style="margin:0;color:#ffd23f;font-style:italic">INSERT COIN…</h2><div class="bar"><i></i></div><p id="checkout-status" style="font-weight:800;margin:0">Opening secure Stripe checkout…</p><p style="color:#c8d4e6;margin:0">Sold by Spool Club (Queston Safety Systems LLC)<br>After payment you return here and coins drop into your garage.</p><button type="button" id="checkout-cancel">◀ STAY IN THE CLUB</button></div><script>/* v6141 branded checkout loading, clear status, return path */(function(){var ov=document.getElementById("checkout-loading"),st=document.getElementById("checkout-status"),timer=null;document.getElementById("checkout-cancel").onclick=function(){clearTimeout(timer);ov.hidden=true;};document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"]');if(!a)return;e.preventDefault();ov.hidden=false;st.textContent="Opening secure Stripe checkout — "+(a.textContent||"").trim()+"…";timer=setTimeout(function(){st.textContent="Heading to Stripe… you will return to Spool Club after payment.";location.href=a.href;},1100);});var claim=document.getElementById("coin-claim");if(claim&&claim.style.display!=="none"&&claim.textContent){claim.innerHTML+=" <br><a href=\"#drag-body\" data-goto=\"home\" style=\"display:inline-block;margin-top:10px;background:#ffd23f;color:#241300;padding:12px 18px;border-radius:10px;font-weight:900;text-decoration:none\">🏁 BACK TO THE STRIP — RACE</a>";}})();</script><script src="fit.js?v=9837"></script><script src="voice.js?v=9840"></script><script src="arcade-pack.js?v=9843"></script><script src="screens.js?v=8997"></script></body>
+</style><style>/* v6141 itch embed nav: sticky menu, side-games art cards, contained plates */.screen-bar{position:sticky!important;top:0;z-index:9000;background:linear-gradient(180deg,rgba(5,8,16,.96),rgba(5,8,16,.88));backdrop-filter:blur(6px);padding:8px 4px;border-bottom:2px solid rgba(255,46,166,.55)}.screen-back{min-height:48px!important;min-width:118px;font-size:17px!important}[data-screen="clubhouse"].sec{border:1px solid rgba(55,200,255,.35);border-radius:16px;background:linear-gradient(160deg,rgba(20,26,44,.92),rgba(7,10,20,.94)),url(art/nightmeet-backdrop-land.webp?v=6957) center 70%/cover;padding:14px;margin:12px 0}.battle button,.battle .card{min-height:118px;background:linear-gradient(180deg,rgba(10,14,26,.72),rgba(10,14,26,.94)),url(art/nightmeet-backdrop-land.webp?v=6957) center 78%/cover!important;border:2px solid rgba(255,210,63,.5)!important;border-radius:14px!important;color:#fff!important}.quiz-opt{min-height:56px!important;background:linear-gradient(90deg,rgba(255,46,166,.18),rgba(55,200,255,.14))!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:12px!important}body.subpage{padding-bottom:24px!important}</style><div id="checkout-loading" hidden role="alertdialog" aria-label="Opening secure checkout"><style>#checkout-loading{position:fixed;inset:0;z-index:21000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(2,4,10,.5),rgba(2,4,10,.92)),url(art/nightmeet-backdrop-land.webp?v=6957) center/cover;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:22px;box-sizing:border-box}#checkout-loading[hidden]{display:none}#checkout-loading img{width:min(460px,84vw)}#checkout-loading .chk{width:min(460px,84vw);height:14px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/28px 14px;border:2px solid #ffd23f}#checkout-loading .bar{width:min(420px,82vw);height:14px;border:2px solid #ff2ea6;border-radius:99px;overflow:hidden;background:rgba(0,0,0,.65)}#checkout-loading .bar i{display:block;height:100%;width:45%;background:linear-gradient(90deg,#ffd23f,#ff2ea6,#37c8ff);animation:bootload 1s ease-in-out infinite alternate}#checkout-loading button{min-height:52px;padding:12px 22px;border-radius:12px;border:2px solid #37c8ff;background:#0a1224;color:#fff;font-weight:900;font-size:16px}</style><img src="art/logo-primary-alpha.webp" alt="Spool Club"><div class="chk"></div><h2 style="margin:0;color:#ffd23f;font-style:italic">INSERT COIN…</h2><div class="bar"><i></i></div><p id="checkout-status" style="font-weight:800;margin:0">Opening secure Stripe checkout…</p><p style="color:#c8d4e6;margin:0">Sold by Spool Club (Queston Safety Systems LLC)<br>After payment you return here and coins drop into your garage.</p><button type="button" id="checkout-cancel">◀ STAY IN THE CLUB</button></div><script>/* v6141 branded checkout loading, clear status, return path */(function(){var ov=document.getElementById("checkout-loading"),st=document.getElementById("checkout-status"),timer=null;document.getElementById("checkout-cancel").onclick=function(){clearTimeout(timer);ov.hidden=true;};document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"]');if(!a)return;e.preventDefault();ov.hidden=false;st.textContent="Opening secure Stripe checkout — "+(a.textContent||"").trim()+"…";timer=setTimeout(function(){st.textContent="Heading to Stripe… you will return to Spool Club after payment.";location.href=a.href;},1100);});var claim=document.getElementById("coin-claim");if(claim&&claim.style.display!=="none"&&claim.textContent){claim.innerHTML+=" <br><a href=\"#drag-body\" data-goto=\"home\" style=\"display:inline-block;margin-top:10px;background:#ffd23f;color:#241300;padding:12px 18px;border-radius:10px;font-weight:900;text-decoration:none\">🏁 BACK TO THE STRIP — RACE</a>";}})();</script><script src="fit.js?v=9837"></script><script src="voice.js?v=9840"></script><script src="arcade-pack.js?v=9844"></script><script src="screens.js?v=8997"></script></body>
 </html>

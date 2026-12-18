@@ -289,3 +289,59 @@ FIXED (sfx.js + index.html + arcade-pack.js):
   stoolracer, hydrofang, wavefang art doesn't depict the named machine.
   Re-art queue — generation pass, owner's call on priority.
 - Card-art recolor queue (Pass 8a) and crxdrag badge repaint (Pass 8b).
+
+## PASS 11 — SHIP ✅ (v9844, Dec 18, 2026 — owner directive 15:08 MST "Now make it part of the intro and part of the attract")
+
+- ASSET: the branded cast poster (SPOOL CLUB logo, DRAG STRIP ★ NIGHT pill,
+  INSERT COIN / PRESS START / CREDITS 00 / FREE RACE AVAILABLE) encoded to
+  art/cast-poster.webp — 1408×1760, 601,410 B at q86 (side-by-side crop
+  comparison vs the 1.26 MB source: faces band + lettering band
+  indistinguishable; never upscaled).
+- INTRO BEAT (index.html): new #intro-poster layer inside the intro gate.
+  The welcome film's 'ended' event now hands off to showPosterBeat() —
+  poster presented full-frame, contain-fit on its own blurred/darkened
+  backdrop (the poster itself as cover backdrop, blur 30px), hold measured
+  at 3000–3002 ms in captures, then the gate dismisses into the menu.
+  Skippable like the rest of the intro (the gate's click/Esc dismiss covers
+  the beat). Failsafes: the 11s hard cap is retired by the beat and replaced
+  with the beat's own 3s clock; an unloaded poster can never trap the gate
+  (1.5s load grace -> dismiss, 5s absolute failsafe). During the beat the
+  gate lifts over the sticky #arcade-nav (#intro.poster-on z 9600 > nav
+  9500, class removed on dismiss) so the poster's top edge is never dimmed
+  by the nav bar — capture-verified.
+- ATTRACT CARD (attract.js): the poster joins the heroes-beat rotation as
+  card 6 of 6 (index 5, gold accent, caption THE CAST / EVERY LEGEND. ONE
+  CLUB.). Drawn contain-fit centered on a blurred cover backdrop inside the
+  standard card frame — never stretched into the 1100×523 card aspect,
+  never cropped. Dwell law kept honest: HERO_MS 800 -> 667 so all six
+  cards fit the 4s beat and EVERY card shows each lap at the same dwell
+  (at 800ms the 6th card could never appear — floor(3999/800) caps at
+  index 4). Progress dots now render 6. Poster NOT added to the SW
+  precache (heroes art pattern: runtime SWR only; groove.wav precedent
+  respected).
+- PARADE TRUTH REPAIR (arcade-pack.js, found by the diag): PARADE_IDS had
+  drifted from the published quarter-mile rankings doc in 5 adjacent
+  tie-group swaps (hazardcrx/lumentrail, phantom/hassserafini,
+  crxdrag/crimsoncapsule, bandit1216/dawnscanner, f488/p1) since the v9843
+  tune. Parade re-issued to match the rankings file exactly (same 84-car
+  set; credits display only). arcade-pack bust -> ?v=9844.
+- DIAG + REGRESSION:
+  - diag/test-v9837.js: 106/106 ALL PASS. The 7 baseline failures on clean
+    v9843 were stale assertions (SW cache name, script busts, 96-car
+    parade) — updated at equal strength to v9844 truth, plus 6 new poster
+    assertions (art ships, intro wiring, contain-fit presentation,
+    attract rotation, shared dwell, not precached) and the heroes-table
+    assertions moved to the 6-card rotation.
+  - marketing/.tools/capture-v9840.js suite: ALL CLEAN (menu one-screen
+    both viewports, bracket bubble, driven races, attract, 0 page errors).
+  - marketing/.tools/capture-poster-v9844.js (new): ALL CLEAN — intro beat
+    landscape (poster 576×720 centered, aspect exactly 0.800, hold
+    3000 ms) + portrait (412×515 centered, aspect 0.800, hold 3001 ms),
+    attract poster card at full alpha in its slot with the foot lit,
+    0 page errors. Proof in marketing/proof-v9844/.
+  - smoke-voice-v9840: ALL CLEAN. Dance check: video decoded/playing,
+    0 errors. test-physics-v131 36/4 and test-all-cars-render 6/1 —
+    identical to the v9843 baseline (pre-existing stale assertions only).
+- SHIP: SW CACHE spoolclub-v9844; attract.js + arcade-pack.js busts at
+  ?v=9844 in index + SHELL. Locked wins untouched: menu law, bubbles,
+  KONG announcer LIVE5, victory dance, wheel law, Tesla EV voice.

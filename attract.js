@@ -32,9 +32,15 @@ var HEROES=[
  {img:"art/heroes/hero-rwd-muscle.webp?v=9789", name:"RWD MUSCLE", sub:"REAR-DRIVE THUNDER", c:"#f5b841"},
  {img:"art/heroes/hero-topfuel.webp?v=9789", name:"TOP FUEL", sub:"NITRO AT FULL SEND", c:"#ff1e8a"},
  {img:"art/heroes/hero-c8-rwd.webp?v=9789", name:"MID-ENGINE RWD", sub:"REAR-BIASED STORM", c:"#ff1e8a"},
- {img:"art/heroes/hero-c8-awd.webp?v=9789", name:"MID-ENGINE AWD", sub:"TWIN-VORTEX LAUNCH", c:"#00f0ff"}
+ {img:"art/heroes/hero-c8-awd.webp?v=9789", name:"MID-ENGINE AWD", sub:"TWIN-VORTEX LAUNCH", c:"#00f0ff"},
+ /* v9844: the branded cast poster joins the rotation as a card — portrait
+    art, drawn contain-fit on its own blurred backdrop (see card()), never
+    stretched into the landscape card aspect, never cropped. */
+ {img:"art/cast-poster.webp?v=9844", name:"THE CAST", sub:"EVERY LEGEND. ONE CLUB.", c:"#f5b841", poster:true}
 ];
-var HERO_MS=800; /* per-card dwell inside the 4s heroes beat */
+var HERO_MS=667; /* per-card dwell inside the 4s heroes beat — v9844: 6 cards
+   (5 heroes + cast poster) x 667ms = 4002ms ≈ the beat, so EVERY card in the
+   rotation actually shows each lap at the same dwell (was 800ms x 5). */
 function heroCardAt(bt){ if(REDUCED) return 0; var n=Math.floor(bt/HERO_MS)%HEROES.length; return n<0?n+HEROES.length:n; }
 /* v9765 ROADSTER ROLL BAKE: 12 frames, roll spans q 0.12..0.88 of the flyby
    beat (frame 3 = roof pass, 6 = inverted flank, 9 = underside pass). */
@@ -934,7 +940,21 @@ function drawHeroes(now,bt){
     var hd=HEROES[k], im=imgSrc(hd.img); if(!im.complete||!im.naturalWidth) return;
     ctx.save();ctx.globalAlpha=alpha;ctx.translate(W/2,cardY+cardH/2);ctx.scale(settle,settle);ctx.translate(-W/2,-(cardY+cardH/2));
     ctx.save();ctx.beginPath();ctx.roundRect(mx,cardY,cardW,cardH,14);ctx.clip();
-    ctx.drawImage(im,mx,cardY,cardW,cardH);ctx.restore();
+    if(hd.poster){
+      /* v9844 cast poster: cover-fit blurred backdrop fills the card, the
+         poster itself is contain-fit centered — full frame, no crop, no stretch */
+      var _bw=cardW,_bh=cardW*im.naturalHeight/im.naturalWidth;
+      if(_bh<cardH){ _bh=cardH; _bw=cardH*im.naturalWidth/im.naturalHeight; }
+      if("filter" in ctx) ctx.filter="blur(18px) brightness(.5)";
+      ctx.drawImage(im,mx+(cardW-_bw)/2,cardY+(cardH-_bh)/2,_bw,_bh);
+      if("filter" in ctx) ctx.filter="none";
+      var _ph=cardH,_pw=cardH*im.naturalWidth/im.naturalHeight;
+      if(_pw>cardW){ _pw=cardW; _ph=cardW*im.naturalHeight/im.naturalWidth; }
+      ctx.drawImage(im,mx+(cardW-_pw)/2,cardY+(cardH-_ph)/2,_pw,_ph);
+    } else {
+      ctx.drawImage(im,mx,cardY,cardW,cardH);
+    }
+    ctx.restore();
     ctx.save();ctx.lineWidth=3;ctx.strokeStyle=hd.c;ctx.shadowColor=hd.c;ctx.shadowBlur=16;
     ctx.beginPath();ctx.roundRect(mx,cardY,cardW,cardH,14);ctx.stroke();ctx.restore();
     /* caption bar: navy pill, palette accent name, white sub — canvas text

@@ -26,16 +26,24 @@ const PHYS=require(path.join(R,'physics.js'));
 const {CARS,MONSTERS}=new Function(fs.readFileSync(path.join(R,'cars.js'),'utf8')+';return {CARS:CARS,MONSTERS:MONSTERS};')();
 
 // --- static wiring ---
-ok('sw v9842',sw.includes('spoolclub-v9842'));
-ok('sw shell attract 9840',sw.includes('./attract.js?v=9840'));
-ok('index attract bust 9840',idx.includes('attract.js?v=9840'));
-ok('index wheels bust 9789',idx.includes('wheels.js?v=9789'));
+ok('sw v9844',sw.includes('spoolclub-v9844'));
+ok('sw shell attract 9844',sw.includes('./attract.js?v=9844'));
+ok('index attract bust 9844',idx.includes('attract.js?v=9844'));
+ok('index wheels bust 9843',idx.includes('wheels.js?v=9843'));
 ok('loop is 20s / 5 beats',at.includes('var LOOP_MS = 20000, BEAT_MS = 4000')&&at.includes('Math.min(5,'));
 ok('beat names include heroes at 5',at.includes('"rival-split","heroes"'));
 ok('heroes beat dispatched',at.includes('if(beat===5){ drawHeroes(now,bt);'));
 ok('roll + hero preloads wired',at.includes('ROLL_SRC.forEach')&&at.includes('HEROES.forEach'));
 ok('roll/hero art cache-busted 9789',at.includes('?v=9789'));
 ok('test hooks exported',at.includes('heroes:HEROES,heroCardAt:heroCardAt,rollFrameAt:rollFrameAt'));
+
+// --- v9844: branded cast poster — intro beat + attract card ---
+ok('poster: art file ships',fs.existsSync(path.join(R,'art/cast-poster.webp')));
+ok('poster: intro beat wired (element + gate + ended handoff)',idx.includes('id="intro-poster"')&&idx.includes('function showPosterBeat()')&&idx.includes('addEventListener("ended",showPosterBeat'));
+ok('poster: intro presentation is contain-fit on a blurred backdrop',idx.includes('#intro-poster .ip-back')&&idx.includes('object-fit:contain'));
+ok('poster: attract card in heroes rotation (contain-fit branch)',at.includes('art/cast-poster.webp?v=9844')&&at.includes('poster:true')&&at.includes('hd.poster'));
+ok('poster: six cards share the 4s beat dwell',at.includes('var HERO_MS=667'));
+ok('poster: NOT precached (heroes art pattern: runtime SWR only)',!sw.includes('cast-poster'));
 
 // --- defect 5: heroes foot stays lit ---
 ok('beat-5 foot forced visible',at.includes('#attract[data-beat="5"] #attract-foot{opacity:1!important'));
@@ -62,7 +70,7 @@ ok('wheels.js v9741 burial intact',wh.includes('NORTH STAR burial')&&wh.includes
 const heroBlock=at.slice(at.indexOf('var HEROES='),at.indexOf('var HERO_MS='));
 const PALETTE=['#0b0e17','#f5b841','#00f0ff','#ff1e8a'];
 const accents=[...heroBlock.matchAll(/c:"(#[0-9a-f]{6})"/g)].map(m=>m[1]);
-ok('5 hero cards defined',accents.length===5);
+ok('6 attract cards defined (5 heroes + cast poster)',accents.length===6);
 ok('hero accents strictly locked palette',accents.every(c=>PALETTE.includes(c)));
 ok('no real model names in captions',!/corvette|challenger|golf|mustang|camaro/i.test(heroBlock));
 
@@ -70,16 +78,16 @@ ok('no real model names in captions',!/corvette|challenger|golf|mustang|camaro/i
 const blk=at.slice(at.indexOf('var HEROES='),at.indexOf('function esc('));
 const mk=red=>new Function('REDUCED',blk+';return {HEROES:HEROES,heroCardAt:heroCardAt,rollFrameAt:rollFrameAt,ROLL_N:ROLL_N};')(red);
 const A=mk(false), AR=mk(true);
-ok('12 roll frames in table',A.ROLL_N===12&&A.HEROES.length===5);
+ok('12 roll frames in table',A.ROLL_N===12&&A.HEROES.length===6);
 ok('roll: parked ends are frame 0',A.rollFrameAt(0)===0&&A.rollFrameAt(0.11)===0&&A.rollFrameAt(0.9)===0);
 ok('roll: roof pass at q~0.34 (frame 3)',A.rollFrameAt(0.34)===3);
 ok('roll: inverted flank at q=0.5 (frame 6)',A.rollFrameAt(0.5)===6);
 ok('roll: underside pass at q~0.70 (frame 9)',A.rollFrameAt(0.70)===9);
 ok('roll: monotonic sweep 0..11 across the roll',(()=>{let last=-1;for(let q=0.13;q<0.88;q+=0.01){const fr=A.rollFrameAt(q);if(fr<last)return false;last=fr;}return last===11;})());
 ok('roll: reduced-motion frozen at frame 0',AR.rollFrameAt(0.34)===0&&AR.rollFrameAt(0.5)===0&&AR.rollFrameAt(0.7)===0);
-ok('heroes: 800ms dwell cycle 0..4 then wrap',A.heroCardAt(0)===0&&A.heroCardAt(799)===0&&A.heroCardAt(800)===1&&A.heroCardAt(2400)===3&&A.heroCardAt(3999)===4&&A.heroCardAt(4000)===0);
+ok('heroes: 667ms dwell cycle 0..5 then wrap (poster slot 5 shows every lap)',A.heroCardAt(0)===0&&A.heroCardAt(666)===0&&A.heroCardAt(667)===1&&A.heroCardAt(2001)===3&&A.heroCardAt(3335)===5&&A.heroCardAt(3999)===5&&A.heroCardAt(4002)===0);
 ok('heroes: reduced-motion holds first card',AR.heroCardAt(2400)===0);
-ok('heroes: negative bt can never index out of range',A.heroCardAt(-1)>=0&&A.heroCardAt(-1600)>=0&&A.heroCardAt(-1600)<5);
+ok('heroes: negative bt can never index out of range',A.heroCardAt(-1)>=0&&A.heroCardAt(-1600)>=0&&A.heroCardAt(-1600)<6);
 ok('drawRace lt normalized (stale-frame negative-lt fix)',at.includes('lt=((_ltms%LOOP_MS)+LOOP_MS)%LOOP_MS'));
 
 // --- art files + capture pixels (via PIL) ---
@@ -174,8 +182,8 @@ const fit=fs.readFileSync(path.join(R,'fit.js'),'utf8'),voi=fs.readFileSync(path
       sfx=fs.readFileSync(path.join(R,'sfx.js'),'utf8');
 ok('index: hub section present',idx.includes('id="hub-sec"')&&idx.includes('id="hub-howto"')&&idx.includes('id="hub-credits"'));
 ok('index: BEAT THE CREW trio on hub',idx.includes('id="hub-crew"')&&idx.includes('art/crew/mia.webp')&&idx.includes('art/crew/dex.webp')&&idx.includes('art/crew/ricky.webp')&&idx.includes('KING VALDEZ'));
-ok('index: new scripts busted 9837',idx.includes('fit.js?v=9837')&&idx.includes('voice.js?v=9840')&&idx.includes('arcade-pack.js?v=9841')&&idx.includes('pinkslip.js?v=9840')&&idx.includes('sfx.js?v=9842')&&idx.includes('nav.js?v=9842')&&idx.includes('showroom.js?v=9842'));
-ok('sw: shell carries new scripts',sw.includes('./fit.js?v=9837')&&sw.includes('./voice.js?v=9840')&&sw.includes('./arcade-pack.js?v=9841')&&sw.includes('./pinkslip.js?v=9840')&&sw.includes('./sfx.js?v=9842')&&sw.includes('./nav.js?v=9842')&&sw.includes('./showroom.js?v=9842'));
+ok('index: new scripts busted 9837',idx.includes('fit.js?v=9837')&&idx.includes('voice.js?v=9840')&&idx.includes('arcade-pack.js?v=9844')&&idx.includes('pinkslip.js?v=9840')&&idx.includes('sfx.js?v=9843')&&idx.includes('nav.js?v=9842')&&idx.includes('showroom.js?v=9843'));
+ok('sw: shell carries new scripts',sw.includes('./fit.js?v=9837')&&sw.includes('./voice.js?v=9840')&&sw.includes('./arcade-pack.js?v=9844')&&sw.includes('./pinkslip.js?v=9840')&&sw.includes('./sfx.js?v=9843')&&sw.includes('./nav.js?v=9842')&&sw.includes('./showroom.js?v=9843'));
 ok('fit: hub sized to stage + header leaves menu flow',fit.includes('sizeHub')&&fit.includes('header{display:none!important'));
 ok('fit: bracket card landscape grid + zoom finish',fit.includes('#ps-card{display:grid!important')&&fit.includes('#ps-card{zoom:.88'));
 ok('fit: screen bars yield on pink/drop/garage landscape',fit.includes('data-arcade-screen=\\"pink\\"')&&fit.includes('data-arcade-screen=\\"drop\\"')&&fit.includes('data-arcade-screen=\\"garage\\"'));
@@ -216,7 +224,7 @@ const norm=s=>s.toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').t
 const ALL=CARS.concat(MONSTERS), byName=new Map(ALL.map(c=>[norm(c.name),c]));
 const rankedIds=[...md.matchAll(/^\d+\.\s+\*\*(.+?)\*\*/gm)].map(m=>{const c=byName.get(norm(m[1]));return c?c.id:null;});
 const paradeIds=JSON.parse(pak.match(/var PARADE_IDS=(\[[^\]]*\])/)[1]);
-ok('parade: 96 cars, Nitro Queen first, Stool Racer last',paradeIds.length===96&&paradeIds[0]==='nitroqueen'&&paradeIds[95]==='stoolracer');
+ok('parade: 84 cars, Nitro Queen first, Stool Racer last',paradeIds.length===84&&paradeIds[0]==='nitroqueen'&&paradeIds[83]==='stoolracer');
 ok('parade: order matches rankings file exactly',JSON.stringify(paradeIds)===JSON.stringify(rankedIds));
 
 // --- v9837b: side games one-screen + hub architecture (owner 19:48/19:54) ---
