@@ -1132,3 +1132,57 @@ race speed, but a second pose per member is the obvious next level;
 Build score as a player: 8/10 — two owner rulings landed clean, one
 wedge genuinely fixed in logic, deductions for the plain counter
 panel and the unproven phone frame rate.
+
+PASS 20 (v9853, Dec 19, 2026 — commit 95fd15e7): GRANDSTAND CROWD
+REWORK. Owner on the v9852 landscape capture (02:01): "The crowd
+definitely needs work." KONG's read agreed, defect by defect: cast
+stood as ~10 giants in a thin band at near car height, feet on the
+fence line; no grandstand existed (dark band + pastel dots); cast
+heads collided with the LANE 1/LANE 2 plates; clones sat adjacent
+(two Mias center-frame); figures cropped into the HUD zone.
+THE FIX (the class, not a tweak): a real GRANDSTAND now fills the
+band above the fence — roof slab + fascia edge (the defined
+backdrop edge under the HUD), back wall with support columns and
+floodlight spill, and FOUR seating tiers with risers, tread lines
+and per-tier seat-back/rail strips. Figures got SMALL and DENSE:
+cast at HALF their v9852 on-screen height (CAST_H 0.5), seated
+into the tiers, each tier's figures capped by their own seat-back
+segments painted into the cast layer in painter order (back to
+front); back tiers run smaller, dimmer, greyer; back-row crowns
+carry extra clearance so no head reaches the lane plates' text
+zone (landscape tiers also start lower — the plates' tinted glass
+hangs into the band's top on the short scene; upper-tier figures
+sit behind that glass, which is the HUD's established design).
+Density first: a baked mass of seated-silhouette people (the old
+pastel-dot tile upgraded to person glyphs, in the race scene AND
+in cvCrowdPattern's concept stands) fills every tier; the seven
+cast are seasoning inside it. The seeded per-race layout (same
+LCG 987100+races*131) enforces minimum spacing between repeats of
+the same member — never among the previous two placements, never
+within 3 slots on the same tier. Keeper law unchanged (≤1, ~50%
+of races, tier end). Performance: the band is pre-rendered —
+layer A (stand + mass, 720px tile) + layer B (the race's cast
+placements on a W-wide canvas, rebuilt only on seed/size change)
+= ~7 blits/frame; ZERO new shipped asset weight (the v9852
+-full.webp set is reused as-is). v9852's other items (P2
+handshake, Keeper counter, announcer chip) untouched.
+GATES: diag 234/234 (7 new v9853 assertions: tiers, layers,
+CAST_H, spacing law, crown clamp, silhouette glyph, old tile
+retired from the race scene; 3 cache-token assertions advanced in
+place per house pattern). Survival 26/26 ALL ALIVE on the final
+build (an early run flipped one real-clock check — the documented
+v9851-era behavior — clean re-runs before and after).
+LIVE: pushed HEAD:master 95fd15e7; spoolclubcars.com serves
+cache spoolclub-v9853 and BOTH index.html and sw.js sha256-match
+the local build byte for byte (verified by direct fetch after
+Pages deployed). Proof captures are local-server shots of the
+byte-identical build (sandbox Chrome cannot tunnel to the live
+origin): marketing/proof-v9853/ — landscape race, portrait race,
+and a crowd close-up. Player-eye read: portrait is the win — cast
+read clearly INSIDE a dense tiered crowd (Ricky's magenta jacket,
+Mia's cyan/pink suit pick out at a glance). Landscape is honestly
+weaker: at the short scene's ~90px band the cast are seasoning,
+identifiable in the close-up by color/detail rather than at
+full-frame; the stand itself now reads as architecture with a
+crowd in it instead of giants on a wall. Still owed: the owner's
+phone eyeball, and a real-device 60fps check of the new blits.
