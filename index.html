@@ -2990,8 +2990,23 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      per-race layout, the _perspAt ground-line math and the cars'
      own scale law are untouched; the art is the same <=512px
      full-body webp derivatives (masters never loaded). Figures
-     scroll at the crowd's own rate (5.2 u per world meter): the
      line crowd is a place, and down-track it is behind you. */
+  /* v9860 CROWD ATTEMPT 3 — THE PEOPLE (owner queue, after the
+     v9859 world pass): the v9853/v9859 stand was real architecture
+     populated by a dotted silhouette strip — flat ellipse torsos and
+     bare disc heads that read as confetti at race distance, and the
+     v9857 excitement factor moved only the phone lights, never a
+     body. Attempt 3 keeps every v9853 law (tiers, spacing, crown
+     clamps, per-seed bake, Keeper egg, no KONG) and replaces the
+     glyph: _fig paints each mass figure as a PERSON in the game's
+     stepped painterly language (three-stop torso, cyan/magenta rim
+     light, hair in nine colours and six styles, posture and prop
+     variety, trousers, standing fans in the back tiers), at 0.80 of
+     the tier reference instead of 0.68 so heads read as heads. A
+     new reaction layer (_drawCrowdReact) puts standing fans' bodies
+     on the same _excite factor the lights already rode — amplitude
+     proportional to the factor, still at idle. The concept-stand
+     tile (cvCrowdPattern) inherits _fig at its small-row detail. */
   var CAST_CROWD=[ /* st = true stature in meters, mirroring
      physics.js SCALE_BIBLE.cast (owner-corrected Dec 19, 2026:
      Queston 1.88, Nealon 1.83). The Keeper carries no canonical
@@ -3116,22 +3131,100 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    r=y+(r-y)*sat; gg=y+(gg-y)*sat; b=y+(b-y)*sat;
    return "rgb("+(r|0)+","+(gg|0)+","+(b|0)+")"; }
   var CROWD_SKIN=["#c9a186","#a97c5f","#8a5f45","#6e4630","#d9b596","#b98a68"];
-  var CROWD_SHIRT=["#31435f","#5f3131","#315f4a","#6b5a2e","#44315f","#5f4a31","#2e5a6b","#713f5a","#3a3f4a","#7a6a4a"];
-  function _silh(x,cx,base,h,shirt,skin,rnd){ /* one seated crowd
-     silhouette: torso mass + head, base = the tier's seat line; the
-     tier's seat-back strip covers everything below its rail */
-   x.fillStyle=shirt;
-   x.beginPath(); x.ellipse(cx,base-h*0.30,h*0.31,h*0.33,0,0,7); x.fill();
-   x.fillRect(cx-h*0.31,base-h*0.32,h*0.62,h*0.34);
-   var v=rnd();
-   if(v<0.12){ x.strokeStyle=shirt; x.lineWidth=Math.max(1,h*0.09); x.beginPath();
-    x.moveTo(cx-h*0.24,base-h*0.44); x.lineTo(cx-h*0.46,base-h*0.88);
-    x.moveTo(cx+h*0.24,base-h*0.44); x.lineTo(cx+h*0.48,base-h*0.94); x.stroke(); } /* arms up */
-   x.fillStyle=skin; x.beginPath(); x.arc(cx,base-h*0.76,h*0.175,0,7); x.fill();
-   var w=rnd();
-   if(w<0.50){ x.fillStyle=shirt; x.beginPath(); x.arc(cx,base-h*0.80,h*0.185,Math.PI,0); x.fill();
-    x.fillRect(cx-h*0.19,base-h*0.815,h*0.38,h*0.05); } /* cap + brim */
-   else if(w<0.86){ x.fillStyle="rgba(16,12,10,0.9)"; x.beginPath(); x.arc(cx,base-h*0.79,h*0.18,Math.PI,0); x.fill(); } /* hair */
+  var CROWD_SHIRT=["#31435f","#5f3131","#315f4a","#6b5a2e","#44315f","#5f4a31","#2e5a6b","#713f5a","#3a3f4a","#7a6a4a",
+   "#274b63","#63455e","#4a5d23","#71563a","#37474f","#5d4037","#455a64","#6d4c41","#3949ab","#00838f"];
+  var CROWD_SHIRT_HOT=["#ff2ea6","#37e6ff","#ffd23f","#ff7847"]; /* v9860: a few fans wear the club colours — the night-meet crowd carries the brand sparingly, never as wallpaper */
+  var CROWD_HAIR=["#17120e","#241a12","#3a2a18","#6b4a2a","#9a7a4a","#c9b083","#7d838e","#0f1418","#8e3b2f"];
+  var CROWD_PANTS=["#232a38","#2e2620","#1d2b26","#33222e","#26221c","#1a2333"];
+  function _fig(x,cx,base,h,shirt,skin,br,sat,rnd,stand,pose){ /* v9860
+     CROWD ATTEMPT 3: one crowd PERSON, painted in the game's own
+     language — the v9858 cone treatment at figure scale. Where the
+     v9853 glyph was a flat ellipse + disc (which read as dotted
+     confetti at race distance), this figure carries: a STEPPED
+     three-stop torso (floodlit shoulder plane, heart, seat shade —
+     the tier grade br/sat applied per stop so depth survives the
+     stepping); the night-meet RIM LIGHT (cyan down the left
+     silhouette, magenta #ff2ea6 down the right — the cast/car/cone
+     lighting law); a real head — skin disc with a lit crown and a
+     shaded jaw — under hair in nine colours and six styles (hair
+     mass, cap + brim, bun, ponytail, hood, bald shine); posture
+     and props from the seeded stream (arms down, one arm up, both
+     up, phone glow, held sign); a trouser lap for the seated and
+     legs for the standing. base = the tier's seat line; the tier's
+     seat-back strip covers everything below its rail, as before.
+     Detail is size-gated: rims + props only where they can read
+     (h>=24), sleeves + hair variety to h>=15, a clean stepped
+     figure below that (the concept-stand tile's small rows).
+     shirt/skin arrive as RAW palette hex; pose forces the arm
+     roll when the reaction-layer sprites ask for a cheer. */
+   var det=h>=24?2:(h>=15?1:0);
+   var lean=(rnd()-0.5)*h*0.09, hx=cx+lean;
+   var hr=h*0.19, hcy=base-h*(stand?0.845:0.80);
+   var shY=base-h*(stand?0.70:0.615), shW=h*(stand?0.30:0.335);
+   var hair=CROWD_HAIR[(rnd()*CROWD_HAIR.length)|0];
+   var pants=CROWD_PANTS[(rnd()*CROWD_PANTS.length)|0];
+   var pv=(pose==null?rnd():pose), side=rnd()<0.5?-1:1;
+   var hs=det===0?(rnd()<0.72?0:1):((rnd()*6)|0);
+   var armsUp=(det===2&&pv>=0.58&&pv<0.78)||(det===2&&pv>=0.88&&pv<0.95);
+   /* contact shadow */
+   x.fillStyle="rgba(0,0,0,.40)"; x.beginPath(); x.ellipse(cx,base-h*0.012,h*0.37,h*0.055,0,0,7); x.fill();
+   function armUp(s){ x.strokeStyle=_gradeCol(shirt,br*0.92,sat); x.lineWidth=Math.max(1.1,h*0.105); x.lineCap="round";
+    x.beginPath(); x.moveTo(cx+s*shW*0.80,shY+h*0.04); x.lineTo(cx+s*h*0.45,base-h*0.93); x.stroke();
+    x.fillStyle=_gradeCol(skin,br*1.02,sat); x.beginPath(); x.arc(cx+s*h*0.46,base-h*0.965,h*0.052,0,7); x.fill(); }
+   if(armsUp){ if(pv>=0.70&&pv<0.78){ armUp(-1); armUp(1); } else armUp(side); }
+   /* legs (standing) or the seated lap, in trousers */
+   if(stand){ x.fillStyle=_gradeCol(pants,br*0.78,sat);
+    x.fillRect(cx-h*0.20,base-h*0.335,h*0.155,h*0.335); x.fillRect(cx+h*0.045,base-h*0.335,h*0.155,h*0.335);
+    x.fillStyle="rgba(0,0,0,.35)"; x.fillRect(cx-h*0.028,base-h*0.335,h*0.056,h*0.30); }
+   else { x.fillStyle=_gradeCol(pants,br*0.72,sat);
+    x.beginPath(); x.moveTo(cx-h*0.35,base); x.lineTo(cx-h*0.30,base-h*0.21); x.lineTo(cx+h*0.30,base-h*0.21); x.lineTo(cx+h*0.35,base); x.closePath(); x.fill();
+    x.fillStyle="rgba(0,0,0,.30)"; x.fillRect(cx-h*0.018,base-h*0.20,h*0.036,h*0.19); }
+   /* torso: stepped painterly gradient, floodlit top -> heart -> seat shade */
+   var tg=x.createLinearGradient(0,shY-h*0.04,0,base);
+   tg.addColorStop(0,_gradeCol(shirt,Math.min(1.6,br*1.42),sat));
+   tg.addColorStop(0.42,_gradeCol(shirt,br*1.03,sat));
+   tg.addColorStop(1,_gradeCol(shirt,br*0.50,sat));
+   x.fillStyle=tg; x.beginPath();
+   x.moveTo(cx-shW,base-h*0.06);
+   x.quadraticCurveTo(cx-shW*1.05,shY+h*0.10,cx-shW*0.80,shY);
+   x.quadraticCurveTo(cx-h*0.10,shY-h*0.045,cx,shY-h*0.03);
+   x.quadraticCurveTo(cx+h*0.10,shY-h*0.045,cx+shW*0.80,shY);
+   x.quadraticCurveTo(cx+shW*1.05,shY+h*0.10,cx+shW,base-h*0.06);
+   x.closePath(); x.fill();
+   /* arms down: shaded sleeve strips hugging the torso sides */
+   if(det>=1&&!armsUp){ x.fillStyle=_gradeCol(shirt,br*0.60,sat);
+    x.fillRect(cx-shW*1.01,shY+h*0.05,h*0.075,h*0.30); x.fillRect(cx+shW*0.94,shY+h*0.05,h*0.075,h*0.30); }
+   /* the rim light — cyan left, magenta right (the cone law) */
+   if(det===2){ x.lineWidth=Math.max(1,h*0.028); x.lineCap="round";
+    x.strokeStyle="rgba(55,230,255,"+(0.50*Math.min(1,br)).toFixed(2)+")";
+    x.beginPath(); x.moveTo(cx-shW*0.84,shY+h*0.02); x.quadraticCurveTo(cx-shW*1.06,shY+h*0.14,cx-shW*0.97,base-h*0.10); x.stroke();
+    x.strokeStyle="rgba(255,46,166,"+(0.42*Math.min(1,br)).toFixed(2)+")";
+    x.beginPath(); x.moveTo(cx+shW*0.84,shY+h*0.02); x.quadraticCurveTo(cx+shW*1.06,shY+h*0.14,cx+shW*0.97,base-h*0.10); x.stroke(); }
+   /* hood rides BEHIND the head */
+   if(hs===4){ x.fillStyle=_gradeCol(shirt,br*0.66,sat); x.beginPath(); x.arc(hx,hcy+hr*0.10,hr*1.30,Math.PI*0.92,Math.PI*2.08); x.closePath(); x.fill(); }
+   /* head: skin disc, lit crown, shaded jaw */
+   x.fillStyle=_gradeCol(skin,br*1.06,sat); x.beginPath(); x.arc(hx,hcy,hr,0,7); x.fill();
+   x.fillStyle=_gradeCol(skin,br*0.64,sat); x.beginPath(); x.arc(hx,hcy+hr*0.30,hr*0.88,Math.PI*0.18,Math.PI*0.82); x.closePath(); x.fill();
+   x.fillStyle=_gradeCol(skin,Math.min(1.6,br*1.30),sat); x.beginPath(); x.ellipse(hx-hr*0.30,hcy-hr*0.52,hr*0.42,hr*0.24,-0.5,0,7); x.fill();
+   /* hair / headwear — the variety that makes a crowd read as people */
+   if(hs===0||hs===2||hs===3){ x.fillStyle=_gradeCol(hair,br*0.92,Math.max(0.35,sat*0.7));
+    x.beginPath(); x.arc(hx,hcy-hr*0.10,hr*1.04,Math.PI*0.96,Math.PI*2.04); x.closePath(); x.fill();
+    if(hs===2){ x.beginPath(); x.arc(hx+hr*0.34,hcy-hr*1.02,hr*0.34,0,7); x.fill(); } /* bun */
+    if(hs===3){ x.beginPath(); x.ellipse(hx+side*hr*1.06,hcy+hr*0.28,hr*0.30,hr*0.58,side*0.25,0,7); x.fill(); } /* ponytail */
+   }
+   else if(hs===1){ x.fillStyle=_gradeCol(shirt,br*0.82,sat);
+    x.beginPath(); x.arc(hx,hcy-hr*0.08,hr*1.05,Math.PI*0.98,Math.PI*2.02); x.closePath(); x.fill();
+    x.fillStyle=_gradeCol(shirt,br*0.55,sat); x.fillRect(hx-hr*1.08,hcy-hr*0.22,hr*2.16,hr*0.20); } /* cap + brim */
+   else if(hs===5){ x.fillStyle="rgba(235,244,255,"+(0.35*Math.min(1,br)).toFixed(2)+")";
+    x.beginPath(); x.ellipse(hx-hr*0.28,hcy-hr*0.55,hr*0.30,hr*0.16,-0.5,0,7); x.fill(); } /* bald shine */
+   /* props, front of everything (full detail only) */
+   if(det===2&&pv>=0.78&&pv<0.88){ var px2=cx+side*h*0.15, py2=base-h*0.44; /* phone in hand, screen lit */
+    x.fillStyle=_gradeCol(skin,br*0.95,sat); x.beginPath(); x.arc(px2,py2+h*0.05,h*0.045,0,7); x.fill();
+    x.fillStyle="rgba(225,242,255,.92)"; x.fillRect(px2-h*0.045,py2-h*0.075,h*0.09,h*0.13);
+    x.fillStyle="rgba(160,210,255,.20)"; x.beginPath(); x.arc(px2,py2,h*0.11,0,7); x.fill(); }
+   if(det===2&&pv>=0.88&&pv<0.95){ var sx3=cx+side*h*0.46, sy3=base-h*1.06; /* a held sign over the raised hand */
+    x.fillStyle=_gradeCol("#cfd8e6",br*0.95,0.35); x.fillRect(sx3-h*0.16,sy3-h*0.11,h*0.32,h*0.21);
+    x.fillStyle=_gradeCol("#ff2ea6",br*0.9,0.8); x.fillRect(sx3-h*0.16,sy3-h*0.035,h*0.32,h*0.045); }
   }
   function _stripRun(x,left,w,st,fy){ /* one seat-back strip run:
      gradient body + the rail along its top edge (fy = floor line,
@@ -3173,16 +3266,23 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     x.fillStyle=rg; x.fillRect(0,prevTop,STAND_TILE_W,fy-prevTop);
     x.fillStyle="rgba(0,0,0,.35)"; x.fillRect(0,fy,STAND_TILE_W,2.4); /* step shadow under the tread line */
     x.fillStyle="rgba(215,230,250,.22)"; x.fillRect(0,fy-1.3,STAND_TILE_W,1.3); /* tread light line */
-    /* the mass: seated silhouettes packed shoulder to shoulder */
-    var gh=0.68*T.hRef, step=gh*0.60, gr=T.gr;
+    /* the mass: PEOPLE packed shoulder to shoulder (v9860 — figures
+       grow from 0.68 to 0.80 of the tier reference so heads read as
+       heads; per-figure height jitter breaks the stamped-row look;
+       the two back tiers carry a few STANDING fans, crowns capped
+       inside the band exactly like the cast clamp) */
+    var gh=0.80*T.hRef, step=gh*0.56, gr=T.gr;
     for(var sx=-step;sx<STAND_TILE_W+step;sx+=step*(0.82+rnd()*0.4)){
      var cx=sx+(rnd()*6-3), am=((cx%240)+240)%240;
      if(am<11||am>229) continue; /* aisle gap */
-     var shirt=_gradeCol(CROWD_SHIRT[(rnd()*CROWD_SHIRT.length)|0],gr.br*0.85,gr.sat),
-         skin=_gradeCol(CROWD_SKIN[(rnd()*CROWD_SKIN.length)|0],gr.br*0.85,gr.sat);
-     _silh(x,cx,fy,gh,shirt,skin,rnd);
-     if(cx<step) _silh(x,cx+STAND_TILE_W,fy,gh,shirt,skin,rnd); /* tile wrap */
-     if(cx>STAND_TILE_W-step) _silh(x,cx-STAND_TILE_W,fy,gh,shirt,skin,rnd);
+     var shirt=(rnd()<0.10)?CROWD_SHIRT_HOT[(rnd()*CROWD_SHIRT_HOT.length)|0]:CROWD_SHIRT[(rnd()*CROWD_SHIRT.length)|0],
+         skin=CROWD_SKIN[(rnd()*CROWD_SKIN.length)|0],
+         fh=gh*(0.92+rnd()*0.16),
+         isStand=(r<2)&&rnd()<0.07;
+     if(isStand) fh=Math.min(fh*1.38,fy-5); /* standing crown clamp: never into the fascia/HUD zone */
+     _fig(x,cx,fy,fh,shirt,skin,gr.br*0.85,gr.sat,rnd,isStand,null);
+     if(cx<step) _fig(x,cx+STAND_TILE_W,fy,fh,shirt,skin,gr.br*0.85,gr.sat,rnd,isStand,null); /* tile wrap */
+     if(cx>STAND_TILE_W-step) _fig(x,cx-STAND_TILE_W,fy,fh,shirt,skin,gr.br*0.85,gr.sat,rnd,isStand,null);
     }
     x.fillStyle="rgba(5,7,16,"+(T.gr.sh*0.22).toFixed(2)+")"; /* tier depth wash */
     x.fillRect(0,prevTop,STAND_TILE_W,fy-prevTop);
@@ -3231,6 +3331,55 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    for(x=off-STAND_TILE_W;x<W;x+=STAND_TILE_W) g.drawImage(_standCache.A,x,_crowdTop);
    _drawCastLayer(g,W,H,tallScene,_crowdTop,_barY,px,gm2);
   }
+  /* ---- v9860: the crowd REACTS — standing fans on the factor model.
+     The v9857 audit put the crowd's phone lights and light sticks on
+     the race's excitement factor, but the BODIES never moved: the
+     mass sat frozen while the lights twinkled. This layer is a small
+     set of standing fans (the cheering end of the _fig family —
+     arms up, waves, held signs), baked ONCE into sprites, drawn per
+     frame at seeded slots in the front tiers, scrolling with the
+     cast layer (5.2 u/m — the line crowd is a place). Their MOTION
+     is pure factor: bounce and sway amplitude are proportional to
+     react = clamp((_excite-0.30)/0.70), so at staging idle
+     (_excite 0.25) they stand still in the mass, at the launch
+     (_excite 1) they jump at full height, on nitrous and at the
+     finish they ride near the top. Nothing here loops on its own:
+     kill the excitement and the crowd sits down. Per-frame cost is
+     ~14 drawImages + 14 seat-back strip segments — flat. */
+  var _reactCache=null;
+  function _reactFans(){
+   if(_reactCache) return _reactCache;
+   var FH=150, rnd=_castRng(77003), list=[],
+       poses=[0.72,0.63,0.82,0.66,0.75,0.60,0.72,0.70,0.62,0.74,0.82,0.65]; /* cheers + waves + two phones; held signs stay in the baked mass — a sign's board would clip the sprite's top edge */
+   for(var i=0;i<poses.length;i++){ var c=document.createElement("canvas"); c.width=176; c.height=176;
+    var x=c.getContext("2d");
+    var shirt=(i%5===4)?CROWD_SHIRT_HOT[(rnd()*CROWD_SHIRT_HOT.length)|0]:CROWD_SHIRT[(rnd()*CROWD_SHIRT.length)|0];
+    _fig(x,88,170,FH,shirt,CROWD_SKIN[(rnd()*CROWD_SKIN.length)|0],1.02,1,rnd,true,poses[i]); /* base 170 of 176: headroom so buns/hoods/raised hands never clip the sprite's top edge */
+    list.push(c); }
+   var slots=[], rows=[3,2,3,2,3,1,2,3,2,3,2,3,1,2];
+   for(var s2=0;s2<rows.length;s2++) slots.push({fx:(s2+0.5)/rows.length+(rnd()-0.5)*0.03,row:rows[s2],sp:4.5+rnd()*3,ph:rnd()*6.28,sp2:s2%list.length});
+   _reactCache={list:list,slots:slots,FH:FH,CW:176,CH:176};
+   return _reactCache;
+  }
+  function _drawCrowdReact(g,W,H,tallScene,_crowdTop,_barY,px,tsec,excite){
+   var B=_barY-_crowdTop; if(B<24) return;
+   var react=Math.max(0,Math.min(1,((excite||0.25)-0.30)/0.70));
+   window.__crowdReact=+react.toFixed(3);
+   var key=W+"x"+H+"x"+(tallScene?1:0);
+   var gm=(_standCache.key===key&&_standCache.gm)?_standCache.gm:_standGeom(W,H,tallScene,_crowdTop,_barY);
+   var F=_reactFans(), still=(typeof REDUCED!=="undefined"&&REDUCED);
+   for(var i=0;i<F.slots.length;i++){ var s=F.slots[i], T=gm.tiers[s.row]; if(!T) continue;
+    var dh=T.hRef*1.45; if(T.floor-dh<_crowdTop+6) continue; /* crown guard: a jumping fan never enters the fascia/HUD zone */
+    var dw=dh*(F.CW/F.FH), dch=dh*(F.CH/F.FH);
+    var sx=s.fx*W-px*5.2; if(sx<-dw||sx>W+dw) continue;
+    var bob=still?0:-Math.abs(Math.sin(tsec*s.sp+s.ph))*7*react;
+    var sway=still?0:Math.sin(tsec*s.sp*0.47+s.ph)*1.6*react;
+    g.globalAlpha=0.32+0.68*react;
+    g.drawImage(F.list[s.sp2],sx-dw/2+sway,T.floor-dch+bob,dw,dch);
+    g.globalAlpha=1;
+    _stripRun(g,sx-dw*0.42,dw*0.84,T.strip,T.floor); /* the tier's own seat-back eats their shins, exactly as it does for the baked mass and the cast */
+   }
+  }
   function cvCrowdPattern(){ /* v9853: the pastel-dot tile grows into
      seated silhouette people (same glyph family as the grandstand
      mass) — same 360x88 tile + cache API for the concept stands */
@@ -3243,7 +3392,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     g.fillStyle="rgba(0,0,0,"+(0.34-r*0.05)+")"; g.fillRect(0,y0+2,360,10);
     for(var sx=-6;sx<366;sx+=gh*0.60*(0.85+rnd()*0.35)){ var cx=sx+(rnd()*3-1.5);
      g.globalAlpha=0.55+rnd()*0.4;
-     _silh(g,cx,y0+gh*0.92,gh,_gradeCol(CROWD_SHIRT[(rnd()*CROWD_SHIRT.length)|0],br,sat),_gradeCol(CROWD_SKIN[(rnd()*CROWD_SKIN.length)|0],br,sat),rnd);
+     _fig(g,cx,y0+gh*0.92,gh,CROWD_SHIRT[(rnd()*CROWD_SHIRT.length)|0],CROWD_SKIN[(rnd()*CROWD_SKIN.length)|0],br,sat,rnd,false,null); /* v9860: the shared _fig person at small-row detail */
     } }
    g.globalAlpha=1; cvCrowdPattern.c=c; return c;
   }
@@ -3439,6 +3588,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     var _excite=0.25; if(racingNow){_excite=0.55; if(P&&P.launched&&(simT-(P.react||0))<1.2)_excite=1; if(P&&P.boostTill>simT)_excite=Math.max(_excite,0.9);} if(phase==="done")_excite=0.85;
     /* v5757 crowd phone lights */ if(!REDUCED)for(var _ph=0;_ph<54;_ph++){var _phx=((_ph*47.3)%W),_phy=_crowdTop+6+((_ph*31)%Math.max(10,_barY-_crowdTop-12)),_phg=g.createRadialGradient(_phx,_phy,0,_phx,_phy,4.5);_phg.addColorStop(0,"rgba(225,242,255,"+((0.22+0.55*Math.abs(Math.sin(tsec*1.7+_ph*2.3)))*(0.55+0.6*_excite)).toFixed(3)+")"); /* v9857: phone-light brightness rides crowd excitement (launch/nitro/finish), not time alone */_phg.addColorStop(1,"rgba(225,242,255,0)");g.fillStyle=_phg;g.beginPath();g.arc(_phx,_phy,4.5,0,7);g.fill();}
     /* v228 c03 crowd light-sticks wave */ if(!REDUCED)for(var _ls=0;_ls<64;_ls++){var _lx2=((_ls*61.7)%W),_ly2=_crowdTop+8+((_ls*29)%Math.max(10,_barY-_crowdTop-14))+Math.sin(tsec*6+_ls)*2.2*(0.6+0.7*_excite);var _lsc=_ls%4===0?"255,46,166":(_ls%3?"120,220,255":"255,190,80");var _lsg=g.createRadialGradient(_lx2+1,_ly2+3,.5,_lx2+1,_ly2+3,6);_lsg.addColorStop(0,"rgba("+_lsc+","+((0.55*(0.6+0.55*_excite)).toFixed(3))+")"); /* v9857: stick glow + wave follow excitement */_lsg.addColorStop(1,"rgba("+_lsc+",0)");g.fillStyle=_lsg;g.beginPath();g.arc(_lx2+1,_ly2+3,6,0,7);g.fill();g.fillStyle="rgba("+_lsc+",.9)";g.beginPath();g.ellipse(_lx2+1,_ly2+3,1.2,3.2,0,0,7);g.fill(); /* v4365 light-stick radial glow, no hard rect */}
+    _drawCrowdReact(g,W,H,tallScene,_crowdTop,_barY,px,tsec,_excite); /* v9860: the crowd's BODIES ride the same factor — standing fans jump at the launch and the finish, sway on nitrous, and stand still at staging idle; no constant loop */
     // floodlight poles parallax, small heads (no orbs)
     /* v9857: beam strength = scene darkness x airborne particulate —
        the cones thicken when the air carries tire smoke/dust (factor
@@ -3754,7 +3904,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     if(racingNow&&P&&DIST-px<28&&DIST-px>-6){var _lb=Math.min(9,Math.max(0,(28-(DIST-px))*.45));g.fillStyle="rgba(0,0,0,.5)"; /* v4581 sideways letterbox slim translucent, finish stays visible */g.fillRect(0,0,W,_lb);g.fillRect(0,H-_lb,W,_lb);if(Math.abs(DIST-px)<3){g.fillStyle="rgba(255,255,255,.1)"; /* v4581 sideways finish flash light */g.fillRect(0,0,W,H);}}
     var _vg=g.createRadialGradient(W/2,H/2,H*.42,W/2,H/2,W*.72);_vg.addColorStop(0,"rgba(0,0,0,0)");_vg.addColorStop(1,"rgba(0,0,0,"+((tallScene?.13:.2)+Math.min(.07,mph/1400)) /* v4581 sideways vignette light */+")");g.fillStyle=_vg;g.fillRect(0,0,W,H);
     if(nitroKick){var _ng=g.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,W*.75);_ng.addColorStop(0,"rgba(80,160,255,0)");_ng.addColorStop(1,"rgba(80,160,255,.12)") /* v4581 sideways nitro edge light */;g.fillStyle=_ng;g.fillRect(0,0,W,H);}
-    window.__effectsFX={you:window.__fxYou||null,riv:window.__fxRiv||null,beam:+_beamA.toFixed(3),excite:_excite}; /* v9857: the frame's factor readouts — diag/capture surface for the effects audit */
+    window.__effectsFX={you:window.__fxYou||null,riv:window.__fxRiv||null,beam:+_beamA.toFixed(3),excite:_excite,crowdR:window.__crowdReact||0}; /* v9857: the frame's factor readouts — diag/capture surface for the effects audit; v9860: crowdR = the crowd reaction layer's live factor */
     if(window.SpoolJuice)SpoolJuice.draw(g,W,H,tsec,!!nitroKick,_lowFx,(typeof _youPos!=="undefined"&&_youPos)?(pick.awd?[{x:_youPos.cx-_youPos.w*.32,y:_youBase-_youPos.h*.16},{x:_youPos.cx+_youPos.w*.32,y:_youBase-_youPos.h*.16}]:[{x:_youPos.cx-_youPos.w*.32,y:_youBase-_youPos.h*.16}]):null,{px:px,rx:rx,mph:mph,phase:phase,racing:racingNow,dist:DIST,rival:rival&&rival.name,youBase:_youBase,burnHeat:burnHeat,nosFlow:(P&&P.launched)?_fxNosFlow(P,true,simT-(P.react||0)):0,fxSmoke:(window.__fxYou&&window.__fxYou.smoke)||0}); /* v9021 stage2 env + v8997 speed lines/vignette pulse/hit flash, under plates */ /* v9857: env gains burnHeat/nosFlow/fxSmoke so the ambience layer reads causes too */
     // gap label
     /* v4461 canvas gap pill deleted: dash carries gap, nothing blocks far lane */

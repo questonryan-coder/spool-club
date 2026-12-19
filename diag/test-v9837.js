@@ -26,7 +26,7 @@ const PHYS=require(path.join(R,'physics.js'));
 const {CARS,MONSTERS}=new Function(fs.readFileSync(path.join(R,'cars.js'),'utf8')+';return {CARS:CARS,MONSTERS:MONSTERS};')();
 
 // --- static wiring ---
-ok('sw v9847',sw.includes('spoolclub-v9859')); /* v9856: cache version advanced (was v9855) */
+ok('sw v9847',sw.includes('spoolclub-v9860')); /* v9856: cache version advanced (was v9855) */
 ok('sw shell attract 9845',sw.includes('./attract.js?v=9858')); /* v9848 */
 ok('tree floor sequence 24px',idx.includes('#dt1,#dt2,#dt3,#dtg,#dtR{width:24px!important;height:24px!important')); /* v9850 R3 staging standard §8.1 */
 ok('tree floor stage 18px',idx.includes('#dtS1,#dtS2{width:18px!important;height:18px!important')); /* v9850 R3 */
@@ -356,7 +356,7 @@ ok('v9851: cast drawn into the race crowd at the fence/stand planes',idx.include
 ok('v9851: all six crowd mattes exist on disk',['nealon','mia','dex','queston','zeke','ricky'].every(n=>fs.existsSync(path.join(R,'art/crew-crowd/'+n+'.webp'))));
 ok('v9851: hub crew cards reframed to the founder pattern (thumb + name beside, never over the face)',fit.includes('.hub-cc img{width:62px;height:92px')&&fit.includes('.hub-cc-name{position:static')&&fit.includes('.hub-crew-cards{flex-direction:column}'));
 ok('v9851: announcer perfect call CLIMBS with the streak (1.00 natural, +0.045/step, cap 1.22; the 23:44 descent is undone — rate-down was a slow-motion effect, owner Dec 19 00:12)',voi.includes('rate:Math.min(1.22,1.0+((streak||1)-1)*0.045)')&&!voi.includes('rate:Math.max(0.78')&&!voi.includes('f0:110+Math.min(60'));
-ok('v9851: cache + changed files busted (fit, voice)',sw.includes("spoolclub-v9859")&&idx.includes('fit.js?v=9859')&&idx.includes('voice.js?v=9851')&&sw.includes('./fit.js?v=9859')&&sw.includes('./voice.js?v=9851')); /* v9853: cache token advanced with the build */
+ok('v9851: cache + changed files busted (fit, voice)',sw.includes("spoolclub-v9860")&&idx.includes('fit.js?v=9859')&&idx.includes('voice.js?v=9851')&&sw.includes('./fit.js?v=9859')&&sw.includes('./voice.js?v=9851')); /* v9853: cache token advanced with the build */
 ok('v9851: THE KEEPER redesigned — hood up, face shadowed, mask across the lower face, gold drawstrings; the gold visor is gone',qpc.includes('Q34 13 60 11')&&qpc.includes('fill="#04060c"')&&qpc.includes('fill="#1a2438"')&&qpc.includes('M55 48 L53.4 58')&&!qpc.includes('y="29.4"'));
 ok('v9851: Keeper label + counter copy untouched, prizecounter busted',qpc.includes('<span>THE KEEPER</span>')&&idx.includes('prizecounter.js?v=9856')&&sw.includes('./prizecounter.js?v=9856'));
 const qsc=fs.readFileSync(path.join(R,'screens.js'),'utf8');
@@ -393,7 +393,7 @@ ok('v9852 P2: makeHandshake ships in the node-tested PURE section',typeof PJ.mak
 })();
 ok('v9852 P2 host: welcome resend loop + RESEND WELCOME button + welcomed handler wired',qpj.includes('RESEND WELCOME')&&qpj.includes('function sendWelcome()')&&qpj.includes('ev==="welcomed"')&&qpj.includes('!hs.state().acked'));
 ok('v9852 P2 controller: persistent device id, welcomed ack, heartbeat re-hello until welcomed',qjn.includes('spool_p2_device')&&qjn.includes('broadcast("welcomed"')&&qjn.includes('!joined&&linked'));
-ok('v9852: phonejoin busted on host page, controller page, and shell (cache token since advanced)',sw.includes("spoolclub-v9859")&&idx.includes('phonejoin.js?v=9854')&&qjn.includes('phonejoin.js?v=9854')&&sw.includes('./phonejoin.js?v=9854'));
+ok('v9852: phonejoin busted on host page, controller page, and shell (cache token since advanced)',sw.includes("spoolclub-v9860")&&idx.includes('phonejoin.js?v=9854')&&qjn.includes('phonejoin.js?v=9854')&&sw.includes('./phonejoin.js?v=9854'));
 ok('v9852 KEEPER AT THE COUNTER: full-body keeper derivative referenced in the counter build',qpc.includes('art/crew-crowd/keeper-counter.webp?v=9852')&&qpc.includes('pc-keeper-img'));
 ok('v9852 KEEPER AT THE COUNTER: derivative exists on disk (counter-sized webp)',fs.existsSync(path.join(R,'art/crew-crowd/keeper-counter.webp')));
 ok('v9852 KEEPER AT THE COUNTER: he stands BEHIND the counter — counter front panel layers over the figure (z2 over z1), stage clips the rest',qpc.includes('.pc-counter-front{')&&qpc.includes('z-index:2')&&qpc.includes('.pc-keeper-img{')&&qpc.includes('z-index:1')&&qpc.includes('.pc-keeper-stage{')&&qpc.includes('overflow:hidden'));
@@ -409,7 +409,7 @@ ok('v9853 GRANDSTAND: band pre-rendered in layers (stand tile A + cast layer B w
 ok('v9853 CROWD: cast at half their v9852 on-screen height (CAST_H=0.5)',idx.includes('var CAST_H=0.5'));
 ok('v9853 CROWD: minimum spacing between repeats of a member enforced in the seeded layout',idx.includes('function _castSpacingOk(')&&idx.includes('Math.abs(q.slot-slot)<3'));
 ok('v9853 CROWD: crowns clamped inside the band — heads can never enter the HUD zone',idx.includes('dh=Math.min(dh,T.hRef*(p.f.st/1.76)*1.02,floorY-_crowdTop-B*0.05)'));
-ok('v9853 CROWD: generic mass is seated silhouettes via the shared glyph (dot tile retired)',idx.includes('function _silh(')&&idx.includes('_silh(x,cx,fy,gh,shirt,skin,rnd)')&&idx.includes('_silh(g,cx,y0+gh*0.92,gh,'));
+ok('v9853 CROWD: generic mass is seated figures via the shared painter (dot tile retired; v9860: _fig succeeds the _silh glyph)',idx.includes('function _fig(')&&idx.includes('_fig(x,cx,fy,fh,shirt,skin,gr.br*0.85,gr.sat,rnd,isStand,null)')&&idx.includes('_fig(g,cx,y0+gh*0.92,gh,'));
 ok('v9853 GRANDSTAND: race scene no longer tiles the old dot pattern into the band',!idx.includes('g.globalAlpha=.84;for(var _cx=_co-360'));
 
 /* ---- v9854: FULL P2 CLIENT (owner Dec 19, 02:05) ---- */
@@ -419,7 +419,7 @@ ok('v9854 P2 SAVE: profile is keyed to the persistent spool_p2_device identity, 
 ok('v9854 P2 SYNC: direct pick + rematch kinds are whitelisted and host-confirmed',qpj.includes('pick:1,rematch:1')&&qpj.includes('CONFIRM REMATCH')&&qpj.includes('window.__spoolP2.input(p.kind,v.effTs,p.car)'));
 ok('v9854 P2 HOST STATE: full race snapshot carries both racers, distance and rematch flag',idx.includes('dist:DIST,distLab:distLab(),rematchRequested:p2RematchRequested')&&idx.includes('pX:P?P.x:0')&&idx.includes('rX:R?R.x:0')&&idx.includes('pDoneET:P?P.doneET:-1')&&idx.includes('rDoneET:R?R.doneET:-1'));
 ok('v9854 P2 HOST INPUT: pick applies through anyCar setRival and rematch only arms a request',idx.includes('if(kind==="pick"){ return this.setRival')&&idx.includes('requestRematch:function(){ if(phase!=="done")return false'));
-ok('v9854: cache + phonejoin cache-busts advanced together',sw.includes("spoolclub-v9859")&&idx.includes('phonejoin.js?v=9854')&&qjn.includes('phonejoin.js?v=9854')&&sw.includes('./phonejoin.js?v=9854'));
+ok('v9854: cache + phonejoin cache-busts advanced together',sw.includes("spoolclub-v9860")&&idx.includes('phonejoin.js?v=9854')&&qjn.includes('phonejoin.js?v=9854')&&sw.includes('./phonejoin.js?v=9854'));
 (function(){ var ids=CARS.concat(MONSTERS.filter(function(c){return !c.secret;})).map(function(c){return c.id;});
   ok('v9854 P2 PURE: default + normalized profile carries the device identity',PJ.defaultP2Profile('dev-Z').device==='dev-Z'&&PJ.normalizeP2Profile({races:2,wins:1},'dev-Z').races===2);
   ok('v9854 P2 PURE: visual pick validation accepts roster cars and rejects parked/unknown ids',PJ.validP2Pick('r34',ids)===true&&PJ.validP2Pick('railneedle',ids)===false&&PJ.validP2Pick('not-a-car',ids)===false); /* v9855: rejection example is now railneedle — maglevneedle RETURNED (see v9855 block) */
@@ -450,7 +450,7 @@ ok('v9854: cache + phonejoin cache-busts advanced together',sw.includes("spoolcl
   ok('v9855 SCALE: returnee display scale sane under the compressed law (Needle at the 2.30 ceiling)',(()=>{var d=function(id){return PHYS.scaleOf({id:id}).disp;};return d('maglevneedle')===2.30&&Math.abs(d('machneedle')-2.264)<0.01&&Math.abs(d('sonicneedle')-2.198)<0.01&&Math.abs(d('saltreins')-1.412)<0.01&&Math.abs(d('dunereins')-1.380)<0.01&&Math.abs(d('lightningbolt')-1.196)<0.01&&Math.abs(d('ackattack')-1.196)<0.01;})());
   ok('v9855 P2 GARAGE: returnees are challenger-eligible on the P2 client, stayers are not',RET.every(function(id){return p2ids.indexOf(id)>=0;})&&STAY.every(function(id){return p2ids.indexOf(id)<0;})&&PJ.validP2Pick('maglevneedle',p2ids)===true&&PJ.validP2Pick('hydrofang',p2ids)===false);
   ok('v9855 NEEDLE FX: needleFX package wired (stage function, rocket route, maglev wheels=none, exhaust profile)',wh.includes('function needleFX()')&&wh.includes("car.id==='machneedle'||car.id==='sonicneedle'")&&wh.includes('shock-cone')&&wh.includes('"maglevneedle":{"d":"none"')&&wh.includes('"maglevneedle":[0.01,0.50]'));
-  ok('v9855: cache + cars.js cache-busts advanced together',sw.includes("spoolclub-v9859")&&idx.includes('cars.js?v=9855')&&sw.includes('./cars.js?v=9855'));
+  ok('v9855: cache + cars.js cache-busts advanced together',sw.includes("spoolclub-v9860")&&idx.includes('cars.js?v=9855')&&sw.includes('./cars.js?v=9855'));
 })();
 
 /* ---- v9856: THE POLISH PASS — Prize Counter colors + FEMTO CONES + FEMTO TICKETS (owner Dec 19, 02:02 / 02:14 / 02:15) ---- */
@@ -466,7 +466,7 @@ ok('v9854: cache + phonejoin cache-busts advanced together',sw.includes("spoolcl
   ok('v9856 CONES: femto draw shared by the lane row and the shutdown row, height from the bible via the car width law',idx.includes('function _drawCone(')&&(idx.split('_drawCone(').length-1)>=3&&idx.includes('0.71*_cpm*0.93')&&idx.includes('/4.6')&&!idx.includes('g.fillRect(_cn+3.4,_trackY+4,5.2,2.4)')&&!idx.includes('g.fillRect(_scx+3,_trackY+28,6,2.4)'));
   ok('v9856 CONES: juice foreground cone got the same fidelity (base plate, collar station) at its capped near-plane height',qju.includes('_fh=40')&&qju.includes('FEMTO')&&qju.includes('_fwT')&&qju.includes('18.2'));
   ok('v9856 BIBLE: SCALE_BIBLE records the cone (0.71 m, base 0.36) and the ticket (5.08 x 2.54 cm) beside DIMS',!!PHYS.SCALE_BIBLE&&PHYS.SCALE_BIBLE.cone.h===0.71&&PHYS.SCALE_BIBLE.cone.base===0.36&&PHYS.SCALE_BIBLE.ticket.len===0.0508&&PHYS.SCALE_BIBLE.ticket.wid===0.0254);
-  ok('v9856: cache + changed-file busts advanced together (prizecounter, juice, physics; join.html physics follows)',sw.includes("spoolclub-v9859")&&idx.includes('prizecounter.js?v=9856')&&idx.includes('juice.js?v=9858')&&idx.includes('physics.js?v=9859e')&&sw.includes('./prizecounter.js?v=9856')&&sw.includes('./juice.js?v=9858')&&sw.includes('./physics.js?v=9859ed')&&qjn2.includes('physics.js?v=9859e'));
+  ok('v9856: cache + changed-file busts advanced together (prizecounter, juice, physics; join.html physics follows)',sw.includes("spoolclub-v9860")&&idx.includes('prizecounter.js?v=9856')&&idx.includes('juice.js?v=9858')&&idx.includes('physics.js?v=9859e')&&sw.includes('./prizecounter.js?v=9856')&&sw.includes('./juice.js?v=9858')&&sw.includes('./physics.js?v=9859ed')&&qjn2.includes('physics.js?v=9859e'));
 })();
 
 /* ---- v9857: THE EFFECTS AUDIT (owner Dec 19 02:18 — "effects must change according to certain factors") ---- */
@@ -506,7 +506,7 @@ ok('v9854: cache + phonejoin cache-busts advanced together',sw.includes("spoolcl
   ok('v9857 ATTRACT: hero burnout smoke + exhaust read burnout elapsed x machine load (power-to-weight)',at.includes('_bload=Math.max(0,Math.min(1')&&at.includes('(lt-4000)/2650'));
   ok('v9857 READOUT: the frame factor surface is exposed for captures/diag (window.__effectsFX)',idx.includes('window.__effectsFX={you:window.__fxYou||null'));
   ok('v9857 UNTOUCHED: needleFX staging, Maglev exhaust profile, v9856 counter/cones/tickets',wh.includes('if(burn&&mph<1.5)')&&wh.includes("stage:'vapor'")&&idx.includes('[0.01,0.50]')&&fs.readFileSync(path.join(R,'prizecounter.js'),'utf8').includes('#ffd23f'));
-  ok('v9857: cache + changed-file busts advanced together (wheels, hazardfx, juice, attract)',sw.includes("spoolclub-v9859")&&idx.includes('wheels.js?v=9857')&&idx.includes('hazardfx.js?v=9857')&&idx.includes('juice.js?v=9858')&&idx.includes('attract.js?v=9858')&&sw.includes('./wheels.js?v=9857')&&sw.includes('./hazardfx.js?v=9857')&&sw.includes('./juice.js?v=9858')&&sw.includes('./attract.js?v=9858'));
+  ok('v9857: cache + changed-file busts advanced together (wheels, hazardfx, juice, attract)',sw.includes("spoolclub-v9860")&&idx.includes('wheels.js?v=9857')&&idx.includes('hazardfx.js?v=9857')&&idx.includes('juice.js?v=9858')&&idx.includes('attract.js?v=9858')&&sw.includes('./wheels.js?v=9857')&&sw.includes('./hazardfx.js?v=9857')&&sw.includes('./juice.js?v=9858')&&sw.includes('./attract.js?v=9858'));
 })();
 
 /* ---- v9858: THE REAL CONE, ON BRAND (owner Dec 19 11:22 — "Research cones and improve the artwork", then: cones match the game's style) ---- */
@@ -520,7 +520,7 @@ ok('v9854: cache + phonejoin cache-busts advanced together',sw.includes("spoolcl
   ok('v9858 CONE FACTS (juice): the foreground port carries the same profile, both bands and both rims at its capped 40px',jconeSeg.includes('_fcollar(0.446,0.589); _fcollar(0.661,0.875)')&&jconeSeg.includes('_fbb=_fh*0.375')&&jconeSeg.includes('_fbt=_fh*0.078')&&jconeSeg.includes('_frim(-1,')&&jconeSeg.includes('_frim(1,'));
   ok('v9858 CONE (attract): flat triangles RETIRED on both attract surfaces — the shared real-cone draw serves the foreground row and the wall-band pair',at.includes('function drawStripCone(')&&(at.split('drawStripCone(').length-1)>=3&&!at.includes('rgba(232,93,30,.85)')&&!at.includes('_cb-_ch2*0.55')&&at.includes('drawStripCone(cx2,nearBase+38,22)'));
   ok('v9858 CONE LAW HELD: height still from the bible via the car width law; SCALE_BIBLE untouched (0.71 / 0.36)',idx.includes('0.71*_cpm*0.93')&&PHYS.SCALE_BIBLE.cone.h===0.71&&PHYS.SCALE_BIBLE.cone.base===0.36);
-  ok('v9858: cache + changed-file busts advanced together (juice, attract)',sw.includes("spoolclub-v9859")&&idx.includes('juice.js?v=9858')&&idx.includes('attract.js?v=9858')&&sw.includes('./juice.js?v=9858')&&sw.includes('./attract.js?v=9858'));
+  ok('v9858: cache + changed-file busts advanced together (juice, attract)',sw.includes("spoolclub-v9860")&&idx.includes('juice.js?v=9858')&&idx.includes('attract.js?v=9858')&&sw.includes('./juice.js?v=9858')&&sw.includes('./attract.js?v=9858'));
 })();
 
 /* ---- v9859: THE WORLD ART PASS (owner Dec 19 — the environment takes the scale bible + femto art language; directive: MAX AUTHENTICITY, deviations named) ---- */
@@ -533,7 +533,7 @@ ok('v9854: cache + phonejoin cache-busts advanced together',sw.includes("spoolcl
   ok('v9859 FLOODLIGHT: tapered two-chord mast + head housing; beam in three painterly steps on the untouched _beamA law',idx.includes('var _beamSlice=function')&&idx.includes('_beamSlice(_fx,_fy,0,.34,0.10*_beamA)')&&idx.includes('0.055*_beamA')&&idx.includes('var _beamA=Math.min(1.15'));
   ok('v9859 GANTRY + TOP END: twin-chord truss posts, framed sign with lit-tube neon + amber corner marker lamps; shutdown ends in sand tint + catch net',idx.includes('twin-chord truss with diagonals')&&idx.includes('amber corner marker lamps')&&idx.includes('sand-trap tint + catch-net posts and net'));
   ok('v9859 STAND FASCIA + FENCE: stepped fascia with pinstripe replaces the flat bar; fence rails get posts',idx.includes('var _fasc=g.createLinearGradient')&&idx.includes('fence posts: the spectator fence gets its structure'));
-  ok('v9859: cache + physics busts advanced together (index, join, shell)',sw.includes("spoolclub-v9859")&&idx.includes('physics.js?v=9859e')&&sw.includes('./physics.js?v=9859ed'));
+  ok('v9859: cache + physics busts advanced together (index, join, shell)',sw.includes("spoolclub-v9860")&&idx.includes('physics.js?v=9859e')&&sw.includes('./physics.js?v=9859ed'));
 })();
 
 /* ---- v9859b: BEAT THE CREW CARD FIX (owner Dec 19, portrait phone photo — Nealon missing, Queston a different smaller format, cards at ~60% width with the pager in the dead space) ---- */
@@ -546,7 +546,7 @@ ok('v9854: cache + phonejoin cache-busts advanced together',sw.includes("spoolcl
   ok('v9859b NO KONG CARD: the announcer/Keeper is never a beatable opponent — no KONG name card in the list',!/>KONG<\/b>/.test(hb)&&!hb.includes('>KONG<'));
   ok('v9859b+c FULL WIDTH PORTRAIT: card list counter-zooms against the hub fit zoom (calc((100vw - 24px)/var(--hubz,1)); fitHub publishes --hubz) and the hub right gutter is retired (pager bottom-docked)',fit.includes('.hub-crew{width:calc((100vw - 24px)/var(--hubz,1))}')&&fit.includes('inn.style.setProperty("--hubz"')&&fit.includes('#hub-sec{padding-right:12px!important}'));
   ok('v9859b PAGER GUARD: on the hub the pager docks as a bottom bar in a reserved 64px band — usable, never over a card; the screen-page pager gutter stands down so the hub centers on the true frame',fit.includes('body:has(#hub-sec:not([hidden])) #page-pager{flex-direction:row')&&fit.includes('body:has(#hub-sec:not([hidden])) #hub-sec{padding-bottom:64px!important}')&&fit.includes('body:has(#hub-sec:not([hidden])) .screen-page{padding-right:0!important}'));
-  ok('v9859b: cache rev letter + fit bust advanced (the card fix reaches installed clients)',/spoolclub-v9859[b-z]/.test(sw)&&idx.includes('fit.js?v=9859')&&sw.includes('./fit.js?v=9859'));
+  ok('v9859b: cache rev letter + fit bust advanced (the card fix reaches installed clients)',/spoolclub-v9860/.test(sw)&&idx.includes('fit.js?v=9859')&&sw.includes('./fit.js?v=9859'));
 })();
 
 /* ---- v9859d: CAST HEIGHT CORRECTIONS + KONG'S BIBLE HEIGHT (owner Dec 19 — Queston 6'2" = 1.88, Nealon ~6' = 1.83, KONG 1.70 upright / 2.6 m span by delegation) ---- */
@@ -556,7 +556,7 @@ ok('v9854: cache + phonejoin cache-busts advanced together',sw.includes("spoolcl
   ok('v9859d KONG IN THE BIBLE: 1.70 m upright + 2.6 m arm span recorded as scale data (v9859e: entry restructured into three forms — see PASS 29)',PHYS.SCALE_BIBLE.cast.kong&&PHYS.SCALE_BIBLE.cast.kong.forms&&PHYS.SCALE_BIBLE.cast.kong.forms.silverback===1.70&&PHYS.SCALE_BIBLE.cast.kong.span===2.6);
   ok('v9859d CAST_CROWD MIRRORS THE BIBLE for the six humans; KONG is NOT a crowd figure and NOT in the crowd data',cc.includes('{n:"nealon", st:1.83}')&&cc.includes('{n:"queston",st:1.88}')&&!cc.includes('"kong"')&&!cc.includes('st:1.73')&&!cc.includes('st:1.83},\n   {n:"zeke"'));
   ok('v9859d KEEPER UNDISCLOSED: his CAST_CROWD 1.80 stays a labelled stand-in, never canon',cc.includes('{n:"keeper", st:1.80}')&&cc.includes('no canonical\n     height'));
-  ok('v9859d: cache rev letter + physics bust advanced together (rev letter rolls forward with later v9859 items)',/spoolclub-v9859[b-z]/.test(sw)&&idx.includes('physics.js?v=9859')&&sw.includes('./physics.js?v=9859'));
+  ok('v9859d: cache rev letter + physics bust advanced together (rev letter rolls forward with later v9859 items)',/spoolclub-v9860/.test(sw)&&idx.includes('physics.js?v=9859')&&sw.includes('./physics.js?v=9859'));
 })();
 
 /* ---- v9859e: KONG THREE FORMS (owner ruling Dec 19 — silverback 1.70 / human 2.03 / mix 1.90, bible-internal; EGG DISCIPLINE binding) ---- */
@@ -564,7 +564,23 @@ ok('v9854: cache + phonejoin cache-busts advanced together',sw.includes("spoolcl
   var kg=PHYS.SCALE_BIBLE.cast.kong;
   ok('v9859e THREE FORMS: silverback 1.70, human 2.03, mix 1.90 — all recorded with form labels + the 2.6 m span',kg&&kg.forms&&kg.forms.silverback===1.70&&kg.forms.human===2.03&&kg.forms.mix===1.90&&kg.span===2.6);
   ok('v9859e EGG DISCIPLINE: the human-form height leaks NOWHERE in the game surface (2.03 absent from index.html) and no surface links KONG to the Keeper',!idx.includes('2.03')&&!/keeper is kong|kong is the keeper|kong.{0,24}human form/i.test(idx));
-  ok('v9859e: cache rev e + physics bust advanced together',sw.includes("spoolclub-v9859e")&&idx.includes('physics.js?v=9859e')&&sw.includes('./physics.js?v=9859e'));
+  ok('v9859e: cache rev e + physics bust advanced together (v9860: cache rolled to v9860, physics bust stands at 9859e — physics.js untouched)',sw.includes("spoolclub-v9860")&&idx.includes('physics.js?v=9859e')&&sw.includes('./physics.js?v=9859e'));
+})();
+
+/* ---- v9860: CROWD ATTEMPT 3 — THE PEOPLE (owner queue after the v9859 world pass) ---- */
+(function(){
+  var cs=idx.slice(idx.indexOf('function _fig('),idx.indexOf('function _stripRun'));
+  ok('v9860 FIGURE PAINTER: _fig paints a person, not a glyph — stepped three-stop torso (floodlit top / heart / seat shade stops present)',cs.includes('createLinearGradient')&&cs.includes('br*1.42')&&cs.includes('br*1.03')&&cs.includes('br*0.50'));
+  ok('v9860 RIM LIGHT: the night-meet cone law on every full-detail figure — cyan left edge, magenta #ff2ea6 right edge',cs.includes('rgba(55,230,255,')&&cs.includes('rgba(255,46,166,'));
+  ok('v9860 VARIETY: hair in nine colours + trousers + a sparing club-colour shirt family (never wallpaper)',idx.includes('var CROWD_HAIR=["#17120e","#241a12","#3a2a18","#6b4a2a","#9a7a4a","#c9b083","#7d838e","#0f1418","#8e3b2f"]')&&idx.includes('var CROWD_PANTS=')&&idx.includes('var CROWD_SHIRT_HOT=["#ff2ea6","#37e6ff","#ffd23f","#ff7847"]')&&idx.includes('CROWD_SHIRT_HOT[(rnd()*CROWD_SHIRT_HOT.length)|0]'));
+  ok('v9860 HEAD CRAFT: six head styles ride the seeded stream (hair mass, cap + brim, bun, ponytail, hood behind the head, bald shine)',cs.includes('hs===2')&&cs.includes('hs===3')&&cs.includes('hs===4')&&cs.includes('hs===5')&&cs.includes('cap + brim'));
+  ok('v9860 MASS GROWS UP: figures at 0.80 of the tier reference (was 0.68) with per-figure height jitter, packed at 0.56 step',idx.includes('var gh=0.80*T.hRef, step=gh*0.56')&&idx.includes('fh=gh*(0.92+rnd()*0.16)'));
+  ok('v9860 STANDING FANS IN THE BAKE: back two tiers carry standers, crowns capped inside the band (fy-5) exactly like the cast clamp',idx.includes('isStand=(r<2)&&rnd()<0.07')&&idx.includes('fh=Math.min(fh*1.38,fy-5)'));
+  ok('v9860 REACTION LAYER: standing-fan sprites baked once (_reactFans/_reactCache) and drawn per frame from the crowd section',idx.includes('function _reactFans()')&&idx.includes('_reactCache={list:list,slots:slots')&&idx.includes('function _drawCrowdReact('));
+  ok('v9860 EXCITEMENT WIRING: the fans\' motion is the factor itself — react = clamp((_excite-0.30)/0.70), bounce and sway amplitudes proportional to react, still at idle',idx.includes('((excite||0.25)-0.30)/0.70')&&idx.includes('Math.abs(Math.sin(tsec*s.sp+s.ph))*7*react')&&idx.includes('*1.6*react')&&idx.includes('_drawCrowdReact(g,W,H,tallScene,_crowdTop,_barY,px,tsec,_excite)'));
+  ok('v9860 FACTOR READOUT: the frame exports the live crowd reaction (crowdR beside excite) for captures/diag',idx.includes('window.__crowdReact=+react.toFixed(3)')&&idx.includes('crowdR:window.__crowdReact||0'));
+  ok('v9860 LAWS HELD: cast spacing law untouched (no repeat within previous 2 placements or 3 slots on a tier), seat-back strips still eat the fans\' shins, KONG is not a crowd figure in any layer',idx.includes('Math.abs(q.slot-slot)<3')&&idx.includes('i>=placed.length-2')&&idx.includes('_stripRun(g,sx-dw*0.42,dw*0.84,T.strip,T.floor)')&&!idx.slice(idx.indexOf('var CAST_CROWD=['),idx.indexOf('CAST_CROWD.forEach')).includes('"kong"'));
+  ok('v9860: cache rev advanced to spoolclub-v9860 (index + sw only; physics bust stands at 9859e)',sw.includes("spoolclub-v9860")&&idx.includes('physics.js?v=9859e'));
 })();
 
 console.log(p+'/'+(p+f));process.exit(f?1:0);

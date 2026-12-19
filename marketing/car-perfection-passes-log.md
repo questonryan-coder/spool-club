@@ -1347,3 +1347,64 @@ PASS 27b (v9859c, Dec 19, 2026 — width correction to PASS 27, same ruling): th
 PASS 28 (v9859d, Dec 19, 2026 — owner corrections, own commit): CAST HEIGHTS. Queston is 6 ft 2 in = 1.88 m (owner-stated; the bible's 1.83 was WRONG) and Nealon is about 6 ft = 1.83 m (the bible's 1.73 was WRONG). Updated everywhere the heights live in code: physics.js SCALE_BIBLE gained a cast section (the bible source: queston 1.88, nealon 1.83, mia 1.68, dex 1.76, zeke 1.78, ricky 1.80); index.html CAST_CROWD mirrors it for the crowd renderer; the four diag/ scale-poster scripts carry the corrected table (KEEPER_M is a computed mean and follows automatically). KONG'S BIBLE HEIGHT SET (owner delegation, Dec 19): 1.70 m upright, 2.6 m arm span — recorded in SCALE_BIBLE.cast as scale data only. He is NOT in CAST_CROWD, NOT a crowd figure, NOT a menu card (announcer/Keeper canon stands), and the Keeper's height stays undisclosed (the CAST_CROWD 1.80 remains a labelled stand-in). physics.js treeH 1.83 is the PortaTree christmas tree — a different 1.83, untouched. OWED A RESTAGE (exported PNGs stating the old heights; not rebuilt in this build): marketing/store-media/scale-poster-all-landscape.png + scale-poster-all-portrait.png, scale-poster-actual-tracks-landscape.png + scale-poster-actual-tracks-portrait.png, scale-poster-tracks-landscape.png + scale-poster-tracks-portrait.png, marketing/proof-v9851/03-scale-comparison.png, 04-scale-comparison-fullbody.png, 05-cast-lineup-fullbody.png, marketing/proof-v9857/cone-next-to-queston-scale.png. Cache rev spoolclub-v9859d, physics busted ?v=9859d. Diag 314/314 (PASS 28, +5 assertions; the v9851 stature assertion updated to the corrected table).
 
 PASS 29 (v9859e, Dec 19, 2026 — owner ruling, own commit): KONG THREE FORMS. The bible entry is now forms:{silverback 1.70, human 2.03, mix 1.90} + span 2.6 in SCALE_BIBLE.cast. EGG DISCIPLINE recorded in the entry and enforced by diag: no in-game surface states or hints at any KONG/Keeper connection (the human-form height 2.03 appears nowhere in index.html — asserted), and the Keeper's in-game height stays 'undisclosed' (CAST_CROWD 1.80 stand-in unchanged). The entry renders nowhere; it is scale data for bible consumers only. Cache rev spoolclub-v9859e, physics ?v=9859e. Diag 317/317 (PASS 29, +3 assertions; PASS 28's KONG assertion updated to the forms shape).
+
+PASS 30 (v9860, Dec 19, 2026): CROWD ATTEMPT 3 — THE PEOPLE. Owner queue
+(after the v9859 world pass): the v9853/v9859 stand was real architecture
+populated by a dotted silhouette strip — flat ellipse torsos and bare disc
+heads reading as confetti at race distance — and the v9857 excitement
+factor moved only the phone lights, never a body. Attempt 3 keeps every
+v9853 law (four tiers, cast spacing law, crown clamps, per-seed bake,
+Keeper egg, KONG never a crowd figure) and replaces the glyph. THE
+PAINTER: _silh is retired; _fig paints each mass figure as a PERSON in
+the game's stepped painterly language — three-stop torso (floodlit
+shoulder plane / heart / seat shade, the tier grade applied per stop),
+the night-meet rim light (cyan down the left silhouette, magenta
+#ff2ea6 down the right — the v9858 cone law), a real head (lit crown,
+shaded jaw) under hair in nine colours and six styles (hair mass, cap +
+brim, bun, ponytail, hood behind the head, bald shine), posture and
+prop variety from the seeded stream (arms down / one up / both up /
+phone glow / held sign), trouser laps for the seated. Palettes widen:
+20 shirt families + a sparing club-colour family (pink/cyan/gold/ember
+at a 10% roll — seasoning, never wallpaper). Figures grow from 0.68 to
+0.80 of the tier reference with per-figure height jitter, and the two
+back tiers carry ~7% STANDING fans with crowns capped inside the band
+(fy-5, the cast clamp's own rule). THE REACTION LAYER: _drawCrowdReact
+bakes 12 standing-fan sprites once (_reactFans) and draws ~14 per frame
+at seeded front-tier slots, scrolling with the cast layer at 5.2 u/m;
+their bounce and sway amplitudes are proportional to react =
+clamp((_excite-0.30)/0.70) — the same v9857 factor the lights rode — so
+at staging idle they stand still in the mass and at the launch they
+jump. Factor proof from the capture run's own readouts: idle
+excite 0.25 / crowdR 0; launch excite 1 / crowdR 1. Each fan's shins
+are eaten by its tier's seat-back strip, drawn over it exactly as the
+cast layer does. The concept-stand tile (cvCrowdPattern) inherits _fig
+at its small-row detail gate. Per-frame cost stays flat (~14
+drawImages + 14 strip segments over the baked layers); the richer tile
+is a one-time bake per size. GATES: diag 328/328 (11 new v9860
+assertions: painter stops, rim tokens, palettes, head styles, mass
+scale/jitter, standing-fan clamp, reaction bake + wiring formula,
+factor readout, laws-held incl. spacing + no-KONG; the v9853 glyph
+assertion updated to _fig; cache pins advanced to v9860, physics bust
+stands at 9859e — physics.js untouched this pass). Survival: run 1
+25/26 (one death, identity cut off in the tailed output), run 2 25/26
+(Announcer single-voice REAL clock — the documented load flake; its
+own invariant maxSim=1 HELD, VM load ~9.6), run 3 26/26 ALL ALIVE,
+exit 0. PROOF: marketing/proof-v9860/ — local captures of the
+byte-identical build, zero page errors: race-frame-full.png (staging,
+race-fs), grandstand-close-crop.png (the band at 2x device pixels:
+heads, hair, shirt families and cast read as people), 
+launch-excitement-frame.png (taken while crowdR read 1), plus
+race-frame-portrait.png (390px phone frame — band clean, no crown
+violations). Player-eye 8/10: the crowd finally reads as a crowd of
+people and it MOVES when the race gives it a reason. Named weaknesses:
+(1) the mass is still vector-stylized beside photographic cars and
+cast — at the band's ~52px front-tier height, heads/hair/colour carry
+the read and faces are (rightly) absent; (2) the rim light whispers at
+gameplay size, same caveat as the v9858 cones — geometry and colour
+do the work; (3) the reaction fans' jump is a motion proof — a still
+frame shows them standing, the crowdR readout is the wiring evidence;
+(4) the v5757 phone-light/light-stick dot overlays still sprinkle over
+the band (they ride the same factor; not this pass's scope); (5) the
+tile bake is heavier per figure (~20 path ops + a gradient each) —
+one-time per size, but a low-end phone's first-frame bake is unproven,
+as is real-device fps generally.
