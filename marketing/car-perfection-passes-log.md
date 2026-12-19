@@ -472,3 +472,103 @@ FIXED (sfx.js + index.html + arcade-pack.js):
   restyle (independent); real two-device P2 test (still genuinely
   owed, unchanged). Owner's eye on the proof captures is the final
   gate before "live" is said to him.
+
+## PASS 13 — SHIP ✅ (v9846, Dec 18, 2026 — SCALE: the Compressed Truth pass; spec: marketing/scale-standard-plan-2026-12-18.md; ground truth: marketing/vehicle-dimensions-research-2026-12-18.md)
+
+- ROUND 1 — GROUND TRUTH TABLE (Step 0, was owed): the research file
+  now carries the sourced dimensions table for the ACTIVE 84 as its
+  main body (50 real cars = manufacturer-published factory specs;
+  34 Monsters = class-true anchors per row — fiction shells on real
+  cars carry the real shell's figures; everything else labeled
+  class-true estimate) + the derived game-scale table (disp old→new,
+  sprite aspect, trim, race H old→new, trueH, error after, parade
+  H×W, showroom fraction) + the parked-12 table; the original
+  drag-strip tally preserved below as Addendum A. Sprite aspects
+  measured by PIL alpha-bbox on the shipped art; parity vs the scale
+  audit's drawn heights within 1 unit on all 7 spot checks.
+- ROUND 2 — RACE WIDTH RETUNE (physics.js scaleOf): giant exponent
+  0.42→0.50, ceiling 1.95→2.30. Only four ACTIVE machines move:
+  nitroqueen/nitromonster 1.654→1.720, stackrig 1.682→1.754,
+  chromerig 1.715→1.795 (needles/trains/boats/chariots are parked).
+  Heartland (≤6.2 m) behavior byte-identical. Kart-vs-rig drawn
+  width ratio 3.94→4.35.
+- ROUND 3 — HEIGHT TRIMS (index.html SCALE_TRIM, 18 cars): trim =
+  clamp(realAsp/spriteAsp, 0.78, 1.30), applied only where post-cap
+  height error was ≥12%, in BOTH race geometry paths (_drawSide and
+  the wheels-composed _sideGeom) so staging, racing and the P2
+  mirror agree. Post-pass: only 2 of 84 cars outside ±15% height
+  error (was 17) — lumentrail −16% and stoolracer −34%, both
+  clamp-limited and documented (stoolracer's full fix is the art
+  queue, per the plan's own routing).
+- ROUND 4 — CLASS-AWARE HEIGHT CAP: 0.62 for tall (H≥1.9 m) OR bike
+  class, else 0.46 — the four bikes leave the sedan squash (bandit
+  drawn dh/dw 0.46→0.534, its true proportion). Monster trucks sit
+  AT the tall cap (0.620 measured) and tower 2.16× over a Supra.
+- ROUND 5 — SHOWROOM FORMULA (showroom.js): side width fraction
+  0.94 × min(1, disp^0.7) (front 0.86×, rear 0.88× same factor) —
+  the turntable finally scales with the machine: kart 0.51 of stage,
+  heartland car 0.94, monster truck separates by height (0.71 vs
+  0.42 of stage height).
+- ROUND 6 — SHOWROOM SPEC LINE: real dimensions on every spec line
+  via scaleOf → "· L m long · H m tall" (R34: "4.60 m long ·
+  1.36 m tall"; kart: "1.90 m long · 0.65 m tall").
+- ROUND 7 — PARADE SIZING (arcade-pack.js): the owner's named
+  complaint (random 38–48px heights, monster trucks smallest) is
+  dead. Hpx = clamp(24, 62, 40×(H/1.28)^0.55) from REAL height:
+  crushking/mudking 62px, supra 40px, superkart 28px; widths follow
+  each sprite's own aspect, so the Top Fuel is the parade's longest
+  machine (~200px) and the kart (92px) is now NARROWER than the
+  truck (125px) — the inversion is gone.
+- ROUND 8 — PARADE GROUND LINE: bottom fixed at 12px for every car
+  (was bottom:0 with a per-car 0–14px random lift), height jitter
+  deleted (duration jitter kept), entry offset −190px→−360px so the
+  longest machines enter fully off-screen. Census-verified: a car
+  never changes size between appearances.
+- ROUND 9 — ORBITAL PILOT RESTYLE: art/crew/orbital-pilot.webp
+  replaced with the approved neon-arcade restyle candidate
+  (1024×1024 webp q86, 171,798 B) — the character audit's one style
+  FAIL (photoreal astronaut) is closed; trailer.html bust updated.
+- ROUND 10 — VERIFICATION MATRIX + SHIP:
+  - diag/test-v9837.js: 135/135 ALL PASS (12 new v9846 assertions:
+    SW version, 9846 busts, giant retune, kart floor, SCALE_TRIM
+    coverage of the four named offenders, bike cap, showroom
+    formula + dims line, parade formula/ground/entry).
+  - marketing/.tools/capture-scale-v9846.js (new): ALL CLEAN —
+    draw-call measurements on 7 staged matchups match the derived
+    table to 3 decimals (kart-vs-rig 4.35, bike uncapped 0.534,
+    Top Fuel flat 0.144, formula 93 UNDER sedan 126, stool 0.410);
+    portrait staging fits the rig (disp 1.795, no portrait ceiling
+    needed); showroom sweep portrait (kart 0.51 / R34 0.94 / truck
+    height-separates); FULL parade census 84/84 — every car's live
+    lane height equals the formula, no size changes; driven race at
+    speed with wheels hidden (blur discs + smoke). 0 page errors.
+    Proof: marketing/proof-v9846/.
+  - Regression: capture-v9840 ALL CLEAN; capture-poster-v9844 ALL
+    CLEAN; capture-characters-v9845 ALL CLEAN; smoke-voice-v9845
+    ALL CLEAN; test-physics-v131 36/4 and test-all-cars-render 6/1 —
+    identical to the v9843-recorded baseline (pre-existing stale
+    assertions only). v9845's wins untouched: characters, Standard
+    Run, bubbles, poster, dance, wheel law, parked roster.
+  - SHIP: commit d11356d8 on branch v9845-characters, pushed to
+    origin/master. SW CACHE spoolclub-v9846; busts at ?v=9846 for
+    physics/showroom/arcade-pack in index + SHELL; trailer pilot
+    bust ?v=9846.
+  - LIVE VERIFIED (Dec 18, 2026 ~17:0x MST): all 7 changed files
+    byte-identical on spoolclubcars.com (sha256 match: index.html,
+    physics.js, showroom.js, arcade-pack.js, sw.js, trailer.html,
+    art/crew/orbital-pilot.webp) via curl -L.
+  - ITCH: spool-club-itch-v9846.zip built from the v9845 entry
+    manifest (602 entries; 70,029,951 B; all 6 payload files
+    byte-verified inside). Staged in ~/workspace/spool-club/marketing/
+    for the cloud-browser upload — NOT uploaded by this pass.
+- HONEST RESIDUALS (documented, not hidden): boxed trio (supra +17%,
+  r35 +8%, jeskov4e −13% live drawn-height error) is pre-existing
+  SPRITE_BOX geometry from v4197 — the race renderer scales by box
+  aspect, the table by alpha-bbox; a box re-measure for the trio is
+  the queued follow-up (noted in the research doc). Micro height
+  inversions ≤2.8 units between near-equal heartland cars sit inside
+  the ±10–15% tolerance. Stool Racer's silhouette still wants the
+  art queue. Player-eye score for SCALE specifically: 9/10 — order
+  is now true everywhere a car is drawn; the last point is the
+  stoolracer's art and the boxed trio's boxes, both art-side, not
+  scale-law. Owner's eye on the proof captures is the final gate.
