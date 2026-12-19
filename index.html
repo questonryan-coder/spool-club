@@ -1710,7 +1710,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
 </div>
 <script src="logo.js?v=6861"></script>
 <script src="cars.js?v=9855"></script>
-<script src="physics.js?v=9856"></script><script src="wheels.js?v=9857"></script><script src="hazardfx.js?v=9857"></script><script src="juice.js?v=9857"></script>
+<script src="physics.js?v=9856"></script><script src="wheels.js?v=9857"></script><script src="hazardfx.js?v=9857"></script><script src="juice.js?v=9858"></script>
 <script src="arcade.js?v=9840"></script>
 <script>
 (function(){
@@ -3366,17 +3366,57 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     var _fzCx=W*(tallScene?0.44:0.36),_fzW=tallScene?Math.min(W*.60,300):Math.min(W*.40,380,H*1.02),_fzGap=Math.max(6,Math.min(12,W/72)),_fzRiv=_fzCx+Math.max(-W*.52,Math.min(W*.58,(rx-px)*_fzGap)); /* v4293 flame zones: mask lane dash under flame, never drawn through it */
     function _dashClear(_x,_w,_cx){return _x+_w<_cx-_fzW*1.02||_x>_cx-_fzW*0.30;} /* v4293 dash masked near flame */
     for(var _dx=_dashOff-92;_dx<W+92;_dx+=92){if(_dashClear(_dx,46,_fzRiv))g.fillRect(_dx,_midY+9,46,3);if(_dashClear(_dx+30,52,_fzCx))g.fillRect(_dx+30,H-7,52,3);}
-    /* v9856 FEMTO CONES (owner Dec 19, 02:14): the strip cone is in the scale bible at 0.71 m tall, base 0.36 m (28in standard — physics.js SCALE_BIBLE), the smallest standing object in the game. It is drawn at TRUE scale here: px-per-metre from the car width law (_baseW/4.6, the same formula as _bw3 above) at the far-shoulder plane the cones stand on (0.93, the far-lane perspective factor). The old v228 cones were 12px — about 0.3 m, half size. Moulded body, reflective collar at its real station (39-60% from the top), square base plate, soft shadow. Spacing (170px) and parallax (px*13) are UNCHANGED — only size and fidelity moved. */
+    /* v9856 FEMTO CONES (owner Dec 19, 02:14): the strip cone is in the scale bible at 0.71 m tall, base 0.36 m (28in standard — physics.js SCALE_BIBLE), the smallest standing object in the game. It is drawn at TRUE scale here: px-per-metre from the car width law (_baseW/4.6, the same formula as _bw3 above) at the far-shoulder plane the cones stand on (0.93, the far-lane perspective factor). The old v228 cones were 12px — about 0.3 m, half size. Moulded body, square base plate, soft shadow. Spacing (170px) and parallax (px*13) are UNCHANGED — only size and fidelity moved. v9858: the single collar became the two MUTCD night bands at their real stations and the silhouette/proportions went true-cone — see _drawCone. */
     var _cpm=(tallScene?Math.min(W*.60,300):Math.min(W*.40,380,H*1.02))/4.6,_coneH=Math.max(10,Math.round(0.71*_cpm*0.93));
-    function _drawCone(_cx,_gy){var _h=_coneH,_bw=_h*0.507,_bh=Math.max(1.6,_h*0.055),_bb=_h*0.394,_bt=_h*0.21,_y0=_gy-_bh*0.4,_y1=_gy-_h;
-     g.fillStyle="rgba(0,0,0,.45)";g.beginPath();g.ellipse(_cx,_gy+1,_bw*0.62,Math.max(1.6,_h*0.07),0,0,7);g.fill();
-     var _bg=g.createLinearGradient(_cx-_bw/2,0,_cx+_bw/2,0);_bg.addColorStop(0,"#7e2f04");_bg.addColorStop(.5,"#e85d10");_bg.addColorStop(1,"#7e2f04");g.fillStyle=_bg;
-     g.fillRect(_cx-_bw/2,_gy-_bh,_bw,_bh);g.fillStyle="rgba(255,214,150,.5)";g.fillRect(_cx-_bw/2,_gy-_bh,_bw,Math.max(1,_bh*0.4));
-     var _cg=g.createLinearGradient(_cx-_bb/2,0,_cx+_bb/2,0);_cg.addColorStop(0,"#8a3405");_cg.addColorStop(.22,"#c94f08");_cg.addColorStop(.45,"#ff8a2a");_cg.addColorStop(.58,"#ffb066");_cg.addColorStop(.8,"#f06a12");_cg.addColorStop(1,"#8a3405");g.fillStyle=_cg;
-     g.beginPath();g.moveTo(_cx-_bb/2,_y0);g.lineTo(_cx+_bb/2,_y0);g.lineTo(_cx+_bt/2,_y1+_h*0.03);g.quadraticCurveTo(_cx+_bt/2,_y1,_cx+_bt*0.28,_y1);g.lineTo(_cx-_bt*0.28,_y1);g.quadraticCurveTo(_cx-_bt/2,_y1,_cx-_bt/2,_y1+_h*0.03);g.closePath();g.fill();
-     var _wB=_bb+(_bt-_bb)*0.40,_wT=_bb+(_bt-_bb)*0.61,_bB=_gy-_h*0.40,_bT=_gy-_h*0.61,_rg=g.createLinearGradient(0,_bT,0,_bB);_rg.addColorStop(0,"rgba(255,255,255,.96)");_rg.addColorStop(1,"rgba(205,216,230,.88)");g.fillStyle=_rg;
-     g.beginPath();g.moveTo(_cx-_wB/2,_bB);g.lineTo(_cx+_wB/2,_bB);g.lineTo(_cx+_wT/2,_bT);g.lineTo(_cx-_wT/2,_bT);g.closePath();g.fill();
-     g.fillStyle="rgba(90,40,0,.30)";g.fillRect(_cx-_wT/2,_bT,_wT,Math.max(.7,_h*0.016));g.fillRect(_cx-_wB/2,_bB-Math.max(.7,_h*0.016),_wB,Math.max(.7,_h*0.016));}
+    function _drawCone(_cx,_gy){var _h=_coneH,_bw=_h*0.507,_bh=Math.max(1.6,_h*0.055),_bb=_h*0.375,_bt=_h*0.078,_y0=_gy-_bh*0.4,_y1=_gy-_h,_hb=_y0-_y1;
+     /* v9858 REAL-CONE REBUILD (owner Dec 19: research cones, improve the
+        art, keep it ON BRAND). Facts (MUTCD 6K.03 + maker spec sheets):
+        a real 28in cone's body foot is 10.5in wide and its top only
+        ~2.2in (the old _bt=0.21h cap was nearly 6in — a lampshade, not a
+        cone); night retroreflectorization is TWO bands — a 6in band
+        3-4in below the top plus a 4in band ~2in under it (fractions of
+        total height from the ground: .661-.875 and .446-.589). Profile:
+        gentle convex taper, fillet flare into the base, rounded shoulder,
+        hollow top. Rendering is the game's own language, NOT clip-art:
+        stepped painterly stops, floodlit heart #ff8a2a, and the night-meet
+        rims the cast and cars carry — cyan down the left silhouette,
+        magenta #ff2ea6 down the right, deep shadow between. */
+     function _hw(f){var w=_bt/2+(_bb/2-_bt/2)*Math.pow(1-f,1.18);if(f<0.10)w*=1+0.09*(1-f/0.10);return w;}
+     function _hwF(F){return _hw(Math.max(0,Math.min(1,(F*_h-_bh*0.4)/_hb)));}
+     function _bodyPath(){g.beginPath();var fs=[0,.07,.16,.28,.42,.56,.70,.82,.91,.97],i,f;
+       for(i=0;i<fs.length;i++){f=fs[i];if(i===0)g.moveTo(_cx+_hw(f),_y0-f*_hb);else g.lineTo(_cx+_hw(f),_y0-f*_hb);}
+       g.quadraticCurveTo(_cx,_y1-_h*0.030,_cx-_hw(1),_y1);
+       for(i=fs.length-1;i>=0;i--){f=fs[i];g.lineTo(_cx-_hw(f),_y0-f*_hb);}
+       g.closePath();}
+     g.fillStyle="rgba(0,0,0,.42)";g.beginPath();g.ellipse(_cx,_gy+1,_bw*0.56,Math.max(1.5,_h*0.06),0,0,7);g.fill();
+     g.fillStyle="rgba(0,0,0,.30)";g.beginPath();g.ellipse(_cx,_gy+1,_bw*0.36,Math.max(1,_h*0.038),0,0,7);g.fill();
+     var _bg=g.createLinearGradient(0,_gy-_bh,0,_gy);_bg.addColorStop(0,"#f06a12");_bg.addColorStop(.3,"#e85d10");_bg.addColorStop(.72,"#b44408");_bg.addColorStop(1,"#571d02");g.fillStyle=_bg;
+     g.fillRect(_cx-_bw/2,_gy-_bh,_bw,_bh);g.fillStyle="rgba(255,214,150,.42)";g.fillRect(_cx-_bw/2,_gy-_bh,_bw,Math.max(1,_bh*0.36));
+     g.fillStyle="rgba(40,12,0,.45)";g.fillRect(_cx-_bw/2,_gy-Math.max(1,_bh*0.22),_bw,Math.max(1,_bh*0.22));
+     if(_h>=18){g.fillStyle="rgba(55,230,255,.38)";g.fillRect(_cx-_bw/2,_gy-_bh,Math.max(1,_h*0.018),_bh);g.fillStyle="rgba(255,46,166,.38)";g.fillRect(_cx+_bw/2-Math.max(1,_h*0.018),_gy-_bh,Math.max(1,_h*0.018),_bh);}
+     g.fillStyle="rgba(30,8,0,.35)";g.beginPath();g.ellipse(_cx,_gy-_bh+1,_bb*0.60,Math.max(1,_bh*0.55),0,0,7);g.fill();
+     var _cg=g.createLinearGradient(_cx-_bb/2,0,_cx+_bb/2,0);
+     _cg.addColorStop(0,"#571d02");_cg.addColorStop(.14,"#8a3405");_cg.addColorStop(.145,"#a63c06");_cg.addColorStop(.29,"#d64f08");_cg.addColorStop(.295,"#e85d10");_cg.addColorStop(.44,"#ff8a2a");_cg.addColorStop(.52,"#ffb066");_cg.addColorStop(.60,"#ff8a2a");_cg.addColorStop(.74,"#e85d10");_cg.addColorStop(.88,"#a63c06");_cg.addColorStop(1,"#571d02");
+     _bodyPath();g.fillStyle=_cg;g.fill();
+     g.save();_bodyPath();g.clip();
+     var _sg=g.createLinearGradient(_cx-_bb*0.30,0,_cx+_bb*0.02,0);_sg.addColorStop(0,"rgba(255,220,170,0)");_sg.addColorStop(.55,"rgba(255,220,170,.20)");_sg.addColorStop(1,"rgba(255,220,170,0)");g.fillStyle=_sg;g.fillRect(_cx-_bb*0.30,_y1,_bb*0.34,_hb);
+     var _dg=g.createLinearGradient(_cx+_bb*0.08,0,_cx+_bb/2,0);_dg.addColorStop(0,"rgba(60,15,0,0)");_dg.addColorStop(1,"rgba(60,15,0,.30)");g.fillStyle=_dg;g.fillRect(_cx+_bb*0.08,_y1,_bb*0.44,_hb);
+     if(_h>=18){g.fillStyle="rgba(70,25,0,.20)";g.fillRect(_cx,_y1,Math.max(.7,_h*0.014),_hb);g.fillStyle="rgba(255,200,150,.10)";g.fillRect(_cx-Math.max(.7,_h*0.014),_y1,Math.max(.7,_h*0.014),_hb);}
+     g.restore();
+     function _collar(F0,F1){var yT=_gy-F1*_h,yB=_gy-F0*_h;
+       g.fillStyle="rgba(70,25,0,.22)";g.beginPath();g.moveTo(_cx-_hwF(F0),yB);g.lineTo(_cx+_hwF(F0),yB);g.lineTo(_cx+_hwF(F0),yB+_h*0.028);g.lineTo(_cx-_hwF(F0),yB+_h*0.028);g.closePath();g.fill();
+       var rg=g.createLinearGradient(0,yT,0,yB);rg.addColorStop(0,"#ffffff");rg.addColorStop(.38,"#f2f6fa");rg.addColorStop(.42,"#d7e1ec");rg.addColorStop(.8,"#bfcddd");rg.addColorStop(1,"#93a7bc");
+       g.beginPath();g.moveTo(_cx-_hwF(F0),yB);g.lineTo(_cx+_hwF(F0),yB);g.lineTo(_cx+_hwF(F1),yT);g.lineTo(_cx-_hwF(F1),yT);g.closePath();g.fillStyle=rg;g.fill();
+       if(_h>=20){g.save();g.beginPath();g.moveTo(_cx-_hwF(F0),yB);g.lineTo(_cx+_hwF(F0),yB);g.lineTo(_cx+_hwF(F1),yT);g.lineTo(_cx-_hwF(F1),yT);g.closePath();g.clip();
+        for(var fi=0;fi<6;fi++){g.fillStyle=fi===0?"rgba(55,230,255,.13)":(fi===5?"rgba(255,46,166,.11)":(fi%2?"rgba(255,255,255,.10)":"rgba(140,160,185,.10)"));g.fillRect(_cx-_hwF(F0)+_hwF(F0)*2*(fi/6),yT,_hwF(F0)*2/6,yB-yT);}
+        g.restore();}
+       g.fillStyle="rgba(90,40,0,.30)";g.fillRect(_cx-_hwF(F1),yT,_hwF(F1)*2,Math.max(.7,_h*0.014));g.fillRect(_cx-_hwF(F0),yB-Math.max(.7,_h*0.014),_hwF(F0)*2,Math.max(.7,_h*0.014));}
+     _collar(0.446,0.589);_collar(0.661,0.875);
+     function _rim(side,colA,colB){for(var pi=0;pi<2;pi++){g.strokeStyle=pi?colB:colA;g.lineWidth=Math.max(.8,_h*(pi?0.016:0.034));g.beginPath();var fs2=[0.02,.16,.32,.48,.64,.80,.93],i2,f2;for(i2=0;i2<fs2.length;i2++){f2=fs2[i2];var x2=_cx+side*_hw(f2),y2=_y0-f2*_hb;i2===0?g.moveTo(x2,y2):g.lineTo(x2,y2);}g.stroke();}}
+     _rim(-1,"rgba(55,230,255,.16)","rgba(55,230,255,.5)");_rim(1,"rgba(255,46,166,.16)","rgba(255,46,166,.5)");
+     g.fillStyle="#1d0a02";g.beginPath();g.ellipse(_cx,_y1+_h*0.004,_bt*0.60,Math.max(.9,_h*0.015),0,0,7);g.fill();
+     g.strokeStyle="rgba(255,196,140,.55)";g.lineWidth=Math.max(.7,_h*0.014);g.beginPath();g.ellipse(_cx,_y1+_h*0.004,_bt*0.60,Math.max(.9,_h*0.015),0,Math.PI*1.02,Math.PI*1.48);g.stroke();
+     g.strokeStyle="rgba(255,46,166,.45)";g.beginPath();g.ellipse(_cx,_y1+_h*0.004,_bt*0.60,Math.max(.9,_h*0.015),0,Math.PI*1.55,Math.PI*1.95);g.stroke();}
     /* cones outside lanes (v228 row, femto redraw) */ var _co2=-((px*13)%170);for(var _cn=_co2-170;_cn<W+170;_cn+=170){_drawCone(_cn+6,_trackY+10);}
     if(!REDUCED&&mph>18){var _sf9857=Math.max(0,Math.min(1,(mph-18)/150));g.lineWidth=mph>70?2.6:1.8;for(var _st=0,_stN=8+Math.round(14*_sf9857);_st<_stN;_st++) /* v227 arcade speed lines */ /* v9857: count and alpha now scale continuously with speed (were a fixed 22 lines at two fixed alphas) */{var _sy=_trackY+((_st*53+tsec*(180+mph*4))%(H-_trackY));var _sx2=W-((_st*173+tsec*(420+mph*9))%(W+220));var _slg=g.createLinearGradient(_sx2,0,_sx2+46+mph*.9,0);_slg.addColorStop(0,"rgba(255,255,255,0)");_slg.addColorStop(1,mph>70?"rgba(255,210,90,"+(0.14+0.24*_sf9857).toFixed(3)+")":"rgba(140,210,255,"+(0.10+0.19*_sf9857).toFixed(3)+")");g.strokeStyle=_slg;_lineClearOfCars(_sy,_sx2,_sx2+46+mph*.9); /* v6669 speed lines masked off cars/wheel discs */}}
     // camera: player anchored, gap in real lengths (4.6m) readable
@@ -5602,7 +5642,7 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="ledger.js?v=9848"></script>
 <script src="prizecounter.js?v=9856"></script>
 <script src="leaderboard.js?v=7461"></script>
-<script src="attract.js?v=9857"></script>
+<script src="attract.js?v=9858"></script>
 <script src="polish.js?v=9848"></script>
 <script src="racefs.js?v=9848"></script>
 <script src="xbox.js?v=9848"></script>

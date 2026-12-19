@@ -701,10 +701,53 @@ function drawStrip(W,H,land,scroll,roadTop,roadBot){
   if(!REDUCED){ var off=(scroll*1.4)%92;
     ctx.fillStyle="rgba(190,205,228,.5)";
     for(var px=-off;px<W+92;px+=92)ctx.fillRect(px,nearBase+12,7,26);
-    ctx.fillStyle="rgba(232,93,30,.85)";
-    for(var cx2=-((scroll*1.4+46)%184);cx2<W+184;cx2+=184){
-      ctx.beginPath();ctx.moveTo(cx2,nearBase+16);ctx.lineTo(cx2+9,nearBase+38);ctx.lineTo(cx2-9,nearBase+38);ctx.closePath();ctx.fill(); } }
+    for(var cx2=-((scroll*1.4+46)%184);cx2<W+184;cx2+=184) drawStripCone(cx2,nearBase+38,22); /* v9858: real cone art (was flat triangles) — same scroll, spacing and footprint height */ }
   return {farBase:farBase,nearBase:nearBase};
+}
+/* v9858: the strip cone in attract — ported 1:1 from index.html
+   _drawCone (which replaced the flat triangles that stood here):
+   true-cone profile (10.5in foot, 2.2in top on a 28in body), the two
+   MUTCD 6K.03 night bands (.446-.589 + .661-.875 of height), stepped
+   painterly floodlit shading, cyan-left / magenta-right night-meet
+   rims, bevelled base plate, hollow top. Same art as the race view. */
+function drawStripCone(cx,gy,h){
+  var bw=h*0.507,bh=Math.max(1.6,h*0.055),bb=h*0.375,bt=h*0.078,y0=gy-bh*0.4,y1=gy-h,hb=y0-y1;
+  function hw(f){var w=bt/2+(bb/2-bt/2)*Math.pow(1-f,1.18);if(f<0.10)w*=1+0.09*(1-f/0.10);return w;}
+  function hwF(F){return hw(Math.max(0,Math.min(1,(F*h-bh*0.4)/hb)));}
+  function body(){ctx.beginPath();var fs=[0,.07,.16,.28,.42,.56,.70,.82,.91,.97],i,f;
+    for(i=0;i<fs.length;i++){f=fs[i];if(i===0)ctx.moveTo(cx+hw(f),y0-f*hb);else ctx.lineTo(cx+hw(f),y0-f*hb);}
+    ctx.quadraticCurveTo(cx,y1-h*0.030,cx-hw(1),y1);
+    for(i=fs.length-1;i>=0;i--){f=fs[i];ctx.lineTo(cx-hw(f),y0-f*hb);}
+    ctx.closePath();}
+  ctx.fillStyle="rgba(0,0,0,.42)";ctx.beginPath();ctx.ellipse(cx,gy+1,bw*0.56,Math.max(1.5,h*0.06),0,0,7);ctx.fill();
+  ctx.fillStyle="rgba(0,0,0,.30)";ctx.beginPath();ctx.ellipse(cx,gy+1,bw*0.36,Math.max(1,h*0.038),0,0,7);ctx.fill();
+  var bg=ctx.createLinearGradient(0,gy-bh,0,gy);bg.addColorStop(0,"#f06a12");bg.addColorStop(.3,"#e85d10");bg.addColorStop(.72,"#b44408");bg.addColorStop(1,"#571d02");ctx.fillStyle=bg;
+  ctx.fillRect(cx-bw/2,gy-bh,bw,bh);ctx.fillStyle="rgba(255,214,150,.42)";ctx.fillRect(cx-bw/2,gy-bh,bw,Math.max(1,bh*0.36));
+  ctx.fillStyle="rgba(40,12,0,.45)";ctx.fillRect(cx-bw/2,gy-Math.max(1,bh*0.22),bw,Math.max(1,bh*0.22));
+  if(h>=18){ctx.fillStyle="rgba(55,230,255,.38)";ctx.fillRect(cx-bw/2,gy-bh,Math.max(1,h*0.018),bh);ctx.fillStyle="rgba(255,46,166,.38)";ctx.fillRect(cx+bw/2-Math.max(1,h*0.018),gy-bh,Math.max(1,h*0.018),bh);}
+  ctx.fillStyle="rgba(30,8,0,.35)";ctx.beginPath();ctx.ellipse(cx,gy-bh+1,bb*0.60,Math.max(1,bh*0.55),0,0,7);ctx.fill();
+  var cg=ctx.createLinearGradient(cx-bb/2,0,cx+bb/2,0);
+  cg.addColorStop(0,"#571d02");cg.addColorStop(.14,"#8a3405");cg.addColorStop(.145,"#a63c06");cg.addColorStop(.29,"#d64f08");cg.addColorStop(.295,"#e85d10");cg.addColorStop(.44,"#ff8a2a");cg.addColorStop(.52,"#ffb066");cg.addColorStop(.60,"#ff8a2a");cg.addColorStop(.74,"#e85d10");cg.addColorStop(.88,"#a63c06");cg.addColorStop(1,"#571d02");
+  body();ctx.fillStyle=cg;ctx.fill();
+  ctx.save();body();ctx.clip();
+  var sg=ctx.createLinearGradient(cx-bb*0.30,0,cx+bb*0.02,0);sg.addColorStop(0,"rgba(255,220,170,0)");sg.addColorStop(.55,"rgba(255,220,170,.20)");sg.addColorStop(1,"rgba(255,220,170,0)");ctx.fillStyle=sg;ctx.fillRect(cx-bb*0.30,y1,bb*0.34,hb);
+  var dg=ctx.createLinearGradient(cx+bb*0.08,0,cx+bb/2,0);dg.addColorStop(0,"rgba(60,15,0,0)");dg.addColorStop(1,"rgba(60,15,0,.30)");ctx.fillStyle=dg;ctx.fillRect(cx+bb*0.08,y1,bb*0.44,hb);
+  if(h>=18){ctx.fillStyle="rgba(70,25,0,.20)";ctx.fillRect(cx,y1,Math.max(.7,h*0.014),hb);ctx.fillStyle="rgba(255,200,150,.10)";ctx.fillRect(cx-Math.max(.7,h*0.014),y1,Math.max(.7,h*0.014),hb);}
+  ctx.restore();
+  function collar(F0,F1){var yT=gy-F1*h,yB=gy-F0*h;
+    ctx.fillStyle="rgba(70,25,0,.22)";ctx.beginPath();ctx.moveTo(cx-hwF(F0),yB);ctx.lineTo(cx+hwF(F0),yB);ctx.lineTo(cx+hwF(F0),yB+h*0.028);ctx.lineTo(cx-hwF(F0),yB+h*0.028);ctx.closePath();ctx.fill();
+    var rg=ctx.createLinearGradient(0,yT,0,yB);rg.addColorStop(0,"#ffffff");rg.addColorStop(.38,"#f2f6fa");rg.addColorStop(.42,"#d7e1ec");rg.addColorStop(.8,"#bfcddd");rg.addColorStop(1,"#93a7bc");
+    ctx.beginPath();ctx.moveTo(cx-hwF(F0),yB);ctx.lineTo(cx+hwF(F0),yB);ctx.lineTo(cx+hwF(F1),yT);ctx.lineTo(cx-hwF(F1),yT);ctx.closePath();ctx.fillStyle=rg;ctx.fill();
+    if(h>=20){ctx.save();ctx.beginPath();ctx.moveTo(cx-hwF(F0),yB);ctx.lineTo(cx+hwF(F0),yB);ctx.lineTo(cx+hwF(F1),yT);ctx.lineTo(cx-hwF(F1),yT);ctx.closePath();ctx.clip();
+     for(var fi=0;fi<6;fi++){ctx.fillStyle=fi===0?"rgba(55,230,255,.13)":(fi===5?"rgba(255,46,166,.11)":(fi%2?"rgba(255,255,255,.10)":"rgba(140,160,185,.10)"));ctx.fillRect(cx-hwF(F0)+hwF(F0)*2*(fi/6),yT,hwF(F0)*2/6,yB-yT);}
+     ctx.restore();}
+    ctx.fillStyle="rgba(90,40,0,.30)";ctx.fillRect(cx-hwF(F1),yT,hwF(F1)*2,Math.max(.7,h*0.014));ctx.fillRect(cx-hwF(F0),yB-Math.max(.7,h*0.014),hwF(F0)*2,Math.max(.7,h*0.014));}
+  collar(0.446,0.589);collar(0.661,0.875);
+  function rim(side,colA,colB){for(var pi=0;pi<2;pi++){ctx.strokeStyle=pi?colB:colA;ctx.lineWidth=Math.max(.8,h*(pi?0.016:0.034));ctx.beginPath();var fs2=[0.02,.16,.32,.48,.64,.80,.93],i2,f2;for(i2=0;i2<fs2.length;i2++){f2=fs2[i2];var x2=cx+side*hw(f2),y2=y0-f2*hb;i2===0?ctx.moveTo(x2,y2):ctx.lineTo(x2,y2);}ctx.stroke();}}
+  rim(-1,"rgba(55,230,255,.16)","rgba(55,230,255,.5)");rim(1,"rgba(255,46,166,.16)","rgba(255,46,166,.5)");
+  ctx.fillStyle="#1d0a02";ctx.beginPath();ctx.ellipse(cx,y1+h*0.004,bt*0.60,Math.max(.9,h*0.015),0,0,7);ctx.fill();
+  ctx.strokeStyle="rgba(255,196,140,.55)";ctx.lineWidth=Math.max(.7,h*0.014);ctx.beginPath();ctx.ellipse(cx,y1+h*0.004,bt*0.60,Math.max(.9,h*0.015),0,Math.PI*1.02,Math.PI*1.48);ctx.stroke();
+  ctx.strokeStyle="rgba(255,46,166,.45)";ctx.beginPath();ctx.ellipse(cx,y1+h*0.004,bt*0.60,Math.max(.9,h*0.015),0,Math.PI*1.55,Math.PI*1.95);ctx.stroke();
 }
 function drawCarAt(car,cx,base,w,mph,st,hot,noReflect){
   var im=imgSide(car); if(!im||!im.complete||!im.naturalWidth)return;
@@ -1072,9 +1115,7 @@ function drawRace(now){
    ctx.fillText("FULL SEND!",W*0.035,roadTop-7);
    ctx.textAlign="right";ctx.fillStyle="#ffe9b0";ctx.shadowColor="rgba(245,197,66,.8)";
    ctx.fillText("TWIN TURBO!",W*0.965,roadTop-7);ctx.restore();
-   [0.018,0.982].forEach(function(_cf){var _cx3=W*_cf,_cb=nearBase+8,_ch2=Math.max(20,H*0.045);
-     ctx.fillStyle="#e85d1e";ctx.beginPath();ctx.moveTo(_cx3,_cb-_ch2);ctx.lineTo(_cx3+11,_cb);ctx.lineTo(_cx3-11,_cb);ctx.closePath();ctx.fill();
-     ctx.fillStyle="#fff";ctx.fillRect(_cx3-6,_cb-_ch2*0.55,12,4);});
+   [0.018,0.982].forEach(function(_cf){drawStripCone(W*_cf,nearBase+8,Math.max(20,H*0.045));}); /* v9858: real cone art (was flat triangles + white rect) */
    var laneLine=function(y,col,wdt,dash,off){ctx.save();ctx.strokeStyle=col;ctx.lineWidth=wdt;
      if(dash)ctx.setLineDash(dash);ctx.lineDashOffset=off||0;
      ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();ctx.restore();};
