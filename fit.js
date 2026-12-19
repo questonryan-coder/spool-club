@@ -282,6 +282,21 @@ setInterval(function(){ var fx=document.getElementById("fs-exit"); if(fx) fx.sty
 function sizeHub(){
  var stg=document.getElementById("screen-stage"), hub=document.getElementById("hub-sec");
  if(stg&&hub&&stg.clientHeight>0) hub.style.height=stg.clientHeight+"px";
+ fitHub();
+}
+/* v9847 measured fit (the guarantee behind round 10): whatever the
+   device, browser chrome or font scale, if the hub stack measures
+   taller than its one-page panel, .hub-in zooms down just enough
+   that EVERY door — CREDITS included — is on the screen. Static
+   compaction does the everyday work; this catches every surface
+   the lab never saw. Runs wherever sizeHub runs + after the hub
+   relocations in build(). */
+function fitHub(){
+ var hub=document.getElementById("hub-sec"), inn=hub?hub.querySelector(".hub-in"):null;
+ if(!hub||!inn) return;
+ inn.style.zoom="";
+ var H=hub.clientHeight, h=inn.scrollHeight;
+ if(H>0&&h>H+2){ var z=(H-4)/h; inn.style.zoom=(z<0.45?0.45:z).toFixed(3); }
 }
 window.addEventListener("resize",sizeHub);
 window.addEventListener("orientationchange",function(){ setTimeout(sizeHub,120); setTimeout(sizeHub,450); });
@@ -302,6 +317,7 @@ function build(){
   var row=mute.parentNode; /* the install/mute row div (music btn joins it) */
   if(row&&row.tagName==="DIV") move(row,tgl);
  }
+ fitHub(); /* v9847: relocations change the stack height — refit */
 }
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",build); else build();
 setTimeout(build,600); setTimeout(build,1800); /* music btn arrives async */
@@ -323,5 +339,68 @@ document.addEventListener("click",function(e){
  var t=e.target&&e.target.closest?e.target.closest("#nav-home"):null;
  if(t&&(document.body.getAttribute("data-arcade-screen")||"home")==="home") setTimeout(hubTop,60);
 });
-window.__spoolFit={version:9837,hubTop:hubTop};
+/* ---- round 10: HUB CREDITS FINDABILITY (owner Dec 18, 2026 17:39
+   MST, live while playing: "I cant find the credits anymore").
+   Root cause: on a sideways phone the hub stack (logo + stats +
+   doors + crew trio + founder + HOW TO PLAY/CREDITS row) measures
+   ~420px against a ~356px stage — .hub-in is flex-centered inside
+   the one-page hub panel, so the overflow spilled symmetrically and
+   the hub-row (HOW TO PLAY / CREDITS / toggles) landed at or below
+   the viewport's bottom edge, clipped by the stage. The button was
+   rendered the whole time — just pushed off the one screen the hub
+   law promises. Fix = compaction, never removal (the file's law):
+   every hub element shrinks a few px in short landscape so the full
+   stack, CREDITS included, fits the stage with margin. Portrait
+   already fit and is untouched. ---- */
+var css10=[
+"@media(orientation:landscape) and (max-height:520px){#hub-sec{padding:6px 12px!important}.hub-in{gap:5px 12px!important}.hub-logo{width:186px!important;max-height:19dvh!important}.hub-stats .stat{padding:2px 9px!important;min-width:54px!important}.hub-stats .stat b{font-size:15px!important}.hub-doors{gap:6px!important}.hub-door{padding:5px 10px!important}.hub-door b{font-size:13.5px!important}.hub-door span{font-size:9.5px!important}.hub-cc img{height:46px!important}.hub-founder{margin-top:4px!important;padding:3px 7px 3px 3px!important}.hub-founder img{width:27px!important;height:30px!important}.hub-founder-plate b{font-size:13px!important}.hub-btn{min-height:38px!important;padding:5px 11px!important;font-size:12.5px!important}.hub-bar2 #recap{font-size:11.5px!important;margin-top:2px!important}}",
+/* portrait gets the same insurance: his phone (Dec 18, 17:40 shot)
+   runs taller type than the lab probe — the stack spilled both ends
+   there too (logo cut at top, CREDITS a sliver at the bottom) */
+"@media(orientation:portrait) and (max-height:920px){.hub-logo{max-height:15dvh!important}.hub-cc img{height:92px!important}.hub-door{padding:9px 12px!important}.hub-in{gap:7px!important}}"
+].join("\n");
+var st10=document.createElement("style");st10.id="fit-css-10";st10.textContent=css10;document.head.appendChild(st10);
+
+/* ---- round 11: THE REAL ARCADE CABINET (owner Dec 18 17:47) ----
+   The fifth acceptance surface is a fixed 1920x1080 screen read at
+   standing distance. The same single layouts scale UP there instead
+   of forking: hub and bracket grow to cabinet reading size (fitHub's
+   measured shrink still wins if a giant font ever overflows). */
+var st11=document.createElement("style");st11.id="fit-css-11";
+st11.textContent=[
+"@media(min-width:1600px) and (min-height:900px){.hub-in{zoom:1.32}#ps-card{zoom:1.12}.hub-door b{font-size:19px!important}.hub-door span{font-size:12px!important}}"
+].join("\n");
+document.head.appendChild(st11);
+
+/* ---- round 12: SCREENS GET BORDERS (owner design decision,
+   Dec 18 18:28 MST) — the scale-to-fit stage as a FRAMED cabinet
+   screen. One bezel per screen (inset shadow: a real frame line
+   with zero layout cost, so the measured fits/pager math are
+   untouched); the race field carries its own frame; the control
+   deck is a distinct bordered PANEL on its dark surface in EVERY
+   theme (the cy-future pale deck in the owner's 18:12 shot is the
+   "light-background break" — closed here like the bracket card);
+   the panel's corner text lives inside the panel border. Nothing
+   renders outside the frame: spill and top-edge crops have no
+   surface left to happen on. */
+var st12=document.createElement("style");st12.id="fit-css-12";
+st12.textContent=[
+/* the bezel: gold keyline, deep-navy band (#0b0e17, the club field),
+   cyan neon hairline — the wordmark's own colors, drawn as inset
+   shadows so the frame costs zero layout */
+"#screen-stage{box-shadow:inset 0 0 0 2px #f5b841,inset 0 0 0 5px #0b0e17,inset 0 0 0 6px rgba(0,240,255,.55),inset 0 0 34px rgba(0,0,0,.5);border-radius:6px}",
+/* cabinet/TV: the frame carries more weight and the magenta neon joins */
+"@media(min-width:1600px) and (min-height:900px){#screen-stage{box-shadow:inset 0 0 0 3px #f5b841,inset 0 0 0 8px #0b0e17,inset 0 0 0 10px rgba(255,30,138,.55),inset 0 0 0 11px rgba(0,240,255,.6),inset 0 0 44px rgba(0,0,0,.55)}}",
+"#drag-scene{outline:2px solid rgba(0,240,255,.45);outline-offset:-2px}",
+/* the deck reads as the cabinet's control panel: gold border, the
+   finish-line checker strip along its top edge, brushed dark
+   surface, the club badge (panel .cab-logo) at its left */
+"#cab-panel{border:2px solid rgba(245,184,65,.7)!important;border-bottom:none!important;border-radius:14px 14px 0 0!important;background:repeating-conic-gradient(rgba(232,236,241,.92) 0% 25%,#0b0e17 0% 50%) left top/18px 9px repeat-x,repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 6px,transparent 6px 12px),linear-gradient(180deg,rgba(46,54,70,.94),rgba(7,10,16,.96))!important}",
+"body.cy-future #cab-panel{background:repeating-conic-gradient(rgba(232,236,241,.92) 0% 25%,#0b0e17 0% 50%) left top/18px 9px repeat-x,repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 6px,transparent 6px 12px),linear-gradient(180deg,rgba(46,54,70,.94),rgba(7,10,16,.96))!important;border-top-color:#ffd23f!important}",
+/* credits/results overlays wear the same bezel — one system */
+".sp-overlay{box-shadow:inset 0 0 0 2px #f5b841,inset 0 0 0 5px #0b0e17,inset 0 0 0 6px rgba(0,240,255,.5)}"
+].join("\n");
+document.head.appendChild(st12);
+
+window.__spoolFit={version:9847,hubTop:hubTop};
 })();

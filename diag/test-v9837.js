@@ -26,7 +26,7 @@ const PHYS=require(path.join(R,'physics.js'));
 const {CARS,MONSTERS}=new Function(fs.readFileSync(path.join(R,'cars.js'),'utf8')+';return {CARS:CARS,MONSTERS:MONSTERS};')();
 
 // --- static wiring ---
-ok('sw v9846',sw.includes('spoolclub-v9846'));
+ok('sw v9847',sw.includes('spoolclub-v9847'));
 ok('sw shell attract 9845',sw.includes('./attract.js?v=9845'));
 ok('index attract bust 9845',idx.includes('attract.js?v=9845'));
 ok('index wheels bust 9843',idx.includes('wheels.js?v=9843'));
@@ -182,8 +182,8 @@ const fit=fs.readFileSync(path.join(R,'fit.js'),'utf8'),voi=fs.readFileSync(path
       sfx=fs.readFileSync(path.join(R,'sfx.js'),'utf8');
 ok('index: hub section present',idx.includes('id="hub-sec"')&&idx.includes('id="hub-howto"')&&idx.includes('id="hub-credits"'));
 ok('index: BEAT THE CREW trio on hub',idx.includes('id="hub-crew"')&&idx.includes('art/crew/mia.webp')&&idx.includes('art/crew/dex.webp')&&idx.includes('art/crew/ricky.webp')&&idx.includes('KING VALDEZ'));
-ok('index: new scripts busted 9837',idx.includes('fit.js?v=9845')&&idx.includes('voice.js?v=9845')&&idx.includes('arcade-pack.js?v=9846')&&idx.includes('pinkslip.js?v=9845')&&idx.includes('sfx.js?v=9843')&&idx.includes('nav.js?v=9842')&&idx.includes('showroom.js?v=9846'));
-ok('sw: shell carries new scripts',sw.includes('./fit.js?v=9845')&&sw.includes('./voice.js?v=9845')&&sw.includes('./arcade-pack.js?v=9846')&&sw.includes('./pinkslip.js?v=9845')&&sw.includes('./sfx.js?v=9843')&&sw.includes('./nav.js?v=9842')&&sw.includes('./showroom.js?v=9846'));
+ok('index: new scripts busted 9837',idx.includes('fit.js?v=9847')&&idx.includes('voice.js?v=9847')&&idx.includes('arcade-pack.js?v=9846')&&idx.includes('pinkslip.js?v=9845')&&idx.includes('sfx.js?v=9843')&&idx.includes('nav.js?v=9842')&&idx.includes('showroom.js?v=9846'));
+ok('sw: shell carries new scripts',sw.includes('./fit.js?v=9847')&&sw.includes('./voice.js?v=9847')&&sw.includes('./arcade-pack.js?v=9846')&&sw.includes('./pinkslip.js?v=9845')&&sw.includes('./sfx.js?v=9843')&&sw.includes('./nav.js?v=9842')&&sw.includes('./showroom.js?v=9846'));
 ok('fit: hub sized to stage + header leaves menu flow',fit.includes('sizeHub')&&fit.includes('header{display:none!important'));
 ok('fit: bracket card landscape grid + zoom finish',fit.includes('#ps-card{display:grid!important')&&fit.includes('#ps-card{zoom:.88'));
 ok('fit: screen bars yield on pink/drop/garage landscape',fit.includes('data-arcade-screen=\\"pink\\"')&&fit.includes('data-arcade-screen=\\"drop\\"')&&fit.includes('data-arcade-screen=\\"garage\\"'));
@@ -276,5 +276,36 @@ ok('v9846: parade sized from real height (formula, fixed ground, no size jitter)
 ok('v9846: parade entry offset widened for true-scale widths',ap.includes('translateX(-360px)'));
 ok('v9846: orbital pilot restyle swapped in (neon candidate, cache-busted)',fs.existsSync(path.join(R,'art/crew/orbital-pilot.webp'))&&idx.includes('art/crew/orbital-pilot.webp?v=9846'));
 ok('v9846: changed-file busts bumped (physics/showroom/arcade-pack)',idx.includes('physics.js?v=9846')&&idx.includes('showroom.js?v=9846')&&idx.includes('arcade-pack.js?v=9846')&&sw.includes('./physics.js?v=9846')&&sw.includes('./showroom.js?v=9846')&&sw.includes('./arcade-pack.js?v=9846'));
+
+// --- v9847: 10-pass device/platform sweep (owner Dec 18, 2026, his own
+// sideways-phone screenshots): voice lines stacked 3 at once, cars
+// overlapped on 100% of driven frames, dash covered the near car's
+// wheels, plate names truncated, panel corner text clipped. ---
+const vc=fs.readFileSync(path.join(R,'voice.js'),'utf8'),rf=fs.readFileSync(path.join(R,'racefs.js'),'utf8');
+ok('v9847: voice is a single channel (scheduler + priority + pending slot)',vc.includes('SINGLE-VOICE SCHEDULER')&&vc.includes('var PRIO={')&&vc.includes('pendLine')&&vc.includes('playLine'));
+ok('v9847: green cuts ready, finish-class cuts chatter, stale lows drop',vc.includes('key==="green"&&curLine.key==="ready"')&&vc.includes('prio>=50&&curLine.prio<30')&&vc.includes('remaining>0.9'));
+ok('v9847: beds duck under the voice',vc.includes('duckBeds(true)')&&vc.includes('duckBeds(false)'));
+ok('v9847: lanes spread so car height fits the separation',idx.includes('tallScene?0.575:0.610')&&idx.includes('tallScene?0.83:0.888'));
+ok('v9847: race car width capped by stage height (short-wide balloon fix)',(idx.match(/380,H\*1\.02\)/g)||[]).length>=3);
+ok('v9847: far lane at 0.93 perspective (was 1.083x taller than near)',idx.includes('PHYS.scaleOf(rival).disp*.93'));
+ok('v9847: lane plates widened, name window widened',idx.includes('Math.min(168,Math.max(118,W*.27))')&&idx.includes('_pw-32'));
+ok('v9847: panel corner text stays hidden on short landscape',idx.includes('(min-width:760px) and (min-height:561px){#cab-panel::before'));
+ok('v9847: short-landscape dash moves to top-center sky gap',rf.includes('width:min(352px,42vw)!important')&&rf.includes('translateX(-50%)'));
+ok('v9847: empty call pill never renders; done sheet gets full height',rf.includes('#drag-call:empty{display:none!important}')&&rf.includes('100dvh - var(--cab-h,150px) - 24px'));
+ok('v9847: voice/racefs cache-busted',idx.includes('voice.js?v=9847')&&idx.includes('racefs.js?v=9847'));
+const ft=fs.readFileSync(path.join(R,'fit.js'),'utf8');
+ok('v9847: hub round 10 — CREDITS findability compaction ships',ft.includes('fit-css-10')&&ft.includes('HUB CREDITS FINDABILITY')&&ft.includes('.hub-logo{width:186px!important;max-height:19dvh!important}')&&ft.includes('window.__spoolFit={version:9847'));
+ok('v9847: fit cache-busted',idx.includes('fit.js?v=9847')&&sw.includes('./fit.js?v=9847'));
+ok('v9847: hub measured fit guarantees one-screen hub on any device',ft.includes('function fitHub()')&&ft.includes('inn.style.zoom')&&ft.includes('fitHub(); /* v9847: relocations change the stack height'));
+const cy=fs.readFileSync(path.join(R,'cycles.js'),'utf8');
+ok('v9847: future theme no longer white-washes the bracket card',!idx.includes('body.cy-future #ps-card{background:rgba(255,255,255,.82)')&&!cy.includes('#ps-card{background:rgba(255,255,255,.82)')&&idx.includes('body.cy-future #ps-card{background:linear-gradient(180deg,rgba(22,10,46,.82)'));
+ok('v9847: cycles cache-busted',idx.includes('cycles.js?v=9847'));
+const pn=fs.readFileSync(path.join(R,'panel.js'),'utf8');
+ok('v9847: cabinet focus — ring follows focus, focus lands on every screen',pn.includes('.cab-focus{outline:3px solid #ffd23f')&&pn.includes('function focusFirst()')&&pn.includes('data-arcade-screen')&&idx.includes('panel.js?v=9847')&&sw.includes('./panel.js?v=9847'));
+ok('v9847: cabinet key bridge — arrows cycle single-page screens, Enter confirms',pn.includes('CABINET KEY BRIDGE')&&pn.includes('select(e.key==="ArrowDown"?1:-1)')&&pn.includes('confirmSelect()'));
+ok('v9847: cabinet 1080p upscale ships in fit round 11',ft.includes('fit-css-11')&&ft.includes('(min-width:1600px) and (min-height:900px){.hub-in{zoom:1.32}'));
+ok('v9847: Screens Get Borders — BRANDED frame: gold/navy/cyan bezel, checker deck strip, dark deck in every theme',ft.includes('fit-css-12')&&ft.includes('#screen-stage{box-shadow:inset 0 0 0 2px #f5b841,inset 0 0 0 5px #0b0e17')&&ft.includes('repeating-conic-gradient')&&ft.includes('body.cy-future #cab-panel{background:')&&!cy.includes('#cab-panel{background:linear-gradient(180deg,rgba(244,250,255'));
+const sg=fs.readFileSync(path.join(R,'diag/test-survival-v9847.js'),'utf8');
+ok('v9847: PERMANENT survival gate exists and drives every marquee feature',sg.includes('FEATURE-SURVIVAL')&&['__spoolXbox','__spoolP2Join','join.html','__spoolStandard','spool-credits','spool-dance','__spoolPhys','dragpop','attract','gamepadconnected'].every(h=>sg.includes(h)));
 
 console.log(p+'/'+(p+f));process.exit(f?1:0);

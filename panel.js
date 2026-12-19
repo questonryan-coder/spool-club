@@ -8,6 +8,7 @@
 (function(){
 "use strict";
 var css=[
+".cab-focus{outline:3px solid #ffd23f!important;outline-offset:3px!important;box-shadow:0 0 14px rgba(255,210,63,.45)!important} /* v9847 cabinet: the selection ring — follows real focus so a button-only player ALWAYS sees what is selected, on the real arcade cabinet (1920x1080) and everywhere else */",
 // v159: panel owns a reserved cabinet-face zone (height --cab-h from
 // index.html, matched by the race grid padding) — brushed panel face
 // with gold trim + center plate, never a black void with floating
@@ -106,6 +107,51 @@ function select(dir){
 }
 var lastFocus=null;
 document.addEventListener("focusin",function(e){ if(e.target&&!panel.contains(e.target)) lastFocus=e.target; });
+/* v9847 CABINET FOCUS (owner Dec 18 17:47 — "work on all devices,
+   including the real arcade"): the four-button model already cycles
+   (UP/DOWN) and confirms (SELECT); what it lacked was a selection
+   that is VISIBLE AT ALL TIMES. The gold ring now follows real
+   focus, focus lands on the current screen's primary control at
+   boot and after every screen change, so a standing player with
+   four buttons always sees the selection and can drive every
+   screen. Race states and overlays keep their own focus rules. */
+function ringTo(n){ var old=document.querySelectorAll(".cab-focus"); for(var i=0;i<old.length;i++){ if(old[i]!==n) old[i].classList.remove("cab-focus"); } if(n) n.classList.add("cab-focus"); }
+document.addEventListener("focusin",function(e){ var t=e.target; if(t&&/^(BUTTON|A|SELECT|INPUT)$/.test(t.tagName||"")) ringTo(t); });
+function focusFirst(){
+ if(document.body.classList.contains("race-live")||document.body.classList.contains("race-result")||document.body.classList.contains("race-fs")||document.body.classList.contains("attract-on")) return;
+ if(document.querySelector(".sp-overlay.open")) return;
+ var cur=document.body.getAttribute("data-arcade-screen")||"home";
+ var sec=document.querySelector('[data-screen="'+cur+'"]')||document;
+ var list=Array.prototype.slice.call(sec.querySelectorAll("button,a[href],select,input,[tabindex]"))
+  .filter(function(n){return n.offsetParent!==null&&!n.disabled&&!panel.contains(n);});
+ var race=document.querySelector('.hub-door[data-door="race"]');
+ var n=(cur==="home"&&race&&race.offsetParent!==null)?race:list[0];
+ if(n){ try{n.focus({preventScroll:true});}catch(_){ try{n.focus();}catch(__){} } }
+}
+setTimeout(focusFirst,2600);
+new MutationObserver(function(m){ for(var i=0;i<m.length;i++){ if(m[i].attributeName==="data-arcade-screen"){ setTimeout(focusFirst,400); } } }).observe(document.body,{attributes:true,attributeFilter:["data-arcade-screen"]});
+/* v9847 CABINET KEY BRIDGE: a real cabinet's buttons are a keyboard
+   encoder (device.js bindings: UP=ArrowUp, DOWN=ArrowDown,
+   SELECT/START=Enter, SHIFT=Space, NITROUS=N, BACK=Escape). The deck
+   graphic itself is race-only, so on menu screens the keystrokes
+   drive the same four functions directly: on single-page screens
+   UP/DOWN cycle the visible selection (screens.js keeps them on
+   multi-page screens, where they flip whole pages — focus is then
+   re-landed if the flip stranded it); Enter confirms the ringed
+   control. Race states are untouched — device.js owns those keys. */
+document.addEventListener("keydown",function(e){
+ if(document.body.classList.contains("race-live")||document.body.classList.contains("race-result")||document.body.classList.contains("race-fs")||document.body.classList.contains("attract-on"))return;
+ if(/INPUT|TEXTAREA|SELECT/.test((e.target&&e.target.tagName)||""))return;
+ if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+  var st=window.__spoolPages&&window.__spoolPages.state();
+  if(st&&st.pages>1){ setTimeout(function(){ var ae=document.activeElement; if(!ae||ae===document.body||ae.offsetParent===null) focusFirst(); },380); return; }
+  e.preventDefault(); select(e.key==="ArrowDown"?1:-1);
+ }
+ else if(e.key==="Enter"){
+  var ae2=document.activeElement;
+  if(!ae2||ae2===document.body) confirmSelect();
+ }
+});
 function confirmSelect(){
  var racing=document.body.classList.contains("race-live")&&!document.body.classList.contains("race-result");
  if(lastFocus&&lastFocus.id==="global-back"&&document.contains(lastFocus)){ lastFocus.click(); return; } /* v8685 SELECT on BACK always goes back, even mid-pass */

@@ -1,0 +1,47 @@
+const puppeteer = require('puppeteer-core');
+const http = require('http'), fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..', '..');
+const PORT = 9864;
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.mp3': 'audio/mpeg', '.json': 'application/json' };
+const server = http.createServer((req, res) => { let p = decodeURIComponent(req.url.split('?')[0]); if (p === '/') p = '/index.html'; fs.readFile(path.join(ROOT, p), (e, d) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'Content-Type': MIME[path.extname(p)] || 'application/octet-stream' }); res.end(d); }); });
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const exe = path.join(__dirname, 'chrome-headless-shell/linux-161.0.8218.0/chrome-headless-shell-linux64/chrome-headless-shell');
+(async () => {
+  await new Promise(r => server.listen(PORT, r));
+  const browser = await puppeteer.launch({ executablePath: exe, args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage', '--autoplay-policy=no-user-gesture-required'] });
+  const page = await browser.newPage();
+  await page.setViewport({ width: 915, height: 412, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  await page.evaluateOnNewDocument(() => {
+    window.__voiceLog = [];
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    const of = window.fetch; window.__pendingQ = []; window.__bufTag = new WeakMap();
+    window.fetch = function (u) { const url = String(u && u.url ? u.url : u); const m = url.match(/announcer-kong\/(\w+)\.mp3/); if (m) window.__pendingQ.push(m[1]); return of.apply(this, arguments); };
+    const dec = AC.prototype.decodeAudioData;
+    AC.prototype.decodeAudioData = function (buf, ok, err) { const tag = window.__pendingQ.length ? window.__pendingQ.shift() : null; return dec.call(this, buf, (ab) => { if (tag) window.__bufTag.set(ab, tag); window.__voiceLog.push({ ev: 'decode', dur: Math.round(ab.duration * 100) / 100, tag }); ok && ok(ab); }, err); };
+    const start = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (when) { const tag = this.buffer ? window.__bufTag.get(this.buffer) : null; window.__voiceLog.push({ ev: 'start', t: Math.round(((when || this.context.currentTime)) * 100) / 100, dur: this.buffer ? Math.round(this.buffer.duration * 100) / 100 : 0, loop: !!this.loop, tag: tag || null }); return start.apply(this, arguments); };
+  });
+  await page.goto(`http://127.0.0.1:${PORT}/`, { waitUntil: 'load', timeout: 60000 });
+  await page.evaluate(() => { localStorage.setItem('spoolclub_muted', 'false'); localStorage.setItem('spoolclub_welcomed', 'true'); });
+  await page.reload({ waitUntil: 'load', timeout: 60000 });
+  await sleep(3500);
+  const st0 = await page.evaluate(() => { const V = window.__spoolVoice; return V ? { ver: V.version, loaded: V.loadedCount(), muted: V.muted(), now: V.nowPlaying() } : null; });
+  console.log('voice state after boot:', JSON.stringify(st0));
+  // trusted click on the page (gesture) then fire two lines back to back
+  await page.mouse.click(450, 200);
+  await sleep(400);
+  const r1 = await page.evaluate(() => { const V = window.__spoolVoice; const a = V.say('staged'); const b = V.say('youwin'); return { a, b, now: V.nowPlaying() }; });
+  console.log('say(staged)+say(youwin) ->', JSON.stringify(r1));
+  await sleep(1500);
+  const mid = await page.evaluate(() => window.__spoolVoice.nowPlaying());
+  console.log('nowPlaying @1.5s:', mid);
+  await sleep(3500);
+  const log = await page.evaluate(() => window.__voiceLog);
+  const starts = log.filter(e => e.ev === 'start');
+  const tagged = starts.filter(e => e.tag);
+  console.log('decodes:', JSON.stringify(log.filter(e => e.ev === 'decode')));
+  console.log('starts total:', starts.length, 'tagged:', tagged.length, JSON.stringify(tagged));
+  console.log('nowPlaying end:', await page.evaluate(() => window.__spoolVoice.nowPlaying()));
+  await browser.close(); server.close();
+})().catch(e => { console.error('FATAL', e); process.exit(1); });

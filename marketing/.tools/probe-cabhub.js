@@ -1,0 +1,25 @@
+const puppeteer = require('puppeteer-core');
+const http = require('http'), fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..', '..');
+const OUT = path.join(__dirname, '..', 'proof-v9847-post');
+const PORT = 9860;
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.mp3': 'audio/mpeg', '.json': 'application/json' };
+const server = http.createServer((req, res) => { let p = decodeURIComponent(req.url.split('?')[0]); if (p === '/') p = '/index.html'; fs.readFile(path.join(ROOT, p), (e, d) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'Content-Type': MIME[path.extname(p)] || 'application/octet-stream' }); res.end(d); }); });
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+(async () => {
+  await new Promise(r => server.listen(PORT, r));
+  const browser = await puppeteer.launch({ executablePath: path.join(__dirname, 'chrome-headless-shell/linux-161.0.8218.0/chrome-headless-shell-linux64/chrome-headless-shell'), args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage', '--autoplay-policy=no-user-gesture-required'] });
+  const page = await browser.newPage();
+  await page.setViewport({ width: 1920, height: 1080, deviceScaleFactor: 1 });
+  await page.goto(`http://127.0.0.1:${PORT}/`, { waitUntil: 'load', timeout: 60000 });
+  await page.evaluate(() => { localStorage.setItem('spoolclub_coins', JSON.stringify({ bal: 9999 })); localStorage.setItem('spoolclub_owned', JSON.stringify(['z32','nissanz','supra','r34','crushking','superkart','chromerig','biturbo','fordgt'])); localStorage.setItem('spoolclub_pick', 'z32'); localStorage.setItem('spoolclub_muted', 'false'); });
+  await page.reload({ waitUntil: 'load', timeout: 60000 });
+  await sleep(2500);
+  await page.evaluate(() => { var eb = document.getElementById('enter-btn'); if (eb) eb.click(); });
+  await sleep(1200);
+  await page.evaluate(() => { var eb = document.getElementById('enter-btn'); var it = document.getElementById('intro'); if (eb && it && !it.hidden) eb.click(); });
+  await sleep(2500);
+  console.log(JSON.stringify(await page.evaluate(() => ({ introHidden: (document.getElementById('intro') || {}).hidden, ae: document.activeElement ? document.activeElement.getAttribute('data-door') : null, ring: !!document.querySelector('.cab-focus'), credits: (() => { const e = document.getElementById('hub-credits'); const r = e.getBoundingClientRect(); return { y: Math.round(r.y), bottom: Math.round(r.bottom) }; })() }))));
+  await page.screenshot({ path: path.join(OUT, 'hub-cab.png') });
+  await browser.close(); server.close();
+})().catch(e => { console.error('FATAL', e); process.exit(1); });

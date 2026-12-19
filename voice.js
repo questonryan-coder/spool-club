@@ -88,25 +88,72 @@ function ac(){
  if(AC.state==="suspended"||AC.state==="interrupted"){ var p=AC.resume(); if(p&&p.catch)p.catch(function(){}); }
  return AC;
 }
-function say(key,opt){
- opt=opt||{};
- if(!LINES[key]) return false;
- if(muted()&&!opt.force) return false;
- var now=Date.now();
- if(!opt.force&&lastSay[key]&&now-lastSay[key]<(opt.throttle||350)) return false;
- lastSay[key]=now;
+/* v9847 SINGLE-VOICE SCHEDULER (owner Dec 18: "some of the sounds
+   overlap a bit too much — 3 different sayings all at once").
+   Measured cause: say() started an independent buffer per call and
+   the fixed trigger delays are shorter than the clips (ready 2.32s
+   vs green at +0.52s; youwin 2.59s vs record at +1.15s; continueq
+   landed on record's 3.84s tail) — stacking was guaranteed. Now:
+   ONE voice channel. A playing line is never talked over. Priority
+   classes decide the single pending slot; finish-class lines
+   (record/champion/win) may cut low chatter; GREEN cuts READY (the
+   tree pair is one breath); a low line that would land >0.9s late
+   is dropped instead of arriving stale. Beds duck while he talks. */
+var PRIO={record:60,champion:55,youwin:50,outrun:50,green:40,ready:35,staged:30,perfect:25,standard:20,challenger:15,continueq:10};
+var curLine=null, pendLine=null;
+function duckBeds(on){
+ if(!AC) return; var t=AC.currentTime;
+ for(var k in bedNodes){ var bd=null; for(var i=0;i<BEDS.length;i++) if(BEDS[i].key===k) bd=BEDS[i];
+  if(!bd) continue; var tgt=on?bd.gain*0.45:bd.gain;
+  try{ bedNodes[k].gain.gain.cancelScheduledValues(t); bedNodes[k].gain.gain.setTargetAtTime(Math.max(tgt,0.0001),t,0.12); }catch(e){}
+ }
+}
+function playLine(key,opt,prio){
  var ctx=ac(); if(!ctx) return false;
- var buf=buffers[key];
- if(!buf){ loadBuf(CLIP(key),buffers,key); return false; } /* still loading: honest miss, next call lands */
+ var buf=buffers[key]; if(!buf) return false;
  try{
   var src=ctx.createBufferSource(); src.buffer=buf;
   var rate=opt.rate||(opt.f0?Math.min(1.22,Math.max(0.92,opt.f0/112)):1);
   src.playbackRate.value=rate;
   var g=ctx.createGain(); g.gain.value=opt.gain||0.95;
   src.connect(g); g.connect(master);
+  var rec={key:key,prio:prio,src:src,endsAt:ctx.currentTime+0.02+(buf.duration/Math.max(rate,0.01))};
+  src.onended=function(){
+   if(curLine!==rec) return; /* a cut line's end event: not ours anymore */
+   curLine=null; duckBeds(false);
+   var p=pendLine; pendLine=null;
+   if(p) setTimeout(function(){ if(!curLine) playLine(p.key,p.opt,p.prio); },110);
+  };
   src.start(ctx.currentTime+0.02);
+  curLine=rec; duckBeds(true);
   return true;
  }catch(e){ return false; }
+}
+function say(key,opt){
+ opt=opt||{};
+ if(!LINES[key]) return false;
+ if(muted()&&!opt.force) return false;
+ var now=Date.now();
+ if(!opt.force&&lastSay[key]&&now-lastSay[key]<(opt.throttle||350)) return false;
+ var ctx=ac(); if(!ctx) return false;
+ var buf=buffers[key];
+ if(!buf){ loadBuf(CLIP(key),buffers,key); return false; } /* still loading: honest miss, next call lands */
+ var prio=PRIO[key]||20;
+ if(curLine){
+  var cut=(prio>=50&&curLine.prio<30)||(key==="green"&&curLine.key==="ready");
+  if(cut){
+   lastSay[key]=now;
+   var old=curLine; curLine=null;
+   try{ old.src.stop(); }catch(e){}
+   return playLine(key,opt,prio);
+  }
+  var remaining=curLine.endsAt-ctx.currentTime;
+  if(prio<40&&remaining>0.9) return true; /* would arrive stale: drop, never stack */
+  if(!pendLine||prio>=pendLine.prio){ pendLine={key:key,opt:opt,prio:prio}; lastSay[key]=now; }
+  return true;
+ }
+ lastSay[key]=now;
+ return playLine(key,opt,prio);
 }
 
 /* ---- ambient beds: pits + crowd voices under race / attract ---- */
@@ -217,5 +264,5 @@ function render(key){
  return loadBuf(CLIP(key),buffers,key);
 }
 preload();
-window.__spoolVoice={version:9841,say:say,render:render,lines:KEYS.slice(),muted:muted,ready:readyPromise,loadedCount:loadedCount,bedsActive:function(){ return bedsOn; }};
+window.__spoolVoice={version:9847,say:say,render:render,lines:KEYS.slice(),muted:muted,ready:readyPromise,loadedCount:loadedCount,bedsActive:function(){ return bedsOn; },nowPlaying:function(){ return curLine?curLine.key:null; }};
 })();

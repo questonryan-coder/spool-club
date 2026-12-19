@@ -1,0 +1,1573 @@
+{
+ "phone-land": {
+  "errs": [],
+  "screens": [
+   {
+    "want": "home",
+    "screen": "home",
+    "count": "1 / 6",
+    "stageH": 356,
+    "trackH": 2116,
+    "clips": []
+   },
+   {
+    "want": "pink",
+    "screen": "pink",
+    "count": "1 / 1",
+    "stageH": 356,
+    "trackH": 346,
+    "clips": []
+   },
+   {
+    "want": "garage",
+    "screen": "garage",
+    "count": "1 / 24",
+    "stageH": 356,
+    "trackH": 8198,
+    "clips": []
+   },
+   {
+    "want": "drop",
+    "screen": "drop",
+    "count": "1 / 6",
+    "stageH": 356,
+    "trackH": 1819,
+    "clips": []
+   },
+   {
+    "want": "clubhouse",
+    "screen": "clubhouse",
+    "count": "1 / 22",
+    "stageH": 356,
+    "trackH": 7787,
+    "clips": []
+   },
+   {
+    "want": "shop",
+    "screen": "shop",
+    "count": "1 / 2",
+    "stageH": 356,
+    "trackH": 1275,
+    "clips": []
+   },
+   {
+    "want": "games",
+    "screen": "games",
+    "count": "1 / 1",
+    "stageH": 356,
+    "trackH": 184,
+    "clips": []
+   }
+  ],
+  "staging": {
+   "vw": 915,
+   "vh": 412,
+   "bodyCls": "dev-phone drag-near lowfx race-fs race-live ps-staging drag-inview",
+   "scene": {
+    "x": 0,
+    "y": 0,
+    "w": 915,
+    "h": 290,
+    "right": 915,
+    "bottom": 290,
+    "disp": "block",
+    "vis": "visible"
+   },
+   "dash": {
+    "x": 110,
+    "y": 208,
+    "w": 695,
+    "h": 72,
+    "right": 805,
+    "bottom": 280,
+    "disp": "flex",
+    "vis": "visible"
+   },
+   "panel": {
+    "x": 0,
+    "y": 308,
+    "w": 915,
+    "h": 104,
+    "right": 915,
+    "bottom": 412,
+    "disp": "flex",
+    "vis": "visible"
+   },
+   "msg": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 0,
+    "bottom": 0,
+    "disp": "none",
+    "vis": "visible"
+   },
+   "prog": {
+    "x": 10,
+    "y": 193,
+    "w": 895,
+    "h": 6,
+    "right": 905,
+    "bottom": 199,
+    "disp": "block",
+    "vis": "visible"
+   },
+   "call": {
+    "x": 178,
+    "y": 88,
+    "w": 560,
+    "h": 34,
+    "right": 738,
+    "bottom": 122,
+    "disp": "block",
+    "vis": "visible"
+   },
+   "rpm": {
+    "x": 110,
+    "y": 293,
+    "w": 695,
+    "h": 7,
+    "right": 805,
+    "bottom": 300
+   },
+   "ovSceneDash": 50040,
+   "ovScenePanel": 0,
+   "ovDashPanel": 0,
+   "ovMsgPanel": 0,
+   "msgClip": {
+    "sh": 0,
+    "ch": 0,
+    "txt": "BURNOUT — TAP the button to heat it into the green (65–88%). Overcook past 95% and you smo"
+   },
+   "clips": []
+  },
+  "result": {
+   "vw": 915,
+   "vh": 412,
+   "bodyCls": "dev-phone drag-near lowfx race-fs drag-inview race-done race-result cab-inview initials-open",
+   "scene": {
+    "x": 0,
+    "y": 0,
+    "w": 915,
+    "h": 308,
+    "right": 915,
+    "bottom": 308,
+    "disp": "block",
+    "vis": "visible"
+   },
+   "dash": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 0,
+    "bottom": 0,
+    "disp": "none",
+    "vis": "visible"
+   },
+   "panel": {
+    "x": 0,
+    "y": 308,
+    "w": 915,
+    "h": 104,
+    "right": 915,
+    "bottom": 412,
+    "disp": "flex",
+    "vis": "visible"
+   },
+   "msg": {
+    "x": 68,
+    "y": 12,
+    "w": 780,
+    "h": 164,
+    "right": 848,
+    "bottom": 176,
+    "disp": "block",
+    "vis": "hidden"
+   },
+   "prog": {
+    "x": 10,
+    "y": 300,
+    "w": 895,
+    "h": 6,
+    "right": 905,
+    "bottom": 306,
+    "disp": "block",
+    "vis": "visible"
+   },
+   "call": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 0,
+    "bottom": 0,
+    "disp": "none",
+    "vis": "visible"
+   },
+   "rpm": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "ovSceneDash": 0,
+   "ovScenePanel": 0,
+   "ovDashPanel": 0,
+   "ovMsgPanel": 0,
+   "msgClip": {
+    "sh": 618,
+    "ch": 162,
+    "txt": "OUTRUN. The Nissan Z takes it by 1.97s (21.1 car lengths). Run it back. NEW BEST ET in the"
+   },
+   "clips": []
+  },
+  "geo": {
+   "frames": 286,
+   "ovFrames": 286,
+   "maxOvPx": 69,
+   "ratioMed": 1.083
+  },
+  "voice": {
+   "lines": [
+    "ready",
+    "green",
+    "outrun",
+    "record",
+    "continueq"
+   ],
+   "maxSim": 3,
+   "overs": [
+    "ready × green (1.69s)",
+    "outrun × record (0.86s)",
+    "outrun × continueq (0.32s)",
+    "record × continueq (3.30s)"
+   ]
+  }
+ },
+ "phone-port": {
+  "errs": [],
+  "screens": [
+   {
+    "want": "home",
+    "screen": "home",
+    "count": "1 / 7",
+    "stageH": 859,
+    "trackH": 5610,
+    "clips": []
+   },
+   {
+    "want": "pink",
+    "screen": "pink",
+    "count": "1 / 1",
+    "stageH": 859,
+    "trackH": 820,
+    "clips": []
+   },
+   {
+    "want": "garage",
+    "screen": "garage",
+    "count": "1 / 14",
+    "stageH": 859,
+    "trackH": 11399,
+    "clips": []
+   },
+   {
+    "want": "drop",
+    "screen": "drop",
+    "count": "1 / 3",
+    "stageH": 859,
+    "trackH": 1959,
+    "clips": []
+   },
+   {
+    "want": "clubhouse",
+    "screen": "clubhouse",
+    "count": "1 / 14",
+    "stageH": 859,
+    "trackH": 11710,
+    "clips": []
+   },
+   {
+    "want": "shop",
+    "screen": "shop",
+    "count": "1 / 1",
+    "stageH": 859,
+    "trackH": 2015,
+    "clips": []
+   },
+   {
+    "want": "games",
+    "screen": "games",
+    "count": "1 / 1",
+    "stageH": 859,
+    "trackH": 494,
+    "clips": []
+   }
+  ],
+  "staging": {
+   "vw": 412,
+   "vh": 915,
+   "bodyCls": "dev-phone drag-near lowfx race-fs race-live orbital-flyby ps-staging drag-inview",
+   "scene": {
+    "x": 6,
+    "y": 14,
+    "w": 400,
+    "h": 759,
+    "right": 406,
+    "bottom": 773,
+    "disp": "block",
+    "vis": "visible"
+   },
+   "dash": {
+    "x": 8,
+    "y": 681,
+    "w": 396,
+    "h": 62,
+    "right": 404,
+    "bottom": 743,
+    "disp": "flex",
+    "vis": "visible"
+   },
+   "panel": {
+    "x": 0,
+    "y": 797,
+    "w": 412,
+    "h": 118,
+    "right": 412,
+    "bottom": 915,
+    "disp": "flex",
+    "vis": "visible"
+   },
+   "msg": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 0,
+    "bottom": 0,
+    "disp": "none",
+    "vis": "visible"
+   },
+   "prog": {
+    "x": 16,
+    "y": 665,
+    "w": 380,
+    "h": 6,
+    "right": 396,
+    "bottom": 671,
+    "disp": "block",
+    "vis": "visible"
+   },
+   "call": {
+    "x": 30,
+    "y": 98,
+    "w": 352,
+    "h": 49,
+    "right": 382,
+    "bottom": 147,
+    "disp": "block",
+    "vis": "visible"
+   },
+   "rpm": {
+    "x": 8,
+    "y": 782,
+    "w": 396,
+    "h": 7,
+    "right": 404,
+    "bottom": 789
+   },
+   "ovSceneDash": 24552,
+   "ovScenePanel": 0,
+   "ovDashPanel": 0,
+   "ovMsgPanel": 0,
+   "msgClip": {
+    "sh": 0,
+    "ch": 0,
+    "txt": "BURNOUT — TAP the button to heat it into the green (65–88%). Overcook past 95% and you smo"
+   },
+   "clips": []
+  },
+  "result": {
+   "vw": 412,
+   "vh": 915,
+   "bodyCls": "dev-phone drag-near lowfx race-fs drag-inview race-done race-result cab-inview initials-open",
+   "scene": {
+    "x": 6,
+    "y": 14,
+    "w": 400,
+    "h": 759,
+    "right": 406,
+    "bottom": 773,
+    "disp": "block",
+    "vis": "visible"
+   },
+   "dash": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 0,
+    "bottom": 0,
+    "disp": "none",
+    "vis": "visible"
+   },
+   "panel": {
+    "x": 0,
+    "y": 797,
+    "w": 412,
+    "h": 118,
+    "right": 412,
+    "bottom": 915,
+    "disp": "flex",
+    "vis": "visible"
+   },
+   "msg": {
+    "x": 12,
+    "y": 12,
+    "w": 387,
+    "h": 653,
+    "right": 400,
+    "bottom": 665,
+    "disp": "block",
+    "vis": "hidden"
+   },
+   "prog": {
+    "x": 16,
+    "y": 665,
+    "w": 380,
+    "h": 6,
+    "right": 396,
+    "bottom": 671,
+    "disp": "block",
+    "vis": "visible"
+   },
+   "call": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 0,
+    "bottom": 0,
+    "disp": "none",
+    "vis": "visible"
+   },
+   "rpm": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "ovSceneDash": 0,
+   "ovScenePanel": 0,
+   "ovDashPanel": 0,
+   "ovMsgPanel": 0,
+   "msgClip": {
+    "sh": 786,
+    "ch": 651,
+    "txt": "OUTRUN. The Nissan Z takes it by 2.05s (22.0 car lengths). Run it back. Track 73°F · Wind "
+   },
+   "clips": []
+  },
+  "geo": {
+   "frames": 259,
+   "ovFrames": 259,
+   "maxOvPx": 71,
+   "ratioMed": 1.083
+  },
+  "voice": {
+   "lines": [
+    "ready",
+    "green",
+    "outrun",
+    "continueq"
+   ],
+   "maxSim": 2,
+   "overs": [
+    "ready × green (1.83s)",
+    "outrun × continueq (0.39s)"
+   ]
+  }
+ },
+ "iphone-land": {
+  "errs": [],
+  "screens": [
+   {
+    "want": "home",
+    "screen": "home",
+    "count": "1 / 10",
+    "stageH": 334,
+    "trackH": 3291,
+    "clips": []
+   },
+   {
+    "want": "pink",
+    "screen": "pink",
+    "count": "1 / 2",
+    "stageH": 334,
+    "trackH": 502,
+    "clips": []
+   },
+   {
+    "want": "garage",
+    "screen": "garage",
+    "count": "1 / 26",
+    "stageH": 334,
+    "trackH": 8468,
+    "clips": []
+   },
+   {
+    "want": "drop",
+    "screen": "drop",
+    "count": "1 / 4",
+    "stageH": 334,
+    "trackH": 1767,
+    "clips": []
+   },
+   {
+    "want": "clubhouse",
+    "screen": "clubhouse",
+    "count": "1 / 27",
+    "stageH": 334,
+    "trackH": 8744,
+    "clips": []
+   },
+   {
+    "want": "shop",
+    "screen": "shop",
+    "count": "1 / 4",
+    "stageH": 334,
+    "trackH": 1295,
+    "clips": []
+   },
+   {
+    "want": "games",
+    "screen": "games",
+    "count": "1 / 2",
+    "stageH": 334,
+    "trackH": 184,
+    "clips": []
+   }
+  ],
+  "staging": {
+   "vw": 844,
+   "vh": 390,
+   "bodyCls": "dev-phone drag-near race-fs race-live ps-staging drag-inview",
+   "scene": {
+    "x": 0,
+    "y": 0,
+    "w": 844,
+    "h": 270,
+    "right": 844,
+    "bottom": 270,
+    "disp": "block",
+    "vis": "visible"
+   },
+   "dash": {
+    "x": 101,
+    "y": 188,
+    "w": 641,
+    "h": 72,
+    "right": 743,
+    "bottom": 260,
+    "disp": "flex",
+    "vis": "visible"
+   },
+   "panel": {
+    "x": 0,
+    "y": 288,
+    "w": 844,
+    "h": 102,
+    "right": 844,
+    "bottom": 390,
+    "disp": "flex",
+    "vis": "visible"
+   },
+   "msg": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 0,
+    "bottom": 0,
+    "disp": "none",
+    "vis": "visible"
+   },
+   "prog": {
+    "x": 10,
+    "y": 174,
+    "w": 824,
+    "h": 6,
+    "right": 834,
+    "bottom": 180,
+    "disp": "block",
+    "vis": "visible"
+   },
+   "call": {
+    "x": 142,
+    "y": 88,
+    "w": 560,
+    "h": 34,
+    "right": 702,
+    "bottom": 122,
+    "disp": "block",
+    "vis": "visible"
+   },
+   "rpm": {
+    "x": 101,
+    "y": 273,
+    "w": 641,
+    "h": 7,
+    "right": 743,
+    "bottom": 280
+   },
+   "ovSceneDash": 46224,
+   "ovScenePanel": 0,
+   "ovDashPanel": 0,
+   "ovMsgPanel": 0,
+   "msgClip": {
+    "sh": 0,
+    "ch": 0,
+    "txt": "BURNOUT — TAP the button to heat it into the green (65–88%). Overcook past 95% and you smo"
+   },
+   "clips": []
+  }
+ },
+ "iphone-port": {
+  "errs": [],
+  "screens": [
+   {
+    "want": "home",
+    "screen": "home",
+    "count": "1 / 8",
+    "stageH": 788,
+    "trackH": 5676,
+    "clips": []
+   },
+   {
+    "want": "pink",
+    "screen": "pink",
+    "count": "1 / 2",
+    "stageH": 788,
+    "trackH": 820,
+    "clips": []
+   },
+   {
+    "want": "garage",
+    "screen": "garage",
+    "count": "1 / 24",
+    "stageH": 788,
+    "trackH": 18894,
+    "clips": []
+   },
+   {
+    "want": "drop",
+    "screen": "drop",
+    "count": "1 / 1",
+    "stageH": 788,
+    "trackH": 1933,
+    "clips": []
+   },
+   {
+    "want": "clubhouse",
+    "screen": "clubhouse",
+    "count": "1 / 16",
+    "stageH": 788,
+    "trackH": 12138,
+    "clips": []
+   },
+   {
+    "want": "shop",
+    "screen": "shop",
+    "count": "1 / 4",
+    "stageH": 788,
+    "trackH": 3028,
+    "clips": []
+   },
+   {
+    "want": "games",
+    "screen": "games",
+    "count": "1 / 1",
+    "stageH": 788,
+    "trackH": 494,
+    "clips": []
+   }
+  ],
+  "staging": {
+   "vw": 390,
+   "vh": 844,
+   "bodyCls": "dev-phone drag-near lowfx race-fs race-live orbital-flyby ps-staging drag-inview",
+   "scene": {
+    "x": 6,
+    "y": 14,
+    "w": 378,
+    "h": 692,
+    "right": 384,
+    "bottom": 706,
+    "disp": "block",
+    "vis": "visible"
+   },
+   "dash": {
+    "x": 8,
+    "y": 614,
+    "w": 374,
+    "h": 62,
+    "right": 382,
+    "bottom": 676,
+    "disp": "flex",
+    "vis": "visible"
+   },
+   "panel": {
+    "x": 0,
+    "y": 730,
+    "w": 390,
+    "h": 114,
+    "right": 390,
+    "bottom": 844,
+    "disp": "flex",
+    "vis": "visible"
+   },
+   "msg": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 0,
+    "bottom": 0,
+    "disp": "none",
+    "vis": "visible"
+   },
+   "prog": {
+    "x": 16,
+    "y": 601,
+    "w": 358,
+    "h": 6,
+    "right": 374,
+    "bottom": 607,
+    "disp": "block",
+    "vis": "visible"
+   },
+   "call": {
+    "x": 29,
+    "y": 98,
+    "w": 333,
+    "h": 49,
+    "right": 361,
+    "bottom": 147,
+    "disp": "block",
+    "vis": "visible"
+   },
+   "rpm": {
+    "x": 8,
+    "y": 715,
+    "w": 374,
+    "h": 7,
+    "right": 382,
+    "bottom": 722
+   },
+   "ovSceneDash": 23188,
+   "ovScenePanel": 0,
+   "ovDashPanel": 0,
+   "ovMsgPanel": 0,
+   "msgClip": {
+    "sh": 0,
+    "ch": 0,
+    "txt": "BURNOUT — TAP the button to heat it into the green (65–88%). Overcook past 95% and you smo"
+   },
+   "clips": []
+  }
+ },
+ "tab-land": {
+  "errs": [],
+  "screens": [
+   {
+    "want": "home",
+    "screen": "home",
+    "count": "1 / 6",
+    "stageH": 764,
+    "trackH": 4169,
+    "clips": []
+   },
+   {
+    "want": "pink",
+    "screen": "pink",
+    "count": "1 / 1",
+    "stageH": 764,
+    "trackH": 559,
+    "clips": []
+   },
+   {
+    "want": "garage",
+    "screen": "garage",
+    "count": "1 / 12",
+    "stageH": 764,
+    "trackH": 8550,
+    "clips": []
+   },
+   {
+    "want": "drop",
+    "screen": "drop",
+    "count": "1 / 4",
+    "stageH": 764,
+    "trackH": 2388,
+    "clips": []
+   },
+   {
+    "want": "clubhouse",
+    "screen": "clubhouse",
+    "count": "1 / 13",
+    "stageH": 764,
+    "trackH": 9320,
+    "clips": []
+   },
+   {
+    "want": "shop",
+    "screen": "shop",
+    "count": "1 / 1",
+    "stageH": 764,
+    "trackH": 1296,
+    "clips": []
+   },
+   {
+    "want": "games",
+    "screen": "games",
+    "count": "1 / 1",
+    "stageH": 764,
+    "trackH": 425,
+    "clips": []
+   }
+  ],
+  "staging": {
+   "vw": 1180,
+   "vh": 820,
+   "bodyCls": "lowfx drag-near race-fs race-live ps-staging drag-inview",
+   "scene": {
+    "x": 0,
+    "y": 0,
+    "w": 1180,
+    "h": 650,
+    "right": 1180,
+    "bottom": 650,
+    "disp": "block",
+    "vis": "visible"
+   },
+   "dash": {
+    "x": 180,
+    "y": 542,
+    "w": 820,
+    "h": 72,
+    "right": 1000,
+    "bottom": 614,
+    "disp": "flex",
+    "vis": "visible"
+   },
+   "panel": {
+    "x": 0,
+    "y": 668,
+    "w": 1180,
+    "h": 152,
+    "right": 1180,
+    "bottom": 820,
+    "disp": "flex",
+    "vis": "visible"
+   },
+   "msg": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 0,
+    "bottom": 0,
+    "disp": "none",
+    "vis": "visible"
+   },
+   "prog": {
+    "x": 10,
+    "y": 504,
+    "w": 1160,
+    "h": 6,
+    "right": 1170,
+    "bottom": 510,
+    "disp": "block",
+    "vis": "visible"
+   },
+   "call": {
+    "x": 310,
+    "y": 88,
+    "w": 560,
+    "h": 34,
+    "right": 870,
+    "bottom": 122,
+    "disp": "block",
+    "vis": "visible"
+   },
+   "rpm": {
+    "x": 180,
+    "y": 653,
+    "w": 820,
+    "h": 7,
+    "right": 1000,
+    "bottom": 660
+   },
+   "ovSceneDash": 59040,
+   "ovScenePanel": 0,
+   "ovDashPanel": 0,
+   "ovMsgPanel": 0,
+   "msgClip": {
+    "sh": 0,
+    "ch": 0,
+    "txt": "BURNOUT — TAP the button to heat it into the green (65–88%). Overcook past 95% and you smo"
+   },
+   "clips": []
+  }
+ },
+ "tab-port": {
+  "errs": [],
+  "screens": [
+   {
+    "want": "home",
+    "screen": "home",
+    "count": "1 / 5",
+    "stageH": 1124,
+    "trackH": 4812,
+    "clips": []
+   },
+   {
+    "want": "pink",
+    "screen": "pink",
+    "count": "1 / 1",
+    "stageH": 1124,
+    "trackH": 751,
+    "clips": []
+   },
+   {
+    "want": "garage",
+    "screen": "garage",
+    "count": "1 / 8",
+    "stageH": 1124,
+    "trackH": 8771,
+    "clips": []
+   },
+   {
+    "want": "drop",
+    "screen": "drop",
+    "count": "1 / 2",
+    "stageH": 1124,
+    "trackH": 2228,
+    "clips": []
+   },
+   {
+    "want": "clubhouse",
+    "screen": "clubhouse",
+    "count": "1 / 9",
+    "stageH": 1124,
+    "trackH": 9397,
+    "clips": []
+   },
+   {
+    "want": "shop",
+    "screen": "shop",
+    "count": "1 / 2",
+    "stageH": 1124,
+    "trackH": 1355,
+    "clips": []
+   },
+   {
+    "want": "games",
+    "screen": "games",
+    "count": "1 / 1",
+    "stageH": 1124,
+    "trackH": 425,
+    "clips": []
+   }
+  ],
+  "staging": {
+   "vw": 820,
+   "vh": 1180,
+   "bodyCls": "lowfx drag-near race-fs race-live orbital-flyby ps-staging drag-inview",
+   "scene": {
+    "x": 6,
+    "y": 14,
+    "w": 808,
+    "h": 990,
+    "right": 814,
+    "bottom": 1004,
+    "disp": "block",
+    "vis": "visible"
+   },
+   "dash": {
+    "x": 8,
+    "y": 912,
+    "w": 804,
+    "h": 62,
+    "right": 812,
+    "bottom": 974,
+    "disp": "flex",
+    "vis": "visible"
+   },
+   "panel": {
+    "x": 0,
+    "y": 1028,
+    "w": 820,
+    "h": 152,
+    "right": 820,
+    "bottom": 1180,
+    "disp": "flex",
+    "vis": "visible"
+   },
+   "msg": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 0,
+    "bottom": 0,
+    "disp": "none",
+    "vis": "visible"
+   },
+   "prog": {
+    "x": 16,
+    "y": 862,
+    "w": 788,
+    "h": 6,
+    "right": 804,
+    "bottom": 868,
+    "disp": "block",
+    "vis": "visible"
+   },
+   "call": {
+    "x": 130,
+    "y": 98,
+    "w": 560,
+    "h": 35,
+    "right": 690,
+    "bottom": 133,
+    "disp": "block",
+    "vis": "visible"
+   },
+   "rpm": {
+    "x": 8,
+    "y": 1013,
+    "w": 804,
+    "h": 7,
+    "right": 812,
+    "bottom": 1020
+   },
+   "ovSceneDash": 49848,
+   "ovScenePanel": 0,
+   "ovDashPanel": 0,
+   "ovMsgPanel": 0,
+   "msgClip": {
+    "sh": 0,
+    "ch": 0,
+    "txt": "BURNOUT — TAP the button to heat it into the green (65–88%). Overcook past 95% and you smo"
+   },
+   "clips": []
+  }
+ },
+ "desk": {
+  "errs": [],
+  "screens": [
+   {
+    "want": "home",
+    "screen": "home",
+    "count": "1 / 6",
+    "stageH": 844,
+    "trackH": 4431,
+    "clips": []
+   },
+   {
+    "want": "pink",
+    "screen": "pink",
+    "count": "1 / 1",
+    "stageH": 844,
+    "trackH": 558,
+    "clips": []
+   },
+   {
+    "want": "garage",
+    "screen": "garage",
+    "count": "1 / 10",
+    "stageH": 844,
+    "trackH": 8413,
+    "clips": []
+   },
+   {
+    "want": "drop",
+    "screen": "drop",
+    "count": "1 / 3",
+    "stageH": 844,
+    "trackH": 2528,
+    "clips": []
+   },
+   {
+    "want": "clubhouse",
+    "screen": "clubhouse",
+    "count": "1 / 11",
+    "stageH": 844,
+    "trackH": 9222,
+    "clips": []
+   },
+   {
+    "want": "shop",
+    "screen": "shop",
+    "count": "1 / 2",
+    "stageH": 844,
+    "trackH": 1269,
+    "clips": []
+   },
+   {
+    "want": "games",
+    "screen": "games",
+    "count": "1 / 1",
+    "stageH": 844,
+    "trackH": 425,
+    "clips": []
+   }
+  ],
+  "staging": {
+   "vw": 1440,
+   "vh": 900,
+   "bodyCls": "lowfx drag-near race-fs race-live ps-staging drag-inview",
+   "scene": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 680,
+    "right": 1440,
+    "bottom": 680,
+    "disp": "block",
+    "vis": "visible"
+   },
+   "dash": {
+    "x": 310,
+    "y": 622,
+    "w": 820,
+    "h": 72,
+    "right": 1130,
+    "bottom": 694,
+    "disp": "flex",
+    "vis": "visible"
+   },
+   "panel": {
+    "x": 0,
+    "y": 748,
+    "w": 1440,
+    "h": 152,
+    "right": 1440,
+    "bottom": 900,
+    "disp": "flex",
+    "vis": "visible"
+   },
+   "msg": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 0,
+    "bottom": 0,
+    "disp": "none",
+    "vis": "visible"
+   },
+   "prog": {
+    "x": 10,
+    "y": 584,
+    "w": 1420,
+    "h": 6,
+    "right": 1430,
+    "bottom": 590,
+    "disp": "block",
+    "vis": "visible"
+   },
+   "call": {
+    "x": 440,
+    "y": 88,
+    "w": 560,
+    "h": 34,
+    "right": 1000,
+    "bottom": 122,
+    "disp": "block",
+    "vis": "visible"
+   },
+   "rpm": {
+    "x": 310,
+    "y": 733,
+    "w": 820,
+    "h": 7,
+    "right": 1130,
+    "bottom": 740
+   },
+   "ovSceneDash": 47560,
+   "ovScenePanel": 0,
+   "ovDashPanel": 0,
+   "ovMsgPanel": 0,
+   "msgClip": {
+    "sh": 0,
+    "ch": 0,
+    "txt": "BURNOUT — TAP the button to heat it into the green (65–88%). Overcook past 95% and you smo"
+   },
+   "clips": []
+  },
+  "result": {
+   "vw": 1440,
+   "vh": 900,
+   "bodyCls": "lowfx drag-near race-fs drag-inview race-done race-result cab-inview initials-open",
+   "scene": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 680,
+    "right": 1440,
+    "bottom": 680,
+    "disp": "block",
+    "vis": "visible"
+   },
+   "dash": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 0,
+    "bottom": 0,
+    "disp": "none",
+    "vis": "visible"
+   },
+   "panel": {
+    "x": 0,
+    "y": 748,
+    "w": 1440,
+    "h": 152,
+    "right": 1440,
+    "bottom": 900,
+    "disp": "flex",
+    "vis": "visible"
+   },
+   "msg": {
+    "x": 330,
+    "y": 12,
+    "w": 780,
+    "h": 604,
+    "right": 1110,
+    "bottom": 616,
+    "disp": "block",
+    "vis": "hidden"
+   },
+   "prog": {
+    "x": 10,
+    "y": 740,
+    "w": 1420,
+    "h": 6,
+    "right": 1430,
+    "bottom": 746,
+    "disp": "block",
+    "vis": "visible"
+   },
+   "call": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 0,
+    "bottom": 0,
+    "disp": "none",
+    "vis": "visible"
+   },
+   "rpm": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "ovSceneDash": 0,
+   "ovScenePanel": 0,
+   "ovDashPanel": 0,
+   "ovMsgPanel": 0,
+   "msgClip": {
+    "sh": 656,
+    "ch": 602,
+    "txt": "OUTRUN. The Nissan Z takes it by 2.08s (22.4 car lengths). Run it back. NEW BEST ET in the"
+   },
+   "clips": []
+  },
+  "geo": {
+   "frames": 329,
+   "ovFrames": 329,
+   "maxOvPx": 57,
+   "ratioMed": 1.083
+  },
+  "voice": {
+   "lines": [
+    "ready",
+    "green",
+    "youwin",
+    "outrun",
+    "record",
+    "continueq"
+   ],
+   "maxSim": 3,
+   "overs": [
+    "ready × green (1.76s)",
+    "outrun × record (1.08s)",
+    "outrun × continueq (0.68s)",
+    "record × continueq (3.44s)"
+   ]
+  }
+ },
+ "itch": {
+  "errs": [],
+  "screens": [
+   {
+    "want": "home",
+    "screen": "home",
+    "count": "1 / 7",
+    "stageH": 664,
+    "trackH": 4027,
+    "clips": []
+   },
+   {
+    "want": "pink",
+    "screen": "pink",
+    "count": "1 / 1",
+    "stageH": 664,
+    "trackH": 558,
+    "clips": []
+   },
+   {
+    "want": "garage",
+    "screen": "garage",
+    "count": "1 / 13",
+    "stageH": 664,
+    "trackH": 8533,
+    "clips": []
+   },
+   {
+    "want": "drop",
+    "screen": "drop",
+    "count": "1 / 4",
+    "stageH": 664,
+    "trackH": 2386,
+    "clips": []
+   },
+   {
+    "want": "clubhouse",
+    "screen": "clubhouse",
+    "count": "1 / 15",
+    "stageH": 664,
+    "trackH": 9570,
+    "clips": []
+   },
+   {
+    "want": "shop",
+    "screen": "shop",
+    "count": "1 / 1",
+    "stageH": 664,
+    "trackH": 1294,
+    "clips": []
+   },
+   {
+    "want": "games",
+    "screen": "games",
+    "count": "1 / 1",
+    "stageH": 664,
+    "trackH": 425,
+    "clips": []
+   }
+  ],
+  "staging": {
+   "vw": 1280,
+   "vh": 720,
+   "bodyCls": "lowfx drag-near race-fs race-live orbital-flyby ps-staging drag-inview",
+   "scene": {
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 557,
+    "right": 1280,
+    "bottom": 557,
+    "disp": "block",
+    "vis": "visible"
+   },
+   "dash": {
+    "x": 230,
+    "y": 449,
+    "w": 820,
+    "h": 72,
+    "right": 1050,
+    "bottom": 521,
+    "disp": "flex",
+    "vis": "visible"
+   },
+   "panel": {
+    "x": 0,
+    "y": 575,
+    "w": 1280,
+    "h": 145,
+    "right": 1280,
+    "bottom": 720,
+    "disp": "flex",
+    "vis": "visible"
+   },
+   "msg": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 0,
+    "bottom": 0,
+    "disp": "none",
+    "vis": "visible"
+   },
+   "prog": {
+    "x": 10,
+    "y": 418,
+    "w": 1260,
+    "h": 6,
+    "right": 1270,
+    "bottom": 424,
+    "disp": "block",
+    "vis": "visible"
+   },
+   "call": {
+    "x": 360,
+    "y": 88,
+    "w": 560,
+    "h": 34,
+    "right": 920,
+    "bottom": 122,
+    "disp": "block",
+    "vis": "visible"
+   },
+   "rpm": {
+    "x": 230,
+    "y": 560,
+    "w": 820,
+    "h": 7,
+    "right": 1050,
+    "bottom": 567
+   },
+   "ovSceneDash": 59040,
+   "ovScenePanel": 0,
+   "ovDashPanel": 0,
+   "ovMsgPanel": 0,
+   "msgClip": {
+    "sh": 0,
+    "ch": 0,
+    "txt": "BURNOUT — TAP the button to heat it into the green (65–88%). Overcook past 95% and you smo"
+   },
+   "clips": []
+  },
+  "result": {
+   "vw": 1280,
+   "vh": 720,
+   "bodyCls": "lowfx drag-near race-fs drag-inview race-done race-result cab-inview initials-open",
+   "scene": {
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 575,
+    "right": 1280,
+    "bottom": 575,
+    "disp": "block",
+    "vis": "visible"
+   },
+   "dash": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 0,
+    "bottom": 0,
+    "disp": "none",
+    "vis": "visible"
+   },
+   "panel": {
+    "x": 0,
+    "y": 575,
+    "w": 1280,
+    "h": 145,
+    "right": 1280,
+    "bottom": 720,
+    "disp": "flex",
+    "vis": "visible"
+   },
+   "msg": {
+    "x": 250,
+    "y": 12,
+    "w": 780,
+    "h": 431,
+    "right": 1030,
+    "bottom": 443,
+    "disp": "block",
+    "vis": "hidden"
+   },
+   "prog": {
+    "x": 10,
+    "y": 567,
+    "w": 1260,
+    "h": 6,
+    "right": 1270,
+    "bottom": 573,
+    "disp": "block",
+    "vis": "visible"
+   },
+   "call": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 0,
+    "bottom": 0,
+    "disp": "none",
+    "vis": "visible"
+   },
+   "rpm": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "ovSceneDash": 0,
+   "ovScenePanel": 0,
+   "ovDashPanel": 0,
+   "ovMsgPanel": 0,
+   "msgClip": {
+    "sh": 622,
+    "ch": 429,
+    "txt": "OUTRUN. The Nissan Z takes it by 2.01s (21.6 car lengths). Run it back. Track 73°F · Wind "
+   },
+   "clips": []
+  },
+  "geo": {
+   "frames": 310,
+   "ovFrames": 310,
+   "maxOvPx": 57,
+   "ratioMed": 1.083
+  },
+  "voice": {
+   "lines": [
+    "ready",
+    "green",
+    "youwin",
+    "outrun",
+    "record",
+    "continueq"
+   ],
+   "maxSim": 3,
+   "overs": [
+    "ready × green (1.79s)",
+    "outrun × record (1.09s)",
+    "outrun × continueq (0.67s)",
+    "record × continueq (3.42s)"
+   ]
+  }
+ }
+}
