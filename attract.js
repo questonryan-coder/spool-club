@@ -229,13 +229,13 @@ function build(){
     '#attract-checker span{background:#0a0d13;color:#f5c542;font-weight:900;letter-spacing:.13em;font-size:clamp(12px,1.25vw,18px);padding:2px 20px;border:1px solid #f5c542;white-space:nowrap}'+
     '#attract-phase{position:absolute;left:47%;top:40%;transform:translate(-50%,-50%);z-index:4;pointer-events:none;font-style:italic;font-weight:900;letter-spacing:.05em;font-size:clamp(34px,5vw,76px);color:#fff;text-shadow:0 0 26px rgba(55,200,255,.95),0 4px 0 rgba(0,0,0,.85);opacity:0;transition:opacity .18s;white-space:nowrap}'+
     '#attract-slide{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:29vh 2vw 17vh;box-sizing:border-box;background:linear-gradient(180deg,#0a1230,#05070f 62%,#0a0e18)!important;z-index:2}'+
-    '#attract-foot{position:absolute;left:0;right:0;bottom:0;z-index:5;pointer-events:none;display:grid;grid-template-columns:27vw 1fr;align-items:end;column-gap:1.2vw;padding:0 1.6vw 1.2vh;box-sizing:border-box;background:linear-gradient(180deg,transparent,rgba(3,5,10,.72) 42%,rgba(3,5,10,.94))}'+
-    '#attract-tap{text-align:left;font-weight:900;line-height:.98;padding:10px 14px 8px;background:linear-gradient(180deg,rgba(10,14,26,.88),rgba(3,5,10,.96));border:2px solid rgba(245,197,66,.55);border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.25)}'+
+    '#attract-foot{position:absolute;left:0;right:0;bottom:0;z-index:5;pointer-events:none;display:grid;grid-template-columns:minmax(0,27vw) minmax(0,1fr);align-items:end;column-gap:1.2vw;padding:0 1.6vw 1.2vh;box-sizing:border-box;background:linear-gradient(180deg,transparent,rgba(3,5,10,.72) 42%,rgba(3,5,10,.94))}'+ /* v9848 deck-fit hardening: minmax(0,...) tracks + min-width:0 cells — at small effective widths (Chromebook display scaling / page zoom) the tap block's nowrap min-content used to force the first column wide and push NITROUS off the right edge (owner photo, Dec 18 20:06). No visual change at full sizes. */
+    '#attract-tap{min-width:0;overflow:hidden;text-align:left;font-weight:900;line-height:.98;padding:10px 14px 8px;background:linear-gradient(180deg,rgba(10,14,26,.88),rgba(3,5,10,.96));border:2px solid rgba(245,197,66,.55);border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.25)}'+
     '#attract-insert{font-style:italic;font-size:clamp(34px,3.35vw,54px);white-space:nowrap;background:linear-gradient(180deg,#fff7c0,#ffd23c 38%,#ff8a00 72%,#ff5a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(255,150,20,.75))}'+
     '#attract-press{display:inline-block;margin-top:7px;border:2px solid #37c8ff;border-radius:999px;padding:5px 22px;font-size:clamp(14px,1.35vw,20px);letter-spacing:.06em;background:rgba(6,14,28,.92);box-shadow:0 0 18px rgba(55,200,255,.45);white-space:nowrap}#attract-press span{color:#37c8ff}'+
     '#attract-creditrow{display:flex;flex-direction:column;gap:3px;margin-top:8px;font-size:clamp(12px,1.15vw,17px);letter-spacing:.13em}#attract-creditrow .free{color:#37d67a;font-weight:900}'+
-    '#attract-deck{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;align-items:end;padding:10px 10px 8px;background:linear-gradient(180deg,#2a3242,#0a0e16 18%,#05070c);border:2px solid #9aa7ba;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.75),inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(255,46,166,.55)}'+
-    '.attract-deckcell{text-align:center;padding:8px 3px 7px;background:repeating-linear-gradient(45deg,#232c3e 0 5px,#0a0f18 5px 10px),linear-gradient(180deg,#1c2536,#070a11);border:2px solid #c3cedd;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -8px 14px rgba(0,0,0,.65);clip-path:polygon(7% 0,93% 0,100% 14%,100% 100%,0 100%,0 14%);box-shadow:inset 4px 0 0 rgba(255,46,166,.75),inset -4px 0 0 rgba(55,200,255,.75)}'+
+    '#attract-deck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;align-items:end;padding:10px 10px 8px;background:linear-gradient(180deg,#2a3242,#0a0e16 18%,#05070c);border:2px solid #9aa7ba;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.75),inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(255,46,166,.55)}'+
+    '.attract-deckcell{min-width:0;text-align:center;padding:8px 3px 7px;background:repeating-linear-gradient(45deg,#232c3e 0 5px,#0a0f18 5px 10px),linear-gradient(180deg,#1c2536,#070a11);border:2px solid #c3cedd;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -8px 14px rgba(0,0,0,.65);clip-path:polygon(7% 0,93% 0,100% 14%,100% 100%,0 100%,0 14%);box-shadow:inset 4px 0 0 rgba(255,46,166,.75),inset -4px 0 0 rgba(55,200,255,.75)}'+
     '.attract-btn{width:min(5.6vw,8.2dvh);height:min(5.6vw,8.2dvh);border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:clamp(28px,3vw,46px);color:#fff;text-shadow:0 2px 8px #000;border:5px solid #d7e0ec;box-shadow:0 0 0 4px #141a26,0 8px 20px rgba(0,0,0,.8),inset 0 -10px 16px rgba(0,0,0,.5)}'+
     '.attract-split{display:flex;flex-direction:column;width:100%;height:100%;border-radius:50%;overflow:hidden}.attract-split i{flex:1;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:.62em;line-height:1}.attract-split i:first-child{border-bottom:3px solid #fff;background:radial-gradient(circle at 50% 18%,#e6fdff,#00e5ff 62%,#0088cc)}.attract-split i:last-child{background:radial-gradient(circle at 50% 82%,#ffd6f2,#ff2ea6 62%,#b0006e)}#attract-deck>div:nth-child(1) .attract-btn{box-shadow:0 0 0 4px #141a26,0 0 28px 7px rgba(255,210,63,.85),0 8px 20px rgba(0,0,0,.8),inset 0 -10px 16px rgba(120,72,0,.35)}#attract-deck>div:nth-child(2) .attract-btn{box-shadow:0 0 0 4px #141a26,0 0 28px 7px rgba(0,229,255,.6),0 0 36px 11px rgba(255,46,166,.45),0 8px 20px rgba(0,0,0,.8)}#attract-deck>div:nth-child(3) .attract-btn{box-shadow:0 0 0 4px #141a26,0 0 28px 7px rgba(255,30,86,.85),0 8px 20px rgba(0,0,0,.8),inset 0 -10px 16px rgba(90,0,30,.4)}#attract-deck>div:nth-child(4) .attract-btn{box-shadow:0 0 0 4px #141a26,0 0 28px 7px rgba(0,160,255,.9),0 8px 20px rgba(0,0,0,.8),inset 0 -10px 16px rgba(0,20,90,.45)} /* v7197 neon retro deck */'+
     '.attract-decklabel{font-weight:900;font-style:italic;letter-spacing:.04em;font-size:clamp(17px,1.55vw,23px);text-shadow:0 2px 6px #000}.attract-decksub{font-weight:800;font-size:11px;text-shadow:0 1px 4px #000}'+
@@ -461,6 +461,13 @@ function onBeat(beat){ /* v6693 storyboard beat transitions + audio */
   if(slide) slide.style.display="none"; /* v9333 rival split is canvas, no slide card */
   try{ if(window.__spoolSfx){ if(beat===3&&window.__spoolSfx.orbitalReveal)window.__spoolSfx.orbitalReveal();
     if(beat===4&&window.__spoolSfx.orbitalStage)window.__spoolSfx.orbitalStage(3); } }catch(e){}
+  /* v9848 busy-arcade come-ons: KONG's announcer calls the room onto the
+     machine — champion on the title beat, challenger as the cast parade
+     opens. Existing locked clips through the single-voice scheduler
+     (mute + priority + stale-drop all still govern); where audio is
+     locked (web before a gesture) say() simply no-ops. Bespoke come-on
+     copy needs new KONG recordings — noted in the pass log, not faked. */
+  try{ if(window.__spoolVoice&&window.__spoolVoice.say){ if(beat===1)window.__spoolVoice.say("champion"); if(beat===5)window.__spoolVoice.say("challenger"); } }catch(e){}
   if(beat===4&&race){ var _wA=race.pA.et<=race.pB.et,_w=_wA?race.A:race.B,_wp=_wA?race.pA:race.pB;
     results.unshift({name:_w.name,et:_wp.et,mph:_wp.mph,lab:DIST_LAB[race.m.d]}); results=results.slice(0,5);
     document.body.classList.add("attract-challenger"); } /* v9333 */
@@ -938,30 +945,36 @@ function drawHeroes(now,bt){
   if(cardH>bandBot-bandTop-14-capH9-38){ cardH=Math.max(56,bandBot-bandTop-14-capH9-38); cardW=cardH*1100/523; mx=(W-cardW)/2; }
   var cardY=Math.max(bandTop,Math.min(H*0.5-cardH/2-H*0.03,bandBot-(cardH+14+capH9+38)));
   var settle=REDUCED?1:(0.965+0.035*Math.min(1,(bt%HERO_MS)/110));
-  function card(k,alpha){
+  /* v9848 batch-4 repairs (owner-approved attract baseline, repairs ONLY):
+     (1) the cast poster's FRAME takes the poster's own aspect — the poster
+     FILLS its frame exactly, no blurred side-fill, no dead space;
+     (2) the caption is drawn ONCE for the dominant card — the old code drew
+     both cards' captions into the same pill during the 150ms crossfade and
+     the two lines printed on top of each other ("MIDTHECASTAWD"). */
+  function frameFor(k){
+    var hd=HEROES[k];
+    if(hd.poster){ var im=imgSrc(hd.img); if(im.complete&&im.naturalWidth){ var ar=im.naturalWidth/im.naturalHeight, fw=cardH*ar;
+      if(fw<cardW) return {x:(W-fw)/2,y:cardY,w:fw,h:cardH};
+      var fh=cardW/ar; return {x:mx,y:cardY+(cardH-fh)/2,w:cardW,h:fh}; } }
+    return {x:mx,y:cardY,w:cardW,h:cardH};
+  }
+  function cardArt(k,alpha){
     var hd=HEROES[k], im=imgSrc(hd.img); if(!im.complete||!im.naturalWidth) return;
+    var fr=frameFor(k);
     ctx.save();ctx.globalAlpha=alpha;ctx.translate(W/2,cardY+cardH/2);ctx.scale(settle,settle);ctx.translate(-W/2,-(cardY+cardH/2));
-    ctx.save();ctx.beginPath();ctx.roundRect(mx,cardY,cardW,cardH,14);ctx.clip();
-    if(hd.poster){
-      /* v9844 cast poster: cover-fit blurred backdrop fills the card, the
-         poster itself is contain-fit centered — full frame, no crop, no stretch */
-      var _bw=cardW,_bh=cardW*im.naturalHeight/im.naturalWidth;
-      if(_bh<cardH){ _bh=cardH; _bw=cardH*im.naturalWidth/im.naturalHeight; }
-      if("filter" in ctx) ctx.filter="blur(18px) brightness(.5)";
-      ctx.drawImage(im,mx+(cardW-_bw)/2,cardY+(cardH-_bh)/2,_bw,_bh);
-      if("filter" in ctx) ctx.filter="none";
-      var _ph=cardH,_pw=cardH*im.naturalWidth/im.naturalHeight;
-      if(_pw>cardW){ _pw=cardW; _ph=cardW*im.naturalHeight/im.naturalWidth; }
-      ctx.drawImage(im,mx+(cardW-_pw)/2,cardY+(cardH-_ph)/2,_pw,_ph);
-    } else {
-      ctx.drawImage(im,mx,cardY,cardW,cardH);
-    }
+    ctx.save();ctx.beginPath();ctx.roundRect(fr.x,fr.y,fr.w,fr.h,14);ctx.clip();
+    ctx.drawImage(im,fr.x,fr.y,fr.w,fr.h);
     ctx.restore();
     ctx.save();ctx.lineWidth=3;ctx.strokeStyle=hd.c;ctx.shadowColor=hd.c;ctx.shadowBlur=16;
-    ctx.beginPath();ctx.roundRect(mx,cardY,cardW,cardH,14);ctx.stroke();ctx.restore();
+    ctx.beginPath();ctx.roundRect(fr.x,fr.y,fr.w,fr.h,14);ctx.stroke();ctx.restore();
+    ctx.restore();
+  }
+  function cardCaption(k){
+    var hd=HEROES[k], fr=frameFor(k);
     /* caption bar: navy pill, palette accent name, white sub — canvas text
        only (no generated text baked into art), fitted, never clipped */
-    var capY=cardY+cardH+14, capH=Math.max(46,H*0.058), capW=Math.min(cardW,430), capX=(W-capW)/2;
+    var capY=cardY+cardH+14, capH=Math.max(46,H*0.058), capW=Math.min(fr.w,430), capX=(W-capW)/2;
+    ctx.save();
     ctx.fillStyle="rgba(11,14,23,.94)";ctx.strokeStyle=hd.c;ctx.lineWidth=2;
     ctx.beginPath();ctx.roundRect(capX,capY,capW,capH,10);ctx.fill();ctx.stroke();
     ctx.textAlign="center";ctx.textBaseline="alphabetic";
@@ -973,7 +986,8 @@ function drawHeroes(now,bt){
     ctx.fillText(sb.label,W/2,capY+capH*0.78);
     ctx.restore();
   }
-  card(idx,1); if(fade>0) card(nIdx,fade);
+  cardArt(idx,1); if(fade>0) cardArt(nIdx,fade);
+  cardCaption(fade>0.5?nIdx:idx);
   /* progress dots, palette only */
   ctx.save();ctx.textAlign="center";
   for(var d=0;d<HEROES.length;d++){ var dx=W/2+(d-(HEROES.length-1)/2)*22, dy=cardY+cardH+14+Math.max(46,H*0.058)+26;

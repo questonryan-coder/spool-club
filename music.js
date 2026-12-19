@@ -36,6 +36,17 @@ var CHORDS=[
   {root:49.00, arp:[196.00,246.94,293.66,392.00]}    // G
 ];
 var ARP_PAT=[0,1,2,3,2,1,2,3,0,1,2,3,2,3,2,1];      // 16 steps per bar
+/* v9848 AAA pass 5 - fatigue variation WITHIN the house sound: a B-side
+   progression (Am-Em-F-G, same voicing family) plays on alternate days,
+   so a long collection grind is not the same four chords forever. The
+   announcer chain is untouched (voice.js is a separate, locked system). */
+var CHORDS_B=[
+  {root:55.00, arp:[220.00,261.63,329.63,440.00]},   // Am
+  {root:41.20, arp:[164.81,196.00,246.94,329.63]},   // Em
+  {root:43.65, arp:[174.61,220.00,261.63,349.23]},   // F
+  {root:49.00, arp:[196.00,246.94,293.66,392.00]}    // G
+];
+function dayAlt(){ try{ return Math.floor(Date.now()/86400000)%2===1; }catch(e){ return false; } }
 /* v5805 twelve original music beds/stings: one house progression,
    own tempo/transpose/arp/drums per surface. All synthesized for
    Spool Club, owned by Queston Safety Systems LLC. */
@@ -67,13 +78,20 @@ var BASS_PAT=[1,0,1,0,1,0,1,1,1,0,1,0,1,0,1,1];     // driving 8ths + push
 
 function lowFx(){ return !!window.__spoolLowFx; }
 
+/* v9848 AAA pass 5 - ONE master discipline: every bus in the game
+   (music 0.90, sfx 1.00, voice 0.92) sits at a matched nominal into a
+   -1 dB-class compressor ceiling, and ONE night law scales them all:
+   spoolclub_night=1 multiplies every master by 0.55 (TV-at-night mode),
+   applied live via the spool-night event from the hub toggle. */
+function nightF(){ try{ return localStorage.getItem("spoolclub_night")==="1"?0.55:1; }catch(e){ return 1; } }
+window.addEventListener("spool-night",function(){ if(master) master.gain.value=0.9*nightF(); });
 function ensureCtx(){
   if(ctx) return ctx;
   var AC=window.AudioContext||window.webkitAudioContext;
   if(!AC) return null;
   try{
     ctx=new AC();
-    master=ctx.createGain(); master.gain.value=0.9;
+    master=ctx.createGain(); master.gain.value=0.9*nightF();
     // gentle limiter-ish glue: compressor keeps music+engine from clipping
     var comp=ctx.createDynamicsCompressor();
     comp.threshold.value=-18; comp.ratio.value=6; comp.attack.value=0.003; comp.release.value=0.18;
@@ -114,7 +132,7 @@ function noise(t,dur,peak,filterType,freq,dest){
 
 // One 16th step of the loop. Voices: kick/hat/snare, bass, arp, pad (bar).
 function scheduleStep(s,t){
-  var bar=Math.floor(s/16)%4, st=s%16, ch=CHORDS[bar], bd=bed(), tr=Math.pow(2,bd.semi/12), sd=stepDur();
+  var bar=Math.floor(s/16)%4, st=s%16, ch=(dayAlt()?CHORDS_B:CHORDS)[bar], bd=bed(), tr=Math.pow(2,bd.semi/12), sd=stepDur();
   // drums
   if(bd.drums>0.5&&st%4===0) osc("sine",150,t,0.16,0.55*bd.drums,musicGain,42); // kick
   if(bd.drums>0.5&&(st===4||st===12)) noise(t,0.12,0.16*bd.drums,"bandpass",1800); // snare/clap
@@ -269,9 +287,19 @@ function addBtn(){
     paintBtn();
     if(musicMuted) stopMusic(); else unlock();
   });
-  var st=document.createElement("style"); st.textContent="body.race-live #music-btn,body.race-running #music-btn,body.race-fs #music-btn,body.race-live #mute-btn,body.race-running #mute-btn,body.race-fs #mute-btn{display:none!important} /* v4989 header sound chrome never over staging/pass/fs */"; document.head.appendChild(st);
+  var st=document.createElement("style"); st.textContent="body.race-live #music-btn,body.race-running #music-btn,body.race-fs #music-btn,body.race-live #night-btn,body.race-running #night-btn,body.race-fs #night-btn,body.race-live #mute-btn,body.race-running #mute-btn,body.race-fs #mute-btn{display:none!important} /* v4989 header sound chrome never over staging/pass/fs */"; document.head.appendChild(st);
   mute.parentNode.insertBefore(btn,mute);
   paintBtn();
+  // v9848 night toggle: one law, three buses (music/sfx/voice listen)
+  if(!document.getElementById("night-btn")){
+    var nb=document.createElement("button");
+    nb.id="night-btn"; nb.type="button";
+    nb.style.cssText="background:none;color:var(--mut);font-size:13px;min-height:44px;padding:4px 8px";
+    var paintNight=function(){ var on=false; try{ on=localStorage.getItem("spoolclub_night")==="1"; }catch(e){} nb.textContent=on?"\u{1F319} Night: On":"\u{1F319} Night: Off"; nb.setAttribute("aria-pressed",on?"true":"false"); };
+    nb.addEventListener("click",function(){ var on=false; try{ on=localStorage.getItem("spoolclub_night")==="1"; localStorage.setItem("spoolclub_night",on?"0":"1"); }catch(e){} window.dispatchEvent(new Event("spool-night")); paintNight(); });
+    mute.parentNode.insertBefore(nb,mute);
+    paintNight();
+  }
   // global mute also silences music live
   mute.addEventListener("click",function(){
     setTimeout(function(){ if(globalMuted()) stopMusic(); else unlock(); },0);

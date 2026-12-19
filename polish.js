@@ -40,7 +40,7 @@ function tutorial(tries){
  var steps=[
   "<b>Welcome to Spool Club.</b> Free forever, no account needed. Collect today's Drop, then hit the Drag Strip.",
   "<b>Race in 20 seconds:</b> tap to heat the burnout into the green, launch on GREEN, shift in the zone, hit nitrous in the orange window.",
-  "<b>Earn coins, unlock Monsters.</b> 90+ machines, earn-only, no pay-to-win. Sign in later only if you want cloud save."
+  "<b>Earn coins, unlock Monsters.</b> 90+ machines, coins earned by playing (coin packs in the shop if you want a shortcut). Sign in later only if you want cloud save."
  ];
  var i=0,box=document.createElement("div"); box.id="spool-tut"; box.setAttribute("role","dialog");
  function show(){ box.innerHTML="<div>"+steps[i]+"</div><button type='button'>"+(i<steps.length-1?"Next":"Race!")+"</button> <button type='button' data-skip='1' style='background:transparent;color:#9aa3ad'>Skip</button>";
@@ -56,7 +56,7 @@ function tutorial(tries){
 function trust(){
  if(document.getElementById("spool-trust")) return;
  var f=document.createElement("footer"); f.id="spool-trust";
- f.innerHTML="Spool Club by Built to Boost · <a href='privacy.html'>Privacy</a> · <a href='terms.html'>Terms</a> · Support: <a href='mailto:auraflof@gmail.com'>auraflof@gmail.com</a><br>Free forever · earn-only coins · no pay-to-win · garage saves on this device, cloud save optional.";
+ f.innerHTML="Spool Club by Queston Safety Systems LLC · <a href='privacy.html'>Privacy</a> · <a href='terms.html'>Terms</a> · Support: <a href='mailto:auraflof@gmail.com'>auraflof@gmail.com</a><br>Free forever · coins earned by playing, coin packs optional · garage saves on this device, cloud save optional.";
  document.body.appendChild(f);
 }
 function boot(){ trust(); setTimeout(tutorial,1200); }

@@ -55,7 +55,7 @@ function note(tries){
   var c=document.body&&document.body.classList;
   if(c&&(c.contains("race-live")||c.contains("race-running")||c.contains("race-result")||c.contains("race-fs"))){ if((tries|0)<240) setTimeout(function(){note((tries|0)+1);},1000); return; } /* v4845 store note defers off staging/pass/result, timer not burned unseen */
   var d=document.createElement("div");d.id="store-note";
-  d.textContent="Spool Club — free forever · coins are earn-only";
+  d.textContent="Spool Club — free forever · coins earned by playing, packs optional";
   document.body.appendChild(d);
   var seen=0,iv=setInterval(function(){ var cc=document.body&&document.body.classList;
     if(cc&&(cc.contains("race-live")||cc.contains("race-running")||cc.contains("race-result")||cc.contains("race-fs")))return; /* expiry counts visible seconds only */

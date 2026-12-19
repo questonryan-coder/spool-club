@@ -5,6 +5,11 @@
 (function(){
 "use strict";
 var ctx=null, master=null, noiseBuf=null, heartTimer=0, lastClick=0, lastSpool=0, lastSting={};
+/* v9848 AAA pass 5 - one master discipline (see music.js): sfx nominal
+   is 1.00 like the other buses (was 1.28, the drift outlier); the
+   compressor still guards clipping, and night mode scales all buses. */
+function nightF(){ try{ return localStorage.getItem("spoolclub_night")==="1"?0.55:1; }catch(e){ return 1; } }
+window.addEventListener("spool-night",function(){ if(master) master.gain.value=1.00*nightF(); });
 var bed=null; /* strip engine bed state (stripBedStart/Stop) */
 function muted(){ try{ return !!JSON.parse(localStorage.getItem("spoolclub_muted")||"false"); }catch(e){ return false; } }
 function ensure(){
@@ -14,7 +19,7 @@ function ensure(){
   if(!AC) return null;
   try{
    ctx=new AC();
-   master=ctx.createGain(); master.gain.value=1.28 /* v227 arcade loud, compressor guards clipping */;
+   master=ctx.createGain(); master.gain.value=1.00*nightF() /* v9848 unified master (was 1.28 arcade-loud, the three-master drift outlier) */;
    var comp=ctx.createDynamicsCompressor();
    comp.threshold.value=-12; comp.ratio.value=6; comp.attack.value=0.003; comp.release.value=0.16;
    master.connect(comp); comp.connect(ctx.destination);

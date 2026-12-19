@@ -253,7 +253,42 @@ function boot(){
  setTimeout(maybeInstall,2500);
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
-window.__spoolDevice={version:158,buzz:buzz,tunePattern:tunePattern,
+/* ---- v9848 AAA pass 1: controller disconnect + hot-plug ----
+   There was NO gamepaddisconnected handler anywhere in the game: a pad
+   that slept mid-race silently killed input while the race ran on (an
+   Xbox cert XR category, and a silent-failure feel bug on web). Now:
+   disconnect during a race freezes the sim clock (window.__spoolPadHold,
+   read by the race loop in index.html) and raises a branded prompt;
+   disconnect in menus raises the same prompt without blocking keys or
+   touch. Reconnect (or any key/tap) clears it. Hot-plug: a pad already
+   connected before page load fires no event in some browsers, so at
+   boot an existing pad re-dispatches gamepadconnected once — both pad
+   loops (racefs, xbox) arm on that event and guard against doubles. */
+var padLostEl=null;
+function padPrompt(show, inRace){
+ if(show){
+  if(!padLostEl){
+   padLostEl=document.createElement("div"); padLostEl.id="pad-lost";
+   padLostEl.setAttribute("role","alert");
+   padLostEl.style.cssText="position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:9600;max-width:min(92vw,560px);background:rgba(7,10,16,.94);border:2px solid #f5b841;border-radius:14px;box-shadow:inset 0 0 0 2px #0b0e17,inset 0 0 0 3px rgba(0,240,255,.5),0 10px 30px rgba(0,0,0,.55);color:#e8ecf1;padding:12px 18px;font:700 15px/1.45 system-ui,sans-serif;text-align:center;pointer-events:none";
+   document.body.appendChild(padLostEl);
+  }
+  padLostEl.innerHTML="🎮 <b style='color:#f5b841'>CONTROLLER DISCONNECTED</b><br><span style='font-weight:600;color:#9fb0c3'>"+(inRace?"Race held — nothing is moving. Reconnect the controller to race on; keyboard and touch still work.":"Reconnect the controller to keep navigating; keyboard and touch still work.")+"</span>";
+  padLostEl.style.display="block";
+ } else if(padLostEl){ padLostEl.style.display="none"; }
+}
+window.addEventListener("gamepaddisconnected",function(){
+ var inRace=document.body&&(document.body.classList.contains("race-live")||document.body.classList.contains("race-fs"));
+ if(inRace)window.__spoolPadHold=true;
+ padPrompt(true,inRace);
+});
+window.addEventListener("gamepadconnected",function(){
+ if(window.__spoolPadHold){window.__spoolPadHold=false;}
+ padPrompt(false,false);
+});
+["keydown","pointerdown"].forEach(function(ev){ window.addEventListener(ev,function(){ if(padLostEl&&padLostEl.style.display==="block"&&!(window.__spoolPadHold)) padPrompt(false,false); },true); });
+setTimeout(function(){ try{ var gps=navigator.getGamepads?navigator.getGamepads():[]; for(var i=0;i<gps.length;i++){ if(gps[i]){ window.dispatchEvent(new Event("gamepadconnected")); break; } } }catch(e){} },1200);
+window.__spoolDevice={version:9848,buzz:buzz,tunePattern:tunePattern,padHold:function(){return !!window.__spoolPadHold;},
  state:function(){return{phone:isPhone,tv:isTV,car:isCar,carParked:carParked,hz:hz,keys:JSON.parse(JSON.stringify(keys)),visits:visits};},
  moveFocus:moveFocus,setCarLocked:setCarLocked};
 })();

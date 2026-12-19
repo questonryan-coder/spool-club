@@ -1,0 +1,34 @@
+{
+  "normal": {
+    "throttle": 1,
+    "navToLoadMs": 7381,
+    "hubCreditsVisibleAtMs": 6620,
+    "raceReachedResult": true,
+    "raceWallMs": 4381,
+    "frame": {
+      "frames": 106,
+      "p50": 33.3,
+      "p95": 116.8,
+      "p99": 166.7,
+      "max": 266.7,
+      "over25": 55,
+      "over50": 27
+    }
+  },
+  "slow": {
+    "throttle": 4,
+    "navToLoadMs": 41898,
+    "hubCreditsVisibleAtMs": 21489,
+    "raceReachedResult": true,
+    "raceWallMs": 5321,
+    "frame": {
+      "frames": 10,
+      "p50": 400,
+      "p95": 583.3,
+      "p99": 583.3,
+      "max": 583.3,
+      "over25": 10,
+      "over50": 10
+    }
+  }
+}

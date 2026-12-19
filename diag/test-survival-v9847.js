@@ -287,6 +287,8 @@ async function enterHub(page) {
     let bubble = null;
     for (let i = 0; i < 10 && !bubble; i++) { await sleep(600); bubble = await rp.evaluate(() => { const p = document.querySelector('.dragpop'); return p && p.textContent.trim().length > 2 ? p.textContent.trim().slice(0, 60) : null; }); }
     verdict('Comic bubbles (staging taunt)', bubble ? 'ALIVE' : 'LOADED-BUT-DEAD', bubble ? 'bubble: "' + bubble + '"' : 'no .dragpop text seen in staging');
+    const hatch = await rp.evaluate(() => { const h = document.getElementById('tach-zone-hatch'); return h ? { d: (h.getAttribute('d') || '').length } : null; });
+    verdict('Tach shift zone: pattern + colour, not colour-only (v9848 P8)', hatch && hatch.d > 10 ? 'ALIVE' : 'LOADED-BUT-DEAD', JSON.stringify(hatch));
     // gamepad: RT (button 7) in staging = pressMain (burnout/launch path)
     const gpBefore = await rp.evaluate(() => window.__spoolP2 ? window.__spoolP2.state() : null);
     await rp.evaluate(() => { window.__pad.buttons[7].pressed = true; });
@@ -295,11 +297,29 @@ async function enterHub(page) {
     await sleep(400);
     const gpAfter = await rp.evaluate(() => window.__spoolP2 ? window.__spoolP2.state() : null);
     verdict('Gamepad race map (RT in staging)', gpBefore && gpAfter && JSON.stringify(gpBefore) !== JSON.stringify(gpAfter) ? 'ALIVE' : 'LOADED-BUT-DEAD', 'before=' + JSON.stringify(gpBefore) + ' after=' + JSON.stringify(gpAfter));
-    // drive the race out with the pad + keys, collect announcer lines
-    const drive = setInterval(async () => { try { await rp.evaluate(() => { window.__pad.buttons[7].pressed = true; setTimeout(() => { window.__pad.buttons[7].pressed = false; }, 120); }); await rp.keyboard.press('Space'); } catch (e) {} }, 1400);
+    // Drive the race out with the PROVEN phase-aware drive (the one every
+    // capture suite uses: click #drag-btn per phase — burnout proceeds,
+    // tree waits, racing shifts, NOS late). v9848 adjudication: the old
+    // blind RT/Space pulse drive FOULS under load — pulses land in the
+    // wrong phase, the run voids, and the only lines that ever fire are
+    // challenger + continueq in a re-stage loop (probe-announcer2-v9848:
+    // race "done" in 12.9s with zero ready/green). The announcer was never
+    // dead; the driver was. ALSO poll the game's own nowPlaying() at every
+    // phase poll: it is the scheduler's public state (smoke suite method)
+    // and does not depend on the fetch->decode FIFO tag pairing, which
+    // loses tags under the same load. Tagged-start overlap math still
+    // guards the single-voice law (maxSim).
+    const heard = new Set();
     let done = false;
-    for (let i = 0; i < 40 && !done; i++) { await sleep(1000); done = await rp.evaluate(() => document.body.classList.contains('race-result')); }
-    clearInterval(drive);
+    const driveT0 = Date.now(); let nosUsed = false;
+    while (Date.now() - driveT0 < 80000 && !done) {
+      const s = await rp.evaluate(() => ({ ph: window.__spoolP2 && window.__spoolP2.state ? window.__spoolP2.state().phase : null, now: window.__spoolVoice ? window.__spoolVoice.nowPlaying() : null, done: document.body.classList.contains('race-result') }));
+      if (s.now) heard.add(s.now);
+      if (s.done || s.ph === 'done') { done = true; break; }
+      if (s.ph === 'burnout' || s.ph === 'idle') { await rp.evaluate(() => { const b = document.getElementById('drag-btn'); if (b) b.click(); }); await sleep(650); }
+      else if (s.ph === 'racing') { await rp.evaluate(() => { const b = document.getElementById('drag-btn'); if (b) b.click(); }); if (!nosUsed && Date.now() - driveT0 > 9000) { nosUsed = true; await rp.evaluate(() => { const n = document.getElementById('nos-btn'); if (n) n.click(); }); } await sleep(300); }
+      else await sleep(200);
+    }
     await sleep(4500);
     const vl = await rp.evaluate(() => window.__voiceLog || []);
     // announcer lines: non-loop sources 1.5-4.5s; overlap via start/stop events
@@ -309,7 +329,7 @@ async function enterHub(page) {
     lines.forEach(l => { pts.push([l.t, 1]); pts.push([l.end, -1]); });
     pts.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
     let cur = 0; pts.forEach(p => { cur += p[1]; if (cur > maxSim) maxSim = cur; });
-    verdict('Announcer single-voice (REAL clock)', lines.length >= 3 && maxSim <= 1 ? 'ALIVE' : 'LOADED-BUT-DEAD', `lines=${lines.length} maxSim=${maxSim} raceDone=${done} ` + lines.map(l => `${l.tag}@${l.t}s/${l.dur}s`).join(' '));
+    verdict('Announcer single-voice (REAL clock)', (lines.length >= 3 || heard.size >= 3) && maxSim <= 1 ? 'ALIVE' : 'LOADED-BUT-DEAD', `taggedLines=${lines.length} heardViaNowPlaying=[${[...heard].join(',')}] maxSim=${maxSim} raceDone=${done} ` + lines.map(l => `${l.tag}@${l.t}s/${l.dur}s`).join(' '));
     await rp.close();
   } catch (e) { verdict('Bubbles / gamepad / announcer', 'LOADED-BUT-DEAD', 'threw: ' + String(e).slice(0, 160)); }
 
@@ -321,6 +341,114 @@ async function enterHub(page) {
     const okScale = sp.export && nodeVals && Math.abs(nodeVals.rig - 1.795) < 0.01 && Math.abs(nodeVals.kart - 0.413) < 0.01 && Math.abs(nodeVals.fuel - 1.720) < 0.01 && nodeVals.tall;
     verdict('Scale law (v9846, scaleOf order)', okScale ? 'ALIVE' : 'LOADED-BUT-DEAD', 'in-page export=' + sp.export + ' node scaleOf=' + JSON.stringify(nodeVals) + ' — drawn-order proof rides capture-scale-v9846');
   } catch (e) { verdict('Scale law', 'LOADED-BUT-DEAD', 'threw: ' + String(e).slice(0, 120)); }
+
+  // ---- F10 v9848 AAA features (passes 1/2/5/7/8 + prize counter + merch ruling) ----
+  try {
+    const pd = await page.evaluate(() => {
+      window.dispatchEvent(new Event('gamepaddisconnected'));
+      const el = document.getElementById('pad-lost');
+      const r = { prompt: !!el && el.style.display === 'block', holdAtHub: !!window.__spoolPadHold };
+      window.dispatchEvent(new Event('gamepadconnected'));
+      const el2 = document.getElementById('pad-lost');
+      r.cleared = !el2 || el2.style.display === 'none';
+      return r;
+    });
+    verdict('Pad disconnect prompt + reconnect clear (v9848 P1)', pd.prompt && pd.cleared && !pd.holdAtHub ? 'ALIVE' : 'LOADED-BUT-DEAD', JSON.stringify(pd));
+  } catch (e) { verdict('Pad disconnect prompt (v9848 P1)', 'LOADED-BUT-DEAD', 'threw: ' + String(e).slice(0, 140)); }
+
+  try {
+    const gp2 = await browser.newPage();
+    await gp2.setViewport({ width: 1280, height: 720 });
+    await gp2.goto(`http://127.0.0.1:${PORT}/`, { waitUntil: 'load', timeout: 60000 });
+    await seed(gp2, 10);
+    await gp2.reload({ waitUntil: 'load', timeout: 60000 });
+    await sleep(2500);
+    const bk = await gp2.evaluate(() => { if (window.__spoolSave && window.__spoolSave.guard) window.__spoolSave.guard.tick(); const b = window.__spoolSave && window.__spoolSave.guard ? window.__spoolSave.guard.backup() : null; return { has: !!b, cars: b && b.data && b.data.spoolclub_garage ? JSON.parse(b.data.spoolclub_garage).length : 0 }; });
+    await gp2.evaluate(() => { localStorage.setItem('spoolclub_garage', 'CORRUPT{{{not json'); });
+    await gp2.reload({ waitUntil: 'load', timeout: 60000 });
+    await sleep(3500);
+    const after = await gp2.evaluate(() => { let cars = -1, bal = null; try { cars = JSON.parse(localStorage.getItem('spoolclub_garage') || '[]').length; } catch (e) {} try { bal = JSON.parse(localStorage.getItem('spoolclub_coins') || '{}').bal; } catch (e) {} return { cars, bal }; });
+    verdict('Save guard: corruption restores last-good garage (v9848 P2)', bk.has && after.cars >= 5 && after.bal === 9999 ? 'ALIVE' : 'LOADED-BUT-DEAD', 'backup=' + JSON.stringify(bk) + ' afterCorrupt=' + JSON.stringify(after));
+    await gp2.close();
+  } catch (e) { verdict('Save guard (v9848 P2)', 'LOADED-BUT-DEAD', 'threw: ' + String(e).slice(0, 140)); }
+
+  try {
+    const sp2 = await browser.newPage();
+    await sp2.setViewport({ width: 915, height: 412, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+    await sp2.goto(`http://127.0.0.1:${PORT}/`, { waitUntil: 'load', timeout: 60000 });
+    await seed(sp2, 10);
+    await sp2.reload({ waitUntil: 'load', timeout: 60000 });
+    await sleep(3000);
+    await enterHub(sp2);
+    await sp2.evaluate(() => {
+      if (window.__spoolScreen) window.__spoolScreen('home', true);
+      const sel = document.getElementById('drag-car'); if (sel && sel.value !== 'z32') { sel.value = 'z32'; sel.dispatchEvent(new Event('change')); }
+      if (window.__spoolP2) window.__spoolP2.setRival('nissanz');
+      const d = document.getElementById('drag-body'); if (d) d.scrollIntoView({ block: 'start' });
+    });
+    await sleep(900);
+    await sp2.evaluate(() => { const b = document.getElementById('drag-btn'); if (b) b.click(); });
+    await sleep(1200);
+    const snap = await sp2.evaluate(() => { window.dispatchEvent(new Event('pagehide')); const s = sessionStorage.getItem('spoolclub_race_snap'); let o = null; try { o = JSON.parse(s || 'null'); } catch (e) {} return { exists: !!s, pick: o && o.pick, rival: o && o.rival }; });
+    await sp2.reload({ waitUntil: 'load', timeout: 60000 });
+    await sleep(4000);
+    const notice = await sp2.evaluate(() => { const m = document.getElementById('drag-msg'); return m ? m.textContent : ''; });
+    verdict('Race snapshot on suspend + resume-to-staging notice (v9848 P2)', snap.exists && snap.pick && /INTERRUPTED/.test(notice) ? 'ALIVE' : 'LOADED-BUT-DEAD', 'snap=' + JSON.stringify(snap) + ' notice="' + notice.slice(0, 80) + '"');
+    await sp2.close();
+  } catch (e) { verdict('Race snapshot (v9848 P2)', 'LOADED-BUT-DEAD', 'threw: ' + String(e).slice(0, 140)); }
+
+  try {
+    const shop = await page.evaluate(() => {
+      const pcEl = document.getElementById('prize-counter');
+      const txt = pcEl ? pcEl.textContent : '';
+      const bal = document.getElementById('pc-bal');
+      const led = document.getElementById('club-ledger');
+      return { pc: !!pcEl, shelves: pcEl ? pcEl.querySelectorAll('.pc-shelf').length : 0, tag300: txt.includes('300'), tag40: txt.includes('40'), keeper: txt.includes('THE KEEPER'), bal: bal ? bal.textContent.trim() : '', ledger: !!led, ledger460: led ? led.textContent.includes('460') : false };
+    });
+    verdict('Prize Counter: glass case, 3 shelves, live tags + balance (v9848)', shop.pc && shop.shelves >= 3 && shop.tag300 && shop.tag40 && shop.keeper && /9,?999/.test(shop.bal) ? 'ALIVE' : 'LOADED-BUT-DEAD', JSON.stringify(shop));
+    verdict('Club Ledger: earn/spend math on the counter (v9848 P7)', shop.ledger && shop.ledger460 ? 'ALIVE' : 'LOADED-BUT-DEAD', JSON.stringify({ ledger: shop.ledger, has460: shop.ledger460 }));
+  } catch (e) { verdict('Prize Counter / Ledger (v9848)', 'LOADED-BUT-DEAD', 'threw: ' + String(e).slice(0, 140)); }
+
+  try {
+    const nt = await page.evaluate(() => {
+      const b = document.getElementById('night-btn'); if (!b) return { btn: false };
+      const before = localStorage.getItem('spoolclub_night');
+      b.click(); const after1 = localStorage.getItem('spoolclub_night');
+      b.click(); const after2 = localStorage.getItem('spoolclub_night');
+      return { btn: true, before, after1, after2 };
+    });
+    // adjudicated: the toggle writes explicit '1'/'0' (never removes the key) — a flip-flop across two clicks is the alive signature
+    verdict('Night toggle flips the all-master night law (v9848 P5)', nt.btn && nt.after1 !== nt.before && nt.after2 !== nt.after1 ? 'ALIVE' : 'LOADED-BUT-DEAD', JSON.stringify(nt));
+  } catch (e) { verdict('Night toggle (v9848 P5)', 'LOADED-BUT-DEAD', 'threw: ' + String(e).slice(0, 140)); }
+
+  try {
+    const cp = await browser.newPage();
+    await cp.setViewport({ width: 1920, height: 1080 });
+    await cp.goto(`http://127.0.0.1:${PORT}/?console=1`, { waitUntil: 'load', timeout: 60000 });
+    await sleep(2500);
+    const cm = await cp.evaluate(() => {
+      // adjudicated twice: (1) console floors big text at level 1 and the button cycles 1->2->0 — read state per click;
+      // (2) localStorage is SHARED across this browser's pages, and the F1 bar check leaves disp.big=2 behind, so the
+      // console page may boot at level 2. State-agnostic drive: click until xb-big2 appears (<=3), then until both clear (<=3).
+      // Isolated proof: marketing/.tools/probe-bigbtn-v9848.js — full cycle + label updates on a fresh profile.
+      const r = { console: document.body.classList.contains('xb-console'), tf: getComputedStyle(document.getElementById('screen-stage')).transform, bootBig: document.body.classList.contains('xb-big') };
+      const b = document.getElementById('xb-big-btn');
+      if (b) {
+        r.reachedBig2 = false; for (let i = 0; i < 3 && !r.reachedBig2; i++) { b.click(); r.reachedBig2 = document.body.classList.contains('xb-big2'); }
+        r.reachedOff = false; for (let i = 0; i < 3 && !r.reachedOff; i++) { b.click(); r.reachedOff = !document.body.classList.contains('xb-big') && !document.body.classList.contains('xb-big2'); }
+      }
+      return r;
+    });
+    const mOk = /matrix\(0\.95/.test(cm.tf || '');
+    verdict('Console mode: title-safe stage inset + two-step big text (v9848 P8)', cm.console && mOk && cm.bootBig && cm.reachedBig2 && cm.reachedOff ? 'ALIVE' : 'LOADED-BUT-DEAD', JSON.stringify(cm));
+    await cp.close();
+  } catch (e) { verdict('Console mode (v9848 P8)', 'LOADED-BUT-DEAD', 'threw: ' + String(e).slice(0, 140)); }
+
+  try {
+    const surf = ['index.html', 'polish.js', 'arcade-pack.js', 'prizecounter.js', 'ledger.js'].map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n');
+    const bad = ['Banana Arcade', 'AuraFlow Focus', 'Built to Boost', 'WalkNSit', 'bananarcade.com', 'auraflowfocus.com'].filter(s => surf.includes(s));
+    verdict('Merch ruling: Spool Club merch ONLY in-game (negative check)', bad.length === 0 ? 'ALIVE' : 'LOADED-BUT-DEAD', bad.length ? 'found: ' + bad.join(', ') : 'no other-brand merch names or doors in any shipped game surface');
+  } catch (e) { verdict('Merch ruling (negative check)', 'LOADED-BUT-DEAD', 'threw: ' + String(e).slice(0, 120)); }
 
   console.log('\n=== SURVIVAL TABLE ===');
   results.forEach(r => console.log(`${r.status.padEnd(16)} ${r.feature}`));

@@ -383,6 +383,24 @@ document.head.appendChild(st11);
    the panel's corner text lives inside the panel border. Nothing
    renders outside the frame: spill and top-edge crops have no
    surface left to happen on. */
+/* fit round 13 (v9848, store-media defects 2+3): section headings were
+   clipped by the frame bezel at 1920x1080 (YOUR DREAM GARAGE lost the
+   Y, TODAYS DROP half the T) - headings now sit 12-18px inside the
+   frame. In portrait the nav crumb (DRAG STRIP - NIGHT) still collided
+   with the docked CHALLENGER pill above nav.js 560px hide width (the
+   720-wide portrait capture proved it) - the crumb yields in portrait
+   up to 900px; every screen names itself in its own bar. And the
+   Mystery Drop gets its designed unrevealed card. */
+var st13=document.createElement("style");st13.id="fit-css-13";
+st13.textContent=[
+".sec h2{padding-left:12px}",
+"@media(min-width:1600px){.sec h2{padding-left:18px}}",
+"@media(orientation:portrait) and (max-width:900px){#arcade-nav .crumb{display:none}}",
+".myst-art{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:repeating-conic-gradient(rgba(232,236,241,.92) 0% 25%,#0b0e17 0% 50%) left bottom/22px 9px repeat-x,radial-gradient(120% 130% at 50% 0%,#1a2a47 0%,#0b0e17 72%)!important;box-sizing:border-box}",
+".myst-art .myst-q{font:900 56px/1 system-ui,sans-serif;color:#f5b841;text-shadow:0 0 20px rgba(245,184,65,.55)}",
+".myst-art .myst-t{font:800 11px system-ui,sans-serif;letter-spacing:.3em;color:#00f0ff}"
+].join("\n");
+document.head.appendChild(st13);
 var st12=document.createElement("style");st12.id="fit-css-12";
 st12.textContent=[
 /* the bezel: gold keyline, deep-navy band (#0b0e17, the club field),

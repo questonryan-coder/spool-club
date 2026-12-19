@@ -230,6 +230,39 @@ function boot(){
   if(document.fullscreenElement)nativeFs=true;
  });
  window.addEventListener("gamepadconnected",function(){if(!padRaf)padLoop();});
+/* ---- v9848 AAA pass 2: suspend / Quick-Resume survival ----
+   A mid-race suspend (app switched, tab hidden, console Quick Resume)
+   used to lose the race silently — race state lived only in memory.
+   Now the matchup is snapshotted to sessionStorage the moment the page
+   hides mid-race, and on return the player lands back at STAGING with
+   the same cars and a plain notice. Nothing was settled, so nothing is
+   lost: coins, streak and ladder only move at the finish line. */
+var SNAP_KEY="spoolclub_race_snap";
+function snapRace(){
+ try{
+  if(!(document.body.classList.contains("race-live")||document.body.classList.contains("race-fs")))return;
+  var st=window.__spoolP2&&window.__spoolP2.state?window.__spoolP2.state():null;
+  if(!st||!st.pick||st.phase==="done")return;
+  sessionStorage.setItem(SNAP_KEY,JSON.stringify({at:Date.now(),pick:st.pick,rival:st.rival,phase:st.phase}));
+ }catch(e){}
+}
+function resumeRace(){
+ try{
+  var raw=sessionStorage.getItem(SNAP_KEY); if(!raw)return;
+  sessionStorage.removeItem(SNAP_KEY);
+  var s=JSON.parse(raw); if(!s||!s.pick||Date.now()-s.at>10*60*1000)return;
+  var sel=document.getElementById("drag-car");
+  if(sel&&sel.value!==s.pick){ sel.value=s.pick; sel.dispatchEvent(new Event("change")); }
+  if(window.__spoolP2&&s.rival)window.__spoolP2.setRival(s.rival);
+  var d=document.getElementById("drag-body"); if(d)d.scrollIntoView({block:"start"});
+  var b=document.getElementById("drag-btn"); if(b)b.click();
+  setTimeout(function(){ var m=document.getElementById("drag-msg"); if(m)m.innerHTML="⏸️ <b>RACE INTERRUPTED</b> — the app was suspended, so this run was voided back to staging. Same cars, no coins lost. Stage it again when ready."; },600);
+ }catch(e){}
+}
+document.addEventListener("visibilitychange",function(){ if(document.hidden)snapRace(); else setTimeout(resumeRace,350); });
+window.addEventListener("pagehide",snapRace);
+setTimeout(resumeRace,2500);
+window.__spoolSnap={snap:snapRace,resume:resumeRace,key:SNAP_KEY};
  if(navigator.getGamepads&&navigator.getGamepads().some(Boolean))padLoop();
 }
 function padLoop(){

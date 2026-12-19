@@ -19,6 +19,10 @@
    clip buffer so the diag harness can level/spectrum-check it. */
 (function(){"use strict";
 function muted(){ try{ return !!JSON.parse(localStorage.getItem("spoolclub_muted")||"false"); }catch(e){ return false; } }
+/* v9848 AAA pass 5 - night law (see music.js): the announcer master
+   scales with the same 0.55 factor; the treatment chain is untouched. */
+function nightF(){ try{ return localStorage.getItem("spoolclub_night")==="1"?0.55:1; }catch(e){ return 1; } }
+window.addEventListener("spool-night",function(){ if(master) master.gain.value=0.92*nightF(); });
 
 var BASE=(function(){ try{ var s=document.currentScript; if(s&&s.src) return s.src.replace(/voice\.js(\?.*)?$/,""); }catch(e){} return ""; })();
 
@@ -40,7 +44,7 @@ var KEYS=Object.keys(LINES);
 var CLIP=function(key){ return BASE+"audio/announcer-kong/"+key+".mp3"; };
 var BEDS=[
  {key:"pits", url:BASE+"audio/beds/pits-loop.mp3", gain:0.16},
- {key:"crowd", url:BASE+"audio/beds/crowd-loop.mp3", gain:0.55}
+ {key:"crowd", url:BASE+"audio/beds/crowd-loop.mp3", gain:0.36} /* v9848 was 0.55: 3.4x the pits bed made the room tone crowd-forward; 0.36 keeps the crowd present at 2.25x pits */
 ];
 
 /* ---- clip loading: decode up front via an offline context so the
@@ -80,7 +84,7 @@ var AC=null, master=null, lastSay={};
 function ac(){
  if(!AC){
   try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return null; }
-  master=AC.createGain(); master.gain.value=0.92;
+  master=AC.createGain(); master.gain.value=0.92*nightF();
   var comp=AC.createDynamicsCompressor(); /* ceiling for overlapping calls */
   comp.threshold.value=-6; comp.ratio.value=4; comp.attack.value=0.003; comp.release.value=0.18;
   master.connect(comp); comp.connect(AC.destination);

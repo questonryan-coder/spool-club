@@ -14,7 +14,13 @@ function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}c
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 var disp=load(DISP_KEY,{});
 var TV=!!disp.tv||CONSOLE||KIOSK||/[?&]tv=1/.test(Q);
-var BIG=!!disp.big||CONSOLE||/[?&]bigtext=1/.test(Q);
+/* v9848 AAA pass 8: big text is a TWO-step scale (Off / Big / Bigger) -
+   one step was below the accessibility bar; disp.big stores the level
+   (legacy true reads as level 1). Console mode floors at level 1. */
+var BIGLVL=(disp.big===true?1:(parseInt(disp.big,10)||0));
+if(CONSOLE&&BIGLVL<1)BIGLVL=1;
+if(/[?&]bigtext=1/.test(Q)&&BIGLVL<1)BIGLVL=1;
+var BIG=BIGLVL>0;
 
 // ---------- styles: TV safe zone, scaling, focus ring, toast, badge ----------
 var css=[
@@ -23,6 +29,9 @@ var css=[
 "@media(min-width:1900px){body.xb-tv{font-size:22px}body.xb-tv .wrap{max-width:1600px!important;margin:0 auto}}",
 "body.xb-big{font-size:20px}body.xb-big button,body.xb-big a{font-size:1.08em}",
 "@media(min-width:1900px){body.xb-big{font-size:26px}}",
+"body.xb-big2{font-size:24px}body.xb-big2 button,body.xb-big2 a{font-size:1.14em}",
+"@media(min-width:1900px){body.xb-big2{font-size:30px}}",
+"body.xb-console #screen-stage{transform:scale(.95)}",
 ".xb-focus{outline:4px solid #f5c542!important;outline-offset:3px!important;box-shadow:0 0 0 6px rgba(245,197,66,.35),0 0 24px rgba(245,197,66,.55)!important;position:relative;z-index:5}",
 "#xb-toast{position:fixed;left:50%;bottom:calc(var(--cab-h,0px) + 14px);transform:translate(-50%,140%);z-index:300;background:rgba(16,24,39,.62) /* v5205 achievement toast translucent slim */ /* v4821 achievement toast translucent slim, above deck */;border:1px solid rgba(245,197,66,.7);border-radius:16px;padding:10px 18px;color:#fff;font-weight:800;font-size:16px;box-shadow:0 4px 14px rgba(0,0,0,.28) /* v5445 toast shadow slim */;transition:transform .35s ease;max-width:min(92vw,520px);text-align:center}",
 "#xb-toast.show{transform:translate(-50%,0)}",
@@ -38,7 +47,8 @@ var css=[
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 function applyDisp(){
  document.body.classList.toggle("xb-tv",TV);
- document.body.classList.toggle("xb-big",BIG);
+ document.body.classList.toggle("xb-big",BIGLVL>=1);
+ document.body.classList.toggle("xb-big2",BIGLVL>=2);
  document.body.classList.toggle("xb-console",CONSOLE);
 }
 applyDisp();
@@ -178,7 +188,8 @@ document.body.appendChild(bar);
 function achCount(){document.getElementById("xb-ach-n").textContent=Object.keys(unlocked).length+"/"+ACH.length;}
 achCount();
 document.getElementById("xb-tv-btn").addEventListener("click",function(){TV=!TV;disp.tv=TV;store(DISP_KEY,disp);applyDisp();});
-document.getElementById("xb-big-btn").addEventListener("click",function(){BIG=!BIG;disp.big=BIG;store(DISP_KEY,disp);applyDisp();});
+document.getElementById("xb-big-btn").addEventListener("click",function(){BIGLVL=(BIGLVL+1)%3;BIG=BIGLVL>0;disp.big=BIGLVL;store(DISP_KEY,disp);applyDisp();this.textContent=BIGLVL?"\u{1F520} Big text \u00B7 "+BIGLVL:"\u{1F520} Big text";});
+if(BIGLVL)document.getElementById("xb-big-btn").textContent="\u{1F520} Big text \u00B7 "+BIGLVL;
 document.getElementById("xb-ach-btn").addEventListener("click",function(){
  var lines=ACH.map(function(a){return (unlocked[a.id]?"✅ ":"🔒 ")+a.icon+" "+a.name+" — "+a.desc;});
  alert("SPOOL CLUB ACHIEVEMENTS\n\n"+lines.join("\n"));

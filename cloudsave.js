@@ -11,7 +11,10 @@ var KEYS = ["spoolclub_coins","spoolclub_drag","spoolclub_garage","spoolclub_mod
  "spoolclub_freezes","spoolclub_bestet","spoolclub_wins","spoolclub_welcomed",
  "spoolclub_streak","spoolclub_showdown","spoolclub_service","spoolclub_quiz",
  "spoolclub_passed","spoolclub_game","spoolclub_entered","spoolclub_drives",
- "spoolclub_bestslip","spoolclub_bestmph","spoolclub_device_keys","spoolclub_arcade_v1","spoolclub_pinkslip_v1","spoolclub_cycles_v1"];
+ "spoolclub_bestslip","spoolclub_bestmph","spoolclub_device_keys","spoolclub_arcade_v1","spoolclub_pinkslip_v1","spoolclub_cycles_v1",
+ /* v9848 AAA pass 3: achievements + display prefs ride the cloud save —
+    a device change no longer costs a player their trophies or TV setup */
+ "spoolclub_achievements","spoolclub_display"];
 var SESSION_KEY = "spoolclub_cloud_session";
 
 function snapshot(){
@@ -49,11 +52,70 @@ function importCode(code){
 }
 // Merge rule: the more-progressed save wins whole (garage > mods > coins > wins).
 // Never overwrite a richer save with a poorer one. Returns "local" | "incoming".
+// v9848 AAA pass 3 — field-level sanity on top of the whole-save rule:
+// achievements are MONOTONIC (an unlock, once earned, is never un-earned),
+// so the two sets are UNIONED whichever save wins; and the display prefs
+// describe THIS device (TV mode, text size), so the cloud never overwrites
+// them with another device's setup.
+function unionAchievements(a, b){
+  var out = {}; var any = false;
+  [a, b].forEach(function(s){ if (!s) return; try { var o = JSON.parse(s); Object.keys(o).forEach(function(k){ out[k] = o[k]; any = true; }); } catch(e){} });
+  return any ? JSON.stringify(out) : null;
+}
 function mergeIncoming(incoming){
   var local = snapshot();
-  if (score(incoming) > score(local)) { applySnap(incoming); return "incoming"; }
-  return "local";
+  var won = "local";
+  if (score(incoming) > score(local)) { applySnap(incoming); won = "incoming"; }
+  var uni = unionAchievements(local.spoolclub_achievements, incoming.spoolclub_achievements);
+  if (uni !== null && uni !== localStorage.getItem("spoolclub_achievements")) { try { localStorage.setItem("spoolclub_achievements", uni); } catch(e){} }
+  if (local.spoolclub_display !== undefined && won === "incoming") { try { localStorage.setItem("spoolclub_display", local.spoolclub_display); } catch(e){} }
+  return won;
 }
+
+/* ---- v9848 AAA pass 2: save integrity — versioned last-good backup ----
+   The live local save used to be bare localStorage keys: one corrupt
+   write and load() fallbacks silently zeroed a garage (the failure mode
+   cert hunts hardest). Now: a checksummed backup of the whole snapshot
+   is kept under spoolclub_backup_v1 (rewritten only when the snapshot
+   changes), and at boot the two load-bearing keys (garage, coins) are
+   parse-verified; on corruption the backup is restored and the page
+   reloads once, instead of the player finding an empty garage. */
+var BACKUP_KEY = "spoolclub_backup_v1", guardHash = "", restoredFlag = false;
+function guardTick(){
+  if (document.body && document.body.classList.contains("race-live")) return;
+  try {
+    var snap = snapshot();
+    /* v9848 fix (survival-gate catch): NEVER back up a corrupt state.
+       The old tick blindly snapshotted localStorage on hide/unload, so
+       a corruption that landed while the app was open got baked into
+       the "last-good" backup at the next pagehide — guardBoot then
+       faithfully restored the corruption. A backup is only written
+       when the live state passes the same parse verification
+       guardBoot applies; otherwise the previous good backup stands. */
+    if (snap.spoolclub_garage !== undefined) { try { if (!Array.isArray(JSON.parse(snap.spoolclub_garage))) return; } catch(e){ return; } }
+    if (snap.spoolclub_coins !== undefined) { try { var co = JSON.parse(snap.spoolclub_coins); if (!co || typeof co.bal !== "number") return; } catch(e){ return; } }
+    var s = JSON.stringify(snap); var h = checksum(s);
+    if (h === guardHash) return; guardHash = h;
+    localStorage.setItem(BACKUP_KEY, JSON.stringify({v:1, at:Date.now(), sum:h, data:JSON.parse(s)}));
+  } catch(e){}
+}
+function guardBoot(){
+  try {
+    var ok = true, g = localStorage.getItem("spoolclub_garage"), c = localStorage.getItem("spoolclub_coins");
+    if (g !== null) { try { if (!Array.isArray(JSON.parse(g))) ok = false; } catch(e){ ok = false; } }
+    if (ok && c !== null) { try { var o = JSON.parse(c); if (!o || typeof o.bal !== "number") ok = false; } catch(e){ ok = false; } }
+    if (ok) return;
+    var b = null; try { b = JSON.parse(localStorage.getItem(BACKUP_KEY) || "null"); } catch(e){}
+    if (b && b.data && checksum(JSON.stringify(b.data)) === b.sum) {
+      KEYS.forEach(function(k){ if (b.data[k] !== undefined) localStorage.setItem(k, b.data[k]); });
+      restoredFlag = true;
+      if (!sessionStorage.getItem("spoolclub_guard_reloaded")) { sessionStorage.setItem("spoolclub_guard_reloaded", "1"); location.reload(); }
+    }
+  } catch(e){}
+}
+guardBoot();
+setInterval(guardTick, 5000);
+document.addEventListener("visibilitychange", function(){ if (document.hidden) guardTick(); });
 
 // ---- Cloud (Supabase Auth magic link + spool_saves row, RLS own-row only) ----
 function session(){ try { return JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); } catch(e){ return null; } }
@@ -174,5 +236,6 @@ document.addEventListener("DOMContentLoaded", function(){
 // Exposed for verification tests
 window.__spoolSave = {exportCode:exportCode, importCode:importCode, mergeIncoming:mergeIncoming,
   snapshot:snapshot, score:score, KEYS:KEYS, cloudReady:cloudReady,
+  guard:{restored:function(){ return restoredFlag; }, backup:function(){ try { return JSON.parse(localStorage.getItem(BACKUP_KEY) || "null"); } catch(e){ return null; } }, tick:guardTick},
   session:session, api:api, config:{url:SUPABASE_URL, anonKey:SUPABASE_ANON_KEY}};
 })();

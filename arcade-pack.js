@@ -143,9 +143,12 @@ var credits=mk("spool-credits",
  '<img class="r-logo" src="art/logo-primary-alpha.webp" alt="Spool Club">'+
  '<div class="r-small">A QUESTON SAFETY SYSTEMS LLC ARCADE</div>'+
  '<div class="r-big" style="margin-top:2dvh">STARRING THE CREW</div>'+
+ '<div class="r-name">NEALON “FIRST PASS” RYAN</div><div class="r-role">First Pass · the Bracket Opener</div>'+
  '<div class="r-name">MIA “BOOST” REYES</div><div class="r-role">Neon Crew · the Quarter Final</div>'+
  '<div class="r-name">DEX “DIAL-IN” PARK</div><div class="r-role">Dial Syndicate · the Semi Final</div>'+
  '<div class="r-name">RICKY “KING” VALDEZ</div><div class="r-role">Turbo King · the Final Boss</div>'+
+ '<div class="r-name">ZEKE “ZILLA” MARLOW</div><div class="r-role">Crew Tuner · every build on the strip</div>'+
+ '<div class="r-name">QUESTON “THE STANDARD” RYAN</div><div class="r-role">Founder · the Standard Run</div>'+
  '<div class="r-big" style="margin-top:2dvh">GAME BY</div>'+
  '<div class="r-gold">KONG</div>'+
  '<div class="r-big" style="margin-top:1dvh">WITH</div>'+
@@ -157,7 +160,7 @@ var credits=mk("spool-credits",
  '<div class="r-small" style="margin-top:3.5dvh">CREATED BY</div>'+
  '<div class="r-gold">Queston Ryan</div>'+
  '<div class="r-gold" style="margin-top:3.5dvh">THANK YOU FOR PLAYING</div>'+
- '<div class="r-small">SPOOL CLUB · FREE FOREVER · COINS EARN, NEVER BOUGHT-OR-BUST</div>'+
+ '<div class="r-small">SPOOL CLUB · FREE FOREVER</div>'+
  '</div>'+
  '<div class="parade" id="parade-lane" aria-hidden="true"></div>'+
  '<button type="button" class="sp-btn sp-skip" id="credits-skip">SELECT ▸ SKIP</button>');
@@ -177,9 +180,12 @@ var finale=mk("spool-finale",
  '<div class="fin-text">'+
  '<div class="fin-head">★ THE CREW &amp; CREDITS ★</div>'+
  '<div class="fin-h">STARRING THE CREW</div>'+
+ '<div class="fin-name">NEALON “FIRST PASS” RYAN <span>— First Pass</span></div>'+
  '<div class="fin-name">MIA “BOOST” REYES <span>— Neon Crew</span></div>'+
  '<div class="fin-name">DEX “DIAL-IN” PARK <span>— Dial Syndicate</span></div>'+
  '<div class="fin-name">RICKY “KING” VALDEZ <span>— Turbo King</span></div>'+
+ '<div class="fin-name">ZEKE “ZILLA” MARLOW <span>— Crew Tuner</span></div>'+
+ '<div class="fin-name">QUESTON “THE STANDARD” RYAN <span>— Founder</span></div>'+
  '<div class="fin-h">GAME BY</div>'+
  '<div class="fin-gold">KONG <span class="fin-with">WITH</span> ZILLA</div>'+
  '<div class="fin-h">ANNOUNCER</div>'+
@@ -189,7 +195,7 @@ var finale=mk("spool-finale",
  '<div class="fin-h">CREATED BY</div>'+
  '<div class="fin-name">QUESTON RYAN</div>'+
  '<div class="fin-thanks">★ THANK YOU FOR PLAYING ★</div>'+
- '<div class="fin-small">SPOOL CLUB · COINS EARN, NEVER BOUGHT-OR-BUST</div>'+
+ '<div class="fin-small">SPOOL CLUB · FREE FOREVER</div>'+
  '</div>'+
  '<div class="fin-bubble" id="fin-bubble">“Cute. Now do a perfect shift.”<small>— MIA “BOOST” REYES · NEON CREW</small></div>'+
  '<button type="button" class="fin-encore" id="fin-encore"><img src="art/kong-canonical.webp" alt=""><span><b>KONG VICTORY DANCE</b><i>ENCORE AVAILABLE</i></span></button>'+
