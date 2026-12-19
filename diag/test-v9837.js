@@ -26,7 +26,7 @@ const PHYS=require(path.join(R,'physics.js'));
 const {CARS,MONSTERS}=new Function(fs.readFileSync(path.join(R,'cars.js'),'utf8')+';return {CARS:CARS,MONSTERS:MONSTERS};')();
 
 // --- static wiring ---
-ok('sw v9847',sw.includes('spoolclub-v9852')); /* v9852: cache version advanced (was v9851) */
+ok('sw v9847',sw.includes('spoolclub-v9853')); /* v9853: cache version advanced (was v9852) */
 ok('sw shell attract 9845',sw.includes('./attract.js?v=9848')); /* v9848 */
 ok('tree floor sequence 24px',idx.includes('#dt1,#dt2,#dt3,#dtg,#dtR{width:24px!important;height:24px!important')); /* v9850 R3 staging standard §8.1 */
 ok('tree floor stage 18px',idx.includes('#dtS1,#dtS2{width:18px!important;height:18px!important')); /* v9850 R3 */
@@ -356,7 +356,7 @@ ok('v9851: cast drawn into the race crowd at the fence/stand planes',idx.include
 ok('v9851: all six crowd mattes exist on disk',['nealon','mia','dex','queston','zeke','ricky'].every(n=>fs.existsSync(path.join(R,'art/crew-crowd/'+n+'.webp'))));
 ok('v9851: hub crew cards reframed to the founder pattern (thumb + name beside, never over the face)',fit.includes('.hub-cc img{width:62px;height:92px')&&fit.includes('.hub-cc-name{position:static')&&fit.includes('.hub-crew-cards{flex-direction:column}'));
 ok('v9851: announcer perfect call CLIMBS with the streak (1.00 natural, +0.045/step, cap 1.22; the 23:44 descent is undone — rate-down was a slow-motion effect, owner Dec 19 00:12)',voi.includes('rate:Math.min(1.22,1.0+((streak||1)-1)*0.045)')&&!voi.includes('rate:Math.max(0.78')&&!voi.includes('f0:110+Math.min(60'));
-ok('v9851: cache + changed files busted (fit, voice)',sw.includes("spoolclub-v9852")&&idx.includes('fit.js?v=9851')&&idx.includes('voice.js?v=9851')&&sw.includes('./fit.js?v=9851')&&sw.includes('./voice.js?v=9851')); /* v9852: cache token advanced with the build */
+ok('v9851: cache + changed files busted (fit, voice)',sw.includes("spoolclub-v9853")&&idx.includes('fit.js?v=9851')&&idx.includes('voice.js?v=9851')&&sw.includes('./fit.js?v=9851')&&sw.includes('./voice.js?v=9851')); /* v9853: cache token advanced with the build */
 ok('v9851: THE KEEPER redesigned — hood up, face shadowed, mask across the lower face, gold drawstrings; the gold visor is gone',qpc.includes('Q34 13 60 11')&&qpc.includes('fill="#04060c"')&&qpc.includes('fill="#1a2438"')&&qpc.includes('M55 48 L53.4 58')&&!qpc.includes('y="29.4"'));
 ok('v9851: Keeper label + counter copy untouched, prizecounter busted',qpc.includes('<span>THE KEEPER</span>')&&idx.includes('prizecounter.js?v=9852')&&sw.includes('./prizecounter.js?v=9852'));
 const qsc=fs.readFileSync(path.join(R,'screens.js'),'utf8');
@@ -393,7 +393,7 @@ ok('v9852 P2: makeHandshake ships in the node-tested PURE section',typeof PJ.mak
 })();
 ok('v9852 P2 host: welcome resend loop + RESEND WELCOME button + welcomed handler wired',qpj.includes('RESEND WELCOME')&&qpj.includes('function sendWelcome()')&&qpj.includes('ev==="welcomed"')&&qpj.includes('!hs.state().acked'));
 ok('v9852 P2 controller: persistent device id, welcomed ack, heartbeat re-hello until welcomed',qjn.includes('spool_p2_device')&&qjn.includes('broadcast("welcomed"')&&qjn.includes('!joined&&linked'));
-ok('v9852: cache v9852 + phonejoin busted on host page, controller page, and shell',sw.includes("spoolclub-v9852")&&idx.includes('phonejoin.js?v=9852')&&qjn.includes('phonejoin.js?v=9852')&&sw.includes('./phonejoin.js?v=9852'));
+ok('v9852: phonejoin busted on host page, controller page, and shell (cache now v9853)',sw.includes("spoolclub-v9853")&&idx.includes('phonejoin.js?v=9852')&&qjn.includes('phonejoin.js?v=9852')&&sw.includes('./phonejoin.js?v=9852'));
 ok('v9852 KEEPER AT THE COUNTER: full-body keeper derivative referenced in the counter build',qpc.includes('art/crew-crowd/keeper-counter.webp?v=9852')&&qpc.includes('pc-keeper-img'));
 ok('v9852 KEEPER AT THE COUNTER: derivative exists on disk (counter-sized webp)',fs.existsSync(path.join(R,'art/crew-crowd/keeper-counter.webp')));
 ok('v9852 KEEPER AT THE COUNTER: he stands BEHIND the counter — counter front panel layers over the figure (z2 over z1), stage clips the rest',qpc.includes('.pc-counter-front{')&&qpc.includes('z-index:2')&&qpc.includes('.pc-keeper-img{')&&qpc.includes('z-index:1')&&qpc.includes('.pc-keeper-stage{')&&qpc.includes('overflow:hidden'));
@@ -401,5 +401,15 @@ ok('v9852 KEEPER AT THE COUNTER: KEEPER_SVG kept as the load-failure fallback',q
 ok('v9852 KEEPER ANNOUNCER: announcer() chips every call with the Keeper bust (his visible form; gorilla never used)',idx.includes('class="ann-keeper"')&&idx.includes('art/crew-crowd/keeper-bust.webp?v=9852')&&!idx.includes('kong-bust')&&idx.includes('#drag-call .ann-keeper{'));
 ok('v9852 KEEPER ANNOUNCER: bust derivative exists on disk',fs.existsSync(path.join(R,'art/crew-crowd/keeper-bust.webp')));
 ok('v9852 KEEPER ANNOUNCER: call text still lands as plain textContent in the pill span (queue/fade comparisons untouched)',idx.includes('c.lastChild.textContent=txt'));
+
+
+/* ---- v9853: grandstand crowd rework (owner Dec 19, 02:02) ---- */
+ok('v9853 GRANDSTAND: four seating tiers with depth grades defined (floor/scale ladder)',idx.includes('CROWD_TIERS')&&idx.includes('floor:0.46')&&idx.includes('floor:0.64')&&idx.includes('floor:0.82')&&idx.includes('floor:1.00'));
+ok('v9853 GRANDSTAND: band pre-rendered in layers (stand tile A + cast layer B with per-tier seat-back segments)',idx.includes('function _buildStandTileA(')&&idx.includes('function _drawCastLayer(')&&idx.includes('function _stripRun('));
+ok('v9853 CROWD: cast at half their v9852 on-screen height (CAST_H=0.5)',idx.includes('var CAST_H=0.5'));
+ok('v9853 CROWD: minimum spacing between repeats of a member enforced in the seeded layout',idx.includes('function _castSpacingOk(')&&idx.includes('Math.abs(q.slot-slot)<3'));
+ok('v9853 CROWD: crowns clamped inside the band — heads can never enter the HUD zone',idx.includes('dh=Math.min(dh,T.hRef*(p.f.st/1.76)*1.02,floorY-_crowdTop-B*0.05)'));
+ok('v9853 CROWD: generic mass is seated silhouettes via the shared glyph (dot tile retired)',idx.includes('function _silh(')&&idx.includes('_silh(x,cx,fy,gh,shirt,skin,rnd)')&&idx.includes('_silh(g,cx,y0+gh*0.92,gh,'));
+ok('v9853 GRANDSTAND: race scene no longer tiles the old dot pattern into the band',!idx.includes('g.globalAlpha=.84;for(var _cx=_co-360'));
 
 console.log(p+'/'+(p+f));process.exit(f?1:0);
