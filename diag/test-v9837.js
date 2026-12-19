@@ -190,9 +190,9 @@ const fit=fs.readFileSync(path.join(R,'fit.js'),'utf8'),voi=fs.readFileSync(path
       pak=fs.readFileSync(path.join(R,'arcade-pack.js'),'utf8'),pin=fs.readFileSync(path.join(R,'pinkslip.js'),'utf8'),
       sfx=fs.readFileSync(path.join(R,'sfx.js'),'utf8');
 ok('index: hub section present',idx.includes('id="hub-sec"')&&idx.includes('id="hub-howto"')&&idx.includes('id="hub-credits"'));
-ok('index: BEAT THE CREW trio on hub',idx.includes('id="hub-crew"')&&idx.includes('art/crew/mia.webp')&&idx.includes('art/crew/dex.webp')&&idx.includes('art/crew/ricky.webp')&&idx.includes('KING VALDEZ'));
-ok('index: new scripts busted 9837',idx.includes('fit.js?v=9851')&&idx.includes('voice.js?v=9851')&&idx.includes('arcade-pack.js?v=9848')&&idx.includes('pinkslip.js?v=9845')&&idx.includes('sfx.js?v=9848')&&idx.includes('nav.js?v=9842')&&idx.includes('showroom.js?v=9846')); /* v9848 busts advanced */
-ok('sw: shell carries new scripts',sw.includes('./fit.js?v=9851')&&sw.includes('./voice.js?v=9851')&&sw.includes('./arcade-pack.js?v=9848')&&sw.includes('./pinkslip.js?v=9845')&&sw.includes('./sfx.js?v=9848')&&sw.includes('./nav.js?v=9842')&&sw.includes('./showroom.js?v=9846'));
+ok('index: BEAT THE CREW cards on hub (v9859b: five, bracket order)',idx.includes('id="hub-crew"')&&idx.includes('art/crew/nealon.webp')&&idx.includes('FIRST PASS')&&idx.includes('art/crew/mia.webp')&&idx.includes('art/crew/dex.webp')&&idx.includes('art/crew/ricky.webp')&&idx.includes('KING VALDEZ'));
+ok('index: new scripts busted 9837',idx.includes('fit.js?v=9859')&&idx.includes('voice.js?v=9851')&&idx.includes('arcade-pack.js?v=9848')&&idx.includes('pinkslip.js?v=9845')&&idx.includes('sfx.js?v=9848')&&idx.includes('nav.js?v=9842')&&idx.includes('showroom.js?v=9846')); /* v9848 busts advanced */
+ok('sw: shell carries new scripts',sw.includes('./fit.js?v=9859')&&sw.includes('./voice.js?v=9851')&&sw.includes('./arcade-pack.js?v=9848')&&sw.includes('./pinkslip.js?v=9845')&&sw.includes('./sfx.js?v=9848')&&sw.includes('./nav.js?v=9842')&&sw.includes('./showroom.js?v=9846'));
 ok('fit: hub sized to stage + header leaves menu flow',fit.includes('sizeHub')&&fit.includes('header{display:none!important'));
 ok('fit: bracket card landscape grid + zoom finish',fit.includes('#ps-card{display:grid!important')&&fit.includes('#ps-card{zoom:.88'));
 ok('fit: screen bars yield on pink/drop/garage landscape',fit.includes('data-arcade-screen=\\"pink\\"')&&fit.includes('data-arcade-screen=\\"drop\\"')&&fit.includes('data-arcade-screen=\\"garage\\"'));
@@ -260,7 +260,7 @@ ok('v9845: bracket copy — four rounds, four wins pays 10x',pin.includes('Four 
 ok('v9845: Nealon record carries the spec (Rookie Strip, First Pass, spec style/weak/talk)',pin.includes('ROOKIE STRIP')&&pin.includes('Launches like he means it. Shifts on instinct')&&pin.includes('He chases. Bait the over-rev and he gives the top end back')&&pin.includes('THE ROOKIE STAGES!')&&pin.includes('FIRST PASS — MAKE IT COUNT!'));
 ok('v9845: cycles crew dossiers = 4, Nealon first, rotation length-based',(()=>{const o=['NEALON','MIA','DEX','RICKY'].map(n=>cyc.indexOf('n:"'+n));return o.every(i=>i>=0)&&o[0]<o[1]&&o[1]<o[2]&&o[2]<o[3];})()&&cyc.includes('CREW[ix%CREW.length]')&&cyc.includes('%CREW.length'));
 ok('v9845: cycles Nealon dossier (spec talk/style/weak, Biturbo car, cyan-grey)',cyc.includes('Just got my license. Just took your slip.')&&cyc.includes('Hand-me-down twin-turbo coupe')&&cyc.includes('"#9db8c9"'));
-ok('v9845: founder card on hub (set apart, gold-white, FOUNDER tag)',idx.includes('id="hub-founder"')&&idx.includes('art/crew/queston.webp?v=9845')&&idx.includes('THE STANDARD')&&idx.includes('hub-founder-tag')&&fitSrc.includes('.hub-founder{'));
+ok('v9845+v9859b: founder card on hub — SAME hub-cc format as the hosts, gold ring + FOUNDER tag only (owner Dec 19 supersedes set-apart)',idx.includes('id="hub-founder"')&&idx.includes('class="hub-cc hub-founder"')&&idx.includes('art/crew/queston.webp?v=9845')&&idx.includes('THE STANDARD')&&idx.includes('hub-founder-tag')&&fitSrc.includes('.hub-founder{')&&!fitSrc.includes('.hub-founder img{'));
 ok('v9845: founder tap routes to the Standard Run, not the bracket',fitSrc.includes('closest("#hub-founder")')&&fitSrc.includes('__spoolStandard')&&idx.includes('window.__spoolStandard=function()'));
 ok('v9845: Standard Run wired (mode, Ford GT line at 10.55, ghost-style calibration)',idx.includes('p2Mode==="standard"')&&idx.includes('STANDARD_CAR_ID="fordgt"')&&idx.includes('STANDARD_ET=10.55')&&idx.includes('simTo(_sm3.A0,_sc2.top,sMid2,DIST,0,_sm3.prof).t>STANDARD_ET'));
 ok('v9845: Standard Run copy law (ran WITH / Standard holds)',idx.includes('You ran WITH the Standard.')&&idx.includes('The Standard holds.'));
@@ -304,7 +304,7 @@ ok('v9847: empty call pill never renders; done sheet gets full height',rf.includ
 ok('v9847: voice/racefs cache-busted',idx.includes('voice.js?v=9851')&&idx.includes('racefs.js?v=9848')); /* v9848 */
 const ft=fs.readFileSync(path.join(R,'fit.js'),'utf8');
 ok('v9847: hub round 10 — CREDITS findability compaction ships',ft.includes('fit-css-10')&&ft.includes('HUB CREDITS FINDABILITY')&&ft.includes('.hub-logo{width:186px!important;max-height:19dvh!important}')&&ft.includes('window.__spoolFit={version:9847'));
-ok('v9847: fit cache-busted',idx.includes('fit.js?v=9851')&&sw.includes('./fit.js?v=9851')); /* v9848 */
+ok('v9847: fit cache-busted',idx.includes('fit.js?v=9859')&&sw.includes('./fit.js?v=9859')); /* v9848 */
 ok('v9847: hub measured fit guarantees one-screen hub on any device',ft.includes('function fitHub()')&&ft.includes('inn.style.zoom')&&ft.includes('fitHub(); /* v9847: relocations change the stack height'));
 const cy=fs.readFileSync(path.join(R,'cycles.js'),'utf8');
 ok('v9847: future theme no longer white-washes the bracket card',!idx.includes('body.cy-future #ps-card{background:rgba(255,255,255,.82)')&&!cy.includes('#ps-card{background:rgba(255,255,255,.82)')&&idx.includes('body.cy-future #ps-card{background:linear-gradient(180deg,rgba(22,10,46,.82)'));
@@ -356,7 +356,7 @@ ok('v9851: cast drawn into the race crowd at the fence/stand planes',idx.include
 ok('v9851: all six crowd mattes exist on disk',['nealon','mia','dex','queston','zeke','ricky'].every(n=>fs.existsSync(path.join(R,'art/crew-crowd/'+n+'.webp'))));
 ok('v9851: hub crew cards reframed to the founder pattern (thumb + name beside, never over the face)',fit.includes('.hub-cc img{width:62px;height:92px')&&fit.includes('.hub-cc-name{position:static')&&fit.includes('.hub-crew-cards{flex-direction:column}'));
 ok('v9851: announcer perfect call CLIMBS with the streak (1.00 natural, +0.045/step, cap 1.22; the 23:44 descent is undone — rate-down was a slow-motion effect, owner Dec 19 00:12)',voi.includes('rate:Math.min(1.22,1.0+((streak||1)-1)*0.045)')&&!voi.includes('rate:Math.max(0.78')&&!voi.includes('f0:110+Math.min(60'));
-ok('v9851: cache + changed files busted (fit, voice)',sw.includes("spoolclub-v9859")&&idx.includes('fit.js?v=9851')&&idx.includes('voice.js?v=9851')&&sw.includes('./fit.js?v=9851')&&sw.includes('./voice.js?v=9851')); /* v9853: cache token advanced with the build */
+ok('v9851: cache + changed files busted (fit, voice)',sw.includes("spoolclub-v9859")&&idx.includes('fit.js?v=9859')&&idx.includes('voice.js?v=9851')&&sw.includes('./fit.js?v=9859')&&sw.includes('./voice.js?v=9851')); /* v9853: cache token advanced with the build */
 ok('v9851: THE KEEPER redesigned — hood up, face shadowed, mask across the lower face, gold drawstrings; the gold visor is gone',qpc.includes('Q34 13 60 11')&&qpc.includes('fill="#04060c"')&&qpc.includes('fill="#1a2438"')&&qpc.includes('M55 48 L53.4 58')&&!qpc.includes('y="29.4"'));
 ok('v9851: Keeper label + counter copy untouched, prizecounter busted',qpc.includes('<span>THE KEEPER</span>')&&idx.includes('prizecounter.js?v=9856')&&sw.includes('./prizecounter.js?v=9856'));
 const qsc=fs.readFileSync(path.join(R,'screens.js'),'utf8');
@@ -534,6 +534,19 @@ ok('v9854: cache + phonejoin cache-busts advanced together',sw.includes("spoolcl
   ok('v9859 GANTRY + TOP END: twin-chord truss posts, framed sign with lit-tube neon + amber corner marker lamps; shutdown ends in sand tint + catch net',idx.includes('twin-chord truss with diagonals')&&idx.includes('amber corner marker lamps')&&idx.includes('sand-trap tint + catch-net posts and net'));
   ok('v9859 STAND FASCIA + FENCE: stepped fascia with pinstripe replaces the flat bar; fence rails get posts',idx.includes('var _fasc=g.createLinearGradient')&&idx.includes('fence posts: the spectator fence gets its structure'));
   ok('v9859: cache + physics busts advanced together (index, join, shell)',sw.includes("spoolclub-v9859")&&idx.includes('physics.js?v=9859')&&sw.includes('./physics.js?v=9859'));
+})();
+
+/* ---- v9859b: BEAT THE CREW CARD FIX (owner Dec 19, portrait phone photo — Nealon missing, Queston a different smaller format, cards at ~60% width with the pager in the dead space) ---- */
+(function(){
+  var hb=idx.slice(idx.indexOf('id="hub-crew"'),idx.indexOf('id="hub-howto"'));
+  var iN=hb.indexOf('NEALON'),iM=hb.indexOf('>MIA<'),iD=hb.indexOf('>DEX<'),iR=hb.indexOf('>RICKY<'),iQ=hb.indexOf('id="hub-founder"');
+  ok('v9859b FIVE CARDS, BRACKET ORDER: Nealon, Mia, Dex, Ricky, then Queston the final — exactly five hub-cc cards in the list',iN>-1&&iN<iM&&iM<iD&&iD<iR&&iR<iQ&&(hb.match(/class="hub-cc[" ]/g)||[]).length===5);
+  ok('v9859b NEALON CARD: his own crew art + his bracket epithet FIRST PASS (pinkslip ROUNDS[0]) + his host colour #9db8c9',hb.includes('art/crew/nealon.webp?v=9845')&&hb.includes('FIRST PASS')&&hb.includes('--cc:#9db8c9')&&hb.includes('Nealon First Pass Ryan'));
+  ok('v9859b ONE FORMAT: Queston rides the shared hub-cc box/name (no hub-founder-plate, no founder-only img sizing anywhere in fit)',hb.includes('class="hub-cc hub-founder"')&&!idx.includes('hub-founder-plate')&&!fitSrc.includes('.hub-founder img{')&&!fitSrc.includes('.hub-founder-plate')&&fit.includes('.hub-crew-cards{display:flex;flex-direction:column'));
+  ok('v9859b NO KONG CARD: the announcer/Keeper is never a beatable opponent — no KONG name card in the list',!/>KONG<\/b>/.test(hb)&&!hb.includes('>KONG<'));
+  ok('v9859b FULL WIDTH PORTRAIT: card list reclaims the pager gutter (calc(100% + 66px) / margin-right:-66px) inside the <=640px query',fit.includes('.hub-crew{width:calc(100% + 66px);margin-right:-66px}'));
+  ok('v9859b PAGER GUARD: on the hub the pager docks as a bottom bar in a reserved 64px band — usable, never over a card',fit.includes('body:has(#hub-sec:not([hidden])) #page-pager{flex-direction:row')&&fit.includes('body:has(#hub-sec:not([hidden])) #hub-sec{padding-bottom:64px!important}'));
+  ok('v9859b: cache rev b + fit bust advanced (the card fix reaches installed clients)',sw.includes("spoolclub-v9859b")&&idx.includes('fit.js?v=9859')&&sw.includes('./fit.js?v=9859'));
 })();
 
 console.log(p+'/'+(p+f));process.exit(f?1:0);
