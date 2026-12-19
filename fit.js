@@ -41,7 +41,7 @@ var css=[
 ".hub-toggles>div{display:flex;align-items:center;gap:2px}",
 ".hub-hint{font-size:12px;color:#9fb0c3;max-width:520px;line-height:1.35}",
 "@media(orientation:landscape) and (max-height:520px){.hub-in{flex-direction:row;flex-wrap:wrap;gap:6px 14px}.hub-logo{width:210px;max-height:30dvh}.hub-hint{display:none}.hub-stats .stat{padding:3px 10px;min-width:60px}.hub-stats .stat b{font-size:16px}.hub-btn{min-height:40px;padding:6px 12px;font-size:13px}}",
-"@media(max-width:640px){#hub-sec{padding-right:78px!important}}",
+"@media(max-width:640px){#hub-sec{padding-right:12px!important}} /* v9859c: the old 78px right gutter existed for the floating side pager; on the hub the pager now docks at the bottom (css6), so the hub column runs symmetric full width */",
 "@media(orientation:landscape) and (max-height:520px){.screen-page{padding-right:76px;box-sizing:border-box}}",
 /* ---- sub-screen bars + section type compaction ---- */
 ".screen-bar{padding:4px!important}",
@@ -163,8 +163,8 @@ var css6=[
 ".hub-crew:active .hub-cc{transform:scale(.985)}",
 ".hub-founder{border-color:#ffe9a8;box-shadow:0 0 13px rgba(255,233,168,.55),inset 0 0 0 2px #0b0e17,inset 0 0 0 4px rgba(255,233,168,.75);cursor:pointer} /* v9859b ONE FORMAT (owner Dec 19, portrait phone ruling): Queston's card IS a hub-cc — same box, same portrait, same name typography as the four hosts. The founder difference is the gold ring + the FOUNDER tag, never the size. The old compact strip (40px thumb, own plate) is retired. */",
 ".hub-founder-tag{flex:none;align-self:center;background:linear-gradient(90deg,#f5b841,#ffe9a8);color:#141414;font-size:8.5px;font-weight:900;font-style:italic;letter-spacing:.08em;padding:2px 7px;border-radius:6px;box-shadow:0 1px 0 #000}",
-"@media(max-width:640px){.hub-crew{width:calc(100% + 66px);margin-right:-66px}} /* v9859b FULL WIDTH (owner Dec 19): in portrait the card list reclaims the 78px right gutter #hub-sec reserves for the pager — the five cards run frame edge to frame edge (12px margins), the drag scene's -62px reclaim precedent */",
-"@media(max-width:640px){body:has(#hub-sec:not([hidden])) #page-pager{flex-direction:row;left:12px;right:12px;width:auto;bottom:max(8px,env(safe-area-inset-bottom))}body:has(#hub-sec:not([hidden])) #page-pager button{flex:1;min-height:42px}body:has(#hub-sec:not([hidden])) #page-count{display:flex;align-items:center;justify-content:center;padding:2px 12px;border:0;border-left:2px solid rgba(245,184,65,.6);border-right:2px solid rgba(245,184,65,.6)}body:has(#hub-sec:not([hidden])) #hub-sec{padding-bottom:64px!important}} /* v9859b: while the hub is up, the pager docks as a horizontal bar in a reserved 64px band at the frame bottom — fully usable, and it can never overlap a card */",
+"@media(max-width:640px){.hub-crew{width:calc((100vw - 24px)/var(--hubz,1))}} /* v9859c FULL WIDTH (owner Dec 19): the card list counter-zooms against the hub fit zoom (--hubz, set by fitHub) — rendered width is the full frame minus the 12px margins at ANY zoom; the v9859b +66px reclaim was eaten by the zoom and measured only 69% on the portrait capture */",
+"@media(max-width:640px){body:has(#hub-sec:not([hidden])) #page-pager{flex-direction:row;left:12px;right:12px;width:auto;bottom:max(8px,env(safe-area-inset-bottom))}body:has(#hub-sec:not([hidden])) #page-pager button{flex:1;min-height:42px}body:has(#hub-sec:not([hidden])) #page-count{display:flex;align-items:center;justify-content:center;padding:2px 12px;border:0;border-left:2px solid rgba(245,184,65,.6);border-right:2px solid rgba(245,184,65,.6)}body:has(#hub-sec:not([hidden])) #hub-sec{padding-bottom:64px!important}body:has(#hub-sec:not([hidden])) .screen-page{padding-right:0!important}} /* v9859b+c: while the hub is up, the pager docks as a horizontal bar in a reserved 64px band at the frame bottom — fully usable, and it can never overlap a card; the .screen-page pager gutter (70px, screens.js) also stands down so the hub centers on the true frame */",
 "@media(orientation:landscape) and (max-height:520px){.hub-crew{max-width:640px}.hub-crew-banner{font-size:11px;padding:2px 14px;margin-bottom:4px}.hub-cc{padding:3px;gap:6px}.hub-cc img{width:44px;height:52px}.hub-cc-name b{font-size:14px}.hub-cc-name span{font-size:8px}}",
 "@media(max-width:640px){.hub-crew-cards{flex-direction:column}.hub-cc{gap:8px;padding:5px;max-width:none;width:100%}.hub-cc img{width:56px;height:72px}.hub-cc-name b{font-size:19px}.hub-cc-name span{font-size:9.5px}}" /* v9851 narrow screens stack the crew as full-width founder-pattern strips — a three-across row leaves only ~11px for each name at phone width */
 ].join("\n");
@@ -293,8 +293,9 @@ function fitHub(){
  var hub=document.getElementById("hub-sec"), inn=hub?hub.querySelector(".hub-in"):null;
  if(!hub||!inn) return;
  inn.style.zoom="";
- var H=hub.clientHeight, h=inn.scrollHeight;
- if(H>0&&h>H+2){ var z=(H-4)/h; inn.style.zoom=(z<0.45?0.45:z).toFixed(3); }
+ var H=hub.clientHeight, h=inn.scrollHeight, z=1;
+ if(H>0&&h>H+2){ z=(H-4)/h; if(z<0.45)z=0.45; inn.style.zoom=z.toFixed(3); }
+ inn.style.setProperty("--hubz",z.toFixed(3)); /* v9859c: the crew card list counter-zooms against this (css6) so it holds the full frame width at any fit zoom — the raw zoom alone left the cards at ~69% width on the owner's portrait phone */
 }
 window.addEventListener("resize",sizeHub);
 window.addEventListener("orientationchange",function(){ setTimeout(sizeHub,120); setTimeout(sizeHub,450); });
