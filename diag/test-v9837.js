@@ -284,7 +284,7 @@ ok('v9846: showroom spec line carries real dimensions',sr.includes('dimsOf(c)')&
 ok('v9846: parade sized from real height (formula, fixed ground, no size jitter)',ap.includes('Math.pow(_so.h/1.28,0.55)')&&ap.includes('img.style.bottom="12px"')&&!ap.includes('38+Math.round(Math.random()*10)'));
 ok('v9846: parade entry offset widened for true-scale widths',ap.includes('translateX(-360px)'));
 ok('v9846: orbital pilot restyle swapped in (neon candidate, cache-busted)',fs.existsSync(path.join(R,'art/crew/orbital-pilot.webp'))&&idx.includes('art/crew/orbital-pilot.webp?v=9846'));
-ok('v9846: changed-file busts bumped (physics/showroom/arcade-pack)',idx.includes('physics.js?v=9859')&&idx.includes('showroom.js?v=9846')&&idx.includes('arcade-pack.js?v=9848')&&sw.includes('./physics.js?v=9859')&&sw.includes('./showroom.js?v=9846')&&sw.includes('./arcade-pack.js?v=9848')); /* arcade-pack advanced to 9848 in v9848; physics advanced to 9856 in v9856 */
+ok('v9846: changed-file busts bumped (physics/showroom/arcade-pack)',idx.includes('physics.js?v=9859d')&&idx.includes('showroom.js?v=9846')&&idx.includes('arcade-pack.js?v=9848')&&sw.includes('./physics.js?v=9859dd')&&sw.includes('./showroom.js?v=9846')&&sw.includes('./arcade-pack.js?v=9848')); /* arcade-pack advanced to 9848 in v9848; physics advanced to 9856 in v9856 */
 
 // --- v9847: 10-pass device/platform sweep (owner Dec 18, 2026, his own
 // sideways-phone screenshots): voice lines stacked 3 at once, cars
@@ -350,7 +350,7 @@ ok('v9848 ATTRACT: cache-busted',idx.includes('attract.js?v=9858')&&sw.includes(
 
 /* ---- v9851: cast in the crowd + portrait reframe + announcer descent ---- */
 const ccBlock=(idx.match(/var CAST_CROWD=\[[\s\S]*?\];/)||[''])[0];
-ok('v9851: CAST_CROWD carries all six human cast members at true statures',['nealon", st:1.73','mia",    st:1.68','dex",    st:1.76','queston",st:1.83','zeke",   st:1.78','ricky",  st:1.80'].every(s=>ccBlock.includes(s)));
+ok('v9851+v9859d: CAST_CROWD carries all six human cast members at true statures (owner-corrected: Queston 1.88, Nealon 1.83)',['nealon", st:1.83','mia",    st:1.68','dex",    st:1.76','queston",st:1.88','zeke",   st:1.78','ricky",  st:1.80'].every(s=>ccBlock.includes(s)));
 ok('v9851: KONG is NOT in the crowd in any form (credits/easter-egg only)',ccBlock.length>0&&!/kong/i.test(ccBlock));
 ok('v9851: cast drawn into the race crowd at the fence/stand planes',idx.includes('_drawCastCrowd(g,W,H,tallScene,_crowdTop,_barY,_trackY,px)')&&idx.includes('art/crew-crowd/'));
 ok('v9851: all six crowd mattes exist on disk',['nealon','mia','dex','queston','zeke','ricky'].every(n=>fs.existsSync(path.join(R,'art/crew-crowd/'+n+'.webp'))));
@@ -466,7 +466,7 @@ ok('v9854: cache + phonejoin cache-busts advanced together',sw.includes("spoolcl
   ok('v9856 CONES: femto draw shared by the lane row and the shutdown row, height from the bible via the car width law',idx.includes('function _drawCone(')&&(idx.split('_drawCone(').length-1)>=3&&idx.includes('0.71*_cpm*0.93')&&idx.includes('/4.6')&&!idx.includes('g.fillRect(_cn+3.4,_trackY+4,5.2,2.4)')&&!idx.includes('g.fillRect(_scx+3,_trackY+28,6,2.4)'));
   ok('v9856 CONES: juice foreground cone got the same fidelity (base plate, collar station) at its capped near-plane height',qju.includes('_fh=40')&&qju.includes('FEMTO')&&qju.includes('_fwT')&&qju.includes('18.2'));
   ok('v9856 BIBLE: SCALE_BIBLE records the cone (0.71 m, base 0.36) and the ticket (5.08 x 2.54 cm) beside DIMS',!!PHYS.SCALE_BIBLE&&PHYS.SCALE_BIBLE.cone.h===0.71&&PHYS.SCALE_BIBLE.cone.base===0.36&&PHYS.SCALE_BIBLE.ticket.len===0.0508&&PHYS.SCALE_BIBLE.ticket.wid===0.0254);
-  ok('v9856: cache + changed-file busts advanced together (prizecounter, juice, physics; join.html physics follows)',sw.includes("spoolclub-v9859")&&idx.includes('prizecounter.js?v=9856')&&idx.includes('juice.js?v=9858')&&idx.includes('physics.js?v=9859')&&sw.includes('./prizecounter.js?v=9856')&&sw.includes('./juice.js?v=9858')&&sw.includes('./physics.js?v=9859')&&qjn2.includes('physics.js?v=9859'));
+  ok('v9856: cache + changed-file busts advanced together (prizecounter, juice, physics; join.html physics follows)',sw.includes("spoolclub-v9859")&&idx.includes('prizecounter.js?v=9856')&&idx.includes('juice.js?v=9858')&&idx.includes('physics.js?v=9859d')&&sw.includes('./prizecounter.js?v=9856')&&sw.includes('./juice.js?v=9858')&&sw.includes('./physics.js?v=9859dd')&&qjn2.includes('physics.js?v=9859d'));
 })();
 
 /* ---- v9857: THE EFFECTS AUDIT (owner Dec 19 02:18 — "effects must change according to certain factors") ---- */
@@ -533,7 +533,7 @@ ok('v9854: cache + phonejoin cache-busts advanced together',sw.includes("spoolcl
   ok('v9859 FLOODLIGHT: tapered two-chord mast + head housing; beam in three painterly steps on the untouched _beamA law',idx.includes('var _beamSlice=function')&&idx.includes('_beamSlice(_fx,_fy,0,.34,0.10*_beamA)')&&idx.includes('0.055*_beamA')&&idx.includes('var _beamA=Math.min(1.15'));
   ok('v9859 GANTRY + TOP END: twin-chord truss posts, framed sign with lit-tube neon + amber corner marker lamps; shutdown ends in sand tint + catch net',idx.includes('twin-chord truss with diagonals')&&idx.includes('amber corner marker lamps')&&idx.includes('sand-trap tint + catch-net posts and net'));
   ok('v9859 STAND FASCIA + FENCE: stepped fascia with pinstripe replaces the flat bar; fence rails get posts',idx.includes('var _fasc=g.createLinearGradient')&&idx.includes('fence posts: the spectator fence gets its structure'));
-  ok('v9859: cache + physics busts advanced together (index, join, shell)',sw.includes("spoolclub-v9859")&&idx.includes('physics.js?v=9859')&&sw.includes('./physics.js?v=9859'));
+  ok('v9859: cache + physics busts advanced together (index, join, shell)',sw.includes("spoolclub-v9859")&&idx.includes('physics.js?v=9859d')&&sw.includes('./physics.js?v=9859dd'));
 })();
 
 /* ---- v9859b: BEAT THE CREW CARD FIX (owner Dec 19, portrait phone photo — Nealon missing, Queston a different smaller format, cards at ~60% width with the pager in the dead space) ---- */
@@ -547,6 +547,16 @@ ok('v9854: cache + phonejoin cache-busts advanced together',sw.includes("spoolcl
   ok('v9859b+c FULL WIDTH PORTRAIT: card list counter-zooms against the hub fit zoom (calc((100vw - 24px)/var(--hubz,1)); fitHub publishes --hubz) and the hub right gutter is retired (pager bottom-docked)',fit.includes('.hub-crew{width:calc((100vw - 24px)/var(--hubz,1))}')&&fit.includes('inn.style.setProperty("--hubz"')&&fit.includes('#hub-sec{padding-right:12px!important}'));
   ok('v9859b PAGER GUARD: on the hub the pager docks as a bottom bar in a reserved 64px band — usable, never over a card; the screen-page pager gutter stands down so the hub centers on the true frame',fit.includes('body:has(#hub-sec:not([hidden])) #page-pager{flex-direction:row')&&fit.includes('body:has(#hub-sec:not([hidden])) #hub-sec{padding-bottom:64px!important}')&&fit.includes('body:has(#hub-sec:not([hidden])) .screen-page{padding-right:0!important}'));
   ok('v9859b: cache rev letter + fit bust advanced (the card fix reaches installed clients)',/spoolclub-v9859[b-z]/.test(sw)&&idx.includes('fit.js?v=9859')&&sw.includes('./fit.js?v=9859'));
+})();
+
+/* ---- v9859d: CAST HEIGHT CORRECTIONS + KONG'S BIBLE HEIGHT (owner Dec 19 — Queston 6'2" = 1.88, Nealon ~6' = 1.83, KONG 1.70 upright / 2.6 m span by delegation) ---- */
+(function(){
+  var cc=idx.slice(idx.indexOf('var CAST_CROWD=['),idx.indexOf('CAST_CROWD.forEach'));
+  ok('v9859d BIBLE CAST: SCALE_BIBLE.cast carries the owner-corrected statures (Queston 1.88, Nealon 1.83; Mia/Dex/Zeke/Ricky unchanged)',PHYS.SCALE_BIBLE.cast&&PHYS.SCALE_BIBLE.cast.queston===1.88&&PHYS.SCALE_BIBLE.cast.nealon===1.83&&PHYS.SCALE_BIBLE.cast.mia===1.68&&PHYS.SCALE_BIBLE.cast.dex===1.76&&PHYS.SCALE_BIBLE.cast.zeke===1.78&&PHYS.SCALE_BIBLE.cast.ricky===1.80);
+  ok('v9859d KONG IN THE BIBLE: 1.70 m upright + 2.6 m arm span recorded as scale data',PHYS.SCALE_BIBLE.cast.kong&&PHYS.SCALE_BIBLE.cast.kong.h===1.70&&PHYS.SCALE_BIBLE.cast.kong.span===2.6);
+  ok('v9859d CAST_CROWD MIRRORS THE BIBLE for the six humans; KONG is NOT a crowd figure and NOT in the crowd data',cc.includes('{n:"nealon", st:1.83}')&&cc.includes('{n:"queston",st:1.88}')&&!cc.includes('"kong"')&&!cc.includes('st:1.73')&&!cc.includes('st:1.83},\n   {n:"zeke"'));
+  ok('v9859d KEEPER UNDISCLOSED: his CAST_CROWD 1.80 stays a labelled stand-in, never canon',cc.includes('{n:"keeper", st:1.80}')&&cc.includes('no canonical\n     height'));
+  ok('v9859d: cache rev d + physics bust advanced together',sw.includes("spoolclub-v9859d")&&idx.includes('physics.js?v=9859d')&&sw.includes('./physics.js?v=9859d'));
 })();
 
 console.log(p+'/'+(p+f));process.exit(f?1:0);

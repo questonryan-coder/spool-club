@@ -1711,7 +1711,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
 </div>
 <script src="logo.js?v=6861"></script>
 <script src="cars.js?v=9855"></script>
-<script src="physics.js?v=9859"></script><script src="wheels.js?v=9857"></script><script src="hazardfx.js?v=9857"></script><script src="juice.js?v=9858"></script>
+<script src="physics.js?v=9859d"></script><script src="wheels.js?v=9857"></script><script src="hazardfx.js?v=9857"></script><script src="juice.js?v=9858"></script>
 <script src="arcade.js?v=9840"></script>
 <script>
 (function(){
@@ -2992,12 +2992,14 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      full-body webp derivatives (masters never loaded). Figures
      scroll at the crowd's own rate (5.2 u per world meter): the
      line crowd is a place, and down-track it is behind you. */
-  var CAST_CROWD=[ /* st = true stature in meters. The Keeper carries
-     no canonical height — 1.80 is a stand-in so he stands mid-pack. */
-   {n:"nealon", st:1.73},
+  var CAST_CROWD=[ /* st = true stature in meters, mirroring
+     physics.js SCALE_BIBLE.cast (owner-corrected Dec 19, 2026:
+     Queston 1.88, Nealon 1.83). The Keeper carries no canonical
+     height — 1.80 is a stand-in so he stands mid-pack. */
+   {n:"nealon", st:1.83},
    {n:"mia",    st:1.68},
    {n:"dex",    st:1.76},
-   {n:"queston",st:1.83},
+   {n:"queston",st:1.88},
    {n:"zeke",   st:1.78},
    {n:"ricky",  st:1.80},
    {n:"keeper", st:1.80}];

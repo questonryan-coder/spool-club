@@ -116,6 +116,17 @@ var SCALE_BIBLE={
   riser:0.30,       // grandstand row rise: maker/code range 0.20-0.36 m (GT Grandstands 14 in; FCPS spec 8 in)
   tread:0.80,       // grandstand row depth: range 0.61-0.91 m (GT Grandstands 36 in; FCPS spec 24 in)
   note:"world section added v9859; cone/ticket entries untouched"
+ },
+ /* v9859d CAST STATURES — the bible source for people. Owner
+    corrections Dec 19, 2026: Queston is 6 ft 2 in (the old 1.83 was
+    wrong); Nealon is about 6 ft (the old 1.73 was wrong). index.html
+    CAST_CROWD mirrors the six humans for the crowd renderer; the
+    diag/ poster scripts carry the same table for print. */
+ cast:{
+  queston:1.88, // 6 ft 2 in — owner-stated Dec 19, 2026
+  nealon:1.83,  // about 6 ft — owner-stated Dec 19, 2026
+  mia:1.68, dex:1.76, zeke:1.78, ricky:1.80,
+  kong:{h:1.70, span:2.6, note:"upright silverback stature, set by owner delegation Dec 19, 2026 — his scale presence is bulk and a 2.6 m arm span, not height. KONG is the announcer and the Prize Counter Keeper: never a beatable opponent, never a menu card. The Keeper (his human form) carries NO canonical height — the 1.80 in CAST_CROWD is a drawing stand-in, not canon."}
  }
 };
 function clsOf(c){ if(!c) return "car"; return c.cls||(c.bike?"bike":(c.kart?"kart":"car")); }

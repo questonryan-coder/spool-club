@@ -42,10 +42,10 @@ VEHICLES = [  # key, label, real length m, on-screen units wide
     ("stoolracer",   "STOOL RACER",    1.6,  72),
 ]
 CAST = [  # label, stature m (None = undisclosed), matte file
-    ("NEALON", 1.73, "nealon-fullbody.png"),
+    ("NEALON", 1.83, "nealon-fullbody.png"),
     ("MIA", 1.68, "mia-fullbody.png"),
     ("DEX", 1.76, "dex-fullbody.png"),
-    ("QUESTON", 1.83, "queston-fullbody.png"),
+    ("QUESTON", 1.88, "queston-fullbody.png"),
     ("ZEKE", 1.78, "zeke-fullbody.png"),
     ("RICKY", 1.80, "ricky-fullbody.png"),
     ("THE KEEPER", None, "keeper-fullbody.png"),

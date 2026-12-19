@@ -23,10 +23,10 @@ S = 5  # px per game unit
 UM = (208 / 4.6) * 0.886  # fence-plane units per metre
 
 CAST = [  # name, stature m, bust fraction, matte file
-    ("NEALON", 1.73, 0.54, "nealon.webp"),
+    ("NEALON", 1.83, 0.54, "nealon.webp"),
     ("MIA", 1.68, 0.36, "mia.webp"),
     ("DEX", 1.76, 0.51, "dex.webp"),
-    ("QUESTON", 1.83, 0.52, "queston.webp"),
+    ("QUESTON", 1.88, 0.52, "queston.webp"),
     ("ZEKE", 1.78, 0.58, "zeke.webp"),
     ("RICKY", 1.80, 0.50, "ricky.webp"),
 ]
