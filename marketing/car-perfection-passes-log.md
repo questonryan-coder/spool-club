@@ -739,3 +739,110 @@ FIXED (sfx.js + index.html + arcade-pack.js):
   a time, and CREDITS is on the hub where a thumb can find it;
   the last points are the owner's phone and the real cabinet,
   which no probe can fully stand in for.
+
+## PASS 15 — v9848: AAA Phase 2 (10 passes) + store-media fixes + Prize Counter + merch ruling + attract (Dec 18, 2026, evening)
+
+Ship: commit 14d7f4bf, pushed to origin/master; live byte-verification: all 19 changed
+files sha256-match spoolclubcars.com (first sweep all-DIFF was GitHub Pages deploy lag;
+second sweep all-OK, SW cache spoolclub-v9848 live). Diag 183/183. Survival gate 26/26
+ALIVE. Regression suites all clean (v9840, poster v9844, characters v9845, scale v9846,
+voice smoke). Acceptance captures: marketing/proof-v9848/.
+
+Phase 2, pass by pass:
+1. INPUT INTEGRITY — gamepad disconnect mid-race freezes the race clock behind a branded
+   reconnect prompt (#pad-lost); hot-plug re-dispatch; keyboard/touch clear it too.
+2. SUSPEND/SAVE SURVIVAL — mid-race snapshot (sessionStorage) voids the race back to
+   staging with a player-facing notice, no coins lost. Checksummed last-good backup.
+   REAL DEFECT FOUND BY THE NEW GATE: guardTick snapshotted localStorage blindly on
+   hide/unload, so a corruption landing while the app was open got baked into the
+   "last-good" backup and guardBoot faithfully restored the corruption. Fixed: guardTick
+   parse-verifies garage + coins before writing and refuses a corrupt state. Probe:
+   corrupt garage + reload -> 5 cars restored.
+3. CLOUD/ACHIEVEMENTS — achievements + display keys added to cloudsave; achievements
+   union-merged (monotonic); local display prefs never overwritten by cloud.
+4. STORE TRUTH — the Dec 14 packet claimed "earn-only coins / cannot be bought / no
+   digital purchases": FALSE against the live game (Stripe coin packs $5=500 / $10=1,200,
+   Crew Supporter $5/mo, coins buy Stage performance). Packet re-truthed in both copies;
+   the same false copy fixed in-game (polish.js, store.js, privacy/terms/trailer,
+   arcade-pack, index.html — including the player's own "Earn-only, always" line).
+5. AUDIO UNIFICATION — one stated discipline (music .90 / sfx 1.00 / voice .92, matched
+   compressor ceilings; SFX master corrected 1.28 -> 1.00); night law scales ALL masters
+   x0.55 live (hub Night toggle); crowd bed 0.55 -> 0.36; day-alternate chord beds.
+   Announcer chain untouched. NOT a single-shared-AudioContext rewrite — stated plainly.
+6. PERFORMANCE TRUTH — marketing/perf-report-v9848.md + package-weight-audit-v9848.md:
+   download 70.0MB / install 72.6MB (the audit's 99MB conflated the repo art library
+   with the shipped package). VM/SwiftShader numbers labeled VM-bound; 60fps on device
+   NOT claimed; real-device measurement still owed.
+7. ECONOMY VISIBILITY — Club Ledger in the shop: earn-once table from source constants
+   (95 coins/day cap), regPay uncapped stated, full 460-coin build = ~5 days dailies-only,
+   ~2-3 days regular, ~1-2 days long sessions. RE-PACING VERDICT: NONE.
+8. PLATFORM WEB LAYER — two-step big text (24px/30px at >=1900px), console title-safe
+   stage inset, tach SVG hatch (not colour-only). GDK/Live build remains gated on
+   ID@Xbox approval — built to the line, gate named, nothing faked.
+9. PRESENTATION — shop renamed PRIZE COUNTER (below); attract (below).
+10. RE-AUDIT — marketing/aaa-reaudit-2026-12-18.md: 6.3 -> 7.7 overall, every axis
+    evidenced, the road to 10 named (device perf proof, GDK gate, single-bus audio,
+    the femto-pixel program).
+
+STORE-MEDIA FIXES (v9847 defects, all verified in v9848 captures): lane plates rebuilt —
+four separated lines (LANE/ET/MPH stacked, NAME above the progress bar), heights raised,
+both _plate copies; MPH/name collision dead at staging + mid-race, phone + desktop.
+Section headings get left margin inside the frame at 1080p ("YOUR DREAM GARAGE" /
+"TODAY'S DROP" whole). Mystery Drop unrevealed = designed state (navy radial, gold "?",
+cyan lettering, checker strip), not a black rectangle. Portrait 720x1280: nav crumb
+hidden in portrait, title/pill collision dead. Credits STARRING rolls (both) now name the
+full cast in bracket order — Nealon, Mia, Dex, Ricky, Zeke, Queston.
+
+PRIZE COUNTER (owner decision Dec 18 19:30): the shop is a real arcade prize counter.
+Coins read as TICKETS (1 coin = 1 ticket); glass-case frame; TOP SHELF = up to 3 real
+Monster Vault machines at 300 (fallback card explains the vault); MIDDLE = Stage 1-4 at
+30/60/120/250; BOTTOM = Streak Freeze 40 + Missed-Drop Recovery 50, redeemed against the
+coin balance with the Keeper's slide-across beat ("the Keeper slides it across the
+counter"). THE KEEPER = inline SVG silhouette, no facial features, canon holds. Store/
+console mode: "ON DISPLAY IN THIS BUILD", no buy buttons. Stripe flow below untouched.
+Same prices, same inventory — presentation only.
+
+MERCH RULING (owner Dec 18 19:33 — Spool Club merch ONLY in-game): REMOVED the clubhouse
+cross-brand doors (Built to Boost, Banana Arcade, AuraFlow Focus — the clubhouse's only
+three doors), the footer "More from the family" links, the "From Built to Boost." meta,
+the shop's "all at Built to Boost" line, the disclaimer attribution, "(Built to Boost)"
+publisher parentheticals in privacy/terms, polish.js footer now "Spool Club by Queston
+Safety Systems LLC". KEPT, with reasoning: Spool Club product cards (Founding tee/hoodie,
+badge sticker, Monster tee — Spool Club products; their Fourthwall URLs are store
+infrastructure, no other brand shown); store.js/xbox.js payment-domain regexes
+(functional console-hide machinery); terms' Stripe/Gumroad/Fourthwall processor
+disclosure (legal truth); support email (contact, not merch). Survival gate carries the
+negative check — ALIVE.
+
+ATTRACT (owner verdict Dec 18 20:09: current attract = APPROVED BASELINE, "still the best
+attract so far"; target raised 20:11 to 10/10 under the BUSY ARCADE TEST): composition
+locked; repairs only + bounded elevation. Poster fills its frame at its own aspect
+(blurred cover backdrop deleted — diag-pinned); captions drawn once for the dominant card
+(the crossfade double-draw is dead, verified mid-fade); deck measured inside the frame at
+1920/1536/1366/1280/1024/800 and the foot grid hardened (minmax(0,...)) for small
+effective widths — the Chromebook-scaling squeeze class. Elevation: announcer come-ons on
+beats 1 + 5 through the locked scheduler. HONEST LIMIT: bespoke come-on COPY needs new
+KONG recordings — not buildable tonight, not faked. Busy-arcade score: 8/10 (scorecard in
+the re-audit).
+
+FEMTO-PIXEL STANDARD (owner Dec 18 20:27 — "every pixel accurate at femto scale"):
+adopted as binding. Holds today: plate text separation, frame edges, hub fit (zoomed
+capture evidence in proof-v9848). Does NOT hold yet: legacy cutout matte fringe at zoom;
+split-paint class not yet pixel-audited across all 96 cars. The re-art five
+(stoolracer, mowmonster, snowkart, hydrofang, wavefang) are the first class under the
+standard — ordered Dec 18 20:24, in flight as the next build. No pass asserts pixel
+accuracy without zoomed evidence from here on.
+
+FRAME/BEZEL honesty (carried from PASS 14, still true): the shipped frame is the layered
+branded bezel + measured self-fitting + cabinet focus bridge; a full fixed-internal-stage
+letterbox refactor was NOT done and remains a valid post-Christmas project.
+
+Residuals: real two-device P2 test still owed (never faked); real-device fps unproven;
+result-sheet tail scrolls internally on 412px-tall screens; cabinet focusFirst lands on
+sub-screens' BACK first; bespoke attract come-ons owed; GDK/Live gated on ID@Xbox.
+
+  this pass: 7.7/10 on the AAA axes (from 6.3) — the game now survives
+  its own accidents (dead pad, dead tab, dead save), tells the truth
+  about its money in the packet, in the shop, and on the counter, and
+  the audit's numbers are measured instead of believed. The road to
+  10 is named in the re-audit and none of it is hidden.
