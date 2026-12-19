@@ -62,15 +62,21 @@ function drawBehind(g,cx,baseY,w,h,st){
   ribbon(g,p.x,p.y,len,-0.34,-0.94,Math.max(2.2,w*0.011),eff,i*1.7,t,peak);
  }
  /* side-exit wastegate: 100-150ms blue backfire on green shift + limiter bounce */
- /* particles: zoomie sparks + heat shimmer, capped */
+ /* particles: zoomie embers + heat shimmer, capped */
+ /* v9857: embers are no longer a constant spray whenever eff>0.25 —
+    they exist only at genuine causes (shift snap, or peak boost/
+    nitrous) and their rate follows eff; heat shimmer now spawns from
+    the RACING heat state too (eff x smoothed PSI), with per-particle
+    alpha carried from the PSI that spawned it — it was staging-only,
+    which the parked law makes unreachable in the main scene. */
  var cap=st.lowFx?42:90;
- if(ls.parts.length<cap&&eff>0.25&&Math.random()<0.85){
+ if(ls.parts.length<cap&&(snap>0.3||peak)&&Math.random()<0.35+0.45*Math.min(1,eff)){
   var tp=pt(cx,baseY,w,h,TIPS[(Math.random()*4)|0][0],TIPS[0][1]);
   ls.parts.push({x:tp.x,y:tp.y,vx:-14-Math.random()*26,vy:-46-Math.random()*54,life:0.32+Math.random()*0.25,t:0,r:1.4+Math.random()*2.2,c:peak?'140,200,255':'255,180,90'});
  }
- if(staging&&ls.parts.length<cap&&Math.random()<0.6){
+ if(ls.parts.length<cap&&((staging&&Math.random()<0.6)||(!staging&&eff>0.9&&Math.random()<0.10+0.30*(ls.psi/52)))){
   var hp=pt(cx,baseY,w,h,0.70+Math.random()*0.16,0.34);
-  ls.parts.push({x:hp.x,y:hp.y,vx:(Math.random()-0.5)*7,vy:-16-Math.random()*14,life:0.8,t:0,r:3.5+Math.random()*4,c:'190,215,240',shimmer:true});
+  ls.parts.push({x:hp.x,y:hp.y,vx:(Math.random()-0.5)*7,vy:-16-Math.random()*14,life:0.8,t:0,r:3.5+Math.random()*4,c:'190,215,240',shimmer:true,a:0.5+ls.psi/52});
  }
  var dt=Math.min(0.05,st.dt||0.016);
  g.save();g.globalCompositeOperation='lighter';
@@ -78,7 +84,7 @@ function drawBehind(g,cx,baseY,w,h,st){
   var q=ls.parts[j];q.t+=dt;
   if(q.t>=q.life){ls.parts.splice(j,1);continue;}
   q.x+=q.vx*dt+Math.sin(t*22+j)*9*dt;q.y+=q.vy*dt;
-  var a=(1-q.t/q.life)*(q.shimmer?0.13:0.75);
+  var a=(1-q.t/q.life)*(q.shimmer?0.13*(q.a||1):0.75); /* v9857: shimmer alpha carries the PSI that spawned it */
   g.fillStyle='rgba('+q.c+','+a+')';
   g.beginPath();g.arc(q.x,q.y,q.r*(q.shimmer?1+q.t*1.6:1),0,7);g.fill();
  }
@@ -103,7 +109,7 @@ function drawOver(g,cx,baseY,w,h,st){
  /* side-exit wastegate over sprite: 100-150ms blue backfire green shift + limiter bounce */
  var _wg=0,_sa2=(st.shiftAge==null?9:st.shiftAge);
  var _staging=st.phase==='burnout'||(st.phase&&st.phase.indexOf('tree')===0)||st.phase==='greenwait';
- if(st.shiftPerfect&&_sa2<0.15)_wg=1.7*(1-_sa2/0.15);
+ if(st.shiftPerfect&&_sa2<0.15)_wg=(0.55+(ls.psi/52)*1.15)*(1-_sa2/0.15); /* v9857: the blow-off answers the pressure it releases — PSI-scaled, was a fixed 1.7 */
  if(_staging&&Math.sin(t*26)>0.90)_wg=Math.max(_wg,1.0);
  if(_wg>0.05){var _wp=pt(cx,baseY,w,h,WASTEGATE[0],WASTEGATE[1]);
   ribbon(g,_wp.x,_wp.y,w*0.26*_wg,-0.80,0.46,Math.max(2.2,w*0.010),_wg,7.3,t,true);}
@@ -130,7 +136,7 @@ function drawOver(g,cx,baseY,w,h,st){
  var armed=st.nitro||st.nosArmed||(st.rpmPct!=null&&st.rpmPct>=0.78&&st.rpmPct<=1.0);
  if(armed){
   var lp1=pt(cx,baseY,w,h,LIVERY[0],LIVERY[1]),lp2=pt(cx,baseY,w,h,LIVERY[2],LIVERY[3]);
-  var pulseA=0.16+0.20*(0.5+0.5*Math.sin(t*14));
+  var pulseA=(0.16+0.20*(0.5+0.5*Math.sin(t*14)))*(st.nitro?1.2:Math.max(0.25,1-Math.abs((st.rpmPct==null?0.89:st.rpmPct)-0.89)/0.11)); /* v9857: pulse brightness peaks at the middle of the shift window (or full on nitrous), not a bare sine */
   g.save();g.globalCompositeOperation='lighter';
   var lg=g.createRadialGradient((lp1.x+lp2.x)/2,(lp1.y+lp2.y)/2,2,(lp1.x+lp2.x)/2,(lp1.y+lp2.y)/2,(lp2.x-lp1.x)*0.62);
   lg.addColorStop(0,'rgba(255,110,20,'+pulseA+')');

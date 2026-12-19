@@ -1,0 +1,28 @@
+{
+ "ph": "done",
+ "probe": {
+  "gear": 3,
+  "changes": [
+   {
+    "gear": 1,
+    "at": 20432.80000000028,
+    "mph": 38,
+    "sparkNow": 0
+   },
+   {
+    "gear": 2,
+    "at": 25468,
+    "mph": 61,
+    "sparkNow": 0
+   },
+   {
+    "gear": 3,
+    "at": 30904.899999999907,
+    "mph": 81,
+    "sparkNow": 0
+   }
+  ],
+  "maxSpark": 0.759,
+  "frames": 387
+ }
+}

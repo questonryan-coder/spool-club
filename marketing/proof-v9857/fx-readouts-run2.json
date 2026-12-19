@@ -1,0 +1,27 @@
+{
+ "04-missed-shift": {
+  "caught": null,
+  "fallback": {
+   "phase": "racing",
+   "mph": 18,
+   "gear": 0,
+   "you": {
+    "exhaust": 0.541,
+    "smoke": 0.086,
+    "dust": 0.009,
+    "spark": 0,
+    "sparkCause": "",
+    "nitro": 0,
+    "beam": 0.589,
+    "rpm": 0.449,
+    "throttle": 0.378,
+    "spin": 0.015,
+    "heatSmoke": 1.245,
+    "topEnd": 0
+   },
+   "groundSparks": false,
+   "coverSpark": 0,
+   "coverCause": ""
+  }
+ }
+}

@@ -1710,7 +1710,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
 </div>
 <script src="logo.js?v=6861"></script>
 <script src="cars.js?v=9855"></script>
-<script src="physics.js?v=9856"></script><script src="wheels.js?v=9843"></script><script src="hazardfx.js?v=8877"></script><script src="juice.js?v=9856"></script>
+<script src="physics.js?v=9856"></script><script src="wheels.js?v=9857"></script><script src="hazardfx.js?v=9857"></script><script src="juice.js?v=9857"></script>
 <script src="arcade.js?v=9840"></script>
 <script>
 (function(){
@@ -2899,7 +2899,8 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   }
   function dragShakeSmoke(){ var body=el("drag-body"); if(body){ body.classList.remove("dragshake"); void body.offsetWidth; body.classList.add("dragshake"); setTimeout(function(){ body.classList.remove("dragshake"); },320); } }
   // ===== DRAG RACER canvas engine: parallax world, particles, real car art =====
-  var cvImgCache={}, cvParts=[], cvRaf=null, cvShiftFlame=0, cvShiftPerfect=false, cvSkid=0, cvRollStart=-9; /* v182 barrel roll: visual only, simT of clean thruster fire */
+  var cvImgCache={}, cvParts=[], cvRaf=null, cvShiftFlame=0, cvShiftPerfect=false, cvShiftSeverity=0, cvSkid=0, cvRollStart=-9; /* v9857: cvShiftSeverity = how badly the last shift missed its zone (0 = clean) — the spark law's cause input */ /* v182 barrel roll: visual only, simT of clean thruster fire */
+  var _fxRivGear=-1, _fxRivShiftT=-9; /* v9857: rival gear-change detection for the effects factor model (the rival sim has no shift event; its gear is read from speed each frame) */
   function cvImg(src){ var im=cvImgCache[src];
    if(im&&im.complete&&!im.naturalWidth&&!im._retrying){ im._retrying=true; setTimeout(function(){ delete cvImgCache[src]; },1200); } // broken load never cached forever (invisible rival, Dec 15)
    if(!im){ im=new Image(); im.src=src; cvImgCache[src]=im; } return im; }
@@ -3311,13 +3312,23 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     g.fillStyle="rgba(8,12,20,.95)";g.fillRect(0,_crowdTop-6,W,6); /* stand roof edge: the clean backdrop line under the HUD */ /* v9852 the cast stands in the crowd as full bodies (true scale, seeded per race, KONG excluded, Keeper rationed) — after the tier shading so they read in front of the stands' rows, before fence lines / phone lights / floodlight cones wash over them */
     g.strokeStyle="rgba(195,212,232,.16)";g.lineWidth=1;for(var _fn=0;_fn<3;_fn++){g.beginPath();g.moveTo(0,_barY-4-_fn*7);g.lineTo(W,_barY-4-_fn*7);g.stroke();}
     /* v4053 top banner deleted: lane plates own the top, nothing to overlap */
-    /* v5757 crowd phone lights */ if(!REDUCED)for(var _ph=0;_ph<54;_ph++){var _phx=((_ph*47.3)%W),_phy=_crowdTop+6+((_ph*31)%Math.max(10,_barY-_crowdTop-12)),_phg=g.createRadialGradient(_phx,_phy,0,_phx,_phy,4.5);_phg.addColorStop(0,"rgba(225,242,255,"+(0.35+0.55*Math.abs(Math.sin(tsec*1.7+_ph*2.3)))+")");_phg.addColorStop(1,"rgba(225,242,255,0)");g.fillStyle=_phg;g.beginPath();g.arc(_phx,_phy,4.5,0,7);g.fill();}
-    /* v228 c03 crowd light-sticks wave */ if(!REDUCED)for(var _ls=0;_ls<64;_ls++){var _lx2=((_ls*61.7)%W),_ly2=_crowdTop+8+((_ls*29)%Math.max(10,_barY-_crowdTop-14))+Math.sin(tsec*6+_ls)*2.2;var _lsc=_ls%4===0?"255,46,166":(_ls%3?"120,220,255":"255,190,80");var _lsg=g.createRadialGradient(_lx2+1,_ly2+3,.5,_lx2+1,_ly2+3,6);_lsg.addColorStop(0,"rgba("+_lsc+",.55)");_lsg.addColorStop(1,"rgba("+_lsc+",0)");g.fillStyle=_lsg;g.beginPath();g.arc(_lx2+1,_ly2+3,6,0,7);g.fill();g.fillStyle="rgba("+_lsc+",.9)";g.beginPath();g.ellipse(_lx2+1,_ly2+3,1.2,3.2,0,0,7);g.fill(); /* v4365 light-stick radial glow, no hard rect */}
+    /* v9857: crowd excitement is a race factor — phones and light sticks
+       still twinkle on their own phases, but brightness and wave
+       amplitude ride what the crowd is reacting TO (launch, nitrous,
+       finish); staging idles them down. */
+    var _excite=0.25; if(racingNow){_excite=0.55; if(P&&P.launched&&(simT-(P.react||0))<1.2)_excite=1; if(P&&P.boostTill>simT)_excite=Math.max(_excite,0.9);} if(phase==="done")_excite=0.85;
+    /* v5757 crowd phone lights */ if(!REDUCED)for(var _ph=0;_ph<54;_ph++){var _phx=((_ph*47.3)%W),_phy=_crowdTop+6+((_ph*31)%Math.max(10,_barY-_crowdTop-12)),_phg=g.createRadialGradient(_phx,_phy,0,_phx,_phy,4.5);_phg.addColorStop(0,"rgba(225,242,255,"+((0.22+0.55*Math.abs(Math.sin(tsec*1.7+_ph*2.3)))*(0.55+0.6*_excite)).toFixed(3)+")"); /* v9857: phone-light brightness rides crowd excitement (launch/nitro/finish), not time alone */_phg.addColorStop(1,"rgba(225,242,255,0)");g.fillStyle=_phg;g.beginPath();g.arc(_phx,_phy,4.5,0,7);g.fill();}
+    /* v228 c03 crowd light-sticks wave */ if(!REDUCED)for(var _ls=0;_ls<64;_ls++){var _lx2=((_ls*61.7)%W),_ly2=_crowdTop+8+((_ls*29)%Math.max(10,_barY-_crowdTop-14))+Math.sin(tsec*6+_ls)*2.2*(0.6+0.7*_excite);var _lsc=_ls%4===0?"255,46,166":(_ls%3?"120,220,255":"255,190,80");var _lsg=g.createRadialGradient(_lx2+1,_ly2+3,.5,_lx2+1,_ly2+3,6);_lsg.addColorStop(0,"rgba("+_lsc+","+((0.55*(0.6+0.55*_excite)).toFixed(3))+")"); /* v9857: stick glow + wave follow excitement */_lsg.addColorStop(1,"rgba("+_lsc+",0)");g.fillStyle=_lsg;g.beginPath();g.arc(_lx2+1,_ly2+3,6,0,7);g.fill();g.fillStyle="rgba("+_lsc+",.9)";g.beginPath();g.ellipse(_lx2+1,_ly2+3,1.2,3.2,0,0,7);g.fill(); /* v4365 light-stick radial glow, no hard rect */}
     // floodlight poles parallax, small heads (no orbs)
+    /* v9857: beam strength = scene darkness x airborne particulate —
+       the cones thicken when the air carries tire smoke/dust (factor
+       model, previous frame) and thin on a clean night; was a constant
+       .10 alpha at every speed, every race. */
+    var _beamA=Math.min(1.15,0.62+0.5*Math.max((window.__fxYou&&window.__fxYou.smoke)||0,(window.__fxRiv&&window.__fxRiv.smoke)||0)+0.18*Math.min(1,mph/220));
     var _par2=-((px*7)%340);
     for(var _fx=_par2-340;_fx<W+340;_fx+=340){var _fy=_crowdTop-H*.10;g.strokeStyle="#46536d";g.lineWidth=3;g.beginPath();g.moveTo(_fx,_barY);g.lineTo(_fx,_fy);g.stroke();
-     var _cone=g.createLinearGradient(_fx,_fy,_fx+90,H);_cone.addColorStop(0,"rgba(255,244,205,.10)");_cone.addColorStop(1,"rgba(255,244,205,0)");g.fillStyle=_cone;g.beginPath();g.moveTo(_fx-14,_fy);g.lineTo(_fx+14,_fy);g.lineTo(_fx+150,H);g.lineTo(_fx-70,H);g.closePath();g.fill();
-     var _flg=g.createRadialGradient(_fx,_fy,1,_fx,_fy,30);_flg.addColorStop(0,"rgba(255,248,226,.85)");_flg.addColorStop(.35,"rgba(255,244,205,.28)");_flg.addColorStop(1,"rgba(255,244,205,0)");g.fillStyle=_flg;g.beginPath();g.arc(_fx,_fy,30,0,7);g.fill();for(var _r=0;_r<2;_r++)for(var _c=0;_c<4;_c++){var _lx=_fx-10.5+_c*7,_ly=_fy-3+_r*6,_lg2=g.createRadialGradient(_lx-1,_ly-1,.5,_lx,_ly,3.4);_lg2.addColorStop(0,"#fffdf4");_lg2.addColorStop(.6,"#fff2c8");_lg2.addColorStop(1,"rgba(255,220,140,.15)");g.fillStyle=_lg2;g.beginPath();g.arc(_lx,_ly,3.4,0,7);g.fill();} /* v4365 floodlight lens radial halo alpha 0 edge, no hard rects */ var _fls=g.createLinearGradient(_fx-38,_fy,_fx+38,_fy);_fls.addColorStop(0,"rgba(255,244,205,0)");_fls.addColorStop(.5,"rgba(255,244,205,.30)");_fls.addColorStop(1,"rgba(255,244,205,0)");g.strokeStyle=_fls;g.lineWidth=1.4;g.beginPath();g.moveTo(_fx-38,_fy);g.lineTo(_fx+38,_fy);g.stroke();} /* v228 c04 flood flare */
+     var _cone=g.createLinearGradient(_fx,_fy,_fx+90,H);_cone.addColorStop(0,"rgba(255,244,205,"+(0.10*_beamA).toFixed(3)+")");_cone.addColorStop(1,"rgba(255,244,205,0)");g.fillStyle=_cone;g.beginPath();g.moveTo(_fx-14,_fy);g.lineTo(_fx+14,_fy);g.lineTo(_fx+150,H);g.lineTo(_fx-70,H);g.closePath();g.fill();
+     var _flg=g.createRadialGradient(_fx,_fy,1,_fx,_fy,30);_flg.addColorStop(0,"rgba(255,248,226,"+(0.85*Math.min(1,0.7+0.3*_beamA)).toFixed(3)+")");_flg.addColorStop(.35,"rgba(255,244,205,.28)");_flg.addColorStop(1,"rgba(255,244,205,0)");g.fillStyle=_flg;g.beginPath();g.arc(_fx,_fy,30,0,7);g.fill();for(var _r=0;_r<2;_r++)for(var _c=0;_c<4;_c++){var _lx=_fx-10.5+_c*7,_ly=_fy-3+_r*6,_lg2=g.createRadialGradient(_lx-1,_ly-1,.5,_lx,_ly,3.4);_lg2.addColorStop(0,"#fffdf4");_lg2.addColorStop(.6,"#fff2c8");_lg2.addColorStop(1,"rgba(255,220,140,.15)");g.fillStyle=_lg2;g.beginPath();g.arc(_lx,_ly,3.4,0,7);g.fill();} /* v4365 floodlight lens radial halo alpha 0 edge, no hard rects */ var _fls=g.createLinearGradient(_fx-38,_fy,_fx+38,_fy);_fls.addColorStop(0,"rgba(255,244,205,0)");_fls.addColorStop(.5,"rgba(255,244,205,.30)");_fls.addColorStop(1,"rgba(255,244,205,0)");g.strokeStyle=_fls;g.lineWidth=1.4;g.beginPath();g.moveTo(_fx-38,_fy);g.lineTo(_fx+38,_fy);g.stroke();} /* v228 c04 flood flare */
     // barrier wall boards scrolling: checker / twin-turbo logo
     var _bh=_trackY-_barY, _segW=tallScene?150:190, _off=-((px*11)%(_segW*2));
     for(var _sx=_off-_segW*2,_i=0;_sx<W+_segW;_sx+=_segW,_i++){
@@ -3332,7 +3343,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     g.fillStyle="rgba(70,110,180,.13)";g.fillRect(0,_trackY,W,_midY-_trackY);g.fillStyle="rgba(255,46,166,.06)";g.fillRect(0,_midY,W,H-_midY); /* v4365 near-lane tint brand pink */
     /* v228 c06 asphalt patches + wet streaks */ var _po=-((px*13)%260);for(var _pxx=_po-260;_pxx<W+260;_pxx+=260){g.fillStyle="rgba(0,0,0,.20)";g.beginPath();g.ellipse(_pxx+90,_trackY+(H-_trackY)*.42,74,9,0,0,7);g.fill();g.fillStyle="rgba(170,210,255,.07)";g.fillRect(_pxx+30,_trackY+8,3,H-_trackY-16);g.fillRect(_pxx+180,_trackY+8,2,H-_trackY-16);}
     /* v5757 wet asphalt: neon reflection streaks + puddle sheen, background only */
-    if(!document.body.classList.contains("lowfx")){var _wo=-((px*13)%300);for(var _wx2=_wo-300;_wx2<W+300;_wx2+=300){[["255,46,166",36],["55,200,255",150],["255,210,63",238]].forEach(function(_nc){var _ng2=g.createLinearGradient(0,_trackY,0,H);_ng2.addColorStop(0,"rgba("+_nc[0]+",.30)") /* v8997 wet magenta/cyan/amber reflections stronger */;_ng2.addColorStop(1,"rgba("+_nc[0]+",0)");g.fillStyle=_ng2;g.fillRect(_wx2+_nc[1],_trackY+4,5,H-_trackY-8);g.fillStyle="rgba("+_nc[0]+",.10)";g.fillRect(_wx2+_nc[1]-4,_trackY+4,13,(H-_trackY)*.7);});g.fillStyle="rgba(150,200,255,.13)";g.beginPath();g.ellipse(_wx2+105,_trackY+(H-_trackY)*.55,86,8,0,0,7);g.fill();g.beginPath();g.ellipse(_wx2+225,_trackY+(H-_trackY)*.82,64,7,0,0,7);g.fill();}}
+    if(!document.body.classList.contains("lowfx")){var _wo=-((px*13)%300);for(var _wx2=_wo-300;_wx2<W+300;_wx2+=300){[["255,46,166",36],["55,200,255",150],["255,210,63",238]].forEach(function(_nc){var _ng2=g.createLinearGradient(0,_trackY,0,H);_ng2.addColorStop(0,"rgba("+_nc[0]+","+((0.30*(0.7+0.3*_beamA)).toFixed(3))+")") /* v8997 wet magenta/cyan/amber reflections stronger */ /* v9857: wet sheen follows the floodlight beam factor (darkness x airborne), not a fixed alpha */;_ng2.addColorStop(1,"rgba("+_nc[0]+",0)");g.fillStyle=_ng2;g.fillRect(_wx2+_nc[1],_trackY+4,5,H-_trackY-8);g.fillStyle="rgba("+_nc[0]+",.10)";g.fillRect(_wx2+_nc[1]-4,_trackY+4,13,(H-_trackY)*.7);});g.fillStyle="rgba(150,200,255,.13)";g.beginPath();g.ellipse(_wx2+105,_trackY+(H-_trackY)*.55,86,8,0,0,7);g.fill();g.beginPath();g.ellipse(_wx2+225,_trackY+(H-_trackY)*.82,64,7,0,0,7);g.fill();}}
     /* v228 c07 lane edge glow */ g.strokeStyle="rgba(77,163,255,.55)"; /* v3421 lane glow no shadowBlur */g.beginPath();g.moveTo(0,_trackY+3);g.lineTo(W,_trackY+3);g.stroke();g.strokeStyle="rgba(255,46,166,.55)";g.beginPath();g.moveTo(0,H-4); /* v4389 near edge brand pink, was orange */g.lineTo(W,H-4);g.stroke();g.shadowBlur=0; /* v4053 crew strip dressing: rival accent underglow row + marquee edge, no shadowBlur */ try{var _ca=window.__crewAccent; /* cached, no per-frame style read */if(_ca){g.globalAlpha=.85;g.strokeStyle=_ca;g.lineWidth=2.4;g.beginPath();g.moveTo(0,_midY);g.lineTo(W,_midY);g.stroke();g.globalAlpha=.35;g.lineWidth=6;g.beginPath();g.moveTo(0,_barY-2);g.lineTo(W,_barY-2);g.stroke();g.globalAlpha=1;g.lineWidth=1;}}catch(e){}
     /* v6669 car rects: speed/lane lines never cross cars or show through
        punched wheel discs (owner laptop photos: lines through Supra) */
@@ -3367,7 +3378,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      g.beginPath();g.moveTo(_cx-_wB/2,_bB);g.lineTo(_cx+_wB/2,_bB);g.lineTo(_cx+_wT/2,_bT);g.lineTo(_cx-_wT/2,_bT);g.closePath();g.fill();
      g.fillStyle="rgba(90,40,0,.30)";g.fillRect(_cx-_wT/2,_bT,_wT,Math.max(.7,_h*0.016));g.fillRect(_cx-_wB/2,_bB-Math.max(.7,_h*0.016),_wB,Math.max(.7,_h*0.016));}
     /* cones outside lanes (v228 row, femto redraw) */ var _co2=-((px*13)%170);for(var _cn=_co2-170;_cn<W+170;_cn+=170){_drawCone(_cn+6,_trackY+10);}
-    if(!REDUCED&&mph>18){g.strokeStyle=mph>70?"rgba(255,210,90,.36)":"rgba(140,210,255,.27)" /* v4677 speed lines faint, never streak over cars */;g.lineWidth=mph>70?2.6:1.8;for(var _st=0;_st<22;_st++) /* v227 arcade speed lines */{var _sy=_trackY+((_st*53+tsec*(180+mph*4))%(H-_trackY));var _sx2=W-((_st*173+tsec*(420+mph*9))%(W+220));var _slg=g.createLinearGradient(_sx2,0,_sx2+46+mph*.9,0);_slg.addColorStop(0,"rgba(255,255,255,0)");_slg.addColorStop(1,mph>70?"rgba(255,210,90,.36)":"rgba(140,210,255,.27)" /* v4677 speed lines faint, never streak over cars */);g.strokeStyle=_slg;_lineClearOfCars(_sy,_sx2,_sx2+46+mph*.9); /* v6669 speed lines masked off cars/wheel discs */}}
+    if(!REDUCED&&mph>18){var _sf9857=Math.max(0,Math.min(1,(mph-18)/150));g.lineWidth=mph>70?2.6:1.8;for(var _st=0,_stN=8+Math.round(14*_sf9857);_st<_stN;_st++) /* v227 arcade speed lines */ /* v9857: count and alpha now scale continuously with speed (were a fixed 22 lines at two fixed alphas) */{var _sy=_trackY+((_st*53+tsec*(180+mph*4))%(H-_trackY));var _sx2=W-((_st*173+tsec*(420+mph*9))%(W+220));var _slg=g.createLinearGradient(_sx2,0,_sx2+46+mph*.9,0);_slg.addColorStop(0,"rgba(255,255,255,0)");_slg.addColorStop(1,mph>70?"rgba(255,210,90,"+(0.14+0.24*_sf9857).toFixed(3)+")":"rgba(140,210,255,"+(0.10+0.19*_sf9857).toFixed(3)+")");g.strokeStyle=_slg;_lineClearOfCars(_sy,_sx2,_sx2+46+mph*.9); /* v6669 speed lines masked off cars/wheel discs */}}
     // camera: player anchored, gap in real lengths (4.6m) readable
     var _youCx=W*(tallScene?0.44:0.36), _gapScale=Math.max(6,Math.min(12,W/72)); /* v225 gap scale fits stage width */
     function _gapPx(_wx){return Math.max(-W*.52,Math.min(W*.58,(_wx-px)*_gapScale));}
@@ -3394,6 +3405,24 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     function _scaleCap(car){var s=PHYS.scaleOf(car);return (s.tall||PHYS.clsOf(car)==="bike")?0.62:0.46;} /* v9846 class-aware height cap: bikes exempt from the 0.46 squash — their aspect is their height story */
     var EXH_TIP={"biturbo":[0.005,0.84],"gto288":[0.005,0.84],"p959":[0.005,0.72],"f40":[0.005,0.70],"callaway":[0.005,0.84],"xj220":[0.005,0.84],"r32":[0.005,0.84],"r33":[0.005,0.84],"r34":[0.005,0.84],"supra":[0.102,0.802],"rx7":[0.005,0.84],"z32":[0.005,0.84],"gto3000":[0.005,0.84],"p993":[0.005,0.84],"p996":[0.005,0.84],"f488":[0.005,0.84],"amggt":[0.005,0.84],"rs6":[0.005,0.84],"m4":[0.005,0.84],"bentley":[0.005,0.84],"r35":[0.105,0.731],"turbos992":[0.005,0.84],"m720":[0.005,0.84],"fordgt":[0.005,0.84],"zr1":[0.005,0.84],"nissanz":[0.005,0.84],"raptor":[0.055,0.80],"sf90":[0.005,0.84],"m5g90":[0.005,0.84],"p1":[0.005,0.84],"cosmo":[0.005,0.84],"stagea":[0.005,0.84],"legacyb4":[0.005,0.84],"alpina":[0.005,0.84],"vector":[0.005,0.84],"soarer":[0.005,0.84],"sl65":[0.005,0.84],"f8":[0.005,0.84],"mc20":[0.005,0.84],"giulia":[0.005,0.84],"dbs":[0.005,0.84],"p997":[0.005,0.84],"s8":[0.005,0.84],"jesko":[0.005,0.84],"venomf5":[0.005,0.84],"wagoneer":[0.045,0.80],"ct6v":[0.005,0.84],"sho":[0.005,0.84],"skyline2027":[0.005,0.84],"saleens7tt":[0.002,0.84],"zr1xv4e":[0.03,0.78],"jeskov4e":[0.061,0.725],"hazardcrx":[0.672,0.256],"phantom":[0.005,0.84],"crxdrag":[0.02,0.72],"stormarc":[0.005,0.84],"carbonwraith":[0.005,0.84],"nightforge":[0.005,0.84],"bandit1216":[0.54,0.88],"salvanoscbx":[0.314,0.82],"hassserafini":[0.307,0.915],"lightningbolt":[0.03,0.58],"ackattack":[0.02,0.58],"twinfang":[0.243,0.86],"podroller":[0.42,0.82],"crimsoncapsule":[0.154,0.814],"lumentrail":[0.564,0.888],"sonicpursuit":[0.082,0.32],"dunereins":[0.01,0.425],"saltreins":[0.01,0.5],"floatfang":[0.01,0.42],"driftfang":[0.01,0.35],"stackrig":[0.51,0.02],"chromerig":[0.52,0.02],"nightscanner":[0.21,0.86],"dawnscanner":[0.205,0.75],"superkart":[0.14,0.36],"blendzall":[0.015,0.46],"jetkart":[0.20,0.42],"voltkart":[0.01,0.55],"nitromonster":[0.10,0.06],"nitroqueen":[0.14,0.10],"sonicneedle":[0.01,0.52],"machneedle":[0.01,0.55],"crushking":[0.03,0.47],"mudking":[0.03,0.47],"apexformula":[0.01,0.70],"indyapex":[0.01,0.70],"hydrofang":[0.20,0.58],"wavefang":[0.17,0.55],"maglevneedle":[0.01,0.50],"railneedle":[0.01,0.52],"snowkart":[0.44,0.60],"mowmonster":[0.87,0.38],"stoolracer":[0.33,0.40],"roadster2":[0.020,0.720]}; /* v4173 per-car exhaust tip: rear-edge fx + 84% body-height fy from sprite alpha, all 96 */
     function _tipXY(car,cx,baseY,w,h){var t=(car&&EXH_TIP[car.id])||[0.102,0.802],b=_spriteBox(car);return{x:cx+(((t[0]-b[0])/Math.max(.01,b[2]-b[0]))-0.5)*w,y:baseY-h+Math.max(0,Math.min(0.96,(t[1]-b[1])/Math.max(.01,b[3]-b[1])))*h};} /* v4197 bbox-aware exact tailpipe: tip maps through normalized sprite, wheels at base */
+    /* v9857 EFFECTS LAW helpers (owner Dec 19 02:18): the live factor
+       inputs for SpoolWheels.factors — RPM fraction inside the current
+       gear band (player: the sweep's own curPct; rival: the same
+       geometric band math physics.powerband uses), nitrous FLOW (player:
+       the real boostFactor ramp x remaining burn, a bottle-pressure
+       proxy — flow falls as the bottle empties; rival: its scripted
+       spray window read as a burn envelope, ramping in and tapering
+       out instead of the old constant), and the rival's gear-change
+       age (detected from speed, since the rival sim fires no event). */
+    function _fxRpmFrac(rc){ if(!rc||!rc.launched||!rc.prof)return 0; var n=(rc.gearsCount||rc.prof.gears||6),cap=rc.cap||1,g2=PHYS.gearAt(rc.v,cap,rc.prof,rc.gearsCount||undefined); var lo=cap*Math.pow(g2/n,1.35),hi=cap*Math.pow((g2+1)/n,1.35); return hi>lo?Math.max(0,Math.min(1,(rc.v-lo)/(hi-lo))):0; }
+    function _fxNosFlow(rc,isYou,age){ if(!rc||!rc.launched)return 0;
+     if(isYou){ if(!(P.boostTill>simT)||!(P.boostF>1))return 0; var bf=PHYS.boostFactor(P.boostF,simT,P.boostStart,P.boostTill,P.prof); var ramp=Math.max(0,Math.min(1,(bf-1)/Math.max(0.01,P.boostF-1))); var rem=Math.max(0,Math.min(1,(P.boostTill-simT)/Math.max(0.05,P.boostTill-P.boostStart))); return Math.max(0,Math.min(1,ramp*(0.35+0.65*rem))); }
+     if(age>2.2&&age<3.1){ var u=(age-2.2)/0.9; return Math.sin(Math.min(1,u)*Math.PI)*(0.55+0.45*Math.min(1,u*2)); } return 0; }
+    function _fxRivShiftAge(){ if(!R||!R.launched){_fxRivGear=-1;return 9;} var g2=PHYS.gearAt(R.v,R.cap,R.prof,R.gearsCount||undefined); if(_fxRivGear>=0&&g2!==_fxRivGear)_fxRivShiftT=tsec; _fxRivGear=g2; return _fxRivShiftT>0?Math.max(0,tsec-_fxRivShiftT):9; }
+    function _fxFor(isYou){ var rc=isYou?P:R; if(!rc||!rc.launched||!window.SpoolWheels||!SpoolWheels.factors)return null;
+     var age=simT-(rc.react||0);
+     var tire=(PHYS.tireState)?PHYS.tireState(isYou?pick:rival,rc.prof,rc.v,rc.A0/(1+rc.v/((rc.prof&&rc.prof.vk)||26)),isYou?burnHeat/100:0.74):null;
+     return SpoolWheels.factors({mph:rc.v*2.23694,rpmPct:isYou?curPct/100:_fxRpmFrac(rc),throttle:tire?Math.max(0,Math.min(1,tire.ratio)):Math.max(0,Math.min(1,isYou?curPct/100:_fxRpmFrac(rc))),tire:tire,slip:(age<1.1)?Math.max(0,1-age/1.1):0,heat01:isYou?burnHeat/100:0.74,launchAge:age,shiftAge:isYou?(cvShiftFlame>0?Math.max(0,tsec-cvShiftFlame):9):_fxRivShiftAge(),shiftSeverity:isYou?cvShiftSeverity:0,shiftPerfect:isYou&&!!cvShiftPerfect,shiftGood:isYou&&shiftGrades.length>0&&shiftGrades[shiftGrades.length-1]==="GOOD",nosFlow:_fxNosFlow(rc,isYou,age),brake:phase==="done"}); }
     function _sideImg(car,isYou){var hue=isYou?paintOf(car.id):0;return hue?paintProcess(cvCarSrc(car),hue):cvCarImg(car);}
     function _drawSide(car,cx,baseY,w,alpha,isYou,isGhost){
      var img=_sideImg(car,isYou),iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;
@@ -3431,7 +3460,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
       var _composed=false;
       if(window.SpoolWheels&&!isGhost){var _rc=isYou?P:R,_lmph=(_rc&&_rc.launched)?_rc.v*2.23694:0,_age=_rc?simT-(_rc.react||0):9;
        var _tire=(_rc&&_rc.launched&&PHYS.tireState)?PHYS.tireState(car,_rc.prof,_rc.v,_rc.A0/(1+_rc.v/(_rc.prof.vk||26)),isYou?burnHeat/100:0.74):null; /* v7317 */
-       _composed=SpoolWheels.drawCar(g,car,w,h,_sb,{mph:_lmph,burnout:phase==="burnout",tire:_tire,slip:(_rc&&_rc.launched&&_age<1.1)?Math.max(0,1-_age/1.1):0,nitro:isYou?(P&&P.boostTill>simT):(racingNow&&_age>2.2&&_age<3.1),dt:dt,mirror:_mirror,lane:isYou?"you":"riv",reduced:REDUCED,brake:phase==="done",launchAge:(_rc&&_rc.launched)?_age:9,shiftAge:(isYou&&cvShiftFlame>0)?Math.max(0,tsec-cvShiftFlame):9,shiftPerfect:isYou&&!!cvShiftPerfect,shiftGood:isYou&&shiftGrades.length>0&&shiftGrades[shiftGrades.length-1]==="GOOD"},iw,ih,img); /* v9741 grounded-arcade state feed: launch/shift ages + grades for pitch + backfire */} /* v6453 baked whole tire+rim layers, no overlay */
+       _composed=SpoolWheels.drawCar(g,car,w,h,_sb,{mph:_lmph,burnout:phase==="burnout",tire:_tire,slip:(_rc&&_rc.launched&&_age<1.1)?Math.max(0,1-_age/1.1):0,nitro:isYou?(P&&P.boostTill>simT):(racingNow&&_age>2.2&&_age<3.1),dt:dt,mirror:_mirror,lane:isYou?"you":"riv",reduced:REDUCED,brake:phase==="done",launchAge:(_rc&&_rc.launched)?_age:9,shiftAge:(isYou&&cvShiftFlame>0)?Math.max(0,tsec-cvShiftFlame):9,shiftPerfect:isYou&&!!cvShiftPerfect,shiftGood:isYou&&shiftGrades.length>0&&shiftGrades[shiftGrades.length-1]==="GOOD",rpmPct:isYou?curPct/100:_fxRpmFrac(_rc),throttle:_tire?Math.max(0,Math.min(1,_tire.ratio)):0.5,heat01:isYou?burnHeat/100:0.74,nosFlow:_fxNosFlow(_rc,isYou,_age),shiftSeverity:isYou?cvShiftSeverity:0},iw,ih,img); /* v9741 grounded-arcade state feed: launch/shift ages + grades for pitch + backfire */ /* v9857: factor inputs added — rpm/throttle/heat/nitrous-flow/shift-severity feed SpoolWheels.factors */} /* v6453 baked whole tire+rim layers, no overlay */
       if(!_composed)g.drawImage(img,srcX,srcY,srcW,srcH,-w/2,-h,w,h);
       g.shadowBlur=0;g.filter="none";
       /* v229 detached red dot + headlight wedge DELETED: synthetic lights anchored to image-box edge floated behind/ahead of inset car bodies (owner screenshot 18920); art carries its own lights */
@@ -3509,12 +3538,21 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      if(_st){ /* v9789 PARKED LAW (owner Dec17, supersedes the v7005 staging-pops lock AND the old burnout exception): a car at 0 MPH in staging shows NOTHING but the car and its static shadow/reflection — zero exhaust FX in EVERY staging phase (idle, burnout, tree, greenwait, foul), same law as the wheels.js parked gate. The burnout phase is still 0 MPH; its flames/smoke were exactly what the owner's staging capture flagged. Launch/shift/nitro behavior below is unchanged. */
       return 0;}
      if(!_rc||!_rc.launched) return 0; /* v9789: never launched = parked, even in done (was 0.45 flame in done) */
-     var _age=simT-(_rc.react||0), _k=0.34+0.14*(0.5+0.5*Math.sin(tsec*27+_seed)); /* cruise lick */
-     if(_age<1.1)_k=Math.max(_k,1.55*(1-_age/1.1)+0.45); /* launch fireball decay */
-     if(isYou&&cvShiftFlame>0){var _sa=tsec-cvShiftFlame;if(_sa<0.30)_k=Math.max(_k,(cvShiftPerfect?1.5:1.05)*(1-_sa/0.30)+0.3);}
-     if(!isYou&&racingNow){var _rp2=Math.pow(Math.max(0,Math.sin(tsec*2.1+1.3)),24);_k=Math.max(_k,0.3+1.1*_rp2);} /* rival shift pops */
-     if(isYou&&P.boostTill>simT)_k=2.35; /* v8997 nitrous exhaust flame boost */
-     if(!isYou&&racingNow&&_age>2.2&&_age<3.1)_k=Math.max(_k,1.65); /* rival sprays mid-track: full jet answers yours */
+     /* v9857 EFFECTS LAW (owner Dec 19 02:18): the exhaust drive is
+        SpoolWheels.factors() computed from RPM fraction in the gear
+        band, throttle/load, launch age, shift event + grade severity,
+        nitrous flow (boost ramp x bottle remaining) and top-end speed.
+        Retired here: the constant cruise lick (0.34 + sin wobble), the
+        rival's time-sinusoid "shift pops" (now: pulses on its REAL gear
+        changes, detected from speed), the flat 2.35 nitrous plateau and
+        the flat 1.65 rival spray (both now follow nitrous FLOW, which
+        tapers as the bottle empties). A missed shift burns harder than
+        a clean one; "done" keeps the small settle burn. The monster/
+        thruster multiplier still applies after the model. */
+     var _fx=_fxFor(isYou), _age=simT-(_rc.react||0);
+     var _k=_fx?_fx.exhaust:(0.34+1.55*Math.max(0,1-_age/1.1)); /* fallback if the model is absent: launch decay only, no constant lick */
+     if(isYou)window.__fxYou=_fx; else window.__fxRiv=_fx;
+     var _cm=(isYou?pick:rival); if(_cm&&(_cm.monster||_cm.thruster))_k*=1.28;
      if(phase==="done")_k=Math.min(_k,0.5);
      return _k;}
     if(!REDUCED){
@@ -3536,14 +3574,18 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
        both lanes) is RETIRED with the rest of the staging FX — sparks off a
        parked car's tailpipe are exhaust FX at 0 MPH. Shift-pop sparks below
        are racing events and stay. */
-    /* shift pop sparks */ if(cvShiftFlame>0&&tsec-cvShiftFlame<.12&&!REDUCED)for(var _sp2=0;_sp2<(_lowFx?2:4);_sp2++)cvSpawn(_tipXY(pick,_youPos.cx,_youBase,_youPos.w,_youPos.h).x,_tipXY(pick,_youPos.cx,_youBase,_youPos.w,_youPos.h).y, /* v4149 shift sparks at tailpipe */-160-Math.random()*110,(Math.random()-.5)*44,.30,6,["rgba(255,190,80,.95)","rgba(255,248,225,.95)","rgba(140,200,255,.95)"][_sp2%3],-8);
+    /* shift pop sparks — v9857 SPARK LAW: these fired on EVERY shift.
+       Now they exist only when the shift actually MISSED (severity>0,
+       graded in doShift): count and throw scale with how hard the gear
+       ground. A PERFECT/GOOD shift makes exhaust flame only. */
+    if(cvShiftFlame>0&&cvShiftSeverity>0&&tsec-cvShiftFlame<.12&&!REDUCED)for(var _sp2=0,_spN=_lowFx?1+Math.round(2*cvShiftSeverity):2+Math.round(4*cvShiftSeverity);_sp2<_spN;_sp2++)cvSpawn(_tipXY(pick,_youPos.cx,_youBase,_youPos.w,_youPos.h).x,_tipXY(pick,_youPos.cx,_youBase,_youPos.w,_youPos.h).y, /* v4149 shift sparks at tailpipe */-(120+90*cvShiftSeverity)-Math.random()*110,(Math.random()-.5)*44,.30,6,["rgba(255,190,80,.95)","rgba(255,248,225,.95)","rgba(140,200,255,.95)"][_sp2%3],-8);
     // particles sideways
     var _rtp=_tipXY(pick,_youPos.cx,_youBase,_youPos.w,_youPos.h),_rearX=_rtp.x+_youPos.w*.035,_rearY=Math.min(_rtp.y-_youPos.h*.07,_youBase-_youPos.h*.20)-(_youPos.lift||0); /* v4293 particles raised with anchor */ /* v4149 smoke/nitrous particles at tailpipe height */
     /* v9789 PARKED LAW: burnout-phase tire-smoke spawns RETIRED (0 MPH staging = zero FX; this cloud was the white smoke behind the RX-7 in the owner's staging capture). */
-    if(P&&P.launched&&P.v<26&&simT<1.6&&Math.random()<launchSmokeAmt)for(var _s2=0;_s2<2;_s2++)cvSpawn(_rearX,_rearY,-50-Math.random()*60,-10-Math.random()*22,1.15,11,"rgba(215,220,228,.55)",34) /* v228 c11 launch smoke */;
-    if(P&&P.boostTill>simT&&P.launched){for(var _f=0;_f<7;_f++)cvSpawn(_rearX,_rearY+2,-170-Math.random()*120,(Math.random()-.5)*30,.34,7,["rgba(255,120,40,.92)","rgba(255,205,80,.95)","rgba(120,190,255,.95)","rgba(255,248,225,.95)"][_f%4],-6);if(Math.random()<.5)cvSpawn(_rearX-46,_rearY-4,-60-Math.random()*40,-16-Math.random()*14,.9,6,"rgba(150,155,165,.28)",15);} /* v233 nitrous layered + smoke */
+    if(P&&P.launched&&P.v<26&&simT<1.6){var _lsF=(window.__fxYou&&window.__fxYou.smoke)||0.5; if(Math.random()<launchSmokeAmt*(0.45+0.75*_lsF))for(var _s2=0,_sN=1+Math.round(2*_lsF);_s2<_sN;_s2++)cvSpawn(_rearX,_rearY,-50-Math.random()*60,-10-Math.random()*22,1.15,8+7*_lsF,"rgba(215,220,228,"+(0.30+0.35*Math.min(1,_lsF)).toFixed(2)+")",22+22*_lsF);} /* v9857 launch smoke: count/size/opacity/growth from the factor model's tire smoke (slip x heat x driven load x launch quality) — was a fixed 2 puffs at fixed size/alpha */
+    if(P&&P.boostTill>simT&&P.launched){var _nf=_fxNosFlow(P,true,simT-(P.react||0));for(var _f=0,_fN=3+Math.round(5*_nf);_f<_fN;_f++)cvSpawn(_rearX,_rearY+2,-(120+110*_nf)-Math.random()*120,(Math.random()-.5)*30,.34,7,["rgba(255,120,40,.92)","rgba(255,205,80,.95)","rgba(120,190,255,.95)","rgba(255,248,225,.95)"][_f%4],-6);if(Math.random()<.25+.55*(1-_nf))cvSpawn(_rearX-46,_rearY-4,-60-Math.random()*40,-16-Math.random()*14,.9,6,"rgba(150,155,165,.28)",15);} /* v9857 nitrous particles follow FLOW: full bottle = long fast flame jet; as flow tapers the jet shortens and the grey sputter smoke takes over — was a fixed 7 particles at fixed speed */
     if(_youPos.rollK>.05)for(var _f4=0;_f4<3;_f4++)cvSpawn(_rearX,_rearY-_youPos.h*.3,-170-Math.random()*90,(Math.random()-.5)*30,.42,6,"rgba(140,220,255,.85)",-4);
-    if(R&&R.launched&&R.v<22&&(simT-R.react)<1.4&&Math.random()<.7)cvSpawn(_tipXY(rival,_rivPos.cx,_rivBase,_rivPos.w,_rivPos.h).x,_tipXY(rival,_rivPos.cx,_rivBase,_rivPos.w,_rivPos.h).y, /* v4149 rival smoke at tailpipe */-50-Math.random()*50,-10-Math.random()*16,.9,7,"rgba(205,212,222,.45)",22);
+    if(R&&R.launched&&R.v<22&&(simT-R.react)<1.4){var _rsF=(window.__fxRiv&&window.__fxRiv.smoke)||0.5; if(Math.random()<.25+.6*_rsF)cvSpawn(_tipXY(rival,_rivPos.cx,_rivBase,_rivPos.w,_rivPos.h).x,_tipXY(rival,_rivPos.cx,_rivBase,_rivPos.w,_rivPos.h).y, /* v4149 rival smoke at tailpipe */-50-Math.random()*50,-10-Math.random()*16,.9,6+5*_rsF,"rgba(205,212,222,"+(0.25+0.3*Math.min(1,_rsF)).toFixed(2)+")",22);} /* v9857: rival launch smoke reads its own factor smoke too */
     if(cvWinParty>0&&!REDUCED){cvWinParty-=dt;for(var _cf=0;_cf<4;_cf++)cvSpawn(Math.random()*W,-6,(Math.random()-.5)*40,60+Math.random()*80,1.6,3.2,["rgba(245,197,66,.95)","rgba(55,214,122,.95)","rgba(77,163,255,.95)","rgba(255,93,93,.95)"][_cf%4],0);}
     for(var _pi=cvParts.length-1;_pi>=0;_pi--){var _pt=cvParts[_pi];_pt.t+=dt;if(_pt.t>=_pt.life){cvParts.splice(_pi,1);continue;}
      _pt.x+=_pt.vx*dt;_pt.y+=_pt.vy*dt;_pt.vy+=(_pt.grow>0?-34:14)*dt; /* v4317 smoke buoyancy rises, sparks fall */ var _pr=Math.max(1,_pt.size+_pt.grow*_pt.t);g.globalAlpha=(1-_pt.t/_pt.life)*.72;
@@ -3553,7 +3595,8 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     if(racingNow&&P&&DIST-px<28&&DIST-px>-6){var _lb=Math.min(9,Math.max(0,(28-(DIST-px))*.45));g.fillStyle="rgba(0,0,0,.5)"; /* v4581 sideways letterbox slim translucent, finish stays visible */g.fillRect(0,0,W,_lb);g.fillRect(0,H-_lb,W,_lb);if(Math.abs(DIST-px)<3){g.fillStyle="rgba(255,255,255,.1)"; /* v4581 sideways finish flash light */g.fillRect(0,0,W,H);}}
     var _vg=g.createRadialGradient(W/2,H/2,H*.42,W/2,H/2,W*.72);_vg.addColorStop(0,"rgba(0,0,0,0)");_vg.addColorStop(1,"rgba(0,0,0,"+((tallScene?.13:.2)+Math.min(.07,mph/1400)) /* v4581 sideways vignette light */+")");g.fillStyle=_vg;g.fillRect(0,0,W,H);
     if(nitroKick){var _ng=g.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,W*.75);_ng.addColorStop(0,"rgba(80,160,255,0)");_ng.addColorStop(1,"rgba(80,160,255,.12)") /* v4581 sideways nitro edge light */;g.fillStyle=_ng;g.fillRect(0,0,W,H);}
-    if(window.SpoolJuice)SpoolJuice.draw(g,W,H,tsec,!!nitroKick,_lowFx,(typeof _youPos!=="undefined"&&_youPos)?(pick.awd?[{x:_youPos.cx-_youPos.w*.32,y:_youBase-_youPos.h*.16},{x:_youPos.cx+_youPos.w*.32,y:_youBase-_youPos.h*.16}]:[{x:_youPos.cx-_youPos.w*.32,y:_youBase-_youPos.h*.16}]):null,{px:px,rx:rx,mph:mph,phase:phase,racing:racingNow,dist:DIST,rival:rival&&rival.name,youBase:_youBase}); /* v9021 stage2 env + v8997 speed lines/vignette pulse/hit flash, under plates */
+    window.__effectsFX={you:window.__fxYou||null,riv:window.__fxRiv||null,beam:+_beamA.toFixed(3),excite:_excite}; /* v9857: the frame's factor readouts — diag/capture surface for the effects audit */
+    if(window.SpoolJuice)SpoolJuice.draw(g,W,H,tsec,!!nitroKick,_lowFx,(typeof _youPos!=="undefined"&&_youPos)?(pick.awd?[{x:_youPos.cx-_youPos.w*.32,y:_youBase-_youPos.h*.16},{x:_youPos.cx+_youPos.w*.32,y:_youBase-_youPos.h*.16}]:[{x:_youPos.cx-_youPos.w*.32,y:_youBase-_youPos.h*.16}]):null,{px:px,rx:rx,mph:mph,phase:phase,racing:racingNow,dist:DIST,rival:rival&&rival.name,youBase:_youBase,burnHeat:burnHeat,nosFlow:(P&&P.launched)?_fxNosFlow(P,true,simT-(P.react||0)):0,fxSmoke:(window.__fxYou&&window.__fxYou.smoke)||0}); /* v9021 stage2 env + v8997 speed lines/vignette pulse/hit flash, under plates */ /* v9857: env gains burnHeat/nosFlow/fxSmoke so the ambience layer reads causes too */
     // gap label
     /* v4461 canvas gap pill deleted: dash carries gap, nothing blocks far lane */
     // angular plates + center logo (both O turbos)
@@ -4548,6 +4591,10 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    else if(pct>=z[0]-22&&pct<=z[1]+10){ shiftGrades.push("GOOD"); shiftStreak=0; P.penF=0.86-0.03*(PHYS.machineProfile?PHYS.machineProfile(pick).shift:1); P.penTill=simT+0.65*penMul; P.v*=0.994; buzz(15); note="Good shift \u2014 a small stumble"; }
    else { shiftGrades.push("SHORT"); shiftStreak=0; P.penF=0.58; P.penTill=simT+0.95*penMul; P.v*=0.978; buzz([25,40,25]); note="\u{1F422} SHORT-SHIFTED \u2014 it bogs"; }
    /* v208 DOM shift flame deleted: canvas particles */
+   /* v9857: shift severity for the spark law — 0 on PERFECT/GOOD (clean
+      gears make flame, never sparks); a miss is graded by how far the
+      needle landed outside the GOOD envelope; REDLINE is a full grind. */
+   cvShiftSeverity=auto?1:((pct>=z[0]-22&&pct<=z[1]+10)?0:Math.max(0.35,Math.min(1,Math.max(z[0]-22-pct,pct-(z[1]+10),12)/38)));
    cvShiftFlame=performance.now()/1000; cvShiftPerfect=(pct>=z[0]&&pct<=z[1]); if(window.SpoolJuice&&!auto){SpoolJuice.shake(cvShiftPerfect?"perfect":"shift"); if(cvShiftPerfect||shiftGrades[shiftGrades.length-1]==="GOOD")SpoolJuice.hitStop(cvShiftPerfect); if(cvShiftPerfect&&SpoolJuice.cutin)SpoolJuice.cutin("perfect",rival&&rival.name);} /* v8997 green-shift hit-stop+shake */
    dragPop(auto?"REDLINE!":(cvShiftPerfect?("\u2728 PERFECT"+(shiftStreak>1?" \u00d7"+shiftStreak:"")):(shiftGrades[shiftGrades.length-1]==="GOOD"?"GOOD":"SHORT")),auto?"#ff5d5d":(cvShiftPerfect?"#37d67a":"#f5c542"));
    try{ if(window.__spoolSfx){ if(cvShiftPerfect&&!auto) window.__spoolSfx.perfectShift(shiftStreak); else window.__spoolSfx.missedShift(shiftGrades[shiftGrades.length-1]); window.__spoolSfx.gearTone(gear+1); } }catch(e){} /* v5805 gear tone */
@@ -5555,7 +5602,7 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="ledger.js?v=9848"></script>
 <script src="prizecounter.js?v=9856"></script>
 <script src="leaderboard.js?v=7461"></script>
-<script src="attract.js?v=9848"></script>
+<script src="attract.js?v=9857"></script>
 <script src="polish.js?v=9848"></script>
 <script src="racefs.js?v=9848"></script>
 <script src="xbox.js?v=9848"></script>

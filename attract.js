@@ -1143,17 +1143,24 @@ function drawRace(now){
     if(im&&im.complete&&im.naturalWidth)ctx.drawImage(im,0,-ih,cw,ih);ctx.restore();
     ctx.save();var ug=ctx.createRadialGradient(x+cw/2,base+5,4,x+cw/2,base+5,cw*.52);ug.addColorStop(0,"rgba("+L.hot+",.34)");ug.addColorStop(1,"rgba("+L.hot+",0)");ctx.fillStyle=ug;ctx.beginPath();ctx.ellipse(x+cw/2,base+5,cw*.52,13,0,0,7);ctx.fill();ctx.fillStyle="rgba(0,0,0,.55)";ctx.beginPath();ctx.ellipse(x+cw/2,base+3,cw*.46,7,0,0,7);ctx.fill();ctx.restore();
     if(beat===2&&lt<6650&&!REDUCED){ /* v6717 burnout 4.0-6.65s volumetric smoke */
+      /* v9857: density/size read the burnout itself — elapsed burn
+         (4.0s -> 6.65s) and the machine's power-to-weight load; was a
+         fixed 14 puffs at a fixed alpha for the whole choreography */
+      var _bs=Math.max(0,Math.min(1,(lt-4000)/2650)), _bload=Math.max(0,Math.min(1,(((L.car.hp||300)/Math.max(400,L.car.wt||2200))-0.08)/0.5));
       for(var sm=0;sm<14;sm++){var sp=((now/900)+sm/14+L.lane*.37)%1;
-        var _smx=x+cw*0.16-sp*cw*0.30,_smy=base-ih*0.14-sp*ih*0.85,_smr=cw*(0.05+sp*0.13);
+        var _smx=x+cw*0.16-sp*cw*0.30,_smy=base-ih*0.14-sp*ih*0.85,_smr=cw*(0.05+sp*0.13)*(0.75+0.5*_bs);
         var _sg=ctx.createRadialGradient(_smx,_smy,1,_smx,_smy,_smr);
-        _sg.addColorStop(0,"rgba(232,240,248,"+(0.34*(1-sp))+")");_sg.addColorStop(1,"rgba(232,240,248,0)");
+        _sg.addColorStop(0,"rgba(232,240,248,"+((0.34*(1-sp))*(0.35+0.75*_bs)*(0.7+0.6*_bload)).toFixed(3)+")");_sg.addColorStop(1,"rgba(232,240,248,0)");
         ctx.fillStyle=_sg;ctx.beginPath();ctx.ellipse(_smx,_smy,_smr,_smr*0.62,-0.4,0,7);ctx.fill();}
     }
     if(rt>0.4&&!REDUCED){ctx.strokeStyle="rgba(190,230,255,.28)";ctx.lineWidth=2;
       for(var sl=0;sl<5;sl++){var sly=base-ih*(0.25+sl*0.16),slx=x-((now/3+sl*173)%Math.max(80,W*0.16));
         ctx.beginPath();ctx.moveTo(slx,sly);ctx.lineTo(slx-W*0.055,sly);ctx.stroke();}}
     // exhaust fire behind rear (left), anchored, lane-contained
-    var ek=rt<0?0.85+0.45*Math.abs(Math.sin(now/85+L.lane)):Math.max(.4,1.55-rt*.32);
+    /* v9857: staging burn reads burnout elapsed + machine load (was a
+       bare sine rev); after the launch the flame is launch pulse ->
+       speed stream from the sim's own velocity, not a time decay */
+    var ek=rt<0?(0.55+0.45*Math.max(0,Math.min(1,(lt-4000)/2650))+0.25*Math.max(0,Math.min(1,(((L.car.hp||300)/Math.max(400,L.car.wt||2200))-0.08)/0.5)))*(0.85+0.30*Math.abs(Math.sin(now/85+L.lane))):Math.max(.38,Math.min(1.5,(rt<0.5?1.55-rt*0.7:0.45)+((L.pos.v||0)*2.23694)/300+(rt>=2.6&&rt<3.6?0.35:0)));
     var ex=x+cw*0.17,ey=base-ih*0.20,el=cw*0.22*Math.min(ek,1.05),ew=ih*0.085*Math.min(ek,1.05); /* v5973 exhaust anchored, not blob */
     var eg=ctx.createLinearGradient(ex-el,ey,ex,ey);
     eg.addColorStop(0,"rgba(255,90,40,0)");eg.addColorStop(.45,"rgba("+L.hot+",.75)");eg.addColorStop(.8,"rgba(255,205,90,.98)");eg.addColorStop(1,"rgba(255,255,240,.98)");

@@ -74,7 +74,7 @@ var Juice={
        S.lead=ld;
      }
      if(!env.racing&&env.px<2){S.lead=0;S.finDone=false;} if(env.dist&&env.px>=env.dist&&!S.finDone){S.finDone=true;Juice.callout("finish");}
-     Juice.beats(g,W,H,tsec,env.phase||"",env.mph||0,env.px||0,env.dist||0,lowFx);
+     Juice.beats(g,W,H,tsec,env.phase||"",env.mph||0,env.px||0,env.dist||0,lowFx,env);
      Juice.foreground(g,W,H,env.px||0,env.youBase||H,lowFx);
      Juice.drawCutin(g,W,H,tsec); Juice.drawComic(g,W,H,tsec,axles,lowFx);
    }
@@ -96,22 +96,27 @@ var Juice={
        g.restore();}
    }
    if(!nitro||reduced())return;
+   /* v9857: nitrous visuals follow FLOW (boost ramp x bottle remaining,
+      passed in env) and road speed — the vignette pulse, line count,
+      line speed and line alpha all taper as the bottle empties instead
+      of holding a fixed spray look for the whole burn. */
+   var _nf=(env&&typeof env.nosFlow==="number")?env.nosFlow:0.8, _nmph=(env&&env.mph)||120;
    /* blue vignette, additive */
    g.save(); g.globalCompositeOperation="lighter";
    var pulse=0.5+0.5*Math.sin(tsec*11);
    var vg=g.createRadialGradient(W/2,H/2,H*0.30,W/2,H/2,W*0.72);
    vg.addColorStop(0,"rgba(50,130,255,0)");
-   vg.addColorStop(0.75,"rgba(50,130,255,"+(0.05+0.04*pulse).toFixed(3)+")");
-   vg.addColorStop(1,"rgba(40,110,255,"+(0.16+0.10*pulse).toFixed(3)+")");
+   vg.addColorStop(0.75,"rgba(50,130,255,"+((0.05+0.04*pulse)*(0.5+0.6*_nf)).toFixed(3)+")");
+   vg.addColorStop(1,"rgba(40,110,255,"+((0.16+0.10*pulse)*(0.5+0.6*_nf)).toFixed(3)+")");
    g.fillStyle=vg; g.fillRect(0,0,W,H); g.restore();
    /* 12-18 tapered speed lines, top/bottom edges only, center clear */
-   var n=lowFx?12:16; g.save(); g.globalCompositeOperation="lighter";
+   var n=lowFx?Math.round(8+6*_nf):Math.round(10+8*_nf); g.save(); g.globalCompositeOperation="lighter";
    for(var j=0;j<n;j++){
      var top=j%2===0, seed=j*173.3;
-     var speed=760+((j*61)%420), len=52+((j*83)%110);
+     var speed=(560+_nmph*2.0+((j*61)%420))*(0.7+0.5*_nf), len=52+((j*83)%110);
      var x=W-(((seed+tsec*speed)%(W+len*2))-len);
      var y=top?5+((j*23)%Math.max(8,H*0.07)):H-5-((j*19)%Math.max(8,H*0.07));
-     var a=0.22+0.34*Math.abs(Math.sin(j*2.1+tsec*8));
+     var a=(0.22+0.34*Math.abs(Math.sin(j*2.1+tsec*8)))*(0.5+0.6*_nf);
      var grad=g.createLinearGradient(x-len,y,x,y);
      grad.addColorStop(0,"rgba(150,220,255,0)");
      grad.addColorStop(0.75,"rgba(170,230,255,"+a.toFixed(3)+")");
@@ -246,23 +251,29 @@ var Juice={
  },
  /* v9021 stage beats: staging heat haze + rubber smoke thickening,
     floodlight strobe at 1/8 mile, 150+ peripheral streaks. */
- beats:function(g,W,H,tsec,phase,mph,px,dist,lowFx){
+ beats:function(g,W,H,tsec,phase,mph,px,dist,lowFx,env){
    if(reduced())return;
    var staging=(phase==="burnout"||phase.indexOf("tree")===0||phase==="greenwait"||phase==="idle");
    if(staging&&!lowFx){
+     /* v9857: the staging haze + rubber smoke read the BURNOUT itself —
+        env.burnHeat is the accumulated burnout work (taps x time x
+        machine), so a fresh cold staging barely breathes and a cooked
+        set of tires fills the air; both were fixed alphas/counts. */
+     var _heatF=Math.max(0,Math.min(1.1,((env&&env.burnHeat)||0)/100));
      g.save(); g.globalCompositeOperation="lighter";
      for(var i=0;i<7;i++){ /* heat haze ribbons above track */
        var y=H*0.40+i*H*0.055, ph=tsec*2.2+i*1.7;
-       g.strokeStyle="rgba(180,220,255,"+(0.05+0.03*Math.sin(ph)).toFixed(3)+")";
+       g.strokeStyle="rgba(180,220,255,"+Math.max(0.008,(0.018+0.055*_heatF+0.02*Math.sin(ph))).toFixed(3)+")";
        g.lineWidth=5; g.beginPath();
-       for(var x=0;x<=W;x+=28){var yy=y+Math.sin(x*0.02+ph)*4; x?g.lineTo(x,yy):g.moveTo(x,yy);}
+       for(var x=0;x<=W;x+=28){var yy=y+Math.sin(x*0.02+ph)*(2.5+3*_heatF); x?g.lineTo(x,yy):g.moveTo(x,yy);}
        g.stroke();
      }
-     for(var s2=0;s2<10;s2++){ /* rubber smoke wisps low */
+     for(var s2=0,_sN=6+Math.round(6*_heatF);s2<_sN;s2++){ /* rubber smoke wisps low */
        var sx=((s2*173.3+tsec*26)%(W+120))-60, sy=H*0.80+((s2*37)%Math.max(10,H*0.12));
-       var rg=g.createRadialGradient(sx,sy,2,sx,sy,44);
-       rg.addColorStop(0,"rgba(200,208,220,.10)");rg.addColorStop(1,"rgba(200,208,220,0)");
-       g.fillStyle=rg; g.beginPath();g.arc(sx,sy,44,0,7);g.fill();
+       var _sr=34+22*_heatF;
+       var rg=g.createRadialGradient(sx,sy,2,sx,sy,_sr);
+       rg.addColorStop(0,"rgba(200,208,220,"+(0.04+0.09*_heatF).toFixed(3)+")");rg.addColorStop(1,"rgba(200,208,220,0)");
+       g.fillStyle=rg; g.beginPath();g.arc(sx,sy,_sr,0,7);g.fill();
      }
      g.restore();
    }
@@ -278,14 +289,17 @@ var Juice={
      g.fillStyle=fg; g.fillRect(0,0,W,H*0.45); g.restore();
    }
    if(mph>=150){ /* peripheral streaks, edges only, center clear */
+     /* v9857: streak speed + alpha scale with how far past 150 the car
+        actually is (were fixed speed/alpha for every 150+ pass) */
+     var _sm150=Math.min(1,(mph-150)/170);
      g.save(); g.globalCompositeOperation="lighter";
      var n=lowFx?8:14;
      for(var j=0;j<n;j++){
-       var top=j%2===0, len=70+((j*67)%130), sp=1050+((j*53)%500);
+       var top=j%2===0, len=70+((j*67)%130), sp=700+mph*2.2+((j*53)%500);
        var x2=W-(((j*211.7+tsec*sp)%(W+len*2))-len);
        var y2=top?H*0.13+((j*17)%Math.max(8,H*0.05)):H-22-((j*13)%Math.max(8,H*0.06));
        var gr=g.createLinearGradient(x2-len,y2,x2,y2);
-       gr.addColorStop(0,"rgba(160,225,255,0)");gr.addColorStop(1,"rgba(255,255,255,.85)");
+       gr.addColorStop(0,"rgba(160,225,255,0)");gr.addColorStop(1,"rgba(255,255,255,"+(0.35+0.55*_sm150).toFixed(3)+")");
        g.fillStyle=gr; g.beginPath();g.moveTo(x2-len,y2);g.lineTo(x2,y2-1.6);g.lineTo(x2,y2+1.6);g.closePath();g.fill();
      }
      g.restore();

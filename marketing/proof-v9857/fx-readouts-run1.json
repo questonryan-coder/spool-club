@@ -1,0 +1,125 @@
+{
+ "01-idle-staging": {
+  "phase": "idle",
+  "mph": 0,
+  "gear": 0,
+  "fx": {
+   "you": null,
+   "riv": null,
+   "beam": 0.62,
+   "excite": 0.25
+  },
+  "ground": {
+   "backfire": false,
+   "fx": null
+  },
+  "cover": {}
+ },
+ "02-launch": {
+  "phase": "racing",
+  "mph": 14,
+  "gear": 0,
+  "fx": {
+   "you": {
+    "exhaust": 0.781,
+    "smoke": 0.168,
+    "dust": 0.023,
+    "spark": 0,
+    "sparkCause": "",
+    "nitro": 0,
+    "beam": 0.626,
+    "rpm": 0.35,
+    "throttle": 0.364,
+    "spin": 0.113,
+    "heatSmoke": 1,
+    "topEnd": 0
+   },
+   "riv": {
+    "exhaust": 0.542,
+    "smoke": 0.036,
+    "dust": 0,
+    "spark": 0,
+    "sparkCause": "",
+    "nitro": 0,
+    "beam": 0.566,
+    "rpm": 0.975,
+    "throttle": 0.282,
+    "spin": 0,
+    "heatSmoke": 1,
+    "topEnd": 0
+   },
+   "beam": 0.732,
+   "excite": 1
+  },
+  "ground": {
+   "sparks": false,
+   "backfire": false,
+   "fx": {
+    "exhaust": 0.781,
+    "smoke": 0.168,
+    "dust": 0.023,
+    "spark": 0,
+    "sparkCause": "",
+    "nitro": 0,
+    "beam": 0.626,
+    "rpm": 0.35,
+    "throttle": 0.364,
+    "spin": 0.113,
+    "heatSmoke": 1,
+    "topEnd": 0
+   }
+  },
+  "cover": {
+   "fxExhaust": 0.781,
+   "fxSmoke": 0.168,
+   "fxSpark": 0,
+   "fxSparkCause": "",
+   "nosFlow": 0
+  }
+ },
+ "x-staging": {
+  "phase": "idle",
+  "mph": 0,
+  "gear": 0,
+  "fx": {
+   "you": null,
+   "riv": null,
+   "beam": 0.62,
+   "excite": 0.25
+  },
+  "ground": {
+   "backfire": false,
+   "fx": null
+  },
+  "cover": {}
+ },
+ "04-missed-shift": {
+  "phase": "racing",
+  "mph": 0,
+  "gear": 0,
+  "fx": {
+   "you": null,
+   "riv": {
+    "exhaust": 1.533,
+    "smoke": 1.237,
+    "dust": 0.069,
+    "spark": 0,
+    "sparkCause": "",
+    "nitro": 0,
+    "beam": 1.107,
+    "rpm": 0.025,
+    "throttle": 0.469,
+    "spin": 0.97,
+    "heatSmoke": 1,
+    "topEnd": 0
+   },
+   "beam": 0.62,
+   "excite": 0.55
+  },
+  "ground": {
+   "backfire": false,
+   "fx": null
+  },
+  "cover": {}
+ }
+}

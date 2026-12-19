@@ -18,6 +18,55 @@ function driven(d,idx,n){
  if(d==='rwd')return n>3?idx<3:idx===0;
  return false;
 }
+/* v9857 EFFECTS LAW (owner Dec 19 02:18): no effect is a fixed
+   decoration — every visual effect is computed from the factors that
+   would cause it. This pure model is the single source for the wheel/
+   tire/exhaust renderers: inputs are the machine's live state (speed,
+   RPM fraction, throttle/load, tire slip+heat+driven load from
+   physics.tireState, launch/shift event ages, nitrous flow, surface
+   wetness, scene darkness) and outputs are the effect intensities the
+   draw code consumes. PURE: same inputs, same outputs — diag-asserted.
+   SPARK LAW inside the model: sparks exist ONLY under a genuine cause
+   — a missed/ground gear (shiftSeverity>0, inside its 0.18s window) or
+   bottoming (st.bottoming). Launch, clean shifts and speed alone
+   produce backfire FLAME and smoke, never sparks. */
+function _c01(x){return Math.max(0,Math.min(1,x||0));}
+function _sm01(a,b,x){var t=_c01((x-a)/(b-a));return t*t*(3-2*t);}
+function factors(st){
+ st=st||{};
+ var mph=Math.max(0,st.mph||0);
+ var rpm=(st.rpmPct==null?null:(st.rpmPct>1?st.rpmPct/100:st.rpmPct));
+ var tire=st.tire||null;
+ var slipRatio=(tire&&typeof tire.slip==='number')?tire.slip:Math.max(0,st.tireSlip||0);
+ var legacySlip=Math.max(0,Math.min(1,st.slip||0)); /* attract/launch envelope 0..1 */
+ var spinExcess=Math.max(_c01((slipRatio-0.12)/0.55),legacySlip*legacySlip);
+ var load=(tire&&typeof tire.drivenLoad==='number')?tire.drivenLoad:0.55;
+ var wrinkle=(tire&&typeof tire.wrinkle==='number')?tire.wrinkle:0;
+ var heat01=(st.heat01==null?0.74:_c01(st.heat01));
+ var heatSmoke=heat01<0.65?(0.35+0.65*(heat01/0.65)):(heat01<=0.88?1:1+0.45*((heat01-0.88)/0.22));
+ var throttle=(st.throttle==null?_c01(0.30+0.70*(rpm==null?0.4:rpm)): _c01(st.throttle));
+ if(rpm==null)rpm=_c01(0.25+0.55*throttle+0.20*_sm01(30,160,mph));
+ var lAge=(typeof st.launchAge==='number')?st.launchAge:9;
+ var launchPulse=lAge<1.1?Math.max(0,1-lAge/1.1):0;
+ var sAge=(typeof st.shiftAge==='number')?st.shiftAge:9;
+ var sev=Math.max(0,Math.min(1,st.shiftSeverity||0));
+ var cleanShift=(sAge<0.30&&(st.shiftPerfect||st.shiftGood))?(1-sAge/0.30):0;
+ var missShift=(sev>0&&sAge<0.30)?(1-sAge/0.30):0;
+ var nos=(st.nosFlow==null?(st.nitro?0.8:0):_c01(st.nosFlow));
+ var topEnd=_sm01(70,190,mph);
+ var exhaust=0.16+0.34*rpm+0.18*throttle+1.30*launchPulse+0.50*cleanShift+0.85*missShift*sev+1.25*nos+0.30*topEnd;
+ var smoke=Math.min(1.6,(spinExcess*(0.35+0.75*load)+wrinkle*0.35+legacySlip*0.30)*heatSmoke*(0.45+0.55*Math.max(launchPulse,Math.min(1,mph/60))));
+ var dry=1-(st.surfaceWet==null?0.72:_c01(st.surfaceWet));
+ var dust=Math.min(1,_sm01(25,150,mph)*(0.25+0.75*spinExcess)*dry+legacySlip*0.25*dry);
+ var sparkCause=st.bottoming?'bottoming':((sev>0&&sAge<0.18)?'missed-shift':'');
+ var spark=sparkCause==='bottoming'?0.9:(sparkCause==='missed-shift'?sev*(1-sAge/0.18):0);
+ var dark=(st.darkness==null?1:_c01(st.darkness));
+ var beam=dark*(0.55+0.45*Math.max(smoke,dust));
+ return {exhaust:+exhaust.toFixed(3),smoke:+smoke.toFixed(3),dust:+dust.toFixed(3),
+  spark:+spark.toFixed(3),sparkCause:sparkCause,nitro:+nos.toFixed(3),
+  beam:+beam.toFixed(3),rpm:+rpm.toFixed(3),throttle:+throttle.toFixed(3),
+  spin:+spinExcess.toFixed(3),heatSmoke:+heatSmoke.toFixed(3),topEnd:+topEnd.toFixed(3)};
+}
 function drawCar(g,car,w,h,box,st,iw,ih,img){
  if(!img||!(img.naturalWidth||img.width))return false;
  st=st||{};iw=iw||img.naturalWidth||img.width;ih=ih||img.naturalHeight||img.height;
@@ -318,6 +367,7 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
   window.__needleFX={stage:(st.brake||st.chute)&&(mph>=380||st.trap)?'trap-burst':(st.brake||st.chute?'chute':(mph>=250?'shock-cone':(mph>100?'ground-ribbon':'plume'))),mph:Math.round(mph),ground:+gnd.toFixed(2)};
  }
  if(car&&(car.id==='machneedle'||car.id==='sonicneedle')){needleFX();window.__comicCover={mph:Math.round(mph),needle:true,extraction:false};return true;}
+ var fx=factors(st); /* v9857: every wheel/tire effect below reads its intensity from the factor model, never a band constant */
  e.w.forEach(function(wh,idx){
   var cx=-w/2+((wh[0]-box[0])/bw)*w,cy=-h+((wh[1]-box[1])/bh)*h;
   var rx=wh[2]*w/bw,ry0=wh[3]?wh[3]*h/bh:rx,ry=rx;cy=cy+ry0-rx;
@@ -330,14 +380,15 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
    g.fillStyle=wg;g.beginPath();g.ellipse(W.cx,W.cy,W.rx*1.02,W.ry*1.02,0,0,7);g.fill();}
   if(burn&&W.drv)plume(W,0.96*red,0.8);
   if(mid>0.02){var al=mid*red;
-   if(e.d==='awd'){plume(W,al*.92,1);vortex(W,al);}
-   else if(W.drv){plume(W,al,1.15);if(e.d==='rwd')sparks(W,al);}
+   if(e.d==='awd'){plume(W,al*.92*(0.45+0.75*fx.smoke),1);vortex(W,al);}
+   else if(W.drv){plume(W,al*(0.45+0.75*fx.smoke),1.15);}
    else wind(W,al);}
+  if(fx.spark>0.02&&W.drv)sparks(W,fx.spark*red); /* v9857 SPARK LAW: factor-gated only — missed/ground gear or bottoming, never speed or a clean shift */
   if(hi>0.02){var al2=hi*red;
    var ug=g.createRadialGradient(W.cx,W.cy+W.ry*.85,0,W.cx,W.cy+W.ry*.85,W.rx*1.9);
    ug.addColorStop(0,'rgba(0,240,255,'+(al2*.5)+')');ug.addColorStop(.55,'rgba(255,46,166,'+(al2*.28)+')');ug.addColorStop(1,'rgba(255,46,166,0)');
    g.fillStyle=ug;g.beginPath();g.ellipse(W.cx,W.cy+W.ry*.85,W.rx*1.9,W.ry*.42,0,0,7);g.fill();
-   if(W.drv||e.d==='awd')plume(W,al2*.75,1.3);else wind(W,al2);
+   if(W.drv||e.d==='awd')plume(W,al2*.75*(0.75+0.45*fx.nitro),1.3);else wind(W,al2);
    g.save();var cols=['255,255,255','0,240,255','255,46,166','255,210,63'];
    for(var bi=0;bi<7;bi++){var by=W.cy-W.ry*.85+bi*W.ry*.28+Math.sin(now*16+bi*2.7+W.idx)*2;
     var bl=W.rx*(3.2+((bi*53)%4)*.8),bx=W.cx+W.rx*1.05;
@@ -361,6 +412,7 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
       vortex veil is visibility, drivetrain only picks spark/smoke origin */
    var aV=0.25+0.30*sf9741;
    if((st.slip||0)>0.02)aV=Math.max(aV,WV.drv?0.65*(st.slip||0):0.55*Math.min(1,(st.slip||0)*1.3));
+   if(fx.smoke>0.05)aV=Math.max(aV,Math.min(0.85,0.30+0.55*fx.smoke)*(WV.drv?1:0.7)); /* v9857: tire-smoke veil follows slip x heat x driven load (factor model), not speed alone */
    if(burn&&WV.drv)aV=Math.max(aV,0.55);
    aV*=red; if(aV<0.03)continue; vortexA=Math.max(vortexA,aV); vortexMin=Math.min(vortexMin,aV);
    var vg=g.createRadialGradient(WV.cx,WV.cy,WV.rx*0.08,WV.cx,WV.cy,WV.rx*1.45);
@@ -385,8 +437,11 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
    g.fillStyle='rgba(8,10,15,'+(aV*0.30).toFixed(3)+')';
    g.beginPath();g.ellipse(WV.cx,WV.cy+WV.ry*0.55,WV.rx*1.05,WV.ry*0.5,0,Math.PI*0.08,Math.PI*0.92);g.fill();}
  }
- /* spark fountain: launch + PERFECT/GOOD shifts, driven patches */
- var sparkEnv=lAge<0.9?(1-lAge/0.9):((sAge<0.35&&(st.shiftPerfect||st.shiftGood))?(1-sAge/0.35):0);
+ /* spark fountain: v9857 SPARK LAW — driven patches spark ONLY under
+    the factor model's genuine causes (missed/ground gear inside its
+    window, or bottoming). The old launch + PERFECT/GOOD-shift fountain
+    is retired: a clean shift makes backfire flame, not sparks. */
+ var sparkEnv=fx.spark;
  var sparkOn=sparkEnv>0.02&&Ws.some(function(W){return W.drv;});
  if(sparkOn){
   var emitters=Ws.filter(function(W){return W.drv;});
@@ -452,10 +507,10 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
   g.restore();
   g.fillStyle='rgba(255,255,255,'+(0.95*bEnv).toFixed(3)+')';
   g.beginPath();g.arc(tx,ty,Math.max(1.6,bR*0.20),0,7);g.fill();}
- if(window.__groundFX){window.__groundFX.vortex=+vortexA.toFixed(2);window.__groundFX.vortexMin=+(vortexMin===1?0:vortexMin).toFixed(2);window.__groundFX.sparks=!!sparkOn;window.__groundFX.ribbons=!!ribOn;}
- window.__comicCover={mph:Math.round(mph),mid:+mid.toFixed(2),hi:+hi.toFixed(2),drv:e.d,burn:burn,extraction:false,pitch:window.__groundFX?window.__groundFX.pitch:0,wake:window.__groundFX?window.__groundFX.wake:0,shadow:window.__groundFX?window.__groundFX.shadow:0,backfire:!!(window.__groundFX&&window.__groundFX.backfire),vortex:window.__groundFX?window.__groundFX.vortex:0,sparks:!!sparkOn,ribbons:!!ribOn};
+ if(window.__groundFX){window.__groundFX.vortex=+vortexA.toFixed(2);window.__groundFX.vortexMin=+(vortexMin===1?0:vortexMin).toFixed(2);window.__groundFX.sparks=!!sparkOn;window.__groundFX.ribbons=!!ribOn;window.__groundFX.fx=fx;}
+ window.__comicCover={mph:Math.round(mph),mid:+mid.toFixed(2),hi:+hi.toFixed(2),drv:e.d,burn:burn,extraction:false,pitch:window.__groundFX?window.__groundFX.pitch:0,wake:window.__groundFX?window.__groundFX.wake:0,shadow:window.__groundFX?window.__groundFX.shadow:0,backfire:!!(window.__groundFX&&window.__groundFX.backfire),vortex:window.__groundFX?window.__groundFX.vortex:0,sparks:!!sparkOn,ribbons:!!ribOn,fxExhaust:fx.exhaust,fxSmoke:fx.smoke,fxSpark:fx.spark,fxSparkCause:fx.sparkCause,nosFlow:fx.nitro};
  return true;
 }
 function draw(g,car,w,h,box,st,iw,ih,img){return drawCar(g,car,w,h,box,st,iw,ih,img);}
-return {DATA:DATA,draw:draw,drawCar:drawCar,driven:driven};
+return {DATA:DATA,draw:draw,drawCar:drawCar,driven:driven,factors:factors};
 })();
