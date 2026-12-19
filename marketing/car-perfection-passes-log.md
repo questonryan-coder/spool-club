@@ -846,3 +846,59 @@ sub-screens' BACK first; bespoke attract come-ons owed; GDK/Live gated on ID@Xbo
   about its money in the packet, in the shop, and on the counter, and
   the audit's numbers are measured instead of believed. The road to
   10 is named in the re-audit and none of it is hidden.
+
+## PASS 16 — v9849: RE-ART the 5 concept-illegible machines (Dec 18, 2026, night)
+
+Owner order Dec 18 20:24 ("Okay fix them") — car-perfection audit fix-queue item 4.
+The five FAIL machines from the audit (side art was a shared streamliner body in
+purple/green, a formula wedge, and two hover ships) now depict the named machine:
+
+- stoolracer — an actual BAR STOOL racer: round deep-purple vinyl stool seat high on
+  chrome legs, footrest ring, twin turbos with purple intakes, big rear slick,
+  handlebar front. The USFRA 53.557 mph homage finally reads at a glance.
+- mowmonster — an actual monster LAWNMOWER: bright-green mower deck with discharge
+  chute, walk-behind handle bars, pull-start housing, huge knobby tractor tire,
+  blown V8 with scoop + zoomies on the deck.
+- snowkart (Snow Monster) — a real SNOWMOBILE: front skis on A-arms, long lugged
+  rear track, sled hood, saddle, exposed turbo. White/green identity kept.
+- hydrofang — a three-point HYDROPLANE: twin sponsons, open cockpit, exposed V8
+  with velocity stacks, rear wing, rudder. Purple identity kept.
+- wavefang — a DISTINCT second hydroplane: picklefork bow, enclosed bubble canopy,
+  cowled engine, tail fin, brass prop. NOT a recolor of hydrofang — different hull
+  form, per the order's no-shared-body law.
+
+Method: one studio scene per view generated from a single design reference per
+machine (side first, front/rear generated against it) so color truth holds across
+side/front/rear/card/cut — the audit's split-paint class dies on these five.
+Cutouts matted with isnet; the first pipeline (u2net) kept the studio backdrop as
+an opaque plate behind the stool's open frame — caught in zoom QA, model switched,
+all 25 files re-matted. Zoom evidence: marketing/reart-v9849/qa/ (seat edge and
+chrome at 2x on game navy: no halo, no plate). EXH_TIP exhaust points re-aimed at
+the new art's real pipes (stool stacks, mower zoomies, sled pipe, hydro headers,
+wave outlets — eyeball-measured fractions, logged as estimates). Stats, names,
+prices, stories, roster placement UNCHANGED. sideArt params + SW cache -> v9849.
+
+Acceptance: all five side views read at file level; Mow Monster captured in-race
+(LANE plate + car on the strip, proof-v9849/race-twins-staged-phone.png); Stool
+Racer captured in-race as rival (dossier card + LANE 2 plate + car at the tree,
+race-stoolracer-rival-desktop.png). NOTE: Monster-class cars are NOT in the
+#drag-car pick list by design (has:false, verified) — they stage through the
+vault/dossier route and the rival slot; the showroom select carries both twins
+(option-verified). Showroom stage element screenshots failed on headless bounding
+boxes; the showroom evidence is the select state + the in-race captures.
+
+FEMTO-PIXEL residuals on this class (honest): faint floor-shadow remnants at the
+ground line on hydrofang/wavefang/snowkart tails — they read as ground shadow on
+the strip; snowkart's rear flap edge is the softest of the set at 2x. Neither is
+a halo or a plate. The remaining 91 cars' pixel audit is still a program, not a
+claim (see the v9848 re-audit).
+
+Diag 183/183 (one stale SW-version pin advanced). Ship: commit 5537db48,
+pushed to origin/master; live byte-verification: all 25 art files + cars.js /
+index.html / sw.js sha256-match spoolclubcars.com (first sweep all-DIFF was
+Pages deploy lag; second sweep all-OK, SW cache spoolclub-v9849 live).
+
+  this pass: the joke cars finally ARE the joke — a kid pointing at the
+  screen can name all five machines before reading a single word, and
+  the twins are two different vehicles that happen to share a class,
+  not one body wearing two colors.
