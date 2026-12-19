@@ -572,3 +572,170 @@ FIXED (sfx.js + index.html + arcade-pack.js):
   is now true everywhere a car is drawn; the last point is the
   stoolracer's art and the boxed trio's boxes, both art-side, not
   scale-law. Owner's eye on the proof captures is the final gate.
+
+- PASS 14 (v9847) — TEN-PASS DEVICE/SCREEN/SOUND SWEEP + CREDITS
+  FINDABILITY + CREW BRACKET THEME LEAK + THE ARCADE CABINET
+  (owner Dec 18, 2026 17:05–17:47 MST: six phone screenshots —
+  "screens are still not perfected, lots of halfway screen points",
+  sounds overlapping "3 different sayings all at once"; then live:
+  "I cant find the credits anymore"; then: "something that would
+  work on all devices, including the real arcade").
+  Method: a new matrix probe (marketing/.tools/probe-matrix-v9847.js)
+  drove the real game at 8 viewports (phone-land 915x412 DSF3,
+  phone-port 412x915, iphone-land 844x390, iphone-port 390x844,
+  tab-land 1180x820, tab-port 820x1180, desk 1440x900, itch
+  1280x720): every screen swept for clipped elements, the race view
+  measured geometrically, announcer lines logged off a fake clock.
+  Pre-fix evidence in marketing/proof-v9847-pre/, post-fix in
+  marketing/proof-v9847-post/.
+  - VOICE (owner: 3 sayings at once — CONFIRMED, maxSim 3; ready x
+    green overlapped ~1.7s, record x continueq ~3.3s): voice.js had
+    NO channel discipline — every say() started an independent
+    buffer; fixed trigger delays were shorter than the clips
+    (record 3.84s, standard 4.07s, champion 3.10s). FIX: a
+    single-voice scheduler inside voice.js — priority classes
+    (record 60 / champion 55 / youwin+outrun 50 / green 40 / ready
+    35 / staged 30 / perfect 25 / standard 20 / challenger 15 /
+    continueq 10); one line plays + at most ONE pending (higher
+    priority wins the slot, starts ~110ms after the current ends);
+    only finish-class lines (>=50) may cut a low line (<30); GREEN
+    still cuts READY (tree pair); low lines that would land >0.9s
+    late drop as stale; music beds duck x0.45 under speech.
+    Post-probe: finish chain fully clean at every viewport
+    (continueq correctly dropped behind record). ready x green
+    still REPORTS ~1.8s in the probe — assessed artifact: the
+    probe's fake AudioContext ignores stop(), and green-cuts-ready
+    works by stop(); the un-stopped tail matches the number
+    exactly. Not re-proven against a real clock — see residuals.
+  - RACE VIEW GEOMETRY (owner's "halfway" shots): the fullscreen
+    deck (racefs.js) laid #drag-dash OVER the scene's bottom band
+    on every short-landscape screen — the near car's wheels/lower
+    body sat behind the translucent dash. FIX: in short landscape
+    the dash moves to the top-center sky gap (top 6px, height 60,
+    width min(352px,42vw); tach 42px, MPH 23px), call pill drops
+    below it (top 74px). Lanes re-based for real separation:
+    far baseline 0.635->0.610, near 0.875->0.888 (tall: trackY
+    0.385->0.36, far 0.605->0.575, near 0.845->0.83); a height-aware
+    car cap (min(W*.40, 380, H*1.02)) stops the logical-width blowup
+    on short-wide screens; rival far-lane perspective x0.93 — the
+    measured far/near drawn-height ratio went 1.083 (far BIGGER —
+    inverted) to 1.007. Post captures: both cars fully visible,
+    far car's wheels clear above the near car's roof, near car's
+    wheels clear of everything. (The probe's first "overlap" metric
+    was invalidated mid-pass — it compared drawImage rects across
+    different translated frames; the visual captures are the
+    evidence, the ratio metric is the number.)
+  - PLATES: name window widened (_pw min(168, max(118, W*.27)),
+    fit window _pw-32) — "NISSAN 300ZX TWIN TURBO" now reads in
+    full on the phone-land plate (was "NISSAN 300ZX TWIN ...").
+  - PANEL CORNER TEXT: index.html's c20 rule
+    (landscape + min-width:760px, display:block !important) was
+    defeating panel.js's short-landscape hide, printing
+    "INSERT COIN - 1 CREDIT" clipped behind SELECT on every
+    sideways phone. FIX: the rule now also requires
+    min-height:561px — hidden on short landscape, shown on tall
+    screens (cabinet capture shows it correctly).
+  - RESULT SHEET: in race-fs the done-state #drag-msg was capped
+    ~162px of 618px content at phone-land. FIX: bottom = cab-h +
+    12px, max-height calc(100dvh - cab-h - 24px) — 282px at
+    phone-land (headline + slip head on screen, tail scrolls),
+    622/622 full at desk, ~full at phone-port.
+  - CALL PILL: #drag-call:empty{display:none} in race-fs + portrait
+    top moved to 118px — the empty black pill can no longer sit on
+    the portrait staging view (its exact pre-fix identity in the
+    owner's portrait shot is unconfirmed; the empty-pill class is
+    closed either way).
+  - CREDITS FINDABILITY (owner 17:39, Passes 1/2/7 defect): the hub
+    is sized to exactly one stage page, but .hub-in is a centered
+    flex column — when the stack outgrew the page it spilled BOTH
+    ends symmetrically, pushing the HOW TO PLAY / CREDITS row off
+    the bottom. On the owner's own phone shots it was worse than
+    the lab probe (logo off the top in portrait, pager 1/9 and
+    1/14; CREDITS a sliver). FIX, two layers in fit.js: round 10
+    static compaction for short landscape (logo 186px/19dvh, doors
+    5px padding, crew 46px, founder tightened, buttons 38px) +
+    portrait trims (max-height:920px); and fitHub(), a MEASURED
+    fit — whatever the device, browser chrome or font scale, if
+    the stack measures taller than its page, .hub-in zooms to
+    (H-4)/content (floor 0.45) so every door lands on the one
+    screen. Verified: probe portrait applied zoom 0.96 and CREDITS
+    sits at 760-803 of 915; phone-land and cabinet need no shrink
+    (compaction + 1.32 upscale respectively). Hub CREDITS click ->
+    credits roll opens (.open+.play) PROVEN; career-ending
+    ROLL CREDITS path PROVEN (spool:champion -> ending panel ->
+    #ending-credits -> roll opens).
+  - CREW BRACKET WASHED WHITE (owner's 17:41 shot, found in the
+    same evidence): the cy-future day-cycle theme flipped #ps-card
+    to rgba(255,255,255,.82) in TWO places (cycles.js line 183,
+    index.html line 1231) without the dark text its sibling #cy-card
+    got — white card, near-white type, unreadable bracket. FIX:
+    the bracket card keeps its dark gradient in every cycle theme
+    (index rule restored to the dark gradient; cycles.js keeps
+    only the cyan border accent). Probe with cy-future forced:
+    computed background = the dark gradient, text rgb(238,243,251).
+  - THE ARCADE CABINET (owner 17:47) — fifth acceptance surface,
+    1920x1080: (a) fit round 11 scales the SAME layouts UP at
+    >=1600x900 (hub zoom 1.32, bracket 1.12, door type 19px) —
+    no forked cabinet layout; (b) cabinet focus in panel.js: a
+    gold .cab-focus ring follows real focus, and focusFirst()
+    lands focus on the current screen's primary control at boot
+    and after every screen change (RACE door on home) — a
+    selection is visible at all times; (c) the CABINET KEY BRIDGE:
+    a cabinet's buttons are a keyboard encoder (device.js:
+    UP/DOWN=arrows, SELECT=Enter, SHIFT=Space, NITROUS=N,
+    BACK=Escape) — on single-page menu screens arrows now cycle
+    the selection (multi-page screens keep arrows as whole-page
+    flips, with focus re-landed after a flip); Enter confirms the
+    ringed control. PROVEN at 1920x1080 by keyboard alone: boot
+    ring on RACE -> ArrowDown cycles RACE->CREW BRACKET->GARAGE ->
+    Enter opens GARAGE -> Escape returns home, ring back on RACE;
+    Enter,Enter from boot stages a race (press start -> RACE door
+    -> staging, both plates fully readable, INSERT COIN corner
+    correctly shown). Cabinet hub capture: all six doors +
+    CREDITS (y 963-1021 of 1080) on one screen.
+  - ONE SYSTEM, HONESTLY: a full fixed-internal-stage refactor
+    (author once at a fixed size, letterbox-scale everywhere) was
+    NOT done in this pass — it would replace the screens pager,
+    eleven fit rounds and the race deck mid-flight against the
+    Dec 24 finish line. What shipped instead is the closest robust
+    equivalent: one layout per screen (no per-device forks added;
+    two removed — the cy-future card fork and the c20 corner
+    override), whole-page paging (never scroll, never half a
+    page), and MEASURED self-fitting where overflow was possible
+    (hub zoom-fit). The acceptance gate was run as specified:
+    menu, bracket, garage, drop, clubhouse, prize counter and the
+    drag strip each captured as ONE complete screen on phone
+    portrait, phone landscape, desktop, itch embed and cabinet
+    1080p (proof-v9847-post/ + matrix reports). A true stage-scale
+    refactor remains a valid post-Christmas project if the owner
+    wants it.
+  - Diag: 156/156 (was 135 at v9846; +21 v9847 assertions:
+    scheduler, lane spread, H-cap, 0.93 perspective, plate width,
+    panel min-height, dash placement, call:empty, result sheet,
+    hub rounds 10+11, fitHub, cy-future bracket, cycles/panel/fit
+    busts, cabinet focus + key bridge).
+  - Regression: capture-v9840 ALL CLEAN · capture-poster-v9844 ALL CLEAN · capture-characters-v9845 ALL CLEAN · capture-scale-v9846 ALL CLEAN · smoke-voice-v9845 ALL CLEAN · survival gate (final run) 17/17 ALIVE, exit 0.
+  - SHIP: commit f82d103e pushed to origin/master Dec 18, 2026 ~18:52 MST; live byte-verification PASSED — all 7 changed files' sha256 match spoolclubcars.com (index.html 0374c3829940566d, voice.js 3c8ae28481843e87, racefs.js 81e00cd53d08667a, fit.js a050587f76bc9146, panel.js a462bbd0a457a040, cycles.js 12400018353afd5c, sw.js 47e5cdb89cbf299e). SW cache spoolclub-v9847.
+  - ITCH: spool-club-itch-v9847.zip built (602 entries, 70,035,447 B, all 7 payload files byte-verified inside against the shipped tree), staged at ~/workspace/spool-club/marketing/ —
+    supersedes the staged v9846 zip; upload via cloud browser
+    remains the parent's step.
+- HONEST RESIDUALS (v9847): (1) result-sheet tail still scrolls
+  internally on 412px-tall screens (headline + slip head are on
+  screen; the sheet is taller than the phone is). (2) At
+  phone-land the top-center dash overlaps the LANE 2 plate's
+  decorative mini-car icon (~115px of the plate's left edge);
+  every plate datum (lane, ET, MPH, full name) is clear on both
+  plates. (3) ready x green "overlap" is an assessed probe
+  artifact (fake clock ignores stop()); the scheduler's cut is
+  code-proven and diag-pinned, but a real-clock audio capture is
+  the only full proof — not yet taken. (4) The portrait staging
+  black pill's exact pre-fix identity is unconfirmed; the
+  empty-call-pill class it most plausibly was is closed.
+  (5) Cabinet focusFirst lands on each sub-screen's first control,
+  which is its BACK button — visible and cyclable, but a primary-
+  action-first landing would be nicer. (6) Player-eye score for
+  this pass: 8.5/10 — the screens finally sit still and whole on
+  every surface we can measure, the announcer speaks one line at
+  a time, and CREDITS is on the hub where a thumb can find it;
+  the last points are the owner's phone and the real cabinet,
+  which no probe can fully stand in for.
