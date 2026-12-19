@@ -1263,3 +1263,71 @@ Counter Stage/Vault are display shelves on her client (labeled
 in place) until a synced build exists; (5) her ticket balance
 starts at 0 with no race-ticket award wired — no economy was
 invented for this pass.
+
+PASS 22 (v9855, Dec 19, 2026 — commit 0d03599d): THE NEEDLE RETURN.
+Owner rulings (Dec 19 02:26 + 02:29): "Bring the Needle back," then
+"whatever could be driven on a dragstrip can return." SEVEN machines
+move from cars.js PARKED[] back into MONSTERS, every record verified
+byte-identical against HEAD (prices, specs, stories untouched): the
+Maglev Needle; Sonic Needle + Mach Needle (wheeled rocket cars);
+Dune Reins + Salt Reins (wheeled jet chariots); Lightning Bolt '78 +
+Ack Attack (twin-engine streamliners — placed at the end of the
+two-wheel block, their role). Active roster 84 -> 91. PARKED keeps
+exactly FIVE: Hydrofang + Wavefang (hydroplane boats), Floatfang +
+Driftfang (fan hover), Rail Needle (rail-bound — the owner's pair
+question is still open; parked stays the default). Total fleet stays
+96, so the "96 machines" copy (trailer.html, sfx) stands unedited.
+No other roster surface needed a touch: DIMS, wheel maps (maglev
+d:"none"), exhaust profiles (maglev [0.01,0.50]), SPRITE_BOX,
+NOSE_RIGHT and the sfx train family never left when the cars were
+parked in v9843 — parking was only ever the array placement.
+FX VERIFIED BY DRIVING: the rocket needleFX package fires for the
+two rocket Needles (probe read window.__needleFX stages live: vapor
+at staging, plume <=100, ground-ribbon >100, chute on the brakes;
+shock-cone >=250 not reached on the default distance — the driven
+race trapped first). The Maglev itself does NOT route through
+needleFX (that package is the rocket cars'); it rides wheels=none +
+its exhaust profile — the proof race frame shows its blue plume at
+60 mph mid-race, ET ticking, gear 1/2. Precision noted because the
+build brief had folded the two together.
+P2 GARAGE: the v9854 parked-rejection diag example was maglevneedle;
+it flipped to railneedle, and a new assertion proves all 7 returnees
+are challenger-eligible in her garage while the 5 stayers are not.
+ACTUAL-TRACKS POSTERS RESTAGED (the job v9852 could not finish): all
+five panels recaptured pure with the Maglev Needle staged in the
+player lane (capture-actual-tracks-v9855.js; the Needle spans most
+of the strip at 478 units but sits in its lane, plates legible, no
+HUD breakage) and both posters rebuilt to the v9852 design with the
+new truth in the yardstick band and footer — the Needle stands IN
+the panels now; no compositing anywhere. One capture quirk kept
+honest: armBoss armed the STOOL RACER as THE FINAL's boss car under
+the seeded save (its computed pick, not an edit), and Nealon's long
+taunt bar still overflows the capture's right edge, as in v9852 —
+both are the game's own rendering, left as-is.
+GATES: diag 254/254 (8 new v9855 assertions: counts 50+41/PARKED 5,
+anyCar resolution for the 7, stayers resolve nowhere, data intact,
+scaleOf values incl. Needle at the 2.30 ceiling, P2 eligibility,
+needleFX wiring, cache busts). Survival 26/26 ALL ALIVE.
+LIVE: pushed HEAD:master 0d03599d; spoolclubcars.com serves cache
+spoolclub-v9855 and ALL FOUR changed code files (cars.js, index.html,
+sw.js, diag/test-v9837.js) sha256-match the local build byte for
+byte, verified by direct fetch after Pages deployed (first fetch
+round still served v9854 — Pages lag, ~3 min; second round matched).
+PROOF: marketing/proof-v9855/ — local-server captures of the
+byte-identical build (sandbox Chrome cannot tunnel to the live
+origin): local-needle-race.png (Maglev mid-race vs the Supra, plume
+firing) and local-rocket-fx.png (Mach Needle at 157 mph, plume cones
++ ground ribbon live). Posters in marketing/store-media/ (the pair +
+the five panel captures under actual-tracks-captures/).
+Player-eye read: the return itself is the win — the biggest machine
+in the club fills the strip like a land-speed meet crashed a drag
+night, and the rockets' plume show was worth un-parking for. Named
+weaknesses: (1) the Needle's launch is genuinely hopeless (5.5s
+0-60 — the Supra walks it early; that is its recorded character,
+not a bug, but first-time players will read it as broken until the
+top end arrives); (2) shock-cone >=250 mph is code-proven and
+diag-asserted but not yet eye-proven in a driven capture — a LONG
+distance run is the owed proof; (3) the streamliner bikes sit at
+the end of the bike block rather than sorted by price — cosmetic
+garage ordering only; (4) real-device 60fps with a 478-unit car on
+screen is unproven, as with every giant.
