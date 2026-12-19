@@ -1710,7 +1710,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
 </div>
 <script src="logo.js?v=6861"></script>
 <script src="cars.js?v=9855"></script>
-<script src="physics.js?v=9846"></script><script src="wheels.js?v=9843"></script><script src="hazardfx.js?v=8877"></script><script src="juice.js?v=9840"></script>
+<script src="physics.js?v=9856"></script><script src="wheels.js?v=9843"></script><script src="hazardfx.js?v=8877"></script><script src="juice.js?v=9856"></script>
 <script src="arcade.js?v=9840"></script>
 <script>
 (function(){
@@ -3355,7 +3355,18 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     var _fzCx=W*(tallScene?0.44:0.36),_fzW=tallScene?Math.min(W*.60,300):Math.min(W*.40,380,H*1.02),_fzGap=Math.max(6,Math.min(12,W/72)),_fzRiv=_fzCx+Math.max(-W*.52,Math.min(W*.58,(rx-px)*_fzGap)); /* v4293 flame zones: mask lane dash under flame, never drawn through it */
     function _dashClear(_x,_w,_cx){return _x+_w<_cx-_fzW*1.02||_x>_cx-_fzW*0.30;} /* v4293 dash masked near flame */
     for(var _dx=_dashOff-92;_dx<W+92;_dx+=92){if(_dashClear(_dx,46,_fzRiv))g.fillRect(_dx,_midY+9,46,3);if(_dashClear(_dx+30,52,_fzCx))g.fillRect(_dx+30,H-7,52,3);}
-    /* v228 c09 cones outside lanes */ var _co2=-((px*13)%170);for(var _cn=_co2-170;_cn<W+170;_cn+=170){g.fillStyle="rgba(0,0,0,.45)";g.beginPath();g.ellipse(_cn+6,_trackY+11,8,2,0,0,7);g.fill();var _cng=g.createLinearGradient(_cn,0,_cn+12,0);_cng.addColorStop(0,"#c94f08");_cng.addColorStop(.45,"#ff8a2a");_cng.addColorStop(1,"#8a3405");g.fillStyle=_cng;g.beginPath();g.moveTo(_cn,_trackY+10);g.lineTo(_cn+6,_trackY-2);g.lineTo(_cn+12,_trackY+10);g.closePath();g.fill();g.fillStyle="rgba(255,255,255,.92)";g.fillRect(_cn+3.4,_trackY+4,5.2,2.4);} /* v4389 cones shaded + shadow */
+    /* v9856 FEMTO CONES (owner Dec 19, 02:14): the strip cone is in the scale bible at 0.71 m tall, base 0.36 m (28in standard — physics.js SCALE_BIBLE), the smallest standing object in the game. It is drawn at TRUE scale here: px-per-metre from the car width law (_baseW/4.6, the same formula as _bw3 above) at the far-shoulder plane the cones stand on (0.93, the far-lane perspective factor). The old v228 cones were 12px — about 0.3 m, half size. Moulded body, reflective collar at its real station (39-60% from the top), square base plate, soft shadow. Spacing (170px) and parallax (px*13) are UNCHANGED — only size and fidelity moved. */
+    var _cpm=(tallScene?Math.min(W*.60,300):Math.min(W*.40,380,H*1.02))/4.6,_coneH=Math.max(10,Math.round(0.71*_cpm*0.93));
+    function _drawCone(_cx,_gy){var _h=_coneH,_bw=_h*0.507,_bh=Math.max(1.6,_h*0.055),_bb=_h*0.394,_bt=_h*0.21,_y0=_gy-_bh*0.4,_y1=_gy-_h;
+     g.fillStyle="rgba(0,0,0,.45)";g.beginPath();g.ellipse(_cx,_gy+1,_bw*0.62,Math.max(1.6,_h*0.07),0,0,7);g.fill();
+     var _bg=g.createLinearGradient(_cx-_bw/2,0,_cx+_bw/2,0);_bg.addColorStop(0,"#7e2f04");_bg.addColorStop(.5,"#e85d10");_bg.addColorStop(1,"#7e2f04");g.fillStyle=_bg;
+     g.fillRect(_cx-_bw/2,_gy-_bh,_bw,_bh);g.fillStyle="rgba(255,214,150,.5)";g.fillRect(_cx-_bw/2,_gy-_bh,_bw,Math.max(1,_bh*0.4));
+     var _cg=g.createLinearGradient(_cx-_bb/2,0,_cx+_bb/2,0);_cg.addColorStop(0,"#8a3405");_cg.addColorStop(.22,"#c94f08");_cg.addColorStop(.45,"#ff8a2a");_cg.addColorStop(.58,"#ffb066");_cg.addColorStop(.8,"#f06a12");_cg.addColorStop(1,"#8a3405");g.fillStyle=_cg;
+     g.beginPath();g.moveTo(_cx-_bb/2,_y0);g.lineTo(_cx+_bb/2,_y0);g.lineTo(_cx+_bt/2,_y1+_h*0.03);g.quadraticCurveTo(_cx+_bt/2,_y1,_cx+_bt*0.28,_y1);g.lineTo(_cx-_bt*0.28,_y1);g.quadraticCurveTo(_cx-_bt/2,_y1,_cx-_bt/2,_y1+_h*0.03);g.closePath();g.fill();
+     var _wB=_bb+(_bt-_bb)*0.40,_wT=_bb+(_bt-_bb)*0.61,_bB=_gy-_h*0.40,_bT=_gy-_h*0.61,_rg=g.createLinearGradient(0,_bT,0,_bB);_rg.addColorStop(0,"rgba(255,255,255,.96)");_rg.addColorStop(1,"rgba(205,216,230,.88)");g.fillStyle=_rg;
+     g.beginPath();g.moveTo(_cx-_wB/2,_bB);g.lineTo(_cx+_wB/2,_bB);g.lineTo(_cx+_wT/2,_bT);g.lineTo(_cx-_wT/2,_bT);g.closePath();g.fill();
+     g.fillStyle="rgba(90,40,0,.30)";g.fillRect(_cx-_wT/2,_bT,_wT,Math.max(.7,_h*0.016));g.fillRect(_cx-_wB/2,_bB-Math.max(.7,_h*0.016),_wB,Math.max(.7,_h*0.016));}
+    /* cones outside lanes (v228 row, femto redraw) */ var _co2=-((px*13)%170);for(var _cn=_co2-170;_cn<W+170;_cn+=170){_drawCone(_cn+6,_trackY+10);}
     if(!REDUCED&&mph>18){g.strokeStyle=mph>70?"rgba(255,210,90,.36)":"rgba(140,210,255,.27)" /* v4677 speed lines faint, never streak over cars */;g.lineWidth=mph>70?2.6:1.8;for(var _st=0;_st<22;_st++) /* v227 arcade speed lines */{var _sy=_trackY+((_st*53+tsec*(180+mph*4))%(H-_trackY));var _sx2=W-((_st*173+tsec*(420+mph*9))%(W+220));var _slg=g.createLinearGradient(_sx2,0,_sx2+46+mph*.9,0);_slg.addColorStop(0,"rgba(255,255,255,0)");_slg.addColorStop(1,mph>70?"rgba(255,210,90,.36)":"rgba(140,210,255,.27)" /* v4677 speed lines faint, never streak over cars */);g.strokeStyle=_slg;_lineClearOfCars(_sy,_sx2,_sx2+46+mph*.9); /* v6669 speed lines masked off cars/wheel discs */}}
     // camera: player anchored, gap in real lengths (4.6m) readable
     var _youCx=W*(tallScene?0.44:0.36), _gapScale=Math.max(6,Math.min(12,W/72)); /* v225 gap scale fits stage width */
@@ -3368,7 +3379,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      g.font="900 11px system-ui,sans-serif";g.textAlign="center";var _lab=_sp[1],_tw=g.measureText(_lab).width+16,_lx=Math.max(_tw/2+4,Math.min(W-_tw/2-4,_x));if(Math.abs(_lx-W*.67)<_tw/2+26)_lx=W*.67-_tw/2-26; /* v229 split label clear of tree */
      g.fillStyle="rgba(8,11,18,.52)";g.strokeStyle="rgba(255,46,166,.55)"; /* v4485 split label slim translucent, nothing blocks far lane */g.lineWidth=1;g.beginPath();g.rect(_lx-_tw/2,_trackY+3,_tw,14);g.fill();g.stroke();g.fillStyle="rgba(255,210,63,.92)";g.fillText(_lab,_lx,_trackY+14); /* v227 split labels clamped */g.textAlign="left";});
     var _finX=_worldX(DIST);
-    if(_finX<W+40){var _sdX=Math.max(_finX+16,0);var _sd=g.createLinearGradient(_sdX,0,W,0);_sd.addColorStop(0,"rgba(120,128,140,.30)");_sd.addColorStop(1,"rgba(150,138,110,.38)");g.fillStyle=_sd;g.fillRect(_sdX,_trackY,W-_sdX,H-_trackY);g.fillStyle="rgba(255,210,63,.9)";g.font="900 11px system-ui,sans-serif";g.textAlign="left";if(W-_sdX>92)g.fillText("SHUTDOWN →",_sdX+10,_trackY+20);for(var _sdc=0;_sdc<5;_sdc++){var _scx=_sdX+24+_sdc*64;if(_scx>W-14)break;g.fillStyle="rgba(0,0,0,.45)";g.beginPath();g.ellipse(_scx+6,_trackY+35,8,2,0,0,7);g.fill();var _scg=g.createLinearGradient(_scx,0,_scx+12,0);_scg.addColorStop(0,"#c94f08");_scg.addColorStop(.45,"#ff8a2a");_scg.addColorStop(1,"#8a3405");g.fillStyle=_scg;g.beginPath();g.moveTo(_scx,_trackY+34);g.lineTo(_scx+6,_trackY+22);g.lineTo(_scx+12,_trackY+34);g.closePath();g.fill();g.fillStyle="rgba(255,255,255,.92)";g.fillRect(_scx+3,_trackY+28,6,2.4); /* v4437 shutdown cones shaded radial class */}} /* v233 shutdown area */
+    if(_finX<W+40){var _sdX=Math.max(_finX+16,0);var _sd=g.createLinearGradient(_sdX,0,W,0);_sd.addColorStop(0,"rgba(120,128,140,.30)");_sd.addColorStop(1,"rgba(150,138,110,.38)");g.fillStyle=_sd;g.fillRect(_sdX,_trackY,W-_sdX,H-_trackY);g.fillStyle="rgba(255,210,63,.9)";g.font="900 11px system-ui,sans-serif";g.textAlign="left";if(W-_sdX>92)g.fillText("SHUTDOWN →",_sdX+10,_trackY+20);for(var _sdc=0;_sdc<5;_sdc++){var _scx=_sdX+24+_sdc*64;if(_scx>W-14)break;_drawCone(_scx+6,_trackY+34); /* v9856 shutdown cones: the same femto draw as the lane row (was v4437 12px triangles) */}} /* v233 shutdown area */
     if(_finX>-40&&_finX<W+40){for(var _fc=0;_fc<2;_fc++)for(var _fr=0;_fr<10;_fr++){g.fillStyle=(_fc+_fr)%2?"#e8ecf1":"#14161c";g.fillRect(_finX+_fc*8,_trackY+_fr*(H-_trackY)/10,8,(H-_trackY)/10);}
      // finish gantry
      g.fillStyle="#2b3852";g.fillRect(_finX-4,_crowdTop-8,7,_trackY-_crowdTop+8);g.fillRect(_finX+52,_crowdTop-8,7,_trackY-_crowdTop+8);
@@ -5542,7 +5553,7 @@ document.addEventListener("DOMContentLoaded", function(){
 </script>
 <script src="cloudsave.js?v=9848"></script>
 <script src="ledger.js?v=9848"></script>
-<script src="prizecounter.js?v=9852"></script>
+<script src="prizecounter.js?v=9856"></script>
 <script src="leaderboard.js?v=7461"></script>
 <script src="attract.js?v=9848"></script>
 <script src="polish.js?v=9848"></script>

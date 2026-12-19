@@ -88,6 +88,16 @@ var DIMS={
  snowkart:{len:3.20,h:1.20}, mowmonster:{len:2.40,h:1.10},
  stoolracer:{len:1.60,h:1.00}, roadster2:{len:4.55,h:1.15}
 };
+/* v9856 THE SCALE BIBLE — non-machine objects at true size, recorded
+   beside DIMS so every build inherits them (owner Dec 19, 2026,
+   02:14-02:15). The cone is the smallest STANDING object in the game;
+   the ticket is the smallest object of any kind. Cast statures live in
+   the poster bible (diag/make-scale-poster-all-v9851.py, CAST) and are
+   mirrored there alongside these entries. */
+var SCALE_BIBLE={
+ cone:{h:0.71,base:0.36,note:"28in strip cone — lane-edge + shutdown rows (index.html _drawCone) and the near foreground strip (juice.js)"},
+ ticket:{len:0.0508,wid:0.0254,note:"arcade redemption ticket, 2in x 1in — the Prize Counter's drawn form (prizecounter.js ticketSVG)"}
+};
 function clsOf(c){ if(!c) return "car"; return c.cls||(c.bike?"bike":(c.kart?"kart":"car")); }
 function profile(c){ return CLASS[clsOf(c)]||CLASS.car; }
 // v198 PER-MACHINE physics: grip/wheelie/shift/nitrous/aero/powerband derived
@@ -352,7 +362,7 @@ function machine(zero,top,car){
  _machCache[key]=best; return best;
 }
 var api={version:131,PHYS_VERSION:PHYS_VERSION,CLASS:CLASS,clsOf:clsOf,profile:profile,
- scaleOf:scaleOf,machineProfile:machineProfile,powerband:powerband,gearAt:gearAt,GEAR_EXP:GEAR_EXP,gearCeilings:gearCeilings,quarterTrap:quarterTrap,accelAt:accelAt,
+ SCALE_BIBLE:SCALE_BIBLE,scaleOf:scaleOf,machineProfile:machineProfile,powerband:powerband,gearAt:gearAt,GEAR_EXP:GEAR_EXP,gearCeilings:gearCeilings,quarterTrap:quarterTrap,accelAt:accelAt,
  boostFactor:boostFactor,tireMu:tireMu,heatFactor:heatFactor,tireState:tireState,simTo:simTo,solveA0:solveA0,machine:machine,legacyET:legacyET,STEP:1/240};
 if(typeof module!=="undefined"&&module.exports) module.exports=api;
 root.__spoolPhys=api;

@@ -220,13 +220,27 @@ var Juice={
      g.fillStyle=pg; g.fillRect(x,H-64,11,64);
      g.fillStyle="rgba(55,200,255,.75)"; g.fillRect(x+4,H-64,2.5,64);
      g.fillStyle="rgba(255,248,226,.9)"; g.beginPath();g.arc(x+5.5,H-68,4,0,7);g.fill();
-     /* cone */
-     var cx2=x+120; g.fillStyle="rgba(0,0,0,.5)";
-     g.beginPath();g.ellipse(cx2+7,H-4,13,3,0,0,7);g.fill();
-     var cg=g.createLinearGradient(cx2,0,cx2+14,0);
-     cg.addColorStop(0,"#a63e06");cg.addColorStop(.5,"#ff7a1a");cg.addColorStop(1,"#8a3405");
-     g.fillStyle=cg; g.beginPath();g.moveTo(cx2+7,H-34);g.lineTo(cx2+14,H-5);g.lineTo(cx2,H-5);g.closePath();g.fill();
-     g.fillStyle="rgba(245,248,255,.9)"; g.fillRect(cx2+3.4,H-20,7.2,4.5);
+     /* cone — v9856 FEMTO (scale bible: 0.71 m, physics.js SCALE_BIBLE):
+        full-fidelity redraw (square base plate, moulded gradient,
+        reflective collar at its real station 39-60% from the top) and
+        raised 29 -> 40px toward true scale for this near plane — capped
+        there by the strip's own law: the top stays at the near-lane
+        base line, never over the cars. Spacing/parallax unchanged. */
+     var cx2=x+120, _fcx=cx2+7, _fh=40, _fgy=H-5, _fbh=Math.max(1.6,_fh*0.055), _fbw=_fh*0.507, _fbb=_fh*0.394, _fbt=_fh*0.21;
+     g.fillStyle="rgba(0,0,0,.5)";
+     g.beginPath();g.ellipse(_fcx,H-4,_fbw*0.62,3,0,0,7);g.fill();
+     var cg=g.createLinearGradient(_fcx-_fbw/2,0,_fcx+_fbw/2,0);
+     cg.addColorStop(0,"#7e2f04");cg.addColorStop(.5,"#e85d10");cg.addColorStop(1,"#7e2f04");
+     g.fillStyle=cg; g.fillRect(_fcx-_fbw/2,_fgy-_fbh,_fbw,_fbh);
+     g.fillStyle="rgba(255,214,150,.5)"; g.fillRect(_fcx-_fbw/2,_fgy-_fbh,_fbw,Math.max(1,_fbh*0.4));
+     var cg2=g.createLinearGradient(_fcx-_fbb/2,0,_fcx+_fbb/2,0);
+     cg2.addColorStop(0,"#8a3405");cg2.addColorStop(.25,"#c94f08");cg2.addColorStop(.5,"#ff7a1a");cg2.addColorStop(.63,"#ffa64d");cg2.addColorStop(1,"#8a3405");
+     g.fillStyle=cg2; g.beginPath();
+     g.moveTo(_fcx-_fbb/2,_fgy-_fbh*0.4);g.lineTo(_fcx+_fbb/2,_fgy-_fbh*0.4);g.lineTo(_fcx+_fbt/2,_fgy-_fh+_fh*0.03);g.quadraticCurveTo(_fcx+_fbt/2,_fgy-_fh,_fcx+_fbt*0.28,_fgy-_fh);g.lineTo(_fcx-_fbt*0.28,_fgy-_fh);g.quadraticCurveTo(_fcx-_fbt/2,_fgy-_fh,_fcx-_fbt/2,_fgy-_fh+_fh*0.03);g.closePath();g.fill();
+     var _fwB=_fbb+(_fbt-_fbb)*0.40, _fwT=_fbb+(_fbt-_fbb)*0.61;
+     g.fillStyle="rgba(245,248,255,.92)";
+     g.beginPath();g.moveTo(_fcx-_fwB/2,_fgy-_fh*0.40);g.lineTo(_fcx+_fwB/2,_fgy-_fh*0.40);g.lineTo(_fcx+_fwT/2,_fgy-_fh*0.61);g.lineTo(_fcx-_fwT/2,_fgy-_fh*0.61);g.closePath();g.fill();
+     g.fillStyle="rgba(90,40,0,.30)"; g.fillRect(_fcx-_fwT/2,_fgy-_fh*0.61,_fwT,1); g.fillRect(_fcx-_fwB/2,_fgy-_fh*0.40-1,_fwB,1);
    }
    g.restore();
  },
