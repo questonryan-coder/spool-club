@@ -59,7 +59,7 @@ function build(){
     : (bal >= 40 && (freezes.n || 0) < 2 ? '<button type="button" class="pc-buy" id="pc-freeze-buy">REDEEM · ' + tag(40) + '</button>' : '<span class="pc-display">' + ((freezes.n || 0) >= 2 ? "SHELF EMPTY — 2 HELD" : "NEED " + (40 - bal) + " MORE 🎟️") + '</span>');
   var h = '<div id="prize-counter">';
   h += '<div class="pc-case">';
-  h += '<div class="pc-top"><div class="pc-tickets">🎟️ YOUR TICKETS <b id="pc-bal">' + bal + '</b><span>club tickets — your Spool Coins, by their arcade name</span></div><div class="pc-keeper">' + KEEPER_SVG + '<span>THE KEEPER</span></div></div>';
+  h += '<div class="pc-top"><div class="pc-tickets">🎟️ YOUR TICKETS <b id="pc-bal">' + bal + '</b><span>club tickets — your Spool Coins, by their arcade name</span></div><div class="pc-keeper"><div class="pc-keeper-stage"><img class="pc-keeper-img" src="art/crew-crowd/keeper-counter.webp?v=9852" alt="The Keeper behind the counter" onerror="this.style.display=\'none\';var s=document.getElementById(\'pc-keeper-svg\');if(s)s.style.display=\'block\';"><div class="pc-keeper-svg" id="pc-keeper-svg" style="display:none">' + KEEPER_SVG + '</div><div class="pc-counter-front"></div></div><span>THE KEEPER</span></div></div>'; /* v9852: the full-body Keeper stands BEHIND the counter — the counter front panel (z above the figure) cuts him at the waist; hood, mask, torso and the prize-sliding hand read over the counter surface. KEEPER_SVG stays as the load-failure fallback. */
   h += '<div class="pc-shelf pc-shelf-top"><div class="pc-shelf-label">TOP SHELF · BEHIND THE GLASS</div><div class="pc-row">' + topShelf + '</div><div class="pc-note">The rarest machines in the club. Earn the tickets, and the Keeper takes them down for you — Monster Vault unlocks redeem at the Daily Drop vault.</div></div>';
   h += '<div class="pc-shelf"><div class="pc-shelf-label">MIDDLE SHELF · STAGE BUILDS</div><div class="pc-row">' +
     [30, 60, 120, 250].map(function(c, i){ return '<div class="pc-prize"><b>STAGE ' + (i + 1) + '</b><span>build step ' + (i + 1) + ' of 4, per car</span>' + tag(c) + '</div>'; }).join("") +
@@ -78,6 +78,11 @@ function build(){
    ".pc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}" +
    ".pc-tickets{font:800 13px system-ui;letter-spacing:.08em;color:#ffd23f}.pc-tickets b{display:block;font-size:30px;color:#fff;letter-spacing:0}.pc-tickets span{display:block;font:600 11px system-ui;color:#9fb0c3;letter-spacing:0;margin-top:2px}" +
    ".pc-keeper{text-align:center;color:#9fb0c3;font:800 10px system-ui;letter-spacing:.22em}.pc-keeper span{display:block;margin-top:1px}" +
+   ".pc-keeper-stage{position:relative;width:176px;height:146px;margin:0 auto;overflow:hidden} /* v9852 behind-the-counter stage: figure (z1) rises from behind the counter front (z2), which cuts him at the waist (counter top edge at ~58% of the figure) */" +
+   ".pc-keeper-img{position:absolute;top:0;left:50%;transform:translateX(-50%);height:192px;z-index:1;pointer-events:none}" +
+   ".pc-keeper-svg{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:1}" +
+   ".pc-counter-front{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:176px;height:36px;z-index:2;background:linear-gradient(180deg,#2a3854 0%,#1a2440 30%,#0b0e17 100%);border:2px solid rgba(245,184,65,.65);border-bottom:0;border-radius:9px 9px 0 0;box-shadow:0 -3px 10px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,210,63,.35)}" +
+   "@media(max-width:480px){.pc-keeper-stage{width:132px;height:128px}.pc-keeper-img{height:168px}.pc-counter-front{width:132px;height:30px}}" +
    ".pc-shelf{margin-top:10px;border-top:3px solid rgba(245,184,65,.65);padding:8px 8px 2px;background:rgba(255,255,255,.02);border-radius:0 0 8px 8px}" +
    ".pc-shelf-top{background:linear-gradient(180deg,rgba(150,200,255,.05),transparent);border-radius:8px}" +
    ".pc-shelf-label{font:900 12px system-ui;letter-spacing:.24em;color:#00f0ff;margin-bottom:7px}" +

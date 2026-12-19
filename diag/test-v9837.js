@@ -26,7 +26,7 @@ const PHYS=require(path.join(R,'physics.js'));
 const {CARS,MONSTERS}=new Function(fs.readFileSync(path.join(R,'cars.js'),'utf8')+';return {CARS:CARS,MONSTERS:MONSTERS};')();
 
 // --- static wiring ---
-ok('sw v9847',sw.includes('spoolclub-v9851')); /* v9851: cache version advanced (was v9850) */
+ok('sw v9847',sw.includes('spoolclub-v9852')); /* v9852: cache version advanced (was v9851) */
 ok('sw shell attract 9845',sw.includes('./attract.js?v=9848')); /* v9848 */
 ok('tree floor sequence 24px',idx.includes('#dt1,#dt2,#dt3,#dtg,#dtR{width:24px!important;height:24px!important')); /* v9850 R3 staging standard §8.1 */
 ok('tree floor stage 18px',idx.includes('#dtS1,#dtS2{width:18px!important;height:18px!important')); /* v9850 R3 */
@@ -340,7 +340,7 @@ ok('v9848 MEDIA: fit round 13 — heading margin inside the bezel, portrait crum
 ok('v9848 MEDIA: credits rolls name the FULL cast (Nealon + Zeke join Mia/Dex/Ricky)',qap.includes('NEALON')&&qap.includes('ZEKE'));
 ok('v9848 P4 STORE TRUTH: no earn-only / cannot-be-bought claims left in game copy',!idx.includes('earn-only coins')&&!qpl.includes('earn-only')&&fs.readFileSync(path.join(R,'trailer.html'),'utf8').includes('packs optional')&&!fs.readFileSync(path.join(R,'privacy.html'),'utf8').includes('cannot be bought'));
 ok('v9848 MERCH RULING: game shows Spool Club merch only — no other-brand names or doors in game surfaces',!idx.includes('Banana Arcade')&&!idx.includes('AuraFlow Focus')&&!idx.includes('Built to Boost')&&!idx.includes('bananarcade.com')&&!idx.includes('auraflowfocus.com')&&!qpl.includes('Built to Boost')&&!qpc.includes('Built to Boost')&&!qld.includes('Built to Boost'));
-ok('v9848: new files busted + shelled (ledger, prizecounter)',idx.includes('ledger.js?v=9848')&&idx.includes('prizecounter.js?v=9851')&&sw.includes('./ledger.js?v=9848')&&sw.includes('./prizecounter.js?v=9851'));
+ok('v9848: new files busted + shelled (ledger, prizecounter)',idx.includes('ledger.js?v=9848')&&idx.includes('prizecounter.js?v=9852')&&sw.includes('./ledger.js?v=9848')&&sw.includes('./prizecounter.js?v=9852'));
 ok('v9848: all Phase-2 files cache-busted',idx.includes('cloudsave.js?v=9848')&&idx.includes('device.js?v=9848')&&idx.includes('music.js?v=9848')&&idx.includes('xbox.js?v=9848')&&idx.includes('polish.js?v=9848')&&idx.includes('store.js?v=9848'));
 const qat=fs.readFileSync(path.join(R,'attract.js'),'utf8');
 ok('v9848 ATTRACT repairs: poster frame takes the poster aspect — poster fills its frame',qat.includes('function frameFor(k)')&&qat.includes('cardH*ar')&&!qat.includes('blur(18px)'));
@@ -356,12 +356,50 @@ ok('v9851: cast drawn into the race crowd at the fence/stand planes',idx.include
 ok('v9851: all six crowd mattes exist on disk',['nealon','mia','dex','queston','zeke','ricky'].every(n=>fs.existsSync(path.join(R,'art/crew-crowd/'+n+'.webp'))));
 ok('v9851: hub crew cards reframed to the founder pattern (thumb + name beside, never over the face)',fit.includes('.hub-cc img{width:62px;height:92px')&&fit.includes('.hub-cc-name{position:static')&&fit.includes('.hub-crew-cards{flex-direction:column}'));
 ok('v9851: announcer perfect call CLIMBS with the streak (1.00 natural, +0.045/step, cap 1.22; the 23:44 descent is undone — rate-down was a slow-motion effect, owner Dec 19 00:12)',voi.includes('rate:Math.min(1.22,1.0+((streak||1)-1)*0.045)')&&!voi.includes('rate:Math.max(0.78')&&!voi.includes('f0:110+Math.min(60'));
-ok('v9851: cache + changed files busted (fit, voice)',sw.includes("spoolclub-v9851")&&idx.includes('fit.js?v=9851')&&idx.includes('voice.js?v=9851')&&sw.includes('./fit.js?v=9851')&&sw.includes('./voice.js?v=9851'));
+ok('v9851: cache + changed files busted (fit, voice)',sw.includes("spoolclub-v9852")&&idx.includes('fit.js?v=9851')&&idx.includes('voice.js?v=9851')&&sw.includes('./fit.js?v=9851')&&sw.includes('./voice.js?v=9851')); /* v9852: cache token advanced with the build */
 ok('v9851: THE KEEPER redesigned — hood up, face shadowed, mask across the lower face, gold drawstrings; the gold visor is gone',qpc.includes('Q34 13 60 11')&&qpc.includes('fill="#04060c"')&&qpc.includes('fill="#1a2438"')&&qpc.includes('M55 48 L53.4 58')&&!qpc.includes('y="29.4"'));
-ok('v9851: Keeper label + counter copy untouched, prizecounter busted',qpc.includes('<span>THE KEEPER</span>')&&idx.includes('prizecounter.js?v=9851')&&sw.includes('./prizecounter.js?v=9851'));
+ok('v9851: Keeper label + counter copy untouched, prizecounter busted',qpc.includes('<span>THE KEEPER</span>')&&idx.includes('prizecounter.js?v=9852')&&sw.includes('./prizecounter.js?v=9852'));
 const qsc=fs.readFileSync(path.join(R,'screens.js'),'utf8');
 ok('v9851 PALETTE LAW: price pills carry dark ink that actually wins (.pc-prize .pc-tag #2a1800 over the span rule)',qpc.includes('.pc-prize .pc-tag{color:#2a1800}'));
 ok('v9851 PALETTE LAW: pager is navy/gold both directions (blue-up/pink-down retired), screens busted',qsc.includes('#page-up{background:linear-gradient(180deg,#232f4d,#0b0e17);color:#ffd23f')&&qsc.includes('#page-down{background:linear-gradient(0deg,#232f4d,#0b0e17);color:#ffd23f')&&!qsc.includes('#0e7fd6')&&!qsc.includes('#c2188f')&&idx.includes('screens.js?v=9851')&&sw.includes('./screens.js?v=9851'));
 ok('v9851 PALETTE LAW: counter cards lifted off the case (gradient panel + stronger border), CTA takes reserved pink',qpc.includes('background:linear-gradient(180deg,#1a2440,#111a2e)')&&qpc.includes('.pc-buy{align-self:flex-start;background:linear-gradient(180deg,#ff5eae,#d61c8c)'));
+
+/* ---- v9852: full-body mixed crowd (seeded per race) + P2 handshake fix ---- */
+ok('v9852 CROWD: CAST_CROWD gains THE KEEPER as seventh figure (rationed, stand-in stature)',ccBlock.includes('keeper", st:1.80')&&idx.includes('CAST_SLOTS'));
+ok('v9852 CROWD: seeded per-race layout (dragState.__races seed, LCG, keeper row-end rule)',idx.includes('function _buildCrowdLayout()')&&idx.includes('_castRng(987100+races*131)')&&idx.includes('byRow[p.row].push(p)'));
+ok('v9852 CROWD: full-body derivatives are what ships — masters never referenced',idx.includes('-full.webp?v=9852')&&!idx.includes('crew-fullbody')&&!idx.includes('kong-full'));
+ok('v9852 CROWD: all seven full-body derivatives exist on disk (<=512px webp)',['nealon','mia','dex','queston','zeke','ricky','keeper'].every(n=>fs.existsSync(path.join(R,'art/crew-crowd/'+n+'-full.webp'))));
+ok('v9852 CROWD: figures drawn crown-to-feet at full stature (bust fraction retired)',idx.includes('var dh=p.f.st*uM')&&!idx.includes('f.st*f.bust*uM'));
+const qpj=fs.readFileSync(path.join(R,'phonejoin.js'),'utf8'), qjn=fs.readFileSync(path.join(R,'join.html'),'utf8');
+const PJ=require(path.join(R,'phonejoin.js'));
+ok('v9852 P2: makeHandshake ships in the node-tested PURE section',typeof PJ.makeHandshake==='function'&&qpj.includes('function makeHandshake(rng)'));
+(function(){ var hs=PJ.makeHandshake(function(){return 0.42;});
+  var a1=hs.hello({name:'AUDIT P2',dev:'dev-A',token:''});
+  ok('v9852 P2 script: first hello prompts the host (no auto-accept)',a1.action==='prompt');
+  var acc=hs.accept();
+  ok('v9852 P2 script: accept issues the lane token + welcome action',acc.action==='welcome'&&typeof acc.token==='string'&&acc.token.length===8);
+  /* the first welcome broadcast is LOST here — controller never acks;
+     it re-hellos on heartbeat with an empty token but the same device */
+  var a2=hs.hello({name:'AUDIT P2',dev:'dev-A',token:''});
+  ok('v9852 P2 script: dropped first welcome — same-device re-hello re-sends welcome (wedge fixed)',a2.action==='welcome'&&a2.token===acc.token&&hs.state().acked===false);
+  var a3=hs.hello({name:'HIJACK',dev:'dev-B',token:''});
+  ok('v9852 P2 script: different device still rejected pre-ack (no hijack)',a3.action==='reject');
+  hs.ack();
+  ok('v9852 P2 script: welcomed ack lands and stops the resend loop',hs.state().acked===true);
+  var a4=hs.hello({name:'AUDIT P2',dev:'dev-A',token:acc.token});
+  ok('v9852 P2 script: post-ack re-hello with token is a rejoin welcome',a4.action==='welcome'&&a4.rejoin===true);
+  var a5=hs.hello({name:'HIJACK',dev:'dev-B',token:'WRONGTOK'});
+  ok('v9852 P2 script: post-ack foreign device + bad token rejected',a5.action==='reject');
+})();
+ok('v9852 P2 host: welcome resend loop + RESEND WELCOME button + welcomed handler wired',qpj.includes('RESEND WELCOME')&&qpj.includes('function sendWelcome()')&&qpj.includes('ev==="welcomed"')&&qpj.includes('!hs.state().acked'));
+ok('v9852 P2 controller: persistent device id, welcomed ack, heartbeat re-hello until welcomed',qjn.includes('spool_p2_device')&&qjn.includes('broadcast("welcomed"')&&qjn.includes('!joined&&linked'));
+ok('v9852: cache v9852 + phonejoin busted on host page, controller page, and shell',sw.includes("spoolclub-v9852")&&idx.includes('phonejoin.js?v=9852')&&qjn.includes('phonejoin.js?v=9852')&&sw.includes('./phonejoin.js?v=9852'));
+ok('v9852 KEEPER AT THE COUNTER: full-body keeper derivative referenced in the counter build',qpc.includes('art/crew-crowd/keeper-counter.webp?v=9852')&&qpc.includes('pc-keeper-img'));
+ok('v9852 KEEPER AT THE COUNTER: derivative exists on disk (counter-sized webp)',fs.existsSync(path.join(R,'art/crew-crowd/keeper-counter.webp')));
+ok('v9852 KEEPER AT THE COUNTER: he stands BEHIND the counter — counter front panel layers over the figure (z2 over z1), stage clips the rest',qpc.includes('.pc-counter-front{')&&qpc.includes('z-index:2')&&qpc.includes('.pc-keeper-img{')&&qpc.includes('z-index:1')&&qpc.includes('.pc-keeper-stage{')&&qpc.includes('overflow:hidden'));
+ok('v9852 KEEPER AT THE COUNTER: KEEPER_SVG kept as the load-failure fallback',qpc.includes('id="pc-keeper-svg"')&&qpc.includes('onerror=')&&qpc.includes('KEEPER_SVG'));
+ok('v9852 KEEPER ANNOUNCER: announcer() chips every call with the Keeper bust (his visible form; gorilla never used)',idx.includes('class="ann-keeper"')&&idx.includes('art/crew-crowd/keeper-bust.webp?v=9852')&&!idx.includes('kong-bust')&&idx.includes('#drag-call .ann-keeper{'));
+ok('v9852 KEEPER ANNOUNCER: bust derivative exists on disk',fs.existsSync(path.join(R,'art/crew-crowd/keeper-bust.webp')));
+ok('v9852 KEEPER ANNOUNCER: call text still lands as plain textContent in the pill span (queue/fade comparisons untouched)',idx.includes('c.lastChild.textContent=txt'));
 
 console.log(p+'/'+(p+f));process.exit(f?1:0);

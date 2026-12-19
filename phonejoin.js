@@ -42,8 +42,36 @@ function gradeLog(log,greenTs){
     if(i.kind==="shift")out.shifts++;
     if(i.kind==="nitro")out.nitro=true; });
   return out; }
+/* v9852 P2 handshake state machine. The v9261 welcome was a single
+   fire-and-forget broadcast: if it was lost, the controller never
+   learned the lane token, every re-hello carried token "" and hit
+   the Lane-2-held hijack branch forever, and the heartbeat only
+   pinged once joined — the room wedged permanently. Now: hello ->
+   prompt (host decides) -> accept() issues the lane token and binds
+   the accepted DEVICE id -> welcome repeats until the controller's
+   "welcomed" ack lands. A re-hello from the same device (or one
+   carrying the token) re-triggers welcome instead of rejection; a
+   genuinely different device is still rejected. Pure + node-tested
+   (diag drives the dropped-first-welcome script through this). */
+function makeHandshake(rng){
+  var pendingDev="",dev="",token="",accepted=false,acked=false;
+  function mine(p){ if(!p)return false;
+    if(token&&p.token&&p.token===token)return true;
+    if(dev&&p.dev&&p.dev===dev)return true;
+    return false; }
+  return {
+    hello:function(p){ p=p||{};
+      if(!accepted){ pendingDev=String(p.dev||""); return {action:"prompt"}; }
+      if(mine(p))return {action:"welcome",token:token,rejoin:acked};
+      return {action:"reject"}; },
+    accept:function(){ accepted=true; acked=false; dev=pendingDev;
+      token=roomCode(rng)+roomCode(rng); return {action:"welcome",token:token}; },
+    ack:function(){ if(accepted)acked=true; },
+    state:function(){ return {accepted:accepted,acked:acked,token:token}; }
+  }; }
 var PURE={roomCode:roomCode,median:median,clockOffset:clockOffset,
   effectiveTs:effectiveTs,makeValidator:makeValidator,gradeLog:gradeLog,
+  makeHandshake:makeHandshake,
   COMP_CAP_MS:COMP_CAP_MS,KINDS:KINDS};
 if(typeof module!=="undefined"&&module.exports){module.exports=PURE;return;}
 if(typeof window==="undefined")return;
@@ -86,6 +114,7 @@ if(!enabled||qs.get("join")||/join\.html$/.test(location.pathname))return; /* co
 
 var code=roomCode(), validate=makeValidator(), log=[], p2=null, accepted=false,
     races=0, lastSeen=0, assistSent=false, lastPhase="", hostPay=false, lastHb=0, p2Token=""; /* v9261 lane token */
+var hs=makeHandshake(), lastWelcome=0; /* v9852 handshake machine + welcome resend clock */
 function link(t,c){ var e=document.getElementById("p2join-link"); if(e){e.textContent="LINK: "+t;e.style.color=c||"#37d67a";} }
 var save={name:"",wins:0,races:0};
 try{ save=Object.assign(save,JSON.parse(localStorage.getItem("spoolclub_p2join_save")||"{}")); }catch(e){}
@@ -125,21 +154,30 @@ function mount(){ document.body.appendChild(backdrop); document.body.appendChild
 if(document.body)mount(); else document.addEventListener("DOMContentLoaded",mount);
 function status(t){ var e=document.getElementById("p2join-status"); if(e)e.textContent=t; }
 function actions(html){ var e=document.getElementById("p2join-actions"); if(e)e.innerHTML=html; }
+function sendWelcome(){ if(!p2)return; lastWelcome=Date.now();
+  tp.broadcast("welcome",{free:races===0,name:p2.name,token:p2Token}); } /* v9852 welcome is re-sent until acked, never fire-and-forget */
+function armResend(){ var b=document.getElementById("p2join-resend"); if(b)b.onclick=function(){ sendWelcome();
+  status("Welcome re-sent — waiting for "+(p2?p2.name:"Player 2")+" to confirm…"); }; }
 
 var tp=transport(code,function(ev,p){
   lastSeen=Date.now();
   if(ev==="hello"){
-    if(accepted&&(!p2Token||p.token!==p2Token)){ status("Lane 2 held — another device tried this room."); return; } /* v9261 no lane hijack */
+    var act=hs.hello(p); /* v9852 handshake machine decides: prompt / welcome / reject */
+    if(act.action==="reject"){ status("Lane 2 held — another device tried this room."); return; } /* v9261 no lane hijack — different devices only */
     p2={name:String(p.name||"PLAYER 2").slice(0,16)}; save.name=p2.name; persist();
     validate=makeValidator(); /* v9261 rejoin seq restarts at 0: fresh validator or every input drops */
-    if(!accepted){ status(p2.name+" wants Lane 2!");
+    if(act.action==="prompt"){ status(p2.name+" wants Lane 2!");
       actions('<button id="p2join-accept" type="button">ACCEPT CHALLENGER</button>');
-      document.getElementById("p2join-accept").onclick=function(){ accepted=true; p2Token=roomCode()+roomCode();
-        window.__p2Armed=true; actions("");
+      document.getElementById("p2join-accept").onclick=function(){ var acc=hs.accept(); accepted=true; p2Token=acc.token;
+        window.__p2Armed=true; actions('<button id="p2join-resend" type="button">RESEND WELCOME</button>'); armResend();
         status(""+p2.name+" in Lane 2 — first race FREE. Stage it!");
-        tp.broadcast("welcome",{free:races===0,name:p2.name,token:p2Token}); };
-    } else { tp.broadcast("welcome",{free:races===0,name:p2.name,rejoin:true,token:p2Token}); status(p2.name+" reconnected — Lane 2 held."); link("LIVE"); }
+        sendWelcome(); };
+    } else { sendWelcome(); /* same device re-hello (or token rejoin): welcome again, never the wedge */
+      if(act.rejoin){ status(p2.name+" reconnected — Lane 2 held."); link("LIVE"); } }
     return; }
+  if(ev==="welcomed"){ hs.ack(); /* v9852 controller confirmed: stop the welcome loop, retire the resend button */
+    if(document.getElementById("p2join-resend"))actions("");
+    if(accepted)link("LIVE"); return; }
   if(ev==="ping"){ tp.broadcast("pong",{t0:p.t0,t1:Date.now()}); return; }
   if(ev==="input"&&accepted){
     var v=validate(p,Date.now());
@@ -153,6 +191,7 @@ var tp=transport(code,function(ev,p){
 
 setInterval(function(){
   if(Date.now()-lastHb>4000){lastHb=Date.now();tp.broadcast("hb",{t:Date.now(),accepted:accepted});} /* v9045 heartbeat */
+  if(accepted&&p2Token&&!hs.state().acked&&Date.now()-lastWelcome>1200)sendWelcome(); /* v9852 welcome repeats ~1.2s until the controller acks */
   if(accepted&&lastSeen)link(Date.now()-lastSeen>8000?"P2 QUIET — ASSIST ARMED":"LIVE",Date.now()-lastSeen>8000?"#ffd23f":"#37d67a");
   var st=window.__spoolP2?window.__spoolP2.state():null; if(!st)return;
   if(accepted)tp.broadcast("state",{phase:st.phase,simT:st.simT,greenAt:st.greenAt,
