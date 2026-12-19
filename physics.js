@@ -96,7 +96,27 @@ var DIMS={
    mirrored there alongside these entries. */
 var SCALE_BIBLE={
  cone:{h:0.71,base:0.36,note:"28in strip cone — lane-edge + shutdown rows (index.html _drawCone) and the near foreground strip (juice.js)"},
- ticket:{len:0.0508,wid:0.0254,note:"arcade redemption ticket, 2in x 1in — the Prize Counter's drawn form (prizecounter.js ticketSVG)"}
+ ticket:{len:0.0508,wid:0.0254,note:"arcade redemption ticket, 2in x 1in — the Prize Counter's drawn form (prizecounter.js ticketSVG)"},
+ /* v9859 THE WORLD — real dragstrip dimensions, researched Dec 19,
+    2026 (owner: MAX AUTHENTICITY — every number sourced, deviations
+    named in the build report, never silently faked). The scene draws
+    from these through the same scale law as the cars wherever the
+    side-view framing allows; where it cannot, the shipped size and
+    the reason are on record in the v9859 report. */
+ world:{
+  laneW:9.14,       // one lane: NHRA average 30 ft (NHRA Pro media guide); sanctioned minimum 25 ft = 7.62 m
+  stripW:18.29,     // whole strip 60 ft incl. 1 ft walls each side -> racing surface 17.68 m (NHRA standard)
+  wallLine:0.76,    // guard wall min height, start line to 1000 ft: 30 in (NHRA rulebook)
+  wallTop:1.07,     // guard wall min height, 1000 ft to shutdown: 42 in (NHRA); top-end trap walls 1.22 m
+  treeH:1.83,       // starting tree overall height 6 ft (PortaTree National Event Tree)
+  treeW:0.46,       // tree 18 in wide at top; lamp column 1.015 m, lamps 0.12 m dia (TAG Heuer HL190)
+  quarter:402.34,   // 1320 ft — DIST_OPTS "4" already exact
+  shutdown:619,     // shutdown beyond the finish: 2030 ft at a typical NHRA strip (Firebird); NHRA range 610-914 m
+  poleH:24.4,       // floodlight mast class 80 ft (Musco sports-lighting submittals; dragstrip competition poles to 27.4 m)
+  riser:0.30,       // grandstand row rise: maker/code range 0.20-0.36 m (GT Grandstands 14 in; FCPS spec 8 in)
+  tread:0.80,       // grandstand row depth: range 0.61-0.91 m (GT Grandstands 36 in; FCPS spec 24 in)
+  note:"world section added v9859; cone/ticket entries untouched"
+ }
 };
 function clsOf(c){ if(!c) return "car"; return c.cls||(c.bike?"bike":(c.kart?"kart":"car")); }
 function profile(c){ return CLASS[clsOf(c)]||CLASS.car; }

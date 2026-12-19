@@ -1710,7 +1710,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
 </div>
 <script src="logo.js?v=6861"></script>
 <script src="cars.js?v=9855"></script>
-<script src="physics.js?v=9856"></script><script src="wheels.js?v=9857"></script><script src="hazardfx.js?v=9857"></script><script src="juice.js?v=9858"></script>
+<script src="physics.js?v=9859"></script><script src="wheels.js?v=9857"></script><script src="hazardfx.js?v=9857"></script><script src="juice.js?v=9858"></script>
 <script src="arcade.js?v=9840"></script>
 <script>
 (function(){
@@ -3244,6 +3244,121 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     } }
    g.globalAlpha=1; cvCrowdPattern.c=c; return c;
   }
+  /* ---- v9859 WORLD ART PASS — baked backdrop & surface layers ----
+     (owner Dec 19: the whole environment takes the scale bible + the
+     femto art language; directive: MAX AUTHENTICITY — real dimensions
+     live in physics.js SCALE_BIBLE.world; deviations are named in the
+     build report, never silently faked.) The scene's static art is
+     painted ONCE per size into tiles and blitted per frame (the
+     pattern the v9853 stand tile proved):
+       - skyline: two tower rows — the far row dimmer at a slower
+         parallax (0.6x against 1.3x) — real depth, not one flat row;
+       - string lights: wires + bulbs carry no time term (the v5757
+         alphas are constants), so they bake whole with no motion lost;
+       - barrier wall: one 2-segment tile (logo board + checker
+         board), stepped concrete shading, weather streaks running off
+         the coping, tire scuffs low on the face — the marks a real
+         wall actually carries;
+       - asphalt: base gradient, lane tints, aggregate speckle and the
+         rubbered-in grooves baked; each lane's groove now carries
+         TWO tire paths (the dark near path at the base line and a
+         fainter far path above it — it is farther from the eye).
+     Still per-frame: stars, tower windows and beacons (they twinkle),
+     the rotating neon turbo, floodlight beams (the v9857 _beamA law),
+     patches and wet streaks (they scroll), cars and effects. */
+  var _skyTileCache={}, _stringCache={}, _wallCache={}, _asphCache={};
+  function _skylineTile(far,H){
+   var key=(far?"far":"near")+H, per=far?260:180;
+   if(_skyTileCache[key]) return _skyTileCache[key];
+   var tws=far?[[6,30,20],[64,20,34],[118,36,26],[176,24,40],[222,28,22]]:[[0,54,34],[60,30,58],[96,44,42],[146,28,24]];
+   var hs=0.8+H/900, maxH=0, i;
+   for(i=0;i<tws.length;i++) maxH=Math.max(maxH,tws[i][2]*hs);
+   var c=document.createElement("canvas"); c.width=per; c.height=Math.ceil(maxH)+3;
+   var x=c.getContext("2d");
+   for(i=0;i<tws.length;i++){ var t=tws[i], th=t[2]*hs, y0=c.height-2-th;
+    var tg=x.createLinearGradient(0,y0,0,c.height);
+    if(far){ tg.addColorStop(0,"rgba(18,15,44,.50)"); tg.addColorStop(1,"rgba(4,7,14,.55)"); }
+    else { tg.addColorStop(0,"rgba(24,20,58,.95)"); tg.addColorStop(1,"rgba(5,10,20,.92)"); }
+    x.fillStyle=tg; x.fillRect(t[0],y0,t[1],th+2);
+    x.fillStyle=far?"rgba(120,90,255,.15)":"rgba(120,90,255,.35)"; x.fillRect(t[0],y0,t[1],1.6);
+    if(far){ x.fillStyle="rgba(255,214,120,.20)"; var rndF=_castRng(900+i*7); /* sparse far windows, baked dim — at that distance the twinkle is gone */
+     for(var wq=0;wq<7;wq++) x.fillRect(t[0]+2+rndF()*(t[1]-4), y0+3+rndF()*(th-6), 1.8, 2.4); }
+   }
+   _skyTileCache[key]=c; return c;
+  }
+  function _bakeStrings(W,H,tallScene,_crowdTop){
+   var key=W+"x"+H+"x"+(tallScene?1:0);
+   if(_stringCache[key]) return _stringCache[key];
+   var top=Math.floor(_crowdTop-H*.085)-15, c=document.createElement("canvas");
+   c.width=Math.max(2,Math.ceil(W)); c.height=Math.max(4,Math.ceil(_crowdTop+10-top));
+   var x=c.getContext("2d"); x.translate(0,-top);
+   x.strokeStyle="rgba(255,210,63,.55)"; x.lineWidth=1;
+   for(var _sl=0;_sl<3;_sl++){ x.beginPath();
+    for(var _sx2=0;_sx2<=W;_sx2+=24){ var _sy2=_crowdTop-H*.085+_sl*7+Math.sin(_sx2/W*Math.PI*3+_sl)*4; _sx2?x.lineTo(_sx2,_sy2):x.moveTo(_sx2,_sy2); }
+    x.stroke();
+    for(var _sb2=8;_sb2<W;_sb2+=24){ var _sby=_crowdTop-H*.085+_sl*7+Math.sin(_sb2/W*Math.PI*3+_sl)*4+3;
+     var _sbc=["255,210,63","255,46,166","55,200,255"][(_sb2/24+_sl)%3|0];
+     var _sbg=x.createRadialGradient(_sb2,_sby,0,_sb2,_sby,7);
+     _sbg.addColorStop(0,"rgba("+_sbc+",.95)"); _sbg.addColorStop(.35,"rgba("+_sbc+",.45)"); _sbg.addColorStop(1,"rgba("+_sbc+",0)");
+     x.fillStyle=_sbg; x.beginPath(); x.arc(_sb2,_sby,7,0,7); x.fill();
+     x.fillStyle="rgba(255,255,255,.9)"; x.beginPath(); x.arc(_sb2,_sby,1.3,0,7); x.fill(); } }
+   var rec={c:c,top:top}; _stringCache[key]=rec; return rec;
+  }
+  function _bakeWallTile(_segW,_bh){
+   var key=_segW+"x"+Math.round(_bh*10)+"x"+(window.SpoolLogo?1:0);
+   if(_wallCache[key]) return _wallCache[key];
+   var c=document.createElement("canvas"); c.width=_segW*2; c.height=Math.max(6,Math.ceil(_bh));
+   var x=c.getContext("2d"), rnd=_castRng(7177);
+   function seg(sx,checker){
+    var cg=x.createLinearGradient(0,0,0,_bh);
+    cg.addColorStop(0,"#8b95a5"); cg.addColorStop(.18,"#6d7686"); cg.addColorStop(.55,"#525b6a"); cg.addColorStop(.8,"#454d5c"); cg.addColorStop(1,"#2c333f");
+    x.fillStyle=cg; x.fillRect(sx,0,_segW,_bh);
+    x.fillStyle="rgba(255,255,255,.05)"; x.fillRect(sx,_bh*.18,_segW,1.2); /* stepped value band — painterly steps over the ramp */
+    x.fillStyle="rgba(0,0,0,.16)"; x.fillRect(sx,_bh*.55,_segW,_bh*.10);
+    for(var st=0;st<5;st++){ var stx=sx+6+rnd()*(_segW-12); /* weather streaks: rain-washed stains running off the coping */
+     var sg2=x.createLinearGradient(0,0,0,_bh); sg2.addColorStop(0,"rgba(18,20,26,.20)"); sg2.addColorStop(1,"rgba(18,20,26,0)");
+     x.fillStyle=sg2; x.fillRect(stx,1.5,1+rnd()*2.2,_bh*(0.35+rnd()*0.4)); }
+    x.strokeStyle="rgba(10,10,12,.32)"; x.lineWidth=Math.max(1,_bh*.07); /* tire scuffs low on the face, where cars brush the wall */
+    for(var sc=0;sc<3;sc++){ x.beginPath(); x.arc(sx+14+rnd()*(_segW-28),_bh*(1.16+rnd()*0.2),_bh*(0.4+rnd()*0.3),Math.PI*1.15,Math.PI*1.65); x.stroke(); }
+    x.fillStyle="rgba(20,24,32,.55)"; x.fillRect(sx,0,2,_bh); x.fillRect(sx+_segW*.5,0,1.4,_bh); /* panel seams */
+    x.fillStyle="rgba(30,36,46,.35)"; x.fillRect(sx+8,_bh*.62,_segW-16,2);
+    x.fillStyle="rgba(225,238,255,.75)"; x.fillRect(sx,0,_segW,2.4); /* coping light line */
+    x.fillStyle="rgba(0,0,0,.6)"; x.fillRect(sx,_bh-3,_segW,3);
+    if(checker){ for(var ck=0;ck<12;ck++) for(var cr=0;cr<2;cr++){ x.fillStyle=(ck+cr)%2?"rgba(223,230,239,.82)":"#10131a"; x.fillRect(sx+10+ck*(_segW-20)/12,_bh*.30+cr*_bh*.20,(_segW-20)/12,_bh*.20); }
+     x.fillStyle="rgba(0,0,0,.20)"; x.fillRect(sx+10,_bh*.30+_bh*.40,_segW-20,2); /* grime line under the board */
+    } else { x.fillStyle="rgba(255,46,166,.9)"; x.fillRect(sx+8,_bh*.78,_segW-16,2.4); /* v4221 pink neon brand barrier, no trackside text */
+     x.fillStyle="rgba(255,46,166,.13)"; x.fillRect(sx+8,_bh*.78+2.4,_segW-16,Math.max(1.5,_bh*.10)); /* the neon's spill on the concrete */
+     if(window.SpoolLogo&&_segW>120){ x.save(); x.textAlign="center"; SpoolLogo.draw(x,sx+_segW/2,_bh*.62,Math.min(15,_bh*.42)); x.restore(); } }
+   }
+   seg(0,false); seg(_segW,true);
+   _wallCache[key]=c; return c;
+  }
+  function _bakeAsphalt(W,H,tallScene,_trackY,_rivBase,_youBase){
+   var key=W+"x"+H+"x"+(tallScene?1:0);
+   if(_asphCache[key]) return _asphCache[key];
+   var hgt=H-_trackY, c=document.createElement("canvas");
+   c.width=Math.max(2,Math.ceil(W)); c.height=Math.max(4,Math.ceil(hgt));
+   var x=c.getContext("2d"), rnd=_castRng(31337), _midY=(_rivBase+_youBase)/2+H*.012;
+   var ag=x.createLinearGradient(0,0,0,hgt); ag.addColorStop(0,"#171e2c"); ag.addColorStop(.4,"#0d1320"); ag.addColorStop(1,"#04060b"); /* v233 darker asphalt, §8.3 values held */
+   x.fillStyle=ag; x.fillRect(0,0,c.width,c.height);
+   x.fillStyle="rgba(70,110,180,.13)"; x.fillRect(0,0,c.width,_midY-_trackY); /* far-lane cool tint */
+   x.fillStyle="rgba(255,46,166,.06)"; x.fillRect(0,_midY-_trackY,c.width,c.height-(_midY-_trackY)); /* v4365 near-lane tint brand pink */
+   for(var sp=0;sp<1100;sp++){ var sa=0.02+rnd()*0.05; /* aggregate speckle — real asphalt reads as stone grain, not a flat wash */
+    x.fillStyle=rnd()<0.72?("rgba(190,205,230,"+sa.toFixed(3)+")"):("rgba(0,0,0,"+(sa*1.3).toFixed(3)+")");
+    x.fillRect(rnd()*c.width,rnd()*c.height,rnd()<0.9?1.1:2,1.1); }
+   [_rivBase,_youBase].forEach(function(_base){ var b=_base-_trackY;
+    var gr=x.createLinearGradient(0,b-16,0,b+14);
+    gr.addColorStop(0,"rgba(0,0,0,0)"); gr.addColorStop(.35,"rgba(2,3,5,.55)"); gr.addColorStop(.62,"rgba(10,12,16,.66)"); gr.addColorStop(.8,"rgba(70,84,104,.14)"); gr.addColorStop(1,"rgba(0,0,0,0)");
+    x.fillStyle=gr; x.fillRect(0,b-16,c.width,30);
+    x.fillStyle="rgba(1,2,4,.50)"; x.fillRect(0,b-8.5,c.width,3.4); /* far tire path — fainter: it is farther from the eye */
+    x.fillStyle="rgba(1,2,4,.88)"; x.fillRect(0,b-1.5,c.width,4.6); /* near tire path — the dark core the rubber builds on */
+    x.fillStyle="rgba(200,220,255,.13)"; x.fillRect(0,b-1,c.width,2); /* glossy center (v233) */
+    x.fillStyle="rgba(0,0,0,.65)"; x.fillRect(0,b+4,c.width,3); });
+   x.strokeStyle="rgba(77,163,255,.55)"; x.lineWidth=1; x.beginPath(); x.moveTo(0,3); x.lineTo(c.width,3); x.stroke(); /* v228 c07 wall-base edge glow */
+   x.fillStyle="rgba(235,240,248,.55)"; x.fillRect(0,3,c.width,2);
+   x.strokeStyle="rgba(255,46,166,.55)"; x.beginPath(); x.moveTo(0,hgt-4); x.lineTo(c.width,hgt-4); x.stroke(); /* near edge brand pink (v4389) */
+   _asphCache[key]=c; return c;
+  }
   function cvSpawn(x,y,vx,vy,life,size,color,grow){
    if(REDUCED&&cvParts.length>40) return;
    if(cvParts.length>((window.innerHeight<600&&window.innerWidth>window.innerHeight)?140:220)) cvParts.shift(); /* v3421 particle cap tightens on short landscape */
@@ -3303,14 +3418,16 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     var _moon=g.createRadialGradient(W*.82,H*.10,2,W*.82,H*.10,34);_moon.addColorStop(0,"rgba(240,246,255,.9)");_moon.addColorStop(.25,"rgba(200,220,255,.35)");_moon.addColorStop(1,"rgba(200,220,255,0)");g.fillStyle=_moon;g.beginPath();g.arc(W*.82,H*.10,34,0,7);g.fill();
     // distant skyline / palms silhouette parallax
     g.fillStyle="rgba(5,10,20,.92)"; var _par1=-((px*1.3)%180); /* v9021 skyline 0.1x track */
-    for(var _bx=_par1-180;_bx<W+180;_bx+=180){var _tw=[[0,54,34],[60,30,58],[96,44,42],[146,28,24]];for(var _ti=0;_ti<4;_ti++){var _tx2=_bx+_tw[_ti][0],_th2=_tw[_ti][2]*(0.8+H/900);var _tg=g.createLinearGradient(0,_crowdTop-_th2,0,_crowdTop+2);_tg.addColorStop(0,"rgba(24,20,58,.95)");_tg.addColorStop(1,"rgba(5,10,20,.92)");g.fillStyle=_tg;g.fillRect(_tx2,_crowdTop-_th2,_tw[_ti][1],_th2+2);g.fillStyle="rgba(120,90,255,.35)";g.fillRect(_tx2,_crowdTop-_th2,_tw[_ti][1],1.6);if(_ti===1){var _bc=g.createRadialGradient(_tx2+15,_crowdTop-_th2-3,0,_tx2+15,_crowdTop-_th2-3,6);_bc.addColorStop(0,"rgba(255,80,90,"+(0.35+0.6*Math.abs(Math.sin(tsec*2.2+_bx)))+")");_bc.addColorStop(1,"rgba(255,80,90,0)");g.fillStyle=_bc;g.beginPath();g.arc(_tx2+15,_crowdTop-_th2-3,6,0,7);g.fill();}}for(var _wn=0;_wn<30;_wn++){var _wx=_bx+3+((_wn*37)%168),_wy=_crowdTop-4-((_wn*23)%52)*(0.8+H/900);g.fillStyle=_wn%5?"rgba(255,214,120,.8)":"rgba(140,220,255,.85)";g.globalAlpha=.3+.65*Math.abs(Math.sin(_wn*3.1+_bx+tsec*.6));g.fillRect(_wx,_wy,2.4,3);}g.globalAlpha=1;} /* v5757 skyline taller lit towers+beacons, night-meet city */
+    var _ntF=_skylineTile(true,H), _par0=-((px*0.6)%260); for(var _fx3=_par0-260;_fx3<W+260;_fx3+=260) g.drawImage(_ntF,_fx3,_crowdTop+2-_ntF.height); /* v9859 far skyline row: dimmer towers, slower parallax (0.6x) — real depth behind the near row */
+    var _ntN=_skylineTile(false,H); for(var _bx=_par1-180;_bx<W+180;_bx+=180) g.drawImage(_ntN,_bx,_crowdTop+2-_ntN.height); /* v9859 near towers BAKED (v5757 geometry verbatim — the per-frame gradient storm is gone) */
+    for(var _bx2=_par1-180;_bx2<W+180;_bx2+=180){var _thB=58*(0.8+H/900);var _bc=g.createRadialGradient(_bx2+75,_crowdTop-_thB-3,0,_bx2+75,_crowdTop-_thB-3,6);_bc.addColorStop(0,"rgba(255,80,90,"+(0.35+0.6*Math.abs(Math.sin(tsec*2.2+_bx2)))+")");_bc.addColorStop(1,"rgba(255,80,90,0)");g.fillStyle=_bc;g.beginPath();g.arc(_bx2+75,_crowdTop-_thB-3,6,0,7);g.fill();for(var _wn=0;_wn<30;_wn++){var _wx=_bx2+3+((_wn*37)%168),_wy=_crowdTop-4-((_wn*23)%52)*(0.8+H/900);g.fillStyle=_wn%5?"rgba(255,214,120,.8)":"rgba(140,220,255,.85)";g.globalAlpha=.3+.65*Math.abs(Math.sin(_wn*3.1+_bx2+tsec*.6));g.fillRect(_wx,_wy,2.4,3);}g.globalAlpha=1;} /* windows + tower beacon still twinkle per frame over the baked towers (same v5757 math) */
     /* v4221 night-meet neon turbo sign + string lights (ultimate target) */
     {var _nx=W*.075,_ny=_barY-H*.052,_nr=Math.max(10,H*.034); /* v5637 neon turbo left skyline, clear of Lane 2 plate/MPH */g.save();var _nhg=g.createRadialGradient(_nx,_ny,1,_nx,_ny,_nr*2.1);_nhg.addColorStop(0,"rgba(255,46,166,.28)");_nhg.addColorStop(.55,"rgba(55,200,255,.14)");_nhg.addColorStop(1,"rgba(55,200,255,0)");g.fillStyle=_nhg;g.beginPath();g.arc(_nx,_ny,_nr*2.1,0,7);g.fill(); /* v4389 neon sign halo radial */g.strokeStyle="rgba(55,200,255,.95)";g.lineWidth=2.2;g.beginPath();g.arc(_nx,_ny,_nr,0,7);g.stroke();g.strokeStyle="rgba(255,46,166,.95)";g.beginPath();g.arc(_nx,_ny,_nr*.62,0,7);g.stroke();for(var _tb=0;_tb<6;_tb++){var _ta=_tb*Math.PI/3+tsec*.8;g.strokeStyle="rgba(210,238,255,.9)";g.lineWidth=1.6;g.beginPath();g.moveTo(_nx+Math.cos(_ta)*_nr*.18,_ny+Math.sin(_ta)*_nr*.18);g.lineTo(_nx+Math.cos(_ta+.7)*_nr*.58,_ny+Math.sin(_ta+.7)*_nr*.58);g.stroke();}
-     g.strokeStyle="rgba(255,210,63,.55)";g.lineWidth=1;for(var _sl=0;_sl<3;_sl++){g.beginPath();for(var _sx2=0;_sx2<=W;_sx2+=24){var _sy2=_crowdTop-H*.085+_sl*7+Math.sin(_sx2/W*Math.PI*3+_sl)*4;_sx2?g.lineTo(_sx2,_sy2):g.moveTo(_sx2,_sy2);}g.stroke();for(var _sb2=8;_sb2<W;_sb2+=24){var _sby=_crowdTop-H*.085+_sl*7+Math.sin(_sb2/W*Math.PI*3+_sl)*4+3;var _sbc=["255,210,63","255,46,166","55,200,255"][(_sb2/24+_sl)%3|0],_sbg=g.createRadialGradient(_sb2,_sby,0,_sb2,_sby,7);_sbg.addColorStop(0,"rgba("+_sbc+",.95)");_sbg.addColorStop(.35,"rgba("+_sbc+",.45)");_sbg.addColorStop(1,"rgba("+_sbc+",0)");g.fillStyle=_sbg;g.beginPath();g.arc(_sb2,_sby,7,0,7);g.fill();g.fillStyle="rgba(255,255,255,.9)";g.beginPath();g.arc(_sb2,_sby,1.3,0,7);g.fill(); /* v5757 string bulbs denser+hot core */}}g.restore();}
+     var _strB=_bakeStrings(W,H,tallScene,_crowdTop); g.drawImage(_strB.c,0,_strB.top); /* v9859 string lights BAKED: wires + bulbs carry no time term (v5757 alphas are constants), so the bake loses no motion and kills ~65 radial gradients a frame */ g.restore();}
     // grandstand crowd full width
     _drawCastCrowd(g,W,H,tallScene,_crowdTop,_barY,_trackY,px); /* v9853 GRANDSTAND REWORK: pre-rendered tiers + silhouette mass + half-scale cast (see crowd section) — before fence lines / phone lights / floodlight cones wash over the stands */
-    g.fillStyle="rgba(8,12,20,.95)";g.fillRect(0,_crowdTop-6,W,6); /* stand roof edge: the clean backdrop line under the HUD */ /* v9852 the cast stands in the crowd as full bodies (true scale, seeded per race, KONG excluded, Keeper rationed) — after the tier shading so they read in front of the stands' rows, before fence lines / phone lights / floodlight cones wash over them */
-    g.strokeStyle="rgba(195,212,232,.16)";g.lineWidth=1;for(var _fn=0;_fn<3;_fn++){g.beginPath();g.moveTo(0,_barY-4-_fn*7);g.lineTo(W,_barY-4-_fn*7);g.stroke();}
+    var _fasc=g.createLinearGradient(0,_crowdTop-7,0,_crowdTop+1);_fasc.addColorStop(0,"#1a2438");_fasc.addColorStop(.45,"#0d1322");_fasc.addColorStop(1,"#04060c");g.fillStyle=_fasc;g.fillRect(0,_crowdTop-7,W,8);g.fillStyle="rgba(205,225,250,.42)";g.fillRect(0,_crowdTop-7,W,1.6);g.fillStyle="rgba(245,184,65,.32)";g.fillRect(0,_crowdTop-2.2,W,1);g.fillStyle="rgba(0,0,0,.5)";g.fillRect(0,_crowdTop,W,1.6); /* v9859 stand fascia: lit top face, stepped steel face, gold pinstripe, shadow line — the tile-A fascia language at full width (was a flat 6px bar, v9852). Draw order unchanged: after the cast layer, before fence lines / phone lights / floodlight cones wash over the stands */
+    g.strokeStyle="rgba(195,212,232,.16)";g.lineWidth=1;for(var _fn=0;_fn<3;_fn++){g.beginPath();g.moveTo(0,_barY-4-_fn*7);g.lineTo(W,_barY-4-_fn*7);g.stroke();}g.fillStyle="rgba(195,212,232,.13)";for(var _fp=40;_fp<W;_fp+=92)g.fillRect(_fp,_barY-18,1.6,18); /* v9859 fence posts: the spectator fence gets its structure — posts at ~3 m spacing at the stand plane (real chain-link post spacing 2.4-3.0 m) */
     /* v4053 top banner deleted: lane plates own the top, nothing to overlap */
     /* v9857: crowd excitement is a race factor — phones and light sticks
        still twinkle on their own phases, but brightness and wave
@@ -3326,25 +3443,23 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
        .10 alpha at every speed, every race. */
     var _beamA=Math.min(1.15,0.62+0.5*Math.max((window.__fxYou&&window.__fxYou.smoke)||0,(window.__fxRiv&&window.__fxRiv.smoke)||0)+0.18*Math.min(1,mph/220));
     var _par2=-((px*7)%340);
-    for(var _fx=_par2-340;_fx<W+340;_fx+=340){var _fy=_crowdTop-H*.10;g.strokeStyle="#46536d";g.lineWidth=3;g.beginPath();g.moveTo(_fx,_barY);g.lineTo(_fx,_fy);g.stroke();
-     var _cone=g.createLinearGradient(_fx,_fy,_fx+90,H);_cone.addColorStop(0,"rgba(255,244,205,"+(0.10*_beamA).toFixed(3)+")");_cone.addColorStop(1,"rgba(255,244,205,0)");g.fillStyle=_cone;g.beginPath();g.moveTo(_fx-14,_fy);g.lineTo(_fx+14,_fy);g.lineTo(_fx+150,H);g.lineTo(_fx-70,H);g.closePath();g.fill();
+    var _beamSlice=function(_fx,_fy,t0,t1,a){var y0=_fy+(H-_fy)*t0,y1=_fy+(H-_fy)*t1;g.fillStyle="rgba(255,244,205,"+a.toFixed(3)+")";g.beginPath();g.moveTo(_fx-14-56*t0,y0);g.lineTo(_fx+14+136*t0,y0);g.lineTo(_fx+14+136*t1,y1);g.lineTo(_fx-14-56*t1,y1);g.closePath();g.fill();}; /* v9859 stepped beam slices (same quad the v228 cone drew, cut in three) */
+    for(var _fx=_par2-340;_fx<W+340;_fx+=340){var _fy=_crowdTop-H*.10;g.strokeStyle="#232f47";g.lineWidth=4.6;g.beginPath();g.moveTo(_fx+1.2,_barY);g.lineTo(_fx+1.2,_fy);g.stroke();g.strokeStyle="#5a6c8c";g.lineWidth=1.8;g.beginPath();g.moveTo(_fx-1.2,_barY);g.lineTo(_fx-1.2,_fy);g.stroke(); /* v9859 mast: shadow chord + lit chord — a tapered pole, not a 3px line */
+     g.fillStyle="#141a28";g.fillRect(_fx-14,_fy-6,28,12);g.fillStyle="rgba(205,225,250,.35)";g.fillRect(_fx-14,_fy-6,28,1.2);g.strokeStyle="#2b3852";g.lineWidth=2;g.beginPath();g.moveTo(_fx-17,_fy-6);g.lineTo(_fx+17,_fy-6);g.stroke(); /* head housing + crossarm behind the lens grid */
+     _beamSlice(_fx,_fy,0,.34,0.10*_beamA);_beamSlice(_fx,_fy,.34,.67,0.055*_beamA);_beamSlice(_fx,_fy,.67,1,0.026*_beamA); /* v9859: the beam falls in painterly steps instead of one smooth ramp — the falloff LAW (_beamA, v9857 effects) is untouched */
      var _flg=g.createRadialGradient(_fx,_fy,1,_fx,_fy,30);_flg.addColorStop(0,"rgba(255,248,226,"+(0.85*Math.min(1,0.7+0.3*_beamA)).toFixed(3)+")");_flg.addColorStop(.35,"rgba(255,244,205,.28)");_flg.addColorStop(1,"rgba(255,244,205,0)");g.fillStyle=_flg;g.beginPath();g.arc(_fx,_fy,30,0,7);g.fill();for(var _r=0;_r<2;_r++)for(var _c=0;_c<4;_c++){var _lx=_fx-10.5+_c*7,_ly=_fy-3+_r*6,_lg2=g.createRadialGradient(_lx-1,_ly-1,.5,_lx,_ly,3.4);_lg2.addColorStop(0,"#fffdf4");_lg2.addColorStop(.6,"#fff2c8");_lg2.addColorStop(1,"rgba(255,220,140,.15)");g.fillStyle=_lg2;g.beginPath();g.arc(_lx,_ly,3.4,0,7);g.fill();} /* v4365 floodlight lens radial halo alpha 0 edge, no hard rects */ var _fls=g.createLinearGradient(_fx-38,_fy,_fx+38,_fy);_fls.addColorStop(0,"rgba(255,244,205,0)");_fls.addColorStop(.5,"rgba(255,244,205,.30)");_fls.addColorStop(1,"rgba(255,244,205,0)");g.strokeStyle=_fls;g.lineWidth=1.4;g.beginPath();g.moveTo(_fx-38,_fy);g.lineTo(_fx+38,_fy);g.stroke();} /* v228 c04 flood flare */
     // barrier wall boards scrolling: checker / twin-turbo logo
     var _bh=_trackY-_barY, _segW=tallScene?150:190, _off=-((px*11)%(_segW*2));
-    for(var _sx=_off-_segW*2,_i=0;_sx<W+_segW;_sx+=_segW,_i++){
-     var _cg=g.createLinearGradient(0,_barY,0,_trackY);_cg.addColorStop(0,"#8b95a5");_cg.addColorStop(.18,"#6d7686");_cg.addColorStop(.8,"#454d5c");_cg.addColorStop(1,"#2c333f");g.fillStyle=_cg;g.fillRect(_sx,_barY,_segW,_bh);g.fillStyle="rgba(20,24,32,.55)";g.fillRect(_sx,_barY,2,_bh);g.fillRect(_sx+_segW*.5,_barY,1.4,_bh);g.fillStyle="rgba(30,36,46,.35)";g.fillRect(_sx+8,_barY+_bh*.62,_segW-16,2); /* v233 concrete wall + seams */
-     g.fillStyle="rgba(225,238,255,.75)";g.fillRect(_sx,_barY,_segW,2.4);g.fillStyle="rgba(0,0,0,.6)";g.fillRect(_sx,_trackY-3,_segW,3);
-     if(_i%2){for(var _ck=0;_ck<12;_ck++)for(var _cr=0;_cr<2;_cr++){g.fillStyle=(_ck+_cr)%2?"rgba(223,230,239,.82)":"#10131a";g.fillRect(_sx+10+_ck*(_segW-20)/12,_barY+_bh*.30+_cr*_bh*.20,(_segW-20)/12,_bh*.20);}} /* v227 barrier low */
-     else{g.fillStyle="rgba(255,46,166,.9)";g.fillRect(_sx+8,_barY+_bh*.78,_segW-16,2.4);if(window.SpoolLogo&&_segW>120){g.save();g.textAlign="center";SpoolLogo.draw(g,_sx+_segW/2,_barY+_bh*.62,Math.min(15,_bh*.42));g.restore();}} /* v4221 pink neon brand barrier, no trackside text */
-    }
+    var _wtile=_bakeWallTile(_segW,_bh); /* v9859: the wall is BAKED — one 2-segment tile (logo board + checker board), stepped concrete, weather streaks, tire scuffs; parity matches the old _i%2 alternation (tile segment 0 = logo board) */
+    for(var _sx=_off-_segW*2;_sx<W+_segW;_sx+=_segW*2) g.drawImage(_wtile,_sx,_barY);
     // asphalt two lanes
-    var _as=g.createLinearGradient(0,_trackY,0,H);_as.addColorStop(0,"#171e2c");_as.addColorStop(.4,"#0d1320");_as.addColorStop(1,"#04060b"); /* v233 darker asphalt */g.fillStyle=_as;g.fillRect(0,_trackY,W,H-_trackY);
     var _rivBase=H*(tallScene?0.575:0.610), _youBase=H*(tallScene?0.83:0.888), _midY=(_rivBase+_youBase)/2+H*.012; /* v227 lanes spread; v9847 wider spread (0.24H -> 0.278H landscape, tall compressed) so a sports car's height fits inside the lane separation instead of crossing the other car (owner Dec 18) */
-    g.fillStyle="rgba(70,110,180,.13)";g.fillRect(0,_trackY,W,_midY-_trackY);g.fillStyle="rgba(255,46,166,.06)";g.fillRect(0,_midY,W,H-_midY); /* v4365 near-lane tint brand pink */
-    /* v228 c06 asphalt patches + wet streaks */ var _po=-((px*13)%260);for(var _pxx=_po-260;_pxx<W+260;_pxx+=260){g.fillStyle="rgba(0,0,0,.20)";g.beginPath();g.ellipse(_pxx+90,_trackY+(H-_trackY)*.42,74,9,0,0,7);g.fill();g.fillStyle="rgba(170,210,255,.07)";g.fillRect(_pxx+30,_trackY+8,3,H-_trackY-16);g.fillRect(_pxx+180,_trackY+8,2,H-_trackY-16);}
+    g.drawImage(_bakeAsphalt(W,H,tallScene,_trackY,_rivBase,_youBase),0,_trackY); /* v9859 ASPHALT BAKE blit: base gradient, lane tints, aggregate speckle, twin-path rubber grooves and the edge lines are painted once per size (see _bakeAsphalt) */
+    /* v9859: lane tints live in the asphalt bake (same v4365 values) */
+    /* v228 c06 asphalt patches + wet streaks */ var _po=-((px*13)%260);for(var _pxx=_po-260;_pxx<W+260;_pxx+=260){var _pgy=_trackY+(H-_trackY)*.42,_pg2=g.createRadialGradient(_pxx+90,_pgy,4,_pxx+90,_pgy,74);_pg2.addColorStop(0,"rgba(0,0,0,.20)");_pg2.addColorStop(.7,"rgba(0,0,0,.12)");_pg2.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=_pg2;g.beginPath();g.ellipse(_pxx+90,_pgy,74,9,0,0,7);g.fill();g.fillStyle="rgba(170,210,255,.07)";g.fillRect(_pxx+30,_trackY+8,3,H-_trackY-16);g.fillRect(_pxx+180,_trackY+8,2,H-_trackY-16);} /* v9859: patch edges feathered with a radial falloff — real wear has no hard ellipse edge */
     /* v5757 wet asphalt: neon reflection streaks + puddle sheen, background only */
     if(!document.body.classList.contains("lowfx")){var _wo=-((px*13)%300);for(var _wx2=_wo-300;_wx2<W+300;_wx2+=300){[["255,46,166",36],["55,200,255",150],["255,210,63",238]].forEach(function(_nc){var _ng2=g.createLinearGradient(0,_trackY,0,H);_ng2.addColorStop(0,"rgba("+_nc[0]+","+((0.30*(0.7+0.3*_beamA)).toFixed(3))+")") /* v8997 wet magenta/cyan/amber reflections stronger */ /* v9857: wet sheen follows the floodlight beam factor (darkness x airborne), not a fixed alpha */;_ng2.addColorStop(1,"rgba("+_nc[0]+",0)");g.fillStyle=_ng2;g.fillRect(_wx2+_nc[1],_trackY+4,5,H-_trackY-8);g.fillStyle="rgba("+_nc[0]+",.10)";g.fillRect(_wx2+_nc[1]-4,_trackY+4,13,(H-_trackY)*.7);});g.fillStyle="rgba(150,200,255,.13)";g.beginPath();g.ellipse(_wx2+105,_trackY+(H-_trackY)*.55,86,8,0,0,7);g.fill();g.beginPath();g.ellipse(_wx2+225,_trackY+(H-_trackY)*.82,64,7,0,0,7);g.fill();}}
-    /* v228 c07 lane edge glow */ g.strokeStyle="rgba(77,163,255,.55)"; /* v3421 lane glow no shadowBlur */g.beginPath();g.moveTo(0,_trackY+3);g.lineTo(W,_trackY+3);g.stroke();g.strokeStyle="rgba(255,46,166,.55)";g.beginPath();g.moveTo(0,H-4); /* v4389 near edge brand pink, was orange */g.lineTo(W,H-4);g.stroke();g.shadowBlur=0; /* v4053 crew strip dressing: rival accent underglow row + marquee edge, no shadowBlur */ try{var _ca=window.__crewAccent; /* cached, no per-frame style read */if(_ca){g.globalAlpha=.85;g.strokeStyle=_ca;g.lineWidth=2.4;g.beginPath();g.moveTo(0,_midY);g.lineTo(W,_midY);g.stroke();g.globalAlpha=.35;g.lineWidth=6;g.beginPath();g.moveTo(0,_barY-2);g.lineTo(W,_barY-2);g.stroke();g.globalAlpha=1;g.lineWidth=1;}}catch(e){}
+        /* v9859: lane edge glows live in the asphalt bake */ g.shadowBlur=0; /* v4053 crew strip dressing: rival accent underglow row + marquee edge, no shadowBlur */ try{var _ca=window.__crewAccent; /* cached, no per-frame style read */if(_ca){g.globalAlpha=.85;g.strokeStyle=_ca;g.lineWidth=2.4;g.beginPath();g.moveTo(0,_midY);g.lineTo(W,_midY);g.stroke();g.globalAlpha=.35;g.lineWidth=6;g.beginPath();g.moveTo(0,_barY-2);g.lineTo(W,_barY-2);g.stroke();g.globalAlpha=1;g.lineWidth=1;}}catch(e){}
     /* v6669 car rects: speed/lane lines never cross cars or show through
        punched wheel discs (owner laptop photos: lines through Supra) */
     var _carRects=(function(){var _bw3=tallScene?Math.min(W*.60,300):Math.min(W*.40,380,H*1.02),_ycx=W*(tallScene?0.44:0.36),_gs=Math.max(6,Math.min(12,W/72)); /* v9847 width also capped by stage height: on short-wide screens W balloons while lane separation is H-bound, which guaranteed car-on-car overlap */
@@ -3359,9 +3474,9 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
       _segs=_out;});
      _segs.forEach(function(_s){if(_s[1]-_s[0]<3)return;g.beginPath();g.moveTo(_s[0],_y);g.lineTo(_s[1],_y);g.stroke();});}
     // rubber strips + lane lines + dashes scrolling
-    [_rivBase,_youBase].forEach(function(_base){var _gr=g.createLinearGradient(0,_base-16,0,_base+14);_gr.addColorStop(0,"rgba(0,0,0,0)");_gr.addColorStop(.35,"rgba(2,3,5,.78)");_gr.addColorStop(.62,"rgba(10,12,16,.92)");_gr.addColorStop(.8,"rgba(70,84,104,.20)");_gr.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=_gr;g.fillRect(0,_base-16,W,30);g.fillStyle="rgba(200,220,255,.13)";g.fillRect(0,_base-1,W,2);g.fillStyle="rgba(0,0,0,.65)";g.fillRect(0,_base+4,W,3);}); /* v233 rubber groove, glossy center */
+    /* v9859: rubber grooves live in the asphalt bake — now with TWO tire paths per lane (dark near path, fainter far path) */
     g.strokeStyle="rgba(245,197,66,.85)";g.lineWidth=2.6;_lineClearOfCars(_midY+1.3,0,W); /* v6669 lane line breaks around cars */
-    g.fillStyle="rgba(235,240,248,.55)";g.fillRect(0,_trackY+3,W,2);
+    /* v9859: the wall-base white line lives in the asphalt bake */
     var _dashOff=-((px*13)%92);g.fillStyle="rgba(235,240,248,.70)";
     var _fzCx=W*(tallScene?0.44:0.36),_fzW=tallScene?Math.min(W*.60,300):Math.min(W*.40,380,H*1.02),_fzGap=Math.max(6,Math.min(12,W/72)),_fzRiv=_fzCx+Math.max(-W*.52,Math.min(W*.58,(rx-px)*_fzGap)); /* v4293 flame zones: mask lane dash under flame, never drawn through it */
     function _dashClear(_x,_w,_cx){return _x+_w<_cx-_fzW*1.02||_x>_cx-_fzW*0.30;} /* v4293 dash masked near flame */
@@ -3430,11 +3545,12 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      g.font="900 11px system-ui,sans-serif";g.textAlign="center";var _lab=_sp[1],_tw=g.measureText(_lab).width+16,_lx=Math.max(_tw/2+4,Math.min(W-_tw/2-4,_x));if(Math.abs(_lx-W*.67)<_tw/2+26)_lx=W*.67-_tw/2-26; /* v229 split label clear of tree */
      g.fillStyle="rgba(8,11,18,.52)";g.strokeStyle="rgba(255,46,166,.55)"; /* v4485 split label slim translucent, nothing blocks far lane */g.lineWidth=1;g.beginPath();g.rect(_lx-_tw/2,_trackY+3,_tw,14);g.fill();g.stroke();g.fillStyle="rgba(255,210,63,.92)";g.fillText(_lab,_lx,_trackY+14); /* v227 split labels clamped */g.textAlign="left";});
     var _finX=_worldX(DIST);
-    if(_finX<W+40){var _sdX=Math.max(_finX+16,0);var _sd=g.createLinearGradient(_sdX,0,W,0);_sd.addColorStop(0,"rgba(120,128,140,.30)");_sd.addColorStop(1,"rgba(150,138,110,.38)");g.fillStyle=_sd;g.fillRect(_sdX,_trackY,W-_sdX,H-_trackY);g.fillStyle="rgba(255,210,63,.9)";g.font="900 11px system-ui,sans-serif";g.textAlign="left";if(W-_sdX>92)g.fillText("SHUTDOWN →",_sdX+10,_trackY+20);for(var _sdc=0;_sdc<5;_sdc++){var _scx=_sdX+24+_sdc*64;if(_scx>W-14)break;_drawCone(_scx+6,_trackY+34); /* v9856 shutdown cones: the same femto draw as the lane row (was v4437 12px triangles) */}} /* v233 shutdown area */
+    if(_finX<W+40){var _sdX=Math.max(_finX+16,0);var _sd=g.createLinearGradient(_sdX,0,W,0);_sd.addColorStop(0,"rgba(120,128,140,.30)");_sd.addColorStop(1,"rgba(150,138,110,.38)");g.fillStyle=_sd;g.fillRect(_sdX,_trackY,W-_sdX,H-_trackY);
+     if(W-_sdX>220){g.fillStyle="rgba(168,142,96,.16)";g.fillRect(Math.max(_sdX,W-150),_trackY,Math.min(150,W-_sdX),H-_trackY);g.strokeStyle="rgba(150,160,175,.5)";g.lineWidth=2.4;g.beginPath();g.moveTo(W-60,H);g.lineTo(W-66,_trackY+16);g.moveTo(W-22,H);g.lineTo(W-28,_trackY+16);g.stroke();g.strokeStyle="rgba(170,180,195,.13)";g.lineWidth=1;for(var _nl=0;_nl<4;_nl++){var _ny2=_trackY+24+_nl*Math.max(6,(H-_trackY-34)/3),_lx9=W-66+(_ny2-_trackY-16)*0.04,_rx9=W-28+(_ny2-_trackY-16)*0.04;g.beginPath();g.moveTo(_lx9,_ny2);g.lineTo(_rx9,_ny2);g.stroke();}} /* v9859 top end: sand-trap tint + catch-net posts and net — a real shutdown ends in a trap and nets (Indy top-end system: 240 ft trap, nets at 190/215 ft) */g.fillStyle="rgba(255,210,63,.9)";g.font="900 11px system-ui,sans-serif";g.textAlign="left";if(W-_sdX>92)g.fillText("SHUTDOWN →",_sdX+10,_trackY+20);for(var _sdc=0;_sdc<5;_sdc++){var _scx=_sdX+24+_sdc*64;if(_scx>W-14)break;_drawCone(_scx+6,_trackY+34); /* v9856 shutdown cones: the same femto draw as the lane row (was v4437 12px triangles) */}} /* v233 shutdown area */
     if(_finX>-40&&_finX<W+40){for(var _fc=0;_fc<2;_fc++)for(var _fr=0;_fr<10;_fr++){g.fillStyle=(_fc+_fr)%2?"#e8ecf1":"#14161c";g.fillRect(_finX+_fc*8,_trackY+_fr*(H-_trackY)/10,8,(H-_trackY)/10);}
      // finish gantry
-     g.fillStyle="#2b3852";g.fillRect(_finX-4,_crowdTop-8,7,_trackY-_crowdTop+8);g.fillRect(_finX+52,_crowdTop-8,7,_trackY-_crowdTop+8);
-     var _fsg=g.createLinearGradient(_finX-34,_crowdTop-38,_finX+92,_crowdTop-8);_fsg.addColorStop(0,"rgba(20,8,34,.62)");_fsg.addColorStop(.55,"rgba(8,11,18,.62)");_fsg.addColorStop(1,"rgba(34,6,28,.62)") /* v4581 finish sign translucent */;g.fillStyle=_fsg;g.fillRect(_finX-34,_crowdTop-38,126,30);g.strokeStyle="rgba(255,46,166,.95)";g.lineWidth=1.6;g.strokeRect(_finX-34,_crowdTop-38,126,30); /* v4437 finish sign brand neon gradient */
+     for(var _gp=0;_gp<2;_gp++){var _gx=_gp?_finX+52:_finX-4;g.fillStyle="#1c2637";g.fillRect(_gx+3,_crowdTop-8,3.4,_trackY-_crowdTop+8);g.fillStyle="#3d4f6e";g.fillRect(_gx,_crowdTop-8,3.4,_trackY-_crowdTop+8);g.strokeStyle="rgba(120,140,170,.4)";g.lineWidth=1.1;g.beginPath();for(var _gd=0;_gd<4;_gd++){var _gy0=_crowdTop-4+_gd*((_trackY-_crowdTop)/4);g.moveTo(_gx,_gy0+((_trackY-_crowdTop)/4));g.lineTo(_gx+6.4,_gy0);}g.stroke();} /* v9859 gantry posts: twin-chord truss with diagonals (real sign steel), not flat slabs */
+     var _fsg=g.createLinearGradient(_finX-34,_crowdTop-38,_finX+92,_crowdTop-8);_fsg.addColorStop(0,"rgba(20,8,34,.62)");_fsg.addColorStop(.55,"rgba(8,11,18,.62)");_fsg.addColorStop(1,"rgba(34,6,28,.62)") /* v4581 finish sign translucent */;g.fillStyle="#0d1322";g.fillRect(_finX-36,_crowdTop-40,130,34);g.fillStyle=_fsg;g.fillRect(_finX-34,_crowdTop-38,126,30);g.strokeStyle="#46536d";g.lineWidth=2;g.strokeRect(_finX-36,_crowdTop-40,130,34);g.strokeStyle="rgba(255,46,166,.95)";g.lineWidth=1.4;g.strokeRect(_finX-32.5,_crowdTop-36.5,123,27);g.fillStyle="rgba(255,214,120,.85)";g.beginPath();g.arc(_finX-28,_crowdTop-13,1.6,0,7);g.fill();g.beginPath();g.arc(_finX+86,_crowdTop-13,1.6,0,7);g.fill(); /* v9859 framed sign: steel frame + panel inset + the neon as a lit tube INSIDE the frame + amber corner marker lamps (real sign construction) */
      if(window.SpoolLogo){g.save();g.textAlign="center";SpoolLogo.draw(g,_finX+29,_crowdTop-17,17);g.restore();}}
     var _startX=_worldX(0);
     if(_startX>-60&&_startX<W+60){g.fillStyle="rgba(255,255,255,.92)";g.fillRect(_startX,_trackY,4,H-_trackY);g.fillStyle="#37d67a";g.fillRect(_startX-2,_trackY,8,5);} /* v5949 START line only, label never over cars */
