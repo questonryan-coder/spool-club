@@ -155,9 +155,9 @@ var css6=[
 ".hub-crew{width:100%;max-width:560px;cursor:pointer;touch-action:manipulation}",
 ".hub-crew-banner{display:inline-block;background:linear-gradient(90deg,#ff1e8a,#ff5eae);color:#141414;font-weight:900;font-style:italic;letter-spacing:.1em;font-size:12.5px;padding:3px 18px;clip-path:polygon(4% 0,96% 0,100% 50%,96% 100%,4% 100%,0 50%);margin-bottom:6px}",
 ".hub-crew-cards{display:flex;gap:7px;justify-content:center}",
-".hub-cc{position:relative;flex:1;max-width:172px;border:2.5px solid var(--cc);border-radius:10px;overflow:hidden;box-shadow:0 0 13px var(--cc);background:#0b0e17}",
-".hub-cc img{width:100%;height:104px;object-fit:cover;object-position:top;display:block}",
-".hub-cc-name{position:absolute;left:0;right:0;bottom:0;padding:9px 6px 4px;background:linear-gradient(180deg,transparent,rgba(3,4,9,.88) 55%);text-align:left;line-height:1}",
+".hub-cc{position:relative;flex:1;max-width:172px;display:flex;align-items:stretch;gap:8px;padding:5px;box-sizing:border-box;border:2.5px solid var(--cc);border-radius:10px;overflow:hidden;box-shadow:0 0 13px var(--cc);background:#0b0e17} /* v9851 founder-pattern card: portrait thumb + name beside it, never over the face (owner Dec 18: Mia/Dex/Ricky were cover-cropped into a landscape frame — faces cut, names across them; Queston's founder card is the standard) */",
+".hub-cc img{width:62px;height:92px;object-fit:cover;object-position:top;border-radius:6px;flex:none;display:block}",
+".hub-cc-name{position:static;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:0;background:none;text-align:left;line-height:1}",
 ".hub-cc-name b{display:block;font-size:19px;font-style:italic;letter-spacing:.02em;text-shadow:0 2px 0 #000}",
 ".hub-cc-name span{display:block;font-size:9.5px;font-weight:800;color:#fff;letter-spacing:.06em;margin-top:1px}",
 ".hub-crew:active .hub-cc{transform:scale(.985)}",
@@ -168,7 +168,8 @@ var css6=[
 ".hub-founder-plate span{display:block;font-size:9.5px;font-weight:800;color:#fff;letter-spacing:.06em;margin-top:1px}",
 ".hub-founder-tag{flex:none;background:linear-gradient(90deg,#f5b841,#ffe9a8);color:#141414;font-size:8.5px;font-weight:900;font-style:italic;letter-spacing:.08em;padding:2px 7px;border-radius:6px;box-shadow:0 1px 0 #000}",
 "@media(orientation:landscape) and (max-height:520px){.hub-founder{margin-top:4px;padding:3px 7px 3px 3px}.hub-founder img{width:30px;height:34px}.hub-founder-plate b{font-size:14px}}",
-"@media(orientation:landscape) and (max-height:520px){.hub-crew{max-width:640px}.hub-crew-banner{font-size:11px;padding:2px 14px;margin-bottom:4px}.hub-cc img{height:52px;object-position:center 18%}.hub-cc-name b{font-size:14px}.hub-cc-name span{font-size:8px}}"
+"@media(orientation:landscape) and (max-height:520px){.hub-crew{max-width:640px}.hub-crew-banner{font-size:11px;padding:2px 14px;margin-bottom:4px}.hub-cc{padding:3px;gap:6px}.hub-cc img{width:44px;height:52px}.hub-cc-name b{font-size:14px}.hub-cc-name span{font-size:8px}}",
+"@media(max-width:640px){.hub-crew-cards{flex-direction:column}.hub-cc{gap:8px;padding:5px;max-width:none;width:100%}.hub-cc img{width:56px;height:72px}.hub-cc-name b{font-size:19px}.hub-cc-name span{font-size:9.5px}}" /* v9851 narrow screens stack the crew as full-width founder-pattern strips — a three-across row leaves only ~11px for each name at phone width */
 ].join("\n");
 var st6=document.createElement("style");st6.id="fit-css-6";st6.textContent=css6;document.head.appendChild(st6);
 document.addEventListener("click",function(e){

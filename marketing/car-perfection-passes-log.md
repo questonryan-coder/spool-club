@@ -902,3 +902,104 @@ Pages deploy lag; second sweep all-OK, SW cache spoolclub-v9849 live).
   screen can name all five machines before reading a single word, and
   the twins are two different vehicles that happen to share a class,
   not one body wearing two colors.
+
+## PASS 18 — v9851: CAST IN THE CROWD + crew portrait reframe + announcer descent (Dec 18, 2026, late night — owner directives 23:06 / 23:11 / 23:24 / 23:44 MST; the PASS 17 / v9850 entry is recorded separately, per owner scope)
+
+CAST IN THE CROWD (owner 23:06: "make all of the characters to scale and
+then spread them out in the crowd — all except KONG"). Before: the
+grandstand was cvCrowdPattern only — a 360x88 tile of anonymous heads in
+5 rows, tier shading, phone lights, floodlight poles; no named person
+anywhere on the strip. Now CAST_CROWD (index.html drawScene) stands the
+six human cast members in that crowd at TRUE scale, derived from the
+cars' own scale law: near plane _baseW logical px per 4.6 m of car, the
+lane planes' linear perspective (0.93 at _rivBase, 1.00 at _youBase)
+evaluated at each crowd ground line — fence row (ground _trackY) persp
+~0.886, stand row (ground _barY) persp ~0.871, so at the 208u reference
+a person-meter is ~40.1u at the fence. Crowns sit at groundY −
+stature*uM (Queston 1.83m → 73.3u, Ricky 1.80 → 72.1, Zeke 1.78 → 71.3,
+Dex 1.76 → 70.5, Nealon 1.73 → 69.3, Mia 1.68 → 67.3 — against Crush
+King's 235.1u wide × 145.8u tall at the same reference). Art: the game's
+EXISTING crew portraits, isnet-matted into art/crew-crowd/*.webp
+(diag/make-crowd-cast-v9851.py, house clean()) — no new likenesses drawn.
+The portraits are busts, so each figure fills the top bust fraction of
+its stature (0.36–0.58 per portrait) and fades into the crowd mass
+exactly where a grandstand eats a person; figures are pre-graded once
+(night veil 0.30 fence / 0.46 stand + bottom fade — no per-frame
+filters), drawn after the tier shading and before fence lines / phone
+lights / floodlight cones wash over them, and scroll at the crowd
+tile's own 5.2 u-per-meter rate. Spread (landscape fx / portrait fxp):
+Nealon .06/.08 stand row, Mia .26/.20 fence, Dex .36/.32 stand,
+Queston .46/.64 fence, Zeke .60/.77 stand, Ricky .89/.89 fence — mixed
+rows, no line-up, no cluster. KONG is excluded in any form (diag-
+asserted against the CAST_CROWD block); he stays credits/easter-egg
+only. Proof: marketing/proof-v9851/v9851-{land,port}-staged.png +
+v9851-land-crushking-staged.png — portrait reads ALL SIX clearly at
+believable scale; landscape reads Nealon/Mia/Dex/Queston. NAMED GAP:
+Zeke (fx .60) and Ricky (fx .89) sit behind the near-opaque DOM dash
+plate in phone-landscape and do not read there — the honest fixes
+(shrink below true scale, move the HUD, block the HUD) are all banned
+by the scale/screen laws, so the gap ships named, not hidden. The
+Crush King staged frame also caught the game's own transient rival
+"COLD" taunt bubble mid-frame (game behavior, not a defect).
+
+SCALE COMPARISON PLATE (owner clarification 23:11, supersedes the
+23:09 in-game lineup ask): marketing/proof-v9851/03-scale-comparison.png
+(diag/make-scale-comparison-v9851.py) — the six crowd mattes in a row IN
+FRONT of the Crush King sprite, scale-ladder style (navy #05070d, gold
+ground line, white names, grey stature/crown captions), rendered at
+5px per unit from the same derivation (CK 235.1 × 145.8u; crowns
+67.3–73.3u; busts fade to ground shadows — no bodies fabricated). It is
+labeled on its face as a comparison plate, NOT a gameplay capture.
+
+CREW PORTRAIT REFRAME (owner addition 23:24). Defect: the hub menu cards
+(.hub-cc, fit.js css6) cover-cropped the 640x1080 portraits into a
+172x104 landscape frame with the name overlaid across the face — Mia's
+forehead cut, Ricky's face half out of frame. Fix = Queston's founder
+card pattern, the owner's named standard: the card is now a flex row —
+62x92 portrait thumb left, name plate static beside it on the card's
+dark ground, no overlay gradient; short-landscape shrinks the thumb to
+44x52; at <=640px the three cards STACK as full-width founder-pattern
+strips (a three-across row leaves ~11px per name at phone width —
+measured in the rig). Class audit of every other portrait surface:
+bracket .ps-portrait (104x132, name below), bracket taunt/quote thumbs,
+clubhouse crew card (92x118, text beside), attract drawRivalSplit
+(full-height panels), juice cut-in (46x64, face fully in frame) — all
+already sound, untouched. Before/after: marketing/proof-v9851/
+v9851-menu-{land,port}.png — all three faces fully in frame, names
+clear, both orientations. (Mid-pass lesson, owned: the first reframe
+edit broke fit.js string quoting and the hub rendered unstyled for one
+capture round — caught by the captures themselves, fixed, node --check
+clean; the proof set is from the fixed build.)
+
+ANNOUNCER DESCENT (owner design change 23:44: the perfect-shift pitch
+climb "turn weird" — it should get DEEPER, more gorilla-like, per
+perfect shift). Old: say("perfect",{f0:110+min(60,streak*9)}) → playLine
+mapped f0 to playbackRate clamp(f0/112, 0.92, 1.22) — every consecutive
+perfect played faster and higher. New (voice.js, call site only):
+rate = max(0.78, 1.0 − streak*0.045) via opt.rate — streak 1 = 0.955,
+streak 3 = 0.865, streak 5 hits the 0.78 floor (below that the call
+turns muddy). Verified the perfect call was the ONLY f0 caller in the
+codebase; playLine's f0 branch is untouched and now unused. Recorded
+clips and the PA/mastering chain are byte-untouched — playback rate
+only, inverted. Proof the owner can hear before it ships:
+marketing/proof-v9851/perfect-descent-proof.wav — the real perfect.mp3
+rendered through OfflineAudioContext at 0.955 / 0.865 / 0.780 back to
+back (0.35s gaps, call-site gain 0.92), 10.53s, segment RMS −19.3 dB
+each (marketing/.tools/make-perfect-descent-proof.js).
+
+Acceptance: diag 199/199 (192 baseline + 7 new v9851 assertions: cast
+block/statures, KONG exclusion, mattes on disk, reframe pattern,
+descent law, busts; 5 stale version pins advanced per house convention).
+Survival 26/26 on re-run — the first run flaked ONE timing check
+(race-snapshot resume notice read before the restore fired;
+LOADED-BUT-DEAD once, ALIVE on re-run with the INTERRUPTED notice
+intact). Locked surfaces untouched: v9850 tree, vehicle scale law,
+wheel law, four controls, LIVE5 chain (rate-only change at one call
+site), attract, race fade. SW cache spoolclub-v9851; fit.js + voice.js
+busted to ?v=9851.
+
+  this pass: the crowd finally has the club in it — six real faces at
+  honest human scale hiding in the stands where a second look finds
+  them, the menu cards stopped eating the crew's faces, and PERFECT
+  SHIFT! now sinks like a gorilla clearing its throat instead of
+  climbing like a chipmunk.

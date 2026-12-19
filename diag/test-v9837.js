@@ -26,7 +26,7 @@ const PHYS=require(path.join(R,'physics.js'));
 const {CARS,MONSTERS}=new Function(fs.readFileSync(path.join(R,'cars.js'),'utf8')+';return {CARS:CARS,MONSTERS:MONSTERS};')();
 
 // --- static wiring ---
-ok('sw v9847',sw.includes('spoolclub-v9850')); /* v9850: cache version advanced (was v9849) */
+ok('sw v9847',sw.includes('spoolclub-v9851')); /* v9851: cache version advanced (was v9850) */
 ok('sw shell attract 9845',sw.includes('./attract.js?v=9848')); /* v9848 */
 ok('tree floor sequence 24px',idx.includes('#dt1,#dt2,#dt3,#dtg,#dtR{width:24px!important;height:24px!important')); /* v9850 R3 staging standard §8.1 */
 ok('tree floor stage 18px',idx.includes('#dtS1,#dtS2{width:18px!important;height:18px!important')); /* v9850 R3 */
@@ -191,8 +191,8 @@ const fit=fs.readFileSync(path.join(R,'fit.js'),'utf8'),voi=fs.readFileSync(path
       sfx=fs.readFileSync(path.join(R,'sfx.js'),'utf8');
 ok('index: hub section present',idx.includes('id="hub-sec"')&&idx.includes('id="hub-howto"')&&idx.includes('id="hub-credits"'));
 ok('index: BEAT THE CREW trio on hub',idx.includes('id="hub-crew"')&&idx.includes('art/crew/mia.webp')&&idx.includes('art/crew/dex.webp')&&idx.includes('art/crew/ricky.webp')&&idx.includes('KING VALDEZ'));
-ok('index: new scripts busted 9837',idx.includes('fit.js?v=9848')&&idx.includes('voice.js?v=9848')&&idx.includes('arcade-pack.js?v=9848')&&idx.includes('pinkslip.js?v=9845')&&idx.includes('sfx.js?v=9848')&&idx.includes('nav.js?v=9842')&&idx.includes('showroom.js?v=9846')); /* v9848 busts advanced */
-ok('sw: shell carries new scripts',sw.includes('./fit.js?v=9848')&&sw.includes('./voice.js?v=9848')&&sw.includes('./arcade-pack.js?v=9848')&&sw.includes('./pinkslip.js?v=9845')&&sw.includes('./sfx.js?v=9848')&&sw.includes('./nav.js?v=9842')&&sw.includes('./showroom.js?v=9846'));
+ok('index: new scripts busted 9837',idx.includes('fit.js?v=9851')&&idx.includes('voice.js?v=9851')&&idx.includes('arcade-pack.js?v=9848')&&idx.includes('pinkslip.js?v=9845')&&idx.includes('sfx.js?v=9848')&&idx.includes('nav.js?v=9842')&&idx.includes('showroom.js?v=9846')); /* v9848 busts advanced */
+ok('sw: shell carries new scripts',sw.includes('./fit.js?v=9851')&&sw.includes('./voice.js?v=9851')&&sw.includes('./arcade-pack.js?v=9848')&&sw.includes('./pinkslip.js?v=9845')&&sw.includes('./sfx.js?v=9848')&&sw.includes('./nav.js?v=9842')&&sw.includes('./showroom.js?v=9846'));
 ok('fit: hub sized to stage + header leaves menu flow',fit.includes('sizeHub')&&fit.includes('header{display:none!important'));
 ok('fit: bracket card landscape grid + zoom finish',fit.includes('#ps-card{display:grid!important')&&fit.includes('#ps-card{zoom:.88'));
 ok('fit: screen bars yield on pink/drop/garage landscape',fit.includes('data-arcade-screen=\\"pink\\"')&&fit.includes('data-arcade-screen=\\"drop\\"')&&fit.includes('data-arcade-screen=\\"garage\\"'));
@@ -301,10 +301,10 @@ ok('v9847: lane plates widened, name window widened',idx.includes('Math.min(168,
 ok('v9847: panel corner text stays hidden on short landscape',idx.includes('(min-width:760px) and (min-height:561px){#cab-panel::before'));
 ok('v9847: short-landscape dash moves to top-center sky gap',rf.includes('width:min(352px,42vw)!important')&&rf.includes('translateX(-50%)'));
 ok('v9847: empty call pill never renders; done sheet gets full height',rf.includes('#drag-call:empty{display:none!important}')&&rf.includes('100dvh - var(--cab-h,150px) - 24px'));
-ok('v9847: voice/racefs cache-busted',idx.includes('voice.js?v=9848')&&idx.includes('racefs.js?v=9848')); /* v9848 */
+ok('v9847: voice/racefs cache-busted',idx.includes('voice.js?v=9851')&&idx.includes('racefs.js?v=9848')); /* v9848 */
 const ft=fs.readFileSync(path.join(R,'fit.js'),'utf8');
 ok('v9847: hub round 10 — CREDITS findability compaction ships',ft.includes('fit-css-10')&&ft.includes('HUB CREDITS FINDABILITY')&&ft.includes('.hub-logo{width:186px!important;max-height:19dvh!important}')&&ft.includes('window.__spoolFit={version:9847'));
-ok('v9847: fit cache-busted',idx.includes('fit.js?v=9848')&&sw.includes('./fit.js?v=9848')); /* v9848 */
+ok('v9847: fit cache-busted',idx.includes('fit.js?v=9851')&&sw.includes('./fit.js?v=9851')); /* v9848 */
 ok('v9847: hub measured fit guarantees one-screen hub on any device',ft.includes('function fitHub()')&&ft.includes('inn.style.zoom')&&ft.includes('fitHub(); /* v9847: relocations change the stack height'));
 const cy=fs.readFileSync(path.join(R,'cycles.js'),'utf8');
 ok('v9847: future theme no longer white-washes the bracket card',!idx.includes('body.cy-future #ps-card{background:rgba(255,255,255,.82)')&&!cy.includes('#ps-card{background:rgba(255,255,255,.82)')&&idx.includes('body.cy-future #ps-card{background:linear-gradient(180deg,rgba(22,10,46,.82)'));
@@ -347,5 +347,15 @@ ok('v9848 ATTRACT repairs: poster frame takes the poster aspect — poster fills
 ok('v9848 ATTRACT repairs: caption drawn ONCE for the dominant card (no crossfade double-print)',qat.includes('cardCaption(fade>0.5?nIdx:idx)')&&qat.includes('function cardArt(k,alpha)'));
 ok('v9848 ATTRACT elevation: announcer come-ons on title + parade beats via the locked voice chain',qat.includes('busy-arcade come-ons')&&qat.includes('say("champion")')&&qat.includes('say("challenger")'));
 ok('v9848 ATTRACT: cache-busted',idx.includes('attract.js?v=9848')&&sw.includes('./attract.js?v=9848'));
+
+/* ---- v9851: cast in the crowd + portrait reframe + announcer descent ---- */
+const ccBlock=(idx.match(/var CAST_CROWD=\[[\s\S]*?\];/)||[''])[0];
+ok('v9851: CAST_CROWD carries all six human cast members at true statures',['nealon", st:1.73','mia",    st:1.68','dex",    st:1.76','queston",st:1.83','zeke",   st:1.78','ricky",  st:1.80'].every(s=>ccBlock.includes(s)));
+ok('v9851: KONG is NOT in the crowd in any form (credits/easter-egg only)',ccBlock.length>0&&!/kong/i.test(ccBlock));
+ok('v9851: cast drawn into the race crowd at the fence/stand planes',idx.includes('_drawCastCrowd(g,W,H,tallScene,_crowdTop,_barY,_trackY,px)')&&idx.includes('art/crew-crowd/'));
+ok('v9851: all six crowd mattes exist on disk',['nealon','mia','dex','queston','zeke','ricky'].every(n=>fs.existsSync(path.join(R,'art/crew-crowd/'+n+'.webp'))));
+ok('v9851: hub crew cards reframed to the founder pattern (thumb + name beside, never over the face)',fit.includes('.hub-cc img{width:62px;height:92px')&&fit.includes('.hub-cc-name{position:static')&&fit.includes('.hub-crew-cards{flex-direction:column}'));
+ok('v9851: announcer perfect call DESCENDS with the streak (rate floor 0.78, no rising f0 climb)',voi.includes('rate:Math.max(0.78,1.0-(streak||1)*0.045)')&&!voi.includes('f0:110+Math.min(60'));
+ok('v9851: cache + changed files busted (fit, voice)',sw.includes("spoolclub-v9851")&&idx.includes('fit.js?v=9851')&&idx.includes('voice.js?v=9851')&&sw.includes('./fit.js?v=9851')&&sw.includes('./voice.js?v=9851'));
 
 console.log(p+'/'+(p+f));process.exit(f?1:0);

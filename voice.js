@@ -202,7 +202,7 @@ function wrapSfx(){
  if(typeof orig==="function"){
   window.__spoolSfx.perfectShift=function(streak){
    var r=orig.apply(this,arguments);
-   say("perfect",{f0:110+Math.min(60,(streak||1)*9),gain:0.92,throttle:300});
+   say("perfect",{rate:Math.max(0.78,1.0-(streak||1)*0.045),gain:0.92,throttle:300}); /* v9851 owner Dec 18, 23:44: the perfect-shift call DESCENDS with the streak (deeper, more gorilla-like per consecutive perfect) — streak 1 ≈ 0.955, −0.045 per step, floor 0.78 before the call turns muddy. Replaces the old rising f0 climb (110+streak*9 → rate up to 1.22), which the owner ruled "turn weird." Playback rate only; the recorded clips and PA chain are untouched. */
    return r;
   };
  }

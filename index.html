@@ -2947,6 +2947,60 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    }catch(e){ return img; }
   }
   function cvYouImg(car){ var hue=paintOf(car.id); var rear=cvRearImg(car); if(rear) return hue?paintProcess(cvRearSrc(car),hue):rear; return hue?paintProcess(cvCarSrc(car),hue):cvImg(cvCarSrc(car)); }
+  /* v9851 CAST IN THE CROWD (owner Dec 18, 23:06): the six human cast
+     members stand in the track crowd at TRUE scale, spread through it.
+     Scale law — the cars' own: the near plane runs _baseW logical px
+     per 4.6 m of car; the scene's perspective between the lane bases
+     is linear (0.93 at _rivBase, 1.00 at _youBase), and each crowd
+     plane takes that same function at its own ground line:
+       fence row  ground _trackY -> persp ~0.886 (front of the crowd,
+                  standing at the barrier, lower body behind the wall)
+       stand row  ground _barY   -> persp ~0.871 (front floor of the
+                  stands, legs lost in the rows in front of them)
+     A figure's crown sits at groundY - stature*uM and the bust art —
+     the game's EXISTING crew portraits, isnet-matted (art/crew-crowd/,
+     diag/make-crowd-cast-v9851.py) — fills the top bust fraction of
+     that height, its bottom faded into the crowd mass exactly where a
+     grandstand eats a person. No new likenesses were drawn. KONG is
+     NOT in the crowd in any form — easter egg / credits only (owner
+     ruling). Figures scroll at the crowd tile's own rate (5.2 u per
+     world meter): the line crowd is a place, and down-track it is
+     behind you. */
+  var CAST_CROWD=[ /* fx = landscape spread, fxp = portrait spread (the
+     tree and the HUD plates own different windows in each orientation:
+     landscape heads must thread the plate gap 0.30-0.50 and the plate
+     edges; portrait heads must clear the tree's wider portrait span) */
+   {n:"nealon", st:1.73, bust:0.54, fx:0.06, fxp:0.08, row:1},
+   {n:"mia",    st:1.68, bust:0.36, fx:0.26, fxp:0.20, row:0},
+   {n:"dex",    st:1.76, bust:0.51, fx:0.36, fxp:0.32, row:1},
+   {n:"queston",st:1.83, bust:0.52, fx:0.46, fxp:0.64, row:0},
+   {n:"zeke",   st:1.78, bust:0.58, fx:0.60, fxp:0.77, row:1},
+   {n:"ricky",  st:1.80, bust:0.50, fx:0.89, fxp:0.89, row:0}];
+  CAST_CROWD.forEach(function(f){ var im=new Image(); im.src="art/crew-crowd/"+f.n+".webp?v=9851"; f.img=im; });
+  function _castFig(f){ /* graded + faded figure canvas, built once per row grade (no per-frame filters, v3421) */
+   var k=f.row?"_cb":"_cf"; if(f[k]) return f[k];
+   var im=f.img; if(!im||!im.complete||!im.naturalWidth) return null;
+   var c=document.createElement("canvas"); c.width=im.naturalWidth; c.height=im.naturalHeight;
+   var x=c.getContext("2d"); x.drawImage(im,0,0);
+   x.globalCompositeOperation="source-atop";
+   x.fillStyle=f.row?"rgba(8,10,24,0.46)":"rgba(8,10,24,0.30)"; x.fillRect(0,0,c.width,c.height);
+   var fg=x.createLinearGradient(0,c.height*(f.row?0.50:0.62),0,c.height);
+   fg.addColorStop(0,"rgba(0,0,0,0)"); fg.addColorStop(1,"rgba(0,0,0,1)");
+   x.globalCompositeOperation="destination-out"; x.fillStyle=fg; x.fillRect(0,0,c.width,c.height);
+   x.globalCompositeOperation="source-over"; f[k]=c; return c;
+  }
+  function _drawCastCrowd(g,W,H,tallScene,_crowdTop,_barY,_trackY,px){
+   var _bwC=tallScene?Math.min(W*.60,300):Math.min(W*.40,380,H*1.02); /* _baseW formula twin (cf. _bw3) */
+   var _rvB=H*(tallScene?0.575:0.610), _yuB=H*(tallScene?0.83:0.888);
+   function _perspAt(y){ return 0.93-(_rvB-y)*(0.07/Math.max(1,_yuB-_rvB)); } /* the lane planes' own perspective, evaluated at a ground line */
+   for(var _ci=0;_ci<CAST_CROWD.length;_ci++){ var f=CAST_CROWD[_ci], cv=_castFig(f); if(!cv) continue;
+    var groundY=f.row?_barY:_trackY, uM=(_bwC/4.6)*_perspAt(groundY);
+    var dh=f.st*f.bust*uM, dw=dh*cv.width/cv.height;
+    var cx=(tallScene?f.fxp:f.fx)*W-px*5.2, crownY=groundY-f.st*uM;
+    if(cx+dw/2<-12||cx-dw/2>W+12) continue;
+    g.drawImage(cv,cx-dw/2,crownY,dw,dh);
+   }
+  }
   function cvCrowdPattern(){ /* v230 crowd realism: big non-obvious tile, varied heads/shoulders/arms, depth rows */
    if(cvCrowdPattern.c) return cvCrowdPattern.c;
    var c=document.createElement("canvas"); c.width=360; c.height=88; var g=c.getContext("2d");
@@ -3039,6 +3093,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     g.globalAlpha=.84;for(var _cx=_co-360;_cx<W;_cx+=360) g.drawImage(_pat,_cx,_crowdTop,360,Math.max(30,_barY-_crowdTop)); /* v230 one tall crowd tile, no wallpaper repeat */g.globalAlpha=1; /* v227 crowd distant not wallpaper */
     for(var _tr=0;_tr<4;_tr++){var _ty=_crowdTop+_tr*((_barY-_crowdTop)/4);g.fillStyle="rgba(4,6,12,"+(.18+_tr*.14)+")";g.fillRect(0,_ty,W,(_barY-_crowdTop)/4);g.fillStyle="rgba(210,224,245,.40)";g.fillRect(0,_ty,W,1.3);}
     g.fillStyle="rgba(8,12,20,.95)";g.fillRect(0,_crowdTop-6,W,6);
+    _drawCastCrowd(g,W,H,tallScene,_crowdTop,_barY,_trackY,px); /* v9851 the cast stands in the crowd (true scale, spread out, KONG excluded) — after the tier shading so they read in front of the stands' rows, before fence lines / phone lights / floodlight cones wash over them */
     g.strokeStyle="rgba(195,212,232,.16)";g.lineWidth=1;for(var _fn=0;_fn<3;_fn++){g.beginPath();g.moveTo(0,_barY-4-_fn*7);g.lineTo(W,_barY-4-_fn*7);g.stroke();}
     /* v4053 top banner deleted: lane plates own the top, nothing to overlap */
     /* v5757 crowd phone lights */ if(!REDUCED)for(var _ph=0;_ph<54;_ph++){var _phx=((_ph*47.3)%W),_phy=_crowdTop+6+((_ph*31)%Math.max(10,_barY-_crowdTop-12)),_phg=g.createRadialGradient(_phx,_phy,0,_phx,_phy,4.5);_phg.addColorStop(0,"rgba(225,242,255,"+(0.35+0.55*Math.abs(Math.sin(tsec*1.7+_ph*2.3)))+")");_phg.addColorStop(1,"rgba(225,242,255,0)");g.fillStyle=_phg;g.beginPath();g.arc(_phx,_phy,4.5,0,7);g.fill();}
@@ -5361,5 +5416,5 @@ addEventListener("hashchange",sync);addEventListener("popstate",sync);document.a
 #intro .ui p{font-weight:800;text-shadow:0 2px 10px #000}
 #enter-btn{background:linear-gradient(180deg,#fff3b0,#ffd23f 42%,#ff8a00)!important;color:#241300!important;border:2px solid #fff3b0!important;box-shadow:0 0 28px rgba(255,170,30,.65),0 8px 24px rgba(0,0,0,.7)!important;font-style:italic}
 body.attract-on header,body.attract-on nav,body.attract-on footer{display:none!important}
-</style><style>/* v6141 itch embed nav: sticky menu, side-games art cards, contained plates */.screen-bar{position:sticky!important;top:0;z-index:9000;background:linear-gradient(180deg,rgba(5,8,16,.96),rgba(5,8,16,.88));backdrop-filter:blur(6px);padding:8px 4px;border-bottom:2px solid rgba(255,46,166,.55)}.screen-back{min-height:48px!important;min-width:118px;font-size:17px!important}[data-screen="clubhouse"].sec{border:1px solid rgba(55,200,255,.35);border-radius:16px;background:linear-gradient(160deg,rgba(20,26,44,.92),rgba(7,10,20,.94)),url(art/nightmeet-backdrop-land.webp?v=6957) center 70%/cover;padding:14px;margin:12px 0}.battle button,.battle .card{min-height:118px;background:linear-gradient(180deg,rgba(10,14,26,.72),rgba(10,14,26,.94)),url(art/nightmeet-backdrop-land.webp?v=6957) center 78%/cover!important;border:2px solid rgba(255,210,63,.5)!important;border-radius:14px!important;color:#fff!important}.quiz-opt{min-height:56px!important;background:linear-gradient(90deg,rgba(255,46,166,.18),rgba(55,200,255,.14))!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:12px!important}body.subpage{padding-bottom:24px!important}</style><div id="checkout-loading" hidden role="alertdialog" aria-label="Opening secure checkout"><style>#checkout-loading{position:fixed;inset:0;z-index:21000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(2,4,10,.5),rgba(2,4,10,.92)),url(art/nightmeet-backdrop-land.webp?v=6957) center/cover;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:22px;box-sizing:border-box}#checkout-loading[hidden]{display:none}#checkout-loading img{width:min(460px,84vw)}#checkout-loading .chk{width:min(460px,84vw);height:14px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/28px 14px;border:2px solid #ffd23f}#checkout-loading .bar{width:min(420px,82vw);height:14px;border:2px solid #ff2ea6;border-radius:99px;overflow:hidden;background:rgba(0,0,0,.65)}#checkout-loading .bar i{display:block;height:100%;width:45%;background:linear-gradient(90deg,#ffd23f,#ff2ea6,#37c8ff);animation:bootload 1s ease-in-out infinite alternate}#checkout-loading button{min-height:52px;padding:12px 22px;border-radius:12px;border:2px solid #37c8ff;background:#0a1224;color:#fff;font-weight:900;font-size:16px}</style><img src="art/logo-primary-alpha.webp" alt="Spool Club"><div class="chk"></div><h2 style="margin:0;color:#ffd23f;font-style:italic">INSERT COIN…</h2><div class="bar"><i></i></div><p id="checkout-status" style="font-weight:800;margin:0">Opening secure Stripe checkout…</p><p style="color:#c8d4e6;margin:0">Sold by Spool Club (Queston Safety Systems LLC)<br>After payment you return here and coins drop into your garage.</p><button type="button" id="checkout-cancel">◀ STAY IN THE CLUB</button></div><script>/* v6141 branded checkout loading, clear status, return path */(function(){var ov=document.getElementById("checkout-loading"),st=document.getElementById("checkout-status"),timer=null;document.getElementById("checkout-cancel").onclick=function(){clearTimeout(timer);ov.hidden=true;};document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"]');if(!a)return;e.preventDefault();ov.hidden=false;st.textContent="Opening secure Stripe checkout — "+(a.textContent||"").trim()+"…";timer=setTimeout(function(){st.textContent="Heading to Stripe… you will return to Spool Club after payment.";location.href=a.href;},1100);});var claim=document.getElementById("coin-claim");if(claim&&claim.style.display!=="none"&&claim.textContent){claim.innerHTML+=" <br><a href=\"#drag-body\" data-goto=\"home\" style=\"display:inline-block;margin-top:10px;background:#ffd23f;color:#241300;padding:12px 18px;border-radius:10px;font-weight:900;text-decoration:none\">🏁 BACK TO THE STRIP — RACE</a>";}})();</script><script src="fit.js?v=9848"></script><script src="voice.js?v=9848"></script><script src="arcade-pack.js?v=9848"></script><script src="screens.js?v=8997"></script></body>
+</style><style>/* v6141 itch embed nav: sticky menu, side-games art cards, contained plates */.screen-bar{position:sticky!important;top:0;z-index:9000;background:linear-gradient(180deg,rgba(5,8,16,.96),rgba(5,8,16,.88));backdrop-filter:blur(6px);padding:8px 4px;border-bottom:2px solid rgba(255,46,166,.55)}.screen-back{min-height:48px!important;min-width:118px;font-size:17px!important}[data-screen="clubhouse"].sec{border:1px solid rgba(55,200,255,.35);border-radius:16px;background:linear-gradient(160deg,rgba(20,26,44,.92),rgba(7,10,20,.94)),url(art/nightmeet-backdrop-land.webp?v=6957) center 70%/cover;padding:14px;margin:12px 0}.battle button,.battle .card{min-height:118px;background:linear-gradient(180deg,rgba(10,14,26,.72),rgba(10,14,26,.94)),url(art/nightmeet-backdrop-land.webp?v=6957) center 78%/cover!important;border:2px solid rgba(255,210,63,.5)!important;border-radius:14px!important;color:#fff!important}.quiz-opt{min-height:56px!important;background:linear-gradient(90deg,rgba(255,46,166,.18),rgba(55,200,255,.14))!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:12px!important}body.subpage{padding-bottom:24px!important}</style><div id="checkout-loading" hidden role="alertdialog" aria-label="Opening secure checkout"><style>#checkout-loading{position:fixed;inset:0;z-index:21000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(2,4,10,.5),rgba(2,4,10,.92)),url(art/nightmeet-backdrop-land.webp?v=6957) center/cover;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:22px;box-sizing:border-box}#checkout-loading[hidden]{display:none}#checkout-loading img{width:min(460px,84vw)}#checkout-loading .chk{width:min(460px,84vw);height:14px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/28px 14px;border:2px solid #ffd23f}#checkout-loading .bar{width:min(420px,82vw);height:14px;border:2px solid #ff2ea6;border-radius:99px;overflow:hidden;background:rgba(0,0,0,.65)}#checkout-loading .bar i{display:block;height:100%;width:45%;background:linear-gradient(90deg,#ffd23f,#ff2ea6,#37c8ff);animation:bootload 1s ease-in-out infinite alternate}#checkout-loading button{min-height:52px;padding:12px 22px;border-radius:12px;border:2px solid #37c8ff;background:#0a1224;color:#fff;font-weight:900;font-size:16px}</style><img src="art/logo-primary-alpha.webp" alt="Spool Club"><div class="chk"></div><h2 style="margin:0;color:#ffd23f;font-style:italic">INSERT COIN…</h2><div class="bar"><i></i></div><p id="checkout-status" style="font-weight:800;margin:0">Opening secure Stripe checkout…</p><p style="color:#c8d4e6;margin:0">Sold by Spool Club (Queston Safety Systems LLC)<br>After payment you return here and coins drop into your garage.</p><button type="button" id="checkout-cancel">◀ STAY IN THE CLUB</button></div><script>/* v6141 branded checkout loading, clear status, return path */(function(){var ov=document.getElementById("checkout-loading"),st=document.getElementById("checkout-status"),timer=null;document.getElementById("checkout-cancel").onclick=function(){clearTimeout(timer);ov.hidden=true;};document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"]');if(!a)return;e.preventDefault();ov.hidden=false;st.textContent="Opening secure Stripe checkout — "+(a.textContent||"").trim()+"…";timer=setTimeout(function(){st.textContent="Heading to Stripe… you will return to Spool Club after payment.";location.href=a.href;},1100);});var claim=document.getElementById("coin-claim");if(claim&&claim.style.display!=="none"&&claim.textContent){claim.innerHTML+=" <br><a href=\"#drag-body\" data-goto=\"home\" style=\"display:inline-block;margin-top:10px;background:#ffd23f;color:#241300;padding:12px 18px;border-radius:10px;font-weight:900;text-decoration:none\">🏁 BACK TO THE STRIP — RACE</a>";}})();</script><script src="fit.js?v=9851"></script><script src="voice.js?v=9851"></script><script src="arcade-pack.js?v=9848"></script><script src="screens.js?v=8997"></script></body>
 </html>
