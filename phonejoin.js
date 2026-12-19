@@ -6,7 +6,7 @@
 "use strict";
 var SUPA="ecnawhabavqcajxfrjkd.supabase.co";
 var ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjbmF3aGFiYXZxY2FqeGZyamtkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNjEzMTgsImV4cCI6MjExMjgzNzMxOH0.ED4oBEFVJiYcNWI_wttiNka7oHFUhdTukDXB5VsJCVQ";
-var KINDS={select:1,up:1,down:1,launch:1,shift:1,nitro:1,ready:1};
+var KINDS={select:1,up:1,down:1,launch:1,shift:1,nitro:1,ready:1,pick:1,rematch:1}; /* v9854 full P2 client: direct visual pick + rematch request join the four-button kinds */
 var COMP_CAP_MS=150; /* v5901 latency compensation cap: laggy/lying client cannot buy reaction time */
 
 // ---------- pure logic (node-tested, simulated two-client) ----------
@@ -42,6 +42,58 @@ function gradeLog(log,greenTs){
     if(i.kind==="shift")out.shifts++;
     if(i.kind==="nitro")out.nitro=true; });
   return out; }
+
+/* v9854 FULL P2 CLIENT pure state: the join phone now carries its own
+   profile, standings and race-view interpolation. These helpers are
+   deliberately transport-free so diag can drive complete simulated
+   pick -> state -> result sequences in node before any phone is trusted. */
+function defaultP2Profile(device){
+  return {version:9854,device:String(device||""),name:"PLAYER 2",tickets:0,freezes:0,
+    races:0,wins:0,losses:0,pick:"",lastResultId:"",history:[],used:{}};
+}
+function normalizeP2Profile(profile,device){
+  var out=defaultP2Profile(device),src=profile&&typeof profile==="object"?profile:{},k;
+  for(k in out)if(src[k]!==undefined)out[k]=src[k];
+  out.device=String(device||out.device||"");
+  out.name=String(out.name||"PLAYER 2").slice(0,16)||"PLAYER 2";
+  ["tickets","freezes","races","wins","losses"].forEach(function(k){ out[k]=Math.max(0,Math.floor(+out[k]||0)); });
+  out.pick=String(out.pick||""); out.lastResultId=String(out.lastResultId||"");
+  if(!Array.isArray(out.history))out.history=[];
+  if(!out.used||typeof out.used!=="object"||Array.isArray(out.used))out.used={};
+  out.version=9854; return out;
+}
+function p2ResultId(result){
+  if(!result)return "";
+  if(result.resultId)return String(result.resultId);
+  return [result.room||"",result.races||"",result.p2Car||"",result.pET||"",result.rET||""].join(":");
+}
+function applyP2Result(profile,result){
+  var next=normalizeP2Profile(profile,profile&&profile.device),id=p2ResultId(result);
+  if(!id||next.lastResultId===id||next.history.some(function(h){return h&&h.resultId===id;}))
+    return {profile:next,changed:false};
+  var won=!!(result&&(result.p2Won===true||result.win===false));
+  next.races++; if(won)next.wins++; else next.losses++;
+  next.lastResultId=id;
+  next.history=[{resultId:id,p2Won:won,room:String(result.room||""),hostCar:String(result.hostCar||result.pick||""),
+    hostCarName:String(result.hostCarName||result.pickName||""),p2Car:String(result.p2Car||result.rival||""),
+    p2CarName:String(result.p2CarName||result.rivalName||""),pET:+result.pET||0,rET:+result.rET||0,
+    pMph:+result.pMph||0,rMph:+result.rMph||0,at:+result.at||0}].concat(next.history).slice(0,10);
+  if(next.history[0].p2Car)next.used[next.history[0].p2Car]=(+next.used[next.history[0].p2Car]||0)+1;
+  return {profile:next,changed:true};
+}
+function sampleP2Snapshot(snapshot,elapsedSec){
+  if(!snapshot||typeof snapshot!=="object")return null;
+  var out={},k; for(k in snapshot)out[k]=snapshot[k];
+  var dt=Math.max(0,Math.min(0.45,+elapsedSec||0));
+  if(out.phase==="racing"&&dt>0){
+    if(out.pLaunched&&(+out.pDoneET||-1)<0)out.pX=(+out.pX||0)+(+out.pV||0)*dt;
+    if(out.rLaunched&&(+out.rDoneET||-1)<0)out.rX=(+out.rX||0)+(+out.rV||0)*dt;
+    out.simT=(+out.simT||0)+dt;
+  }
+  return out;
+}
+function validP2Pick(id,ids){ return typeof id==="string"&&!!id&&Array.isArray(ids)&&ids.indexOf(id)>=0; }
+
 /* v9852 P2 handshake state machine. The v9261 welcome was a single
    fire-and-forget broadcast: if it was lost, the controller never
    learned the lane token, every re-hello carried token "" and hit
@@ -71,7 +123,8 @@ function makeHandshake(rng){
   }; }
 var PURE={roomCode:roomCode,median:median,clockOffset:clockOffset,
   effectiveTs:effectiveTs,makeValidator:makeValidator,gradeLog:gradeLog,
-  makeHandshake:makeHandshake,
+  makeHandshake:makeHandshake,defaultP2Profile:defaultP2Profile,normalizeP2Profile:normalizeP2Profile,
+  applyP2Result:applyP2Result,sampleP2Snapshot:sampleP2Snapshot,validP2Pick:validP2Pick,p2ResultId:p2ResultId,
   COMP_CAP_MS:COMP_CAP_MS,KINDS:KINDS};
 if(typeof module!=="undefined"&&module.exports){module.exports=PURE;return;}
 if(typeof window==="undefined")return;
@@ -182,8 +235,16 @@ var tp=transport(code,function(ev,p){
   if(ev==="input"&&accepted){
     var v=validate(p,Date.now());
     if(!v.ok)return; /* anti-cheat: dropped, never argued */
-    log.push({kind:p.kind,effTs:v.effTs,seq:p.seq});
-    if(window.__spoolP2)window.__spoolP2.input(p.kind,v.effTs);
+    log.push({kind:p.kind,effTs:v.effTs,seq:p.seq,car:p.car||""});
+    var applied=window.__spoolP2?window.__spoolP2.input(p.kind,v.effTs,p.car):false;
+    if(p.kind==="pick")status(applied?((p2?p2.name:"Player 2")+" picked Lane 2: "+String(p.car||"")):"That pick is not available for Lane 2 right now.");
+    if(p.kind==="rematch"){
+      if(applied){ status((p2?p2.name:"Player 2")+" wants a rematch — host confirmation required.");
+        actions('<button id="p2join-confirm-rematch" type="button">CONFIRM REMATCH</button>');
+        var cr=document.getElementById("p2join-confirm-rematch");
+        if(cr)cr.onclick=function(){ var db=document.getElementById("drag-btn"); if(db){ db.click(); status("Rematch confirmed — staging the next race…"); } };
+      } else status((p2?p2.name:"Player 2")+" asked for a rematch — finish this race first.");
+    }
     return; }
 },function(st,retry){ if(st==="joined")link(accepted?"LIVE":"WAITING");
   else if(st==="reconnecting"){link("RECONNECTING "+retry+"/6","#ffd23f");status("Link dropped — reconnecting, same room "+code+"…");}
@@ -194,8 +255,11 @@ setInterval(function(){
   if(accepted&&p2Token&&!hs.state().acked&&Date.now()-lastWelcome>1200)sendWelcome(); /* v9852 welcome repeats ~1.2s until the controller acks */
   if(accepted&&lastSeen)link(Date.now()-lastSeen>8000?"P2 QUIET — ASSIST ARMED":"LIVE",Date.now()-lastSeen>8000?"#ffd23f":"#37d67a");
   var st=window.__spoolP2?window.__spoolP2.state():null; if(!st)return;
-  if(accepted)tp.broadcast("state",{phase:st.phase,simT:st.simT,greenAt:st.greenAt,
-    rival:st.rival,rivalName:st.rivalName,pickName:st.pickName,rGear:st.rGear,rMph:Math.round(st.rMph),
+  if(accepted)tp.broadcast("state",{phase:st.phase,simT:st.simT,greenAt:st.greenAt,room:code,
+    rival:st.rival,rivalName:st.rivalName,pick:st.pick,pickName:st.pickName,
+    dist:st.dist,distLab:st.distLab,rematchRequested:!!st.rematchRequested,
+    pX:st.pX,pV:st.pV,pMph:Math.round(st.pMph||0),pGear:st.pGear,pLaunched:!!st.pLaunched,pReact:st.pReact,pDoneET:st.pDoneET,pTrap:st.pTrap,
+    rX:st.rX,rV:st.rV,rGear:st.rGear,rMph:Math.round(st.rMph),rLaunched:!!st.rLaunched,rReact:st.rReact,rDoneET:st.rDoneET,rTrap:st.rTrap,
     free:races===0,win:st.win});
   if(st.phase!==lastPhase){
     if(st.phase==="burnout"&&accepted){ /* race starting: credits design wired safe */
@@ -205,7 +269,10 @@ setInterval(function(){
     }
     if(st.phase==="done"&&accepted){ races++; save.races++;
       if(st.win===false)save.wins++; persist();
-      tp.broadcast("result",{p2Won:st.win===false,log:log.length});
+      tp.broadcast("result",{resultId:code+"-"+save.races+"-"+Date.now(),room:code,at:Date.now(),p2Won:st.win===false,log:log.length,
+        p2Name:p2?p2.name:"PLAYER 2",hostCar:st.pick,hostCarName:st.pickName,p2Car:st.rival,p2CarName:st.rivalName,
+        pET:st.pDoneET,rET:st.rDoneET,pMph:st.pTrap||Math.round(st.pMph||0),rMph:st.rTrap||Math.round(st.rMph||0),
+        standings:{races:save.races,p2Wins:save.wins,hostWins:Math.max(0,save.races-save.wins)}});
       status(""+(p2?p2.name:"P2")+" "+(st.win===false?"WINS":"loses")+
         " · P2 wins "+save.wins+"/"+save.races+" · scan stays live for rematch");
       var a=document.getElementById("p2join-actions");

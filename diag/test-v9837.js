@@ -26,7 +26,7 @@ const PHYS=require(path.join(R,'physics.js'));
 const {CARS,MONSTERS}=new Function(fs.readFileSync(path.join(R,'cars.js'),'utf8')+';return {CARS:CARS,MONSTERS:MONSTERS};')();
 
 // --- static wiring ---
-ok('sw v9847',sw.includes('spoolclub-v9853')); /* v9853: cache version advanced (was v9852) */
+ok('sw v9847',sw.includes('spoolclub-v9854')); /* v9853: cache version advanced (was v9852) */
 ok('sw shell attract 9845',sw.includes('./attract.js?v=9848')); /* v9848 */
 ok('tree floor sequence 24px',idx.includes('#dt1,#dt2,#dt3,#dtg,#dtR{width:24px!important;height:24px!important')); /* v9850 R3 staging standard §8.1 */
 ok('tree floor stage 18px',idx.includes('#dtS1,#dtS2{width:18px!important;height:18px!important')); /* v9850 R3 */
@@ -356,7 +356,7 @@ ok('v9851: cast drawn into the race crowd at the fence/stand planes',idx.include
 ok('v9851: all six crowd mattes exist on disk',['nealon','mia','dex','queston','zeke','ricky'].every(n=>fs.existsSync(path.join(R,'art/crew-crowd/'+n+'.webp'))));
 ok('v9851: hub crew cards reframed to the founder pattern (thumb + name beside, never over the face)',fit.includes('.hub-cc img{width:62px;height:92px')&&fit.includes('.hub-cc-name{position:static')&&fit.includes('.hub-crew-cards{flex-direction:column}'));
 ok('v9851: announcer perfect call CLIMBS with the streak (1.00 natural, +0.045/step, cap 1.22; the 23:44 descent is undone — rate-down was a slow-motion effect, owner Dec 19 00:12)',voi.includes('rate:Math.min(1.22,1.0+((streak||1)-1)*0.045)')&&!voi.includes('rate:Math.max(0.78')&&!voi.includes('f0:110+Math.min(60'));
-ok('v9851: cache + changed files busted (fit, voice)',sw.includes("spoolclub-v9853")&&idx.includes('fit.js?v=9851')&&idx.includes('voice.js?v=9851')&&sw.includes('./fit.js?v=9851')&&sw.includes('./voice.js?v=9851')); /* v9853: cache token advanced with the build */
+ok('v9851: cache + changed files busted (fit, voice)',sw.includes("spoolclub-v9854")&&idx.includes('fit.js?v=9851')&&idx.includes('voice.js?v=9851')&&sw.includes('./fit.js?v=9851')&&sw.includes('./voice.js?v=9851')); /* v9853: cache token advanced with the build */
 ok('v9851: THE KEEPER redesigned — hood up, face shadowed, mask across the lower face, gold drawstrings; the gold visor is gone',qpc.includes('Q34 13 60 11')&&qpc.includes('fill="#04060c"')&&qpc.includes('fill="#1a2438"')&&qpc.includes('M55 48 L53.4 58')&&!qpc.includes('y="29.4"'));
 ok('v9851: Keeper label + counter copy untouched, prizecounter busted',qpc.includes('<span>THE KEEPER</span>')&&idx.includes('prizecounter.js?v=9852')&&sw.includes('./prizecounter.js?v=9852'));
 const qsc=fs.readFileSync(path.join(R,'screens.js'),'utf8');
@@ -393,7 +393,7 @@ ok('v9852 P2: makeHandshake ships in the node-tested PURE section',typeof PJ.mak
 })();
 ok('v9852 P2 host: welcome resend loop + RESEND WELCOME button + welcomed handler wired',qpj.includes('RESEND WELCOME')&&qpj.includes('function sendWelcome()')&&qpj.includes('ev==="welcomed"')&&qpj.includes('!hs.state().acked'));
 ok('v9852 P2 controller: persistent device id, welcomed ack, heartbeat re-hello until welcomed',qjn.includes('spool_p2_device')&&qjn.includes('broadcast("welcomed"')&&qjn.includes('!joined&&linked'));
-ok('v9852: phonejoin busted on host page, controller page, and shell (cache now v9853)',sw.includes("spoolclub-v9853")&&idx.includes('phonejoin.js?v=9852')&&qjn.includes('phonejoin.js?v=9852')&&sw.includes('./phonejoin.js?v=9852'));
+ok('v9852: phonejoin busted on host page, controller page, and shell (cache token since advanced)',sw.includes("spoolclub-v9854")&&idx.includes('phonejoin.js?v=9854')&&qjn.includes('phonejoin.js?v=9854')&&sw.includes('./phonejoin.js?v=9854'));
 ok('v9852 KEEPER AT THE COUNTER: full-body keeper derivative referenced in the counter build',qpc.includes('art/crew-crowd/keeper-counter.webp?v=9852')&&qpc.includes('pc-keeper-img'));
 ok('v9852 KEEPER AT THE COUNTER: derivative exists on disk (counter-sized webp)',fs.existsSync(path.join(R,'art/crew-crowd/keeper-counter.webp')));
 ok('v9852 KEEPER AT THE COUNTER: he stands BEHIND the counter — counter front panel layers over the figure (z2 over z1), stage clips the rest',qpc.includes('.pc-counter-front{')&&qpc.includes('z-index:2')&&qpc.includes('.pc-keeper-img{')&&qpc.includes('z-index:1')&&qpc.includes('.pc-keeper-stage{')&&qpc.includes('overflow:hidden'));
@@ -411,5 +411,28 @@ ok('v9853 CROWD: minimum spacing between repeats of a member enforced in the see
 ok('v9853 CROWD: crowns clamped inside the band — heads can never enter the HUD zone',idx.includes('dh=Math.min(dh,T.hRef*(p.f.st/1.76)*1.02,floorY-_crowdTop-B*0.05)'));
 ok('v9853 CROWD: generic mass is seated silhouettes via the shared glyph (dot tile retired)',idx.includes('function _silh(')&&idx.includes('_silh(x,cx,fy,gh,shirt,skin,rnd)')&&idx.includes('_silh(g,cx,y0+gh*0.92,gh,'));
 ok('v9853 GRANDSTAND: race scene no longer tiles the old dot pattern into the band',!idx.includes('g.globalAlpha=.84;for(var _cx=_co-360'));
+
+/* ---- v9854: FULL P2 CLIENT (owner Dec 19, 02:05) ---- */
+ok('v9854 P2 CLIENT: join page is a full Lane 2 client (club/garage/race/prizes/records + live canvas)',qjn.includes('PLAYER 2 · FULL CLIENT')&&qjn.includes('data-tab="garage"')&&qjn.includes('data-tab="prizes"')&&qjn.includes('data-tab="records"')&&qjn.includes('id="racecanvas"')&&qjn.includes('Lane 2 Garage')&&qjn.includes('The Prize Counter'));
+ok('v9854 P2 CLIENT: four-button deck remains inside the full client race view',qjn.includes('id="btn-select"')&&qjn.includes('id="btn-up"')&&qjn.includes('id="btn-down"')&&qjn.includes('id="btn-shift"')&&qjn.includes('id="btn-nitro"'));
+ok('v9854 P2 SAVE: profile is keyed to the persistent spool_p2_device identity, never host save keys',qjn.includes('spool_p2_device')&&qjn.includes('spool_p2_save_"+dev')&&qjn.includes('normalizeP2Profile'));
+ok('v9854 P2 SYNC: direct pick + rematch kinds are whitelisted and host-confirmed',qpj.includes('pick:1,rematch:1')&&qpj.includes('CONFIRM REMATCH')&&qpj.includes('window.__spoolP2.input(p.kind,v.effTs,p.car)'));
+ok('v9854 P2 HOST STATE: full race snapshot carries both racers, distance and rematch flag',idx.includes('dist:DIST,distLab:distLab(),rematchRequested:p2RematchRequested')&&idx.includes('pX:P?P.x:0')&&idx.includes('rX:R?R.x:0')&&idx.includes('pDoneET:P?P.doneET:-1')&&idx.includes('rDoneET:R?R.doneET:-1'));
+ok('v9854 P2 HOST INPUT: pick applies through anyCar setRival and rematch only arms a request',idx.includes('if(kind==="pick"){ return this.setRival')&&idx.includes('requestRematch:function(){ if(phase!=="done")return false'));
+ok('v9854: cache + phonejoin cache-busts advanced together',sw.includes("spoolclub-v9854")&&idx.includes('phonejoin.js?v=9854')&&qjn.includes('phonejoin.js?v=9854')&&sw.includes('./phonejoin.js?v=9854'));
+(function(){ var ids=CARS.concat(MONSTERS.filter(function(c){return !c.secret;})).map(function(c){return c.id;});
+  ok('v9854 P2 PURE: default + normalized profile carries the device identity',PJ.defaultP2Profile('dev-Z').device==='dev-Z'&&PJ.normalizeP2Profile({races:2,wins:1},'dev-Z').races===2);
+  ok('v9854 P2 PURE: visual pick validation accepts roster cars and rejects parked/unknown ids',PJ.validP2Pick('r34',ids)===true&&PJ.validP2Pick('maglevneedle',ids)===false&&PJ.validP2Pick('not-a-car',ids)===false);
+  var val=PJ.makeValidator(),base=200000;
+  var vPick=val({kind:'pick',car:'r34',seq:1,ts:base},base),vShift=val({kind:'shift',seq:2,ts:base+20},base+20),vRem=val({kind:'rematch',seq:3,ts:base+40},base+40),vReplay=val({kind:'rematch',seq:3,ts:base+60},base+60);
+  ok('v9854 P2 SIM: pick -> shift -> rematch inputs validate in sequence; replayed seq is dropped',vPick.ok&&vShift.ok&&vRem.ok&&!vReplay.ok);
+  var snap={phase:'racing',simT:4,pX:100,pV:20,pLaunched:true,pDoneET:-1,rX:90,rV:10,rLaunched:true,rDoneET:-1};
+  var smp=PJ.sampleP2Snapshot(snap,0.25);
+  ok('v9854 P2 SIM: race-view interpolation advances both lanes by velocity without mutating the host snapshot',smp.pX===105&&smp.rX===92.5&&smp.simT===4.25&&snap.pX===100);
+  var prof=PJ.defaultP2Profile('dev-Z'),res={resultId:'ROOM-1-123',room:'ROOM',p2Won:true,p2Car:'r34',p2CarName:'Nissan GT-R',hostCar:'supra',hostCarName:'Toyota Supra',pET:11.4,rET:11.1,pMph:118,rMph:121};
+  var a=PJ.applyP2Result(prof,res),b=PJ.applyP2Result(a.profile,res);
+  ok('v9854 P2 SIM: result settles standings once (dedupe by resultId) and records the visual pick',a.changed&&a.profile.races===1&&a.profile.wins===1&&a.profile.history[0].p2Car==='r34'&&!b.changed&&b.profile.races===1);
+})();
+
 
 console.log(p+'/'+(p+f));process.exit(f?1:0);

@@ -1,130 +1,366 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Spool Club — Player 2 Controller</title>
+<title>Spool Club — Player 2 Full Client</title>
 <link rel="icon" href="icons/icon-192.png">
 <style>
-body{margin:0;background:linear-gradient(rgba(5,7,12,.82),rgba(5,7,12,.92)),url(art/storyboard/beat4-photo-finish.webp) center/cover fixed #05070c;color:#eef3fb;font-family:system-ui,sans-serif;
- min-height:100dvh;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));box-sizing:border-box;overscroll-behavior:none;touch-action:manipulation}
-.logo{width:min(300px,78vw);display:block;margin:2px auto 6px}
-h1{font-size:20px;text-align:center;margin:4px 0}.sub{text-align:center;color:#9aa5b5;font-size:13px}
-#status{text-align:center;font-weight:800;color:#ffd23f;min-height:22px;margin:8px 0}
-#lane{text-align:center;font-weight:900;letter-spacing:.1em;color:#ff7ad9}
-#rpmwrap{height:18px;background:#141c2a;border-radius:9px;overflow:hidden;margin:10px 0 4px}
-#rpm{height:100%;width:0;background:linear-gradient(90deg,#37d67a,#ffd23f,#e5484d);transition:width .12s}
-#gear{text-align:center;color:#9aa5b5;font-size:13px;min-height:18px}
+:root{--navy:#0b0e17;--panel:#121a2c;--panel2:#0d1322;--gold:#ffd23f;--pink:#ff2ea6;--cyan:#37c8ff;--green:#37d67a;--red:#e5484d;--mut:#9aa5b5;--ink:#eef3fb}
+*{box-sizing:border-box}html{background:#05070c}body{margin:0;background:linear-gradient(rgba(5,7,12,.86),rgba(5,7,12,.96)),url(art/storyboard/beat4-photo-finish.webp) center/cover fixed #05070c;color:var(--ink);font-family:system-ui,sans-serif;min-height:100dvh;padding:calc(12px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));overscroll-behavior:none}
+button,input,select{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:default;opacity:.48}
+.logo{width:min(290px,76vw);display:block;margin:0 auto 4px}h1{font-size:21px;text-align:center;margin:3px 0;letter-spacing:.04em}.sub{text-align:center;color:var(--mut);font-size:13px;line-height:1.35}.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #34425f;background:rgba(10,15,28,.9);border-radius:99px;padding:5px 9px;font-size:11px;font-weight:900;letter-spacing:.07em}.topmeta{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:9px 0}.topmeta .lane{color:#ff7ad9;border-color:#7b2f67}.topmeta .save{color:#bcd0ea}
+.card{background:linear-gradient(180deg,rgba(24,33,55,.96),rgba(10,14,25,.97));border:1px solid #34425f;border-radius:16px;padding:13px;box-shadow:0 12px 28px rgba(0,0,0,.38);margin:10px auto;max-width:1060px}.card h2,.card h3{margin:0 0 8px}.card h2{font-size:19px}.card h3{font-size:15px;letter-spacing:.05em}.mut{color:var(--mut)} .small{font-size:12.5px;line-height:1.45}.gold{color:var(--gold)} .pink{color:#ff7ad9}.green{color:var(--green)}.red{color:#ff8589}
+#status{text-align:center;font-weight:900;color:var(--gold);min-height:23px;margin:8px auto;max-width:900px;line-height:1.35}#link{text-align:center;font-size:11px;font-weight:900;letter-spacing:.08em;color:var(--gold)}
+.joinrow{display:grid;grid-template-columns:1fr 1fr auto;gap:9px;align-items:end;max-width:720px;margin:10px auto 0}.field label{display:block;font-size:11px;font-weight:900;letter-spacing:.1em;color:var(--mut);margin:0 0 5px}.field input,.field select{width:100%;font-size:17px;min-height:50px;border-radius:12px;border:2px solid #2b3a5f;background:#0a0f1c;color:#ffd23f;font-weight:900;padding:9px 11px}.field input#room{letter-spacing:.2em;text-transform:uppercase;text-align:center}.field input#name{color:#eef3fb;letter-spacing:0;text-transform:none}.primary,.tabbtn,.mini-btn,.garage-btn,.rematch-btn{border:0;border-radius:12px;font-weight:900;color:#2a1800;background:linear-gradient(180deg,#ffd23f,#f5a623);min-height:50px;padding:10px 16px}.primary{white-space:nowrap}
 [hidden]{display:none!important}
-.deck{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
-button{border:0;border-radius:50%;aspect-ratio:1;max-height:34dvh;justify-self:center;width:min(42vw,190px);
- font:900 19px system-ui,sans-serif;color:#fff;cursor:pointer;touch-action:manipulation;
- box-shadow:0 0 0 4px #05070a,0 0 0 7px #d7e1ee,0 12px 24px rgba(0,0,0,.7),inset 0 -10px 14px rgba(0,0,0,.4),inset 0 8px 12px rgba(255,255,255,.45)}
-button:active{transform:scale(.96);filter:brightness(1.35) saturate(1.2)}
-#btn-select{background:radial-gradient(circle at 36% 28%,#fff,#fff3b0 42%,#ffd23f 78%,#f59e0b);color:#3a2400;box-shadow:0 0 0 4px #05070a,0 0 0 7px #fff7cc,0 0 28px 7px rgba(255,210,63,.85),0 12px 24px rgba(0,0,0,.7),inset 0 -10px 14px rgba(120,72,0,.35),inset 0 8px 12px rgba(255,255,255,.85)} /* v7197 neon retro */
-.updown{width:min(42vw,190px);max-height:34dvh;aspect-ratio:1;justify-self:center;border-radius:50%;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 4px #05070a,0 0 0 7px #e8fbff,0 0 28px 7px rgba(0,229,255,.6),0 0 36px 11px rgba(255,46,166,.45),0 12px 24px rgba(0,0,0,.7)}
-.updown button{width:100%;height:50%;aspect-ratio:auto;max-height:none;border-radius:0;box-shadow:inset 0 8px 12px rgba(255,255,255,.5),inset 0 -6px 10px rgba(0,0,0,.35);color:#fff;font-size:30px;text-shadow:0 0 14px #fff,0 2px 4px rgba(0,0,0,.55)}
-#btn-up{background:radial-gradient(circle at 38% 18%,#e6fdff,#00e5ff 58%,#0088cc)}
-#btn-down{background:radial-gradient(circle at 38% 82%,#ffd6f2,#ff2ea6 58%,#b0006e)}
-#btn-up{border-bottom:3px solid rgba(215,225,238,.9)}#btn-down{border-top:3px solid rgba(0,0,0,.9)}
-.updown-lab{text-align:center;font-weight:900;margin-top:-8px}.updown-lab small{display:block;color:#9aa5b5}
-#btn-shift{background:radial-gradient(circle at 36% 28%,#ffe3d3,#ff5a3c 45%,#ff1e56 82%,#a10035);box-shadow:0 0 0 4px #05070a,0 0 0 7px #ffd9d2,0 0 28px 7px rgba(255,30,86,.85),0 12px 24px rgba(0,0,0,.7),inset 0 -10px 14px rgba(90,0,30,.4),inset 0 8px 12px rgba(255,255,255,.7)}
-#btn-nitro{background:radial-gradient(circle at 36% 28%,#d8fbff,#29c8ff 45%,#0066ff 82%,#001f8f);box-shadow:0 0 0 4px #05070a,0 0 0 7px #c9f4ff,0 0 28px 7px rgba(0,160,255,.9),0 12px 24px rgba(0,0,0,.7),inset 0 -10px 14px rgba(0,20,90,.45),inset 0 8px 12px rgba(255,255,255,.75)}
-.row{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
-input{font-size:18px;letter-spacing:.2em;text-transform:uppercase;text-align:center;width:120px;
- min-height:48px;border-radius:12px;border:2px solid #2b3a5f;background:#0a0f1c;color:#ffd23f;font-weight:900}
-#joinbtn{border-radius:14px;aspect-ratio:auto;width:auto;min-height:52px;padding:10px 22px;
- background:linear-gradient(180deg,#ffd23f,#f5a623);color:#2a1800}
-.foot{text-align:center;color:#9aa5b5;font-size:12px;margin-top:10px}
-</style><script src="icons.js?v=7149"></script></head><body>
+.tabs{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:1060px;margin:12px auto 0;padding:6px;background:rgba(5,7,12,.94);border:1px solid #34425f;border-radius:16px;backdrop-filter:blur(10px)}.tabbtn{min-height:48px;padding:8px 4px;background:#17223a;color:#dbe7f7;border:1px solid #34425f;font-size:13px}.tabbtn[aria-selected="true"]{background:linear-gradient(180deg,#ffd23f,#f5a623);color:#2a1800;border-color:#ffd23f}
+main{max-width:1060px;margin:0 auto}.view{animation:viewin .18s ease}@keyframes viewin{from{opacity:.35;transform:translateY(3px)}to{opacity:1;transform:none}}
+.hero-grid,.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}.match{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}.racer{border:1px solid #34425f;background:rgba(9,13,24,.72);border-radius:13px;padding:10px;text-align:center;min-width:0}.racer.host{border-color:#2e7cf6}.racer.you{border-color:#ff2ea6}.racer img{width:100%;height:118px;object-fit:contain;display:block}.racer b{display:block;font-size:15px;line-height:1.2}.racer span{display:block;color:var(--mut);font-size:12px;margin-top:4px;line-height:1.35}.vs{align-self:center;font-weight:1000;color:var(--mut);font-size:18px}.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stat{border:1px solid #2b3a5f;border-radius:12px;background:rgba(9,13,24,.66);padding:9px;text-align:center}.stat b{display:block;font-size:21px;color:#fff}.stat span{font-size:10.5px;font-weight:900;letter-spacing:.09em;color:var(--mut)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.mini-btn{min-height:46px;background:#1b2947;color:#eef3fb;border:1px solid #465a7d}.mini-btn.cta{background:linear-gradient(180deg,#ff5eae,#d61c8c);color:white;border:0}.mini-btn.goldbtn{background:linear-gradient(180deg,#ffd23f,#f5a623);color:#2a1800;border:0}
+.garage-tools{display:grid;grid-template-columns:1fr 180px;gap:9px;margin-bottom:11px}.garage-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}.car-card{border:2px solid #2b3a5f;border-radius:14px;background:linear-gradient(180deg,#16213a,#0b101e);padding:10px;text-align:left;color:var(--ink);min-height:252px;display:flex;flex-direction:column}.car-card.selected{border-color:var(--pink);box-shadow:0 0 0 2px rgba(255,46,166,.22),0 0 22px rgba(255,46,166,.18)}.car-card img{width:100%;height:96px;object-fit:contain;display:block}.car-card b{font-size:14.5px;line-height:1.2;margin-top:5px}.car-card .spec{color:var(--mut);font-size:11.8px;line-height:1.4;margin:5px 0 9px}.car-card .used{font-size:10.5px;color:#bcd0ea;font-weight:800}.garage-btn{margin-top:auto;width:100%;min-height:44px;font-size:13px}.car-card.selected .garage-btn{background:linear-gradient(180deg,#ff5eae,#d61c8c);color:#fff}
+.race-shell{padding:0;overflow:hidden}.race-head{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:11px 12px 7px}.race-head h2{margin:0}.racecanvaswrap{position:relative;background:#05070d;border-top:1px solid #263650;border-bottom:1px solid #263650}#racecanvas{display:block;width:100%;height:min(43dvh,360px);min-height:238px}.race-hud{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:9px}.hudbox{background:#0a0f1c;border:1px solid #2b3a5f;border-radius:11px;padding:7px;text-align:center}.hudbox b{display:block;font-size:16px}.hudbox span{font-size:10px;color:var(--mut);font-weight:900;letter-spacing:.08em}.progress{height:10px;background:#111827;border-radius:99px;overflow:hidden;margin:5px 12px}.progress i{display:block;height:100%;width:0}.progress.host i{background:#2e7cf6}.progress.you i{background:#ff2ea6}.lane-label{display:flex;justify-content:space-between;font-size:11px;font-weight:900;letter-spacing:.06em;margin:0 12px}.result{margin:10px 12px 0;border:1px dashed rgba(255,210,63,.65);border-radius:12px;padding:10px;background:rgba(42,33,3,.32);line-height:1.45}.rematch-btn{width:calc(100% - 24px);margin:11px 12px 13px;background:linear-gradient(180deg,#ff5eae,#d61c8c);color:#fff;font-size:15px}
+#rpmwrap{height:18px;background:#141c2a;border-radius:9px;overflow:hidden;margin:10px 12px 4px}#rpm{height:100%;width:0;background:linear-gradient(90deg,#37d67a,#ffd23f,#e5484d);transition:width .12s}#gear{text-align:center;color:#9aa5b5;font-size:13px;min-height:18px;padding:0 12px}
+.deck{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px auto 2px;max-width:560px;padding:0 12px 13px}.deck button{border:0;border-radius:50%;aspect-ratio:1;max-height:29dvh;justify-self:center;width:min(40vw,178px);font:900 18px system-ui,sans-serif;color:#fff;cursor:pointer;touch-action:manipulation;box-shadow:0 0 0 4px #05070a,0 0 0 7px #d7e1ee,0 12px 24px rgba(0,0,0,.7),inset 0 -10px 14px rgba(0,0,0,.4),inset 0 8px 12px rgba(255,255,255,.45)}.deck button:active{transform:scale(.96);filter:brightness(1.35) saturate(1.2)}#btn-select{background:radial-gradient(circle at 36% 28%,#fff,#fff3b0 42%,#ffd23f 78%,#f59e0b);color:#3a2400;box-shadow:0 0 0 4px #05070a,0 0 0 7px #fff7cc,0 0 28px 7px rgba(255,210,63,.85),0 12px 24px rgba(0,0,0,.7),inset 0 -10px 14px rgba(120,72,0,.35),inset 0 8px 12px rgba(255,255,255,.85)}.updown{width:min(40vw,178px);max-height:29dvh;aspect-ratio:1;justify-self:center;border-radius:50%;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 4px #05070a,0 0 0 7px #e8fbff,0 0 28px 7px rgba(0,229,255,.6),0 0 36px 11px rgba(255,46,166,.45),0 12px 24px rgba(0,0,0,.7)}.updown button{width:100%;height:50%;aspect-ratio:auto;max-height:none;border-radius:0;box-shadow:inset 0 8px 12px rgba(255,255,255,.5),inset 0 -6px 10px rgba(0,0,0,.35);color:#fff;font-size:29px;text-shadow:0 0 14px #fff,0 2px 4px rgba(0,0,0,.55)}#btn-up{background:radial-gradient(circle at 38% 18%,#e6fdff,#00e5ff 58%,#0088cc);border-bottom:3px solid rgba(215,225,238,.9)}#btn-down{background:radial-gradient(circle at 38% 82%,#ffd6f2,#ff2ea6 58%,#b0006e);border-top:3px solid rgba(0,0,0,.9)}.updown-lab{text-align:center;font-weight:900;margin-top:5px}.updown-lab small{display:block;color:#9aa5b5}#btn-shift{background:radial-gradient(circle at 36% 28%,#ffe3d3,#ff5a3c 45%,#ff1e56 82%,#a10035);box-shadow:0 0 0 4px #05070a,0 0 0 7px #ffd9d2,0 0 28px 7px rgba(255,30,86,.85),0 12px 24px rgba(0,0,0,.7),inset 0 -10px 14px rgba(90,0,30,.4),inset 0 8px 12px rgba(255,255,255,.7)}#btn-nitro{background:radial-gradient(circle at 36% 28%,#d8fbff,#29c8ff 45%,#0066ff 82%,#001f8f);box-shadow:0 0 0 4px #05070a,0 0 0 7px #c9f4ff,0 0 28px 7px rgba(0,160,255,.9),0 12px 24px rgba(0,0,0,.7),inset 0 -10px 14px rgba(0,20,90,.45),inset 0 8px 12px rgba(255,255,255,.75)}
+.keeper{display:grid;grid-template-columns:150px 1fr;gap:13px;align-items:center}.keeper-stage{position:relative;height:150px;overflow:hidden;border:1px solid rgba(245,184,65,.55);border-radius:12px;background:linear-gradient(180deg,#16213a,#0b0e17)}.keeper-stage img{position:absolute;left:50%;top:0;transform:translateX(-50%);height:190px}.keeper-front{position:absolute;left:0;right:0;bottom:0;height:38px;background:linear-gradient(180deg,#2a3854,#0b0e17);border-top:2px solid rgba(245,184,65,.65);z-index:2}.shelves{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:11px}.shelf{border:1px solid #465a7d;border-radius:12px;padding:10px;background:rgba(9,13,24,.65)}.shelf b{display:block;margin-bottom:4px}.price{display:inline-block;background:var(--gold);color:#2a1800;border-radius:6px;padding:2px 8px;font-weight:1000;font-size:12px;transform:rotate(-2deg)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px 6px;border-bottom:1px solid rgba(70,90,125,.35);text-align:left;vertical-align:top}th{color:var(--mut);font-size:11px;letter-spacing:.08em}.empty{border:1px dashed #465a7d;border-radius:12px;padding:14px;text-align:center;color:var(--mut)}
+.foot{text-align:center;color:#9aa5b5;font-size:12px;margin:13px auto 2px;max-width:900px;line-height:1.45}.foot a{color:#ffd23f}
+@media(max-width:720px){.joinrow{grid-template-columns:1fr 1fr}.joinrow .primary{grid-column:1/-1}.tabs{grid-template-columns:repeat(5,minmax(0,1fr))}.tabbtn{font-size:11.5px}.hero-grid,.split{grid-template-columns:1fr}.statgrid{grid-template-columns:repeat(2,1fr)}.garage-tools{grid-template-columns:1fr}.shelves{grid-template-columns:1fr}.keeper{grid-template-columns:118px 1fr}.race-hud{grid-template-columns:repeat(2,1fr)}#racecanvas{min-height:226px}.racer img{height:96px}}
+@media(max-width:420px){body{padding-left:8px;padding-right:8px}.tabs{gap:4px;padding:4px}.tabbtn{min-height:46px}.match{gap:6px}.vs{font-size:14px}.deck{gap:10px}.deck button,.updown{width:min(42vw,164px)}}
+</style><script src="icons.js?v=7149"></script><script src="cars.js?v=9849"></script><script src="physics.js?v=9846"></script></head><body>
 <img class="logo" src="art/logo-primary-alpha.webp" alt="Spool Club">
-<h1>PLAYER 2 CONTROLLER</h1>
-<div class="sub">Watch the big screen. Your phone is the four-button deck.</div>
-<div id="status">Enter the room code from the host screen.</div>
-<div class="row" id="joinrow">
- <input id="room" maxlength="4" autocomplete="off" autocapitalize="characters" aria-label="Room code">
- <button id="joinbtn" type="button">JOIN AS PLAYER 2</button>
+<h1>PLAYER 2 · FULL CLIENT</h1>
+<div class="sub">The whole club on your phone — garage, live race, Prize Counter and records — locked to <b style="color:#ff7ad9">Lane 2</b>. The host screen stays in charge of the race.</div>
+<div class="topmeta"><span class="pill lane">YOU ARE LANE 2</span><span class="pill save" id="device-pill">DEVICE SAVE · LOADING</span><span class="pill" id="profile-pill">0 RACES · 0 WINS</span></div>
+<div id="status">Enter the room code from the host screen.</div><div id="link">LINK: CONNECTING</div>
+
+<section class="card" id="joinpanel">
+ <h2>Join the host room</h2>
+ <div class="small mut">Your name, car pick, tickets and race record save on this phone under its Player 2 device identity. No host save is copied or overwritten.</div>
+ <div class="joinrow">
+  <div class="field"><label for="name">YOUR RACER NAME</label><input id="name" maxlength="16" autocomplete="off" value="PLAYER 2"></div>
+  <div class="field"><label for="room">ROOM CODE</label><input id="room" maxlength="4" autocomplete="off" autocapitalize="characters" aria-label="Room code"></div>
+  <button id="joinbtn" class="primary" type="button">JOIN AS PLAYER 2</button>
+ </div>
+</section>
+
+<div id="app" hidden>
+ <nav class="tabs" aria-label="Player 2 client">
+  <button class="tabbtn" type="button" data-tab="club" aria-selected="true">🏠 CLUB</button>
+  <button class="tabbtn" type="button" data-tab="garage" aria-selected="false">🚗 GARAGE</button>
+  <button class="tabbtn" type="button" data-tab="race" aria-selected="false">🏁 RACE</button>
+  <button class="tabbtn" type="button" data-tab="prizes" aria-selected="false">🎟️ PRIZES</button>
+  <button class="tabbtn" type="button" data-tab="records" aria-selected="false">📊 RECORDS</button>
+ </nav>
+ <main>
+  <section class="view" id="view-club">
+   <div class="card">
+    <h2 id="club-title">Welcome to Lane 2</h2>
+    <div class="small mut" id="club-copy">Pick your car in the Garage. The host stages the race; your full race view and four-button deck are waiting under RACE.</div>
+    <div class="match" style="margin-top:12px">
+     <div class="racer host"><img id="host-art" alt=""><b id="host-name">HOST · LANE 1</b><span id="host-spec">Waiting for host state…</span></div>
+     <div class="vs">VS</div>
+     <div class="racer you"><img id="your-art" alt=""><b id="your-name">YOU · LANE 2</b><span id="your-spec">Choose your car</span></div>
+    </div>
+    <div class="actions">
+     <button class="mini-btn goldbtn" type="button" data-goto="garage">PICK YOUR CAR</button>
+     <button class="mini-btn cta" type="button" data-goto="race">OPEN LIVE RACE</button>
+     <button class="mini-btn" type="button" id="ready-btn">I'M READY</button>
+    </div>
+   </div>
+   <div class="card">
+    <h3>YOUR PLAYER 2 SAVE</h3>
+    <div class="statgrid">
+     <div class="stat"><b id="stat-races">0</b><span>RACES</span></div>
+     <div class="stat"><b id="stat-wins">0</b><span>WINS</span></div>
+     <div class="stat"><b id="stat-tickets">0</b><span>TICKETS</span></div>
+     <div class="stat"><b id="stat-freezes">0</b><span>FREEZES HELD</span></div>
+    </div>
+    <p class="small mut">This record belongs to this phone's <span id="device-copy">Player 2 device</span>. It survives refresh and rejoining the same room.</p>
+   </div>
+  </section>
+
+  <section class="view" id="view-garage" hidden>
+   <div class="card">
+    <h2>Lane 2 Garage</h2>
+    <p class="small mut">Every challenger-eligible machine from the club roster, with its real card art and specs. Tap a car and the host's Lane 2 changes to it while the room is staging.</p>
+    <div class="garage-tools">
+     <div class="field"><label for="garage-search">SEARCH THE GARAGE</label><input id="garage-search" style="color:#eef3fb;letter-spacing:0;text-transform:none" placeholder="Try Supra, Ferrari, kart…"></div>
+     <div class="field"><label for="garage-filter">SHOW</label><select id="garage-filter"><option value="all">All machines</option><option value="cars">Standard cars</option><option value="monsters">Monster class</option><option value="used">Cars I've raced</option></select></div>
+    </div>
+    <div class="garage-grid" id="garage-grid"></div>
+   </div>
+  </section>
+
+  <section class="view" id="view-race" hidden>
+   <div class="card race-shell">
+    <div class="race-head"><h2>Live Race · Lane 2</h2><span class="pill" id="race-phase">WAITING</span></div>
+    <div class="racecanvaswrap"><canvas id="racecanvas" role="img" aria-label="Live two-lane race: host in Lane 1 and you in Lane 2"></canvas></div>
+    <div class="race-hud">
+     <div class="hudbox"><b id="hud-you-mph">0</b><span>YOUR MPH</span></div>
+     <div class="hudbox"><b id="hud-you-gear">—</b><span>YOUR GEAR</span></div>
+     <div class="hudbox"><b id="hud-host-mph">0</b><span>HOST MPH</span></div>
+     <div class="hudbox"><b id="hud-gap">—</b><span>GAP · CAR LENGTHS</span></div>
+    </div>
+    <div class="lane-label"><span style="color:#7db4ff">HOST · LANE 1</span><span id="host-progress-name">—</span></div><div class="progress host"><i id="prog-host"></i></div>
+    <div class="lane-label"><span style="color:#ff7ad9">YOU · LANE 2</span><span id="you-progress-name">—</span></div><div class="progress you"><i id="prog-you"></i></div>
+    <div id="race-result" class="result" hidden></div>
+    <button id="rematch-btn" class="rematch-btn" type="button" hidden>REQUEST REMATCH</button>
+    <div id="rpmwrap"><div id="rpm"></div></div><div id="gear">LANE 2 · waiting for the host</div>
+    <div class="deck" id="deck" aria-label="Player 2 four-button deck">
+     <button id="btn-select" type="button">●<br>SELECT<br><small>car</small></button>
+     <div><div class="updown" role="group" aria-label="UP DOWN half buttons"><button id="btn-up" type="button" aria-label="UP — previous pick">▲</button><button id="btn-down" type="button" aria-label="DOWN — next pick">▼</button></div><div class="updown-lab">UP/DOWN<small>pick</small></div></div>
+     <button id="btn-shift" type="button">H<br>SHIFT<br><small>launch + gears</small></button>
+     <button id="btn-nitro" type="button">NITROUS<br><small>spray</small></button>
+    </div>
+   </div>
+  </section>
+
+  <section class="view" id="view-prizes" hidden>
+   <div class="card">
+    <h2>The Prize Counter</h2>
+    <div class="keeper">
+     <div class="keeper-stage"><img src="art/crew-crowd/keeper-counter.webp?v=9852" alt="The Keeper behind the Prize Counter"><div class="keeper-front"></div></div>
+     <div><div class="pill" style="color:var(--gold)">YOUR TICKETS · <span id="pc-bal">0</span></div>
+     <p class="small mut">The Keeper keeps Lane 2's counter too. Ticket prices are the club's real counter prices. Stage builds are fitted from the Garage economy on the host build; this phone's counter honestly marks those as display shelves instead of pretending a synced build happened.</p>
+     <div id="pc-note" class="small">Your streak-freeze shelf is live below: it spends this phone's own ticket save.</div></div>
+    </div>
+    <div class="shelves">
+     <div class="shelf"><b>MONSTER VAULT</b><span class="small mut">The rarest machines, behind the glass.</span><br><span class="price">🎟️ 300</span><div class="small mut" style="margin-top:7px">Display shelf on the P2 client.</div></div>
+     <div class="shelf"><b>STAGE BUILDS</b><span class="small mut">Four build steps, per car.</span><br><span class="price">🎟️ 30 · 60 · 120 · 250</span><div class="small mut" style="margin-top:7px">Full build: 460 tickets.</div></div>
+     <div class="shelf"><b>STREAK FREEZE</b><span class="small mut">Protect a future streak. Hold up to 2.</span><br><span class="price">🎟️ 40</span><div class="actions"><button class="mini-btn cta" id="freeze-buy" type="button">REDEEM FREEZE</button></div><div class="small mut" id="freeze-note"></div></div>
+    </div>
+   </div>
+  </section>
+
+  <section class="view" id="view-records" hidden>
+   <div class="card">
+    <h2>Standings & Results</h2>
+    <div class="statgrid">
+     <div class="stat"><b id="rec-races">0</b><span>RACES</span></div>
+     <div class="stat"><b id="rec-wins">0</b><span>YOUR WINS</span></div>
+     <div class="stat"><b id="rec-losses">0</b><span>HOST WINS</span></div>
+     <div class="stat"><b id="rec-rate">—</b><span>WIN RATE</span></div>
+    </div>
+    <div id="latest-result" style="margin-top:11px"></div>
+    <h3 style="margin-top:16px">RECENT RACES ON THIS PHONE</h3>
+    <div id="history"></div>
+   </div>
+  </section>
+ </main>
 </div>
-<div id="lane" hidden>YOU ARE LANE 2</div><div id="link" style="text-align:center;font-size:11px;font-weight:900;letter-spacing:.08em;color:#ffd23f">LINK: CONNECTING</div>
-<div id="rpmwrap" hidden><div id="rpm"></div></div>
-<div id="gear"></div>
-<div class="deck" id="deck" hidden>
- <button id="btn-select" type="button">●<br>SELECT<br><small>car</small></button>
- <div><div class="updown" role="group" aria-label="UP DOWN half buttons"><button id="btn-up" type="button" aria-label="UP — previous pick">▲</button><button id="btn-down" type="button" aria-label="DOWN — next pick">▼</button></div><div class="updown-lab">UP/DOWN<small>pick</small></div></div>
- <button id="btn-shift" type="button">H<br>SHIFT<br><small>launch + gears</small></button>
- <button id="btn-nitro" type="button">NITROUS<br><small>spray</small></button>
-</div>
-<div class="foot">First challenger race free · credits &amp; records carry with your save ·
- <a href="./" style="color:#ffd23f">solo race instead</a></div>
-<script src="phonejoin.js?v=9852"></script>
+<div class="foot">First challenger race free · host authoritative · your pick, inputs and rematch request travel to the host; the host confirms rematches.<br><a href="./">Open the solo club instead</a></div>
+<script src="phonejoin.js?v=9854"></script>
 <script>
 (function(){
 "use strict";
 var qs=new URLSearchParams(location.search);
-var roomEl=document.getElementById("room"),statusEl=document.getElementById("status");
-roomEl.value=(qs.get("room")||"").toUpperCase().slice(0,4);
-var name="PLAYER 2";
-try{name=(localStorage.getItem("spoolclub_p2_name")||name).slice(0,16);}catch(e){}
-var dev=""; /* v9852 persistent device id: the host binds the accepted device, so this phone's re-hello re-triggers welcome instead of the Lane-2-held rejection */
+var roomEl=document.getElementById("room"),nameEl=document.getElementById("name"),statusEl=document.getElementById("status");
+var PURE=window.SpoolJoinPure;
+var MONSTER_LIST=(typeof MONSTERS!=="undefined"?MONSTERS:[]);
+var ALL=(typeof CARS!=="undefined"?CARS:[]).concat(MONSTER_LIST.filter(function(c){return !c.secret;}));
+var BY_ID={}; ALL.forEach(function(c){BY_ID[c.id]=c;});
+var dev=""; /* v9852 persistent device id: host binds this device; v9854 keys the full-client save to it */
 try{ dev=localStorage.getItem("spool_p2_device")||"";
   if(!dev){ dev="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,8); localStorage.setItem("spool_p2_device",dev); }
 }catch(e){ dev="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
-var tp=null,seq=0,offset=0,samples=[],phase="idle",joined=false,lastHb=0,linked=false,curCode=""; /* v9045 heartbeat/link state */
-function link(t,c){var e=document.getElementById("link");if(e){e.textContent="LINK: "+t;e.style.color=c||"#37d67a";}}
+var profileKey="spool_p2_save_"+dev,profile=null;
+function loadProfile(){ var raw=null; try{raw=JSON.parse(localStorage.getItem(profileKey)||"null");}catch(e){}
+  profile=PURE.normalizeP2Profile(raw,dev);
+  var storedName=""; try{storedName=localStorage.getItem("spoolclub_p2_name")||"";}catch(e){}
+  if(storedName)profile.name=storedName.slice(0,16);
+  if(!profile.pick||!BY_ID[profile.pick])profile.pick=(ALL[0]&&ALL[0].id)||"";
+  return profile; }
+function saveProfile(){ profile.name=(nameEl.value||profile.name||"PLAYER 2").trim().slice(0,16)||"PLAYER 2";
+  try{localStorage.setItem(profileKey,JSON.stringify(profile));localStorage.setItem("spoolclub_p2_name",profile.name);}catch(e){} renderProfile(); }
+loadProfile(); nameEl.value=profile.name; roomEl.value=(qs.get("room")||"").toUpperCase().slice(0,4);
+document.getElementById("device-pill").textContent="DEVICE SAVE · "+dev.slice(0,7).toUpperCase();
+document.getElementById("device-copy").textContent="device "+dev.slice(0,7).toUpperCase();
+
+var tp=null,seq=0,offset=0,samples=[],phase="idle",joined=false,lastHb=0,linked=false,curCode="";
+var latestSnap=null,snapAt=0,lastResult=null,pickDirty=false,rematchAsked=false,activeTab="club",lastPickSendAt=0,lastPickSentId="";
+function el(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function link(t,c){var e=el("link");if(e){e.textContent="LINK: "+t;e.style.color=c||"#37d67a";}}
 function status(t){statusEl.textContent=t;}
 function buzz(p){try{if(navigator.vibrate)navigator.vibrate(p);}catch(e){}}
-function sendInput(kind){
-  if(!tp||!joined)return;
-  tp.broadcast("input",{kind:kind,seq:++seq,ts:Date.now()+offset});
-  buzz(kind==="shift"?25:12);
+function carArt(c){return c?(c.sideArt||c.art||""):"";}
+function carSpec(c){return c?esc(c.engine)+" · "+c.hp+" hp · 0–60 "+c.zero+"s · top "+c.top+" mph":"";}
+function switchTab(name){ activeTab=name;
+  document.querySelectorAll(".tabbtn").forEach(function(b){b.setAttribute("aria-selected",String(b.getAttribute("data-tab")===name));});
+  ["club","garage","race","prizes","records"].forEach(function(n){el("view-"+n).hidden=n!==name;});
+  if(name==="race"&&!raceLoopOn)requestAnimationFrame(drawRace);
 }
+document.querySelectorAll(".tabbtn").forEach(function(b){b.addEventListener("click",function(){switchTab(b.getAttribute("data-tab"));});});
+document.querySelectorAll("[data-goto]").forEach(function(b){b.addEventListener("click",function(){switchTab(b.getAttribute("data-goto"));});});
+
+function renderProfile(){
+  el("profile-pill").textContent=profile.races+" RACES · "+profile.wins+" WINS";
+  el("stat-races").textContent=profile.races; el("stat-wins").textContent=profile.wins;
+  el("stat-tickets").textContent=profile.tickets; el("stat-freezes").textContent=profile.freezes;
+  el("pc-bal").textContent=profile.tickets;
+  el("rec-races").textContent=profile.races; el("rec-wins").textContent=profile.wins; el("rec-losses").textContent=profile.losses;
+  el("rec-rate").textContent=profile.races?Math.round(profile.wins/profile.races*100)+"%":"—";
+  var fb=el("freeze-buy"),fn=el("freeze-note");
+  if(fb){ var can=profile.tickets>=40&&profile.freezes<2; fb.disabled=!can;
+    fn.textContent=profile.freezes>=2?"Shelf empty — you already hold 2.":(profile.tickets>=40?"You have enough tickets. This spends 40 from this phone's save.":"Need "+(40-profile.tickets)+" more tickets for a freeze."); }
+  renderMatch(); renderGarage(); renderHistory();
+}
+function renderMatch(){
+  var host=latestSnap&&BY_ID[latestSnap.pick],you=BY_ID[profile.pick];
+  if(host){el("host-art").src=carArt(host);el("host-name").textContent="HOST · LANE 1 · "+host.name;el("host-spec").textContent=carSpec(host);}
+  if(you){el("your-art").src=carArt(you);el("your-name").textContent=(profile.name||"YOU")+" · LANE 2 · "+you.name;el("your-spec").textContent=carSpec(you);}
+  el("club-title").textContent=joined?("Lane 2 is yours, "+profile.name):"Welcome to Lane 2";
+}
+function renderGarage(){
+  var grid=el("garage-grid"); if(!grid)return;
+  var q=(el("garage-search").value||"").toLowerCase(),f=el("garage-filter").value;
+  var list=ALL.filter(function(c){
+    if(f==="cars"&&MONSTER_LIST.indexOf(c)>=0)return false;
+    if(f==="monsters"&&MONSTER_LIST.indexOf(c)<0)return false;
+    if(f==="used"&&!profile.used[c.id])return false;
+    return !q||(c.name+" "+c.engine+" "+(c.years||"")).toLowerCase().indexOf(q)>=0;
+  });
+  grid.innerHTML=list.length?list.map(function(c){
+    var sel=c.id===profile.pick,used=+profile.used[c.id]||0;
+    return '<article class="car-card'+(sel?' selected':'')+'"><img loading="lazy" src="'+esc(carArt(c))+'" alt="'+esc(c.name)+'"><b>'+esc(c.name)+'</b><div class="spec">'+esc(c.years||"")+'<br>'+carSpec(c)+(c.monster?'<br>Concept ¼ ≈ '+c.et+'s @ '+c.trap+' mph':'')+'</div><div class="used">'+(used?('RACED BY YOU · '+used+'×'):'NOT RACED YET')+'</div><button class="garage-btn" type="button" data-pick="'+esc(c.id)+'">'+(sel?'✓ YOUR LANE 2 CAR':'SELECT FOR LANE 2')+'</button></article>';
+  }).join(""):'<div class="empty">No machines match that garage search.</div>';
+  grid.querySelectorAll("[data-pick]").forEach(function(b){b.addEventListener("click",function(){choosePick(b.getAttribute("data-pick"),true);});});
+}
+el("garage-search").addEventListener("input",renderGarage); el("garage-filter").addEventListener("change",renderGarage);
+function renderHistory(){
+  var box=el("history"); if(!box)return;
+  if(lastResult){ el("latest-result").innerHTML='<div class="result" style="margin:0"><b>'+(lastResult.p2Won?'🏆 YOU WON':'HOST WON')+'</b> · '+esc(lastResult.p2CarName||"Lane 2")+' '+((+lastResult.rET||0).toFixed(2))+'s vs '+esc(lastResult.hostCarName||"Lane 1")+' '+((+lastResult.pET||0).toFixed(2))+'s.</div>'; }
+  else el("latest-result").innerHTML='<div class="empty">No completed race yet in this room.</div>';
+  box.innerHTML=profile.history.length?'<table><thead><tr><th>RESULT</th><th>YOUR CAR</th><th>HOST CAR</th><th>ET YOU / HOST</th></tr></thead><tbody>'+profile.history.map(function(h){
+    return '<tr><td>'+(h.p2Won?'<b class="green">WIN</b>':'<span class="red">LOSS</span>')+'</td><td>'+esc(h.p2CarName||h.p2Car)+'</td><td>'+esc(h.hostCarName||h.hostCar)+'</td><td>'+((+h.rET||0).toFixed(2))+'s / '+((+h.pET||0).toFixed(2))+'s</td></tr>';
+  }).join("")+'</tbody></table>':'<div class="empty">Your completed Lane 2 races will land here and stay saved on this phone.</div>';
+}
+
+function sendInput(kind,fields){
+  if(!tp||!joined)return false;
+  var payload={kind:kind,seq:++seq,ts:Date.now()+offset}; if(fields)for(var k in fields)payload[k]=fields[k];
+  tp.broadcast("input",payload); buzz(kind==="shift"?25:12); return true;
+}
+function choosePick(id,announce){
+  if(!BY_ID[id])return;
+  profile.pick=id; pickDirty=true; saveProfile();
+  if(joined){ sendInput("pick",{car:id}); status("Pick sent to the host — Lane 2 is now the "+BY_ID[id].name+"."); }
+  else if(announce)status("Saved as your Lane 2 car — it will sync when the host state arrives.");
+  renderMatch();
+}
+function adoptHostPick(){
+  if(!latestSnap||pickDirty)return;
+  if(latestSnap.rival&&BY_ID[latestSnap.rival]&&profile.pick!==latestSnap.rival){profile.pick=latestSnap.rival;saveProfile();}
+}
+function syncPickFromState(){
+  if(!latestSnap||!joined)return;
+  if(pickDirty&&latestSnap.rival===profile.pick){pickDirty=false;renderMatch();return;}
+  if(pickDirty&&(phase==="idle"||phase==="done"||phase==="foul")){
+    var now=Date.now(); /* v9854 throttle: one pick send per value per 1.5s — the host applies it on the first, re-sends only cover a lost broadcast; never a 5Hz spam against the host's 8/s input gate */
+    if(lastPickSentId!==profile.pick||now-lastPickSendAt>1500){ lastPickSentId=profile.pick; lastPickSendAt=now; sendInput("pick",{car:profile.pick}); }
+  }
+  else adoptHostPick();
+}
+function phaseLabel(p){return {idle:"STAGING",burnout:"BURNOUT",tree1:"TREE",tree2:"TREE",tree3:"TREE",greenwait:"WAIT FOR GREEN",racing:"RACING",done:"FINISHED",foul:"FOUL"}[p]||String(p||"WAITING").toUpperCase();}
+function updateRaceUI(){
+  var s=latestSnap?PURE.sampleP2Snapshot(latestSnap,(Date.now()-snapAt)/1000):null;
+  el("race-phase").textContent=s?phaseLabel(s.phase):"WAITING";
+  if(!s)return;
+  el("hud-you-mph").textContent=Math.round(s.rMph||0); el("hud-you-gear").textContent=s.phase==="racing"?((+s.rGear||0)+1):"—";
+  el("hud-host-mph").textContent=Math.round(s.pMph||0);
+  var gap=s.dist?(((+s.rX||0)-(+s.pX||0))/4.6):0;
+  el("hud-gap").textContent=s.phase==="racing"?(Math.abs(gap)<0.3?"EVEN":(gap>0?"+":"")+gap.toFixed(1)):"—";
+  el("prog-host").style.width=(s.dist?Math.max(0,Math.min(100,(+s.pX||0)/s.dist*100)):0)+"%";
+  el("prog-you").style.width=(s.dist?Math.max(0,Math.min(100,(+s.rX||0)/s.dist*100)):0)+"%";
+  el("host-progress-name").textContent=s.pickName||"Host"; el("you-progress-name").textContent=s.rivalName||"You";
+  el("rpm").style.width=Math.min(100,Math.round((s.rMph||0)/2))+"%";
+  el("gear").textContent="LANE 2 · "+(s.rivalName||"You")+" · "+Math.round(s.rMph||0)+" mph · gear "+((+s.rGear||0)+1)+(s.pickName?" · vs "+s.pickName:"")+(s.phase==="greenwait"?" · WAIT FOR GREEN…":s.phase==="racing"?" · GO! SHIFT!":"");
+  var done=s.phase==="done",rb=el("rematch-btn"),rr=el("race-result");
+  rb.hidden=!done; rb.disabled=rematchAsked; rb.textContent=rematchAsked?"REMATCH REQUESTED — HOST CONFIRMS":"REQUEST REMATCH";
+  if(done){ rr.hidden=false; var p2won=s.win===false;
+    rr.innerHTML="<b>"+(p2won?"🏆 YOU WIN LANE 2!":"HOST TAKES THIS ONE")+"</b><br>"+esc(s.rivalName||"You")+" · "+((+s.rDoneET||0)>0?(+s.rDoneET).toFixed(2)+"s":"—")+" · "+esc(s.pickName||"Host")+" · "+((+s.pDoneET||0)>0?(+s.pDoneET).toFixed(2)+"s":"—")+"<br><span class='mut'>Official standings settle in RECORDS when the host result lands. You can request a rematch here — the host confirms it.</span>";
+  } else rr.hidden=true;
+}
+
+var imgCache={},raceLoopOn=false;
+function getImg(src){ if(!src)return null; if(!imgCache[src]){var im=new Image();im.src=src;imgCache[src]=im;} return imgCache[src]; }
+function drawCar(g,car,cx,base,w,flip){
+  if(!car)return; var im=getImg(carArt(car)),iw=im&&(im.naturalWidth||im.width),ih=im&&(im.naturalHeight||im.height);
+  g.save(); g.fillStyle="rgba(0,0,0,.55)"; g.beginPath(); g.ellipse(cx,base+4,w*.42,6,0,0,7); g.fill();
+  if(iw&&ih){ var sc=window.__spoolPhys?window.__spoolPhys.scaleOf(car):{disp:1}; var ww=w*Math.max(.34,Math.min(2.3,sc.disp||1)); var hh=Math.min(ww*ih/iw,ww*.48); g.translate(cx,base); if(flip)g.scale(-1,1); g.drawImage(im,-ww/2,-hh,ww,hh); }
+  else { g.strokeStyle="#dbe7f7";g.lineWidth=2;g.fillStyle="rgba(10,14,22,.8)";g.beginPath();g.moveTo(cx-w/2,base-8);g.lineTo(cx-w*.35,base-30);g.lineTo(cx+w*.18,base-34);g.lineTo(cx+w/2,base-12);g.lineTo(cx+w/2,base);g.lineTo(cx-w/2,base);g.closePath();g.fill();g.stroke(); }
+  g.restore();
+}
+function drawRace(){
+  if(activeTab!=="race"||!joined){raceLoopOn=false;return;}
+  raceLoopOn=true;
+  var cv=el("racecanvas"),rect=cv.getBoundingClientRect(),dpr=Math.max(1,Math.min(2,window.devicePixelRatio||1));
+  var W=Math.max(320,Math.round(rect.width)),H=Math.max(220,Math.round(rect.height));
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
+  var g=cv.getContext("2d"); g.setTransform(dpr,0,0,dpr,0,0);
+  var sky=g.createLinearGradient(0,0,0,H*.48); sky.addColorStop(0,"#01030a");sky.addColorStop(.6,"#071426");sky.addColorStop(1,"#1a2c4c");g.fillStyle=sky;g.fillRect(0,0,W,H*.48);
+  for(var i=0;i<42;i++){var x=(i*97.3)%W,y=(i*37.7)%Math.max(28,H*.18);g.fillStyle="rgba(230,242,255,"+(.28+.5*Math.abs(Math.sin(i*2.7)))+")";g.fillRect(x,y,1.6,1.6);}
+  g.fillStyle="rgba(8,12,20,.95)";g.fillRect(0,H*.20,W,H*.20);
+  for(var r=0;r<4;r++)for(var cix=0;cix<Math.floor(W/18);cix++){var sx=cix*18+((r%2)*7),sy=H*.225+r*H*.043;g.fillStyle=["rgba(255,210,63,.20)","rgba(255,46,166,.18)","rgba(55,200,255,.18)","rgba(219,231,247,.16)"][(cix+r)%4];g.beginPath();g.arc(sx,sy,3.1,0,7);g.fill();}
+  g.fillStyle="#6d7686";g.fillRect(0,H*.40,W,H*.055);g.fillStyle="rgba(225,238,255,.75)";g.fillRect(0,H*.40,W,2);
+  var as=g.createLinearGradient(0,H*.45,0,H);as.addColorStop(0,"#171e2c");as.addColorStop(1,"#04060b");g.fillStyle=as;g.fillRect(0,H*.45,W,H*.55);
+  var s=latestSnap?PURE.sampleP2Snapshot(latestSnap,(Date.now()-snapAt)/1000):null;
+  var hostCar=s&&BY_ID[s.pick],youCar=s&&BY_ID[s.rival];
+  var hostBase=H*.60,youBase=H*.86,hostCx=W*.36,gapScale=Math.max(6,Math.min(12,W/72));
+  var youCx=s?hostCx+Math.max(-W*.52,Math.min(W*.58,((+s.rX||0)-(+s.pX||0))*gapScale)):hostCx;
+  g.strokeStyle="rgba(245,197,66,.8)";g.lineWidth=2;g.beginPath();g.moveTo(0,(hostBase+youBase)/2);g.lineTo(W,(hostBase+youBase)/2);g.stroke();
+  g.fillStyle="rgba(255,255,255,.9)";g.fillRect(hostCx-30,H*.46,3,H*.52);
+  if(s&&s.dist){var fx=hostCx+(s.dist-(+s.pX||0))*gapScale;if(fx>-20&&fx<W+20){for(var fr=0;fr<8;fr++)for(var fc=0;fc<2;fc++){g.fillStyle=(fr+fc)%2?"#e8ecf1":"#14161c";g.fillRect(fx+fc*7,H*.46+fr*(H*.52/8),7,H*.52/8);}}}
+  drawCar(g,youCar,youCx,youBase,Math.min(W*.42,330),false);
+  drawCar(g,hostCar,hostCx,hostBase,Math.min(W*.38,300),false);
+  g.font="900 11px system-ui";g.textAlign="left";
+  g.fillStyle="#7db4ff";g.fillText("LANE 1 · HOST",12,hostBase-58);
+  g.fillStyle="#ff7ad9";g.fillText("LANE 2 · YOU",Math.max(12,Math.min(W-92,youCx-34)),youBase-58);
+  if(!s){g.fillStyle="#eef3fb";g.font="900 16px system-ui";g.textAlign="center";g.fillText("WAITING FOR HOST STATE",W/2,H*.52);}
+  requestAnimationFrame(drawRace);
+}
+
 function join(){
-  var code=roomEl.value.trim().toUpperCase();
+  var code=roomEl.value.trim().toUpperCase(); saveProfile();
   if(code.length!==4){status("Room code is 4 characters — check the host screen.");return;}
   if(tp)tp.close();
-  samples=[];joined=false;linked=false;curCode=code; /* v9261 seq monotonic across rejoins */
+  samples=[];joined=false;linked=false;curCode=code;latestSnap=null;rematchAsked=false;
   status("Connecting to room "+code+"…");
   tp=window.SpoolJoinTransport(code,function(ev,p){ lastHb=Date.now();
     if(ev==="hb"){link(joined?"LIVE":"WAITING FOR HOST");return;}
-    if(ev==="pong"){samples.push({t0:p.t0,t1:p.t1,t2:Date.now()});
-      if(samples.length>=5)offset=window.SpoolJoinPure.clockOffset(samples);return;}
-    if(ev==="welcome"){joined=true; tp.broadcast("welcomed",{dev:dev}); /* v9852 ack: stops the host's welcome resend loop */
+    if(ev==="pong"){samples.push({t0:p.t0,t1:p.t1,t2:Date.now()}); if(samples.length>=5)offset=PURE.clockOffset(samples);return;}
+    if(ev==="welcome"){joined=true; tp.broadcast("welcomed",{dev:dev}); /* v9852 ack preserved */
       if(p.token)try{sessionStorage.setItem("spool_p2_token_"+code,p.token);}catch(e){}
-      document.getElementById("joinrow").hidden=true;
-      document.getElementById("lane").hidden=false;
-      document.getElementById("rpmwrap").hidden=false;
-      document.getElementById("deck").hidden=false;
-      status(p.free?"You're in — first race FREE! Pick your car, watch the tree.":
-        "You're in! Watch the big screen, SHIFT on green.");
-      link("LIVE");buzz([40,60,40]);return;}
-    if(ev==="state"){
-      var prev=phase;phase=p.phase||phase;
-      document.getElementById("rpm").style.width=
-        Math.min(100,Math.round((p.rMph||0)/2))+"%";
-      document.getElementById("gear").textContent=
-        "LANE 2 · "+(p.rivalName?p.rivalName+" · ":"")+(p.rMph||0)+" mph · gear "+((p.rGear||0)+1)+(p.pickName?" · vs "+p.pickName:"")+
-        (phase==="greenwait"?" · WAIT FOR GREEN…":phase==="racing"?" · GO! SHIFT!":"");
+      el("app").hidden=false; el("joinpanel").hidden=true; switchTab("club");
+      status(p.free?"You're in — first race FREE! Pick your car, then open the live race.":"You're in! Your full Lane 2 client is live.");
+      link("LIVE"); buzz([40,60,40]); renderProfile(); return;}
+    if(ev==="state"){ var prev=phase; phase=p.phase||phase; latestSnap=p; snapAt=Date.now(); syncPickFromState(); updateRaceUI(); renderMatch();
       if(prev!=="racing"&&phase==="racing")buzz([60,40,60]);
-      if(phase==="done")status("Race done — rematch from the host screen, you stay Lane 2.");
-      return;}
-    if(ev==="result"){status(p.p2Won?"YOU WIN! Winner stays on.":"Host takes it — scan stays live, run it back.");
-      buzz(p.p2Won?[80,60,80,60,160]:60);return;}
+      if(phase!=="done")rematchAsked=false;
+      if(phase==="done")status("Race done — result and rematch controls are on the RACE screen."); return;}
+    if(ev==="result"){ p.room=p.room||curCode; var applied=PURE.applyP2Result(profile,p); profile=applied.profile; lastResult=p;
+      if(applied.changed)saveProfile(); renderHistory(); updateRaceUI();
+      status(p.p2Won?"YOU WIN! Winner stays on — request a rematch or pick another car.":"Host takes it — your result is saved. Run it back?");
+      buzz(p.p2Won?[80,60,80,60,160]:60); return;}
   },function(st){
-    if(st==="joined"){linked=true;var tok="";try{tok=sessionStorage.getItem("spool_p2_token_"+code)||"";}catch(e){} tp.broadcast("hello",{name:name,token:tok,dev:dev});
+    if(st==="joined"){linked=true;var tok="";try{tok=sessionStorage.getItem("spool_p2_token_"+code)||"";}catch(e){} tp.broadcast("hello",{name:profile.name,token:tok,dev:dev});
       status("Connected — waiting for host to accept…");
-      for(var i=0;i<5;i++)(function(i){setTimeout(function(){
-        tp.broadcast("ping",{t0:Date.now()});},i*180);})(i);}
+      for(var i=0;i<5;i++)(function(i){setTimeout(function(){tp.broadcast("ping",{t0:Date.now()});},i*180);})(i);}
     if(st==="reconnecting"){link("RECONNECTING","#ffd23f");status("Connection dropped — rejoining… same code, same lane.");}
-    if(st==="closed"){link("OFFLINE","#e5484d");joined=false;linked=false;document.getElementById("joinrow").hidden=false;status("Link closed — tap JOIN to retry the same code.");} /* v9261 retry reachable */
+    if(st==="closed"){link("OFFLINE","#e5484d");joined=false;linked=false;el("joinpanel").hidden=false;status("Link closed — tap JOIN to retry the same code.");}
   });
 }
-document.getElementById("joinbtn").addEventListener("click",join);
+el("joinbtn").addEventListener("click",join);
+nameEl.addEventListener("change",saveProfile);
 if(roomEl.value.length===4)join();
-/* four buttons only — SHIFT doubles as launch (arcade law) */
-document.getElementById("btn-select").addEventListener("pointerdown",function(e){e.preventDefault();sendInput("select");});
-document.getElementById("btn-up").addEventListener("pointerdown",function(e){e.preventDefault();sendInput("up");});
-document.getElementById("btn-down").addEventListener("pointerdown",function(e){e.preventDefault();sendInput("down");});
-document.getElementById("btn-shift").addEventListener("pointerdown",function(e){e.preventDefault();
-  sendInput(phase==="racing"?"shift":"launch");});
-document.getElementById("btn-nitro").addEventListener("pointerdown",function(e){e.preventDefault();sendInput("nitro");});
-setInterval(function(){if(tp&&!joined&&linked){var tok2="";try{tok2=sessionStorage.getItem("spool_p2_token_"+curCode)||"";}catch(e){} tp.broadcast("hello",{name:name,token:tok2,dev:dev});} /* v9852 re-ask on heartbeat until welcomed — a lost welcome can no longer wedge the room */
-  if(tp&&joined)tp.broadcast("ping",{t0:Date.now()}); if(joined&&lastHb&&Date.now()-lastHb>9000)link("HOST QUIET — HOLDING LANE","#ffd23f");},4000); /* v9045 heartbeat + clock + stale link */
+el("ready-btn").addEventListener("click",function(){ if(sendInput("ready"))status("Ready sent — the host can stage when the room is set."); });
+el("rematch-btn").addEventListener("click",function(){ if(phase!=="done")return; if(sendInput("rematch")){rematchAsked=true;updateRaceUI();status("Rematch requested — the host confirms it on the host screen.");} });
+el("freeze-buy").addEventListener("click",function(){ if(profile.tickets<40||profile.freezes>=2)return; profile.tickets-=40; profile.freezes++; saveProfile(); el("pc-note").innerHTML="🧊 <b>STREAK FREEZE</b> — the Keeper slides it across. It is saved on this phone."; });
+el("btn-select").addEventListener("pointerdown",function(e){e.preventDefault();pickDirty=false;sendInput("select");});
+el("btn-up").addEventListener("pointerdown",function(e){e.preventDefault();pickDirty=false;sendInput("up");});
+el("btn-down").addEventListener("pointerdown",function(e){e.preventDefault();pickDirty=false;sendInput("down");});
+el("btn-shift").addEventListener("pointerdown",function(e){e.preventDefault();sendInput(phase==="racing"?"shift":"launch");});
+el("btn-nitro").addEventListener("pointerdown",function(e){e.preventDefault();sendInput("nitro");});
+setInterval(function(){if(tp&&!joined&&linked){var tok2="";try{tok2=sessionStorage.getItem("spool_p2_token_"+curCode)||"";}catch(e){} tp.broadcast("hello",{name:profile.name,token:tok2,dev:dev});} /* v9852 re-hello until welcomed preserved */
+  if(tp&&joined)tp.broadcast("ping",{t0:Date.now()}); if(joined&&lastHb&&Date.now()-lastHb>9000)link("HOST QUIET — HOLDING LANE","#ffd23f");},4000);
+renderProfile();
 })();
 </script></body></html>

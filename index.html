@@ -5035,12 +5035,14 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
 
   /* v5901 Player 2 phone-join hooks — host authoritative, inputs only.
      Solo path untouched: every branch requires window.__p2Armed. */
-  var p2LaunchTs=0,p2Gear=0,p2Nitro=false,p2Foul=false;
+  var p2LaunchTs=0,p2Gear=0,p2Nitro=false,p2Foul=false,p2RematchRequested=false; /* v9854: P2 may ask; only the host confirms */
   window.__spoolP2={
-   state:function(){return {phase:phase,simT:simT,
+   state:function(){ var fin=SPLITS[SPLITS.length-1][1]; return {phase:phase,simT:simT,
      greenAt:greenAt?Date.now()-(performance.now()-greenAt):0,
      pick:pick&&pick.id,pickName:pick&&pick.name,rival:rival&&rival.id,rivalName:rival&&rival.name,
-     rGear:R?(R.curGear||0):0,rMph:R?R.v*2.23694:0,
+     dist:DIST,distLab:distLab(),rematchRequested:p2RematchRequested,
+     pX:P?P.x:0,pV:P?P.v:0,pMph:P?P.v*2.23694:0,pGear:P?(P.curGear||0):0,pLaunched:!!(P&&P.launched),pReact:P?P.react:null,pDoneET:P?P.doneET:-1,pTrap:P&&P.spM&&P.spM[fin]!==undefined?P.spM[fin]:null,
+     rX:R?R.x:0,rV:R?R.v:0,rGear:R?(R.curGear||0):0,rMph:R?R.v*2.23694:0,rLaunched:!!(R&&R.launched),rReact:R?R.react:null,rDoneET:R?R.doneET:-1,rTrap:R&&R.spM&&R.spM[fin]!==undefined?R.spM[fin]:null,
      win:(phase==="done"&&P&&R)?(P.doneAbs<=R.doneAbs):null};},
    setRival:function(id){ if(phase!=="idle"&&phase!=="done"&&phase!=="foul")return false;
      var c=anyCar(id); if(!c)return false; rival=c; rivalTuned=1; keepRival=true;
@@ -5049,14 +5051,18 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      var sorted=CARS.slice().sort(function(a,b){return etPerf(a.zero)-etPerf(b.zero);});
      var i=0; for(var j=0;j<sorted.length;j++)if(rival&&sorted[j].id===rival.id)i=j;
      i=(i+dir+sorted.length)%sorted.length; return this.setRival(sorted[i].id); },
-   raceStart:function(rc){ p2Gear=0; p2Nitro=false; rc.stumbles=[]; rc.skill=1;
+   raceStart:function(rc){ p2Gear=0; p2Nitro=false; p2RematchRequested=false; rc.stumbles=[]; rc.skill=1;
      var gw=greenAt?Date.now()-(performance.now()-greenAt):0;
      if(p2Foul){ rc.react=0.9; rc.dragF=0.8; rc.dragTill=0.9; }
      else if(p2LaunchTs&&gw){ rc.react=Math.min(1.25,Math.max(0.05,(p2LaunchTs-gw)/1000)); }
      else rc.react=0.45; /* assist until/if P2 launch lands */ },
-   input:function(kind,effTs){
-     if(kind==="select"||kind==="up"){ this.cycleRival(1); return; }
-     if(kind==="down"){ this.cycleRival(-1); return; }
+   requestRematch:function(){ if(phase!=="done")return false; p2RematchRequested=true; return true; },
+   input:function(kind,effTs,value){
+     if(kind==="pick"){ return this.setRival(String(value||"")); }
+     if(kind==="rematch"){ return this.requestRematch(); }
+     if(kind==="ready"){ return phase==="done"||phase==="idle"||phase==="foul"; }
+     if(kind==="select"||kind==="up"){ return this.cycleRival(1); }
+     if(kind==="down"){ return this.cycleRival(-1); }
      if(kind==="launch"){ p2LaunchTs=effTs;
        var gw=greenAt?Date.now()-(performance.now()-greenAt):0;
        if(gw&&effTs<gw-30){ p2Foul=true; if(R){R.react=0.9;R.dragF=0.8;R.dragTill=0.9;} return; }
@@ -5075,7 +5081,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
        else { R.boostF=1.15; R.dragF=0.9; R.dragTill=simT+0.9; }
        R.boostStart=simT; R.boostTill=simT+0.9; return; }
    },
-   reset:function(){ p2LaunchTs=0; p2Gear=0; p2Nitro=false; p2Foul=false; }
+   reset:function(){ p2LaunchTs=0; p2Gear=0; p2Nitro=false; p2Foul=false; p2RematchRequested=false; }
   };
   render("Stage it. A real quarter mile against a real car from the roster, matched to yours \u2014 leave on green, shift in your car\u2019s own zone, and take home the timeslip.");
   if(ROCKET_DEMO) setTimeout(function(){ var _db=document.getElementById("drag-body"); if(_db) _db.scrollIntoView({block:"start"}); },60); /* v185 capture-ready */
@@ -5557,7 +5563,7 @@ if("requestIdleCallback" in window)requestIdleCallback(load,{timeout:2500});else
 })();
 </script>
 <script src="showroom.js?v=9846"></script>
-<script src="qr.js?v=6261"></script><script src="phonejoin.js?v=9852"></script><script src="nav.js?v=9842"></script>
+<script src="qr.js?v=6261"></script><script src="phonejoin.js?v=9854"></script><script src="nav.js?v=9842"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */
 (function(){
 "use strict";
