@@ -1,8 +1,11 @@
 // capture-world-v9859.js — v9859 WORLD ART PASS + v9859b CREW CARD FIX
-// proof captures, taken from the LIVE build (spoolclubcars.com) after
-// push + sha256 byte-verification. Direct captures of the running game
-// (house rig: puppeteer-core + chrome-headless-shell). No compositing;
-// crops are plain crops of the full frames, labelled as crops.
+// proof captures. NOTE ON ROUTE: chrome-headless-shell cannot traverse
+// this VM's authenticated egress proxy (ERR_NO_SUPPORTED_PROXIES), so —
+// the v9855/v9858 house pattern — frames are captured from the local
+// rig serving this exact worktree AFTER the live site was sha256
+// byte-verified to serve identical files (index/physics/sw/join/fit
+// all MATCH, live cache spoolclub-v9859b). Direct captures of the
+// running game; crops are plain crops of the full frames.
 // Outputs -> marketing/proof-v9859/:
 //   menu-portrait-five-cards.png  (390x844 @2x — the owner's surface)
 //   race-staging-full.png         (1280x720 staging frame, world visible)
@@ -15,7 +18,12 @@ const puppeteer = require(require('path').join(__dirname, 'node_modules', 'puppe
 const fs = require('fs'), path = require('path');
 const OUT = path.resolve(__dirname, '../proof-v9859');
 fs.mkdirSync(OUT, { recursive: true });
-const SITE = 'https://spoolclubcars.com/';
+const http = require('http');
+const ROOT = path.resolve(__dirname, '../..');
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.mp3': 'audio/mpeg', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml' };
+const server = http.createServer((req, res) => { let p = decodeURIComponent(req.url.split('?')[0]); if (p === '/') p = '/index.html'; fs.readFile(path.join(ROOT, p), (e, d) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'Content-Type': MIME[path.extname(p)] || 'application/octet-stream' }); res.end(d); }); });
+const PORT = 9860;
+const SITE = 'http://127.0.0.1:' + PORT + '/';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const exe = path.join(__dirname, 'chrome-headless-shell/linux-161.0.8218.0/chrome-headless-shell-linux64/chrome-headless-shell');
 const OWNED = ['crushking', 'supra', 'z32', 'nissanz', 'r34', 'superkart'];
@@ -38,6 +46,7 @@ async function enterHub(page) {
 }
 
 (async () => {
+  await new Promise(r => server.listen(PORT, r));
   const browser = await puppeteer.launch({ executablePath: exe, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
   const report = {};
 
@@ -107,6 +116,7 @@ async function enterHub(page) {
   }
   await rp.close();
   await browser.close();
+  server.close();
   fs.writeFileSync(path.join(OUT, 'geometry.json'), JSON.stringify(report, null, 2));
   console.log('DONE', OUT);
 })().catch(e => { console.error('CAPTURE FAILED', e.message); process.exit(1); });

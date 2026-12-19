@@ -126,7 +126,7 @@ var SCALE_BIBLE={
   queston:1.88, // 6 ft 2 in — owner-stated Dec 19, 2026
   nealon:1.83,  // about 6 ft — owner-stated Dec 19, 2026
   mia:1.68, dex:1.76, zeke:1.78, ricky:1.80,
-  kong:{h:1.70, span:2.6, note:"upright silverback stature, set by owner delegation Dec 19, 2026 — his scale presence is bulk and a 2.6 m arm span, not height. KONG is the announcer and the Prize Counter Keeper: never a beatable opponent, never a menu card. The Keeper (his human form) carries NO canonical height — the 1.80 in CAST_CROWD is a drawing stand-in, not canon."}
+  kong:{forms:{silverback:1.70, human:2.03, mix:1.90}, span:2.6, note:"THREE FORMS, bible-internal (owner ruling Dec 19, 2026): silverback 1.70 m upright — his scale presence is bulk and a 2.6 m arm span, not height; human 2.03 m; mix 1.90 m. KONG is the announcer: never a beatable opponent, never a menu card. EGG DISCIPLINE (binding): no in-game surface states or hints at any connection between KONG and the Keeper, and the Keeper's in-game height stays 'undisclosed' exactly as shipped — the 1.80 in CAST_CROWD is a drawing stand-in, not canon. This entry is data for scale contexts only; it renders nowhere."}
  }
 };
 function clsOf(c){ if(!c) return "car"; return c.cls||(c.bike?"bike":(c.kart?"kart":"car")); }
