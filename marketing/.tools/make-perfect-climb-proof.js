@@ -1,4 +1,4 @@
-// make-perfect-descent-proof.js — v9851 announcer descent proof montage.
+// make-perfect-descent-proof.js — v9851 announcer CLIMB proof montage (owner final word Dec 19, 00:12: rate-down was a slow-motion effect — rejected; the call speeds UP per perfect shift).
 // Renders the REAL perfect.mp3 announcer clip through OfflineAudioContext
 // at the new descending-law playbackRates for streak 1 / 3 / 5
 // (0.955 / 0.865 / 0.78 floor), back to back with 0.35s gaps, gain 0.92
@@ -6,7 +6,7 @@
 // Playback-rate only — the clip file and PA/mastering chain are untouched.
 const puppeteer = require(require('path').join(__dirname, 'node_modules', 'puppeteer-core'));
 const fs = require('fs'), path = require('path');
-const OUT = path.resolve(__dirname, '..', 'proof-v9851', 'perfect-descent-proof.wav');
+const OUT = path.resolve(__dirname, '..', 'proof-v9851', 'perfect-climb-proof.wav');
 const http = require('http');
 const ROOT = path.resolve(__dirname, '../..');
 const PORT = 9877;
@@ -25,7 +25,7 @@ const exe = path.join(__dirname, 'chrome-headless-shell/linux-161.0.8218.0/chrom
       const sr = 44100;
       const dec = new OfflineAudioContext(1, sr, sr);
       const buf = await dec.decodeAudioData(arr.slice(0));
-      const rates = [Math.max(0.78, 1.0 - 1 * 0.045), Math.max(0.78, 1.0 - 3 * 0.045), Math.max(0.78, 1.0 - 5 * 0.045)];
+      const rates = [1, 3, 5].map(s => Math.min(1.22, 1.0 + (s - 1) * 0.045)); // streaks 1/3/5 -> 1.00 / 1.09 / 1.18
       const gap = 0.35;
       const total = rates.reduce((a, r) => a + buf.duration / r, 0) + gap * (rates.length - 1) + 0.1;
       const off = new OfflineAudioContext(2, Math.ceil(total * sr), sr);

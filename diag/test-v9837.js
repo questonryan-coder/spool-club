@@ -340,7 +340,7 @@ ok('v9848 MEDIA: fit round 13 — heading margin inside the bezel, portrait crum
 ok('v9848 MEDIA: credits rolls name the FULL cast (Nealon + Zeke join Mia/Dex/Ricky)',qap.includes('NEALON')&&qap.includes('ZEKE'));
 ok('v9848 P4 STORE TRUTH: no earn-only / cannot-be-bought claims left in game copy',!idx.includes('earn-only coins')&&!qpl.includes('earn-only')&&fs.readFileSync(path.join(R,'trailer.html'),'utf8').includes('packs optional')&&!fs.readFileSync(path.join(R,'privacy.html'),'utf8').includes('cannot be bought'));
 ok('v9848 MERCH RULING: game shows Spool Club merch only — no other-brand names or doors in game surfaces',!idx.includes('Banana Arcade')&&!idx.includes('AuraFlow Focus')&&!idx.includes('Built to Boost')&&!idx.includes('bananarcade.com')&&!idx.includes('auraflowfocus.com')&&!qpl.includes('Built to Boost')&&!qpc.includes('Built to Boost')&&!qld.includes('Built to Boost'));
-ok('v9848: new files busted + shelled (ledger, prizecounter)',idx.includes('ledger.js?v=9848')&&idx.includes('prizecounter.js?v=9848')&&sw.includes('./ledger.js?v=9848')&&sw.includes('./prizecounter.js?v=9848'));
+ok('v9848: new files busted + shelled (ledger, prizecounter)',idx.includes('ledger.js?v=9848')&&idx.includes('prizecounter.js?v=9851')&&sw.includes('./ledger.js?v=9848')&&sw.includes('./prizecounter.js?v=9851'));
 ok('v9848: all Phase-2 files cache-busted',idx.includes('cloudsave.js?v=9848')&&idx.includes('device.js?v=9848')&&idx.includes('music.js?v=9848')&&idx.includes('xbox.js?v=9848')&&idx.includes('polish.js?v=9848')&&idx.includes('store.js?v=9848'));
 const qat=fs.readFileSync(path.join(R,'attract.js'),'utf8');
 ok('v9848 ATTRACT repairs: poster frame takes the poster aspect — poster fills its frame',qat.includes('function frameFor(k)')&&qat.includes('cardH*ar')&&!qat.includes('blur(18px)'));
@@ -355,7 +355,13 @@ ok('v9851: KONG is NOT in the crowd in any form (credits/easter-egg only)',ccBlo
 ok('v9851: cast drawn into the race crowd at the fence/stand planes',idx.includes('_drawCastCrowd(g,W,H,tallScene,_crowdTop,_barY,_trackY,px)')&&idx.includes('art/crew-crowd/'));
 ok('v9851: all six crowd mattes exist on disk',['nealon','mia','dex','queston','zeke','ricky'].every(n=>fs.existsSync(path.join(R,'art/crew-crowd/'+n+'.webp'))));
 ok('v9851: hub crew cards reframed to the founder pattern (thumb + name beside, never over the face)',fit.includes('.hub-cc img{width:62px;height:92px')&&fit.includes('.hub-cc-name{position:static')&&fit.includes('.hub-crew-cards{flex-direction:column}'));
-ok('v9851: announcer perfect call DESCENDS with the streak (rate floor 0.78, no rising f0 climb)',voi.includes('rate:Math.max(0.78,1.0-(streak||1)*0.045)')&&!voi.includes('f0:110+Math.min(60'));
+ok('v9851: announcer perfect call CLIMBS with the streak (1.00 natural, +0.045/step, cap 1.22; the 23:44 descent is undone — rate-down was a slow-motion effect, owner Dec 19 00:12)',voi.includes('rate:Math.min(1.22,1.0+((streak||1)-1)*0.045)')&&!voi.includes('rate:Math.max(0.78')&&!voi.includes('f0:110+Math.min(60'));
 ok('v9851: cache + changed files busted (fit, voice)',sw.includes("spoolclub-v9851")&&idx.includes('fit.js?v=9851')&&idx.includes('voice.js?v=9851')&&sw.includes('./fit.js?v=9851')&&sw.includes('./voice.js?v=9851'));
+ok('v9851: THE KEEPER redesigned — hood up, face shadowed, mask across the lower face, gold drawstrings; the gold visor is gone',qpc.includes('Q34 13 60 11')&&qpc.includes('fill="#04060c"')&&qpc.includes('fill="#1a2438"')&&qpc.includes('M55 48 L53.4 58')&&!qpc.includes('y="29.4"'));
+ok('v9851: Keeper label + counter copy untouched, prizecounter busted',qpc.includes('<span>THE KEEPER</span>')&&idx.includes('prizecounter.js?v=9851')&&sw.includes('./prizecounter.js?v=9851'));
+const qsc=fs.readFileSync(path.join(R,'screens.js'),'utf8');
+ok('v9851 PALETTE LAW: price pills carry dark ink that actually wins (.pc-prize .pc-tag #2a1800 over the span rule)',qpc.includes('.pc-prize .pc-tag{color:#2a1800}'));
+ok('v9851 PALETTE LAW: pager is navy/gold both directions (blue-up/pink-down retired), screens busted',qsc.includes('#page-up{background:linear-gradient(180deg,#232f4d,#0b0e17);color:#ffd23f')&&qsc.includes('#page-down{background:linear-gradient(0deg,#232f4d,#0b0e17);color:#ffd23f')&&!qsc.includes('#0e7fd6')&&!qsc.includes('#c2188f')&&idx.includes('screens.js?v=9851')&&sw.includes('./screens.js?v=9851'));
+ok('v9851 PALETTE LAW: counter cards lifted off the case (gradient panel + stronger border), CTA takes reserved pink',qpc.includes('background:linear-gradient(180deg,#1a2440,#111a2e)')&&qpc.includes('.pc-buy{align-self:flex-start;background:linear-gradient(180deg,#ff5eae,#d61c8c)'));
 
 console.log(p+'/'+(p+f));process.exit(f?1:0);

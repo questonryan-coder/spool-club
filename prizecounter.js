@@ -22,14 +22,23 @@ function saveJSON(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } cat
 function coins(){ return loadJSON("spoolclub_coins", { bal: 0, earned: {} }); }
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
+/* v9851 (owner Dec 18, 23:59): THE KEEPER redesigned — hoodie up, face
+   shadowed under the hood, mask across the lower face. Secretive and
+   unidentifiable by design: no face, no name, NOT the gorilla (in-game
+   KONG stays hidden; gorilla = credits/dance only). Same simple iconic
+   silhouette treatment and palette as the old visor bust — deep navy
+   figure, cyan edge, the gold moved to the hoodie drawstrings. */
 var KEEPER_SVG =
  '<svg viewBox="0 0 120 96" width="104" height="84" aria-hidden="true">' +
  '<ellipse cx="60" cy="92" rx="46" ry="4" fill="rgba(0,0,0,.45)"/>' +
- '<path d="M28 92 L34 58 Q36 46 48 43 L72 43 Q84 46 86 58 L92 92 Z" fill="#0a0e18" stroke="rgba(0,240,255,.35)" stroke-width="1.4"/>' +
- '<path d="M86 58 L110 66 L108 72 L84 66 Z" fill="#0a0e18" stroke="rgba(0,240,255,.3)" stroke-width="1.2"/>' +
- '<circle cx="60" cy="34" r="13" fill="#0a0e18" stroke="rgba(0,240,255,.35)" stroke-width="1.4"/>' +
- '<path d="M46 30 Q60 20 74 30 L74 33 Q60 27 46 33 Z" fill="#131b2e"/>' +
- '<rect x="45" y="29.4" width="30" height="3.4" rx="1.6" fill="#f5b841"/>' +
+ '<path d="M26 92 L32 60 Q34 47 47 43 L73 43 Q86 47 88 60 L94 92 Z" fill="#0a0e18" stroke="rgba(0,240,255,.35)" stroke-width="1.4"/>' +
+ '<path d="M88 60 L110 67 L108 73 L86 67 Z" fill="#0a0e18" stroke="rgba(0,240,255,.3)" stroke-width="1.2"/>' +
+ '<path d="M46 79 L74 79 L70 88 L50 88 Z" fill="none" stroke="rgba(0,240,255,.18)" stroke-width="1.2"/>' +
+ '<path d="M37 47 Q34 13 60 11 Q86 13 83 47 Q73 39 60 39 Q47 39 37 47 Z" fill="#0d1322" stroke="rgba(0,240,255,.35)" stroke-width="1.4"/>' +
+ '<ellipse cx="60" cy="33" rx="11" ry="12.5" fill="#04060c"/>' +
+ '<path d="M49.6 36.5 Q60 33.8 70.4 36.5 L69.4 45.5 Q60 48 50.6 45.5 Z" fill="#1a2438" stroke="rgba(147,165,196,.30)" stroke-width=".8"/>' +
+ '<path d="M55 48 L53.4 58 M65 48 L66.6 58" stroke="#f5b841" stroke-width="1.6" stroke-linecap="round" fill="none"/>' +
+ '<circle cx="53.4" cy="59.4" r="1.4" fill="#f5b841"/><circle cx="66.6" cy="59.4" r="1.4" fill="#f5b841"/>' +
  '<rect x="8" y="90" width="104" height="4" rx="2" fill="#1a2338" stroke="rgba(245,184,65,.5)"/>' +
  '</svg>';
 
@@ -64,24 +73,25 @@ function build(){
   var style = document.createElement("style");
   style.textContent =
    "#prize-counter{margin:6px 0 14px}" +
-   ".pc-case{border:2px solid rgba(245,184,65,.7);border-radius:14px;background:linear-gradient(180deg,rgba(140,190,255,.10),rgba(10,14,24,.6) 30%,rgba(7,10,16,.92));box-shadow:inset 0 0 0 2px #0b0e17,inset 0 0 0 3px rgba(0,240,255,.4),inset 0 18px 34px rgba(160,210,255,.07);padding:12px 12px 10px;position:relative;overflow:hidden}" +
+   ".pc-case{border:2px solid rgba(245,184,65,.7);border-radius:14px;background:linear-gradient(180deg,rgba(140,190,255,.10),rgba(10,14,24,.6) 30%,rgba(7,10,16,.92));box-shadow:inset 0 0 0 2px #0b0e17,inset 0 0 0 3px rgba(0,240,255,.22),inset 0 18px 34px rgba(160,210,255,.07);padding:12px 12px 10px;position:relative;overflow:hidden} /* v9851 palette law: navy base, GOLD primary/prices, CYAN headings only, PINK true CTAs only; cyan case ring softened .4 -> .22 so the accents stop fighting */" +
    ".pc-case:before{content:'';position:absolute;inset:0;background:linear-gradient(112deg,transparent 30%,rgba(190,225,255,.06) 42%,transparent 55%);pointer-events:none}" +
    ".pc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}" +
    ".pc-tickets{font:800 13px system-ui;letter-spacing:.08em;color:#ffd23f}.pc-tickets b{display:block;font-size:30px;color:#fff;letter-spacing:0}.pc-tickets span{display:block;font:600 11px system-ui;color:#9fb0c3;letter-spacing:0;margin-top:2px}" +
    ".pc-keeper{text-align:center;color:#9fb0c3;font:800 10px system-ui;letter-spacing:.22em}.pc-keeper span{display:block;margin-top:1px}" +
-   ".pc-shelf{margin-top:10px;border-top:3px solid rgba(245,184,65,.45);padding-top:8px}" +
+   ".pc-shelf{margin-top:10px;border-top:3px solid rgba(245,184,65,.65);padding:8px 8px 2px;background:rgba(255,255,255,.02);border-radius:0 0 8px 8px}" +
    ".pc-shelf-top{background:linear-gradient(180deg,rgba(150,200,255,.05),transparent);border-radius:8px}" +
-   ".pc-shelf-label{font:900 11px system-ui;letter-spacing:.24em;color:#00f0ff;margin-bottom:7px}" +
+   ".pc-shelf-label{font:900 12px system-ui;letter-spacing:.24em;color:#00f0ff;margin-bottom:7px}" +
    ".pc-row{display:flex;gap:8px;flex-wrap:wrap}" +
-   ".pc-prize{flex:1 1 128px;border:1px solid rgba(120,140,170,.35);border-radius:10px;padding:8px 10px;background:rgba(10,14,24,.66);display:flex;flex-direction:column;gap:3px}" +
-   ".pc-prize b{font-size:13.5px;color:#e8ecf1}.pc-prize span{font-size:11.5px;color:#9fb0c3}" +
-   ".pc-glass-prize{box-shadow:inset 0 0 22px rgba(160,210,255,.10);border-color:rgba(0,240,255,.35)}" +
-   ".pc-tag{align-self:flex-start;background:#f5b841;color:#241300;font:900 12px system-ui;border-radius:6px;padding:2px 8px;transform:rotate(-2deg);box-shadow:0 2px 6px rgba(0,0,0,.4)}" +
+   ".pc-prize{flex:1 1 128px;border:1px solid rgba(147,165,196,.55);border-radius:10px;padding:8px 10px;background:linear-gradient(180deg,#1a2440,#111a2e);box-shadow:0 2px 8px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);display:flex;flex-direction:column;gap:3px} /* v9851: cards lifted off the case background — the flat dark-on-dark is gone */" +
+   ".pc-prize b{font-size:13.5px;color:#fff}.pc-prize span{font-size:11.5px;color:#b3c2d8}" +
+   ".pc-glass-prize{box-shadow:inset 0 0 22px rgba(160,210,255,.10);border-color:rgba(0,240,255,.5)}" +
+   ".pc-tag{align-self:flex-start;background:#f5b841;color:#2a1800;font:900 12px system-ui;border-radius:6px;padding:2px 8px;transform:rotate(-2deg);box-shadow:0 2px 6px rgba(0,0,0,.4)}" +
+   ".pc-prize .pc-tag{color:#2a1800} /* v9851 THE pill fix: .pc-prize span (0,1,1) was beating .pc-tag (0,1,0) and painting the price text pale blue-grey #9fb0c3 on gold — unreadable. (0,2,0) restores the dark ink the P2 accept button already uses. */" +
    ".pc-owned{color:#37d67a!important;font-weight:800}" +
-   ".pc-display{font:800 10.5px system-ui;letter-spacing:.08em;color:#9fb0c3}" +
-   ".pc-buy{align-self:flex-start;background:linear-gradient(180deg,#f5c542,#b8860b);color:#191919;border:0;font:900 12.5px system-ui;border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer}" +
+   ".pc-display{font:800 10.5px system-ui;letter-spacing:.08em;color:#b3c2d8}" +
+   ".pc-buy{align-self:flex-start;background:linear-gradient(180deg,#ff5eae,#d61c8c);color:#fff;border:0;font:900 12.5px system-ui;border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer} /* v9851: the screen's one true CTA takes the reserved PINK (was a second gold, fighting the price pills) */" +
    ".pc-buy .pc-tag{background:none;box-shadow:none;padding:0;transform:none;color:inherit}" +
-   ".pc-note{font-size:12px;color:#9fb0c3;margin-top:7px;line-height:1.45}" +
+   ".pc-note{font-size:12px;color:#b3c2d8;margin-top:7px;line-height:1.45}" +
    ".pc-counter-line{margin-top:10px;border-top:2px dashed rgba(245,184,65,.4);padding-top:8px;font-size:12.5px;color:#c8d4e6}" +
    "@keyframes pcSlide{0%{transform:translateX(0)}35%{transform:translateX(14px) rotate(.6deg)}70%{transform:translateX(-4px)}100%{transform:translateX(0)}}" +
    ".pc-sliding{animation:pcSlide .8s ease}";

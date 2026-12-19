@@ -26,13 +26,13 @@ var css=document.createElement("style");css.textContent=
 "@media(prefers-reduced-motion:reduce){.page-track{transition:none}}"+
 ".screen-page .sec{min-height:100%;margin-top:0;padding-top:14px;box-sizing:border-box}"+
 ".screen-page .screen-bar{position:static!important}"+
-"#page-pager{position:fixed;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:9600;display:flex;flex-direction:column;align-items:stretch;width:68px;border-radius:16px;overflow:hidden;border:2px solid rgba(255,255,255,.35);box-shadow:0 6px 18px rgba(0,0,0,.6)}"+
+"#page-pager{position:fixed;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:9600;display:flex;flex-direction:column;align-items:stretch;width:68px;border-radius:16px;overflow:hidden;border:2px solid rgba(245,184,65,.55);box-shadow:0 6px 18px rgba(0,0,0,.6)}"+
 "#page-pager[hidden]{display:none!important}"+
 "#page-pager button{min-height:44px;padding:6px 4px;border:0;color:#fff;font-weight:900;font-size:12.5px;cursor:pointer;touch-action:manipulation}"+
-"#page-up{background:radial-gradient(circle at 50% 0%,#aee6ff,#0e7fd6 75%);text-shadow:0 0 8px #37c8ff}"+
-"#page-down{background:radial-gradient(circle at 50% 100%,#ffb3e2,#c2188f 75%);text-shadow:0 0 8px #ff2ea6}"+
+"#page-up{background:linear-gradient(180deg,#232f4d,#0b0e17);color:#ffd23f;text-shadow:0 1px 0 #000} /* v9851 palette law (owner Dec 19, 00:14): pager joins the navy/gold family, same treatment both directions — the blue-up/pink-down pair fought every screen it floated over */"+
+"#page-down{background:linear-gradient(0deg,#232f4d,#0b0e17);color:#ffd23f;text-shadow:0 1px 0 #000}"+
 "#page-pager button:disabled{opacity:.38;cursor:default}"+
-"#page-count{background:rgba(5,8,16,.96);color:#ffd23f;font-weight:900;font-size:11px;letter-spacing:.08em;padding:2px 0;text-align:center;border-top:2px solid rgba(255,255,255,.85);border-bottom:2px solid rgba(255,255,255,.85)}"+
+"#page-count{background:rgba(5,8,16,.96);color:#ffd23f;font-weight:900;font-size:11px;letter-spacing:.08em;padding:2px 0;text-align:center;border-top:2px solid rgba(245,184,65,.6);border-bottom:2px solid rgba(245,184,65,.6)}"+
 "body.race-live #page-pager,body.race-fs #page-pager,body.attract-on #page-pager,body.initials-open #page-pager{display:none!important}"+
 "@media(max-width:640px){.screen-page{padding-right:70px;box-sizing:border-box}.screen-page .sec{box-sizing:border-box}#drag-scene{margin-right:-62px!important} /* v8997 pager zone: lobby text/Prize CTA/Garage title/Clubhouse card never under floating UP/DOWN; race scene full width */#brand-night{display:none!important}header .tag{display:none!important}header .logo img{max-height:10dvh}#page-pager{bottom:calc(74px + env(safe-area-inset-bottom));right:8px;width:62px}#page-pager button{min-height:42px}#fs-exit,#result-exit{max-width:calc(100vw - 28px)!important;margin-right:12px!important;box-sizing:border-box!important}}";
 document.head.appendChild(css);

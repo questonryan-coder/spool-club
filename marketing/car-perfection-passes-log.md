@@ -1003,3 +1003,68 @@ busted to ?v=9851.
   them, the menu cards stopped eating the crew's faces, and PERFECT
   SHIFT! now sinks like a gorilla clearing its throat instead of
   climbing like a chipmunk.
+
+ADDENDUM to PASS 18 (owner design addition, Dec 18, 23:59 MST): THE
+KEEPER redesigned. His words: "Put him in a hoodie with a mask instead
+or something — just have him be a secretive character." The Prize
+Counter's KEEPER_SVG (prizecounter.js — the single source of the
+figure; the Daily Drop vault and the Monster Vault shelf carry no
+Keeper figure, audit-checked) was a plain silhouette bust with a gold
+visor line. It is now a hooded figure in the same iconic silhouette
+treatment and palette: hood up (deep navy #0d1322, cyan edge), the face
+a pure shadow ellipse (#04060c — no features, no face), a slate mask
+band (#1a2438) across the lower face, a kangaroo-pocket line on the
+hoodie, and the gold accent moved to two thin drawstrings with end
+dots. Not a portrait, not the gorilla, no name — secrecy is the design;
+"THE KEEPER" label and all counter copy/prices untouched.
+prizecounter.js busted to ?v=9851 (+2 diag assertions, one stale
+v9848 pin advanced). Proof: marketing/proof-v9851/v9851-keeper-
+{port,land}.png — phone portrait (the surface the owner saw it on) and
+landscape both show the hooded Keeper at the counter, zoom-verified.
+
+CORRECTION to the PASS 18 announcer section (owner, Dec 19, 00:12 MST,
+after hearing the descent proof): the descent is UNDONE — it does not
+ship. His words: "Kongs perfect shift voice is still weird it get slow
+motion, i want it to speed up like yelling like a gorilla, very strong
+and healthy sounding." Rate-down IS a slow-motion tape effect; that is
+what he heard and rejected. Final law (voice.js, same call site):
+rate = min(1.22, 1.0 + (streak−1)*0.045) — streak 1 = 1.00 (natural
+voice), +0.045 per consecutive perfect, cap 1.22 before chipmunk.
+Faster and more intense per perfect shift: yelling energy, strong and
+healthy. The descent proof WAV is deleted from the proof set and
+replaced by marketing/proof-v9851/perfect-climb-proof.wav — the real
+perfect.mp3 through OfflineAudioContext at 1.000 / 1.090 / 1.180
+(streaks 1/3/5), 8.52s, segment RMS −19.3 dB each
+(marketing/.tools/make-perfect-climb-proof.js). The diag assertion was
+updated to the climb law (not deleted). Clips and PA chain remain
+byte-untouched. Everything else in PASS 18 stands as written.
+
+ADDENDUM 2 to PASS 18 (owner, Dec 19, 00:14 MST — phone screenshot of
+the live Prize Counter: "Color schemes need improvements"). The defects
+were specific and are fixed at the token level + this screen:
+(1) PRICE PILLS UNREADABLE — root cause found, not guessed: .pc-tag
+already carried dark ink (#241300), but .pc-prize span (specificity
+0,1,1) beat .pc-tag (0,1,0) and painted the numbers pale blue-grey
+#9fb0c3 on gold. Fix: .pc-prize .pc-tag{color:#2a1800} (0,2,0 — the
+#2a1800 family the P2 accept button uses), verified by computed style
+(rgb(42,24,0) on rgb(245,184,65)) and by an isolated element capture.
+(2) ACCENT HIERARCHY SETTLED — navy base; GOLD = primary/prices
+(#f5b841 pills, #ffd23f figures); CYAN #00f0ff = headings/secondary
+only (shelf labels, glass tint; the case's cyan inset ring softened
+.40 -> .22); PINK = true CTAs only — the freeze REDEEM button moves
+from a second gold gradient to the pink family (#ff5eae -> #d61c8c,
+white text). The shared pager (screens.js, every menu screen) leaves
+the blue-up/pink-down pair behind: both directions are now navy/gold
+(linear #232f4d -> #0b0e17, gold #ffd23f text), frame border and count
+dividers in the gold family. screens.js busted ?v=8997 -> ?v=9851.
+(3) FLAT DARK-ON-DARK LIFTED — prize cards go from rgba(10,14,24,.66)
+on the case to a #1a2440 -> #111a2e gradient panel with a
+rgba(147,165,196,.55) border, drop shadow and top highlight; shelf
+blocks gain a faint panel + a stronger gold rule (.45 -> .65); card
+body text #9fb0c3 -> #b3c2d8, card titles to pure white; shelf labels
+11px -> 12px. Before/after proof: marketing/proof-v9851/
+v9851-counter-before-{port,land}.png vs v9851-keeper-{port,land}.png.
++3 diag PALETTE LAW assertions (204 total). Tokens settled for future
+screens: base #0b0e17, panel #1a2440/#111a2e, gold #f5b841, gold-text
+#ffd23f, pill ink #2a1800, cyan #00f0ff (headings), pink #ff5eae/
+#d61c8c (CTAs + challenger only), body #b3c2d8 on panels.

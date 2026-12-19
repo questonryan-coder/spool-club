@@ -202,7 +202,7 @@ function wrapSfx(){
  if(typeof orig==="function"){
   window.__spoolSfx.perfectShift=function(streak){
    var r=orig.apply(this,arguments);
-   say("perfect",{rate:Math.max(0.78,1.0-(streak||1)*0.045),gain:0.92,throttle:300}); /* v9851 owner Dec 18, 23:44: the perfect-shift call DESCENDS with the streak (deeper, more gorilla-like per consecutive perfect) — streak 1 ≈ 0.955, −0.045 per step, floor 0.78 before the call turns muddy. Replaces the old rising f0 climb (110+streak*9 → rate up to 1.22), which the owner ruled "turn weird." Playback rate only; the recorded clips and PA chain are untouched. */
+   say("perfect",{rate:Math.min(1.22,1.0+((streak||1)-1)*0.045),gain:0.92,throttle:300}); /* v9851 owner FINAL word Dec 19, 00:12 (after hearing both): the perfect-shift call CLIMBS with the streak — streak 1 = 1.00 natural voice, +0.045 per consecutive perfect, cap 1.22: faster, more intense, yelling-gorilla energy, capped before chipmunk. History: the original f0 climb (110+streak*9) was replaced Dec 18, 23:44 by a DESCENT (max(0.78, 1−0.045*streak)) — the owner heard it and rejected it: rate-down is a slow-motion tape effect ("still weird, it get slow motion"). Descent undone same pass; this climb ships. Playback rate only; recorded clips and PA chain untouched. */
    return r;
   };
  }
