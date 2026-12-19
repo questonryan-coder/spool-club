@@ -1068,3 +1068,67 @@ v9851-counter-before-{port,land}.png vs v9851-keeper-{port,land}.png.
 screens: base #0b0e17, panel #1a2440/#111a2e, gold #f5b841, gold-text
 #ffd23f, pill ink #2a1800, cyan #00f0ff (headings), pink #ff5eae/
 #d61c8c (CTAs + challenger only), body #b3c2d8 on panels.
+
+PASS 19 (v9852, Dec 19, 2026 — commit b43b9f91): FULL-BODY MIXED CROWD
++ P2 HANDSHAKE FIX + THE KEEPER AT THE COUNTER AND ON THE MIC.
+(1) CROWD (owner 01:34 "build the crowds"): the v9851 busts are now
+full bodies — all seven figures (six cast + the Keeper) at true scale
+on the same two planes, crown-to-feet, barrier eating the legs, mixed
+through the generic crowd. Layout is seeded per race from
+dragState.__races (LCG 987100+races*131): member, row, slot, flip and
+brightness reshuffle between races, never mid-race; 10–14 placements.
+Keeper rationed (≤1, ~50% of races, row end). Ships ≤512px webp
+derivatives (23–44KB each, 208KB the set); the full-res masters are
+never loaded by the game (diag-asserted).
+(2) P2 HANDSHAKE: the lost-welcome wedge (diagnosed from the owner's
+failed two-device test, room 9CV2) is fixed by a pure makeHandshake
+state machine in phonejoin.js's node-tested PURE section — accept
+binds the controller's persistent device id (spool_p2_device), the
+host re-broadcasts welcome ~1.2s until the controller's "welcomed"
+ack (RESEND WELCOME button while unacked), the controller re-hellos
+on heartbeat until welcomed; same device/token re-welcomes, foreign
+devices still rejected. Diag drives the dropped-first-welcome script
+through the shipped machine; survival's P2 end-to-end passes through
+the new flow. A real two-device test remains the owner's — NOT
+claimed as passed here.
+(3) KEEPER AT THE COUNTER (owner 01:46, refined same minute): the
+full-body Keeper stands BEHIND the Prize Counter — a navy/gold
+counter front panel (z2) over the figure (z1) cuts him at the waist
+(~58%); hood, mask, torso and the prize-sliding hand read over the
+counter. 380px derivative (15KB); the v9851 SVG stays as the
+load-failure fallback; label + palette law untouched; ≤480px media
+query keeps the same waist cut on phones.
+(4) KEEPER ON THE MIC (owner 01:48): the Keeper is the announcer's
+visible form — announcer() chips the #drag-call pill with his bust
+(230×256, 13KB). Chosen over a canvas booth figure: the pill is the
+announcer's established slot, zero new lane clutter, portrait-safe.
+Text still lands as plain textContent in a span (queue/fade logic
+untouched); the locked LIVE5 audio chain is not in this path.
+Gorilla KONG remains credits/dance only, everywhere.
+GATES: diag 227/227; survival 26/26 ALL ALIVE twice (before and after
+items 3/4). LIVE: pushed HEAD->master (aec5a200..b43b9f91); after
+Pages propagation the live sw.js reads spoolclub-v9852 and all 14
+changed/new files sha256-MATCH the worktree byte-for-byte. Sandbox
+Chrome cannot tunnel to the live origin (ERR_TUNNEL_CONNECTION_FAILED,
+the documented egress limit), so the visual proof set
+(marketing/proof-v9852/) was captured from the local server serving
+the identical bytes — local captures, live-verified bytes, stated
+plainly. Proof: land/port race frames with the new crowd, crowd
+close-ups (portrait crop + landscape band), Prize Counter port/land
+with the Keeper behind the counter, announcer frames + pill DOM probe
+(chip present, loaded, beside the call text).
+PLAYER-EYE: the crowd change is the real win — the stands finally
+look populated by the club's own people instead of cut-off busts, and
+the portrait crop is the strongest frame: full figures behind the
+fence read instantly at phone size. The Keeper behind the counter
+lands exactly as specced. Still weak, honestly: (a) the counter front
+panel is a plain navy slab — functional, not yet furniture-grade;
+(b) the announcer chip is proven in DOM and sized by CSS, but I could
+not frame a clean screenshot of the pill mid-call in this sandbox —
+judge it on your phone; (c) crowd figures repeat members by design
+(7 people, ~12 slots) — the flips/brightness keep it subliminal at
+race speed, but a second pose per member is the obvious next level;
+(d) real-device 60fps with the heavier crowd is still unproven.
+Build score as a player: 8/10 — two owner rulings landed clean, one
+wedge genuinely fixed in logic, deductions for the plain counter
+panel and the unproven phone frame rate.

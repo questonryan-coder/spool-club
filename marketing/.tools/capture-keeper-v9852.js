@@ -9,7 +9,8 @@ const ROOT = path.resolve(__dirname, '../..');
 const PORT = 9879;
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.mp3': 'audio/mpeg', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml' };
 const server = http.createServer((req, res) => { let p = decodeURIComponent(req.url.split('?')[0]); if (p === '/') p = '/index.html'; fs.readFile(path.join(ROOT, p), (e, d) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'Content-Type': MIME[path.extname(p)] || 'application/octet-stream' }); res.end(d); }); });
-const SITE = 'http://127.0.0.1:' + PORT + '/';
+const BASE = process.env.BASE || null;
+const SITE = BASE ? BASE + '/' : 'http://127.0.0.1:' + PORT + '/';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const exe = path.join(__dirname, 'chrome-headless-shell/linux-161.0.8218.0/chrome-headless-shell-linux64/chrome-headless-shell');
 const log = [];
@@ -52,12 +53,12 @@ async function shoot(browser, w, h, name) {
   await p.close();
 }
 (async () => {
-  await new Promise(r => server.listen(PORT, r));
-  const browser = await puppeteer.launch({ executablePath: exe, args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage', '--autoplay-policy=no-user-gesture-required'] });
+  if (!BASE) await new Promise(r => server.listen(PORT, r));
+  const browser = await puppeteer.launch({ executablePath: exe, args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage', '--autoplay-policy=no-user-gesture-required'].concat(BASE && process.env.https_proxy ? ['--proxy-server=' + process.env.https_proxy] : []) });
   try {
-    await shoot(browser, 390, 844, 'v9852-keeper-port.png');
-    await shoot(browser, 844, 390, 'v9852-keeper-land.png');
-  } finally { await browser.close(); server.close(); }
+    await shoot(browser, 390, 844, process.env.PREFIX ? process.env.PREFIX + '-keeper-port.png' : 'v9852-keeper-port.png');
+    await shoot(browser, 844, 390, process.env.PREFIX ? process.env.PREFIX + '-keeper-land.png' : 'v9852-keeper-land.png');
+  } finally { await browser.close(); if (!BASE) server.close(); }
   console.log(log.join('\n'));
   console.log('KEEPER CAPTURE DONE');
 })().catch(e => { console.error('CAPTURE FAIL', e.message); process.exit(1); });

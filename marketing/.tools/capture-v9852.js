@@ -56,7 +56,7 @@ async function stageAndShoot(page, tag) {
 (async () => {
   if (!BASE) await new Promise(r => server.listen(PORT, r));
   const origin = BASE || `http://127.0.0.1:${PORT}`;
-  const browser = await puppeteer.launch({ executablePath: exe, args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage', '--autoplay-policy=no-user-gesture-required'] });
+  const browser = await puppeteer.launch({ executablePath: exe, args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage', '--autoplay-policy=no-user-gesture-required'].concat(BASE && process.env.https_proxy ? ['--proxy-server=' + process.env.https_proxy] : []) });
   try {
     const errs = [];
     const p = await browser.newPage();
