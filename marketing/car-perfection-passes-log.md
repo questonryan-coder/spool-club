@@ -1186,3 +1186,80 @@ identifiable in the close-up by color/detail rather than at
 full-frame; the stand itself now reads as architecture with a
 crowd in it instead of giants on a wall. Still owed: the owner's
 phone eyeball, and a real-device 60fps check of the new blits.
+
+PASS 21 (v9854, Dec 19, 2026 — commit ae585b6a): THE FULL P2 CLIENT.
+Owner ruling (Dec 19 02:05, after the first real two-device race on
+v9852): "i was assuming she would have the full usability but be in
+2nd lane as 2nd player" — then tapped "Build the full P2 client
+next." The four-button deck + status line is now a full Lane 2
+client in join.html: sticky CLUB / GARAGE / RACE / PRIZES / RECORDS
+tabs; a club view with the host-vs-you matchup cards and her save;
+a visual garage of all 83 challenger-eligible machines (CARS +
+non-secret MONSTERS, parked set excluded) with real card art, spec
+lines, search and used/all filters — tapping a card sends a direct
+pick the host applies to Lane 2 through the existing anyCar
+setRival while staging; a Prize Counter view with the Keeper behind
+his counter, her own ticket balance and Freeze redemption against
+her own save (Stage/Vault shelves are labeled honestly as club
+shelves — no synced build exists on the P2 client yet); a records
+view with career W/L and a last-10 history table. THE RACE RENDERS
+ON HER PHONE: a dedicated lightweight canvas view fed by the host's
+full state snapshots (both racers' x/v/gear/launched/reaction/ET/
+trap, distance, phase) at the existing ~250ms broadcast cadence,
+interpolated locally by the pure sampleP2Snapshot helper; the
+four-button deck lives inside the race view as her control surface,
+thumb-sized in portrait. Rematch: she requests from her result
+panel; the host gets a CONFIRM REMATCH button and stays in charge —
+a request alone never stages a race. Her profile (name, pick,
+tickets, freezes, W/L, history) persists on her device under
+spool_p2_save_<device>, keyed to the v9852 spool_p2_device identity;
+host save keys are never read or written by the client. Host side:
+the input whitelist gains pick + rematch (validator, seq and rate
+gate unchanged); __spoolP2.state() exposes the full snapshot;
+result broadcasts carry a dedupe resultId, the full slip and
+standings, and applyP2Result settles her record exactly once per
+resultId. The v9852 handshake is untouched — welcome re-broadcast,
+RESEND WELCOME, 4s re-hello, same-device rejoin all ride as before.
+A defect caught in proofing and fixed before ship: an unconfirmed
+pick re-sent on every state event (5Hz against a fake host that
+never applied it) — now throttled to one send per value per 1.5s;
+on a real host the first send applies and the dirty flag clears.
+GATES: diag 246/246 (12 new v9854 assertions incl. pure simulations:
+profile normalization, pick validation incl. parked rejection, a
+validator-driven pick -> shift -> rematch sequence with a replayed
+seq dropped, snapshot interpolation caps, result settle + dedupe).
+Survival 26/26 ALL ALIVE on the final build (P2 join surface probe
+now reads the full client: 3 inputs + all five tab surfaces and
+garage cards alive; the gamepad probe's state dump shows the new
+full snapshot shape live in-page).
+LIVE: pushed HEAD:master ae585b6a; spoolclubcars.com serves cache
+spoolclub-v9854 and ALL FIVE changed code files (index.html,
+join.html, phonejoin.js, sw.js, diag/test-v9837.js) sha256-match
+the local build byte for byte, verified by direct fetch after
+Pages deployed (apex 301s to www — fetch with -L).
+PROOF: marketing/proof-v9854/ — local-server captures of the
+byte-identical build (sandbox Chrome cannot tunnel to the live
+origin) driven by capture-v9854.js, which installs a SIMULATED
+host at the window.SpoolJoinTransport seam after page load and
+drives the client's real handlers end-to-end: welcome -> club,
+garage pick sent, live racing state rendered (phase RACING read
+back from the page), result settled into her profile (1 race,
+1 win, 1 history row), zero page errors. This is a simulation at
+the transport seam — it proves the client logic, the protocol
+shapes and the host-side application paths (diag), NOT radio
+conditions or two real devices. THE REAL TWO-DEVICE RETEST IS
+THE OWNER'S: fresh room code, both screens awake, her phone on
+the new client. Player-eye read: the garage is the win — real
+art, real specs, one tap to change Lane 2. Named weaknesses:
+(1) the P2 race scene is a purpose-built lightweight renderer —
+flat crowd dots and clean lanes, honestly plainer than the host's
+full canvas scene (no grandstand, no in-scene plates); (2) the
+portrait header (logo + title + status) is tall, so the race
+view starts well down the first screen — tabs are sticky, but
+the chrome could slim; (3) state rides the host's ~250ms
+cadence — interpolation keeps it smooth in simulation, real-link
+smoothness is unproven until the owner's retest; (4) Prize
+Counter Stage/Vault are display shelves on her client (labeled
+in place) until a synced build exists; (5) her ticket balance
+starts at 0 with no race-ticket award wired — no economy was
+invented for this pass.
