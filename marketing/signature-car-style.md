@@ -105,5 +105,92 @@ light rig. That rig is the signature.
 
 ---
 
+## 8. THE STRIP STAGING STANDARD — the place the cars race in
+### Round 1 of the Track Perfection Plan (appended Dec 18, 2026). Every track round builds TO this page.
+
+The strip obeys the same discipline as the cars: one light, value steps,
+and a readability budget spent where the game is played by eye. Principles
+carried from the genre's best staging, restated in our hand: **the tree
+gets the biggest readability budget on the track · rich edges, empty
+middle · the finish reads at a glance at full speed · one light source
+for the whole world (Night-Meet Studio §2.1–2.2 applies to the place,
+not just the cars).**
+
+### 8.1 The tree — size floor (rendered CSS px, at scale 1)
+- Sequence bulbs (amber ×3, green, red): **≥ 24 px diameter.**
+- Stage pair (pre-stage / stage): **≥ 18 px diameter.**
+- **No gameplay-critical light under 18 px, anywhere, ever.** (The
+  pre-Round-3 tree rendered the stage pair at 7–8 px and the sequence
+  at 10–11 px — measured on phone captures, Dec 18, 2026 — and a
+  first-time player could not call the stage bulbs from a still frame.
+  That failure is what this floor exists to prevent.)
+- Sizes are *rendered* sizes: the fixture carries no shrink transform
+  (no `scale(.92)` stacking). What the sheet says is what the eye gets.
+- The fixture is a real object: slim metal housing in the floodlight
+  family (pole metal `#46536d`, lens whites `#fff4cd` family), a stem,
+  and a base plate. Lit bulbs take the floodlight lens treatment —
+  white-hot core, radial falloff, halo. Unlit bulbs read as dark glass
+  (sheened, rimmed), never as holes in the housing.
+- Housing width stays slim (≤ ~90 px): the tree is a pole at the line,
+  not a panel over the cars.
+
+### 8.2 Corridor-clear rules (the binding law, operationalized)
+- Both lanes and both cars fully visible at all times — staging,
+  launch, mid-track, finish, shutdown.
+- Venue life lives at the edges and behind (skyline, crowd,
+  floodlights, barrier) — never over the race. The tree at the line is
+  the one sanctioned fixture in the corridor, per §8.1's slim budget.
+- The tree fades to 16% while racing (`race-running`) and returns for
+  the next staging. Lane/speed lines mask around car rects; split
+  labels dodge the tree and the far lane. No round weakens any of
+  these mechanisms.
+- **Callouts yield to the tree.** During the staging window the tree is
+  gameplay and everything else is commentary: no pop, bar, or bubble
+  may cover any bulb. (Pre-Round-3, the rival bar covered the stage
+  pair for the whole staging window in landscape — the exact failure
+  this rule names.)
+
+### 8.3 Value steps (back to front, never violated)
+**sky < crowd < barrier < asphalt < cars.**
+Sky: night gradient + moon, the darkest band. Crowd: the tile band, one
+step up, accents muted. Barrier: concrete boards, checker and logo
+boards, one step up again. Asphalt: `#171e2c → #0d1320 → #04060b`
+(3-stop gradient) with the groove strips — darker than the barrier at
+its base, but its reflections never out-value the cars. Cars: the
+strongest contrast on the screen (§1.4, §2.2), always. No background
+element — neon sign, string lights, floodlight lens glows included —
+may out-value the cars' lit band; glows are measured, not assumed.
+
+### 8.4 One light for the place
+The floodlight row is the meet's big rig (§2): warm-white practicals
+(`#fff4cd` family) on `#46536d` poles, cones landing on crowd, barrier,
+and asphalt alike. The cars' key stays cool white from high front-left
+(§2.1); the warm floods are the venue's practical, not a second key.
+Temperatures are assigned per source and held — no emitter drifts.
+
+### 8.5 Condition looks (the strip tells the truth — target table)
+`trackToday` (cycles.js) rotates DRY / PREPPED / WET by calendar day.
+Physics already honors it; the picture must agree (owner ruling,
+Dec 18, 2026). Same geometry, three skins:
+
+| Condition | Surface look | Reflections |
+|---|---|---|
+| DRY | Matte longitudinal grain, honest rubber in the launch zone | None — no puddle or neon-reflection layer |
+| PREPPED | Darker, tackier groove; heavier rubber through the box | Faint sheen in the starting-line box only |
+| WET | Gloss surface, standing-water darkening in the grooves | Full neon puddle + floodlight streak layer |
+
+(Round 2 implements this table. Until it ships, the scene draws the
+WET skin unconditionally — a known, logged gap, not the standard.)
+
+### 8.6 Life budget (the crowd band)
+Animated accents in the crowd band (phone lights, light-sticks, string
+lights) stay under the cars and the tree in value and density: a
+staging frame reads *crowd* first, *sparkle* second. The only fast
+motion in the background is the parallax scroll itself; everything
+else twinkles at idle speed. (Round 7 tunes to this budget.)
+
+---
+
 *Measured against this sheet by the 10-pass run, Dec 18, 2026. Pass evidence:
 marketing/car-perfection-passes-log.md · marketing/car-perfection-audit/*
+*§8 measured against the track rounds from Round 3 on: marketing/track-perfection-plan-2026-12-18.md · marketing/car-perfection-passes-log.md (PASS 17).* 

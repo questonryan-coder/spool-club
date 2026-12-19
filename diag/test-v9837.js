@@ -26,8 +26,17 @@ const PHYS=require(path.join(R,'physics.js'));
 const {CARS,MONSTERS}=new Function(fs.readFileSync(path.join(R,'cars.js'),'utf8')+';return {CARS:CARS,MONSTERS:MONSTERS};')();
 
 // --- static wiring ---
-ok('sw v9847',sw.includes('spoolclub-v9849')); /* v9849: cache version advanced (was v9848) */
+ok('sw v9847',sw.includes('spoolclub-v9850')); /* v9850: cache version advanced (was v9849) */
 ok('sw shell attract 9845',sw.includes('./attract.js?v=9848')); /* v9848 */
+ok('tree floor sequence 24px',idx.includes('#dt1,#dt2,#dt3,#dtg,#dtR{width:24px!important;height:24px!important')); /* v9850 R3 staging standard §8.1 */
+ok('tree floor stage 18px',idx.includes('#dtS1,#dtS2{width:18px!important;height:18px!important')); /* v9850 R3 */
+ok('tree no shrink transform',!idx.includes('translateX(-50%) scale(.92)')&&!idx.includes('top:29%!important;scale:.92')); /* v9850 R3: authored px are rendered px */
+ok('tree authoritative staging size',idx.includes('body.race-live.race-fs #drag-scene>div:has(>#dt1){transform:translateX(-50%) scale(1)!important')); /* v9850 R3: sediment scales overruled in the staging window */
+ok('tree opaque metal body',idx.includes('body #drag-scene>div:has(>#dt1){background:linear-gradient(180deg,#4a5872 0%,#2a3247 48%,#171d2b 100%)!important')); /* v9850 R3: ghost-tint era rules overruled */
+ok('portrait staging pops yield to tree',idx.includes('body.race-live:not(.race-running):not(.race-result) .dragpop{top:11%!important')); /* v9850 R3: grade pop rode at 11% during staging, clear of the pair */
+ok('tree dark-glass unlit',idx.includes('#454d5a 0%,#262b33 58%,#14171d 100%')); /* v9850 R3 */
+ok('tree callouts yield',idx.includes('body.race-fs.race-live:not(.race-running):not(.race-result) #drag-call{opacity:0!important')); /* v9850 R3 staging standard §8.2 */
+ok('tree fade law intact',idx.includes('body.race-running #drag-scene>div:has(>#dt1){opacity:.16!important')); /* the law, untouched */
 ok('index attract bust 9845',idx.includes('attract.js?v=9848')); /* v9848 */
 ok('index wheels bust 9843',idx.includes('wheels.js?v=9843'));
 ok('loop is 20s / 5 beats',at.includes('var LOOP_MS = 20000, BEAT_MS = 4000')&&at.includes('Math.min(5,'));
