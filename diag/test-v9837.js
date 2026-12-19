@@ -26,7 +26,7 @@ const PHYS=require(path.join(R,'physics.js'));
 const {CARS,MONSTERS}=new Function(fs.readFileSync(path.join(R,'cars.js'),'utf8')+';return {CARS:CARS,MONSTERS:MONSTERS};')();
 
 // --- static wiring ---
-ok('sw v9845',sw.includes('spoolclub-v9845'));
+ok('sw v9846',sw.includes('spoolclub-v9846'));
 ok('sw shell attract 9845',sw.includes('./attract.js?v=9845'));
 ok('index attract bust 9845',idx.includes('attract.js?v=9845'));
 ok('index wheels bust 9843',idx.includes('wheels.js?v=9843'));
@@ -182,8 +182,8 @@ const fit=fs.readFileSync(path.join(R,'fit.js'),'utf8'),voi=fs.readFileSync(path
       sfx=fs.readFileSync(path.join(R,'sfx.js'),'utf8');
 ok('index: hub section present',idx.includes('id="hub-sec"')&&idx.includes('id="hub-howto"')&&idx.includes('id="hub-credits"'));
 ok('index: BEAT THE CREW trio on hub',idx.includes('id="hub-crew"')&&idx.includes('art/crew/mia.webp')&&idx.includes('art/crew/dex.webp')&&idx.includes('art/crew/ricky.webp')&&idx.includes('KING VALDEZ'));
-ok('index: new scripts busted 9837',idx.includes('fit.js?v=9845')&&idx.includes('voice.js?v=9845')&&idx.includes('arcade-pack.js?v=9844')&&idx.includes('pinkslip.js?v=9845')&&idx.includes('sfx.js?v=9843')&&idx.includes('nav.js?v=9842')&&idx.includes('showroom.js?v=9843'));
-ok('sw: shell carries new scripts',sw.includes('./fit.js?v=9845')&&sw.includes('./voice.js?v=9845')&&sw.includes('./arcade-pack.js?v=9844')&&sw.includes('./pinkslip.js?v=9845')&&sw.includes('./sfx.js?v=9843')&&sw.includes('./nav.js?v=9842')&&sw.includes('./showroom.js?v=9843'));
+ok('index: new scripts busted 9837',idx.includes('fit.js?v=9845')&&idx.includes('voice.js?v=9845')&&idx.includes('arcade-pack.js?v=9846')&&idx.includes('pinkslip.js?v=9845')&&idx.includes('sfx.js?v=9843')&&idx.includes('nav.js?v=9842')&&idx.includes('showroom.js?v=9846'));
+ok('sw: shell carries new scripts',sw.includes('./fit.js?v=9845')&&sw.includes('./voice.js?v=9845')&&sw.includes('./arcade-pack.js?v=9846')&&sw.includes('./pinkslip.js?v=9845')&&sw.includes('./sfx.js?v=9843')&&sw.includes('./nav.js?v=9842')&&sw.includes('./showroom.js?v=9846'));
 ok('fit: hub sized to stage + header leaves menu flow',fit.includes('sizeHub')&&fit.includes('header{display:none!important'));
 ok('fit: bracket card landscape grid + zoom finish',fit.includes('#ps-card{display:grid!important')&&fit.includes('#ps-card{zoom:.88'));
 ok('fit: screen bars yield on pink/drop/garage landscape',fit.includes('data-arcade-screen=\\"pink\\"')&&fit.includes('data-arcade-screen=\\"drop\\"')&&fit.includes('data-arcade-screen=\\"garage\\"'));
@@ -261,5 +261,20 @@ ok('v9845: standard voice key (line + clip + shell precache)',voi.includes('stan
 ok('v9845: attract crew rotation = 5 panels, rung order, founder last in gold-white',(()=>{const seg=at.slice(at.indexOf('function drawRivalSplit'),at.indexOf('function drawHeroes'));const o=['"NEALON"','"MIA"','"DEX"','"RICKY"','"QUESTON"'].map(n=>seg.indexOf('n:'+n));return o.every(i=>i>=0)&&o[0]<o[1]&&o[1]<o[2]&&o[2]<o[3]&&o[3]<o[4]&&seg.includes('"#ffe9a8"')&&seg.includes('pw=W/crew.length');})());
 ok('v9845: hub bracket door names all four rivals',idx.includes('Beat Nealon, Mia, Dex &amp; the King'));
 ok('v9845: grep gate — zero FULL MUTATION epithets in game source',(()=>{const bad=/Avalanche|Blackout|Deadeye|Eight Limbs|Panther|Rhino|Spider|Iguana/i;const files=['index.html'].concat(fs.readdirSync(R).filter(x=>x.endsWith('.js')));return files.every(fn=>!bad.test(fs.readFileSync(path.join(R,fn),'utf8')));})());
+
+// --- v9846: Compressed Truth scale pass (race + showroom + parade) + orbital pilot restyle ---
+const sr=fs.readFileSync(path.join(R,'showroom.js'),'utf8'),ap=fs.readFileSync(path.join(R,'arcade-pack.js'),'utf8');
+ok('v9846: giant retune (exponent 0.50, ceiling 2.30)',(()=>{const d=id=>PHYS.scaleOf({id}).disp;return Math.abs(d('nitroqueen')-1.720)<0.002&&Math.abs(d('stackrig')-1.754)<0.002&&Math.abs(d('chromerig')-1.795)<0.002&&d('maglevneedle')===2.30;})());
+ok('v9846: heartland exact (linear truth untouched)',(()=>{const d=id=>PHYS.scaleOf({id}).disp;return d('r34')===1&&Math.abs(d('superkart')-0.413)<0.002&&Math.abs(d('biturbo')-0.902)<0.002&&Math.abs(d('raptor')-1.280)<0.002;})());
+ok('v9846: race width order never inverts (active roster, monotonic in length)',(()=>{const all=CARS.concat(MONSTERS).map(c=>({id:c.id,s:PHYS.scaleOf(c)})).sort((a,b)=>a.s.len-b.s.len);return all.every((c,i)=>i===0||c.s.disp>=all[i-1].s.disp-1e-9);})());
+ok('v9846: giants separate (no width tie among active >6.2m)',(()=>{const g=['nitroqueen','nitromonster','stackrig','chromerig'].map(id=>PHYS.scaleOf({id}).disp);return g[0]===g[1]&&g[1]<g[2]&&g[2]<g[3];})());
+ok('v9846: height trim table ships (18 measured liars, clamped band)',idx.includes('SCALE_TRIM')&&idx.includes('"crushking":1.3')&&idx.includes('"apexformula":0.78')&&idx.includes('"stoolracer":1.3')&&idx.includes('"nitroqueen":0.78'));
+ok('v9846: trim + class cap applied in BOTH race geometry paths',(()=>{return (idx.match(/\*_scaleTrim\(car\)/g)||[]).length>=2&&idx.includes('PHYS.clsOf(car)==="bike")?0.62:0.46');})());
+ok('v9846: showroom turntable scales with the machine (disp^0.7)',sr.includes('Math.pow(_so.disp,0.7)')&&sr.includes('.94*_sf')&&sr.includes('.86*_sf'));
+ok('v9846: showroom spec line carries real dimensions',sr.includes('dimsOf(c)')&&sr.includes('m long')&&sr.includes('m tall'));
+ok('v9846: parade sized from real height (formula, fixed ground, no size jitter)',ap.includes('Math.pow(_so.h/1.28,0.55)')&&ap.includes('img.style.bottom="12px"')&&!ap.includes('38+Math.round(Math.random()*10)'));
+ok('v9846: parade entry offset widened for true-scale widths',ap.includes('translateX(-360px)'));
+ok('v9846: orbital pilot restyle swapped in (neon candidate, cache-busted)',fs.existsSync(path.join(R,'art/crew/orbital-pilot.webp'))&&idx.includes('art/crew/orbital-pilot.webp?v=9846'));
+ok('v9846: changed-file busts bumped (physics/showroom/arcade-pack)',idx.includes('physics.js?v=9846')&&idx.includes('showroom.js?v=9846')&&idx.includes('arcade-pack.js?v=9846')&&sw.includes('./physics.js?v=9846')&&sw.includes('./showroom.js?v=9846')&&sw.includes('./arcade-pack.js?v=9846'));
 
 console.log(p+'/'+(p+f));process.exit(f?1:0);

@@ -39,6 +39,10 @@ host.innerHTML=
 +'<div id="sr-name" style="text-align:center;font-weight:800;font-size:16px;margin-top:7px"></div>'
 +'<div id="sr-spec" style="text-align:center;color:#9aa3ad;font-size:12.5px"></div>'
 +'<div style="text-align:center;color:#9aa3ad;font-size:11.5px;margin-top:5px">4 rendered angles, mirrored for the full turn — the car itself, never card art</div></div>';
+function dimsOf(c){ /* v9846: the spec line carries the car's real dimensions — the cheapest honest scale storytelling there is */
+ try{ var s=window.__spoolPhys&&window.__spoolPhys.scaleOf(c); if(s&&s.len) return " · "+s.len.toFixed(2)+" m long · "+s.h.toFixed(2)+" m tall"; }catch(e){}
+ return "";
+}
 var sel=document.getElementById("sr-car"),stage=document.getElementById("sr-stage"),
  imA=document.getElementById("sr-a"),imB=document.getElementById("sr-b"),
  badge=document.getElementById("sr-badge"),deg=document.getElementById("sr-deg"),
@@ -55,11 +59,16 @@ var dotEls=STOP_LABELS.map(function(l,i){
 function frames(c){
  var front="art/front/"+c.id+".webp?v=9669", side=(c.sideArt||"art/side/"+c.id+".webp").split("?")[0]+"?v=8877",
      rear="art/rear/"+c.id+".webp?v=9669", hero=side; /* v9843 owner ruling (Dec 18, 2026): the showroom shows the car itself, never card art — the old HERO stop used c.art (card art); it now presents the side sprite on the stage like every other stop */
- /* w = turntable width fraction the car's alpha bbox is normalized to */
- return [{src:front,label:"FRONT 3/4",flip:1,w:.86},{src:hero,label:"SIDE",flip:1,w:.94},
-         {src:side,label:"SIDE",flip:1,w:.94},{src:rear,label:"REAR 3/4",flip:1,w:.88},
-         {src:rear,label:"REAR 3/4",flip:-1,w:.88},{src:side,label:"SIDE",flip:-1,w:.94},
-         {src:hero,label:"SIDE",flip:-1,w:.94},{src:front,label:"FRONT 3/4",flip:-1,w:.86}];
+ /* w = turntable width fraction the car's alpha bbox is normalized to.
+    v9846 Compressed Truth: the fraction scales with the machine —
+    base x min(1, disp^0.7) — so a kart sits small on the ring and a car
+    keeps the full stage; giants (disp >= 1) stay full width and separate
+    by height under the stage cap instead. */
+ var _sf=1; try{ var _so=window.__spoolPhys&&window.__spoolPhys.scaleOf(c); if(_so&&_so.disp) _sf=Math.min(1,Math.pow(_so.disp,0.7)); }catch(e){}
+ return [{src:front,label:"FRONT 3/4",flip:1,w:.86*_sf},{src:hero,label:"SIDE",flip:1,w:.94*_sf},
+         {src:side,label:"SIDE",flip:1,w:.94*_sf},{src:rear,label:"REAR 3/4",flip:1,w:.88*_sf},
+         {src:rear,label:"REAR 3/4",flip:-1,w:.88*_sf},{src:side,label:"SIDE",flip:-1,w:.94*_sf},
+         {src:hero,label:"SIDE",flip:-1,w:.94*_sf},{src:front,label:"FRONT 3/4",flip:-1,w:.86*_sf}];
 }
 var FR=[],meta={}; /* src -> {nw,nh,box:{x,y,w,h}|null} alpha bbox, measured once */
 function measure(src,img){
@@ -122,7 +131,7 @@ function setCar(i){
  var c=ALL[idx],lock=c.secret&&!owned(c.id);
  FR=frames(c); preload();
  document.getElementById("sr-name").textContent=lock?"Secret machine":c.name+(owned(c.id)?"  ✓ IN YOUR GARAGE":"");
- document.getElementById("sr-spec").textContent=lock?"Earn it in the Orbital Catch — then spin it here.":(c.hp+" hp · 0–60 "+c.zero+"s · top "+c.top+" mph · "+(c.years||""));
+ document.getElementById("sr-spec").textContent=lock?"Earn it in the Orbital Catch — then spin it here.":(c.hp+" hp · 0–60 "+c.zero+"s · top "+c.top+" mph · "+(c.years||"")+dimsOf(c));
  stage.style.boxShadow=c.id==="roadster2"?"inset 0 0 0 3px rgba(255,210,63,.85),inset 0 0 64px rgba(255,170,40,.45)":"";
  var filt=lock?"blur(14px) brightness(.55) drop-shadow(0 14px 18px rgba(0,0,0,.65))":"drop-shadow(0 14px 18px rgba(0,0,0,.65))";
  imA.style.filter=imB.style.filter=filt;

@@ -121,13 +121,16 @@ function machineProfile(c){
 // range (<=6.2 m: Biturbo 0.90, Supra 0.98, Bentley 1.05, Raptor 1.28,
 // bike ~0.46, kart ~0.41). Only beyond 6.2 m — dragsters, rigs, boats,
 // rocket cars, trains — does a soft exponent keep the machine inside its
-// lane while still reading huge. Height class rides along for the
+// lane while still reading huge. v9846 Compressed Truth retune: exponent
+// 0.42 -> 0.50, ceiling 1.95 -> 2.30, so the giants separate instead of
+// tying at one width (active fleet: Top Fuel pair 1.720, stackrig 1.754,
+// chromerig 1.795). Height class rides along for the
 // renderer's tall-vehicle cap; sprite art carries each car's real
 // height/length proportion.
 function scaleOf(c){
  var p=profile(c), d=(c&&DIMS[c.id])||p;
- var disp=d.len<=6.2 ? d.len/4.6 : (6.2/4.6)*Math.pow(d.len/6.2,0.42);
- disp=Math.max(0.34,Math.min(1.95,disp));
+ var disp=d.len<=6.2 ? d.len/4.6 : (6.2/4.6)*Math.pow(d.len/6.2,0.50);
+ disp=Math.max(0.34,Math.min(2.30,disp));
  return {len:d.len,h:d.h,disp:disp,tall:d.h>=1.9};
 }
 

@@ -39,7 +39,7 @@ var css=[
 "#spool-credits .parade,#spool-finale .parade{position:absolute;left:0;right:0;bottom:0;height:76px;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,rgba(3,5,10,0),rgba(3,5,10,.52) 34%);border-top:2px solid rgba(245,184,65,.22);z-index:1}",
 "#spool-credits .parade::after,#spool-finale .parade::after{content:'';position:absolute;left:0;right:0;bottom:7px;height:4px;background:repeating-linear-gradient(90deg,rgba(245,184,65,.5) 0 26px,transparent 26px 52px)}",
 "#spool-credits .parade img,#spool-finale .parade img{position:absolute;left:0;bottom:12px;height:44px;width:auto;opacity:.92;filter:blur(.5px) brightness(1.07);will-change:transform;animation-name:paradeDrive;animation-timing-function:linear;animation-fill-mode:forwards}",
-"@keyframes paradeDrive{from{transform:translateX(-190px)}to{transform:translateX(106vw)}}",
+"@keyframes paradeDrive{from{transform:translateX(-360px)}to{transform:translateX(106vw)}}", /* v9846 entry offset widened from -190px: the widest parade machine at true scale (Top Fuel, ~200px) now starts fully off-screen */
 "#spool-credits .sp-skip{z-index:3}",
 /* CREDITS FINALE (owner Dec 18, 2026 01:32 MST): after the parade
    the credits settle into ONE composed scene — KONG + Mia at the
@@ -348,8 +348,14 @@ function spawnParadeCar(){
  var dur=3.1+Math.random()*0.6;
  var img=document.createElement("img");
  img.src=src; img.alt="";
- img.style.height=(38+Math.round(Math.random()*10))+"px";
- img.style.bottom=(11+Math.round(Math.random()*5))+"px";
+ /* v9846 Compressed Truth (scale plan §4c): parade height derives from the
+    machine's REAL height — clamp(24, 62, 40 x (H/1.28)^0.55) — on one fixed
+    12px ground line, with NO per-spawn size jitter (a car's size is its
+    identity). Duration jitter stays. Was: random 38–48px tall, random
+    11–16px bottom — every vehicle the same height, trucks smallest. */
+ var _ph=44; try{ var _so=window.__spoolPhys&&window.__spoolPhys.scaleOf(carRecord(id)); if(_so&&_so.h) _ph=Math.max(24,Math.min(62,Math.round(40*Math.pow(_so.h/1.28,0.55)))); }catch(e){}
+ img.style.height=_ph+"px";
+ img.style.bottom="12px";
  img.style.animationDuration=dur.toFixed(2)+"s";
  img.addEventListener("animationend",function(){ img.remove(); });
  lane.appendChild(img);
