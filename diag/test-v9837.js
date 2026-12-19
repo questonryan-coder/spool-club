@@ -26,7 +26,7 @@ const PHYS=require(path.join(R,'physics.js'));
 const {CARS,MONSTERS}=new Function(fs.readFileSync(path.join(R,'cars.js'),'utf8')+';return {CARS:CARS,MONSTERS:MONSTERS};')();
 
 // --- static wiring ---
-ok('sw v9847',sw.includes('spoolclub-v9848')); /* v9848: cache version advanced */
+ok('sw v9847',sw.includes('spoolclub-v9849')); /* v9849: cache version advanced (was v9848) */
 ok('sw shell attract 9845',sw.includes('./attract.js?v=9848')); /* v9848 */
 ok('index attract bust 9845',idx.includes('attract.js?v=9848')); /* v9848 */
 ok('index wheels bust 9843',idx.includes('wheels.js?v=9843'));
