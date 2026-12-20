@@ -22,7 +22,7 @@ function muted(){ try{ return !!JSON.parse(localStorage.getItem("spoolclub_muted
 /* v9848 AAA pass 5 - night law (see music.js): the announcer master
    scales with the same 0.55 factor; the treatment chain is untouched. */
 function nightF(){ try{ return localStorage.getItem("spoolclub_night")==="1"?0.55:1; }catch(e){ return 1; } }
-window.addEventListener("spool-night",function(){ if(master) master.gain.value=0.92*nightF(); });
+window.addEventListener("spool-night",function(){ if(master) master.gain.value=0.92*nightF(); updatePresence(); });
 
 var BASE=(function(){ try{ var s=document.currentScript; if(s&&s.src) return s.src.replace(/voice\.js(\?.*)?$/,""); }catch(e){} return ""; })();
 
@@ -43,8 +43,8 @@ var LINES={
 var KEYS=Object.keys(LINES);
 var CLIP=function(key){ return BASE+"audio/announcer-kong/"+key+".mp3"; };
 var BEDS=[
- {key:"pits", url:BASE+"audio/beds/pits-loop.mp3", gain:0.32},
- {key:"crowd", url:BASE+"audio/beds/crowd-loop.mp3", gain:0.72} /* v9848 was 0.55: 3.4x the pits bed made the room tone crowd-forward; 0.36 keeps the crowd present at 2.25x pits. v9867 rider (a): BOTH beds doubled (+6 dB) in the end-to-end staging raise — the crowd loop's own file measures -34.8 LUFS, so at 0.36 it sat ~-44 LUFS effective and vanished at low external volume; the 2.25x crowd:pits balance is unchanged, only the absolute staging moved. Audit: marketing/proof-v9867/BUILD-REPORT.md */
+ {key:"pits", url:BASE+"audio/beds/pits-loop.mp3", gain:0.85},
+ {key:"crowd", url:BASE+"audio/beds/crowd-loop.mp3", gain:4.92} /* v9875 AAA CYCLE 1 IMPROVE — "the living-room mix" (cycle-01.md F1: the bed sat ~22 dB under the locked announcer and vanished at living-room volume). Code-gain staging only, files untouched (v9848/v9867 precedent): the crowd file measures -34.83 LUFS / TP -19.26, so at 4.92 it lands at ~-21.0 LUFS at its node (TP ~-5.4) — mid-band of the pick's -22..-20 target. The pits file measures -24.34 LUFS / TP -9.83: +8.5 dB to 0.85 puts its node at ~-25.8 LUFS / TP ~-1.3; full parity with the crowd would clip it ~+6.9 dB, so the re-balance lands crowd-forward ON PURPOSE (the pick's own words: "raise and re-balance") and the old 2.25x crowd:pits ratio is retired — named residual in marketing/proof-v9875/BUILD-REPORT.md. History: v9848 set 0.36/0.16 on the unified discipline; the v9867 rider (a) doubled both to 0.72/0.32 keeping that balance; v9875 supersedes the absolute staging AND the ratio. Beds now route through the presence bus (see bedState/ac) — ducking still scales these staged gains x0.45. */
 ];
 
 /* ---- clip loading: decode up front via an offline context so the
@@ -81,10 +81,30 @@ function loadedCount(){ var n=0; for(var i=0;i<KEYS.length;i++) if(buffers[KEYS[
 
 /* ---- live voice ---- */
 var AC=null, master=null, lastSay={};
+var bedIn=null, bedShelf=null, bedPeak=null;
+/* v9875 PRESENCE STAGE (Cycle 1): the beds route through a bus —
+   lowshelf 180 Hz -> peaking 2.8 kHz -> master. The game cannot hear
+   the room's volume knob; the one honest in-game low-level state is
+   the night law (masters x0.55 = -5.19 dB). Compensation returns
+   0.55 x that attenuation as EQ shaping (half shelf, half peak):
+   0 dB and flat by day / at full level, ~+2.86 dB of shaping at
+   night. Factor-driven off the existing spool-night signal — never
+   a constant boost, and the announcer path never touches this bus. */
+function presenceCompDb(){ var f=nightF(); if(f>=1) return 0; return 0.55*(-20*Math.log(f)/Math.LN10); }
+function updatePresence(){
+ if(!AC||!bedShelf||!bedPeak) return;
+ var half=presenceCompDb()/2, t=AC.currentTime;
+ try{ bedShelf.gain.setTargetAtTime(half,t,0.15); bedPeak.gain.setTargetAtTime(half,t,0.15); }catch(e){}
+}
 function ac(){
  if(!AC){
   try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return null; }
   master=AC.createGain(); master.gain.value=0.92*nightF();
+  bedIn=AC.createGain(); bedIn.gain.value=1;
+  bedShelf=AC.createBiquadFilter(); bedShelf.type="lowshelf"; bedShelf.frequency.value=180; bedShelf.gain.value=0;
+  bedPeak=AC.createBiquadFilter(); bedPeak.type="peaking"; bedPeak.frequency.value=2800; bedPeak.Q.value=0.9; bedPeak.gain.value=0;
+  bedIn.connect(bedShelf); bedShelf.connect(bedPeak); bedPeak.connect(master);
+  updatePresence();
   var comp=AC.createDynamicsCompressor(); /* ceiling for overlapping calls */
   comp.threshold.value=-6; comp.ratio.value=4; comp.attack.value=0.003; comp.release.value=0.18;
   master.connect(comp); comp.connect(AC.destination);
@@ -176,11 +196,12 @@ function startBeds(){
    var src=ctx.createBufferSource(); src.buffer=buf; src.loop=true;
    var g=ctx.createGain(); g.gain.setValueAtTime(0.0001,ctx.currentTime);
    g.gain.exponentialRampToValueAtTime(bd.gain,ctx.currentTime+1.2);
-   src.connect(g); g.connect(master); src.start();
+   src.connect(g); g.connect(bedIn||master); src.start();
    bedNodes[bd.key]={src:src,gain:g};
   }catch(e){}
  }
  bedsOn=!!(bedNodes.pits||bedNodes.crowd);
+ if(curLine) duckBeds(true); /* v9875: beds born under a line are born ducked — at the old 0.72 staging this cold-start gap was inaudible; at 4.92 the staged line must duck beds that start beneath it (the v9847 law: beds duck while he talks) */
 }
 function stopBeds(){
  if(!AC) { bedsOn=false; return; }
@@ -267,6 +288,15 @@ function render(key){
  if(buffers[key]) return Promise.resolve(buffers[key]);
  return loadBuf(CLIP(key),buffers,key);
 }
+/* v9875 probe surface: the mix, readable — staged gains, live node
+   gains (ducking visible), presence compensation and filter gains,
+   the master and the night factor. Read-only; changes nothing. */
+function bedState(){
+ var st={night:nightF(),presenceDb:presenceCompDb(),shelfDb:bedShelf?bedShelf.gain.value:null,peakDb:bedPeak?bedPeak.gain.value:null,master:master?master.gain.value:null,on:bedsOn,playing:curLine?curLine.key:null,beds:{}};
+ for(var i=0;i<BEDS.length;i++){ var bd=BEDS[i], n=bedNodes[bd.key];
+  st.beds[bd.key]={staged:bd.gain,node:n?n.gain.gain.value:null}; }
+ return st;
+}
 preload();
-window.__spoolVoice={version:9847,say:say,render:render,lines:KEYS.slice(),muted:muted,ready:readyPromise,loadedCount:loadedCount,bedsActive:function(){ return bedsOn; },nowPlaying:function(){ return curLine?curLine.key:null; }};
+window.__spoolVoice={version:9875,say:say,render:render,lines:KEYS.slice(),muted:muted,ready:readyPromise,loadedCount:loadedCount,bedsActive:function(){ return bedsOn; },bedState:bedState,nowPlaying:function(){ return curLine?curLine.key:null; }};
 })();
