@@ -29,13 +29,16 @@ async function showDeck(page, mode) {
      only advances inside drawScene) proves frames are flowing. */
   if (mode === 'scroll') { await page.evaluate(() => { const d = document.getElementById('drag-body'); if (d) d.scrollIntoView({ block: 'start' }); }).catch(() => {}); await sleep(400); return unstagedAdv(page); }
   await page.evaluate(() => { const door = document.querySelector('[data-door="race"]'); if (door) door.click(); }).catch(() => {});
-  await sleep(700);
-  if (await unstagedAdv(page)) return true;
-  for (let i = 0; i < 6; i++) {
+  await sleep(900);
+  if (await unstagedAdv(page, 1200)) return true;
+  /* Only page DOWN if the canvas still is not live — on landscape the
+     door alone suffices and paging would move the canvas AWAY (the
+     run-5 landscape failure: a portrait remedy misapplied). */
+  for (let i = 0; i < 8; i++) {
     const clicked = await page.evaluate(() => { const bs = [...document.querySelectorAll('button')]; const dn = bs.find(b => /DOWN/.test(b.textContent || '')); if (dn) { dn.click(); return true; } return false; }).catch(() => false);
     if (!clicked) break;
-    await sleep(450);
-    if (await unstagedAdv(page)) return true;
+    await sleep(500);
+    if (await unstagedAdv(page, 800)) return true;
   }
   return false;
 }
@@ -135,7 +138,7 @@ async function closePage(page) { try { await Promise.race([page.close(), sleep(5
     const rv = raceVerdicts('PORTRAIT', rec);
     V('PORTRAIT K unmissable at full push', rv.frac >= 0.34, 'K on-screen body fraction at zMax = ' + rv.frac.toFixed(3) + ' of frame height in frame units (zMax ' + rv.zMax + ')');
     const seq = { tree1: null, tree2: null, tree3: null, greenwait: null, racing: null };
-    for (const r of rec) { if (seq[r.phase] === null && r.tg && r.tg.bulbs) seq[r.phase] = r.tg.bulbs; }
+    for (const r of rec) { if (seq[r.phase] !== undefined && r.tg && r.tg.bulbs) seq[r.phase] = r.tg.bulbs; } /* LAST frame per phase: bulb state accumulates through staging, and the recorder can pair a fresh phase with the previous frame's tree geometry for one tick */
     V('TREE-2 bulb sequence follows the staging state', !!(seq.tree1 && seq.tree1.s1 && seq.tree2 && seq.tree2.a1 && seq.tree3 && seq.tree3.a2 && seq.greenwait && seq.greenwait.a3 && seq.racing && seq.racing.grn),
       'tree1 s1=' + (seq.tree1 && seq.tree1.s1) + ' tree2 a1=' + (seq.tree2 && seq.tree2.a1) + ' tree3 a2=' + (seq.tree3 && seq.tree3.a2) + ' greenwait a3=' + (seq.greenwait && seq.greenwait.a3) + ' racing grn=' + (seq.racing && seq.racing.grn));
     const bestSnap = await saveClone(page, '__cloneBest', 'kz-fullpush-portrait.png');
@@ -160,7 +163,8 @@ async function closePage(page) { try { await Promise.race([page.close(), sleep(5
     const page = await browser.newPage(); page.setDefaultTimeout(60000);
     await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2 });
     await setupRetry(page, '4'); await L.setPick(page, 'supra', 'z32');
-    const flowing = await showDeck(page, 'deck');
+    let flowing = await showDeck(page, 'deck');
+    if (!flowing) flowing = await showDeck(page, 'deck'); /* one retry: bring-up races the pager under load */
     const s0 = await state(page);
     await page.evaluate(() => {
       const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
