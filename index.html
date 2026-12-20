@@ -2965,27 +2965,32 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    window.__kUnstaged=unstaged;
    return SOUL.K.pose(phase,{now:now,greenAt:greenAt,unstagedMs:unstaged,verdict:soulVerdict,verdictT:soulVerdictT});
   }
-  /* v9874 K ZOOM (owner Dec 20, 02:54: "Build the K zoom — push-in on
-     ambers, cut wide at green"; spec marketing/k-zoom/SPEC.md). A
-     dragstrip-broadcast push-in on K at her post while the ambers run:
-     the factor is a PURE FUNCTION of the real staging state (phase,
-     greenAt, tree2At, REDUCED) — no timers of its own, no canned loop
-     (Effects Law). Elapsed-time based, never green-synchronised:
-     green carries a +0-400 ms random, so the push runs 1500 ms from
-     tree2 entry and simply DWELLS at zMax until green lands; the
-     frame greenAt lands, the factor is exactly 1 — a hard cut, so
-     her THROW and the launch play at the proven v9872 wide framing.
-     zMax is computed per frame in drawScene from the surface geometry
-     (K's rendered body height kh vs the stage height H) and passed
-     in — the factor itself stays geometry-free and testable. */
-  var KZOOM={DUR:1500,
-   factor:function(ph,gAt,now,t2At,red,zMax){
-    if(red||gAt>0||t2At<=0) return 1;
-    if(ph!=="tree2"&&ph!=="tree3"&&ph!=="greenwait") return 1;
-    var u=(now-t2At)/1500; if(u<0)u=0; if(u>1)u=1;
+  /* v9880 K ZOOM V2 (owner rulings Dec 20 06:35-06:52 + SPEC.md V2,
+     superseding the v9874 factor): the push starts at the FIRST
+     amber — tree1 entry, stamped tree1At — not at tree2, runs
+     2000 ms on easeOutCubic and then DWELLS at zMax through
+     greenwait until the green stamp lands (the dwell beat: the
+     push completes ~450 ms before the earliest green and holds).
+     The factor stays a PURE FUNCTION of the real staging state
+     (phase, greenAt, tree1At, REDUCED) — no state of its own, no
+     canned loop (Effects Law). The frame greenAt lands, the factor
+     is exactly 1 — the same hard cut as v9874, so her THROW and the
+     launch play at the proven v9872 wide framing, and KZ-6 anchor
+     invariance is untouched (the pivot is still her post).
+     zMaxFor raises the push (V2 item 2): the target on-screen body
+     fraction in portrait goes 0.30 -> 0.36 of stage height and the
+     cap 3.2 -> 4.0, floor 2.2 -> 2.6; landscape keeps its proven
+     0.52 fraction under the new cap. zMax is computed per frame in
+     drawScene from the surface geometry and passed in — the factor
+     itself stays geometry-free and testable. */
+  var KZOOM={DUR:2000,
+   factor:function(ph,gAt,now,t1At,red,zMax){
+    if(red||gAt>0||t1At<=0) return 1;
+    if(ph!=="tree1"&&ph!=="tree2"&&ph!=="tree3"&&ph!=="greenwait") return 1;
+    var u=(now-t1At)/2000; if(u<0)u=0; if(u>1)u=1;
     return 1+(zMax-1)*(1-Math.pow(1-u,3)); /* easeOutCubic */
    },
-   zMaxFor:function(tall,H,kh){ if(!(kh>0)) return 1; var z=((tall?0.30:0.66)*H)/kh; return Math.max(2.2,Math.min(3.2,z)); }
+   zMaxFor:function(tall,H,kh){ if(!(kh>0)) return 1; var z=((tall?0.36:0.52)*H)/kh; return Math.max(2.6,Math.min(4.0,z)); }
   };
   function soulBubble(g,txt,x,y,alpha){ /* comic bubble: white, dark ink, tail down toward the speaker */
    g.save(); g.globalAlpha=Math.max(0,Math.min(1,alpha));
@@ -3824,21 +3829,39 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      g.translate(_cpx,_cpy); g.scale(_zz,_zz); g.translate(-_cpx,-_cpy); } }
    /* v9874 K ZOOM transform: after the juice zoom, in the moment
       zoom's slot family — the two never share a frame (the moment is
-      phase "moment", the factor is 1 outside {tree2,tree3,greenwait},
-      and legendT0 is 0 throughout staging; KZ-8 asserts it). The
+      phase "moment", the factor is 1 outside {tree1,tree2,tree3,
+      greenwait}, and legendT0 is 0 throughout staging; KZ-8 asserts
+      it). The v9880 pre-stage factor rides the same combined scale
+      below — it lives in phase idle, disjoint from both. The
       pivot is K's own post and centre, from the hoisted single-source
       mapping: pivX = _worldX(POST_X) (the same value drawK renders
       as __kGeom.kX), pivY = her feet line minus half her body (the
-      same feet formula drawK uses). The needle meter and tree bulbs
-      are DOM, outside this canvas — the player's aim tools never
-      move. Readiness gate: never push in on an empty post — the
-      factor is gated on the same matte readiness drawK checks. */
-   var _kz=1, _kzMax=1, _kzPivX=0, _kzPivY=0;
+      same feet formula drawK uses). The needle meter is DOM, outside
+      this canvas — the player's aim tool never moves; the tree is
+      canvas since v9880 and pushes with the world. Readiness gate:
+      never push in on an empty post — the factor is gated on the
+      same matte readiness drawK checks. */
+   var _kz=1, _kzMax=1, _kzPivX=0, _kzPivY=0, _kpre=1;
    if(SOUL&&SOUL.K){ var _kKh=SOUL.K.HEIGHT_M*_ppmF; _kzMax=KZOOM.zMaxFor(tallScene,H,_kKh);
     var _kImgNow=K_POSE_IMG[soulKPose(performance.now())];
-    if(_kImgNow&&_kImgNow.complete&&_kImgNow.naturalWidth){ _kzPivX=_worldX(SOUL.K.POST_X); _kzPivY=(_midY+_kKh*0.05)-_kKh/2; _kz=KZOOM.factor(phase,greenAt,performance.now(),tree2At,REDUCED,_kzMax); } }
+    if(_kImgNow&&_kImgNow.complete&&_kImgNow.naturalWidth){ _kzPivX=_worldX(SOUL.K.POST_X); _kzPivY=(_midY+_kKh*0.05)-_kKh/2; _kz=KZOOM.factor(phase,greenAt,performance.now(),tree1At,REDUCED,_kzMax);
+     /* v9880 PRE-STAGE MOMENT (SPEC V2 item 6): on the STAGE IT deck
+        (phase idle), the moment her longest-stare line is on screen
+        ("The tree is not getting younger." — stare level 3), the
+        camera leans in toward her at her post: a gentle push to
+        1.38x over 2.4 s on the same pivot, held while the player
+        decides. When the player acts (the phase leaves idle) it
+        eases back over 0.5 s. Factor-driven off the real stare
+        state — no loop, nothing runs while she is not speaking. */
+     var _nowP=performance.now(), _lineOn=(phase==="idle"&&SOUL.K.stareLevel(window.__kUnstaged||0)>=3);
+     if(!REDUCED&&_lineOn){ if(!kPreT0){ kPreT0=_nowP; kPreOff=0; } var _pu=Math.min(1,(_nowP-kPreT0)/2400); _kpre=1+0.38*(1-Math.pow(1-_pu,3)); }
+     else if(kPreT0){ kPreT0=0; kPreOff=_nowP; kPreOffZ=kPreZ; }
+     if(kPreOff){ var _po=Math.min(1,(_nowP-kPreOff)/500); _kpre=kPreOffZ+(1-kPreOffZ)*(1-Math.pow(1-_po,3)); if(_po>=1){ kPreOff=0; _kpre=1; } }
+    } }
    window.__kZoom={active:_kz>1.0001,z:+_kz.toFixed(4),zMax:+_kzMax.toFixed(3),pivotX:+_kzPivX.toFixed(1),pivotY:+_kzPivY.toFixed(1),phase:phase,greenAt:greenAt}; /* phase+greenAt are the DRAW-TIME values this factor was computed from — probes pair z with them, never with a live re-read */
-   if(_kz>1.0001){ g.translate(_kzPivX,_kzPivY); g.scale(_kz,_kz); g.translate(-_kzPivX,-_kzPivY); }
+   window.__kPre={active:_kpre>1.0001,z:+_kpre.toFixed(4),line:!!(phase==="idle"&&SOUL&&SOUL.K&&SOUL.K.stareLevel(window.__kUnstaged||0)>=3)}; kPreZ=_kpre;
+   var _kzT=_kz*_kpre;
+   if(_kzT>1.0001){ g.translate(_kzPivX,_kzPivY); g.scale(_kzT,_kzT); g.translate(-_kzPivX,-_kzPivY); }
    /* v221 SIDEWAYS EPIC (owner Dec16): main race = polished side drag.
       Side art both lanes, clear gap, cinematic night track. Rear-chase
       kept in attract/showroom. Physics/controls/HUD contracts untouched. */
