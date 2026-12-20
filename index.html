@@ -2990,7 +2990,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     var u=(now-t1At)/2000; if(u<0)u=0; if(u>1)u=1;
     return 1+(zMax-1)*(1-Math.pow(1-u,3)); /* easeOutCubic */
    },
-   zMaxFor:function(tall,H,kh){ if(!(kh>0)) return 1; var z=((tall?0.36:0.52)*H)/kh; return Math.max(2.6,Math.min(4.0,z)); }
+   zMaxFor:function(tall,H,kh){ if(!(kh>0)) return 1; var z=((tall?0.36:0.52)*H)/kh; return Math.max(2.6,Math.min(4.8,z)); } /* cap 4.8 (was 4.0): the first K-ship probe measured portrait zMax riding the 4.0 cap at a 0.306 frame fraction — short of the 0.36 the fraction promises; the cap now sits past the fraction at phone sizes so the designed depth lands */
   };
   function soulBubble(g,txt,x,y,alpha){ /* comic bubble: white, dark ink, tail down toward the speaker */
    g.save(); g.globalAlpha=Math.max(0,Math.min(1,alpha));
