@@ -65,8 +65,12 @@ and makes the tutorial's "Race!" button true.
   `after-poster-chip-portrait.png`, `after-stageit-{portrait,landscape,tv}.png`,
   `after-staging-portrait.png`; before-set + `funnel-probe-before.json`
   from the ANALYZE walk.
-- Live byte-verify: CACHE + md5 on www.spoolclubcars.com — recorded
-  at the bottom of this file at ship time.
+- Live byte-verify: **PASS** — live CACHE `spoolclub-v9883`; md5
+  match 4/4 on www.spoolclubcars.com (sw.js 9a44f165…, index.html
+  29d91fcc…, fit.js 8e5873cc…, polish.js b5c91d4e…). First check
+  still served v9882 (Pages deploy lag ~5 min); re-check confirmed
+  the v9883 bytes. Commit 50e67528 on both origin/v9845-characters
+  and origin/master.
 
 ## Honest score
 
