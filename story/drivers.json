@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "Spool Club — Driver Bible",
-  "version": "v9861-drivers-1",
+  "version": "v9863-drivers-1",
   "date": "2026-12-19",
   "law": "Every active vehicle has exactly one driver. Every character has a storyline. Matches are made by story first, tags second. This file is the single source of truth; gameplay surfaces read it, never the reverse.",
   "source": "Vehicle roster extracted live from cars.js (CARS + MONSTERS); dimensions/classes per physics.js DIMS + CLASS.",
@@ -40,7 +40,7 @@
     },
     {
      "vehicle_id": "supra",
-     "why": "The club's measuring stick for a built car: if your build can't run with the 2JZ Supra, it isn't done. He keeps it near-stock on purpose, so the stick never moves."
+     "why": "The club's measuring stick for a built car: if your build can't run with the Ironblock, it isn't done. He keeps it near-stock on purpose, so the stick never moves."
     },
     {
      "vehicle_id": "zr1",
@@ -57,7 +57,7 @@
    "storyline": {
     "origin": "He was handing out time slips before he could read all the numbers on them. The club is the only classroom he ever liked, and the bracket is the first test he ever wanted to pass.",
     "chasing": "A full pass under his own name — a slip with his number on it that nobody in the building can argue with, and nobody can credit to his surname.",
-    "what_the_final_means": "Beating the Final means the ladder he climbed — kart, street car, Godzilla — wasn't a kid being humored. It's the night the bracket stops calling him Queston's boy."
+    "what_the_final_means": "Beating the Final means the ladder he climbed — kart, street car, Kaiju — wasn't a kid being humored. It's the night the bracket stops calling him Queston's boy."
    },
    "signature_vehicles": [
     {
@@ -70,7 +70,7 @@
     },
     {
      "vehicle_id": "r32",
-     "why": "Godzilla: the first car in the club that ever scared him a little. The top rung of the ladder he's allowed to climb — for now."
+     "why": "The Kaiju: the first car in the club that ever scared him a little. The top rung of the ladder he's allowed to climb — for now."
     }
    ]
   },
@@ -96,7 +96,7 @@
     },
     {
      "vehicle_id": "venomf5",
-     "why": "The Fury V8 at full song is the loudest argument in the building that boost, not displacement, wears the crown. She rests her case weekly."
+     "why": "The Twister's V8 at full song is the loudest argument in the building that boost, not displacement, wears the crown. She rests her case weekly."
     }
    ]
   },
@@ -114,7 +114,7 @@
    "signature_vehicles": [
     {
      "vehicle_id": "p959",
-     "why": "A computer with a Porsche badge, built the year Dex was born — the first car that ever raced the way he thinks."
+     "why": "A computer with a crest, built the year Dex was born — the first car that ever raced the way he thinks."
     },
     {
      "vehicle_id": "turbos992",
@@ -140,7 +140,7 @@
    "signature_vehicles": [
     {
      "vehicle_id": "callaway",
-     "why": "The SledgeHammer: 254 mph in 1988, then it drove home. The loudest sentence American engineering ever said out loud — his birthright in car form."
+     "why": "The Ohio Maul: 254 mph in 1988, then it drove home. The loudest sentence American engineering ever said out loud — his birthright in car form."
     },
     {
      "vehicle_id": "sl65",
@@ -148,7 +148,7 @@
     },
     {
      "vehicle_id": "dbs",
-     "why": "The Superleggera is the crown tailored — 715 hp in a suit. Even a king has one car he washes by hand and never lends."
+     "why": "The Impolite is the crown tailored — 715 hp in a suit. Even a king has one car he washes by hand and never lends."
     }
    ]
   },
@@ -166,7 +166,7 @@
    "signature_vehicles": [
     {
      "vehicle_id": "hazardcrx",
-     "why": "Hood-exit everything, built in his bay from a CR-X and spite. If it breaks, he already knows which of his own welds did it."
+     "why": "Hood-exit everything, built in his bay from a humble hatchback and spite. If it breaks, he already knows which of his own welds did it."
     },
     {
      "vehicle_id": "crxdrag",
@@ -242,19 +242,19 @@
     "era": "1980s pioneer",
     "temperament": "devoted"
    },
-   "story_line": "Owns three Biturbos so that on any given night one of them is running — the first twin-turbo car ever sold, kept alive by a man who has made peace with Italian electrics."
+   "story_line": "Owns three Twinhearts so that on any given night one of them is running — the first twin-turbo car ever sold, kept alive by a man who has made peace with Italian electrics."
   },
   {
    "id": "reg-gto288",
    "name": "Claire Beaumont",
-   "trait": "custodian of the GTO",
+   "trait": "custodian of the Gruppo",
    "vehicle_id": "gto288",
    "medallion_color": "#8e6cc8",
    "tags": {
     "era": "1980s pioneer",
     "temperament": "reverent"
    },
-   "story_line": "Drives the 288 GTO the way museum pieces deserve and race cars demand — hard, twice a year, with a mechanic's blessing and a prayer for the Group B season that never happened."
+   "story_line": "Drives the Gruppo the way museum pieces deserve and race cars demand — hard, twice a year, with a mechanic's blessing and a prayer for the Group B season that never happened."
   },
   {
    "id": "reg-xj220",
@@ -266,7 +266,7 @@
     "era": "1990s pioneer",
     "temperament": "patient"
    },
-   "story_line": "Bought his XJ220 when the V6 scandal made it the cheapest 212 mph on earth, and has spent thirty years being right about it in public."
+   "story_line": "Bought his Absolution when the V6 scandal made it the cheapest 212 mph on earth, and has spent thirty years being right about it in public."
   },
   {
    "id": "reg-r33",
@@ -278,7 +278,7 @@
     "era": "1990s JDM",
     "temperament": "loyal"
    },
-   "story_line": "First production car under eight minutes at the Nürburgring and somehow still the forgotten GT-R — Tommy's R33 is the connoisseur's argument, and he makes it at full boost."
+   "story_line": "First production car under eight minutes at the big German ring and somehow still the forgotten one of the trilogy — Tommy's Ringrunner is the connoisseur's argument, and he makes it at full boost."
   },
   {
    "id": "reg-r34",
@@ -290,7 +290,7 @@
     "era": "1990s JDM",
     "temperament": "steadfast"
    },
-   "story_line": "Bought the R34 before the movies and the madness, turned down life-changing money twice, and still drives it like the poster owes him miles."
+   "story_line": "Bought the Screenstar before the movies and the madness, turned down life-changing money twice, and still drives it like the poster owes him miles."
   },
   {
    "id": "reg-z32",
@@ -302,7 +302,7 @@
     "era": "1990s JDM",
     "temperament": "romantic"
    },
-   "story_line": "Styled by supercomputer in 1990 and still looks like next year — Sandra's 300ZX is the car she sketched in a notebook before she was old enough to drive it."
+   "story_line": "Styled by supercomputer in 1990 and still looks like next year — Sandra's Mainframe is the car she sketched in a notebook before she was old enough to drive it."
   },
   {
    "id": "reg-gto3000",
@@ -314,7 +314,7 @@
     "era": "1990s JDM",
     "temperament": "completionist"
    },
-   "story_line": "Four-wheel steering, active aero, an exhaust with two voices — Ray's VR-4 brought every gadget 1991 had, and he uses all of them, every pass, whether they help or not."
+   "story_line": "Four-wheel steering, active aero, an exhaust with two voices — Ray's Showcase brought every gadget 1991 had, and he uses all of them, every pass, whether they help or not."
   },
   {
    "id": "reg-p993",
@@ -326,7 +326,7 @@
     "era": "1990s Euro",
     "temperament": "orthodox"
    },
-   "story_line": "The last air-cooled Turbo is a religious artifact and Henrik is its clergy — 400 hp, no water, no apologies, and a sermon ready if you ask about the 996."
+   "story_line": "The last air-cooled Turbo is a religious artifact and Henrik is its clergy — 400 hp, no water, no apologies, and a sermon ready if you ask about the Fried Egg."
   },
   {
    "id": "reg-p996",
@@ -338,19 +338,19 @@
     "era": "2000s Euro",
     "temperament": "heretical"
    },
-   "story_line": "Henrik's sister drives the 996 — the water-cooled one, the 'wrong' one — its Mezger heart at full song, mostly to watch her brother's eye twitch at the tree."
+   "story_line": "Henrik's sister drives the Fried Egg — the water-cooled one, the 'wrong' one — its race-bred heart at full song, mostly to watch her brother's eye twitch at the tree."
   },
   {
    "id": "reg-f488",
    "name": "Lucia Ferrante",
-   "trait": "Maranello loyalist",
+   "trait": "red-car loyalist",
    "vehicle_id": "f488",
    "medallion_color": "#922b21",
    "tags": {
     "era": "modern Euro",
     "temperament": "devout"
    },
-   "story_line": "Lucia waited out the turbo skeptics and bought the 488 when everyone said the noise was gone; she found 661 hp of new noise and has been right ever since."
+   "story_line": "Lucia waited out the turbo skeptics and bought the Zero Lag when everyone said the noise was gone; she found 661 hp of new noise and has been right ever since."
   },
   {
    "id": "reg-amggt",
@@ -362,7 +362,7 @@
     "era": "modern Euro",
     "temperament": "disciplined"
    },
-   "story_line": "The AMG GT keeps its engine behind the front axle and its manners in a vault — Dieter's idea of a perfect evening is 503 hp behaving itself at 193."
+   "story_line": "The Longhood keeps its engine behind the front axle and its manners in a vault — Dieter's idea of a perfect evening is 503 hp behaving itself at 193."
   },
   {
    "id": "reg-rs6",
@@ -374,7 +374,7 @@
     "era": "modern Euro",
     "temperament": "practical"
    },
-   "story_line": "School run Monday, grocery run Wednesday, 560 hp at the stripe on Friday — Marta's RS6 Avant is the fastest family decision ever made in this parking lot."
+   "story_line": "School run Monday, grocery run Wednesday, 560 hp at the stripe on Friday — Marta's Storm Wagon is the fastest family decision ever made in this parking lot."
   },
   {
    "id": "reg-f8",
@@ -386,7 +386,7 @@
     "era": "modern Euro",
     "temperament": "sentimental"
    },
-   "story_line": "The F8 is the final pure-combustion V8 of its line, and Marco treats every pass like a museum visit he's allowed to floor — 710 hp of farewell, driven like a hello."
+   "story_line": "The Encore is the final pure-combustion V8 of its line, and Marco treats every pass like a museum visit he's allowed to floor — 710 hp of farewell, driven like a hello."
   },
   {
    "id": "reg-mc20",
@@ -398,19 +398,19 @@
     "era": "modern Euro",
     "temperament": "modernist"
    },
-   "story_line": "The family argument — Eddie's Biturbo versus Sofia's MC20, 1981 versus now — gets settled at the stripe most Fridays, and the Nettuno V6 is winning it for the new school."
+   "story_line": "The family argument — Eddie's Twinheart versus Sofia's Comeback, 1981 versus now — gets settled at the stripe most Fridays, and the twin-turbo V6 is winning it for the new school."
   },
   {
    "id": "reg-giulia",
    "name": "Enzo Caruso",
-   "trait": "Alfa romantic, professional sufferer",
+   "trait": "Italian romantic, professional sufferer",
    "vehicle_id": "giulia",
    "medallion_color": "#78281f",
    "tags": {
     "era": "modern Euro",
     "temperament": "romantic"
    },
-   "story_line": "Enzo's Giulia Quadrifoglio has a Ferrari-derived heart and an Alfa's sense of humor about reliability — he keeps a mechanic's number in the glovebox and 505 hp under his right foot."
+   "story_line": "Enzo's Clover has a supercar-derived heart and an Italian sense of humor about reliability — he keeps a mechanic's number in the glovebox and 505 hp under his right foot."
   },
   {
    "id": "reg-p997",
@@ -422,7 +422,7 @@
     "era": "2010s Euro",
     "temperament": "precise"
    },
-   "story_line": "The 997 Turbo S is the thinking driver's supercar and Ingrid is the thinking driver — 530 hp and a launch so clean it looks like the tree is doing her favors."
+   "story_line": "The Strip Bully is the thinking driver's supercar and Ingrid is the thinking driver — 530 hp and a launch so clean it looks like the tree is doing her favors."
   },
   {
    "id": "reg-s8",
@@ -434,7 +434,7 @@
     "era": "modern Euro",
     "temperament": "patient"
    },
-   "story_line": "Walt drove S8s for a living for twenty years — other people's. This one is his, bought to finally learn what 563 hp can do from the seat that matters."
+   "story_line": "Walt drove flagship sedans for a living for twenty years — other people's. This Boardroom is his, bought to finally learn what 563 hp can do from the seat that matters."
   },
   {
    "id": "reg-m4",
@@ -446,7 +446,7 @@
     "era": "modern",
     "temperament": "honest"
    },
-   "story_line": "Jesse's M4 is driven to the track, raced all night, and driven home — xDrive, 503 hp, no trailer, no excuses. The club's most honest entry fee."
+   "story_line": "Jesse's Big Grille is driven to the track, raced all night, and driven home — all-wheel drive, 503 hp, no trailer, no excuses. The club's most honest entry fee."
   },
   {
    "id": "reg-bentley",
@@ -458,19 +458,19 @@
     "era": "modern Euro",
     "temperament": "unhurried"
    },
-   "story_line": "Reg races a two-and-a-half-ton Bentley in a blazer, on principle: the W12 is going extinct, and somebody should be seen enjoying the last of the twelve-cylinder weather."
+   "story_line": "Reg races a two-and-a-half-ton Clubroom in a blazer, on principle: the W12 is going extinct, and somebody should be seen enjoying the last of the twelve-cylinder weather."
   },
   {
    "id": "reg-r35",
    "name": "Yuki Hamada",
-   "trait": "second-generation Godzilla tuner",
+   "trait": "second-generation giant tuner",
    "vehicle_id": "r35",
    "medallion_color": "#154360",
    "tags": {
     "era": "modern JDM",
     "temperament": "curious"
    },
-   "story_line": "Yuki grew up on stories of the R32 and bought the R35 to learn whether computers could be monsters too — 600 Nismo hp later, the family argument is settled."
+   "story_line": "Yuki grew up on stories of the Kaiju and bought the Takumi to learn whether computers could be monsters too — 600 hp later, the family argument is settled."
   },
   {
    "id": "reg-m720",
@@ -482,19 +482,19 @@
     "era": "modern",
     "temperament": "minimalist"
    },
-   "story_line": "The 720S weighs less than the arguments about it — Omar's whole religion is the carbon tub and 710 hp, and he preaches in trap speeds."
+   "story_line": "The Polite Violence weighs less than the arguments about it — Omar's whole religion is the carbon tub and 710 hp, and he preaches in trap speeds."
   },
   {
    "id": "reg-fordgt",
    "name": "Cole Bennett",
-   "trait": "Le Mans pilgrim",
+   "trait": "grudge pilgrim",
    "vehicle_id": "fordgt",
    "medallion_color": "#935116",
    "tags": {
     "era": "modern American",
     "temperament": "devout"
    },
-   "story_line": "Cole's Ford GT exists because of a grudge from 1966 that Ford settled twice — he drives the second settlement like he's personally keeping the grudge warm."
+   "story_line": "Cole's Grudge exists because of a grudge from 1966 that was settled twice — he drives the second settlement like he's personally keeping the grudge warm."
   },
   {
    "id": "reg-sf90",
@@ -506,7 +506,7 @@
     "era": "modern Euro",
     "temperament": "converted"
    },
-   "story_line": "A lifelong V8 traditionalist who drove the SF90 once and went quiet for a week — 986 hybrid hp will do that. She defends the future now, loudly, in Italian."
+   "story_line": "A lifelong V8 traditionalist who drove the Tri-Motor once and went quiet for a week — 986 hybrid hp will do that. She defends the future now, loudly, in Italian."
   },
   {
    "id": "reg-m5g90",
@@ -518,7 +518,7 @@
     "era": "modern Euro",
     "temperament": "conflicted"
    },
-   "story_line": "Stefan mourns the old M5s in public and races the 717 hp hybrid in private — the heaviest M car ever is also the fastest, and he's still deciding how to feel about it."
+   "story_line": "Stefan mourns the old flagship sedans in public and races the 717 hp hybrid in private — the heaviest of the line ever is also the fastest, and he's still deciding how to feel about it."
   },
   {
    "id": "reg-p1",
@@ -530,7 +530,7 @@
     "era": "2010s hybrid",
     "temperament": "obsessive"
    },
-   "story_line": "Of the hybrid holy trinity, Adrian chose the one with the wildest streak — the P1's electric shove out of every corner still makes him laugh out loud, alone, at speed."
+   "story_line": "Of the hybrid holy trinity, Adrian chose the one with the wildest streak — the Torquefill's electric shove out of every corner still makes him laugh out loud, alone, at speed."
   },
   {
    "id": "reg-jesko",
@@ -542,7 +542,7 @@
     "era": "modern",
     "temperament": "absolute"
    },
-   "story_line": "Freja flew to Ängelholm to watch her Jesko being built and has never once used the word 'enough' about it — 1,280 hp is not the car's limit, it's hers, and she's closing the gap."
+   "story_line": "Freja flew to Sweden to watch her Gearjumper being built and has never once used the word 'enough' about it — 1,280 hp is not the car's limit, it's hers, and she's closing the gap."
   },
   {
    "id": "reg-wagoneer",
@@ -554,7 +554,7 @@
     "era": "modern American",
     "temperament": "unbothered"
    },
-   "story_line": "Dale races the family Wagoneer — 510 Hurricane hp, three rows, and a booster seat he removes at the gate with the seriousness of a man defusing something."
+   "story_line": "Dale races the family School Run — 510 hp, three rows, and a booster seat he removes at the gate with the seriousness of a man defusing something."
   },
   {
    "id": "reg-raptor",
@@ -566,7 +566,7 @@
     "era": "modern American",
     "temperament": "wild"
    },
-   "story_line": "Sierra's Raptor does its real work in the desert at dawn and its showing-off at the strip at night — 450 hp of truck that jumps better than it launches, and launches fine."
+   "story_line": "Sierra's Trophy Truck does its real work in the desert at dawn and its showing-off at the strip at night — 450 hp of truck that jumps better than it launches, and launches fine."
   },
   {
    "id": "reg-skyline2027",
@@ -578,7 +578,7 @@
     "era": "future JDM",
     "temperament": "optimistic"
    },
-   "story_line": "Aiko put money down on the 2027 Skyline before it existed — manual gearbox, promised — and races the club's allocation car like a woman defending a decision the whole internet called optimistic."
+   "story_line": "Aiko put money down on the 2027 Grandkid before it existed — manual gearbox, promised — and races the club's allocation car like a woman defending a decision the whole internet called optimistic."
   },
   {
    "id": "reg-saleens7tt",
@@ -590,7 +590,7 @@
     "era": "2000s American",
     "temperament": "patriotic"
    },
-   "story_line": "The S7 Twin Turbo is America's own supercar and Buck is its loudest citizen — 750 hp, a manual gearbox, and a man who salutes his own car, unironically, on holidays."
+   "story_line": "The Centurion is America's own supercar and Buck is its loudest citizen — 750 hp, a manual gearbox, and a man who salutes his own car, unironically, on holidays."
   },
   {
    "id": "reg-cosmo",
@@ -602,19 +602,19 @@
     "era": "1990s JDM deep cut",
     "temperament": "serene"
    },
-   "story_line": "Three rotors, sequential turbos, a gentlemen's 276 hp in a car built for executives — Ren's Cosmo is the quietest flex at the meet and the rarest rotor on the property."
+   "story_line": "Three rotors, sequential turbos, a gentlemen's 276 hp in a car built for executives — Ren's Moonshot is the quietest flex at the meet and the rarest rotor on the property."
   },
   {
    "id": "reg-stagea",
    "name": "Big Mike Tanaka",
-   "trait": "GT-R wagon dad",
+   "trait": "giant-killer wagon dad",
    "vehicle_id": "stagea",
    "medallion_color": "#196f3d",
    "tags": {
     "era": "1990s JDM deep cut",
     "temperament": "proud"
    },
-   "story_line": "It's a GT-R wearing a wagon — RB26, ATTESA, and room for a dog. Mike's Stagea 260RS has embarrassed more coupes than any car with a cargo area has a right to."
+   "story_line": "It's a giant-killer wearing a wagon body — twin-turbo six, all-wheel drive, and room for a dog. Mike's Cardigan has embarrassed more coupes than any car with a cargo area has a right to."
   },
   {
    "id": "reg-legacyb4",
@@ -626,7 +626,7 @@
     "era": "1990s JDM deep cut",
     "temperament": "devoted"
    },
-   "story_line": "Aoife crossed an ocean for a sequential-twin-turbo Subaru the rest of the world forgot — the B4 RSK is her argument that the best cars are the ones you have to explain."
+   "story_line": "Aoife crossed an ocean for a sequential-twin-turbo sedan the rest of the world forgot — the Valley is her argument that the best cars are the ones you have to explain."
   },
   {
    "id": "reg-alpina",
@@ -638,7 +638,7 @@
     "era": "1980s Euro deep cut",
     "temperament": "silent"
    },
-   "story_line": "In 1989 the Alpina B10 was the fastest sedan on earth — Wolf's has crossed Germany at 181 mph and crosses the stripe now with the same unbothered face."
+   "story_line": "In 1989 the Boost Dial was the fastest sedan on earth — Wolf's has crossed Germany at 181 mph and crosses the stripe now with the same unbothered face."
   },
   {
    "id": "reg-vector",
@@ -650,7 +650,7 @@
     "era": "1980s American deep cut",
     "temperament": "unwavering"
    },
-   "story_line": "The Vector W8 was America's fighter-jet fever dream and Chad never woke up — fighter controls, twin turbos, 625 hp, and a man who has been 'about to sell it' since 1997."
+   "story_line": "The Cockpit was America's fighter-jet fever dream and Chad never woke up — fighter controls, twin turbos, 625 hp, and a man who has been 'about to sell it' since 1997."
   },
   {
    "id": "reg-soarer",
@@ -662,19 +662,19 @@
     "era": "1990s JDM deep cut",
     "temperament": "understated"
    },
-   "story_line": "The Soarer's 1JZ never shouts — Hiro's GT-T is the coupe for a man who thinks the best engine note is the one only the driver can hear."
+   "story_line": "The Off Radar's six never shouts — Hiro's coupe is the coupe for a man who thinks the best engine note is the one only the driver can hear."
   },
   {
    "id": "reg-ct6v",
    "name": "Marcus Bell",
-   "trait": "Blackwing mourner",
+   "trait": "one-off mourner",
    "vehicle_id": "ct6v",
    "medallion_color": "#4a235a",
    "tags": {
     "era": "modern American deep cut",
     "temperament": "loyal"
    },
-   "story_line": "Cadillac built the Blackwing V8 for two years and stopped — Marcus's CT6-V is a 550 hp elegy he refuses to garage, because the last hand-built American V8 deserves witnesses."
+   "story_line": "The factory built the One-Off's V8 for two years and stopped — Marcus's car is a 550 hp elegy he refuses to garage, because the last hand-built American V8 deserves witnesses."
   },
   {
    "id": "reg-sho",
@@ -686,7 +686,7 @@
     "era": "2010s American deep cut",
     "temperament": "deadpan"
    },
-   "story_line": "It's a Taurus. Pete's SHO has 365 hp, all-wheel drive, and the greatest poker face in automotive history — half his wins start with the other lane laughing, and he counts those double."
+   "story_line": "It's a plain family sedan. Pete's Accountant has 365 hp, all-wheel drive, and the greatest poker face in automotive history — half his wins start with the other lane laughing, and he counts those double."
   },
   {
    "id": "reg-zr1xv4e",
@@ -710,7 +710,7 @@
     "era": "concept chase",
     "temperament": "relentless"
    },
-   "story_line": "The V4-E Jesko was built for one purpose — running down Vince's ZR1X — and Lena has finished second so many times the club keeps her trophy polished anyway. This year, she says. This year."
+   "story_line": "The Goldchaser V4-E was built for one purpose — running down Vince's Kingvolt — and Lena has finished second so many times the club keeps her trophy polished anyway. This year, she says. This year."
   },
   {
    "id": "reg-phantom",
@@ -782,7 +782,7 @@
     "era": "bike",
     "temperament": "heritage"
    },
-   "story_line": "The inline-six CBX carries Sal's name because he built the class around it — 310 hp of six-cylinder harmony he tunes by ear and defends like family, because it is."
+   "story_line": "The inline-six carries Sal's name because he built the class around it — 310 hp of six-cylinder harmony he tunes by ear and defends like family, because it is."
   },
   {
    "id": "reg-hassserafini",
@@ -926,7 +926,7 @@
     "era": "kart",
     "temperament": "vintage"
    },
-   "story_line": "A 1961 outboard-motor kart with turbos bolted on by a man who was there the first time — Wally's Blendzall does 152 mph, smells like two-stroke and childhood, and he wouldn't trade it for the Jesko."
+   "story_line": "A 1961 outboard-motor kart with turbos bolted on by a man who was there the first time — Wally's Blendzall does 152 mph, smells like two-stroke and childhood, and he wouldn't trade it for the Gearjumper."
   },
   {
    "id": "reg-jetkart",

@@ -2,7 +2,7 @@
 
 *Every vehicle has a driver. Every character has a storyline. The matches are made by story first and tags second. This document is the readable bible; `story/drivers.json` is the data the game reads. If the two ever disagree, the JSON wins and this file gets fixed.*
 
-*Version v9861-drivers-1 — Dec 19, 2026.*
+*Version v9863-drivers-1 — Dec 19, 2026.*
 
 ---
 
@@ -22,9 +22,9 @@
 - **Chasing:** Not another win. He's chasing the season somebody takes the Standard down for good — ideally his own kid — so the club stops being his and starts being theirs.
 - **The Final:** The one race a year where the Standard can be retired by somebody else's hand. He enters it hoping this is the year, and drives like hell to make them earn it.
 - **Signature vehicles:**
-  - **Ferrari F40** — the car that set the club's first record; the original Standard, and still the time on the wall everyone reads first.
-  - **Toyota Supra Mk4 Turbo** — the club's measuring stick for a built car. He keeps it near-stock on purpose, so the stick never moves.
-  - **Corvette ZR1 (C8)** — the modern Standard: 1,064 hp of factory American flagship. A new car claiming the crown goes through this one.
+  - **Addio** — the car that set the club's first record; the original Standard, and still the time on the wall everyone reads first.
+  - **Ironblock** — the club's measuring stick for a built car. He keeps it near-stock on purpose, so the stick never moves.
+  - **Kilohorse** — the modern Standard: 1,064 hp of factory American flagship. A new car claiming the crown goes through this one.
 
 ### Nealon — "First Pass" · 1.83 m · The kid, climbing
 
@@ -33,8 +33,8 @@
 - **The Final:** Beating it means the ladder he climbed wasn't a kid being humored. It's the night the bracket stops calling him Queston's boy.
 - **Signature vehicles** — *a kid's ladder up the tree, in order:*
   - **250cc Superkart** — where the ladder starts; he learned the tree at 250cc, where a mistake costs a tenth instead of a fender.
-  - **Nissan Z** — his first real car, 400 hp he has to drive around instead of through.
-  - **Nissan Skyline GT-R R32** — Godzilla: the first car in the club that ever scared him a little. The top rung he's allowed — for now.
+  - **Love Letter** — his first real car, 400 hp he has to drive around instead of through.
+  - **Kaiju** — the first car in the club that ever scared him a little. The top rung he's allowed — for now.
 
 ### Mia — "Boost Reyes" · 1.68 m · Boost royalty
 
@@ -42,9 +42,9 @@
 - **Chasing:** The perfect boosted pass — the one where the turbos, the tune, and the tree all agree. She's been three thousandths from it twice, and she can tell you both dates.
 - **The Final:** Where the Queen defends or abdicates. She doesn't fear losing it; she fears winning it on a sloppy pass and having to call that the best she had.
 - **Signature vehicles:**
-  - **Mazda RX-7 FD** — a rotary that revs like it resents the redline; the car that made her name in the import years.
+  - **Twinrotor** — a rotary that revs like it resents the redline; the car that made her name in the import years.
   - **Nitro Queen Top Fuel Dragster** — the Queen's other throne: 11,200 hp of nitro she drives like an insult she's answering.
-  - **Hennessey Venom F5** — the loudest argument in the building that boost, not displacement, wears the crown. She rests her case weekly.
+  - **Twister** — the loudest argument in the building that boost, not displacement, wears the crown. She rests her case weekly.
 
 ### Dex — "Dial-In Park" · 1.76 m · The number racer
 
@@ -52,8 +52,8 @@
 - **Chasing:** The dead-on pass — running his number to the thousandth, three rounds in a row. He has done two. The third is the whole religion.
 - **The Final:** The only race all year he lets himself want instead of calculate. It bothers him how much he wants it. That's why it's the Final.
 - **Signature vehicles** — *precision instruments, all:*
-  - **Porsche 959** — a computer with a Porsche badge, built the year Dex was born; the first car that ever raced the way he thinks.
-  - **Porsche 911 Turbo S (992)** — the most repeatable launch in the game. Dex doesn't race cars; he races variance, and this car has the least of it.
+  - **Allrad** — a computer with a crest, built the year Dex was born; the first car that ever raced the way he thinks.
+  - **Daily Rocket** — the most repeatable launch in the game. Dex doesn't race cars; he races variance, and this car has the least of it.
   - **Apex Formula** — downforce, telemetry, and a powerband like a scalpel: dial-in racing with the volume turned all the way up.
 
 ### Ricky — "King Valdez" · 1.80 m · Loud before fast
@@ -62,9 +62,9 @@
 - **Chasing:** Respect from the quiet cars — the season the dial-in crowd stops believing loud is a substitute for fast, one checked-twice time slip at a time.
 - **The Final:** Kings don't retire; they get dethroned. The Final is the one night a year the crown is officially on the table, and he'd rather lose it at full volume than keep it at idle.
 - **Signature vehicles:**
-  - **Callaway SledgeHammer Corvette** — 254 mph in 1988, then it drove home. The loudest sentence American engineering ever said out loud; his birthright in car form.
-  - **Mercedes-Benz SL65 AMG** — a twin-turbo V12 with the top down is not transportation; it's a parade. He has never apologized for the noise, and neither has the car.
-  - **Aston Martin DBS Superleggera** — the crown tailored: 715 hp in a suit. Even a king has one car he washes by hand and never lends.
+  - **Ohio Maul** — 254 mph in 1988, then it drove home. The loudest sentence American engineering ever said out loud; his birthright in car form.
+  - **Silk Hammer** — a twin-turbo V12 with the top down is not transportation; it's a parade. He has never apologized for the noise, and neither has the car.
+  - **Impolite** — the crown tailored: 715 hp in a suit. Even a king has one car he washes by hand and never lends.
 
 ### Zeke — "The Wrench" · 1.78 m · He only drives what he fixed
 
@@ -72,8 +72,8 @@
 - **Chasing:** Nothing with a trophy. He's chasing the sound a motor makes the pass before it lets go — he can hear it, nobody else believes him, and he's been right eleven times.
 - **The Final:** The one night he races instead of wrenches — to prove the machines he built can beat the machines money bought. If one of his wins, every car he ever fixed wins a little.
 - **Signature vehicles** — *every one exists because he wouldn't stop welding:*
-  - **Honda CR-X 'HAZARD'** — hood-exit everything, built in his bay from a CR-X and spite. If it breaks, he already knows which of his own welds did it.
-  - **Honda CR-X Carbon Drag** — methanol, twin jets, and a parts list he recites like a grocery list. The fastest thing in the building with his fingerprints inside the motor.
+  - **Hazard** — hood-exit everything, built in his bay from a humble hatchback and spite. If it breaks, he already knows which of his own welds did it.
+  - **Carbon Drag** — methanol, twin jets, and a parts list he recites like a grocery list. The fastest thing in the building with his fingerprints inside the motor.
   - **Mow Monster Lawnmower** — two turbos on a lawnmower because a man at a meet said it couldn't be done in a weekend. It could. It was.
   - **Stackrig Wasteland Rig** — two V8s stacked in a double-decker cab. Zeke treats "why?" as a parts order.
 
@@ -122,7 +122,7 @@ The other **71 vehicles** are driven by **71 club regulars** — one vehicle eac
 - **Driver personas** carry the same tags: era, class, temperament. The veteran ends up in the old iron; the physicist ends up in the plasma car; the brothers end up in the twin Scanner wedges — one Night, one Dawn, feuding eternally.
 - **Story first, always.** The tag gets a driver to the right neighborhood; the one-line story makes the match undeniable by referencing the machine itself — its engine, its record, its scandal, its joke.
 
-Named storylines already live in the regulars, because a club is a web, not a list: Vince Moretti's ZR1X *is* the Final's crown, and Lena Vost's V4-E Jesko exists to run it down. Henrik Lange preaches air-cooled; his sister Greta drives the water-cooled 996 to watch his eye twitch. Eddie Marchetti keeps three Biturbos alive; his sister Sofia wins the family argument in the MC20. Sal Vano drives the bike that carries his name. The Nightforge's driver is listed only as "The Benefactor," and the Orbital Roadster's as "E. Vasquez" — a club this size is allowed two people nobody can quite account for.
+Named storylines already live in the regulars, because a club is a web, not a list: Vince Moretti's Kingvolt *is* the Final's crown, and Lena Vost's Goldchaser V4-E exists to run it down. Henrik Lange preaches air-cooled; his sister Greta drives the water-cooled Fried Egg to watch his eye twitch. Eddie Marchetti keeps three Twinhearts alive; his sister Sofia wins the family argument in the Comeback. Sal Vano drives the bike that carries his name. The Nightforge's driver is listed only as "The Benefactor," and the Orbital Roadster's as "E. Vasquez" — a club this size is allowed two people nobody can quite account for.
 
 Every regular carries a **medallion color** (their garage-card color) in the data.
 

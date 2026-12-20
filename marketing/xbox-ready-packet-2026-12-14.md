@@ -59,7 +59,7 @@ nitrous. New machine every Tuesday, new class every month."
   big-text toggle persisted per device.
 - Achievements (local now, sync-ready via existing cloud save): First Win,
   Collector (10), Garage Royalty (50), Nitro Blood (Top Fuel), King's Keys
-  (Jesko), Perfect Streak, Daily Driver (7-day), Seven-Second Club,
+  (Goldchaser), Perfect Streak, Daily Driver (7-day), Seven-Second Club,
   Strip Regular (25 wins). Map to Xbox achievements at integration.
 - Offline: service worker caches shell + art; garage/racing work offline,
   sync resumes online. Offline badge shown, never a hard block.

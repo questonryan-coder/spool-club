@@ -1538,7 +1538,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
  </div>
 
  <div class="sec" data-screen="home" id="screen-race">
-  <h2>🏁 Drag Strip — real cars, real quarter mile</h2>
+  <h2>🏁 Drag Strip — real quarter mile</h2>
   <div id="twin-strip" aria-hidden="true"><b>★ TWIN-TURBO NIGHT ★</b></div>
   <div class="card"><div style="padding:16px" id="drag-body"></div></div>
  </div>
@@ -1710,8 +1710,8 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
  </div>
 </div>
 <script src="logo.js?v=6861"></script>
-<script src="cars.js?v=9855"></script>
-<script src="physics.js?v=9862"></script><script src="wheels.js?v=9857"></script><script src="hazardfx.js?v=9857"></script><script src="juice.js?v=9858"></script>
+<script src="cars.js?v=9863"></script>
+<script src="physics.js?v=9863"></script><script src="wheels.js?v=9857"></script><script src="hazardfx.js?v=9857"></script><script src="juice.js?v=9858"></script>
 <script src="arcade.js?v=9840"></script>
 <script>
 (function(){
@@ -2035,7 +2035,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
  var STAGE_CUT=[0,0.15,0.40,0.75,1.15];
  var MSTAGE_CUT=[0,0.04,0.10,0.18];
  var MSTAGE_ET_CUT=[0,0.15,0.38,0.65];
- function maxStage(id){ return monsterById(id)?3:4; } // real cars earn a 4th MONSTER STAGE; monsters top out at Map III
+ function maxStage(id){ return monsterById(id)?3:4; } // road cars earn a 4th MONSTER STAGE; monsters top out at Map III
  function modStage(id){ var s=parseInt((mods||{})[id],10)||0; return Math.max(0,Math.min(maxStage(id),s)); }
  function isMonsterClass(c){ return !!(c&&(c.monster||modStage(c.id)>=4)); }
  var wins=load("spoolclub_wins",{}); function isElite(id){ return (wins[id]||0)>=3&&!monsterById(id); }
@@ -2363,7 +2363,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   });});
  })();
 
- // ===== Drag Strip v4: real cars, real quarter mile, timeslips =====
+ // ===== Drag Strip v4: real quarter mile, timeslips =====
  
  function renderPit(){
   var pc=document.getElementById("pitcrew"); if(!pc) return;
@@ -4502,7 +4502,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    h+='<div style="font-size:12px;letter-spacing:2px;color:#9fc6ff;font-weight:800">'+(di<=15?'🌟 LAUNCH SPOTLIGHT \u00b7 ':'')+'🏮 HERITAGE DUEL'+rings+'</div>';
    h+='<div style="font-size:13.5px;color:var(--mut);margin-top:5px;line-height:1.4"><b style="color:#e8ecf1">Grandkid vs legend:</b> drive the <b style="color:#e8ecf1">2027 Grandkid</b> (twin-turbo V6, real 6-speed manual, specs expected) against the <b style="color:#e8ecf1">Screenstar</b>. No ownership needed. <b style="color:#f5c542">Win daily +20 coins \u00b7 6MT perfect shifts +2 each.</b></div>';
    h+='</div></div>';
-   h+='<div style="padding:0 10px 10px">'+(heritageMode?'<button id="heritage-exit" class="btn-pass" style="width:100%;min-height:48px;font-size:15px">\u2190 Leave the duel</button>':'<button id="heritage-btn" class="btn-collect" style="width:100%;min-height:52px;font-size:16px;background:linear-gradient(180deg,#5db1ff,#1b4fa0);color:#fff">🏮 HERITAGE DUEL \u2014 2027 vs R34</button>')+'</div>';
+   h+='<div style="padding:0 10px 10px">'+(heritageMode?'<button id="heritage-exit" class="btn-pass" style="width:100%;min-height:48px;font-size:15px">\u2190 Leave the duel</button>':'<button id="heritage-btn" class="btn-collect" style="width:100%;min-height:52px;font-size:16px;background:linear-gradient(180deg,#5db1ff,#1b4fa0);color:#fff">🏮 HERITAGE DUEL \u2014 2027 vs THE LEGEND</button>')+'</div>';
    h+='</div>';
    return h;
   }
@@ -5039,7 +5039,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    if(eventMode&&counts){ if(win){ var es2=eventState(), ev2=eventFor(eventMonth()); es2.wins=Math.min(12,es2.wins+1); var evPrize=""; if(es2.wins===4&&!es2.claimed[4]){ es2.claimed[4]=1; coins.bal+=40; evPrize=" +40 coins (4-win prize)!"; } if(es2.wins===8&&!es2.claimed[8]){ es2.claimed[8]=1; coins.bal+=80; evPrize=" +80 coins (8-win prize)!"; } if(es2.wins===12&&!es2.claimed[12]){ es2.claimed[12]=1; if(!inGarage(ev2.prize.id)){ garage.push({id:ev2.prize.id,day:di,founding:false}); save("spoolclub_garage",garage); evPrize=" 🏆 EVENT COMPLETE — the "+esc(ev2.prize.name)+" is YOURS!"; } else { coins.bal+=150; evPrize=" 🏆 EVENT COMPLETE — prize car already yours, +150 coins!"; } eventMode=false; } save("spoolclub_coins",coins); p3Save(); msg+="<br>📅 <b>"+ev2.name+"</b> — win "+es2.wins+" of 12."+evPrize; } else msg+="<br>📅 Monthly event — no win banked, nothing lost. The ladder waits."; }
    if(shareMode&&counts&&shareGhost){ if(win){ var pst3=p3State(), codeKey=String(shareGhost.code||""); if(!pst3.beatenCodes[codeKey]){ pst3.beatenCodes[codeKey]=1; coins.bal+=10; save("spoolclub_coins",coins); p3Save(); msg+="<br>👻 <b>FRIEND GHOST BEATEN</b> — "+shareGhost.et.toFixed(2)+"s hunted down. +10 coins, first time on this code."; } else msg+="<br>👻 Friend ghost beaten again — pride, and a code to send back."; } else msg+="<br>👻 The ghost holds at "+shareGhost.et.toFixed(2)+"s. Run it back."; }
    if(pick.id==="skyline2027"&&counts){ var perfN=shiftGrades.filter(function(g){return g==="PERFECT";}).length; if(perfN>0){ var mtPay=perfN*2; coins.bal+=mtPay; save("spoolclub_coins",coins); msg+="<br>🕹️ <b>6MT BONUS</b> — "+perfN+" perfect shift"+(perfN===1?"":"s")+" in the manual Grandkid: +"+mtPay+" coins. Save the manuals."; } }
-   if(heritageMode&&counts){ if(win){ var hg=earn("heritage",20); msg+="<br>🏮 <b>HERITAGE DUEL WON</b> — the grandkid beats the legend under the four rings."+(hg?" +20 coins!":" Already banked today — pride only."); } else msg+="<br>🏮 Heritage Duel — the R34 legend holds. The grandkid runs it back."; }
+   if(heritageMode&&counts){ if(win){ var hg=earn("heritage",20); msg+="<br>🏮 <b>HERITAGE DUEL WON</b> — the grandkid beats the legend under the four rings."+(hg?" +20 coins!":" Already banked today — pride only."); } else msg+="<br>🏮 Heritage Duel — the legend holds. The grandkid runs it back."; }
    if(win&&counts&&p2Mode!=="standard"){ var clubScore=clubAdd(10); msg+="<br>🏁 <b>CLUB CUP</b> +10 pts — your week: "+clubScore+" pts vs the club ghosts."; }
    if(counts&&p2Mode!=="standard"&&window.__spoolBoardSubmit){ try{ window.__spoolBoardSubmit({car:pick.id,carName:pick.name,tech:(hasMonster(pick)?monsterTech(pick)[0]:(pick.monster?"Monster class concept":null)),stage:modStage(pick.id),et:Math.round(myET*100)/100,mph:Math.round(mph*10)/10,rt:Math.round(reactMs)/1000,monster:isMonsterClass(pick),splits:JSON.parse(JSON.stringify(P.sp)),splitsMph:JSON.parse(JSON.stringify(P.spM)),clubScore:clubState().score,phys:PHYS.PHYS_VERSION}); }catch(e){} }
    if(p2Mode&&counts){
@@ -5930,7 +5930,7 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="ledger.js?v=9848"></script>
 <script src="prizecounter.js?v=9856"></script>
 <script src="leaderboard.js?v=7461"></script>
-<script src="attract.js?v=9858"></script>
+<script src="attract.js?v=9863"></script>
 <script src="polish.js?v=9848"></script>
 <script src="racefs.js?v=9848"></script>
 <script src="xbox.js?v=9848"></script>

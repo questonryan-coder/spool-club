@@ -113,7 +113,7 @@ function layoutCalc(W,H){
   var laneTop=crowdY+crowdH+6;
   var bottomReserve=portrait?Math.max(150,H*0.155):(shortH?Math.max(74,H*0.19):Math.max(132,H*0.17));
   // v183 both cars in one glance: cap lane height so lane 2's car never
-  // sits a screen below its label (King vs Queen screenshot: only Jesko
+  // sits a screen below its label (King vs Queen screenshot: only Goldchaser
   // visible, Nitro Queen below the crop). Runoff fills the remainder.
   var laneH=Math.min(Math.max(64,(H-bottomReserve-laneTop)/2),Math.max(120,H*(portrait?0.235:0.30)));
   // v184 center the stage in leftover height: capped lanes left a dead
@@ -862,7 +862,7 @@ function drawDemo(now,bt){
   drawCarAt(race.B,W*0.50+rel,L.farBase,cw*0.92,mphB,{burnout:rt<0,slip:rt>=0&&rt<1?1-rt:0,nitro:rt>=2&&rt<3,lane:"attB"},"140,200,255");
   drawCarAt(race.A,W*0.50-rel*0.5,L.nearBase,cw,mphA,{burnout:rt<0,slip:rt>=0&&rt<1?1-rt:0,nitro:rt>=2&&rt<3,lane:"attA"},"255,150,45");
   namePlate("STORMARC CONCEPT",mphB,W*0.05,L.farBase-122,"#9fe4ff");
-  namePlate("HAZARD CR-X · AWD",mphA,W*0.05,L.nearBase-132,"#ffb35c");
+  namePlate("HAZARD · AWD",mphA,W*0.05,L.nearBase-132,"#ffb35c");
   /* tree */
   var tx=W*0.93,tsp=26,br=11,ty=roadTop-118;
   ctx.fillStyle="#11151f";ctx.fillRect(tx-6,ty-8,12,L.nearBase-ty+8);
@@ -1214,7 +1214,7 @@ function drawRace(now){
        _comp=SpoolWheels.drawCar(ctx,L.car,cw,ih,[0,0,1,1],{mph:rt>0?(L.pos.v||0)*2.23694:0,burnout:beat===2&&lt<6650,slip:rt>0&&rt<1?1-rt:0,nitro:rt>=2.6&&rt<3.6,dt:1/60,lane:'att'+L.lane,reduced:REDUCED,brake:rt>race.pA.et},im.naturalWidth,im.naturalHeight,im);ctx.restore();}
       if(!_comp){ctx.save();ctx.shadowColor="rgba(0,0,0,.8)";ctx.shadowBlur=14;
       ctx.drawImage(im,x,base-ih,cw,ih);ctx.restore();}} /* v6405 baked whole tire+rim, no overlay */
-    /* v6261 lane nameplate: white Tesla = ground roster only, labeled */
+    /* v6261 lane nameplate: white Orbital Roadster = ground roster only, labeled */
     {var _lab=L.car.id==="roadster2"?"ORBITAL ROADSTER · DRIVABLE · WINNABLE":L.car.name.toUpperCase();
      ctx.save();ctx.font="900 "+Math.max(12,Math.min(19,W*0.013))+"px system-ui";
      var _lw=Math.min(cw*0.86,ctx.measureText(_lab).width+96);

@@ -42,8 +42,8 @@ var CLASS={
 };
 // Real-dimension table (v7125, owner: scale all cars as accurately as
 // possible to each other). len/h in metres, factory figures for the 50
-// real cars; concept/Monster figures are honest estimates of the machine
-// as drawn (CR-X monsters use the real CR-X shell, streamliners/karts/
+// road cars; concept/Monster figures are honest estimates of the machine
+// as drawn (Hazard monsters use the real pocket-hatch shell, streamliners/karts/
 // trucks use their real class dimensions). Every roster id is present —
 // no car falls back to a generic 4.6 m any more.
 var DIMS={
@@ -119,6 +119,10 @@ var SCALE_BIBLE={
   dialBoard:[0.9,0.62], markerBoard:[0.9,0.6], scoreBoard:[3.7,2.4], scorePost:1.0, // v9861 trackside boards (m)
   riser:0.30,       // grandstand row rise: maker/code range 0.20-0.36 m (GT Grandstands 14 in; FCPS spec 8 in)
   tread:0.80,       // grandstand row depth: range 0.61-0.91 m (GT Grandstands 36 in; FCPS spec 24 in)
+  trapLen:73.15,    // v9867 sand trap: 240 ft (Indy top-end system, the v9859 citation) = 73.152 m; the trap fills the LAST trapLen metres of the 619 m shutdown
+  trapDepth:0.45,   // v9867 sand depth ~18 in (0.457 m) — the trap is a filled pit, drawn as a lip + worked sand surface
+  netAt:[57.91,65.53], // v9867 catch nets 190 ft / 215 ft INTO the trap (57.912 / 65.532 m from the trap mouth; 25 ft apart, last net 25 ft before the trap end wall)
+  netH:2.4,         // v9867 catch-net height above the trap floor — top-end nets stand well clear of a 1.2 m car body plus bounce
   note:"world section added v9859; cone/ticket entries untouched"
  },
  /* v9859d CAST STATURES — the bible source for people. Owner
@@ -164,7 +168,7 @@ function machineProfile(c){
 
 // True relative scale (v7125): display width is the REAL length ratio vs
 // a 4.6 m reference car, linear and exact through the whole car/bike/kart
-// range (<=6.2 m: Biturbo 0.90, Supra 0.98, Bentley 1.05, Raptor 1.28,
+// range (<=6.2 m: Twinheart 0.90, Ironblock 0.98, Clubroom 1.05, Trophy Truck 1.28,
 // bike ~0.46, kart ~0.41). Only beyond 6.2 m — dragsters, rigs, boats,
 // rocket cars, trains — does a soft exponent keep the machine inside its
 // lane while still reading huge. v9846 Compressed Truth retune: exponent
@@ -342,7 +346,7 @@ function legacyET(zero,top,dist){ var A0=legacySolve(zero,top),cap=top*0.44704,v
 // (dz, applied to the incoming zero so mod-stage cuts still stack on top), a vk scale (ks) that
 // replaces the legacy vkScale bisection, and optional launch/drag trims (ls/lt/kd). With MTUNE,
 // machine() output reproduces the card ET and trap (verified roster-wide at ship time).
-// Real cars carry no MTUNE entry and keep the exact legacy two-anchor calibration.
+// Road cars carry no MTUNE entry and keep the exact legacy two-anchor calibration.
 var MTUNE={
  zr1xv4e:{dz:-0.084,ks:0.912,kd:2.4},
  jeskov4e:{dz:-0.111,ks:1.138,kd:1.6},
