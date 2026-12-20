@@ -138,3 +138,12 @@ audit cars, and the survival six — pre-existing, control-identical — still
 stand open in the wider game.
 
 Announcer: untouched. Maglev: untouched, probe-verified.
+
+## Ship log
+
+- Feature commit **e4e46ab1** on v9845-characters, pushed to origin/master
+  (5d225620..e4e46ab1).
+- Live byte-verification after Pages lag (~11 min): spoolclubcars.com serves
+  CACHE `spoolclub-v9885`; md5 match 3/3 — index.html
+  e248e5b7d969678f9d7caa318c00f0d9, sw.js 1716f0b327f436463979c772f90b8ec7,
+  wheels.js 8923d638a9a986a721aa5f0d3f96a8ee (live == local).
