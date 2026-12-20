@@ -6,35 +6,35 @@
     },
     "LOW ~5 MPH: non-driven wheel turns at road speed (omega = v/r, stage 0, spokes read)": {
       "pass": true,
-      "evidence": "mph 3.98 om 4.2 v/r 5.4 ratio 0.78 stage 0 rm 0.33"
+      "evidence": "mph 3.67 om 4.1 v/r 5.0 ratio 0.82 stage 0 rm 0.33"
     },
     "LOW ~5 MPH: the launch-burst sample is the tire honestly spinning at the hit (recorded, not a defect)": {
       "pass": true,
-      "evidence": "mph 3.98 driven vs 6.12 vs road 1.39 m/s"
+      "evidence": "mph 3.67 driven vs 5.58 vs road 1.37 m/s"
     },
     "LAUNCH: driven wheel surface speed beats road speed by the slip gap": {
       "pass": true,
-      "evidence": "mph 1.36 vs 7.26 m/s vs road 0.23 m/s, om 22"
+      "evidence": "mph 0.69 vs 7.43 m/s vs road 0.07 m/s, om 22.5"
     },
     "MID: 30-55 rad/s reads stage 2 (44-degree arc)": {
       "pass": true,
-      "evidence": "om 30.2 stage 2 mph 21.82"
+      "evidence": "om 30.7 stage 2 mph 22.67"
     },
     "HIGH: >85 rad/s reads stage 3 (band smear, hub + lip kept)": {
       "pass": true,
-      "evidence": "om 85.5 stage 3 mph 62.94"
+      "evidence": "om 85.4 stage 3 mph 62.77"
     },
     "DRAG-RAIL: nitroqueen turns all three wheels (slick, runner, wheelie bar)": {
       "pass": true,
-      "evidence": "discs 3 wheels 0:32.1 1:0.3 2:0.3"
+      "evidence": "discs 3 wheels 0:31.9 1:0.4 2:0.4"
     },
     "LOW ~5 MPH KART: the superkart still spins its tire at crawl (physics slip, recorded honestly) and the blur stays structured (stage <=2, the wheel own spokes smeared, never a featureless disc)": {
       "pass": true,
-      "evidence": "kart mph 3.99 driven vs 9.1 vs road 1.44 (slip gap real); band sample stage 2"
+      "evidence": "kart mph 3.96 driven vs 9.14 vs road 1.39 (slip gap real); band sample stage 2"
     },
     "LANDSCAPE: high band reached, stage 3": {
       "pass": true,
-      "evidence": "om 85.2"
+      "evidence": "om 85.1"
     },
     "TV: high band reached, stage 3": {
       "pass": true,
@@ -59,7 +59,7 @@
   },
   "metrics": {
     "portrait": {
-      "frames": 355,
+      "frames": 393,
       "cloneBands": [
         "staging",
         "launch",
@@ -76,7 +76,7 @@
       ]
     },
     "kart": {
-      "frames": 403,
+      "frames": 728,
       "cloneBands": [
         "staging",
         "launch",
@@ -86,7 +86,7 @@
       ]
     },
     "landscape": {
-      "frames": 1153,
+      "frames": 731,
       "cloneBands": [
         "staging",
         "launch",
@@ -97,7 +97,7 @@
       ]
     },
     "tv": {
-      "frames": 330,
+      "frames": 379,
       "cloneBands": [
         "staging",
         "launch",

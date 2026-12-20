@@ -1,0 +1,202 @@
+{
+  "verdicts": {
+    "FIDELITY: dark wheel (nightforge) keeps spoke structure at top end": {
+      "pass": true,
+      "detail": "retention 0.914 (stage3 angStd 16.7 vs parked 18.3)"
+    },
+    "FIDELITY: light wheel (supra) keeps spoke structure at top end": {
+      "pass": true,
+      "detail": "retention 0.584"
+    },
+    "FIDELITY: no blur outside the tire silhouette at speed": {
+      "pass": true,
+      "detail": "ring Δ parked->stage3: supra +2.3 · nightforge +1.0 · phantom -0.0 · nissanz -0.6 · m4 +0.5 · r34 +1.7"
+    },
+    "FIDELITY: ring does not translate under a half turn": {
+      "pass": true,
+      "detail": "supra 0px · nightforge 0px · phantom 0px · nissanz 0px · m4 0px · r34 0px"
+    },
+    "STREAKS: telemetry zero at rest": {
+      "pass": true,
+      "detail": "35 pre-race samples, all zero: true"
+    },
+    "STREAKS: length follows v x 13 / 48 at speed": {
+      "pass": true,
+      "detail": "95 samples >40 mph, worst err 0.9%"
+    },
+    "STREAKS: alpha earned by speed": {
+      "pass": true,
+      "detail": "56 samples >80 mph, min alpha 0.126"
+    }
+  },
+  "metrics": {
+    "unit": {
+      "supra": {
+        "R": 105,
+        "parked": {
+          "angStd": 21.43980185580532,
+          "ringMean": 38.3523125810647,
+          "fitOff": [
+            -1.8,
+            9.9
+          ]
+        },
+        "stage3": {
+          "angStd": 12.523115009192157,
+          "ringMean": 40.631500216169506,
+          "fitOff": [
+            -1.8,
+            9.9
+          ]
+        },
+        "retention": 0.584
+      },
+      "nightforge": {
+        "R": 99,
+        "parked": {
+          "angStd": 18.284171175399806,
+          "ringMean": 27.164714493456238,
+          "fitOff": [
+            -5.8,
+            -9.1
+          ]
+        },
+        "stage3": {
+          "angStd": 16.713929320197675,
+          "ringMean": 28.210690256907533,
+          "fitOff": [
+            -5.8,
+            -9.1
+          ]
+        },
+        "retention": 0.914
+      },
+      "phantom": {
+        "R": 90,
+        "parked": {
+          "angStd": 23.110388309978134,
+          "ringMean": 20.148148848198566,
+          "fitOff": [
+            4.9,
+            13.1
+          ]
+        },
+        "stage3": {
+          "angStd": 9.065238593833676,
+          "ringMean": 20.13728115770833,
+          "fitOff": [
+            4.9,
+            13.1
+          ]
+        },
+        "retention": 0.392
+      },
+      "nissanz": {
+        "R": 96,
+        "parked": {
+          "angStd": 53.135079129241404,
+          "ringMean": 114.75800000000135,
+          "fitOff": [
+            -0.5,
+            -50.5
+          ]
+        },
+        "stage3": {
+          "angStd": 51.71244184710478,
+          "ringMean": 114.1385599369094,
+          "fitOff": [
+            -0.5,
+            -50.5
+          ]
+        },
+        "retention": 0.973
+      },
+      "m4": {
+        "R": 92,
+        "parked": {
+          "angStd": 62.85523863643374,
+          "ringMean": 110.42148179271666,
+          "fitOff": [
+            -7.2,
+            -45.8
+          ]
+        },
+        "stage3": {
+          "angStd": 60.468797385930216,
+          "ringMean": 110.97020000000035,
+          "fitOff": [
+            -7.2,
+            -45.8
+          ]
+        },
+        "retention": 0.962
+      },
+      "r34": {
+        "R": 83,
+        "parked": {
+          "angStd": 33.99568400796339,
+          "ringMean": 58.337714876033324,
+          "fitOff": [
+            -7.8,
+            -17.7
+          ]
+        },
+        "stage3": {
+          "angStd": 29.197861110770994,
+          "ringMean": 60.017361570247814,
+          "fitOff": [
+            -7.8,
+            -17.7
+          ]
+        },
+        "retention": 0.859
+      }
+    },
+    "orbit": {
+      "supra": {
+        "shiftPx": [
+          0,
+          0
+        ],
+        "shiftMag": 0
+      },
+      "nightforge": {
+        "shiftPx": [
+          0,
+          0
+        ],
+        "shiftMag": 0
+      },
+      "phantom": {
+        "shiftPx": [
+          0,
+          0
+        ],
+        "shiftMag": 0
+      },
+      "nissanz": {
+        "shiftPx": [
+          0,
+          0
+        ],
+        "shiftMag": 0
+      },
+      "m4": {
+        "shiftPx": [
+          0,
+          0
+        ],
+        "shiftMag": 0
+      },
+      "r34": {
+        "shiftPx": [
+          0,
+          0
+        ],
+        "shiftMag": 0
+      }
+    },
+    "streakSamples": 155,
+    "darkTopCaptured": true
+  }
+}
