@@ -69,9 +69,15 @@ stops/*.png (12), k-scale-plate.png.
   night also scored 25/26 with a different single timing check dead (the
   REAL-clock announcer). One timing-sensitive flake per run on both trees;
   no regression attributable to this pass.
-- Live byte-verify: recorded in the ship commit message (sw.js reads
-  spoolclub-v9871; sha256 of showroom.js / cars.js / attract.js and all 13
-  upgraded art files match local bytes).
+- Live byte-verify: **18/18 match** (SHIPPED section below).
+
+## SHIPPED
+
+Commit **fa198c48** pushed to origin/master and origin/v9845-characters
+Dec 20, 2026. Live: www.spoolclubcars.com/sw.js reads **spoolclub-v9871**;
+sha256 byte-verify **18/18 match** — sw.js, index.html, cars.js,
+showroom.js, attract.js and all 13 upgraded art files serve bytes identical
+to this tree.
 
 ## Honest score
 
