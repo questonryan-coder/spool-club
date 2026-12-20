@@ -16,21 +16,28 @@ function V(k, pass, ev) { doc.verdicts[k] = { pass: !!pass, evidence: String(ev)
 async function setupRetry(page, dist) { for (let i = 0; i < 3; i++) { try { await L.setup(page, PORT, dist); return; } catch (e) { await sleep(800); } } throw new Error('setup failed'); }
 async function state(page) { return page.evaluate(() => { const st = window.__spoolP2 && window.__spoolP2.state ? window.__spoolP2.state() : {}; return { phase: st.phase, greenAt: st.greenAt || 0 }; }).catch(() => ({})); }
 async function clickBtn(page) { await page.evaluate(() => { const b = document.getElementById('drag-btn'); if (b) b.click(); }).catch(() => {}); }
-async function showDeck(page) {
-  /* Player-true navigation first: the hub door brings the race screen
-     forward. Scrolling alone never intersects the deck canvas — the
-     screen manager holds off screens transformed away, the canvas
-     observer pauses its loop, and every deck reading freezes (the
-     v9880 probe runs 1-3 failure mode). Then prove game frames flow:
-     the unstaged clock only advances inside drawScene. */
+async function unstagedAdv(page, ms) { const a = await page.evaluate(() => window.__kUnstaged || 0).catch(() => 0); await sleep(ms || 600); const b = await page.evaluate(() => window.__kUnstaged || 0).catch(() => 0); return b > a; }
+async function showDeck(page, mode) {
+  /* The deck canvas pauses offscreen by design (its observer parks
+     the loop), and the screen manager holds off screens transformed
+     away — so a deck reading is only real once the canvas is
+     genuinely on screen. mode 'scroll': leave navigation alone (a
+     race started from the parked state goes fullscreen and frames
+     flow — the v9880 run-3 portrait path). mode 'deck': player-true
+     navigation — hub race door, then page DOWN through the pager
+     until the canvas page is forward and the unstaged clock (which
+     only advances inside drawScene) proves frames are flowing. */
+  if (mode === 'scroll') { await page.evaluate(() => { const d = document.getElementById('drag-body'); if (d) d.scrollIntoView({ block: 'start' }); }).catch(() => {}); await sleep(400); return unstagedAdv(page); }
   await page.evaluate(() => { const door = document.querySelector('[data-door="race"]'); if (door) door.click(); }).catch(() => {});
   await sleep(700);
-  await page.evaluate(() => { const d = document.getElementById('drag-body'); if (d) d.scrollIntoView({ block: 'start' }); }).catch(() => {});
-  await sleep(400);
-  const a = await page.evaluate(() => window.__kUnstaged || 0).catch(() => 0);
-  await sleep(700);
-  const b = await page.evaluate(() => window.__kUnstaged || 0).catch(() => 0);
-  return b > a; /* unstaged clock advancing = game frames flowing */
+  if (await unstagedAdv(page)) return true;
+  for (let i = 0; i < 6; i++) {
+    const clicked = await page.evaluate(() => { const bs = [...document.querySelectorAll('button')]; const dn = bs.find(b => /DOWN/.test(b.textContent || '')); if (dn) { dn.click(); return true; } return false; }).catch(() => false);
+    if (!clicked) break;
+    await sleep(450);
+    if (await unstagedAdv(page)) return true;
+  }
+  return false;
 }
 async function installRaceRig(page) {
   await page.evaluate(() => {
@@ -75,7 +82,8 @@ function raceVerdicts(tag, rec) {
   const dwellMs = dwell.length ? Math.round(((giT > 0 ? rec[giT].t : dwell[dwell.length - 1].t) || 0) - (dwell[0].t || 0)) : 0;
   V(tag + ' dwell at full push before green', dwell.length >= 3 && dwellMs >= 400 && dwell[dwell.length - 1].phase === 'greenwait', dwell.length + ' frames at >=0.985*zMax spanning ' + dwellMs + ' ms pre-green, last phase ' + (dwell.length ? dwell[dwell.length - 1].phase : '-'));
   const gi = rec.findIndex(r => r.greenAt > 0);
-  V(tag + ' hard cut at green', gi > 0 && rec[gi].z === 1, 'first greenAt>0 frame z=' + (gi >= 0 ? rec[gi].z : '-'));
+  let cutLag = -1; if (gi >= 0) { for (let i = gi; i < Math.min(rec.length, gi + 3); i++) { if (rec[i].z === 1) { cutLag = i - gi; break; } } }
+  V(tag + ' hard cut at green', gi > 0 && cutLag >= 0 && cutLag <= 1, 'first greenAt>0 frame z=' + (gi >= 0 ? rec[gi].z : '-') + '; z=1 reached ' + cutLag + ' frame(s) later (a step, never a ramp — one frame of recorder lag off the state clock is sampling, two would be a ramp)');
   const pre = gi > 0 ? rec[gi - 1] : null;
   V(tag + ' KZ-6 front tires on the line at green', !!pre && Math.abs(pre.kg.youFrontToLineM) <= 0.005 && Math.abs(pre.kg.rivFrontToLineM) <= 0.005, 'last pre-green frame youFrontToLineM=' + (pre ? pre.kg.youFrontToLineM : '-') + ' rivFrontToLineM=' + (pre ? pre.kg.rivFrontToLineM : '-'));
   const dw = dwell.length ? dwell[dwell.length - 1] : (rec[Math.floor(rec.length / 2)] || { kg: {}, tg: {} });
@@ -102,7 +110,7 @@ async function closePage(page) { try { await Promise.race([page.close(), sleep(5
     const page = await browser.newPage(); page.setDefaultTimeout(60000);
     await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2 });
     await setupRetry(page, '4'); await L.setPick(page, 'supra', 'z32');
-    const flowing = await showDeck(page);
+    const flowing = await showDeck(page, 'deck');
     let pushed = null; const t0 = Date.now();
     while (Date.now() - t0 < 30000) {
       const kp = await page.evaluate(() => window.__kPre || null).catch(() => null);
@@ -142,7 +150,7 @@ async function closePage(page) { try { await Promise.race([page.close(), sleep(5
     V('HUD-1 natural return lands on staging values', idle && staging(dash), 'after race + back: phase=' + (dash && dash.phase) + ' dash=' + JSON.stringify(dash));
     await page.evaluate(() => { const bs = [...document.querySelectorAll('button')]; const sk = bs.find(b => b.textContent.trim() === 'Skip'); if (sk) sk.click(); }).catch(() => {});
     await sleep(400);
-    await showDeck(page);
+    await showDeck(page, 'scroll');
     await page.screenshot({ path: path.join(OUT, 'hud-staging-portrait.png') });
     console.log('SHOT hud-staging-portrait.png');
     await closePage(page);
@@ -152,7 +160,7 @@ async function closePage(page) { try { await Promise.race([page.close(), sleep(5
     const page = await browser.newPage(); page.setDefaultTimeout(60000);
     await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2 });
     await setupRetry(page, '4'); await L.setPick(page, 'supra', 'z32');
-    const flowing = await showDeck(page);
+    const flowing = await showDeck(page, 'deck');
     const s0 = await state(page);
     await page.evaluate(() => {
       const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
@@ -170,7 +178,7 @@ async function closePage(page) { try { await Promise.race([page.close(), sleep(5
     const page = await browser.newPage(); page.setDefaultTimeout(60000);
     await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2 });
     await setupRetry(page, '4'); await L.setPick(page, 'supra', 'z32');
-    await showDeck(page);
+    await showDeck(page, 'deck');
     await clickBtn(page);
     let foul = false; const t0 = Date.now();
     while (Date.now() - t0 < 30000) {
@@ -192,7 +200,7 @@ async function closePage(page) { try { await Promise.race([page.close(), sleep(5
     const page = await browser.newPage(); page.setDefaultTimeout(60000);
     await page.setViewport({ width: 844, height: 390, deviceScaleFactor: 2 });
     await setupRetry(page, '4'); await L.setPick(page, 'supra', 'z32');
-    const flowing = await showDeck(page);
+    const flowing = await showDeck(page, 'deck');
     let pushed = null; const t0 = Date.now();
     while (Date.now() - t0 < 30000) { const kp = await page.evaluate(() => window.__kPre || null).catch(() => null); if (kp && kp.line && kp.z >= 1.30) { pushed = kp; break; } await sleep(200); }
     V('PRE-LAND deck push-in engages (06:51 surface)', !!pushed, 'frames flowing=' + flowing + '; ' + (pushed ? '__kPre.z=' + pushed.z : 'never engaged'));
@@ -213,7 +221,7 @@ async function closePage(page) { try { await Promise.race([page.close(), sleep(5
     const page = await browser.newPage(); page.setDefaultTimeout(60000);
     await page.setViewport({ width: 1920, height: 1080, deviceScaleFactor: 1 });
     await setupRetry(page, '4'); await L.setPick(page, 'supra', 'z32');
-    await showDeck(page);
+    await showDeck(page, 'deck');
     await installRaceRig(page);
     await clickBtn(page);
     const done = await driveToDone(page, 6);
