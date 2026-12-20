@@ -116,6 +116,7 @@ var SCALE_BIBLE={
   board:0.25,       // v9861 sponsor board zone above the concrete (wall face total 0.76+0.25 = 1.01 m, under the 1.07 top-end spec)
   poleBase:0.55, poleTopD:0.30, crossarm:1.80, crossarmD:0.25, luminaire:[0.45,0.55], // v9861 mast anatomy: tapered shaft, crossarm, four luminaires -> fixture top 25.08 m
   waterbox:4.6,     // v9861 burnout box length (15 ft) behind the start line
+  starterPost:-0.91, // v9872 the starter's post: 0.91 m (3 ft) UP-TRACK of the line, centred between the lanes at the tree. Sources: NHRA — the tree is "the electronic starting device between the lanes on the starting line" and the stage beam sits ON the line (front tires break it; pre-stage beam 0.18 m behind it); the starter works the tree from immediately up-track of it, one pace behind the beams, clear of the cars' front overhang — the post K the flagger holds, behind the staged cars' timing point (their front tires at x=0). World frame: x=0 at the line, down-track positive (waterbox spans -5.6..-1.0 by this same frame).
   dialBoard:[0.9,0.62], markerBoard:[0.9,0.6], scoreBoard:[3.7,2.4], scorePost:1.0, // v9861 trackside boards (m)
   riser:0.30,       // grandstand row rise: maker/code range 0.20-0.36 m (GT Grandstands 14 in; FCPS spec 8 in)
   tread:0.80,       // grandstand row depth: range 0.61-0.91 m (GT Grandstands 36 in; FCPS spec 24 in)

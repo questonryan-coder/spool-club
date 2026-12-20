@@ -1711,7 +1711,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
 </div>
 <script src="logo.js?v=6861"></script>
 <script src="cars.js?v=9871"></script>
-<script src="physics.js?v=9863"></script><script src="wheels.js?v=9867"></script><script src="consequences.js?v=9864"></script><script src="story/drivers-data.js?v=9865"></script><script src="soul.js?v=9865"></script>
+<script src="physics.js?v=9872"></script><script src="wheels.js?v=9867"></script><script src="consequences.js?v=9864"></script><script src="story/drivers-data.js?v=9865"></script><script src="soul.js?v=9872"></script>
 <script src="tracksfx.js?v=9866"></script><script src="hazardfx.js?v=9857"></script><script src="juice.js?v=9858"></script>
 <script src="arcade.js?v=9840"></script>
 <script>
@@ -2945,18 +2945,27 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   function legendUnlocked(){ try{ return !!(SOUL&&window.SPOOL_DRIVERS&&SOUL.LEGEND.unlocked(window.SPOOL_DRIVERS,soulGarageIds(),!!(mkState&&mkState.beaten))); }catch(e){ return false; } }
   function legendMissing(){ try{ return SOUL?SOUL.LEGEND.missing(window.SPOOL_DRIVERS,soulGarageIds()).length:0; }catch(e){ return 0; } }
   /* K flagger factor state */
-  var soulIdleSince=0, soulLastUnstaged=0, soulBlipAt=0, soulVerdict="", soulVerdictT=0;
+  var soulIdleSince=0, soulLastUnstaged=0, soulBlipAt=0, soulVerdict="", soulVerdictT=0; /* soulBlipAt: still stamped by onTap (burnout/moment bookkeeping); the v9865 blip POSE it fed is retired in the v9872 beat map */
   function soulImg(src){ var im=new Image(); im.src=src; return im; }
-  var kImg=soulImg("art/crew-crowd/k-full.webp?v=9862"); /* the shipping derivative \u2014 masters never referenced (v9852 law) */
   var magTubImg=soulImg("art/side/maglev-tub.webp"), magCanopyImg=soulImg("art/side/maglev-canopy.webp"), kongTorsoImg=soulImg("art/crew-crowd/kong-torso.webp");
+  /* v9872: K's seven true poses (owner-approved green-flag set, Phase 1
+     registration — body span head->feet measured flag-excluded on the
+     cutout alpha masks; the SAME table build-k-animation.py rendered
+     the proven k-starting-line.mp4 with). Per-pose registration in the
+     shipped webp's own pixels: the renderer scales by kh/span, so her
+     body is exactly 1.52 m in every pose and her feet never leave the
+     baseline — no per-pose size drift, by construction. */
+  var K_POSE_REG={"idle":{"w":369,"h":1025,"headY":0.8,"feetY":1024.4,"cx":170.5,"span":1024.0},"stare":{"w":318,"h":1026,"headY":1.6,"feetY":1025.2,"cx":149.0,"span":1024.0},"ready":{"w":395,"h":1332,"headY":307.1,"feetY":1330.6,"cx":204.4,"span":1024.0},"wave":{"w":507,"h":1102,"headY":77.8,"feetY":1101.4,"cx":192.6,"span":1024.0},"green":{"w":418,"h":1028,"headY":3.6,"feetY":1027.2,"cx":170.8,"span":1024.0},"flourish":{"w":479,"h":1242,"headY":217.9,"feetY":1241.4,"cx":242.0,"span":1024.0},"thumb":{"w":466,"h":1030,"headY":5.6,"feetY":1029.2,"cx":228.6,"span":1024.0}};
+  var K_POSE_IMG={};
+  ["idle","stare","ready","wave","green","flourish","thumb"].forEach(function(_pn){ K_POSE_IMG[_pn]=soulImg("art/crew-crowd/k-pose-"+_pn+".webp?v=9872"); });
+  var _kPoseCur="";
   function soulKPose(now){
-   var idleish=(phase==="idle"||phase==="done"||phase==="foul");
+   var idleish=(phase==="idle");
    if(idleish){ if(!soulIdleSince) soulIdleSince=now; }
    else if(soulIdleSince){ soulLastUnstaged=now-soulIdleSince; soulIdleSince=0; }
    var unstaged=soulIdleSince>0?(now-soulIdleSince):soulLastUnstaged;
-   if((phase==="done"||phase==="foul")&&soulVerdict&&now-soulVerdictT<3000) return soulVerdict;
-   var blipAgo=(phase==="burnout"||phase==="moment")&&soulBlipAt>0?(now-soulBlipAt):-1;
-   return SOUL.K.beat(phase,unstaged,blipAgo);
+   window.__kUnstaged=unstaged;
+   return SOUL.K.pose(phase,{now:now,greenAt:greenAt,unstagedMs:unstaged,verdict:soulVerdict,verdictT:soulVerdictT});
   }
   function soulBubble(g,txt,x,y,alpha){ /* comic bubble: white, dark ink, tail down toward the speaker */
    g.save(); g.globalAlpha=Math.max(0,Math.min(1,alpha));
@@ -2975,37 +2984,60 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    lines.forEach(function(L,i){ g.fillText(L,bx+8,by+5+i*13.5); });
    g.restore();
   }
-  function drawK(g,W,H,midY,ppmF){
-   if(!SOUL||!kImg.complete||!kImg.naturalWidth) return;
-   /* v9866 OWNER HOTFIX (Queston, Dec 19 21:09, from his phone: K rode
-      screen-centred down the whole track): she works the LINE, not the
-      run. The moment the player's first shift lands (gear>=1) she is
-      gone, and she stays gone through the finish (phase "done", gear
-      holds) — no finish-line apparition, no verdict bubble at the
-      stripe; the verdict still lands in the result text + announcer.
-      A foul is pre-launch (gear 0, phase "foul") so her thumb still
-      shows. Single-speed machines have no shift: she leaves at launch,
-      the analogous departure point. gear resets to 0 for the next race
-      (clearRaceState / race start), so she is back at the line. */
-   if((phase==="racing"||phase==="done")&&(gear>=1||(pick&&shiftsFor(pick)<1&&P&&P.launched))) return;
+  function drawK(g,W,H,midY,ppmF,ctx){
+   if(!SOUL||!ctx) return;
+   /* v9872 THE WORLD-ANCHORED FLAGGER (owner rulings Dec 20, 2026 —
+      supersedes the v9865 one-matte draw AND the v9866 gear-gate
+      hotfix): K stands at the starter's post, POST_X metres up-track
+      of the line, centred between the lanes at the tree, BEHIND the
+      staged cars. Her screen x is worldX(POST_X) and nothing else —
+      no gear gate, no phase gate, no screen pinning. The camera
+      leaves her as the cars launch; she is still standing at her
+      post whenever the line is in frame. Poses are the seven true
+      green-flag cutouts, matte-swapped by SOUL.K.pose on the real
+      staging beats — HARD swaps, exactly like the proven
+      k-starting-line.mp4 (a crossfade double-exposes two registered
+      poses into a ghost; caught in the v9872 captures and removed) —
+      each registered so her
+      body is exactly HEIGHT_M at the far plane with her feet on the
+      lane-gap ground line. __kGeom records the rendered geometry
+      every frame so the staging distances are MEASURED, not eyeballed. */
    var now=performance.now(), pose=soulKPose(now);
    window.__kPose=pose;
-   var kh=SOUL.K.HEIGHT_M*ppmF, kw=kh*(248/512); /* k-full.webp derivative geometry */
-   var stepped=(phase==="tree1"||phase==="tree2"||phase==="tree3"||phase==="greenwait"||phase==="racing");
-   var kx=W/2+(stepped?W*0.055:0), ky=midY+kh*0.05;
-   g.save();
-   g.fillStyle="rgba(0,0,0,.35)"; g.beginPath(); g.ellipse(kx,ky,kw*0.44,Math.max(1.2,kh*0.018),0,0,6.2832); g.fill();
-   g.drawImage(kImg,kx-kw/2,ky-kh,kw,kh);
-   if(pose==="flourish"){ /* the checkered comes UP: her raised flag, repainted in checks */
-    var fx0=kx-kw/2+kw*0.012, fy0=ky-kh+kh*0.026, fw=kw*0.235, fh=kh*0.066, cell=fw/6;
-    g.save(); g.translate(fx0+fw/2,fy0+fh/2); g.rotate(-0.07); g.translate(-fw/2,-fh/2);
-    for(var r2=0;r2<3;r2++) for(var c2=0;c2<6;c2++){ g.fillStyle=((r2+c2)%2)?"#0c0e12":"#f4f6f8"; g.fillRect(c2*cell,r2*(fh/3),cell+0.6,fh/3+0.6); }
+   var kh=SOUL.K.HEIGHT_M*ppmF;
+   var kx=ctx.worldX(SOUL.K.POST_X);
+   var feetY=midY+kh*0.05;
+   var reg=K_POSE_REG[pose], img=K_POSE_IMG[pose], drawn=false, rect=null;
+   if(img&&img.complete&&img.naturalWidth&&reg){
+    if(pose!==_kPoseCur){ _kPoseCur=pose; }
+    var sc=kh/reg.span, dw=reg.w*sc, dh=reg.h*sc, dx=kx-reg.cx*sc, dy=feetY-reg.feetY*sc;
+    g.save();
+    g.fillStyle="rgba(0,0,0,.35)"; g.beginPath(); g.ellipse(kx,feetY+1,Math.max(3,kh*0.16),Math.max(1.2,kh*0.018),0,0,6.2832); g.fill();
+    g.drawImage(img,dx,dy,dw,dh);
     g.restore();
+    drawn=true; rect={x:dx,y:dy,w:dw,h:dh};
+    var bub="";
+    if(pose==="stare"){ var lv=SOUL.K.stareLevel(window.__kUnstaged||0); bub=SOUL.K.BUBBLES["stare"+Math.max(1,lv)]||""; }
+    else if(pose==="ready") bub=SOUL.K.BUBBLES.ready;
+    else if(pose==="thumb") bub=SOUL.K.BUBBLES.thumb;
+    else if(pose==="flourish"&&phase==="done") bub=SOUL.K.BUBBLES.flourish;
+    if(bub) soulBubble(g,bub,dx+dw*0.55,dy+reg.headY*sc-2,1);
    }
-   var bub=SOUL.K.BUBBLES[pose];
-   if(bub&&(pose.indexOf("stare")===0||pose==="blip"||pose==="flourish"||pose==="thumb"||pose==="look"))
-    soulBubble(g,bub,kx-kw*0.18,ky-kh-4,1);
-   g.restore();
+   window.__kGeom={pose:pose,postX:SOUL.K.POST_X,drawn:drawn,W:W,H:H,
+    lineX:+ctx.worldX(0).toFixed(1),kX:+kx.toFixed(1),kFeetY:+feetY.toFixed(1),kBodyPx:+kh.toFixed(2),
+    gapScale:ctx.gapScale,ppmF:+ppmF.toFixed(2),
+    youFrontX:+ctx.youFrontX.toFixed(1),rivFrontX:+ctx.rivFrontX.toFixed(1),
+    youRearX:+ctx.youRearX.toFixed(1),rivRearX:+ctx.rivRearX.toFixed(1),
+    youFrontToLineM:+((ctx.youFrontX-ctx.worldX(0))/ctx.ppmYou).toFixed(3),
+    rivFrontToLineM:+((ctx.rivFrontX-ctx.worldX(0))/ctx.ppmRiv).toFixed(3),
+    kToLineM:+((ctx.worldX(0)-kx)/ctx.gapScale).toFixed(3),
+    kToYouRearM:+((kx-ctx.youRearX)/ctx.ppmYou).toFixed(3),
+    kToRivRearM:+((kx-ctx.rivRearX)/ctx.ppmRiv).toFixed(3),
+    youRearWorldM:+((ctx.youRearX-ctx.worldX(0))/ctx.gapScale).toFixed(2),
+    rivRearWorldM:+((ctx.rivRearX-ctx.worldX(0))/ctx.gapScale).toFixed(2),
+    kToYouRearWorldM:+((kx-ctx.youRearX)/ctx.gapScale).toFixed(2),
+    kToRivRearWorldM:+((kx-ctx.rivRearX)/ctx.gapScale).toFixed(2),
+    inFrame:!!(rect&&rect.x+rect.w>0&&rect.x<W)};
   }
   /* The Maglev moment, drawn from the vehicle's OWN pixels: the tub
      base is the side art with the footprint darkened (x0.16/0.17/0.24),
@@ -3657,13 +3689,47 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    else camAnchor+=(anchorT-camAnchor)*(1-Math.exp(-dt*4.5)); // spring lag: launches/shifts shove the view
    var anchor=camAnchor;
    function X(wx){ return anchor+(wx-px)*ppm; }
+   /* v9872 TRUE STAGING GEOMETRY (owner Dec 20, 01:01: "we need to
+      scale the distance in front of the cars correctly too"). The
+      physics timing point of a car is its FRONT TIRE at the beam
+      (physics.js: x is metres from the beam; DIST is beam-to-beam,
+      front-tire timing — the stage beam sits ON the line, NHRA).
+      The renderer therefore anchors each WHEELED car by its front
+      tire: the sprite shifts so the front tire's contact centre —
+      from SpoolWheels.DATA mapped through SPRITE_BOX exactly as
+      wheels.js composes it, screen orientation (nose always right
+      after the mirror law) — sits at worldX(racer.x). Wheel-less
+      machines (hover/needle/maglev: DATA.w is empty, there is no
+      front tire) keep the centre anchor they have always had.
+      _stageShift: for long cars the whole staging camera steps
+      up-track (world and cars together) so a staged rear is never
+      cropped; the shift eases out over the first 30 m of the run as
+      the chase framing takes over — a camera move, not a world move:
+      worldX stays exact at every px. */
+   function _frontOffPx(car,w){
+    if(!car) return 0;
+    var e=window.SpoolWheels&&SpoolWheels.DATA?SpoolWheels.DATA[car.id]:null;
+    if(!e||!e.w||!e.w.length) return 0;
+    var box=(typeof SPRITE_BOX!=="undefined"&&SPRITE_BOX[car.id])||[0,0,1,1];
+    var bw=Math.max(.01,box[2]-box[0]);
+    var mirror=!car.sideArt&&!(typeof NOSE_RIGHT!=="undefined"&&NOSE_RIGHT[car.id]);
+    var best=null;
+    for(var i=0;i<e.w.length;i++){ var u=(e.w[i][0]-box[0])/bw, sx=mirror?(1-u):u; if(best===null||sx>best) best=sx; }
+    return (best-0.5)*w;
+   }
+   var _bwA=tallScene?Math.min(W*.60,300):Math.min(W*.40,380,H*1.02);
+   var _youW0=_bwA*PHYS.scaleOf(pick).disp, _rivW0=_bwA*PHYS.scaleOf(rival).disp*.93;
+   var _youOff0=_frontOffPx(pick,_youW0), _rivOff0=_frontOffPx(rival,_rivW0);
+   var _anchorBase=W*(tallScene?0.44:0.36);
+   var _stageShift=Math.max(0,_youOff0+_youW0/2+8-_anchorBase,_rivOff0+_rivW0/2+8-_anchorBase);
+   function _anchorCxAt(_pxv){ var _af=_pxv<=0?1:Math.max(0,1-_pxv/30); return _anchorBase+_stageShift*_af; }
    trauma=Math.max(0,trauma-dt*1.2);
    var shakeAmp=trauma*trauma*6+((pick&&clsOf(pick)==="topfuel"&&racingNow&&simT<1.2)?3.2:0)+((rival&&clsOf(rival)==="topfuel"&&racingNow&&simT<1.2)?2.2:0)+(racingNow&&mph>55?Math.min(1.2,(mph-55)/60):0)+nitroKick*0.8;
    if(shakeAmp>0.05&&!REDUCED) g.translate(Math.sin(tsec*91)*shakeAmp,Math.cos(tsec*113)*shakeAmp*0.6);
    if(window.SpoolJuice&&!REDUCED){var _jo=SpoolJuice.offset(tsec,!!nitroKick,mph); if(_jo.x||_jo.y)g.translate(_jo.x,_jo.y);
    var _jz=SpoolJuice.zoom(); if(_jz!==1){g.translate(W/2,H/2);g.scale(_jz,_jz);g.translate(-W/2,-H/2);} } /* v8997 spring kick + micro-shake + 1.025 nitro zoom, canvas only */
    if(legendT0>0&&phase==="moment"&&SOUL){ var _mt=(performance.now()-legendT0)/1000, _zt=SOUL.MOMENT.zoomAt(_mt); /* v9865: the moment camera — in on the open, held for the line, back before the tree */
-    if(_zt>0.001){ var _bwM=tallScene?Math.min(W*.60,300):Math.min(W*.40,380,H*1.02), _rvW=_bwM*PHYS.scaleOf(rival).disp*0.93, _rvH=_rvW*(264/1400), _rcx=W*(tallScene?0.44:0.36), _cpx=_rcx+(MAGGEO.seat-0.5)*_rvW, _cpy=(tallScene?H*0.572:H*0.610)-_rvH+MAGGEO.sill*_rvH, _zz=1+0.8*_zt;
+    if(_zt>0.001){ var _bwM=tallScene?Math.min(W*.60,300):Math.min(W*.40,380,H*1.02), _rvW=_bwM*PHYS.scaleOf(rival).disp*0.93, _rvH=_rvW*(264/1400), _rcx=_anchorCxAt(0), _cpx=_rcx+(MAGGEO.seat-0.5)*_rvW, _cpy=(tallScene?H*0.572:H*0.610)-_rvH+MAGGEO.sill*_rvH, _zz=1+0.8*_zt;
      g.translate(_cpx,_cpy); g.scale(_zz,_zz); g.translate(-_cpx,-_cpy); } }
    /* v221 SIDEWAYS EPIC (owner Dec16): main race = polished side drag.
       Side art both lanes, clear gap, cinematic night track. Rear-chase
@@ -3744,9 +3810,9 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
         /* v9859: lane edge glows live in the asphalt bake */ g.shadowBlur=0; /* v4053 crew strip dressing: rival accent underglow row + marquee edge, no shadowBlur */ try{var _ca=window.__crewAccent; /* cached, no per-frame style read */if(_ca){g.globalAlpha=.85;g.strokeStyle=_ca;g.lineWidth=2.4;g.beginPath();g.moveTo(0,_midY);g.lineTo(W,_midY);g.stroke();g.globalAlpha=.35;g.lineWidth=6;g.beginPath();g.moveTo(0,_barY-2);g.lineTo(W,_barY-2);g.stroke();g.globalAlpha=1;g.lineWidth=1;}}catch(e){}
     /* v6669 car rects: speed/lane lines never cross cars or show through
        punched wheel discs (owner laptop photos: lines through the Ironblock) */
-    var _carRects=(function(){var _bw3=tallScene?Math.min(W*.60,300):Math.min(W*.40,380,H*1.02),_ycx=W*(tallScene?0.44:0.36),_gs=Math.max(6,Math.min(12,W/72)); /* v9847 width also capped by stage height: on short-wide screens W balloons while lane separation is H-bound, which guaranteed car-on-car overlap */
+    var _carRects=(function(){var _bw3=tallScene?Math.min(W*.60,300):Math.min(W*.40,380,H*1.02),_ycx=_anchorCxAt(px)-_youOff0,_gs=Math.max(6,Math.min(12,W/72)); /* v9847 width also capped by stage height: on short-wide screens W balloons while lane separation is H-bound, which guaranteed car-on-car overlap */ /* v9872: rects sit on the TRUE draw centres (front-tire anchored), not the old centre anchor */
      var _yw=_bw3*PHYS.scaleOf(pick).disp,_rw=_bw3*PHYS.scaleOf(rival).disp*.93; /* v9847 far lane 0.93 perspective, matches _rivW */
-     var _rcx=_ycx+Math.max(-W*.52,Math.min(W*.58,(rx-px)*_gs));
+     var _rcx=_anchorCxAt(px)+Math.max(-W*.52,Math.min(W*.58,(rx-px)*_gs))-_rivOff0;
      function _rect(_cx,_base,_w){_cx=Math.max(_w/2-14,Math.min(W-_w/2+14,_cx));return[_cx-_w/2-4,_base-_w*.50,_cx+_w/2+4,_base+6];}
      return[_rect(_ycx,_youBase,_yw),_rect(_rcx,_rivBase,_rw)];})();
     function _lineClearOfCars(_y,_x0,_x1){var _segs=[[_x0,_x1]];
@@ -3760,7 +3826,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     g.strokeStyle="rgba(245,197,66,.85)";g.lineWidth=2.6;_lineClearOfCars(_midY+1.3,0,W); /* v6669 lane line breaks around cars */
     /* v9859: the wall-base white line lives in the asphalt bake */
     var _dashOff=-((px*13)%92);g.fillStyle="rgba(235,240,248,.70)";
-    var _fzCx=W*(tallScene?0.44:0.36),_fzW=tallScene?Math.min(W*.60,300):Math.min(W*.40,380,H*1.02),_fzGap=Math.max(6,Math.min(12,W/72)),_fzRiv=_fzCx+Math.max(-W*.52,Math.min(W*.58,(rx-px)*_fzGap)); /* v4293 flame zones: mask lane dash under flame, never drawn through it */
+    var _fzCx=_anchorCxAt(px)-_youOff0,_fzW=tallScene?Math.min(W*.60,300):Math.min(W*.40,380,H*1.02),_fzGap=Math.max(6,Math.min(12,W/72)),_fzRiv=_anchorCxAt(px)+Math.max(-W*.52,Math.min(W*.58,(rx-px)*_fzGap))-_rivOff0; /* v4293 flame zones: mask lane dash under flame, never drawn through it */ /* v9872: centres are the true (front-tire anchored) draw centres */
     function _dashClear(_x,_w,_cx){return _x+_w<_cx-_fzW*1.02||_x>_cx-_fzW*0.30;} /* v4293 dash masked near flame */
     for(var _dx=_dashOff-92;_dx<W+92;_dx+=92){if(_dashClear(_dx,46,_fzRiv))g.fillRect(_dx,_midY+9,46,3);if(_dashClear(_dx+30,52,_fzCx))g.fillRect(_dx+30,H-7,52,3);}
     /* v9856 FEMTO CONES (owner Dec 19, 02:14): the strip cone is in the scale bible at 0.71 m tall, base 0.36 m (28in standard — physics.js SCALE_BIBLE), the smallest standing object in the game. It is drawn at TRUE scale here: px-per-metre from the car width law (_baseW/4.6, the same formula as _bw3 above) at the far-shoulder plane the cones stand on (0.93, the far-lane perspective factor). The old v228 cones were 12px — about 0.3 m, half size. Moulded body, square base plate, soft shadow. Spacing (170px) and parallax (px*13) are UNCHANGED — only size and fidelity moved. v9858: the single collar became the two MUTCD night bands at their real stations and the silhouette/proportions went true-cone — see _drawCone. */
@@ -3817,10 +3883,10 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     /* cones outside lanes (v228 row, femto redraw) */ var _co2=-((px*13)%170);for(var _cn=_co2-170;_cn<W+170;_cn+=170){_drawCone(_cn+6,_trackY+10);}
     if(!REDUCED&&mph>18){var _sf9857=Math.max(0,Math.min(1,(mph-18)/150));g.lineWidth=mph>70?2.6:1.8;for(var _st=0,_stN=8+Math.round(14*_sf9857);_st<_stN;_st++) /* v227 arcade speed lines */ /* v9857: count and alpha now scale continuously with speed (were a fixed 22 lines at two fixed alphas) */{var _sy=_trackY+((_st*53+tsec*(180+mph*4))%(H-_trackY));var _sx2=W-((_st*173+tsec*(420+mph*9))%(W+220));var _slg=g.createLinearGradient(_sx2,0,_sx2+46+mph*.9,0);_slg.addColorStop(0,"rgba(255,255,255,0)");_slg.addColorStop(1,mph>70?"rgba(255,210,90,"+(0.14+0.24*_sf9857).toFixed(3)+")":"rgba(140,210,255,"+(0.10+0.19*_sf9857).toFixed(3)+")");g.strokeStyle=_slg;_lineClearOfCars(_sy,_sx2,_sx2+46+mph*.9); /* v6669 speed lines masked off cars/wheel discs */}}
     // camera: player anchored, gap in real lengths (4.6m) readable
-    var _youCx=W*(tallScene?0.44:0.36), _gapScale=Math.max(6,Math.min(12,W/72)); /* v225 gap scale fits stage width */
+    var _youCx=_anchorCxAt(px)-_youOff0, _gapScale=Math.max(6,Math.min(12,W/72)); /* v225 gap scale fits stage width */ /* v9872: _youCx is now the player's DRAW centre (front-tire anchored); the world anchor itself is _anchorCxAt(px) */
     function _gapPx(_wx){return Math.max(-W*.52,Math.min(W*.58,(_wx-px)*_gapScale));}
     // start / finish / split boards in world space
-    function _worldX(_wx){return _youCx+(_wx-px)*_gapScale;}
+    function _worldX(_wx){return _anchorCxAt(px)+(_wx-px)*_gapScale;}
     /* v228 c08 burnout rubber marks */ var _bm=_worldX(0);if(_bm>-160&&_bm<W+60){g.fillStyle="rgba(3,4,6,.55)";g.fillRect(_bm-90,_rivBase-2,110,5);g.fillRect(_bm-90,_youBase-2,110,5);}
     SPLITS.forEach(function(_sp){var _x=_worldX(_sp[0]);if(_x<-70||_x>W+70)return;
      g.fillStyle="rgba(255,255,255,.75)";g.fillRect(_x,_trackY,3,H-_trackY);
@@ -4080,7 +4146,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     }
     var _baseW=tallScene?Math.min(W*.60,300):Math.min(W*.40,380,H*1.02); /* v4053 portrait: rear bumper + flame room inside frame; v9847 H-cap twin of _bw3 */
     var _youW=_baseW*PHYS.scaleOf(pick).disp,_rivW=_baseW*PHYS.scaleOf(rival).disp*.93; /* v9847 far lane drawn at 0.93 perspective: the far car measured 1.083x TALLER than the near car (inverted perspective) and its wheels crossed the near car's roof on 100% of driven frames */
-    var _rivCx=_youCx+_gapPx(rx);
+    var _rivCx=_anchorCxAt(px)+_gapPx(rx)-_rivOff0; /* v9872: rival DRAW centre, front-tire anchored like the player's */
     if(G&&phase==="racing"){var _gA=.11*Math.min(1,Math.max(0,(Math.abs(gx-px)-2.5)/9));if(_gA>.015) /* v227 ghost subtle */{var _gp=_drawSide(pick,_youCx+_gapPx(gx),_youBase,_youW,_gA,true,true);
      g.font="800 10px system-ui,sans-serif";var _gw=g.measureText("YOUR BEST").width+16,_glx=Math.max(_gw/2+4,Math.min(W-_gw/2-4,_gp.cx));
      g.globalAlpha=Math.min(1,_gA*3);g.fillStyle="rgba(5,8,13,.55)";g.beginPath();g.rect(_glx-_gw/2,_youBase-_gp.h-24,_gw,15); /* v4485 ghost pill translucent */g.fill();g.strokeStyle="#f5c542";g.stroke();g.fillStyle="#ffe27a";g.textAlign="center";g.fillText("YOUR BEST",_glx,_youBase-_gp.h-14);g.textAlign="left";g.globalAlpha=1;}}
@@ -4172,7 +4238,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     var _rivPos=_drawSide(rival,_rivCx,_rivBase,_rivW,1,false,false);
     if(racingNow&&Math.abs(_rivCx-_rivPos.cx)>8){var _dir=_rivCx>_rivPos.cx?1:-1;g.save();g.fillStyle="rgba(255,138,138,.85)";g.font="900 12px system-ui,sans-serif" /* v4581 rival edge slim */;g.textAlign=_dir>0?"right":"left";g.fillText(_dir>0?"RIVAL ▶":"◀ RIVAL",_dir>0?W-10:10,_rivBase-_rivPos.h-12);g.restore();} /* v225 clamped rival never lies: edge indicator */
     var _youPos=_drawSide(pick,_youCx,_youBase-(P?(P.lat||0)*_ppmF*0.55:0),_youW,1,true,false);
-    try{ drawK(g,W,H,_midY,_ppmF); }catch(e){} /* v9865: K works the line — factor-driven poses only */ /* v9864: lateral drift moves her inside the lane (lat+ = toward the far wall = up-screen) — 0.55 screen factor: the lane's visual depth compresses true metres (full _ppmF would put her through the drawn wall before the physics wall) */
+    try{ drawK(g,W,H,_midY,_ppmF,{worldX:_worldX,gapScale:_gapScale,ppmYou:_baseW/4.6,ppmRiv:_baseW/4.6*0.93,youFrontX:_youPos.cx+_youOff0,youRearX:_youPos.cx-_youW/2,rivFrontX:_rivPos.cx+_rivOff0,rivRearX:_rivPos.cx-_rivW/2}); }catch(e){} /* v9872: K at her world-anchored post; ctx carries the rendered car geometry so her distances are measured off the same numbers the frame was drawn with */ /* v9864: lateral drift moves her inside the lane (lat+ = toward the far wall = up-screen) — 0.55 screen factor: the lane's visual depth compresses true metres (full _ppmF would put her through the drawn wall before the physics wall) */
     if(window.SpoolHazard&&!REDUCED){var _hsa=cvShiftFlame>0?tsec-cvShiftFlame:9;
      if(rival.id==="hazardcrx")SpoolHazard.drawOver(g,_rivPos.cx,_rivBase,_rivPos.w,_rivPos.h,{k:_rk,t:tsec,dt:dt,phase:phase,lane:"riv",nitro:racingNow&&simT>2.2&&simT<3.1});
      if(pick.id==="hazardcrx")SpoolHazard.drawOver(g,_youPos.cx,_youBase,_youPos.w,_youPos.h,{k:_yk,t:tsec,dt:dt,phase:phase,lane:"you",shiftAge:_hsa,shiftPerfect:cvShiftPerfect,nitro:P&&P.boostTill>simT,rpmPct:curPct/100,nosArmed:!nosUsed&&phase==="racing"});} /* v8853 glow/spinner/livery over sprite */
@@ -5522,7 +5588,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      if(mkS.out==="reset") mkMode=false;
     }
    }
-   try{ soulVerdict=SOUL.K.verdict(reactMs,false,win); soulVerdictT=performance.now(); }catch(e){} /* v9865: K's verdict, from the real light */
+   try{ soulVerdict=SOUL.K.verdict(win); soulVerdictT=performance.now(); }catch(e){} /* v9865: K's verdict, from the real light — v9872: verdict(won) is the whole model now */
    if(legendMode){
     if(win){ if(SOUL&&SOUL.LEGEND.grant(soulGarageIds())){ garage.push({id:"maglevneedle",day:di,monster:true,legend:true}); save("spoolclub_garage",garage); msg+="<br>\u{1F3C6} <b>THE LEGEND IS YOURS</b> \u2014 the Spool Club Maglev Needle joins your garage. Its driver field reads KONG. It always will."; } else msg+="<br>\u{1F30C} <b>THE LEGEND FALLS</b> \u2014 and the Spool Club Maglev Needle is already yours. It has been since the day you took it."; }
     else msg+="<br><span style='font-size:13px'>\u{1F30C} The Spool Club Maglev Needle was gone before you crossed. It spools, it hunts, and it does not forgive a merely great run. Flawless takes it.</span>";

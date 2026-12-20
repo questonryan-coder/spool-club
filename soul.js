@@ -2,8 +2,9 @@
    Three systems, all factor-driven (the Dec 19 effects law — nothing
    here loops, idles or performs on a timer; every output is a function
    of real race state):
-     K      — the flagger's state machine (staging stare from real
-              unstaged time, verdicts from the real reaction time).
+     K      — the flagger's state machine (v9872: seven true poses on
+              the real staging beats, world-anchored at her post,
+              verdicts from the real result).
      MOMENT — the Maglev canopy moment: a 4.0 s clock with LOCKED
               timing (owner, Dec 19): open 1.2 s ease-out, hold 1.6 s,
               close 0.8 s ease-in, sealed quiet 0.4 s.
@@ -16,51 +17,68 @@
  "use strict";
 
  /* ================= K THE FLAGGER =================
-    Poses: guide (working the line, flags up), stare1/2/3 (the Staging
-    Stare, escalating with real unstaged time), blip (she clocks a
-    throttle blip), ready (planted at the tree), flourish (checkered —
-    great light / a win), thumb (red light / a loss), look (sleepy
-    light). One matte exists (art/crew-fullbody/k-fullbody.png); the
-    poses are that matte plus drawn flags/bubbles in the renderer —
-    the STATE MACHINE is what is factor-driven, and it lives here. */
+    v9872 THE WORLD-ANCHORED FLAGGER (owner rulings Dec 20, 2026,
+    superseding the v9865 one-matte model and the v9866 gear-gate):
+    SEVEN true poses — the owner-approved green-flag set
+    (art/crew-crowd/k-pose-<pose>.webp, registered body-only at
+    exactly 1.52 m; registration table in the renderer) — matte-
+    swapped by the real staging beats:
+      cars staging into the beams (burnout)  -> stare
+      both staged, tree armed (tree1)        -> ready
+      ambers running (tree2..greenwait)      -> wave
+      green                                  -> green (the throw)
+      cars launching past her (to +2.1 s)    -> flourish
+      foul / a lost race                     -> thumb (the verdict)
+      everything else at her post            -> idle
+    She is WORLD-ANCHORED at the starter's post (POST_X, from
+    SCALE_BIBLE.world.starterPost): up-track of the line, centred
+    between the lanes at the tree, BEHIND the staged cars. She never
+    disappears and never rides the camera — the race leaves HER.
+    No gear gate, no phase gate: the renderer draws her at her post
+    on every frame the world is drawn. */
  var K = {
   HEIGHT_M: 1.52,               /* SCALE_BIBLE.cast.k — 5 ft 0 in */
-  STARE_STEPS: [2500, 6000, 11000],  /* ms unstaged -> stare 1, 2, 3 */
+  /* the starter's post, world metres (line = 0, down-track +).
+     Sourced in physics.js SCALE_BIBLE.world.starterPost. */
+  POST_X: -0.91,
+  THROW_MS: 550,                /* green -> throw held, then flourish */
+  FLOURISH_MS: 2100,            /* green -> flourish ends, back to idle */
+  VERDICT_MS: 3000,             /* verdict pose hold at the stripe */
+  STARE_STEPS: [2500, 6000, 11000],  /* ms unstaged -> stare deepens */
   stareLevel: function(unstagedMs){
    if(!(unstagedMs>0)) return 0;
    var lv=0; for(var i=0;i<K.STARE_STEPS.length;i++) if(unstagedMs>=K.STARE_STEPS[i]) lv=i+1;
    return lv;
   },
-  /* the pre-tree beat: what is she doing while the player stages?
-     blipT: ms since the last burnout blip she clocked. */
-  beat: function(phase, unstagedMs, blipAgoMs){
-   if(blipAgoMs!==null && blipAgoMs!==undefined && blipAgoMs>=0 && blipAgoMs<900) return "blip";
-   if(phase==="idle" || phase==="done" || phase==="foul" || phase==="moment"){
-    var lv=K.stareLevel(unstagedMs);
-    return lv? "stare"+lv : "guide";
+  /* the beat map: pose is a pure function of race state — phase,
+     the real green timestamp, unstaged time, and the held verdict. */
+  pose: function(phase, o){
+   o=o||{};
+   if(phase==="foul") return "thumb";
+   if(o.verdict && (o.now-o.verdictT)<K.VERDICT_MS) return o.verdict;
+   if(o.greenAt>0 && (phase==="greenwait" || phase==="racing")){
+    var ga=o.now-o.greenAt;
+    if(ga<K.THROW_MS) return "green";
+    if(ga<K.FLOURISH_MS) return "flourish";
    }
-   if(phase==="burnout") return "guide";
-   return "ready";              /* tree1..greenwait: planted, flags ready */
+   if(phase==="burnout") return "stare";   /* cars staging into the beams */
+   if(phase==="tree1") return "ready";     /* both staged, tree armed */
+   if(phase==="tree2" || phase==="tree3" || phase==="greenwait") return "wave"; /* ambers */
+   if(phase==="idle" && K.stareLevel(o.unstagedMs)>0) return "stare";
+   return "idle";
   },
-  /* the verdict, from the player's REAL light */
-  verdict: function(reactMs, foul, won){
-   if(foul) return "thumb";
-   if(reactMs>=0 && reactMs<=200) return "flourish";
-   if(won===true) return "flourish";
-   if(won===false) return "thumb";
-   if(reactMs>=500) return "look";
-   return "ready";
+  /* the verdict, from the race's real result (foul -> thumb is
+     handled by the foul phase itself in pose()). */
+  verdict: function(won){
+   return won===true ? "flourish" : "thumb";
   },
   BUBBLES: {
-   guide:  "Roll in. My line, my pace.",
    stare1: "I'm waiting.",
    stare2: "Any day now.",
    stare3: "The tree is not getting younger.",
-   blip:   "I heard that. Save it for the green.",
-   ready:  "Staged. Eyes on the tree.",
+   ready:  "SET.",
    flourish: "TEXTBOOK. That's how it's done.",
-   thumb:  "My line. My call. You're done.",
-   look:   "Wake up. The light was green."
+   thumb:  "My line. My call. You're done."
   }
  };
 
