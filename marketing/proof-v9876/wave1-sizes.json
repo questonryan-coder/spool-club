@@ -1,0 +1,594 @@
+{
+"front/ackattack": [
+2560,
+884
+],
+"front/alpina": [
+2560,
+1034
+],
+"front/amggt": [
+2560,
+962
+],
+"front/apexformula": [
+2560,
+938
+],
+"front/bentley": [
+2560,
+1034
+],
+"front/biturbo": [
+2560,
+904
+],
+"front/callaway": [
+2560,
+852
+],
+"front/carbonwraith": [
+2560,
+818
+],
+"front/cosmo": [
+2560,
+956
+],
+"front/crxdrag": [
+2560,
+822
+],
+"front/ct6v": [
+2560,
+1078
+],
+"front/dawnscanner": [
+2560,
+824
+],
+"front/dbs": [
+2560,
+958
+],
+"front/driftfang": [
+2560,
+908
+],
+"front/dunereins": [
+2560,
+1200
+],
+"front/f40": [
+2560,
+936
+],
+"front/f488": [
+2560,
+1006
+],
+"front/f8": [
+2560,
+864
+],
+"front/floatfang": [
+2560,
+798
+],
+"front/fordgt": [
+2560,
+816
+],
+"front/giulia": [
+2560,
+1072
+],
+"front/gto288": [
+2560,
+894
+],
+"front/gto3000": [
+2560,
+912
+],
+"front/hazardcrx": [
+2560,
+900
+],
+"front/hydrofang": [
+2560,
+1060
+],
+"front/indyapex": [
+2560,
+870
+],
+"front/jesko": [
+2560,
+852
+],
+"front/legacyb4": [
+2560,
+1200
+],
+"front/lightningbolt": [
+2560,
+854
+],
+"front/m4": [
+2560,
+1084
+],
+"front/m5g90": [
+2560,
+1068
+],
+"front/m720": [
+2560,
+840
+],
+"front/machneedle": [
+2560,
+916
+],
+"front/mc20": [
+2560,
+858
+],
+"front/nightforge": [
+2560,
+824
+],
+"front/nightscanner": [
+2560,
+884
+],
+"front/nissanz": [
+2560,
+944
+],
+"front/nitromonster": [
+2560,
+912
+],
+"front/nitroqueen": [
+2560,
+1062
+],
+"front/p959": [
+2560,
+1014
+],
+"front/p993": [
+2560,
+1012
+],
+"front/p996": [
+2560,
+990
+],
+"front/p997": [
+2560,
+920
+],
+"front/phantom": [
+2560,
+790
+],
+"front/r32": [
+2560,
+954
+],
+"front/r33": [
+2560,
+900
+],
+"front/r34": [
+2560,
+1116
+],
+"front/r35": [
+2560,
+990
+],
+"front/railneedle": [
+2560,
+956
+],
+"front/raptor": [
+2560,
+1184
+],
+"front/roadster2": [
+2560,
+758
+],
+"front/rs6": [
+2560,
+992
+],
+"front/rx7": [
+2560,
+936
+],
+"front/s8": [
+2560,
+1064
+],
+"front/saleens7tt": [
+2560,
+756
+],
+"front/saltreins": [
+2560,
+1366
+],
+"front/sf90": [
+2560,
+844
+],
+"front/sho": [
+2560,
+1020
+],
+"front/skyline2027": [
+2560,
+930
+],
+"front/sl65": [
+2560,
+982
+],
+"front/soarer": [
+2560,
+1004
+],
+"front/sonicneedle": [
+2560,
+1116
+],
+"front/stagea": [
+2560,
+1076
+],
+"front/stormarc": [
+2560,
+708
+],
+"front/supra": [
+2560,
+968
+],
+"front/turbos992": [
+2560,
+1084
+],
+"front/vector": [
+2560,
+820
+],
+"front/venomf5": [
+2560,
+810
+],
+"front/wagoneer": [
+2560,
+1266
+],
+"front/wavefang": [
+2560,
+870
+],
+"front/xj220": [
+2560,
+788
+],
+"front/z32": [
+2560,
+1042
+],
+"front/zr1": [
+2560,
+786
+],
+"side/ackattack": [
+2800,
+634
+],
+"side/alpina": [
+2800,
+876
+],
+"side/amggt": [
+2800,
+834
+],
+"side/apexformula": [
+2800,
+716
+],
+"side/bentley": [
+2800,
+840
+],
+"side/biturbo": [
+2800,
+820
+],
+"side/callaway": [
+2800,
+770
+],
+"side/carbonwraith": [
+2800,
+660
+],
+"side/cosmo": [
+2800,
+768
+],
+"side/crxdrag": [
+2800,
+868
+],
+"side/ct6v": [
+2800,
+818
+],
+"side/dawnscanner": [
+2800,
+706
+],
+"side/dbs": [
+2800,
+832
+],
+"side/driftfang": [
+2800,
+722
+],
+"side/dunereins": [
+2800,
+1176
+],
+"side/f40": [
+2800,
+722
+],
+"side/f488": [
+2800,
+776
+],
+"side/f8": [
+2800,
+768
+],
+"side/floatfang": [
+2800,
+904
+],
+"side/fordgt": [
+2800,
+720
+],
+"side/giulia": [
+2800,
+896
+],
+"side/gto288": [
+2800,
+784
+],
+"side/gto3000": [
+2800,
+808
+],
+"side/hazardcrx": [
+2800,
+874
+],
+"side/hydrofang": [
+2800,
+924
+],
+"side/indyapex": [
+2800,
+724
+],
+"side/jesko": [
+2800,
+796
+],
+"side/legacyb4": [
+2800,
+876
+],
+"side/lightningbolt": [
+2800,
+638
+],
+"side/m4": [
+2800,
+862
+],
+"side/m5g90": [
+2800,
+858
+],
+"side/m720": [
+2800,
+814
+],
+"side/machneedle": [
+2800,
+670
+],
+"side/mc20": [
+2800,
+782
+],
+"side/nightforge": [
+2800,
+710
+],
+"side/nightscanner": [
+2800,
+704
+],
+"side/nissanz": [
+2800,
+880
+],
+"side/nitromonster": [
+2800,
+570
+],
+"side/nitroqueen": [
+2800,
+518
+],
+"side/p959": [
+2800,
+848
+],
+"side/p993": [
+2800,
+876
+],
+"side/p996": [
+2800,
+856
+],
+"side/p997": [
+2800,
+848
+],
+"side/phantom": [
+2800,
+642
+],
+"side/r32": [
+2800,
+838
+],
+"side/r33": [
+2800,
+846
+],
+"side/r34": [
+2800,
+818
+],
+"side/r35": [
+2800,
+852
+],
+"side/railneedle": [
+2800,
+532
+],
+"side/raptor": [
+2800,
+998
+],
+"side/roadster2": [
+2910,
+720
+],
+"side/rs6": [
+2800,
+868
+],
+"side/rx7": [
+2800,
+808
+],
+"side/s8": [
+2800,
+814
+],
+"side/saleens7tt": [
+2800,
+704
+],
+"side/saltreins": [
+2800,
+1192
+],
+"side/sf90": [
+2800,
+750
+],
+"side/sho": [
+2800,
+868
+],
+"side/skyline2027": [
+2800,
+814
+],
+"side/sl65": [
+2800,
+834
+],
+"side/snowkart": [
+2800,
+1104
+],
+"side/soarer": [
+2800,
+838
+],
+"side/sonicneedle": [
+2800,
+750
+],
+"side/stackrig": [
+2800,
+1250
+],
+"side/stagea": [
+2800,
+858
+],
+"side/stormarc": [
+2800,
+664
+],
+"side/supra": [
+2800,
+830
+],
+"side/turbos992": [
+2800,
+860
+],
+"side/vector": [
+2800,
+712
+],
+"side/venomf5": [
+2800,
+740
+],
+"side/wagoneer": [
+2800,
+1050
+],
+"side/wavefang": [
+2800,
+840
+],
+"side/xj220": [
+2800,
+696
+],
+"side/z32": [
+2800,
+826
+],
+"side/zr1": [
+2800,
+750
+]
+}
