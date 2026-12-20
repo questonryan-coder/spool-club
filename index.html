@@ -1119,6 +1119,7 @@ body.race-live .rpmwrap>div:first-child,body.race-fs .rpmwrap>div:first-child{he
 body.race-live.orbital-flyby #sky{height:44px!important} /* v4605 flyby strip slim */
 /* v4629 nothing blocks: shift label only when actionable, tree housing + exit ghost */
 #drag-rpmlab{transition:opacity .18s}
+body.race-live #shift-cue,body.race-fs #shift-cue{left:50%!important;right:auto!important;transform:translateX(-50%)!important} /* v9884 (owner audit Dec 20 13:24 item 4): the SHIFT! cue rode the dash's right edge (right:3% of a wider offset parent) and clipped on the owner's phone; centered over the tach it can never reach either edge */
  /* v4629 tree housing translucent, staging readable */
 body.race-fs #drag-body>#fs-exit{opacity:.48!important} /* v4629 exit ghost corner */
 body.race-fs #drag-body>#fs-exit:hover,body.race-fs #drag-body>#fs-exit:focus-visible{opacity:1!important}
@@ -1274,7 +1275,7 @@ body.race-fs.race-result #drag-body>#drag-msg,body.race-fs.race-done #drag-body>
 #coin-claim{background:rgba(13,43,24,.82)!important}
 .ps-tunebar{background:rgba(28,36,49,.62)!important}
 /* v5637 actual portrait gameplay composition + overlap kills (owner target): ticker below plates, exit off plate, dash/rpm/msg reserved rows, big lit tree, full-bleed home logo */
-body.race-live #drag-call,body.race-fs #drag-body>#drag-call,body.race-fs.race-live #drag-body>#drag-call{top:calc(env(safe-area-inset-top,0px) + 88px)!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(88%,560px)!important;max-width:min(88%,560px)!important;min-height:0!important;margin:0!important;padding:3px 12px!important;font-size:11.5px!important;line-height:1.25!important;white-space:normal!important;overflow:hidden!important;overflow-wrap:anywhere!important;background:rgba(5,8,14,.62)!important;border:1px solid rgba(255,210,63,.35)!important;border-radius:14px!important;z-index:11!important;pointer-events:none!important} /* v7533 rival quote wraps whole, never ellipsis-truncated */
+body.race-live #drag-call,body.race-fs #drag-body>#drag-call,body.race-fs.race-live #drag-body>#drag-call{top:calc(env(safe-area-inset-top,0px) + 122px)!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(88%,560px)!important;max-width:min(88%,560px)!important;min-height:0!important;margin:0!important;padding:3px 12px!important;font-size:11.5px!important;line-height:1.25!important;white-space:normal!important;overflow:hidden!important;overflow-wrap:anywhere!important;background:rgba(5,8,14,.62)!important;border:1px solid rgba(255,210,63,.35)!important;border-radius:14px!important;z-index:11!important;pointer-events:none!important} /* v7533 rival quote wraps whole, never ellipsis-truncated. v9884 (owner audit Dec 20 13:24 item 3): at +88px the banner's top edge sat ~2px under the lane plates in the rig and OVER them on the owner's phone, truncating the Lane 1 car name — UI layers never cover the lane panels; +122px buys a real gap under the plate band on every geometry */
 @media(orientation:landscape){body.race-live #drag-call,body.race-fs #drag-body>#drag-call{top:calc(env(safe-area-inset-top,0px) + clamp(92px,19dvh,138px))!important;width:min(56%,560px)!important;max-width:min(56%,560px)!important}}
 body.race-live:not(.race-result) #drag-msg,body.race-fs:not(.race-result):not(.race-done) #drag-body>#drag-msg{display:none!important} /* v5637 launch/shift copy never over dash; pop+rpmlab+result carry it */
 body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{left:10px!important;right:10px!important;width:auto!important;max-width:none!important;bottom:calc(var(--cab-h,150px) + 58px)!important}
@@ -1705,7 +1706,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
 </div>
 <script src="logo.js?v=9874"></script>
 <script src="cars.js?v=9880"></script>
-<script src="physics.js?v=9881"></script><script src="wheels.js?v=9882"></script><script src="consequences.js?v=9864"></script><script src="story/drivers-data.js?v=9865"></script><script src="soul.js?v=9872"></script>
+<script src="physics.js?v=9881"></script><script src="wheels.js?v=9884"></script><script src="consequences.js?v=9864"></script><script src="story/drivers-data.js?v=9865"></script><script src="soul.js?v=9872"></script>
 <script src="tracksfx.js?v=9866"></script><script src="hazardfx.js?v=9857"></script><script src="juice.js?v=9858"></script>
 <script src="arcade.js?v=9840"></script>
 <script>
@@ -2831,7 +2832,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   var trauma=0, camAnchor=-1, pitchYou=0, pitchYouV=0, pitchRiv=0, pitchRivV=0;
   var shiftGrades=[], launchSmokeAmt=0.5, prevBestET=null, cvBurnoutUntil=0;
   var burnHeat=45, burnGrade="", burnBonus=0, curPct=0, maxStreak=0, foulWarned=false;
-  var REDUCED=false; try{ REDUCED=window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
+  var REDUCED=false; /* v9884 (owner phone verdict Dec 20 13:16 — "No zoom as far as i can see"): reduced motion is the GAME'S OWN a11y choice (the 🎞️ toggle below, persisted in p3State), never the OS media query. The OS default silently disabled the signature K push-in and pre-stage lean-in on the owner's phone — both are REDUCED-gated, everything else ran — with no in-game indication anything was off. A player who wants motion calmed has the toggle; a phone's system animation setting no longer vetoes the game's cinematics unseen. */
   try{ var a11y0=p3State().a11y; if(a11y0.reduced!==null) REDUCED=!!a11y0.reduced; document.body.classList.toggle("reduced-motion",REDUCED); }catch(e){}
   function addTrauma(x){ if(!REDUCED) trauma=Math.min(1,trauma+x); }
   var callFlags={}, hudMph=-1, hudGap="", cvWinParty=0, hudFrame=0;
@@ -2898,7 +2899,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   }
   var greenAt=0, raceStart=0, lastT=0, sweepStart=0, simT=0, sweepSim=-1;
   var P=null, R=null, G=null; // player, rival, ghost racers
-  function newRacer(A0,top,reactS,prof){ return {A0:A0,cap:top*0.44704,prof:prof||PHYS.CLASS.car,skill:1,topF:1,fd:0,x:0,v:0,react:reactS,launched:false,sp:{},spM:{},dragF:1,dragTill:0,penF:1,penTill:0,boostF:1,boostStart:-9,boostTill:0,curGear:0,gearsCount:0,doneAbs:-1,doneET:-1,xAtLoss:-1,stumbles:[]}; }
+  function newRacer(A0,top,reactS,prof){ return {A0:A0,cap:top*0.44704,prof:prof||PHYS.CLASS.car,skill:1,topF:1,fd:0,x:0,v:0,a:0,react:reactS,launched:false,sp:{},spM:{},dragF:1,dragTill:0,penF:1,penTill:0,boostF:1,boostStart:-9,boostTill:0,curGear:0,gearsCount:0,doneAbs:-1,doneET:-1,xAtLoss:-1,stumbles:[]}; } /* v9884: a = the sim's realized signed acceleration (stepRacer dv/dt), the body model's decel/dive input */
   /* ===== v9864 CONSEQUENCES (consequences.js holds the pure model) =====
      Damage with a memory: per-car contact force for the EVENT (the
      bracket day), persisted; PRISTINE -> SCRAPED -> BENT. BENT bends
@@ -3051,15 +3052,29 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     sp.addColorStop(0,"rgba("+scol+","+(0.22*Math.min(1,litN)).toFixed(3)+")"); sp.addColorStop(1,"rgba("+scol+",0)");
     g.fillStyle=sp; g.beginPath(); g.ellipse(tx,baseY+1,tw*2.3,Math.max(2,th*0.05),0,0,6.2832); g.fill(); }
    var houseB=topY+th*0.64;
-   g.fillStyle="#232a38"; g.fillRect(tx-Math.max(1,0.045*ppmF),houseB,Math.max(2,0.09*ppmF),baseY-houseB);
-   var hg=g.createLinearGradient(tx-tw/2,0,tx+tw/2,0); hg.addColorStop(0,"#39465f"); hg.addColorStop(0.5,"#202839"); hg.addColorStop(1,"#12161f"); /* v9880 capture pass: the first build's slate read pale against the night scene at push zoom — darkened a notch; the bulbs carry the light, not the box */
+   g.fillStyle="#2c3547"; g.fillRect(tx-Math.max(1,0.045*ppmF),houseB,Math.max(2,0.09*ppmF),baseY-houseB);
+   /* v9884 (owner phone verdict Dec 20 13:16: at the wide staging frame the
+      tree read as "just two small lit dots" — the v9880 housing was dark
+      slate on a dark night scene, so at phone size the box, the post and
+      every unlit lens vanished and only the two stage bulbs survived. The
+      housing now catches the floodlights like the galvanized steel it is:
+      a step lighter, a cool rim down its lit edge, a visor lip on top, and
+      a faint sky-halo behind it so the silhouette separates from the
+      crowd at z=1 — the bulbs still carry the light, the box reads.) */
+   var _halo=g.createRadialGradient(tx,topY+th*0.32,1,tx,topY+th*0.32,tw*1.9);
+   _halo.addColorStop(0,"rgba(130,165,215,0.13)"); _halo.addColorStop(1,"rgba(130,165,215,0)");
+   g.fillStyle=_halo; g.fillRect(tx-tw*1.9,topY-th*0.2,tw*3.8,th*0.95);
+   var hg=g.createLinearGradient(tx-tw/2,0,tx+tw/2,0); hg.addColorStop(0,"#5a6d92"); hg.addColorStop(0.5,"#33415c"); hg.addColorStop(1,"#1d2637");
    g.fillStyle=hg; g.fillRect(tx-tw/2,topY,tw,houseB-topY);
-   g.fillStyle="rgba(196,210,235,.35)"; g.fillRect(tx-tw/2,topY,tw,1);
+   g.fillStyle="rgba(205,222,248,.30)"; g.fillRect(tx-tw/2,topY,1.2,houseB-topY); /* lit-edge rim */
+   g.fillStyle="rgba(4,6,10,.55)"; g.fillRect(tx+tw/2-1.2,topY,1.2,houseB-topY); /* shadow edge */
+   g.fillStyle="#0d1017"; g.fillRect(tx-tw/2-1,topY-2,tw+2,2.5); /* visor lip */
+   g.fillStyle="rgba(205,222,248,.5)"; g.fillRect(tx-tw/2-1,topY-2,tw+2,1);
    var br=0.06*ppmF;
    function bulb(bx,by,on,col){
     if(on){ var halo=g.createRadialGradient(bx,by,br*0.4,bx,by,br*7); halo.addColorStop(0,col+"59"); halo.addColorStop(0.35,col+"30"); halo.addColorStop(1,col+"00"); g.fillStyle=halo; g.beginPath(); g.arc(bx,by,br*7,0,6.2832); g.fill();
      var core=g.createRadialGradient(bx-br*0.35,by-br*0.35,br*0.1,bx,by,br); core.addColorStop(0,"#fffbe8"); core.addColorStop(0.42,col); core.addColorStop(0.78,col); core.addColorStop(1,"rgba(0,0,0,.55)"); g.fillStyle=core; g.beginPath(); g.arc(bx,by,br,0,6.2832); g.fill(); }
-    else { var dk=g.createRadialGradient(bx-br*0.35,by-br*0.35,br*0.1,bx,by,br); dk.addColorStop(0,"#454d5a"); dk.addColorStop(0.58,"#262b33"); dk.addColorStop(1,"#14171d"); g.fillStyle=dk; g.beginPath(); g.arc(bx,by,br,0,6.2832); g.fill(); }
+    else { var dk=g.createRadialGradient(bx-br*0.35,by-br*0.35,br*0.1,bx,by,br); dk.addColorStop(0,"#93a1b5"); dk.addColorStop(0.58,"#4d596b"); dk.addColorStop(1,"#232a35"); g.fillStyle=dk; g.beginPath(); g.arc(bx,by,br,0,6.2832); g.fill(); } /* v9884: unlit lenses read as glass at phone size (were near-black — the bulb column disappeared between the lit pair) */
     g.strokeStyle="rgba(5,7,13,.9)"; g.lineWidth=Math.max(0.7,br*0.16); g.beginPath(); g.arc(bx,by,br,0,6.2832); g.stroke();
    }
    var off=tw*0.26;
@@ -3186,7 +3201,27 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    driverFor:soulDriverFor,
    spoolOf:function(car){ return SOUL?SOUL.SPOOL.build(PHYS,car):null; }
   };
-  function clr(){ timers.forEach(clearTimeout); timers=[]; if(raf) cancelAnimationFrame(raf); raf=null; tree2At=0; tree1At=0; treeStage2At=0; kPreT0=0; kPreOff=0; kPreZ=1; /* v9874+v9880: a cleared race can never carry a stale push-in, tree or pre-stage stamp */ }
+  function clr(){ timers.forEach(clearTimeout); timers=[]; if(raf) cancelAnimationFrame(raf); raf=null; stopCoast(); tree2At=0; tree1At=0; treeStage2At=0; kPreT0=0; kPreOff=0; kPreZ=1; /* v9874+v9880: a cleared race can never carry a stale push-in, tree or pre-stage stamp */ }
+  /* v9884 DONE-PHASE COAST (owner defect Dec 20 13:18: "car never stops,
+     wheels keep moving at the line"): raceLoop stops at finish(), but the
+     finish scene keeps drawing the cars — so the shutdown coast must keep
+     stepping here, in the done phase, until both machines actually stop.
+     Before this loop, a finished racer's v froze wherever raceLoop left it
+     (pre-v9884: at trap speed) and the wheels obeyed that frozen number
+     forever — theta advancing, blur staged, on a car standing still. The
+     loop steps ONLY racers whose run is over (doneAbs set, or failed —
+     stepRacer's coast branches); a healthy unfinished loser was given its
+     extrapolated doneAbs by finish(), so it coasts too. Identity-guarded:
+     the moment a new race replaces P/R, the loop stands down. */
+  var coastRaf=null, coastPair=null, coastLast=0, coastT0=0;
+  function stopCoast(){ if(coastRaf) cancelAnimationFrame(coastRaf); coastRaf=null; coastPair=null; }
+  function startCoast(){ stopCoast(); if(!P||!R) return; coastPair=[P,R]; coastLast=performance.now(); coastT0=coastLast;
+   var step=function(now){ if(!coastPair||P!==coastPair[0]||R!==coastPair[1]){ coastRaf=null; coastPair=null; return; }
+    var dt=Math.min(0.12,Math.max(0,(now-coastLast)/1000)); coastLast=now;
+    if(dt>0){ var n=Math.max(1,Math.ceil(dt/0.033)), sdt=dt/n; for(var i=0;i<n;i++) coastPair.forEach(function(rc){ if(rc&&(rc.doneAbs>=0||rc.fail)) { try{ stepRacer(rc,simT,sdt); }catch(e){} } }); } /* substepped past the usual 0.05 spiral cap: this integrator is a plain brake, and on a slow frame the shutdown must still take its real seconds, not slow-motion ones */
+    var moving=(coastPair[0]&&coastPair[0].v>0.001)||(coastPair[1]&&coastPair[1].v>0.001);
+    if(moving&&(now-coastT0)<45000){ coastRaf=requestAnimationFrame(step); } else { coastRaf=null; coastPair=null; } };
+   coastRaf=requestAnimationFrame(step); }
   function el(id){ return document.getElementById(id); }
   function gearRev(dur){
    try{
@@ -3197,8 +3232,8 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   }
   function dragShakeSmoke(){ var body=el("drag-body"); if(body){ body.classList.remove("dragshake"); void body.offsetWidth; body.classList.add("dragshake"); setTimeout(function(){ body.classList.remove("dragshake"); },320); } }
   // ===== DRAG RACER canvas engine: parallax world, particles, real car art =====
-  var cvImgCache={}, cvParts=[], cvRaf=null, cvShiftFlame=0, cvShiftPerfect=false, cvShiftSeverity=0, cvSkid=0, cvRollStart=-9; /* v9857: cvShiftSeverity = how badly the last shift missed its zone (0 = clean) — the spark law's cause input */ /* v182 barrel roll: visual only, simT of clean thruster fire */
-  var _fxRivGear=-1, _fxRivShiftT=-9; /* v9857: rival gear-change detection for the effects factor model (the rival sim has no shift event; its gear is read from speed each frame) */
+  var cvImgCache={}, cvParts=[], cvRaf=null, cvShiftFlame=0, cvShiftPerfect=false, cvShiftSeverity=0, cvShiftDrop=0, cvSkid=0, cvRollStart=-9; /* v9857: cvShiftSeverity = how badly the last shift missed its zone (0 = clean) — the spark law's cause input */ /* v9884: cvShiftDrop = the last shift's measured RPM drop (needle fraction lost across the gear change) — the body lurch's cause input */ /* v182 barrel roll: visual only, simT of clean thruster fire */
+  var _fxRivGear=-1, _fxRivShiftT=-9, _fxRivDrop=0, _fxRivFracP=0; /* v9857: rival gear-change detection for the effects factor model (the rival sim has no shift event; its gear is read from speed each frame) */ /* v9884: _fxRivDrop = the rival's measured RPM drop at his last gear change (band fraction before minus after, same law as the player's cvShiftDrop) — his body lurch's cause input */
   function cvImg(src){ var im=cvImgCache[src];
    if(im&&im.complete&&!im.naturalWidth&&!im._retrying){ im._retrying=true; setTimeout(function(){ delete cvImgCache[src]; },1200); } // broken load never cached forever (invisible rival, Dec 15)
    if(!im){ im=new Image(); im.src=src; cvImgCache[src]=im; } return im; }
@@ -4229,11 +4264,24 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     function _fxNosFlow(rc,isYou,age){ if(!rc||!rc.launched)return 0;
      if(isYou){ if(!(P.boostTill>simT)||!(P.boostF>1))return 0; var bf=PHYS.boostFactor(P.boostF,simT,P.boostStart,P.boostTill,P.prof); var ramp=Math.max(0,Math.min(1,(bf-1)/Math.max(0.01,P.boostF-1))); var rem=Math.max(0,Math.min(1,(P.boostTill-simT)/Math.max(0.05,P.boostTill-P.boostStart))); return Math.max(0,Math.min(1,ramp*(0.35+0.65*rem))); }
      if(age>2.2&&age<3.1){ var u=(age-2.2)/0.9; return Math.sin(Math.min(1,u)*Math.PI)*(0.55+0.45*Math.min(1,u*2)); } return 0; }
-    function _fxRivShiftAge(){ if(!R||!R.launched){_fxRivGear=-1;return 9;} var g2=PHYS.gearAt(R.v,R.cap,R.prof,R.gearsCount||undefined); if(_fxRivGear>=0&&g2!==_fxRivGear)_fxRivShiftT=tsec; _fxRivGear=g2; return _fxRivShiftT>0?Math.max(0,tsec-_fxRivShiftT):9; }
+    function _fxRivShiftAge(){ if(!R||!R.launched){_fxRivGear=-1;return 9;} var g2=PHYS.gearAt(R.v,R.cap,R.prof,R.gearsCount||undefined); var fr2=_fxRpmFrac(R); if(_fxRivGear>=0&&g2!==_fxRivGear){_fxRivShiftT=tsec;_fxRivDrop=Math.max(0,Math.min(1,_fxRivFracP-fr2));} _fxRivGear=g2; _fxRivFracP=fr2; return _fxRivShiftT>0?Math.max(0,tsec-_fxRivShiftT):9; }
+    function _fxRivShift(){ return {age:_fxRivShiftAge(),drop:_fxRivDrop}; } /* v9884: age + measured drop in one read (the tracker is idempotent per frame — repeat reads change nothing) */
     function _fxFor(isYou){ var rc=isYou?P:R; if(!rc||!rc.launched||!window.SpoolWheels||!SpoolWheels.factors)return null;
      var age=simT-(rc.react||0);
      var tire=(PHYS.tireState)?PHYS.tireState(isYou?pick:rival,rc.prof,rc.v,rc.A0/(1+rc.v/((rc.prof&&rc.prof.vk)||26)),isYou?burnHeat/100:0.74):null;
      return SpoolWheels.factors({mph:rc.v*2.23694,rpmPct:isYou?curPct/100:_fxRpmFrac(rc),throttle:tire?Math.max(0,Math.min(1,tire.ratio)):Math.max(0,Math.min(1,isYou?curPct/100:_fxRpmFrac(rc))),tire:tire,slip:(age<1.1)?Math.max(0,1-age/1.1):0,heat01:isYou?burnHeat/100:0.74,launchAge:age,shiftAge:isYou?(cvShiftFlame>0?Math.max(0,tsec-cvShiftFlame):9):_fxRivShiftAge(),shiftSeverity:isYou?cvShiftSeverity:0,shiftPerfect:isYou&&!!cvShiftPerfect,shiftGood:isYou&&shiftGrades.length>0&&shiftGrades[shiftGrades.length-1]==="GOOD",nosFlow:_fxNosFlow(rc,isYou,age),brake:phase==="done",offLine:Math.max(0,Math.min(1,(Math.abs(rc.lat||0)-1.8)/2.6)),bottoming:(rc.botTill||0)>simT}); } /* v9867: offLine = the v9864 lateral wander read as a 0..1 excursion past the groove's edge (1.8 m of free lane, full dust at 4.4 m — the wall is at 4.57); bottoming = the producer's banked strike window on this racer */
+    /* v9884 IDLE SHAKE, engine-proportional: the staging jitter's
+       amplitude is the machine's own idle character — power density
+       (hp per tonne, the lope of a big engine at idle) — worked by
+       the burnout heat while the driver is in the box. A mild car
+       ticks over; a monster lopes. Replaces the bare sin(tsec*70)*.9
+       constant every car shared. */
+    function _idleAmp(car,phase){ var base=0.30; try{ if(car&&car.hp&&car.wt) base=0.25+0.75*Math.max(0,Math.min(1,(car.hp/(car.wt/1000))/620)); }catch(e){} if(phase==="burnout")return base*(0.45+0.55*Math.max(0,Math.min(1,burnHeat/100))); return base*0.55; }
+    /* v9884: the racing jitter IS the body model's tire shake, read
+       from the state wheels.js published last frame for this lane
+       (one frame of lag on a vibration is invisible; a second phase
+       accumulator would be a second truth). Zero slip = zero shake. */
+    function _bodyShakeY(lane,car){ try{ var b=window.__bodyByKey&&window.__bodyByKey[lane+"|"+(car?car.id:"")]; return b?b.shakeY:0; }catch(e){ return 0; } }
     function _sideImg(car,isYou){var hue=isYou?paintOf(car.id):0;return hue?paintProcess(cvCarSrc(car),hue):cvCarImg(car);}
     /* v9867 BOTTOMING PRODUCER — the wheelie-slam, read off the car's
        own pitch spring (the v7317 geometry in _drawSide below). The
@@ -4277,17 +4325,18 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      var h=iw?Math.min(w*srcH/srcW*_scaleTrim(car),w*_scaleCap(car)):w*(PHYS.scaleOf(car).tall?0.42:0.32); /* v9846 Compressed Truth trim + class cap (was flat tall?0.62:0.46, v5277) */
      cx=Math.max(w/2-14,Math.min(W-w/2+14,cx));
      var squat=0,jit=0,_botDrop=0;
-     if(isYou){if(phase==="burnout"||phase.indexOf("tree")===0||phase==="greenwait")jit=Math.sin(tsec*70)*.9;else if(P&&P.launched)jit=Math.sin(simT*47)*Math.min(1.3,P.v*.02);
-      var _tgt=0,_trT=0,_baseT=0,_dipT=false;if(P&&P.launched){_baseT=(simT<.9?3.2:.6)*(PHYS.machineProfile?PHYS.machineProfile(car).wheelie:1);if(P.boostTill>simT)_baseT=1.3;_tgt=_baseT;if(cvShiftFlame>0&&tsec-cvShiftFlame<.28){_tgt=-1.2;_dipT=true;}
-       if(PHYS.tireState){_trT=PHYS.tireState(car,P.prof,P.v,P.A0/(1+P.v/(P.prof.vk||26)),burnHeat/100).transfer*4.5;_tgt+=_trT;}} /* v7317 pitch = real load transfer; v9867: base / transfer / dip kept apart so the bottoming floor reads honestly */
+     if(isYou){if(phase==="burnout"||phase.indexOf("tree")===0||phase==="greenwait")jit=Math.sin(tsec*70)*_idleAmp(car,phase);else if(P&&P.launched)jit=_bodyShakeY("you",car);
+      var _tgt=0,_trT=0,_baseT=0,_dipT=false;if(P&&P.launched){var _tireY84=(PHYS.tireState)?PHYS.tireState(car,P.prof,P.v,P.A0/(1+P.v/(P.prof.vk||26)),burnHeat/100):null;var _bfY84=(window.SpoolWheels&&SpoolWheels.bodyFactors)?SpoolWheels.bodyFactors({carId:car.id,mph:P.v*2.23694,accel:(typeof P.a==="number"?P.a:0),tire:_tireY84,wheelie:(PHYS.machineProfile?PHYS.machineProfile(car).wheelie:1),cls:PHYS.clsOf(car),shiftDrop:(cvShiftFlame>0&&tsec-cvShiftFlame<0.34)?cvShiftDrop:0}):null;
+       if(_bfY84){_trT=_bfY84.trDeg;_baseT=_bfY84.sus-_trT;_tgt=_bfY84.tgt;if(cvShiftFlame>0&&tsec-cvShiftFlame<0.32){_tgt-=_bfY84.lurch;_dipT=true;}}} /* v9884: the pitch target IS the body model — transfer pitch + wheelie extra + decel dive from SpoolWheels.bodyFactors, the shift dip sized by the MEASURED rpm drop (cvShiftDrop). Supersedes the canned base (3.2/.6 x wheelie, boost 1.3, fixed -1.2 dip, transfer x 4.5). v9867 floor semantics preserved exactly: _baseT + _trT = the sustained no-dip target the bottoming floor reads. */
       pitchYouV+=((_tgt-pitchYou)*90-pitchYouV*11)*dt;pitchYou+=pitchYouV*dt;squat=pitchYou+(window.SpoolJuice?SpoolJuice.pitchDeg(tsec):0); /* v8997 1.5deg shift pitch */
       if(P&&P.launched&&phase==="racing"&&(simT-(P.react||0))<4){ var _bk=_bot9867(P,pitchYou,pitchYouV,_baseT,_trT,_dipT);
        window.__botDbg={pit:+pitchYou.toFixed(2),pv:+pitchYouV.toFixed(1),set:+(P.botFloor||0).toFixed(2),arm:!!P.botArm};
        if(_bk>0){ try{ if(window.__spoolSfx) window.__spoolSfx.bottomHit(_bk); }catch(e){} } }
       var _bAgeY=P?simT-(P.botFireT||-9):-9; if(_bAgeY>=0&&_bAgeY<0.35){ var _bEnvY=(1-_bAgeY/0.35)*(P.botK||0); squat-=2.2*_bEnvY; _botDrop=3.5*_bEnvY; } /* v9867 chassis settle: pitch dip + body drop, both proportional to k, 0.35 s */
-     }else{if(R&&R.launched)jit=Math.sin(simT*43+2)*Math.min(1.3,R.v*.02);
-      var _baseT2=((R&&R.launched&&(simT-R.react)<.9)?3.2:((R&&R.launched)?.6:0))*(PHYS.machineProfile?PHYS.machineProfile(car).wheelie:1),_tgt2=_baseT2,_trT2=0;
-      if(R&&R.launched&&PHYS.tireState){_trT2=PHYS.tireState(car,R.prof,R.v,R.A0/(1+R.v/(R.prof.vk||26)),0.74).transfer*4.5;_tgt2+=_trT2;} /* v7317 */
+     }else{if(R&&R.launched)jit=_bodyShakeY("riv",car);
+      var _baseT2=0,_tgt2=0,_trT2=0;
+      if(R&&R.launched){var _tireR84=(PHYS.tireState)?PHYS.tireState(car,R.prof,R.v,R.A0/(1+R.v/(R.prof.vk||26)),0.74):null;var _sfR84=_fxRivShift();var _bfR84=(window.SpoolWheels&&SpoolWheels.bodyFactors)?SpoolWheels.bodyFactors({carId:car.id,mph:R.v*2.23694,accel:(typeof R.a==="number"?R.a:0),tire:_tireR84,wheelie:(PHYS.machineProfile?PHYS.machineProfile(car).wheelie:1),cls:PHYS.clsOf(car),shiftDrop:(_sfR84.age<0.34?_sfR84.drop:0)}):null;
+       if(_bfR84){_trT2=_bfR84.trDeg;_baseT2=_bfR84.sus-_trT2;_tgt2=_bfR84.tgt;if(_sfR84.age<0.32)_tgt2-=_bfR84.lurch;}} /* v9884: the rival rides the same body model — his gear changes are detected from speed (_fxRivShift) and his drop measured off the band fractions, so his lurch is as real as the player's; v9867 floor inputs (_baseT2/_trT2) keep their meaning */
       pitchRivV+=((_tgt2-pitchRiv)*90-pitchRivV*11)*dt;pitchRiv+=pitchRivV*dt;squat=pitchRiv;
       if(R&&R.launched&&phase==="racing"&&(simT-(R.react||0))<4) _bot9867(R,pitchRiv,pitchRivV,_baseT2,_trT2,false); /* v9867: the rival bottoms too — seen (fountain, settle, his own time cost), not heard */
       var _bAgeR=R?simT-(R.botFireT||-9):-9; if(_bAgeR>=0&&_bAgeR<0.35){ var _bEnvR=(1-_bAgeR/0.35)*(R.botK||0); squat-=2.2*_bEnvR; _botDrop=3.5*_bEnvR; }}
@@ -4313,7 +4362,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
       var _composed=false;
       if(window.SpoolWheels&&!isGhost){var _rc=isYou?P:R,_lmph=(_rc&&_rc.launched)?_rc.v*2.23694:0,_age=_rc?simT-(_rc.react||0):9;
        var _tire=(_rc&&_rc.launched&&PHYS.tireState)?PHYS.tireState(car,_rc.prof,_rc.v,_rc.A0/(1+_rc.v/(_rc.prof.vk||26)),isYou?burnHeat/100:0.74):null; /* v7317 */
-       _composed=SpoolWheels.drawCar(g,car,w,h,_sb,{mph:_lmph,burnout:phase==="burnout",tire:_tire,slip:(_rc&&_rc.launched&&_age<1.1)?Math.max(0,1-_age/1.1):0,nitro:isYou?(P&&P.boostTill>simT):(racingNow&&_age>2.2&&_age<3.1),dt:dt,mirror:_mirror,lane:isYou?"you":"riv",reduced:REDUCED,brake:phase==="done",launchAge:(_rc&&_rc.launched)?_age:9,shiftAge:(isYou&&cvShiftFlame>0)?Math.max(0,tsec-cvShiftFlame):9,shiftPerfect:isYou&&!!cvShiftPerfect,shiftGood:isYou&&shiftGrades.length>0&&shiftGrades[shiftGrades.length-1]==="GOOD",rpmPct:isYou?curPct/100:_fxRpmFrac(_rc),throttle:_tire?Math.max(0,Math.min(1,_tire.ratio)):0.5,heat01:isYou?burnHeat/100:0.74,nosFlow:_fxNosFlow(_rc,isYou,_age),shiftSeverity:isYou?cvShiftSeverity:0,dmg:(isYou&&SC)?SC.dmgStateOf(Math.max(cqState(car.id).f,(P&&car.id===(pick&&pick.id)?(P.dmgF||0):0))):0,dmgSide:(isYou?(P&&car.id===(pick&&pick.id)?(P.dmgSide||-1):cqState(car.id).side||-1):-1),fail:(isYou&&P)?(P.fail||null):null,failAge:(isYou&&P&&P.fail)?(performance.now()/1000-(P.failWall||0)):0,noseDir:(car.sideArt||(typeof NOSE_RIGHT!=="undefined"&&NOSE_RIGHT[car.id]))?1:-1},iw,ih,img); /* v9864: damage state (banked U this race's live force), failure state + age, nose direction for the crumple corner */ /* v9741 grounded-arcade state feed: launch/shift ages + grades for pitch + backfire */ /* v9857: factor inputs added — rpm/throttle/heat/nitrous-flow/shift-severity feed SpoolWheels.factors */} /* v6453 baked whole tire+rim layers, no overlay */
+       _composed=SpoolWheels.drawCar(g,car,w,h,_sb,{mph:_lmph,burnout:phase==="burnout",tire:_tire,slip:(_rc&&_rc.launched&&_age<1.1)?Math.max(0,1-_age/1.1):0,nitro:isYou?(P&&P.boostTill>simT):(racingNow&&_age>2.2&&_age<3.1),dt:dt,mirror:_mirror,lane:isYou?"you":"riv",reduced:REDUCED,brake:phase==="done",launchAge:(_rc&&_rc.launched)?_age:9,shiftAge:(isYou&&cvShiftFlame>0)?Math.max(0,tsec-cvShiftFlame):9,shiftPerfect:isYou&&!!cvShiftPerfect,shiftGood:isYou&&shiftGrades.length>0&&shiftGrades[shiftGrades.length-1]==="GOOD",rpmPct:isYou?curPct/100:_fxRpmFrac(_rc),throttle:_tire?Math.max(0,Math.min(1,_tire.ratio)):0.5,heat01:isYou?burnHeat/100:0.74,nosFlow:_fxNosFlow(_rc,isYou,_age),shiftSeverity:isYou?cvShiftSeverity:0,accel:(_rc&&typeof _rc.a==="number")?_rc.a:null,wheelie:(PHYS.machineProfile?PHYS.machineProfile(car).wheelie:1),cls:PHYS.clsOf(car),shiftDrop:isYou?((cvShiftFlame>0&&tsec-cvShiftFlame<0.34)?cvShiftDrop:0):(function(){var s84=_fxRivShift();return s84.age<0.34?s84.drop:0;})(),dmg:(isYou&&SC)?SC.dmgStateOf(Math.max(cqState(car.id).f,(P&&car.id===(pick&&pick.id)?(P.dmgF||0):0))):0,dmgSide:(isYou?(P&&car.id===(pick&&pick.id)?(P.dmgSide||-1):cqState(car.id).side||-1):-1),fail:(isYou&&P)?(P.fail||null):null,failAge:(isYou&&P&&P.fail)?(performance.now()/1000-(P.failWall||0)):0,noseDir:(car.sideArt||(typeof NOSE_RIGHT!=="undefined"&&NOSE_RIGHT[car.id]))?1:-1},iw,ih,img); /* v9864: damage state (banked U this race's live force), failure state + age, nose direction for the crumple corner */ /* v9741 grounded-arcade state feed: launch/shift ages + grades for pitch + backfire */ /* v9857: factor inputs added — rpm/throttle/heat/nitrous-flow/shift-severity feed SpoolWheels.factors */} /* v6453 baked whole tire+rim layers, no overlay */
       if(!_composed)g.drawImage(img,srcX,srcY,srcW,srcH,-w/2,-h,w,h);
       g.shadowBlur=0;g.filter="none";
       /* v229 detached red dot + headlight wedge DELETED: synthetic lights anchored to image-box edge floated behind/ahead of inset car bodies (owner screenshot 18920); art carries its own lights */
@@ -5410,10 +5459,14 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    raf=requestAnimationFrame(oscLoop);
   }
   function stepRacer(rc,tAbs,dt){
-   if(rc.doneAbs>=0&&!rc.fail) return;
+   if(rc.doneAbs>=0&&!rc.fail){ /* v9884 SHUTDOWN COAST: crossing the stripe ends the RECORDED run — doneET/doneAbs/splits were written at the stripe and never move again — but the machine does not stop existing: the driver lifted, and the car decelerates on its own class aero drag + a brake-drag term until it rolls to a stop. v/x/a stay live so the body model (and the finish scene) sees a real shutdown instead of a car frozen at trap speed; nothing downstream reads a finished car's v for records (the loser extrapolation reads the LOSER's v, and a finished car is never that loser). Decel at 70 m/s on a car-class kd: ~-4.7 m/s^2 — chute-and-brakes territory, honest to the era the shutdown area (619 m of bible) was built for. */
+    if(rc.v>0.3){ var _kd84=(rc.prof&&rc.prof.kd)||0.00018; var _aC84=-((3.4+rc.v*0.05)+_kd84*rc.v*rc.v); var _vC84=Math.max(0,rc.v+_aC84*dt); rc.a=dt>0?(_vC84-rc.v)/dt:0; rc.v=_vC84; rc.x+=rc.v*dt; } /* decel = a firm brake application on top of class aero drag (~-5.7 m/s^2 at 95 mph, full stop in ~13 s; the constant term is the brakes, so the low-speed tail stops instead of trailing — an unbraked aero coast took ~28 s and read as "never stops" in the finish scene) */
+    else { rc.v=0; rc.a=0; }
+    return; }
    var tL=tAbs-rc.react;
-   if(tL<0){ rc.v=0; return; }
+   if(tL<0){ rc.v=0; rc.a=0; return; }
    rc.launched=true;
+   var _vP9884=rc.v; /* v9884: pre-step speed — rc.a below is this step's realized dv/dt (every factor included: drag, penalties, boost, bottoming scrub, failure coast), never the demand curve */
    /* v9864 trace sampling: [x_m, mph] off the live step — the honest
       slip's graph data, both racers, failures included */
    if(!rc.trace){ rc.trace=[]; rc.traceT=-9; }
@@ -5423,6 +5476,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
       accel, no splits past the failure — the slip stays honest. */
     var _dec=rc.fail==="engine"?(rc.v*1.5+1.5):(rc.v*0.85+2.5);
     rc.v=Math.max(0,rc.v-_dec*dt); rc.x+=rc.v*dt;
+    rc.a=dt>0?(rc.v-_vP9884)/dt:0; /* v9884: a failed car dives under its coast-down like any other decel */
     if(rc.fail==="tire") rc.lat=Math.min(3.42,Math.max(-3.42,(rc.lat||0)+dt*1.1*(rc.driftSide||1)));
     return;
    }
@@ -5433,6 +5487,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    var _g=rc.gearsCount?Math.min(rc.curGear||0,rc.gearsCount-1):PHYS.gearAt(rc.v,rc.cap,rc.prof);
    var _cf=window.__spoolCond?window.__spoolCond.factor(rc.v):1; /* v233 DA+wind, capped ~1.5%, skill wins */
    rc.v+=accelAt(rc.A0,rc.v,rc.prof,rc.cap,{tL:tL,gear:_g,gears:rc.gearsCount||undefined,car:rc.car,heat01:(rc===P?burnHeat/100:0.74)})*f*rc.skill*_cf*dt; /* v7317 tire slip/heat model */ if(rc.v>rc.cap) rc.v=rc.cap;
+   rc.a=dt>0?(rc.v-_vP9884)/dt:0; /* v9884 realized signed accel for the body model */
    rc.x+=rc.v*dt;
    for(var i=0;i<SPLITS.length;i++){
     var d=SPLITS[i][0];
@@ -5614,6 +5669,14 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    try{ if(window.__spoolSfx){ if(cvShiftPerfect&&!auto) window.__spoolSfx.perfectShift(shiftStreak); else window.__spoolSfx.missedShift(shiftGrades[shiftGrades.length-1]); window.__spoolSfx.gearTone(gear+1); } }catch(e){} /* v5805 gear tone */
    try{ if(window.__spoolArcade) window.__spoolArcade.combo(cvShiftPerfect&&!auto?shiftStreak:0); }catch(e){} /* v232 perfect-shift combo */
    if(cvShiftPerfect&&!auto){ try{ tone(1320,1760,0.12,"sine",0.045); }catch(e){} }
+   /* v9884 THE MEASURED SHIFT DROP: needle fraction in the old band at
+      the tap (pct) minus the needle fraction at the same speed in the
+      new band (gearBandsFor ceilings — the band the car lands in when
+      the gear engages). This is the torque interruption the body
+      lurch reads: the 1->2 change drops half the needle, a close
+      top-gear change drops a fifth. Recorded for EVERY shift grade —
+      the lurch is a mechanical event, not a reward for a good one. */
+   try{ var _gb84=gearBandsFor(pick), _mph84=P.v*2.23694, _newCeil84=_gb84.ceil[gear+1]; cvShiftDrop=(_newCeil84>0)?Math.max(0,Math.min(1,(pct/100)-(_mph84/_newCeil84))):0; }catch(e){ cvShiftDrop=0.35; } /* the tach law (raceLoop) reads each gear's needle as mph / THAT gear's ceiling from zero — so the drop is pct/100 minus mph over the NEW gear's ceiling. (First cut modelled the bands as contiguous speed ranges and overstated every drop toward the clamp; corrected against the tach's own formula.) */
    gear++; if(P) P.curGear=gear; sweepStart=0; sweepSim=-1;
    var m=el("drag-msg"); if(m){ m.innerHTML=note; m.style.opacity="1"; clearTimeout(window.__msgFade); window.__msgFade=setTimeout(function(){ if(typeof phase!=="undefined"&&phase==="racing") m.style.opacity="0"; },1600); } /* v4533 shift note fades, pop already said it */
    var g=el("drag-gear");
@@ -5698,7 +5761,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   }
   function finish(t){
    phase="done"; document.body.classList.add("race-finish-hold"); /* v168 hold the finish scene 1.75s before slip layout/scroll */
-   setTimeout(function(){ if(phase!=="done") return; document.body.classList.remove("race-live","race-running"); document.body.classList.remove("race-finish-hold"); document.body.classList.add("race-result"); resultStage(); },1750); dragState.__races=(dragState.__races||0)+1; save("spoolclub_drag",dragState); FIRST_RACE=false; clr(); engStop(); setShiftFlash(false);
+   setTimeout(function(){ if(phase!=="done") return; document.body.classList.remove("race-live","race-running"); document.body.classList.remove("race-finish-hold"); document.body.classList.add("race-result"); resultStage(); },1750); dragState.__races=(dragState.__races||0)+1; save("spoolclub_drag",dragState); FIRST_RACE=false; clr(); engStop(); startCoast(); setShiftFlash(false); /* v9884: the shutdown coast outlives raceLoop — the finish scene must watch both cars roll to a real stop (wheels obey v, and v now reaches 0) */
    try{ if(window.__spoolSfx) window.__spoolSfx.heartbeatStop(); }catch(e){}
    cqBankDamage(); /* v9864: whatever the wall wrote on her this race is in the event record now */
    // extrapolate a loser who never crossed inside the window

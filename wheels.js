@@ -12,7 +12,12 @@
    as its RPM earns. The v9741 FX-cover system (vortex veil, motion
    wash, plume burial) existed to hide static wheels; with the
    wheels live it is retired in the v9882 blocks below. Parked law
-   UNCHANGED: at standstill the sprite ships alone. */
+   UNCHANGED: at standstill the sprite ships alone.
+   v9884 MECHANICAL TRUTH PHASE 2 (owner Dec 20): SUSPENSION & BODY —
+   the body model (bodyFactors/bodyStep below) replaces the v9741
+   canned chassis envelopes: pitch, squat and shake are integrated
+   from load transfer, signed acceleration and the measured shift
+   RPM drop. See the phase-2 block at bodyFactors for the full law. */
 window.SpoolWheels=(function(){
 var DATA={"ackattack":{"d":"rwd","w":[[0.153571,0.681388,0.062857,0.277603],[0.8,0.700315,0.062857,0.277603]]},"alpina":{"d":"rwd","w":[[0.201429, 0.739726, 0.068571, 0.219178], [0.815714, 0.739726, 0.070000, 0.223744]]},"amggt":{"d":"rwd","w":[[0.196429,0.743405,0.069286,0.232614],[0.825,0.743405,0.069286,0.232614]]},"apexformula":{"d":"rwd","w":[[0.083571,0.670391,0.073571,0.293296],[0.762857,0.675978,0.073571,0.273743]]},"bandit1216":{"d":"rwd","w":[[0.132857,0.744311,0.125,0.23427],[0.874286,0.759036,0.120714,0.226238]]},"bentley":{"d":"awd","w":[[0.205714,0.740476,0.07,0.233333],[0.841429,0.740476,0.07,0.233333]]},"biturbo":{"d":"rwd","w":[[0.189286, 0.756098, 0.062857, 0.214634], [0.760714, 0.756098, 0.062857, 0.214634]]},"blendzall":{"d":"rwd","w":[[0.22,0.7368,0.066,0.2043],[0.8,0.743,0.058,0.1796]]},"callaway":{"d":"rwd","w":[[0.214286,0.732468,0.071429,0.25974],[0.789286,0.732468,0.071429,0.25974]]},"carbonwraith":{"d":"rwd","w":[[0.195,0.669697,0.074286,0.315152],[0.78,0.678788,0.071429,0.30303]]},"chromerig":{"d":"awd","w":[[0.0775,0.87,0.0589,0.128],[0.2175,0.87,0.0589,0.128],[0.7825,0.85,0.0554,0.120]]},"cosmo":{"d":"rwd","w":[[0.217857, 0.742188, 0.067857, 0.247396], [0.803571, 0.742188, 0.067857, 0.247396]]},"crimsoncapsule":{"d":"awd","w":[[0.112857,0.719141,0.105000,0.262970],[0.887143,0.715564,0.103571,0.259392]]},"crushking":{"d":"awd","w":[[0.158571,0.708092,0.117143,0.238439],[0.838571,0.708092,0.117143,0.238439]]},"crxdrag":{"d":"awd","w":[[0.2335,0.744,0.0885,0.242],[0.815,0.7415,0.079,0.2265]]},"ct6v":{"d":"rwd","w":[[0.202857,0.740831,0.062857,0.215159],[0.842857,0.740831,0.063571,0.217604]]},"dawnscanner":{"d":"rwd","w":[[0.145,0.6667,0.062,0.246],[0.688,0.6667,0.062,0.246]]},"dbs":{"d":"rwd","w":[[0.160714,0.721154,0.075,0.252404],[0.821429,0.721154,0.075,0.252404]]},"driftfang":{"d":"none","w":[]},"dunereins":{"d":"rwd","w":[[0.864286,0.697279,0.110714,0.263605]]},"f40":{"d":"rwd","w":[[0.2, 0.765, 0.072, 0.28], [0.79, 0.765, 0.072, 0.28]]},"f488":{"d":"rwd","w":[[0.167, 0.76, 0.068, 0.245], [0.8, 0.76, 0.068, 0.245]]},"f8":{"d":"rwd","w":[[0.175,0.72,0.075,0.272],[0.785,0.714,0.073,0.266]]},"floatfang":{"d":"none","w":[]},"fordgt":{"d":"rwd","w":[[0.175, 0.6944, 0.0714, 0.2778], [0.7929, 0.6944, 0.0714, 0.2778]]},"giulia":{"d":"rwd","w":[[0.192857,0.732143,0.078571,0.245536],[0.824286,0.729911,0.079286,0.247768]]},"gto288":{"d":"rwd","w":[[0.2, 0.727, 0.075, 0.2679], [0.7786, 0.727, 0.075, 0.2679]]},"gto3000":{"d":"awd","w":[[0.214286,0.742574,0.073571,0.25495],[0.789286,0.742574,0.073571,0.25495]]},"hassserafini":{"d":"rwd","w":[[0.127143,0.710078,0.117143,0.254264],[0.877143,0.751938,0.108571,0.235659]]},"hazardcrx":{"d":"awd","w":[[0.1865,0.761,0.0825,0.234],[0.7725,0.760,0.0805,0.233]]},"hydrofang":{"d":"none","w":[]},"indyapex":{"d":"rwd","w":[[0.085714,0.668508,0.075,0.298343],[0.77,0.676796,0.077143,0.276243]]},"jesko":{"d":"rwd","w":[[0.182143,0.698492,0.084286,0.296482],[0.790714,0.698492,0.077143,0.271357]]},"jeskov4e":{"d":"awd","w":[[0.159445,0.678499,0.075518,0.3155],[0.723012,0.696111,0.071009,0.2946]]},"jetkart":{"d":"rwd","w":[[0.138,0.7557,0.076,0.2476],[0.8,0.7752,0.068,0.2215]]},"legacyb4":{"d":"awd","w":[[0.198571, 0.739726, 0.067857, 0.216895], [0.805714, 0.739726, 0.067857, 0.216895]]},"lightningbolt":{"d":"rwd","w":[[0.198571,0.658307,0.075714,0.332288],[0.78,0.658307,0.067143,0.294671]]},"lumentrail":{"d":"rwd","w":[[0.140,0.660,0.135,0.332],[0.858,0.660,0.135,0.332]]},"m4":{"d":"awd","w":[[0.2,0.7471,0.070714,0.229698],[0.828571,0.7471,0.070714,0.229698]]},"m5g90":{"d":"awd","w":[[0.205714, 0.734266, 0.071429, 0.2331], [0.841429, 0.734266, 0.072857, 0.237762]]},"m720":{"d":"rwd","w":[[0.157857,0.712531,0.085714,0.29484],[0.796429,0.712531,0.08,0.275184]]},"machneedle":{"d":"rwd","w":[[0.214286,0.925373,0.020000,0.083582],[0.257143,0.925373,0.020000,0.083582],[0.300000,0.925373,0.020000,0.083582],[0.585714,0.925373,0.020000,0.083582],[0.625000,0.925373,0.020000,0.083582],[0.664286,0.925373,0.020000,0.083582]]},"maglevneedle":{"d":"none","w":[]},"mc20":{"d":"rwd","w":[[0.153571,0.716113,0.078571,0.28133],[0.796429,0.716113,0.078571,0.28133]]},"mowmonster":{"d":"rwd","w":[[0.242857,0.794183,0.077143,0.201342,0.60],[0.846429,0.82774,0.051429,0.138702,0.74]]},"mudking":{"d":"awd","w":[[0.161429,0.714491,0.118571,0.241033],[0.845714,0.714491,0.117143,0.241033]]},"nightforge":{"d":"rwd","w":[[0.180714,0.678873,0.076429,0.301408],[0.785,0.701408,0.07,0.276056]]},"nightscanner":{"d":"rwd","w":[[0.1375,0.695,0.0696,0.277],[0.6725,0.69,0.0671,0.267]]},"nissanz":{"d":"rwd","w":[[0.2, 0.761364, 0.073571, 0.234091], [0.807143, 0.761364, 0.073571, 0.234091]]},"nitromonster":{"d":"rwd","w":[[0.075714,0.596491,0.072857,0.357895],[0.915714,0.778947,0.030000,0.147368],[0.885714,0.649123,0.021429,0.105263]]},"nitroqueen":{"d":"rwd","w":[[0.089286,0.617761,0.065714,0.355212],[0.907143,0.752896,0.028571,0.154440],[0.878571,0.648649,0.017857,0.096525]]},"p1":{"d":"rwd","w":[[0.1607, 0.6789, 0.0714, 0.2611], [0.7857, 0.6789, 0.0714, 0.2611]]},"p959":{"d":"awd","w":[[0.209,0.75,0.064,0.21],[0.799,0.74,0.064,0.21]]},"p993":{"d":"awd","w":[[0.217857,0.757991,0.074286,0.237443],[0.787143,0.757991,0.074286,0.237443]]},"p996":{"d":"awd","w":[[0.198571, 0.742991, 0.069286, 0.226636], [0.766429, 0.742991, 0.069286, 0.226636]]},"p997":{"d":"awd","w":[[0.203571,0.733491,0.074286,0.245283],[0.785714,0.733491,0.074286,0.245283]]},"phantom":{"d":"rwd","w":[[0.182143,0.647975,0.069286,0.302181],[0.782143,0.660436,0.064286,0.280374]]},"podroller":{"d":"awd","w":[[0.135714,0.677632,0.127143,0.292763],[0.890714,0.685855,0.117857,0.271382]]},"r32":{"d":"awd","w":[[0.2,0.763723,0.067857,0.22673],[0.792857,0.763723,0.067857,0.22673]]},"r33":{"d":"awd","w":[[0.207143,0.751773,0.072857,0.241135],[0.8,0.751773,0.072857,0.241135]]},"r34":{"d":"awd","w":[[0.2, 0.768, 0.064, 0.219], [0.844, 0.768, 0.064, 0.219]]},"r35":{"d":"awd","w":[[0.184749,0.730221,0.078816,0.2582],[0.805504,0.717671,0.080038,0.2629]]},"railneedle":{"d":"rwd","w":[[0.2,0.864662,0.021429,0.105263],[0.252143,0.864662,0.021429,0.105263],[0.304286,0.864662,0.021429,0.105263],[0.535714,0.864662,0.021429,0.105263],[0.59,0.864662,0.021429,0.105263],[0.645,0.864662,0.021429,0.105263]]},"raptor":{"d":"awd","w":[[0.203571, 0.761523, 0.078571, 0.220441], [0.846429, 0.761523, 0.078571, 0.220441]]},"roadster2":{"d":"awd","w":[[0.20928,0.66944,0.07973,0.32222],[0.80206,0.68333,0.07595,0.30694]]},"rs6":{"d":"awd","w":[[0.205714, 0.75576, 0.070714, 0.228111], [0.832143, 0.75576, 0.070714, 0.228111]]},"rx7":{"d":"rwd","w":[[0.216, 0.772, 0.066, 0.228], [0.827, 0.772, 0.066, 0.228]]},"s8":{"d":"awd","w":[[0.214286,0.737101,0.071429,0.2457],[0.821429,0.734644,0.071429,0.2457]]},"saleens7tt":{"d":"rwd","w":[[0.196333,0.686278,0.078333,0.3125],[0.807667,0.686278,0.073224,0.2926]]},"saltreins":{"d":"rwd","w":[[0.853571,0.780201,0.08,0.187919]]},"salvanoscbx":{"d":"rwd","w":[[0.122857,0.725904,0.12,0.253012],[0.87,0.75,0.112857,0.237952]]},"sf90":{"d":"awd","w":[[0.168,0.72,0.073,0.272],[0.783,0.71,0.07,0.262]]},"sho":{"d":"awd","w":[[0.214286,0.760369,0.062857,0.202765],[0.817143,0.751152,0.063571,0.205069]]},"skyline2027":{"d":"rwd","w":[[0.2,0.751843,0.063571,0.218673],[0.811429,0.742015,0.064286,0.22113]]},"sl65":{"d":"rwd","w":[[0.194286, 0.729017, 0.067857, 0.227818], [0.814286, 0.729017, 0.067857, 0.227818]]},"snowkart":{"d":"rwd","w":[[0.153571,0.711009,0.084286,0.270642],[0.760714,0.711009,0.077143,0.247706]]},"soarer":{"d":"rwd","w":[[0.205714, 0.725537, 0.065714, 0.219570], [0.815714, 0.725537, 0.065714, 0.219570]]},"sonicneedle":{"d":"rwd","w":[[0.139286,0.933333,0.015714,0.058667],[0.171429,0.933333,0.015714,0.058667],[0.203571,0.933333,0.015714,0.058667],[0.482143,0.933333,0.015714,0.058667],[0.514286,0.933333,0.015714,0.058667],[0.546429,0.933333,0.015714,0.058667]]},"sonicpursuit":{"d":"rwd","w":[[0.139286,0.760814,0.125,0.222646],[0.857143,0.760814,0.122857,0.21883]]},"stackrig":{"d":"awd","w":[[0.1275,0.845,0.0629,0.1408],[0.2625,0.8475,0.0596,0.1336],[0.75,0.845,0.0629,0.1408]]},"stagea":{"d":"awd","w":[[0.221429, 0.773893, 0.065714, 0.214452], [0.814286, 0.773893, 0.065714, 0.214452]]},"stoolracer":{"d":"rwd","w":[[0.242857,0.837104,0.077143,0.162896,0.60],[0.846429,0.871041,0.051429,0.122172,0.74]]},"stormarc":{"d":"rwd","w":[[0.202143,0.680723,0.072143,0.304217],[0.79,0.689759,0.07,0.295181]]},"superkart":{"d":"rwd","w":[[0.16,0.6887,0.076,0.2517],[0.78,0.7119,0.07,0.2318]]},"supra":{"d":"rwd","w":[[0.207927,0.739246,0.080595,0.2723],[0.813955,0.728708,0.078096,0.2627]]},"turbos992":{"d":"awd","w":[[0.2036, 0.7209, 0.0857, 0.2791], [0.8, 0.7209, 0.0857, 0.2791]]},"twinfang":{"d":"rwd","w":[[0.128571,0.636204,0.121429,0.298770],[0.894286,0.685413,0.100000,0.246046]]},"vector":{"d":"rwd","w":[[0.196429,0.679775,0.075,0.294944],[0.782143,0.674157,0.072857,0.286517]]},"venomf5":{"d":"rwd","w":[[0.157857,0.662162,0.08,0.302703],[0.786429,0.67027,0.077143,0.291892]]},"voltkart":{"d":"rwd","w":[[0.185714,0.737789,0.070714,0.254499],[0.755714,0.763496,0.061429,0.22108]]},"wagoneer":{"d":"awd","w":[[0.214286,0.771429,0.08,0.213333],[0.828571,0.771429,0.08,0.213333]]},"wavefang":{"d":"none","w":[]},"xj220":{"d":"rwd","w":[[0.19,0.695,0.061,0.245],[0.795,0.685,0.057,0.23]]},"z32":{"d":"rwd","w":[[0.2,0.736077,0.068571,0.232446],[0.8,0.736077,0.068571,0.232446]]},"zr1":{"d":"rwd","w":[[0.167857,0.706667,0.078571,0.293333],[0.782143,0.706667,0.078571,0.293333]]},"zr1xv4e":{"d":"awd","w":[[0.197857,0.645161,0.064286,0.26393],[0.790714,0.651026,0.06,0.246334]]}};
 /* v9741 exhaust tip anchors — same per-sprite data as index EXH_TIP (v4173) */
@@ -168,7 +173,118 @@ function _wmDiscs(g,car,w,h,Ws,st,img,box,iw,ih,fx){
  window.__wheelMotion=rep;
 }
 
-var _dive={}; /* v9741 per-lane finish-decel dive, integrated from st.dt */
+/* ================= v9884 MECHANICAL TRUTH PHASE 2 — SUSPENSION & BODY
+   (owner program, marketing/mechanical-truth/PROGRAM.md phase 2).
+   The body reads the same state the wheels already obey: load
+   transfer (physics.tireState — a*hcg/(g*wheelbase) off the machine's
+   REAL dims), signed acceleration (the sim's realized dv/dt —
+   penalties, boost, bottoming scrub and failure coast included), and
+   the measured RPM drop at each shift (fed as st.shiftDrop by
+   index.html: needle fraction lost across the gear change). Plus
+   slip, from the same tireState. bodyFactors is the PURE model
+   (same inputs, same outputs — diag-asserted, like factors());
+   bodyStep integrates it per lane|car on the game's own pitch spring
+   (k=90, c=11 — the spring _drawSide has ridden since v7317).
+   - LAUNCH SQUAT / NOSE LIFT: pitch target = transfer x 9.0 deg x
+     compliance, compliance a per-class suspension property (formula
+     stiff, fuel cars and rigs soft). The rendered pitch composes the
+     _drawSide spring (full target) with this layer's 0.35 share, so
+     the calibration is set for the COMPOSED total: the strongest
+     wheelie car in the game rears ~9-10 deg at the hit, a mild sedan
+     ~1 deg — the spread is the physics, the ceiling is the house
+     style. Squat — the body's vertical
+     settle — is transfer read as a fraction of body height.
+     Wheelie-prone machines (machineProfile.wheelie, fed as
+     st.wheelie) earn EXTRA lift only past transfer 0.24: a mild car
+     cannot borrow a fuel car's stance.
+   - SHIFT LURCH: at a gear change the torque cuts — the nose dips
+     by the measured drop thrown into the spring as an impulse, so
+     the dip AND the recovery overshoot are the spring's own. A
+     close-ratio top-gear change blips; the 1->2 drop slams.
+   - TIRE SHAKE: past the Pacejka peak (slip 0.12) the driven tire
+     wraps and unwraps — shake amplitude follows the slip band
+     (opens at 0.14, full ~0.32, gone by ~1.2 where the tire is
+     simply spinning and smoking), and its phase advances on the
+     driven wheel's own omega (third harmonic — the wrap frequency
+     of the tire itself). Zero slip = zero shake, exactly.
+   - SHUTDOWN SETTLE: signed accel goes negative past the stripe;
+     the same model reads it as brake dive (nose down ∝ decel x
+     compliance), and as the car rolls to a stop every term dies to
+     zero — the spring settles the body to rest stance on its own.
+     At staging the parked path hard-resets the state (bodyReset):
+     no residual squat crosses from one race into the next.
+   - MAGLEV: levitation is its law — bodyFactors returns exact zeros
+     for the Maglev Needle whatever the inputs (probe-sentinel).
+   SUPERSESSION: the v9741 canned chassis envelopes in drawCar
+   (fixed 1.5-degree launch envelope for every car, the perfect/good-
+   only 1.3-degree shift sine, the fixed -0.85-degree finish dive and
+   its _dive integrator) are retired here — motion in open
+   disagreement with the machine's state is the defect class this
+   program exists to kill (the ghost discs were its wheel form). */
+var BODY_COMP={car:1.0,bike:1.15,kart:0.7,topfuel:1.25,rocket:0.8,chariot:0.9,hover:0.5,rig:1.2,legend:1.1,truck:1.15,formula:0.55,boat:0.9,train:0.35,absurd:1.0};
+function _bc01(x){return Math.max(0,Math.min(1,x||0));}
+function bodyFactors(st){
+ st=st||{};
+ if(st.carId==='maglevneedle')return {transfer:0,slip:0,comp:0,sus:0,trDeg:0,dive:0,tgt:0,squatFrac:0,shakeAmp:0,lurch:0,drop:0,accel:0,maglev:true};
+ var tire=st.tire||null;
+ var transfer=tire?Math.max(0,Math.min(0.45,+tire.transfer||0)):0;
+ var slip=tire?Math.max(0,Math.min(1.6,+tire.slip||0)):0;
+ var comp=BODY_COMP[st.cls||'car']||1;
+ var wheelie=Math.max(0.2,Math.min(2,(typeof st.wheelie==='number')?st.wheelie:1));
+ var a=(typeof st.accel==='number'&&isFinite(st.accel))?st.accel:0;
+ var trDeg=transfer*9.0*comp;
+ var wlExtra=Math.min(2.2,Math.max(0,wheelie-1.05)*Math.max(0,transfer-0.24)*16);
+ var sus=trDeg+wlExtra;
+ var dive=a<0?Math.max(-3.6,a*0.55)*comp:0;
+ var squatFrac=transfer*0.085*comp+(a<0?Math.min(0.022,-a*0.0045):0);
+ var mph=Math.max(0,st.mph||0);
+ var band=_bc01((slip-0.14)/0.18)*(1-_bc01((slip-0.85)/0.35));
+ var shakeAmp=band*(0.35+0.65*_bc01(mph/25));
+ var drop=_bc01(st.shiftDrop||0);
+ var lurch=Math.min(3.1,drop*3.1*comp);
+ return {transfer:+transfer.toFixed(3),slip:+slip.toFixed(3),comp:comp,sus:+sus.toFixed(3),trDeg:+trDeg.toFixed(3),dive:+dive.toFixed(3),tgt:+(sus+dive).toFixed(3),squatFrac:+squatFrac.toFixed(4),shakeAmp:+shakeAmp.toFixed(3),lurch:+lurch.toFixed(3),drop:+drop.toFixed(3),accel:+a.toFixed(2),maglev:false};
+}
+var _body={};
+function _bodyKey(st,car){ return (st.lane||'')+'|'+(car?car.id:''); }
+function bodyReset(car,st){
+ var key=_bodyKey(st,car), S=_body[key]||(_body[key]={pitch:0,pv:0,aF:0,prevMph:0,shakePh:0,prevSAge:9});
+ S.pitch=0;S.pv=0;S.aF=0;S.prevMph=Math.max(0,st.mph||0);S.prevSAge=9;
+ var rep={car:car?car.id:'',lane:st.lane||'',pitch:0,squatPx:0,shakeAmp:0,shakeY:0,accel:0,transfer:0,tgt:0,lurch:0,drop:0,slip:0,rest:true};
+ window.__bodyState=rep; (window.__bodyByKey=window.__bodyByKey||{})[key]=rep;
+ return rep;
+}
+function bodyStep(car,st,dt,Ws,w,h){
+ var key=_bodyKey(st,car), S=_body[key]||(_body[key]={pitch:0,pv:0,aF:0,prevMph:0,shakePh:0,prevSAge:9});
+ var mph=Math.max(0,st.mph||0);
+ var aRaw=(typeof st.accel==='number'&&isFinite(st.accel))?st.accel:(dt>0?((mph-S.prevMph)*0.44704)/dt:0);
+ S.prevMph=mph;
+ S.aF+=(aRaw-S.aF)*Math.min(1,dt*20);
+ var stB={}; for(var k in st)stB[k]=st[k]; stB.accel=S.aF; stB.carId=car?car.id:'';
+ var bf=bodyFactors(stB);
+ /* shift event: shiftAge falls back toward 0 only at a gear change —
+    throw the lurch into the spring as an impulse (peak dip ~ lurch x
+    share); the recovery overshoot is the spring's own */
+ var sAge=(typeof st.shiftAge==='number')?st.shiftAge:9;
+ if(sAge<S.prevSAge-0.02&&sAge<0.06&&bf.lurch>0)S.pv-=bf.lurch*9.0*0.35;
+ S.prevSAge=sAge;
+ /* the inner layer rides a 0.35 share of the model: _drawSide's own
+    spring carries the main pitch from the same factors and the two
+    compose — the split keeps the total in the band the owner's eye
+    approved while every degree of it is state-derived */
+ var tgt=bf.tgt*0.35;
+ S.pv+=((tgt-S.pitch)*90-S.pv*11)*dt; S.pitch+=S.pv*dt;
+ /* shake phase advances on the driven wheel's own rotation */
+ var omD=0;
+ if(Ws&&Ws.length){ var D=(typeof DIMS!=='undefined'&&car)?DIMS[car.id]:null;
+  for(var n=0;n<Ws.length;n++){ if(Ws[n].drv){ var rm=D?Math.max(0.09,Ws[n].rx*D.len/w):0.33; omD=(mph*0.44704*(1+bf.slip))/rm; break; } } }
+ S.shakePh+=Math.min(omD*3,140)*dt;
+ var shakeY=bf.shakeAmp*Math.sin(S.shakePh)*Math.min(2.2,h*0.02);
+ var shakePitch=bf.shakeAmp*Math.sin(S.shakePh+1.3)*0.30;
+ var squatPx=bf.squatFrac*h;
+ var rep={car:car?car.id:'',lane:st.lane||'',pitch:+S.pitch.toFixed(3),squatPx:+squatPx.toFixed(2),shakeAmp:+bf.shakeAmp.toFixed(3),shakeY:+shakeY.toFixed(2),accel:+S.aF.toFixed(2),transfer:bf.transfer,tgt:bf.tgt,lurch:bf.lurch,drop:bf.drop,slip:bf.slip,rest:false};
+ window.__bodyState=rep; (window.__bodyByKey=window.__bodyByKey||{})[key]=rep;
+ return {pitch:S.pitch,squatPx:squatPx,shakeY:shakeY,shakePitch:shakePitch,bf:bf};
+}
 function driven(d,idx,n){
  if(d==='awd')return true;
  if(d==='fwd')return n>3?idx>=n-3:idx===n-1;
@@ -363,6 +479,7 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
      pays the build cost (on a throttled CPU four cold builds inside
      the first moving frame can eat the whole launch window). */
   if(img&&iw>0&&_wmCache){ var _we=DATA[car.id]; if(_we&&_we.w.length){ var _per=_wmCache.get(img); for(var _wi=0;_wi<_we.w.length;_wi++){ if(!_per||!_per[car.id+'#'+_wi]){ _wmBuild(img,iw,ih,car,_wi,box,w,h); break; } } } }
+  bodyReset(car,st); /* v9884 STAGING STANCE LAW: the body state hard-resets at standstill — pitch, squat, shake and the accel filter read exact rest, so no residual squat from the previous race can cross into this staging */
   window.__groundFX={parked:true,pitch:0,squat:0,wake:0,shadow:0,backfire:false};return true;}
  var e=car&&DATA[car.id];
  /* v9741 wheel screen geometry up front (same math as the FX loop) */
@@ -374,17 +491,17 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
    if(rx>=3)Ws.push({cx:cx,cy:cy,rx:rx,ry:ry,idx:idx,drv:driven(_ed.d,idx,e.w.length),wy:cy+ry});});}
  function _sm9741(a,b,x){var t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);}
  var red9741=st.reduced?0.5:1, dt9741=Math.max(0.001,Math.min(0.05,st.dt||1/60));
- /* --- v9741 chassis dynamics: launch/shift nose-up, finish dive --- */
+ /* --- v9884 chassis dynamics: the body model (see bodyFactors) ---
+    pitch/squat/shake integrated from transfer, signed accel, the
+    measured shift drop and slip. The v9741 canned envelopes that
+    lived here (fixed 1.5-degree launch envelope for every car, the
+    perfect/good-only shift sine, the fixed -0.85 finish dive + the
+    _dive integrator) are SUPERSEDED — every car wore the same motion
+    whatever her state, the ghost-disc defect in body form. */
  var lAge=(typeof st.launchAge==='number')?st.launchAge:9;
- var lEnv=lAge<0.14?Math.max(0,lAge/0.14):Math.max(0,1-Math.max(0,lAge-0.14)/0.85);
- var pitchLaunch=1.5*lEnv;
  var sAge=(typeof st.shiftAge==='number')?st.shiftAge:9;
- var pitchShift=(sAge<0.30&&(st.shiftPerfect||st.shiftGood))?1.3*Math.sin(Math.PI*sAge/0.30):0;
- var dKey=(st.lane||'')+':'+(car?car.id:'');
- var dv=_dive[dKey]||0, dvTgt=st.brake?-0.85:0;
- dv+=(dvTgt-dv)*Math.min(1,dt9741*7); _dive[dKey]=dv;
- var pitchDeg=Math.max(-0.9,Math.min(1.5,(pitchLaunch+pitchShift)*red9741+dv*(st.reduced?0.5:1)));
- var squatPx=(pitchLaunch+pitchShift>0.02)?(2.2*lEnv+1.4*(pitchShift/1.3||0))*red9741:0;
+ var _body9884=bodyStep(car,st,dt9741,Ws,w,h);
+ var pitchDeg=_body9884.pitch*red9741, squatPx=_body9884.squatPx*red9741, shakeY=_body9884.shakeY, shakeP=_body9884.shakePitch*red9741;
  /* --- v9741 ground plane (unrotated, drawn under the sprite) --- */
  var spd9741=_sm9741(40,120,mph);
  var wakeA=Ws.length?(0.15+0.20*spd9741):0; /* alpha 0.15-0.35 band */
@@ -418,7 +535,7 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
  for(var _pi2=1;_pi2<Ws.length;_pi2++)if(Ws[_pi2].cx<piv.cx)piv=Ws[_pi2];
  var fx=factors(st); /* v9882: the factor model is computed before the sprite (it is a pure function of st — order changes nothing it returns) so the wheel discs read the SAME fx object the FX section below consumes: its throttle feeds the launch-burst surface speed */
  g.save();
- g.translate(piv.cx,piv.wy);g.rotate(-pitchDeg*Math.PI/180);g.translate(-piv.cx,-piv.wy+squatPx);
+ g.translate(piv.cx,piv.wy);g.rotate(-(pitchDeg+shakeP)*Math.PI/180);g.translate(-piv.cx,-piv.wy+squatPx+shakeY);
  g.drawImage(img,box[0]*iw,box[1]*ih,bw*iw,bh*ih,-w/2,-h,w,h);
  /* v9882: her own wheels, turning at their true rate, drawn inside
     the same pitch transform so they stay glued to the sprite */
@@ -430,7 +547,7 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
  if(sAge<bfAge&&(st.shiftPerfect||st.shiftGood))bfAge=sAge;
  var bfOn=bfAge<0.12&&!!e;
 
- window.__groundFX={parked:false,pitch:+pitchDeg.toFixed(2),squat:+squatPx.toFixed(1),wake:+(mph>40?wakeA:0).toFixed(2),shadow:+shA.toFixed(2),backfire:bfOn,lane:st.lane||''};
+ window.__groundFX={parked:false,pitch:+pitchDeg.toFixed(2),squat:+squatPx.toFixed(1),shake:+_body9884.bf.shakeAmp.toFixed(2),wake:+(mph>40?wakeA:0).toFixed(2),shadow:+shA.toFixed(2),backfire:bfOn,lane:st.lane||''};
  if(!e||!e.w.length)return true;
  if(st.drivetrain)e={d:st.drivetrain,w:e.w};
  var now=performance.now()*0.001,red=st.reduced?0.45:1;
@@ -770,5 +887,5 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
  return true;
 }
 function draw(g,car,w,h,box,st,iw,ih,img){return drawCar(g,car,w,h,box,st,iw,ih,img);}
-return {DATA:DATA,draw:draw,drawCar:drawCar,driven:driven,factors:factors,FAMILY:FAMILY,wheelStage:_wmStage,WM_T:WM_T};
+return {DATA:DATA,draw:draw,drawCar:drawCar,driven:driven,factors:factors,FAMILY:FAMILY,wheelStage:_wmStage,WM_T:WM_T,bodyFactors:bodyFactors,bodyStep:bodyStep,bodyReset:bodyReset,BODY_COMP:BODY_COMP};
 })();

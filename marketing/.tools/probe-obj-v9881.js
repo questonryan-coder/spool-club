@@ -138,9 +138,19 @@ async function closePage(page) { try { await Promise.race([page.close(), sleep(5
     await setupRetry(page, '8'); await L.setPick(page, 'supra', 'z32');
     await page.evaluate(() => { window.__spoolPhys.SCALE_BIBLE.world.shutdown = 95; }); /* rig: placement only — see header */
     await showDeck(page, 'door');
-    const done = await driveToDone(page);
-    await sleep(800);
-    const trapInfo = await page.evaluate(() => {
+    /* v9884 probe note: the measurement used to happen at done+800 ms,
+       when the finished car sat AT the stripe (v frozen) and the trap
+       mouth stood ahead in frame. The car no longer freezes at the
+       stripe — it brakes through the shutdown (the owner's defect fix)
+       — so the scenery is measured as the car PASSES the mouth: poll
+       the live geometry during the run and measure the frame where the
+       mouth is actually in the band. Same property, physical moment. */
+    const driveP = driveToDone(page);
+    let trapInfo = null, done = false;
+    for (let w = 0; w < 300 && !trapInfo; w++) {
+      const mx = await page.evaluate(() => { const og = window.__objGeom; return og && og.trap ? { m: og.trap.mouthXPx, W: og.W } : null; }).catch(() => null);
+      if (mx && mx.m > 0 && mx.m < mx.W - 70) {
+        trapInfo = await page.evaluate(() => {
       const og = window.__objGeom || null;
       const c = document.querySelector('#drag-scene canvas');
       let sand = null;
@@ -159,6 +169,10 @@ async function closePage(page) { try { await Promise.race([page.close(), sleep(5
       }
       return { og: og, sand: sand };
     }).catch(() => null);
+      }
+      if (!trapInfo) await sleep(120);
+    }
+    done = await driveP;
     doc.metrics.trapRig = trapInfo;
     const tog = trapInfo && trapInfo.og;
     V('OBJ-TV trap scenery renders (sand in frame, placement-shortened rig)', done && !!tog && tog.trap.mouthXPx != null && trapInfo.sand && trapInfo.sand.frac > 0.35,
