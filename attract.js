@@ -36,7 +36,7 @@ var HEROES=[
  /* v9844: the branded cast poster joins the rotation as a card — portrait
     art, drawn contain-fit on its own blurred backdrop (see card()), never
     stretched into the landscape card aspect, never cropped. */
- {img:"art/cast-poster.webp?v=9844", name:"THE CAST", sub:"EVERY LEGEND. ONE CLUB.", c:"#f5b841", poster:true}
+ {img:"art/cast-poster.webp?v=9878", name:"THE CAST", sub:"EVERY LEGEND. ONE CLUB.", c:"#f5b841", poster:true}
 ];
 var HERO_MS=667; /* per-card dwell inside the 4s heroes beat — v9844: 6 cards
    (5 heroes + cast poster) x 667ms = 4002ms ≈ the beat, so EVERY card in the
@@ -558,7 +558,7 @@ function drawCinematic(now,lt,beat){ /* v6741 ATTRACT IS 3D HIGH QUALITY: cinema
   if(cv.width!==W*dpr||cv.height!==H*dpr){ cv.width=W*dpr; cv.height=H*dpr; }
   ctx.setTransform(dpr,0,0,dpr,0,0); ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high";
   var land=W>H, horizon=H*(land?0.60:0.54);
-  if(!drawRace._plate){drawRace._plate=new Image();drawRace._plate.src=land?"art/nightmeet-backdrop-land.webp?v=6957":"art/nightmeet-backdrop-port.webp?v=6957";}
+  if(!drawRace._plate){drawRace._plate=new Image();drawRace._plate.src=land?"art/nightmeet-backdrop-land.webp?v=9878":"art/nightmeet-backdrop-port.webp?v=9878";}
   var pl=drawRace._plate, push=REDUCED?1:(1.05+0.07*Math.min(1,lt/8000));
   ctx.fillStyle="#02040a";ctx.fillRect(0,0,W,H);
   if(pl.complete&&pl.naturalWidth){ var dw=W*1.16*push,dh=H*1.10*push;
@@ -664,7 +664,7 @@ function cvSetup(){ var W=root.clientWidth,H=root.clientHeight,
 function drawStrip(W,H,land,scroll,roadTop,roadBot){
   var horizon=roadTop;
   ctx.fillStyle="#02040a";ctx.fillRect(0,0,W,H);
-  if(!drawRace._plate){drawRace._plate=new Image();drawRace._plate.src=land?"art/nightmeet-backdrop-land.webp?v=6957":"art/nightmeet-backdrop-port.webp?v=6957";}
+  if(!drawRace._plate){drawRace._plate=new Image();drawRace._plate.src=land?"art/nightmeet-backdrop-land.webp?v=9878":"art/nightmeet-backdrop-port.webp?v=9878";}
   var pl=drawRace._plate;
   if(pl.complete&&pl.naturalWidth){ var dw=W*1.18,dh=horizon*1.08;
     ctx.drawImage(pl,0,0,pl.naturalWidth,pl.naturalHeight*(land?0.52:0.44),
@@ -1185,7 +1185,7 @@ function drawRace(now){
   { /* v6717 STORYBOARD PLATE: photographic night meet (sky/skyline/crowd/
        string lights), cropped above its road so lanes stay flat side-profile.
        Slow push-in + tracking parallax = camera, not a slideshow. */
-   if(!drawRace._plate){drawRace._plate=new Image();drawRace._plate.src=land?"art/nightmeet-backdrop-land.webp?v=6957":"art/nightmeet-backdrop-port.webp?v=6957";}
+   if(!drawRace._plate){drawRace._plate=new Image();drawRace._plate.src=land?"art/nightmeet-backdrop-land.webp?v=9878":"art/nightmeet-backdrop-port.webp?v=9878";}
    var _pl=drawRace._plate,_push=REDUCED?1:(1.04+0.05*Math.min(1,lt/8000));
    var _avg0=Math.max(0,Math.min(1,((posAt(race.pA,Math.max(0,((now-race.t0)/1000)*race.scale-2.8)).x)/race.dist)));
    var _pan=REDUCED?0:(-_avg0*W*0.055 - Math.min(1,lt/4000)*W*0.012);

@@ -1,4 +1,9 @@
-/* v7293 360 SHOWROOM REBUILD (owner Dec 17: "360 showroom needs alot of work").
+/* v7293 SHOWROOM REBUILD (owner Dec 17: "showroom needs alot of work").
+   v9878 RENAME (owner Dec 20 05:38, marketing/showroom/SPEC.md NAMING
+   LAW): this viewer is THE SHOWROOM — side/front/rear stills are not a
+   360, and no surface claims 360 until a car's full 16-angle filmstrip
+   is live for that car. Internal ids (showroom360, __spool360) predate
+   the law and stay; every player-visible label was renamed.
    Defects fixed: frames rendered at wildly different sizes/ground lines
    (side tiny+floating, rear huge, hero a black rectangle inset), hard pop
    every 22.5deg, controls below the stage eating the screen, false
@@ -28,11 +33,11 @@ var idx=0, ang=90, auto=!window.matchMedia("(prefers-reduced-motion: reduce)").m
 ALL.forEach(function(c,i){ if(c.id==="r34") idx=i; });
 host.innerHTML=
  '<div style="background:radial-gradient(ellipse at 50% 0%,#1d2a47,#070a12 72%);border:1px solid #2e7cf6;border-radius:16px;padding:12px;margin:14px 0;box-shadow:0 0 24px rgba(46,124,246,.25)">'
-+'<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><b style="font-size:17px;letter-spacing:.04em">360° SHOWROOM</b><span style="color:#9aa3ad;font-size:12px">all '+ALL.length+' machines · drag to spin</span></div>'
-+'<select id="sr-car" aria-label="Choose machine for 360 showroom" style="width:100%;margin:9px 0;padding:11px;border-radius:10px;background:rgba(13,16,21,.9);color:#e8ecf1;border:1px solid #2e7cf6;font-size:15px;min-height:48px">'
++'<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><b style="font-size:17px;letter-spacing:.04em">THE SHOWROOM</b><span style="color:#9aa3ad;font-size:12px">all '+ALL.length+' machines · drag to spin</span></div>'
++'<select id="sr-car" aria-label="Choose machine for the showroom" style="width:100%;margin:9px 0;padding:11px;border-radius:10px;background:rgba(13,16,21,.9);color:#e8ecf1;border:1px solid #2e7cf6;font-size:15px;min-height:48px">'
 +ALL.map(function(c,i){var lock=c.secret&&!owned(c.id);return '<option value="'+i+'">'+(owned(c.id)?"✓ ":"")+(lock?"Secret machine — Orbital Catch":esc(window.spoolFullName?window.spoolFullName(c):"Spool Club "+c.name))+'</option>';}).join("")
 +'</select>'
-+'<div id="sr-stage" role="slider" aria-label="360 degree turntable, drag or use arrow keys" aria-valuemin="0" aria-valuemax="360" aria-valuenow="90" tabindex="0" style="position:relative;height:clamp(250px,64vw,400px);border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 84%,rgba(46,124,246,.38),transparent 56%),linear-gradient(180deg,rgba(5,8,16,.18),rgba(5,8,16,.66)),url(art/nightmeet-backdrop-land.webp?v=6957) center/cover;touch-action:pan-y;cursor:grab;outline:none">'
++'<div id="sr-stage" role="slider" aria-label="Turntable, drag or use arrow keys" aria-valuemin="0" aria-valuemax="360" aria-valuenow="90" tabindex="0" style="position:relative;height:clamp(250px,64vw,400px);border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 84%,rgba(46,124,246,.38),transparent 56%),linear-gradient(180deg,rgba(5,8,16,.18),rgba(5,8,16,.66)),url(art/nightmeet-backdrop-land.webp?v=9878) center/cover;touch-action:pan-y;cursor:grab;outline:none">'
 +'<div id="sr-ring" style="position:absolute;left:9%;right:9%;bottom:6.5%;height:15%;border-radius:50%;border:2px solid rgba(245,197,66,.6);box-shadow:0 0 26px rgba(46,124,246,.55) inset,0 0 18px rgba(245,197,66,.25);background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 72%);pointer-events:none"></div>'
 +'<img id="sr-a" alt="" draggable="false" style="position:absolute;pointer-events:none;will-change:transform,opacity">'
 +'<img id="sr-b" alt="" draggable="false" style="position:absolute;pointer-events:none;will-change:transform,opacity;opacity:0">'

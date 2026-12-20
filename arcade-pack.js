@@ -18,9 +18,9 @@
 var css=[
 ".sp-overlay{position:fixed;inset:0;z-index:15000;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;box-sizing:border-box;color:#eef3fb;font-family:inherit}",
 ".sp-overlay.open{display:flex}",
-"#spool-ending{background:linear-gradient(180deg,rgba(4,6,14,.72),rgba(4,6,14,.93)),url(art/nightmeet-backdrop-land.webp?v=6957) center/cover}",
-"#spool-credits{background:linear-gradient(180deg,rgba(4,6,14,.55),rgba(4,6,14,.88)),url(art/nightmeet-backdrop-land.webp?v=6957) center/cover;overflow:hidden}",
-"@media(orientation:portrait){#spool-ending,#spool-credits{background-image:linear-gradient(180deg,rgba(4,6,14,.6),rgba(4,6,14,.9)),url(art/nightmeet-backdrop-port.webp?v=6957)}}",
+"#spool-ending{background:linear-gradient(180deg,rgba(4,6,14,.72),rgba(4,6,14,.93)),url(art/nightmeet-backdrop-land.webp?v=9878) center/cover}",
+"#spool-credits{background:linear-gradient(180deg,rgba(4,6,14,.55),rgba(4,6,14,.88)),url(art/nightmeet-backdrop-land.webp?v=9878) center/cover;overflow:hidden}",
+"@media(orientation:portrait){#spool-ending,#spool-credits{background-image:linear-gradient(180deg,rgba(4,6,14,.6),rgba(4,6,14,.9)),url(art/nightmeet-backdrop-port.webp?v=9878)}}",
 ".sp-trophy{font-size:clamp(44px,10dvh,84px);line-height:1;filter:drop-shadow(0 0 22px rgba(245,184,65,.8))}",
 ".sp-h{font-weight:900;font-style:italic;letter-spacing:.04em;color:#f5b841;font-size:clamp(24px,6.2vw,44px);text-shadow:0 0 18px rgba(245,184,65,.55),0 3px 0 #000;margin:6px 0 2px}",
 ".sp-sub{color:#c8d4e6;font-size:clamp(13px,2.6vw,17px);font-weight:700;margin:2px 0}",
@@ -83,7 +83,7 @@ var css=[
    the roll and the finale play without it, and it opens only when
    a viewer taps the ENCORE tag. Its own exit returns to the
    finale, not the hub. */
-"#spool-dance{background:radial-gradient(ellipse at 50% 30%,rgba(245,184,65,.16),transparent 55%),linear-gradient(180deg,rgba(4,6,14,.88),rgba(4,6,14,.97)),url(art/nightmeet-backdrop-land.webp?v=6957) center/cover;overflow:hidden}",
+"#spool-dance{background:radial-gradient(ellipse at 50% 30%,rgba(245,184,65,.16),transparent 55%),linear-gradient(180deg,rgba(4,6,14,.88),rgba(4,6,14,.97)),url(art/nightmeet-backdrop-land.webp?v=9878) center/cover;overflow:hidden}",
 ".dance-glow{position:absolute;top:6%;width:34dvh;height:34dvh;border-radius:50%;filter:blur(30px);opacity:.5;pointer-events:none;z-index:0}",
 ".dance-glow.g1{left:6%;background:#ff1e8a;animation:dPulse .938s ease-in-out infinite alternate}",
 ".dance-glow.g2{right:6%;background:#00f0ff;animation:dPulse .938s ease-in-out infinite alternate-reverse}",
