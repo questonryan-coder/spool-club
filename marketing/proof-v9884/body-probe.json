@@ -8,32 +8,32 @@
   {
    "name": "SQUAT SCALES WITH POWER: Top Fuel launch pitch >= 2.2 deg (inner layer) and >= 2.5x the mild sedan",
    "pass": true,
-   "evidence": "nitroqueen peak 2.55 deg vs z32 peak 0.53 deg (ratio 4.9x)"
+   "evidence": "nitroqueen peak 2.58 deg vs z32 peak 0.53 deg (ratio 4.9x)"
   },
   {
    "name": "TIRE SHAKE: amplitude opens in the slip band under power (slip>=0.2 sample with shakeAmp>0.25)",
    "pass": true,
-   "evidence": "slip 0.953 shakeAmp 0.256 @ 0.88 mph"
+   "evidence": "slip 0.953 shakeAmp 0.253 @ 0.64 mph"
   },
   {
    "name": "K PUSH (portrait, normal flow): z peaks >= 2.6 with a dwell at depth",
    "pass": true,
-   "evidence": "zPeak 3.57 frames>2.4: 70"
+   "evidence": "zPeak 3.57 frames>2.4: 100"
   },
   {
    "name": "SHIFT LURCH: pitch dips follow gear changes (>=2 shifts with a >=0.25 deg dip inside 0.45 s)",
    "pass": true,
-   "evidence": "shifts 4 dropPulses 3 dips 2 [g1:0.8/drop0.251 g2:0.53/drop0.154 g3:0/drop0.22 g4:0/drop0.102]"
+   "evidence": "shifts 4 dropPulses 3 dips 2 [g1:0.86/drop0.265 g2:0.54/drop0.158 g3:0/drop0.222 g4:0/drop0.101]"
   },
   {
    "name": "SHUTDOWN: post-stripe coast is real (accel < -1.5 at speed), the nose dives (>=0.3 deg), speed bleeds",
    "pass": true,
-   "evidence": "peak 117.34 mph, cross@117.34 mph, dive peak -1.11 deg, stopped true, rest rep after stop true"
+   "evidence": "peak 117.38 mph, cross@117.38 mph, dive peak -1.11 deg, stopped true, rest rep after stop true"
   },
   {
    "name": "TREE GEOMETRY at staging (housing >= 70 px tall on the portrait stage, bulbs state live)",
    "pass": true,
-   "evidence": "hPx 95.45 bulbs {\"s1\":true,\"s2\":true,\"a1\":true,\"a2\":true,\"a3\":true,\"grn\":true,\"red\":false}"
+   "evidence": "hPx 95.45 bulbs {\"s1\":true,\"s2\":true,\"a1\":true,\"a2\":true,\"a3\":true,\"grn\":false,\"red\":false}"
   },
   {
    "name": "K PUSH UNDER OS REDUCE-MOTION: the push still renders (the game a11y toggle is the only veto now)",
@@ -103,55 +103,55 @@
  ],
  "metrics": {
   "strong": {
-   "frames": 279,
+   "frames": 299,
    "rejected": 0,
    "shots": [
     "launch"
    ]
   },
   "mild": {
-   "frames": 749,
-   "rejected": 53
+   "frames": 827,
+   "rejected": 55
   },
   "supra": {
-   "frames": 1366,
-   "rejected": 106
+   "frames": 1384,
+   "rejected": 102
   },
   "shifts": [
    {
     "gear": 1,
-    "dip": 0.8,
-    "drop": 0.251
+    "dip": 0.86,
+    "drop": 0.265
    },
    {
     "gear": 2,
-    "dip": 0.53,
-    "drop": 0.154
+    "dip": 0.54,
+    "drop": 0.158
    },
    {
     "gear": 3,
     "dip": 0,
-    "drop": 0.22
+    "drop": 0.222
    },
    {
     "gear": 4,
     "dip": 0,
-    "drop": 0.102
+    "drop": 0.101
    }
   ],
   "shutdown": {
    "crossFound": true,
    "divePeak": -1.11,
-   "peakMph": 117.34,
+   "peakMph": 117.38,
    "stopped": true,
    "restAfter": true
   },
   "landscape": {
-   "frames": 273,
+   "frames": 283,
    "peak": 2.55
   },
   "tv": {
-   "frames": 447,
+   "frames": 239,
    "peak": 2.55
   },
   "unit": {

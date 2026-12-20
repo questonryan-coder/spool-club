@@ -66,11 +66,11 @@
     },
     "OBJ-TV trap scenery renders (sand in frame, placement-shortened rig)": {
       "pass": true,
-      "evidence": "race done=true; mouthXPx=466.1 (rig shutdown 95 m: mouth at DIST+21.85); sand-warm pixels in the trap band: {\"sandPx\":534,\"totalPx\":534,\"frac\":1}"
+      "evidence": "race done=true; mouthXPx=463.4 (rig shutdown 95 m: mouth at DIST+21.85); sand-warm pixels in the trap band: {\"sandPx\":498,\"totalPx\":534,\"frac\":0.933}"
     },
     "OBJ-TV trap nets + end wall positioned by live math (bible addresses)": {
       "pass": true,
-      "evidence": "endXPx=1034.1 netXPx=915.7/974.9 — finite positions off the bible addresses; they sit past every viewport’s reachable frame (the sim halts at the stripe), the standing v9867 scenery limitation named in the report"
+      "evidence": "endXPx=1031.4 netXPx=913/972.2 — finite positions off the bible addresses; they sit past every viewport’s reachable frame (the sim halts at the stripe), the standing v9867 scenery limitation named in the report"
     }
   },
   "metrics": {
@@ -415,11 +415,11 @@
             65.53
           ],
           "netHM": 2.4,
-          "mouthXPx": 466.1,
-          "endXPx": 1034.1,
+          "mouthXPx": 463.4,
+          "endXPx": 1031.4,
           "netXPx": [
-            915.7,
-            974.9
+            913,
+            972.2
           ]
         },
         "gantry": {
@@ -451,9 +451,9 @@
         ]
       },
       "sand": {
-        "sandPx": 534,
+        "sandPx": 498,
         "totalPx": 534,
-        "frac": 1
+        "frac": 0.933
       }
     }
   }

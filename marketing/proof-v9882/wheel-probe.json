@@ -6,39 +6,39 @@
     },
     "LOW ~5 MPH: non-driven wheel turns at road speed (omega = v/r, stage 0, spokes read)": {
       "pass": true,
-      "evidence": "mph 3.67 om 4.1 v/r 5.0 ratio 0.82 stage 0 rm 0.33"
+      "evidence": "mph 3.8 om 4.3 v/r 5.1 ratio 0.84 stage 0 rm 0.33"
     },
     "LOW ~5 MPH: the launch-burst sample is the tire honestly spinning at the hit (recorded, not a defect)": {
       "pass": true,
-      "evidence": "mph 3.67 driven vs 5.58 vs road 1.37 m/s"
+      "evidence": "mph 3.8 driven vs 5.52 vs road 1.42 m/s"
     },
     "LAUNCH: driven wheel surface speed beats road speed by the slip gap": {
       "pass": true,
-      "evidence": "mph 0.69 vs 7.43 m/s vs road 0.07 m/s, om 22.5"
+      "evidence": "mph 0.78 vs 7.4 m/s vs road 0.11 m/s, om 22.4"
     },
     "MID: 30-55 rad/s reads stage 2 (44-degree arc)": {
       "pass": true,
-      "evidence": "om 30.7 stage 2 mph 22.67"
+      "evidence": "om 30 stage 2 mph 22.36"
     },
     "HIGH: >85 rad/s reads stage 3 (band smear, hub + lip kept)": {
       "pass": true,
-      "evidence": "om 85.4 stage 3 mph 62.77"
+      "evidence": "om 85.2 stage 3 mph 62.63"
     },
     "DRAG-RAIL: nitroqueen turns all three wheels (slick, runner, wheelie bar)": {
       "pass": true,
-      "evidence": "discs 3 wheels 0:31.9 1:0.4 2:0.4"
+      "evidence": "discs 3 wheels 0:33.3 1:0 2:0"
     },
     "LOW ~5 MPH KART: the superkart still spins its tire at crawl (physics slip, recorded honestly) and the blur stays structured (stage <=2, the wheel own spokes smeared, never a featureless disc)": {
       "pass": true,
-      "evidence": "kart mph 3.96 driven vs 9.14 vs road 1.39 (slip gap real); band sample stage 2"
+      "evidence": "kart mph 3.86 driven vs 9.2 vs road 1.35 (slip gap real); band sample stage 2"
     },
     "LANDSCAPE: high band reached, stage 3": {
       "pass": true,
-      "evidence": "om 85.1"
+      "evidence": "om 85.3"
     },
     "TV: high band reached, stage 3": {
       "pass": true,
-      "evidence": "om 85.6"
+      "evidence": "om 150.4"
     },
     "FAMILIES: all 96 roster cars classified": {
       "pass": true,
@@ -59,7 +59,7 @@
   },
   "metrics": {
     "portrait": {
-      "frames": 393,
+      "frames": 390,
       "cloneBands": [
         "staging",
         "launch",
@@ -76,7 +76,7 @@
       ]
     },
     "kart": {
-      "frames": 728,
+      "frames": 395,
       "cloneBands": [
         "staging",
         "launch",
@@ -86,7 +86,7 @@
       ]
     },
     "landscape": {
-      "frames": 731,
+      "frames": 363,
       "cloneBands": [
         "staging",
         "launch",
@@ -97,13 +97,10 @@
       ]
     },
     "tv": {
-      "frames": 379,
+      "frames": 1002,
       "cloneBands": [
         "staging",
-        "launch",
         "low",
-        "lowcalm",
-        "mid",
         "high"
       ]
     },

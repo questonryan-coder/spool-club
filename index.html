@@ -5794,6 +5794,26 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    var loserX = win?R.xAtLoss:P.xAtLoss; if(loserX<0) loserX=(win?R.x:P.x);
    var loserTrapMph=Math.max(30,(win?R:P).spM["fin"]||(win?R:P).v*2.23694); var lengths=mov*(loserTrapMph/2.23694)/4.6;
    var myET=P.doneET, rivET=R.doneET;
+   /* v9886 VERDICT CLARITY (owner ruling Dec 20, 2026; SIGNATURE P4 — the
+      slip tells the whole story): total time is R/T + ET for BOTH cars and
+      both terms are tracked, so the verdict names the deciding gap in one
+      line. Reaction decides when the reaction gap points the same way as
+      the result AND exceeds the ET gap — that covers the contradiction
+      case (the loser posts the quicker ET and loses on the light: the
+      owner's own Dec 20 phone run, ET 29.165 vs 29.266, lost by 0.39s)
+      and the equal-ET case alike, symmetric for a win. Mechanical causes
+      (bog / limiter / spin) are NOT named here: the rival's are not
+      tracked symmetrically and the player's carry no counterfactual ET —
+      naming them would be inventing the margin. That is the mechanical
+      edition (SIGNATURE N3), riding Mechanical Truth phase 3. */
+   var gapNote="";
+   if(!P.fail&&!R.fail&&P.doneET>0&&R.doneET>0&&reactMs>=0&&R.react>0){
+    var rtP86=rtSec(), rtR86=Math.round(R.react*1000)/1000, rtGap86=rtP86-rtR86, etGap86=myET-rivET, totGap86=P.doneAbs-R.doneAbs;
+    if(rtGap86!==0&&totGap86!==0&&Math.sign(rtGap86)===Math.sign(totGap86)&&Math.abs(rtGap86)>Math.abs(etGap86)){
+     var rtShort86=function(x){ var sx=(Math.round(x*1000)/1000).toFixed(3); return sx.charAt(0)==="0"?sx.slice(1):sx; };
+     gapNote=win?(" Won it on the light \u2014 "+rtShort86(rtP86)+" vs "+rtShort86(rtR86)+"."):(" Lost it on the light \u2014 "+rtShort86(rtP86)+" vs "+rtShort86(rtR86)+".");
+    }
+   }
    prevBestET=counts?(bestET[pick.id]!==undefined?bestET[pick.id]:null):null;
    var newBest=false, newMPH=false, distBestNote="";
    if(counts&&!P.fail&&(!bestET[pick.id]||myET<bestET[pick.id]-0.005)){ bestET[pick.id]=Math.round(myET*100)/100; save("spoolclub_bestet",bestET); newBest=true; }
@@ -5816,10 +5836,10 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     window.__spoolStreak=(window.__spoolStreak||0)+1; buzz([60,40,60,40,120]); try{ coinSound(); }catch(e){} winSting(); try{ if(window.__spoolSfx){ window.__spoolSfx.win(); window.__spoolSfx.marginCall(mov,true); if(window.__spoolStreak>=2) window.__spoolSfx.streakCall(window.__spoolStreak); if(mov<0.3) window.__spoolSfx.crowdSwell(1); } }catch(e){}
     if(counts&&!p2Mode){ wins[pick.id]=(wins[pick.id]||0)+1; save("spoolclub_wins",wins); }
     eliteNote = (!counts||p2Mode) ? "" : (wins[pick.id]===3 ? (pick.monster?"<br>\u{1F47B}\u2B50 <b>APEX!</b> "+esc(pick.name)+" now has 3 drag wins \u2014 fully unleashed for good: quicker concept 0\u201360, +5% garage value.":"<br>\u2B50 <b>ELITE!</b> "+esc(pick.name)+" now has 3 drag wins \u2014 dialed in for good: quicker 0\u201360, +5% garage value.") : (isElite(pick.id)?"<br>\u2B50 Elite win \u2014 "+wins[pick.id]+" career drag wins in this car.":(isApex(pick.id)?"<br>\u{1F47B}\u2B50 Apex win \u2014 "+wins[pick.id]+" career drag wins in this monster.":"")));
-    msg="\u{1F3C6} <b>YOU WIN</b> by "+mov.toFixed(2)+"s ("+lengths.toFixed(1)+" car lengths) over the "+esc(rival.name)+"."+(gained?" +6 coins!":"")+ladderNote;
+    msg="\u{1F3C6} <b>YOU WIN</b> by "+mov.toFixed(2)+"s ("+lengths.toFixed(1)+" car lengths) over the "+esc(rival.name)+"."+gapNote+(gained?" +6 coins!":"")+ladderNote;
    } else {
     window.__spoolStreak=0; buzz(120); try{ loseSound(); }catch(e){} loseSting(); try{ if(window.__spoolSfx){ window.__spoolSfx.lose(); window.__spoolSfx.marginCall(mov,false); if(mov<0.3) window.__spoolSfx.crowdSwell(0.8); } }catch(e){}
-    msg="\u{1F614} <b>OUTRUN.</b> The "+esc(rival.name)+" takes it by "+mov.toFixed(2)+"s ("+lengths.toFixed(1)+" car lengths). Run it back.";
+    msg="\u{1F614} <b>OUTRUN.</b> The "+esc(rival.name)+" takes it by "+mov.toFixed(2)+"s ("+lengths.toFixed(1)+" car lengths)."+gapNote+" Run it back.";
    }
    if(P.fail){ /* v9864: the failure IS the result — it replaces the win/loss story whole */
     msg=(P.fail==="engine"
@@ -5920,7 +5940,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     }
    }
    if(window.__spoolCond) msg+="<br><span style='font-size:12px;color:var(--mut)'>🌡️ "+window.__spoolCond.text()+"</span>"; /* v233 conditions on slip */
-   msg+="<br><span style='font-size:13px;color:var(--mut)'>"+launchNote+(nosNote?" \u00b7 \u{1F525} "+nosNote:"")+" \u00b7 Reaction "+rtFmt()+" \u00b7 "+gearsFor(pick)+" gears</span>";
+   msg+="<br><span style='font-size:13px;color:var(--mut)'>"+launchNote+(nosNote?" \u00b7 \u{1F525} "+nosNote:"")+" \u00b7 Reaction "+rtFmt()+" \u00b7 rival "+rtFmtR()+" \u00b7 "+gearsFor(pick)+" gears</span>";
    if(r2Pending){ msg+="<br><span style='font-size:13px'>\u{1F6F8} <b>YOU SPOTTED THE RED ORBITAL ROADSTER</b> \u2014 mid-race, upside down, naturally. Show only, never drivable — the Orbital Roadster is the winnable roster car. ORBITAL CATCH stage 2 done \u2014 stage 3 is the perfect run.</span>"; r2Pending=false; }
    if(orbitalStage()===3&&counts){ /* v174 perfect-run verdict */
     if(orbitalPerfect(orbitalRun,shiftGrades,shiftsFor(pick))){
@@ -5940,7 +5960,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    keepRival=true; render(msg); keepRival=false;
    // v156: dash shows the finished run, not a reset 0/—/ET 0.00 next to the slip
    var fm=el("drag-mph"); if(fm) fm.textContent=Math.round(mph);
-   var fg=el("drag-gap"); if(fg){ fg.textContent=(win?"🏆 WIN by ":"OUTRUN by ")+mov.toFixed(2)+"s · "+lengths.toFixed(1)+" lengths · R/T "+rtFmt()+(autoLaunched?" · tree decided it":""); fg.style.color=win?"#37d67a":"#e5484d"; if(window.__fitDragGap) window.__fitDragGap(fg.textContent); } /* v9879: "reaction cost the race" -> "tree decided it" (same fact, drag slang, shorter) + the fit law applies to the finish line too */
+   var fg=el("drag-gap"); if(fg){ fg.textContent=(win?"🏆 WIN by ":"OUTRUN by ")+mov.toFixed(2)+"s · "+lengths.toFixed(1)+" lengths · R/T you "+rtFmt()+" · rival "+rtFmtR()+(autoLaunched?" · tree decided it":""); fg.style.color=win?"#37d67a":"#e5484d"; if(window.__fitDragGap) window.__fitDragGap(fg.textContent); } /* v9879: "reaction cost the race" -> "tree decided it" (same fact, drag slang, shorter) + the fit law applies to the finish line too */
    var fc=el("drag-clock"); if(fc) fc.textContent="ET "+myET.toFixed(2)+"s · "+Math.round(mph)+" mph trap";
    setGearUI(gearsFor(pick),gearsFor(pick)); /* v212 gear stays a number on result, never a flag icon */
    if(win) cvWinParty=2.2; dragPop(mov<0.15?"\u{1F4F8} PHOTO FINISH!":(win?"\u{1F3C6} WINNER!":"OUTRUN"),win?"#f5c542":"#ff5d5d");
