@@ -142,6 +142,16 @@ saved WebP q92 method 6. Dims preserved everywhere (diag-asserted).
   flake and one rotating load flake did not recur this run; nothing
   in this ship touches announcer or load paths).
 
+## Live verification
+
+Commit 4d6b5f51 pushed to origin/master and origin/v9845-characters.
+After Pages lag (~7 min; the first sweep at ~1 min caught the 301 to
+www and the still-v9873 deployment — both recorded here so the lag is
+not mistaken for a failed ship), the full sweep is **26/26
+byte-identical** against spoolclubcars.com: logo asset + brand twin,
+4 scrubbed art files, logo.js, index.html, sw.js, cars.js,
+showroom.js, all 14 PWA icons, art/og-logo.jpg.
+
 ## Honest score: 8/10
 
 What holds it back, named:
