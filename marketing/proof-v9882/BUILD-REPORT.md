@@ -1,6 +1,7 @@
 # v9882 — MECHANICAL TRUTH PHASE ① — THE WHEEL MOTION PASS
 
-**Status: LIVE** (pending the push + live byte-verify recorded at the foot of this file)
+**Status: LIVE** — commit 489dc8db on both branches; live byte-verify PASS
+(sw CACHE `spoolclub-v9882`, md5s match — see Ship log).
 Base: v9881 (Every-Object). Program: `marketing/mechanical-truth/PROGRAM.md` phase ①.
 Reference build: Crownfire V4-E proof (owner verdict Dec 20 06:16, "Sick!").
 Defect exhibit: `marketing/mechanical-truth/before-ghost-discs.jpg` — wheels rendered
@@ -203,4 +204,10 @@ fender crescent) were caught and fixed at the construction, not patched per car.
 
 - Object-probe re-run record: `obj-probe-rerun.json` in this folder (18/18 on
   this tree; the v9881 folder's own record stands as shipped).
-- Commits + push (both branches) + live byte-verify: appended at ship time.
+- Commit **489dc8db** (code + proofs + this report) pushed to BOTH
+  origin/v9845-characters and origin/master.
+- **Live byte-verify PASS** (Dec 20, ~11:51 MST, after the Pages deploy lag):
+  sw.js CACHE reads `spoolclub-v9882`; md5 of the live files match the shipped
+  files exactly — sw.js `4fd25970c27a41c6e1d34ee1d1ddf40f`, wheels.js
+  `2c3bbe0dfba91ca171bbbb67f4c02303`, index.html
+  `a42d880c633f36b07d69827e3d653ff4`.
