@@ -3753,6 +3753,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   }
   function drawScene(cv,dt,tsec){
    var scene=el("drag-scene"); if(!scene) return;
+   if(phase==="idle") resetDashHUD(); /* v9880: the staging-dash invariant — enforced on the frame loop itself, so every return-to-idle path lands on staging values in the same frame (SPEC V2 item 8) */
    var W0=Math.round(scene.clientWidth)||360, H0=Math.round(scene.clientHeight)||198, dpr=Math.max(1,Math.min(2,window.devicePixelRatio||1,Math.sqrt(((H0<600||document.body.classList.contains("lowfx"))?1350000:2200000)/Math.max(1,W0*H0)) /* v3421 short-landscape/lowfx pixel cap: fewer pixels, same composition */));
    if(cv.width!==Math.round(W0*dpr)||cv.height!==Math.round(H0*dpr)){ cv.width=Math.round(W0*dpr); cv.height=Math.round(H0*dpr); }
    // v128: scene art is composed on a 198px logical stage; scale the whole
@@ -5217,6 +5218,39 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    P=null; R=null; G=null; simT=0; sweepSim=-1; curPct=0; gear=0; shiftGrades=[]; shiftStreak=0; maxStreak=0;
    callFlags={}; hudMph=-1; hudGap=""; reactMs=-1; launchNote=""; nosUsed=false; nosNote=""; cvSkid=0; cvRollStart=-9; trauma=0;
    document.body.classList.remove("race-live","race-finish-hold","race-running");
+   resetDashHUD(); /* v9880: the DOM dash resets with the state — see resetDashHUD */
+  }
+  /* v9880 K SHIP — STALE HUD RESET (SPEC V2 item 8; owner phone
+     evidence Dec 20 08:19: the deck sat in staging — lane cards at
+     ET 0.000, K at her post — while the bottom dash still read the
+     last run: 167 MPH / BEHIND 15.1 / ET 23.38s / 1583 ft to go /
+     TOP END / N2O SPENT). The state vars were always reset; the DOM
+     fields were not — they only got rewritten by render() rebuilding
+     the deck or by the next race's writers, and the return-to-idle
+     path that produced the owner's frame bypassed both. Now the
+     reset is a function with the deck's own staging values (the
+     exact strings render() builds the dash with), called from
+     clearRaceState AND enforced as an invariant on every canvas
+     frame drawn while phase is idle — no return path can show a
+     stale dash for even one frame. Writes are change-guarded: the
+     key is compared first, so a clean deck costs one string build
+     per frame and zero DOM writes. */
+  function resetDashHUD(){
+   var m=el("drag-mph"), gp=el("drag-gap"), ck=el("drag-clock"), gr=el("drag-gear"), ng=el("nos-gauge"), ns=el("nos-state");
+   if(!m||!gp||!ck) return;
+   var key=m.textContent+"|"+gp.textContent+"|"+ck.textContent+"|"+(gr?gr.textContent:"")+"|"+(ns?ns.textContent:"")+"|"+(ng?(ng.classList.contains("spent")?"S":"R"):"");
+   if(key==="0|\u2014|ET 0.00s|\u2014|READY|R"){ hudMph=-1; hudGap=""; return; }
+   m.textContent="0";
+   gp.textContent="\u2014"; gp.style.color=""; gp.style.removeProperty("font-size");
+   ck.textContent="ET 0.00s";
+   if(gr) gr.textContent="\u2014";
+   if(ng){ ng.classList.remove("spent"); ng.setAttribute("aria-valuenow","100"); }
+   if(ns) ns.textContent="READY";
+   var rp=el("drag-rpm"); if(rp) rp.style.width="0%";
+   var py=el("prog-you"); if(py) py.style.left="10px";
+   var pr=el("prog-riv"); if(pr) pr.style.left="10px";
+   var pg=el("prog-ghost"); if(pg) pg.style.display="none";
+   hudMph=-1; hudGap="";
   }
   function render(msg){
    if(phase==="idle"||phase==="foul") clearRaceState();
