@@ -17,12 +17,20 @@ async function setupRetry(page, dist) { for (let i = 0; i < 3; i++) { try { awai
 async function state(page) { return page.evaluate(() => { const st = window.__spoolP2 && window.__spoolP2.state ? window.__spoolP2.state() : {}; return { phase: st.phase, greenAt: st.greenAt || 0 }; }).catch(() => ({})); }
 async function clickBtn(page) { await page.evaluate(() => { const b = document.getElementById('drag-btn'); if (b) b.click(); }).catch(() => {}); }
 async function showDeck(page) {
+  /* Player-true navigation first: the hub door brings the race screen
+     forward. Scrolling alone never intersects the deck canvas — the
+     screen manager holds off screens transformed away, the canvas
+     observer pauses its loop, and every deck reading freezes (the
+     v9880 probe runs 1-3 failure mode). Then prove game frames flow:
+     the unstaged clock only advances inside drawScene. */
+  await page.evaluate(() => { const door = document.querySelector('[data-door="race"]'); if (door) door.click(); }).catch(() => {});
+  await sleep(700);
   await page.evaluate(() => { const d = document.getElementById('drag-body'); if (d) d.scrollIntoView({ block: 'start' }); }).catch(() => {});
-  await sleep(500);
+  await sleep(400);
   const a = await page.evaluate(() => window.__kUnstaged || 0).catch(() => 0);
   await sleep(700);
   const b = await page.evaluate(() => window.__kUnstaged || 0).catch(() => 0);
-  return b > a; /* unstaged clock advancing = frames flowing */
+  return b > a; /* unstaged clock advancing = game frames flowing */
 }
 async function installRaceRig(page) {
   await page.evaluate(() => {
@@ -30,7 +38,7 @@ async function installRaceRig(page) {
     (function rec() {
       try {
         const st = window.__spoolP2.state(), kz = window.__kZoom || {}, kg = window.__kGeom || {}, tg = window.__treeGeom || {};
-        window.__rec.push({ phase: kz.phase != null ? kz.phase : st.phase, greenAt: kz.greenAt || 0, z: kz.z == null ? 1 : kz.z, zMax: kz.zMax || 1,
+        window.__rec.push({ t: performance.now(), phase: st.phase, greenAt: st.greenAt || 0, z: kz.z == null ? 1 : kz.z, zMax: kz.zMax || 1,
           kg: { kBodyPx: kg.kBodyPx, ppmF: kg.ppmF, W: kg.W, H: kg.H, kX: kg.kX, lineX: kg.lineX, youFrontToLineM: kg.youFrontToLineM, rivFrontToLineM: kg.rivFrontToLineM },
           tg: { x: tg.x, hPx: tg.hPx, wPx: tg.wPx, ppmF: tg.ppmF, bulbs: tg.bulbs } });
         const c = document.querySelector('#drag-scene canvas');
@@ -63,7 +71,9 @@ function raceVerdicts(tag, rec) {
   const firstAmber = rec.find(r => r.phase === 'tree1' && r.z > 1.02);
   V(tag + ' push starts at first amber', !!firstAmber, 'first tree1 frame with z>1.02: ' + (firstAmber ? 'z=' + firstAmber.z : 'NONE'));
   const dwell = rec.filter(r => r.greenAt === 0 && r.z >= 0.985 * r.zMax);
-  V(tag + ' dwell at full push before green', dwell.length >= 5 && dwell[dwell.length - 1].phase === 'greenwait', dwell.length + ' frames at >=0.985*zMax pre-green, last phase ' + (dwell.length ? dwell[dwell.length - 1].phase : '-'));
+  const giT = rec.findIndex(r => r.greenAt > 0);
+  const dwellMs = dwell.length ? Math.round(((giT > 0 ? rec[giT].t : dwell[dwell.length - 1].t) || 0) - (dwell[0].t || 0)) : 0;
+  V(tag + ' dwell at full push before green', dwell.length >= 3 && dwellMs >= 400 && dwell[dwell.length - 1].phase === 'greenwait', dwell.length + ' frames at >=0.985*zMax spanning ' + dwellMs + ' ms pre-green, last phase ' + (dwell.length ? dwell[dwell.length - 1].phase : '-'));
   const gi = rec.findIndex(r => r.greenAt > 0);
   V(tag + ' hard cut at green', gi > 0 && rec[gi].z === 1, 'first greenAt>0 frame z=' + (gi >= 0 ? rec[gi].z : '-'));
   const pre = gi > 0 ? rec[gi - 1] : null;
