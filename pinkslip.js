@@ -27,7 +27,8 @@ var ROUNDS=[
   theme:{accent:"#ffd23f",glow:"rgba(255,210,63,.65)",bpm:122,dress:"gold crown banners, trophy row",sig:"king-spec hero car",winMood:"gold crown trophy",loseMood:"crown stays lit"},winLine:"Ricky: “Take the pot. You earned the crown tonight.”",loseLine:"Ricky: “The bracket stays mine. Come back hungrier.”"}
 ];
 function round(){ return ROUNDS[Math.min(S.round,3)]; }
-function tauntFor(r){ var t=r.taunts||[r.taunt]; return t[(((S.night||1)-1)+S.round)%t.length]; } /* v3421 rotating taunts: fresh mouth every night */
+function tauntFor(r){ var t=r.taunts||[r.taunt]; return t[(((S.night||1)-1)+S.round)%t.length]; }
+function storyHook(r){ try{ var m={"NEALON":"nealon","MIA":"mia","DEX":"dex","THE FINAL":"ricky"}; var list=(window.SPOOL_DRIVERS&&window.SPOOL_DRIVERS.cast)||[]; var c=null; for(var i=0;i<list.length;i++) if(list[i]&&list[i].id===m[r.name]) c=list[i]; return c&&c.storyline?c.storyline.chasing:""; }catch(e){ return ""; } } /* v9865: the bracket intro carries the driver book's own story hook (story/drivers.json) */ /* v3421 rotating taunts: fresh mouth every night */
 
 var css=[
 "body.ps-active.race-live,body.ps-active.race-result{background:rgba(7,3,18,.82)} /* v5397 bracket backdrop scoped, normal race keeps theme */",
@@ -136,7 +137,7 @@ function cardHTML(){
  h+='<div class="ps-ladder">'+ROUNDS.map(function(x,i){
    return '<span class="ps-rung'+(S.active&&i===S.round?" on":(S.active&&i<S.round?" done":""))+'" style="border-color:'+((x.theme&&x.theme.accent)||"#2a3342")+'"><img class="ps-rung-img" src="'+esc(x.img||"")+'" alt="">'+esc(x.name)+"<br>"+esc(x.driver.split(" ")[0])+"</span>";
  }).join("")+"</div>";
- h+='<div class="ps-note">🔍 <b>Scout — '+esc(r.driver)+':</b> '+esc(r.style)+'.<br>⚠️ '+esc(r.weak)+'.</div>'; /* v3421 rival personality behind the pink door, never on the strip */
+ h+='<div class="ps-note">🔍 <b>Scout — '+esc(r.driver)+':</b> '+esc(r.style)+'.<br>⚠️ '+esc(r.weak)+'.'+(storyHook(r)?'<br>📖 '+esc(storyHook(r)):'')+'</div>'; /* v3421 rival personality behind the pink door, never on the strip */
  if(S.active){
   h+='<div class="ps-note"><b style="color:#ffd23f">'+esc(r.name)+" · NIGHT "+S.night+"</b> — pot <b>"+S.pot+(STORE?" points":" coins")+"</b>. Win to advance, win the Final to take the pot"+". Lose and the bracket ends. Your car is never on the line — coins only.</div>";
   h+='<div class="ps-note">Stage it on the Drag Strip below. '+esc(r.driver)+': “'+esc(tauntFor(r))+'”</div>';

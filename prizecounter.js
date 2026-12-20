@@ -80,7 +80,7 @@ function build(){
   var monsters = (window.MONSTERS || []).filter(function(m){ return m.role === "vault" && !m.secret; }).slice(0, 3);
   var topShelf = monsters.map(function(m){
     var own = !!owned[m.id];
-    return '<div class="pc-prize pc-glass-prize"><b>' + esc(m.name) + '</b><span>' + m.hp + ' hp · Monster class</span>' + (own ? '<span class="pc-owned">✓ IN YOUR GARAGE</span>' : tag(300)) + '</div>';
+    return '<div class="pc-prize pc-glass-prize"><b>' + esc(window.spoolFullName?window.spoolFullName(m):'Spool Club '+m.name) + '</b><span>' + m.hp + ' hp · Monster class</span>' + (own ? '<span class="pc-owned">✓ IN YOUR GARAGE</span>' : tag(300)) + '</div>';
   }).join("");
   if (!topShelf) topShelf = '<div class="pc-prize pc-glass-prize"><b>The Monster Vault</b><span>concept one-offs, behind the glass</span>' + tag(300) + '</div>';
   var freezeBtn = STORE ? '<span class="pc-display">ON DISPLAY IN THIS BUILD</span>'

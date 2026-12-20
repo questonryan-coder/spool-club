@@ -49,6 +49,7 @@ for(var _ri=0;_ri<ROLL_N;_ri++) ROLL_SRC.push("art/attract/roll/roll-"+("0"+_ri)
 function rollFrameAt(q){ if(REDUCED) return 0; if(q<=0.12||q>=0.88) return 0;
   return Math.min(ROLL_N-1, Math.floor(((q-0.12)/0.76)*ROLL_N)); }
 
+var SFN=(typeof window!=="undefined"&&window.spoolFullName)||function(c){return "Spool Club "+((c&&c.name)||"");}; /* v9865 naming law; typeof guard (v9865 resume): the diag harness evals this block without a window — same behaviour in the browser, where the main script's hoisted export is already set */
 function esc(s){ return String(s==null?"":s).replace(/[&<>\"']/g,function(ch){
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]; }); }
 function byId(id){
@@ -484,7 +485,7 @@ function showEndCard(){ /* v6693 beat 4: photo finish + INSERT COIN + challenger
   slide.innerHTML='<div style="width:min(430px,92vw);background:rgba(8,10,20,.92);border:2px solid rgba(255,46,166,.75);border-radius:18px;padding:18px 20px;text-align:left;box-shadow:0 18px 44px rgba(0,0,0,.8)">'+
    '<div style="font-style:italic;font-weight:900;font-size:clamp(26px,3vw,40px);color:#ff5fc0;text-shadow:0 0 18px rgba(255,46,166,.8)">INSERT COIN</div>'+
    '<div style="font-weight:900;font-size:clamp(17px,1.8vw,24px);margin-top:6px">BEAT THE CHALLENGER</div>'+
-   '<div style="color:#cfe0f2;margin-top:4px">'+esc(w.name)+' — '+wp.et.toFixed(2)+'s @ '+Math.round(wp.mph)+' mph</div>'+
+   '<div style="color:#cfe0f2;margin-top:4px">'+esc(SFN(w))+' — '+wp.et.toFixed(2)+'s @ '+Math.round(wp.mph)+' mph</div>'+
    (top?'<div style="color:#f5c542;font-weight:800;margin-top:4px">HIGH SCORE '+esc(top.ini)+' '+Number(top.et).toFixed(2)+'s</div>'
        :'<div style="color:#f5c542;font-weight:800;margin-top:4px">HIGH SCORE — YOUR NAME HERE</div>')+
    '<div style="display:flex;gap:14px;align-items:center;margin-top:12px">'+
@@ -1215,7 +1216,7 @@ function drawRace(now){
       if(!_comp){ctx.save();ctx.shadowColor="rgba(0,0,0,.8)";ctx.shadowBlur=14;
       ctx.drawImage(im,x,base-ih,cw,ih);ctx.restore();}} /* v6405 baked whole tire+rim, no overlay */
     /* v6261 lane nameplate: white Orbital Roadster = ground roster only, labeled */
-    {var _lab=L.car.id==="roadster2"?"ORBITAL ROADSTER · DRIVABLE · WINNABLE":L.car.name.toUpperCase();
+    {var _lab=L.car.id==="roadster2"?"ORBITAL ROADSTER · DRIVABLE · WINNABLE":SFN(L.car).toUpperCase();
      ctx.save();ctx.font="900 "+Math.max(12,Math.min(19,W*0.013))+"px system-ui";
      var _lw=Math.min(cw*0.86,ctx.measureText(_lab).width+96);
      ctx.fillStyle="rgba(5,8,16,.88)";ctx.strokeStyle=L.lane?"rgba(255,150,45,.9)":"rgba(140,200,255,.9)";ctx.lineWidth=2;
@@ -1297,7 +1298,7 @@ function showSlide(){
       results.forEach(function(r,i){
         h+='<div style="display:flex;justify-content:space-between;gap:10px;padding:1.1vh 0;'+
            'border-top:1px solid #1c2431;font-size:clamp(14px,2.6vw,24px)">'+
-           '<span style="text-align:left"><b>'+(i+1)+'.</b> '+esc(r.name)+
+           '<span style="text-align:left"><b>'+(i+1)+'.</b> '+esc(SFN(r))+
            ' <span style="color:#9fb0c3;font-size:.72em">'+esc(r.lab)+'</span></span>'+
            '<b>'+r.et.toFixed(2)+'s @ '+Math.round(r.mph)+' mph</b></div>';
       });

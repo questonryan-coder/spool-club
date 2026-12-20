@@ -1340,7 +1340,7 @@ function raceNightHTML(){ var goal=S.dailyGoal||5,n=(S.raceDays||{})[dayKey()]||
  (d?'<div class="cy-note">🎯 Dial the median: <b>'+d.toFixed(2)+'s</b> — one tap arms it.</div>':'<div class="cy-note">🎯 Log 3 passes and the planner calls your dial.</div>')+
  (w?'<div class="cy-note">🎓 Weakest school: <b>'+esc(w[0])+' '+Math.round(w[1]*100)+'%</b> — drill that first.</div>':'')+
  (r?'<div class="cy-note">😤 Revenge target: <b>'+esc(r.name)+'</b> leads you '+r.l+'–'+r.w+'. Run it back.</div>':'')+
- (c?'<div class="cy-note">🏎️ Weapon of choice: <b>'+esc(c.name)+'</b> (PB '+c.et.toFixed(2)+'s).</div>':'')+
+ (c?'<div class="cy-note">🏎️ Weapon of choice: <b>'+esc(window.spoolFullName?window.spoolFullName(c):'Spool Club '+c.name)+'</b> (PB '+c.et.toFixed(2)+'s).</div>':'')+
  (best&&S.etTarget?'<div class="cy-note">👑 PB chase: target <b>'+Number(S.etTarget).toFixed(2)+'s</b> vs best '+best.toFixed(2)+'s.</div>':'')+sess+
  (d?'<button type="button" class="cy-go" id="cy-plan-arm">🎯 ARM '+d.toFixed(2)+'s DIAL</button>':'')+
  '<button type="button" id="cy-plan-train">🎓 DRILL FIRST</button>'+
