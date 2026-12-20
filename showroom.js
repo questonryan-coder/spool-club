@@ -5,17 +5,25 @@
    overclaim.
    Now: every cutout frame is alpha-bbox measured and normalized to one
    turntable width + one ground line; hero scene is full-bleed cover;
-   rotation holds each rendered angle clean, then blends+squashes through
-   the boundary; drag has inertia and snaps to a stop; controls overlay
-   the stage; honest label — 4 rendered angles, mirrored for the full turn.
-   8 stops x 45deg: FRONT 3/4 -> HERO -> SIDE -> REAR 3/4 -> mirrored. */
+   rotation holds each rendered angle clean, then blends through the
+   boundary; drag has inertia and snaps to a stop.
+   v9871 INTERIM FIX (owner Dec 20 00:17, marketing/showroom/SPEC.md
+   acceptance rules): the mirrored half-turn (scaleX(-1) stops) and the
+   blend squash are REMOVED — the synthesized 209deg REAR 3/4 rendered
+   cars rolled diagonally off their contact patch ("No car should look
+   like this angle"). The turntable now holds only its TRUE rendered
+   angles: 4 stops x 90deg (FRONT 3/4 -> SIDE -> REAR 3/4 -> SIDE),
+   every frame flat on its wheels on one ground line, transitions are
+   plain dissolves between true frames. Transport controls (prev /
+   PAUSE SPIN / next) moved BELOW the stage — nothing overlays the car.
+   The filmstrip redesign supersedes this interim build later. */
 (function(){
 "use strict";
 var host=document.getElementById("showroom360"); if(!host||typeof CARS==="undefined") return;
 var ALL=CARS.concat(typeof MONSTERS!=="undefined"?MONSTERS:[]);
 function owned(id){ try{return JSON.parse(localStorage.getItem("spoolclub_garage")||"[]").some(function(g){return g.id===id;});}catch(e){return false;} }
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-var idx=0, ang=45, auto=!window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+var idx=0, ang=90, auto=!window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     drag=null, vel=0, snapTo=null, resumeAt=0, raf=null, last=0, visible=true;
 ALL.forEach(function(c,i){ if(c.id==="r34") idx=i; });
 host.innerHTML=
@@ -24,21 +32,22 @@ host.innerHTML=
 +'<select id="sr-car" aria-label="Choose machine for 360 showroom" style="width:100%;margin:9px 0;padding:11px;border-radius:10px;background:rgba(13,16,21,.9);color:#e8ecf1;border:1px solid #2e7cf6;font-size:15px;min-height:48px">'
 +ALL.map(function(c,i){var lock=c.secret&&!owned(c.id);return '<option value="'+i+'">'+(owned(c.id)?"✓ ":"")+(lock?"Secret machine — Orbital Catch":esc(window.spoolFullName?window.spoolFullName(c):"Spool Club "+c.name))+'</option>';}).join("")
 +'</select>'
-+'<div id="sr-stage" role="slider" aria-label="360 degree turntable, drag or use arrow keys" aria-valuemin="0" aria-valuemax="360" aria-valuenow="45" tabindex="0" style="position:relative;height:clamp(250px,64vw,400px);border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 84%,rgba(46,124,246,.38),transparent 56%),linear-gradient(180deg,rgba(5,8,16,.18),rgba(5,8,16,.66)),url(art/nightmeet-backdrop-land.webp?v=6957) center/cover;touch-action:pan-y;cursor:grab;outline:none">'
++'<div id="sr-stage" role="slider" aria-label="360 degree turntable, drag or use arrow keys" aria-valuemin="0" aria-valuemax="360" aria-valuenow="90" tabindex="0" style="position:relative;height:clamp(250px,64vw,400px);border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 84%,rgba(46,124,246,.38),transparent 56%),linear-gradient(180deg,rgba(5,8,16,.18),rgba(5,8,16,.66)),url(art/nightmeet-backdrop-land.webp?v=6957) center/cover;touch-action:pan-y;cursor:grab;outline:none">'
 +'<div id="sr-ring" style="position:absolute;left:9%;right:9%;bottom:6.5%;height:15%;border-radius:50%;border:2px solid rgba(245,197,66,.6);box-shadow:0 0 26px rgba(46,124,246,.55) inset,0 0 18px rgba(245,197,66,.25);background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 72%);pointer-events:none"></div>'
 +'<img id="sr-a" alt="" draggable="false" style="position:absolute;pointer-events:none;will-change:transform,opacity">'
 +'<img id="sr-b" alt="" draggable="false" style="position:absolute;pointer-events:none;will-change:transform,opacity;opacity:0">'
 +'<span id="sr-badge" style="position:absolute;top:10px;left:10px;background:rgba(0,0,0,.68);color:#f5c542;font-weight:800;font-size:12px;padding:5px 10px;border-radius:999px;pointer-events:none"></span>'
 +'<span id="sr-deg" style="position:absolute;top:10px;right:10px;background:rgba(0,0,0,.68);color:#fff;font-weight:800;font-size:12px;padding:5px 10px;border-radius:999px;pointer-events:none"></span>'
-+'<button id="sr-prev" aria-label="Previous machine" style="position:absolute;left:8px;top:44%;width:46px;height:46px;border-radius:50%;border:3px solid #37c8ff;background:radial-gradient(circle at 35% 30%,#aee6ff,#1663c7 68%);box-shadow:0 0 14px rgba(55,200,255,.8),0 4px 0 #062a5e;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2 L4 8 L11 14 Z" fill="#fff"/></svg></button>'
-+'<button id="sr-next" aria-label="Next machine" style="position:absolute;right:8px;top:44%;width:46px;height:46px;border-radius:50%;border:3px solid #37c8ff;background:radial-gradient(circle at 35% 30%,#aee6ff,#1663c7 68%);box-shadow:0 0 14px rgba(55,200,255,.8),0 4px 0 #062a5e;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2 L12 8 L5 14 Z" fill="#fff"/></svg></button>'
-+'<div style="position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center">'
++'</div>'
++'<div id="sr-controls" style="display:flex;justify-content:center;align-items:center;gap:12px;margin-top:10px">'
++'<button id="sr-prev" aria-label="Previous machine" style="width:46px;height:46px;flex:none;border-radius:50%;border:3px solid #37c8ff;background:radial-gradient(circle at 35% 30%,#aee6ff,#1663c7 68%);box-shadow:0 0 14px rgba(55,200,255,.8),0 4px 0 #062a5e;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2 L4 8 L11 14 Z" fill="#fff"/></svg></button>'
 +'<button id="sr-spin" style="min-height:42px;padding:8px 18px;border-radius:999px;border:3px solid #f5c542;background:radial-gradient(circle at 35% 30%,#fff3c4,#f5a623 68%);color:#191919;font-weight:900;box-shadow:0 0 14px rgba(245,197,66,.75),0 4px 0 #7a5200;cursor:pointer"></button>'
-+'</div></div>'
++'<button id="sr-next" aria-label="Next machine" style="width:46px;height:46px;flex:none;border-radius:50%;border:3px solid #37c8ff;background:radial-gradient(circle at 35% 30%,#aee6ff,#1663c7 68%);box-shadow:0 0 14px rgba(55,200,255,.8),0 4px 0 #062a5e;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2 L12 8 L5 14 Z" fill="#fff"/></svg></button>'
++'</div>'
 +'<div id="sr-dots" style="display:flex;gap:6px;justify-content:center;margin-top:9px" role="group" aria-label="Showroom angles"></div>'
 +'<div id="sr-name" style="text-align:center;font-weight:800;font-size:16px;margin-top:7px"></div>'
 +'<div id="sr-spec" style="text-align:center;color:#9aa3ad;font-size:12.5px"></div>'
-+'<div style="text-align:center;color:#9aa3ad;font-size:11.5px;margin-top:5px">4 rendered angles, mirrored for the full turn — the car itself, never card art</div></div>';
++'<div style="text-align:center;color:#9aa3ad;font-size:11.5px;margin-top:5px">3 rendered angles — front 3/4, side, rear 3/4 — every stop flat on its wheels, the car itself, never card art</div></div>';
 function dimsOf(c){ /* v9846: the spec line carries the car's real dimensions — the cheapest honest scale storytelling there is */
  try{ var s=window.__spoolPhys&&window.__spoolPhys.scaleOf(c); if(s&&s.len) return " · "+s.len.toFixed(2)+" m long · "+s.h.toFixed(2)+" m tall"; }catch(e){}
  return "";
@@ -48,27 +57,25 @@ var sel=document.getElementById("sr-car"),stage=document.getElementById("sr-stag
  badge=document.getElementById("sr-badge"),deg=document.getElementById("sr-deg"),
  dots=document.getElementById("sr-dots");
 sel.value=String(idx);
-var STOP_LABELS=["FRONT","SIDE","SIDE","REAR","REAR","SIDE","SIDE","FRONT"];
+var STOP_LABELS=["FRONT 3/4","SIDE","REAR 3/4","SIDE"];
 var dotEls=STOP_LABELS.map(function(l,i){
  var b=document.createElement("button"); b.type="button"; b.textContent=l;
  b.setAttribute("aria-label","Go to "+l+" angle");
  b.style.cssText="flex:1;min-width:0;white-space:nowrap;min-height:34px;padding:5px 2px;border-radius:999px;border:1.5px solid #2e4a73;background:rgba(10,18,36,.85);color:#9aa3ad;font-size:9.5px;font-weight:800;cursor:pointer";
- b.addEventListener("click",function(){ snapTo=i*45; resumeAt=performance.now()+5000; });
+ b.addEventListener("click",function(){ snapTo=i*90; resumeAt=performance.now()+5000; });
  dots.appendChild(b); return b;
 });
 function frames(c){
- var front="art/front/"+c.id+".webp?v=9669", side=(c.sideArt||"art/side/"+c.id+".webp").split("?")[0]+"?v=8877",
-     rear="art/rear/"+c.id+".webp?v=9669", hero=side; /* v9843 owner ruling (Dec 18, 2026): the showroom shows the car itself, never card art — the old HERO stop used c.art (card art); it now presents the side sprite on the stage like every other stop */
+ var front="art/front/"+c.id+".webp?v=9871", side=(c.sideArt||"art/side/"+c.id+".webp").split("?")[0]+"?v=9871",
+     rear="art/rear/"+c.id+".webp?v=9871", hero=side; /* v9843 owner ruling (Dec 18, 2026): the showroom shows the car itself, never card art — the old HERO stop used c.art (card art); it now presents the side sprite on the stage like every other stop */
  /* w = turntable width fraction the car's alpha bbox is normalized to.
     v9846 Compressed Truth: the fraction scales with the machine —
     base x min(1, disp^0.7) — so a kart sits small on the ring and a car
     keeps the full stage; giants (disp >= 1) stay full width and separate
     by height under the stage cap instead. */
  var _sf=1; try{ var _so=window.__spoolPhys&&window.__spoolPhys.scaleOf(c); if(_so&&_so.disp) _sf=Math.min(1,Math.pow(_so.disp,0.7)); }catch(e){}
- return [{src:front,label:"FRONT 3/4",flip:1,w:.86*_sf},{src:hero,label:"SIDE",flip:1,w:.94*_sf},
-         {src:side,label:"SIDE",flip:1,w:.94*_sf},{src:rear,label:"REAR 3/4",flip:1,w:.88*_sf},
-         {src:rear,label:"REAR 3/4",flip:-1,w:.88*_sf},{src:side,label:"SIDE",flip:-1,w:.94*_sf},
-         {src:hero,label:"SIDE",flip:-1,w:.94*_sf},{src:front,label:"FRONT 3/4",flip:-1,w:.86*_sf}];
+ return [{src:front,label:"FRONT 3/4",flip:1,w:.86*_sf},{src:side,label:"SIDE",flip:1,w:.94*_sf},
+         {src:rear,label:"REAR 3/4",flip:1,w:.88*_sf},{src:side,label:"SIDE",flip:1,w:.94*_sf}];
 }
 var FR=[],meta={}; /* src -> {nw,nh,box:{x,y,w,h}|null} alpha bbox, measured once */
 function measure(src,img){
@@ -140,15 +147,15 @@ function setCar(i){
 }
 function draw(){
  if(!FR.length)return;
- var a=((ang%360)+360)%360, pos=a/45, i=Math.floor(pos)%8, j=(i+1)%8, t=pos-Math.floor(pos);
- /* hold the rendered angle clean, blend only through the boundary */
+ var a=((ang%360)+360)%360, pos=a/90, i=Math.floor(pos)%4, j=(i+1)%4, t=pos-Math.floor(pos);
+ /* hold the rendered angle clean, dissolve only through the boundary —
+    v9871: no squash, no mirror; both frames sit flat on the ground line */
  var blend=t<.72?0:(t-.72)/.28; blend=blend*blend*(3-2*blend);
- var squash=1-0.13*Math.sin(Math.min(1,Math.max(0,(t-.6)/.4))*Math.PI);
  function put(im,f,op){
   if(im.getAttribute("src")!==f.src)im.setAttribute("src",f.src);
   layout(im,f);
   im.style.opacity=op;
-  im.style.transform="scaleX("+(f.flip*squash)+")";
+  im.style.transform="scaleX("+f.flip+")";
   im.style.transformOrigin="50% 88%";
  }
  put(imA,FR[i],1-blend); put(imB,FR[j],blend);
@@ -164,7 +171,7 @@ function draw(){
  stage.setAttribute("aria-valuenow",Math.round(a));
  stage.setAttribute("aria-valuetext",Math.round(a)+" degrees, "+badge.textContent);
 }
-function nearestStop(a){ return Math.round(a/45)*45; }
+function nearestStop(a){ return Math.round(a/90)*90; }
 function tick(ts){
  var dt=last?Math.min(50,ts-last):16; last=ts;
  if(visible&&!document.hidden){
@@ -212,8 +219,8 @@ function endDrag(){
 }
 stage.addEventListener("pointerup",endDrag); stage.addEventListener("pointercancel",endDrag);
 stage.addEventListener("keydown",function(e){
- if(e.key==="ArrowLeft"){snapTo=nearestStop(ang)-45;resumeAt=performance.now()+5000;e.preventDefault();e.stopPropagation();}
- if(e.key==="ArrowRight"){snapTo=nearestStop(ang)+45;resumeAt=performance.now()+5000;e.preventDefault();e.stopPropagation();}
+ if(e.key==="ArrowLeft"){snapTo=nearestStop(ang)-90;resumeAt=performance.now()+5000;e.preventDefault();e.stopPropagation();}
+ if(e.key==="ArrowRight"){snapTo=nearestStop(ang)+90;resumeAt=performance.now()+5000;e.preventDefault();e.stopPropagation();}
  if(e.key==="ArrowUp"){setCar(idx-1);e.preventDefault();e.stopPropagation();}
  if(e.key==="ArrowDown"){setCar(idx+1);e.preventDefault();e.stopPropagation();}
 });
