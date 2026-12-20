@@ -1,0 +1,33 @@
+{
+  "built": "v9883",
+  "verdicts": {
+    "GATE CHIP: visible while the film plays, reads TAP TO SKIP": {
+      "pass": true,
+      "evidence": "{\"text\":\"TAP TO SKIP ▸\",\"opacity\":1,\"display\":\"block\"}"
+    },
+    "POSTER CHIP: beat renames the chip to TAP TO CONTINUE, still visible": {
+      "pass": true,
+      "evidence": "{\"posterOn\":true,\"chip\":{\"text\":\"TAP TO CONTINUE ▸\",\"opacity\":1,\"display\":\"block\"}}"
+    },
+    "RACE DOOR: lands with STAGE IT in view, zero DOWN flips": {
+      "pass": true,
+      "evidence": "{\"inView\":true,\"top\":292,\"pager\":{\"screen\":\"home\",\"page\":5,\"pages\":6}}"
+    },
+    "TUTORIAL: final button reads Race! and lands on STAGE IT": {
+      "pass": true,
+      "evidence": "{\"label\":\"Race!\",\"view\":{\"inView\":true,\"top\":292,\"pager\":{\"screen\":\"home\",\"page\":5,\"pages\":6}}}"
+    },
+    "GUIDED PATH: 5 taps from PRESS START to first control (burnout live)": {
+      "pass": true,
+      "evidence": "taps=5"
+    },
+    "COLD ENTRY LANDSCAPE: chip visible + RACE door lands on STAGE IT": {
+      "pass": true,
+      "evidence": "{\"chip\":{\"text\":\"TAP TO SKIP ▸\",\"opacity\":1,\"display\":\"block\"},\"view\":{\"inView\":true,\"top\":332,\"pager\":{\"screen\":\"home\",\"page\":3,\"pages\":7}}}"
+    },
+    "COLD ENTRY TV: chip visible + RACE door lands on STAGE IT": {
+      "pass": true,
+      "evidence": "{\"chip\":{\"text\":\"TAP TO SKIP ▸\",\"opacity\":1,\"display\":\"block\"},\"view\":{\"inView\":true,\"top\":62,\"pager\":{\"screen\":\"home\",\"page\":4,\"pages\":4}}}"
+    }
+  }
+}

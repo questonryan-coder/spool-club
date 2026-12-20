@@ -1,0 +1,53 @@
+{
+  "built": "v9882",
+  "paths": {
+    "stranger": {
+      "tIntroMs": 5432,
+      "tEnterMs": 7776,
+      "vidMid": {
+        "gone": true,
+        "playing": true,
+        "posterOn": false,
+        "vidT": 0,
+        "vidDur": 10.03,
+        "vidReady": 4,
+        "vidPaused": true,
+        "skipText": null
+      },
+      "tPosterMs": null,
+      "tHubMs": 9960,
+      "census": {
+        "doors": [
+          "race",
+          "pink",
+          "garage",
+          "drop",
+          "clubhouse",
+          "shop"
+        ],
+        "stripeLinksOnHub": 0,
+        "dollarTextsOnHub": [],
+        "hubStats": "0In your garage 1Day streak 14Club day 0Spool Coins",
+        "hubHint": "INSERT COIN — FREE RACE AVAILABLE · Pick a door above, BACK always returns here.",
+        "tutorialPresent": true,
+        "tutorialText": "Welcome to Spool Club. Free forever, no account needed. Collect today's Drop, then hit the Drag Strip.Next Skip"
+      },
+      "tapsToFirstControl": 4,
+      "tFirstControlMs": 14172
+    },
+    "knowing": {
+      "vidMid": {
+        "gone": true,
+        "playing": true,
+        "posterOn": false,
+        "vidT": 0,
+        "vidDur": 10.03,
+        "vidReady": 4,
+        "vidPaused": true,
+        "skipText": null
+      },
+      "tHubMs": 6611,
+      "goneAfterOneClick": true
+    }
+  }
+}

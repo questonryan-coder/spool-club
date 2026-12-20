@@ -45,7 +45,7 @@ function tutorial(tries){
  var i=0,box=document.createElement("div"); box.id="spool-tut"; box.setAttribute("role","dialog");
  function show(){ box.innerHTML="<div>"+steps[i]+"</div><button type='button'>"+(i<steps.length-1?"Next":"Race!")+"</button> <button type='button' data-skip='1' style='background:transparent;color:#9aa3ad'>Skip</button>";
   box.querySelectorAll("button").forEach(function(b){ b.addEventListener("click",function(){
-   if(b.dataset.skip||i>=steps.length-1){ try{localStorage.setItem(TUT_KEY,"1");}catch(e){} box.remove(); }
+   if(b.dataset.skip||i>=steps.length-1){ var fin=!b.dataset.skip; try{localStorage.setItem(TUT_KEY,"1");}catch(e){} box.remove(); if(fin){ var bt=document.getElementById("drag-btn"); if(bt){ bt.scrollIntoView(); var tries=0; var reassert=setInterval(function(){ var b2=document.getElementById("drag-btn"); if(!b2||++tries>6){ clearInterval(reassert); return; } var r=b2.getBoundingClientRect(); if(r.top>=0&&r.bottom<=innerHeight){ clearInterval(reassert); return; } if(r.bottom>innerHeight&&window.__spoolPages&&window.__spoolPages.flip){ var st=window.__spoolPages.state(); if(st&&st.page<st.pages){ window.__spoolPages.flip(1); return; } } b2.scrollIntoView(); },450); } } } /* v9883 AAA CYCLE 2: the final button reads "Race!" — it now goes to the strip (STAGE IT's planned page, same landing + settle re-assert loop as the RACE door) instead of only closing the box */
    else { i++; show(); }
   });});
  }
