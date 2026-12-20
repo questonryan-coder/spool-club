@@ -12,7 +12,11 @@ fs.mkdirSync(OUT, { recursive: true });
 const PORT = 9889;
 const sleep = L.sleep;
 const doc = { verdicts: {}, metrics: {} };
-function V(k, pass, ev) { doc.verdicts[k] = { pass: !!pass, evidence: String(ev) }; console.log((pass ? 'PASS ' : 'FAIL ') + k + ' — ' + ev); try { fs.writeFileSync(path.join(OUT, 'kship-probe.json'), JSON.stringify(doc, null, 2)); } catch (e) {} /* incremental: a killed run still leaves its verdicts on disk */ }
+const ONLY = (process.env.KSHIP_ONLY || '').split(',').map(x => x.trim()).filter(Boolean);
+const want = s => !ONLY.length || ONLY.includes(s);
+const touched = [];
+if (ONLY.length) { try { const prev = JSON.parse(fs.readFileSync(path.join(OUT, 'kship-probe.json'), 'utf8')); if (prev && prev.verdicts) { doc.verdicts = prev.verdicts; doc.metrics = prev.metrics || {}; } } catch (e) {} }
+function V(k, pass, ev) { doc.verdicts[k] = { pass: !!pass, evidence: String(ev) }; touched.push(k); console.log((pass ? 'PASS ' : 'FAIL ') + k + ' — ' + ev); try { fs.writeFileSync(path.join(OUT, 'kship-probe.json'), JSON.stringify(doc, null, 2)); } catch (e) {} /* incremental: a killed run still leaves its verdicts on disk */ }
 async function setupRetry(page, dist) { for (let i = 0; i < 3; i++) { try { await L.setup(page, PORT, dist); return; } catch (e) { await sleep(800); } } throw new Error('setup failed'); }
 async function state(page) { return page.evaluate(() => { const st = window.__spoolP2 && window.__spoolP2.state ? window.__spoolP2.state() : {}; return { phase: st.phase, greenAt: st.greenAt || 0 }; }).catch(() => ({})); }
 async function clickBtn(page) { await page.evaluate(() => { const b = document.getElementById('drag-btn'); if (b) b.click(); }).catch(() => {}); }
@@ -21,26 +25,29 @@ async function showDeck(page, mode) {
   /* The deck canvas pauses offscreen by design (its observer parks
      the loop), and the screen manager holds off screens transformed
      away — so a deck reading is only real once the canvas is
-     genuinely on screen. mode 'scroll': leave navigation alone (a
-     race started from the parked state goes fullscreen and frames
-     flow — the v9880 run-3 portrait path). mode 'deck': player-true
-     navigation — hub race door, then page DOWN through the pager
-     until the canvas page is forward and the unstaged clock (which
-     only advances inside drawScene) proves frames are flowing. */
+     genuinely on screen. Bring-up modes, each proven on its surface
+     across the v9880 probe runs (the FS/observer race under CPU
+     contention makes any single path flaky, so sections run
+     focused — see KSHIP_ONLY):
+       'scroll' — leave navigation alone; a race started from the
+                  parked state goes fullscreen and frames flow.
+       'door'   — hub race door + settle (landscape/TV/foul path).
+       'deck'   — door, then page DOWN through the pager, sampling
+                  the unstaged clock only while the canvas rect is
+                  actually inside the viewport (idle-deck sections:
+                  the pre-stage moment and the HUD heal). */
   if (mode === 'scroll') { await page.evaluate(() => { const d = document.getElementById('drag-body'); if (d) d.scrollIntoView({ block: 'start' }); }).catch(() => {}); await sleep(400); return unstagedAdv(page); }
   await page.evaluate(() => { const door = document.querySelector('[data-door="race"]'); if (door) door.click(); }).catch(() => {});
   await sleep(900);
-  if (await unstagedAdv(page, 1200)) return true;
-  /* Only page DOWN if the canvas still is not live — on landscape the
-     door alone suffices and paging would move the canvas AWAY (the
-     run-5 landscape failure: a portrait remedy misapplied). */
-  for (let i = 0; i < 8; i++) {
+  if (mode === 'door') return unstagedAdv(page, 1200);
+  for (let i = 0; i < 10; i++) {
+    const on = await page.evaluate(() => { const cv = document.querySelector('#drag-scene canvas'); if (!cv) return false; const r = cv.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; }).catch(() => false);
+    if (on && await unstagedAdv(page, 1000)) return true;
     const clicked = await page.evaluate(() => { const bs = [...document.querySelectorAll('button')]; const dn = bs.find(b => /DOWN/.test(b.textContent || '')); if (dn) { dn.click(); return true; } return false; }).catch(() => false);
     if (!clicked) break;
-    await sleep(500);
-    if (await unstagedAdv(page, 800)) return true;
+    await sleep(700);
   }
-  return false;
+  return unstagedAdv(page, 1000);
 }
 async function installRaceRig(page) {
   await page.evaluate(() => {
@@ -109,7 +116,8 @@ async function closePage(page) { try { await Promise.race([page.close(), sleep(5
   const server = await L.serve(PORT);
   const { browser } = await L.launchBrowser();
   /* ============ PHONE PORTRAIT — the certification surface ============ */
-  {
+  if (want('portrait')) {
+
     const page = await browser.newPage(); page.setDefaultTimeout(60000);
     await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2 });
     await setupRetry(page, '4'); await L.setPick(page, 'supra', 'z32');
@@ -159,7 +167,8 @@ async function closePage(page) { try { await Promise.race([page.close(), sleep(5
     await closePage(page);
   }
   /* ============ HUD corrupt-and-heal (fresh idle deck, on screen) ============ */
-  {
+  if (want('hud')) {
+
     const page = await browser.newPage(); page.setDefaultTimeout(60000);
     await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2 });
     await setupRetry(page, '4'); await L.setPick(page, 'supra', 'z32');
@@ -178,11 +187,12 @@ async function closePage(page) { try { await Promise.race([page.close(), sleep(5
     await closePage(page);
   }
   /* ============ FOUL: the red bulb ============ */
-  {
+  if (want('foul')) {
+
     const page = await browser.newPage(); page.setDefaultTimeout(60000);
     await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2 });
     await setupRetry(page, '4'); await L.setPick(page, 'supra', 'z32');
-    await showDeck(page, 'deck');
+    await showDeck(page, 'door');
     await clickBtn(page);
     let foul = false; const t0 = Date.now();
     while (Date.now() - t0 < 30000) {
@@ -200,11 +210,12 @@ async function closePage(page) { try { await Promise.race([page.close(), sleep(5
     await closePage(page);
   }
   /* ============ PHONE LANDSCAPE ============ */
-  {
+  if (want('landscape')) {
+
     const page = await browser.newPage(); page.setDefaultTimeout(60000);
     await page.setViewport({ width: 844, height: 390, deviceScaleFactor: 2 });
     await setupRetry(page, '4'); await L.setPick(page, 'supra', 'z32');
-    const flowing = await showDeck(page, 'deck');
+    const flowing = await showDeck(page, 'door');
     let pushed = null; const t0 = Date.now();
     while (Date.now() - t0 < 30000) { const kp = await page.evaluate(() => window.__kPre || null).catch(() => null); if (kp && kp.line && kp.z >= 1.30) { pushed = kp; break; } await sleep(200); }
     V('PRE-LAND deck push-in engages (06:51 surface)', !!pushed, 'frames flowing=' + flowing + '; ' + (pushed ? '__kPre.z=' + pushed.z : 'never engaged'));
@@ -221,11 +232,12 @@ async function closePage(page) { try { await Promise.race([page.close(), sleep(5
     await closePage(page);
   }
   /* ============ TV ============ */
-  {
+  if (want('tv')) {
+
     const page = await browser.newPage(); page.setDefaultTimeout(60000);
     await page.setViewport({ width: 1920, height: 1080, deviceScaleFactor: 1 });
     await setupRetry(page, '4'); await L.setPick(page, 'supra', 'z32');
-    await showDeck(page, 'deck');
+    await showDeck(page, 'door');
     await installRaceRig(page);
     await clickBtn(page);
     const done = await driveToDone(page, 6);
@@ -237,7 +249,8 @@ async function closePage(page) { try { await Promise.race([page.close(), sleep(5
     await closePage(page);
   }
   /* ============ ROSTER NUMBERS ============ */
-  {
+  if (want('num')) {
+
     const page = await browser.newPage(); page.setDefaultTimeout(60000);
     await page.setViewport({ width: 1280, height: 720, deviceScaleFactor: 1 });
     await setupRetry(page, '4'); await L.setPick(page, 'supra', 'z32');
@@ -256,8 +269,9 @@ async function closePage(page) { try { await Promise.race([page.close(), sleep(5
     await closePage(page);
   }
   fs.writeFileSync(path.join(OUT, 'kship-probe.json'), JSON.stringify(doc, null, 2));
-  const fails = Object.keys(doc.verdicts).filter(k => !doc.verdicts[k].pass);
-  console.log(fails.length ? 'PROBE FAILS: ' + fails.join(', ') : 'PROBE ALL PASS (' + Object.keys(doc.verdicts).length + ' verdicts)');
+  const fails = touched.filter(k => !doc.verdicts[k].pass);
+  const allFails = Object.keys(doc.verdicts).filter(k => !doc.verdicts[k].pass);
+  console.log(fails.length ? 'PROBE FAILS (this run): ' + fails.join(', ') : 'PROBE ALL PASS (this run: ' + touched.length + ' verdicts; record total ' + Object.keys(doc.verdicts).length + ', record fails: ' + (allFails.join(', ') || 'none') + ')');
   try { await Promise.race([browser.close(), sleep(5000)]); } catch (e) {}
   server.close();
   process.exit(fails.length ? 1 : 0);
