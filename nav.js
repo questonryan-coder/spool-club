@@ -49,7 +49,14 @@ pill.textContent="BACK";pill.setAttribute("aria-label","Back to previous screen"
 document.body.appendChild(pill);
 
 function cur(){return document.body.getAttribute("data-arcade-screen")||"home";}
-function sync(){var c=document.getElementById("nav-crumb");if(c)c.textContent=NAMES[cur()]||"DRAG STRIP — NIGHT";}
+function sync(){var c=document.getElementById("nav-crumb");if(c)c.textContent=NAMES[cur()]||"DRAG STRIP — NIGHT";
+ /* v9879 NAV LAW REMAINDER (owner Dec 20 00:38, SPEC.md NAVIGATION
+    LAW): sub-pages carry BACK only — MENU leaves every sub-page;
+    the menu is the hub PAGE, reached by backing out. MENU lives on
+    the hub alone. (v9873 removed the duplicated MENU pill the
+    TITLES screens built into themselves; this completes the law at
+    the chrome itself. The crumb stays: it is a title, not a door.) */
+ var mh=document.getElementById("nav-home");if(mh)mh.style.display=(cur()==="home")?"":"none";}
 sync();
 
 /* previous-screen stack: forward door taps push where you were;

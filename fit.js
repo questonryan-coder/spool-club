@@ -279,8 +279,9 @@ setInterval(function(){ var fx=document.getElementById("fs-exit"); if(fx) fx.sty
 /* ---- hub sizing: the hub panel is exactly one stage page tall ---- */
 function sizeHub(){
  var stg=document.getElementById("screen-stage"), hub=document.getElementById("hub-sec");
- if(stg&&hub&&stg.clientHeight>0) hub.style.height=stg.clientHeight+"px";
+ if(stg&&hub&&stg.clientHeight>0){ var hh=stg.clientHeight; if(window.innerWidth<=640) hh=Math.max(200,hh-64); hub.style.height=hh+"px"; } /* v9879: at phone widths the home pager docks across the bottom — the hub panel ends 64px early with the page window (screens.js), so hub content never runs under the dock */
  fitHub();
+ fillHubCards(); /* v9879: hub card fill refreshes with the hub (balance / rivalry may have moved) */
 }
 /* v9847 measured fit (the guarantee behind round 10): whatever the
    device, browser chrome or font scale, if the hub stack measures
@@ -292,6 +293,7 @@ function sizeHub(){
 function fitHub(){
  var hub=document.getElementById("hub-sec"), inn=hub?hub.querySelector(".hub-in"):null;
  if(!hub||!inn) return;
+ if(hub.clientHeight<=0) return; /* v9879: a hidden page measures 0 — never clear a fitted zoom on a zero-height measure. The screen-change observer fires before screens.js's debounced apply() shows the page; clearing here left the hub at zoom 1 on return, spilling the crew cards into the pager dock (probe-caught, run2/run3). */
  inn.style.zoom="";
  var H=hub.clientHeight, h=inn.scrollHeight, z=1;
  if(H>0&&h>H+2){ z=(H-4)/h; if(z<0.45)z=0.45; inn.style.zoom=z.toFixed(3); }
@@ -331,7 +333,7 @@ var lastScr=document.body.getAttribute("data-arcade-screen")||"home";
 new MutationObserver(function(){
  var now=document.body.getAttribute("data-arcade-screen")||"home";
  sizeHub();
- if(now==="home"&&lastScr!=="home"){ setTimeout(hubTop,60); }
+ if(now==="home"&&lastScr!=="home"){ setTimeout(hubTop,60); setTimeout(sizeHub,350); } /* v9879: refit once the debounced apply() has actually shown the page */
  lastScr=now;
 }).observe(document.body,{attributes:true,attributeFilter:["data-arcade-screen"]});
 document.addEventListener("click",function(e){
@@ -420,6 +422,115 @@ st12.textContent=[
 "@media(orientation:landscape) and (max-height:520px){.screen-page[data-page-screen=\"pink\"] .sec,.screen-page[data-page-screen=\"shop\"] .sec{margin-right:-68px}}"
 ].join("\n");
 document.head.appendChild(st12);
+
+/* ---- round 14 (v9879, CONSOLIDATION component 2): HUB CARD FILL
+   (owner Dec 20 00:37: "See all the wasted space in this screen!";
+   SPEC.md HUB / BEAT THE CREW CARD FIX). The five crew cards were
+   a portrait + a name over ~60% empty black. Now each card carries
+   its own associated content only: full-height portrait, name +
+   title, their machine (driver-bible signature — small side view +
+   full Spool Club name), the machine's best ET from the physics
+   solver, the player's head-to-head record against that driver
+   (cycles rivalry store; an honest FIRST RACE PENDING until a race
+   exists), and a RACE button that obeys the AFFORDABILITY BUTTON
+   LAW (loud pink when the bracket can be entered — STORE free or
+   balance >= the 10-coin entry — muted with the price when not).
+   Queston's founder card carries his signature machine and the
+   STANDARD RUN button (his delegated click already routes it).
+   Data is read live (bible + physics + saves) and refreshed when
+   the hub is shown; nothing is hard-coded but the fallback titles. ---- */
+var css14=[
+".hub-cc>img{width:100px;height:auto!important;min-height:122px;align-self:stretch}",
+".hub-cc .hub-cm{display:flex;align-items:center;gap:7px;margin-top:5px;min-width:0}",
+".hub-cc .hub-cm img{width:54px;height:27px!important;object-fit:contain;object-position:center;background:rgba(120,160,255,.07);border-radius:5px;flex:none}", /* v9879: the !important is load-bearing — the older .hub-cc img{height:91px/64px!important} portrait/landscape rules (fit round ~12) match the machine thumbnail too and stretched its box to portrait height (caps-caught: cm row 91px tall, car lost in a dark box) */
+".hub-cc .hub-cname{display:block;font-size:11px;font-weight:800;color:#dbe7ff;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3;flex:none}",
+".hub-cc-name>*{flex:none}", /* v9879: the name column is a flex column — without this its rows compress when the fill outgrows the portrait's height, and the machine name line was crushed to ~5px (caps-caught). Rows keep natural height; the card grows. */
+".hub-cc .hub-meta{display:flex;gap:10px;margin-top:3px;flex-wrap:wrap}",
+".hub-cc .hub-meta span{display:block;font-size:10px;font-weight:800;color:#9fb0c3;letter-spacing:.04em}",
+".hub-cc .hub-meta .hub-et{color:#ffd23f}",
+".hub-cc .hub-race{margin-top:7px;align-self:flex-start;min-height:36px;padding:6px 16px;border-radius:999px;border:2px solid #ff8fd2;background:linear-gradient(180deg,#ff5fc8,#e0218a);color:#fff;font-weight:900;font-size:12.5px;letter-spacing:.05em;cursor:pointer;touch-action:manipulation}",
+".hub-cc .hub-race.off{background:linear-gradient(180deg,#39424f,#232a36);border-color:#4a5568;color:#8fa1b5}",
+"@media(max-width:640px){.hub-cc>img{width:92px;min-height:122px}}",
+"@media(orientation:landscape) and (max-height:520px){.hub-cc>img{width:84px;min-height:90px}.hub-cc .hub-race{min-height:32px;padding:4px 13px;font-size:11.5px;margin-top:5px}.hub-cc .hub-cm{margin-top:3px}.hub-cc .hub-cm img{width:46px;height:23px!important}.hub-crew-cards{display:grid;grid-template-columns:1fr 1fr;gap:4px}.hub-cc.hub-founder{grid-column:1/-1}.hub-cc .hub-cname{font-size:9px}}" /* v9879: short-landscape crew goes two-across (founder spans the row) — the filled cards outgrew the one-column stack (1028px vs the 637px baseline; the fitted zoom floor sliced the hub). Two-across restores a full-frame hub at a readable zoom. */
+].join("\n");
+var st14=document.createElement("style");st14.id="fit-css-14";st14.textContent=css14;document.head.appendChild(st14);
+/* ---- round 15 (v9879, CONSOLIDATION component 5): RACE HUD BAR
+   SIZE. In the compact short-landscape regime racefs caps the dash
+   at min(352px,42vw); its fixed instruments leave the status column
+   only ~59px, so even the shortened status copy cannot fit. This
+   later sheet lets that one dash size to its content instead,
+   capped at 94vw and re-centered; fitGap() remains the guard for
+   narrower/portrait regimes. ---- */
+var css15=[
+"@media(orientation:landscape) and (max-height:560px){body.race-fs #drag-body>#drag-dash{width:auto!important;max-width:94vw!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important}}"
+].join("\n");
+var st15=document.createElement("style");st15.id="fit-css-15";st15.textContent=css15;document.head.appendChild(st15);
+var HUB_CAST=[
+ {card:0,id:"nealon",name:"NEALON"},
+ {card:1,id:"mia",name:"MIA"},
+ {card:2,id:"dex",name:"DEX"},
+ {card:3,id:"ricky",name:"RICKY"},
+ {card:4,id:"queston",name:"QUESTON"}
+];
+function hubCarById(id){
+ /* cars.js declares CARS/MONSTERS as top-level consts — global
+    bindings, NOT window properties; read them bare, guarded. */
+ var all=((typeof CARS!=="undefined")?CARS:[]).concat((typeof MONSTERS!=="undefined")?MONSTERS:[]);
+ for(var i=0;i<all.length;i++) if(all[i]&&all[i].id===id) return all[i];
+ return null;
+}
+function hubH2H(name){
+ try{
+  var S=JSON.parse(localStorage.getItem("spoolclub_cycles_v1")||"{}");
+  var rec=S.rivalry||{}, keys=Object.keys(rec), want=name.toUpperCase();
+  for(var i=0;i<keys.length;i++){ var k=keys[i].toUpperCase();
+   if(k===want||k.indexOf(want)===0){ var r=rec[keys[i]]; return "YOU "+(r.w|0)+"W – "+(r.l|0)+"L"; } }
+ }catch(e){}
+ return "FIRST RACE PENDING";
+}
+var hubFillSig="";
+function fillHubCards(){
+ var wrap=document.getElementById("hub-crew"); if(!wrap) return;
+ var cards=wrap.querySelectorAll(".hub-cc"); if(cards.length<5) return;
+ var bal=0; try{ bal=window.__spoolCoins?window.__spoolCoins.bal():0; }catch(e){}
+ var storeMode=!!window.SPOOL_STORE;
+ var sig=bal+"|"+(storeMode?1:0)+"|";
+ try{ sig+=(localStorage.getItem("spoolclub_cycles_v1")||"").length; }catch(e){}
+ if(sig===hubFillSig&&cards[0].querySelector(".hub-race")) return;
+ hubFillSig=sig;
+ var cast={};
+ try{ (window.SPOOL_DRIVERS&&window.SPOOL_DRIVERS.cast||[]).forEach(function(c){ cast[c.id]=c; }); }catch(e){}
+ HUB_CAST.forEach(function(hc,ix){
+  var card=cards[ix]; if(!card) return;
+  var host=card.querySelector(".hub-cc-name"); if(!host) return;
+  var old=host.querySelector(".hub-fill"); if(old) old.remove();
+  var fill=document.createElement("div"); fill.className="hub-fill";
+  var c=cast[hc.id], car=null, etTxt="";
+  if(c&&c.signature_vehicles&&c.signature_vehicles.length){
+   var vid=c.signature_vehicles[c.signature_vehicles.length-1].vehicle_id;
+   car=hubCarById(vid);
+  }
+  if(car){
+   var cm=document.createElement("div"); cm.className="hub-cm";
+   cm.innerHTML='<img src="art/side/'+car.id+'.webp" alt="" loading="lazy"><span class="hub-cname"></span>';
+   cm.querySelector(".hub-cname").textContent="Spool Club "+(car.name||car.id);
+   fill.appendChild(cm);
+   try{ var m=window.__spoolPhys&&window.__spoolPhys.machine(car.zero,car.top,car); if(m&&m.et) etTxt="⏱ BEST ET "+m.et.toFixed(2)+"s"; }catch(e){}
+   if(!etTxt&&car.trap) etTxt="💨 "+car.trap+" MPH TRAP";
+  }
+  var meta=document.createElement("div"); meta.className="hub-meta";
+  var et=document.createElement("span"); et.className="hub-et"; et.textContent=etTxt||"⏱ ET —";
+  var h2=document.createElement("span"); h2.textContent=hc.id==="queston"?"THE STANDARD — BEAT HIS TIME":("⚔ "+hubH2H(hc.name));
+  meta.appendChild(et); meta.appendChild(h2); fill.appendChild(meta);
+  var btn=document.createElement("button"); btn.type="button"; btn.className="hub-race";
+  if(hc.id==="queston"){ btn.textContent="STANDARD RUN ▸"; }
+  else if(storeMode||bal>=10){ btn.textContent="RACE ▸"; }
+  else { btn.textContent="RACE · 10 COINS"; btn.classList.add("off"); }
+  fill.appendChild(btn);
+  host.appendChild(fill);
+ });
+ fitHub();
+}
 
 window.__spoolFit={version:9847,hubTop:hubTop};
 })();

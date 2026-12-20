@@ -5,7 +5,21 @@
    keys, wheel, swipe) — never a scrollbar, never clipped/unreachable
    (the v6525 pagination failure). Locked parts untouched: race, exhaust,
    wheels, logo, six doors, four buttons, attract. Race-live/fs/result
-   clears the track transform so position:fixed race-card stays viewport. */
+   clears the track transform so position:fixed race-card stays viewport.
+   v9879 CONSOLIDATION (component 1, PLANNED PAGES): measure() no longer
+   slices the track at blind viewport-height multiples — the system that
+   cut the Crew Bracket card mid-sentence, shattered the Prize Counter
+   into 6/11 pages and ended pages in void (owner exhibits, Dec 20
+   03:49-04:03 MST). Pages are PACKED FROM CONTENT BLOCKS (cards,
+   shelves, rows, notes); grid/flex rows merge into one block; headings
+   glue to the block they name; a break may only fall BETWEEN blocks;
+   the last page is rebalanced so no page ends in void; a >641px gutter
+   is reserved while a screen has pages so the pager never covers
+   content. ONE exception, named honestly: a single composed surface
+   taller than the stage that cannot decompose into blocks (the race
+   grid) pages INTERNALLY at its own offsets — never shared with other
+   content. Shell, stage construction, pager unit and every trigger
+   below are the v7293-v9867 system, unchanged. */
 (function(){"use strict";
 var wrap=document.querySelector(".wrap");if(!wrap)return;
 var css=document.createElement("style");css.textContent=
@@ -24,7 +38,11 @@ var css=document.createElement("style");css.textContent=
 ".page-track{transition:transform .35s ease;will-change:transform}"+
 "body.race-fs .page-track,body.race-live .page-track{transform:none!important;will-change:auto!important}"+ /* v7533 will-change:transform made track the containing block for fixed race-card: card sat at wrap padding x=10, EXIT/Lane2/dash clipped right edge on phone */
 "@media(prefers-reduced-motion:reduce){.page-track{transition:none}}"+
-".screen-page .sec{min-height:100%;margin-top:0;padding-top:14px;box-sizing:border-box}"+
+".screen-page .sec{min-height:0;margin-top:0;padding-top:14px;box-sizing:border-box}"+ /* v9879: secs size to content — min-height:100% manufactured void inside sections */
+"@media(max-width:640px){.screen-page[data-page-screen=\"home\"]{height:calc(100% - 64px)}}"+ /* v9879: on the hub's screen the pager docks across the bottom — the home page's visible window ends 64px early so translated content can never bleed under the dock (fit.js sizeHub sizes the hub to match) */
+".screen-page .sec,.screen-page .mini{content-visibility:visible}"+ /* v9879: block geometry must be real, not contain-intrinsic estimates */
+".screen-page .sec{margin-right:0!important}"+ /* v9879: the v9870 frame-fill reclaim (fit.js: pink/shop secs at margin-right:-62/-68px) slid card ground under the pager — the owner exhibits show it eating ledger values and card names. With a real gutter the reclaim stands down: the pager never covers content, any width, either orientation. */
+"@media(min-width:641px){.screen-page.pg-on{padding-right:86px;box-sizing:border-box}}"+ /* v9879: pager gutter at desktop/TV/landscape widths too — the landscape exhibits had NO gutter and the pager ate content */
 ".screen-page .screen-bar{position:static!important}"+
 "#page-pager{position:fixed;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:9600;display:flex;flex-direction:column;align-items:stretch;width:68px;border-radius:16px;overflow:hidden;border:2px solid rgba(245,184,65,.55);box-shadow:0 6px 18px rgba(0,0,0,.6)}"+
 "#page-pager[hidden]{display:none!important}"+
@@ -68,13 +86,127 @@ var upBtn=pager.querySelector("#page-up"),downBtn=pager.querySelector("#page-dow
 
 function cur(){return document.body.getAttribute("data-arcade-screen")||"home";}
 function racing(){var c=document.body.classList;return c.contains("race-live")||c.contains("race-fs")||c.contains("attract-on");}
+/* ---- v9879 PLANNED PAGES: block collection ----------------------
+   A block is the smallest surface that must never be split: a card,
+   a shelf, a bay, a note, a row. Flow containers (known ids + the
+   prize case + mini-grids + the gallery) recurse so their children
+   become blocks; transparent wrappers (plain divs that only group
+   blocks) recurse too; headings and the twin-strip GLUE to the block
+   they name; the hub stays whole (fit.js sizes it to the stage). */
+var FLOW_IDS={"prize-counter":1,"ps-card":1,"cy-card":1,"garage":1,"vault":1,"clubhouse-store":1,"crew":1,"sets":1,"trophies":1};
+var CARD_SEL=".card,.mini,.pc-top,.pc-shelf,.pc-counter-line,.ps-stage,.hub-cc,.sg-row";
+function isCard(el){ try{ return !!(el.matches&&el.matches(CARD_SEL)); }catch(e){ return false; } }
+function isFlow(el){
+ if(el.id&&FLOW_IDS[el.id]) return true;
+ if(el.classList&&(el.classList.contains("pc-case")||el.classList.contains("mini-grid")||el.classList.contains("beats"))) return true;
+ return false;
+}
+function isTransparent(el){
+ if(isCard(el)||isFlow(el)) return false;
+ var kids=el.children; if(!kids||!kids.length) return false;
+ for(var i=0;i<kids.length;i++){ var k=kids[i];
+  if(isFlow(k)||isCard(k)||isTransparent(k)) return true; }
+ return false;
+}
+function collect(track){
+ var out=[];
+ (function walk(el){
+  var kids=el.children;
+  for(var i=0;i<kids.length;i++){ var k=kids[i];
+   if(k.classList&&k.classList.contains("screen-bar")){ out.push({el:k,glue:true}); continue; }
+   if(k.tagName==="H2"||k.id==="twin-strip"||(k.classList&&(k.classList.contains("ps-h")||k.classList.contains("bay-h")))){ out.push({el:k,glue:true}); continue; }
+   if(k.id==="hub-sec"){ out.push({el:k,glue:false}); continue; }
+   if(isFlow(k)||isTransparent(k)){ walk(k); continue; }
+   out.push({el:k,glue:false});
+  }
+ })(track);
+ return out;
+}
+function topOf(el,track){ var t=0,n=el; while(n&&n!==track&&n!==stage){ t+=n.offsetTop||0; n=n.offsetParent; } return t; }
 function measure(p){
- var h=stage.clientHeight||1;
- var bottom=0;for(var i=0;i<p.track.children.length;i++){var c=p.track.children[i];bottom=Math.max(bottom,c.offsetTop+c.offsetHeight);}
- var content=Math.min(p.track.scrollHeight,bottom>0?bottom:p.track.scrollHeight);
- p.content=content; p.count=Math.max(1,Math.ceil(content/h-0.02)); /* v7221 never flip past real content into a blank screen */
+ var H=stage.clientHeight||1;
+ if(window.innerWidth<=640&&p.page&&p.page.getAttribute("data-page-screen")==="home") H=Math.max(200,H-64); /* v9879: on the hub's own screen at phone widths the pager DOCKS across the bottom (fit css6) — page windows end 64px early so no block or oversize span ever runs under the dock (probe-caught on the race-card spans, run4) */
+ p.H=H;
+ var raw=collect(p.track), bs=[];
+ raw.forEach(function(b){
+  var h=b.el.offsetHeight||0; if(h<=0) return;
+  var t=topOf(b.el,p.track);
+  bs.push({el:b.el,glue:!!b.glue,top:t,bottom:t+h,h:h});
+ });
+ /* merge blocks whose vertical ranges overlap (grid/flex rows are
+    one visual unit — a break may not fall between row neighbours) */
+ var merged=[];
+ bs.forEach(function(b){
+  var last=merged[merged.length-1];
+  if(last&&b.top<last.bottom-2){ last.bottom=Math.max(last.bottom,b.bottom); last.h=last.bottom-last.top; last.els.push(b.el); }
+  else merged.push({top:b.top,bottom:b.bottom,h:b.h,els:[b.el],glue:b.glue});
+ });
+ /* hairline blocks (<=4px dividers/spacers) fold into a neighbour —
+    they name nothing and fill nothing; left alone, one landing at a
+    boundary became a 2px page of its own (probe-caught, clubhouse) */
+ for(var hi=merged.length-1;hi>=0;hi--){ if(merged[hi].h<=4&&merged.length>1){ var ht=merged[hi-1]||merged[hi+1]; if(merged[hi-1]){ ht.bottom=Math.max(ht.bottom,merged[hi].bottom); ht.h=ht.bottom-ht.top; } else { ht.top=Math.min(ht.top,merged[hi].top); ht.h=ht.bottom-ht.top; } merged.splice(hi,1); } }
+ p.blocks=merged;
+ p.content=merged.length?merged[merged.length-1].bottom:0;
+ /* ---- pack: breaks only between blocks ---- */
+ var plan=[], page=null, pending=[];
+ function startPage(off,items){ var pg={off:Math.max(0,off),items:items||[],fill:0,oversize:false}; plan.push(pg); return pg; }
+ function closePage(){ if(page){ if(page.items.length){ page.fill=page.items[page.items.length-1].bottom-page.off; } else { var ix=plan.indexOf(page); if(ix>=0) plan.splice(ix,1); } } page=null; } /* v9879: a page whose items were all carried away as glue is REMOVED, never shipped as a blank page */
+ merged.forEach(function(b){
+  if(b.els&&b.els[0]&&b.els[0].id==="hub-sec"){ /* the hub is exactly one page by design, never spanned */
+   closePage(); var hp=startPage(b.top,[b]); hp.fill=b.h; pending=[]; page=null; return; }
+  if(b.h>H-44){ /* oversize single surface: internal spans, never shared */
+   if(page){ var cg=[]; while(page.items.length&&page.items[page.items.length-1].glue) cg.unshift(page.items.pop()); if(cg.length) pending=cg; }
+   closePage();
+   var o=(pending.length?pending[0].top:b.top), first=true;
+   while(true){
+    var pg=startPage(o,first?(pending.concat([b])):[b]); pg.oversize=true;
+    pg.fill=Math.min(H,b.bottom-o);
+    if(o+H>=b.bottom-2) break;
+    if(b.bottom-(o+H)<=14){ pg.fill=b.bottom-o; break; } /* v9879: a <=14px tail never becomes its own page — the span stretches to the block's end (the tail is a border/padding sliver; a page turn for 11px of border is the void-page defect in a wig, caps-caught on the landscape showroom) */
+    o+=H-6; first=false;
+   }
+   pending=[]; page=null;
+   return;
+  }
+  if(!page){ page=startPage((pending.length?pending[0].top:b.top),pending.slice()); pending=[]; }
+  if(b.bottom-page.off>H-2&&page.items.length){
+   var carried=[];
+   while(page.items.length&&page.items[page.items.length-1].glue) carried.unshift(page.items.pop());
+   closePage();
+   if(carried.length&&carried.reduce(function(s,g){return s+g.h;},0)<=44) pending=carried;
+   page=startPage((pending.length?pending[0].top:b.top),pending.slice()); pending=[];
+  }
+  page.items.push(b);
+ });
+ closePage();
+ if(!plan.length) plan.push({off:0,items:[],fill:0,oversize:false});
+ /* ---- rebalance: no page ends in void ---- */
+ /* a lone final block may ride the unused tail of an oversize span
+    when it fits WHOLE inside that span's window (it is placed, not
+    sliced — the span's own content ends above it) */
+ if(plan.length>=2){
+  var l0=plan[plan.length-1], p0=plan[plan.length-2];
+  if(p0.oversize&&!l0.oversize&&l0.items.length===1&&!l0.items[0].glue){
+   var fb=l0.items[0];
+   if(fb.bottom-p0.off<=H-2){ p0.items.push(fb); p0.fill=fb.bottom-p0.off; plan.pop(); }
+  }
+ }
+ for(var r=0;r<3;r++){
+  if(plan.length<2) break;
+  var last=plan[plan.length-1], prev=plan[plan.length-2];
+  if(last.oversize||prev.oversize) break;
+  if(last.fill>=H*0.45) break;
+  if(prev.items.length<2) break;
+  var mv=prev.items[prev.items.length-1]; if(mv.glue) break;
+  var lastBottom=last.off+last.fill;
+  if(lastBottom-mv.top>H-2) break;
+  prev.items.pop(); prev.fill=prev.items.length?prev.items[prev.items.length-1].bottom-prev.off:0;
+  last.items.unshift(mv); last.off=mv.top; last.fill=lastBottom-last.off;
+ }
+ p.plan=plan; p.count=plan.length;
  if(p.index>p.count-1)p.index=p.count-1;
  if(p.index<0)p.index=0;
+ p.shift=0;
 }
 function apply(){
  adopt();
@@ -83,8 +215,10 @@ function apply(){
   var p=pages[n],on=n===name;
   p.page.hidden=!on;
   if(on){
+   p.page.classList.toggle("pg-on",p.count>1); /* v9879: gutter state from the previous measure; this measure re-runs under it if it just appeared (converges in one extra pass) */
    measure(p);
-   var off=p.index*stage.clientHeight+(p.shift||0); p.track.style.transform=(racing()||off===0)?"none":"translateY("+(-off)+"px)";
+   var pg=p.plan&&p.plan[p.index]; var off=pg?pg.off:0; p.track.style.transform=(racing()||off===0)?"none":"translateY("+(-off)+"px)";
+   if(pg){ var cb=Math.max(0,(p.H||stage.clientHeight||0)-pg.fill); p.page.style.clipPath=cb>2?("inset(0 0 "+cb+"px 0)"):""; } /* v9879: clip the page at its planned fill — the next block never peeks into the window's bottom band (the Prize Counter shelf label bled 30px into page 1, caps-caught). Full pages (fill=H, incl. every race span) get NO clip-path: a clip would trap the position:fixed race card. */
   }
  });
  var p=pages[name];
@@ -143,14 +277,14 @@ Element.prototype.scrollIntoView=function(opts){
  var p=pages[cur()];
  if(p&&p.track.contains(this)){
   apply();measure(p);
-  var h=stage.clientHeight||1,top=0,n=this;
+  var top=0,n=this;
   while(n&&n!==p.track&&n!==stage){top+=n.offsetTop||0;n=n.offsetParent;}
-  p.index=Math.min(p.count-1,Math.max(0,Math.floor(top/h)));
-  /* v7293 center the target in its page so a card taller than the
-     remaining page space (360 showroom) lands whole, not split */
-  var th=this.offsetHeight||0, want=top-Math.max(0,(h-th)/2);
-  var maxOff=Math.max(0,(p.content||0)-h);
-  p.shift=Math.max(0,Math.min(h*0.92,Math.min(want,maxOff)-p.index*h));
+  /* v9879: the target lands on its PLANNED page — the page whose
+     offset most recently passed the target's top. The v7293
+     centering shift is retired: planned pages put a whole card on
+     its own page by construction, no shift required. */
+  var idx=0; for(var i=0;i<p.plan.length;i++){ if(top>=p.plan[i].off-2) idx=i; }
+  p.index=idx;
   apply();return;
  }
  if(this.id==="global-back"||this.id==="page-pager"||this.id==="cab-panel"||this.id==="arcade-nav")return; /* v8685 fixed chrome: already in viewport, native scroll would shove the shell */
@@ -189,5 +323,15 @@ new MutationObserver(soonContent).observe(stage,{childList:true,subtree:true});
 addEventListener("resize",soon);
 addEventListener("orientationchange",function(){setTimeout(apply,120);});
 apply();setTimeout(apply,300);setTimeout(apply,1200);
-window.__spoolPages={flip:flip,apply:apply,state:function(){var p=pages[cur()];return p?{screen:cur(),page:p.index+1,pages:p.count}:null;}};
+window.__spoolPages={flip:flip,apply:apply,state:function(){var p=pages[cur()];return p?{screen:cur(),page:p.index+1,pages:p.count}:null;},
+/* v9879 probe surface: the current screen's page plan, for the
+   seam-law gate (no block crosses a page boundary; oversize spans
+   are flagged, never mixed with other content) */
+plan:function(){var p=pages[cur()];if(!p||!p.plan)return null;
+ function tagOf(b){ if(!b.els) return ""; return b.els.map(function(e){
+   return (e.tagName||"").toLowerCase()+(e.id?"#"+e.id:"")+((e.className&&typeof e.className==="string")?"."+e.className.split(" ")[0]:"");
+  }).join("+"); }
+ return {screen:cur(),H:p.H,count:p.count,content:p.content,
+  pages:p.plan.map(function(pg){ return {off:pg.off,fill:pg.fill,oversize:!!pg.oversize,
+    blocks:pg.items.map(function(b){ return {top:b.top,bottom:b.bottom,h:b.h,glue:!!b.glue,tag:tagOf(b)}; })}; })}; }};
 })();
