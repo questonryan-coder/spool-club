@@ -24,7 +24,7 @@ function silenced(){ return musicMuted||globalMuted(); }
 var ctx=null, master=null, musicGain=null, unlocked=false, playing=false;
 var schedTimer=0, step=0, nextTime=0;
 var BPM=132, STEP_DUR=60/BPM/4;           // 16th notes
-var MUSIC_VOL=0.22, DUCK_VOL=0.06;       // balanced under engine (~0.05-0.10 + noise)
+var MUSIC_VOL=0.30, DUCK_VOL=0.08;       // v9867 rider (a): raised with the engine's new staging (engine nominal ~0.13-0.29 since v9867; was balanced under the old ~0.05-0.10 engine). Duck ratio preserved.
 var duckUntil=0;
 
 // Original progression: Am – F – C – G, one bar each, synthwave drive.

@@ -680,7 +680,23 @@ function drawStrip(W,H,land,scroll,roadTop,roadBot){
   var ag=ctx.createLinearGradient(0,roadTop,0,roadBot+H*0.04);
   ag.addColorStop(0,"#232b3d");ag.addColorStop(.45,"#141a28");ag.addColorStop(1,"#070a12");
   ctx.fillStyle=ag;ctx.fillRect(0,roadTop,W,roadBot-roadTop+H*0.05);
-  ctx.fillStyle="#39445c";ctx.fillRect(0,roadTop,W,Math.max(10,H*0.018));
+  /* v9867 ATTRACT PARITY — the femto wall + the cast crowd (design
+     record: marketing/proof-v9867/BUILD-REPORT.md). The flat #39445c
+     band that stood at this line is retired: attract's strip now
+     carries the race view's wall construction at the far plane
+     (22.1 px/m — anchored by this function's own 22 px foreground
+     cone = 0.71 m at the 1.4x plane, so the wall stands 1.01 m =
+     22.3 px) and the same 7 cast mattes the race view uses, baked
+     once per size bucket into a two-row tile, seeded, scrolled at
+     the backdrop plate's own 0.06x parallax, bottoms tucked behind
+     the wall. Keeper + gorilla stay out (v9862 law). The crowd here
+     is STATIC by design — the race crowd's reaction layer answers
+     race factors, and attract has no race. NAMED RESIDUALS: the
+     backdrop stays a photographic plate (the race view's baked
+     skyline is a different construction); distance markers,
+     scoreboards, the water box and dial boards are NOT ported. */
+  drawStripCrowd(W,H,roadTop,scroll);
+  drawStripWall(W,H,roadTop);
   ctx.fillStyle="rgba(255,46,166,.55)";ctx.fillRect(0,roadTop,W,3);
   ctx.fillStyle="rgba(55,200,255,.35)";ctx.fillRect(0,roadTop+Math.max(10,H*0.018)-3,W,3);
   /* wet neon reflection columns, mid parallax */
@@ -704,6 +720,95 @@ function drawStrip(W,H,land,scroll,roadTop,roadBot){
     for(var px=-off;px<W+92;px+=92)ctx.fillRect(px,nearBase+12,7,26);
     for(var cx2=-((scroll*1.4+46)%184);cx2<W+184;cx2+=184) drawStripCone(cx2,nearBase+38,22); /* v9858: real cone art (was flat triangles) — same scroll, spacing and footprint height */ }
   return {farBase:farBase,nearBase:nearBase};
+}
+/* v9867: the femto wall for attract's strip — the race view's
+   _bakeWallTile construction (index.html) re-derived at attract's
+   far plane, 22.1 px/m: board zone the top 24.75% of the 1.01 m
+   (0.25 m of boards over 0.76 m of concrete), weather streaks and
+   grime seeded like the original (seed 9861), panel seams at the
+   thirds, the formwork seam at 62% of the concrete with the pink
+   neon riding it, the coping light line on top, base shadow at the
+   foot. Baked once per (width-bucket, wall-height) into a 160 px
+   tile and blitted — never painted per frame. */
+function drawStripWall(W,H,roadTop){
+  var ppm=22.1, wallH=Math.max(8,Math.round(1.01*ppm));
+  var bk=Math.round(W/160)+":"+wallH;
+  if(!drawStrip._wall||drawStrip._wall.bk!==bk){
+    var tile=document.createElement("canvas"); tile.width=160; tile.height=wallH;
+    var t=tile.getContext("2d");
+    var bz=wallH*0.2475;
+    var bg=t.createLinearGradient(0,0,0,bz);
+    bg.addColorStop(0,"#141a26"); bg.addColorStop(0.55,"#1b2334"); bg.addColorStop(1,"#232f47");
+    t.fillStyle=bg; t.fillRect(0,0,160,bz);
+    t.fillStyle="rgba(255,255,255,0.05)"; t.fillRect(0,0,160,1);
+    t.fillStyle="rgba(255,46,166,.16)"; t.fillRect(0,Math.max(0,bz-1.5),160,1.5);
+    var cg=t.createLinearGradient(0,bz,0,wallH);
+    cg.addColorStop(0,"#8b95a5"); cg.addColorStop(0.06,"#79838f"); cg.addColorStop(0.55,"#4a5261"); cg.addColorStop(1,"#2c333f");
+    t.fillStyle=cg; t.fillRect(0,bz,160,wallH-bz);
+    var seed=9861;
+    var rnd=function(){ seed=(seed*1103515245+12345)&0x7fffffff; return seed/0x7fffffff; };
+    for(var i=0;i<26;i++){ var sx=rnd()*160, sy=bz+rnd()*(wallH-bz), sl=(0.25+rnd()*0.6)*(wallH-bz);
+      t.fillStyle="rgba(16,20,28,"+(0.05+rnd()*0.10).toFixed(3)+")";
+      t.fillRect(sx,sy,0.8+rnd()*1.6,sl); }
+    for(var j=0;j<9;j++){ var gx2=rnd()*160; t.fillStyle="rgba(228,236,246,"+(0.03+rnd()*0.05).toFixed(3)+")"; t.fillRect(gx2,bz+rnd()*(wallH-bz)*0.5,0.7,(wallH-bz)*0.4); }
+    t.fillStyle="rgba(10,13,18,0.5)"; t.fillRect(53,bz,1.1,wallH-bz); t.fillRect(107,bz,1.1,wallH-bz);
+    t.fillStyle="rgba(230,238,248,0.10)"; t.fillRect(54.1,bz,0.6,wallH-bz); t.fillRect(108.1,bz,0.6,wallH-bz);
+    var jy=bz+(wallH-bz)*0.62;
+    t.fillStyle="rgba(12,15,20,0.55)"; t.fillRect(0,jy-0.75,160,1.5);
+    t.fillStyle="rgba(255,46,166,.9)"; t.fillRect(0,jy-0.5,160,1);
+    t.fillStyle="rgba(225,238,255,.75)"; t.fillRect(0,0,160,1);
+    t.fillStyle="rgba(0,0,0,.42)"; t.fillRect(0,wallH-2.5,160,2.5);
+    t.fillStyle="rgba(0,0,0,.20)"; t.fillRect(0,wallH-4.5,160,2);
+    drawStrip._wall={bk:bk,tile:tile};
+  }
+  var tile=drawStrip._wall.tile;
+  for(var x=0;x<W;x+=160) ctx.drawImage(tile,x,roadTop);
+}
+/* v9867: the cast crowd for attract's strip — the race view's 7
+   mattes (art/crew-crowd/*-full.webp, the v9862 set) at their true
+   statures on the same 22.1 px/m far plane, two rows deep (back row
+   at 0.82 scale on the bleacher step), baked once per size bucket
+   into a 768 px tile with a seeded shuffle (seed 9867) and the
+   same-name adjacency suppressed, then scrolled at the backdrop
+   plate's 0.06x parallax. Until every matte has loaded the strip
+   simply has no crowd yet — no placeholder is ever painted. */
+function drawStripCrowd(W,H,roadTop,scroll){
+  var ppm=22.1, wallH=1.01*ppm;
+  var CAST=[["queston",1.88],["nealon",1.83],["ricky",1.80],["zeke",1.78],["dex",1.76],["mia",1.68],["k",1.52]];
+  var TW=768, bk2=TW+"x"+Math.round(wallH*10);
+  if(!drawStrip._crowd||drawStrip._crowd.bk!==bk2){
+    var figs=[], ready=true;
+    for(var i=0;i<CAST.length;i++){ var src="art/crew-crowd/"+CAST[i][0]+"-full.webp?v=9862";
+      if(!imgCache[src]){ var nim=new Image(); nim.src=src; imgCache[src]=nim; }
+      var im=imgCache[src];
+      if(!im.complete||!im.naturalWidth) ready=false; else figs.push({im:im,h:CAST[i][1],name:CAST[i][0]}); }
+    if(!ready){ drawStrip._crowd={bk:"pending"}; return; }
+    var rowH=1.88*ppm, tileH=Math.ceil(rowH+wallH+rowH*0.45);
+    var tile=document.createElement("canvas"); tile.width=TW; tile.height=tileH;
+    var t=tile.getContext("2d");
+    var seed=9867; var rnd=function(){ seed=(seed*1103515245+12345)&0x7fffffff; return seed/0x7fffffff; };
+    var order=figs.slice();
+    for(var s=order.length-1;s>0;s--){ var j2=Math.floor(rnd()*(s+1)); var tmp=order[s]; order[s]=order[j2]; order[j2]=tmp; }
+    var placeRow=function(list,baseY,scale){
+      var x=-10+rnd()*14, prev="";
+      for(var n=0;n<list.length*3 && x<TW+40;n++){
+        var f=list[n%list.length];
+        if(f.name===prev){ continue; }
+        prev=f.name;
+        var fh=f.h*ppm*scale, fw=fh*f.im.naturalWidth/f.im.naturalHeight;
+        t.drawImage(f.im,x,baseY-fh,fw,fh);
+        x+=fw*(0.72+rnd()*0.5);
+      }
+    };
+    placeRow(order,tileH-rowH*0.45,0.82);        /* back row, on the step */
+    placeRow(order.slice(3).concat(order.slice(0,3)),tileH-2,1.0); /* front row, feet tucked behind the wall */
+    drawStrip._crowd={bk:bk2,tile:tile};
+  }
+  if(!drawStrip._crowd.tile) return;
+  var tile=drawStrip._crowd.tile;
+  var off=REDUCED?0:((scroll*0.06)%TW); if(off<0)off+=TW;
+  var y0=roadTop+wallH-tile.height;
+  for(var x2=-off;x2<W;x2+=TW) ctx.drawImage(tile,x2,y0);
 }
 /* v9858: the strip cone in attract — ported 1:1 from index.html
    _drawCone (which replaced the flat triangles that stood here):

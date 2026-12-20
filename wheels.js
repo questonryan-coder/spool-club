@@ -58,6 +58,13 @@ function factors(st){
  var smoke=Math.min(1.6,(spinExcess*(0.35+0.75*load)+wrinkle*0.35+legacySlip*0.30)*heatSmoke*(0.45+0.55*Math.max(launchPulse,Math.min(1,mph/60))));
  var dry=1-(st.surfaceWet==null?0.72:_c01(st.surfaceWet));
  var dust=Math.min(1,_sm01(25,150,mph)*(0.25+0.75*spinExcess)*dry+legacySlip*0.25*dry);
+ /* v9867: OFF-LINE DUST — a car running wide of the groove (the v9864
+    lateral wander, fed in as st.offLine 0..1 by index.html _fxFor)
+    works the loose surface at the lane's edge: dust grows with the
+    off-line amount on a dry strip from low speed (8->60 mph knee —
+    dirt leaves a tire long before the top-end smoke band). No
+    offLine input (every pre-v9867 caller) reads identical numbers. */
+ dust=Math.min(1,dust+_c01(st.offLine||0)*0.38*dry*_sm01(8,60,mph));
  var sparkCause=st.bottoming?'bottoming':((sev>0&&sAge<0.18)?'missed-shift':'');
  var spark=sparkCause==='bottoming'?0.9:(sparkCause==='missed-shift'?sev*(1-sAge/0.18):0);
  var dark=(st.darkness==null?1:_c01(st.darkness));
@@ -244,7 +251,7 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
    obg.addColorStop(0,'rgba(0,0,0,'+(0.34*_sm9741(2,40,mph)).toFixed(3)+')');obg.addColorStop(1,'rgba(0,0,0,0)');
    g.fillStyle=obg;g.fillRect(Math.min(_x0,_x1),_wyB-0.5,Math.abs(_x1-_x0),5.5);}}
  /* UNTOUCHED SPRITE under a rear-contact-patch pivot pitch (body only) */
- var piv=Ws.length?Ws[0]:{cx:-w*0.30,cy:0,ry:0,wy:0};
+ var piv=Ws.length?Ws[0]:{cx:-w*0.30,cy:0,ry:0,wy:0,rx:w*0.09}; /* v9867: the wheel-less fallback pivot carried no rx — the aero-ribbon block reads piv.rx, so a wheel-less car at 80+ mph built a NaN gradient and threw (the attract drawCarAt page error in the v9867 capture log). rx now defaults to a plausible wheel radius. */
  for(var _pi2=1;_pi2<Ws.length;_pi2++)if(Ws[_pi2].cx<piv.cx)piv=Ws[_pi2];
  g.save();
  g.translate(piv.cx,piv.wy);g.rotate(-pitchDeg*Math.PI/180);g.translate(-piv.cx,-piv.wy+squatPx);
@@ -582,6 +589,30 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
    hg2.addColorStop(1,'rgba(245,184,65,0)');
    g.fillStyle=hg2;g.beginPath();g.ellipse(W.cx-W.rx*0.4,W.wy-1,W.rx*0.8,W.ry*0.22,0,0,7);g.fill();
    g.restore();});
+ }
+ /* v9867 UNDERBODY FOUNTAIN: a bottoming strike (factors sparkCause
+    'bottoming' — the producer in index.html banks the 0.45 s window)
+    throws its sparks from UNDER the chassis, not the contact
+    patches: 14 flat streaks raking backward along the ground from
+    the strike point (w*0.28, -1) + the ground glow, in the car's
+    own spark palette. Factor-gated like every spark here: the
+    window is the only door — no strike, no fountain. */
+ if(fx.sparkCause==='bottoming'&&fx.spark>0.02){
+  var bEnv=fx.spark*red, bx=w*0.28, by=-1;
+  g.save();g.lineCap='round';
+  for(var _bi=0;_bi<14;_bi++){
+   var bsd=Math.sin(_bi*149.3+Math.floor(now*18)*53.7)*.5+.5;
+   var bsd2=Math.sin(_bi*71.7+Math.floor(now*18)*29.3)*.5+.5;
+   var bl=w*(0.10+bsd*0.30)*Math.min(1,bEnv+0.3);
+   var bcol=_bi%4===0?'255,255,255':(_bi%3===0?'245,184,65':'255,150,50');
+   g.strokeStyle='rgba('+bcol+','+(bEnv*(0.5+bsd*0.5)).toFixed(3)+')';
+   g.lineWidth=Math.max(1,w*0.006);
+   g.beginPath();g.moveTo(bx,by);g.lineTo(bx-bl,by-bsd2*2.2);g.stroke();}
+  var bg2=g.createRadialGradient(bx,by,0,bx,by,w*0.16);
+  bg2.addColorStop(0,'rgba(255,230,170,'+(0.45*bEnv).toFixed(3)+')');
+  bg2.addColorStop(1,'rgba(245,184,65,0)');
+  g.fillStyle=bg2;g.beginPath();g.ellipse(bx,by,w*0.16,Math.max(0.6,w*0.035),0,0,7);g.fill();
+  g.restore();
  }
  /* aero wake ribbons off the rear, 80+ */
  var ribOn=mph>=80;

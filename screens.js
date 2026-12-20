@@ -160,13 +160,32 @@ Element.prototype.scrollIntoView=function(opts){
 /* Recompute on screen/race change, resize, and content growth. */
 var pending=false;
 function soon(){if(pending)return;pending=true;requestAnimationFrame(function(){pending=false;apply();});}
+/* v9867 rider (b) FREEZE FIX: content-growth mutations inside the
+   stage used to schedule a full apply() (adopt() querySelectorAll +
+   measure() forced-layout reads + style writes) on the next frame —
+   and the game mutates stage DOM every frame of a race (HUD text),
+   so apply() ran PER FRAME and starved the main thread on weak
+   CPUs (the owner's Xbox Edge freezes; throttled-profile evidence
+   in marketing/proof-v9867/BUILD-REPORT.md). During racing the
+   pager is inert by design (flip() refuses, the pager hides, the
+   transform is forced "none"), so mid-race content growth needs no
+   pagination work at all — race start/end still reach apply()
+   through the body class/attribute observer below. Off-race,
+   growth coalesces to one trailing pass per 250 ms instead of one
+   per frame. Nothing about what apply() computes changes. */
+var contentPending=false;
+function soonContent(){
+ if(racing())return;
+ if(contentPending)return; contentPending=true;
+ setTimeout(function(){contentPending=false;apply();},250);
+}
 new MutationObserver(function(muts){
  for(var i=0;i<muts.length;i++){
   if(muts[i].type==="attributes"){soon();return;}
  }
  soon();
 }).observe(document.body,{attributes:true,attributeFilter:["data-arcade-screen","class"]});
-new MutationObserver(soon).observe(stage,{childList:true,subtree:true});
+new MutationObserver(soonContent).observe(stage,{childList:true,subtree:true});
 addEventListener("resize",soon);
 addEventListener("orientationchange",function(){setTimeout(apply,120);});
 apply();setTimeout(apply,300);setTimeout(apply,1200);

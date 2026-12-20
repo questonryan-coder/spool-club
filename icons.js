@@ -66,8 +66,33 @@ function fixNode(root){
  root.querySelectorAll&&root.querySelectorAll("[title],[aria-label],[placeholder],[alt]").forEach(function(el){["title","aria-label","placeholder","alt"].forEach(function(a){var v=el.getAttribute(a);if(v&&RE.test(v))el.setAttribute(a,clean(v));RE.lastIndex=0;});});
  if(document.title&&RE.test(document.title))document.title=clean(document.title);RE.lastIndex=0;
 }
-var queued=false;function queue(){if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;fixNode(document.body);});}
+var queued=false,pendingRoots=[];
+function queue(muts){
+ if(muts){for(var i=0;i<muts.length;i++){var m=muts[i];
+  if(m.type==="characterData"){if(m.target&&m.target.parentNode)pendingRoots.push(m.target.parentNode);}
+  else if(m.addedNodes){for(var j=0;j<m.addedNodes.length;j++){var n=m.addedNodes[j];pendingRoots.push(n.nodeType===1?n:(n.parentNode||n));}}
+ }}
+ if(queued)return;queued=true;
+ setTimeout(function(){queued=false;var roots=pendingRoots;pendingRoots=[];var done=[];
+  roots.forEach(function(r){ if(!r||r.nodeType!==1)return;
+   for(var k=0;k<done.length;k++){ if(done[k]===r||(done[k].contains&&done[k].contains(r))) return; }
+   done.push(r); fixNode(r); });
+ },200);
+}
 function start(){fixNode(document.body);new MutationObserver(queue).observe(document.body,{childList:true,subtree:true,characterData:true});}
+/* v9867 rider (b) FREEZE FIX: the v7149 pass originally re-walked
+   the ENTIRE body (a TreeWalker over every text node + a
+   querySelectorAll attribute sweep) on the next frame after ANY
+   DOM mutation. The game mutates DOM every frame of a race, so
+   the full-body walk ran per frame — on a weak CPU (the owner's
+   Xbox Edge) that maintenance loop, not the canvas, is what froze
+   the game (profile evidence: marketing/proof-v9867/BUILD-REPORT
+   .md). The pass now walks only the subtrees that actually
+   changed (added nodes + edited text's parent element), coalesced
+   over 200 ms; the start() full pass still covers everything
+   already on the page, and anything added later is walked when it
+   arrives. Same replacements, same law — scoped to the change
+   instead of the world. */
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 /* Canvas: draw original icon path instead of emoji glyph */
 if(window.CanvasRenderingContext2D){

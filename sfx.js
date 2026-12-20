@@ -753,11 +753,28 @@ var S={
   trkLast.clicks++;
   return ok;
  },
+ bottomHit:function(k){
+  var kk=Math.max(0.3,Math.min(1,k||0.5));
+  /* v9867: the chassis meets the strip — a low steel clang whose
+     body falls as severity rises, an underbody rasp, and the thud
+     under both. Factor-first like every voice on this bus: k IS
+     the strike severity the producer measured off the pitch
+     spring, so a soft kiss (0.3) ticks and a slam (1.0) rings.
+     Player only — the caller gates it; the rival's strike is
+     seen, not heard (house pattern). */
+  var ok=trkTone("square",148,74,0.16+0.10*kk,0.05+0.075*kk,0);
+  trkTone("sine",392,196,0.07,0.03*kk,0.005);
+  trkNoise(0.13+0.09*kk,0.05+0.06*kk,"bandpass",2100,900,0,1.3);
+  trkNoise(0.20,0.028*kk,"lowpass",300,180,0.01,0.7);
+  trkLast.bottoms=(trkLast.bottoms||0)+1; trkLast.lastBottomK=kk;
+  return ok;
+ },
  trackState:function(){
   return {bus:!!trkBus,duck:trkDuck,scrapeLive:!!scrapeV,humLive:!!humV,
    humLevel:+trkLast.hum.toFixed(4),scrapeGain:+trkLast.scrapeGain.toFixed(3),
    knocks:trkLast.knocks,lastKnockMph:trkLast.lastKnockMph,
-   rattles:trkLast.rattles,clicks:trkLast.clicks,version:9866};
+   rattles:trkLast.rattles,clicks:trkLast.clicks,
+   bottoms:trkLast.bottoms||0,lastBottomK:trkLast.lastBottomK||0,version:9867};
  },
  /* announcer streak call: rising steps per win, milestone flourish */
  streakCall:function(n){

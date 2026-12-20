@@ -43,8 +43,8 @@ var LINES={
 var KEYS=Object.keys(LINES);
 var CLIP=function(key){ return BASE+"audio/announcer-kong/"+key+".mp3"; };
 var BEDS=[
- {key:"pits", url:BASE+"audio/beds/pits-loop.mp3", gain:0.16},
- {key:"crowd", url:BASE+"audio/beds/crowd-loop.mp3", gain:0.36} /* v9848 was 0.55: 3.4x the pits bed made the room tone crowd-forward; 0.36 keeps the crowd present at 2.25x pits */
+ {key:"pits", url:BASE+"audio/beds/pits-loop.mp3", gain:0.32},
+ {key:"crowd", url:BASE+"audio/beds/crowd-loop.mp3", gain:0.72} /* v9848 was 0.55: 3.4x the pits bed made the room tone crowd-forward; 0.36 keeps the crowd present at 2.25x pits. v9867 rider (a): BOTH beds doubled (+6 dB) in the end-to-end staging raise — the crowd loop's own file measures -34.8 LUFS, so at 0.36 it sat ~-44 LUFS effective and vanished at low external volume; the 2.25x crowd:pits balance is unchanged, only the absolute staging moved. Audit: marketing/proof-v9867/BUILD-REPORT.md */
 ];
 
 /* ---- clip loading: decode up front via an offline context so the
