@@ -43,7 +43,7 @@ One pure model, diag-assertable like `factors()`, fed by state the sim already c
 | Wheel probe re-run (good-parts lock) | **14/14 PASS** |
 | Object probe re-run (good-parts lock) | **18/18 PASS** |
 | Survival (baseline 25/26, documented suspend/resume flake) | **26/26 ALL ALIVE** on the final tree (the baseline flake passed this run; no regressions) |
-| Live byte-verify (both branches) | **LIVE_RESULT** |
+| Live byte-verify (both branches) | **PASS** — commits 9246b2c4 + 1bd84e7a on origin/v9845-characters AND origin/master; www.spoolclubcars.com serves CACHE `spoolclub-v9884`, md5 3/3 match (index.html, wheels.js, sw.js) after a ~7 min Pages deploy lag |
 
 Key measurements: squat — Nitro Queen inner-layer launch peak 2.55° vs Z32 0.52° (4.9×; composed total ≈ 9–10° vs ~1.9°); unit model sus 6.93 vs 0.90 (7.7×); wheelie extra ratio 1.57 at full transfer. Shifts (Supra): drops 0.285 / 0.149 / 0.216 / 0.102 → outer-spring dips 0.97° / 0.54° / 0.72° / ~0 (the top-gear blip is small because the measured drop is small — the physics, not a fudge). Shutdown: peak 117.6 mph → dive −0.98° (inner) → full stop, rest rep published. Shake: 0 at slip 0.05, 0.87 at slip 0.45, 0 at slip 1.30. Maglev: exact zeros from the model AND at draw (120 mph, full inputs). K push: zPeak 3.57 portrait with 60+ dwell frames, and 3.57 under emulated OS reduce-motion. Tree: 95.5 px housing at staging with live bulb state.
 
