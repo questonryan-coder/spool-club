@@ -124,13 +124,14 @@ var SCALE_BIBLE={
  /* v9859d CAST STATURES — the bible source for people. Owner
     corrections Dec 19, 2026: Queston is 6 ft 2 in (the old 1.83 was
     wrong); Nealon is about 6 ft (the old 1.73 was wrong). index.html
-    CAST_CROWD mirrors the six humans for the crowd renderer; the
+    CAST_CROWD mirrors the seven humans for the crowd renderer; the
     diag/ poster scripts carry the same table for print. */
  cast:{
   queston:1.88, // 6 ft 2 in — owner-stated Dec 19, 2026
   nealon:1.83,  // about 6 ft — owner-stated Dec 19, 2026
   mia:1.68, dex:1.76, zeke:1.78, ricky:1.80,
-  kong:{forms:{silverback:1.70, human:2.03, mix:1.90}, span:2.6, note:"THREE FORMS, bible-internal (owner ruling Dec 19, 2026): silverback 1.70 m upright — his scale presence is bulk and a 2.6 m arm span, not height; human 2.03 m; mix 1.90 m. KONG is the announcer: never a beatable opponent, never a menu card. EGG DISCIPLINE (binding): no in-game surface states or hints at any connection between KONG and the Keeper, and the Keeper's in-game height stays 'undisclosed' exactly as shipped — the 1.80 in CAST_CROWD is a drawing stand-in, not canon. This entry is data for scale contexts only; it renders nowhere."}
+  k:1.52,       // 5 ft 0 in — owner-stated Dec 19, 2026; the starting-line flagger, now also a face in the stands (v9862)
+  kong:{forms:{silverback:1.70, human:2.03, mix:1.90}, span:2.6, note:"THREE FORMS, bible-internal (owner ruling Dec 19, 2026): silverback 1.70 m upright — his scale presence is bulk and a 2.6 m arm span, not height; human 2.03 m; mix 1.90 m. KONG is the announcer: never a beatable opponent, never a menu card. EGG DISCIPLINE (binding): no in-game surface states or hints at any connection between KONG and the Keeper, and the Keeper's in-game height stays 'undisclosed' exactly as shipped — since v9862 he is not a crowd figure at all (the stands are the seven cast; he is at the Prize Counter only). This entry is data for scale contexts only; it renders nowhere."}
  }
 };
 function clsOf(c){ if(!c) return "car"; return c.cls||(c.bike?"bike":(c.kart?"kart":"car")); }
