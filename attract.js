@@ -28,11 +28,11 @@ var BEAT_NAMES=["","title","demo","flyby","rival-split","heroes"]; /* v9765 5-be
    attract cards. Generic archetype captions only — no real model names.
    Accent colors strictly from the locked palette. */
 var HEROES=[
- {img:"art/heroes/hero-fwd-hatch.webp?v=9789", name:"FWD HOT HATCH", sub:"FRONT-DRIVE FURY", c:"#00f0ff"},
- {img:"art/heroes/hero-rwd-muscle.webp?v=9789", name:"RWD MUSCLE", sub:"REAR-DRIVE THUNDER", c:"#f5b841"},
- {img:"art/heroes/hero-topfuel.webp?v=9789", name:"TOP FUEL", sub:"NITRO AT FULL SEND", c:"#ff1e8a"},
- {img:"art/heroes/hero-c8-rwd.webp?v=9789", name:"MID-ENGINE RWD", sub:"REAR-BIASED STORM", c:"#ff1e8a"},
- {img:"art/heroes/hero-c8-awd.webp?v=9789", name:"MID-ENGINE AWD", sub:"TWIN-VORTEX LAUNCH", c:"#00f0ff"},
+ {img:"art/heroes/hero-fwd-hatch.webp?v=9877", name:"FWD HOT HATCH", sub:"FRONT-DRIVE FURY", c:"#00f0ff"},
+ {img:"art/heroes/hero-rwd-muscle.webp?v=9877", name:"RWD MUSCLE", sub:"REAR-DRIVE THUNDER", c:"#f5b841"},
+ {img:"art/heroes/hero-topfuel.webp?v=9877", name:"TOP FUEL", sub:"NITRO AT FULL SEND", c:"#ff1e8a"},
+ {img:"art/heroes/hero-c8-rwd.webp?v=9877", name:"MID-ENGINE RWD", sub:"REAR-BIASED STORM", c:"#ff1e8a"},
+ {img:"art/heroes/hero-c8-awd.webp?v=9877", name:"MID-ENGINE AWD", sub:"TWIN-VORTEX LAUNCH", c:"#00f0ff"},
  /* v9844: the branded cast poster joins the rotation as a card — portrait
     art, drawn contain-fit on its own blurred backdrop (see card()), never
     stretched into the landscape card aspect, never cropped. */
@@ -406,7 +406,7 @@ document.addEventListener("visibilitychange",function(){
 // --- race scene ---
 var imgCache={};
 function imgFor(car){
-  var rearSrc="art/rear/"+car.id+".webp?v=9871"; /* v190 rear-chase attract, side fallback */
+  var rearSrc="art/rear/"+car.id+".webp?v=9877"; /* v190 rear-chase attract, side fallback */
   if(!imgCache[rearSrc]){ var rim=new Image(); rim.src=rearSrc; imgCache[rearSrc]=rim; }
   if(imgCache[rearSrc].complete&&imgCache[rearSrc].naturalWidth) return imgCache[rearSrc];
   var src=car.sideArt||car.art; if(!src) return null;

@@ -67,7 +67,7 @@ var dotEls=STOP_LABELS.map(function(l,i){
 });
 function frames(c){
  var front="art/front/"+c.id+".webp?v=9876", side=(c.sideArt||"art/side/"+c.id+".webp").split("?")[0]+"?v=9876",
-     rear="art/rear/"+c.id+".webp?v=9876", hero=side; /* v9843 owner ruling (Dec 18, 2026): the showroom shows the car itself, never card art — the old HERO stop used c.art (card art); it now presents the side sprite on the stage like every other stop */
+     rear="art/rear/"+c.id+".webp?v=9877", hero=side; /* v9843 owner ruling (Dec 18, 2026): the showroom shows the car itself, never card art — the old HERO stop used c.art (card art); it now presents the side sprite on the stage like every other stop */
  /* w = turntable width fraction the car's alpha bbox is normalized to.
     v9846 Compressed Truth: the fraction scales with the machine —
     base x min(1, disp^0.7) — so a kart sits small on the ring and a car
