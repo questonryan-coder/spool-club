@@ -1,0 +1,107 @@
+{
+  "verdicts": {
+    "beds-up": {
+      "pass": true,
+      "evidence": "crowd node settled at 4.798 (staged 4.92)"
+    },
+    "staging-crowd-4.92": {
+      "pass": true,
+      "evidence": "staged crowd gain = 4.92"
+    },
+    "staging-pits-0.85": {
+      "pass": true,
+      "evidence": "staged pits gain = 0.85"
+    },
+    "pits-node-tracks": {
+      "pass": true,
+      "evidence": "pits node = 0.829"
+    },
+    "presence-flat-by-day": {
+      "pass": true,
+      "evidence": "presenceDb=0 shelfDb=0 peakDb=0"
+    },
+    "master-day-0.92": {
+      "pass": true,
+      "evidence": "master = 0.9200000166893005"
+    },
+    "ducking-x0.45": {
+      "pass": true,
+      "evidence": "crowd node ratio during line = 0.460 (target 0.45), playing=youwin"
+    },
+    "ducking-restores": {
+      "pass": true,
+      "evidence": "crowd node back to 4.833 after the line"
+    },
+    "presence-night-comp": {
+      "pass": true,
+      "evidence": "presenceDb=2.856 (want 2.856), shelf=1.425, peak=1.425"
+    },
+    "master-night-law": {
+      "pass": true,
+      "evidence": "master at night = 0.506 (want 0.506)"
+    },
+    "presence-returns-flat": {
+      "pass": true,
+      "evidence": "presenceDb back to 0, shelf 0.004"
+    }
+  },
+  "metrics": {
+    "day": {
+      "night": 1,
+      "presenceDb": 0,
+      "shelfDb": 0,
+      "peakDb": 0,
+      "master": 0.9200000166893005,
+      "on": true,
+      "playing": null,
+      "beds": {
+        "pits": {
+          "staged": 0.85,
+          "node": 0.828851580619812
+        },
+        "crowd": {
+          "staged": 4.92,
+          "node": 4.797574520111084
+        }
+      }
+    },
+    "duck": {
+      "night": 1,
+      "presenceDb": 0,
+      "shelfDb": 0,
+      "peakDb": 0,
+      "master": 0.9200000166893005,
+      "on": true,
+      "playing": "youwin",
+      "beds": {
+        "pits": {
+          "staged": 0.85,
+          "node": 0.39088311791419983
+        },
+        "crowd": {
+          "staged": 4.92,
+          "node": 2.2625250816345215
+        }
+      }
+    },
+    "night": {
+      "night": 0.55,
+      "presenceDb": 2.8560104155633175,
+      "shelfDb": 1.4247232675552368,
+      "peakDb": 1.4247232675552368,
+      "master": 0.5059999823570251,
+      "on": true,
+      "playing": null,
+      "beds": {
+        "pits": {
+          "staged": 0.85,
+          "node": 0.8500000238418579
+        },
+        "crowd": {
+          "staged": 4.92,
+          "node": 4.920000076293945
+        }
+      }
+    }
+  }
+}

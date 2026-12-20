@@ -1,0 +1,27 @@
+v9875 OFFLINE LOUDNESS — before/after (ffmpeg loudnorm, linear analysis)
+Chain model = the shipped voice.js path: beds at staged gains, summed,
+through master (0.92 day / 0.506 night) and the -6 dB / 4:1 compressor.
+Renders are regenerable: ffmpeg amix of audio/beds/*.mp3 at the staged
+volume= gains (+ lowshelf f=180 g=1.428 and equalizer f=2800 t=q w=0.9
+g=1.428 for the presence render). No audio file was re-encoded or changed.
+
+SOURCE FILES (unchanged, re-measured this run)
+  crowd-loop.mp3   -34.83 LUFS  TP -19.26
+  pits-loop.mp3    -24.34 LUFS  TP  -9.83
+  announcer green  -12.89 LUFS  TP  -1.03   (LOCKED — untouched)
+
+BED CHAIN (beds only, day master 0.92)
+  before (crowd 0.72 / pits 0.32)   -33.81 LUFS  TP -19.01
+  after  (crowd 4.92 / pits 0.85)   -21.70 LUFS  TP  -6.12   (+12.11 dB)
+  crowd at its own node, after: -34.83 + 20*log10(4.92) = -21.0 LUFS (design target, mid-band -22..-20)
+  pits  at its own node, after: -24.34 + 20*log10(0.85) = -25.8 LUFS, TP -9.83 + 8.49 = -1.34 dB (clean; parity would clip ~+6.9 dB)
+
+COMBINED MIX (bed chain + one green line at 0.95, 14 s window)
+  before   -21.02 LUFS  TP -3.24
+  after    -19.64 LUFS  TP -2.96   (the line dominates the window; the bed gain shows between lines, where ducking releases it)
+
+LOW-VOLUME STATE (night master x0.55 — the in-game low-level factor)
+  before, no presence        -39.01 LUFS  TP -24.20
+  after,  no presence        -26.87 LUFS  TP -11.31
+  after,  WITH presence EQ   -26.16 LUFS  TP -10.57   (presence adds +0.71 dB integrated; the shaping itself is +1.43 dB in the 180 Hz shelf and +1.43 dB in the 2.8 kHz presence band — band-limited by design)
+  net at the low-volume state: -39.01 -> -26.16 = +12.85 dB of world restored
