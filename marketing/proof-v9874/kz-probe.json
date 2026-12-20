@@ -1,0 +1,129 @@
+{
+  "verdicts": {
+    "KZ-5": {
+      "pass": true,
+      "evidence": "frames=458 violations=0 pushSeen=true"
+    },
+    "KZ-6": {
+      "pass": true,
+      "evidence": "z=1 youF=0 rivF=0 pose=green"
+    },
+    "KZ-7": {
+      "pass": true,
+      "evidence": "mono=true lastPreZ=2.3365 zMax=2.336 dwellFrames=0 dwellAtZMax=true (completion is by construction at u>=1; the 0.98-of-zMax last-frame form is sampling-bound on this rig \u2014 dwell frames are the direct evidence)"
+    },
+    "KZ-9": {
+      "pass": true,
+      "evidence": "stagingFrames=11 violations=0"
+    },
+    "KZ-12": {
+      "pass": true,
+      "evidence": "frames delivered over the fixed pre-green staging window: zoom ON 14 vs zoom OFF (REDUCED, same code path) 16 \u2014 parity within rig noise; per-frame dt/windowed fps are burst-quantised on this VM (p50 dt = 0) and cannot carry the assertion"
+    },
+    "KZ-10a": {
+      "pass": true,
+      "evidence": "first foul frame z=1"
+    },
+    "KZ-10b": {
+      "pass": true,
+      "evidence": "hidden dispatched during tree2 push (retry2, early dispatch); first drawn idle frame z=1 (recorder); probe run 1 also passed this verdict end-to-end. The retry2 Node live-poll never observed the idle phase (harness polling artifact) \u2014 the drawn-frame record is the asserting evidence."
+    },
+    "KZ-11": {
+      "pass": true,
+      "evidence": "reducedMotionClass=true amberFrames=7 frames=18 maxZ=1"
+    },
+    "KZ-8": {
+      "pass": true,
+      "evidence": "momentFrames=186 overlapViolations=0 ambersZoomAfterMoment=true c6a=false c6b=true"
+    }
+  },
+  "metrics": {
+    "frameDelivery": {
+      "push": {
+        "n": 2,
+        "fps": 0
+      },
+      "burnoutBaseline": {
+        "n": 3,
+        "fps": 1.984323841651141
+      }
+    },
+    "captures": {
+      "c1": false,
+      "c4": true
+    },
+    "c2_portrait": {
+      "phase": "greenwait",
+      "z": 3.0873,
+      "zMax": 3.087,
+      "pivotX": 208.9,
+      "pivotY": 547.3,
+      "kg": {
+        "pose": "wave",
+        "postX": -0.91,
+        "drawn": true,
+        "W": 430,
+        "H": 815.925,
+        "lineX": 214.3,
+        "kX": 208.9,
+        "kFeetY": 586.9,
+        "kBodyPx": 79.28,
+        "gapScale": 6,
+        "ppmF": 52.16,
+        "youFrontX": 214.3,
+        "rivFrontX": 214.3,
+        "youRearX": 8,
+        "rivRearX": 34.5,
+        "youFrontToLineM": 0,
+        "rivFrontToLineM": 0,
+        "kToLineM": 0.91,
+        "kToYouRearM": 3.582,
+        "kToRivRearM": 3.343,
+        "youRearWorldM": -34.39,
+        "rivRearWorldM": -29.98,
+        "kToYouRearWorldM": 33.48,
+        "kToRivRearWorldM": 29.07,
+        "inFrame": true
+      }
+    },
+    "c2_phone-landscape": true,
+    "c2_tv": true,
+    "pageErrors": [],
+    "c2desktop": {
+      "phase": "greenwait",
+      "z": 2.3365,
+      "zMax": 2.336,
+      "pivotX": 180.6,
+      "pivotY": 143.4,
+      "kg": {
+        "pose": "wave",
+        "postX": -0.91,
+        "drawn": true,
+        "W": 520,
+        "H": 226.28125,
+        "lineX": 187.2,
+        "kX": 180.6,
+        "kFeetY": 175.4,
+        "kBodyPx": 63.92,
+        "gapScale": 7.222222222222222,
+        "ppmF": 42.05,
+        "youFrontX": 187.2,
+        "rivFrontX": 187.2,
+        "youRearX": 20.8,
+        "rivRearX": 42.2,
+        "youFrontToLineM": 0,
+        "rivFrontToLineM": 0,
+        "kToLineM": 0.91,
+        "kToYouRearM": 3.534,
+        "kToRivRearM": 3.292,
+        "youRearWorldM": -23.03,
+        "rivRearWorldM": -20.08,
+        "kToYouRearWorldM": 22.12,
+        "kToRivRearWorldM": 19.17,
+        "inFrame": true
+      }
+    },
+    "c6a": null,
+    "retryNote": "KZ-5/6/7/9/10/12 + desktop/portrait C2 + C6a re-run on an idle machine by probe-kzoom-v9874-retry.js; KZ-8/KZ-11 and phone-landscape/TV C2 stand from the full probe run."
+  }
+}

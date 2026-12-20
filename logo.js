@@ -7,7 +7,7 @@
 (function(){
 "use strict";
 var SRC="art/logo-primary-alpha.webp";
-var RATIO=640/1200; /* native asset aspect, never stretched */
+var RATIO=1520/2944; /* v9874: native asset aspect (femto-4K master 2944x1520), never stretched */
 var img=null, ready=false;
 try{
  img=new Image();
@@ -39,5 +39,5 @@ function draw(ctx,cx,baseline,px,opts){
  }
  return w;
 }
-window.SpoolLogo={html:html,measure:measure,draw:draw,src:SRC,version:6861};
+window.SpoolLogo={html:html,measure:measure,draw:draw,src:SRC,version:9874};
 })();

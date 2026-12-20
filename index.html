@@ -1709,8 +1709,8 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   <div id="sting-sub" style="color:#f5c542;letter-spacing:.14em;font-size:13px;margin-top:3px">IN YOUR GARAGE</div>
  </div>
 </div>
-<script src="logo.js?v=6861"></script>
-<script src="cars.js?v=9873"></script>
+<script src="logo.js?v=9874"></script>
+<script src="cars.js?v=9874"></script>
 <script src="physics.js?v=9872"></script><script src="wheels.js?v=9867"></script><script src="consequences.js?v=9864"></script><script src="story/drivers-data.js?v=9865"></script><script src="soul.js?v=9872"></script>
 <script src="tracksfx.js?v=9866"></script><script src="hazardfx.js?v=9857"></script><script src="juice.js?v=9858"></script>
 <script src="arcade.js?v=9840"></script>
@@ -2946,6 +2946,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   function legendMissing(){ try{ return SOUL?SOUL.LEGEND.missing(window.SPOOL_DRIVERS,soulGarageIds()).length:0; }catch(e){ return 0; } }
   /* K flagger factor state */
   var soulIdleSince=0, soulLastUnstaged=0, soulBlipAt=0, soulVerdict="", soulVerdictT=0; /* soulBlipAt: still stamped by onTap (burnout/moment bookkeeping); the v9865 blip POSE it fed is retired in the v9872 beat map */
+  var tree2At=0; /* v9874 K ZOOM: the tree2 (amber 1) entry stamp — the push-in's only new state; stamped in the 2850 ms timer callback, reset in beginBurnout()/clr(), same pattern as greenAt */
   function soulImg(src){ var im=new Image(); im.src=src; return im; }
   var magTubImg=soulImg("art/side/maglev-tub.webp"), magCanopyImg=soulImg("art/side/maglev-canopy.webp"), kongTorsoImg=soulImg("art/crew-crowd/kong-torso.webp");
   /* v9872: K's seven true poses (owner-approved green-flag set, Phase 1
@@ -2967,6 +2968,28 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    window.__kUnstaged=unstaged;
    return SOUL.K.pose(phase,{now:now,greenAt:greenAt,unstagedMs:unstaged,verdict:soulVerdict,verdictT:soulVerdictT});
   }
+  /* v9874 K ZOOM (owner Dec 20, 02:54: "Build the K zoom — push-in on
+     ambers, cut wide at green"; spec marketing/k-zoom/SPEC.md). A
+     dragstrip-broadcast push-in on K at her post while the ambers run:
+     the factor is a PURE FUNCTION of the real staging state (phase,
+     greenAt, tree2At, REDUCED) — no timers of its own, no canned loop
+     (Effects Law). Elapsed-time based, never green-synchronised:
+     green carries a +0-400 ms random, so the push runs 1500 ms from
+     tree2 entry and simply DWELLS at zMax until green lands; the
+     frame greenAt lands, the factor is exactly 1 — a hard cut, so
+     her THROW and the launch play at the proven v9872 wide framing.
+     zMax is computed per frame in drawScene from the surface geometry
+     (K's rendered body height kh vs the stage height H) and passed
+     in — the factor itself stays geometry-free and testable. */
+  var KZOOM={DUR:1500,
+   factor:function(ph,gAt,now,t2At,red,zMax){
+    if(red||gAt>0||t2At<=0) return 1;
+    if(ph!=="tree2"&&ph!=="tree3"&&ph!=="greenwait") return 1;
+    var u=(now-t2At)/1500; if(u<0)u=0; if(u>1)u=1;
+    return 1+(zMax-1)*(1-Math.pow(1-u,3)); /* easeOutCubic */
+   },
+   zMaxFor:function(tall,H,kh){ if(!(kh>0)) return 1; var z=((tall?0.30:0.66)*H)/kh; return Math.max(2.2,Math.min(3.2,z)); }
+  };
   function soulBubble(g,txt,x,y,alpha){ /* comic bubble: white, dark ink, tail down toward the speaker */
    g.save(); g.globalAlpha=Math.max(0,Math.min(1,alpha));
    g.font="800 11px system-ui,sans-serif";
@@ -3099,7 +3122,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    driverFor:soulDriverFor,
    spoolOf:function(car){ return SOUL?SOUL.SPOOL.build(PHYS,car):null; }
   };
-  function clr(){ timers.forEach(clearTimeout); timers=[]; if(raf) cancelAnimationFrame(raf); raf=null; }
+  function clr(){ timers.forEach(clearTimeout); timers=[]; if(raf) cancelAnimationFrame(raf); raf=null; tree2At=0; /* v9874: a cleared race can never carry a stale push-in stamp */ }
   function el(id){ return document.getElementById(id); }
   function gearRev(dur){
    try{
@@ -3130,7 +3153,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   /* v190 REAR-CHASE: rear 3/4 art per machine (art/rear/<id>.webp, generated
      from owner art/specs/colors, magenta-keyed transparent). Race view uses
      rear art when loaded; side art is the instant fallback, never empty lane. */
-  function cvRearSrc(car){ return "art/rear/"+car.id+".webp?v=9669"; }
+  function cvRearSrc(car){ return "art/rear/"+car.id+".webp?v=9874"; }
   function cvRearImg(car){ var im=cvImg(cvRearSrc(car)); return (im.complete&&im.naturalWidth)?im:null; }
   // Paint: hue-rotate ONLY saturated pixels of the car's own art — tires,
   // glass, black trim and the original wheels are never touched.
@@ -3723,6 +3746,16 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    var _anchorBase=W*(tallScene?0.44:0.36);
    var _stageShift=Math.max(0,_youOff0+_youW0/2+8-_anchorBase,_rivOff0+_rivW0/2+8-_anchorBase);
    function _anchorCxAt(_pxv){ var _af=_pxv<=0?1:Math.max(0,1-_pxv/30); return _anchorBase+_stageShift*_af; }
+   /* v9874 HOIST (K-zoom spec §3: the two-mapping hazard): _gapScale,
+      _ppmF, the lane bases + _midY and the _worldX mapping are computed
+      HERE, above the transform stack, SINGLE-SOURCED — one definition
+      site each, consumed by the K-zoom transform below and by all the
+      existing draw code after it. (They previously lived below the
+      transforms, which is how the X()/_worldX() mappings drifted.) */
+   var _gapScale=Math.max(6,Math.min(12,W/72)); /* v225 gap scale fits stage width */
+   var _ppmF=((tallScene?Math.min(W*.60,300):Math.min(W*.40,380,H*1.02))/4.6)*0.93; /* far-plane px-per-metre (car-plane _baseW/4.6 at the 0.93 far-shoulder factor) */
+   var _rivBase=H*(tallScene?0.575:0.610), _youBase=H*(tallScene?0.83:0.888), _midY=(_rivBase+_youBase)/2+H*.012; /* v227 lanes spread; v9847 wider spread (0.24H -> 0.278H landscape, tall compressed) so a sports car's height fits inside the lane separation instead of crossing the other car (owner Dec 18) */
+   function _worldX(_wx){return _anchorCxAt(px)+(_wx-px)*_gapScale;}
    trauma=Math.max(0,trauma-dt*1.2);
    var shakeAmp=trauma*trauma*6+((pick&&clsOf(pick)==="topfuel"&&racingNow&&simT<1.2)?3.2:0)+((rival&&clsOf(rival)==="topfuel"&&racingNow&&simT<1.2)?2.2:0)+(racingNow&&mph>55?Math.min(1.2,(mph-55)/60):0)+nitroKick*0.8;
    if(shakeAmp>0.05&&!REDUCED) g.translate(Math.sin(tsec*91)*shakeAmp,Math.cos(tsec*113)*shakeAmp*0.6);
@@ -3731,11 +3764,28 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    if(legendT0>0&&phase==="moment"&&SOUL){ var _mt=(performance.now()-legendT0)/1000, _zt=SOUL.MOMENT.zoomAt(_mt); /* v9865: the moment camera — in on the open, held for the line, back before the tree */
     if(_zt>0.001){ var _bwM=tallScene?Math.min(W*.60,300):Math.min(W*.40,380,H*1.02), _rvW=_bwM*PHYS.scaleOf(rival).disp*0.93, _rvH=_rvW*(264/1400), _rcx=_anchorCxAt(0), _cpx=_rcx+(MAGGEO.seat-0.5)*_rvW, _cpy=(tallScene?H*0.572:H*0.610)-_rvH+MAGGEO.sill*_rvH, _zz=1+0.8*_zt;
      g.translate(_cpx,_cpy); g.scale(_zz,_zz); g.translate(-_cpx,-_cpy); } }
+   /* v9874 K ZOOM transform: after the juice zoom, in the moment
+      zoom's slot family — the two never share a frame (the moment is
+      phase "moment", the factor is 1 outside {tree2,tree3,greenwait},
+      and legendT0 is 0 throughout staging; KZ-8 asserts it). The
+      pivot is K's own post and centre, from the hoisted single-source
+      mapping: pivX = _worldX(POST_X) (the same value drawK renders
+      as __kGeom.kX), pivY = her feet line minus half her body (the
+      same feet formula drawK uses). The needle meter and tree bulbs
+      are DOM, outside this canvas — the player's aim tools never
+      move. Readiness gate: never push in on an empty post — the
+      factor is gated on the same matte readiness drawK checks. */
+   var _kz=1, _kzMax=1, _kzPivX=0, _kzPivY=0;
+   if(SOUL&&SOUL.K){ var _kKh=SOUL.K.HEIGHT_M*_ppmF; _kzMax=KZOOM.zMaxFor(tallScene,H,_kKh);
+    var _kImgNow=K_POSE_IMG[soulKPose(performance.now())];
+    if(_kImgNow&&_kImgNow.complete&&_kImgNow.naturalWidth){ _kzPivX=_worldX(SOUL.K.POST_X); _kzPivY=(_midY+_kKh*0.05)-_kKh/2; _kz=KZOOM.factor(phase,greenAt,performance.now(),tree2At,REDUCED,_kzMax); } }
+   window.__kZoom={active:_kz>1.0001,z:+_kz.toFixed(4),zMax:+_kzMax.toFixed(3),pivotX:+_kzPivX.toFixed(1),pivotY:+_kzPivY.toFixed(1),phase:phase,greenAt:greenAt}; /* phase+greenAt are the DRAW-TIME values this factor was computed from — probes pair z with them, never with a live re-read */
+   if(_kz>1.0001){ g.translate(_kzPivX,_kzPivY); g.scale(_kz,_kz); g.translate(-_kzPivX,-_kzPivY); }
    /* v221 SIDEWAYS EPIC (owner Dec16): main race = polished side drag.
       Side art both lanes, clear gap, cinematic night track. Rear-chase
       kept in attract/showroom. Physics/controls/HUD contracts untouched. */
    {
-    var _skyEnd=H*(tallScene?0.24:0.28), _crowdTop=H*(tallScene?0.185:0.23), _barY=H*(tallScene?0.325:0.375), _ppmF=((tallScene?Math.min(W*.60,300):Math.min(W*.40,380,H*1.02))/4.6)*0.93, _trackY=_barY+1.01*_ppmF; /* v227 track dominant, crowd distant; v9847 tall track top raised so the portrait world compresses instead of stretching (owner Dec 18). v9861 FEMTO WALL: _trackY is no longer a fixed fraction of H — the wall band is a MEASURED 1.01 m (0.76 m concrete + 0.25 m board zone, SCALE_BIBLE.world wallLine + board) at the far-plane px-per-metre _ppmF (the _drawCone law: car-plane _baseW/4.6 at the 0.93 far-shoulder factor). _barY — and with it the whole crowd band — is untouched; the asphalt top gives the room, and the far groove's falloff window was tightened in _bakeAsphalt so nothing clips. */
+    var _skyEnd=H*(tallScene?0.24:0.28), _crowdTop=H*(tallScene?0.185:0.23), _barY=H*(tallScene?0.325:0.375), _trackY=_barY+1.01*_ppmF; /* v227 track dominant, crowd distant; v9847 tall track top raised so the portrait world compresses instead of stretching (owner Dec 18). v9861 FEMTO WALL: _trackY is no longer a fixed fraction of H — the wall band is a MEASURED 1.01 m (0.76 m concrete + 0.25 m board zone, SCALE_BIBLE.world wallLine + board) at the far-plane px-per-metre _ppmF (the _drawCone law: car-plane _baseW/4.6 at the 0.93 far-shoulder factor). _barY — and with it the whole crowd band — is untouched; the asphalt top gives the room, and the far groove's falloff window was tightened in _bakeAsphalt so nothing clips. v9874: _ppmF itself is hoisted above the transform stack (single source). */
     var _sky=g.createLinearGradient(0,0,0,_skyEnd); _sky.addColorStop(0,"#01030a");_sky.addColorStop(.55,"#071426");_sky.addColorStop(1,"#1a2c4c");
     g.fillStyle=_sky; g.fillRect(0,0,W,_barY);
     for(var _si=0;_si<46;_si++){var _stx=(_si*97.3)%W,_sty=(_si*37.7)%Math.max(24,_skyEnd*.7),_str=_si%7?1.6:2.6,_stg=g.createRadialGradient(_stx,_sty,0,_stx,_sty,_str);_stg.addColorStop(0,"rgba(235,244,255,"+(.35+.6*Math.abs(Math.sin(_si*2.7+tsec*.7)))+")");_stg.addColorStop(1,"rgba(220,232,255,0)");g.fillStyle=_stg;g.beginPath();g.arc(_stx,_sty,_str,0,7);g.fill();} /* v4389 stars soft radial, no square pixels */
@@ -3801,7 +3851,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     var _wtile=_bakeWallTile(_segW,_bh); /* v9859: the wall is BAKED — one 2-segment tile (logo board + checker board), stepped concrete, weather streaks, tire scuffs; parity matches the old _i%2 alternation (tile segment 0 = logo board) */
     for(var _sx=_off-_segW*2;_sx<W+_segW;_sx+=_segW*2) g.drawImage(_wtile,_sx,_barY);
     // asphalt two lanes
-    var _rivBase=H*(tallScene?0.575:0.610), _youBase=H*(tallScene?0.83:0.888), _midY=(_rivBase+_youBase)/2+H*.012; /* v227 lanes spread; v9847 wider spread (0.24H -> 0.278H landscape, tall compressed) so a sports car's height fits inside the lane separation instead of crossing the other car (owner Dec 18) */
+    /* v9874: _rivBase/_youBase/_midY are hoisted above the transform stack (single source) — the lane geometry is unchanged. */
     g.drawImage(_bakeAsphalt(W,H,tallScene,_trackY,_rivBase,_youBase),0,_trackY); /* v9859 ASPHALT BAKE blit: base gradient, lane tints, aggregate speckle, twin-path rubber grooves and the edge lines are painted once per size (see _bakeAsphalt) */
     /* v9859: lane tints live in the asphalt bake (same v4365 values) */
     /* v228 c06 asphalt patches + wet streaks */ var _po=-((px*13)%260);for(var _pxx=_po-260;_pxx<W+260;_pxx+=260){var _pgy=_trackY+(H-_trackY)*.42,_pg2=g.createRadialGradient(_pxx+90,_pgy,4,_pxx+90,_pgy,74);_pg2.addColorStop(0,"rgba(0,0,0,.20)");_pg2.addColorStop(.7,"rgba(0,0,0,.12)");_pg2.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=_pg2;g.beginPath();g.ellipse(_pxx+90,_pgy,74,9,0,0,7);g.fill();g.fillStyle="rgba(170,210,255,.07)";g.fillRect(_pxx+30,_trackY+8,3,H-_trackY-16);g.fillRect(_pxx+180,_trackY+8,2,H-_trackY-16);} /* v9859: patch edges feathered with a radial falloff — real wear has no hard ellipse edge */
@@ -3883,10 +3933,9 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     /* cones outside lanes (v228 row, femto redraw) */ var _co2=-((px*13)%170);for(var _cn=_co2-170;_cn<W+170;_cn+=170){_drawCone(_cn+6,_trackY+10);}
     if(!REDUCED&&mph>18){var _sf9857=Math.max(0,Math.min(1,(mph-18)/150));g.lineWidth=mph>70?2.6:1.8;for(var _st=0,_stN=8+Math.round(14*_sf9857);_st<_stN;_st++) /* v227 arcade speed lines */ /* v9857: count and alpha now scale continuously with speed (were a fixed 22 lines at two fixed alphas) */{var _sy=_trackY+((_st*53+tsec*(180+mph*4))%(H-_trackY));var _sx2=W-((_st*173+tsec*(420+mph*9))%(W+220));var _slg=g.createLinearGradient(_sx2,0,_sx2+46+mph*.9,0);_slg.addColorStop(0,"rgba(255,255,255,0)");_slg.addColorStop(1,mph>70?"rgba(255,210,90,"+(0.14+0.24*_sf9857).toFixed(3)+")":"rgba(140,210,255,"+(0.10+0.19*_sf9857).toFixed(3)+")");g.strokeStyle=_slg;_lineClearOfCars(_sy,_sx2,_sx2+46+mph*.9); /* v6669 speed lines masked off cars/wheel discs */}}
     // camera: player anchored, gap in real lengths (4.6m) readable
-    var _youCx=_anchorCxAt(px)-_youOff0, _gapScale=Math.max(6,Math.min(12,W/72)); /* v225 gap scale fits stage width */ /* v9872: _youCx is now the player's DRAW centre (front-tire anchored); the world anchor itself is _anchorCxAt(px) */
+    var _youCx=_anchorCxAt(px)-_youOff0; /* v9872: _youCx is now the player's DRAW centre (front-tire anchored); the world anchor itself is _anchorCxAt(px). v9874: _gapScale is hoisted above the transform stack (single source). */
     function _gapPx(_wx){return Math.max(-W*.52,Math.min(W*.58,(_wx-px)*_gapScale));}
-    // start / finish / split boards in world space
-    function _worldX(_wx){return _anchorCxAt(px)+(_wx-px)*_gapScale;}
+    // start / finish / split boards in world space (v9874: _worldX is hoisted above the transform stack, single source)
     /* v228 c08 burnout rubber marks */ var _bm=_worldX(0);if(_bm>-160&&_bm<W+60){g.fillStyle="rgba(3,4,6,.55)";g.fillRect(_bm-90,_rivBase-2,110,5);g.fillRect(_bm-90,_youBase-2,110,5);}
     SPLITS.forEach(function(_sp){var _x=_worldX(_sp[0]);if(_x<-70||_x>W+70)return;
      g.fillStyle="rgba(255,255,255,.75)";g.fillRect(_x,_trackY,3,H-_trackY);
@@ -5799,7 +5848,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   }
   var autoLaunched=false, burnLockUntil=0, lastBurnTap=0;
   function beginBurnout(){
-    clr(); clearRaceState(); if(window.__spoolP2)window.__spoolP2.reset(); autoLaunched=false; gear=0; shiftStreak=0; maxStreak=0; shiftGrades=[]; reactMs=-1; nosUsed=false; nosNote=""; orbitalRun={launchPerfect:false,nosPerfect:false,chord:false}; /* v174 */ burnHeat=45; burnGrade=""; burnBonus=0; foulWarned=false; curPct=0; needle=30; oscDir=1; greenAt=0; phase="burnout"; document.body.classList.remove("race-result"); document.body.classList.remove("race-finish-hold"); document.body.classList.remove("race-running"); document.body.classList.add("race-live"); ENG_DEEP=!!(pick&&pick.monster); ENG_CYL=engArchetype(pick&&pick.engine); var _cls=clsOf(pick); if(_cls==="topfuel"){ENG_DEEP=true;ENG_CYL=8;} else if(_cls==="kart"||_cls==="absurd")ENG_CYL=2; else if(_cls==="bike")ENG_CYL=4; else if(_cls==="rocket"||_cls==="chariot"||_cls==="hover")ENG_CYL=12; else if(_cls==="boat"||_cls==="rig"||_cls==="truck"||_cls==="train")ENG_DEEP=true; ENG_EV=false; ENG_VOICE=null; ENG_AIR=(_cls==="hover"||_cls==="boat"||_cls==="rocket"||_cls==="chariot"||_cls==="train"); try{ if(window.__spoolSfx&&pick&&window.__spoolSfx.familyOf(pick.engine,pick.monster,pick.thruster,pick.cls||(pick.bike?"bike":undefined))==="orbital"){ ENG_EV=true; ENG_AIR=false; ENG_VOICE=window.__spoolSfx.voiceOf(pick); } }catch(e){} engInit(); try{crowdSwell();}catch(e){}
+    clr(); clearRaceState(); if(window.__spoolP2)window.__spoolP2.reset(); autoLaunched=false; gear=0; shiftStreak=0; maxStreak=0; shiftGrades=[]; reactMs=-1; nosUsed=false; nosNote=""; orbitalRun={launchPerfect:false,nosPerfect:false,chord:false}; /* v174 */ burnHeat=45; burnGrade=""; burnBonus=0; foulWarned=false; curPct=0; needle=30; oscDir=1; greenAt=0; tree2At=0; phase="burnout"; document.body.classList.remove("race-result"); document.body.classList.remove("race-finish-hold"); document.body.classList.remove("race-running"); document.body.classList.add("race-live"); ENG_DEEP=!!(pick&&pick.monster); ENG_CYL=engArchetype(pick&&pick.engine); var _cls=clsOf(pick); if(_cls==="topfuel"){ENG_DEEP=true;ENG_CYL=8;} else if(_cls==="kart"||_cls==="absurd")ENG_CYL=2; else if(_cls==="bike")ENG_CYL=4; else if(_cls==="rocket"||_cls==="chariot"||_cls==="hover")ENG_CYL=12; else if(_cls==="boat"||_cls==="rig"||_cls==="truck"||_cls==="train")ENG_DEEP=true; ENG_EV=false; ENG_VOICE=null; ENG_AIR=(_cls==="hover"||_cls==="boat"||_cls==="rocket"||_cls==="chariot"||_cls==="train"); try{ if(window.__spoolSfx&&pick&&window.__spoolSfx.familyOf(pick.engine,pick.monster,pick.thruster,pick.cls||(pick.bike?"bike":undefined))==="orbital"){ ENG_EV=true; ENG_AIR=false; ENG_VOICE=window.__spoolSfx.voiceOf(pick); } }catch(e){} engInit(); try{crowdSwell();}catch(e){}
     render("\u{1F525} BURNOUT \u2014 TAP the button to heat it into the green (65\u201388%). Overcook past 95% and you smoke out. Then launch on GREEN.");
     try{ if(window.__spoolArcade) announcer(window.__spoolArcade.taunt(rival.name)); }catch(e){} /* v232 rival taunt */
     try{ var _dv=soulDriverFor(rival.id); if(_dv&&_dv.cast&&_dv.cast!=="kong") announcer("\u{1F399}\uFE0F "+_dv.name.toUpperCase()+( _dv.line?" \u2014 "+_dv.line:"")); }catch(e){} /* v9865: the driver book speaks \u2014 cast intros from drivers.json */
@@ -5814,7 +5863,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     timers.push(setTimeout(function(){ if(phase!=="tree1") return;
      setDot("dtS2","#ffd97a"); // stage bulb: both lit = staged
      var m1=el("drag-msg"); if(m1) m1.innerHTML="STAGED \u2014 hold the needle in the green, launch on GREEN."; },2300));
-    timers.push(setTimeout(function(){ setDot("dt1","#f5a623"); phase="tree2"; try{ tone(440,440,0.09,"sine",0.09); }catch(e){} },2850));
+    timers.push(setTimeout(function(){ setDot("dt1","#f5a623"); phase="tree2"; tree2At=performance.now(); /* v9874: the K-zoom push-in starts on this stamp */ try{ tone(440,440,0.09,"sine",0.09); }catch(e){} },2850));
     timers.push(setTimeout(function(){ setDot("dt2","#f5a623"); phase="tree3"; try{ tone(440,440,0.09,"sine",0.09); }catch(e){} },3350));
     timers.push(setTimeout(function(){ setDot("dt3","#f5a623"); phase="greenwait"; try{ tone(440,440,0.09,"sine",0.09); }catch(e){} },3850));
     timers.push(setTimeout(function(){ greenAt=performance.now(); raceStart=greenAt; setDot("dtg","#37d67a"); el("drag-btn").textContent="\u{1F7E2} LAUNCH!"; timers.push(setTimeout(function(){ if(phase==="greenwait"&&greenAt){ autoLaunched=true; onTap(); } },1250)) /* v223 launch window 1.25s: slept margins stay sane */ /* v167: human tap never beaten by auto-launch */; try{ tone(880,880,0.14,"sine",0.11); }catch(e){} },4350+Math.random()*400));
@@ -6456,7 +6505,7 @@ window.__spoolLoadCycles=load;
 if("requestIdleCallback" in window)requestIdleCallback(load,{timeout:2500});else setTimeout(load,1800);
 })();
 </script>
-<script src="showroom.js?v=9873"></script>
+<script src="showroom.js?v=9874"></script>
 <script src="qr.js?v=6261"></script><script src="phonejoin.js?v=9854"></script><script src="nav.js?v=9842"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */
 (function(){
