@@ -1408,3 +1408,11 @@ the band (they ride the same factor; not this pass's scope); (5) the
 tile bake is heavier per figure (~20 path ops + a gradient each) —
 one-time per size, but a low-end phone's first-frame bake is unproven,
 as is real-device fps generally.
+
+## PASS 31 — v9861 THE FEMTO DRAGSTRIP (Dec 19, 2026)
+- WALL: the wall band is now a MEASURED height — _trackY = _barY + 1.01 m at the far-plane ppm (0.76 m concrete + 0.25 m sponsor-board zone, under the 1.07 m top-end spec). _bakeWallTile zones rebuilt: checker + logo live in the board zone, the pink neon rides the board/concrete joint with spill onto the concrete, weather streaks run off the joint, tire scuffs low, formwork seam in the concrete. Measured in the rendered capture: coping→joint 53 screenshot px, concrete 161 px → 0.78 m vs the 0.76 spec (line-width tolerance). The v9859 "~0.27 m wall" deviation is CLOSED.
+- MAST: rebuilt at STAND-PLANE scale (ppm from the crowd's own back-row figure height ÷ 1.75 m): footing at the wall line, tapered shaft 0.55→0.30 m, crossarm 1.80×0.25 m centred at exactly 24.4 m, 4 luminaires 0.45×0.55 m, fixture top 25.08 m. At 1280×720 the head stands ~219 screenshot px ABOVE the frame — a real 80 ft mast exits a trackside frame; stated, never rescaled. Beams are born at the fixture row; _beamA law untouched; falloff 3→5 slices.
+- FENCE: was screen-fixed clip art (92 px posts, 18 px tall ≈ 0.43 m) — now 1.1 m of mesh at far-plane scale, posts at 2.7 m spacing, scrolling with the wall parallax.
+- NEW TRACK FURNITURE, all world-anchored at true far-plane size: water/burnout box 4.6 m behind the line in both lanes (static reflective sheen); dial-in boards 0.9×0.62 m (Lane 1 = the player's real bracket dial from window.__dial, else class ET; Lane 2 = rival class ET — no rival dial state exists); distance boards 330/660/1000 (0.9×0.6 m reflective) at 100.58/201.17/304.8 m; top-end scoreboards 3.7×2.4 m per lane past the gantry showing the last completed pass's ET + trap MPH per lane from race state (dashes before any pass).
+- SCALE PLATE: Panel B of diag/make-strip-truck-scale.py carries the same femto mast; dragstrip-vs-monster-truck-scale.png re-rendered.
+- Diag 338/338. Captures: marketing/proof-v9861/. Report: marketing/proof-v9861/BUILD-REPORT.md.

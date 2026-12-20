@@ -1,0 +1,107 @@
+{
+  "menu": {
+    "vw": 390,
+    "vh": 844,
+    "cards": [
+      {
+        "name": "NEALON",
+        "rect": {
+          "x": 22,
+          "y": 353,
+          "w": 249,
+          "h": 62,
+          "r": 271,
+          "b": 415
+        }
+      },
+      {
+        "name": "MIA",
+        "rect": {
+          "x": 22,
+          "y": 419,
+          "w": 249,
+          "h": 62,
+          "r": 271,
+          "b": 481
+        }
+      },
+      {
+        "name": "DEX",
+        "rect": {
+          "x": 22,
+          "y": 485,
+          "w": 249,
+          "h": 62,
+          "r": 271,
+          "b": 547
+        }
+      },
+      {
+        "name": "RICKY",
+        "rect": {
+          "x": 22,
+          "y": 551,
+          "w": 249,
+          "h": 62,
+          "r": 271,
+          "b": 613
+        }
+      },
+      {
+        "name": "QUESTON",
+        "rect": {
+          "x": 22,
+          "y": 617,
+          "w": 249,
+          "h": 62,
+          "r": 271,
+          "b": 679
+        }
+      }
+    ],
+    "pager": {
+      "x": 12,
+      "y": 790,
+      "w": 366,
+      "h": 46,
+      "r": 378,
+      "b": 836
+    },
+    "crew": {
+      "x": 22,
+      "y": 337,
+      "w": 249,
+      "h": 341,
+      "r": 271,
+      "b": 679
+    }
+  },
+  "bursts": [
+    "burst-00-0mph.png@0",
+    "burst-01-0mph.png@0",
+    "burst-02-5mph.png@5",
+    "burst-03-13mph.png@13",
+    "burst-04-20mph.png@20",
+    "burst-05-24mph.png@24",
+    "burst-06-28mph.png@28",
+    "burst-07-32mph.png@32",
+    "burst-08-35mph.png@35",
+    "burst-09-38mph.png@38",
+    "burst-10-41mph.png@41",
+    "burst-11-43mph.png@43",
+    "burst-12-45mph.png@45",
+    "burst-13-46mph.png@46",
+    "burst-14-48mph.png@48",
+    "burst-15-49mph.png@49",
+    "burst-16-49mph.png@49",
+    "burst-17-0mph.png@0",
+    "burst-18-0mph.png@0",
+    "burst-19-3mph.png@3",
+    "burst-20-12mph.png@12",
+    "burst-21-17mph.png@17",
+    "burst-22-20mph.png@20",
+    "burst-23-25mph.png@25"
+  ],
+  "midrace": "burst-12-45mph.png",
+  "finish": "burst-23-25mph.png"
+}

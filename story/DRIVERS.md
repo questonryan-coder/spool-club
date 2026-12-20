@@ -1,0 +1,157 @@
+# SPOOL CLUB — THE DRIVER BIBLE
+
+*Every vehicle has a driver. Every character has a storyline. The matches are made by story first and tags second. This document is the readable bible; `story/drivers.json` is the data the game reads. If the two ever disagree, the JSON wins and this file gets fixed.*
+
+*Version v9861-drivers-1 — Dec 19, 2026.*
+
+---
+
+## THE LAW
+
+1. **Coverage is total.** All 91 active vehicles (50 CARS + 41 MONSTERS) have exactly one registered driver. No vehicle is driverless, no vehicle is shared, no driver holds more than four vehicles — and the only drivers holding more than one are the cast, by design.
+2. **Story drives the match.** A signature car belongs to a cast member because of who they are, not what the car runs. Regulars are matched by tag-fit (below), and every regular's one-line story references their actual machine — its class, its era, its character.
+3. **The five parked machines hold no drivers** (Hydrofang, Wavefang, Floatfang, Driftfang, Rail Needle — not in the game). If one returns to the active fleet, it takes a regular by the same tag-fit rules *before* it ships. Parked royalty is still royalty; it just isn't racing.
+
+---
+
+## THE CAST
+
+### Queston — "The Standard" · 1.88 m · Founder
+
+- **Origin:** He built the club out of one rented lane, a borrowed tree, and a notebook — and set the time in that notebook that the whole first season chased. That's how the name stuck: beat the time, you beat The Standard.
+- **Chasing:** Not another win. He's chasing the season somebody takes the Standard down for good — ideally his own kid — so the club stops being his and starts being theirs.
+- **The Final:** The one race a year where the Standard can be retired by somebody else's hand. He enters it hoping this is the year, and drives like hell to make them earn it.
+- **Signature vehicles:**
+  - **Ferrari F40** — the car that set the club's first record; the original Standard, and still the time on the wall everyone reads first.
+  - **Toyota Supra Mk4 Turbo** — the club's measuring stick for a built car. He keeps it near-stock on purpose, so the stick never moves.
+  - **Corvette ZR1 (C8)** — the modern Standard: 1,064 hp of factory American flagship. A new car claiming the crown goes through this one.
+
+### Nealon — "First Pass" · 1.83 m · The kid, climbing
+
+- **Origin:** He was handing out time slips before he could read all the numbers on them. The club is the only classroom he ever liked, and the bracket is the first test he ever wanted to pass.
+- **Chasing:** A full pass under his own name — a slip nobody can argue with, and nobody can credit to his surname.
+- **The Final:** Beating it means the ladder he climbed wasn't a kid being humored. It's the night the bracket stops calling him Queston's boy.
+- **Signature vehicles** — *a kid's ladder up the tree, in order:*
+  - **250cc Superkart** — where the ladder starts; he learned the tree at 250cc, where a mistake costs a tenth instead of a fender.
+  - **Nissan Z** — his first real car, 400 hp he has to drive around instead of through.
+  - **Nissan Skyline GT-R R32** — Godzilla: the first car in the club that ever scared him a little. The top rung he's allowed — for now.
+
+### Mia — "Boost Reyes" · 1.68 m · Boost royalty
+
+- **Origin:** She arrived in the import years with a rotary, a boost gauge, and no interest in being underestimated politely. "Reyes" was a joke the first time somebody said it. It stopped being a joke about three finals later.
+- **Chasing:** The perfect boosted pass — the one where the turbos, the tune, and the tree all agree. She's been three thousandths from it twice, and she can tell you both dates.
+- **The Final:** Where the Queen defends or abdicates. She doesn't fear losing it; she fears winning it on a sloppy pass and having to call that the best she had.
+- **Signature vehicles:**
+  - **Mazda RX-7 FD** — a rotary that revs like it resents the redline; the car that made her name in the import years.
+  - **Nitro Queen Top Fuel Dragster** — the Queen's other throne: 11,200 hp of nitro she drives like an insult she's answering.
+  - **Hennessey Venom F5** — the loudest argument in the building that boost, not displacement, wears the crown. She rests her case weekly.
+
+### Dex — "Dial-In Park" · 1.76 m · The number racer
+
+- **Origin:** He used to run the timing system, which meant watching other people waste good data for a living. He started racing the dial instead of the opponent and found out the dial is the only rival that never has a bad day.
+- **Chasing:** The dead-on pass — running his number to the thousandth, three rounds in a row. He has done two. The third is the whole religion.
+- **The Final:** The only race all year he lets himself want instead of calculate. It bothers him how much he wants it. That's why it's the Final.
+- **Signature vehicles** — *precision instruments, all:*
+  - **Porsche 959** — a computer with a Porsche badge, built the year Dex was born; the first car that ever raced the way he thinks.
+  - **Porsche 911 Turbo S (992)** — the most repeatable launch in the game. Dex doesn't race cars; he races variance, and this car has the least of it.
+  - **Apex Formula** — downforce, telemetry, and a powerband like a scalpel: dial-in racing with the volume turned all the way up.
+
+### Ricky — "King Valdez" · 1.80 m · Loud before fast
+
+- **Origin:** His grandfather ran a big-block on the street when that was a felony with a dress code. Ricky inherited the car, the name, and the family position: if they can't hear you coming, you haven't arrived.
+- **Chasing:** Respect from the quiet cars — the season the dial-in crowd stops believing loud is a substitute for fast, one checked-twice time slip at a time.
+- **The Final:** Kings don't retire; they get dethroned. The Final is the one night a year the crown is officially on the table, and he'd rather lose it at full volume than keep it at idle.
+- **Signature vehicles:**
+  - **Callaway SledgeHammer Corvette** — 254 mph in 1988, then it drove home. The loudest sentence American engineering ever said out loud; his birthright in car form.
+  - **Mercedes-Benz SL65 AMG** — a twin-turbo V12 with the top down is not transportation; it's a parade. He has never apologized for the noise, and neither has the car.
+  - **Aston Martin DBS Superleggera** — the crown tailored: 715 hp in a suit. Even a king has one car he washes by hand and never lends.
+
+### Zeke — "The Wrench" · 1.78 m · He only drives what he fixed
+
+- **Origin:** He was fixing cars in the lot the year Queston rented the first lane, and he never really left — the club just grew up around his toolbox. The iguana on his shoulder came with a car he bought; it stayed. So did he.
+- **Chasing:** Nothing with a trophy. He's chasing the sound a motor makes the pass before it lets go — he can hear it, nobody else believes him, and he's been right eleven times.
+- **The Final:** The one night he races instead of wrenches — to prove the machines he built can beat the machines money bought. If one of his wins, every car he ever fixed wins a little.
+- **Signature vehicles** — *every one exists because he wouldn't stop welding:*
+  - **Honda CR-X 'HAZARD'** — hood-exit everything, built in his bay from a CR-X and spite. If it breaks, he already knows which of his own welds did it.
+  - **Honda CR-X Carbon Drag** — methanol, twin jets, and a parts list he recites like a grocery list. The fastest thing in the building with his fingerprints inside the motor.
+  - **Mow Monster Lawnmower** — two turbos on a lawnmower because a man at a meet said it couldn't be done in a weekend. It could. It was.
+  - **Stackrig Wasteland Rig** — two V8s stacked in a double-decker cab. Zeke treats "why?" as a parts order.
+
+### The Keeper · stature undisclosed in play · Announcer, Prize Counter
+
+- **Origin:** Nobody at the club remembers hiring him, and the club's oldest paperwork has his handwriting on it. He was behind the Prize Counter on the first night and has never once been seen arriving or leaving.
+- **Chasing:** The count. Every ticket earned, every prize owed, balanced to the ticket, every night.
+- **The Final:** He calls it. He has never raced in one and never picked a winner out loud — and the year the Final was rained out, he stayed at the counter until dawn anyway, in case somebody came.
+- **Vehicles:** none. He doesn't drive. He counts. *(He is never a beatable opponent and never a menu card — canon, not an omission.)*
+
+### K — "The Flagger" · 1.52 m · Official, non-racer
+
+- **Origin:** She took the flag because the old starter kept flinching on the fast cars. She doesn't flinch. Racers a foot taller and a hundred pounds heavier wait for her flag like it's weather.
+- **Chasing:** A perfect meet — every pair staged clean, every call right, nobody arguing with the flag. She's had eleven. She keeps count the way the Keeper keeps tickets.
+- **The Final:** The biggest flag she will ever wave. Whoever wins, her call stands — and being the final say at five feet tall is exactly the job she would have invented if it didn't already exist.
+- **Vehicles:** none, by law. She is never a driver and never an opponent. Her authority is the flag.
+
+---
+
+## THE KONG RULING — HUMAN FORM, 95–99%
+
+*(Owner ruling, Dec 19, 2026: KONG is in human form about 95–99% of this game, and it must all make sense.)*
+
+It makes sense like this: **the man runs the club.** KONG the man is the club's keeper — the presence behind the Prize Counter, the voice of the place, the hand on the club's oldest paperwork. Nearly everything Spool Club presents is the club as he runs it, in human hands, at human scale. That is the 95–99%.
+
+**The gorilla is the club's legend, not its staff.** The emblem on the wall. The shape in the credits and the dance. The story old racers tell new ones. A place is allowed its myth — the myth is even allowed to be true — but the gorilla never drives, never holds a seat, and never appears where a working surface needs a man. That is the 1–5%, and it is rare *because* it is legend.
+
+**His one seat.** The rarest vehicle in the game is the **Maglev Needle Train Monster**, and it is not close:
+
+- the **only train-class machine in the active fleet** (its wheeled sibling, the Rail Needle, is parked);
+- the **longest machine in the game at 26.00 m** — the next longest is 17.5 m;
+- a **one-of-one** record prototype — no production run, no variant, no twin;
+- it has **no wheels** and cannot be driven to the strip. It is brought, the way royalty is brought.
+
+A machine like that does not get a regular. Its registered driver is **KONG** (human form, 2.03 m), and its garage driver field reads **"KONG"** — the only place in the game his name is attached to a seat. Everywhere else, his presence is the counter and the voice.
+
+> **EGG DISCIPLINE (binding):** No public or in-game surface ever states or hints at any connection between KONG and the Keeper. This bible — like `SCALE_BIBLE` in physics.js — is the studio's internal truth. It renders nowhere. The garage field naming KONG as the Maglev's driver names a driver, not an identity.
+
+---
+
+## THE REGULARS — HOW THE MATCHING WORKS
+
+The other **71 vehicles** are driven by **71 club regulars** — one vehicle each, frozen in `drivers.json`. They were matched by **tag-fit**:
+
+- **Vehicle tags** come from the roster data itself: set/era (Pioneers, JDM Golden Age, Euro Legends, Modern Monsters, Deep Cuts; the Monster classes — bike, kart, top fuel, rocket, chariot, rig, truck, formula, boat-class, absurd, vault/concept), temperament implied by the machine (a 1961 outboard kart is *vintage*; an 11,000 hp dragster is *serious*; a bar stool is *absurd* and gets a driver who treats it like a religion).
+- **Driver personas** carry the same tags: era, class, temperament. The veteran ends up in the old iron; the physicist ends up in the plasma car; the brothers end up in the twin Scanner wedges — one Night, one Dawn, feuding eternally.
+- **Story first, always.** The tag gets a driver to the right neighborhood; the one-line story makes the match undeniable by referencing the machine itself — its engine, its record, its scandal, its joke.
+
+Named storylines already live in the regulars, because a club is a web, not a list: Vince Moretti's ZR1X *is* the Final's crown, and Lena Vost's V4-E Jesko exists to run it down. Henrik Lange preaches air-cooled; his sister Greta drives the water-cooled 996 to watch his eye twitch. Eddie Marchetti keeps three Biturbos alive; his sister Sofia wins the family argument in the MC20. Sal Vano drives the bike that carries his name. The Nightforge's driver is listed only as "The Benefactor," and the Orbital Roadster's as "E. Vasquez" — a club this size is allowed two people nobody can quite account for.
+
+Every regular carries a **medallion color** (their garage-card color) in the data.
+
+---
+
+## COVERAGE — THE PROOF
+
+Verified by script against the live roster (`cars.js`: CARS 50 + MONSTERS 41), Dec 19, 2026:
+
+| | Count |
+|---|---|
+| Active vehicles | **91** |
+| Driven by cast signatures | 19 (Queston 3 · Nealon 3 · Mia 3 · Dex 3 · Ricky 3 · Zeke 4) |
+| Driven by KONG | 1 (Maglev Needle) |
+| Driven by regulars | 71 |
+| **Total assigned** | **91 / 91** |
+| Duplicate assignments | 0 |
+| Unassigned active vehicles | 0 |
+| Drivers holding >4 vehicles | 0 |
+| Officials with no vehicle (by law) | The Keeper, K |
+| Parked, unassigned by design | 5 (see The Law, §3) |
+
+*Data: `story/drivers.json`. This pass is data only — no gameplay surface reads it yet. The wiring pass (garage driver line, bracket intros, announcer knowledge) comes next and reads the JSON, never the reverse.*
+
+## THE MAGLEV RULE — FINAL UNLOCK (owner ruling, Dec 19, 2026)
+The Maglev Needle is earnable ONLY as the last unlock in the game: full collection complete AND The Final beaten. Never sold, never dropped, never an early prize; one per player, ever. Its garage driver field reads "KONG" even in a player's garage — you can own the machine, the seat is his. The canopy moment plays ONLY when the player faces it with KONG driving; a player driving their own Maglev gets the machine, never the ceremony. The boss version is the legend; the owned version is the trophy.
+
+## THE LEGEND RACE — HOW IT STAYS A RACE (design note, Dec 19, 2026)
+The Maglev's power arrives LATE — that is the machine's real character, not a handicap fudge: a maglev spools and charges before it can move (the ignition sequence is the tell). In drag terms: a terrible launch, a monstrous top end. The legend race therefore runs on the longest strip in the game. The player's car leaves on the tree and builds its whole lead in the first half while the Maglev spools; the second half is the chase — the Maglev coming through the shutdown at speeds nothing else reaches. A flawless run (perfect reaction, perfect shifts, fastest class of car) wins by a nose; a merely great run loses at the stripe. The skill is the player's; the terror is KONG's. When the player later drives their own earned Maglev, it runs the same spool curve — the machine never lies about what it is.
+
+## STATUS — MAGLEV DESIGN PACKAGE COMPLETE (owner verdict, Dec 19, 2026)
+The Maglev Needle's design work is DONE: the vehicle, the canopy moment (upper torso only, centered in the dark area, face-forward art), the extreme launch, the legend race, and the final-unlock rule are all owner-approved. What remains is only the in-engine build inside the driver-wiring pass.

@@ -113,6 +113,10 @@ var SCALE_BIBLE={
   quarter:402.34,   // 1320 ft — DIST_OPTS "4" already exact
   shutdown:619,     // shutdown beyond the finish: 2030 ft at a typical NHRA strip (Firebird); NHRA range 610-914 m
   poleH:24.4,       // floodlight mast class 80 ft (Musco sports-lighting submittals; dragstrip competition poles to 27.4 m)
+  board:0.25,       // v9861 sponsor board zone above the concrete (wall face total 0.76+0.25 = 1.01 m, under the 1.07 top-end spec)
+  poleBase:0.55, poleTopD:0.30, crossarm:1.80, crossarmD:0.25, luminaire:[0.45,0.55], // v9861 mast anatomy: tapered shaft, crossarm, four luminaires -> fixture top 25.08 m
+  waterbox:4.6,     // v9861 burnout box length (15 ft) behind the start line
+  dialBoard:[0.9,0.62], markerBoard:[0.9,0.6], scoreBoard:[3.7,2.4], scorePost:1.0, // v9861 trackside boards (m)
   riser:0.30,       // grandstand row rise: maker/code range 0.20-0.36 m (GT Grandstands 14 in; FCPS spec 8 in)
   tread:0.80,       // grandstand row depth: range 0.61-0.91 m (GT Grandstands 36 in; FCPS spec 24 in)
   note:"world section added v9859; cone/ticket entries untouched"
