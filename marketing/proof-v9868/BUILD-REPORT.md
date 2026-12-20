@@ -3,7 +3,7 @@
 Dec 19, 2026 · Worktree `~/workspace/spool-club-v9845` (branch `v9845-characters`) · Owner standard: ZERO RISK.
 Full legal detail: **`LEGAL-RISK-REGISTER.md`** (same folder) — the top deliverable of this pass.
 
-## DEPLOYMENT: HELD (by the sequencing law, stated plainly)
+## DEPLOYMENT: SHIPPED Dec 19, 2026 ~23:15 MST — see the SHIPPED section at the end of this report (the held text below is the pre-ship record, kept as written)
 
 Live site verified Dec 19, 2026 ~19:56 MST: `sw.js` serves **`spoolclub-v9863`**. v9864–v9867 have not landed, so v9868 was **not** stamped, not diag/survival-run, not committed, not pushed. Every change below is complete in the worktree and rides the v9868 commit the moment the live site serves v9867. Diag/survival: **not run — no stamp exists to run them against.**
 
@@ -48,3 +48,13 @@ Rebuilt from current data/art: `marketing/store-media/scale-poster-all-landscape
 ## SCORE: 8/10
 
 Everything executable inside this pass is done and verified by eye. The missing 2 points are all gated, not skipped: the v9868 stamp/deploy + diag/survival (held for v9867 by the sequencing law), the itch upload and the live-Fourthwall audit (cloud-browser steps a generic subagent cannot run — both named with exact instructions in the register), and the badge-sticker/desk-mat live applications of the canonical logo.
+
+## SHIPPED — v9868 (Dec 19, 2026, ~23:15 MST)
+
+- **Commit `27ff0d60`** on `v9845-characters`, pushed to **origin/master + origin/v9845-characters** (both refs 9bdad96b → 27ff0d60). 142 files: the 132 tracked hygiene changes (minus `marketing/car-perfection-passes-log.md`, a v9864-era log entry left unstaged as out-of-scope), the stamp (sw.js + diag), this proof folder, and `diag/make-cone-queston-scale-v9868.py`. Staged-set scan verified **zero out-of-scope files** (no .tools, 4k-native, race-a-friend, the-pits, world-scale, proof-v9866/v9867, story/, or kong-torso content).
+- **Stamp**: sw CACHE `spoolclub-v9868`; diag token advanced with it (22 byte positions across 18 lines). No JS files changed in this pass, so no `?v=` bumps.
+- **Diag: 420/420** (run from the worktree root; the closing check asserts the v9868 cache token).
+- **Survival: 26/26 ALL ALIVE**, outright — no baseline control needed.
+- **Live byte-verify: 5/5 MATCH** against www.spoolclubcars.com — sw.js (live CACHE reads `spoolclub-v9868`), art/giulia.jpg, art/gto3000.jpg, art/r35.jpg, art/front/r35.webp all serve the exact worktree md5s. Deploy lag note: the first ~9 minutes after push served the v9867 bytes (Pages build + Fastly max-age=600); the flip was observed at ~23:15 MST and the full sample then matched.
+- **Ship-night quota note**: the host EDQUOT flap blocked even single-byte writes for ~10 minutes mid-ship; the stamp was applied as in-place byte patches (7→8) once headroom returned. To free that headroom, `~/workspace/visual_grounding/` (~90 MB of regenerable per-call tool scratch from the night's measurement calls, results already delivered) was deleted — disclosed here, nothing else was removed.
+- Still owed (unchanged from the build report, all parent/browser routes): the itch upload (zip + refreshed copy, one cloud-browser pass), the live Fourthwall audit/fixes, and the owner's Microsoft Partner Center submit.
