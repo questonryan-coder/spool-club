@@ -26,5 +26,5 @@ Owner rulings: portraits "small and poor quality on tv" (23:12) → swap for lar
 - k-starting-line-win.mp4 + k-starting-line-loss.mp4 RE-RENDERED with the patched registration: 196 frames each, 6.53 s, h264 720×1280, silent motion proofs by design. Sampled frames eyeballed: body scale consistent, feet on the ground line (verdict bounce lifts her by design in the win cut).
 
 ## Ship record
-- Commit: (filled at push)
-- Live byte-verify: (filled at verify)
+- Commit: **4f0c2424** on origin/master + origin/v9845-characters (27 files, staged hunk-exact per the ship list; the unrelated car-perfection-passes-log.md modification deliberately left unstaged).
+- Live byte-verify: **7/7 MATCH** vs www.spoolclubcars.com — sw.js (live CACHE reads spoolclub-v9870) + queston/nealon/mia/dex/ricky-card.webp + keeper-counter-4k.webp all serve the exact worktree md5s. Flip landed on verify round 6 (~9 min deploy lag, same as v9868: Pages build + Fastly max-age=600).
