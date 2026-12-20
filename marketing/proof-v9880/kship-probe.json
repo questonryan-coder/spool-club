@@ -1,0 +1,279 @@
+{
+  "verdicts": {
+    "PRE-1 line appears and the push-in engages": {
+      "pass": true,
+      "evidence": "frames flowing at the deck=true; __kPre.z reached 1.3329 with the stare-3 line on screen"
+    },
+    "PRE-2 ease-back when the player acts": {
+      "pass": true,
+      "evidence": "phase left idle=true; __kPre.z 950 ms after the action=1"
+    },
+    "V2-0 portrait race completes": {
+      "pass": true,
+      "evidence": "race reached phase done"
+    },
+    "PORTRAIT push starts at first amber": {
+      "pass": true,
+      "evidence": "first tree1 frame with z>1.02: z=1.0938"
+    },
+    "PORTRAIT dwell at full push before green": {
+      "pass": true,
+      "evidence": "14 frames at >=0.985*zMax spanning 1135 ms pre-green, last phase greenwait"
+    },
+    "PORTRAIT hard cut at green": {
+      "pass": true,
+      "evidence": "first greenAt>0 frame z=3.5743; z=1 reached 1 frame(s) later (a step, never a ramp — one frame of recorder lag off the state clock is sampling, two would be a ramp)"
+    },
+    "PORTRAIT KZ-6 front tires on the line at green": {
+      "pass": true,
+      "evidence": "last pre-green frame youFrontToLineM=0 rivFrontToLineM=0"
+    },
+    "PORTRAIT tree at bible scale": {
+      "pass": true,
+      "evidence": "tree hPx/ppmF=1.830 m, wPx/ppmF=0.460 m"
+    },
+    "PORTRAIT K at bible scale vs tree": {
+      "pass": true,
+      "evidence": "K kBodyPx/ppmF=1.520 m; tree/K px ratio=1.204 (law 1.204)"
+    },
+    "PORTRAIT K unmissable at full push": {
+      "pass": true,
+      "evidence": "K on-screen body fraction at zMax = 0.360 of frame height in frame units (zMax 3.574)"
+    },
+    "TREE-2 bulb sequence follows the staging state": {
+      "pass": true,
+      "evidence": "tree1 s1=true tree2 a1=true tree3 a2=true greenwait a3=true racing grn=true"
+    },
+    "HUD-1 natural return lands on staging values": {
+      "pass": true,
+      "evidence": "after race + back: phase=idle dash={\"mph\":\"0\",\"gap\":\"—\",\"clock\":\"ET 0.00s\",\"gear\":\"—\",\"nos\":\"READY\",\"spent\":false,\"phase\":\"idle\"}"
+    },
+    "HUD-2 corrupt dash heals at idle within a frame or two": {
+      "pass": true,
+      "evidence": "frames flowing=true; owner-evidence values written by hand at idle; 500 ms later: {\"mph\":\"0\",\"gap\":\"—\",\"clock\":\"ET 0.00s\",\"gear\":\"—\",\"nos\":\"READY\",\"spent\":false}"
+    },
+    "TREE-3 foul lights the red bulb (and only red)": {
+      "pass": true,
+      "evidence": "phase foul=true bulbs={\"s1\":false,\"s2\":false,\"a1\":false,\"a2\":false,\"a3\":false,\"grn\":false,\"red\":true}"
+    },
+    "PRE-LAND deck push-in engages (06:51 surface)": {
+      "pass": true,
+      "evidence": "frames flowing=true; __kPre.z=1.3172"
+    },
+    "V2-0 landscape race completes": {
+      "pass": true,
+      "evidence": "race reached phase done"
+    },
+    "LANDSCAPE push starts at first amber": {
+      "pass": true,
+      "evidence": "first tree1 frame with z>1.02: z=1.0508"
+    },
+    "LANDSCAPE dwell at full push before green": {
+      "pass": true,
+      "evidence": "19 frames at >=0.985*zMax spanning 1313 ms pre-green, last phase greenwait"
+    },
+    "LANDSCAPE hard cut at green": {
+      "pass": true,
+      "evidence": "first greenAt>0 frame z=2.6; z=1 reached 1 frame(s) later (a step, never a ramp — one frame of recorder lag off the state clock is sampling, two would be a ramp)"
+    },
+    "LANDSCAPE KZ-6 front tires on the line at green": {
+      "pass": true,
+      "evidence": "last pre-green frame youFrontToLineM=0 rivFrontToLineM=0"
+    },
+    "LANDSCAPE tree at bible scale": {
+      "pass": true,
+      "evidence": "tree hPx/ppmF=1.830 m, wPx/ppmF=0.460 m"
+    },
+    "LANDSCAPE K at bible scale vs tree": {
+      "pass": true,
+      "evidence": "K kBodyPx/ppmF=1.520 m; tree/K px ratio=1.204 (law 1.204)"
+    },
+    "V2-0 TV race completes": {
+      "pass": true,
+      "evidence": "race reached phase done"
+    },
+    "TV push starts at first amber": {
+      "pass": true,
+      "evidence": "first tree1 frame with z>1.02: z=1.0428"
+    },
+    "TV dwell at full push before green": {
+      "pass": true,
+      "evidence": "11 frames at >=0.985*zMax spanning 1504 ms pre-green, last phase greenwait"
+    },
+    "TV hard cut at green": {
+      "pass": true,
+      "evidence": "first greenAt>0 frame z=2.6; z=1 reached 1 frame(s) later (a step, never a ramp — one frame of recorder lag off the state clock is sampling, two would be a ramp)"
+    },
+    "TV KZ-6 front tires on the line at green": {
+      "pass": true,
+      "evidence": "last pre-green frame youFrontToLineM=0 rivFrontToLineM=0"
+    },
+    "TV tree at bible scale": {
+      "pass": true,
+      "evidence": "tree hPx/ppmF=1.830 m, wPx/ppmF=0.460 m"
+    },
+    "TV K at bible scale vs tree": {
+      "pass": true,
+      "evidence": "K kBodyPx/ppmF=1.520 m; tree/K px ratio=1.204 (law 1.204)"
+    },
+    "NUM-1 garage + showroom cards carry the roster numbers": {
+      "pass": true,
+      "evidence": "garage supra=\"#12 · Spool Club Ironblock\" biturbo=\"#1 · Spool Club Twinheart\" | showroom supra=\"#12 · Ironblock  ✓ IN YOUR GARAGE\" biturbo=\"#1 · Twinheart\" maglev=\"#96 · Maglev Needle Train Monster\" kingvolt=\"#95 · Kingvolt V4-E\" errs=[]"
+    }
+  },
+  "metrics": {
+    "deckPortrait": {
+      "kPre": {
+        "active": true,
+        "z": 1.3372,
+        "line": true
+      },
+      "kg": {
+        "pose": "stare",
+        "postX": -0.91,
+        "drawn": true,
+        "W": 430,
+        "H": 346.6573033707865,
+        "lineX": 214.3,
+        "kX": 208.9,
+        "kFeetY": 251.7,
+        "kBodyPx": 79.28,
+        "gapScale": 6,
+        "ppmF": 52.16,
+        "youFrontX": 214.3,
+        "rivFrontX": 214.3,
+        "youRearX": 8,
+        "rivRearX": 34.5,
+        "youFrontToLineM": 0,
+        "rivFrontToLineM": 0,
+        "kToLineM": 0.91,
+        "kToYouRearM": 3.582,
+        "kToRivRearM": 3.343,
+        "youRearWorldM": -34.39,
+        "rivRearWorldM": -29.98,
+        "kToYouRearWorldM": 33.48,
+        "kToRivRearWorldM": 29.07,
+        "inFrame": true
+      },
+      "tg": {
+        "x": 214.3,
+        "topY": 157,
+        "baseY": 252.5,
+        "hPx": 95.45,
+        "wPx": 23.99,
+        "ppmF": 52.16,
+        "bulbs": {
+          "s1": false,
+          "s2": false,
+          "a1": false,
+          "a2": false,
+          "a3": false,
+          "grn": false,
+          "red": false
+        }
+      }
+    },
+    "PORTRAIT": {
+      "zMax": 3.574,
+      "kBodyPx": 79.28,
+      "frameH": 787.1957671957672,
+      "frameW": 430,
+      "kScreenFracAtFullPush": 0.36,
+      "treeHPx": 95.45
+    },
+    "fullPushPortrait": {
+      "z": 3.5743,
+      "zMax": 3.574,
+      "kg": {
+        "pose": "wave",
+        "postX": -0.91,
+        "drawn": true,
+        "W": 430,
+        "H": 787.1957671957672,
+        "lineX": 214.3,
+        "kX": 208.9,
+        "kFeetY": 566.4,
+        "kBodyPx": 79.28,
+        "gapScale": 6,
+        "ppmF": 52.16,
+        "youFrontX": 214.3,
+        "rivFrontX": 214.3,
+        "youRearX": 8,
+        "rivRearX": 34.5,
+        "youFrontToLineM": 0,
+        "rivFrontToLineM": 0,
+        "kToLineM": 0.91,
+        "kToYouRearM": 3.582,
+        "kToRivRearM": 3.343,
+        "youRearWorldM": -34.39,
+        "rivRearWorldM": -29.98,
+        "kToYouRearWorldM": 33.48,
+        "kToRivRearWorldM": 29.07,
+        "inFrame": true
+      },
+      "tg": {
+        "x": 214.3,
+        "topY": 471.8,
+        "baseY": 567.2,
+        "hPx": 95.45,
+        "wPx": 23.99,
+        "ppmF": 52.16,
+        "bulbs": {
+          "s1": true,
+          "s2": true,
+          "a1": true,
+          "a2": true,
+          "a3": true,
+          "grn": false,
+          "red": false
+        }
+      }
+    },
+    "LANDSCAPE": {
+      "zMax": 2.6,
+      "kBodyPx": 62.06,
+      "frameH": 198.00000000000003,
+      "frameW": 618.9333333333334,
+      "kScreenFracAtFullPush": 0.815,
+      "treeHPx": 74.72
+    },
+    "TV": {
+      "zMax": 2.6,
+      "kBodyPx": 62.06,
+      "frameH": 198,
+      "frameW": 559.0588235294118,
+      "kScreenFracAtFullPush": 0.815,
+      "treeHPx": 74.72
+    },
+    "tvDiag": {
+      "recLen": 341,
+      "phases": [
+        "idle",
+        "burnout",
+        "tree1",
+        "tree2",
+        "tree3",
+        "greenwait",
+        "racing",
+        "done"
+      ],
+      "cloneBest": true
+    },
+    "nums": {
+      "errs": [],
+      "r34": "#13 · Spool Club Screenstar",
+      "z32": "#8 · Spool Club Mainframe",
+      "supra": "#12 · Spool Club Ironblock",
+      "nissanz": "#28 · Spool Club Love Letter",
+      "bandit1216": "#60 · Spool Club Twin-Turbo 1216 Naked-Bike Monster",
+      "superkart": "#56 · Spool Club 250cc Superkart Twin-Turbo Monster",
+      "nitroqueen": "#88 · Spool Club Nitro Queen Top Fuel Dragster",
+      "crushking": "#63 · Spool Club Crush King Monster Truck",
+      "biturbo": "#1 · Spool Club Twinheart",
+      "sr_biturbo": "#1 · Twinheart",
+      "sr_supra": "#12 · Ironblock  ✓ IN YOUR GARAGE",
+      "sr_kingvolt": "#95 · Kingvolt V4-E",
+      "sr_maglev": "#96 · Maglev Needle Train Monster"
+    }
+  }
+}

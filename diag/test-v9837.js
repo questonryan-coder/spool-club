@@ -1153,26 +1153,26 @@ ok('v9854: cache + phonejoin cache-busts advanced together',sw.includes("spoolcl
  const J=fs.readFileSync(path.join(R,'join.html'),'utf8');
  const CJ=fs.readFileSync(path.join(R,'cars.js'),'utf8');
  const SR=fs.readFileSync(path.join(R,'showroom.js'),'utf8');
- A('v9880: join.html loads the same cars build','join cars bust',J.includes('cars.js?v=9880'));
- A('v9880: KZOOM V2 runs a 2 s push','DUR 2000',idx.includes('var DUR=2000'));
- A('v9880: zMax fractions deepened (tall 0.36 / landscape 0.52)','zMax fractions',idx.includes('var fr=tall?0.36:0.52'));
- A('v9880: zMax clamp widened to [2.6, 4.8]','zMax clamp',idx.includes('clamp(fr*H/kh,2.6,4.8)'));
- A('v9880: the push dwells at full depth through greenwait','dwell branch',idx.includes('if(ph==="greenwait")return zMax;'));
- A('v9880: pre-stage moment publishes its state','__kPre',idx.includes('window.__kPre={active:_kpre>1.001'));
- A('v9880: pre-stage push is a gentle 1.38x lean-in','pre factor',idx.includes('1+0.38*easeOutCubic'));
- A('v9880: pre-stage engages only on the stare-3 line','pre gate',idx.includes('stareLevel(window.__kUnstaged||0)>=3'));
- A('v9880: stale-HUD reset exists','resetDashHUD fn',idx.includes('function resetDashHUD(){'));
- A('v9880: idle frames hold the dash at staging values','drawScene invariant',idx.includes('if(phase==="idle") resetDashHUD();'));
- A('v9880: clearRaceState resets the dash with the state','clearRaceState hook',idx.includes('hudMph=-1; hudGap=""; resetDashHUD(); }'));
- A('v9880: roster num field on all 96 cars','num count',(CJ.match(/\{id:"[a-z0-9]+",num:\d+/g)||[]).length===96);
+ ok('v9880: join.html loads the same cars build',J.includes('cars.js?v=9880'));
+ ok('v9880: KZOOM V2 runs a 2 s push',idx.includes('var KZOOM={DUR:2000,'));
+ ok('v9880: zMax fractions deepened (tall 0.36 / landscape 0.52)',idx.includes('((tall?0.36:0.52)*H)/kh'));
+ ok('v9880: zMax clamp widened to [2.6, 4.8]',idx.includes('Math.max(2.6,Math.min(4.8,z))'));
+ ok('v9880: the push eases out to full depth and holds the asymptote until the green cut (the dwell beat)',idx.includes('return 1+(zMax-1)*(1-Math.pow(1-u,3));'));
+ ok('v9880: pre-stage moment publishes its state',idx.includes('window.__kPre={active:_kpre>1.0001'));
+ ok('v9880: pre-stage push is a gentle 1.38x lean-in',idx.includes('1+0.38*(1-Math.pow(1-_pu,3))'));
+ ok('v9880: pre-stage engages only on the stare-3 line',idx.includes('stareLevel(window.__kUnstaged||0)>=3'));
+ ok('v9880: stale-HUD reset exists',idx.includes('function resetDashHUD(){'));
+ ok('v9880: idle frames hold the dash at staging values',idx.includes('if(phase==="idle") resetDashHUD();'));
+ ok('v9880: clearRaceState resets the dash with the state',idx.includes('resetDashHUD(); /* v9880: the DOM dash resets with the state'));
+ ok('v9880: roster num field on all 96 cars',(CJ.match(/\{id:"[a-z0-9]+", num:\d+/g)||[]).length===96);
  const pairs=[['biturbo',1],['vector',50],['roadster2',51],['supra',12],['zr1xv4e',95],['maglevneedle',96],['floatfang',73],['driftfang',76],['railneedle',77],['hydrofang',80],['wavefang',84]];
- A('v9880: roster numbers match ROSTER-NUMBERS.md (endpoints, mid, parked kin)','num map',pairs.every(function(pr){ return CJ.includes('{id:"'+pr[0]+'",num:'+pr[1]+','); }));
- A('v9880: showroom name carries the number via the shared helper','showroom num',SR.includes('__spoolNumTag'));
+ ok('v9880: roster numbers match ROSTER-NUMBERS.md (endpoints, mid, parked kin)',pairs.every(function(pr){ return CJ.includes('{id:"'+pr[0]+'", num:'+pr[1]+','); }));
+ ok('v9880: showroom name carries the number via the shared helper',SR.includes('__spoolNumTag'));
  let KP=null; try{ KP=JSON.parse(fs.readFileSync(path.join(R,'marketing/proof-v9880/kship-probe.json'),'utf8')); }catch(e){}
- A('v9880: K-ship probe record exists','probe json',!!KP);
+ ok('v9880: K-ship probe record exists',!!KP);
  if(KP&&KP.verdicts){
    const need=['PRE-1 line appears and the push-in engages','PRE-2 ease-back when the player acts','HUD-1 natural return lands on staging values','HUD-2 corrupt dash heals at idle within a frame or two','TREE-2 bulb sequence follows the staging state','TREE-3 foul lights the red bulb (and only red)','NUM-1 garage + showroom cards carry the roster numbers','PORTRAIT push starts at first amber','PORTRAIT dwell at full push before green','PORTRAIT hard cut at green','PORTRAIT KZ-6 front tires on the line at green','PORTRAIT tree at bible scale','PORTRAIT K at bible scale vs tree','PORTRAIT K unmissable at full push','LANDSCAPE tree at bible scale','LANDSCAPE K at bible scale vs tree','TV tree at bible scale','TV K at bible scale vs tree'];
-   need.forEach(function(k){ A('v9880 probe: '+k,'probe',!!(KP.verdicts[k]&&KP.verdicts[k].pass)); });
+   need.forEach(function(k){ ok('v9880 probe: '+k,!!(KP.verdicts[k]&&KP.verdicts[k].pass)); });
  }
 })();
 
