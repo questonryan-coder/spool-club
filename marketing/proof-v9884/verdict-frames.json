@@ -1,0 +1,82 @@
+[
+ {
+  "tag": "a-rolling",
+  "off": 400,
+  "measuredMs": 866,
+  "pMph": 86.3,
+  "wmMph": 86.3,
+  "parked": false,
+  "th": [
+   170,
+   351
+  ],
+  "stage": [
+   3,
+   3
+  ]
+ },
+ {
+  "tag": "b-braking",
+  "off": 3000,
+  "measuredMs": 3887,
+  "pMph": 64.5,
+  "wmMph": 64.5,
+  "parked": false,
+  "th": [
+   48,
+   174
+  ],
+  "stage": [
+   3,
+   3
+  ]
+ },
+ {
+  "tag": "c-slowing",
+  "off": 6000,
+  "measuredMs": 6040,
+  "pMph": 51,
+  "wmMph": 51,
+  "parked": false,
+  "th": [
+   293,
+   19
+  ],
+  "stage": [
+   3,
+   3
+  ]
+ },
+ {
+  "tag": "d-stopping",
+  "off": 9500,
+  "measuredMs": 9532,
+  "pMph": 23.5,
+  "wmMph": 23.5,
+  "parked": false,
+  "th": [
+   84,
+   70
+  ],
+  "stage": [
+   2,
+   2
+  ]
+ },
+ {
+  "tag": "e-stopped",
+  "measuredMs": 13395,
+  "pMph": 0,
+  "parked": true,
+  "th": [],
+  "stage": []
+ },
+ {
+  "tag": "f-stopped2",
+  "measuredMs": 17254,
+  "pMph": 0,
+  "parked": true,
+  "th": [],
+  "stage": []
+ }
+]

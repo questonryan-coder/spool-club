@@ -1,0 +1,51 @@
+{
+ "verdicts": [
+  {
+   "name": "ITEM3 rival call banner clears the lane-plate band",
+   "pass": true,
+   "evidence": "call.y 98 plateBottom~96 canvas.y 14"
+  },
+  {
+   "name": "ITEM4 SHIFT! cue inside the dash bar horizontally",
+   "pass": true,
+   "evidence": "cue right 395 dash right 404"
+  },
+  {
+   "name": "VERDICT HOLD: the car rolls into shutdown then STOPS (parked state reached after finish)",
+   "pass": true,
+   "evidence": "first sample mph 168 parked at +12373 ms, samples 28"
+  }
+ ],
+ "geo": {
+  "bodyCls": "lowfx drag-near drag-inview race-fs race-live ps-staging",
+  "canvas": {
+   "x": 6,
+   "y": 14,
+   "w": 400,
+   "h": 758.96875
+  },
+  "call": {
+   "x": 30,
+   "y": 98,
+   "w": 352,
+   "h": 48.75,
+   "display": "block",
+   "text": "🎙️ HEAVYWEIGHT — “I'll wave at the stri"
+  },
+  "cue": {
+   "x": 329.6571044921875,
+   "y": 733.203125,
+   "w": 65.748291015625,
+   "h": 20,
+   "opacity": "0"
+  },
+  "dash": {
+   "x": 8,
+   "y": 680.96875,
+   "w": 396,
+   "h": 62
+  },
+  "plateHcss": 76
+ },
+ "samples": 28
+}

@@ -1,0 +1,24 @@
+{
+ "verdicts": [
+  {
+   "name": "PRE-STAGE LEAN-IN renders at phone size (idle 14 s: line seen, __kPre.z peaks >= 1.25)",
+   "pass": true,
+   "evidence": "preMax 1.380 lineSeen true"
+  },
+  {
+   "name": "TREE GEOMETRY at z=1 phone size (housing height >= 60 device px on the 412x915 stage)",
+   "pass": true,
+   "evidence": "treeH 95.45 bulbs {\"s1\":false,\"s2\":false,\"a1\":false,\"a2\":false,\"a3\":false,\"grn\":false,\"red\":false}"
+  },
+  {
+   "name": "K PUSH renders at phone size (z peaks >= 2.6 during tree phases, dwell frames >= 5)",
+   "pass": false,
+   "evidence": "zPeak 1.00 dwellFrames 0 treeFrames 264"
+  },
+  {
+   "name": "REDUCED-MOTION GATE: with prefers-reduced-motion emulated, the push is suppressed (z stays 1.00) — the mechanism that can silently kill the zoom on a phone with OS reduce-motion ON",
+   "pass": true,
+   "evidence": "zPeak under reduce = 1.000 treeFrames 75"
+  }
+ ]
+}

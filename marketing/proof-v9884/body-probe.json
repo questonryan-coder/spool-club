@@ -1,0 +1,259 @@
+{
+ "verdicts": [
+  {
+   "name": "STAGING REST: at the tree the body reads exact rest (pitch 0, squat 0, shake 0 — parked reset)",
+   "pass": true,
+   "evidence": "{\"car\":\"nitroqueen\",\"lane\":\"you\",\"pitch\":0,\"squatPx\":0,\"shakeAmp\":0,\"shakeY\":0,\"accel\":0,\"transfer\":0,\"tgt\":0,\"lurch\":0,\"drop\":0,\"slip\":0,\"rest\":true}"
+  },
+  {
+   "name": "SQUAT SCALES WITH POWER: Top Fuel launch pitch >= 2.2 deg (inner layer) and >= 2.5x the mild sedan",
+   "pass": true,
+   "evidence": "nitroqueen peak 2.55 deg vs z32 peak 0.53 deg (ratio 4.8x)"
+  },
+  {
+   "name": "TIRE SHAKE: amplitude opens in the slip band under power (slip>=0.2 sample with shakeAmp>0.25)",
+   "pass": true,
+   "evidence": "slip 0.951 shakeAmp 0.259 @ 0.92 mph"
+  },
+  {
+   "name": "K PUSH (portrait, normal flow): z peaks >= 2.6 with a dwell at depth",
+   "pass": true,
+   "evidence": "zPeak 3.57 frames>2.4: 114"
+  },
+  {
+   "name": "SHIFT LURCH: pitch dips follow gear changes (>=2 shifts with a >=0.25 deg dip inside 0.45 s)",
+   "pass": true,
+   "evidence": "shifts 4 dropPulses 3 dips 3 [g1:0.97/drop0.285 g2:0.54/drop0.149 g3:0.72/drop0.216 g4:0/drop0.102]"
+  },
+  {
+   "name": "SHUTDOWN: post-stripe coast is real (accel < -1.5 at speed), the nose dives (>=0.3 deg), speed bleeds",
+   "pass": true,
+   "evidence": "peak 117.63 mph, cross@117.63 mph, dive peak -0.98 deg, stopped true, rest rep after stop true"
+  },
+  {
+   "name": "TREE GEOMETRY at staging (housing >= 70 px tall on the portrait stage, bulbs state live)",
+   "pass": true,
+   "evidence": "hPx 95.45 bulbs {\"s1\":true,\"s2\":true,\"a1\":true,\"a2\":true,\"a3\":true,\"grn\":true,\"red\":false}"
+  },
+  {
+   "name": "K PUSH UNDER OS REDUCE-MOTION: the push still renders (the game a11y toggle is the only veto now)",
+   "pass": true,
+   "evidence": "zPeak under emulated reduce = 3.57"
+  },
+  {
+   "name": "LANDSCAPE: launch squat present (peak pitch >= 2.2 deg)",
+   "pass": true,
+   "evidence": "peak 2.55 deg"
+  },
+  {
+   "name": "TV: launch squat present (peak pitch >= 2.2 deg)",
+   "pass": true,
+   "evidence": "peak 2.55 deg"
+  },
+  {
+   "name": "UNIT compliance table covers all 14 physics classes",
+   "pass": true,
+   "evidence": "classes 14"
+  },
+  {
+   "name": "UNIT squat scaling: full-transfer fuel car sus >= 3x mild sedan sus",
+   "pass": true,
+   "evidence": "strong sus 6.925 vs mild sus 0.9"
+  },
+  {
+   "name": "UNIT wheelie extra: at equal transfer, wheelie 1.8 lifts >= 1.4x wheelie 0.4",
+   "pass": true,
+   "evidence": "ratio 1.57"
+  },
+  {
+   "name": "UNIT shake law: zero slip = exactly 0; band slip opens it; full spin closes it",
+   "pass": true,
+   "evidence": "slip .05 -> 0, slip .45 -> 0.87, slip 1.30 -> 0"
+  },
+  {
+   "name": "UNIT lurch law: no drop = no lurch; a 0.85 drop lurches >= 2.2 deg",
+   "pass": true,
+   "evidence": "drop 0 -> 0, drop .85 -> 2.635"
+  },
+  {
+   "name": "UNIT dive law: decel -6 m/s^2 dives <= -2.5 deg; accel never dives",
+   "pass": true,
+   "evidence": "dive -3.3 / pos 0"
+  },
+  {
+   "name": "UNIT MAGLEV: bodyFactors returns exact zeros under full inputs",
+   "pass": true,
+   "evidence": "{\"transfer\":0,\"slip\":0,\"comp\":0,\"sus\":0,\"trDeg\":0,\"dive\":0,\"tgt\":0,\"squatFrac\":0,\"shakeAmp\":0,\"lurch\":0,\"drop\":0,\"accel\":0,\"maglev\":true}"
+  },
+  {
+   "name": "MAGLEV DRAW: at 120 mph the Maglev publishes zero body motion (levitation law)",
+   "pass": true,
+   "evidence": "{\"car\":\"maglevneedle\",\"lane\":\"unit\",\"pitch\":0,\"squatPx\":0,\"shakeAmp\":0,\"shakeY\":0,\"accel\":8.33,\"transfer\":0,\"tgt\":0,\"lurch\":0,\"drop\":0,\"slip\":0,\"rest\":false}"
+  },
+  {
+   "name": "UNIT LAUNCH BUILD-UP: fed a launch state for 40 frames, the body winds up (pitch > 1.0 deg, squat > 2 px)",
+   "pass": true,
+   "evidence": "{\"car\":\"supra\",\"lane\":\"unit\",\"pitch\":1.324,\"squatPx\":9.28,\"shakeAmp\":0.889,\"shakeY\":-1.55,\"accel\":14,\"transfer\":0.42,\"tgt\":3.78,\"lurch\":0,\"drop\":0,\"slip\":0.3,\"rest\":false}"
+  },
+  {
+   "name": "UNIT STAGING RESET: a parked draw after motion reads exact rest",
+   "pass": true,
+   "evidence": "{\"car\":\"supra\",\"lane\":\"unit\",\"pitch\":0,\"squatPx\":0,\"shakeAmp\":0,\"shakeY\":0,\"accel\":0,\"transfer\":0,\"tgt\":0,\"lurch\":0,\"drop\":0,\"slip\":0,\"rest\":true}"
+  }
+ ],
+ "metrics": {
+  "strong": {
+   "frames": 303,
+   "rejected": 0,
+   "shots": [
+    "launch"
+   ]
+  },
+  "mild": {
+   "frames": 851,
+   "rejected": 53
+  },
+  "supra": {
+   "frames": 1429,
+   "rejected": 88
+  },
+  "shifts": [
+   {
+    "gear": 1,
+    "dip": 0.97,
+    "drop": 0.285
+   },
+   {
+    "gear": 2,
+    "dip": 0.54,
+    "drop": 0.149
+   },
+   {
+    "gear": 3,
+    "dip": 0.72,
+    "drop": 0.216
+   },
+   {
+    "gear": 4,
+    "dip": 0,
+    "drop": 0.102
+   }
+  ],
+  "shutdown": {
+   "crossFound": true,
+   "divePeak": -0.98,
+   "peakMph": 117.63,
+   "stopped": true,
+   "restAfter": true
+  },
+  "landscape": {
+   "frames": 277,
+   "peak": 2.55
+  },
+  "tv": {
+   "frames": 234,
+   "peak": 2.55
+  },
+  "unit": {
+   "compCount": 14,
+   "strong": {
+    "transfer": 0.42,
+    "slip": 0.5,
+    "comp": 1.25,
+    "sus": 6.925,
+    "trDeg": 4.725,
+    "dive": 0,
+    "tgt": 6.925,
+    "squatFrac": 0.0446,
+    "shakeAmp": 0.662,
+    "lurch": 0,
+    "drop": 0,
+    "accel": 30,
+    "maglev": false
+   },
+   "mild": {
+    "transfer": 0.1,
+    "slip": 0.1,
+    "comp": 1,
+    "sus": 0.9,
+    "trDeg": 0.9,
+    "dive": 0,
+    "tgt": 0.9,
+    "squatFrac": 0.0085,
+    "shakeAmp": 0,
+    "lurch": 0,
+    "drop": 0,
+    "accel": 6,
+    "maglev": false
+   },
+   "wheelieRatio": 1.57,
+   "shake0": 0,
+   "shakeBand": 0.87,
+   "shakeSpin": 0,
+   "lurch0": 0,
+   "lurchBig": 2.635,
+   "dive": -3.3,
+   "divePos": 0,
+   "maglev": {
+    "transfer": 0,
+    "slip": 0,
+    "comp": 0,
+    "sus": 0,
+    "trDeg": 0,
+    "dive": 0,
+    "tgt": 0,
+    "squatFrac": 0,
+    "shakeAmp": 0,
+    "lurch": 0,
+    "drop": 0,
+    "accel": 0,
+    "maglev": true
+   },
+   "supraBuild": {
+    "car": "supra",
+    "lane": "unit",
+    "pitch": 1.324,
+    "squatPx": 9.28,
+    "shakeAmp": 0.889,
+    "shakeY": -1.55,
+    "accel": 14,
+    "transfer": 0.42,
+    "tgt": 3.78,
+    "lurch": 0,
+    "drop": 0,
+    "slip": 0.3,
+    "rest": false
+   },
+   "maglevDraw": {
+    "car": "maglevneedle",
+    "lane": "unit",
+    "pitch": 0,
+    "squatPx": 0,
+    "shakeAmp": 0,
+    "shakeY": 0,
+    "accel": 8.33,
+    "transfer": 0,
+    "tgt": 0,
+    "lurch": 0,
+    "drop": 0,
+    "slip": 0,
+    "rest": false
+   },
+   "parkedAfter": {
+    "car": "supra",
+    "lane": "unit",
+    "pitch": 0,
+    "squatPx": 0,
+    "shakeAmp": 0,
+    "shakeY": 0,
+    "accel": 0,
+    "transfer": 0,
+    "tgt": 0,
+    "lurch": 0,
+    "drop": 0,
+    "slip": 0,
+    "rest": true
+   }
+  }
+ }
+}
