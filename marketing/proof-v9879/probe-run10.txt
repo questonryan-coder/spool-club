@@ -1,0 +1,165 @@
+== viewport portrait ==
+PASS pink seam law (2 pages)
+PASS pink no empty/void pages — 0 empty of 2
+PASS pink no sliver pages (every page carries >=20px of content)
+PASS pink oversize never shared
+PASS pink last page not void (fill 0.47) — fill=0.47
+PASS pink pager never covers content
+PASS nav law: sub-page pink carries BACK only — menu=none back=true
+PASS shop seam law (10 pages)
+PASS shop no empty/void pages — 0 empty of 10
+PASS shop no sliver pages (every page carries >=20px of content)
+PASS shop oversize never shared
+PASS shop last page not void (fill 0.95) — fill=0.95
+PASS shop pager never covers content
+PASS nav law: sub-page shop carries BACK only — menu=none back=true
+PASS garage seam law (37 pages)
+PASS garage no empty/void pages — 0 empty of 37
+PASS garage no sliver pages (every page carries >=20px of content)
+PASS garage oversize never shared
+PASS garage last page not void (fill 0.80) — fill=0.80
+PASS garage pager never covers content
+PASS nav law: sub-page garage carries BACK only — menu=none back=true
+PASS clubhouse seam law (19 pages)
+PASS clubhouse no empty/void pages — 0 empty of 19
+PASS clubhouse no sliver pages (every page carries >=20px of content)
+PASS clubhouse oversize never shared
+PASS clubhouse last page not void (fill 0.57) — fill=0.57
+PASS clubhouse pager never covers content
+PASS nav law: sub-page clubhouse carries BACK only — menu=none back=true
+PASS drop seam law (3 pages)
+PASS drop no empty/void pages — 0 empty of 3
+PASS drop no sliver pages (every page carries >=20px of content)
+PASS drop oversize never shared
+PASS drop last page not void (fill 0.49) — fill=0.49
+PASS drop pager never covers content
+PASS nav law: sub-page drop carries BACK only — menu=none back=true
+PASS games seam law (1 pages)
+PASS games no empty/void pages — 0 empty of 1
+PASS games no sliver pages (every page carries >=20px of content)
+PASS games oversize never shared
+PASS games pager never covers content
+PASS nav law: sub-page games carries BACK only — menu=none back=true
+PASS home seam law (6 pages)
+PASS home no empty/void pages — 0 empty of 6
+PASS home no sliver pages (every page carries >=20px of content)
+PASS home oversize never shared
+PASS home last page not void (fill 0.72) — fill=0.72
+PASS home pager never covers content
+PASS nav law: MENU visible on hub — menu=block
+PASS portrait hub: all 5 cards carry machine art — [true,true,true,true,true]
+PASS portrait hub: ET lines real —  BEST ET 13.60s |  BEST ET 9.94s |  BEST ET 9.30s |  BEST ET 10.98s |  BEST ET 9.61s
+PASS portrait hub: H2H lines present —  BEST ET 13.60s⚔ YOU 2W – 1L |  BEST ET 9.94s⚔ FIRST RACE PENDING |  BEST ET 9.30s⚔ FIRST RACE PENDING |  BEST ET 10.98s⚔ YOU 0W – 3L |  BEST ET 9.61sTHE STANDARD — BEAT HIS TIME
+PASS portrait hub: race buttons pink at 10099 coins — RACE ▸ | RACE ▸ | RACE ▸ | RACE ▸ | STANDARD RUN ▸
+PASS portrait garage affordability law (52 purchase buttons) — STAGE 1 · Intake & Tune ·  | STAGE 1 · Intake & Tune · 
+== viewport landscape ==
+PASS pink seam law (2 pages)
+PASS pink no empty/void pages — 0 empty of 2
+PASS pink no sliver pages (every page carries >=20px of content)
+PASS pink oversize never shared
+PASS pink last page not void (fill 0.56) — fill=0.56
+PASS pink pager never covers content
+PASS nav law: sub-page pink carries BACK only — menu=none back=true
+PASS shop seam law (12 pages)
+PASS shop no empty/void pages — 0 empty of 12
+PASS shop no sliver pages (every page carries >=20px of content)
+PASS shop oversize never shared
+PASS shop last page not void (fill 0.89) — fill=0.89
+PASS shop pager never covers content
+PASS nav law: sub-page shop carries BACK only — menu=none back=true
+PASS garage seam law (41 pages)
+PASS garage no empty/void pages — 0 empty of 41
+PASS garage no sliver pages (every page carries >=20px of content)
+PASS garage oversize never shared
+PASS garage last page not void (fill 0.85) — fill=0.85
+PASS garage pager never covers content
+PASS nav law: sub-page garage carries BACK only — menu=none back=true
+PASS clubhouse seam law (27 pages)
+PASS clubhouse no empty/void pages — 0 empty of 27
+PASS clubhouse no sliver pages (every page carries >=20px of content)
+PASS clubhouse oversize never shared
+PASS clubhouse last page not void (fill 0.44) — fill=0.44
+PASS clubhouse pager never covers content
+PASS nav law: sub-page clubhouse carries BACK only — menu=none back=true
+PASS drop seam law (5 pages)
+PASS drop no empty/void pages — 0 empty of 5
+PASS drop no sliver pages (every page carries >=20px of content)
+PASS drop oversize never shared
+PASS drop last page not void (fill 0.70) — fill=0.70
+PASS drop pager never covers content
+PASS nav law: sub-page drop carries BACK only — menu=none back=true
+PASS games seam law (1 pages)
+PASS games no empty/void pages — 0 empty of 1
+PASS games no sliver pages (every page carries >=20px of content)
+PASS games oversize never shared
+PASS games pager never covers content
+PASS nav law: sub-page games carries BACK only — menu=none back=true
+PASS home seam law (7 pages)
+PASS home no empty/void pages — 0 empty of 7
+PASS home no sliver pages (every page carries >=20px of content)
+PASS home oversize never shared
+PASS home last page not void (fill 0.93) — fill=0.93 (footer-only closing page)
+PASS home pager never covers content
+PASS nav law: MENU visible on hub — menu=block
+PASS landscape hub: all 5 cards carry machine art — [true,true,true,true,true]
+PASS landscape hub: ET lines real —  BEST ET 13.60s |  BEST ET 9.94s |  BEST ET 9.30s |  BEST ET 10.98s |  BEST ET 9.61s
+PASS landscape hub: H2H lines present —  BEST ET 13.60s⚔ YOU 2W – 1L |  BEST ET 9.94s⚔ FIRST RACE PENDING |  BEST ET 9.30s⚔ FIRST RACE PENDING |  BEST ET 10.98s⚔ YOU 0W – 3L |  BEST ET 9.61sTHE STANDARD — BEAT HIS TIME
+PASS landscape hub: race buttons pink at 10099 coins — RACE ▸ | RACE ▸ | RACE ▸ | RACE ▸ | STANDARD RUN ▸
+PASS landscape garage affordability law (52 purchase buttons) — STAGE 1 · Intake & Tune ·  | STAGE 1 · Intake & Tune · 
+== viewport tv ==
+PASS pink seam law (1 pages)
+PASS pink no empty/void pages — 0 empty of 1
+PASS pink no sliver pages (every page carries >=20px of content)
+PASS pink oversize never shared
+PASS pink pager never covers content
+PASS nav law: sub-page pink carries BACK only — menu=none back=true
+PASS shop seam law (3 pages)
+PASS shop no empty/void pages — 0 empty of 3
+PASS shop no sliver pages (every page carries >=20px of content)
+PASS shop oversize never shared
+PASS shop last page not void (fill 0.78) — fill=0.78
+PASS shop pager never covers content
+PASS nav law: sub-page shop carries BACK only — menu=none back=true
+PASS garage seam law (11 pages)
+PASS garage no empty/void pages — 0 empty of 11
+PASS garage no sliver pages (every page carries >=20px of content)
+PASS garage oversize never shared
+PASS garage last page not void (fill 0.80) — fill=0.80
+PASS garage pager never covers content
+PASS nav law: sub-page garage carries BACK only — menu=none back=true
+PASS clubhouse seam law (11 pages)
+PASS clubhouse no empty/void pages — 0 empty of 11
+PASS clubhouse no sliver pages (every page carries >=20px of content)
+PASS clubhouse oversize never shared
+PASS clubhouse last page not void (fill 0.45) — fill=0.45
+PASS clubhouse pager never covers content
+PASS nav law: sub-page clubhouse carries BACK only — menu=none back=true
+PASS drop seam law (2 pages)
+PASS drop no empty/void pages — 0 empty of 2
+PASS drop no sliver pages (every page carries >=20px of content)
+PASS drop oversize never shared
+PASS drop last page not void (fill 0.28) — fill=0.28
+PASS drop pager never covers content
+PASS nav law: sub-page drop carries BACK only — menu=none back=true
+PASS games seam law (1 pages)
+PASS games no empty/void pages — 0 empty of 1
+PASS games no sliver pages (every page carries >=20px of content)
+PASS games oversize never shared
+PASS games pager never covers content
+PASS nav law: sub-page games carries BACK only — menu=none back=true
+PASS home seam law (4 pages)
+PASS home no empty/void pages — 0 empty of 4
+PASS home no sliver pages (every page carries >=20px of content)
+PASS home oversize never shared
+PASS home last page not void (fill 0.50) — fill=0.50
+PASS home pager never covers content
+PASS nav law: MENU visible on hub — menu=block
+PASS tv hub: all 5 cards carry machine art — [true,true,true,true,true]
+PASS tv hub: ET lines real —  BEST ET 13.60s |  BEST ET 9.94s |  BEST ET 9.30s |  BEST ET 10.98s |  BEST ET 9.61s
+PASS tv hub: H2H lines present —  BEST ET 13.60s⚔ YOU 2W – 1L |  BEST ET 9.94s⚔ FIRST RACE PENDING |  BEST ET 9.30s⚔ FIRST RACE PENDING |  BEST ET 10.98s⚔ YOU 0W – 3L |  BEST ET 9.61sTHE STANDARD — BEAT HIS TIME
+PASS tv hub: race buttons pink at 10099 coins — RACE ▸ | RACE ▸ | RACE ▸ | RACE ▸ | STANDARD RUN ▸
+PASS tv garage affordability law (52 purchase buttons) — STAGE 1 · Intake & Tune ·  | STAGE 1 · Intake & Tune · 
+PASS broke: stage button muted + disabled + price in label — {"dis":true,"bg":"linear-gradient(rgb(57, 66, 79), rgb(35, 42, 54))","label":"STAGE 1 · Intake & Tune · 30 COINS"}
+PASS broke: hub race button muted with price — {"t":"RACE · 10 COINS","cls":"hub-race off","bg":"linear-gradient(rgb(57, 66, 79), rgb(35, 42, 54))"}
+PASS HUD fit law: worst-case strings fit the dash bar (live race, landscape) — {"avail":true,"res":[{"t":"⚖️ DEAD EVEN · on ","sw":157,"cw":157,"fs":"11px"},{"t":"▼ BEHIND 12.3 · ▼ ","sw":167,"cw":167,"fs":"11px"},{"t":"🏆 WIN by 0.42s · ","sw":307,"cw":307,"fs":"11px"},{"t":"OUTRUN by 12.34s ·","sw":322,"cw":322,"fs":"11px"}]}
+PROBE DONE: 161 pass, 0 fail

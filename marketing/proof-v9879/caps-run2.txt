@@ -1,0 +1,42 @@
+shot phone-hub.png
+shot phone-pink-p1.png
+shot phone-pink-p2.png
+shot phone-shop-p1.png
+shot phone-shop-p2.png
+shot phone-shop-p3.png
+shot phone-shop-p4.png
+shot phone-shop-p5.png
+shot phone-shop-p6.png
+shot phone-shop-p7.png
+shot phone-shop-p8.png
+shot phone-shop-p9.png
+shot phone-shop-p10.png
+shot phone-garage-p1.png
+shot phone-garage-p2.png
+shot phone-clubhouse-p1.png
+shot phone-drop-p1.png
+shot phone-land-hub.png
+shot phone-land-pink-p1.png
+shot phone-land-pink-p2.png
+shot phone-land-shop-p1.png
+shot phone-land-shop-p2.png
+shot phone-land-shop-p3.png
+shot phone-land-shop-last.png
+shot phone-land-garage-p1.png
+shot phone-land-hud-deadeven.png (clip) {"x":31,"y":514.984375,"w":652,"h":64}
+file:///home/hatch/workspace/spool-club/marketing/.tools/node_modules/puppeteer-core/lib/puppeteer/util/Deferred.js:57
+            this.#timeoutError = new TimeoutError(opts.message);
+                                 ^
+
+TimeoutError: Navigation timeout of 60000 ms exceeded
+    at new Deferred (file:///home/hatch/workspace/spool-club/marketing/.tools/node_modules/puppeteer-core/lib/puppeteer/util/Deferred.js:57:34)
+    at Deferred.create (file:///home/hatch/workspace/spool-club/marketing/.tools/node_modules/puppeteer-core/lib/puppeteer/util/Deferred.js:18:16)
+    at new LifecycleWatcher (file:///home/hatch/workspace/spool-club/marketing/.tools/node_modules/puppeteer-core/lib/puppeteer/cdp/LifecycleWatcher.js:68:46)
+    at CdpFrame.waitForNavigation (file:///home/hatch/workspace/spool-club/marketing/.tools/node_modules/puppeteer-core/lib/puppeteer/cdp/Frame.js:207:29)
+    at CdpFrame.<anonymous> (file:///home/hatch/workspace/spool-club/marketing/.tools/node_modules/puppeteer-core/lib/puppeteer/util/decorators.js:101:27)
+    at CdpPage.waitForNavigation (file:///home/hatch/workspace/spool-club/marketing/.tools/node_modules/puppeteer-core/lib/puppeteer/api/Page.js:590:39)
+    at CdpPage.reload (file:///home/hatch/workspace/spool-club/marketing/.tools/node_modules/puppeteer-core/lib/puppeteer/cdp/Page.js:975:18)
+    at caps (/home/hatch/workspace/spool-club-v9845/marketing/proof-v9879/cap-v9879.js:281:40)
+    at async /home/hatch/workspace/spool-club-v9845/marketing/proof-v9879/cap-v9879.js:298:30
+
+Node.js v24.22.1
