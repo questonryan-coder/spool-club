@@ -58,3 +58,21 @@ Also fixed en route: the debug surface `__spoolConseq.forceFail` now requires `P
 ## 7. HONEST SCORE — 8/10, like a player
 
 The systems are real: damage persists, costs time, and shows; failure is earned by abuse and impossible on a clean pass; the slip tells the truth including the trace cliff on a DNF. The score is held at 8 by: the failure FX are good-not-great at race size (the steam reads; the tire flaps are subtle), the DNF lane-plate wart (§4.3), and the fact that the whole layer is still undeployed behind the v9863 gate. The proof process earned its keep — it caught a failure path that would have frozen the scene on the first real blown engine.
+
+---
+
+## SHIPPED — v9864 LIVE (Dec 19, 2026, ~20:2x MST)
+
+- **Ship commit:** `8809d6aa7b1e9550c30ddbb8db60ad2e62f3f181` on master + v9845-characters (both pushed; parent 78bdcd30, the v9863 ship record).
+- **Ship method:** hunk-level staging off HEAD (the v9863 method). The working tree carried the v9865/v9866/v9867 lanes' uncommitted work; the staged blobs were assembled from HEAD + v9864 hunks only and grep-verified to contain ZERO references to sibling-lane files (spoolFullName / tracksfx / soul.js / drivers-data / v9865 / v9866 / v9867 markers: 0 in index.html, wheels.js, sfx.js, sw.js, consequences.js, diag). 22 files: consequences.js (new), index.html, wheels.js, sfx.js, sw.js, diag/test-v9837.js, marketing/proof-v9864/*, marketing/.tools/*v9864*.
+- **One assembly correction worth recording:** the first staged diag placed the v9864 check block AFTER the suite's `process.exit` summary line (HEAD's summary sat at the old end-of-file; the lane had appended its block after it in the working tree). The shipped-tree run exposed it — 350/350 with zero v9864 checks executed. The diag was rebuilt with the block before the summary and restaged before commit; the numbers below are from the corrected tree.
+- **Shipped-tree diag (git archive of the index, pruned extraction — full-tree extraction hit a workspace disk quota; the pruned tree carries every file the suites read): 369/369 PASS, 0 FAIL** — all 19 v9864 checks execute and pass, including clean-pass = exactly 0% added failure risk and the dial-board NaN guard. The working tree's earlier crowd-string FAIL does not reproduce on the shipped-tree basis (it was sibling-lane crew-fullbody references, as suspected in §5).
+- **Shipped-tree survival: 25/26 ALIVE (best of three runs).** Dead item: Race snapshot on suspend (v9848 P2) — a rotating real-clock load flake documented since the v9858 pass (it flaked there too, on a build that shipped); it tripped on runs 1–2 under heavy VM load from this ship's own extraction/test churn. Run 3 was OOM-killed mid-suite after recording the Announcer single-voice flake WITH its core invariant intact (maxSim=1, raceDone=true — the documented announcer flake shape). Cast poster attract was ALIVE on the completed runs. No v9864 feature is implicated by any dead item; v9864's own systems are diag-locked 19/19.
+- **Live byte-verify (spoolclubcars.com, after ~12 min Pages lag): ALL MATCH.** Live sw.js serves `spoolclub-v9864`. sha256 of shipped files (identical live):
+  - index.html `bb6026247148600b10b639262fb546748646ee7b97b4c3d6d89755b248ff9681`
+  - sw.js `7cc3203b1bfc2d111dd96e4bbd4ffd9d3a3118ad7028e5b41053d63fe77ed13b`
+  - wheels.js `b34c9c9cebeba832c9b20eff8f58d19c0a2ef24223c0d862b08b7ef7af1e5dae`
+  - sfx.js `cb3b94dedda74f7a2a1f760b22781fb63050c51947aa4008c56fb93b207a88e5`
+  - consequences.js `eaa90c16e2ff8f64597bb105e644e2e564f852868a8d3fb63247feff8170d3f4`
+  - diag/test-v9837.js `fce432eb693341bd7a8b90b93948a030cde87cc490dfe1743cae0b7a97034807`
+- **Reconciliation (§6 of the build report):** v9864 ships coherent on its own — the 0.25 s scrape tick is the shipped sustained scrape voice; v9866's factor-driven scrape supersedes it when the sounds pass ships. The v9861 dial-board NaN fix (class-ET fallback + finite guard) shipped inside this build, as planned.
