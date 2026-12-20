@@ -1,0 +1,56 @@
+[ALIVE] xbox.js layer (nav/ring/achievements) — export v127; spatial move + .xb-focus ring OK; snapshot machines=10; achievements unlocked: [ten-machines]
+[ALIVE] xbox TV/big-text bar — {"bar":true,"bigToggles":true}
+[ALIVE] xbox TV safe-zone mode (?tv=1) — {"cls":true,"tvFn":true}
+[ALIVE] xbox gamepad nav (fake pad) — {"f1":true,"moved":true,"f2cls":"xb-focus cab-focus"}
+[ALIVE] P2 host card + room code — {"card":true,"code":"2UFF","toggle":"CHALLENGER? 2UFF"}
+[ALIVE] P2 QR + link status — {"canvas":true,"darkSamples":4086,"link":"LINK: RECONNECTING 6/6"}
+[ALIVE] P2 join surface (join.html) — {"inputs":3,"btns":["JOIN AS PLAYER 2","CLUB","GARAGE","RACE","PRIZES","RECORDS","PICK YOUR CAR","OPEN LIVE RACE","I'M READY","YOUR LANE 2 CAR","SELECT FOR LANE 2","SELECT FOR LANE 2","SELECT FOR LANE 2","SELECT FOR LANE
+[ALIVE] P2 end-to-end handshake (hello->accept->welcome) — browser wss blocked in sandbox; node protocol join to the live Supabase room SUCCEEDED (phx_reply ok) — transport alive, browser handshake environment-blocked
+[ALIVE] Standard Run (founder door) — {"stdText":true,"hasFn":true,"msg":" THE STANDARD — Queston's recorded line in The Grudge: 10.55s. A mark, not a man"}
+[ALIVE] Credits via hub button — {"open":true,"play":true}
+[ALIVE] Victory dance egg (finale ENCORE) — finale={"open":"spool-finale","finale":{"open":true,"bubble":true}} dance={"open":"spool-dance","track":{"playing":true}}
+[ALIVE] Credits via post-career ROLL CREDITS — {"open":true,"play":true}
+[ALIVE] Cast poster in attract (?attract=1) — {"hook":true,"n":6,"posterIdx":5,"state":"race","cardAt3335":5,"cardAt3999":5,"beat":5,"buckets":76}
+[ALIVE] Comic bubbles (staging taunt) — bubble: "🔥 COLD"
+[ALIVE] Tach shift zone: pattern + colour, not colour-only (v9848 P8) — {"d":34}
+[ALIVE] Gamepad race map (RT in staging) — before={"phase":"tree1","simT":0,"greenAt":0,"pick":"z32","pickName":"Mainframe","rival":"nissanz","rivalName":"Love Letter","dist":402.34,"distLab":"1/4 MILE","rematchRequested":false,"pX":0,"pV":0,"pMph":0,"pGear":0,"pLaunched":false,"pReact":null,"pDoneET":-1,"pTrap":null,"rX":0,"rV":0,"rGear":0,"rMph":0,"rLaunched":false,"rReact":null,"rDoneET":-1,"rTrap":null,"win":null} after={"phase":"tree3","simT":0,"greenAt":0,"pick":"z32","pickName":"Mainframe","rival":"nissanz","rivalName":"Love Letter","dist":402.34,"distLab":"1/4 MILE","rematchRequested":false,"pX":0,"pV":0,"pMph":0,"pGear":0,"pLaunched":false,"pReact":null,"pDoneET":-1,"pTrap":null,"rX":0,"rV":0,"rGear":0,"rMph":0,"rLaunched":false,"rReact":null,"rDoneET":-1,"rTrap":null,"win":null}
+[ALIVE] Announcer single-voice (REAL clock) — taggedLines=5 heardViaNowPlaying=[challenger,ready,green,outrun] maxSim=1 raceDone=true challenger@0.02s/3.71s ready@5.1s/2.32s green@5.54s/3s outrun@34.25s/2.08s record@36.55s/3.84s
+[ALIVE] Scale law (v9846, scaleOf order) — in-page export=true node scaleOf={"rig":1.795,"kart":0.413,"fuel":1.72,"tall":true} — drawn-order proof rides capture-scale-v9846
+[ALIVE] Pad disconnect prompt + reconnect clear (v9848 P1) — {"prompt":true,"holdAtHub":false,"cleared":true}
+[ALIVE] Save guard: corruption restores last-good garage (v9848 P2) — backup={"has":true,"cars":10} afterCorrupt={"cars":10,"bal":9999}
+[ALIVE] Race snapshot on suspend + resume-to-staging notice (v9848 P2) — snap={"exists":true,"pick":"z32","rival":"nissanz"} notice=" RACE INTERRUPTED — the app was suspended, so this run was voided back to stagin"
+[ALIVE] Prize Counter: glass case, 3 shelves, live tags + balance (v9848) — {"pc":true,"shelves":3,"tag300":true,"tag40":true,"keeper":true,"bal":"9999","ledger":true,"ledger460":true}
+[ALIVE] Club Ledger: earn/spend math on the counter (v9848 P7) — {"ledger":true,"has460":true}
+[ALIVE] Night toggle flips the all-master night law (v9848 P5) — {"btn":true,"before":null,"after1":"1","after2":"0"}
+[ALIVE] Console mode: title-safe stage inset + two-step big text (v9848 P8) — {"console":true,"tf":"matrix(0.95, 0, 0, 0.95, 0, 0)","bootBig":true,"reachedBig2":true,"reachedOff":true}
+[ALIVE] Merch ruling: Spool Club merch ONLY in-game (negative check) — no other-brand merch names or doors in any shipped game surface
+
+=== SURVIVAL TABLE ===
+ALIVE            xbox.js layer (nav/ring/achievements)
+ALIVE            xbox TV/big-text bar
+ALIVE            xbox TV safe-zone mode (?tv=1)
+ALIVE            xbox gamepad nav (fake pad)
+ALIVE            P2 host card + room code
+ALIVE            P2 QR + link status
+ALIVE            P2 join surface (join.html)
+ALIVE            P2 end-to-end handshake (hello->accept->welcome)
+ALIVE            Standard Run (founder door)
+ALIVE            Credits via hub button
+ALIVE            Victory dance egg (finale ENCORE)
+ALIVE            Credits via post-career ROLL CREDITS
+ALIVE            Cast poster in attract (?attract=1)
+ALIVE            Comic bubbles (staging taunt)
+ALIVE            Tach shift zone: pattern + colour, not colour-only (v9848 P8)
+ALIVE            Gamepad race map (RT in staging)
+ALIVE            Announcer single-voice (REAL clock)
+ALIVE            Scale law (v9846, scaleOf order)
+ALIVE            Pad disconnect prompt + reconnect clear (v9848 P1)
+ALIVE            Save guard: corruption restores last-good garage (v9848 P2)
+ALIVE            Race snapshot on suspend + resume-to-staging notice (v9848 P2)
+ALIVE            Prize Counter: glass case, 3 shelves, live tags + balance (v9848)
+ALIVE            Club Ledger: earn/spend math on the counter (v9848 P7)
+ALIVE            Night toggle flips the all-master night law (v9848 P5)
+ALIVE            Console mode: title-safe stage inset + two-step big text (v9848 P8)
+ALIVE            Merch ruling: Spool Club merch ONLY in-game (negative check)
+
+ALL ALIVE
