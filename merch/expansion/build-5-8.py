@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from scipy import ndimage
 
-ROOT = os.path.expanduser("~/workspace/spool-club")
+ROOT = os.path.expanduser("~/workspace/spool-club-v9845")
 OUT = os.path.join(ROOT, "merch/expansion")
 FB = "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf"
 FR = "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf"
@@ -123,7 +123,7 @@ f40=crop_to(art("f40.jpg"),1360,1180,fy=0.42)
 mask=Image.new("L",(1360,1180),0); ImageDraw.Draw(mask).rounded_rectangle((0,0,1360,1180),radius=150,fill=255)
 c.paste(f40,(70,300),mask)
 dr=ImageDraw.Draw(c)
-ctext(dr,750,1495,"FERRARI F40",font(104),WHITE,spacing=6)
+ctext(dr,750,1495,"SPOOL CLUB ADDIO",fit_font(dr,"SPOOL CLUB ADDIO",1240,104),WHITE,spacing=6)
 ctext(dr,750,1612,"SPOOL CLUB",font(40),CYAN,spacing=14)
 # move scent pill lower overlap fix: redraw band
 scent_pill(c,"TURBO"); punch_hole(c); c.save(f"{d}/freshener-02-f40-turbo.png")

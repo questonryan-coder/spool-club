@@ -19,8 +19,8 @@ Layer-audit rule for every build: exactly ONE design layer per print area; verif
 ## Per product
 
 ### 1. Garage signs — `garage-signs/` 3600×2400 JPG (3:2)
-`garage-sign-zr1x.jpg` · `garage-sign-jesko.jpg` · `garage-sign-hazard.jpg` · `garage-sign-phantom-strike.jpg` · `garage-sign-crx-carbon-drag.jpg` · `garage-sign-ferrari-f40.jpg`
-Names: "ZR1X V4-E Garage Sign" etc. $50. Specs from cars.js; monsters labeled CONCEPT. Poster-src files rejected (baked-in typos) — clean in-game art used. Flag: thin white callout lines remain in ZR1X/Jesko source art; upscale pass advised before metal print (1920px source ≈107 DPI effective at 12×18).
+`garage-sign-zr1x.jpg` (Spool Club Kingvolt V4-E) · `garage-sign-jesko.jpg` (Spool Club Goldchaser V4-E) · `garage-sign-hazard.jpg` (Spool Club Hazard) · `garage-sign-phantom-strike.jpg` · `garage-sign-crx-carbon-drag.jpg` (Spool Club Carbon Drag) · `garage-sign-ferrari-f40.jpg` (Spool Club Addio)
+Names (v9868 zero-risk convention): "Spool Club <Model> Garage Sign" — Kingvolt V4-E, Goldchaser V4-E, Hazard, Carbon Drag, Addio. $50. Specs from cars.js; monsters labeled CONCEPT. Poster-src files rejected (baked-in typos) — clean in-game art used. Flag: thin white callout lines remain in ZR1X/Jesko source art; upscale pass advised before metal print (1920px source ≈107 DPI effective at 12×18).
 
 ### 2. Plate frames — `plate-frames/` 3720×1860 transparent PNG
 `plate-frame-spool-club.png` (SPOOL CLUB / DAILY TWIN-TURBO CLUB) · `plate-frame-built-to-boost.png` (BUILT TO BOOST / DOUBLE THE BOOST). $30. Center window + screw holes transparent; confirm hole spacing vs chosen Printify blank before publish.

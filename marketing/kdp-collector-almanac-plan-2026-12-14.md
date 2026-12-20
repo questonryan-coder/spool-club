@@ -44,7 +44,7 @@ At $9.99 and 15 MB: 0.70 × ($9.99 − $2.25) = **$5.42/sale**. Compress images 
 
 One machine per page is the collector promise (matches cards/garage completion). Two-per-page halves pages but turns it into a catalog, not an almanac.
 
-- p1 title, p2 copyright/disclaimer/QR, p3 contents, p4–5 “How Spool Club works” (daily drop, earn-only coins, Monster Stages, garage) + QR to play
+- p1 title, p2 copyright/disclaimer/QR, p3 contents, p4–5 “How Spool Club works” (daily drop, coins earned by playing, Monster Stages, garage) + QR to play
 - Chapter openers (6 × 1p): Pioneers / JDM / Euro / Modern / Deep Cuts & Monsters / Two-Wheel & Class Machines (final chapter list from locked roster sets)
 - Machine pages: 1 per machine — hero art top 55%, name/years/set/rarity, spec block (engine, hp, torque, 0–60, top speed), story (existing `cars.js` story, edited), auction/quiz note where verified, “In-game: coin price / Monster Stage costs” line, checkbox “☐ Collected” (completion mechanic in print)
 - Records spreads (4p): quarter-mile kings, mile kings, fastest by class, Jesko vs Top Fuel exception explained honestly

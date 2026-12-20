@@ -140,7 +140,7 @@ perfect shifts, and spend nitrous at exactly the right moment. Photo-finish
 timeslips grade every run; ghost racing and leaderboards give every player
 a rival without open chat.
 
-The game is free forever with earn-only coins: nothing that buys speed,
+The game is free forever. Coins are earned by playing; on the web only, optional coin packs and a Crew Supporter membership are sold outside the game via Stripe — the console build contains no purchases and no external checkout. Nothing buys speed beyond what play earns:
 nothing that buys wins, no purchases of chance. Progression is collection
 and skill — streaks, seasons, Monster Stages, a Vault to complete.
 
@@ -163,7 +163,7 @@ the game is already a controller-and-TV game looking for its living room.
 - The game is natively controller + TV: drag racing is launch/shift/nitrous timing on a pad, attract mode is a living-room screensaver that races itself, Daily Drop is a lean-back daily habit.
 - Already in the Microsoft ecosystem: Partner Center publisher account, one live Store title, second in certification — same account, same garage, PC + console doors.
 - Dec 2026 changes (no concept gate, XRAD retail devkit, Playtest) make a solo studio's first console title feasible without dedicated hardware or a publisher.
-- Free-to-play collector with earn-only progression fits Game Pass-adjacent discovery and Playtest feedback loops without pay-to-win backlash. (Game Pass pitch is a separate strategic-funding conversation after onboarding — do not promise or assume it.)
+- Free-to-play collector with earn-by-playing progression fits Game Pass-adjacent discovery and Playtest feedback loops without pay-to-win backlash. (Game Pass pitch is a separate strategic-funding conversation after onboarding — do not promise or assume it.)
 
 ---
 

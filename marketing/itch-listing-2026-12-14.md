@@ -19,7 +19,7 @@ Collect a legendary twin-turbo machine every day. Build the garage. Win the quar
 
 **One legendary machine drops every day. Collect it, build your garage, and take it to the strip.**
 
-Spool Club is a daily collector drag-racing game with 96 machines — twin-turbo legends from the Twinheart to the Gearjumper, plus Top Fuel dragsters, streamliner bikes, movie machines, karts, boats, trains and the Monster class. Real factory specs, real quarter-mile physics (240 Hz fixed-step: traction, aero, powerband, nitrous ramp), and earn-only coins. No pay-to-win, ever.
+Spool Club is a daily collector drag-racing game with 96 machines — twin-turbo legends from the Twinheart to the Gearjumper, plus Top Fuel dragsters, streamliner bikes, screen legends, karts, boats, trains and the Monster class. True-to-life specs, real quarter-mile physics (240 Hz fixed-step: traction, aero, powerband, nitrous ramp), and coins earned by playing. Optional coin packs exist on the web version only — nothing in this build is for sale, and nothing that wins races is sold anywhere.
 
 - 🏁 **Drag race** — stage, launch on the tree, perfect-shift, burn nitrous. False-start ladder, burnout heat, photo-finish timeslips with splits and shift grades
 - 🗓️ **Daily Drop** — a new machine to collect every day, streaks, price-call streak game, cups and events
@@ -28,7 +28,7 @@ Spool Club is a daily collector drag-racing game with 96 machines — twin-turbo
 - 🎮 **Keyboard, controller, touch** — SPACE stage/launch/shift, N nitrous, F fullscreen; attract mode if you just want to watch
 - 🔊 Original synth soundtrack and engine sound pack
 
-Free forever. Coins are earn-only — nothing to buy in the game. If it earns a tip, thank you; the club runs on it.
+Free forever. Coins are earned by playing — nothing to buy in this build. If it earns a tip, thank you; the club runs on it.
 
 Also at spoolclubcars.com — same garage, progress carries with cloud save.
 

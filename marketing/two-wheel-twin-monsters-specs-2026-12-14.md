@@ -36,10 +36,10 @@ gearing) so they are launch-poor quarter bikes but mile kings. Jesko V4-E keeps 
 quarter crown (sim 7.76s); Ack Attack sim quarter 7.87s but standing-mile ET king
 (18.44s vs Jesko 18.90s). Wheelie launch: zone width ×0.55 (capsule AWD ×1.05,
 pod ×0.75), perfect-center bonus ×1.20, overcook = wheelie fail ×0.60.
-Prices are earn-only Spool Coins: 150–500. Monster Stage parity via Endurance Maps I–III.
+Prices are in Spool Coins earned by playing: 150–500. Monster Stage parity via Endurance Maps I–III.
 
 ## Expansion classes (v122, owner-approved Dec 14 2026)
-All original art, original names where franchise/trademark risk; factual spec homage otherwise; twin-turbo Monster versions; earn-only coins; exhibition/class ladders in Vault + garage bays + set completion.
+All original art, original names where franchise/trademark risk; factual spec homage otherwise; twin-turbo Monster versions; coins earned by playing; exhibition/class ladders in Vault + garage bays + set completion.
 - Movie-inspired (fantasy, no franchise names/likeness): Twin-Jet Chariots (dunereins/saltreins, cable-sway mechanic, 500-520 mph), Hover Monsters (floatfang/driftfang, no wheelspin floaty launch), Wasteland Rigs (stackrig/chromerig, momentum), Turbo-Boost Legends (nightscanner/dawnscanner, nitrous jump).
 - Kart Monsters: Superkart homage 100hp/205kg/0-100<3s/~155mph/~3g; Blendzall Special 1961 60hp Mercury outboard 152mph; jet kart 121.3mph Guinness; electric kart 101.3mph.
 - Top Fuel homage ~11,000hp/338mph/3.6s 1000ft; Rocket ThrustSSC homage 763.035mph (1997); Monster Truck 1500hp/66in; Formula/Indy twin-turbo homage; Boat Spirit of Australia 317.59mph (1978); Train SCMaglev L0 375mph (2015) + TGV V150 357.2mph (2007); Absurd: snowmobile 193mph class, lawnmower Guinness 143.193mph (2021, Mowabusa), bar stool USFRA 53.557mph.

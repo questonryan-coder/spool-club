@@ -28,15 +28,16 @@ Publisher entity: Queston Safety Systems LLC. Contact: auraflof@gmail.com.
 6. Submit build for certification; fix cert feedback; release.
 
 ## Game description (draft, truthful)
-"Spool Club is a daily twin-turbo drag-racing collector. Race 90+ machines —
-real twin-turbo legends, Top Fuel dragsters, karts, streamliners, rocket
-cars — earn coins, build your garage, climb the ladder. Free forever,
-earn-only, no pay-to-win. One-thumb or controller: burnout, launch, shift,
-nitrous. New machine every Tuesday, new class every month."
+"Spool Club is a daily twin-turbo drag-racing collector. Race 96 original
+machines — twin-turbo legends, Top Fuel dragsters, karts, streamliners,
+rocket cars — earn coins, build your garage, climb the ladder. Free forever.
+Coins are earned by playing; the console build contains no purchases.
+One-thumb or controller: burnout, launch, shift, nitrous. New machine
+every Tuesday, new class every month."
 
 ## Age rating (IARC questionnaire, expected)
 - No violence, no sexual content, no profanity, no gambling (no real-money
-  wagering; coins are earn-only, no purchases of chance).
+  wagering; the console build contains no purchases of any kind).
 - Simulated racing only. Expected: Everyone / PEGI 3–7 range.
 - User interaction: leaderboards + display names only; no open chat/voice.
 - Digital purchases: none in console build v1 (see payment rule below).
