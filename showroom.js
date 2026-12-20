@@ -142,7 +142,7 @@ function setCar(i){
  idx=(i+ALL.length)%ALL.length; sel.value=String(idx);
  var c=ALL[idx],lock=c.secret&&!owned(c.id);
  FR=frames(c); preload();
- document.getElementById("sr-name").textContent=lock?"Secret machine":c.name+(owned(c.id)?"  ✓ IN YOUR GARAGE":"");
+ document.getElementById("sr-name").textContent=lock?"Secret machine":((window.__spoolNumTag?window.__spoolNumTag(c):"")+c.name)+(owned(c.id)?"  ✓ IN YOUR GARAGE":""); /* v9880 K SHIP: roster number on the showroom card (marketing/ROSTER-NUMBERS.md) */
  document.getElementById("sr-spec").textContent=lock?"Earn it in the Orbital Catch — then spin it here.":(c.hp+" hp · 0–60 "+c.zero+"s · top "+c.top+" mph · "+(c.years||"")+dimsOf(c));
  stage.style.boxShadow=c.id==="roadster2"?"inset 0 0 0 3px rgba(255,210,63,.85),inset 0 0 64px rgba(255,170,40,.45)":"";
  var filt=lock?"blur(14px) brightness(.55) drop-shadow(0 14px 18px rgba(0,0,0,.65))":"drop-shadow(0 14px 18px rgba(0,0,0,.65))";
