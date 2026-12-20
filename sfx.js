@@ -583,6 +583,24 @@ var S={
    noise(1.1,0.05,"bandpass",700,1200,0.1,0.6); }
   return ok;
  },
+ /* v9864 CONSEQUENCES: the failure sting (engine = dying rev + steam
+    hiss; tire = the bang + the flap) and the guard-wall scrape tick —
+    synthesized in the house tone language, called only from the real
+    events, never looped */
+ failureCall:function(kind){
+  var ok=false;
+  if(kind==="tire"){ ok=noise(0.5,0.16,"lowpass",900,240,0,0.7)||ok;
+   tone("sawtooth",220,55,0.7,0.07,0.05);
+   noise(1.1,0.07,"bandpass",500,300,0.3,0.8);
+  }else{ ok=tone("sawtooth",392,49,1.1,0.08)||ok;
+   tone("square",196,36,1.2,0.06,0.06);
+   noise(1.4,0.10,"highpass",2400,3600,0.1,0.6);
+   noise(1.6,0.05,"bandpass",700,420,0.4,0.7); }
+  return ok;
+ },
+ scrapeHit:function(k){
+  return noise(0.22,0.05+0.09*Math.max(0,Math.min(1,k||0)),"bandpass",2600,1500,0,1.4);
+ },
  /* announcer streak call: rising steps per win, milestone flourish */
  streakCall:function(n){
   var s=Math.max(2,Math.min(10,n||2)), ok=false;

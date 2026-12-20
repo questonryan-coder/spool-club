@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><title>v9864 unit fx</title>
+<body style="margin:0;background:#05070d">
+<canvas id="cv" width="1500" height="460"></canvas>
+<script src="/cars.js?v=9863"></script>
+<script src="/wheels.js?v=9864"></script>
+<script>
+window.__ready = false; window.__stage = 'init'; window.__err = '';
+window.addEventListener('error', e => { window.__err = String(e.message || e.error); });
+const img = new Image();
+img.onload = () => { window.__stage = 'loaded'; try {
+  const car = (window.CARS || []).find(c => c.id === 'supra') || { id: 'supra' };
+  const g = document.getElementById('cv').getContext('2d');
+  const W = 460, H = 150, box = [0, 0, 1, 1];
+  function panel(x, label, st, frames) {
+    g.save(); g.translate(x, 300);
+    g.fillStyle = '#0a0f1c'; g.fillRect(-230, -190, 480, 210);
+    for (let i = 0; i < frames; i++) {
+      const s = Object.assign({}, st, { dt: 1 / 30, failAge: (st.failAge || 0) + i / 30, t: i / 30 });
+      g.save(); g.translate(0, 0);
+      SpoolWheels.drawCar(g, car, W, H, box, s, img.naturalWidth, img.naturalHeight, img);
+      g.restore();
+    }
+    g.fillStyle = '#f5b829'; g.font = 'bold 17px system-ui'; g.fillText(label, -225, -168);
+    g.restore();
+  }
+  window.__stage = 'p1'; panel(250, 'ENGINE FAILURE — steam at the hood', { mph: 45, fail: 'engine', failAge: 0, lane: 'u1', launchAge: 9, shiftAge: 9 }, 34);
+  window.__stage = 'p2'; panel(750, 'TIRE FAILURE — smoke + flapping rubber', { mph: 45, fail: 'tire', failAge: 0, lane: 'u2', launchAge: 9, shiftAge: 9 }, 34);
+  window.__stage = 'p3'; panel(1250, 'BENT — crumple, folded corner, hanging trim', { mph: 0, dmg: 2, dmgSide: -1, lane: 'u3', launchAge: 9, shiftAge: 9 }, 1);
+  window.__stage = 'done'; window.__ready = true; } catch (e) { window.__err = 'panel: ' + (e && e.stack || e); } };
+img.src = '/art/cut/supra.webp';
+</script>

@@ -67,6 +67,123 @@ function factors(st){
   beam:+beam.toFixed(3),rpm:+rpm.toFixed(3),throttle:+throttle.toFixed(3),
   spin:+spinExcess.toFixed(3),heatSmoke:+heatSmoke.toFixed(3),topEnd:+topEnd.toFixed(3)};
 }
+/* v9864 CONSEQUENCES — damage art derived from the car's OWN cutout
+   (the canopy rule: never pasted clip art). The overlay is drawn in
+   sprite space over the car's own pixels: scrape streaks run along
+   the flank that met the wall (near wall = the panel we see, mid-body
+   band; far wall = the roofline band), seeded by a hash of the car id
+   so HER scars are always the same scars. BENT adds crumple shading
+   + a folded nose corner + hanging trim at the sill. Failure FX are
+   factor-spawned: steam/smoke from the hood on an engine failure,
+   smoke + flapping rubber at the driven wheel on a blowout. */
+function _dmgHash(str){var h=2166136261;str=String(str);for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=(h*16777619)>>>0;}return h;}
+function _dmgRng(seed){var a=seed>>>0;return function(){a|=0;a=(a+0x6D2B79F5)|0;var t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};}
+function _drawDamage(g,car,w,h,st){
+ var lvl=st.dmg|0; if(lvl<1)return;
+ var side=st.dmgSide||-1, noseDir=st.noseDir||1;
+ var rnd=_dmgRng(_dmgHash(car.id+"|scars"));
+ var band = side<0 ? [0.18,0.58] : [0.52,0.80]; /* height-above-ground band the wall wrote on */
+ var n = lvl===1?6:9;
+ g.save(); g.lineCap='round';
+ for(var i=0;i<n;i++){
+  var fx0=0.10+rnd()*0.72, len=(0.08+rnd()*0.16)*(lvl===2?1.35:1), u=band[0]+rnd()*(band[1]-band[0]);
+  var x0=(fx0-0.5)*w, x1=x0+len*w*(0.7+0.3*rnd()), y0=-h*u, sag=(rnd()-0.5)*h*0.03;
+  /* broken segments, not pinstripes: a scrape skips, digs and skips —
+     2-3 dashes per streak with jittered ends, bright metal over dark */
+  var segs=2+Math.floor(rnd()*2), dashA=0.55+0.30*rnd();
+  for(var sg=0;sg<segs;sg++){
+   var sx0=x0+(x1-x0)*(sg/segs), sx1=x0+(x1-x0)*((sg+dashA)/segs), sy0=y0+(rnd()-0.5)*h*0.012, sy1=y0+(rnd()-0.5)*h*0.012;
+   g.strokeStyle='rgba(8,9,13,'+(0.45+0.20*rnd())+')'; g.lineWidth=Math.max(1.3,h*0.020);
+   g.beginPath(); g.moveTo(sx0,sy0+1.2); g.quadraticCurveTo((sx0+sx1)/2,(sy0+sy1)/2+sag+1.2,sx1,sy1+1.2); g.stroke();
+   g.strokeStyle='rgba(228,234,244,'+(0.50+0.28*rnd())+')'; g.lineWidth=Math.max(0.8,h*0.011);
+   g.beginPath(); g.moveTo(sx0,sy0); g.quadraticCurveTo((sx0+sx1)/2,(sy0+sy1)/2+sag,sx1,sy1); g.stroke();
+  }
+  if(i%3===2){ /* a cross-scratch where the wall bit and turned */
+   var cxx=(fx0+len*0.5-0.5)*w, cyy=y0;
+   g.strokeStyle='rgba(228,234,244,0.55)'; g.lineWidth=Math.max(0.8,h*0.010);
+   g.beginPath(); g.moveTo(cxx-w*0.012,cyy-h*0.028); g.lineTo(cxx+w*0.014,cyy+h*0.030); g.stroke();
+   g.strokeStyle='rgba(8,9,13,0.45)';
+   g.beginPath(); g.moveTo(cxx-w*0.012,cyy-h*0.028+1.2); g.lineTo(cxx+w*0.014,cyy+h*0.030+1.2); g.stroke();
+  }
+ }
+ /* paint chips: bare-metal dots along the same band */
+ for(var c2=0;c2<(lvl===1?3:6);c2++){
+  var cx=(0.12+rnd()*0.74-0.5)*w, cy=-h*(band[0]+rnd()*(band[1]-band[0])), cr=h*(0.008+rnd()*0.010);
+  g.fillStyle='rgba(196,204,216,0.55)'; g.beginPath(); g.arc(cx,cy,cr,0,7); g.fill();
+  g.fillStyle='rgba(20,20,26,0.5)'; g.beginPath(); g.arc(cx+cr*0.4,cy+cr*0.4,cr*0.55,0,7); g.fill();
+ }
+ if(lvl>=2){
+  /* crumple: dark dent wedge + crease lines converging at the nose corner */
+  var nx=noseDir*w*0.5, ny=-h*0.30;
+  var dent=g.createLinearGradient(nx-noseDir*w*0.20,0,nx,0);
+  dent.addColorStop(0,'rgba(5,5,9,0)'); dent.addColorStop(1,'rgba(5,5,9,0.42)');
+  g.fillStyle=dent; g.beginPath();
+  g.moveTo(nx-noseDir*w*0.20,-h*0.06); g.lineTo(nx,-h*0.04); g.lineTo(nx,-h*0.52); g.lineTo(nx-noseDir*w*0.13,-h*0.44); g.closePath(); g.fill();
+  for(var k2=0;k2<4;k2++){
+   var cy2=-h*(0.12+k2*0.10), bend=(rnd()-0.5)*h*0.05;
+   g.strokeStyle='rgba(6,6,10,'+(0.40-0.05*k2)+')'; g.lineWidth=Math.max(1,h*0.013);
+   g.beginPath(); g.moveTo(nx-noseDir*w*(0.05+k2*0.045),cy2); g.lineTo(nx-noseDir*w*0.012,cy2+bend); g.stroke();
+   g.strokeStyle='rgba(220,226,238,0.30)'; g.lineWidth=Math.max(0.6,h*0.007);
+   g.beginPath(); g.moveTo(nx-noseDir*w*(0.05+k2*0.045),cy2-1.2); g.lineTo(nx-noseDir*w*0.012,cy2+bend-1.2); g.stroke();
+  }
+  /* folded corner: a small dark flap tucked under the nose */
+  g.fillStyle='rgba(12,12,18,0.85)';
+  g.beginPath(); g.moveTo(nx-noseDir*w*0.055,-h*0.05); g.lineTo(nx-noseDir*w*0.005,-h*0.015); g.lineTo(nx-noseDir*w*0.045,-h*0.005); g.closePath(); g.fill();
+  /* hanging trim: a strip torn from the sill, drooping at the rear-mid */
+  var tx0=(0.30+rnd()*0.14-0.5)*w, tlen=w*(0.13+rnd()*0.06), droop=h*(0.05+rnd()*0.03);
+  g.strokeStyle='rgba(16,16,22,0.9)'; g.lineWidth=Math.max(1.6,h*0.020);
+  g.beginPath(); g.moveTo(tx0,-h*0.10); g.quadraticCurveTo(tx0+tlen*0.5,-h*0.10+droop,tx0+tlen,-h*0.10+droop*0.55); g.stroke();
+  g.strokeStyle='rgba(200,208,220,0.5)'; g.lineWidth=Math.max(0.7,h*0.008);
+  g.beginPath(); g.moveTo(tx0,-h*0.10-1.4); g.quadraticCurveTo(tx0+tlen*0.5,-h*0.10+droop-1.4,tx0+tlen,-h*0.10+droop*0.55-1.4); g.stroke();
+ }
+ g.restore();
+}
+var _failSpin={}; /* v9864: flap angle is the wheel's own rotation, accumulated from speed: omega = v / r (r = 0.33 m, a typical driven tyre) */
+function _failFX(g,car,w,h,box,st,iw,ih){
+ /* v9864: drawn IMMEDIATELY in this file's own idiom (the plume code's
+    way — soft radial puffs as a pure function of failAge, no particle
+    pool exists in wheels.js and none is invented here). Each puff's
+    phase is frac(age x rate + i/N): the column rises, grows and thins
+    as the failure ages; the burst envelope decays burst -> trail. */
+ var age=st.failAge||0;
+ function puff2(x,y,r,al,dark){
+  var pg=g.createRadialGradient(x-r*.25,y-r*.3,r*.1,x,y,r);
+  if(dark){ pg.addColorStop(0,'rgba(96,102,114,'+al+')'); pg.addColorStop(.55,'rgba(70,76,88,'+(al*.8)+')'); pg.addColorStop(1,'rgba(50,55,66,0)'); }
+  else{ pg.addColorStop(0,'rgba(245,249,255,'+al+')'); pg.addColorStop(.55,'rgba(203,216,232,'+(al*.92)+')'); pg.addColorStop(1,'rgba(148,166,190,0)'); }
+  g.fillStyle=pg; g.beginPath(); g.ellipse(x,y,r*1.25,r*.78,0,0,7); g.fill();
+ }
+ if(st.fail==='engine'){
+  /* steam + smoke from the hood (nose at +x in this draw space) */
+  var hx=w*0.24, hy=-h*0.60, env=age<0.5?1:(age<1.6?0.72:0.45), N=8;
+  for(var i=0;i<N;i++){
+   var p=((age*0.55+i/N)%1+1)%1;
+   puff2(hx-p*w*0.07+Math.sin(age*3.1+i*2.2)*w*0.012, hy-p*h*0.52, h*(0.09+p*0.24), 0.40*(1-p*0.55)*env, i%3===2);
+  }
+ } else if(st.fail==='tire'){
+  /* smoke at a driven wheel + two rubber flaps still turning with it.
+     Wheel geometry comes from DATA[car.id].w mapped through the same
+     box math drawCar uses — there is no wheelGeom helper in this file. */
+  var e=car&&DATA[car.id]; if(!e||!e.w||!e.w.length) return;
+  var bw=Math.max(.01,box[2]-box[0]), bh=Math.max(.01,box[3]-box[1]), ri=-1;
+  for(var j=0;j<e.w.length;j++){ if(driven(car.id,j,e.w.length)){ ri=j; break; } }
+  if(ri<0)ri=0;
+  var wh=e.w[ri], wrx=wh[2]*w/bw, wry0=wh[3]?wh[3]*h/bh:wrx;
+  var wcx=-w/2+((wh[0]-box[0])/bw)*w, wcy=-h+((wh[1]-box[1])/bh)*h+wry0-wrx;
+  var env2=age<0.4?1:0.75, N2=6;
+  for(var i2=0;i2<N2;i2++){
+   var p2=((age*0.8+i2/N2)%1+1)%1;
+   puff2(wcx-p2*w*0.10, wcy-wrx*0.4-p2*h*0.20, wrx*(0.55+p2*0.8), 0.34*(1-p2*0.5)*env2, true);
+  }
+  var _sk='f'+(st.lane||''); _failSpin[_sk]=((_failSpin[_sk]||0)+((st.mph||0)*0.44704/0.33)*Math.max(0.001,Math.min(0.05,st.dt||1/60)))%(Math.PI*2);
+  g.save(); g.strokeStyle='rgba(10,10,12,0.9)'; g.lineCap='round';
+  for(var f2=0;f2<2;f2++){
+   var a2=_failSpin[_sk]+f2*2.4, fx2=wcx+Math.cos(a2)*wrx*0.92, fy2=wcy+Math.sin(a2)*wrx*0.92;
+   g.lineWidth=Math.max(1.6,wrx*0.16);
+   g.beginPath(); g.moveTo(fx2,fy2); g.lineTo(fx2+Math.cos(a2)*wrx*0.55,fy2+Math.sin(a2)*wrx*0.55); g.stroke();
+  }
+  g.restore();
+ }
+}
 function drawCar(g,car,w,h,box,st,iw,ih,img){
  if(!img||!(img.naturalWidth||img.width))return false;
  st=st||{};iw=iw||img.naturalWidth||img.width;ih=ih||img.naturalHeight||img.height;
@@ -74,6 +191,7 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
  var bw=Math.max(.01,box[2]-box[0]),bh=Math.max(.01,box[3]-box[1]);
  if(mph<1.5&&!(st.launchAge<0.12)&&!(st.slip>0.02)){ /* PARKED LAW: untouched sprite, zero overlay — but a car inside the launch instant (burst window / slip) is LAUNCHING, not parked: full FX path so backfire+pitch+vortex engage from frame one instead of popping in at 1.5 MPH. v9789 (owner Dec17): the old !burn exception is RETIRED — the burnout phase is still 0 MPH in staging, and the owner's staging capture showed its smoke/plume pouring off a parked car. At standstill EVERY staging phase (idle, burnout, tree, greenwait) is parked: sprite + static shadow only. Burnout feedback lives in the meter/popups/sound, not in FX on the car. */
   g.drawImage(img,box[0]*iw,box[1]*ih,bw*iw,bh*ih,-w/2,-h,w,h);
+  if(st.dmg)_drawDamage(g,car,w,h,st); /* v9864: parked law keeps the sprite itself untouched — her damage overlay is part of the car, drawn from her own pixels' geometry */
   window.__comicCover={mph:0,parked:true,original:true,extraction:false};
   window.__groundFX={parked:true,pitch:0,squat:0,wake:0,shadow:0,backfire:false};return true;}
  var e=car&&DATA[car.id];
@@ -507,6 +625,8 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
   g.restore();
   g.fillStyle='rgba(255,255,255,'+(0.95*bEnv).toFixed(3)+')';
   g.beginPath();g.arc(tx,ty,Math.max(1.6,bR*0.20),0,7);g.fill();}
+ if(st.dmg)_drawDamage(g,car,w,h,st); /* v9864 CONSEQUENCES overlay, over her own pixels */
+ if(st.fail)_failFX(g,car,w,h,box,st,iw,ih); /* v9864 failure FX, spawned from the failure's own factors */
  if(window.__groundFX){window.__groundFX.vortex=+vortexA.toFixed(2);window.__groundFX.vortexMin=+(vortexMin===1?0:vortexMin).toFixed(2);window.__groundFX.sparks=!!sparkOn;window.__groundFX.ribbons=!!ribOn;window.__groundFX.fx=fx;}
  window.__comicCover={mph:Math.round(mph),mid:+mid.toFixed(2),hi:+hi.toFixed(2),drv:e.d,burn:burn,extraction:false,pitch:window.__groundFX?window.__groundFX.pitch:0,wake:window.__groundFX?window.__groundFX.wake:0,shadow:window.__groundFX?window.__groundFX.shadow:0,backfire:!!(window.__groundFX&&window.__groundFX.backfire),vortex:window.__groundFX?window.__groundFX.vortex:0,sparks:!!sparkOn,ribbons:!!ribOn,fxExhaust:fx.exhaust,fxSmoke:fx.smoke,fxSpark:fx.spark,fxSparkCause:fx.sparkCause,nosFlow:fx.nitro};
  return true;

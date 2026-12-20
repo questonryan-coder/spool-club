@@ -1711,7 +1711,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
 </div>
 <script src="logo.js?v=6861"></script>
 <script src="cars.js?v=9863"></script>
-<script src="physics.js?v=9863"></script><script src="wheels.js?v=9857"></script><script src="hazardfx.js?v=9857"></script><script src="juice.js?v=9858"></script>
+<script src="physics.js?v=9863"></script><script src="wheels.js?v=9864"></script><script src="consequences.js?v=9864"></script><script src="hazardfx.js?v=9857"></script><script src="juice.js?v=9858"></script>
 <script src="arcade.js?v=9840"></script>
 <script>
 (function(){
@@ -2273,14 +2273,19 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    var gh='', lastBay=null;
    entries.forEach(function(e){
      var c=anyCar(e.id); if(!c) return;
+     var _cqS=(window.SpoolConsequences?window.SpoolConsequences.dmgStateOf(window.SpoolConsequences.forceOf(window.SpoolConsequences.loadDamage(),c.id)):0); /* v9864: garage scope reads the damage store through the module surface (the race-scope cqState is not visible here) */
      var bay=c.cls||(c.bike?"bike":(c.monster?"monster":c.set));
      if(bay!==lastBay){ if(lastBay!==null) gh+='</div>'; lastBay=bay; var inBay=entries.filter(function(x){ var xc=anyCar(x.id); return xc&&(xc.cls||(xc.bike?"bike":(xc.monster?"monster":xc.set)))===bay; }).length; gh+='<div style="font-weight:800;font-size:15px;margin:16px 0 2px">'+esc(bayName(bay))+' <span style="color:var(--mut);font-weight:600;font-size:12.5px">· '+inBay+' '+(bay==="bike"?'bike':'car')+(inBay===1?'':'s')+' · tap a card for its dossier</span></div><div class="mini-grid">'; }
-     gh+='<div class="mini'+(c.monster?" monster":(hasMonster(c)?" mstage":""))+'" tabindex="0" role="button" aria-label="Open dossier for '+esc(c.name)+'" data-cid="'+c.id+'" data-hp="'+c.hp+'" data-zero="'+effZero(c)+'" data-name="'+esc(c.name)+'" data-rarity="'+c.rarity+'" data-set="'+(c.set||'monster')+'"'+(c.monster?' data-mid="'+c.id+'"':'')+(e.golden?' style="border-color:var(--gold)"':'')+'>'+(c.art?'<img loading="lazy" decoding="async" src="'+c.art+'" alt="">':'')+'<span class="r '+c.rarity.toLowerCase()+'">'+c.rarity.toUpperCase()+'</span><b>'+esc(c.name)+'</b><span>'+c.hp+' hp · '+esc(c.years)+'</span>'+(c.monster?'<div class="f" style="color:#b388ff">'+(c.bike?'🏍️ TWO-WHEEL TWIN MONSTER \u00b7 TAP CARD FOR DOSSIER':'👻 MONSTER CLASS \u00b7 CONCEPT — FANTASY SPECS \u00b7 TAP CARD FOR DOSSIER')+'</div>':'')+(e.founding?'<div class="f">★ FOUNDING SEASON</div>':'')+(e.golden?'<div class="f">✨ GOLDEN · 2× VALUE</div>':'')+(isElite(c.id)?'<div class="f" style="color:var(--gold)">⭐ ELITE · DIALED IN · +5% VALUE</div>':'')+(isApex(c.id)?'<div class="f" style="color:#cdb4ff">👻⭐ APEX · FULLY UNLEASHED · +5% VALUE</div>':'')+(service.d===di&&service.car===c.id?'<div class="f" style="color:#ffb35c">🧰 JUST SERVICED</div>':'')+(modStage(c.id)?'<div class="f" style="color:#5db1ff">⚙ '+(c.monster?'ENDURANCE MAP ':'STAGE ')+modStage(c.id)+' · 0–60 '+effZero(c).toFixed(1)+'s</div>':'')+(hasMonster(c)?'<div class="mtech">👻 '+esc(monsterTech(c)[0])+'<small>'+esc(monsterTech(c)[1])+' Concept build — fantasy spec.</small></div>':'')+(modStage(c.id)<maxStage(c.id)?'<div style="margin-top:9px"><button class="btn-collect mod-btn" data-id="'+c.id+'" style="min-height:44px;font-size:13.5px;width:100%'+((c.monster||modStage(c.id)===3)?';background:linear-gradient(180deg,#b388ff,#5e35b1);color:#fff':'')+'" '+(coins.bal<STAGE_COST[modStage(c.id)]?'disabled':'')+'>⚙ '+(c.monster?'MAP ':'STAGE ')+(modStage(c.id)+1)+' · '+((!c.monster&&modStage(c.id)===3&&monsterTech(c))?'👻 MONSTER STAGE — '+esc(monsterTech(c)[0]):stageName(c,modStage(c.id)))+' · '+STAGE_COST[modStage(c.id)]+' COINS</button></div>':'<div class="f" style="color:var(--gold)">'+(modStage(c.id)>=4?'\u{1F47B} MONSTER STAGE \u2014 '+(monsterTech(c)?esc(monsterTech(c)[0]).toUpperCase():'FULL SEND'):(isAlpha(c)?'👑 ALPHA BUILD — FASTEST ON THE STRIP':(c.monster?'👻 FULLY UNLEASHED — NOTHING LEFT ON THE TABLE':'★ FULLY BUILT')))+'</div>')+'</div>';
+     gh+='<div class="mini'+(c.monster?" monster":(hasMonster(c)?" mstage":""))+'" tabindex="0" role="button" aria-label="Open dossier for '+esc(c.name)+'" data-cid="'+c.id+'" data-hp="'+c.hp+'" data-zero="'+effZero(c)+'" data-name="'+esc(c.name)+'" data-rarity="'+c.rarity+'" data-set="'+(c.set||'monster')+'"'+(c.monster?' data-mid="'+c.id+'"':'')+(e.golden?' style="border-color:var(--gold)"':'')+'>'+(c.art?'<img loading="lazy" decoding="async" src="'+c.art+'" alt="">':'')+'<span class="r '+c.rarity.toLowerCase()+'">'+c.rarity.toUpperCase()+'</span><b>'+esc(c.name)+'</b><span>'+c.hp+' hp · '+esc(c.years)+'</span>'+(c.monster?'<div class="f" style="color:#b388ff">'+(c.bike?'🏍️ TWO-WHEEL TWIN MONSTER \u00b7 TAP CARD FOR DOSSIER':'👻 MONSTER CLASS \u00b7 CONCEPT — FANTASY SPECS \u00b7 TAP CARD FOR DOSSIER')+'</div>':'')+(e.founding?'<div class="f">★ FOUNDING SEASON</div>':'')+(e.golden?'<div class="f">✨ GOLDEN · 2× VALUE</div>':'')+(isElite(c.id)?'<div class="f" style="color:var(--gold)">⭐ ELITE · DIALED IN · +5% VALUE</div>':'')+(isApex(c.id)?'<div class="f" style="color:#cdb4ff">👻⭐ APEX · FULLY UNLEASHED · +5% VALUE</div>':'')+(service.d===di&&service.car===c.id?'<div class="f" style="color:#ffb35c">🧰 JUST SERVICED</div>':'')+(_cqS>0?'<div class="f" style="color:'+(_cqS===2?'#ff5d5d':'#ffb35c')+'">'+(_cqS===2?'🔧 BENT — aero penalty until repaired':'🩹 SCRAPED — she wears it till the event ends')+'</div><div style="margin-top:9px"><button class="btn-collect fix-btn" data-id="'+c.id+'" style="min-height:44px;font-size:13.5px;width:100%">🔧 STRAIGHTEN &amp; REPAIR — FREE BETWEEN EVENTS</button></div>':'')+(modStage(c.id)?'<div class="f" style="color:#5db1ff">⚙ '+(c.monster?'ENDURANCE MAP ':'STAGE ')+modStage(c.id)+' · 0–60 '+effZero(c).toFixed(1)+'s</div>':'')+(hasMonster(c)?'<div class="mtech">👻 '+esc(monsterTech(c)[0])+'<small>'+esc(monsterTech(c)[1])+' Concept build — fantasy spec.</small></div>':'')+(modStage(c.id)<maxStage(c.id)?'<div style="margin-top:9px"><button class="btn-collect mod-btn" data-id="'+c.id+'" style="min-height:44px;font-size:13.5px;width:100%'+((c.monster||modStage(c.id)===3)?';background:linear-gradient(180deg,#b388ff,#5e35b1);color:#fff':'')+'" '+(coins.bal<STAGE_COST[modStage(c.id)]?'disabled':'')+'>⚙ '+(c.monster?'MAP ':'STAGE ')+(modStage(c.id)+1)+' · '+((!c.monster&&modStage(c.id)===3&&monsterTech(c))?'👻 MONSTER STAGE — '+esc(monsterTech(c)[0]):stageName(c,modStage(c.id)))+' · '+STAGE_COST[modStage(c.id)]+' COINS</button></div>':'<div class="f" style="color:var(--gold)">'+(modStage(c.id)>=4?'\u{1F47B} MONSTER STAGE \u2014 '+(monsterTech(c)?esc(monsterTech(c)[0]).toUpperCase():'FULL SEND'):(isAlpha(c)?'👑 ALPHA BUILD — FASTEST ON THE STRIP':(c.monster?'👻 FULLY UNLEASHED — NOTHING LEFT ON THE TABLE':'★ FULLY BUILT')))+'</div>')+'</div>';
    });
    gh+='</div>'; g.innerHTML=gh;
    document.querySelectorAll(".mod-btn").forEach(function(b){ b.addEventListener("click",function(){
      var id=b.getAttribute("data-id"), st=modStage(id); if(st>=maxStage(id)||coins.bal<STAGE_COST[st]) return;
      coins.bal-=STAGE_COST[st]; save("spoolclub_coins",coins); mods[id]=st+1; save("spoolclub_mods",mods); try{ coinSound(); }catch(e){} location.reload();
+   });});
+   document.querySelectorAll(".fix-btn").forEach(function(b){ b.addEventListener("click",function(){
+     var id=b.getAttribute("data-id"), CQ=window.SpoolConsequences; if(!CQ) return;
+     var rec=CQ.loadDamage(); CQ.repair(rec,id); CQ.saveDamage(rec); try{ coinSound(); }catch(e){} location.reload(); /* v9864: repair is a between-events garage action — free, no invented economy (see BUILD-REPORT) */
    });});
    document.querySelectorAll(".mini.monster[data-mid]").forEach(function(mn){ mn.style.cursor="pointer"; mn.title="Open the concept dossier"; mn.addEventListener("click",function(ev){ if(ev.target&&ev.target.tagName==="BUTTON") return; renderMonsterDossier(mn.getAttribute("data-mid")); }); });
    document.querySelectorAll(".mini[data-cid]:not(.monster)").forEach(function(mn){ mn.style.cursor="pointer"; mn.title="Open the car dossier"; mn.addEventListener("click",function(ev){ if(ev.target&&ev.target.tagName==="BUTTON") return; renderCarDossier(mn.getAttribute("data-cid")); }); });
@@ -2374,7 +2379,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    pc.innerHTML='<div style="text-align:center;font-size:15px">\u{1F9F0} <b>'+(sc?esc(sc.name):"Your car")+'</b> got the full service today.</div><div class="f" style="text-align:center;margin-top:4px">\u201C'+lines[di%lines.length]+'\u201D \u2014 the Pit Crew</div><div class="f" style="text-align:center;color:var(--mut)">Stamped in the garage \u00b7 +3 coins. The crew is back tomorrow.</div>'; return; }
   var opts=garage.slice().reverse().map(function(e){ var c=carOf(e.id); return c?'<option value="'+c.id+'">'+esc(c.name)+'</option>':''; }).join("");
   pc.innerHTML='<div class="f" style="text-align:center;margin-bottom:8px">Once a day, the jumpsuit crew services one of your cars \u2014 fresh oil, full detail, and a stamp in the garage. +3 coins for keeping her maintained.</div><select id="pit-car" aria-label="Choose car for Pit Crew service" style="width:100%;padding:10px;border-radius:10px;background:rgba(13,16,21,.82);color:var(--ink);border:1px solid #232833;margin-bottom:8px">'+opts+'</select><button id="pit-btn" class="btn-collect" style="width:100%">\u{1F9F0} SEND TO THE PIT CREW</button>';
-  var pb=document.getElementById("pit-btn"); if(pb) pb.addEventListener("click",function(){ var sel=document.getElementById("pit-car"); var cid=sel?sel.value:garage[garage.length-1].id; service={d:di,car:cid}; save("spoolclub_service",service); earn("service",3); try{ coinSound(); }catch(e){} location.reload(); });
+  var pb=document.getElementById("pit-btn"); if(pb) pb.addEventListener("click",function(){ var sel=document.getElementById("pit-car"); var cid=sel?sel.value:garage[garage.length-1].id; service={d:di,car:cid}; save("spoolclub_service",service); if(window.SpoolConsequences){ var _dr=window.SpoolConsequences.loadDamage(); window.SpoolConsequences.repair(_dr,cid); window.SpoolConsequences.saveDamage(_dr); } /* v9864: a full service straightens her too */ earn("service",3); try{ coinSound(); }catch(e){} location.reload(); });
  }
  renderPit();
  var dragState=p1State;
@@ -2889,6 +2894,30 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   var greenAt=0, raceStart=0, lastT=0, sweepStart=0, simT=0, sweepSim=-1;
   var P=null, R=null, G=null; // player, rival, ghost racers
   function newRacer(A0,top,reactS,prof){ return {A0:A0,cap:top*0.44704,prof:prof||PHYS.CLASS.car,skill:1,topF:1,fd:0,x:0,v:0,react:reactS,launched:false,sp:{},spM:{},dragF:1,dragTill:0,penF:1,penTill:0,boostF:1,boostStart:-9,boostTill:0,curGear:0,gearsCount:0,doneAbs:-1,doneET:-1,xAtLoss:-1,stumbles:[]}; }
+  /* ===== v9864 CONSEQUENCES (consequences.js holds the pure model) =====
+     Damage with a memory: per-car contact force for the EVENT (the
+     bracket day), persisted; PRISTINE -> SCRAPED -> BENT. BENT bends
+     the aero (profile kd x BENT_KD_MUL) until a garage repair. The
+     store resets itself on a new event day (see consequences.js). */
+  var SC=window.SpoolConsequences||null;
+  var dmgRec=SC?SC.loadDamage():{day:0,cars:{}};
+  function cqState(carId){ if(!SC) return {f:0,state:0,side:0}; var f=SC.forceOf(dmgRec,carId); return {f:f,state:SC.dmgStateOf(f),side:SC.sideOf(dmgRec,carId)}; }
+  function cqPersist(){ if(SC) SC.saveDamage(dmgRec); }
+  function cqBankDamage(){ if(!SC||!P||!pick) return; var rec=dmgRec.cars[pick.id]||(dmgRec.cars[pick.id]={f:0,side:-1}); rec.f=P.dmgF; rec.side=P.dmgSide; cqPersist(); }
+  function cqApplyBent(rc){
+   if(!SC||!rc||!rc.car) return false;
+   if(cqState(rc.car.id).state!==2) return false;
+   var src=rc.prof||{}, cl={}; for(var k in src) cl[k]=src[k];
+   cl.kd=(src.kd||0)*SC.DMG.BENT_KD_MUL; rc.prof=cl; rc.bent=true; return true;
+  }
+  /* capture/diag surface, house style (cf. __crowdDebug, __effectsFX) */
+  window.__spoolConseq={
+   state:function(carId){ return cqState(carId||(pick&&pick.id)); },
+   setDamage:function(carId,force,side){ if(!SC) return false; dmgRec.cars[carId]={f:force,side:side||-1}; cqPersist(); return cqState(carId); },
+   repair:function(carId){ if(!SC) return false; SC.repair(dmgRec,carId); cqPersist(); return true; },
+   forceFail:function(kind){ if(typeof cqFail==="function"&&P&&P.launched&&phase==="racing") return cqFail(P,kind==="tire"?"tire":"engine"); return false; },
+   model:SC
+  };
   function clr(){ timers.forEach(clearTimeout); timers=[]; if(raf) cancelAnimationFrame(raf); raf=null; }
   function el(id){ return document.getElementById(id); }
   function gearRev(dur){
@@ -3686,9 +3715,15 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      g.fillStyle=_col; g.fillRect(_dx-_dw/2,_dTop,_dw,Math.max(2,_dh*0.16));
      g.fillStyle="#e9edf2"; g.fillRect(_dx-_dw/2,_dTop+_dh*0.16,_dw,_dh*0.84);
      g.fillStyle="#14171c"; g.font="900 "+Math.max(10,Math.round(_dh*0.52))+"px system-ui,sans-serif"; g.textAlign="center";
-     g.fillText((+_val).toFixed(2),_dx,_dTop+_dh*0.80); g.textAlign="left"; }
-    _dialBoard(_worldX(-4.6),(window.__dial?+window.__dial:(pick?pick.et:0)),"#f5c542");
-    _dialBoard(_worldX(1.8),(rival?rival.et:0),"#ff7a3c");
+     g.fillText((isFinite(+_val)&&+_val>0)?(+_val).toFixed(2):"--.--",_dx,_dTop+_dh*0.80); g.textAlign="left"; }
+    /* v9864 found-and-fixed (v9861 defect): regular cars carry no .et
+       field (only monsters do), so the no-dial fallback printed "NaN"
+       on both boards whenever the player had not set a dial. The class
+       figure the design intended is the machine record's own quarter
+       ET (PHYS.machine, cache-backed) — real for every car. */
+    function _classET(c){ if(!c) return 0; if(typeof c.et==="number"&&isFinite(c.et)) return c.et; try{ var _m=PHYS.machine(c.zero,c.top,c); return (_m&&isFinite(_m.et))?_m.et:0; }catch(e){ return 0; } }
+    _dialBoard(_worldX(-4.6),(window.__dial?+window.__dial:_classET(pick)),"#f5c542");
+    _dialBoard(_worldX(1.8),_classET(rival),"#ff7a3c");
     var _finX=_worldX(DIST);
     if(_finX<W+40){var _sdX=Math.max(_finX+16,0);var _sd=g.createLinearGradient(_sdX,0,W,0);_sd.addColorStop(0,"rgba(120,128,140,.30)");_sd.addColorStop(1,"rgba(150,138,110,.38)");g.fillStyle=_sd;g.fillRect(_sdX,_trackY,W-_sdX,H-_trackY);
      if(W-_sdX>220){g.fillStyle="rgba(168,142,96,.16)";g.fillRect(Math.max(_sdX,W-150),_trackY,Math.min(150,W-_sdX),H-_trackY);g.strokeStyle="rgba(150,160,175,.5)";g.lineWidth=2.4;g.beginPath();g.moveTo(W-60,H);g.lineTo(W-66,_trackY+16);g.moveTo(W-22,H);g.lineTo(W-28,_trackY+16);g.stroke();g.strokeStyle="rgba(170,180,195,.13)";g.lineWidth=1;for(var _nl=0;_nl<4;_nl++){var _ny2=_trackY+24+_nl*Math.max(6,(H-_trackY-34)/3),_lx9=W-66+(_ny2-_trackY-16)*0.04,_rx9=W-28+(_ny2-_trackY-16)*0.04;g.beginPath();g.moveTo(_lx9,_ny2);g.lineTo(_rx9,_ny2);g.stroke();}} /* v9859 top end: sand-trap tint + catch-net posts and net — a real shutdown ends in a trap and nets (Indy top-end system: 240 ft trap, nets at 190/215 ft) */g.fillStyle="rgba(255,210,63,.9)";g.font="900 11px system-ui,sans-serif";g.textAlign="left";if(W-_sdX>92)g.fillText("SHUTDOWN →",_sdX+10,_trackY+20);for(var _sdc=0;_sdc<5;_sdc++){var _scx=_sdX+24+_sdc*64;if(_scx>W-14)break;_drawCone(_scx+6,_trackY+34); /* v9856 shutdown cones: the same femto draw as the lane row (was v4437 12px triangles) */}} /* v233 shutdown area */
@@ -3788,7 +3823,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
       var _composed=false;
       if(window.SpoolWheels&&!isGhost){var _rc=isYou?P:R,_lmph=(_rc&&_rc.launched)?_rc.v*2.23694:0,_age=_rc?simT-(_rc.react||0):9;
        var _tire=(_rc&&_rc.launched&&PHYS.tireState)?PHYS.tireState(car,_rc.prof,_rc.v,_rc.A0/(1+_rc.v/(_rc.prof.vk||26)),isYou?burnHeat/100:0.74):null; /* v7317 */
-       _composed=SpoolWheels.drawCar(g,car,w,h,_sb,{mph:_lmph,burnout:phase==="burnout",tire:_tire,slip:(_rc&&_rc.launched&&_age<1.1)?Math.max(0,1-_age/1.1):0,nitro:isYou?(P&&P.boostTill>simT):(racingNow&&_age>2.2&&_age<3.1),dt:dt,mirror:_mirror,lane:isYou?"you":"riv",reduced:REDUCED,brake:phase==="done",launchAge:(_rc&&_rc.launched)?_age:9,shiftAge:(isYou&&cvShiftFlame>0)?Math.max(0,tsec-cvShiftFlame):9,shiftPerfect:isYou&&!!cvShiftPerfect,shiftGood:isYou&&shiftGrades.length>0&&shiftGrades[shiftGrades.length-1]==="GOOD",rpmPct:isYou?curPct/100:_fxRpmFrac(_rc),throttle:_tire?Math.max(0,Math.min(1,_tire.ratio)):0.5,heat01:isYou?burnHeat/100:0.74,nosFlow:_fxNosFlow(_rc,isYou,_age),shiftSeverity:isYou?cvShiftSeverity:0},iw,ih,img); /* v9741 grounded-arcade state feed: launch/shift ages + grades for pitch + backfire */ /* v9857: factor inputs added — rpm/throttle/heat/nitrous-flow/shift-severity feed SpoolWheels.factors */} /* v6453 baked whole tire+rim layers, no overlay */
+       _composed=SpoolWheels.drawCar(g,car,w,h,_sb,{mph:_lmph,burnout:phase==="burnout",tire:_tire,slip:(_rc&&_rc.launched&&_age<1.1)?Math.max(0,1-_age/1.1):0,nitro:isYou?(P&&P.boostTill>simT):(racingNow&&_age>2.2&&_age<3.1),dt:dt,mirror:_mirror,lane:isYou?"you":"riv",reduced:REDUCED,brake:phase==="done",launchAge:(_rc&&_rc.launched)?_age:9,shiftAge:(isYou&&cvShiftFlame>0)?Math.max(0,tsec-cvShiftFlame):9,shiftPerfect:isYou&&!!cvShiftPerfect,shiftGood:isYou&&shiftGrades.length>0&&shiftGrades[shiftGrades.length-1]==="GOOD",rpmPct:isYou?curPct/100:_fxRpmFrac(_rc),throttle:_tire?Math.max(0,Math.min(1,_tire.ratio)):0.5,heat01:isYou?burnHeat/100:0.74,nosFlow:_fxNosFlow(_rc,isYou,_age),shiftSeverity:isYou?cvShiftSeverity:0,dmg:(isYou&&SC)?SC.dmgStateOf(Math.max(cqState(car.id).f,(P&&car.id===(pick&&pick.id)?(P.dmgF||0):0))):0,dmgSide:(isYou?(P&&car.id===(pick&&pick.id)?(P.dmgSide||-1):cqState(car.id).side||-1):-1),fail:(isYou&&P)?(P.fail||null):null,failAge:(isYou&&P&&P.fail)?(performance.now()/1000-(P.failWall||0)):0,noseDir:(car.sideArt||(typeof NOSE_RIGHT!=="undefined"&&NOSE_RIGHT[car.id]))?1:-1},iw,ih,img); /* v9864: damage state (banked U this race's live force), failure state + age, nose direction for the crumple corner */ /* v9741 grounded-arcade state feed: launch/shift ages + grades for pitch + backfire */ /* v9857: factor inputs added — rpm/throttle/heat/nitrous-flow/shift-severity feed SpoolWheels.factors */} /* v6453 baked whole tire+rim layers, no overlay */
       if(!_composed)g.drawImage(img,srcX,srcY,srcW,srcH,-w/2,-h,w,h);
       g.shadowBlur=0;g.filter="none";
       /* v229 detached red dot + headlight wedge DELETED: synthetic lights anchored to image-box edge floated behind/ahead of inset car bodies (owner screenshot 18920); art carries its own lights */
@@ -3893,7 +3928,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
       else _exhaust(_rivGeom.cx,_rivBase,_rivGeom.w,_rk,4.9,!!(rival.monster||rival.hyper||rival.thruster),_rivGeom.h,rival.thruster?"blue":"orange",rival);}} /* v6765 white Orbital Roadster blue jets in either lane */
     var _rivPos=_drawSide(rival,_rivCx,_rivBase,_rivW,1,false,false);
     if(racingNow&&Math.abs(_rivCx-_rivPos.cx)>8){var _dir=_rivCx>_rivPos.cx?1:-1;g.save();g.fillStyle="rgba(255,138,138,.85)";g.font="900 12px system-ui,sans-serif" /* v4581 rival edge slim */;g.textAlign=_dir>0?"right":"left";g.fillText(_dir>0?"RIVAL ▶":"◀ RIVAL",_dir>0?W-10:10,_rivBase-_rivPos.h-12);g.restore();} /* v225 clamped rival never lies: edge indicator */
-    var _youPos=_drawSide(pick,_youCx,_youBase,_youW,1,true,false);
+    var _youPos=_drawSide(pick,_youCx,_youBase-(P?(P.lat||0)*_ppmF*0.55:0),_youW,1,true,false); /* v9864: lateral drift moves her inside the lane (lat+ = toward the far wall = up-screen) — 0.55 screen factor: the lane visual depth compresses true metres (full _ppmF would put her through the drawn wall before the physics wall) */
     if(window.SpoolHazard&&!REDUCED){var _hsa=cvShiftFlame>0?tsec-cvShiftFlame:9;
      if(rival.id==="hazardcrx")SpoolHazard.drawOver(g,_rivPos.cx,_rivBase,_rivPos.w,_rivPos.h,{k:_rk,t:tsec,dt:dt,phase:phase,lane:"riv",nitro:racingNow&&simT>2.2&&simT<3.1});
      if(pick.id==="hazardcrx")SpoolHazard.drawOver(g,_youPos.cx,_youBase,_youPos.w,_youPos.h,{k:_yk,t:tsec,dt:dt,phase:phase,lane:"you",shiftAge:_hsa,shiftPerfect:cvShiftPerfect,nitro:P&&P.boostTill>simT,rpmPct:curPct/100,nosArmed:!nosUsed&&phase==="racing"});} /* v8853 glow/spinner/livery over sprite */
@@ -4799,7 +4834,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     var z=nosWindow(pick,gear); var m=el("drag-msg"); var zc2=(z[0]+z[1])/2, nosPerfect=Math.abs(pct-zc2)<=3; orbitalRun.nosPerfect=!!(nosPerfect&&pct>=z[0]&&pct<=z[1]); /* v174 */
     var nt=loanerMode?0:tuneOf(pick.id)[2];
     if(pct>=z[0]&&pct<=z[1]){ P.boostF=(pick.thruster?1.58:(pick.hyper?1.55:(pick.jump?1.45:1.30+0.06*(PHYS.machineProfile?PHYS.machineProfile(pick).nos:1))))+nt*0.03+(nosPerfect?0.03:0); /* v198 nitrous gain per machine */ /* v174 thruster burst */ if(pick.thruster) cvRollStart=simT; /* v182 clean fire barrel-rolls, visual only */ /* v208 jump is canvas pitch */ P.boostStart=simT; P.boostTill=simT+(0.9-nt*0.09); nosNote=pick.thruster?(nosPerfect?"THRUSTER BURST: perfect vector + barrel roll":"THRUSTER BURST: clean burn + barrel roll"):(pick.hyper?"HYPERTHRUST: full burn":(pick.jump?"TURBO BOOST JUMP!":(nosPerfect?"Nitrous: PERFECT window":"Nitrous: clean burn"))); try{if(window.__spoolSfx){window.__spoolSfx.nitrousPerfect();window.__spoolSfx.familyLayer(window.__spoolSfx.familyOf(pick.engine,pick.monster,pick.thruster,pick.cls||(pick.bike?"bike":undefined)),pick.hp,"nitro");if(pick.thruster){window.__spoolSfx.barrelRoll();window.__spoolSfx.orbitalStage(3);}}}catch(e){} /* v5781 */ dragPop(pick.thruster?"\u{1F6F8} BARREL ROLL!":(nosPerfect?"\u{1F525} PERFECT WINDOW!":"\u{1F525} CLEAN BURN!"),"#7cc4ff"); if(m) m.innerHTML=pick.thruster?"\u{1F6F8} <b>THRUSTER BURST</b> \u2014 "+(nosPerfect?"perfect vector!":"clean burn!")+" Barrel roll \u2014 pure show, no time lost.":"\u{1F525} NITROUS \u2014 "+(nosPerfect?"dead center of the window!":"clean burn!")+" It surges."; }
-    else { cvRollStart=-9; /* v182 misfire: no roll, penalty stands */ P.boostF=pick.thruster?1.0:1.15+nt*0.02; P.boostStart=simT; P.boostTill=simT+(0.7-nt*0.06); P.dragF=pick.thruster?0.68:0.85; P.dragTill=simT+(pick.thruster?1.4:1.1); nosNote=pick.thruster?"THRUSTER MISFIRE — burst bites, red-light risk":"Nitrous: rough burn"; /* v174 mistimed thruster punishes */ dragPop("\u{1F525} ROUGH BURN","#ff9d5c"); try{if(window.__spoolSfx)window.__spoolSfx.nitrousRough();}catch(e){} try{ tone(220,90,0.16,"sawtooth",0.05); setTimeout(function(){ tone(180,80,0.14,"sawtooth",0.045); },170); }catch(e){} if(m) m.innerHTML="\u{1F525} NITROUS \u2014 rough burn: it coughs after the hit. Hit it inside the orange nitrous window for a clean burn."; }
+    else { cvRollStart=-9; /* v182 misfire: no roll, penalty stands */ P.boostF=pick.thruster?1.0:1.15+nt*0.02; P.boostStart=simT; P.boostTill=simT+(0.7-nt*0.06); P.dragF=pick.thruster?0.68:0.85; P.dragTill=simT+(pick.thruster?1.4:1.1); nosNote=pick.thruster?"THRUSTER MISFIRE — burst bites, red-light risk":"Nitrous: rough burn"; /* v174 mistimed thruster punishes */ if(P&&!P.fail) P.latV+=0.5*(P.driftSide||1); /* v9864: a rough burn shoves her sideways too */ dragPop("\u{1F525} ROUGH BURN","#ff9d5c"); try{if(window.__spoolSfx)window.__spoolSfx.nitrousRough();}catch(e){} try{ tone(220,90,0.16,"sawtooth",0.05); setTimeout(function(){ tone(180,80,0.14,"sawtooth",0.045); },170); }catch(e){} if(m) m.innerHTML="\u{1F525} NITROUS \u2014 rough burn: it coughs after the hit. Hit it inside the orange nitrous window for a clean burn."; }
     try{ spoolSound(); }catch(e){}
     engNos(); addTrauma(0.35); if(window.SpoolJuice)SpoolJuice.shake("nitro"); /* v8997 */ buzz([20,30,60]);
     dragShakeSmoke();
@@ -4826,10 +4861,22 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    raf=requestAnimationFrame(oscLoop);
   }
   function stepRacer(rc,tAbs,dt){
-   if(rc.doneAbs>=0) return;
+   if(rc.doneAbs>=0&&!rc.fail) return;
    var tL=tAbs-rc.react;
    if(tL<0){ rc.v=0; return; }
    rc.launched=true;
+   /* v9864 trace sampling: [x_m, mph] off the live step — the honest
+      slip's graph data, both racers, failures included */
+   if(!rc.trace){ rc.trace=[]; rc.traceT=-9; }
+   if(tL-rc.traceT>=0.06){ rc.trace.push([Math.round(rc.x*10)/10,Math.round(rc.v*223.694)/100]); rc.traceT=tL; }
+   if(rc.fail){ /* v9864 a failed car COASTS: engine = free coast-down;
+      tire = hard drag while the car pulls itself to the wall. No
+      accel, no splits past the failure — the slip stays honest. */
+    var _dec=rc.fail==="engine"?(rc.v*1.5+1.5):(rc.v*0.85+2.5);
+    rc.v=Math.max(0,rc.v-_dec*dt); rc.x+=rc.v*dt;
+    if(rc.fail==="tire") rc.lat=Math.min(3.42,Math.max(-3.42,(rc.lat||0)+dt*1.1*(rc.driftSide||1)));
+    return;
+   }
    var f = tAbs<rc.dragTill ? rc.dragF : 1; if(tAbs<(rc.penTill||0)) f*=rc.penF; /* v205 shift penalty stacks, never overwritten by bonus */
    if(tAbs<rc.boostTill) f*=PHYS.boostFactor(rc.boostF,tAbs,rc.boostStart,rc.boostTill,rc.prof);
    if(rc.v>30&&rc.topF) f*=rc.topF; if(rc.fd) f*=1+rc.fd*(0.012-0.00045*rc.v); if(rc.gears) f*=gearFactor(rc.gears[Math.min(rc.curGear||0,rc.gears.length-1)]||0,rc.v);
@@ -4843,6 +4890,26 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    }
    if(rc.x>=DIST){ rc.doneAbs=tAbs; rc.doneET=tL; }
   }
+  /* v9864: a component failure lands — the run is OVER for that car.
+     doneET stays -1 forever: the slip records a DNF, never a fake ET.
+     KONG calls it on the announcer TEXT line + the sfx failure sting;
+     no recorded KONG failure clip exists (see BUILD-REPORT) — the
+     driver's own bubble carries the game's voice: SHE'S HURT! */
+  function cqFail(rc,kind){
+   if(!rc||rc.fail) return false;
+   rc.fail=kind; rc.failT=simT-(rc.react||0); rc.failX=rc.x; rc.failWall=performance.now()/1000;
+   rc.doneAbs=simT; rc.doneET=-1;
+   if(rc===P){
+    try{ if(window.__spoolSfx) window.__spoolSfx.failureCall(kind); }catch(e){}
+    if(kind==="engine"){ try{ engStop(); }catch(e){} }
+    try{ buzz([90,60,90]); }catch(e){}
+    dragPop("\u{1F4A5} SHE'S HURT!","#ff5d5d");
+    announcer(kind==="engine"
+      ?"\u{1F399}\uFE0F IT'S BLOWN! THE "+pick.name.toUpperCase()+" IS DONE \u2014 STEAM EVERYWHERE!"
+      :"\u{1F399}\uFE0F TIRE'S GONE! THE "+pick.name.toUpperCase()+" IS OUT OF IT!");
+   }
+   return true;
+  }
   function raceLoop(){
    if(phase!=="racing") return;
    var now=performance.now();
@@ -4855,6 +4922,38 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    var t=simT;
    // rival stumbles
    R.stumbles.forEach(function(s){ if(!s.done && t>=s.at){ s.done=true; R.dragF=(trackToday==="WET"?0.78:0.85); R.dragTill=t+0.45; } });
+   /* ===== v9864 CONSEQUENCES, per frame — the PLAYER's driving is
+      what these systems judge (the rival's trouble is its stumbles).
+      Every input is a real factor: burnout heat, launch violence,
+      needle position, tire slip, shift kicks banked in doShift. ===== */
+   if(SC&&P&&P.launched&&!P.fail&&phase==="racing"){
+    var _age=simT-(P.react||0);
+    if(!P.tireRolled&&_age>=0.35){ P.tireRolled=true; /* the launch verdict, rolled once */
+     var _violent=(launchSmokeAmt>=1)||(P.boostTill>simT);
+     var _wf=PHYS.machineProfile?PHYS.machineProfile(pick).wheelie:1;
+     if(Math.random()<SC.tireP(burnHeat,_violent,_wf)) cqFail(P,"tire");
+    }
+    if(!P.fail){
+     if(gear<shiftsFor(pick)&&curPct>=SC.FAIL.HOLD_PCT*100){ /* needle pinned past the zone: exposure banks by the second */
+      P.exp+=SC.FAIL.HOLD_PTS_PER_S*dt; P._cqSec=(P._cqSec||0)+dt;
+      if(P._cqSec>=1){ P._cqSec=0; if(Math.random()<SC.engineP(P.exp)) cqFail(P,"engine"); }
+     }
+     if(!P.fail){
+      var _ts=(PHYS.tireState&&P.prof)?PHYS.tireState(pick,P.prof,P.v,P.A0/(1+P.v/(P.prof.vk||26)),burnHeat/100):null;
+      if(_ts&&_age>0.25&&_age<1.6&&_ts.slip>0.55) P.latV+=(_ts.slip-0.55)*2.2*(P.driftSide||1)*dt; /* sustained wheelspin wanders her off the groove */
+      P.latV+=-P.lat*1.1*dt; P.latV*=Math.exp(-1.6*dt); P.lat+=P.latV*dt;
+      if(P.lat>4.4)P.lat=4.4; if(P.lat<-4.4)P.lat=-4.4;
+      if(Math.abs(P.lat)>=3.42){ /* the wall: (laneW 9.14 / 2) - (car ~2.3 / 2) from SCALE_BIBLE geometry */
+       var _sev=Math.min(1,Math.abs(P.latV)/2+0.35), _before=SC.dmgStateOf(P.dmgF);
+       P.dmgF=Math.round((P.dmgF+SC.DMG.CONTACT_RATE*_sev*dt)*100)/100; P.dmgSide=P.lat>0?1:-1;
+       if(!P.contact){ P.contact=true; dragPop("\u{1F9F1} WALL!","#ff5d5d"); announcer("\u{1F399}\uFE0F "+pick.name.toUpperCase()+" IS IN THE WALL!");
+        try{ if(window.__spoolSfx) window.__spoolSfx.scrapeHit(_sev); }catch(e){}
+       }
+       if(SC.dmgStateOf(P.dmgF)!==_before){ cqBankDamage(); dragPop(SC.dmgStateOf(P.dmgF)===2?"\u{1F527} SHE'S BENT!":"\u{1FA79} SCRAPED!","#ff9d5c"); }
+      } else P.contact=false;
+     }
+    }
+   }
    camPlace();
    // --- v7 race-day show: live HUD, scrolling track, announcer ---
    var mphNow=Math.round(P.v*2.23694);
@@ -4923,6 +5022,14 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
       gears make flame, never sparks); a miss is graded by how far the
       needle landed outside the GOOD envelope; REDLINE is a full grind. */
    cvShiftSeverity=auto?1:((pct>=z[0]-22&&pct<=z[1]+10)?0:Math.max(0.35,Math.min(1,Math.max(z[0]-22-pct,pct-(z[1]+10),12)/38)));
+   /* v9864 CONSEQUENCES: a missed shift is a CAUSE — it kicks the car
+      sideways (the drift the wall is waiting for) and a REDLINE banks
+      over-rev exposure; the engine roll happens on the spot, in the
+      open (model in consequences.js). A clean shift does neither. */
+   if(P&&!P.fail&&SC){
+    if(cvShiftSeverity>0) P.latV+=cvShiftSeverity*1.5*(P.driftSide||1);
+    if(auto){ P.exp+=SC.FAIL.REDLINE_PTS; if(Math.random()<SC.engineP(P.exp)) cqFail(P,"engine"); }
+   }
    cvShiftFlame=performance.now()/1000; cvShiftPerfect=(pct>=z[0]&&pct<=z[1]); if(window.SpoolJuice&&!auto){SpoolJuice.shake(cvShiftPerfect?"perfect":"shift"); if(cvShiftPerfect||shiftGrades[shiftGrades.length-1]==="GOOD")SpoolJuice.hitStop(cvShiftPerfect); if(cvShiftPerfect&&SpoolJuice.cutin)SpoolJuice.cutin("perfect",rival&&rival.name);} /* v8997 green-shift hit-stop+shake */
    dragPop(auto?"REDLINE!":(cvShiftPerfect?("\u2728 PERFECT"+(shiftStreak>1?" \u00d7"+shiftStreak:"")):(shiftGrades[shiftGrades.length-1]==="GOOD"?"GOOD":"SHORT")),auto?"#ff5d5d":(cvShiftPerfect?"#37d67a":"#f5c542"));
    try{ if(window.__spoolSfx){ if(cvShiftPerfect&&!auto) window.__spoolSfx.perfectShift(shiftStreak); else window.__spoolSfx.missedShift(shiftGrades[shiftGrades.length-1]); window.__spoolSfx.gearTone(gear+1); } }catch(e){} /* v5805 gear tone */
@@ -4949,15 +5056,38 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    var finLab=SPLITS[SPLITS.length-1][1];
    var rows=[["R/T",rtFmt(),rtFmtR()]];
    SPLITS.forEach(function(sp2){
-    if(sp2[1]===finLab){ rows.push([finLab+" ET","<b>"+f(P.doneET,2)+"s</b>","<b>"+f(R.doneET,2)+"s</b>"]); rows.push([finLab+" MPH","<b>"+f(P.spM[finLab],0)+"</b>","<b>"+f(R.spM[finLab],0)+"</b>"]); }
-    else { rows.push([sp2[1],((P.spEst&&P.spEst[sp2[1]])?"~":"")+f(P.sp[sp2[1]],2)+"s",((R.spEst&&R.spEst[sp2[1]])?"~":"")+f(R.sp[sp2[1]],2)+"s"]); if(sp2[1]==="1/8") rows.push(["1/8 MPH",f(P.spM["1/8"],0),f(R.spM["1/8"],0)]); }
+    if(sp2[1]===finLab){
+     if(P.fail) rows.push([finLab+" ET",'<b style="color:#c0392b">DNF \u2014 '+(P.fail==="engine"?"ENGINE":"TIRE")+'</b>',"<b>"+f(R.doneET,2)+"s</b>"]); /* v9864: the failure is the result */
+     else rows.push([finLab+" ET","<b>"+f(P.doneET,2)+"s</b>","<b>"+f(R.doneET,2)+"s</b>"]);
+     rows.push([finLab+" MPH","<b>"+f(P.spM[finLab],0)+"</b>","<b>"+f(R.spM[finLab],0)+"</b>"]); }
+    else { rows.push([sp2[1],((P.spEst&&P.spEst[sp2[1]])?"~":"")+f(P.sp[sp2[1]],2)+"s",((R.spEst&&R.spEst[sp2[1]])?"~":"")+f(R.sp[sp2[1]],2)+"s"]);
+     rows.push([sp2[1]+" MPH",f(P.spM[sp2[1]],0),f(R.spM[sp2[1]],0)]); /* v9864: trap speed at EVERY board, both lanes (was: only the 1/8) — the boards are physical since v9861 and the slip reads them all */ }
    });
-   rows.push(["MARGIN",(win?"+":"\u2212")+mov.toFixed(3)+"s",(win?"\u2212":"+")+mov.toFixed(3)+"s"]);
+   if(P.fail) rows.push(["MARGIN","\u2014","\u2014"]); else rows.push(["MARGIN",(win?"+":"\u2212")+mov.toFixed(3)+"s",(win?"\u2212":"+")+mov.toFixed(3)+"s"]);
    var s='<div class="timeslip" style="background:rgba(244,241,232,.92);color:#191919;border-radius:8px;padding:13px 15px 22px;margin:12px 0 22px;font-family:ui-monospace,Menlo,Consolas,monospace;text-align:left;box-shadow:0 4px 14px rgba(0,0,0,.28); /* v5133 timeslip paper translucent slim, result strip shows through */border-left:3px dashed #b9b2a0;border-right:3px dashed #b9b2a0">';
    s+='<div style="text-align:center;font-weight:800;letter-spacing:1px;font-size:min(13px,3.3vw);white-space:nowrap;border-bottom:2px dashed #999;padding-bottom:6px;margin-bottom:8px">'+(window.SpoolLogo?SpoolLogo.html():'<img src="art/logo-primary-alpha.webp" alt="Spool Club" style="height:42px;width:auto;vertical-align:middle">')+' \u00b7 TIMESLIP \u00b7 '+distLab()+'</div>';
    s+='<table style="width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed"><colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup><tr><td></td><td style="font-weight:700">YOU<br><span style="font-weight:400;font-size:11.5px">'+esc(pick.name)+'</span></td><td style="font-weight:700;text-align:right">RIVAL<br><span style="font-weight:400;font-size:11.5px">'+esc(rival.name)+'</span></td></tr>';
    rows.forEach(function(r){ s+='<tr><td style="color:#555;padding:2.5px 0">'+r[0]+'</td><td style="padding:2.5px 0">'+r[1]+'</td><td style="text-align:right;padding:2.5px 0">'+r[2]+'</td></tr>'; });
    s+='</table>';
+   /* v9864 THE HONEST TRACE: speed over distance sampled from the live
+      physics steps — your line solid, the rival's dashed, the split
+      boards ticked at their real distances. It can only draw speeds
+      the cars actually reached, including a failure's coast-down. */
+   if(SC&&((P.trace&&P.trace.length>1)||(R.trace&&R.trace.length>1))){
+    var _mx=DIST, _mv=0;
+    [P,R].forEach(function(rc){ if(rc.trace) rc.trace.forEach(function(pt){ if(pt[1]>_mv)_mv=pt[1]; }); });
+    _mv=Math.max(10,Math.ceil(_mv*1.08));
+    var _W=300,_H=86,_pl=SC.tracePoints(P.trace||[],_mx,_mv,_W,_H), _rl=SC.tracePoints(R.trace||[],_mx,_mv,_W,_H), _ticks="";
+    SPLITS.forEach(function(sp2){ var _tx=Math.round(sp2[0]/_mx*_W*10)/10; _ticks+='<line x1="'+_tx+'" y1="0" x2="'+_tx+'" y2="'+_H+'" stroke="#b9b2a0" stroke-width="0.7" stroke-dasharray="2 3"/><text x="'+Math.min(_W-17,_tx+2)+'" y="10" font-size="8" fill="#777">'+sp2[1]+'</text>'; });
+    s+='<div style="border-top:1px dashed #bbb;margin-top:6px;padding-top:6px"><div style="font-size:11px;letter-spacing:1px;color:#555;margin-bottom:3px">SPEED TRACE \u00b7 MPH OVER THE RUN \u00b7 TOP '+_mv+' \u00b7 <b style="color:#191919">\u2014 YOU</b> <span style="color:#8a4b00">- - RIVAL</span></div>'
+     +'<svg viewBox="0 0 '+_W+' '+_H+'" style="width:100%;height:auto;display:block" role="img" aria-label="Speed trace graph">'
+     +'<rect x="0" y="0" width="'+_W+'" height="'+_H+'" fill="rgba(25,25,25,0.045)"/>'
+     +_ticks
+     +(_rl?'<polyline points="'+_rl+'" fill="none" stroke="#b3741e" stroke-width="1.6" stroke-dasharray="5 3"/>':"")
+     +(_pl?'<polyline points="'+_pl+'" fill="none" stroke="#191919" stroke-width="2.2"/>':"")
+     +'</svg></div>';
+   }
+   if(P.fail) s+='<div style="font-size:12.5px;color:#c0392b;border-top:1px dashed #bbb;margin-top:6px;padding-top:5px"><b>DNF \u2014 '+(P.fail==="engine"?"ENGINE":"TIRE")+' AT '+Math.round((P.failX||0)*3.28084)+' FT</b> \u00b7 splits past the failure were never run, so none are printed. The trace shows the pass that actually happened.</div>';
    if(shiftGrades.length){
     var gradeCol={PERFECT:"#1a7f37",GOOD:"#8a6d00",SHORT:"#b3741e",REDLINE:"#c0392b"};
     s+='<div style="border-top:1px dashed #bbb;margin-top:6px;padding-top:5px;font-size:12px">SHIFTS \u00b7 '+shiftGrades.map(function(gr,i){ return (i+1)+'\u2192'+(i+2)+' <b style="color:'+(gradeCol[gr]||"#333")+'">'+gr+'</b>'; }).join(' \u00b7 ')+'</div>';
@@ -4972,6 +5102,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    var badShifts=shiftGrades.filter(function(gr){ return gr==="SHORT"||gr==="REDLINE"; }).length;
    if(badShifts) costs.push(badShifts+" missed shift"+(badShifts>1?"s":"")+" ("+shiftGrades.filter(function(gr){return gr==="SHORT"||gr==="REDLINE";}).join(", ").toLowerCase()+")");
    if(nosNote.indexOf("rough")>=0) costs.push("the rough nitrous burn");
+   if(P.fail) costs.push(P.fail==="engine"?"the blown engine (over-rev exposure, banked shift by shift)":"the blown tire (a smoked-out tire asked to launch violently)");
    if(burnGrade==="SMOKE-OUT") costs.push("the smoked-out burnout");
    if(reactMs/1000>R.react+0.12) costs.push("reaction ("+rtFmt()+" vs "+rtFmtR()+")");
    if(window.__dial&&P.doneET>0){ var dd=P.doneET-window.__dial; s+='<div style="font-size:12.5px;border-top:1px dashed #bbb;margin-top:6px;padding-top:5px">\u{1F3AF} DIAL-IN '+window.__dial.toFixed(2)+'s \u00b7 ran '+P.doneET.toFixed(2)+'s \u00b7 '+(Math.abs(dd)<=0.05?'<b style="color:#1a7f37">DEAD ON \u2014 bracket racer!</b>':dd<0?'<b style="color:#c0392b">BREAKOUT by '+Math.abs(dd).toFixed(2)+'s</b>':'off by +'+dd.toFixed(2)+'s')+'</div>'; }
@@ -4980,7 +5111,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    var grSlip=gearsOf(pick.id,gearsFor(pick));
    s+='<div style="font-size:12px;color:#555">TUNE \u00b7 '+(loanerMode?"stock (loaner rules)":esc(tuneText(tuneOf(pick.id)))+(grSlip.some(function(r){return r!==0;})?" · GEARS "+esc(gearsText(grSlip)):""))+(rivalWeak()?' \u00b7 RIVAL: '+rivalWeak().lab:'')+' \u00b7 LAUNCH: '+(launchNote.indexOf("Slept")>=0?'<b style="color:#c0392b">slept on the tree (auto-launch)</b>':launchNote.indexOf("Wheelspin")>=0?'<b style="color:#c0392b">wheelspin</b>':launchNote.indexOf("Bogged")>=0?'<b style="color:#c0392b">bogged</b>':(launchNote.indexOf("Perfect")>=0?'<b style="color:#1a7f37">hooked up</b>':'clean'))+'</div>';
    s+='<div style="font-size:12.5px;border-top:1px dashed #bbb;margin-top:6px;padding-top:5px">'+(costs.length?('WHAT COST YOU \u00b7 '+costs.join(" + ")+'. Clean that up and the slip flips.'):'CLEAN RUN \u00b7 launch, shifts'+(nosNote?' and nitrous':'')+' all on song. That is the slip to chase.')+'</div>';
-   s+='<div style="text-align:center;font-weight:800;font-size:14px;border-top:2px dashed #999;margin-top:8px;padding-top:7px">'+(win?"\u{1F3C6} WIN":"\u{1F614} LOSS")+' \u00b7 by '+mov.toFixed(2)+'s ('+lengths.toFixed(1)+' car lengths)</div>';
+   s+='<div style="text-align:center;font-weight:800;font-size:14px;border-top:2px dashed #999;margin-top:8px;padding-top:7px">'+(P.fail?("\u{1F4A5} DNF \u2014 "+(P.fail==="engine"?"ENGINE":"TIRE")):((win?"\u{1F3C6} WIN":"\u{1F614} LOSS")+' \u00b7 by '+mov.toFixed(2)+'s ('+lengths.toFixed(1)+' car lengths)'))+'</div>';
    var bs=bestSlip[pick.id];
    if(bs&&bs.et!==undefined){ s+='<div style="text-align:center;font-size:11px;color:#555;border-top:1px dashed #bbb;margin-top:6px;padding-top:5px">BEST SLIP IN THIS CAR \u00b7 60\' '+f(bs.sp?bs.sp["60'"]:undefined,2)+'s \u00b7 1/8 '+f(bs.sp?bs.sp["1/8"]:undefined,2)+'s \u00b7 ET '+bs.et.toFixed(2)+'s @ '+(bs.mph?bs.mph.toFixed(0):"\u2014")+' mph'+(bs.date?' \u00b7 '+bs.date:'')+'</div>'; }
    s+='</div>';
@@ -4990,22 +5121,23 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    phase="done"; document.body.classList.add("race-finish-hold"); /* v168 hold the finish scene 1.75s before slip layout/scroll */
    setTimeout(function(){ if(phase!=="done") return; document.body.classList.remove("race-live","race-running"); document.body.classList.remove("race-finish-hold"); document.body.classList.add("race-result"); resultStage(); },1750); dragState.__races=(dragState.__races||0)+1; save("spoolclub_drag",dragState); FIRST_RACE=false; clr(); engStop(); setShiftFlash(false);
    try{ if(window.__spoolSfx) window.__spoolSfx.heartbeatStop(); }catch(e){}
+   cqBankDamage(); /* v9864: whatever the wall wrote on her this race is in the event record now */
    // extrapolate a loser who never crossed inside the window
    var finLab2=SPLITS[SPLITS.length-1][1], counts=distKey==="4"&&!ROCKET_DEMO; /* v185 demo: no records/rewards/leaderboard */
-   [P,R].forEach(function(rc){ if(rc.doneAbs<0){ var rem=(DIST-rc.x)/Math.max(rc.v,8); rc.doneET=(t-rc.react)+rem; rc.doneAbs=t+rem; if(rc.spM[finLab2]===undefined) rc.spM[finLab2]=rc.v*2.23694; } });
-   var win=P.doneAbs<=R.doneAbs;
-   [P,R].forEach(function(rc){ SPLITS.forEach(function(sp){ if(rc.sp[sp[1]]===undefined){ var rem=Math.max(0,sp[0]-rc.x); rc.sp[sp[1]]=(rc.doneET>=0?rc.doneET:Math.max(0,simT-rc.react))+rem/Math.max(12,rc.v); rc.spM[sp[1]]=rc.v*2.23694; rc.spEst=rc.spEst||{}; rc.spEst[sp[1]]=1; } }); });
+   [P,R].forEach(function(rc){ if(rc.doneAbs<0&&!rc.fail){ var rem=(DIST-rc.x)/Math.max(rc.v,8); rc.doneET=(t-rc.react)+rem; rc.doneAbs=t+rem; if(rc.spM[finLab2]===undefined) rc.spM[finLab2]=rc.v*2.23694; } });
+   var win=!P.fail&&(R.fail?true:P.doneAbs<=R.doneAbs); /* v9864: a DNF never wins, whatever the clock says */
+   [P,R].forEach(function(rc){ if(rc.fail) return; /* v9864: a failed car's missing splits stay MISSING — no estimates on a DNF slip */ SPLITS.forEach(function(sp){ if(rc.sp[sp[1]]===undefined){ var rem=Math.max(0,sp[0]-rc.x); rc.sp[sp[1]]=(rc.doneET>=0?rc.doneET:Math.max(0,simT-rc.react))+rem/Math.max(12,rc.v); rc.spM[sp[1]]=rc.v*2.23694; rc.spEst=rc.spEst||{}; rc.spEst[sp[1]]=1; } }); });
    var mov=Math.abs(P.doneAbs-R.doneAbs);
    var loserX = win?R.xAtLoss:P.xAtLoss; if(loserX<0) loserX=(win?R.x:P.x);
    var loserTrapMph=Math.max(30,(win?R:P).spM["fin"]||(win?R:P).v*2.23694); var lengths=mov*(loserTrapMph/2.23694)/4.6;
    var myET=P.doneET, rivET=R.doneET;
    prevBestET=counts?(bestET[pick.id]!==undefined?bestET[pick.id]:null):null;
    var newBest=false, newMPH=false, distBestNote="";
-   if(counts&&(!bestET[pick.id]||myET<bestET[pick.id]-0.005)){ bestET[pick.id]=Math.round(myET*100)/100; save("spoolclub_bestet",bestET); newBest=true; }
+   if(counts&&!P.fail&&(!bestET[pick.id]||myET<bestET[pick.id]-0.005)){ bestET[pick.id]=Math.round(myET*100)/100; save("spoolclub_bestet",bestET); newBest=true; }
    if(newBest){ bestSlip[pick.id]={rt:Math.round(reactMs)/1000,sp:JSON.parse(JSON.stringify(P.sp)),spM:JSON.parse(JSON.stringify(P.spM)),et:Math.round(myET*100)/100,mph:P.spM[finLab2]?Math.round(P.spM[finLab2]*10)/10:0,date:new Date().toISOString().slice(0,10)}; save("spoolclub_bestslip",bestSlip); }
    var mph=P.spM[finLab2]||0;
    if(counts&&mph&&(!bestMPH[pick.id]||mph>bestMPH[pick.id]+0.05)){ bestMPH[pick.id]=Math.round(mph*10)/10; save("spoolclub_bestmph",bestMPH); newMPH=true; }
-   if(!counts){ if(!bestET.__dist) bestET.__dist={}; if(!bestET.__dist[pick.id]) bestET.__dist[pick.id]={}; var prevD=bestET.__dist[pick.id][distKey]; if(!prevD||myET<prevD-0.005){ bestET.__dist[pick.id][distKey]=Math.round(myET*100)/100; save("spoolclub_bestet",bestET); distBestNote="<br>⭐ <b>NEW BEST "+distLab()+"</b> in the "+esc(pick.name)+": "+myET.toFixed(2)+"s"; } }
+   if(!counts&&!P.fail){ if(!bestET.__dist) bestET.__dist={}; if(!bestET.__dist[pick.id]) bestET.__dist[pick.id]={}; var prevD=bestET.__dist[pick.id][distKey]; if(!prevD||myET<prevD-0.005){ bestET.__dist[pick.id][distKey]=Math.round(myET*100)/100; save("spoolclub_bestet",bestET); distBestNote="<br>⭐ <b>NEW BEST "+distLab()+"</b> in the "+esc(pick.name)+": "+myET.toFixed(2)+"s"; } }
    var msg; var eliteNote="";
    if(win){ try{ crowdRoar(); }catch(e){} /* v208 DOM crowd deleted, canvas crowd */
     var gained = (counts&&!p2Mode) ? (dragState[tk]==="win" ? 0 : earn("drag",6)) : 0;
@@ -5026,9 +5158,15 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     window.__spoolStreak=0; buzz(120); try{ loseSound(); }catch(e){} loseSting(); try{ if(window.__spoolSfx){ window.__spoolSfx.lose(); window.__spoolSfx.marginCall(mov,false); if(mov<0.3) window.__spoolSfx.crowdSwell(0.8); } }catch(e){}
     msg="\u{1F614} <b>OUTRUN.</b> The "+esc(rival.name)+" takes it by "+mov.toFixed(2)+"s ("+lengths.toFixed(1)+" car lengths). Run it back.";
    }
-   if(win&&myET>rivET) msg+="<br><span style='font-size:13px;color:var(--mut)'>Won on the holeshot \u2014 the rival's ET was quicker, but your reaction got there first. Total time (R/T + ET) decides it.</span>";
-   if(!win&&myET<rivET) msg+="<br><span style='font-size:13px;color:var(--mut)'>Lost on the holeshot \u2014 your ET was quicker, but the rival's reaction beat you off the line. Total time (R/T + ET) decides it.</span>";
-   if(mov<0.15) msg="<span class='pfblink' style='font-size:17px'>\u{1F4F8} <b>PHOTO FINISH!</b></span><br>"+msg;
+   if(P.fail){ /* v9864: the failure IS the result — it replaces the win/loss story whole */
+    msg=(P.fail==="engine"
+      ?"\u{1F4A5} <b>DNF \u2014 ENGINE.</b> She blew at "+Math.round((P.failX||0)*3.28084)+" ft. The over-rev abuse added up and the motor cashed the check. The "+esc(rival.name)+" takes it by default."
+      :"\u{1F4A5} <b>DNF \u2014 TIRE.</b> The tire let go at "+Math.round((P.failX||0)*3.28084)+" ft and she pulled to the wall. A cooked tire and a violent launch \u2014 that bill came due. The "+esc(rival.name)+" takes it by default.")
+      +"<br><span style='font-size:13px;color:var(--mut)'>No ET, no coins, no ladder rung \u2014 a DNF banks nothing. She still wears whatever the race did to her; the garage can straighten her between events.</span>";
+   }
+   if(!P.fail&&win&&myET>rivET) msg+="<br><span style='font-size:13px;color:var(--mut)'>Won on the holeshot \u2014 the rival's ET was quicker, but your reaction got there first. Total time (R/T + ET) decides it.</span>";
+   if(!P.fail&&!win&&myET<rivET) msg+="<br><span style='font-size:13px;color:var(--mut)'>Lost on the holeshot \u2014 your ET was quicker, but the rival's reaction beat you off the line. Total time (R/T + ET) decides it.</span>";
+   if(!P.fail&&mov<0.15) msg="<span class='pfblink' style='font-size:17px'>\u{1F4F8} <b>PHOTO FINISH!</b></span><br>"+msg;
    if(eliteNote) msg+=eliteNote;
    if(newBest) msg+="<br>\u2B50 <b>NEW BEST ET</b> in the "+esc(pick.name)+": "+myET.toFixed(2)+"s";
    if(newMPH&&mph) msg+="<br>\u{1F4A8} <b>NEW BEST TRAP SPEED</b>: "+mph.toFixed(0)+" mph";
@@ -5041,7 +5179,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    if(pick.id==="skyline2027"&&counts){ var perfN=shiftGrades.filter(function(g){return g==="PERFECT";}).length; if(perfN>0){ var mtPay=perfN*2; coins.bal+=mtPay; save("spoolclub_coins",coins); msg+="<br>🕹️ <b>6MT BONUS</b> — "+perfN+" perfect shift"+(perfN===1?"":"s")+" in the manual Grandkid: +"+mtPay+" coins. Save the manuals."; } }
    if(heritageMode&&counts){ if(win){ var hg=earn("heritage",20); msg+="<br>🏮 <b>HERITAGE DUEL WON</b> — the grandkid beats the legend under the four rings."+(hg?" +20 coins!":" Already banked today — pride only."); } else msg+="<br>🏮 Heritage Duel — the legend holds. The grandkid runs it back."; }
    if(win&&counts&&p2Mode!=="standard"){ var clubScore=clubAdd(10); msg+="<br>🏁 <b>CLUB CUP</b> +10 pts — your week: "+clubScore+" pts vs the club ghosts."; }
-   if(counts&&p2Mode!=="standard"&&window.__spoolBoardSubmit){ try{ window.__spoolBoardSubmit({car:pick.id,carName:pick.name,tech:(hasMonster(pick)?monsterTech(pick)[0]:(pick.monster?"Monster class concept":null)),stage:modStage(pick.id),et:Math.round(myET*100)/100,mph:Math.round(mph*10)/10,rt:Math.round(reactMs)/1000,monster:isMonsterClass(pick),splits:JSON.parse(JSON.stringify(P.sp)),splitsMph:JSON.parse(JSON.stringify(P.spM)),clubScore:clubState().score,phys:PHYS.PHYS_VERSION}); }catch(e){} }
+   if(counts&&!P.fail&&myET>0&&p2Mode!=="standard"&&window.__spoolBoardSubmit){ try{ window.__spoolBoardSubmit({car:pick.id,carName:pick.name,tech:(hasMonster(pick)?monsterTech(pick)[0]:(pick.monster?"Monster class concept":null)),stage:modStage(pick.id),et:Math.round(myET*100)/100,mph:Math.round(mph*10)/10,rt:Math.round(reactMs)/1000,monster:isMonsterClass(pick),splits:JSON.parse(JSON.stringify(P.sp)),splitsMph:JSON.parse(JSON.stringify(P.spM)),clubScore:clubState().score,phys:PHYS.PHYS_VERSION}); }catch(e){} }
    if(p2Mode&&counts){
     var pst=p2State();
     if(p2Mode==="reg"){
@@ -5362,6 +5500,8 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     var myTune=loanerMode?[0,0,0]:tuneOf(pick.id);
     var _pm=machOf(pick,effZero(pick)), myA0=_pm.A0;
     P=newRacer(myA0,pick.top*(1-myTune[0]*0.008), reactMs/1000,_pm.prof); P.car=pick; P.gearsCount=gearsFor(pick); /* v7317 tire model car */
+    P.lat=0; P.latV=0; P.fail=null; P.failT=-1; P.failWall=0; P.exp=0; P.holdT=0; P.tireRolled=false; P.contact=false; P.scrapeT=0; P.trace=[]; P.traceT=-9; /* v9864 CONSEQUENCES run state */
+    var _cq0=cqState(pick.id); P.dmgF=_cq0.f; P.dmgSide=_cq0.side||-1; P.driftSide=(SC&&SC.hash(pick.id+"|"+di+"|"+(dragState.__races||0))%2)?1:-1; cqApplyBent(P); /* v9864: a BENT car races bent — kd penalty on a profile clone, the cached machine profile is never mutated */
     P.topF=(1+myTune[1]*0.0025)*(pick.stream?3.0:(pick.rig?1.25:(pick.bike?1.12:1))); P.fd=myTune[0];
     P.gears=loanerMode?null:gearsOf(pick.id,gearsFor(pick)); P.curGear=0;
     if(P.gears) P.cap*=gearCapMul(P.gears[P.gears.length-1]||0);
@@ -5935,7 +6075,7 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="racefs.js?v=9848"></script>
 <script src="xbox.js?v=9848"></script>
 <script src="music.js?v=9848"></script>
-<script src="sfx.js?v=9848"></script>
+<script src="sfx.js?v=9864"></script>
 <script src="device.js?v=9848"></script>
 <script src="store.js?v=9848"></script>
 <script src="panel.js?v=9848"></script>
