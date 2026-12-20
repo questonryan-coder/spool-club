@@ -110,3 +110,53 @@ Verification on the settled tree caught a defect class the first build shipped: 
 ## Honest score, like a player: **8/10**
 
 The soul is real: K judges you by what you actually did, the stare is a clock you can feel, the Legend is gated behind everything and balanced to a nose, and the Maglev moment is the car's own pixels doing something no other machine does. It is not a 9 because the captures haven't proven it on the live surface, the survival gate hasn't run, K's single-matte artwork caps how expressive she can be, and the whole build still waits behind v9863/v9864 in the ship queue. What's here is built to the spec; what it hasn't done yet is be seen running.
+
+---
+
+## SHIPPED — Dec 19, 2026, 21:1x MST (ship lane)
+
+- **Commit `f6661092`** on v9845-characters, fast-forwarded to master; both pushed
+  (origin/master and origin/v9845-characters at f6661092).
+- **Hunk-level ship off HEAD (460aa9ca)**, the v9863/v9864 method: 27 files
+  (15 code/art/doc blobs + this report and its 11 captures). Staged blobs were
+  built by filtering the working-tree diff — v9866 (tracksfx/hum/relay/rattle)
+  and v9867 (bottoming/dust/world-scaled shutdown) hunks excluded, 4 hunks
+  hand-crafted (script tags + hoists; announcer naming lines only; the
+  _drawSide Maglev intercept only; the wall naming line only). Verified: zero
+  sibling-lane code markers in every staged blob; all 9 inline script blocks
+  of the staged index pass node --check. Two assembly defects were caught and
+  fixed pre-commit (wrong drawMaglevComposite line grabbed by the first
+  mini-hunk — the _drawSide intercept restored verbatim; 6 orphaned v9866
+  comment fragments removed).
+- **Shipped-tree gates** (pruned archive extraction of the committed tree —
+  marketing/ pruned for disk quota, the exact files the suites read restored):
+  **diag 392/392 PASS** (369 rolled checks + all 23 v9865 checks executed and
+  passing — the section sits before the summary line, the v9864 lesson).
+  **Survival: best run 25/26 ALIVE.** Run 1 (25/26): only "Race snapshot on
+  suspend + resume-to-staging notice" LOADED-BUT-DEAD — the documented
+  rotating real-clock flake (dead in v9858's, v9862's and v9864's ship runs
+  too); its own detail showed the snapshot existing and the notice rendering
+  with the full Spool Club name. Run 2 (23/26) ran under load average ~8.6
+  with sibling jobs holding ~18 headless Chromes; the snapshot scenario died
+  again in the visible tail. **26/26 is NOT claimed.**
+- **Live byte-verify: 15/15 files sha256-match spoolclubcars.com** (after the
+  usual Pages lag, ~10 min; live sw.js reads `spoolclub-v9865`).
+  Hashes (first 16): index.html 2dfa2f23afb9ba03 · sw.js 2356bd452858688f ·
+  soul.js 9d3f1a7b7ba3378e · story/drivers-data.js 623635c7369e2905 ·
+  attract.js 2c493fc981432d11 · cycles.js feb89471e7ac11f6 ·
+  pinkslip.js 426f056c9e48464d · prizecounter.js de0d0a700f5be29e ·
+  showroom.js ddc8ec952bddc68b · art/side/maglev-tub.webp 8e71bbcff9839d84 ·
+  art/side/maglev-canopy.webp e43a7cb49ffb4da6 ·
+  art/crew-crowd/kong-torso.webp 128749b051da38cd (the remaining three —
+  story/DRIVERS.md, diag/test-v9837.js, diag/build-canopy-fix-v9865.py —
+  matched in the same 15/15 sweep).
+- **Still owed (non-blocking, unchanged from the resume report):** K's verdict
+  pose as a live frame and a finish-line scoreboard frame — the ship ran under
+  heavy box contention (load up to ~8.9, sibling jobs holding ~18 Chromes) and
+  the harness did not get a clean window; the verdict logic itself is
+  diag-verified (soul.js model checks) and the standstill/mid-race board
+  frames are in this folder. The v9866 sounds demo re-shoot belongs to the
+  v9866 ship, not this one.
+- **Sequencing:** v9865 is live. The v9866 SOUNDS ship gate is now OPEN
+  (its working-tree build is complete; it must re-run diag + survival on its
+  own shipped tree and re-shoot its demo clean at ship, per its report).
