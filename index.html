@@ -1704,7 +1704,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
 </div>
 <script src="logo.js?v=9874"></script>
 <script src="cars.js?v=9880"></script>
-<script src="physics.js?v=9872"></script><script src="wheels.js?v=9867"></script><script src="consequences.js?v=9864"></script><script src="story/drivers-data.js?v=9865"></script><script src="soul.js?v=9872"></script>
+<script src="physics.js?v=9881"></script><script src="wheels.js?v=9867"></script><script src="consequences.js?v=9864"></script><script src="story/drivers-data.js?v=9865"></script><script src="soul.js?v=9872"></script>
 <script src="tracksfx.js?v=9866"></script><script src="hazardfx.js?v=9857"></script><script src="juice.js?v=9858"></script>
 <script src="arcade.js?v=9840"></script>
 <script>
@@ -3883,7 +3883,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     // grandstand crowd full width
     _drawCastCrowd(g,W,H,tallScene,_crowdTop,_barY,_trackY,px); /* v9862: the pre-rendered stand — architecture + the cast at scale in one bake (see crowd section) — before fence lines / phone lights / floodlight cones wash over the stands */
     var _fasc=g.createLinearGradient(0,_crowdTop-7,0,_crowdTop+1);_fasc.addColorStop(0,"#1a2438");_fasc.addColorStop(.45,"#0d1322");_fasc.addColorStop(1,"#04060c");g.fillStyle=_fasc;g.fillRect(0,_crowdTop-7,W,8);g.fillStyle="rgba(205,225,250,.42)";g.fillRect(0,_crowdTop-7,W,1.6);g.fillStyle="rgba(245,184,65,.32)";g.fillRect(0,_crowdTop-2.2,W,1);g.fillStyle="rgba(0,0,0,.5)";g.fillRect(0,_crowdTop,W,1.6); /* v9859 stand fascia: lit top face, stepped steel face, gold pinstripe, shadow line — the tile-A fascia language at full width (was a flat 6px bar, v9852). Draw order unchanged: after the cast layer, before fence lines / phone lights / floodlight cones wash over the stands */
-    g.strokeStyle="rgba(195,212,232,.13)";g.lineWidth=1;for(var _fn=0;_fn<5;_fn++){var _fwY=_barY-6-_fn*((1.1*_ppmF-8)/4);g.beginPath();g.moveTo(0,_fwY);g.lineTo(W,_fwY);g.stroke();}var _fOff=-((px*11)%(2.7*_ppmF));g.fillStyle="rgba(195,212,232,.16)";for(var _fp=_fOff;_fp<W+2.7*_ppmF;_fp+=2.7*_ppmF)g.fillRect(_fp,_barY-1.1*_ppmF,1.6,1.1*_ppmF); /* v9859 fence posts: the spectator fence gets its structure — v9861: the fence is MEASURED now (1.1 m of mesh above the wall at far-plane scale, posts at 2.7 m — real chain-link post spacing 2.4-3.0 m) and it SCROLLS with the wall's own parallax (px*11) instead of hanging screen-fixed while the wall slides under it */
+    var _fB=PHYS.SCALE_BIBLE.world; g.strokeStyle="rgba(195,212,232,.13)";g.lineWidth=1;for(var _fn=0;_fn<5;_fn++){var _fwY=_barY-6-_fn*((_fB.fenceH*_ppmF-8)/4);g.beginPath();g.moveTo(0,_fwY);g.lineTo(W,_fwY);g.stroke();}var _fOff=-((px*11)%(_fB.fencePost*_ppmF));g.fillStyle="rgba(195,212,232,.16)";for(var _fp=_fOff;_fp<W+_fB.fencePost*_ppmF;_fp+=_fB.fencePost*_ppmF)g.fillRect(_fp,_barY-_fB.fenceH*_ppmF,1.6,_fB.fenceH*_ppmF); /* v9881: fence height + post spacing read the bible (fenceH/fencePost) instead of literals */ /* v9859 fence posts: the spectator fence gets its structure — v9861: the fence is MEASURED now (1.1 m of mesh above the wall at far-plane scale, posts at 2.7 m — real chain-link post spacing 2.4-3.0 m) and it SCROLLS with the wall's own parallax (px*11) instead of hanging screen-fixed while the wall slides under it */
     /* v4053 top banner deleted: lane plates own the top, nothing to overlap */
     /* v9857: crowd excitement is a race factor — phones and light sticks
        still twinkle on their own phases, but brightness and wave
@@ -3935,6 +3935,18 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     // asphalt two lanes
     /* v9874: _rivBase/_youBase/_midY are hoisted above the transform stack (single source) — the lane geometry is unchanged. */
     g.drawImage(_bakeAsphalt(W,H,tallScene,_trackY,_rivBase,_youBase),0,_trackY); /* v9859 ASPHALT BAKE blit: base gradient, lane tints, aggregate speckle, twin-path rubber grooves and the edge lines are painted once per size (see _bakeAsphalt) */
+    /* v9881 LIGHT FALL (object-truth program: floodlight masts get the
+       light-carries treatment — visible fall on the asphalt): each
+       mast's beam now LANDS. A stepped warm pool sits on the asphalt
+       under the mast's own x, on the masts' own parallax rhythm
+       (_par2 / 340 px — the stand plane they scroll on), drawn after
+       the bake so the asphalt doesn't paint over it. Alpha rides the
+       SAME _beamA factor as the beams (scene darkness x airborne
+       particulate x speed) — the pools thicken in smoke and thin on
+       a clean night with the beams, never a constant wash. */
+    for(var _fxp=_par2-340;_fxp<W+340;_fxp+=340){ var _poolY=_trackY+(H-_trackY)*0.14;
+     g.fillStyle="rgba(255,244,205,"+(0.075*_beamA).toFixed(3)+")"; g.beginPath(); g.ellipse(_fxp,_poolY,128,11,0,0,7); g.fill();
+     g.fillStyle="rgba(255,248,226,"+(0.085*_beamA).toFixed(3)+")"; g.beginPath(); g.ellipse(_fxp,_poolY,66,6,0,0,7); g.fill(); }
     /* v9859: lane tints live in the asphalt bake (same v4365 values) */
     /* v228 c06 asphalt patches + wet streaks */ var _po=-((px*13)%260);for(var _pxx=_po-260;_pxx<W+260;_pxx+=260){var _pgy=_trackY+(H-_trackY)*.42,_pg2=g.createRadialGradient(_pxx+90,_pgy,4,_pxx+90,_pgy,74);_pg2.addColorStop(0,"rgba(0,0,0,.20)");_pg2.addColorStop(.7,"rgba(0,0,0,.12)");_pg2.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=_pg2;g.beginPath();g.ellipse(_pxx+90,_pgy,74,9,0,0,7);g.fill();g.fillStyle="rgba(170,210,255,.07)";g.fillRect(_pxx+30,_trackY+8,3,H-_trackY-16);g.fillRect(_pxx+180,_trackY+8,2,H-_trackY-16);} /* v9859: patch edges feathered with a radial falloff — real wear has no hard ellipse edge */
     /* v5757 wet asphalt: neon reflection streaks + puddle sheen, background only */
@@ -4058,11 +4070,12 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
        dial state exists). Lane colours are the lane plates' own:
        gold Lane 1, orange Lane 2. */
     function _dialBoard(_dx,_val,_col){ if(_dx<-60||_dx>W+60) return;
-     var _dw=0.9*_ppmF, _dh=0.62*_ppmF, _dTop=_trackY-1.12*_ppmF;
+     var _dw=0.9*_ppmF, _dh=0.62*_ppmF, _dTop=_trackY-(PHYS.SCALE_BIBLE.world.dialPost+PHYS.SCALE_BIBLE.world.dialBoard[1])*_ppmF; /* v9881: board top = dialPost + board height, both from the bible (0.50 + 0.62 = 1.12 m, the v9861 figure) */
      g.fillStyle="#39424f"; g.fillRect(_dx-1.1,_dTop+_dh,2.2,_trackY-_dTop-_dh); /* post */
      g.fillStyle="#0d1118"; g.fillRect(_dx-_dw/2-1.5,_dTop-1.5,_dw+3,_dh+3);
      g.fillStyle=_col; g.fillRect(_dx-_dw/2,_dTop,_dw,Math.max(2,_dh*0.16));
      g.fillStyle="#e9edf2"; g.fillRect(_dx-_dw/2,_dTop+_dh*0.16,_dw,_dh*0.84);
+     var _dbg=g.createLinearGradient(_dx-_dw/2,_dTop,_dx+_dw/2,_dTop+_dh); _dbg.addColorStop(0,"rgba(255,250,230,.22)"); _dbg.addColorStop(.45,"rgba(255,250,230,0)"); _dbg.addColorStop(1,"rgba(255,250,230,.07)"); g.fillStyle=_dbg; g.fillRect(_dx-_dw/2,_dTop+_dh*0.16,_dw,_dh*0.84); /* v9881: the dial board is a REFLECTIVE board, not an emitter — its light-carries treatment is the floodlight sheen it catches, a diagonal lit-glass wash over the white face (the scoreboard, an emitter, gets the LED bloom instead) */
      g.fillStyle="#14171c"; g.font="900 "+Math.max(10,Math.round(_dh*0.52))+"px system-ui,sans-serif"; g.textAlign="center";
      g.fillText((isFinite(+_val)&&+_val>0)?(+_val).toFixed(2):"--.--",_dx,_dTop+_dh*0.80); g.textAlign="left"; }
     /* v9864 found-and-fixed (v9861 defect): regular cars carry no .et
@@ -4089,8 +4102,8 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
        the camera approaches, not a place the car reaches. */
     if(_finX<W+40){
      g.fillStyle="rgba(120,128,140,.30)"; g.fillRect(Math.max(_finX+16,0),_trackY,Math.max(0,W-Math.max(_finX+16,0)),H-_trackY);
-     var _WB9867=PHYS.SCALE_BIBLE.world, _mouthM=DIST+(_WB9867.shutdownLen-_WB9867.trapLen);
-     var _mx0=_worldX(_mouthM), _mx1=_worldX(DIST+_WB9867.shutdownLen);
+     var _WB9867=PHYS.SCALE_BIBLE.world, _mouthM=DIST+(_WB9867.shutdown-_WB9867.trapLen); /* v9881 found-and-fixed: this read a "shutdownLen" key the bible never had (the entry is "shutdown") — undefined-73.15 made _mouthM/_mx0/_mx1 NaN, every comparison below false, so the sand, the mouth lip, the end wall and BOTH catch nets have been dead code since v9867; only the grey wash (drawn outside this block) ever showed. The bible key was always right; the reader was wrong. */
+     var _mx0=_worldX(_mouthM), _mx1=_worldX(DIST+_WB9867.shutdown);
      if(_mx0<W+80){
       var _sx0=Math.max(0,_mx0), _sx1=Math.min(W,_mx1);
       if(_sx1>_sx0){ var _sg9867=g.createLinearGradient(_sx0,0,Math.max(_sx1,_sx0+1),0);
@@ -4106,7 +4119,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
         g.lineTo(_mx1+16*_ppmF*0.28,_trackY+6); g.lineTo(_mx1+30*_ppmF*0.28,_trackY+(H-_trackY)); g.closePath(); g.fill();
         g.fillStyle="rgba(238,214,150,.5)"; g.fillRect(_mx1-8*_ppmF*0.28,_trackY+6,24*_ppmF*0.28,2.5); }
        for(var _nn9867=0;_nn9867<_WB9867.netAt.length;_nn9867++){ var _nx=_worldX(_mouthM+_WB9867.netAt[_nn9867]); if(_nx<-30||_nx>W+30) continue;
-        var _nh=_WB9867.netH*_ppmF, _nw=1.35*_ppmF;
+        var _nh=_WB9867.netH*_ppmF, _nw=_WB9867.netW*_ppmF; /* v9881: net frame depth reads the bible (netW) */
         g.strokeStyle="rgba(150,160,175,.85)"; g.lineWidth=2.4;
         g.beginPath(); g.moveTo(_nx-_nw/2,_trackY+2); g.lineTo(_nx-_nw/2,_trackY-_nh); g.moveTo(_nx+_nw/2,_trackY+2); g.lineTo(_nx+_nw/2,_trackY-_nh); g.stroke();
         g.strokeStyle="rgba(200,220,255,.9)"; g.lineWidth=1.4;
@@ -4147,18 +4160,54 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      g.fillStyle="#39424f"; g.fillRect(_bx+_sbW*0.16,_sbBase,3,_trackY-_sbBase); g.fillRect(_bx+_sbW*0.84-3,_sbBase,3,_trackY-_sbBase);
      g.fillStyle="#05070c"; g.fillRect(_bx-2,_sbBase-_sbH-2,_sbW+4,_sbH+4);
      g.fillStyle="#0a0e16"; g.fillRect(_bx,_sbBase-_sbH,_sbW,_sbH);
+     /* v9881 LIGHT CARRIES (the tree standard, applied to the boards):
+        the digits are LEDs, not paint — a warm spill glows inside the
+        housing behind them and every digit pass gets a low-alpha bloom
+        underlay before its core, so the board reads LIT at phone size.
+        Brightness carries it; the face stays exactly bible size. */
+     var _sbg=g.createRadialGradient(_bx+_sbW*0.42,_sbBase-_sbH*0.55,2,_bx+_sbW*0.42,_sbBase-_sbH*0.55,_sbW*0.60);
+     _sbg.addColorStop(0,"rgba(255,176,46,.17)"); _sbg.addColorStop(1,"rgba(255,176,46,0)");
+     g.fillStyle=_sbg; g.fillRect(_bx,_sbBase-_sbH,_sbW,_sbH);
      g.strokeStyle="#46536d"; g.lineWidth=2; g.strokeRect(_bx,_sbBase-_sbH,_sbW,_sbH);
      g.fillStyle=_col; g.font="900 "+Math.max(10,Math.round(_sbH*0.13))+"px system-ui,sans-serif"; g.textAlign="left";
      g.fillText(_lab,_bx+10,_sbBase-_sbH+_sbH*0.20);
-     g.fillStyle="#ffb02e"; g.font="900 "+Math.round(_sbH*0.40)+"px system-ui,sans-serif";
-     g.fillText((_res&&isFinite(_res.et))?_res.et.toFixed(2):"--.--",_bx+10,_sbBase-_sbH+_sbH*0.62); /* v9865 resume: finite guard at the draw site — same class as the v9864 _dialBoard fix; NO board may ever render NaN, whatever upstream state hands it */
-     g.font="800 "+Math.round(_sbH*0.24)+"px system-ui,sans-serif"; g.fillStyle="#ffd98a";
-     g.fillText((_res&&isFinite(_res.mph))?Math.round(_res.mph)+" MPH":"--- MPH",_bx+10,_sbBase-_sbH+_sbH*0.90); }
+     var _etT=(_res&&isFinite(_res.et))?_res.et.toFixed(2):"--.--", _etX=_bx+10, _etY=_sbBase-_sbH+_sbH*0.62;
+     g.font="900 "+Math.round(_sbH*0.40)+"px system-ui,sans-serif";
+     g.fillStyle="rgba(255,176,46,.30)"; g.fillText(_etT,_etX-1.4,_etY); g.fillText(_etT,_etX+1.4,_etY); g.fillText(_etT,_etX,_etY-1.4); g.fillText(_etT,_etX,_etY+1.4); /* LED bloom underlay */
+     g.fillStyle="#ffb02e";
+     g.fillText(_etT,_etX,_etY); /* v9865 resume: finite guard at the draw site — same class as the v9864 _dialBoard fix; NO board may ever render NaN, whatever upstream state hands it */
+     var _mphT=(_res&&isFinite(_res.mph))?Math.round(_res.mph)+" MPH":"--- MPH", _mphY=_sbBase-_sbH+_sbH*0.90;
+     g.font="800 "+Math.round(_sbH*0.24)+"px system-ui,sans-serif";
+     g.fillStyle="rgba(255,217,138,.26)"; g.fillText(_mphT,_etX-1.1,_mphY); g.fillText(_mphT,_etX+1.1,_mphY); g.fillText(_mphT,_etX,_mphY-1.1); g.fillText(_mphT,_etX,_mphY+1.1); /* LED bloom underlay */
+     g.fillStyle="#ffd98a";
+     g.fillText(_mphT,_etX,_mphY); }
     var _sb1=_worldX(DIST+16);
     _scoreBoard(_sb1,_lb2.you,"LANE 1 - ET","#f5c542");
     _scoreBoard(_sb1+_sbW+Math.max(8,0.3*_ppmF),_lb2.riv,"LANE 2 - ET","#ff7a3c");
     var _startX=_worldX(0);
     if(_startX>-60&&_startX<W+60){g.fillStyle="rgba(255,255,255,.92)";g.fillRect(_startX,_trackY,4,H-_trackY);g.fillStyle="#37d67a";g.fillRect(_startX-2,_trackY,8,5);} /* v5949 START line only, label never over cars */
+    /* v9881 EVERY-OBJECT GEOMETRY — the __kGeom pattern extended to
+       every SCALE_BIBLE world object (object-truth program: AUDIT).
+       Records DRAWN pixels beside the plane's own px-per-metre so a
+       probe divides one by the other and audits the render against
+       physics.js without trusting the draw code's constants. The
+       trap fields are recomputed from the bible itself: a dead key
+       or broken reader shows up here as NaN/null, never as a pass —
+       that is exactly how the v9867 shutdownLen defect was caught. */
+    try{ var _B81=PHYS.SCALE_BIBLE.world;
+     window.__objGeom={W:Math.round(W),H:Math.round(H),ppmF:+_ppmF.toFixed(2),ppmS:+_ppmS.toFixed(2),
+      wall:{bandPx:+(_trackY-_barY).toFixed(1),bandM:+((_trackY-_barY)/_ppmF).toFixed(3)},
+      mast:{crossPx:+(_barY-_mCrossY).toFixed(1),crossM:+((_barY-_mCrossY)/_ppmS).toFixed(3),fixTopM:+((_barY-_mFixTop)/_ppmS).toFixed(3),baseM:_B81.poleBase,topM:_B81.poleTopD,lumW:_B81.luminaire[0],lumH:_B81.luminaire[1]},
+      cone:{hPx:_coneH,planePPM:+(((tallScene?Math.min(W*.60,300):Math.min(W*.40,380,H*1.02))/4.6)*0.93).toFixed(2),hM:+(_coneH/(((tallScene?Math.min(W*.60,300):Math.min(W*.40,380,H*1.02))/4.6)*0.93)).toFixed(3)},
+      waterbox:{startM:-5.6,endM:-1.0,spanM:4.6},
+      marker:{wPx:+(0.9*_ppmF).toFixed(1),hPx:+(0.6*_ppmF).toFixed(1)},
+      dial:{wPx:+(0.9*_ppmF).toFixed(1),hPx:+(0.62*_ppmF).toFixed(1),topM:+(_B81.dialPost+_B81.dialBoard[1]).toFixed(2),postM:_B81.dialPost},
+      score:{wPx:+_sbW.toFixed(1),hPx:+_sbH.toFixed(1),postM:_B81.scorePost},
+      fence:{hM:_B81.fenceH,postM:_B81.fencePost},
+      trap:{mouthM:+(DIST+(_B81.shutdown-_B81.trapLen)).toFixed(2),endM:+(DIST+_B81.shutdown).toFixed(2),lenM:_B81.trapLen,depthM:_B81.trapDepth,netAt:_B81.netAt,netHM:_B81.netH,mouthXPx:(typeof _mx0==="number"&&isFinite(_mx0))?+_mx0.toFixed(1):null,endXPx:+_worldX(DIST+_B81.shutdown).toFixed(1),netXPx:_B81.netAt.map(function(_n81){ return +_worldX(DIST+(_B81.shutdown-_B81.trapLen)+_n81).toFixed(1); })},
+      gantry:{signWPx:130,signHPx:34,signHM:+(34/_ppmF).toFixed(3)},
+      tiers:_gmS.tiers.map(function(_t81,_i81){ return {floorPx:+_t81.floor.toFixed(1),hRefPx:+_t81.hRef.toFixed(1),riseM:_i81?+((_t81.floor-_gmS.tiers[_i81-1].floor)/_ppmS).toFixed(3):null}; })};
+    }catch(e){}
     var SPRITE_BOX={"biturbo":[0.0,0.0,1.0,1.0],"gto288":[0.0,0.0,1.0,1.0],"p959":[0.0,0.0,1.0,1.0],"f40":[0.0,0.0,1.0,1.0],"callaway":[0.0,0.0,1.0,1.0],"xj220":[0.0,0.0,1.0,1.0],"r32":[0.0,0.0,1.0,1.0],"r33":[0.0,0.0,1.0,1.0],"r34":[0.0,0.0,1.0,1.0],"supra":[0.1,0.048,0.9,0.939],"rx7":[0.0,0.0,1.0,1.0],"z32":[0.0,0.0,1.0,1.0],"gto3000":[0.0,0.0,1.0,1.0],"p993":[0.0,0.0,1.0,1.0],"p996":[0.0,0.0,1.0,1.0],"f488":[0.0,0.0,1.0,1.0],"amggt":[0.0,0.0,1.0,1.0],"rs6":[0.0,0.0,1.0,1.0],"m4":[0.0,0.0,1.0,1.0],"bentley":[0.0,0.0,1.0,1.0],"r35":[0.103,0.043,0.895,0.862],"turbos992":[0.0,0.0,1.0,1.0],"m720":[0.0,0.0,1.0,1.0],"fordgt":[0.0,0.0,1.0,1.0],"zr1":[0.0,0.0,1.0,1.0],"nissanz":[0.0,0.0,1.0,1.0],"raptor":[0.0,0.0,1.0,1.0],"sf90":[0.0,0.0,1.0,1.0],"m5g90":[0.0,0.0,1.0,1.0],"p1":[0.0,0.0,1.0,1.0],"cosmo":[0.0,0.0,1.0,1.0],"stagea":[0.0,0.0,1.0,1.0],"legacyb4":[0.0,0.0,1.0,1.0],"alpina":[0.0,0.0,1.0,1.0],"vector":[0.0,0.0,1.0,1.0],"soarer":[0.0,0.0,1.0,1.0],"sl65":[0.0,0.0,1.0,1.0],"f8":[0.0,0.0,1.0,1.0],"mc20":[0.0,0.0,1.0,1.0],"giulia":[0.0,0.0,1.0,1.0],"dbs":[0.0,0.0,1.0,1.0],"p997":[0.0,0.0,1.0,1.0],"s8":[0.0,0.0,1.0,1.0],"jesko":[0.0,0.0,1.0,1.0],"venomf5":[0.0,0.0,1.0,1.0],"wagoneer":[0.0,0.0,1.0,1.0],"ct6v":[0.0,0.0,1.0,1.0],"sho":[0.0,0.0,1.0,1.0],"skyline2027":[0.0,0.0,1.0,1.0],"saleens7tt":[0.0,0.0,1.0,1.0],"zr1xv4e":[0.0,0.0,1.0,1.0],"jeskov4e":[0.056,0.0,0.96,0.863],"hazardcrx":[0.0,0.0,1.0,1.0],"phantom":[0.0,0.0,1.0,1.0],"crxdrag":[0.0,0.0,1.0,1.0],"stormarc":[0.0,0.0,1.0,1.0],"carbonwraith":[0.0,0.0,1.0,1.0],"nightforge":[0.0,0.0,1.0,1.0],"bandit1216":[0.0,0.0,1.0,1.0],"salvanoscbx":[0.0,0.0,1.0,1.0],"hassserafini":[0.0,0.0,1.0,1.0],"lightningbolt":[0.0,0.0,1.0,1.0],"ackattack":[0.0,0.0,1.0,1.0],"twinfang":[0.0,0.0,1.0,1.0],"podroller":[0.0,0.0,1.0,1.0],"crimsoncapsule":[0.0,0.0,1.0,1.0],"lumentrail":[0.0,0.0,1.0,1.0],"sonicpursuit":[0.0,0.0,1.0,1.0],"dunereins":[0.0,0.0,1.0,1.0],"saltreins":[0.0,0.0,1.0,1.0],"floatfang":[0.0,0.0,1.0,1.0],"driftfang":[0.0,0.0,1.0,1.0],"stackrig":[0.0,0.0,1.0,1.0],"chromerig":[0.0,0.0,1.0,1.0],"nightscanner":[0.0,0.0,1.0,1.0],"dawnscanner":[0.0,0.0,1.0,1.0],"superkart":[0.0,0.0,1.0,1.0],"blendzall":[0.0,0.0,1.0,1.0],"jetkart":[0.0,0.0,1.0,1.0],"voltkart":[0.0,0.0,1.0,1.0],"nitromonster":[0.0,0.0,1.0,1.0],"nitroqueen":[0.0,0.0,1.0,1.0],"sonicneedle":[0.0,0.0,1.0,1.0],"machneedle":[0.0,0.0,1.0,1.0],"crushking":[0.0,0.0,1.0,1.0],"mudking":[0.0,0.0,1.0,1.0],"apexformula":[0.0,0.0,1.0,1.0],"indyapex":[0.0,0.0,1.0,1.0],"hydrofang":[0.0,0.0,1.0,1.0],"wavefang":[0.0,0.0,1.0,1.0],"maglevneedle":[0.0,0.0,1.0,1.0],"railneedle":[0.0,0.0,1.0,1.0],"snowkart":[0.0,0.0,1.0,1.0],"mowmonster":[0.0,0.0,1.0,1.0],"stoolracer":[0.0,0.0,1.0,1.0],"roadster2":[0.0,0.0,1.0,1.0]}; /* v4197 alpha-bbox sprite normalization all 96: padding removed, wheels planted, hero cars bigger */
     function _spriteBox(car){return (car&&SPRITE_BOX[car.id])||[0,0,1,1];} /* v4197 */
     var SCALE_TRIM={"saleens7tt":0.883,"twinfang":1.237,"crimsoncapsule":1.176,"lumentrail":1.3,"sonicpursuit":0.855,"superkart":1.137,"blendzall":1.212,"jetkart":1.226,"voltkart":1.3,"nitromonster":0.78,"nitroqueen":0.78,"crushking":1.3,"mudking":1.3,"apexformula":0.78,"indyapex":0.78,"snowkart":1.204,"mowmonster":1.3,"stoolracer":1.3}; /* v9846 Compressed Truth: per-car height trim = clamp(realAsp/spriteAsp,[0.78,1.30]) where the sprite's proportions lie >=12% (alpha-bbox measured, marketing/vehicle-dimensions-research-2026-12-18.md); every other car is 1.0 — sprite bytes never touched, draw-time only */

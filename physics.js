@@ -124,6 +124,9 @@ var SCALE_BIBLE={
   trapDepth:0.45,   // v9867 sand depth ~18 in (0.457 m) — the trap is a filled pit, drawn as a lip + worked sand surface
   netAt:[57.91,65.53], // v9867 catch nets 190 ft / 215 ft INTO the trap (57.912 / 65.532 m from the trap mouth; 25 ft apart, last net 25 ft before the trap end wall)
   netH:2.4,         // v9867 catch-net height above the trap floor — top-end nets stand well clear of a 1.2 m car body plus bounce
+  fenceH:1.1, fencePost:2.7, // v9881 spectator fence above the wall: 1.1 m of mesh, posts at 2.7 m (v9861 render values, now bible-sourced) — UNSOURCED: no rulebook or manufacturer figure on record for spectator fencing; flagged in the v9881 proof table for the owner's call, never presented as a sourced figure
+  dialPost:0.50,    // v9881 dial-board post: board bottom 0.50 m / top 1.12 m as drawn since v9861 — UNSOURCED, same flag as fenceH
+  netW:1.35,        // v9881 catch-net frame depth as drawn in side view since v9867 — UNSOURCED, same flag as fenceH
   note:"world section added v9859; cone/ticket entries untouched"
  },
  /* v9859d CAST STATURES — the bible source for people. Owner
