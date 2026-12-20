@@ -1711,7 +1711,8 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
 </div>
 <script src="logo.js?v=6861"></script>
 <script src="cars.js?v=9863"></script>
-<script src="physics.js?v=9863"></script><script src="wheels.js?v=9864"></script><script src="consequences.js?v=9864"></script><script src="story/drivers-data.js?v=9865"></script><script src="soul.js?v=9865"></script><script src="hazardfx.js?v=9857"></script><script src="juice.js?v=9858"></script>
+<script src="physics.js?v=9863"></script><script src="wheels.js?v=9864"></script><script src="consequences.js?v=9864"></script><script src="story/drivers-data.js?v=9865"></script><script src="soul.js?v=9865"></script>
+<script src="tracksfx.js?v=9866"></script><script src="hazardfx.js?v=9857"></script><script src="juice.js?v=9858"></script>
 <script src="arcade.js?v=9840"></script>
 <script>
 (function(){
@@ -2976,6 +2977,17 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   }
   function drawK(g,W,H,midY,ppmF){
    if(!SOUL||!kImg.complete||!kImg.naturalWidth) return;
+   /* v9866 OWNER HOTFIX (Queston, Dec 19 21:09, from his phone: K rode
+      screen-centred down the whole track): she works the LINE, not the
+      run. The moment the player's first shift lands (gear>=1) she is
+      gone, and she stays gone through the finish (phase "done", gear
+      holds) — no finish-line apparition, no verdict bubble at the
+      stripe; the verdict still lands in the result text + announcer.
+      A foul is pre-launch (gear 0, phase "foul") so her thumb still
+      shows. Single-speed machines have no shift: she leaves at launch,
+      the analogous departure point. gear resets to 0 for the next race
+      (clearRaceState / race start), so she is back at the line. */
+   if((phase==="racing"||phase==="done")&&(gear>=1||(pick&&shiftsFor(pick)<1&&P&&P.launched))) return;
    var now=performance.now(), pose=soulKPose(now);
    window.__kPose=pose;
    var kh=SOUL.K.HEIGHT_M*ppmF, kw=kh*(248/512); /* k-full.webp derivative geometry */
@@ -3882,8 +3894,13 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
        numbers), held across races until a newer pass replaces them;
        before any pass completes, the boards read dashes. */
     var _finL=SPLITS[SPLITS.length-1][1], _lb2=window.__lastBoards||(window.__lastBoards={you:null,riv:null});
+    var _pbYou=_lb2.you?_lb2.you.et:0, _pbRiv=_lb2.riv?_lb2.riv.et:0;
     if(P&&P.doneET>0&&P.spM&&P.spM[_finL]!==undefined) _lb2.you={et:P.doneET,mph:P.spM[_finL]};
     if(R&&R.doneET>0&&R.spM&&R.spM[_finL]!==undefined) _lb2.riv={et:R.doneET,mph:R.spM[_finL]};
+    /* v9866: when a board's posted ET actually CHANGES, its relay
+       clacks — one click per board per new result (tracksfx.js relay
+       law). Unchanged frames stay silent. */
+    if((_lb2.you&&_lb2.you.et!==_pbYou)||(_lb2.riv&&_lb2.riv.et!==_pbRiv)){ try{ if(window.__spoolSfx) window.__spoolSfx.boardClick(); }catch(e){} }
     var _sbW=3.7*_ppmF, _sbH=2.4*_ppmF, _sbBase=_trackY-1.0*_ppmF;
     function _scoreBoard(_bx,_res,_lab,_col){ if(_bx+_sbW<-40||_bx>W+40) return;
      g.fillStyle="#39424f"; g.fillRect(_bx+_sbW*0.16,_sbBase,3,_trackY-_sbBase); g.fillRect(_bx+_sbW*0.84-3,_sbBase,3,_trackY-_sbBase);
@@ -4101,6 +4118,11 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     var _vg=g.createRadialGradient(W/2,H/2,H*.42,W/2,H/2,W*.72);_vg.addColorStop(0,"rgba(0,0,0,0)");_vg.addColorStop(1,"rgba(0,0,0,"+((tallScene?.13:.2)+Math.min(.07,mph/1400)) /* v4581 sideways vignette light */+")");g.fillStyle=_vg;g.fillRect(0,0,W,H);
     if(nitroKick){var _ng=g.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,W*.75);_ng.addColorStop(0,"rgba(80,160,255,0)");_ng.addColorStop(1,"rgba(80,160,255,.12)") /* v4581 sideways nitro edge light */;g.fillStyle=_ng;g.fillRect(0,0,W,H);}
     window.__effectsFX={you:window.__fxYou||null,riv:window.__fxRiv||null,beam:+_beamA.toFixed(3),excite:_excite,crowdR:window.__crowdReact||0}; /* v9857: the frame's factor readouts — diag/capture surface for the effects audit; v9860: crowdR = the crowd reaction layer's live factor */
+    /* v9866: the floodlight masts hum on this same beam factor — the
+       hum's level IS _beamA through the tracksfx hum law (120 Hz stack,
+       ceiling 0.016, under the mix). Re-asserted every drawn frame;
+       sfx.js kills the voice itself when the calls stop (scene left). */
+    try{ if(window.__spoolSfx) window.__spoolSfx.humSet(_beamA); }catch(e){}
     if(window.SpoolJuice)SpoolJuice.draw(g,W,H,tsec,!!nitroKick,_lowFx,(typeof _youPos!=="undefined"&&_youPos)?(pick.awd?[{x:_youPos.cx-_youPos.w*.32,y:_youBase-_youPos.h*.16},{x:_youPos.cx+_youPos.w*.32,y:_youBase-_youPos.h*.16}]:[{x:_youPos.cx-_youPos.w*.32,y:_youBase-_youPos.h*.16}]):null,{px:px,rx:rx,mph:mph,phase:phase,racing:racingNow,dist:DIST,rival:rival&&rival.name,youBase:_youBase,burnHeat:burnHeat,nosFlow:(P&&P.launched)?_fxNosFlow(P,true,simT-(P.react||0)):0,fxSmoke:(window.__fxYou&&window.__fxYou.smoke)||0}); /* v9021 stage2 env + v8997 speed lines/vignette pulse/hit flash, under plates */ /* v9857: env gains burnHeat/nosFlow/fxSmoke so the ambience layer reads causes too */
     // gap label
     /* v4461 canvas gap pill deleted: dash carries gap, nothing blocks far lane */
@@ -5096,9 +5118,19 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
        P.dmgF=Math.round((P.dmgF+SC.DMG.CONTACT_RATE*_sev*dt)*100)/100; P.dmgSide=P.lat>0?1:-1;
        if(!P.contact){ P.contact=true; dragPop("\u{1F9F1} WALL!","#ff5d5d"); announcer("\u{1F399}\uFE0F "+spoolFullName(pick).toUpperCase()+" IS IN THE WALL!");
         try{ if(window.__spoolSfx) window.__spoolSfx.scrapeHit(_sev); }catch(e){}
+        /* v9866: the cone row stands at the barrier base — reaching the
+           wall line means the car just swept a cone. The knock is priced
+           by road speed at the clip (tracksfx.js knock law). */
+        try{ if(window.__spoolSfx) window.__spoolSfx.coneKnock(P.v*2.23694); }catch(e){}
        }
+       /* v9866: the scrape is a CONTINUOUS voice driven per frame by the
+          same contact force the damage model banks — a brush whispers, a
+          grind roars, and the else-branch stops it the frame contact ends.
+          (Supersedes the v9864 0.25 s tick as the sustained-contact sound;
+          scrapeHit remains the entry tick above.) */
+       try{ if(window.__spoolSfx) window.__spoolSfx.scrapeSet(_sev,P.v*2.23694); }catch(e){}
        if(SC.dmgStateOf(P.dmgF)!==_before){ cqBankDamage(); dragPop(SC.dmgStateOf(P.dmgF)===2?"\u{1F527} SHE'S BENT!":"\u{1FA79} SCRAPED!","#ff9d5c"); }
-      } else P.contact=false;
+      } else { if(P.contact){ try{ if(window.__spoolSfx) window.__spoolSfx.scrapeSet(0,0); }catch(e){} } P.contact=false; }
      }
     }
    }
@@ -5117,6 +5149,11 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    for(var ci=0;ci<SPLITS.length-1;ci++){
     var cd=SPLITS[ci][0], cl=SPLITS[ci][1];
     if(!callFlags[cl]&&Math.max(P.x,R.x)>=cd){ callFlags[cl]=true; splitCall(cl); }
+    /* v9866: the marker board rattles when the PLAYER's own car blows
+       past it — air pressure off the car, priced by the car's speed at
+       the board (tracksfx.js rattle law; silent under 40 mph). The
+       finish split is the gantry, not a board: ci stops before it. */
+    if(!callFlags["__mk"+cl]&&P.x>=cd){ callFlags["__mk"+cl]=true; try{ if(window.__spoolSfx) window.__spoolSfx.markerRattle(P.v*2.23694); }catch(e){} }
    }
    hudFrame++;
    if(hudFrame%2===0){ /* v3421 HUD text/progress at ~30Hz; physics+canvas full rate */
@@ -6239,7 +6276,7 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="racefs.js?v=9848"></script>
 <script src="xbox.js?v=9848"></script>
 <script src="music.js?v=9848"></script>
-<script src="sfx.js?v=9864"></script>
+<script src="sfx.js?v=9866"></script>
 <script src="device.js?v=9848"></script>
 <script src="store.js?v=9848"></script>
 <script src="panel.js?v=9848"></script>

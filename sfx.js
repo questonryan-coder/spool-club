@@ -11,6 +11,100 @@ var ctx=null, master=null, noiseBuf=null, heartTimer=0, lastClick=0, lastSpool=0
 function nightF(){ try{ return localStorage.getItem("spoolclub_night")==="1"?0.55:1; }catch(e){ return 1; } }
 window.addEventListener("spool-night",function(){ if(master) master.gain.value=1.00*nightF(); });
 var bed=null; /* strip engine bed state (stripBedStart/Stop) */
+/* ===== v9866 THE SOUNDS PASS — the track bus. Every furniture voice
+   (cone knock, wall scrape, floodlight hum, marker rattle, board
+   relay) feeds ONE bus into the existing master; the params come from
+   tracksfx.js (SpoolTrackSfx), never from constants here. A 140 ms
+   mix poller ducks the bus to 0.32 under the announcer (the voice
+   outranks furniture), forces silence while muted, and runs the two
+   dead-man switches: a voice whose factor stops being re-asserted
+   kills itself — the hum after 650 ms, the scrape after 1500 ms at
+   zero gain. The poller starts no voice; humSet/scrapeSet are the
+   only doors. (Ship-night reconstruction note: the original bus block
+   was lost with the Dec 20 VM restart before it was ever committed;
+   this block is rebuilt to the build report's spec and re-verified
+   end to end — diag, survival, demo — in the v9866 ship record.) */
+var trkBus=null, trkDuck=1;
+var trkLast={knocks:0,lastKnockMph:0,rattles:0,clicks:0,hum:0,scrapeGain:0,scrapeHz:0};
+var scrapeV=null, scrapeIdleAt=0, humV=null, humLastSet=0;
+function TSX(){ try{ return window.SpoolTrackSfx||null; }catch(e){ return null; } }
+function trkEnsure(){
+ if(!ensure()) return null;
+ if(!trkBus){ trkBus=ctx.createGain(); trkBus.gain.value=muted()?0:trkDuck; trkBus.connect(master); }
+ return trkBus;
+}
+function trkBuf(){
+ if(!noiseBuf){ noiseBuf=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate); var d=noiseBuf.getChannelData(0); for(var i=0;i<d.length;i++) d[i]=Math.random()*2-1; }
+ return noiseBuf;
+}
+function trkTone(type,f0,f1,dur,peak,delay){
+ if(!trkEnsure()) return false;
+ var t=ctx.currentTime+(delay||0);
+ var o=ctx.createOscillator(), g=ctx.createGain();
+ o.type=type; o.frequency.setValueAtTime(Math.max(1,f0),t);
+ if(f1&&f1!==f0) o.frequency.exponentialRampToValueAtTime(Math.max(1,f1),t+dur);
+ env(g,t,peak||0.08,dur);
+ o.connect(g); g.connect(trkBus); o.start(t); o.stop(t+dur+0.05);
+ return true;
+}
+function trkNoise(dur,peak,ftype,f0,f1,delay,q){
+ if(!trkEnsure()) return false;
+ var t=ctx.currentTime+(delay||0);
+ var src=ctx.createBufferSource(); src.buffer=trkBuf(); src.loop=true;
+ var f=ctx.createBiquadFilter(); f.type=ftype; f.Q.value=q||0.9;
+ f.frequency.setValueAtTime(f0,t);
+ if(f1&&f1!==f0) f.frequency.exponentialRampToValueAtTime(f1,t+dur);
+ var g=ctx.createGain(); env(g,t,peak,dur,0.02);
+ src.connect(f); f.connect(g); g.connect(trkBus);
+ src.start(t); src.stop(t+dur+0.05);
+ return true;
+}
+function scrapeStart(){
+ if(scrapeV) return;
+ if(!trkEnsure()) return;
+ var src=ctx.createBufferSource(); src.buffer=trkBuf(); src.loop=true;
+ var f=ctx.createBiquadFilter(); f.type="bandpass"; f.frequency.value=900; f.Q.value=1.1;
+ var g=ctx.createGain(); g.gain.value=0;
+ src.connect(f); f.connect(g); g.connect(trkBus);
+ try{ src.start(); }catch(e){}
+ scrapeV={src:src,f:f,g:g};
+}
+function scrapeStop(){
+ if(!scrapeV) return;
+ try{ scrapeV.src.stop(); }catch(e){}
+ try{ scrapeV.src.disconnect(); scrapeV.g.disconnect(); }catch(e){}
+ scrapeV=null; scrapeIdleAt=0;
+}
+function humStart(partials){
+ if(humV) return;
+ if(!trkEnsure()) return;
+ var g=ctx.createGain(); g.gain.value=0; g.connect(trkBus);
+ var oscs=[];
+ (partials||[[120,1]]).forEach(function(p){
+  var o=ctx.createOscillator(), og=ctx.createGain();
+  o.type="sine"; o.frequency.value=p[0]; og.gain.value=p[1];
+  o.connect(og); og.connect(g);
+  try{ o.start(); }catch(e){}
+  oscs.push(o);
+ });
+ humV={g:g,oscs:oscs};
+}
+function humStop(){
+ if(!humV) return;
+ humV.oscs.forEach(function(o){ try{ o.stop(); }catch(e){} try{ o.disconnect(); }catch(e){} });
+ try{ humV.g.disconnect(); }catch(e){}
+ humV=null;
+}
+setInterval(function(){
+ try{
+  var playing=false;
+  try{ playing=!!(window.__spoolVoice&&window.__spoolVoice.nowPlaying&&window.__spoolVoice.nowPlaying()); }catch(e){}
+  trkDuck=playing?0.32:1;
+  if(trkBus&&ctx){ try{ trkBus.gain.setTargetAtTime(muted()?0:trkDuck,ctx.currentTime,0.05); }catch(e){} }
+  if(humV&&performance.now()-humLastSet>650) humStop();
+  if(scrapeV&&scrapeIdleAt&&performance.now()-scrapeIdleAt>1500) scrapeStop();
+ }catch(e){}
+},140);
 function muted(){ try{ return !!JSON.parse(localStorage.getItem("spoolclub_muted")||"false"); }catch(e){ return false; } }
 function ensure(){
  if(muted()) return null;
@@ -600,6 +694,70 @@ var S={
  },
  scrapeHit:function(k){
   return noise(0.22,0.05+0.09*Math.max(0,Math.min(1,k||0)),"bandpass",2600,1500,0,1.4);
+ },
+ /* ===== v9866 THE SOUNDS PASS — the furniture speaks, factor-first.
+    Params come from tracksfx.js (SpoolTrackSfx); these are only the
+    synthesis hands. Silence is the default: every method returns
+    false and makes no sound when its factor says nothing happened. */
+ coneKnock:function(mph){
+  var M=TSX(); if(!M) return false;
+  var p=M.knock(mph); if(!p) return false;              /* no strike -> no sound */
+  var ok=trkTone("sine",p.bodyHz,p.bodyHz*0.52,p.bodyDur,p.bodyPeak,0);
+  trkTone("triangle",p.bodyHz*1.5,p.bodyHz*0.8,p.bodyDur*0.7,p.bodyPeak*0.45,0);
+  trkNoise(0.03,p.clickPeak,"highpass",p.clickHz,p.clickHz,0,0.7);
+  if(p.crackle>0){ /* hard hit: the plastic body stresses in ticks */
+   trkNoise(0.02,0.05*p.crackle+0.02,"bandpass",3200,2400,0.035,2);
+   trkNoise(0.025,0.04*p.crackle+0.015,"bandpass",2700,1900,0.07,2);
+  }
+  trkLast.knocks++; trkLast.lastKnockMph=p.mph;
+  return ok;
+ },
+ scrapeSet:function(sev,mph){
+  var M=TSX(); if(!M) return false;
+  var p=M.scrape(sev,mph);
+  trkLast.scrapeGain=p.gain; trkLast.scrapeHz=p.hz;
+  if(p.gain<=0){ if(scrapeV){ try{ scrapeV.g.gain.setTargetAtTime(0,ctx.currentTime,0.045); }catch(e){} if(!scrapeIdleAt) scrapeIdleAt=performance.now(); } return true; }
+  scrapeStart(); if(!scrapeV||!ctx) return false;
+  scrapeIdleAt=0;
+  try{
+   scrapeV.g.gain.setTargetAtTime(p.gain,ctx.currentTime,0.05);
+   scrapeV.f.frequency.setTargetAtTime(p.hz,ctx.currentTime,0.06);
+   scrapeV.f.Q.setTargetAtTime(p.q,ctx.currentTime,0.08);
+  }catch(e){ return false; }
+  return true;
+ },
+ humSet:function(beam){
+  var M=TSX(); if(!M) return false;
+  var p=M.hum(beam);
+  trkLast.hum=p.level; humLastSet=performance.now();
+  if(p.level<=0.0004){ if(humV) humStop(); return true; }
+  humStart(p.partials); if(!humV||!ctx) return false;
+  try{ humV.g.gain.setTargetAtTime(p.level,ctx.currentTime,0.3); }catch(e){ return false; }
+  return true;
+ },
+ markerRattle:function(mph){
+  var M=TSX(); if(!M) return false;
+  var p=M.rattle(mph); if(!p) return false;            /* too slow -> no pressure wave */
+  var ok=false;
+  for(var i=0;i<3;i++) /* the board shudders in its frame: three loose hits */
+   ok=trkNoise(p.dur/3,p.peak*(1-i*0.28),"bandpass",p.hz,p.hz*0.9,i*(p.dur/3.2),3.5)||ok;
+  trkTone("sine",p.hz*0.5,p.hz*0.42,p.dur,p.peak*0.5,0);
+  trkLast.rattles++;
+  return ok;
+ },
+ boardClick:function(){
+  var M=TSX(); if(!M) return false;
+  var p=M.relay(true); if(!p) return false;
+  var ok=trkNoise(p.dur,p.peak,"highpass",p.hz,p.hz,0,0.8);
+  trkNoise(p.dur*0.7,p.peak*0.55,"highpass",p.hz*0.8,p.hz*0.8,0.055,0.8); /* the contact settles */
+  trkLast.clicks++;
+  return ok;
+ },
+ trackState:function(){
+  return {bus:!!trkBus,duck:trkDuck,scrapeLive:!!scrapeV,humLive:!!humV,
+   humLevel:+trkLast.hum.toFixed(4),scrapeGain:+trkLast.scrapeGain.toFixed(3),
+   knocks:trkLast.knocks,lastKnockMph:trkLast.lastKnockMph,
+   rattles:trkLast.rattles,clicks:trkLast.clicks,version:9866};
  },
  /* announcer streak call: rising steps per win, milestone flourish */
  streakCall:function(n){
