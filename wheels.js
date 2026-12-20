@@ -1,16 +1,173 @@
 /* v9741 GROUNDED ARCADE (owner Dec17): pitch/squat pivoting on the
    rear contact patch, tailpipe backfire burst, tapered tire wake +
-   wet sheen, deepened motion contact shadow. Wheel law UNCHANGED.
+   wet sheen, deepened motion contact shadow.
    v9453 EXTRACTION/OVERLAY RIPPED ENTIRELY (owner Dec17): untouched
    sprite ALWAYS underneath, original wheels never punched/extracted/
-   replaced. FX cover motion only: parked/staging (incl. the burnout
-   phase, v9789) clean, 15-75 opaque comic plumes/ribbons, 75+ manga
-   speed bands/underglow/shockwave. RWD rear wall+sparks/front wind,
-   AWD twin vortex, FWD front wake. No procedural wheel exists. */
+   replaced by FOREIGN or procedural art. That rip stands.
+   v9882 MECHANICAL TRUTH PHASE 1 (owner Dec 20): the wheels
+   themselves now turn — each wheel's disc is the car's OWN sprite
+   pixels re-projected in place (the canopy rule, same as _drawDamage:
+   derived from her own cutout, never pasted art), rotated by the
+   distance the wheel has actually travelled, blurred only as much
+   as its RPM earns. The v9741 FX-cover system (vortex veil, motion
+   wash, plume burial) existed to hide static wheels; with the
+   wheels live it is retired in the v9882 blocks below. Parked law
+   UNCHANGED: at standstill the sprite ships alone. */
 window.SpoolWheels=(function(){
 var DATA={"ackattack":{"d":"rwd","w":[[0.153571,0.681388,0.062857,0.277603],[0.8,0.700315,0.062857,0.277603]]},"alpina":{"d":"rwd","w":[[0.201429, 0.739726, 0.068571, 0.219178], [0.815714, 0.739726, 0.070000, 0.223744]]},"amggt":{"d":"rwd","w":[[0.196429,0.743405,0.069286,0.232614],[0.825,0.743405,0.069286,0.232614]]},"apexformula":{"d":"rwd","w":[[0.083571,0.670391,0.073571,0.293296],[0.762857,0.675978,0.073571,0.273743]]},"bandit1216":{"d":"rwd","w":[[0.132857,0.744311,0.125,0.23427],[0.874286,0.759036,0.120714,0.226238]]},"bentley":{"d":"awd","w":[[0.205714,0.740476,0.07,0.233333],[0.841429,0.740476,0.07,0.233333]]},"biturbo":{"d":"rwd","w":[[0.189286, 0.756098, 0.062857, 0.214634], [0.760714, 0.756098, 0.062857, 0.214634]]},"blendzall":{"d":"rwd","w":[[0.22,0.7368,0.066,0.2043],[0.8,0.743,0.058,0.1796]]},"callaway":{"d":"rwd","w":[[0.214286,0.732468,0.071429,0.25974],[0.789286,0.732468,0.071429,0.25974]]},"carbonwraith":{"d":"rwd","w":[[0.195,0.669697,0.074286,0.315152],[0.78,0.678788,0.071429,0.30303]]},"chromerig":{"d":"awd","w":[[0.0775,0.87,0.0589,0.128],[0.2175,0.87,0.0589,0.128],[0.7825,0.85,0.0554,0.120]]},"cosmo":{"d":"rwd","w":[[0.217857, 0.742188, 0.067857, 0.247396], [0.803571, 0.742188, 0.067857, 0.247396]]},"crimsoncapsule":{"d":"awd","w":[[0.112857,0.719141,0.105000,0.262970],[0.887143,0.715564,0.103571,0.259392]]},"crushking":{"d":"awd","w":[[0.158571,0.708092,0.117143,0.238439],[0.838571,0.708092,0.117143,0.238439]]},"crxdrag":{"d":"awd","w":[[0.2335,0.744,0.0885,0.242],[0.815,0.7415,0.079,0.2265]]},"ct6v":{"d":"rwd","w":[[0.202857,0.740831,0.062857,0.215159],[0.842857,0.740831,0.063571,0.217604]]},"dawnscanner":{"d":"rwd","w":[[0.145,0.6667,0.062,0.246],[0.688,0.6667,0.062,0.246]]},"dbs":{"d":"rwd","w":[[0.160714,0.721154,0.075,0.252404],[0.821429,0.721154,0.075,0.252404]]},"driftfang":{"d":"none","w":[]},"dunereins":{"d":"rwd","w":[[0.864286,0.697279,0.110714,0.263605]]},"f40":{"d":"rwd","w":[[0.2, 0.765, 0.072, 0.28], [0.79, 0.765, 0.072, 0.28]]},"f488":{"d":"rwd","w":[[0.167, 0.76, 0.068, 0.245], [0.8, 0.76, 0.068, 0.245]]},"f8":{"d":"rwd","w":[[0.175,0.72,0.075,0.272],[0.785,0.714,0.073,0.266]]},"floatfang":{"d":"none","w":[]},"fordgt":{"d":"rwd","w":[[0.175, 0.6944, 0.0714, 0.2778], [0.7929, 0.6944, 0.0714, 0.2778]]},"giulia":{"d":"rwd","w":[[0.192857,0.732143,0.078571,0.245536],[0.824286,0.729911,0.079286,0.247768]]},"gto288":{"d":"rwd","w":[[0.2, 0.727, 0.075, 0.2679], [0.7786, 0.727, 0.075, 0.2679]]},"gto3000":{"d":"awd","w":[[0.214286,0.742574,0.073571,0.25495],[0.789286,0.742574,0.073571,0.25495]]},"hassserafini":{"d":"rwd","w":[[0.127143,0.710078,0.117143,0.254264],[0.877143,0.751938,0.108571,0.235659]]},"hazardcrx":{"d":"awd","w":[[0.1865,0.761,0.0825,0.234],[0.7725,0.760,0.0805,0.233]]},"hydrofang":{"d":"none","w":[]},"indyapex":{"d":"rwd","w":[[0.085714,0.668508,0.075,0.298343],[0.77,0.676796,0.077143,0.276243]]},"jesko":{"d":"rwd","w":[[0.182143,0.698492,0.084286,0.296482],[0.790714,0.698492,0.077143,0.271357]]},"jeskov4e":{"d":"awd","w":[[0.159445,0.678499,0.075518,0.3155],[0.723012,0.696111,0.071009,0.2946]]},"jetkart":{"d":"rwd","w":[[0.138,0.7557,0.076,0.2476],[0.8,0.7752,0.068,0.2215]]},"legacyb4":{"d":"awd","w":[[0.198571, 0.739726, 0.067857, 0.216895], [0.805714, 0.739726, 0.067857, 0.216895]]},"lightningbolt":{"d":"rwd","w":[[0.198571,0.658307,0.075714,0.332288],[0.78,0.658307,0.067143,0.294671]]},"lumentrail":{"d":"rwd","w":[[0.140,0.660,0.135,0.332],[0.858,0.660,0.135,0.332]]},"m4":{"d":"awd","w":[[0.2,0.7471,0.070714,0.229698],[0.828571,0.7471,0.070714,0.229698]]},"m5g90":{"d":"awd","w":[[0.205714, 0.734266, 0.071429, 0.2331], [0.841429, 0.734266, 0.072857, 0.237762]]},"m720":{"d":"rwd","w":[[0.157857,0.712531,0.085714,0.29484],[0.796429,0.712531,0.08,0.275184]]},"machneedle":{"d":"rwd","w":[[0.214286,0.925373,0.020000,0.083582],[0.257143,0.925373,0.020000,0.083582],[0.300000,0.925373,0.020000,0.083582],[0.585714,0.925373,0.020000,0.083582],[0.625000,0.925373,0.020000,0.083582],[0.664286,0.925373,0.020000,0.083582]]},"maglevneedle":{"d":"none","w":[]},"mc20":{"d":"rwd","w":[[0.153571,0.716113,0.078571,0.28133],[0.796429,0.716113,0.078571,0.28133]]},"mowmonster":{"d":"rwd","w":[[0.242857,0.794183,0.077143,0.201342,0.60],[0.846429,0.82774,0.051429,0.138702,0.74]]},"mudking":{"d":"awd","w":[[0.161429,0.714491,0.118571,0.241033],[0.845714,0.714491,0.117143,0.241033]]},"nightforge":{"d":"rwd","w":[[0.180714,0.678873,0.076429,0.301408],[0.785,0.701408,0.07,0.276056]]},"nightscanner":{"d":"rwd","w":[[0.1375,0.695,0.0696,0.277],[0.6725,0.69,0.0671,0.267]]},"nissanz":{"d":"rwd","w":[[0.2, 0.761364, 0.073571, 0.234091], [0.807143, 0.761364, 0.073571, 0.234091]]},"nitromonster":{"d":"rwd","w":[[0.075714,0.596491,0.072857,0.357895],[0.915714,0.778947,0.030000,0.147368],[0.885714,0.649123,0.021429,0.105263]]},"nitroqueen":{"d":"rwd","w":[[0.089286,0.617761,0.065714,0.355212],[0.907143,0.752896,0.028571,0.154440],[0.878571,0.648649,0.017857,0.096525]]},"p1":{"d":"rwd","w":[[0.1607, 0.6789, 0.0714, 0.2611], [0.7857, 0.6789, 0.0714, 0.2611]]},"p959":{"d":"awd","w":[[0.209,0.75,0.064,0.21],[0.799,0.74,0.064,0.21]]},"p993":{"d":"awd","w":[[0.217857,0.757991,0.074286,0.237443],[0.787143,0.757991,0.074286,0.237443]]},"p996":{"d":"awd","w":[[0.198571, 0.742991, 0.069286, 0.226636], [0.766429, 0.742991, 0.069286, 0.226636]]},"p997":{"d":"awd","w":[[0.203571,0.733491,0.074286,0.245283],[0.785714,0.733491,0.074286,0.245283]]},"phantom":{"d":"rwd","w":[[0.182143,0.647975,0.069286,0.302181],[0.782143,0.660436,0.064286,0.280374]]},"podroller":{"d":"awd","w":[[0.135714,0.677632,0.127143,0.292763],[0.890714,0.685855,0.117857,0.271382]]},"r32":{"d":"awd","w":[[0.2,0.763723,0.067857,0.22673],[0.792857,0.763723,0.067857,0.22673]]},"r33":{"d":"awd","w":[[0.207143,0.751773,0.072857,0.241135],[0.8,0.751773,0.072857,0.241135]]},"r34":{"d":"awd","w":[[0.2, 0.768, 0.064, 0.219], [0.844, 0.768, 0.064, 0.219]]},"r35":{"d":"awd","w":[[0.184749,0.730221,0.078816,0.2582],[0.805504,0.717671,0.080038,0.2629]]},"railneedle":{"d":"rwd","w":[[0.2,0.864662,0.021429,0.105263],[0.252143,0.864662,0.021429,0.105263],[0.304286,0.864662,0.021429,0.105263],[0.535714,0.864662,0.021429,0.105263],[0.59,0.864662,0.021429,0.105263],[0.645,0.864662,0.021429,0.105263]]},"raptor":{"d":"awd","w":[[0.203571, 0.761523, 0.078571, 0.220441], [0.846429, 0.761523, 0.078571, 0.220441]]},"roadster2":{"d":"awd","w":[[0.20928,0.66944,0.07973,0.32222],[0.80206,0.68333,0.07595,0.30694]]},"rs6":{"d":"awd","w":[[0.205714, 0.75576, 0.070714, 0.228111], [0.832143, 0.75576, 0.070714, 0.228111]]},"rx7":{"d":"rwd","w":[[0.216, 0.772, 0.066, 0.228], [0.827, 0.772, 0.066, 0.228]]},"s8":{"d":"awd","w":[[0.214286,0.737101,0.071429,0.2457],[0.821429,0.734644,0.071429,0.2457]]},"saleens7tt":{"d":"rwd","w":[[0.196333,0.686278,0.078333,0.3125],[0.807667,0.686278,0.073224,0.2926]]},"saltreins":{"d":"rwd","w":[[0.853571,0.780201,0.08,0.187919]]},"salvanoscbx":{"d":"rwd","w":[[0.122857,0.725904,0.12,0.253012],[0.87,0.75,0.112857,0.237952]]},"sf90":{"d":"awd","w":[[0.168,0.72,0.073,0.272],[0.783,0.71,0.07,0.262]]},"sho":{"d":"awd","w":[[0.214286,0.760369,0.062857,0.202765],[0.817143,0.751152,0.063571,0.205069]]},"skyline2027":{"d":"rwd","w":[[0.2,0.751843,0.063571,0.218673],[0.811429,0.742015,0.064286,0.22113]]},"sl65":{"d":"rwd","w":[[0.194286, 0.729017, 0.067857, 0.227818], [0.814286, 0.729017, 0.067857, 0.227818]]},"snowkart":{"d":"rwd","w":[[0.153571,0.711009,0.084286,0.270642],[0.760714,0.711009,0.077143,0.247706]]},"soarer":{"d":"rwd","w":[[0.205714, 0.725537, 0.065714, 0.219570], [0.815714, 0.725537, 0.065714, 0.219570]]},"sonicneedle":{"d":"rwd","w":[[0.139286,0.933333,0.015714,0.058667],[0.171429,0.933333,0.015714,0.058667],[0.203571,0.933333,0.015714,0.058667],[0.482143,0.933333,0.015714,0.058667],[0.514286,0.933333,0.015714,0.058667],[0.546429,0.933333,0.015714,0.058667]]},"sonicpursuit":{"d":"rwd","w":[[0.139286,0.760814,0.125,0.222646],[0.857143,0.760814,0.122857,0.21883]]},"stackrig":{"d":"awd","w":[[0.1275,0.845,0.0629,0.1408],[0.2625,0.8475,0.0596,0.1336],[0.75,0.845,0.0629,0.1408]]},"stagea":{"d":"awd","w":[[0.221429, 0.773893, 0.065714, 0.214452], [0.814286, 0.773893, 0.065714, 0.214452]]},"stoolracer":{"d":"rwd","w":[[0.242857,0.837104,0.077143,0.162896,0.60],[0.846429,0.871041,0.051429,0.122172,0.74]]},"stormarc":{"d":"rwd","w":[[0.202143,0.680723,0.072143,0.304217],[0.79,0.689759,0.07,0.295181]]},"superkart":{"d":"rwd","w":[[0.16,0.6887,0.076,0.2517],[0.78,0.7119,0.07,0.2318]]},"supra":{"d":"rwd","w":[[0.207927,0.739246,0.080595,0.2723],[0.813955,0.728708,0.078096,0.2627]]},"turbos992":{"d":"awd","w":[[0.2036, 0.7209, 0.0857, 0.2791], [0.8, 0.7209, 0.0857, 0.2791]]},"twinfang":{"d":"rwd","w":[[0.128571,0.636204,0.121429,0.298770],[0.894286,0.685413,0.100000,0.246046]]},"vector":{"d":"rwd","w":[[0.196429,0.679775,0.075,0.294944],[0.782143,0.674157,0.072857,0.286517]]},"venomf5":{"d":"rwd","w":[[0.157857,0.662162,0.08,0.302703],[0.786429,0.67027,0.077143,0.291892]]},"voltkart":{"d":"rwd","w":[[0.185714,0.737789,0.070714,0.254499],[0.755714,0.763496,0.061429,0.22108]]},"wagoneer":{"d":"awd","w":[[0.214286,0.771429,0.08,0.213333],[0.828571,0.771429,0.08,0.213333]]},"wavefang":{"d":"none","w":[]},"xj220":{"d":"rwd","w":[[0.19,0.695,0.061,0.245],[0.795,0.685,0.057,0.23]]},"z32":{"d":"rwd","w":[[0.2,0.736077,0.068571,0.232446],[0.8,0.736077,0.068571,0.232446]]},"zr1":{"d":"rwd","w":[[0.167857,0.706667,0.078571,0.293333],[0.782143,0.706667,0.078571,0.293333]]},"zr1xv4e":{"d":"awd","w":[[0.197857,0.645161,0.064286,0.26393],[0.790714,0.651026,0.06,0.246334]]}};
 /* v9741 exhaust tip anchors — same per-sprite data as index EXH_TIP (v4173) */
 var EXH={"biturbo":[0.005,0.84],"gto288":[0.005,0.84],"p959":[0.005,0.72],"f40":[0.005,0.70],"callaway":[0.005,0.84],"xj220":[0.005,0.84],"r32":[0.005,0.84],"r33":[0.005,0.84],"r34":[0.005,0.84],"supra":[0.102,0.802],"rx7":[0.005,0.84],"z32":[0.005,0.84],"gto3000":[0.005,0.84],"p993":[0.005,0.84],"p996":[0.005,0.84],"f488":[0.005,0.84],"amggt":[0.005,0.84],"rs6":[0.005,0.84],"m4":[0.005,0.84],"bentley":[0.005,0.84],"r35":[0.105,0.731],"turbos992":[0.005,0.84],"m720":[0.005,0.84],"fordgt":[0.005,0.84],"zr1":[0.005,0.84],"nissanz":[0.005,0.84],"raptor":[0.055,0.80],"sf90":[0.005,0.84],"m5g90":[0.005,0.84],"p1":[0.005,0.84],"cosmo":[0.005,0.84],"stagea":[0.005,0.84],"legacyb4":[0.005,0.84],"alpina":[0.005,0.84],"vector":[0.005,0.84],"soarer":[0.005,0.84],"sl65":[0.005,0.84],"f8":[0.005,0.84],"mc20":[0.005,0.84],"giulia":[0.005,0.84],"dbs":[0.005,0.84],"p997":[0.005,0.84],"s8":[0.005,0.84],"jesko":[0.005,0.84],"venomf5":[0.005,0.84],"wagoneer":[0.045,0.80],"ct6v":[0.005,0.84],"sho":[0.005,0.84],"skyline2027":[0.005,0.84],"saleens7tt":[0.002,0.84],"zr1xv4e":[0.03,0.78],"jeskov4e":[0.061,0.725],"hazardcrx":[0.672,0.256],"phantom":[0.005,0.84],"crxdrag":[0.02,0.72],"stormarc":[0.005,0.84],"carbonwraith":[0.005,0.84],"nightforge":[0.005,0.84],"bandit1216":[0.54,0.88],"salvanoscbx":[0.314,0.82],"hassserafini":[0.307,0.915],"lightningbolt":[0.03,0.58],"ackattack":[0.02,0.58],"twinfang":[0.243,0.86],"podroller":[0.42,0.82],"crimsoncapsule":[0.154,0.814],"lumentrail":[0.564,0.888],"sonicpursuit":[0.082,0.32],"dunereins":[0.01,0.425],"saltreins":[0.01,0.5],"floatfang":[0.01,0.42],"driftfang":[0.01,0.35],"stackrig":[0.51,0.02],"chromerig":[0.52,0.02],"nightscanner":[0.21,0.86],"dawnscanner":[0.205,0.75],"superkart":[0.14,0.36],"blendzall":[0.015,0.46],"jetkart":[0.20,0.42],"voltkart":[0.01,0.55],"nitromonster":[0.10,0.06],"nitroqueen":[0.14,0.10],"sonicneedle":[0.01,0.52],"machneedle":[0.01,0.55],"crushking":[0.03,0.47],"mudking":[0.03,0.47],"apexformula":[0.01,0.70],"indyapex":[0.01,0.70],"hydrofang":[0.01,0.42],"wavefang":[0.01,0.40],"maglevneedle":[0.01,0.50],"railneedle":[0.01,0.52],"snowkart":[0.01,0.45],"mowmonster":[0.01,0.55],"stoolracer":[0.01,0.55],"roadster2":[0.020,0.720]};
+
+/* ================= v9882 MECHANICAL TRUTH PHASE 1 — WHEELS & TIRES
+   (owner program adopted Dec 20 06:20; Crownfire proof approved
+   06:16 "Sick!"). The wheel law, whole: a car's wheels are its OWN
+   sprite pixels, re-projected in place — each wheel's disc is cropped
+   from the car's own side art (the canopy rule: derived from her own
+   pixels, never foreign or procedural art), pre-rendered in four
+   RPM-earned blur stages, and drawn rotated by the angle the wheel
+   has ACTUALLY travelled: theta += omega*dt, omega = wheel surface
+   speed / wheel radius in metres (radius from physics DIMS via the
+   drawn scale). Driven wheels turn at v*(1+slip) — the physics slip
+   ratio's own definition — so at launch wheel speed and road speed
+   honestly disagree, and the gap is exactly where the smoke comes
+   from (factors().smoke, slip x heat x driven load — never a timer).
+   Non-driven wheels turn at road speed. Blur is EARNED by omega:
+   stage 0 spokes crisp (at 5 MPH a street wheel turns ~7 rad/s and
+   reads as a wheel — the before-ghost-discs.jpg defect, wheels veiled
+   in full blur at 5 MPH, dies here), stage 1 a 14-degree arc, stage 2
+   a 44-degree arc, stage 3 a full-circle smear of the SPOKE BAND
+   ONLY with the hub and rim lip kept photographic (the Crownfire
+   proof's one flaw — full-disc averaging ringing too hard — fixed by
+   construction). Stage changes carry hysteresis so a wheel hovering
+   at a threshold never flickers. This supersedes the v9453/v9741
+   cover system for wheels in motion: that system's job was hiding
+   static wheels; the wheels move now, so the vortex veil and the
+   motion wash are retired below. The PARKED LAW is untouched: at
+   standstill the sprite ships alone, exactly as v9789 ruled. */
+var FAMILY={"ackattack":"streamliner","alpina":"street","amggt":"street","apexformula":"open-wheel","bandit1216":"hazard-bike","bentley":"street","biturbo":"street","blendzall":"kart","callaway":"street","carbonwraith":"street","chromerig":"rig-monster","cosmo":"street","crimsoncapsule":"hazard-bike","crushking":"rig-monster","crxdrag":"street","ct6v":"street","dawnscanner":"street","dbs":"street","driftfang":"none","dunereins":"streamliner","f40":"street","f488":"street","f8":"street","floatfang":"none","fordgt":"street","giulia":"street","gto288":"street","gto3000":"street","hassserafini":"hazard-bike","hazardcrx":"street","hydrofang":"none","indyapex":"open-wheel","jesko":"street","jeskov4e":"street","jetkart":"kart","legacyb4":"street","lightningbolt":"streamliner","lumentrail":"hazard-bike","m4":"street","m5g90":"street","m720":"street","machneedle":"bogie-6","maglevneedle":"none","mc20":"street","mowmonster":"novelty","mudking":"rig-monster","nightforge":"street","nightscanner":"street","nissanz":"street","nitromonster":"drag-rail","nitroqueen":"drag-rail","p1":"street","p959":"street","p993":"street","p996":"street","p997":"street","phantom":"street","podroller":"hazard-bike","r32":"street","r33":"street","r34":"street","r35":"street","railneedle":"bogie-6","raptor":"street","roadster2":"street","rs6":"street","rx7":"street","s8":"street","saleens7tt":"street","saltreins":"streamliner","salvanoscbx":"hazard-bike","sf90":"street","sho":"street","skyline2027":"street","sl65":"street","snowkart":"novelty","soarer":"street","sonicneedle":"bogie-6","sonicpursuit":"hazard-bike","stackrig":"rig-monster","stagea":"street","stoolracer":"novelty","stormarc":"street","superkart":"kart","supra":"street","turbos992":"street","twinfang":"hazard-bike","vector":"street","venomf5":"street","voltkart":"kart","wagoneer":"street","wavefang":"none","xj220":"street","z32":"street","zr1":"street","zr1xv4e":"street"};
+var WM_T=[8,24,64]; /* omega thresholds rad/s: stage0 <8, stage1 <24, stage2 <64, stage3 beyond */
+function _wmStage(om,prev){ var s=prev|0; while(s<3&&om>WM_T[s])s++; while(s>0&&om<WM_T[s-1]*0.82)s--; return s; }
+var _wm={}; /* per lane|car: {th:{idx:theta}, sg:{idx:stage}, sph:{idx:smoke phase}} */
+function _wmKey(st,car){ return (st.lane||'')+'|'+(car?car.id:''); }
+var _wmCache=(typeof WeakMap!=='undefined')?new WeakMap():null;
+function _wmArc(src,S,arcDeg,samples){
+ var out=document.createElement('canvas'); out.width=out.height=S; var x=out.getContext('2d');
+ x.drawImage(src,0,0);
+ for(var k=1;k<samples;k++){ var a=(-arcDeg/2+arcDeg*k/(samples-1))*Math.PI/180;
+  x.save(); x.globalAlpha=1/(k+1); x.translate(S/2,S/2); x.rotate(a); x.drawImage(src,-S/2,-S/2); x.restore(); }
+ return out;
+}
+function _wmSmear(src,S,R){
+ var band=document.createElement('canvas'); band.width=band.height=S; var x=band.getContext('2d');
+ x.drawImage(src,0,0);
+ for(var k=1;k<36;k++){ x.save(); x.globalAlpha=1/(k+1); x.translate(S/2,S/2); x.rotate(k*Math.PI/18); x.drawImage(src,-S/2,-S/2); x.restore(); }
+ var out=document.createElement('canvas'); out.width=out.height=S; var o=out.getContext('2d');
+ o.drawImage(src,0,0);
+ o.save(); o.beginPath(); o.arc(S/2,S/2,R*0.87,0,7); o.arc(S/2,S/2,R*0.33,0,7,true); o.clip();
+ o.globalAlpha=0.94; o.drawImage(band,0,0); o.restore();
+ return out;
+}
+/* Composite a rotated/blurred stage over the STATIC base outside
+   0.90R-1.0R: the crop square always catches a slice of fender/arch
+   above the tire, and bodywork must never rotate (the blue-crescent
+   defect on the r34 high-speed capture). Inside 0.90R the stage owns
+   the pixels; the ring crossfades to the un-rotated base. */
+function _wmStageImg(rot,base,S,R){
+ var x=rot.getContext('2d'); if(!x)return rot;
+ x.globalCompositeOperation='destination-out';
+ var gr=x.createRadialGradient(S/2,S/2,R*0.90,S/2,S/2,R*1.0);
+ gr.addColorStop(0,'rgba(0,0,0,0)'); gr.addColorStop(1,'rgba(0,0,0,1)');
+ x.fillStyle=gr; x.fillRect(0,0,S,S); x.globalCompositeOperation='source-over';
+ var out=document.createElement('canvas'); out.width=out.height=S; var o=out.getContext('2d');
+ o.drawImage(base,0,0); o.drawImage(rot,0,0);
+ return out;
+}
+function _wmMask(cnv,S,R){
+ var x=cnv.getContext('2d'); if(!x)return cnv;
+ var gr=x.createRadialGradient(S/2,S/2,R*0.9,S/2,S/2,S/2);
+ gr.addColorStop(0,'rgba(0,0,0,1)'); gr.addColorStop(Math.min(0.999,R/(S/2)),'rgba(0,0,0,1)'); gr.addColorStop(1,'rgba(0,0,0,0)');
+ x.globalCompositeOperation='destination-in'; x.fillStyle=gr; x.fillRect(0,0,S,S); x.globalCompositeOperation='source-over';
+ return cnv;
+}
+function _wmBuild(img,iw,ih,car,idx,box,w,h){
+ if(!_wmCache||!img)return null;
+ var per=_wmCache.get(img); if(!per){ per={}; try{_wmCache.set(img,per);}catch(e){ return null; } }
+ var k=car.id+'#'+idx; if(per[k])return per[k];
+ var e=DATA[car.id]; if(!e||!e.w[idx])return null;
+ var wh=e.w[idx];
+ var cxS=wh[0]*iw, cyS=wh[1]*ih+wh[3]*ih-wh[2]*iw, rS=(wh[2]*iw+wh[3]*ih)/2;
+ if(!(rS>4))return null;
+ /* RECENTER (v9882, earned by the r34 donut): the DATA fractions were
+    measured across several art generations and a few cars drifted
+    ~0.3r off the wheel the current art actually carries — invisible
+    under the old soft wash, glaring under a defined disc. The tire
+    ring is dark on every car that has one, so the crop finds its own
+    center: two passes of annulus darkness-centroid (ring band
+    0.55r-1.02r only, so arch shadow and hub stay out of the vote),
+    clamped to +-0.35r. No dark mass (needle slivers) = nominal center
+    stands. The offset returns in SCREEN px so the disc is drawn on
+    the true center, not the nominal one. */
+ var offx=0, offy=0;
+ try{
+  var sSide=2*rS*1.5, sSc=Math.min(1,220/sSide), sS=Math.max(40,Math.round(sSide*sSc)), sR=rS*sSc;
+  var sc0=document.createElement('canvas'); sc0.width=sc0.height=sS;
+  var sx0=sc0.getContext('2d'); sx0.drawImage(img,cxS-sSide/2,cyS-sSide/2,sSide,sSide,0,0,sS,sS);
+  var idt=sx0.getImageData(0,0,sS,sS).data, ccx=sS/2, ccy=sS/2;
+  for(var pass=0;pass<2;pass++){
+   var ax=0,ay=0,aw=0;
+   for(var py=0;py<sS;py+=2)for(var px=0;px<sS;px+=2){
+    var dx=px-ccx, dy=py-ccy, d=Math.sqrt(dx*dx+dy*dy);
+    if(d<sR*0.55||d>sR*1.02)continue;
+    var o=(py*sS+px)*4; if(idt[o+3]<160)continue;
+    var lum=(idt[o]*299+idt[o+1]*587+idt[o+2]*114)/1000; if(lum>95)continue;
+    var wt=95-lum; ax+=px*wt; ay+=py*wt; aw+=wt;
+   }
+   if(aw<30)break;
+   var nx=ax/aw, ny=ay/aw, ox=nx-ccx, oy=ny-ccy, ol=Math.sqrt(ox*ox+oy*oy), mx=sR*0.35;
+   if(ol>mx){ ox*=mx/ol; oy*=mx/ol; }
+   ccx+=ox; ccy+=oy;
+  }
+  offx=(ccx-sS/2)/sSc; offy=(ccy-sS/2)/sSc;
+ }catch(e2){ offx=0; offy=0; }
+ cxS+=offx; cyS+=offy;
+ var bw=Math.max(0.01,(box?box[2]-box[0]:1)), bh=Math.max(0.01,(box?box[3]-box[1]:1));
+ var dxs=w?offx/iw/bw*w:0, dys=h?offy/ih/bh*h:0;
+ var side=2*rS*1.14, sc=Math.min(1,300/side), S=Math.max(40,Math.round(side*sc)), R=rS*sc;
+ var base=document.createElement('canvas'); base.width=base.height=S;
+ var bx=base.getContext('2d'); if(!bx)return null;
+ bx.drawImage(img,cxS-side/2,cyS-side/2,side,side,0,0,S,S);
+ var built={stages:[_wmMask(base,S,R),_wmMask(_wmStageImg(_wmArc(base,S,14,5),base,S,R),S,R),_wmMask(_wmStageImg(_wmArc(base,S,44,9),base,S,R),S,R),_wmMask(_wmStageImg(_wmSmear(base,S,R),base,S,R),S,R)],S:S,R:R,dxs:dxs,dys:dys};
+ per[k]=built; return built;
+}
+/* Integrate + draw every wheel disc for this frame. Ws is drawCar's
+   own wheel geometry (screen px, circle convention); fx is the factor
+   model (its rpm feeds the launch-burst surface speed). Publishes
+   window.__wheelMotion for the probes: per-wheel omega/stage/vs/v/rm
+   beside the car's mph, so a capture can be audited against physics. */
+function _wmDiscs(g,car,w,h,Ws,st,img,box,iw,ih,fx){
+ if(!Ws.length||!car)return;
+ var key=_wmKey(st,car), S=_wm[key]||(_wm[key]={th:{},sg:{},sph:{}});
+ var dt=Math.max(0.001,Math.min(0.05,st.dt||1/60));
+ var v=Math.max(0,(st.mph||0))*0.44704;
+ var leg=Math.max(0,Math.min(1,st.slip||0));
+ var ts=(st.tire&&typeof st.tire.slip==='number')?st.tire.slip:0;
+ var slipR=Math.min(1.6,Math.max(ts,leg*1.15));
+ var D=(typeof DIMS!=='undefined'&&car)?DIMS[car.id]:null;
+ var rep={car:car.id,lane:st.lane||'',mph:+((st.mph||0).toFixed(1)),discs:0,wheels:[]};
+ for(var n=0;n<Ws.length;n++){ var W=Ws[n];
+  var rm=D?Math.max(0.09,W.rx*D.len/w):0.33;
+  var vs=v;
+  if(W.drv){ vs=v*(1+slipR); var burst=leg*11*(0.35+0.65*(fx?fx.throttle:0.5)); if(burst>vs)vs=burst; } /* burst ceiling 11 m/s surface speed (~25 MPH) scaled by THROTTLE (the demand the driver is making at the hit): at the clutch drop the tire turns at engine speed through the gearing while the car barely moves, and the game tach reads gear position, not launch rpm — throttle is the honest in-sim cause. The launch envelope (st.slip) windows it; the physics term v*(1+slip) takes over as v builds */
+  var om=vs/rm;
+  var th=(S.th[W.idx]||0)+om*dt; S.th[W.idx]=th;
+  var sg=_wmStage(om,S.sg[W.idx]||0); S.sg[W.idx]=sg;
+  var b=_wmBuild(img,iw,ih,car,W.idx,box,w,h);
+  if(b){ g.save(); g.translate(W.cx+(b.dxs||0),W.cy+(b.dys||0)); g.rotate(st.mirror?-th:th); var kk=W.rx/b.R; g.scale(kk,kk); g.drawImage(b.stages[sg],-b.S/2,-b.S/2); g.restore(); rep.discs++; } /* st.mirror: the caller flips the whole car context (g.scale(-1,1)) — the disc crop rides the same flip as the sprite, so only the rotation sign turns with it. b.dxs/dys: the recenter offset in screen px — the disc lands on the wheel the art actually carries */
+  rep.wheels.push({i:W.idx,drv:!!W.drv,om:+om.toFixed(1),stage:sg,vs:+vs.toFixed(2),v:+v.toFixed(2),rm:+rm.toFixed(3),th:+(((th*180/Math.PI)%360+360)%360).toFixed(0)});
+ }
+ window.__wheelMotion=rep;
+}
+
 var _dive={}; /* v9741 per-lane finish-decel dive, integrated from st.dt */
 function driven(d,idx,n){
  if(d==='awd')return true;
@@ -200,6 +357,12 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
   g.drawImage(img,box[0]*iw,box[1]*ih,bw*iw,bh*ih,-w/2,-h,w,h);
   if(st.dmg)_drawDamage(g,car,w,h,st); /* v9864: parked law keeps the sprite itself untouched — her damage overlay is part of the car, drawn from her own pixels' geometry */
   window.__comicCover={mph:0,parked:true,original:true,extraction:false};
+  window.__wheelMotion={parked:true,discs:0,wheels:[],car:car?car.id:'',lane:st.lane||''};
+  /* WARM-UP: staging lasts seconds — spend them building this car's
+     disc stages one wheel per parked frame, so the launch frame never
+     pays the build cost (on a throttled CPU four cold builds inside
+     the first moving frame can eat the whole launch window). */
+  if(img&&iw>0&&_wmCache){ var _we=DATA[car.id]; if(_we&&_we.w.length){ var _per=_wmCache.get(img); for(var _wi=0;_wi<_we.w.length;_wi++){ if(!_per||!_per[car.id+'#'+_wi]){ _wmBuild(img,iw,ih,car,_wi,box,w,h); break; } } } }
   window.__groundFX={parked:true,pitch:0,squat:0,wake:0,shadow:0,backfire:false};return true;}
  var e=car&&DATA[car.id];
  /* v9741 wheel screen geometry up front (same math as the FX loop) */
@@ -253,9 +416,13 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
  /* UNTOUCHED SPRITE under a rear-contact-patch pivot pitch (body only) */
  var piv=Ws.length?Ws[0]:{cx:-w*0.30,cy:0,ry:0,wy:0,rx:w*0.09}; /* v9867: the wheel-less fallback pivot carried no rx — the aero-ribbon block reads piv.rx, so a wheel-less car at 80+ mph built a NaN gradient and threw (the attract drawCarAt page error in the v9867 capture log). rx now defaults to a plausible wheel radius. */
  for(var _pi2=1;_pi2<Ws.length;_pi2++)if(Ws[_pi2].cx<piv.cx)piv=Ws[_pi2];
+ var fx=factors(st); /* v9882: the factor model is computed before the sprite (it is a pure function of st — order changes nothing it returns) so the wheel discs read the SAME fx object the FX section below consumes: its throttle feeds the launch-burst surface speed */
  g.save();
  g.translate(piv.cx,piv.wy);g.rotate(-pitchDeg*Math.PI/180);g.translate(-piv.cx,-piv.wy+squatPx);
  g.drawImage(img,box[0]*iw,box[1]*ih,bw*iw,bh*ih,-w/2,-h,w,h);
+ /* v9882: her own wheels, turning at their true rate, drawn inside
+    the same pitch transform so they stay glued to the sprite */
+ if(Ws.length)_wmDiscs(g,car,w,h,Ws,st,img,box,iw,ih,fx);
  g.restore();
  /* --- v9741 tailpipe backfire burst: launch + PERFECT/GOOD shifts --- */
  var bfAge=9;
@@ -277,36 +444,11 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
   g.fillStyle=pg;g.beginPath();g.ellipse(x,y,r*1.25,r*.78,0,0,7);g.fill();
   if(ink){g.strokeStyle='rgba(10,14,22,'+(al*.35)+')';g.lineWidth=Math.max(1.2,r*.045);
    g.beginPath();g.ellipse(x,y,r*1.18,r*.72,0,Math.PI*.15,Math.PI*1.05);g.stroke();}}
- function plume(W,al,scale){
-  for(var i=0;i<9;i++){var t=i/8,ph=Math.sin(now*7+i*2.4+W.idx*5)*W.ry*.07;
-   puff(W.cx-W.rx*(0.05+t*2.0*scale),W.cy+W.ry*(0.72-t*0.95)+ph,W.rx*(0.70-t*0.22),al*(1-t*.30),i%2===0);}
-  for(var i2=0;i2<6;i2++)puff(W.cx+W.rx*(0.55-i2*.28),W.cy+W.ry*(0.68-i2*.26),W.rx*.58,al*.95,i2%2===1);
-  puff(W.cx,W.cy-W.ry*.15,W.rx*.66,al,true);puff(W.cx-W.rx*.35,W.cy+W.ry*.25,W.rx*.72,al,false);
-  g.save();g.lineCap='round';
-  for(var rI=0;rI<4;rI++){var y0=W.cy+W.ry*(0.15+rI*.24),len=W.rx*(2.4+rI*.5);
-   var lg=g.createLinearGradient(W.cx-len,0,W.cx+W.rx*.6,0);
-   lg.addColorStop(0,'rgba(190,215,240,0)');lg.addColorStop(.6,'rgba(225,238,252,'+(al*.55)+')');lg.addColorStop(1,'rgba(255,255,255,'+(al*.8)+')');
-   g.strokeStyle=lg;g.lineWidth=Math.max(2,W.rx*(.16-rI*.025));
-   g.beginPath();g.moveTo(W.cx-len,y0+Math.sin(now*9+rI*2)*3);
-   g.quadraticCurveTo(W.cx-len*.4,y0-4,W.cx+W.rx*.55,y0);g.stroke();}
-  g.restore();}
- function wind(W,al){g.save();g.lineCap='round';
-  for(var i=0;i<6;i++){var y0=W.cy-W.ry*.55+i*W.ry*.22,len=W.rx*(2.2+((i*37)%3)*.7);
-   var lg=g.createLinearGradient(W.cx-len,0,W.cx+W.rx,0);
-   lg.addColorStop(0,'rgba(0,240,255,0)');lg.addColorStop(.7,'rgba(160,240,255,'+(al*.5)+')');lg.addColorStop(1,'rgba(255,255,255,'+(al*.75)+')');
-   g.strokeStyle=lg;g.lineWidth=Math.max(1.4,W.rx*.045);
-   g.beginPath();g.moveTo(W.cx-len,y0);g.lineTo(W.cx+W.rx*.9,y0-2);g.stroke();}
-  g.restore();}
  function sparks(W,al){g.save();g.lineCap='round';
   for(var i=0;i<14;i++){var sd=Math.sin(i*127.1+Math.floor(now*14)*39.7+W.idx*17)*.5+.5;
    var x0=W.cx-W.rx*(.4+sd*1.8),y0=W.cy+W.ry*(.75-sd*.5);
    g.strokeStyle=i%3?'rgba(255,190,60,'+(al*.9)+')':'rgba(255,240,180,'+al+')';
    g.lineWidth=Math.max(1.2,W.rx*.03);g.beginPath();g.moveTo(x0,y0);g.lineTo(x0-W.rx*.35,y0+W.ry*.08);g.stroke();}
-  g.restore();}
- function vortex(W,al){g.save();g.lineCap='round';
-  for(var i=0;i<3;i++){g.strokeStyle='rgba(210,235,255,'+(al*(.65-i*.15))+')';
-   g.lineWidth=Math.max(2,W.rx*(.13-i*.03));
-   g.beginPath();g.arc(W.cx,W.cy,W.rx*(.95-i*.18),now*9+i*2.1,now*9+i*2.1+3.6);g.stroke();}
   g.restore();}
 
  /* v9573 Mach/Sonic Needle rocket FX polish: staging vapor,
@@ -492,76 +634,41 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
   window.__needleFX={stage:(st.brake||st.chute)&&(mph>=380||st.trap)?'trap-burst':(st.brake||st.chute?'chute':(mph>=250?'shock-cone':(mph>100?'ground-ribbon':'plume'))),mph:Math.round(mph),ground:+gnd.toFixed(2)};
  }
  if(car&&(car.id==='machneedle'||car.id==='sonicneedle')){needleFX();window.__comicCover={mph:Math.round(mph),needle:true,extraction:false};return true;}
- var fx=factors(st); /* v9857: every wheel/tire effect below reads its intensity from the factor model, never a band constant */
+ /* v9857: every wheel/tire effect below reads its intensity from the factor model (fx, computed before the sprite since v9882), never a band constant */
+ /* v9882 TIRE SMOKE — the plume burial is retired with the veil: smoke
+    is now ONLY what the factor model says the tire is making (slip x
+    heat x driven load, plus off-line/speed dust), and it leaves from
+    the contact patch and trails BEHIND the wheel — it never covers
+    the wheel's face. The puff phase advances with the smoke amount
+    itself, so no factor = no motion (Effects Law). */
+ function tireSmoke(W,amt,dust){
+  var key=_wmKey(st,car), S=_wm[key]||(_wm[key]={th:{},sg:{},sph:{}});
+  var ph=S.sph[W.idx]||0; ph+=dt9741*(0.35+0.85*amt); S.sph[W.idx]=ph;
+  var vK=Math.min(1,mph/26);
+  for(var i=0;i<7;i++){ var tt=((ph*0.5+i/7)%1+1)%1;
+   var a=amt*0.34*Math.sin(Math.PI*Math.min(1,tt*1.12))*(dust?0.7:1);
+   if(a<0.01)continue;
+   puff(W.cx-W.rx*(0.30+tt*2.05)*(0.30+0.70*vK), W.wy-W.ry*(0.05+tt*(0.95-0.55*vK)), W.rx*(0.52+tt*1.05), a, dust&&i%2===0);
+  }
+ }
  e.w.forEach(function(wh,idx){
   var cx=-w/2+((wh[0]-box[0])/bw)*w,cy=-h+((wh[1]-box[1])/bh)*h;
   var rx=wh[2]*w/bw,ry0=wh[3]?wh[3]*h/bh:rx,ry=rx;cy=cy+ry0-rx;
   if(rx<3)return;
-  var W={cx:cx,cy:cy,rx:rx,ry:ry,idx:idx,drv:driven(e.d,idx,e.w.length)};
-  /* motion wash: original spokes difficult to see under FX, sprite untouched */
-  var wash=Math.max(mid*.62,hi*.78,burn&&W.drv?.5:0);
-  if(wash>0.02){var wg=g.createRadialGradient(W.cx,W.cy,W.rx*.1,W.cx,W.cy,W.rx*1.02);
-   wg.addColorStop(0,'rgba(8,11,17,'+wash+')');wg.addColorStop(.8,'rgba(8,11,17,'+(wash*.85)+')');wg.addColorStop(1,'rgba(8,11,17,0)');
-   g.fillStyle=wg;g.beginPath();g.ellipse(W.cx,W.cy,W.rx*1.02,W.ry*1.02,0,0,7);g.fill();}
-  if(burn&&W.drv)plume(W,0.96*red,0.8);
-  if(mid>0.02){var al=mid*red;
-   if(e.d==='awd'){plume(W,al*.92*(0.45+0.75*fx.smoke),1);vortex(W,al);}
-   else if(W.drv){plume(W,al*(0.45+0.75*fx.smoke),1.15);}
-   else wind(W,al);}
+  var W={cx:cx,cy:cy,rx:rx,ry:ry,wy:cy+ry,idx:idx,drv:driven(e.d,idx,e.w.length)};
   if(fx.spark>0.02&&W.drv)sparks(W,fx.spark*red); /* v9857 SPARK LAW: factor-gated only — missed/ground gear or bottoming, never speed or a clean shift */
-  if(hi>0.02){var al2=hi*red;
-   var ug=g.createRadialGradient(W.cx,W.cy+W.ry*.85,0,W.cx,W.cy+W.ry*.85,W.rx*1.9);
-   ug.addColorStop(0,'rgba(0,240,255,'+(al2*.5)+')');ug.addColorStop(.55,'rgba(255,46,166,'+(al2*.28)+')');ug.addColorStop(1,'rgba(255,46,166,0)');
-   g.fillStyle=ug;g.beginPath();g.ellipse(W.cx,W.cy+W.ry*.85,W.rx*1.9,W.ry*.42,0,0,7);g.fill();
-   if(W.drv||e.d==='awd')plume(W,al2*.75*(0.75+0.45*fx.nitro),1.3);else wind(W,al2);
-   g.save();var cols=['255,255,255','0,240,255','255,46,166','255,210,63'];
-   for(var bi=0;bi<7;bi++){var by=W.cy-W.ry*.85+bi*W.ry*.28+Math.sin(now*16+bi*2.7+W.idx)*2;
-    var bl=W.rx*(3.2+((bi*53)%4)*.8),bx=W.cx+W.rx*1.05;
-    var bg2=g.createLinearGradient(bx-bl,0,bx,0),c=cols[bi%4];
-    bg2.addColorStop(0,'rgba('+c+',0)');bg2.addColorStop(.55,'rgba('+c+','+(al2*.55)+')');bg2.addColorStop(1,'rgba('+c+','+(al2*.95)+')');
-    g.fillStyle=bg2;g.beginPath();g.moveTo(bx-bl,by);g.lineTo(bx,by-W.ry*.055);g.lineTo(bx,by+W.ry*.055);g.closePath();g.fill();}
-   g.restore();
-   var sw=((now*1.6+W.idx*.5)%1);
-   g.save();g.strokeStyle='rgba(255,255,255,'+(al2*(1-sw)*.8)+')';
-   g.lineWidth=Math.max(1.5,W.rx*.06*(1-sw)+1);
-   g.beginPath();g.ellipse(W.cx,W.cy,W.rx*(.7+sw*1.5),W.ry*(.7+sw*1.1),0,Math.PI*.65,Math.PI*1.75);g.stroke();g.restore();
-  }
+  if(W.drv&&fx.smoke>0.03)tireSmoke(W,Math.min(1.15,fx.smoke),false);
+  if(fx.dust>0.05&&mph>25)tireSmoke(W,fx.dust*0.5,true);
  });
- /* --- v9741 NORTH STAR burial (owner reference c8): vortex veil over
-    BOTH arches in motion, contact-patch spark fountain on launch/hard
-    shifts, aero ribbons off the rear at 80+. Parked never reaches here. --- */
- var sf9741=_sm9741(2,30,mph), vortexA=0, vortexMin=1;
- if(sf9741>0.02||burn||(st.slip||0)>0.02){
-  for(var _vi=0;_vi<Ws.length;_vi++){var WV=Ws[_vi];
-   /* OWNER LAW Dec17: EVERY wheel hidden in motion, all drivetrains —
-      vortex veil is visibility, drivetrain only picks spark/smoke origin */
-   var aV=0.25+0.30*sf9741;
-   if((st.slip||0)>0.02)aV=Math.max(aV,WV.drv?0.65*(st.slip||0):0.55*Math.min(1,(st.slip||0)*1.3));
-   if(fx.smoke>0.05)aV=Math.max(aV,Math.min(0.85,0.30+0.55*fx.smoke)*(WV.drv?1:0.7)); /* v9857: tire-smoke veil follows slip x heat x driven load (factor model), not speed alone */
-   if(burn&&WV.drv)aV=Math.max(aV,0.55);
-   aV*=red; if(aV<0.03)continue; vortexA=Math.max(vortexA,aV); vortexMin=Math.min(vortexMin,aV);
-   var vg=g.createRadialGradient(WV.cx,WV.cy,WV.rx*0.08,WV.cx,WV.cy,WV.rx*1.45);
-   vg.addColorStop(0,'rgba(172,188,208,'+Math.min(0.92,aV*1.65).toFixed(3)+')');
-   vg.addColorStop(.5,'rgba(128,148,175,'+Math.min(0.85,aV*1.50).toFixed(3)+')');
-   vg.addColorStop(.85,'rgba(96,114,140,'+Math.min(0.65,aV*1.15).toFixed(3)+')');
-   vg.addColorStop(1,'rgba(96,114,140,0)');
-   g.fillStyle=vg;g.beginPath();g.ellipse(WV.cx,WV.cy,WV.rx*1.45,WV.ry*1.45,0,0,7);g.fill();
-   var vc2=g.createRadialGradient(WV.cx,WV.cy,0,WV.cx,WV.cy,WV.rx*1.02);
-   vc2.addColorStop(0,'rgba(84,100,126,'+Math.min(0.60,aV*0.95).toFixed(3)+')');
-   vc2.addColorStop(1,'rgba(84,100,126,0)');
-   g.fillStyle=vc2;g.beginPath();g.ellipse(WV.cx,WV.cy,WV.rx*1.02,WV.ry*1.02,0,0,7);g.fill();
-   g.save();g.lineCap='round';
-   for(var _vj=0;_vj<3;_vj++){var va=now*(7+_vj*1.7)+WV.idx*2.3+_vj*2.1;
-    g.strokeStyle='rgba(215,226,240,'+(aV*(0.8-_vj*0.18)).toFixed(3)+')';
-    g.lineWidth=Math.max(2,WV.rx*(0.16-_vj*0.035));
-    g.beginPath();g.arc(WV.cx,WV.cy,WV.rx*(0.92-_vj*0.20),va,va+3.4);g.stroke();
-    g.strokeStyle='rgba(96,112,138,'+(aV*0.5).toFixed(3)+')';
-    g.lineWidth=Math.max(1.6,WV.rx*0.10);
-    g.beginPath();g.arc(WV.cx,WV.cy,WV.rx*(0.80-_vj*0.20),va+3.9,va+5.6);g.stroke();}
-   g.restore();
-   g.fillStyle='rgba(8,10,15,'+(aV*0.30).toFixed(3)+')';
-   g.beginPath();g.ellipse(WV.cx,WV.cy+WV.ry*0.55,WV.rx*1.05,WV.ry*0.5,0,Math.PI*0.08,Math.PI*0.92);g.fill();}
- }
+ /* --- v9882: the v9741 NORTH STAR vortex veil is RETIRED. Its law
+    ("every wheel hidden in motion") belonged to the cover system that
+    hid static sprite wheels; Mechanical Truth phase 1 turns the
+    car's own wheels at their true rate, so there is nothing left to
+    hide — the veil, the motion wash and the plume burial are gone,
+    and what remains around the wheels is only what the factors cause:
+    tire smoke/dust from the patch (above), factor-gated sparks, the
+    bottoming fountain and the aero ribbons (below). --- */
+ var vortexA=0, vortexMin=1; /* telemetry names kept at 0 — the veil is gone, not quiet */
  /* spark fountain: v9857 SPARK LAW — driven patches spark ONLY under
     the factor model's genuine causes (missed/ground gear inside its
     window, or bottoming). The old launch + PERFECT/GOOD-shift fountain
@@ -658,10 +765,10 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
   g.beginPath();g.arc(tx,ty,Math.max(1.6,bR*0.20),0,7);g.fill();}
  if(st.dmg)_drawDamage(g,car,w,h,st); /* v9864 CONSEQUENCES overlay, over her own pixels */
  if(st.fail)_failFX(g,car,w,h,box,st,iw,ih); /* v9864 failure FX, spawned from the failure's own factors */
- if(window.__groundFX){window.__groundFX.vortex=+vortexA.toFixed(2);window.__groundFX.vortexMin=+(vortexMin===1?0:vortexMin).toFixed(2);window.__groundFX.sparks=!!sparkOn;window.__groundFX.ribbons=!!ribOn;window.__groundFX.fx=fx;}
- window.__comicCover={mph:Math.round(mph),mid:+mid.toFixed(2),hi:+hi.toFixed(2),drv:e.d,burn:burn,extraction:false,pitch:window.__groundFX?window.__groundFX.pitch:0,wake:window.__groundFX?window.__groundFX.wake:0,shadow:window.__groundFX?window.__groundFX.shadow:0,backfire:!!(window.__groundFX&&window.__groundFX.backfire),vortex:window.__groundFX?window.__groundFX.vortex:0,sparks:!!sparkOn,ribbons:!!ribOn,fxExhaust:fx.exhaust,fxSmoke:fx.smoke,fxSpark:fx.spark,fxSparkCause:fx.sparkCause,nosFlow:fx.nitro};
+ if(window.__groundFX){window.__groundFX.vortex=+vortexA.toFixed(2);window.__groundFX.vortexMin=+(vortexMin===1?0:vortexMin).toFixed(2);window.__groundFX.sparks=!!sparkOn;window.__groundFX.ribbons=!!ribOn;window.__groundFX.fx=fx;window.__groundFX.wheels=window.__wheelMotion?window.__wheelMotion.discs:0;}
+ window.__comicCover={mph:Math.round(mph),mid:+mid.toFixed(2),hi:+hi.toFixed(2),drv:e.d,burn:burn,extraction:false,wheelArt:'own-sprite-live',wheels:window.__wheelMotion?window.__wheelMotion.discs:0,pitch:window.__groundFX?window.__groundFX.pitch:0,wake:window.__groundFX?window.__groundFX.wake:0,shadow:window.__groundFX?window.__groundFX.shadow:0,backfire:!!(window.__groundFX&&window.__groundFX.backfire),vortex:0,sparks:!!sparkOn,ribbons:!!ribOn,fxExhaust:fx.exhaust,fxSmoke:fx.smoke,fxSpark:fx.spark,fxSparkCause:fx.sparkCause,nosFlow:fx.nitro};
  return true;
 }
 function draw(g,car,w,h,box,st,iw,ih,img){return drawCar(g,car,w,h,box,st,iw,ih,img);}
-return {DATA:DATA,draw:draw,drawCar:drawCar,driven:driven,factors:factors};
+return {DATA:DATA,draw:draw,drawCar:drawCar,driven:driven,factors:factors,FAMILY:FAMILY,wheelStage:_wmStage,WM_T:WM_T};
 })();

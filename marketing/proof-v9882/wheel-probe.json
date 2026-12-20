@@ -1,0 +1,192 @@
+{
+  "verdicts": {
+    "PARKED: staging ships the untouched sprite (no discs at standstill)": {
+      "pass": true,
+      "evidence": "{\"parked\":true,\"discs\":0,\"wheels\":[],\"car\":\"supra\",\"lane\":\"you\"}"
+    },
+    "LOW ~5 MPH: non-driven wheel turns at road speed (omega = v/r, stage 0, spokes read)": {
+      "pass": true,
+      "evidence": "mph 4 om 4.6 v/r 5.4 ratio 0.85 stage 0 rm 0.33"
+    },
+    "LOW ~5 MPH: the launch-burst sample is the tire honestly spinning at the hit (recorded, not a defect)": {
+      "pass": true,
+      "evidence": "mph 4 driven vs 5.4 vs road 1.51 m/s"
+    },
+    "LAUNCH: driven wheel surface speed beats road speed by the slip gap": {
+      "pass": true,
+      "evidence": "mph 1.02 vs 7.23 m/s vs road 0.21 m/s, om 21.9"
+    },
+    "MID: 30-55 rad/s reads stage 2 (44-degree arc)": {
+      "pass": true,
+      "evidence": "om 30.3 stage 2 mph 22.44"
+    },
+    "HIGH: >85 rad/s reads stage 3 (band smear, hub + lip kept)": {
+      "pass": true,
+      "evidence": "om 85.3 stage 3 mph 62.66"
+    },
+    "DRAG-RAIL: nitroqueen turns all three wheels (slick, runner, wheelie bar)": {
+      "pass": true,
+      "evidence": "discs 3 wheels 0:32.8 1:0.2 2:0.2"
+    },
+    "LOW ~5 MPH KART: the superkart still spins its tire at crawl (physics slip, recorded honestly) and the blur stays structured (stage <=2, the wheel own spokes smeared, never a featureless disc)": {
+      "pass": true,
+      "evidence": "kart mph 3.93 driven vs 9.17 vs road 1.37 (slip gap real); band sample stage 2"
+    },
+    "LANDSCAPE: high band reached, stage 3": {
+      "pass": true,
+      "evidence": "om 85.2"
+    },
+    "TV: high band reached, stage 3": {
+      "pass": true,
+      "evidence": "om 85.4"
+    },
+    "FAMILIES: all 96 roster cars classified": {
+      "pass": true,
+      "evidence": "{\"streamliner\":4,\"street\":61,\"open-wheel\":2,\"hazard-bike\":8,\"kart\":4,\"rig-monster\":4,\"none\":5,\"bogie-6\":3,\"novelty\":3,\"drag-rail\":2}"
+    },
+    "STAGE LAW: thresholds + hysteresis pure (5->0, 15->1, 40->2, 100->3, 20 holds 2, 3 drops 1->0... reads [0,1,2,3,2,0])": {
+      "pass": true,
+      "evidence": "[0,1,2,3,2,0]"
+    },
+    "MAGLEV: no wheels, no discs, untouched by the pass (sentinel telemetry never replaced; supra control publishes 2 discs)": {
+      "pass": true,
+      "evidence": "maglev=null control={\"car\":\"supra\",\"lane\":\"unit\",\"mph\":60,\"discs\":2,\"wheels\":[{\"i\":0,\"drv\":true,\"om\":81.3,\"stage\":3,\"vs\":26.82,\"v\":26.82,\"rm"
+    },
+    "LOW ~5 MPH CALM CRAWL (unit): fed a hooked state, the driven wheel turns at road speed (vs = v), stage <=1 — the ghost-disc defect is dead": {
+      "pass": true,
+      "evidence": "crushking @5mph vs 2.35 v 2.24 om 7.1 stage 0"
+    }
+  },
+  "metrics": {
+    "portrait": {
+      "frames": 987,
+      "cloneBands": [
+        "staging",
+        "launch",
+        "low",
+        "lowcalm",
+        "mid",
+        "high"
+      ],
+      "shots": [
+        "staging",
+        "launch",
+        "mid",
+        "high",
+        "low"
+      ]
+    },
+    "kart": {
+      "frames": 395,
+      "cloneBands": [
+        "staging",
+        "launch",
+        "mid",
+        "low",
+        "high"
+      ]
+    },
+    "landscape": {
+      "frames": 370,
+      "cloneBands": [
+        "staging",
+        "launch",
+        "low",
+        "lowcalm",
+        "mid",
+        "high"
+      ]
+    },
+    "tv": {
+      "frames": 315,
+      "cloneBands": [
+        "staging",
+        "launch",
+        "low",
+        "lowcalm",
+        "mid",
+        "high"
+      ]
+    },
+    "unit": {
+      "families": 96,
+      "counts": {
+        "streamliner": 4,
+        "street": 61,
+        "open-wheel": 2,
+        "hazard-bike": 8,
+        "kart": 4,
+        "rig-monster": 4,
+        "none": 5,
+        "bogie-6": 3,
+        "novelty": 3,
+        "drag-rail": 2
+      },
+      "stageLaw": [
+        0,
+        1,
+        2,
+        3,
+        2,
+        0
+      ],
+      "maglev": null,
+      "control": {
+        "car": "supra",
+        "lane": "unit",
+        "mph": 60,
+        "discs": 2,
+        "wheels": [
+          {
+            "i": 0,
+            "drv": true,
+            "om": 81.3,
+            "stage": 3,
+            "vs": 26.82,
+            "v": 26.82,
+            "rm": 0.33,
+            "th": 78
+          },
+          {
+            "i": 1,
+            "drv": false,
+            "om": 81.3,
+            "stage": 3,
+            "vs": 26.82,
+            "v": 26.82,
+            "rm": 0.33,
+            "th": 78
+          }
+        ]
+      },
+      "hooked": {
+        "car": "crushking",
+        "lane": "unit",
+        "mph": 5,
+        "discs": 2,
+        "wheels": [
+          {
+            "i": 0,
+            "drv": true,
+            "om": 7.1,
+            "stage": 0,
+            "vs": 2.35,
+            "v": 2.24,
+            "rm": 0.33,
+            "th": 7
+          },
+          {
+            "i": 1,
+            "drv": true,
+            "om": 7.1,
+            "stage": 0,
+            "vs": 2.35,
+            "v": 2.24,
+            "rm": 0.33,
+            "th": 7
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,460 @@
+{
+  "verdicts": {
+    "OBJ-PORTRAIT wall band = bible 1.01 m": {
+      "pass": true,
+      "evidence": "bandPx/ppmF = 1.01 m (band 52.7 px at 52.16 px/m)"
+    },
+    "OBJ-PORTRAIT mast crossarm at 24.4 m, fixture top 25.08 m": {
+      "pass": true,
+      "evidence": "crossM=24.4 fixTopM=25.075 (stand plane 9.68 px/m)"
+    },
+    "OBJ-PORTRAIT cone at bible 0.71 m": {
+      "pass": true,
+      "evidence": "cone hPx=37 at plane 52.16 px/m = 0.709 m"
+    },
+    "OBJ-PORTRAIT marker + dial boards at bible size": {
+      "pass": true,
+      "evidence": "marker 0.899x0.600 m; dial 0.899x0.619 m, top 1.12 m on a 0.5 m post"
+    },
+    "OBJ-PORTRAIT scoreboard at bible size on bible post": {
+      "pass": true,
+      "evidence": "score 3.700x2.400 m on a 1 m post"
+    },
+    "OBJ-PORTRAIT trap math live (mouth/end/nets finite from bible)": {
+      "pass": true,
+      "evidence": "mouthM=747.02 endM=820.17 lenM=73.15 nets at 57.91/65.53 m, netH 2.4 m"
+    },
+    "OBJ-PORTRAIT stand tier rises recorded (bible riser deviation named in report)": {
+      "pass": true,
+      "evidence": "tier rises (stand-plane m): 0.903, 0.903, 0.903 vs bible riser 0.30 — the stand is a band-capped plane; deviation + reason in BUILD-REPORT"
+    },
+    "OBJ bible root cause: no shutdownLen key exists (the dead trap reader)": {
+      "pass": true,
+      "evidence": "live bible: shutdownLen=undefined, shutdown=619 — the v9867 code read the missing key and NaN-killed the trap"
+    },
+    "OBJ bible carries the v9881 entries (fence/dialPost/netW, UNSOURCED-flagged)": {
+      "pass": true,
+      "evidence": "{\"shutdown\":619,\"fenceH\":1.1,\"fencePost\":2.7,\"dialPost\":0.5,\"netW\":1.35}"
+    },
+    "OBJ-PORTRAIT race completes (finish frame for the boards)": {
+      "pass": true,
+      "evidence": "race reached phase done"
+    },
+    "OBJ-LANDSCAPE wall band = bible 1.01 m": {
+      "pass": true,
+      "evidence": "bandPx/ppmF = 1.01 m (band 41.2 px at 40.83 px/m)"
+    },
+    "OBJ-LANDSCAPE mast crossarm at 24.4 m, fixture top 25.08 m": {
+      "pass": true,
+      "evidence": "crossM=24.4 fixTopM=25.075 (stand plane 5.74 px/m)"
+    },
+    "OBJ-LANDSCAPE cone at bible 0.71 m": {
+      "pass": true,
+      "evidence": "cone hPx=29 at plane 40.83 px/m = 0.71 m"
+    },
+    "OBJ-TV wall band = bible 1.01 m": {
+      "pass": true,
+      "evidence": "bandPx/ppmF = 1.01 m (band 41.2 px at 40.83 px/m)"
+    },
+    "OBJ-TV mast crossarm at 24.4 m, fixture top 25.08 m": {
+      "pass": true,
+      "evidence": "crossM=24.4 fixTopM=25.075 (stand plane 5.74 px/m)"
+    },
+    "OBJ-TV cone at bible 0.71 m": {
+      "pass": true,
+      "evidence": "cone hPx=29 at plane 40.83 px/m = 0.71 m"
+    },
+    "OBJ-TV trap scenery renders (sand in frame, placement-shortened rig)": {
+      "pass": true,
+      "evidence": "race done=true; mouthXPx=370.6 (rig shutdown 95 m: mouth at DIST+21.85); sand-warm pixels in the trap band: {\"sandPx\":260,\"totalPx\":534,\"frac\":0.487}"
+    },
+    "OBJ-TV trap nets + end wall positioned by live math (bible addresses)": {
+      "pass": true,
+      "evidence": "endXPx=938.6 netXPx=820.3/879.4 — finite positions off the bible addresses; they sit past every viewport’s reachable frame (the sim halts at the stripe), the standing v9867 scenery limitation named in the report"
+    }
+  },
+  "metrics": {
+    "portrait": {
+      "W": 430,
+      "H": 347,
+      "ppmF": 52.16,
+      "ppmS": 9.68,
+      "wall": {
+        "bandPx": 52.7,
+        "bandM": 1.01
+      },
+      "mast": {
+        "crossPx": 236.1,
+        "crossM": 24.4,
+        "fixTopM": 25.075,
+        "baseM": 0.55,
+        "topM": 0.3,
+        "lumW": 0.45,
+        "lumH": 0.55
+      },
+      "cone": {
+        "hPx": 37,
+        "planePPM": 52.16,
+        "hM": 0.709
+      },
+      "waterbox": {
+        "startM": -5.6,
+        "endM": -1,
+        "spanM": 4.6
+      },
+      "marker": {
+        "wPx": 46.9,
+        "hPx": 31.3
+      },
+      "dial": {
+        "wPx": 46.9,
+        "hPx": 32.3,
+        "topM": 1.12,
+        "postM": 0.5
+      },
+      "score": {
+        "wPx": 193,
+        "hPx": 125.2,
+        "postM": 1
+      },
+      "fence": {
+        "hM": 1.1,
+        "postM": 2.7
+      },
+      "trap": {
+        "mouthM": 747.02,
+        "endM": 820.17,
+        "lenM": 73.15,
+        "depthM": 0.45,
+        "netAt": [
+          57.91,
+          65.53
+        ],
+        "netHM": 2.4,
+        "mouthXPx": null,
+        "endXPx": 5135.4,
+        "netXPx": [
+          5043.9,
+          5089.6
+        ]
+      },
+      "gantry": {
+        "signWPx": 130,
+        "signHPx": 34,
+        "signHM": 0.652
+      },
+      "tiers": [
+        {
+          "floorPx": 86.5,
+          "hRefPx": 17,
+          "riseM": null
+        },
+        {
+          "floorPx": 95.2,
+          "hRefPx": 20.7,
+          "riseM": 0.903
+        },
+        {
+          "floorPx": 103.9,
+          "hRefPx": 25.1,
+          "riseM": 0.903
+        },
+        {
+          "floorPx": 112.7,
+          "hRefPx": 30.1,
+          "riseM": 0.903
+        }
+      ]
+    },
+    "bibleKeys": {
+      "shutdown": 619,
+      "fenceH": 1.1,
+      "fencePost": 2.7,
+      "dialPost": 0.5,
+      "netW": 1.35
+    },
+    "landscape": {
+      "W": 1000,
+      "H": 198,
+      "ppmF": 40.83,
+      "ppmS": 5.74,
+      "wall": {
+        "bandPx": 41.2,
+        "bandM": 1.01
+      },
+      "mast": {
+        "crossPx": 140.1,
+        "crossM": 24.4,
+        "fixTopM": 25.075,
+        "baseM": 0.55,
+        "topM": 0.3,
+        "lumW": 0.45,
+        "lumH": 0.55
+      },
+      "cone": {
+        "hPx": 29,
+        "planePPM": 40.83,
+        "hM": 0.71
+      },
+      "waterbox": {
+        "startM": -5.6,
+        "endM": -1,
+        "spanM": 4.6
+      },
+      "marker": {
+        "wPx": 36.7,
+        "hPx": 24.5
+      },
+      "dial": {
+        "wPx": 36.7,
+        "hPx": 25.3,
+        "topM": 1.12,
+        "postM": 0.5
+      },
+      "score": {
+        "wPx": 151.1,
+        "hPx": 98,
+        "postM": 1
+      },
+      "fence": {
+        "hM": 1.1,
+        "postM": 2.7
+      },
+      "trap": {
+        "mouthM": 747.02,
+        "endM": 820.17,
+        "lenM": 73.15,
+        "depthM": 0.45,
+        "netAt": [
+          57.91,
+          65.53
+        ],
+        "netHM": 2.4,
+        "mouthXPx": null,
+        "endXPx": 10202.2,
+        "netXPx": [
+          10019.3,
+          10110.8
+        ]
+      },
+      "gantry": {
+        "signWPx": 130,
+        "signHPx": 34,
+        "signHM": 0.833
+      },
+      "tiers": [
+        {
+          "floorPx": 59.9,
+          "hRefPx": 10.1,
+          "riseM": null
+        },
+        {
+          "floorPx": 64.5,
+          "hRefPx": 12.3,
+          "riseM": 0.8
+        },
+        {
+          "floorPx": 69.4,
+          "hRefPx": 14.8,
+          "riseM": 0.85
+        },
+        {
+          "floorPx": 74.3,
+          "hRefPx": 17.8,
+          "riseM": 0.85
+        }
+      ]
+    },
+    "tv": {
+      "W": 538,
+      "H": 198,
+      "ppmF": 40.83,
+      "ppmS": 5.74,
+      "wall": {
+        "bandPx": 41.2,
+        "bandM": 1.01
+      },
+      "mast": {
+        "crossPx": 140.1,
+        "crossM": 24.4,
+        "fixTopM": 25.075,
+        "baseM": 0.55,
+        "topM": 0.3,
+        "lumW": 0.45,
+        "lumH": 0.55
+      },
+      "cone": {
+        "hPx": 29,
+        "planePPM": 40.83,
+        "hM": 0.71
+      },
+      "waterbox": {
+        "startM": -5.6,
+        "endM": -1,
+        "spanM": 4.6
+      },
+      "marker": {
+        "wPx": 36.7,
+        "hPx": 24.5
+      },
+      "dial": {
+        "wPx": 36.7,
+        "hPx": 25.3,
+        "topM": 1.12,
+        "postM": 0.5
+      },
+      "score": {
+        "wPx": 151.1,
+        "hPx": 98,
+        "postM": 1
+      },
+      "fence": {
+        "hM": 1.1,
+        "postM": 2.7
+      },
+      "trap": {
+        "mouthM": 747.02,
+        "endM": 820.17,
+        "lenM": 73.15,
+        "depthM": 0.45,
+        "netAt": [
+          57.91,
+          65.53
+        ],
+        "netHM": 2.4,
+        "mouthXPx": null,
+        "endXPx": 6317.5,
+        "netXPx": [
+          6203.7,
+          6260.6
+        ]
+      },
+      "gantry": {
+        "signWPx": 130,
+        "signHPx": 34,
+        "signHM": 0.833
+      },
+      "tiers": [
+        {
+          "floorPx": 59.9,
+          "hRefPx": 10.1,
+          "riseM": null
+        },
+        {
+          "floorPx": 64.5,
+          "hRefPx": 12.3,
+          "riseM": 0.8
+        },
+        {
+          "floorPx": 69.4,
+          "hRefPx": 14.8,
+          "riseM": 0.85
+        },
+        {
+          "floorPx": 74.3,
+          "hRefPx": 17.8,
+          "riseM": 0.85
+        }
+      ]
+    },
+    "trapRig": {
+      "og": {
+        "W": 559,
+        "H": 198,
+        "ppmF": 40.83,
+        "ppmS": 5.74,
+        "wall": {
+          "bandPx": 41.2,
+          "bandM": 1.01
+        },
+        "mast": {
+          "crossPx": 140.1,
+          "crossM": 24.4,
+          "fixTopM": 25.075,
+          "baseM": 0.55,
+          "topM": 0.3,
+          "lumW": 0.45,
+          "lumH": 0.55
+        },
+        "cone": {
+          "hPx": 29,
+          "planePPM": 40.83,
+          "hM": 0.71
+        },
+        "waterbox": {
+          "startM": -5.6,
+          "endM": -1,
+          "spanM": 4.6
+        },
+        "marker": {
+          "wPx": 36.7,
+          "hPx": 24.5
+        },
+        "dial": {
+          "wPx": 36.7,
+          "hPx": 25.3,
+          "topM": 1.12,
+          "postM": 0.5
+        },
+        "score": {
+          "wPx": 151.1,
+          "hPx": 98,
+          "postM": 1
+        },
+        "fence": {
+          "hM": 1.1,
+          "postM": 2.7
+        },
+        "trap": {
+          "mouthM": 223.02,
+          "endM": 296.17,
+          "lenM": 73.15,
+          "depthM": 0.45,
+          "netAt": [
+            57.91,
+            65.53
+          ],
+          "netHM": 2.4,
+          "mouthXPx": 370.6,
+          "endXPx": 938.6,
+          "netXPx": [
+            820.3,
+            879.4
+          ]
+        },
+        "gantry": {
+          "signWPx": 130,
+          "signHPx": 34,
+          "signHM": 0.833
+        },
+        "tiers": [
+          {
+            "floorPx": 59.9,
+            "hRefPx": 10.1,
+            "riseM": null
+          },
+          {
+            "floorPx": 64.5,
+            "hRefPx": 12.3,
+            "riseM": 0.8
+          },
+          {
+            "floorPx": 69.4,
+            "hRefPx": 14.8,
+            "riseM": 0.85
+          },
+          {
+            "floorPx": 74.3,
+            "hRefPx": 17.8,
+            "riseM": 0.85
+          }
+        ]
+      },
+      "sand": {
+        "sandPx": 260,
+        "totalPx": 534,
+        "frac": 0.487
+      }
+    }
+  }
+}
