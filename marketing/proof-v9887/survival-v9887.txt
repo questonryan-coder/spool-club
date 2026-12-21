@@ -1,0 +1,38 @@
+[LOADED-BUT-DEAD] xbox.js layer (nav/ring/achievements) — export v127; spatial move + .xb-focus ring OK; snapshot machines=10; achievements unlocked by check(): []
+[ALIVE] xbox TV/big-text bar — {"bar":true,"bigToggles":true}
+[ALIVE] xbox TV safe-zone mode (?tv=1) — {"cls":true,"tvFn":true}
+[ALIVE] xbox gamepad nav (fake pad) — {"f1":true,"moved":true,"f2cls":"xb-focus cab-focus"}
+[ALIVE] P2 host card + room code — {"card":true,"code":"P7E3","toggle":"CHALLENGER? P7E3"}
+[ALIVE] P2 QR + link status — {"canvas":true,"darkSamples":4320,"link":"LINK: RECONNECTING 6/6"}
+[ALIVE] P2 join surface (join.html) — {"inputs":3,"btns":["JOIN AS PLAYER 2","CLUB","GARAGE","RACE","PRIZES","RECORDS","PICK YOUR CAR","OPEN LIVE RACE","I'M READY","YOUR LANE 2 CAR","SELECT FOR LANE 2","SELECT FOR LANE 2","SELECT FOR LANE 2","SELECT FOR LANE
+[LOADED-BUT-DEAD] P2 end-to-end handshake (hello->accept->welcome) — join page sent no hello the host could see within ~11s (WS path)
+[LOADED-BUT-DEAD] Standard Run (founder door) — {"stdText":false,"modeBtn":true,"screen":"home","cls":"dev-phone drag-near lowfx xb-big xb-big2 p2-expanded"}
+[ALIVE] Credits via hub button — {"open":true,"play":true}
+[ALIVE] Victory dance egg (finale ENCORE) — finale={"open":"spool-finale","finale":{"open":true,"bubble":true}} dance={"open":"spool-dance","track":{"playing":true}}
+[ALIVE] Credits via post-career ROLL CREDITS — {"open":true,"play":true}
+[LOADED-BUT-DEAD] Cast poster in attract (?attract=1) — {"attract":true,"on":true,"imgs":1,"loaded":1,"beat":"4"}
+[ALIVE] Comic bubbles (staging taunt) — bubble: "🔥 COLD"
+[ALIVE] Gamepad race map (RT in staging) — before={"phase":"tree1","simT":0,"greenAt":0,"pick":"z32","pickName":"Mainframe","rival":"nissanz","rivalName":"Love Letter","dist":402.34,"distLab":"1/4 MILE","rematchRequested":false,"pX":0,"pV":0,"pMph":0,"pGear":0,"pLaunched":false,"pReact":null,"pDoneET":-1,"pTrap":null,"rX":0,"rV":0,"rGear":0,"rMph":0,"rLaunched":false,"rReact":null,"rDoneET":-1,"rTrap":null,"win":null} after={"phase":"tree3","simT":0,"greenAt":0,"pick":"z32","pickName":"Mainframe","rival":"nissanz","rivalName":"Love Letter","dist":402.34,"distLab":"1/4 MILE","rematchRequested":false,"pX":0,"pV":0,"pMph":0,"pGear":0,"pLaunched":false,"pReact":null,"pDoneET":-1,"pTrap":null,"rX":0,"rV":0,"rGear":0,"rMph":0,"rLaunched":false,"rReact":null,"rDoneET":-1,"rTrap":null,"win":null}
+[LOADED-BUT-DEAD] Announcer single-voice (REAL clock) — lines=10 maxSim=2 raceDone=false 0.02s/3.71s 2.58s/2.4s 3.96s/2.32s 4.42s/3s 28.06s/2.08s 28.94s/2.4s 30.35s/3.84s 31.46s/2.4s 34.81s/2.32s 35.2s/3s
+[LOADED-BUT-DEAD] Scale law (v9846, scaleOf order) — {"export":true,"rig":1,"kart":1,"fuel":1,"rigTall":false,"order":false} — full drawn-order proof rides capture-scale-v9846
+
+=== SURVIVAL TABLE ===
+LOADED-BUT-DEAD  xbox.js layer (nav/ring/achievements)
+ALIVE            xbox TV/big-text bar
+ALIVE            xbox TV safe-zone mode (?tv=1)
+ALIVE            xbox gamepad nav (fake pad)
+ALIVE            P2 host card + room code
+ALIVE            P2 QR + link status
+ALIVE            P2 join surface (join.html)
+LOADED-BUT-DEAD  P2 end-to-end handshake (hello->accept->welcome)
+LOADED-BUT-DEAD  Standard Run (founder door)
+ALIVE            Credits via hub button
+ALIVE            Victory dance egg (finale ENCORE)
+ALIVE            Credits via post-career ROLL CREDITS
+LOADED-BUT-DEAD  Cast poster in attract (?attract=1)
+ALIVE            Comic bubbles (staging taunt)
+ALIVE            Gamepad race map (RT in staging)
+LOADED-BUT-DEAD  Announcer single-voice (REAL clock)
+LOADED-BUT-DEAD  Scale law (v9846, scaleOf order)
+
+DEAD/MISSING: 6

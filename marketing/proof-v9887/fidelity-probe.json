@@ -1,0 +1,378 @@
+{
+  "verdicts": {
+    "FIDELITY: dark wheel (nightforge) keeps spoke structure at top end": {
+      "pass": true,
+      "detail": "retention 0.968 (stage3 angStd 17.7 vs parked 18.3)"
+    },
+    "FIDELITY: light wheel (supra) keeps spoke structure at top end": {
+      "pass": true,
+      "detail": "retention 0.746"
+    },
+    "FIDELITY: no blur outside the tire silhouette at speed": {
+      "pass": true,
+      "detail": "ring Δ parked->stage3: supra +2.2 · nightforge +0.8 · phantom -0.0 · nissanz -2.0 · m4 -0.9 · r34 -0.0 · m5g90 -0.3"
+    },
+    "SPOKE-HARMONIC RETENTION (anti-swirl): dark wheel (nightforge) stage-3 frame keeps its own spoke harmonic": {
+      "pass": true,
+      "detail": "retention 0.543 at k*=3 (telemetry stage 3, om 169.1); the retired smear build measured 0.074 on this car under this same check"
+    },
+    "SPOKE-HARMONIC RETENTION (anti-swirl): light wheel (supra) stage-3 frame keeps its own spoke harmonic": {
+      "pass": true,
+      "detail": "retention 0.453 at k*=11; the retired smear build measured 0.350 on this car under this same check"
+    },
+    "SPOKE-HARMONIC RETENTION (anti-swirl): every audit car incl. m5g90 keeps its spoke harmonic at stage 3": {
+      "pass": true,
+      "detail": "min retention 0.453 (gate 0.40; smear control range 0.066-0.350, ghost calibration range 0.470-0.561) — supra k*11 0.453 · nightforge k*3 0.543 · phantom k*4 0.569 · nissanz k*11 0.482 · m4 k*4 0.511 · r34 k*4 0.459 · m5g90 k*15 0.481"
+    },
+    "FIDELITY: ring does not translate under a half turn": {
+      "pass": true,
+      "detail": "supra 0px · nightforge 0px · phantom 0px · nissanz 0px · m4 0px · r34 0px · m5g90 0px"
+    },
+    "STREAKS: telemetry zero at rest": {
+      "pass": true,
+      "detail": "32 pre-race samples, all zero: true"
+    },
+    "STREAKS: length follows v x 13 / 48 at speed": {
+      "pass": true,
+      "detail": "94 samples >40 mph, worst err 0.8%"
+    },
+    "STREAKS: alpha earned by speed": {
+      "pass": true,
+      "detail": "56 samples >80 mph, min alpha 0.126"
+    }
+  },
+  "metrics": {
+    "unit": {
+      "supra": {
+        "R": 105,
+        "parked": {
+          "angStd": 21.43980185580532,
+          "ringMean": 38.3523125810647,
+          "fitOff": [
+            -1.8,
+            9.9
+          ]
+        },
+        "stage3": {
+          "angStd": 15.999874577795852,
+          "ringMean": 40.60027410289669,
+          "fitOff": [
+            -1.8,
+            9.9
+          ]
+        },
+        "retention": 0.746,
+        "kStar": 11,
+        "harmRet3": 0.453,
+        "harmStage3": {
+          "stage": 3,
+          "om": 169.1,
+          "dx": 0,
+          "dy": 0
+        },
+        "harmRetMid": 0.412,
+        "harmStageMid": {
+          "stage": 2,
+          "om": 63.4,
+          "dx": 0,
+          "dy": 0
+        },
+        "harmCenterOff": [
+          0,
+          0
+        ]
+      },
+      "nightforge": {
+        "R": 99,
+        "parked": {
+          "angStd": 18.284171175399806,
+          "ringMean": 27.164714493456238,
+          "fitOff": [
+            -5.8,
+            -9.1
+          ]
+        },
+        "stage3": {
+          "angStd": 17.694527465232166,
+          "ringMean": 28.01437227338841,
+          "fitOff": [
+            -5.8,
+            -9.1
+          ]
+        },
+        "retention": 0.968,
+        "kStar": 3,
+        "harmRet3": 0.543,
+        "harmStage3": {
+          "stage": 3,
+          "om": 169.1,
+          "dx": -7.7,
+          "dy": 14.9
+        },
+        "harmRetMid": 1.065,
+        "harmStageMid": {
+          "stage": 2,
+          "om": 63.4,
+          "dx": -7.7,
+          "dy": 14.9
+        },
+        "harmCenterOff": [
+          -7.7,
+          14.9
+        ]
+      },
+      "phantom": {
+        "R": 90,
+        "parked": {
+          "angStd": 23.110388309978134,
+          "ringMean": 20.148148848198566,
+          "fitOff": [
+            4.9,
+            13.1
+          ]
+        },
+        "stage3": {
+          "angStd": 12.154309423769933,
+          "ringMean": 20.14680271707041,
+          "fitOff": [
+            4.9,
+            13.1
+          ]
+        },
+        "retention": 0.526,
+        "kStar": 4,
+        "harmRet3": 0.569,
+        "harmStage3": {
+          "stage": 3,
+          "om": 169.1,
+          "dx": 0,
+          "dy": 0
+        },
+        "harmRetMid": 0.826,
+        "harmStageMid": {
+          "stage": 2,
+          "om": 63.4,
+          "dx": 0,
+          "dy": 0
+        },
+        "harmCenterOff": [
+          0,
+          0
+        ]
+      },
+      "nissanz": {
+        "R": 96,
+        "parked": {
+          "angStd": 53.135079129241404,
+          "ringMean": 114.75800000000135,
+          "fitOff": [
+            -0.5,
+            -50.5
+          ]
+        },
+        "stage3": {
+          "angStd": 52.90409373895927,
+          "ringMean": 112.79665352260866,
+          "fitOff": [
+            -0.5,
+            -50.5
+          ]
+        },
+        "retention": 0.996,
+        "kStar": 11,
+        "harmRet3": 0.482,
+        "harmStage3": {
+          "stage": 3,
+          "om": 169.1,
+          "dx": 0,
+          "dy": 0
+        },
+        "harmRetMid": 0.43,
+        "harmStageMid": {
+          "stage": 2,
+          "om": 63.4,
+          "dx": 0,
+          "dy": 0
+        },
+        "harmCenterOff": [
+          0,
+          0
+        ]
+      },
+      "m4": {
+        "R": 92,
+        "parked": {
+          "angStd": 62.85523863643374,
+          "ringMean": 110.42148179271666,
+          "fitOff": [
+            -7.2,
+            -45.8
+          ]
+        },
+        "stage3": {
+          "angStd": 61.931149244878966,
+          "ringMean": 109.52220280112039,
+          "fitOff": [
+            -7.2,
+            -45.8
+          ]
+        },
+        "retention": 0.985,
+        "kStar": 4,
+        "harmRet3": 0.511,
+        "harmStage3": {
+          "stage": 3,
+          "om": 169.1,
+          "dx": 0,
+          "dy": 0
+        },
+        "harmRetMid": 0.782,
+        "harmStageMid": {
+          "stage": 2,
+          "om": 63.4,
+          "dx": 0,
+          "dy": 0
+        },
+        "harmCenterOff": [
+          0,
+          0
+        ]
+      },
+      "r34": {
+        "R": 83,
+        "parked": {
+          "angStd": 33.99568400796339,
+          "ringMean": 58.337714876033324,
+          "fitOff": [
+            -7.8,
+            -17.7
+          ]
+        },
+        "stage3": {
+          "angStd": 31.470779132596448,
+          "ringMean": 58.33515909090899,
+          "fitOff": [
+            -7.8,
+            -17.7
+          ]
+        },
+        "retention": 0.926,
+        "kStar": 4,
+        "harmRet3": 0.459,
+        "harmStage3": {
+          "stage": 3,
+          "om": 169.1,
+          "dx": -1,
+          "dy": 16.6
+        },
+        "harmRetMid": 0.738,
+        "harmStageMid": {
+          "stage": 2,
+          "om": 63.4,
+          "dx": -1,
+          "dy": 16.6
+        },
+        "harmCenterOff": [
+          -1,
+          16.6
+        ]
+      },
+      "m5g90": {
+        "R": 93,
+        "parked": {
+          "angStd": 40.27461091424054,
+          "ringMean": 77.87376742888947,
+          "fitOff": [
+            -11.2,
+            -12.7
+          ]
+        },
+        "stage3": {
+          "angStd": 32.93884404736376,
+          "ringMean": 77.6163870607913,
+          "fitOff": [
+            -11.2,
+            -12.7
+          ]
+        },
+        "retention": 0.818,
+        "kStar": 15,
+        "harmRet3": 0.481,
+        "harmStage3": {
+          "stage": 3,
+          "om": 169.1,
+          "dx": 5.9,
+          "dy": 16.8
+        },
+        "harmRetMid": 0.595,
+        "harmStageMid": {
+          "stage": 2,
+          "om": 63.4,
+          "dx": 5.9,
+          "dy": 16.8
+        },
+        "harmCenterOff": [
+          5.9,
+          16.8
+        ]
+      }
+    },
+    "orbit": {
+      "supra": {
+        "shiftPx": [
+          0,
+          0
+        ],
+        "shiftMag": 0
+      },
+      "nightforge": {
+        "shiftPx": [
+          0,
+          0
+        ],
+        "shiftMag": 0
+      },
+      "phantom": {
+        "shiftPx": [
+          0,
+          0
+        ],
+        "shiftMag": 0
+      },
+      "nissanz": {
+        "shiftPx": [
+          0,
+          0
+        ],
+        "shiftMag": 0
+      },
+      "m4": {
+        "shiftPx": [
+          0,
+          0
+        ],
+        "shiftMag": 0
+      },
+      "r34": {
+        "shiftPx": [
+          0,
+          0
+        ],
+        "shiftMag": 0
+      },
+      "m5g90": {
+        "shiftPx": [
+          0,
+          0
+        ],
+        "shiftMag": 0
+      }
+    },
+    "streakSamples": 151,
+    "darkSeqCaptured": {
+      "crawl": true,
+      "mid": true,
+      "top": true
+    }
+  }
+}
