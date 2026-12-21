@@ -75,3 +75,12 @@ Frames eyeballed (real captures): `frame-launch-slip.png` (launch, both lanes, K
 - `index.html` — racer state fields, `drvInit`/`stepDrivetrain`/`closeDrvEv`, shadow stepping in `stepRacer`, qualified-event opening in `doShift` + launch, shift-quality record, the mechanical-verdict clause in `finish()`, racing-phase readers preferring the state's tire, `pDrv`/`rDrv` in `__spoolP2.state()`.
 - `diag/test-v9837.js` — +27 checks (incl. probe-record checks reading `proof-v9888/drivetrain-probe.json`).
 - Cache busts: `spoolclub-v9888`; `physics.js?v=9888`, `wheels.js?v=9888` across `index.html` / `sw.js` / `join.html`.
+
+## Ship log — LIVE BYTE-VERIFIED
+
+Feature commit `c7ea70d7` pushed to `origin/master` and `origin/v9845-characters`. After the Pages lag (7 polls), **www.spoolclubcars.com** serves byte-identical files, md5 4/4:
+
+- `index.html` — `34f429dd347b38c38fdc8c4030b7f4b2`
+- `sw.js` — `5cbf9c61858ae1ce4d29a0c73b9cc2e1` (CACHE `spoolclub-v9888`)
+- `wheels.js` — `d8bf1e99ac85be3aea8d3b5919a13f4a`
+- `physics.js` — `8376465907aa7affb22727729a350f81`
