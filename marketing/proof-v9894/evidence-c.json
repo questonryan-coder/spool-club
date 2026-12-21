@@ -1,0 +1,83 @@
+[
+ {
+  "tag": "poptext",
+  "pop": "POT +2 — ▲ BANK IT · ▼ RUN IT"
+ },
+ {
+  "tag": "popshot",
+  "state": {
+   "gear": 2,
+   "pot": 2,
+   "dec": true
+  }
+ },
+ {
+  "tag": "decision",
+  "dir": "up",
+  "ok": true,
+  "after": {
+   "pot": 0,
+   "bank": 2,
+   "prem": false
+  }
+ },
+ {
+  "tag": "A-launch",
+  "fired": {
+   "needle": 54
+  },
+  "aligned": false,
+  "pot": 0,
+  "phase": "racing",
+  "runit": {
+   "pot": 0,
+   "streak": 0,
+   "mul": 1,
+   "riding": false
+  }
+ },
+ {
+  "tag": "A-slip",
+  "combo": "SHIFT COMBO — 2 banked + 7 rode it home = +9 coins. NEW BEST ET in the Fried Egg: 11.80s NEW BEST TRAP SPEED: 128 mph CLUB CUP +10 pts — you"
+ },
+ {
+  "tag": "B-earn",
+  "cycle": 1,
+  "race": 1,
+  "aligned": false,
+  "fired": {
+   "needle": 56
+  },
+  "offered": true
+ },
+ {
+  "tag": "B-ride",
+  "cycle": 1,
+  "launch": {
+   "fired": {
+    "needle": 58
+   },
+   "aligned": false,
+   "pot": 0,
+   "phase": "racing",
+   "runit": {
+    "pot": 4,
+    "streak": 1,
+    "mul": 1,
+    "riding": true
+   }
+  },
+  "ladder": "STREAK LADDER — win 2 in the run: +6 joins the pot. 10 coins riding. Bank it below, or run it into a quicker car. ELITE! Fried Egg now has 3 drag wins — dialed "
+ },
+ {
+  "tag": "B-banked",
+  "cycle": 1,
+  "coinsBefore": 10008,
+  "coinsAfter": 10027,
+  "panelText": "BANKED +10 — the pot is yours. The ladder starts cold on the next win."
+ },
+ {
+  "tag": "B-result",
+  "banked": true
+ }
+]

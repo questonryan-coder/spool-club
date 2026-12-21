@@ -1,0 +1,322 @@
+[
+ {
+  "tag": "setup",
+  "pick": "p996",
+  "pickName": "Fried Egg",
+  "rival": "vector",
+  "rivalName": "Cockpit"
+ },
+ {
+  "tag": "S1-launch",
+  "att": 1,
+  "aligned": true,
+  "pot": 1,
+  "phase": "racing"
+ },
+ {
+  "tag": "shot",
+  "file": "streak-building-portrait.png",
+  "state": {
+   "gear": 2,
+   "streak": 2,
+   "pot": 4,
+   "bank": 0,
+   "prem": false,
+   "dec": true,
+   "aligned": true
+  }
+ },
+ {
+  "tag": "S1-slip",
+  "hasComboLine": true,
+  "hasLaunchLink": true,
+  "slip": "YOU WIN by 1.00s (11.8 car lengths) over the Cockpit. +6 coins! Ladder rung 1 of 7 — next rival is a quicker car.🎰 SHIFT COMBO — launch link · 12 rode it home = +12 coins. NEW BEST ET in the Fried Egg: 11.49s NEW BEST TRAP SPEED: 128 mph CLUB CUP +10 pts — your week: 10 pts vs the club ghosts. Track 113°F · Wind +7.9 mph tail · DA 429 ft · Lane grip 0.997/0.987 · small effect — skill wins✨ Perfect launch revs · Reaction 0.632s · rival 0.632s · 6 gearsPERFECT-SHIFT COMBO ×5 — best ×5. Raced in 🏁 NEON BRACKET — vote in the Theme Garage if it felt right. Rivalry vs Cockpit: 1W – 0LCOCKPIT · THE"
+ },
+ {
+  "tag": "setup",
+  "pick": "p996",
+  "pickName": "Fried Egg",
+  "rival": "vector",
+  "rivalName": "Cockpit"
+ },
+ {
+  "tag": "S2-launch-portrait",
+  "aligned": false,
+  "pot": 1,
+  "phase": "racing"
+ },
+ {
+  "tag": "visibility",
+  "vh": 915,
+  "decBar": {
+   "top": 0,
+   "bottom": 0,
+   "height": 0,
+   "display": "none",
+   "visibility": "visible",
+   "text": "▲ BANK IT · +2 SAFE▼ RUN IT · +1 / PERFECT"
+  },
+  "meter": null,
+  "msg": {
+   "top": 0,
+   "bottom": 0,
+   "height": 0,
+   "display": "none",
+   "visibility": "visible",
+   "text": "✨ PERFECT SHIFT ×2 STREAK — it surges"
+  },
+  "bank": {
+   "top": 0,
+   "bottom": 0,
+   "height": 0,
+   "display": "inline-block",
+   "visibility": "visible",
+   "text": "▲ BANK IT · +2 SAFE"
+  },
+  "run": {
+   "top": 0,
+   "bottom": 0,
+   "height": 0,
+   "display": "inline-block",
+   "visibility": "visible",
+   "text": "▼ RUN IT · +1 / PERFECT"
+  }
+ },
+ {
+  "tag": "shot",
+  "file": "decision-moment-portrait.png",
+  "state": {
+   "gear": 2,
+   "streak": 2,
+   "pot": 2,
+   "bank": 0,
+   "prem": false,
+   "dec": true,
+   "aligned": false
+  }
+ },
+ {
+  "tag": "decision",
+  "dir": "up",
+  "ok": true,
+  "after": {
+   "pot": 0,
+   "bank": 2,
+   "prem": false,
+   "dec": false
+  }
+ },
+ {
+  "tag": "S2-slip-portrait",
+  "decided": "up",
+  "comboLine": "SHIFT COMBO — 2 banked + 7 rode it home = +9 coins. CLUB CUP +10 pts — your week: 20 pts vs the club ghosts. Track 113°F ",
+  "slip": "PHOTO FINISH! YOU WIN by 0.13s (1.6 car lengths) over the Cockpit. Ladder rung 2 of 7 — next rival is a quicker car.🎰 SHIFT COMBO — 2 banked + 7 rode it home = +9 coins. CLUB CUP +10 pts — your week: 20 pts vs the club ghosts. Track 113°F · Wind +7.9 mph tail · DA 429 ft · Lane grip 0.997/0.987 · small effect — skill wins😴 Slept on the tree — auto-launch (revs were bogged, reaction was not) · Reaction 1.335s · rival 0.430s · 6 gearsWIN STREAK ×2 Best ×2.PERFECT-SHIFT COMBO ×5 — best ×5. Raced "
+ },
+ {
+  "tag": "setup",
+  "pick": "p996",
+  "pickName": "Fried Egg",
+  "rival": "vector",
+  "rivalName": "Cockpit"
+ },
+ {
+  "tag": "S2-launch-landscape",
+  "aligned": false,
+  "pot": 1,
+  "phase": "racing"
+ },
+ {
+  "tag": "visibility",
+  "vh": 412,
+  "decBar": {
+   "top": 0,
+   "bottom": 0,
+   "height": 0,
+   "display": "none",
+   "visibility": "visible",
+   "text": "▲ BANK IT · +2 SAFE▼ RUN IT · +1 / PERFECT"
+  },
+  "meter": null,
+  "msg": {
+   "top": 0,
+   "bottom": 0,
+   "height": 0,
+   "display": "none",
+   "visibility": "visible",
+   "text": " PERFECT SHIFT ×2 STREAK — it surges"
+  },
+  "bank": {
+   "top": 0,
+   "bottom": 0,
+   "height": 0,
+   "display": "inline-block",
+   "visibility": "visible",
+   "text": "▲ BANK IT · +2 SAFE"
+  },
+  "run": {
+   "top": 0,
+   "bottom": 0,
+   "height": 0,
+   "display": "inline-block",
+   "visibility": "visible",
+   "text": "▼ RUN IT · +1 / PERFECT"
+  }
+ },
+ {
+  "tag": "shot",
+  "file": "decision-moment-landscape.png",
+  "state": {
+   "gear": 2,
+   "streak": 2,
+   "pot": 2,
+   "bank": 0,
+   "prem": false,
+   "dec": true,
+   "aligned": false
+  }
+ },
+ {
+  "tag": "decision",
+  "dir": "up",
+  "ok": true,
+  "after": {
+   "pot": 0,
+   "bank": 2,
+   "prem": false,
+   "dec": false
+  }
+ },
+ {
+  "tag": "S2-slip-landscape",
+  "decided": "up",
+  "comboLine": "SHIFT COMBO — 2 banked + 7 rode it home = +9 coins. ELITE! Fried Egg now has 3 drag wins — dialed in for good: quicker 0–60, +5% garage value. CLUB CUP +10 pts ",
+  "slip": "PHOTO FINISH! YOU WIN by 0.12s (1.4 car lengths) over the Cockpit. Ladder rung 3 of 7 — next rival is a quicker car.🎰 SHIFT COMBO — 2 banked + 7 rode it home = +9 coins. ELITE! Fried Egg now has 3 drag wins — dialed in for good: quicker 0–60, +5% garage value. CLUB CUP +10 pts — your week: 30 pts vs the club ghosts. Track 113°F · Wind +7.9 mph tail · DA 429 ft · Lane grip 0.997/0.987 · small effect — skill wins😴 Slept on the tree — auto-launch (revs were bogged, reaction was not) · Reaction 1."
+ },
+ {
+  "tag": "setup",
+  "pick": "p996",
+  "pickName": "Fried Egg",
+  "rival": "vector",
+  "rivalName": "Cockpit"
+ },
+ {
+  "tag": "S3-launch",
+  "aligned": false,
+  "pot": 0,
+  "phase": "racing"
+ },
+ {
+  "tag": "decision",
+  "dir": "down",
+  "ok": true,
+  "after": {
+   "pot": 2,
+   "bank": 0,
+   "prem": true,
+   "dec": false
+  }
+ },
+ {
+  "tag": "miss-landed",
+  "lost": 2,
+  "pot": 0,
+  "gear": 3
+ },
+ {
+  "tag": "S3-slip",
+  "decided": "down",
+  "missed": true,
+  "potDied": false,
+  "slip": "OUTRUN. The Storm Wagon takes it by 1.03s (12.5 car lengths). Lost it on the light — 1.357 vs .293. Run it back.Lost on the holeshot — your ET was quicker, but the rival's reaction beat you off the line. Total time (R/T + ET) decides it. SHIFT COMBO — 2 rode it home = +2 coins. Track 113°F · Wind +7.9 mph tail · DA 429 ft · Lane grip 0.997/0.987 · small effect — skill wins😴 Slept on the tree — auto-launch (revs were bogged, reaction was not) · Reaction 1.357s · rival 0.293s · 6 gears Raced in \ud83c"
+ },
+ {
+  "tag": "setup",
+  "pick": "p996",
+  "pickName": "Fried Egg",
+  "rival": "vector",
+  "rivalName": "Cockpit"
+ },
+ {
+  "tag": "S4-launch",
+  "aligned": false,
+  "pot": 0,
+  "phase": "racing"
+ },
+ {
+  "tag": "S4-slip",
+  "launchLinkAbsent": true,
+  "slip": "YOU WIN by 1.05s (12.4 car lengths) over the Cockpit. Ladder rung 4 of 7 — next rival is a quicker car.🎰 SHIFT COMBO — 9 rode it home = +9 coins. Elite win — 4 career drag wins in this car. NEW BEST TRAP SPEED: 129 mph CLUB CUP +10 pts — your week: 40 pts vs the club ghosts. Track 113°F · Wind +7.9 mph tail · DA 429 ft · Lane grip 0.997/0.987 · small effect — skill wins🐢 Bogged the launch · Reaction 0.150s · rival 0.493s · 6 gearsPERFECT-SHIFT COMBO ×5 — best ×5. Raced in 🏁 NEON BRACKET — vot"
+ },
+ {
+  "tag": "setup",
+  "pick": "p996",
+  "pickName": "Fried Egg",
+  "rival": "vector",
+  "rivalName": "Cockpit"
+ },
+ {
+  "tag": "S5-race1",
+  "attempt": 1,
+  "race": 1,
+  "aligned": false,
+  "offered": false
+ },
+ {
+  "tag": "S5-race1",
+  "attempt": 1,
+  "race": 2,
+  "aligned": false,
+  "offered": true
+ },
+ {
+  "tag": "S5-race2-launch",
+  "aligned": false,
+  "riding": true,
+  "pot": 4,
+  "streak": 1
+ },
+ {
+  "tag": "S5-race2-slip",
+  "ladderLine": "STREAK LADDER BURNED — the un-banked +4 died with that run. That is the price of running it. NEW BEST ET in the Fried Egg: 11.48s Track 113°F ",
+  "bankBtn": null
+ },
+ {
+  "tag": "S5-race2-not-won",
+  "burned": true
+ },
+ {
+  "tag": "S5-race1",
+  "attempt": 2,
+  "race": 1,
+  "aligned": false,
+  "offered": false
+ },
+ {
+  "tag": "S5-race1",
+  "attempt": 2,
+  "race": 2,
+  "aligned": false,
+  "offered": true
+ },
+ {
+  "tag": "S5-race2-launch",
+  "aligned": false,
+  "riding": true,
+  "pot": 4,
+  "streak": 1
+ },
+ {
+  "tag": "S5-race2-slip",
+  "ladderLine": "STREAK LADDER BURNED — the un-banked +4 died with that run. That is the price of running it. Track 113°F ",
+  "bankBtn": null
+ },
+ {
+  "tag": "S5-race2-not-won",
+  "burned": true
+ },
+ {
+  "tag": "S5-result",
+  "banked": false,
+  "burned": true
+ }
+]
