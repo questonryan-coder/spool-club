@@ -3049,9 +3049,16 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     a3:(phase==="greenwait"||run),
     grn:greenAt>0, red:(phase==="foul") };
   }
+  var TREE_GAP_M=3.5; /* v9893 (owner Dec 21: "Give K and the tree a slight
+     gap"): the tree's anchor shifts TREE_GAP_M metres down-track of the
+     line — position only; bible size, K's post and K's scale untouched.
+     At the portrait staging frame this is ~21 px: the full housing clears
+     K's silhouette (her staging poses reach ~15 px past the old tree
+     centre; the fixture is 24 px wide), and the gap reads as natural
+     spacing at the line, not a hole. Landscape feel unchanged. */
   function drawTree(g,W,H,midY,ppmF,ctx){
    var B=PHYS.SCALE_BIBLE.world, th=B.treeH*ppmF, tw=B.treeW*ppmF;
-   var tx=ctx.worldX(0), baseY=midY+th*0.05, topY=baseY-th, st=treeBulbs();
+   var tx=ctx.worldX(0)+TREE_GAP_M*ctx.gapScale, baseY=midY+th*0.05, topY=baseY-th, st=treeBulbs();
    var litN=(st.s1?0.3:0)+(st.s2?0.3:0)+(st.a1?0.5:0)+(st.a2?0.5:0)+(st.a3?0.5:0)+(st.grn?1:0)+(st.red?0.8:0);
    g.fillStyle="rgba(0,0,0,.38)"; g.beginPath(); g.ellipse(tx,baseY+1.5,Math.max(3,tw*0.62),Math.max(1.2,th*0.016),0,0,6.2832); g.fill();
    if(litN>0){ var scol=st.grn?"55,214,122":(st.red?"229,72,77":"245,166,35"), sp=g.createRadialGradient(tx,baseY,1,tx,baseY,tw*2.3);
@@ -3104,7 +3111,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    bulb(tx,topY+th*0.41,st.a3,"#f5a623");
    bulb(tx,topY+th*0.51,st.grn,"#37d67a");
    bulb(tx,topY+th*0.60,st.red,"#e5484d");
-   window.__treeGeom={x:+tx.toFixed(1),topY:+topY.toFixed(1),baseY:+baseY.toFixed(1),hPx:+th.toFixed(2),wPx:+tw.toFixed(2),ppmF:+ppmF.toFixed(2),bulbs:st};
+   window.__treeGeom={x:+tx.toFixed(1),anchorM:TREE_GAP_M,topY:+topY.toFixed(1),baseY:+baseY.toFixed(1),hPx:+th.toFixed(2),wPx:+tw.toFixed(2),ppmF:+ppmF.toFixed(2),bulbs:st};
   }
   function drawK(g,W,H,midY,ppmF,ctx){
    if(!SOUL||!ctx) return;
