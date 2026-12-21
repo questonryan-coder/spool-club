@@ -505,10 +505,118 @@ function driveStep(st,inp,dt){
  st.t+=dt;
  return st;
 }
+/* ===== v9889 MECHANICAL TRUTH phase 4: POWERTRAIN SIGNATURES =====
+   One signature state per car, stepped from the SAME measured numbers
+   the drivetrain state (phase 3) already publishes — never scripted
+   alongside it. Classification uses machineProfile's own regex tests on
+   the car's own engine string (turbo / supercharg|blower / electric|
+   motor|thruster), so there is exactly one taxonomy in the building.
+   Precedence: maglev (no signatures, exact zeros) > thruster (the
+   Orbital Roadster's cold-gas burst + barrel roll) > turbo (spool with
+   lag, surge, lift/shift flutter) > blower (boost is a direct function
+   of RPM — no lag, no flutter; the two families never share an effect)
+   > pure EV (instant torque: boost theatre would be a lie) > none
+   (jets / plasma / NA — no boost state at all).
+   Header flames exist ONLY on the fuel class (topfuel) and only where
+   the state produces them: the launch hit, a limiter bounce (pulsed by
+   the bounce's own rpmLim reading), and the post-stripe overrun.
+   Parachutes are carried by trap-speed class, NHRA-style: an in-game
+   quarter trap >= 150 mph carries chutes, >= 200 carries two — except
+   the classes that never pack them (hover flies, boats are water,
+   trains are rail). Deployment is stepped from the coast state. */
+function sigNew(car,o){
+ o=o||{};
+ var cls=clsOf(car), eng=String((car&&car.engine)||'').toLowerCase();
+ var maglev=!!(car&&car.id==='maglevneedle');
+ var thruster=!!(car&&car.thruster);
+ var turbo=/turbo/.test(eng), blown=/supercharg|blower/.test(eng), ev=!!(car&&(car.thruster||/electric|motor|thruster/.test(eng)));
+ var fam=maglev?'maglev':(thruster?'thruster':(turbo?'turbo':(blown?'blower':(ev?'ev':'none'))));
+ var trap=+o.trapMph||0;
+ var chutes=0; if(!maglev&&trap>=150&&cls!=='hover'&&cls!=='boat'&&cls!=='train') chutes=trap>=200?2:1;
+ return {
+  id:car?car.id:'', fam:fam, cls:cls, fuel:cls==='topfuel', thruster:thruster, maglev:maglev,
+  trap:trap, chutes:chutes, chuteDiam:chutes?(trap>=250?3.0:(trap>=200?2.7:2.4)):0,
+  t:0, boost:0, boostEff:0, surge:0, flutter:0, flutterPulse:0, _flutT:0, _flutAmp:0, _prevDem:null, _surgeEnv:0,
+  flame:0,
+  nos:(maglev?'none':'armed'), purgeT:0, nosFlow:0, _nosOff:0,
+  chute:'packed', chuteT:0, chuteOpen:0, deployV:0,
+  roll:{active:false,done:false,t:0,dur:0.9,p:0,e:0,flip:1,k:0,angle:0}
+ };
+}
+function sigStep(st,inp,dt){
+ if(!st||!(dt>0)) return st;
+ st.t+=dt;
+ if(st.maglev) return st; /* exact zeros forever: no boost, no flame, no bottle, no chutes, no roll */
+ var dem=inp.demand01==null?0:Math.max(0,Math.min(1.2,inp.demand01));
+ var tach=inp.tach==null?0:inp.tach, v=inp.v||0;
+ /* --- boost families --- */
+ if(st.fam==='turbo'){
+  var target=dem*_dc01((tach-0.22)/0.5); /* spool needs revs: below ~a fifth of the band there is nothing to spool */
+  if(st._flutT>0){ st._flutT-=dt; target=0; var _fe=Math.max(0,st._flutT/0.5); st.flutter=st._flutAmp*_fe; st.flutterPulse=st.flutter*(0.5+0.5*Math.sin(2*Math.PI*11*(0.5-st._flutT))); }
+  else { st.flutter=0; st.flutterPulse=0; }
+  var liftEdge=st._prevDem!=null&&st._prevDem>0.6&&dem<0.25;
+  if(st._flutT<=0&&st.boost>0.55&&(inp.shifted||liftEdge)){ st._flutT=0.5; st._flutAmp=st.boost; } /* compressor flutter: the pressure has nowhere to go on a lift or a shift — turbo only, boost-gated */
+  var tau=st._flutT>0?0.05:((target>st.boost)?0.45:0.18); /* spool lag up, quicker shed down */
+  st.boost+=(target-st.boost)*(1-Math.exp(-dt/tau)); if(st.boost<0)st.boost=0;
+  var ceil89=_dc01((tach-0.05)/0.5); /* the compressor's stable ceiling at this shaft speed: ask for more than the wheel can stably give at low revs and it surges — the gap IS the surge drive */
+  var surgeDrive=(tach<0.6&&st._flutT<=0)?_dc01((dem-ceil89)/0.5):0;
+  st._surgeEnv+=(surgeDrive-st._surgeEnv)*(1-Math.exp(-dt/(surgeDrive>st._surgeEnv?0.3:0.25)));
+  st.surge=st._surgeEnv;
+  st.boostEff=Math.max(0,Math.min(1.15,st.boost+st._surgeEnv*0.06*Math.sin(2*Math.PI*6.5*st.t)));
+ } else if(st.fam==='blower'){
+  var bt=dem*_dc01((tach-0.12)/0.45); /* belt-driven: boost IS rpm, the step IS the response — no lag term exists to share with the turbo */
+  st.boost+=(bt-st.boost)*(1-Math.exp(-dt/0.03)); if(st.boost<0)st.boost=0;
+  st.boostEff=st.boost; st.surge=0; st.flutter=0; st.flutterPulse=0;
+ } else { st.boost=0; st.boostEff=0; st.surge=0; st.flutter=0; st.flutterPulse=0; }
+ st._prevDem=dem;
+ /* --- nitrous: armed -> purging -> purged -> hit -> spent (thruster: the burst states) --- */
+ st.nosFlow=inp.flow||0;
+ if(st.thruster){
+  if(inp.burstActive&&st.nos==='armed') st.nos='firing';
+  else if(!inp.burstActive&&st.nos==='firing') st.nos='spent';
+ } else {
+  if(inp.purgeEvt&&st.nos==='armed'){ st.nos='purging'; st.purgeT=0.55; }
+  if(st.nos==='purging'){ st.purgeT-=dt; if(st.purgeT<=0){ st.purgeT=0; st.nos='purged'; } }
+  if(st.nosFlow>0.03&&(st.nos==='armed'||st.nos==='purged'||st.nos==='purging')){ st.nos='hit'; st.purgeT=0; st._nosOff=0; }
+  else if(st.nos==='hit'){ if(st.nosFlow<=0.03){ st._nosOff+=dt; if(st._nosOff>0.1) st.nos='spent'; } else st._nosOff=0; }
+ }
+ /* --- header flames: fuel class only, state conditions only --- */
+ if(st.fuel){
+  var ft=0;
+  if(!inp.coast&&(inp.tL||0)>=0&&(inp.tL||0)<0.6&&dem>0.7) ft=1; /* the launch hit */
+  if(inp.limiter){ var _ld=inp.limDepth||0.05, _ln=_dc01(((inp.rpmLim==null?1:inp.rpmLim)-(1-_ld))/_ld); ft=Math.max(ft,0.45+0.55*_ln); } /* pulsed by the bounce's own reading */
+  if(inp.coast&&(inp.coastT||0)<0.9&&v>15) ft=Math.max(ft,0.85*(1-(inp.coastT||0)/0.9)); /* overrun, first breath past the stripe */
+  st.flame+=(ft-st.flame)*(1-Math.exp(-dt/(ft>st.flame?0.03:0.09))); if(st.flame<0.001)st.flame=0;
+ } else st.flame=0;
+ /* --- parachutes: stepped from the coast state, sequence is earned --- */
+ if(st.chutes>0&&inp.coast){
+  var ct=inp.coastT||0;
+  if(st.chute==='packed'&&ct>=0.12){ st.chute='pilot'; st.chuteT=0; st.deployV=Math.max(20,v); }
+  else if(st.chute==='pilot'){ st.chuteT+=dt; st.chuteOpen=0.12*Math.min(1,st.chuteT/0.3); if(st.chuteT>=0.3){ st.chute='blossom'; st.chuteT=0; } }
+  else if(st.chute==='blossom'){ st.chuteT+=dt; st.chuteOpen=0.12+0.88*Math.min(1,st.chuteT/0.7); if(st.chuteT>=0.7){ st.chute='full'; st.chuteOpen=1; st.chuteT=0; } }
+  else if(st.chute==='full'){ st.chuteOpen=1; if(v<3.6){ st.chute='slack'; st.chuteT=0; } }
+  else if(st.chute==='slack'){ st.chuteOpen+=(0.12-st.chuteOpen)*(1-Math.exp(-dt/0.4)); }
+ }
+ /* --- the Orbital Roadster barrel roll: the burst IS the roll --- */
+ if(st.thruster){
+  var R=st.roll;
+  if(!R.active&&!R.done&&inp.burstActive){
+   if(inp.burstClean){ R.active=true; R.t=0; R.dur=Math.max(0.3,inp.burstDur||0.9); }
+   else R.done=true; /* a mistimed burst spends the one shot — the card's promise: no roll */
+  }
+  if(R.active){
+   R.t+=dt; var rp=R.t/R.dur; if(rp>=1){ rp=1; R.active=false; R.done=true; }
+   R.p=rp; R.e=rp-0.22*Math.sin(rp*2*Math.PI)/(2*Math.PI); /* near-constant angular velocity, soft kick + catch (the v187 profile, now state-owned) */
+   var fl=Math.cos(R.e*2*Math.PI); R.flip=Math.abs(fl)<0.02?(fl<0?-0.02:0.02):fl;
+   R.k=Math.sin(rp*Math.PI); R.angle=R.e*2*Math.PI;
+  }
+ }
+ return st;
+}
 var api={version:131,PHYS_VERSION:PHYS_VERSION,CLASS:CLASS,clsOf:clsOf,profile:profile,
  SCALE_BIBLE:SCALE_BIBLE,scaleOf:scaleOf,machineProfile:machineProfile,powerband:powerband,gearAt:gearAt,GEAR_EXP:GEAR_EXP,gearCeilings:gearCeilings,quarterTrap:quarterTrap,accelAt:accelAt,
  boostFactor:boostFactor,tireMu:tireMu,heatFactor:heatFactor,tireState:tireState,simTo:simTo,solveA0:solveA0,machine:machine,legacyET:legacyET,STEP:1/240,
- shakeBand:shakeBand,driveNew:driveNew,driveStep:driveStep};
+ shakeBand:shakeBand,driveNew:driveNew,driveStep:driveStep,sigNew:sigNew,sigStep:sigStep};
 if(typeof module!=="undefined"&&module.exports) module.exports=api;
 root.__spoolPhys=api;
 })(typeof window!=="undefined"?window:globalThis);

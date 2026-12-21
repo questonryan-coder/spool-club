@@ -1706,7 +1706,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
 </div>
 <script src="logo.js?v=9874"></script>
 <script src="cars.js?v=9880"></script>
-<script src="physics.js?v=9888"></script><script src="wheels.js?v=9888"></script><script src="consequences.js?v=9864"></script><script src="story/drivers-data.js?v=9865"></script><script src="soul.js?v=9872"></script>
+<script src="physics.js?v=9889"></script><script src="wheels.js?v=9888"></script><script src="consequences.js?v=9864"></script><script src="story/drivers-data.js?v=9865"></script><script src="soul.js?v=9872"></script>
 <script src="tracksfx.js?v=9866"></script><script src="hazardfx.js?v=9857"></script><script src="juice.js?v=9858"></script>
 <script src="arcade.js?v=9840"></script>
 <script>
@@ -2899,7 +2899,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   }
   var greenAt=0, raceStart=0, lastT=0, sweepStart=0, simT=0, sweepSim=-1;
   var P=null, R=null, G=null; // player, rival, ghost racers
-  function newRacer(A0,top,reactS,prof){ return {A0:A0,cap:top*0.44704,prof:prof||PHYS.CLASS.car,skill:1,topF:1,fd:0,x:0,v:0,a:0,react:reactS,launched:false,sp:{},spM:{},dragF:1,dragTill:0,penF:1,penTill:0,boostF:1,boostStart:-9,boostTill:0,curGear:0,gearsCount:0,doneAbs:-1,doneET:-1,xAtLoss:-1,stumbles:[],drv:null,drvOn:false,_drvEv:null,_penQual:false,_dragQual:false,_launchF:1,_holdFrac:null,_shV:0,_shX:0,_shET:-1}; } /* v9884: a = the sim's realized signed acceleration (stepRacer dv/dt), the body model's decel/dive input */ /* v9888: drv = the drivetrain state; _sh* = the counterfactual shadow (stepDrivetrain) */
+  function newRacer(A0,top,reactS,prof){ return {A0:A0,cap:top*0.44704,prof:prof||PHYS.CLASS.car,skill:1,topF:1,fd:0,x:0,v:0,a:0,react:reactS,launched:false,sp:{},spM:{},dragF:1,dragTill:0,penF:1,penTill:0,boostF:1,boostStart:-9,boostTill:0,curGear:0,gearsCount:0,doneAbs:-1,doneET:-1,xAtLoss:-1,stumbles:[],drv:null,drvOn:false,_drvEv:null,_penQual:false,_dragQual:false,_launchF:1,_holdFrac:null,_shV:0,_shX:0,_shET:-1,sig:null,sigOn:false,_burstClean:false,_purgeEvt:false}; } /* v9884: a = the sim's realized signed acceleration (stepRacer dv/dt), the body model's decel/dive input */ /* v9888: drv = the drivetrain state; _sh* = the counterfactual shadow (stepDrivetrain) */
   /* ===== v9864 CONSEQUENCES (consequences.js holds the pure model) =====
      Damage with a memory: per-car contact force for the EVENT (the
      bracket day), persisted; PRISTINE -> SCRAPED -> BENT. BENT bends
@@ -4367,7 +4367,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
       if(isYou&&cvShiftFlame>0&&tsec-cvShiftFlame<0.30)squat+=1.4*Math.sin((tsec-cvShiftFlame)/0.30*Math.PI);
       if(phase==="burnout"||phase.indexOf("tree")===0||phase==="greenwait")jit+=Math.sin(tsec*92)*0.65; }
      var rollLift=0,rollFlip=1,rollK=0;
-     if(isYou&&!isGhost&&car.thruster&&!REDUCED&&(phase==="racing"||phase==="done")){var _rp=(simT-cvRollStart)/.92;if(_rp>=0&&_rp<1){var _re=_rp-.22*Math.sin(_rp*Math.PI*2)/(Math.PI*2);rollFlip=Math.cos(_re*Math.PI*2);if(Math.abs(rollFlip)<.02)rollFlip=rollFlip<0?-.02:.02;rollK=Math.sin(_rp*Math.PI);rollLift=rollK*rollK*(h*.95+20);squat*=1-rollK;jit*=1-rollK;}}
+     if(isYou&&!isGhost&&car.thruster&&!REDUCED&&(phase==="racing"||phase==="done")){var _rs89=(P&&P.sig&&P.sig.thruster)?P.sig.roll:null;var _rp=(_rs89&&(_rs89.active||_rs89.p>0))?_rs89.p:(simT-cvRollStart)/.92;if(_rp>=0&&_rp<1){var _re=_rp-.22*Math.sin(_rp*Math.PI*2)/(Math.PI*2);rollFlip=Math.cos(_re*Math.PI*2);if(Math.abs(rollFlip)<.02)rollFlip=rollFlip<0?-.02:.02;rollK=Math.sin(_rp*Math.PI);rollLift=rollK*rollK*(h*.95+20);squat*=1-rollK;jit*=1-rollK;}} /* v9889: progress reads the signature state (burst-window duration, state-latched); the cvRollStart clock remains only as the fail-safe if the layer retired */
      g.save();g.globalAlpha=alpha;
      if(isYou&&typeof hasMonster==="function"&&hasMonster(car)){var _ug=g.createRadialGradient(cx,baseY+3,4,cx,baseY+3,w*.55);_ug.addColorStop(0,"rgba(255,150,60,.50)");_ug.addColorStop(1,"rgba(255,110,40,0)");g.fillStyle=_ug;g.beginPath();g.ellipse(cx,baseY+3,w*.55,10,0,0,7);g.fill();}
      g.fillStyle="rgba(5,6,8,"+(.80-.34*rollK)+")";g.beginPath();g.ellipse(cx+w*.05,baseY+4 /* v8997 deep #050608 contact shadow, grounded */,w*.42*(1-.38*rollK),7-2*rollK,0,0,7);g.fill();g.fillStyle="rgba(0,0,0,.55)";g.fillRect(cx-w*.30,baseY+1,w*.74,3); /* v4293 contact grounding clear of flame base */
@@ -4476,8 +4476,34 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      var _k=_fx?_fx.exhaust:(0.34+1.55*Math.max(0,1-_age/1.1)); /* fallback if the model is absent: launch decay only, no constant lick */
      if(isYou)window.__fxYou=_fx; else window.__fxRiv=_fx;
      var _cm=(isYou?pick:rival); if(_cm&&(_cm.monster||_cm.thruster))_k*=1.28;
+     var _sg89=isYou?(P&&P.sig):(R&&R.sig); /* v9889: the signature state testifies at the tip — fuel-car header flame (launch hit / limiter pulse / overrun, anchored at the car's own EXH_TIP zoomies by _tipXY inside _exhaust) and turbo flutter pops on the lift/shift that caused them. Nothing here invents: both terms are zero unless the state measured them. */
+     if(_sg89){ if(_sg89.fuel&&_sg89.flame>0)_k=Math.max(_k,_sg89.flame*1.35); if(_sg89.flutterPulse>0)_k=Math.max(_k,0.35+0.65*_sg89.flutterPulse); }
      if(phase==="done")_k=Math.min(_k,0.5);
      return _k;}
+    function _drawChute89(car,sig,cx,baseY,w,h){ /* v9889 PARACHUTES: drawn from the signature state alone (packed cars show nothing — the state is 'packed' until the coast earns the sequence). The canopy inherits the car's OWN display scale (ppm from its display length), so a 3.0 m canopy is 3.0 m next to the car that carries it, at every angle of the shutdown. */
+     if(!sig||!sig.chutes||sig.chuteOpen<=0.01||!sig.deployV||!PHYS.scaleOf)return;
+     var nd=(car.sideArt||(typeof NOSE_RIGHT!=="undefined"&&NOSE_RIGHT[car.id]))?1:-1;
+     var ppm=w/((PHYS.scaleOf(car).disp||4.6)*4.6);
+     var sizeK=sig.chute==="pilot"?0.18:sig.chuteOpen;
+     var D=sig.chuteDiam*ppm*sizeK; if(D<3)return;
+     var trailM=sig.chute==="pilot"?(0.4+3.4*Math.min(1,(sig.chuteT||0)/0.3)):(sig.chute==="slack"?3.2:3.8);
+     var fall=sig.chute==="slack"?Math.max(0,1-sig.chuteOpen/0.5):0;
+     var ax=cx-nd*(w/2+trailM*ppm), ay=baseY-h*0.52+fall*(h*0.40);
+     var packX=cx-nd*w*0.5, packY=baseY-h*0.55;
+     function canopy(ox,oy,d,alpha){ var gr=g.createRadialGradient(ox-d*0.15,oy-d*0.2,d*0.06,ox,oy,d*0.62); gr.addColorStop(0,"rgba(255,146,64,"+alpha+")"); gr.addColorStop(0.6,"rgba(244,96,36,"+alpha+")"); gr.addColorStop(1,"rgba(214,62,24,"+(alpha*0.92)+")"); g.fillStyle=gr; g.beginPath(); g.ellipse(ox,oy,d*0.52,d*0.44,0,0,7); g.fill(); g.strokeStyle="rgba(120,30,10,"+(alpha*0.5)+")"; g.lineWidth=Math.max(1,d*0.02); for(var si=-1;si<=1;si++){ g.beginPath(); g.moveTo(ox,oy-d*0.40); g.quadraticCurveTo(ox+si*d*0.20,oy,ox+si*d*0.34,oy+d*0.36); g.stroke(); } g.fillStyle="rgba(60,20,8,"+(alpha*0.65)+")"; g.beginPath(); g.arc(ox,oy-d*0.05,d*0.07,0,7); g.fill(); }
+     g.save();
+     g.strokeStyle="rgba(232,238,244,.8)"; g.lineWidth=Math.max(1,ppm*0.035);
+     g.beginPath(); g.moveTo(packX,packY); g.lineTo(ax-nd*D*0.30,ay-D*0.1); g.moveTo(packX,packY); g.lineTo(ax+nd*D*0.28,ay+D*0.16); g.stroke(); /* the two shroud lines */
+     if(sig.chutes>1) canopy(ax+nd*D*0.34,ay-D*0.30,D*0.9,0.85); /* the far canopy of a two-canopy class, up-screen and behind */
+     canopy(ax,ay,D,0.96);
+     g.restore();}
+    function _purge89(car,sig,geom,baseY){ /* v9889 NITROUS PURGE: vapour at the cowl while the bottle state says 'purging' — a procedure, not exhaust: white N2O vapour, no flame, gone in half a second. Rendered only while the staging state runs it down. */
+     if(!sig||!geom||sig.purgeT<=0||sig.nos!=="purging")return;
+     var a=Math.min(1,sig.purgeT/0.55), nd=(car.sideArt||(typeof NOSE_RIGHT!=="undefined"&&NOSE_RIGHT[car.id]))?1:-1;
+     var px=geom.cx+nd*geom.w*0.16, py=baseY-geom.h*0.80;
+     g.save();
+     for(var i=0;i<3;i++){ var rr=geom.h*(0.14+0.26*(1-a)+i*0.055), yy=py-geom.h*0.16*(1-a)-i*2; var gr=g.createRadialGradient(px,yy,1,px,yy,rr); gr.addColorStop(0,"rgba(236,246,255,"+(0.42*a)+")"); gr.addColorStop(1,"rgba(236,246,255,0)"); g.fillStyle=gr; g.beginPath(); g.arc(px,yy,rr,0,7); g.fill(); }
+     g.restore();}
     if(!REDUCED){
      var _yk=_flameK(true)*(pick.monster||pick.thruster?1.25:1), _rk=_flameK(false)*(rival.monster?1.25:1);
      if(_yk>0.03){ /* v9789: Hazard's Math.max(.5,...) floor must not resurrect flames on a parked car — FX calls only exist when k says the car is working */
@@ -4486,9 +4512,11 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      if(_rk>0.03){
       if(rival.id==="hazardcrx")_hazard(_rivGeom.cx,_rivBase,_rivGeom.w,_rivGeom.h,Math.max(.5,_rk*.8),"orange",false);
       else _exhaust(_rivGeom.cx,_rivBase,_rivGeom.w,_rk,4.9,!!(rival.monster||rival.hyper||rival.thruster),_rivGeom.h,rival.thruster?"blue":"orange",rival);}} /* v6765 white Orbital Roadster blue jets in either lane */
+    if(R&&R.sig) _drawChute89(rival,R.sig,_rivGeom.cx,_rivBase,_rivGeom.w,_rivGeom.h); /* v9889: the rival's canopy trails behind its car, under the sprite */
     var _rivPos=_drawSide(rival,_rivCx,_rivBase,_rivW,1,false,false);
     if(racingNow&&Math.abs(_rivCx-_rivPos.cx)>8){var _dir=_rivCx>_rivPos.cx?1:-1;g.save();g.fillStyle="rgba(255,138,138,.85)";g.font="900 12px system-ui,sans-serif" /* v4581 rival edge slim */;g.textAlign=_dir>0?"right":"left";g.fillText(_dir>0?"RIVAL ▶":"◀ RIVAL",_dir>0?W-10:10,_rivBase-_rivPos.h-12);g.restore();} /* v225 clamped rival never lies: edge indicator */
     try{ drawTree(g,W,H,_midY,_ppmF,{worldX:_worldX,gapScale:_gapScale}); }catch(e){} /* v9880: the tree stands in the world between the far car and the near car — K still draws after it, in front of the post */
+    if(P&&P.sig) _drawChute89(pick,P.sig,_youGeom.cx,_youBase,_youGeom.w,_youGeom.h); /* v9889: your canopy, same law */
     var _youPos=_drawSide(pick,_youCx,_youBase-(P?(P.lat||0)*_ppmF*0.55:0),_youW,1,true,false);
     try{ drawK(g,W,H,_midY,_ppmF,{worldX:_worldX,gapScale:_gapScale,ppmYou:_baseW/4.6,ppmRiv:_baseW/4.6*0.93,youFrontX:_youPos.cx+_youOff0,youRearX:_youPos.cx-_youW/2,rivFrontX:_rivPos.cx+_rivOff0,rivRearX:_rivPos.cx-_rivW/2}); }catch(e){} /* v9872: K at her world-anchored post; ctx carries the rendered car geometry so her distances are measured off the same numbers the frame was drawn with */ /* v9864: lateral drift moves her inside the lane (lat+ = toward the far wall = up-screen) — 0.55 screen factor: the lane's visual depth compresses true metres (full _ppmF would put her through the drawn wall before the physics wall) */
     if(window.SpoolHazard&&!REDUCED){var _hsa=cvShiftFlame>0?tsec-cvShiftFlame:9;
@@ -4541,6 +4569,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
        ceiling 0.016, under the mix). Re-asserted every drawn frame;
        sfx.js kills the voice itself when the calls stop (scene left). */
     try{ if(window.__spoolSfx) window.__spoolSfx.humSet(_beamA); }catch(e){}
+    if(!REDUCED){ _purge89(pick,(P&&P.sig)||_stageSigYou,_youGeom,_youBase); _purge89(rival,(R&&R.sig)||_stageSigRiv,_rivGeom,_rivBase); } /* v9889: purge vapour at each cowl while its bottle state is purging */
     if(window.SpoolJuice)SpoolJuice.draw(g,W,H,tsec,!!nitroKick,_lowFx,(typeof _youPos!=="undefined"&&_youPos)?(pick.awd?[{x:_youPos.cx-_youPos.w*.32,y:_youBase-_youPos.h*.16},{x:_youPos.cx+_youPos.w*.32,y:_youBase-_youPos.h*.16}]:[{x:_youPos.cx-_youPos.w*.32,y:_youBase-_youPos.h*.16}]):null,{px:px,rx:rx,mph:mph,phase:phase,racing:racingNow,dist:DIST,rival:rival&&rival.name,youBase:_youBase,burnHeat:burnHeat,nosFlow:(P&&P.launched)?_fxNosFlow(P,true,simT-(P.react||0)):0,fxSmoke:(window.__fxYou&&window.__fxYou.smoke)||0}); /* v9021 stage2 env + v8997 speed lines/vignette pulse/hit flash, under plates */ /* v9857: env gains burnHeat/nosFlow/fxSmoke so the ambience layer reads causes too */
     // gap label
     /* v4461 canvas gap pill deleted: dash carries gap, nothing blocks far lane */
@@ -4794,7 +4823,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      pitchRivV+=((tgtRiv-pitchRiv)*90-pitchRivV*11)*dt; pitchRiv+=pitchRivV*dt; squat=pitchRiv;
     }
     var rollLift=0, rollFlip=1, rolling=false, rollK=0, _re=0;
-    if(isYou&&!isGhost&&car.thruster&&!REDUCED&&(phase==="racing"||phase==="done")) /* v187 perfected roll, finishes through stripe */{ var _rp=(simT-cvRollStart)/0.92; if(_rp>=0&&_rp<1){ rolling=true; _re=_rp-0.22*Math.sin(_rp*Math.PI*2)/(Math.PI*2); /* near-constant angular velocity, soft kick+catch */ rollFlip=Math.cos(_re*Math.PI*2); if(Math.abs(rollFlip)<0.02) rollFlip=rollFlip<0?-0.02:0.02; /* edge-on thin, no 12% mirror pop */ rollK=Math.sin(_rp*Math.PI); rollLift=rollK*rollK*(h*0.9+18); /* sin^2 lift: zero velocity takeoff + landing, no slam */ squat*=1-rollK; jit*=1-rollK; } } /* barrel roll around longitudinal axis: side view = vertical flip + lift arc, physics untouched */
+    if(isYou&&!isGhost&&car.thruster&&!REDUCED&&(phase==="racing"||phase==="done")) /* v187 perfected roll, finishes through stripe */{ var _rs89=(P&&P.sig&&P.sig.thruster)?P.sig.roll:null; var _rp=(_rs89&&(_rs89.active||_rs89.p>0))?_rs89.p:(simT-cvRollStart)/0.92; if(_rp>=0&&_rp<1){ rolling=true; _re=_rp-0.22*Math.sin(_rp*Math.PI*2)/(Math.PI*2); /* near-constant angular velocity, soft kick+catch */ rollFlip=Math.cos(_re*Math.PI*2); if(Math.abs(rollFlip)<0.02) rollFlip=rollFlip<0?-0.02:0.02; /* edge-on thin, no 12% mirror pop */ rollK=Math.sin(_rp*Math.PI); rollLift=rollK*rollK*(h*0.9+18); /* sin^2 lift: zero velocity takeoff + landing, no slam */ squat*=1-rollK; jit*=1-rollK; } } /* barrel roll around longitudinal axis: side view = vertical flip + lift arc, physics untouched */ /* v9889: progress reads the signature state (burst-window duration, state-latched); the cvRollStart clock remains only as the fail-safe if the layer retired */
     g.save(); g.globalAlpha=alpha;
     if(isYou&&typeof hasMonster==="function"&&hasMonster(car)){ var ug=g.createRadialGradient(cx,baseY+3,4,cx,baseY+3,w*0.55); ug.addColorStop(0,"rgba(255,150,60,.55)"); ug.addColorStop(0.55,"rgba(255,110,40,.28)"); ug.addColorStop(1,"rgba(255,110,40,0)") /* v220 no magenta */; g.fillStyle=ug; g.beginPath(); g.ellipse(cx,baseY+3,w*0.55,10,0,0,7); g.fill(); }
     // shadow
@@ -5451,8 +5480,8 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     var pct=curPct; // v156 live sweep value at tap-down
     var z=nosWindow(pick,gear); var m=el("drag-msg"); var zc2=(z[0]+z[1])/2, nosPerfect=Math.abs(pct-zc2)<=3; orbitalRun.nosPerfect=!!(nosPerfect&&pct>=z[0]&&pct<=z[1]); /* v174 */
     var nt=loanerMode?0:tuneOf(pick.id)[2];
-    if(pct>=z[0]&&pct<=z[1]){ P.boostF=(pick.thruster?1.58:(pick.hyper?1.55:(pick.jump?1.45:1.30+0.06*(PHYS.machineProfile?PHYS.machineProfile(pick).nos:1))))+nt*0.03+(nosPerfect?0.03:0); /* v198 nitrous gain per machine */ /* v174 thruster burst */ if(pick.thruster) cvRollStart=simT; /* v182 clean fire barrel-rolls, visual only */ /* v208 jump is canvas pitch */ P.boostStart=simT; P.boostTill=simT+(0.9-nt*0.09); nosNote=pick.thruster?(nosPerfect?"THRUSTER BURST: perfect vector + barrel roll":"THRUSTER BURST: clean burn + barrel roll"):(pick.hyper?"HYPERTHRUST: full burn":(pick.jump?"TURBO BOOST JUMP!":(nosPerfect?"Nitrous: PERFECT window":"Nitrous: clean burn"))); try{if(window.__spoolSfx){window.__spoolSfx.nitrousPerfect();window.__spoolSfx.familyLayer(window.__spoolSfx.familyOf(pick.engine,pick.monster,pick.thruster,pick.cls||(pick.bike?"bike":undefined)),pick.hp,"nitro");if(pick.thruster){window.__spoolSfx.barrelRoll();window.__spoolSfx.orbitalStage(3);}}}catch(e){} /* v5781 */ dragPop(pick.thruster?"\u{1F6F8} BARREL ROLL!":(nosPerfect?"\u{1F525} PERFECT WINDOW!":"\u{1F525} CLEAN BURN!"),"#7cc4ff"); if(m) m.innerHTML=pick.thruster?"\u{1F6F8} <b>THRUSTER BURST</b> \u2014 "+(nosPerfect?"perfect vector!":"clean burn!")+" Barrel roll \u2014 pure show, no time lost.":"\u{1F525} NITROUS \u2014 "+(nosPerfect?"dead center of the window!":"clean burn!")+" It surges."; }
-    else { cvRollStart=-9; /* v182 misfire: no roll, penalty stands */ P.boostF=pick.thruster?1.0:1.15+nt*0.02; P.boostStart=simT; P.boostTill=simT+(0.7-nt*0.06); P.dragF=pick.thruster?0.68:0.85; P.dragTill=simT+(pick.thruster?1.4:1.1); nosNote=pick.thruster?"THRUSTER MISFIRE — burst bites, red-light risk":"Nitrous: rough burn"; /* v174 mistimed thruster punishes */ if(P&&!P.fail) P.latV+=0.5*(P.driftSide||1); /* v9864: a rough burn shoves her sideways too */ dragPop("\u{1F525} ROUGH BURN","#ff9d5c"); try{if(window.__spoolSfx)window.__spoolSfx.nitrousRough();}catch(e){} try{ tone(220,90,0.16,"sawtooth",0.05); setTimeout(function(){ tone(180,80,0.14,"sawtooth",0.045); },170); }catch(e){} if(m) m.innerHTML="\u{1F525} NITROUS \u2014 rough burn: it coughs after the hit. Hit it inside the orange nitrous window for a clean burn."; }
+    if(pct>=z[0]&&pct<=z[1]){ P.boostF=(pick.thruster?1.58:(pick.hyper?1.55:(pick.jump?1.45:1.30+0.06*(PHYS.machineProfile?PHYS.machineProfile(pick).nos:1))))+nt*0.03+(nosPerfect?0.03:0); /* v198 nitrous gain per machine */ /* v174 thruster burst */ if(pick.thruster) cvRollStart=simT; /* v182 clean fire barrel-rolls, visual only */ /* v208 jump is canvas pitch */ P.boostStart=simT; P.boostTill=simT+(0.9-nt*0.09); P._burstClean=true; /* v9889: a clean fire is a state fact now — the signature layer reads it (the Orbital's roll is computed from it, not from the clock) */ nosNote=pick.thruster?(nosPerfect?"THRUSTER BURST: perfect vector + barrel roll":"THRUSTER BURST: clean burn + barrel roll"):(pick.hyper?"HYPERTHRUST: full burn":(pick.jump?"TURBO BOOST JUMP!":(nosPerfect?"Nitrous: PERFECT window":"Nitrous: clean burn"))); try{if(window.__spoolSfx){window.__spoolSfx.nitrousPerfect();window.__spoolSfx.familyLayer(window.__spoolSfx.familyOf(pick.engine,pick.monster,pick.thruster,pick.cls||(pick.bike?"bike":undefined)),pick.hp,"nitro");if(pick.thruster){window.__spoolSfx.barrelRoll();window.__spoolSfx.orbitalStage(3);}}}catch(e){} /* v5781 */ dragPop(pick.thruster?"\u{1F6F8} BARREL ROLL!":(nosPerfect?"\u{1F525} PERFECT WINDOW!":"\u{1F525} CLEAN BURN!"),"#7cc4ff"); if(m) m.innerHTML=pick.thruster?"\u{1F6F8} <b>THRUSTER BURST</b> \u2014 "+(nosPerfect?"perfect vector!":"clean burn!")+" Barrel roll \u2014 pure show, no time lost.":"\u{1F525} NITROUS \u2014 "+(nosPerfect?"dead center of the window!":"clean burn!")+" It surges."; }
+    else { cvRollStart=-9; /* v182 misfire: no roll, penalty stands */ P._burstClean=false; /* v9889: mistimed — the signature state spends the shot with no roll, exactly as the card promises */ P.boostF=pick.thruster?1.0:1.15+nt*0.02; P.boostStart=simT; P.boostTill=simT+(0.7-nt*0.06); P.dragF=pick.thruster?0.68:0.85; P.dragTill=simT+(pick.thruster?1.4:1.1); nosNote=pick.thruster?"THRUSTER MISFIRE — burst bites, red-light risk":"Nitrous: rough burn"; /* v174 mistimed thruster punishes */ if(P&&!P.fail) P.latV+=0.5*(P.driftSide||1); /* v9864: a rough burn shoves her sideways too */ dragPop("\u{1F525} ROUGH BURN","#ff9d5c"); try{if(window.__spoolSfx)window.__spoolSfx.nitrousRough();}catch(e){} try{ tone(220,90,0.16,"sawtooth",0.05); setTimeout(function(){ tone(180,80,0.14,"sawtooth",0.045); },170); }catch(e){} if(m) m.innerHTML="\u{1F525} NITROUS \u2014 rough burn: it coughs after the hit. Hit it inside the orange nitrous window for a clean burn."; }
     try{ spoolSound(); }catch(e){}
     engNos(); addTrauma(0.35); if(window.SpoolJuice)SpoolJuice.shake("nitro"); /* v8997 */ buzz([20,30,60]);
     dragShakeSmoke();
@@ -5469,6 +5498,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   }
     function oscLoop(){
    if(phase!=="burnout"&&phase!=="tree1"&&phase!=="tree2"&&phase!=="tree3"&&phase!=="greenwait") return;
+   try{ stepStagingSig89(performance.now()); }catch(e){} /* v9889: staging signatures step on the staging clock (the purge fires on the tree1 beat) */
    needle += oscDir*1.7; if(needle>=100){ needle=100; oscDir=-1; } if(needle<=18){ needle=18; oscDir=1; }
    setRpm(needle);
    engSet(needle);
@@ -5481,8 +5511,8 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   }
   function stepRacer(rc,tAbs,dt){
    if(rc.doneAbs>=0&&!rc.fail){ /* v9884 SHUTDOWN COAST: crossing the stripe ends the RECORDED run — doneET/doneAbs/splits were written at the stripe and never move again — but the machine does not stop existing: the driver lifted, and the car decelerates on its own class aero drag + a brake-drag term until it rolls to a stop. v/x/a stay live so the body model (and the finish scene) sees a real shutdown instead of a car frozen at trap speed; nothing downstream reads a finished car's v for records (the loser extrapolation reads the LOSER's v, and a finished car is never that loser). Decel at 70 m/s on a car-class kd: ~-4.7 m/s^2 — chute-and-brakes territory, honest to the era the shutdown area (619 m of bible) was built for. */
-    if(rc.v>0.3){ var _kd84=(rc.prof&&rc.prof.kd)||0.00018; var _aC84=-((3.4+rc.v*0.05)+_kd84*rc.v*rc.v); var _vC84=Math.max(0,rc.v+_aC84*dt); rc.a=dt>0?(_vC84-rc.v)/dt:0; rc.v=_vC84; rc.x+=rc.v*dt; } /* decel = a firm brake application on top of class aero drag (~-5.7 m/s^2 at 95 mph, full stop in ~13 s; the constant term is the brakes, so the low-speed tail stops instead of trailing — an unbraked aero coast took ~28 s and read as "never stops" in the finish scene) */
-    else { rc.v=0; rc.a=0; }
+    if(rc.v>0.3){ var _kd84=(rc.prof&&rc.prof.kd)||0.00018; var _aC84=-((3.4+rc.v*0.05)+_kd84*rc.v*rc.v); if(rc.sigOn&&rc.sig&&rc.sig.chuteOpen>0&&rc.sig.deployV>0){ var _cv89=rc.v/rc.sig.deployV; _aC84-=9*rc.sig.chuteOpen*_cv89*_cv89*Math.min(1,rc.v/3); } /* v9889: an open canopy is real drag — normalized to -9 m/s^2 at the speed it deployed at, fading as the car slows so the stop still lands softly */ var _vC84=Math.max(0,rc.v+_aC84*dt); rc.a=dt>0?(_vC84-rc.v)/dt:0; rc.v=_vC84; rc.x+=rc.v*dt; if(rc.sigOn) stepSignatureCoast(rc,tAbs,dt); } /* decel = a firm brake application on top of class aero drag (~-5.7 m/s^2 at 95 mph, full stop in ~13 s; the constant term is the brakes, so the low-speed tail stops instead of trailing — an unbraked aero coast took ~28 s and read as "never stops" in the finish scene) */
+    else { rc.v=0; rc.a=0; if(rc.sigOn) stepSignatureCoast(rc,tAbs,dt); } /* v9889: the signature state settles to rest with the car (canopy slackens, overrun flame dies) */
     return; }
    var tL=tAbs-rc.react;
    if(tL<0){ rc.v=0; rc.a=0; return; }
@@ -5512,6 +5542,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    rc.v+=_a088*f*rc.skill*_cf*dt; /* v7317 tire slip/heat model */ if(rc.v>rc.cap) rc.v=rc.cap;
    rc.a=dt>0?(rc.v-_vP9884)/dt:0; /* v9884 realized signed accel for the body model */
    if(rc.drvOn) stepDrivetrain(rc,_st88._ts,_a088,f,_cf,tL,tAbs,dt); /* v9888: the drivetrain state + counterfactual shadow step with the sim, off the sim's own numbers */
+   if(rc.sigOn) stepSignature(rc,_a088,tL,tAbs,dt); /* v9889: the signature state steps off the same measured step (drv already stepped: tach/limiter/shift events are this step's facts) */
    rc.x+=rc.v*dt;
    for(var i=0;i<SPLITS.length;i++){
     var d=SPLITS[i][0];
@@ -5548,6 +5579,64 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    ev.t1=+tAbs.toFixed(3); ev.defV=+ev.defV.toFixed(3);
    if(rc.drv) rc.drv.events.push(ev);
   }
+  /* ===== v9889 MECHANICAL TRUTH phase 4: POWERTRAIN SIGNATURE WIRING =====
+     Every signature is READ FROM the v9888 drivetrain state and the
+     sim's own boost window — PHYS.sigStep (physics.js) is stepped with
+     the quantities this step measured (drv tach/limiter/shift events,
+     the realized-accel demand, the boostFactor nitrous flow). The
+     fail-safe is drvOn's: any init failure retires the layer for that
+     racer (sigOn=false) and the race runs on untouched. */
+  function sigInit(rc){
+   var car=rc.car; if(!car||!PHYS.sigNew) return null;
+   var st=PHYS.sigNew(car,{trapMph:PHYS.quarterTrap(car.zero,car.top,car)});
+   rc.sig=st; return st;
+  }
+  function _sigFlow89(rc,tAbs){ /* the nitrous flow off the racer's OWN boost window — the same boostFactor math _fxNosFlow's player branch reads */
+   if(!(rc.boostF>1)||tAbs<rc.boostStart||tAbs>=rc.boostTill) return 0;
+   var bf=PHYS.boostFactor(rc.boostF,tAbs,rc.boostStart,rc.boostTill,rc.prof);
+   var ramp=Math.max(0,Math.min(1,(bf-1)/Math.max(0.01,rc.boostF-1)));
+   var rem=Math.max(0,Math.min(1,(rc.boostTill-tAbs)/Math.max(0.05,rc.boostTill-rc.boostStart)));
+   return Math.max(0,Math.min(1,ramp*(0.35+0.65*rem)));
+  }
+  /* burstActive is the boost WINDOW, not boostF>1: a mistimed thruster
+     fire sets boostF=1.0 (no boost at all) but the shot still happened —
+     the state must see the window to spend it (and to refuse the roll). */
+  function stepSignature(rc,a0,tL,tAbs,dt){
+   var st=rc.sig; if(!st){ try{ st=sigInit(rc); }catch(e){ st=null; } if(!st){ rc.sigOn=false; return; } } /* the signature layer must never kill a race either */
+   var drv=rc.drv, shifted=false;
+   if(drv&&drv.lastShift){ if(st._lshT!==undefined&&st._lshT!==drv.lastShift.t) shifted=true; st._lshT=drv.lastShift.t; }
+   PHYS.sigStep(st,{v:rc.v,tach:drv?(drv.rpm!=null?drv.rpm:drv.tach):0,demand01:1,tL:tL,t:tAbs, /* v9889: the sig tach is the ENGINE's own speed fraction (drv.rpm — clutch slip included: at the hit the engine is at the hold while the wheels are still catching up, and boost follows the engine, not the road), and demand is the sim's true driver model: wide open from the hit to the lift. There is no part-throttle state anywhere in this sim to read — inventing one would be the parallel script the law forbids. Penalties and bogs live in the factor stack and the drv events, where they belong. */
+    shifted:shifted,limiter:drv?!!drv.limiter:false,rpmLim:drv?drv.rpmLim:1,limDepth:drv?drv.depth:0.05,
+    flow:_sigFlow89(rc,tAbs),burstActive:(rc.boostStart>=0&&tAbs>=rc.boostStart&&tAbs<rc.boostTill),burstClean:rc._burstClean===true,burstDur:Math.max(0.1,rc.boostTill-rc.boostStart)},dt);
+  }
+  function stepSignatureCoast(rc,tAbs,dt){ /* the coast step: driver lifted — demand zero, the stripe behind. Flutter on the lift, fuel-car overrun flame, chute sequence: all read this one step. */
+   var st=rc.sig; if(!st){ try{ st=sigInit(rc); }catch(e){ st=null; } if(!st){ rc.sigOn=false; return; } }
+   PHYS.sigStep(st,{v:rc.v,tach:rc.drv?rc.drv.tach:0,demand01:0,tL:Math.max(0,tAbs-(rc.react||0)),t:tAbs,coast:true,coastT:Math.max(0,tAbs-rc.doneAbs),
+    limiter:false,rpmLim:1,limDepth:rc.drv?rc.drv.depth:0.05,flow:0,burstActive:(rc.boostStart>=0&&tAbs>=rc.boostStart&&tAbs<rc.boostTill),burstClean:rc._burstClean===true,burstDur:Math.max(0.1,rc.boostTill-rc.boostStart)},dt);
+  }
+  function sigSumOf89(s){ if(!s) return null; var r3=function(x){return Math.round(x*1000)/1000;};
+   return {fam:s.fam,boost:r3(s.boost),boostEff:r3(s.boostEff),surge:r3(s.surge),flutter:r3(s.flutter),flame:r3(s.flame),nos:s.nos,purgeT:r3(s.purgeT),nosFlow:r3(s.nosFlow),chutes:s.chutes,chute:s.chute,chuteOpen:r3(s.chuteOpen),rollP:r3(s.roll.p),rollFlip:r3(s.roll.flip),rollK:r3(s.roll.k),rollActive:s.roll.active,rollDone:s.roll.done}; }
+  function sigSum89(rc){ return rc?sigSumOf89(rc.sig):null; }
+  /* staging signatures: the racers are only built at the launch tap, so
+     the purge lives on a staging state keyed to the staged pair and is
+     ADOPTED by the racer at launch (the bottle's history carries into
+     the race — purged stays purged). Stepped from oscLoop, the staging
+     clock; the purge event fires on the tree1 beat. */
+  var _stageSigYou=null,_stageSigRiv=null,_stageSigKey='',_stageSigLast=0,_stageSigPhase='';
+  function stageSigFor(car,isYou){
+   var key=(pick?pick.id:'')+'|'+(rival?rival.id:'');
+   if(key!==_stageSigKey){ _stageSigKey=key; _stageSigYou=null; _stageSigRiv=null; }
+   var s=isYou?_stageSigYou:_stageSigRiv; if(s&&s.id===car.id) return s;
+   try{ s=PHYS.sigNew(car,{trapMph:PHYS.quarterTrap(car.zero,car.top,car)}); }catch(e){ s=null; }
+   if(isYou)_stageSigYou=s; else _stageSigRiv=s; return s;
+  }
+  function stepStagingSig89(now){
+   var dt=_stageSigLast?Math.min(0.05,(now-_stageSigLast)/1000):0.016; _stageSigLast=now;
+   var tree1=(phase==='tree1'&&_stageSigPhase!=='tree1'); _stageSigPhase=phase;
+   if(pick){ var sy=stageSigFor(pick,true); if(sy){ if(tree1&&sy.nos==='armed'&&sy.fam!=='thruster'){ sy.nos='purging'; sy.purgeT=0.55; } PHYS.sigStep(sy,{v:0,tach:needle/100,demand01:needle/100,tL:0,t:now/1000,staging:true,nosArmed:!nosUsed,flow:0},dt); } } /* the Orbital purges nothing — cold-gas thrusters have no bottle ritual; its staging state stays 'armed' for the burst */
+   if(rival){ var sr=stageSigFor(rival,false); if(sr){ if(tree1&&sr.nos==='armed'&&sr.fam!=='thruster'){ sr.nos='purging'; sr.purgeT=0.55; } PHYS.sigStep(sr,{v:0,tach:0.55,demand01:0.4,tL:0,t:now/1000,staging:true,nosArmed:true,flow:0},dt); } }
+  }
+  function adoptStageSig89(rc,isYou){ var s=isYou?_stageSigYou:_stageSigRiv; if(s&&rc.car&&s.id===rc.car.id){ rc.sig=s; rc.sigOn=true; if(isYou)_stageSigYou=null; else _stageSigRiv=null; } }
   function stepDrivetrain(rc,tire,a0,f,cf,tL,tAbs,dt){
    var st=rc.drv; if(!st){ try{ st=drvInit(rc); }catch(e){ st=null; } if(!st){ rc.drvOn=false; return; } } /* the state layer must never kill a race: any init failure retires the layer for this racer, the race itself runs on */
    /* the shadow: same step, same schedule, qualified factors removed */
@@ -6305,7 +6394,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     P.gears=loanerMode?null:gearsOf(pick.id,gearsFor(pick)); P.curGear=0;
     if(P.gears) P.cap*=gearCapMul(P.gears[P.gears.length-1]||0);
     P.dragF=(launchF+burnBonus+(-myTune[1])*0.008)*(window.__spoolCond?window.__spoolCond.grip(1):1); /* v233 lane 1 grip */ P.dragTill=launchDur/1000*(launchF<1?penMul:1);
-    P._launchF=launchF; P._holdFrac=needle/100; P.drvOn=true; if(launchKind88==="bog"){ P._dragQual=true; P._drvEv={type:"bog",src:"launch",kind:"drag",t0:0,till:P.dragTill,defV:0}; } /* v9888: the needle he actually held becomes the clutch's launch hold; a bogged launch is a qualified mechanical event — its launch term is what the shadow removes */
+    P._launchF=launchF; P._holdFrac=needle/100; P.drvOn=true; P.sigOn=true; adoptStageSig89(P,true); /* v9889: the signature layer rides from launch; the staging bottle state (purged at the tree) is adopted, not restarted */ if(launchKind88==="bog"){ P._dragQual=true; P._drvEv={type:"bog",src:"launch",kind:"drag",t0:0,till:P.dragTill,defV:0}; } /* v9888: the needle he actually held becomes the clutch's launch hold; a bogged launch is a qualified mechanical event — its launch term is what the shadow removes */
     var _rm=machOf(rival), rivA0=_rm.A0*(2-rivalTuned)*0.94*(0.99+Math.random()*0.02); // club driver: a human leaves ~6% on the table vs the car's best possible
     R=newRacer(rivA0,rival.top, 0.25+Math.random()*0.30,_rm.prof); R.car=rival; /* v7317 */ R.topF=rival.stream?3.0:(rival.rig?1.25:(rival.bike?1.12:1)); // human reaction, not a robot's
     R.stumbles=[{at:1.5+Math.random()*3,done:false},{at:4.5+Math.random()*3,done:false}];
@@ -6333,7 +6422,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      for(var si=0;si<16;si++){ sMid=(sLo+sHi)/2; if(simTo(sA0,rival.top,sMid,DIST,0,_rm.prof).t>shareGhost.et) sLo=sMid; else sHi=sMid; }
      R=newRacer(sA0,rival.top,shareGhost.rt,_rm.prof); R.car=rival; R.skill=sMid; R.stumbles=[];
     }
-    if(R) R.drvOn=true; /* v9888: whichever rival the mode branches settled on gets a drivetrain state too */
+    if(R){ R.drvOn=true; R.sigOn=true; adoptStageSig89(R,false); } /* v9888: whichever rival the mode branches settled on gets a drivetrain state too */ /* v9889: and a signature state, adopted from its staging bottle */
     G=null;
     if(distKey==="4"&&bestET[pick.id]&&p2Mode!=="ghost"&&!shareMode){
      var gLo=0.90,gHi=1.10,gMid=1;
@@ -6373,7 +6462,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      pX:P?P.x:0,pV:P?P.v:0,pMph:P?P.v*2.23694:0,pGear:P?(P.curGear||0):0,pLaunched:!!(P&&P.launched),pReact:P?P.react:null,pDoneET:P?P.doneET:-1,pTrap:P&&P.spM&&P.spM[fin]!==undefined?P.spM[fin]:null,
      rX:R?R.x:0,rV:R?R.v:0,rGear:R?(R.curGear||0):0,rMph:R?R.v*2.23694:0,rLaunched:!!(R&&R.launched),rReact:R?R.react:null,rDoneET:R?R.doneET:-1,rTrap:R&&R.spM&&R.spM[fin]!==undefined?R.spM[fin]:null,
      win:(phase==="done"&&P&&R)?(P.doneAbs<=R.doneAbs):null,
-     pDrv:drvSum88(P),rDrv:drvSum88(R)};}, /* v9888 */
+     pDrv:drvSum88(P),rDrv:drvSum88(R),pSig:sigSum89(P),rSig:sigSum89(R),sSigY:sigSumOf89(_stageSigYou),sSigR:sigSumOf89(_stageSigRiv)};}, /* v9888 */ /* v9889: signature summaries ride beside the drivetrain summaries; sSig* are the staging bottles before the racers exist */
    setRival:function(id){ if(phase!=="idle"&&phase!=="done"&&phase!=="foul")return false;
      var c=anyCar(id); if(!c)return false; rival=c; rivalTuned=1; keepRival=true;
      cvPreload(rival); render("\u{1F19A} CHALLENGER in Lane 2 — "+esc(spoolFullName(c))+". Stage it when ready."); return true; },
@@ -6407,8 +6496,8 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
        else if(d>=0.04){ R.penF=0.94; R.penTill=simT+0.45; }
        p2Gear++; R.curGear=p2Gear; return; }
      if(kind==="nitro"&&!p2Nitro){ p2Nitro=true; var r2=R.cap?R.v/R.cap:0;
-       if(r2>=0.35&&r2<=0.75){ R.boostF=1.30; }
-       else { R.boostF=1.15; R.dragF=0.9; R.dragTill=simT+0.9; }
+       if(r2>=0.35&&r2<=0.75){ R.boostF=1.30; R._burstClean=true; } /* v9889: the guest's fire quality is a state fact too */
+       else { R.boostF=1.15; R.dragF=0.9; R.dragTill=simT+0.9; R._burstClean=false; }
        R.boostStart=simT; R.boostTill=simT+0.9; return; }
    },
    reset:function(){ p2LaunchTs=0; p2Gear=0; p2Nitro=false; p2Foul=false; p2RematchRequested=false; }

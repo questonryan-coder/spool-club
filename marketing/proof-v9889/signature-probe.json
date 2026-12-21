@@ -1,0 +1,94 @@
+{
+ "verdicts": {
+  "TURBO: boost spools with lag (low at 0.15 s, built by 1.5 s)": {
+   "pass": true,
+   "extra": "{\"fam\":\"turbo\",\"b015\":0.283,\"b15\":0.964}"
+  },
+  "FLUTTER: fires on lift-off and on a high-boost shift — and never under steady demand": {
+   "pass": true,
+   "extra": "{\"neg\":0,\"lift\":0.992,\"shift\":0.956,\"boostAfterLift\":0}"
+  },
+  "SURGE: present at low tach under load, gone at revs": {
+   "pass": true,
+   "extra": "{\"low\":0.799,\"high\":0.002}"
+  },
+  "BLOWER: instant boost tied to RPM, no lag shared with the turbo, no flutter in its vocabulary": {
+   "pass": true,
+   "extra": "{\"fam\":\"blower\",\"b015\":0.993,\"flutter\":0}"
+  },
+  "EV LAW: thruster car carries no boost/flame/flutter theatre and no chutes (it flies)": {
+   "pass": true,
+   "extra": "{\"fam\":\"thruster\",\"boost\":0,\"flame\":0,\"flutter\":0,\"chutes\":0}"
+  },
+  "PLASMA: no boost state at all (fam none) — signatures produce nothing the state does not contain": {
+   "pass": true,
+   "extra": "{\"fam\":\"none\",\"boost\":0,\"chutes\":1}"
+  },
+  "NITROUS STATE: armed -> purging -> purged -> hit -> spent, and never purging without the purge event": {
+   "pass": true,
+   "extra": "{\"seq\":[\"armed\",\"purging\",\"purged\",\"hit\",\"spent\"],\"negPurged\":false}"
+  },
+  "HEADER FLAMES: fuel car flames at the launch hit, the limiter and the overrun — and is dark in cruise; a non-fuel car NEVER flames": {
+   "pass": true,
+   "extra": "{\"launch\":0.999,\"cruise\":0,\"limiter\":0.56,\"overrun\":0.638,\"nonFuelMax\":0,\"fuelFlag\":true}"
+  },
+  "CHUTES: sequence packed -> pilot -> blossom -> full -> slack with open reaching 1; non-carrier stays packed forever": {
+   "pass": true,
+   "extra": "{\"seq\":[\"packed\",\"pilot\",\"blossom\",\"full\",\"slack\"],\"openMax\":1,\"slackAt\":16.39,\"queenChutes\":2,\"queenDiam\":3,\"negState\":\"packed\",\"negOpen\":0,\"negChutes\":0}"
+  },
+  "BARREL ROLL (unit): clean burst completes exactly one turn (angle 2pi, lift peaking mid-roll); mistimed burst and no burst both produce NO roll": {
+   "pass": true,
+   "extra": "{\"clean\":{\"p\":1,\"angle\":6.283,\"kMax\":1,\"nos\":\"spent\"},\"mistimed\":{\"p\":0,\"angle\":0,\"kMax\":0,\"nos\":\"spent\"},\"noBurst\":{\"p\":0,\"angle\":0,\"kMax\":0,\"nos\":\"armed\"}}"
+  },
+  "MAGLEV: signature state is exact zeros under hostile inputs": {
+   "pass": true,
+   "extra": "{\"boost\":0,\"flame\":0,\"flutter\":0,\"nosFlow\":0,\"nos\":\"none\",\"chuteOpen\":0,\"rollP\":0,\"chutes\":0}"
+  },
+  "PURGE LIVE: the bottle purges at the tree and is purged before launch": {
+   "pass": true,
+   "extra": "transitions: armed -> purging+ -> purged"
+  },
+  "TURBO LIVE: in a real run the boost is still building at the hit and is built a second later (lag, live)": {
+   "pass": true,
+   "extra": "early max 0.50, built max 0.95, staging build 0.00 -> 0.88, 271 samples"
+  },
+  "CHUTE LIVE: nitroqueen deploys pilot -> blossom -> full in the coast and the car stops": {
+   "pass": true,
+   "extra": "seq packed->pilot->blossom->full->slack, open 1, final mph 0.6398388575433933"
+  },
+  "FLAME LIVE: the fuel car flames at the launch hit in a real run": {
+   "pass": true,
+   "extra": "peak early flame 1.00"
+  },
+  "FLUTTER LIVE: the stripe lift flutters the turbo state (nitroqueen is twin-turbo)": {
+   "pass": true,
+   "extra": "peak flutter 0.96"
+  },
+  "BARREL ROLL LIVE: a clean in-window fire rolls the Orbital — progress completes, lift peaks mid-roll": {
+   "pass": true,
+   "extra": "maxP 1, maxK 1.00 (drawn-frame max 1.00 over 17 drawn mid-roll frames), minFlip -1.00, midRollFrame true, nos transitions armed->firing->spent"
+  },
+  "BARREL ROLL LIVE (negative): a mistimed burst fires (state goes firing -> spent) and produces NO roll — progress never leaves zero": {
+   "pass": true,
+   "extra": "maxP 0, nos transitions armed->firing->spent, samples 234"
+  }
+ },
+ "live": {
+  "purgeTransitions": [
+   "armed",
+   "purging+",
+   "purged"
+  ],
+  "chuteSeqLive": [
+   "packed",
+   "pilot",
+   "blossom",
+   "full",
+   "slack"
+  ],
+  "openLive": 1,
+  "stopLive": 0.6398388575433933,
+  "rollMaxP": 1,
+  "rollMaxPM": 0
+ }
+}
