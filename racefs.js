@@ -278,11 +278,13 @@ function padLoop(){
   var shift=btn(0)||btn(5)||btn(4);
   var nos=btn(1)||btn(2);
   var start=btn(9);
+  var dup=btn(12), ddown=btn(13); /* v9894: D-pad up/down = the streak decision (BANK IT / RUN IT) while a decision is live; the pad SELECT button (8) stays unmapped — the deck is deaf to SELECT between green and stripe */
   var prev=padPrev[i]||{};
   if((shift||throttle)&&!prev.main)pressMain();
   if(nos&&!prev.nos)pressNos();
   if(start&&!prev.start){var bb=el("drag-btn"); if(bb&&/STAGE|RACE AGAIN/.test(bb.textContent||""))pressMain(); else enter(true);}
-  padPrev[i]={main:shift||throttle,nos:nos,start:start};
+  if(window.__spoolDecision){ if(dup&&!prev.dup)window.__spoolDecision("up"); if(ddown&&!prev.ddown)window.__spoolDecision("down"); }
+  padPrev[i]={main:shift||throttle,nos:nos,start:start,dup:dup,ddown:ddown};
  }
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();

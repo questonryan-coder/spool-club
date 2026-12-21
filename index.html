@@ -2407,6 +2407,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
  var bestET=load("spoolclub_bestet",{});
  var bestMPH=load("spoolclub_bestmph",{});
  var ladder=load("spoolclub_ladder",{rung:0,week:-1,cleared:false});
+ var runIt=load("spoolclub_runit",{pot:0,streak:0,mul:1,riding:false}); /* v9894: the push-your-luck streak ladder — pot/streak/mul persist until banked or burned; riding marks the race that settles it */
  var bestSlip=load("spoolclub_bestslip",{});
  // ===== Drag Strip v6: synthesized engine, Drag King, best slips =====
  function buzz(p){ try{ if(window.__a11y&&window.__a11y().haptics===false) return; if(navigator.vibrate) navigator.vibrate(p); }catch(e){} }
@@ -2613,6 +2614,10 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    var w={car:16,bike:11,kart:18,topfuel:12,rocket:10,hover:20,chariot:11,rig:14,legend:15,truck:16,formula:13,boat:13,train:10,absurd:18}[k]||16;
    var z=shiftZone(c,g), ctr=Math.max(18,Math.min(92,(z[0]+z[1])/2+off)); return [Math.round(ctr-w/2),Math.round(ctr+w/2)]; }
   function isPractice(){ return distKey!=="4"||p2Mode==="ghost"||p2Mode==="standard"||shareMode; }
+  /* v9894: a STANDARD SOLO race — open matchmaking against the crew
+     ladder's stepped rivals, no set-piece mode, no phone guest. Only
+     these races ride/settle the streak ladder (the pot's copy says so). */
+  function stdSoloRace(){ return !p2Mode&&!kingMode&&!mkMode&&!legendMode&&!heritageMode&&!cupMode&&!eventMode&&!shareMode&&!loanerMode&&!window.__p2Armed&&!ROCKET_DEMO; }
   var _mF=null,_mZ=null,_mL=null,_mV=null; function meterSet(label,pct,zone,val,color){ if(!_mF||!document.body.contains(_mF)){_mF=el("ctrl-fill");_mZ=el("ctrl-zone");_mL=el("ctrl-label");_mV=el("ctrl-val");} var f=_mF,z=_mZ,l=_mL,v=_mV; if(!f) return; /* v4053 meter els cached, no per-frame lookups */
    f.style.transform="scaleX("+(Math.max(0,Math.min(100,pct))/100)+")"; if(color&&f.__c!==color){f.__c=color;f.style.background=color;} /* v3421 meter transform + cached color */
    if(z){ var zk=zone?zone[0]+"/"+zone[1]:""; if(z.__k!==zk){z.__k=zk; if(zone){ z.style.display="block"; z.style.left=zone[0]+"%"; z.style.width=Math.max(2,zone[1]-zone[0])+"%"; } else z.style.display="none"; } } /* v3445 zone writes only on change */
@@ -2623,7 +2628,8 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     var lab=k==="bike"?"🏍️ WHEELIE ANGLE":k==="chariot"?"🐎 CABLE SWAY":k==="hover"?"🛸 HOVER LIFT":k==="rig"?"🏜️ RIG MOMENTUM":k==="kart"?"🏎️ KART GRIP":k==="boat"?"🚤 PLANING TRIM":k==="train"?"🚄 TRACTION":"🎯 LAUNCH REVS";
     meterSet(lab+" — hold needle in green"+(burnGrade?" · burnout: "+burnGrade:""),needle,z,Math.round(needle)+"%","linear-gradient(90deg,#2e7cf6,#37d67a)"); return; }
    if(phase==="racing"&&P){ var nz=(nosUsed||gear>=shiftsFor(pick))?null:nosWindow(pick,gear);
-    if(shiftStreak>=2){ meterSet("✨ PERFECT-SHIFT STREAK ×"+shiftStreak+" — chain bonus live, miss breaks it",Math.min(100,shiftStreak*20),null,"×"+shiftStreak,"linear-gradient(90deg,#37d67a,#f5c542)"); return; }
+    if(comboDec){ meterSet("🎰 POT +"+comboPot+" RIDING — ▲ BANK IT · ▼ RUN IT"+(comboPrem?" · PREMIUM LIVE":""),Math.min(100,comboPot*6),null,"+"+comboPot,"linear-gradient(90deg,#f5c542,#37d67a)"); return; } /* v9894: a live decision owns the meter — it is the time-critical read */
+    if(shiftStreak>=2){ meterSet("✨ PERFECT-SHIFT STREAK ×"+shiftStreak+" — pot +"+comboPot+(comboBank>0?" · "+comboBank+" banked":"")+(comboPrem?" · premium +1":"")+" · miss breaks it",Math.min(100,shiftStreak*20),null,"×"+shiftStreak,"linear-gradient(90deg,#37d67a,#f5c542)"); return; }
     if(nz){ var inW=curPct>=nz[0]&&curPct<=nz[1]; meterSet("🔥 NITROUS WINDOW ("+clsOf(pick)+") — fire in the orange"+(inW?" · NOW!":""),curPct,nz,inW?"FIRE!":Math.round(curPct)+"%","linear-gradient(90deg,#ff9d5c,#d63a3a)"); return; }
     if(gear>=shiftsFor(pick)){ meterSet("🏁 TOP END — ride it out",Math.min(100,P.v*2.23694/3),null,Math.round(P.v*2.23694)+" mph","#5db1ff"); return; } /* v9717 TOP END label only in the final gear — it used to show in ANY gear once nitrous was spent */
     meterSet("⬆ SHIFT — tap in the green zone",curPct,shiftZone(pick,gear),Math.round(curPct)+"%","linear-gradient(90deg,#2e7cf6,#37d67a)"); return; }
@@ -2838,6 +2844,15 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   var trauma=0, camAnchor=-1, pitchYou=0, pitchYouV=0, pitchRiv=0, pitchRivV=0;
   var shiftGrades=[], launchSmokeAmt=0.5, prevBestET=null, cvBurnoutUntil=0;
   var burnHeat=45, burnGrade="", burnBonus=0, curPct=0, maxStreak=0, foulWarned=false;
+  /* v9894 AAA RUN-ORDER ITEM 1 — the SHIFT COMBO + STREAK LADDER state.
+     comboPot: un-banked coins riding on this run's perfect-shift chain.
+     comboBank: banked this run (locked, pays at the stripe). comboPrem:
+     the RUN IT premium is armed (+1 per PERFECT). comboDec: a BANK/RUN
+     decision is live right now. comboLost: pot coins this run has burned.
+     comboLaunchAligned: the REV/GREEN ALIGNMENT read (owner, Dec 21) —
+     orbitalRun.launchPerfect sampled once at the launch instant; an
+     aligned launch seeds the pot with the chain's first link (+1). */
+  var comboPot=0, comboBank=0, comboPrem=false, comboDec=false, comboLost=0, comboLaunchAligned=false, ladderMul=1, decPopped=false;
   var REDUCED=false; /* v9884 (owner phone verdict Dec 20 13:16 — "No zoom as far as i can see"): reduced motion is the GAME'S OWN a11y choice (the 🎞️ toggle below, persisted in p3State), never the OS media query. The OS default silently disabled the signature K push-in and pre-stage lean-in on the owner's phone — both are REDUCED-gated, everything else ran — with no in-game indication anything was off. A player who wants motion calmed has the toggle; a phone's system animation setting no longer vetoes the game's cinematics unseen. */
   try{ var a11y0=p3State().a11y; if(a11y0.reduced!==null) REDUCED=!!a11y0.reduced; document.body.classList.toggle("reduced-motion",REDUCED); }catch(e){}
   function addTrauma(x){ if(!REDUCED) trauma=Math.min(1,trauma+x); }
@@ -5425,7 +5440,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    var am=el("a11y-motion"); if(am) am.addEventListener("click",function(){ var a=p3State().a11y; var cur=(a.reduced===null?REDUCED:!!a.reduced); a.reduced=!cur; p3Save(); REDUCED=!!a.reduced; document.body.classList.toggle("reduced-motion",REDUCED); render("🎞️ Reduced motion "+(REDUCED?"ON — shake, confetti and crowd jump calmed.":"OFF — full show.")); });
   }
   function clearRaceState(){ /* v205 stale state clear: idle deck never shows last run */
-   P=null; R=null; G=null; simT=0; sweepSim=-1; curPct=0; gear=0; shiftGrades=[]; shiftStreak=0; maxStreak=0;
+   P=null; R=null; G=null; simT=0; sweepSim=-1; curPct=0; gear=0; shiftGrades=[]; shiftStreak=0; maxStreak=0; comboPot=0; comboBank=0; comboPrem=false; comboDec=false; comboLost=0; comboLaunchAligned=false; ladderMul=1; decPopped=false;
    callFlags={}; hudMph=-1; hudGap=""; reactMs=-1; launchNote=""; nosUsed=false; nosNote=""; cvSkid=0; cvRollStart=-9; trauma=0;
    document.body.classList.remove("race-live","race-finish-hold","race-running");
    resetDashHUD(); /* v9880: the DOM dash resets with the state — see resetDashHUD */
@@ -5506,6 +5521,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    h+='<div id="drag-msg" aria-live="polite" style="text-align:center;min-height:24px;font-size:15.5px;margin-bottom:12px">'+(msg||'')+'</div>';
    h+='<button id="drag-btn" class="btn-collect" style="width:100%" aria-label="SHIFT — amber arcade button: stage, burnout, launch, shift gears">\u{1F3C1} STAGE IT</button>';
    h+='<button id="nos-btn" class="btn-collect" style="width:100%;margin-top:8px;background:linear-gradient(180deg,#ff9d5c,#d63a3a);display:none" aria-label="NITROUS — red arcade button: one shot, fire in the orange window">\u{1F525} NITROUS \u2014 one shot, fire in the orange window</button>';
+   h+='<div id="dec-bar" style="display:none;gap:8px;margin-top:8px"><button id="dec-bank" type="button" class="btn-collect" style="flex:1 1 0;min-height:54px;font-size:15px;background:linear-gradient(180deg,#37d67a,#1a7f37);color:#06130a" aria-label="BANK IT — lock the streak pot, safe">\u25B2 BANK IT</button><button id="dec-run" type="button" class="btn-collect" style="flex:1 1 0;min-height:54px;font-size:15px;background:linear-gradient(180deg,#ff9d5c,#d63a3a);color:#fff" aria-label="RUN IT — keep the streak pot riding at premium">\u25BC RUN IT</button></div>'; /* v9894: the decision bar — in the control column only, never over the scene, boards or tree; decPaint() owns its visibility */
    h+='<div style="text-align:right;margin-top:2px"><button id="drag-mute" style="background:none;border:none;color:var(--mut);font-size:12px;cursor:pointer;min-height:30px;padding:2px 6px">'+(dragMuted()?"\u{1F507} Drag sound: OFF":"\u{1F50A} Drag sound: ON")+'</button></div>';
    if(kingUnlocked(ladder,week)&&kingMode){ h+='<div style="text-align:center;font-size:13px;color:var(--gold);margin-top:4px">\u{1F451} KING RACE ARMED \u2014 the '+esc(kingCarOf().name)+' awaits. Stage it when ready. <button id="king-exit" style="background:none;border:1px solid #232833;border-radius:8px;color:var(--mut);font-size:12px;padding:4px 10px;cursor:pointer;min-height:30px">back to standard races</button></div>'; }
    else if(kingUnlocked(ladder,week)&&kingState.beaten){ h+='<div style="text-align:center;font-size:13px;color:var(--gold);margin-top:4px">\u{1F451} DRAG KING SLAIN this week \u2014 the crown is yours until the ladder resets.</div>'; }
@@ -5536,6 +5552,8 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    wireP2(); wireP3();
    var dialEl=el("dial-in"); if(dialEl) dialEl.addEventListener("change",function(){ var v=parseFloat(dialEl.value); window.__dial=(v>=5&&v<=30)?v:""; dragState.__dial=window.__dial; save("spoolclub_drag",dragState); }); if(!window.__dial&&dragState.__dial) window.__dial=dragState.__dial;
    bindTap(el("drag-btn"),onTap);
+   bindTap(el("dec-bank"),function(){ if(window.__spoolDecision) window.__spoolDecision("up"); }); /* v9894 */
+   bindTap(el("dec-run"),function(){ if(window.__spoolDecision) window.__spoolDecision("down"); }); /* v9894 */
    var nb0=el("nos-btn"); if(nb0) bindTap(nb0,function(){
     if(phase!=="racing"||nosUsed||!P||!P.launched) return; nosUsed=true; nb0.style.display="none"; var _ng=el("nos-gauge"); if(_ng){_ng.classList.add("spent");_ng.setAttribute("aria-valuenow","0"); var _ns=el("nos-state"); if(_ns)_ns.textContent="SPENT";}
     var pct=curPct; // v156 live sweep value at tap-down
@@ -5867,10 +5885,42 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    if(P.doneAbs>=0&&R.doneAbs>=0){ finish(t); return; }
    raf=requestAnimationFrame(raceLoop);
   }
+  /* v9894 ITEM 1 — combo + decision machinery. Every number is computed
+     from the run's real state: the chain position (the launch link plus
+     consecutive PERFECT grades), the premium the player armed, and the
+     gears still to come. No timers, no cosmetic counters. */
+  function comboEarn(){ var chain=shiftStreak+(comboLaunchAligned?1:0); comboPot+=Math.ceil(chain/2)+(comboPrem?1:0); }
+  function comboBreak(){ if(comboPot>0){ comboLost+=comboPot; comboPot=0; } comboPrem=false; comboDec=false; decPaint(); }
+  function comboMsg(html){ var m=el("drag-msg"); if(m){ m.innerHTML=html; m.style.opacity="1"; clearTimeout(window.__msgFade); window.__msgFade=setTimeout(function(){ if(typeof phase!=="undefined"&&phase==="racing") m.style.opacity="0"; },1700); } }
+  function decPaint(){ var bar=el("dec-bar"); var live=(phase==="racing"&&comboDec&&comboPot>0); if(bar){ bar.style.display=live?"flex":"none"; if(live){ var b=el("dec-bank"), r=el("dec-run"); if(b) b.textContent="▲ BANK IT · +"+comboPot+" SAFE"; if(r) r.textContent=comboPrem?"▼ RUN IT · PREMIUM LIVE":"▼ RUN IT · +1 / PERFECT"; } }
+   /* v9894 fs surfacing: in race-fs the column (dec-bar AND the ctrl
+      meter) is display:none by the layout's own law — the cabinet deck
+      is the control row and #drag-msg is the in-race text channel
+      (visible, bottom-left, pointer-events:none). So a live decision
+      also speaks there, unfaded, until the next shift's own message
+      overwrites it. decPaint runs on shift/decision events only — this
+      is not a per-frame write. */
+   if(live){ var m2=el("drag-msg"); if(m2){ m2.innerHTML="🎰 <b>POT +"+comboPot+" RIDING</b> — ▲ BANK IT (safe) · ▼ RUN IT"+(comboPrem?" (premium live)":" (+1 a perfect)"); m2.style.opacity="1"; clearTimeout(window.__msgFade); }
+   /* …and the pop: dragPop is the one mid-race message surface the
+      game's own v3421 law allows (the announcer is silent mid-race by
+      design). One pop per decision opening — the player gets the whole
+      gear to act on it; the next shift's pop overwrites as usual. It is
+      deferred ~90 ms because juice.js pops its own "SHIFT SNAP!" over
+      the same event cascade a beat later — the decision must be the
+      last word of the shift that opened it, and it re-checks liveness
+      before speaking. */
+   if(!decPopped){ decPopped=true; var dp=comboPot; setTimeout(function(){ if(phase==="racing"&&comboDec&&comboPot>0){ try{ dragPop("🎰 POT +"+dp+" — ▲ BANK IT · ▼ RUN IT","#f5c542"); }catch(e){} } },90); } } else decPopped=false; }
+  window.__spoolDecision=function(dir){
+   if(phase!=="racing"||!comboDec||comboPot<=0) return false;
+   if(dir==="up"){ var n=comboPot; comboBank+=n; comboPot=0; comboDec=false; decPaint(); buzz(30); try{ coinSound(); }catch(e){} comboMsg("🏦 <b>BANKED +"+n+"</b> — locked in. It pays at the stripe, whatever the next shift does."); return true; }
+   if(dir==="down"){ comboPrem=true; comboDec=false; decPaint(); buzz([20,40]); try{ tone(520,880,0.12,"square",0.05); }catch(e){} comboMsg("🔥 <b>RUNNING IT</b> — every PERFECT pays +1 extra into the pot. One miss takes the whole pot."); return true; }
+   return false;
+  };
+  window.__spoolCombo={ state:function(){ return {phase:phase,gear:gear,shifts:pick?shiftsFor(pick):0,pct:Math.round(curPct),zone:(pick&&phase==="racing")?shiftZone(pick,Math.min(gear,shiftsFor(pick))):null,streak:shiftStreak,aligned:comboLaunchAligned,pot:comboPot,bank:comboBank,prem:comboPrem,dec:comboDec,lost:comboLost,runit:{pot:runIt.pot,streak:runIt.streak,mul:runIt.mul,riding:runIt.riding}}; }, decision:function(d){ return window.__spoolDecision(d); } };
   function doShift(auto){
    if(!auto&&P&&gear<shiftsFor(pick)){ /* v9717 RPM FLOOR — a manual tap below the floor is NOT a shift: no gear advance, no grade, just the warning. Floor = 55% of the current gear's band (or the shift-zone start when that is lower), so spam-tapping can never walk the box up to TOP END at parking-lot speed; the gear on screen is earned with speed. (No P.launched condition: a tap in the first frames after the launch click, before the first physics step flips launched, slipped through as a 0-mph SHORT shift — rig catch, capture-v9717 tap 1.) */
     var _fl=Math.min(55,shiftZone(pick,gear)[0]);
-    if(curPct<_fl){ shiftStreak=0; buzz([20,30]); dragPop("🐢 TOO EARLY — LET IT REV!","#f5c542");
+    if(curPct<_fl){ shiftStreak=0; comboBreak(); buzz([20,30]); dragPop("🐢 TOO EARLY — LET IT REV!","#f5c542"); /* v9894: the game already reads this tap as a streak break — the pot follows the same law */
      var _fm=el("drag-msg"); if(_fm){ _fm.innerHTML="🐢 <b>TOO EARLY</b> — that gear needs revs first. The box only shifts above "+Math.round(_fl)+"% of the band; short-shifting just bogs it."; _fm.style.opacity="1"; clearTimeout(window.__msgFade); window.__msgFade=setTimeout(function(){ if(typeof phase!=="undefined"&&phase==="racing") _fm.style.opacity="0"; },1600); }
      return; }
    }
@@ -5879,10 +5929,10 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    engCut(); setShiftFlash(false);
    var pct=auto?100:curPct; // v156 live sweep value at tap-down
    var z=shiftZone(pick,gear), note, now=performance.now();
-   if(auto){ shiftGrades.push("REDLINE"); addTrauma(0.18); buzz([40,50,40]); shiftStreak=0; P.penF=0.62; P.penTill=simT+1.05*penMul; P.v*=0.982; P._penQual=true; P._drvEv={type:"limiter",src:"shift",kind:"pen",t0:simT,till:P.penTill,defV:P.v*(1/0.982-1)}; note="\u{1F4A5} REDLINE \u2014 the car falls flat"; } /* v9888: qualified mechanical event — the limiter's cost is measured against the shadow */
-   else if(pct>=z[0]&&pct<=z[1]){ shiftGrades.push("PERFECT"); addTrauma(0.15); shiftStreak=(shiftStreak||0)+1; if(window.__passTask) window.__passTask("perfect"); maxStreak=Math.max(maxStreak,shiftStreak); P.dragF=(1.14+0.05*(PHYS.machineProfile?PHYS.machineProfile(pick).shift:1))+Math.min(0.12,(shiftStreak-1)*0.04); /* v198 shift quality per box */ P.dragTill=simT+0.4+Math.min(0.25,(shiftStreak-1)*0.06); P._dragQual=false; buzz(35); note="\u2728 PERFECT SHIFT"+(shiftStreak>1?" \u00d7"+shiftStreak+" STREAK":"")+" \u2014 it surges"; var bd=el("drag-body"); if(bd){ bd.classList.remove("dragshake"); void bd.offsetWidth; bd.classList.add("dragshake"); setTimeout(function(){ bd.classList.remove("dragshake"); },320); } } /* v9888: a PERFECT shift's drag window is a bonus, never the launch window — the launch-bog qualification ends with it */
-   else if(pct>=z[0]-22&&pct<=z[1]+10){ shiftGrades.push("GOOD"); shiftStreak=0; P.penF=0.86-0.03*(PHYS.machineProfile?PHYS.machineProfile(pick).shift:1); P.penTill=simT+0.65*penMul; P.v*=0.994; buzz(15); note="Good shift \u2014 a small stumble"; }
-   else { shiftGrades.push("SHORT"); shiftStreak=0; P.penF=0.58; P.penTill=simT+0.95*penMul; P.v*=0.978; P._penQual=true; P._drvEv={type:"bog",src:"shift",kind:"pen",t0:simT,till:P.penTill,defV:P.v*(1/0.978-1)}; buzz([25,40,25]); note="\u{1F422} SHORT-SHIFTED \u2014 it bogs"; } /* v9888: qualified mechanical event — the bog's cost is measured against the shadow */
+   if(auto){ shiftGrades.push("REDLINE"); addTrauma(0.18); buzz([40,50,40]); shiftStreak=0; comboBreak(); P.penF=0.62; P.penTill=simT+1.05*penMul; P.v*=0.982; P._penQual=true; P._drvEv={type:"limiter",src:"shift",kind:"pen",t0:simT,till:P.penTill,defV:P.v*(1/0.982-1)}; note="\u{1F4A5} REDLINE \u2014 the car falls flat"; } /* v9888: qualified mechanical event — the limiter's cost is measured against the shadow */
+   else if(pct>=z[0]&&pct<=z[1]){ shiftGrades.push("PERFECT"); addTrauma(0.15); shiftStreak=(shiftStreak||0)+1; if(window.__passTask) window.__passTask("perfect"); maxStreak=Math.max(maxStreak,shiftStreak); comboEarn(); P.dragF=(1.14+0.05*(PHYS.machineProfile?PHYS.machineProfile(pick).shift:1))+Math.min(0.12,(shiftStreak-1)*0.04); /* v198 shift quality per box */ P.dragTill=simT+0.4+Math.min(0.25,(shiftStreak-1)*0.06); P._dragQual=false; buzz(35); note="\u2728 PERFECT SHIFT"+(shiftStreak>1?" \u00d7"+shiftStreak+" STREAK":"")+" \u2014 it surges"; var bd=el("drag-body"); if(bd){ bd.classList.remove("dragshake"); void bd.offsetWidth; bd.classList.add("dragshake"); setTimeout(function(){ bd.classList.remove("dragshake"); },320); } } /* v9888: a PERFECT shift's drag window is a bonus, never the launch window — the launch-bog qualification ends with it */
+   else if(pct>=z[0]-22&&pct<=z[1]+10){ shiftGrades.push("GOOD"); shiftStreak=0; comboBreak(); P.penF=0.86-0.03*(PHYS.machineProfile?PHYS.machineProfile(pick).shift:1); P.penTill=simT+0.65*penMul; P.v*=0.994; buzz(15); note="Good shift \u2014 a small stumble"; }
+   else { shiftGrades.push("SHORT"); shiftStreak=0; comboBreak(); P.penF=0.58; P.penTill=simT+0.95*penMul; P.v*=0.978; P._penQual=true; P._drvEv={type:"bog",src:"shift",kind:"pen",t0:simT,till:P.penTill,defV:P.v*(1/0.978-1)}; buzz([25,40,25]); note="\u{1F422} SHORT-SHIFTED \u2014 it bogs"; } /* v9888: qualified mechanical event — the bog's cost is measured against the shadow */
    if(P) P._lastShiftQ={grade:shiftGrades[shiftGrades.length-1]||"",pct:Math.round(pct),zone:[z[0],z[1]],err:Math.round(Math.max(0,z[0]-pct,pct-z[1]))}; /* v9888: shift quality as measured facts — the grade, where the needle was, the car's live window, and the miss distance outside it (TRUESPOOL P2: the window is a measurement) */
    /* v208 DOM shift flame deleted: canvas particles */
    /* v9857: shift severity for the spark law — 0 on PERFECT/GOOD (clean
@@ -5915,6 +5965,10 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    var g=el("drag-gear");
    if(gear>=shiftsFor(pick)){ setGearUI(gearsFor(pick),gearsFor(pick)); if(g) g.textContent="TOP END"; var lab=el("drag-rpmlab"); if(lab){ lab.textContent="All gears used \u2014 ride it out"; lab.style.opacity="0"; } /* v4629 top-end note never blocks */ setRpm(100); var bb=el("drag-btn"); if(bb) bb.textContent="\u{1F3C1} FLAT OUT"; }
    else { var nz=shiftZone(pick,gear); setTachZone(nz); var zone=el("drag-zone"); if(zone){ zone.style.left=nz[0]+"%"; zone.style.width=(nz[1]-nz[0])+"%"; } setGearUI(gear+1,gearsFor(pick)); setRpm(0); gearRev(gearDur(gear)); }
+   /* v9894: the decision point is a fact of the state after every shift —
+      a pot of 2+ with gears still to come is a live BANK/RUN choice;
+      TOP END closes it (nothing left to risk the pot against). */
+   if(phase==="racing"){ comboDec=(comboPot>=2&&gear<shiftsFor(pick)); decPaint(); }
   }
   function resultStage(delayMs){ /* v160 post-race scene alive; v167 scroll delayed so the stripe crossing is seen before the slip */
    var _go=function(){ requestAnimationFrame(function(){ requestAnimationFrame(function(){
@@ -5965,7 +6019,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    if(P.fail) s+='<div style="font-size:12.5px;color:#c0392b;border-top:1px dashed #bbb;margin-top:6px;padding-top:5px"><b>DNF \u2014 '+(P.fail==="engine"?"ENGINE":"TIRE")+' AT '+Math.round((P.failX||0)*3.28084)+' FT</b> \u00b7 splits past the failure were never run, so none are printed. The trace shows the pass that actually happened.</div>';
    if(shiftGrades.length){
     var gradeCol={PERFECT:"#1a7f37",GOOD:"#8a6d00",SHORT:"#b3741e",REDLINE:"#c0392b"};
-    s+='<div style="border-top:1px dashed #bbb;margin-top:6px;padding-top:5px;font-size:12px">SHIFTS \u00b7 '+shiftGrades.map(function(gr,i){ return (i+1)+'\u2192'+(i+2)+' <b style="color:'+(gradeCol[gr]||"#333")+'">'+gr+'</b>'; }).join(' \u00b7 ')+'</div>';
+    s+='<div style="border-top:1px dashed #bbb;margin-top:6px;padding-top:5px;font-size:12px">SHIFTS \u00b7 '+(comboLaunchAligned?'LAUNCH <b style="color:#1a7f37">PERFECT</b> \u00b7 ':'')+shiftGrades.map(function(gr,i){ return (i+1)+'\u2192'+(i+2)+' <b style="color:'+(gradeCol[gr]||"#333")+'">'+gr+'</b>'; }).join(' \u00b7 ')+'</div>'; /* v9894: an aligned launch prints as the chain's first link */
    }
    if(prevBestET!==null&&prevBestET!==undefined&&P.doneET>0){
     var pbD=P.doneET-prevBestET;
@@ -6102,6 +6156,27 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    if(!P.fail&&win&&myET>rivET) msg+="<br><span style='font-size:13px;color:var(--mut)'>Won on the holeshot \u2014 the rival's ET was quicker, but your reaction got there first. Total time (R/T + ET) decides it.</span>";
    if(!P.fail&&!win&&myET<rivET) msg+="<br><span style='font-size:13px;color:var(--mut)'>Lost on the holeshot \u2014 your ET was quicker, but the rival's reaction beat you off the line. Total time (R/T + ET) decides it.</span>";
    if(!P.fail&&mov<0.15) msg="<span class='pfblink' style='font-size:17px'>\u{1F4F8} <b>PHOTO FINISH!</b></span><br>"+msg;
+   /* v9894 ITEM 1 SETTLEMENT — combo first: shift craft pays on any
+      counted stripe-crossing, win or lose (a DNF voids the run whole —
+      the house rule the DNF slip already prints). Then the streak
+      ladder: only a race that began as a riding race settles it, and
+      only under standard solo conditions at both ends. */
+   var runitOffer=false;
+   if(!P.fail&&!window.__p2Armed){
+    var cbTot=comboBank+comboPot;
+    if(counts){
+     if(cbTot>0){ coins.bal+=cbTot; save("spoolclub_coins",coins); msg+="<br>🎰 <b>SHIFT COMBO</b> — "+(comboLaunchAligned?"launch link ✨ · ":"")+(comboBank>0?comboBank+" banked":"")+(comboBank>0&&comboPot>0?" + ":"")+(comboPot>0?comboPot+" rode it home":"")+" = <b>+"+cbTot+" coins</b>"+(comboPrem?" · ran the premium":"")+(comboLost>0?" · (an earlier pot of "+comboLost+" died on a miss)":"")+"."; }
+     else if(comboLost>0){ msg+="<br>🎰 <b>SHIFT COMBO</b> — the pot died on a miss (−"+comboLost+"). Bank it earlier next run."; }
+    } else if(cbTot>0){ msg+="<br>🎰 <b>SHIFT COMBO</b> — +"+cbTot+" earned, but the pot only pays on the real quarter."; }
+   }
+   if(runIt.riding){
+    runIt.riding=false;
+    if(stdSoloRace()){
+     if(win&&!P.fail){ var ldPay=Math.max(1,Math.round((4+2*runIt.streak)*ladderMul)); runIt.pot=Math.min(60,runIt.pot+ldPay); runIt.streak+=1; runitOffer=true; msg+="<br>🔥 <b>STREAK LADDER</b> — win "+runIt.streak+" in the run: +"+ldPay+" joins the pot. <b>"+runIt.pot+" coins riding.</b> Bank it below, or run it into a quicker car."; }
+     else { if(runIt.pot>0) msg+="<br>🔥 <b>STREAK LADDER BURNED</b> — the un-banked +"+runIt.pot+" died with that run. That is the price of running it."; runIt.pot=0; runIt.streak=0; }
+    }
+    save("spoolclub_runit",runIt);
+   } else if(stdSoloRace()&&counts&&win&&!P.fail&&runIt.pot===0){ runitOffer=true; }
    if(eliteNote) msg+=eliteNote;
    if(newBest) msg+="<br>\u2B50 <b>NEW BEST ET</b> in the "+esc(pick.name)+": "+myET.toFixed(2)+"s";
    if(newMPH&&mph) msg+="<br>\u{1F4A8} <b>NEW BEST TRAP SPEED</b>: "+mph.toFixed(0)+" mph";
@@ -6215,6 +6290,18 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     var ccb=el("change-car-btn"); if(ccb) ccb.addEventListener("click",function(){ document.body.classList.remove("race-result","race-live","race-finish-hold","cab-inview","race-running"); render("Pick your weapon \u2014 then stage it."); var sel=el("drag-car"); var db3=el("drag-body"); if(db3) db3.scrollIntoView({block:"start"}); if(sel) sel.focus(); });
     var mnb=el("menu-btn"); if(mnb) mnb.addEventListener("click",function(){ document.body.classList.remove("race-result","race-live","race-finish-hold","cab-inview","race-running"); render("Back at the cabinet \u2014 pick a mode."); var jb=el("jumpbar"); if(jb) jb.scrollIntoView({block:"start"}); });
     var ssb=el("share-slip"); if(ssb) ssb.addEventListener("click",function(){ shareText(window.__lastSlip||"","Spool Club timeslip",ssb); });
+    if(runitOffer){ /* v9894: the ladder decision lives on the slip, under the rematch row — BANK collects, RUN IT opens the Out Run fork (pick the strip, pot rides, next rival steps up via the crew ladder's own rung math) */
+     var lp=document.createElement("div"); lp.id="runit-panel"; lp.style.cssText="margin-top:10px;border:1px solid #f5c542;border-radius:10px;padding:10px 12px;background:rgba(13,16,21,.82);text-align:center";
+     lp.innerHTML='<div style="font-size:11px;letter-spacing:2px;color:#f5c542;font-weight:800">🔥 STREAK LADDER</div>'
+      +'<div id="runit-status" style="font-size:13px;color:var(--mut);margin:6px 0">'+(runIt.pot>0?("<b style='color:#e8ecf1'>"+runIt.pot+" coins riding</b> · "+runIt.streak+" straight win"+(runIt.streak===1?"":"s")+" · the next car is quicker. A loss burns the pot — banking is the only way out."):"Ride this win: the pot seeds at <b style='color:#e8ecf1'>+4</b>. Every win after adds more, the rivals step up, and one loss burns everything un-banked.")+'</div>'
+      +'<div style="display:flex;gap:8px;flex-wrap:wrap"><button id="runit-bank" class="btn-collect" style="flex:1 1 40%;min-height:48px;font-size:15px"'+(runIt.pot>0?"":" disabled")+'>🏦 BANK IT'+(runIt.pot>0?" · +"+runIt.pot:"")+'</button><button id="runit-run" class="btn-pass" style="flex:1 1 40%;min-height:48px;font-size:15px">🔥 RUN IT</button></div>'
+      +'<div id="runit-fork" style="display:none;margin-top:8px"><div style="font-size:12px;color:var(--mut);margin-bottom:6px">Pick the next strip — longer pays more, and the pot rides on it:</div><div style="display:flex;gap:6px;flex-wrap:wrap">'
+      +'<button class="btn-pass" data-fd="8" style="flex:1 1 20%;min-height:44px;font-size:13px">⅛ MI · ×0.6</button><button class="btn-pass" data-fd="4" style="flex:1 1 20%;min-height:44px;font-size:13px">¼ MI · ×1</button><button class="btn-pass" data-fd="2" style="flex:1 1 20%;min-height:44px;font-size:13px">½ MI · ×1.5</button><button class="btn-pass" data-fd="1" style="flex:1 1 20%;min-height:44px;font-size:13px">1 MI · ×2.2</button></div></div>';
+     dm2.appendChild(lp);
+     var bk=lp.querySelector("#runit-bank"); if(bk) bk.addEventListener("click",function(){ if(runIt.pot<=0) return; var n=runIt.pot; coins.bal+=n; runIt.pot=0; runIt.streak=0; runIt.mul=1; save("spoolclub_coins",coins); save("spoolclub_runit",runIt); var ce3=el("st-coins"); if(ce3) ce3.textContent=coins.bal; try{ coinSound(); }catch(e){} lp.innerHTML='<div style="font-size:13px;color:#37d67a;font-weight:800">🏦 BANKED +'+n+' — the pot is yours. The ladder starts cold on the next win.</div>'; });
+     var rn=lp.querySelector("#runit-run"); if(rn) rn.addEventListener("click",function(){ if(runIt.pot<=0){ runIt.pot=4; runIt.streak=1; save("spoolclub_runit",runIt); var bk2=lp.querySelector("#runit-bank"); if(bk2){ bk2.disabled=false; bk2.textContent="🏦 BANK IT · +4"; } var st2=lp.querySelector("#runit-status"); if(st2) st2.innerHTML="<b style='color:#e8ecf1'>4 coins riding</b> · the pot is live. Pick the strip, or bank it."; } var fk=lp.querySelector("#runit-fork"); if(fk) fk.style.display="block"; rn.textContent="🔥 PICK THE STRIP ▸"; });
+     lp.querySelectorAll("[data-fd]").forEach(function(fb){ fb.addEventListener("click",function(){ var fd=fb.getAttribute("data-fd"); runIt.mul={"8":0.6,"4":1,"2":1.5,"1":2.2}[fd]||1; save("spoolclub_runit",runIt); setDist(fd); keepRival=false; phase="idle"; onTap(); }); });
+    }
    }
    if(window.__renderRecordBook) window.__renderRecordBook(); // v156 book reflects this run immediately
    /* v168 slip scroll fires from the 1750ms finish-hold swap above */
@@ -6243,6 +6330,15 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   var autoLaunched=false, burnLockUntil=0, lastBurnTap=0;
   function beginBurnout(){
     clr(); clearRaceState(); if(window.__spoolP2)window.__spoolP2.reset(); autoLaunched=false; gear=0; shiftStreak=0; maxStreak=0; shiftGrades=[]; reactMs=-1; nosUsed=false; nosNote=""; orbitalRun={launchPerfect:false,nosPerfect:false,chord:false}; /* v174 */ burnHeat=45; burnGrade=""; burnBonus=0; foulWarned=false; curPct=0; needle=30; oscDir=1; greenAt=0; tree2At=0; tree1At=0; treeStage2At=0; kPreT0=0; kPreOff=0; kPreZ=1; phase="burnout"; document.body.classList.remove("race-result"); document.body.classList.remove("race-finish-hold"); document.body.classList.remove("race-running"); document.body.classList.add("race-live"); ENG_DEEP=!!(pick&&pick.monster); ENG_CYL=engArchetype(pick&&pick.engine); var _cls=clsOf(pick); if(_cls==="topfuel"){ENG_DEEP=true;ENG_CYL=8;} else if(_cls==="kart"||_cls==="absurd")ENG_CYL=2; else if(_cls==="bike")ENG_CYL=4; else if(_cls==="rocket"||_cls==="chariot"||_cls==="hover")ENG_CYL=12; else if(_cls==="boat"||_cls==="rig"||_cls==="truck"||_cls==="train")ENG_DEEP=true; ENG_EV=false; ENG_VOICE=null; ENG_AIR=(_cls==="hover"||_cls==="boat"||_cls==="rocket"||_cls==="chariot"||_cls==="train"); try{ if(window.__spoolSfx&&pick&&window.__spoolSfx.familyOf(pick.engine,pick.monster,pick.thruster,pick.cls||(pick.bike?"bike":undefined))==="orbital"){ ENG_EV=true; ENG_AIR=false; ENG_VOICE=window.__spoolSfx.voiceOf(pick); } }catch(e){} engInit(); try{crowdSwell();}catch(e){}
+    /* v9894: every new run starts with an empty combo (pot, bank, premium,
+       decision, launch link all reset), and the streak ladder arms here:
+       a pot>0 in a standard solo race makes THIS race the settling race,
+       consuming the fork multiplier chosen on the last slip (an un-forked
+       rematch rides at x1). Set-piece modes never touch the pot. */
+    comboPot=0; comboBank=0; comboPrem=false; comboDec=false; comboLost=0; comboLaunchAligned=false; decPopped=false;
+    runIt.riding=false; ladderMul=1;
+    if(runIt.pot>0&&stdSoloRace()){ runIt.riding=true; ladderMul=runIt.mul||1; runIt.mul=1; }
+    save("spoolclub_runit",runIt);
     render("\u{1F525} BURNOUT \u2014 TAP the button to heat it into the green (65\u201388%). Overcook past 95% and you smoke out. Then launch on GREEN.");
     try{ if(window.__spoolArcade) announcer(window.__spoolArcade.taunt(rival.name)); }catch(e){} /* v232 rival taunt */
     try{ var _dv=soulDriverFor(rival.id); if(_dv&&_dv.cast&&_dv.cast!=="kong") announcer("\u{1F399}\uFE0F "+_dv.name.toUpperCase()+( _dv.line?" \u2014 "+_dv.line:"")); }catch(e){} /* v9865: the driver book speaks \u2014 cast intros from drivers.json */
@@ -6278,7 +6374,8 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     if(isPractice()){ if(!foulWarned){ foulWarned=true; dragPop("⚠️ PRACTICE — wait for green","#f5c542"); var fm=el("drag-msg"); if(fm) fm.innerHTML="⚠️ False start forgiven in practice — in ladder races that is a red-light foul. Wait for GREEN."; buzz([30,40,30]); } return; }
     clr(); engStop(); try{if(window.__spoolSfx)window.__spoolSfx.foul();}catch(e){} /* v5781 red-light cue */ phase="foul"; soulVerdict="thumb"; soulVerdictT=performance.now(); document.body.classList.remove("race-live","race-running"); document.body.classList.add("race-result"); dragState.__races=(dragState.__races||0)+1; save("spoolclub_drag",dragState); FIRST_RACE=false; setShiftFlash(false);
     if(p2Mode==="streak"){ var fst=p2State(); if(fst.streak.cur>0){ fst.streak.cur=0; fst.streak.paid={}; p2Save(); } }
-    render("\u{1F534} RED LIGHT \u2014 you left before green, so the run is thrown out and the "+esc(rival.name)+" takes this one. No coins lost. Stage again and wait for the green bulb.");
+    var foulBurn=""; if(runIt.riding){ runIt.riding=false; if(runIt.pot>0){ foulBurn=" One exception: the streak-ladder pot (+"+runIt.pot+") burned with the foul \u2014 that is the running-it price."; runIt.pot=0; runIt.streak=0; runIt.mul=1; } save("spoolclub_runit",runIt); } /* v9894: a red light is a loss for the ladder, same as any other */
+    render("\u{1F534} RED LIGHT \u2014 you left before green, so the run is thrown out and the "+esc(rival.name)+" takes this one. No coins lost. Stage again and wait for the green bulb."+foulBurn);
     el("drag-btn").textContent="RACE AGAIN"; resultStage(); // v160 try{ tone(160,120,0.35,"sawtooth",0.06); }catch(e){}
     return;
    }
@@ -6349,7 +6446,9 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      for(var gi=0;gi<12;gi++){ gMid=(gLo+gHi)/2; if(simTo(myA0,pick.top,gMid,DIST,0,_pm.prof).t>bestET[pick.id]) gLo=gMid; else gHi=gMid; }
      G=newRacer(myA0,pick.top,0.12,_pm.prof); G.car=pick; G.skill=gMid;
     }
-    phase="racing"; document.body.classList.add("race-running"); /* v4701 tree ghosts after launch only */ lastT=performance.now(); sweepStart=0; simT=0; sweepSim=-1; callFlags={}; hudMph=-1; hudGap=""; announcer("\u{1F525} AND THEY'RE OFF!!!"); try{if(window.__spoolSfx){if(orbitalRun.launchPerfect)window.__spoolSfx.launchPerfect();else if(reactMs>=500)window.__spoolSfx.launchSleepy();window.__spoolSfx.familyLayer(window.__spoolSfx.familyOf(pick.engine,pick.monster,pick.thruster,pick.cls||(pick.bike?"bike":undefined)),pick.hp,"launch");}}catch(e){} /* v5805 family launch layer */
+    phase="racing"; document.body.classList.add("race-running"); /* v4701 tree ghosts after launch only */ /* v9894 REV/GREEN ALIGNMENT (owner, Dec 21): ONE read of the launch code's own sample — orbitalRun.launchPerfect is the needle inside the LAUNCH ZONE at the player's own launch instant (an auto-launch is never aligned: no judgment was made). Aligned = the streak chain starts lit, its first link worth +1 in the pot; out of zone = a soft launch, no link, clean race otherwise. No new meter, input or system — this boolean is the whole mechanic. */
+    comboLaunchAligned=!!orbitalRun.launchPerfect; if(comboLaunchAligned) comboPot=1;
+    lastT=performance.now(); sweepStart=0; simT=0; sweepSim=-1; callFlags={}; hudMph=-1; hudGap=""; announcer("\u{1F525} AND THEY'RE OFF!!!"); try{if(window.__spoolSfx){if(orbitalRun.launchPerfect)window.__spoolSfx.launchPerfect();else if(reactMs>=500)window.__spoolSfx.launchSleepy();window.__spoolSfx.familyLayer(window.__spoolSfx.familyOf(pick.engine,pick.monster,pick.thruster,pick.cls||(pick.bike?"bike":undefined)),pick.hp,"launch");}}catch(e){} /* v5805 family launch layer */
     try{ spoolSound(); }catch(e){}
     thump(); dragShakeSmoke();
     /* v208 launch squat is canvas pitch, DOM car deleted */
@@ -6893,11 +6992,11 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="leaderboard.js?v=7461"></script>
 <script src="attract.js?v=9892"></script>
 <script src="polish.js?v=9883"></script>
-<script src="racefs.js?v=9848"></script>
+<script src="racefs.js?v=9894"></script>
 <script src="xbox.js?v=9848"></script>
 <script src="music.js?v=9867"></script>
 <script src="sfx.js?v=9867"></script>
-<script src="device.js?v=9848"></script>
+<script src="device.js?v=9894"></script>
 <script src="store.js?v=9848"></script>
 <script src="panel.js?v=9848"></script>
 <script src="pinkslip.js?v=9870"></script>

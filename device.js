@@ -104,7 +104,7 @@ function selectMove(dir){
 }
 function doAction(act,e){
  var live=document.body.classList.contains("race-live");
- if(act==="up"||act==="down"){ if(!live) selectMove(act==="up"?-1:1); return true; }
+ if(act==="up"||act==="down"){ if(!live) selectMove(act==="up"?-1:1); else if(window.__spoolDecision) window.__spoolDecision(act); return true; } /* v9894 item-1 rider + wiring: while race-live, SELECT (up/down) can ONLY reach the streak decision — never menu navigation, never an exit. __spoolDecision self-gates (racing + a live decision), so staging keeps the old dead-key behavior. */
  if(act==="shift"){ if(live||deckInView()) press("drag-btn"); return true; }
  if(act==="nos"){ if(live||deckInView()) press("nos-btn"); return true; }
  if(act==="start"){ var rm=el("rematch-btn"),b=el("drag-btn");
@@ -206,7 +206,7 @@ function moveFocus(dir){
 document.addEventListener("keydown",function(e){
  if(!isTV)return;
  var map={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down"};
- if(map[e.key]&&!document.body.classList.contains("race-fs")){e.preventDefault();moveFocus(map[e.key]);}
+ if(map[e.key]&&!document.body.classList.contains("race-fs")){ if((e.key==="ArrowUp"||e.key==="ArrowDown")&&document.body.classList.contains("race-running")){e.preventDefault();return;} /* v9894 rider, defense in depth: TV D-pad focus moves are SELECT-class input — deaf between the green and the stripe (covers remaps where actionFor returns no action for the arrows) */ e.preventDefault();moveFocus(map[e.key]);}
  else if(e.key==="Enter"&&document.activeElement&&document.activeElement!==document.body){/* native click */}
  else if(e.key==="Backspace"||e.key==="BrowserBack"||e.keyCode===461){e.preventDefault();if(window.__spoolBack)window.__spoolBack();} /* v8685 TV back = central BACK */
 });
