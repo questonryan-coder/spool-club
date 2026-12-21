@@ -460,8 +460,7 @@ function onBeat(beat){ /* v6693 storyboard beat transitions + audio */
   if(root) root.dataset.beat=String(beat); if(document.body)document.body.dataset.attractBeat=String(beat);
   var slide=el("attract-slide");
   if(slide) slide.style.display="none"; /* v9333 rival split is canvas, no slide card */
-  try{ if(window.__spoolSfx){ if(beat===3&&window.__spoolSfx.orbitalReveal)window.__spoolSfx.orbitalReveal();
-    if(beat===4&&window.__spoolSfx.orbitalStage)window.__spoolSfx.orbitalStage(3); } }catch(e){}
+  try{ if(window.__spoolSfx){ if(beat===4&&window.__spoolSfx.orbitalStage)window.__spoolSfx.orbitalStage(3); } }catch(e){} /* v9892: beat-3 orbitalReveal sting removed with the mannequin gag */
   /* v9848 busy-arcade come-ons: KONG's announcer calls the room onto the
      machine — champion on the title beat, challenger as the cast parade
      opens. Existing locked clips through the single-voice scheduler
@@ -494,64 +493,6 @@ function showEndCard(){ /* v6693 beat 4: photo finish + INSERT COIN + challenger
   slide.style.background="transparent"; slide.style.display="flex";
   document.body.classList.add("attract-challenger");
 }
-function drawSpace(now,bt){ /* v6693 beat 3: red orbital barrel-roll flyby, Earth below */
-  var W=root.clientWidth,H=root.clientHeight,dpr=Math.max(1,Math.min(2,window.devicePixelRatio||1,Math.sqrt(2600000/Math.max(1,W*H))));
-  if(cv.width!==W*dpr||cv.height!==H*dpr){ cv.width=W*dpr; cv.height=H*dpr; }
-  ctx.setTransform(dpr,0,0,dpr,0,0); ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high";
-  var g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,"#01020a"); g.addColorStop(.6,"#06102e"); g.addColorStop(1,"#0a1c44");
-  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
-  for(var i=0;i<220;i++){ var sx=(i*173.3)%W, sy=(i*97.7)%(H*0.82);
-    ctx.globalAlpha=.25+((i*37)%70)/100; ctx.fillStyle=i%17?"#fff":"#9fe4ff"; ctx.fillRect(sx,sy,i%23?2:3,i%23?2:3); }
-  ctx.globalAlpha=1;
-  /* Earth limb */
-  var er=H*1.12, ex=W*0.5, ey=H*0.80+er;
-  var eg=ctx.createRadialGradient(ex,ey-er*0.92,er*0.1,ex,ey,er);
-  eg.addColorStop(0,"#2e7fe8"); eg.addColorStop(.55,"#123f8f"); eg.addColorStop(1,"#04122e");
-  ctx.fillStyle=eg; ctx.beginPath(); ctx.arc(ex,ey,er,0,7); ctx.fill();
-  ctx.save(); ctx.shadowColor="rgba(90,190,255,.95)"; ctx.shadowBlur=26;
-  ctx.strokeStyle="rgba(140,220,255,.9)"; ctx.lineWidth=3;
-  ctx.beginPath(); ctx.arc(ex,ey,er,Math.PI*1.18,Math.PI*1.82); ctx.stroke(); ctx.restore();
-  for(var c=0;c<130;c++){ var ca=Math.PI*(1.22+((c*53)%56)/100), cr=er-(6+((c*29)%54));
-    ctx.globalAlpha=.35+((c*31)%60)/100; ctx.fillStyle=c%9?"#ffd98a":"#bfe6ff";
-    ctx.fillRect(ex+Math.cos(ca)*cr,ey+Math.sin(ca)*cr,2.4,2.4); }
-  ctx.globalAlpha=1;
-  var q=REDUCED?0.5:Math.max(0,Math.min(1,bt/BEAT_MS));
-  if(!drawSpace._orb){ drawSpace._orb=new Image(); drawSpace._orb.src="art/side/roadster2-red.webp?v=6813" /* v6789 RED = OLD ORIGINAL first-gen Roadster shape (small open-top convertible), never the white wedge recolored */; }
-  var oi=drawSpace._orb, land=W>H, ow=Math.min(118,W*0.085), oh=ow*((oi.naturalHeight&&oi.naturalWidth)?oi.naturalHeight/oi.naturalWidth:0.29); /* v6741 RED = distant spec only, never hero, never drivable */
-  var arc=function(p){ return {x:W*0.18+p*W*0.64, y:H*0.30-Math.sin(p*Math.PI)*H*0.07}; }; /* distant drift across sky */
-  var pt=arc(q); pt.y+=REDUCED?0:Math.sin(q*Math.PI*4)*H*0.008; /* v6813 red hovers: gentle bob while drifting, unmanned */
-  /* v6765 RED IS UNMANNED: no barrel roll, no corkscrew, no jets — a
-     spacesuit mannequin aboard a dummy payload drifting in heliocentric
-     orbit (NASA/JPL 2018-017A). Only a faint sunlit dust wake. */
-  ctx.save(); ctx.lineCap="round";
-  for(var k=2;k<46;k++){ var p=q-k*0.0038; if(p<0)break; var hp=arc(p),fade=1-k/46;
-    ctx.strokeStyle="rgba(190,215,255,"+(0.28*fade)+")"; ctx.lineWidth=Math.max(1,2.4*fade);
-    var p2=Math.max(0,q-(k-2)*0.0038),hp2=arc(p2);
-    ctx.beginPath();ctx.moveTo(hp.x,hp.y);ctx.lineTo(hp2.x,hp2.y);ctx.stroke(); }
-  ctx.restore();
-  if(oi.complete&&oi.naturalWidth){
-    var tumble=REDUCED?0.12:Math.sin(q*Math.PI*2)*0.22; /* slow unmanned tumble, never a flown roll */
-    ctx.save(); ctx.translate(pt.x,pt.y); ctx.rotate(tumble); ctx.scale(REDUCED?1:1-Math.abs(Math.sin(q*Math.PI*2))*0.06,1); /* v6813 slow yaw drift */
-    ctx.shadowColor="rgba(120,200,255,.9)"; ctx.shadowBlur=22;
-    ctx.drawImage(oi,-ow/2,-oh/2,ow,oh);
-    /* spacesuit mannequin in the driver seat: white helmet + suit torso */
-    ctx.shadowBlur=0; var mx=-ow*0.08,my=-oh*0.36,mr=Math.max(3,ow*0.045); /* v6789 mannequin sits in the original Roadster open cockpit */
-    ctx.fillStyle="#f2f5f9";ctx.beginPath();ctx.arc(mx,my,mr,0,7);ctx.fill();
-    ctx.fillStyle="#1a2436";ctx.beginPath();ctx.arc(mx+mr*0.35,my-mr*0.1,mr*0.55,0,7);ctx.fill();
-    ctx.fillStyle="#e8edf4";ctx.beginPath();ctx.ellipse(mx-mr*0.2,my+mr*1.5,mr*0.95,mr*1.25,0.25,0,7);ctx.fill();
-    ctx.restore();
-  }
-  ctx.save(); ctx.textAlign="center";
-  var _fs1=fitLine(ctx,"RED ORBITAL ROADSTER — A DISTANT SPEC",W*0.94,"900 italic",Math.max(15,Math.min(26,W*0.020))); /* v9789 fitted */
-  ctx.font="900 italic "+_fs1.size+"px system-ui";
-  ctx.shadowBlur=18; ctx.shadowColor="rgba(255,70,60,.9)"; ctx.fillStyle="#ffd9d4";
-  ctx.fillText(_fs1.label,W/2,H*0.92);
-  var _fs2=fitLine(ctx,"UNMANNED · SPACESUIT MANNEQUIN ABOARD · HOVERS + DRIFTS AT 59,900 MPH · SHOW ONLY",W*0.94,"800",Math.max(12,Math.min(19,W*0.014))); /* v9789 fitted: 84 chars ran off both edges at phone width */
-  ctx.font="800 "+_fs2.size+"px system-ui"; ctx.fillStyle="#9fe4ff";
-  ctx.fillText(_fs2.label,W/2,H*0.92+30);
-  ctx.restore();
-}
-
 function drawCinematic(now,lt,beat){ /* v6741 ATTRACT IS 3D HIGH QUALITY: cinematic 3/4 beats.
    The actual 2D side race appears ONLY as the beat-4 finish-line sneak peek. */
   var W=root.clientWidth,H=root.clientHeight,dpr=Math.max(1,Math.min(2,window.devicePixelRatio||1,Math.sqrt(2600000/Math.max(1,W*H))));

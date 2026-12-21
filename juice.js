@@ -12,7 +12,7 @@
 "use strict";
 var S={kx:0,kv:0,lastT:0,shakeKind:"",hitUntil:0,hitMs:0,ringT:-9,
        flashFrames:0,pitchT:-9,nitroOn:false,zoom:1,lastKind:"",
-       counts:{launch:0,shift:0,nitro:0,hit:0},callT:-9,callTxt:'',callKind:'',callN:0,surgeT:-9,finDone:false,burstT:-9,cutT:-9,cutWho:0,cutLine:"",cutKind:"",lead:0,lastCut:-9,strobeDone:false,fgOff:0};
+       counts:{launch:0,shift:0,nitro:0,hit:0},callT:-9,callTxt:'',callKind:'',callN:0,surgeT:-9,finDone:false,burstT:-9,cutT:-9,cutWho:0,cutLine:"",cutKind:"",lead:0,lastCut:-9,strobeDone:false,fgOff:0,boardsBottom:0};
 var CREW=[{n:"MIA \u201cBOOST\u201d REYES",img:"art/crew/mia.webp",c:"#ff2ea6"},{n:"DEX \u201cDIAL-IN\u201d PARK",img:"art/crew/dex.webp",c:"#37c8ff"},{n:"RICKY \u201cKING\u201d VALDEZ",img:"art/crew/ricky.webp",c:"#ffd23f"}];
 CREW.forEach(function(c){try{c.el=new Image();c.el.src=c.img;}catch(e){}});
 function reduced(){try{return document.body.classList.contains("reduced-motion")||
@@ -67,6 +67,7 @@ var Juice={
  fovBoost:function(){return 0;},         /* zoom handles FOV-feel now */
  draw:function(g,W,H,tsec,nitro,lowFx,axles,env){
    Juice.nitro(nitro);
+   if(env&&typeof env.boardsBottom==="number"&&env.boardsBottom>0)S.boardsBottom=env.boardsBottom; /* v9892 scoreboard lower edge, for the finish burst keep-clear */
    if(env){ /* v9021 lead-change cut-in, hysteresis + cooldown */
      if(env.racing&&Math.abs(env.px-env.rx)>2.3){
        var ld=env.px>env.rx?1:-1;
@@ -157,6 +158,11 @@ var Juice={
      g.restore();}
    var cx=W*(S.callKind==="nitro"?0.68:S.callKind==="launch"?0.34:0.5);
    var cy=Math.max(150,H*0.38);
+   /* v9892 finish keep-clear (owner phone audit Dec 21): the finish
+      KRA-KOOM used to land on the top-end scoreboards and bury the
+      ET digits at the exact moment they matter. When the boards'
+      lower edge is known, the finish burst centers below it. */
+   if(S.callKind==="finish"&&S.boardsBottom){ var _bcb=S.boardsBottom+H*0.15; if(_bcb>cy)cy=Math.min(_bcb,H*0.55); }
    g.save();g.globalAlpha=alpha;g.translate(cx,cy);
    g.rotate(red?0:-0.09);g.transform(1,0,-0.22,1,0,0);g.scale(pop,pop);
    Juice.drawBurstText(g,S.callTxt,S.callKind);
@@ -211,8 +217,9 @@ var Juice={
              kind==="lead-riv"?"RIVAL PULLS AHEAD!":"EAT MY BOOST!";
  },
  /* v9021 foreground plane 1.4x track speed (track=13, fg=18.2):
-    guardrail posts + cones in the bottom strip only, below near lane,
-    never over cars/HUD. */
+    guardrail posts in the bottom strip only, below near lane,
+    never over cars/HUD. (v9892: cones removed from this plane —
+    owner ruling, cones at track edges/shutdown only.) */
  foreground:function(g,W,H,px,youBase,lowFx){
    var off=-((px*18.2)%240); S.fgOff=off;
    g.save();
@@ -225,55 +232,7 @@ var Juice={
      g.fillStyle=pg; g.fillRect(x,H-64,11,64);
      g.fillStyle="rgba(55,200,255,.75)"; g.fillRect(x+4,H-64,2.5,64);
      g.fillStyle="rgba(255,248,226,.9)"; g.beginPath();g.arc(x+5.5,H-68,4,0,7);g.fill();
-     /* cone — v9856 FEMTO (scale bible: 0.71 m, physics.js SCALE_BIBLE):
-        full-fidelity redraw at true scale for this near plane — capped
-        at 40px by the strip's own law: the top stays at the near-lane
-        base line, never over the cars. Spacing/parallax unchanged.
-        v9858: ported 1:1 from index.html _drawCone — true-cone profile
-        (10.5in foot, 2.2in top), the two MUTCD night bands (.446-.589
-        and .661-.875 of height), stepped painterly floodlit shading,
-        cyan-left / magenta-right night-meet rims, hollow top. */
-     var cx2=x+120, _fcx=cx2+7, _fh=40, _fgy=H-5, _fbh=Math.max(1.6,_fh*0.055), _fbw=_fh*0.507, _fbb=_fh*0.375, _fbt=_fh*0.078, _fy0=_fgy-_fbh*0.4, _fy1=_fgy-_fh, _fhb=_fy0-_fy1;
-     function _fhw(f){var w=_fbt/2+(_fbb/2-_fbt/2)*Math.pow(1-f,1.18);if(f<0.10)w*=1+0.09*(1-f/0.10);return w;}
-     function _fhwF(F){return _fhw(Math.max(0,Math.min(1,(F*_fh-_fbh*0.4)/_fhb)));}
-     var _fwT=_fhwF(0.875)*2; /* top band's top-edge width (v9856 token, kept live) */
-     function _fbody(){g.beginPath();var fs=[0,.07,.16,.28,.42,.56,.70,.82,.91,.97],i,f;
-       for(i=0;i<fs.length;i++){f=fs[i];if(i===0)g.moveTo(_fcx+_fhw(f),_fy0-f*_fhb);else g.lineTo(_fcx+_fhw(f),_fy0-f*_fhb);}
-       g.quadraticCurveTo(_fcx,_fy1-_fh*0.030,_fcx-_fhw(1),_fy1);
-       for(i=fs.length-1;i>=0;i--){f=fs[i];g.lineTo(_fcx-_fhw(f),_fy0-f*_fhb);}
-       g.closePath();}
-     g.fillStyle="rgba(0,0,0,.5)";g.beginPath();g.ellipse(_fcx,H-4,_fbw*0.56,3,0,0,7);g.fill();
-     g.fillStyle="rgba(0,0,0,.30)";g.beginPath();g.ellipse(_fcx,H-4,_fbw*0.36,2,0,0,7);g.fill();
-     var cg=g.createLinearGradient(0,_fgy-_fbh,0,_fgy);
-     cg.addColorStop(0,"#f06a12");cg.addColorStop(.3,"#e85d10");cg.addColorStop(.72,"#b44408");cg.addColorStop(1,"#571d02");
-     g.fillStyle=cg; g.fillRect(_fcx-_fbw/2,_fgy-_fbh,_fbw,_fbh);
-     g.fillStyle="rgba(255,214,150,.42)"; g.fillRect(_fcx-_fbw/2,_fgy-_fbh,_fbw,Math.max(1,_fbh*0.36));
-     g.fillStyle="rgba(40,12,0,.45)"; g.fillRect(_fcx-_fbw/2,_fgy-Math.max(1,_fbh*0.22),_fbw,Math.max(1,_fbh*0.22));
-     g.fillStyle="rgba(55,230,255,.38)"; g.fillRect(_fcx-_fbw/2,_fgy-_fbh,1,_fbh);
-     g.fillStyle="rgba(255,46,166,.38)"; g.fillRect(_fcx+_fbw/2-1,_fgy-_fbh,1,_fbh);
-     g.fillStyle="rgba(30,8,0,.35)";g.beginPath();g.ellipse(_fcx,_fgy-_fbh+1,_fbb*0.60,Math.max(1,_fbh*0.55),0,0,7);g.fill();
-     var cg2=g.createLinearGradient(_fcx-_fbb/2,0,_fcx+_fbb/2,0);
-     cg2.addColorStop(0,"#571d02");cg2.addColorStop(.14,"#8a3405");cg2.addColorStop(.145,"#a63c06");cg2.addColorStop(.29,"#d64f08");cg2.addColorStop(.295,"#e85d10");cg2.addColorStop(.44,"#ff8a2a");cg2.addColorStop(.52,"#ffb066");cg2.addColorStop(.60,"#ff8a2a");cg2.addColorStop(.74,"#e85d10");cg2.addColorStop(.88,"#a63c06");cg2.addColorStop(1,"#571d02");
-     _fbody(); g.fillStyle=cg2; g.fill();
-     g.save(); _fbody(); g.clip();
-     var sg2=g.createLinearGradient(_fcx-_fbb*0.30,0,_fcx+_fbb*0.02,0);sg2.addColorStop(0,"rgba(255,220,170,0)");sg2.addColorStop(.55,"rgba(255,220,170,.20)");sg2.addColorStop(1,"rgba(255,220,170,0)");g.fillStyle=sg2;g.fillRect(_fcx-_fbb*0.30,_fy1,_fbb*0.34,_fhb);
-     var dg2=g.createLinearGradient(_fcx+_fbb*0.08,0,_fcx+_fbb/2,0);dg2.addColorStop(0,"rgba(60,15,0,0)");dg2.addColorStop(1,"rgba(60,15,0,.30)");g.fillStyle=dg2;g.fillRect(_fcx+_fbb*0.08,_fy1,_fbb*0.44,_fhb);
-     g.fillStyle="rgba(70,25,0,.20)";g.fillRect(_fcx,_fy1,1,_fhb);g.fillStyle="rgba(255,200,150,.10)";g.fillRect(_fcx-1,_fy1,1,_fhb);
-     g.restore();
-     function _fcollar(F0,F1){var yT=_fgy-F1*_fh,yB=_fgy-F0*_fh;
-       g.fillStyle="rgba(70,25,0,.22)";g.beginPath();g.moveTo(_fcx-_fhwF(F0),yB);g.lineTo(_fcx+_fhwF(F0),yB);g.lineTo(_fcx+_fhwF(F0),yB+_fh*0.028);g.lineTo(_fcx-_fhwF(F0),yB+_fh*0.028);g.closePath();g.fill();
-       var rg=g.createLinearGradient(0,yT,0,yB);rg.addColorStop(0,"#ffffff");rg.addColorStop(.38,"#f2f6fa");rg.addColorStop(.42,"#d7e1ec");rg.addColorStop(.8,"#bfcddd");rg.addColorStop(1,"#93a7bc");
-       g.beginPath();g.moveTo(_fcx-_fhwF(F0),yB);g.lineTo(_fcx+_fhwF(F0),yB);g.lineTo(_fcx+_fhwF(F1),yT);g.lineTo(_fcx-_fhwF(F1),yT);g.closePath();g.fillStyle=rg;g.fill();
-       g.save();g.beginPath();g.moveTo(_fcx-_fhwF(F0),yB);g.lineTo(_fcx+_fhwF(F0),yB);g.lineTo(_fcx+_fhwF(F1),yT);g.lineTo(_fcx-_fhwF(F1),yT);g.closePath();g.clip();
-       for(var fi=0;fi<6;fi++){g.fillStyle=fi===0?"rgba(55,230,255,.13)":(fi===5?"rgba(255,46,166,.11)":(fi%2?"rgba(255,255,255,.10)":"rgba(140,160,185,.10)"));g.fillRect(_fcx-_fhwF(F0)+_fhwF(F0)*2*(fi/6),yT,_fhwF(F0)*2/6,yB-yT);}
-       g.restore();
-       g.fillStyle="rgba(90,40,0,.30)";g.fillRect(_fcx-_fhwF(F1),yT,_fhwF(F1)*2,1);g.fillRect(_fcx-_fhwF(F0),yB-1,_fhwF(F0)*2,1);}
-     _fcollar(0.446,0.589); _fcollar(0.661,0.875);
-     function _frim(side,colA,colB){for(var pi=0;pi<2;pi++){g.strokeStyle=pi?colB:colA;g.lineWidth=pi?0.8:1.4;g.beginPath();var fs2=[0.02,.16,.32,.48,.64,.80,.93],i2,f2;for(i2=0;i2<fs2.length;i2++){f2=fs2[i2];var x2=_fcx+side*_fhw(f2),y2=_fy0-f2*_fhb;i2===0?g.moveTo(x2,y2):g.lineTo(x2,y2);}g.stroke();}}
-     _frim(-1,"rgba(55,230,255,.16)","rgba(55,230,255,.5)"); _frim(1,"rgba(255,46,166,.16)","rgba(255,46,166,.5)");
-     g.fillStyle="#1d0a02";g.beginPath();g.ellipse(_fcx,_fy1+_fh*0.004,_fbt*0.60,Math.max(.9,_fh*0.015),0,0,7);g.fill();
-     g.strokeStyle="rgba(255,196,140,.55)";g.lineWidth=1;g.beginPath();g.ellipse(_fcx,_fy1+_fh*0.004,_fbt*0.60,Math.max(.9,_fh*0.015),0,Math.PI*1.02,Math.PI*1.48);g.stroke();
-     g.strokeStyle="rgba(255,46,166,.45)";g.beginPath();g.ellipse(_fcx,_fy1+_fh*0.004,_fbt*0.60,Math.max(.9,_fh*0.015),0,Math.PI*1.55,Math.PI*1.95);g.stroke();
+     /* v9892 OWNER RULING (Dec 21): foreground cones REMOVED — they stood in front of the near lane in the finish/results state. Cones live at the track edges/shutdown only, never on the racing surface in front of or behind the cars. The guardrail posts + bottom band stay. */
    }
    g.restore();
  },

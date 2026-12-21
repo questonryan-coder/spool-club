@@ -377,12 +377,7 @@ body.race-live .sec:has(#drag-body){position:fixed!important;inset:0!important;z
 body.race-live .sec:has(#drag-body)>h2{display:none!important}
 body.race-live #drag-body{display:grid!important;height:100dvh!important;box-sizing:border-box;padding:max(8px,env(safe-area-inset-top)) 10px calc(var(--cab-h) + 10px)!important;gap:6px 8px!important;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:auto minmax(150px,1fr) auto auto auto auto;grid-template-areas:"call call" "scene scene" "progress progress" "dash dash" "rpm rpm" "msg msg";align-items:stretch}
 body.race-live #drag-body>*{display:none!important;min-width:0;margin:0!important}
-body.race-live.orbital-flyby #sky{display:block!important; /* v3421 sky strip only during flyby: no empty overlay over lane plates */position:fixed!important;top:max(34px,env(safe-area-inset-top))!important;left:0!important;right:0!important;height:72px!important;z-index:97!important;background:transparent!important;border:0!important;pointer-events:none!important;overflow:hidden!important} /* v172 orbital eggs: sky strip overlays scene top during race-live (was display:none via drag-body>* rule, flybys invisible/untappable) */
 body.race-live #sky img{pointer-events:auto!important}
-#sky .tesla-blur{filter:blur(1.6px) drop-shadow(-26px 0 12px rgba(120,200,255,.85)) drop-shadow(0 0 10px rgba(245,197,66,.9))!important}
-#tesla-streak{position:absolute;top:30px;left:-40%;width:55%;height:6px;z-index:2;display:none;border-radius:99px;background:linear-gradient(90deg,transparent,rgba(120,200,255,.25),#bfe9ff,#fff);filter:blur(1px);opacity:.95}
-body.sonic-shake #drag-scene{animation:sonicShake .45s linear}
-@keyframes sonicShake{0%,100%{transform:translate(0,0)}20%{transform:translate(-3px,1px)}40%{transform:translate(3px,-1px)}60%{transform:translate(-2px,-1px)}80%{transform:translate(2px,1px)}}
 body.race-live #sky>span{display:none!important}
 body.race-live #drag-call{display:block!important;grid-area:call;min-height:18px!important;font-size:13.5px!important;line-height:1.3;overflow-wrap:anywhere;align-self:center}
 body.race-live #drag-canvas{display:block!important;visibility:visible!important;opacity:1!important;z-index:1!important} /* v166 canvas never blank/hidden at staging */
@@ -804,7 +799,6 @@ button{min-height:44px} /* r57 */
 </style><style>/* v218 round2 r67-r98 target-style */
 @media(max-height:500px){#drag-call{display:none!important}} /* r67 */
 @media(prefers-reduced-motion:reduce){#cab-panel button{transition:none}} /* r68 */
-@media(prefers-reduced-motion:reduce){body.sonic-shake #drag-scene{animation:none!important}} /* r69 */
 html{-webkit-text-size-adjust:100%} /* r70 */
 body{overscroll-behavior-y:none} /* r71 */
 body.race-fs{overscroll-behavior:none!important;touch-action:none} /* r72 */
@@ -1104,7 +1098,6 @@ body.race-live #drag-call,body.race-fs #drag-body>#drag-call{top:calc(env(safe-a
 #shift-cue{bottom:3%!important;right:3%!important;font-size:clamp(17px,3vw,27px)!important;opacity:0}
 body.race-live:not(.race-result) #drag-msg,body.race-fs:not(.race-result):not(.race-done) #drag-body>#drag-msg{max-width:min(36%,420px)!important;max-height:40px!important;font-size:12px!important;line-height:1.25!important;background:transparent!important}
 @media(orientation:portrait){body.race-live:not(.race-result) #drag-msg{max-width:44dvw!important}}
-body.race-live.orbital-flyby #sky{height:56px!important;top:max(26px,env(safe-area-inset-top))!important}
 body.race-fs #drag-body>#fs-exit{top:max(6px,env(safe-area-inset-top))!important;bottom:auto!important;right:8px!important;opacity:.72!important}
 /* v4533 nothing blocks: announcer + launch/shift notes fade once read; result/staging always full opacity */
 #drag-call{transition:opacity .45s}
@@ -1119,7 +1112,6 @@ body.race-result #drag-call,body:not(.race-live) #drag-call{opacity:1!important}
 body.race-live .rpmwrap>div:first-child,body.race-fs .rpmwrap>div:first-child{height:10px!important;background:linear-gradient(180deg,rgba(23,28,38,.55),rgba(8,11,17,.55))!important;border-color:rgba(57,68,92,.55)!important;margin-bottom:3px!important} /* v4605 rpm band translucent slim */
 #drag-progress{background:rgba(5,8,14,.5)!important;border-color:rgba(255,255,255,.1)!important} /* v4605 progress rail translucent */
 #cab-panel{box-shadow:0 -6px 18px rgba(0,0,0,.35)!important} /* v4605 deck shadow light */
-body.race-live.orbital-flyby #sky{height:44px!important} /* v4605 flyby strip slim */
 /* v4629 nothing blocks: shift label only when actionable, tree housing + exit ghost */
 #drag-rpmlab{transition:opacity .18s}
 body.race-live #shift-cue,body.race-fs #shift-cue{left:50%!important;right:auto!important;transform:translateX(-50%)!important} /* v9884 (owner audit Dec 20 13:24 item 4): the SHIFT! cue rode the dash's right edge (right:3% of a wider offset parent) and clipped on the owner's phone; centered over the tach it can never reach either edge */
@@ -1139,7 +1131,7 @@ body.race-live #drag-scene,body.race-fs #drag-scene{box-shadow:inset 0 0 34px rg
 @media(orientation:landscape){body.race-fs.race-live:not(.race-running):not(.race-result) #drag-call{opacity:0!important;transition:opacity .3s}} /* v9850 R3 callouts yield: in landscape-fs the rival bar (z11) sat on the stage pair for the whole staging window — the tree is gameplay, the bar is commentary; it returns at launch */
  /* v9850 R3 AUTHORITATIVE size: ~30 sediment rules from past eras scale the tree (.46–.95 depending on era/state — the portrait staging winner was .80, so the floor rendered at 14/19px). In the staging window (race-live: the only state where bulbs light) the fixture renders at authored size — 18px stage pair, 24px sequence — per staging standard §8.1. Positions from the era rules are untouched; only the shrink is overruled. */
  /* v9850 R3 AUTHORITATIVE body: era rules (L29 transparent, L1125 rgba .55, L598/L679 ghost tints) kept the housing a translucent ghost — the lit ambers bled through it as a gold curtain. The fixture body is opaque floodlight-family metal in every state. */
-@media(orientation:portrait){body.race-live:not(.race-running):not(.race-result) .dragpop{top:11%!important}} /* v9850 R3 callouts yield (portrait): the burnout-grade pop (z41, top:29% of the tall scene) sat exactly on the stage pair for its whole 1.25s life — the pair lights at the same moment. In the staging window portrait pops ride at 11%, in the crowd band, clear of the tree; racing and result pops keep their locked v9840 placement. */
+@media(orientation:portrait){body.race-live:not(.race-running):not(.race-result) .dragpop{top:28%!important}} /* v9892 BUBBLE LAW (owner phone audit Dec 21): at 11% the staging pops (COLD / burnout grade) sat on the LANE 1 plate (rig-measured overlap: pop y62-120 vs plate y8-105 at 412x915; owner phone: same overlap). 28% puts the pop in the crowd band — below the plates and the announcer pill, above the tree and the far car — in both the rig layout and the owner-phone layout. */ /* v9850 R3 callouts yield (portrait): the burnout-grade pop (z41, top:29% of the tall scene) sat exactly on the stage pair for its whole 1.25s life — the pair lights at the same moment. In the staging window portrait pops ride at 11%, in the crowd band, clear of the tree; racing and result pops keep their locked v9840 placement. */
 /* v4725 nothing blocks: Crew Bracket banner/taunt/tuning hard-off once racing (staging detection lagged through LAUNCH) */
 body.race-running #ps-banner,body.race-running #ps-taunt,body.race-running #ps-tune{display:none!important}
 /* v4749 nothing blocks: system pills never cover lane plates mid-pass */
@@ -1313,9 +1305,6 @@ footer .foot-logo{width:min(220px,55vw);display:block;margin:0 auto 8px}
 body.race-live .club-doors,body.race-fs .club-doors{display:none!important}
 body.race-running #drag-call,body.race-running #drag-body>#drag-call{display:none!important} /* v5685 ticker hard-off during pass, never migrates over plates/tree/cars */
 #modelinks{display:none!important} /* v5709 simple/effective: mode pills replace duplicate modelinks row */
-#sky .orbital-ring{position:absolute;top:50%;left:50%;width:14px;height:14px;border:4px solid #ffd23f;box-shadow:0 0 24px rgba(255,210,63,.95),inset 0 0 18px rgba(255,170,40,.8); /* v5973 epic catch ceremony gold ring */border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;animation:orbitalRing .7s ease-out forwards}
-@keyframes orbitalRing{to{width:340px;height:120px;opacity:0}}
-body.race-live.orbital-flyby #sky{background:radial-gradient(ellipse at 72% 18%,#24365e 0%,#05070d 62%)!important}
 
 /* v5901 logo law: ONE big hero turbo-O logo per surface, contained + dominant;
    duplicates behind/over it removed (intro opaque, pills/tag/stats off non-home) */
@@ -1449,6 +1438,23 @@ body.race-finish-hold #drag-scene{z-index:50!important} /* hold: strip+burst pai
 /* the pass is over at finish-hold: the finish burst may show (the strip
    itself stays clear during staging/racing — rules above unchanged) */
 body.race-finish-hold #drag-popwrap{display:block!important}
+/* v9892 finish-burst framing (owner phone audit Dec 21): the verdict
+   burst (OUTRUN / WINNER / PHOTO FINISH) used to sit at top:29% —
+   exactly on the top-end scoreboards, burying the Lane 1 ET digits.
+   In the finish window the burst rides lower and slightly smaller,
+   centered in the band below the boards; the boards stay fully
+   readable for the whole hold. Staging/racing pops keep their
+   locked placement above. */
+body.race-finish-hold #drag-popwrap .dragpop.burst,body.race-result #drag-popwrap .dragpop.burst{top:58%!important;width:46%!important;max-width:46%!important}
+/* v9892 ANNOUNCER PILL PIN (owner phone audit Dec 21): on the owner's
+   phone the taunt pill rendered shifted off the left frame edge — only
+   the quote's tail visible ("...eeches. Just the stripe."). Era rules
+   variously position #drag-call absolute+translateX(-50%) (line 527
+   family) or static; whichever variant won on his layout, the pill
+   could leave the frame. In race states the pill is now pinned:
+   static, full width, no transform, text wraps — it cannot leave the
+   frame in any state. */
+body.race-live #drag-call,body.race-fs #drag-call{position:static!important;transform:none!important;left:auto!important;right:auto!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;white-space:normal!important;overflow-wrap:anywhere!important}
 /* win celebration confetti, palette colors only, spawned by dragPop */
 #drag-popwrap .cfetti{position:absolute;width:9px;height:14px;z-index:42;pointer-events:none;border-radius:2px;animation:cfall9840 .95s ease-in forwards}
 @keyframes cfall9840{0%{opacity:1}100%{transform:translateY(130px) rotate(340deg);opacity:0}}
@@ -1657,12 +1663,12 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">
    <a href="https://built-to-boost-shop.fourthwall.com/products/spool-club-founding-member-tee" target="_blank" rel="noopener" data-founding-only="1" style="text-decoration:none;background:rgba(13,16,21,.82);border:1px solid #f5c542;border-radius:12px;overflow:hidden;color:#e8ecf1"><img src="merch/founding-tee-actual.jpg" alt="Founding Member Tee — actual front and back" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:contain;background:#fff;display:block"><div style="padding:9px 11px"><b style="font-size:13.5px">Founding Member Tee</b><div style="color:#f5c542;font-weight:800">$40</div><div style="font-size:11.5px;color:var(--mut)">Founding Season only — ends Jan 5</div></div></a>
    <a href="https://built-to-boost-shop.fourthwall.com/products/spool-club-founding-member-hoodie" target="_blank" rel="noopener" data-founding-only="1" style="text-decoration:none;background:rgba(13,16,21,.82);border:1px solid #f5c542;border-radius:12px;overflow:hidden;color:#e8ecf1"><img src="merch/founding-hoodie-actual.jpg" alt="Founding Member Hoodie — actual front and back" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:contain;background:#fff;display:block"><div style="padding:9px 11px"><b style="font-size:13.5px">Founding Member Hoodie</b><div style="color:#f5c542;font-weight:800">$60</div><div style="font-size:11.5px;color:var(--mut)">Founding Season only — ends Jan 5</div></div></a>
-   <a href="https://built-to-boost-shop.fourthwall.com/products/spool-club-badge-sticker" target="_blank" rel="noopener" style="text-decoration:none;background:rgba(13,16,21,.82);border:1px solid #232833;border-radius:12px;overflow:hidden;color:#e8ecf1"><img src="merch/badge-sticker-actual.jpg" alt="Spool Club Badge Sticker — actual sticker" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:contain;background:#fff;display:block"><div style="padding:9px 11px"><b style="font-size:13.5px">Badge Sticker</b><div style="color:#f5c542;font-weight:800">$10</div><div style="font-size:11.5px;color:var(--mut)">Die-cut club badge</div></div></a>
+   <a href="https://built-to-boost-shop.fourthwall.com/products/spool-club-badge-sticker" target="_blank" rel="noopener" style="text-decoration:none;background:rgba(13,16,21,.82);border:1px solid #232833;border-radius:12px;overflow:hidden;color:#e8ecf1"><img src="merch/badge-sticker-actual.jpg" alt="Spool Club Logo Sticker — die-cut club logo" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:contain;background:#fff;display:block"><div style="padding:9px 11px"><b style="font-size:13.5px">Logo Sticker</b><div style="color:#f5c542;font-weight:800">$10</div><div style="font-size:11.5px;color:var(--mut)">Die-cut club logo</div></div></a>
    <a href="https://built-to-boost-shop.fourthwall.com/products/phantom-strike-monster-tee" target="_blank" rel="noopener" style="text-decoration:none;background:rgba(13,16,21,.82);border:1px solid #7c4dff;border-radius:12px;overflow:hidden;color:#e8ecf1"><img src="merch/phantom-tee-actual.jpg" alt="Phantom Strike Monster Tee — actual front and back" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:contain;background:#fff;display:block"><div style="padding:9px 11px"><b style="font-size:13.5px">Phantom Strike Monster Tee</b><div style="color:#cdb4ff;font-weight:800">$40</div><div style="font-size:11.5px;color:var(--mut)">Original Monster-class design — actual front and back shown</div></div></a>
   </div>
   <a class="shop" style="margin-top:12px" href="https://built-to-boost-shop.fourthwall.com/collections/spool-club" target="_blank" rel="noopener">
    <b>See the whole collection →</b>
-   <span>Founding Member gear, original Monster-class designs, twin-turbo club gear and the badge — all Spool Club, all in the club collection.</span>
+   <span>Founding Member gear, original Monster-class designs, twin-turbo club gear and the logo sticker — all Spool Club, all in the club collection.</span>
   </a>
   </div>
   <div id="crew" style="max-width:640px;margin:26px auto 0;padding:0 14px">
@@ -1708,10 +1714,10 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
  </div>
 </div>
 <script src="logo.js?v=9874"></script>
-<script src="cars.js?v=9880"></script>
+<script src="cars.js?v=9892"></script>
 <script src="physics.js?v=9889"></script><script src="wheels.js?v=9888"></script><script src="consequences.js?v=9864"></script><script src="story/drivers-data.js?v=9865"></script><script src="soul.js?v=9872"></script>
-<script src="tracksfx.js?v=9866"></script><script src="hazardfx.js?v=9857"></script><script src="juice.js?v=9858"></script>
-<script src="arcade.js?v=9840"></script>
+<script src="tracksfx.js?v=9866"></script><script src="hazardfx.js?v=9857"></script><script src="juice.js?v=9892"></script>
+<script src="arcade.js?v=9892"></script>
 <script>
 (function(){
  "use strict";
@@ -2399,9 +2405,6 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   var nosUsed=false; var nosNote="";
   var TRACK_TXT={DRY:"\u2600\uFE0F TRACK: DRY \u2014 standard grip, standard zones",PREPPED:"\u{1F3AF} TRACK: PREPPED \u2014 sticky surface, wide launch zone: best-ET hunting",WET:"\u{1F327}\uFE0F TRACK: WET \u2014 narrow launch zone, mistakes bite longer, rivals slip too"};
  var bestET=load("spoolclub_bestet",{});
- var starman=load("spoolclub_starman",{races:0,seen:0,caught:false,caughtOn:""});
- var roadster=load("spoolclub_roadster2",{runs:0,seen:0,caught:false,caughtOn:""});
- var r2Timer=null, r2Pending=false;
  var bestMPH=load("spoolclub_bestmph",{});
  var ladder=load("spoolclub_ladder",{rung:0,week:-1,cleared:false});
  var bestSlip=load("spoolclub_bestslip",{});
@@ -3055,7 +3058,8 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     sp.addColorStop(0,"rgba("+scol+","+(0.22*Math.min(1,litN)).toFixed(3)+")"); sp.addColorStop(1,"rgba("+scol+",0)");
     g.fillStyle=sp; g.beginPath(); g.ellipse(tx,baseY+1,tw*2.3,Math.max(2,th*0.05),0,0,6.2832); g.fill(); }
    var houseB=topY+th*0.64;
-   g.fillStyle="#2c3547"; g.fillRect(tx-Math.max(1,0.045*ppmF),houseB,Math.max(2,0.09*ppmF),baseY-houseB);
+   g.fillStyle="#3a4763"; g.fillRect(tx-Math.max(1,0.045*ppmF),houseB,Math.max(2,0.09*ppmF),baseY-houseB);
+   g.fillStyle="rgba(205,222,248,.40)"; g.fillRect(tx-Math.max(1,0.045*ppmF),houseB,1.1,baseY-houseB); /* v9892: floodlit post edge — the post reads as structure, not a shadow line */
    /* v9884 (owner phone verdict Dec 20 13:16: at the wide staging frame the
       tree read as "just two small lit dots" — the v9880 housing was dark
       slate on a dark night scene, so at phone size the box, the post and
@@ -3067,17 +3071,30 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    var _halo=g.createRadialGradient(tx,topY+th*0.32,1,tx,topY+th*0.32,tw*1.9);
    _halo.addColorStop(0,"rgba(130,165,215,0.13)"); _halo.addColorStop(1,"rgba(130,165,215,0)");
    g.fillStyle=_halo; g.fillRect(tx-tw*1.9,topY-th*0.2,tw*3.8,th*0.95);
-   var hg=g.createLinearGradient(tx-tw/2,0,tx+tw/2,0); hg.addColorStop(0,"#5a6d92"); hg.addColorStop(0.5,"#33415c"); hg.addColorStop(1,"#1d2637");
+   /* v9892 TREE VISIBILITY (owner Dec 21: "the tree is not visible" at
+      staging on his phone — v9884's housing lift was not enough: at the
+      wide staging frame the dark housing still melts into the night
+      track and K's silhouette covers the post). The tree now stands in
+      its own floodlight wash: a soft cool column behind the FULL height
+      of the fixture, so the housing, the post and every lens read as
+      one lit structure at phone size. Size, position and the true-scale
+      0.12 m lamps are unchanged; K is untouched. */
+   var _wash=g.createRadialGradient(tx,baseY-th*0.5,1,tx,baseY-th*0.5,tw*3.2);
+   _wash.addColorStop(0,"rgba(150,185,235,0.32)"); _wash.addColorStop(0.55,"rgba(120,155,215,0.15)"); _wash.addColorStop(1,"rgba(120,155,215,0)");
+   g.fillStyle=_wash; g.save(); g.beginPath(); g.ellipse(tx,baseY-th*0.5,tw*3.2,th*0.78,0,0,6.2832); g.fill(); g.restore();
+   g.fillStyle="rgba(170,200,245,0.10)"; g.beginPath(); g.ellipse(tx,baseY+1.5,tw*1.5,Math.max(2,th*0.035),0,0,6.2832); g.fill(); /* standing light pool at the base, lit or not */
+   var hg=g.createLinearGradient(tx-tw/2,0,tx+tw/2,0); hg.addColorStop(0,"#9db1d1"); hg.addColorStop(0.5,"#5d7297"); hg.addColorStop(1,"#33445f"); /* v9892b: floodlit galvanized face — a night-meet tree is one of the brightest objects on the strip; the face must separate from the asphalt at phone size even where K's silhouette crosses it */
    g.fillStyle=hg; g.fillRect(tx-tw/2,topY,tw,houseB-topY);
    g.fillStyle="rgba(205,222,248,.30)"; g.fillRect(tx-tw/2,topY,1.2,houseB-topY); /* lit-edge rim */
    g.fillStyle="rgba(4,6,10,.55)"; g.fillRect(tx+tw/2-1.2,topY,1.2,houseB-topY); /* shadow edge */
    g.fillStyle="#0d1017"; g.fillRect(tx-tw/2-1,topY-2,tw+2,2.5); /* visor lip */
+   g.fillStyle="rgba(215,232,255,.85)"; g.fillRect(tx-tw/2,topY+0.5,tw,1.6); /* v9892b: lit nameplate strip under the visor — the bright line that crowns the tree in the staging frame */
    g.fillStyle="rgba(205,222,248,.5)"; g.fillRect(tx-tw/2-1,topY-2,tw+2,1);
    var br=0.06*ppmF;
    function bulb(bx,by,on,col){
-    if(on){ var halo=g.createRadialGradient(bx,by,br*0.4,bx,by,br*7); halo.addColorStop(0,col+"59"); halo.addColorStop(0.35,col+"30"); halo.addColorStop(1,col+"00"); g.fillStyle=halo; g.beginPath(); g.arc(bx,by,br*7,0,6.2832); g.fill();
+    if(on){ var halo=g.createRadialGradient(bx,by,br*0.4,bx,by,br*11); halo.addColorStop(0,col+"6e"); halo.addColorStop(0.35,col+"3d"); halo.addColorStop(1,col+"00"); g.fillStyle=halo; g.beginPath(); g.arc(bx,by,br*11,0,6.2832); g.fill(); /* v9892: night scatter widened (lamp stays 0.12 m true scale — the glow is the floodlight bloom a real lamp throws on a phone sensor) */
      var core=g.createRadialGradient(bx-br*0.35,by-br*0.35,br*0.1,bx,by,br); core.addColorStop(0,"#fffbe8"); core.addColorStop(0.42,col); core.addColorStop(0.78,col); core.addColorStop(1,"rgba(0,0,0,.55)"); g.fillStyle=core; g.beginPath(); g.arc(bx,by,br,0,6.2832); g.fill(); }
-    else { var dk=g.createRadialGradient(bx-br*0.35,by-br*0.35,br*0.1,bx,by,br); dk.addColorStop(0,"#93a1b5"); dk.addColorStop(0.58,"#4d596b"); dk.addColorStop(1,"#232a35"); g.fillStyle=dk; g.beginPath(); g.arc(bx,by,br,0,6.2832); g.fill(); } /* v9884: unlit lenses read as glass at phone size (were near-black — the bulb column disappeared between the lit pair) */
+    else { var dk=g.createRadialGradient(bx-br*0.35,by-br*0.35,br*0.1,bx,by,br); dk.addColorStop(0,"#c3d0e2"); dk.addColorStop(0.58,"#67768e"); dk.addColorStop(1,"#2e3949"); /* v9892b: unlit glass lifted again — the full 7-lens column must read as structure at staging, not only when lit */ g.fillStyle=dk; g.beginPath(); g.arc(bx,by,br,0,6.2832); g.fill(); } /* v9884: unlit lenses read as glass at phone size (were near-black — the bulb column disappeared between the lit pair) */
     g.strokeStyle="rgba(5,7,13,.9)"; g.lineWidth=Math.max(0.7,br*0.16); g.beginPath(); g.arc(bx,by,br,0,6.2832); g.stroke();
    }
    var off=tw*0.26;
@@ -4010,7 +4027,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      }
     }
     /* v5757 wet asphalt: neon reflection streaks + puddle sheen, background only */
-    if(!document.body.classList.contains("lowfx")){var _wo=-((px*13)%300);for(var _wx2=_wo-300;_wx2<W+300;_wx2+=300){[["255,46,166",36],["55,200,255",150],["255,210,63",238]].forEach(function(_nc){var _ng2=g.createLinearGradient(0,_trackY,0,H);_ng2.addColorStop(0,"rgba("+_nc[0]+","+((0.30*(0.7+0.3*_beamA)).toFixed(3))+")") /* v8997 wet magenta/cyan/amber reflections stronger */ /* v9857: wet sheen follows the floodlight beam factor (darkness x airborne), not a fixed alpha */;_ng2.addColorStop(1,"rgba("+_nc[0]+",0)");g.fillStyle=_ng2;g.fillRect(_wx2+_nc[1],_trackY+4,5,H-_trackY-8);g.fillStyle="rgba("+_nc[0]+",.10)";g.fillRect(_wx2+_nc[1]-4,_trackY+4,13,(H-_trackY)*.7);});g.fillStyle="rgba(150,200,255,.13)";g.beginPath();g.ellipse(_wx2+105,_trackY+(H-_trackY)*.55,86,8,0,0,7);g.fill();g.beginPath();g.ellipse(_wx2+225,_trackY+(H-_trackY)*.82,64,7,0,0,7);g.fill();}}
+    if(!document.body.classList.contains("lowfx")){var _wo=-((px*13)%300);for(var _wx2=_wo-300;_wx2<W+300;_wx2+=300){[["255,46,166",36],["55,200,255",150],["255,210,63",238]].forEach(function(_nc){var _pk2=(0.30*(0.7+0.3*_beamA));var _ng2=g.createLinearGradient(0,_trackY,0,H);_ng2.addColorStop(0,"rgba("+_nc[0]+",0)");_ng2.addColorStop(.16,"rgba("+_nc[0]+","+_pk2.toFixed(3)+")");_ng2.addColorStop(1,"rgba("+_nc[0]+",0)");g.fillStyle=_ng2;g.fillRect(_wx2+_nc[1],_trackY+4,5,H-_trackY-8);var _ng3=g.createLinearGradient(0,_trackY,0,_trackY+(H-_trackY)*.7);_ng3.addColorStop(0,"rgba("+_nc[0]+",0)");_ng3.addColorStop(.20,"rgba("+_nc[0]+",.10)");_ng3.addColorStop(1,"rgba("+_nc[0]+",0)");g.fillStyle=_ng3;g.fillRect(_wx2+_nc[1]-4,_trackY+4,13,(H-_trackY)*.7);}); /* v9892 SQUARE-REFLECTION FIX: the wide companion bar was a FLAT .10 fillRect — a hard-edged slab riding the wet layer under the cars — and the thin bar started at full alpha with a hard top edge. Both bars now fade in and out (0 -> peak -> 0), so the reflection layer carries no rectangular edge. v9857 beam-factor alpha law unchanged. */g.fillStyle="rgba(150,200,255,.13)";g.beginPath();g.ellipse(_wx2+105,_trackY+(H-_trackY)*.55,86,8,0,0,7);g.fill();g.beginPath();g.ellipse(_wx2+225,_trackY+(H-_trackY)*.82,64,7,0,0,7);g.fill();}}
         /* v9859: lane edge glows live in the asphalt bake */ g.shadowBlur=0; /* v4053 crew strip dressing: rival accent underglow row + marquee edge, no shadowBlur */ try{var _ca=window.__crewAccent; /* cached, no per-frame style read */if(_ca){g.globalAlpha=.85;g.strokeStyle=_ca;g.lineWidth=2.4;g.beginPath();g.moveTo(0,_midY);g.lineTo(W,_midY);g.stroke();g.globalAlpha=.35;g.lineWidth=6;g.beginPath();g.moveTo(0,_barY-2);g.lineTo(W,_barY-2);g.stroke();g.globalAlpha=1;g.lineWidth=1;}}catch(e){}
     /* v6669 car rects: speed/lane lines never cross cars or show through
        punched wheel discs (owner laptop photos: lines through the Ironblock) */
@@ -4115,8 +4132,8 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
        like every strip fixture — they pass as the camera travels.
        (The SPLITS ticks above are the timing line's own marks; these
        are the wall boards a driver actually reads.) */
-    [[100.58,"330"],[201.17,"660"],[304.8,"1000"]].forEach(function(_mk){ var _mx2=_worldX(_mk[0]); if(_mx2<-60||_mx2>W+60) return;
-     var _mw2=0.9*_ppmF, _mh2=0.6*_ppmF, _my2=_barY+(_bh-_mh2)/2;
+    [[100.58,"330"],[201.17,"660"],[304.8,"1000"]].forEach(function(_mk){ var _mx2=_worldX(_mk[0]); var _mw2=0.9*_ppmF; if(_mx2-_mw2/2<2||_mx2+_mw2/2>W-2) return; /* v9892: same whole-or-nothing rule as the dial boards — marker boards never hang half off the frame */
+     var _mh2=0.6*_ppmF, _my2=_barY+(_bh-_mh2)/2;
      g.fillStyle="rgba(10,12,16,.85)"; g.fillRect(_mx2-_mw2/2-1.5,_my2-1.5,_mw2+3,_mh2+3);
      g.fillStyle="rgba(232,240,248,.94)"; g.fillRect(_mx2-_mw2/2,_my2,_mw2,_mh2);
      g.fillStyle="rgba(255,255,255,.55)"; g.fillRect(_mx2-_mw2/2,_my2,_mw2,Math.max(1,_mh2*0.16));
@@ -4129,8 +4146,8 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
        rival's board shows the rival car's class ET figure (no rival
        dial state exists). Lane colours are the lane plates' own:
        gold Lane 1, orange Lane 2. */
-    function _dialBoard(_dx,_val,_col){ if(_dx<-60||_dx>W+60) return;
-     var _dw=0.9*_ppmF, _dh=0.62*_ppmF, _dTop=_trackY-(PHYS.SCALE_BIBLE.world.dialPost+PHYS.SCALE_BIBLE.world.dialBoard[1])*_ppmF; /* v9881: board top = dialPost + board height, both from the bible (0.50 + 0.62 = 1.12 m, the v9861 figure) */
+    function _dialBoard(_dx,_val,_col){ var _dw=0.9*_ppmF; if(_dx-_dw/2<2||_dx+_dw/2>W-2) return; /* v9892 (owner phone audit Dec 21): a text board renders WHOLE or not at all — the old +-60 guard let the board hang half off the left edge mid-race, reading as a broken white box with half a number */
+     var _dh=0.62*_ppmF, _dTop=_trackY-(PHYS.SCALE_BIBLE.world.dialPost+PHYS.SCALE_BIBLE.world.dialBoard[1])*_ppmF; /* v9881: board top = dialPost + board height, both from the bible (0.50 + 0.62 = 1.12 m, the v9861 figure) */
      g.fillStyle="#39424f"; g.fillRect(_dx-1.1,_dTop+_dh,2.2,_trackY-_dTop-_dh); /* post */
      g.fillStyle="#0d1118"; g.fillRect(_dx-_dw/2-1.5,_dTop-1.5,_dw+3,_dh+3);
      g.fillStyle=_col; g.fillRect(_dx-_dw/2,_dTop,_dw,Math.max(2,_dh*0.16));
@@ -4191,7 +4208,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      }
      g.fillStyle="rgba(255,210,63,.9)"; g.font="900 11px system-ui,sans-serif"; g.textAlign="left";
      var _lb9867=_worldX(DIST+40); if(_lb9867>-90&&_lb9867<W) g.fillText("SHUTDOWN \u2192",_lb9867,_trackY+20);
-     [40,150,260,370,480].forEach(function(_stM){ var _scx2=_worldX(DIST+_stM); if(_scx2>-20&&_scx2<W+20) _drawCone(_scx2,_trackY+34); });
+     [40,150,260,370,480].forEach(function(_stM){ var _scx2=_worldX(DIST+_stM); if(_scx2>-20&&_scx2<W+20) _drawCone(_scx2,_trackY+10); }); /* v9892: shutdown cones moved from _trackY+34 (read as standing in the far lane at the coasting cars) to the far-shoulder plane _trackY+10 — the same plane as the main cone row: track edge only, never on the racing surface */
     } /* v9867 shutdown area */
     if(_finX>-40&&_finX<W+40){for(var _fc=0;_fc<2;_fc++)for(var _fr=0;_fr<10;_fr++){g.fillStyle=(_fc+_fr)%2?"#e8ecf1":"#14161c";g.fillRect(_finX+_fc*8,_trackY+_fr*(H-_trackY)/10,8,(H-_trackY)/10);}
      // finish gantry
@@ -4242,8 +4259,20 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      g.fillStyle="#ffd98a";
      g.fillText(_mphT,_etX,_mphY); }
     var _sb1=_worldX(DIST+16);
+    /* v9892 pair framing (owner phone audit Dec 21): at the result
+       moment BOTH boards must be fully on-frame — the Lane 2 board
+       used to hang off the right edge in portrait. When the pair
+       intersects the frame, shift the PAIR (relative layout and
+       bible sizes untouched) so the whole pair is inside; when the
+       pair is elsewhere in the world the shift is zero and each
+       board keeps its own off-frame guard. */
+    var _sbGap=Math.max(8,0.3*_ppmF), _sbPairW=2*_sbW+_sbGap;
+    if(_sb1<W&&_sb1+_sbPairW>0&&_sbPairW<=W-8){
+     if(_sb1<4)_sb1=4;
+     if(_sb1+_sbPairW>W-4)_sb1=W-4-_sbPairW;
+    }
     _scoreBoard(_sb1,_lb2.you,"LANE 1 - ET","#f5c542");
-    _scoreBoard(_sb1+_sbW+Math.max(8,0.3*_ppmF),_lb2.riv,"LANE 2 - ET","#ff7a3c");
+    _scoreBoard(_sb1+_sbW+_sbGap,_lb2.riv,"LANE 2 - ET","#ff7a3c");
     var _startX=_worldX(0);
     if(_startX>-60&&_startX<W+60){g.fillStyle="rgba(255,255,255,.92)";g.fillRect(_startX,_trackY,4,H-_trackY);g.fillStyle="#37d67a";g.fillRect(_startX-2,_trackY,8,5);} /* v5949 START line only, label never over cars */
     /* v9881 EVERY-OBJECT GEOMETRY — the __kGeom pattern extended to
@@ -4384,8 +4413,8 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      if(isYou){if(phase==="burnout"||phase.indexOf("tree")===0||phase==="greenwait")jit=Math.sin(tsec*70)*_idleAmp(car,phase);else if(P&&P.launched)jit=_bodyShakeY("you",car);
       var _tgt=0,_trT=0,_baseT=0,_dipT=false;if(P&&P.launched){var _tireY84=(phase==="racing"&&P.drv&&P.drv.tire)?P.drv.tire:((PHYS.tireState)?PHYS.tireState(car,P.prof,P.v,P.A0/(1+P.v/(P.prof.vk||26)),burnHeat/100):null); /* v9888: the state's tire while racing */var _bfY84=(window.SpoolWheels&&SpoolWheels.bodyFactors)?SpoolWheels.bodyFactors({carId:car.id,mph:P.v*2.23694,accel:(typeof P.a==="number"?P.a:0),tire:_tireY84,wheelie:(PHYS.machineProfile?PHYS.machineProfile(car).wheelie:1),cls:PHYS.clsOf(car),shiftDrop:(cvShiftFlame>0&&tsec-cvShiftFlame<0.34)?cvShiftDrop:0}):null;
        if(_bfY84){_trT=_bfY84.trDeg;_baseT=_bfY84.sus-_trT;_tgt=_bfY84.tgt;if(cvShiftFlame>0&&tsec-cvShiftFlame<0.32){_tgt-=_bfY84.lurch;_dipT=true;}}} /* v9884: the pitch target IS the body model — transfer pitch + wheelie extra + decel dive from SpoolWheels.bodyFactors, the shift dip sized by the MEASURED rpm drop (cvShiftDrop). Supersedes the canned base (3.2/.6 x wheelie, boost 1.3, fixed -1.2 dip, transfer x 4.5). v9867 floor semantics preserved exactly: _baseT + _trT = the sustained no-dip target the bottoming floor reads. */
-      pitchYouV+=((_tgt-pitchYou)*90-pitchYouV*11)*dt;pitchYou+=pitchYouV*dt;squat=pitchYou+(window.SpoolJuice?SpoolJuice.pitchDeg(tsec):0); /* v8997 1.5deg shift pitch */
-      if(P&&P.launched&&phase==="racing"&&(simT-(P.react||0))<4){ var _bk=_bot9867(P,pitchYou,pitchYouV,_baseT,_trT,_dipT);
+      if(!isGhost){pitchYouV+=((_tgt-pitchYou)*90-pitchYouV*11)*dt;pitchYou+=pitchYouV*dt;}squat=pitchYou+(window.SpoolJuice?SpoolJuice.pitchDeg(tsec):0); /* v8997 1.5deg shift pitch */ /* v9892: the ghost pass reads the player's pitch state, never advances it — the old code integrated the spring a second time per frame whenever a ghost existed (2x spring rate) and rendered the ghost one integration behind the car, dropping its wheels off the player's stance during launch/shift transients */
+      if(!isGhost&&P&&P.launched&&phase==="racing"&&(simT-(P.react||0))<4){ var _bk=_bot9867(P,pitchYou,pitchYouV,_baseT,_trT,_dipT);
        window.__botDbg={pit:+pitchYou.toFixed(2),pv:+pitchYouV.toFixed(1),set:+(P.botFloor||0).toFixed(2),arm:!!P.botArm};
        if(_bk>0){ try{ if(window.__spoolSfx) window.__spoolSfx.bottomHit(_bk); }catch(e){} } }
       var _bAgeY=P?simT-(P.botFireT||-9):-9; if(_bAgeY>=0&&_bAgeY<0.35){ var _bEnvY=(1-_bAgeY/0.35)*(P.botK||0); squat-=2.2*_bEnvY; _botDrop=3.5*_bEnvY; } /* v9867 chassis settle: pitch dip + body drop, both proportional to k, 0.35 s */
@@ -4432,7 +4461,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     var _baseW=tallScene?Math.min(W*.60,300):Math.min(W*.40,380,H*1.02); /* v4053 portrait: rear bumper + flame room inside frame; v9847 H-cap twin of _bw3 */
     var _youW=_baseW*PHYS.scaleOf(pick).disp,_rivW=_baseW*PHYS.scaleOf(rival).disp*.93; /* v9847 far lane drawn at 0.93 perspective: the far car measured 1.083x TALLER than the near car (inverted perspective) and its wheels crossed the near car's roof on 100% of driven frames */
     var _rivCx=_anchorCxAt(px)+_gapPx(rx)-_rivOff0; /* v9872: rival DRAW centre, front-tire anchored like the player's */
-    if(G&&phase==="racing"){var _gA=.11*Math.min(1,Math.max(0,(Math.abs(gx-px)-2.5)/9));if(_gA>.015) /* v227 ghost subtle */{var _gp=_drawSide(pick,_youCx+_gapPx(gx),_youBase,_youW,_gA,true,true);
+    if(G&&phase==="racing"){var _gOff=_gapPx(gx),_gA=.11*Math.max(0,Math.min(1,(Math.abs(_gOff)-W*0.29)/(W*0.17)));if(_gA>.015) /* v227 ghost subtle */ /* v9892 WHEEL-OVERLAP LAW (owner phone audit Dec 21): the old distance ramp (2.5-11.5 units = 15-69px) lit the ghost deep inside the overlap zone, where its rear wheel lands almost exactly on the player's front wheel — a baked static sprite wheel beside the live disc read as a mismatched, oversized front wheel at launch (the rear-chase renderer already carries this law: ghost fades out when pace-matched, never double-car overlap). The fade is now SCREEN-space: zero while the ghost's wheels can touch the player's, full only once it runs clear as its own car. */{var _gp=_drawSide(pick,_youCx+_gOff,_youBase,_youW,_gA,true,true);
      g.font="800 10px system-ui,sans-serif";var _gw=g.measureText("YOUR BEST").width+16,_glx=Math.max(_gw/2+4,Math.min(W-_gw/2-4,_gp.cx));
      g.globalAlpha=Math.min(1,_gA*3);g.fillStyle="rgba(5,8,13,.55)";g.beginPath();g.rect(_glx-_gw/2,_youBase-_gp.h-24,_gw,15); /* v4485 ghost pill translucent */g.fill();g.strokeStyle="#f5c542";g.stroke();g.fillStyle="#ffe27a";g.textAlign="center";g.fillText("YOUR BEST",_glx,_youBase-_gp.h-14);g.textAlign="left";g.globalAlpha=1;}}
     /* v4149 exhaust BEHIND sprite: geometry precomputed same formula as _drawSide */
@@ -4604,7 +4633,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
        sfx.js kills the voice itself when the calls stop (scene left). */
     try{ if(window.__spoolSfx) window.__spoolSfx.humSet(_beamA); }catch(e){}
     if(!REDUCED){ _purge89(pick,(P&&P.sig)||_stageSigYou,_youGeom,_youBase); _purge89(rival,(R&&R.sig)||_stageSigRiv,_rivGeom,_rivBase); } /* v9889: purge vapour at each cowl while its bottle state is purging */
-    if(window.SpoolJuice)SpoolJuice.draw(g,W,H,tsec,!!nitroKick,_lowFx,(typeof _youPos!=="undefined"&&_youPos)?(pick.awd?[{x:_youPos.cx-_youPos.w*.32,y:_youBase-_youPos.h*.16},{x:_youPos.cx+_youPos.w*.32,y:_youBase-_youPos.h*.16}]:[{x:_youPos.cx-_youPos.w*.32,y:_youBase-_youPos.h*.16}]):null,{px:px,rx:rx,mph:mph,phase:phase,racing:racingNow,dist:DIST,rival:rival&&rival.name,youBase:_youBase,burnHeat:burnHeat,nosFlow:(P&&P.launched)?_fxNosFlow(P,true,simT-(P.react||0)):0,fxSmoke:(window.__fxYou&&window.__fxYou.smoke)||0}); /* v9021 stage2 env + v8997 speed lines/vignette pulse/hit flash, under plates */ /* v9857: env gains burnHeat/nosFlow/fxSmoke so the ambience layer reads causes too */
+    if(window.SpoolJuice)SpoolJuice.draw(g,W,H,tsec,!!nitroKick,_lowFx,(typeof _youPos!=="undefined"&&_youPos)?(pick.awd?[{x:_youPos.cx-_youPos.w*.32,y:_youBase-_youPos.h*.16},{x:_youPos.cx+_youPos.w*.32,y:_youBase-_youPos.h*.16}]:[{x:_youPos.cx-_youPos.w*.32,y:_youBase-_youPos.h*.16}]):null,{px:px,rx:rx,mph:mph,phase:phase,racing:racingNow,dist:DIST,rival:rival&&rival.name,youBase:_youBase,burnHeat:burnHeat,nosFlow:(P&&P.launched)?_fxNosFlow(P,true,simT-(P.react||0)):0,fxSmoke:(window.__fxYou&&window.__fxYou.smoke)||0,boardsBottom:(typeof _sbBase==="number"&&isFinite(_sbBase))?_sbBase:0}); /* v9021 stage2 env + v8997 speed lines/vignette pulse/hit flash, under plates */ /* v9857: env gains burnHeat/nosFlow/fxSmoke so the ambience layer reads causes too */ /* v9892: env gains boardsBottom (the top-end scoreboards' lower edge) so the finish burst can be kept clear of the boards */
     // gap label
     /* v4461 canvas gap pill deleted: dash carries gap, nothing blocks far lane */
     // angular plates + center logo (both O turbos)
@@ -5185,12 +5214,6 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   }
   function eventsPanelHTML(){
    var h="";
-    // v174 Orbital Catch quest card
-    var _os=orbitalStage(), _ost=["","Stage 1/3 — chord-catch the orbital-pilot flyby at burnout (every 2nd race). Trophy only: he stays in orbit.","Stage 2/3 — chord-catch the Orbital Roadster Rocket flying upside down mid-race (every race).","Stage 3/3 — THE PERFECT RUN: perfect launch + every shift PERFECT + perfect nitrous window + chord-catch the flyby (it comes every race now). Unlocks the drivable Orbital Roadster roster car for the ground lanes. The red Orbital Pilot stays show-only in outer space — never drivable.","COMPLETE — the Orbital Roadster (drivable, winnable) is in your garage for the ground lanes. The red Orbital Pilot remains show-only in outer space."][_os];
-    h+='<div style="background:linear-gradient(180deg,rgba(26,16,48,.82),rgba(13,16,21,.82));border:1px solid #f5c542;border-radius:10px;padding:10px 12px;margin-top:10px;text-align:center">';
-    h+='<div style="font-size:11px;letter-spacing:2px;color:#f5c542;font-weight:800">🛸 ORBITAL CATCH · SECRET QUEST</div>';
-    h+='<div style="font-size:13px;color:var(--mut);margin:5px 0 4px">'+_ost+'</div>';
-    h+='<div style="font-size:12.5px;color:#e8ecf1">Catch = <b style="color:#f5c542">SHIFT + NITROUS together</b> — both panel buttons, both keys, both controller buttons, both cabinet buttons. Same chord on every device. Tapping the flyby no longer works.</div></div>';
     // Daily loaner battle
    var lc=loanerCar(), loanerWon=!!coins.earned[tk+":loaner"];
    h+='<div style="background:rgba(13,16,21,.82);border:1px solid #2a3038;border-radius:10px;padding:10px 12px;margin-top:10px;text-align:center">';
@@ -5445,7 +5468,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    h+='<div style="flex:1;background:rgba(13,16,21,.82);border:1px solid #e5484d;border-radius:10px;padding:9px;text-align:center">'+(rival.art?'<img alt="'+esc(rival.name)+'" decoding="async" loading="lazy" src="'+rival.art+'" style="width:100%;max-width:150px;border-radius:7px;margin-bottom:6px">':'<div style="font-size:34px">\u{1F697}</div>')+'<div style="font-weight:700;font-size:14.5px">'+(p2Mode==="standard"?"\U0001F3C1 THE STANDARD \u00b7 ":(p2Mode==="ghost"?"👻 YOUR GHOST \u00b7 ":(p2Mode==="wager"?"🪙 CHALLENGE \u00b7 ":(p2Mode==="streak"?"🔥 STREAK \u00b7 ":(p2Mode==="reg"?"⚔️ REGULATION \u00b7 ":(p2Mode==="barn"?"🏚️ BARN RIVAL \u00b7 ":(loanerMode?"🎲 LOANER \u00b7 ":(shareMode?"👻 FRIEND GHOST \u00b7 ":(eventMode?"📅 EVENT RIVAL \u00b7 ":(cupMode?"🏆 CUP RIVAL \u00b7 ":(mkMode?"\u{1F47B} MONSTER KING \u00b7 ":(kingMode?"\u{1F451} THE KING \u00b7 ":"\u{1F7E5} "))))))))))))+esc("Spool Club "+rival.name)+'</div><div style="font-size:12px;color:var(--mut)">'+esc(rival.engine)+'<br>'+rival.hp+' hp \u00b7 0\u201360 '+rival.zero+'s \u00b7 top '+rival.top+' mph<br>'+(rival.monster?('Concept \u00bc \u2248 '+rival.et.toFixed(2)+'s @ '+rival.trap+' mph'):('Real \u00bc \u2248 '+rivETe.toFixed(2)+'s @ '+trapEst(rival.zero)+' mph'))+(window.__spoolArcade&&window.__spoolArcade.character?'<br><span style="color:#ffd23f;font-weight:800">🎭 '+esc(window.__spoolArcade.character(rival.name).title)+'</span> <span style="font-style:italic">'+esc(window.__spoolArcade.character(rival.name).winLine)+'</span>'+(window.__spoolArcade.crewFor?'<br><span style="display:inline-block;margin-top:4px;padding:2px 10px;border-radius:999px;border:2px solid '+window.__spoolArcade.crewFor(rival.name).color+';color:'+window.__spoolArcade.crewFor(rival.name).color+';font-weight:900;font-size:11.5px">CREW · '+esc(window.__spoolArcade.crewFor(rival.name).nick)+' · '+esc(window.__spoolArcade.crewFor(rival.name).home)+'</span><br><span style="font-style:italic;font-size:12px">'+esc(window.__spoolArcade.crewFor(rival.name).talk)+'</span>'+(window.__spoolArcade.crewRowHTML?window.__spoolArcade.crewRowHTML(rival.name):'')+(window.__spoolArcade.themeFor?'<br><span style="font-size:11.5px;color:var(--mut)">🎧 '+window.__spoolArcade.themeFor(rival.name).bpm+' BPM · '+esc(window.__spoolArcade.themeFor(rival.name).dress)+' · '+esc(window.__spoolArcade.themeFor(rival.name).sig)+'</span>':''):''):'')+(rivalWeak()?'<br><span style="color:#ffb35c">'+rivalWeak().lab+' — '+rivalWeak().desc+'</span>':'')+(rivalTuned<1?'<br>\u{1F527} TUNED rival \u2014 your mods drew a quicker car':'')+'</div></div>';
    h+='</div>';
    (function(){ var _pd=soulDriverFor(pick.id), _rd=soulDriverFor(rival.id); if(_pd||_rd) h+='<div style="display:flex;gap:10px;margin:-4px 0 10px;font-size:12px;color:var(--mut)"><div style="flex:1;text-align:center">\u{1F3C1} DRIVER \u2014 <b style="color:#e8ecf1">'+esc(_pd?_pd.name:"\u2014")+'</b>'+(_pd&&_pd.epithet?' \u00B7 '+esc(_pd.epithet):"")+'</div><div style="flex:1;text-align:center">\u{1F3C1} DRIVER \u2014 <b style="color:#e8ecf1">'+esc(_rd?_rd.name:"\u2014")+'</b>'+(_rd&&_rd.epithet?' \u00B7 '+esc(_rd.epithet):"")+'</div></div>'; })(); /* v9865: the book's drivers, on the card */
-   h+='<div id="sky" style="position:relative;height:78px;border-radius:8px;margin-bottom:8px;overflow:hidden;background:radial-gradient(ellipse at 72% 18%,#16233f 0%,#05070d 62%);border:1px solid #232833"><span style="position:absolute;top:8px;left:12%;color:#9db8dd;font-size:10px">\u2726</span><span style="position:absolute;top:26px;left:38%;color:#5f7899;font-size:8px">\u2726</span><span style="position:absolute;top:6px;left:64%;color:#9db8dd;font-size:9px">\u2726</span><span style="position:absolute;top:30px;left:86%;color:#5f7899;font-size:8px">\u2726</span><div id="orbital-streak"></div><img loading="lazy" decoding="async" id="starman" src="art/side/roadster2-red.webp?v=6813" alt="Red Orbital Pilot roadster — sky secret" style="position:absolute;top:4px;left:-30%;height:64px;width:auto;display:none;filter:drop-shadow(0 0 10px rgba(46,124,246,.8))"><img loading="lazy" decoding="async" id="roadster2" src="art/side/roadster2-red.webp?v=6813" alt="Red Orbital Pilot roadster — sky secret" style="position:absolute;top:4px;left:-30%;height:64px;width:auto;display:none;transform:scaleY(-1);filter:drop-shadow(0 0 10px rgba(245,166,35,.8))">'+((starman.caught||roadster.caught)?'<span style="position:absolute;right:8px;bottom:5px;font-size:10px;color:#f5c542">'+(starman.caught?"\u{1F680} ORBITAL PILOT ":"")+(roadster.caught?"\u{1F6F8} ORBITAL ROCKET":"")+'IN YOUR GARAGE</span>':'')+'</div>';
+   h+='<div id="sky" style="position:relative;height:78px;border-radius:8px;margin-bottom:8px;overflow:hidden;background:radial-gradient(ellipse at 72% 18%,#16233f 0%,#05070d 62%);border:1px solid #232833"><span style="position:absolute;top:8px;left:12%;color:#9db8dd;font-size:10px">\u2726</span><span style="position:absolute;top:26px;left:38%;color:#5f7899;font-size:8px">\u2726</span><span style="position:absolute;top:6px;left:64%;color:#9db8dd;font-size:9px">\u2726</span><span style="position:absolute;top:30px;left:86%;color:#5f7899;font-size:8px">\u2726</span></div>';
    h+='<div style="text-align:center;font-size:13.5px;color:var(--mut)">YOUR CAR \u00b7 '+gearsFor(pick)+' GEARS \u00b7 '+distLab()+'</div>';
    h+='<div style="text-align:center;font-size:12.5px;color:var(--mut);margin:2px 0 8px">'+TRACK_TXT[trackToday]+(window.__spoolCond?'<br><span style="color:#ffd23f;font-weight:700">'+window.__spoolCond.text()+'</span>':'')+'</div>'; /* v233 shown conditions */
    h+='<div style="display:flex;gap:8px;align-items:center;margin:0 0 8px;font-size:12.5px;color:var(--mut)"><span style="font-weight:800;letter-spacing:.06em">CONTROLS</span><button type="button" class="assist-btn" data-assist="club" style="flex:1;min-height:44px;border-radius:10px;font-weight:900;cursor:pointer">🟢 CLUB <span style="font-weight:600;font-size:11px">assist · wider windows</span></button><button type="button" class="assist-btn" data-assist="classic" style="flex:1;min-height:44px;border-radius:10px;font-weight:900;cursor:pointer">🏆 CLASSIC <span style="font-weight:600;font-size:11px">pro · true windows</span></button></div>';
@@ -6163,19 +6186,6 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    }
    if(window.__spoolCond) msg+="<br><span style='font-size:12px;color:var(--mut)'>🌡️ "+window.__spoolCond.text()+"</span>"; /* v233 conditions on slip */
    msg+="<br><span style='font-size:13px;color:var(--mut)'>"+launchNote+(nosNote?" \u00b7 \u{1F525} "+nosNote:"")+" \u00b7 Reaction "+rtFmt()+" \u00b7 rival "+rtFmtR()+" \u00b7 "+gearsFor(pick)+" gears</span>";
-   if(r2Pending){ msg+="<br><span style='font-size:13px'>\u{1F6F8} <b>YOU SPOTTED THE RED ORBITAL ROADSTER</b> \u2014 mid-race, upside down, naturally. Show only, never drivable — the Orbital Roadster is the winnable roster car. ORBITAL CATCH stage 2 done \u2014 stage 3 is the perfect run.</span>"; r2Pending=false; }
-   if(orbitalStage()===3&&counts){ /* v174 perfect-run verdict */
-    if(orbitalPerfect(orbitalRun,shiftGrades,shiftsFor(pick))){
-     roadster.orbital={unlocked:true,on:new Date().toISOString().slice(0,10)}; save("spoolclub_roadster2",roadster);
-     if(!garage.some(function(g){return g.id==="roadster2";})){ garage.push({id:"roadster2",on:roadster.orbital.on}); save("spoolclub_garage",garage); }
-     var _rc=anyCar("roadster2"); if(_rc&&!mine.some(function(c){return c.id==="roadster2";})) mine.push(_rc);
-     msg+="<br><span style='font-size:15px'>\u{1F6F8} <b>ORBITAL CATCH COMPLETE!</b> Perfect launch, every shift PERFECT, perfect nitrous, chord catch mid-flyby \u2014 the <b>Orbital Roadster</b> is yours to DRIVE in the ground lanes. It is in your car list now. The red Orbital Pilot stays show-only in outer space — never a prize car.</span>";
-     try{ coinSound(); }catch(e){} buzz([60,40,60,40,120]);
-    } else if(orbitalRun.chord){
-     var _miss=[]; if(!orbitalRun.launchPerfect)_miss.push("launch not perfect"); if(!orbitalRun.nosPerfect)_miss.push("nitrous not dead-center"); if(!(shiftGrades.length===shiftsFor(pick)&&shiftGrades.every(function(g){return g==="PERFECT";})))_miss.push("shifts not all PERFECT");
-     msg+="<br><span style='font-size:13px'>\u{1F6F8} <b>Orbital Catch:</b> chord caught, run not perfect \u2014 "+_miss.join(" \u00b7 ")+". The red Orbital Pilot slips back to outer space (show only). It flies every race now; perfection is the only gate.</span>";
-    }
-   }
    try{ if(window.__spoolArcade) msg+=window.__spoolArcade.finish({win:win,et:myET,mph:mph,car:pick.name,rival:rival.name,counts:counts,combo:maxStreak}); }catch(e){} /* v232 streak/combo/initials */
    try{ if(window.__spoolArcade&&window.__spoolArcade.verdict) msg+=window.__spoolArcade.verdict(rival.name,win); if(counts&&window.__spoolArcade.crewRecord) msg+=window.__spoolArcade.crewRecord(rival.name,win); if(window.__spoolArcade.setRecord)msg+=window.__spoolArcade.setRecord(rival.name,win); }catch(e){} msg+="<br><span style='font-size:12px;color:var(--mut)'>CONTROLS · "+(assistTier()==="club"?"🟢 CLUB assist":"🏆 CLASSIC pro")+"</span>"; msg+=slipHTML(win,mov,lengths); /* v4053 character verdict + assist label */
    var finPX=P.x, finRX=R.x, finGX=G?G.x:-1;
@@ -6204,143 +6214,15 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    if(window.__achCheck) setTimeout(window.__achCheck,600);
    var ce2=el("st-coins"); if(ce2) ce2.textContent=coins.bal;
   }
-  var smTimer=null;
-  // ===== v174 ORBITAL CATCH: SHIFT+NITROUS chord quest, every device =====
-  // All inputs funnel into drag-btn (SHIFT) / nos-btn (NITROUS) taps:
-  // touch panel, in-flow buttons, keyboard (device.js), controller
-  // (racefs.js gamepad), Pi GPIO cabinet buttons (mapped to keys).
-  // bindTap gates both during a flyby: first press held 220ms awaiting
-  // its chord partner; partner cancels both (no shift/nitrous spent)
-  // and catches. Lone press executes after the hold.
-  var orbitalFly=null, chordHold=null;
-  var orbitalRun={launchPerfect:false,nosPerfect:false,chord:false};
-  function orbitalStage(){ if(roadster.orbital&&roadster.orbital.unlocked) return 4; if(starman.caught&&roadster.caught) return 3; if(starman.caught) return 2; return 1; }
-  function orbitalPerfect(run,grades,need){ return !!(run&&run.chord&&run.launchPerfect&&run.nosPerfect&&need>0&&grades&&grades.length===need&&grades.every(function(g){return g==="PERFECT";})); }
-  function teslaFly(img,kind){
-   /* v180: 450ms sonic warning, then 700ms accelerating
-      crossing (motion blur + streak), echo streak lingers; total chord
-      window 2000ms stays fair. Both orbital flybys appear, brief eye-catching streak. */
-   var warn=450, cross=700, total=2000; /* v181 brief streak, fair chord window, no readout/fake numbers */
-   orbitalFlyStart(kind,total);
-   var st=el("tesla-streak");
-   setTimeout(function(){
-     if(!orbitalFly||orbitalFly.kind!==kind) return;
-     document.body.classList.add("sonic-shake");
-     setTimeout(function(){document.body.classList.remove("sonic-shake");},480);
-     dragPop("\u{1F4A8} SONIC BOOM!","#4dc3ff");
-     buzz([60,30,90]);
-     img.classList.add("tesla-blur"); img.style.display="block";
-     img.style.transition="none"; img.style.left="-34%"; void img.offsetWidth;
-     img.style.transition="left "+cross+"ms cubic-bezier(.5,0,1,.4)"; img.style.left="106%";
-     if(st){ st.style.display="block"; st.style.transition="none"; st.style.left="-55%"; void st.offsetWidth;
-       st.style.transition="left "+cross+"ms cubic-bezier(.5,0,1,.4),opacity 700ms ease "+cross+"ms"; st.style.left="100%"; st.style.opacity="0"; }
-   },warn);
-   setTimeout(function(){ img.style.display="none"; img.classList.remove("tesla-blur");
-     if(st){st.style.display="none";st.style.opacity=".95";}
- },total+80);
-  }
-  function orbitalFlyStart(kind,ms){
-   orbitalFly={kind:kind,until:performance.now()+ms};
-   document.body.classList.add("orbital-flyby");
-   var nb=el("nos-btn"); if(nb){ nb.style.display="block"; nb.textContent="\u{1F6F8} CATCH \u2014 press WITH SHIFT, together!"; }
-   dragPop("\u{1F6F8} ORBITAL FLYBY \u2014 SHIFT + NITROUS TOGETHER!","#f5c542");
-   announcer("\u{1F6F8} Orbital flyby! SHIFT plus NITROUS together to catch!");
-   buzz([30,40,30]);
-   setTimeout(function(){ if(orbitalFly&&orbitalFly.kind===kind&&performance.now()>=orbitalFly.until-50){ orbitalFly=null; document.body.classList.remove("orbital-flyby");
-     var n2=el("nos-btn"); if(n2){ if(phase!=="racing"||nosUsed) n2.style.display="none"; else n2.textContent="\u{1F525} NITROUS \u2014 one shot, fire in the orange window"; } } },ms+60);
-  }
-  function orbitalChord(){
-   if(!orbitalFly) return false;
-   var kind=orbitalFly.kind; orbitalFly=null; try{var _sky=el("sky"); if(_sky){var _ring=document.createElement("div");_ring.className="orbital-ring";_sky.appendChild(_ring);setTimeout(function(){_ring.remove();},750);} if(window.__spoolArcade)window.__spoolArcade.tesla("catch"); buzz([80,40,120]);}catch(e){} /* v5733 epic catch ring+fanfare, sky strip only */ document.body.classList.remove("orbital-flyby"); var _st2=el("tesla-streak"); if(_st2)_st2.style.display="none";
-   var nb=el("nos-btn"); if(nb&&(phase!=="racing"||nosUsed)) nb.style.display="none";
-   if(kind==="starman"){ catchStarman(); }
-   else if(orbitalStage()===3){ orbitalRun.chord=true; var img=el("roadster2"); if(img) img.style.display="none";
-     dragPop("\u{1F6F8} CHORD CATCH!","#f5c542"); try{ if(window.__spoolArcade) window.__spoolArcade.tesla("catch"); }catch(e){} /* v232 egg fanfare */ announcer("\u{1F6F8} Chord catch! Now finish the perfect run.");
-     var m=el("drag-msg"); if(m) m.innerHTML="\u{1F6F8} <b>CHORD CATCH!</b> The Orbital Roadster is in reach \u2014 now earn it: perfect launch, every shift PERFECT, perfect nitrous. Finish perfect and it is yours to drive.";
-   } else { catchRoadster(); }
-   return true;
-  }
-  window.__spoolOrbital={stage:orbitalStage,chord:orbitalChord,perfect:orbitalPerfect,
-   flyby:function(){return orbitalFly?orbitalFly.kind:null;},
-   run:function(){return {launchPerfect:orbitalRun.launchPerfect,nosPerfect:orbitalRun.nosPerfect,chord:orbitalRun.chord};}};
-  function maybeStarman(){
-   starman.races=(starman.races||0)+1; save("spoolclub_starman",starman);
-   var go=!starman.caught&&(starman.races%2===0); /* v180 stage 1: every 2nd race, both orbital flybys must appear */
-   if(!go) return;
-   var img=el("starman"); if(!img) return;
-   starman.seen=(starman.seen||0)+1; save("spoolclub_starman",starman);
-   img.onclick=null; /* v174 tap no longer catches: SHIFT+NITROUS chord only */
-   teslaFly(img,"starman"); /* v181 brief >800mph-feel streak */
-  }
-  function catchStarman(){
-   if(starman.caught) return;
-   var img=el("starman"); if(!img) return; /* v184 chord in warning/echo window catches too: flyby window is the authority, not img visibility */
-   starman.caught=true; starman.caughtOn=new Date().toISOString().slice(0,10); save("spoolclub_starman",starman);
-   var _si=el("starman"); if(_si) _si.style.display="none";
-   try{ coinSound(); }catch(e){}
-   var m=el("drag-msg"); if(m) m.innerHTML="\u{1F680} <b>RED ORBITAL ROADSTER SPOTTED!</b> Show only, flying in outer space \u2014 never drivable, never a prize. ORBITAL CATCH stage 1 done. The Orbital Roadster is the drivable, winnable roster car.";
-   renderGarageStarman();
-  }
-  function renderGarageStarman(){
-   var g=el("garage"); if(!g) return;
-   var old=el("starman-card"); if(old) old.remove();
-   if(!starman.caught) return;
-   var d=document.createElement("div");
-   d.id="starman-card";
-   d.style.cssText="margin-top:12px;background:rgba(13,16,21,.82);border:1px solid #f5c542;border-radius:12px;padding:12px;text-align:center";
-   d.innerHTML='<img src="art/starman.jpg" alt="Distant red orbital roadster with spacesuited mannequin" style="width:100%;max-width:180px;height:96px;object-fit:cover;border-radius:8px;margin-bottom:8px"><div class="bay-h" style="font-weight:800;font-size:16px">🔴 RED ORBITAL ROADSTER · SHOW ONLY</div><div style="font-size:12.5px;color:var(--mut)">SHOW ONLY \u00b7 FLYING IN OUTER SPACE \u00b7 NOT DRIVABLE<br>0\u201360: no air up there \u00b7 Top speed: orbiting the sun<br>The Orbital Roadster is the drivable, winnable roster car \u00b7 red stays up there \u00b7 caught '+(starman.caughtOn||"")+'</div>';
-   g.parentNode.insertBefore(d,g.nextSibling);
-  }
-  renderGarageStarman();
-  function maybeRoadster(){
-   var _st=orbitalStage(); if(_st===4||_st===1) return;
-   var go=true; /* v180 stage2+3 flyby every race until caught/unlocked: both orbital flybys must appear */
-   if(!go) return;
-   if(r2Timer) clearTimeout(r2Timer);
-   r2Timer=setTimeout(function(){
-    var img=el("roadster2"); if(!img) return;
-    roadster.seen=(roadster.seen||0)+1; save("spoolclub_roadster2",roadster);
-    img.onclick=null; /* v174 chord only */
-    teslaFly(img,"roadster"); /* v181 brief streak, upside down */
-   },900);
-  }
-  function catchRoadster(){
-   if(roadster.caught) return;
-   var img=el("roadster2"); if(!img) return; /* v184 warning/echo chord catches */
-   roadster.caught=true; roadster.caughtOn=new Date().toISOString().slice(0,10); save("spoolclub_roadster2",roadster);
-   img.style.display="none";
-   r2Pending=true;
-   try{ coinSound(); }catch(e){}
-   renderGarageRoadster();
-  }
-  function renderGarageRoadster(){
-   var g=el("garage"); if(!g) return;
-   var old=el("roadster-card"); if(old) old.remove();
-   if(!roadster.caught) return;
-   var d=document.createElement("div");
-   d.id="roadster-card";
-   d.style.cssText="margin-top:12px;background:rgba(13,16,21,.82);border:1px solid #f5c542;border-radius:12px;padding:12px;text-align:center";
-   d.innerHTML='<img src="art/side/roadster2-red.webp?v=6813" alt="Distant red orbital roadster spec" style="width:100%;max-width:180px;height:64px;object-fit:contain;margin-bottom:8px;transform:scaleY(-1)"><div class="bay-h" style="font-weight:800;font-size:16px">🔴 RED ORBITAL ROADSTER · SHOW ONLY — NOT DRIVABLE</div><div style="font-size:12.5px;color:var(--mut)">SHOW ONLY \u00b7 THE OLD ORIGINAL FIRST-GENERATION ROADSTER \u00b7 UNMANNED IN SPACE \u00b7 SPACESUIT MANNEQUIN ABOARD \u00b7 NEVER A PRIZE CAR<br>The Orbital Roadster is drivable + winnable and flies on blue jets<br>Spotted drifting upside down \u00b7 caught '+(roadster.caughtOn||"")+'</div>';
-   var anchor=el("starman-card")||g;
-   anchor.parentNode.insertBefore(d,anchor.nextSibling);
-  }
-  renderGarageRoadster();
+  var orbitalRun={launchPerfect:false,nosPerfect:false,chord:false}; /* v9892: perfect-run flags only (sfx) - the flyby/catch chain is gone, see the removal note at bindTap */
+  /* v9892 OWNER RULING (Dec 21): the distant red mannequin Tesla (show-only flyby + Orbital Catch chain) is REMOVED from the race scene entirely - real-race staging law. The drivable Orbital Roadster (roadster2) and its garage/race roles are untouched; its former catch-unlock chain is gone with the gag object (flagged in the v9892 BUILD-REPORT). */
   // v156 input: pointerdown registers the tap the instant the finger lands
   // (click waits for release — that delay ate the launch/shift windows and
   // let the auto-launch fire first). Click stays as fallback for
   // keyboard/assistive tech (detail===0), deduped against the pointer tap.
   function bindTap(elm,fn){
    if(!elm) return;
-   var act=elm.id==="drag-btn"?"shift":(elm.id==="nos-btn"?"nos":null); /* v174 chord gate */
-   function fire(ev){
-    if(act&&orbitalFly){
-     if(chordHold&&chordHold.act!==act){ clearTimeout(chordHold.timer); chordHold=null; orbitalChord(); return; }
-     if(chordHold) return;
-     chordHold={act:act,timer:setTimeout(function(){ chordHold=null; fn(ev); },220)};
-     return;
-    }
-    fn(ev);
-   }
+   function fire(ev){ fn(ev); } /* v9892: direct fire - the 220ms chord gate existed only for the removed flyby catch */
    elm.addEventListener("pointerdown",function(ev){
     if(elm.__held) return; /* v205 hold SHIFT: one press, no spam */
     elm.__held=true; elm.__pointerFired=true; elm.__tapAt=performance.now(); fire(ev);
@@ -6357,7 +6239,6 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     render("\u{1F525} BURNOUT \u2014 TAP the button to heat it into the green (65\u201388%). Overcook past 95% and you smoke out. Then launch on GREEN.");
     try{ if(window.__spoolArcade) announcer(window.__spoolArcade.taunt(rival.name)); }catch(e){} /* v232 rival taunt */
     try{ var _dv=soulDriverFor(rival.id); if(_dv&&_dv.cast&&_dv.cast!=="kong") announcer("\u{1F399}\uFE0F "+_dv.name.toUpperCase()+( _dv.line?" \u2014 "+_dv.line:"")); }catch(e){} /* v9865: the driver book speaks \u2014 cast intros from drivers.json */
-    maybeStarman();
     el("drag-btn").textContent="\u{1F525} TAP! HEAT IT";
     addTrauma(0.22); requestAnimationFrame(function(){ startCanvas(); }); /* v166 repaint after race-live fixed layout settles */
     raf=requestAnimationFrame(oscLoop);
@@ -6474,8 +6355,6 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     var m=el("drag-msg"); if(m){ m.style.opacity="1"; clearTimeout(window.__msgFade); window.__msgFade=setTimeout(function(){ if(typeof phase!=="undefined"&&phase==="racing") m.style.opacity="0"; },2200); } if(m) m.innerHTML=launchNote+(burnGrade?" · burnout "+burnGrade:"")+" \u2014 GO!"; dragPop("R/T "+rtFmt()+(reactMs<200?(launchNote.indexOf("Bogged")>=0?" \u2014 ELITE reaction, bogged launch":launchNote.indexOf("Wheelspin")>=0?" \u2014 ELITE reaction, wheelspin":" \u2014 ELITE!"):reactMs<320?" \u2014 sharp":reactMs<500?"":" \u2014 sleepy"),reactMs<320?"#37d67a":"#f5c542");
     el("drag-btn").textContent=shiftsFor(pick)<1?"\u{1F3C1} FLAT OUT":"\u2B06\uFE0F SHIFT!";
     var nb2=el("nos-btn"); if(nb2) nb2.style.display="block";
-    roadster.runs=(roadster.runs||0)+1; save("spoolclub_roadster2",roadster);
-    maybeRoadster();
     raf=requestAnimationFrame(raceLoop);
     return;
    }
@@ -6756,8 +6635,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    ["set1","🧩 Set Complete","Complete any collection set",(typeof setsDone!=="undefined"&&setsDone>=1)],
    ["king","👑 Kingslayer","Beat the Drag King",!!(load("spoolclub_king",{}).beaten)],
    ["mk","👻 Monster Slayer","Beat the Monster King",!!(load("spoolclub_monsterking",{}).beaten)],
-   ["star","🔴 Red Orbital","Spot the red orbital roadster (show only)",!!starman.caught],
-   ["r2","⚪ White Roadster","Win the white roadster (drivable)",!!roadster.caught],
+   ["r2","⚪ White Roadster","Win the white roadster (drivable)",garage.some(function(e){ return e.id==="roadster2"; })],
    ["gold","✨ Golden Touch","Own a GOLDEN edition",garage.some(function(e){ return e.golden; })]
   ];
   var achGot=(setBonus&&setBonus._ach)||{};
@@ -7006,7 +6884,7 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="ledger.js?v=9848"></script>
 <script src="prizecounter.js?v=9870"></script>
 <script src="leaderboard.js?v=7461"></script>
-<script src="attract.js?v=9890"></script>
+<script src="attract.js?v=9892"></script>
 <script src="polish.js?v=9883"></script>
 <script src="racefs.js?v=9848"></script>
 <script src="xbox.js?v=9848"></script>
@@ -7025,7 +6903,7 @@ if("requestIdleCallback" in window)requestIdleCallback(load,{timeout:2500});else
 })();
 </script>
 <script src="showroom.js?v=9880"></script>
-<script src="qr.js?v=6261"></script><script src="phonejoin.js?v=9854"></script><script src="nav.js?v=9879"></script>
+<script src="qr.js?v=6261"></script><script src="phonejoin.js?v=9892"></script><script src="nav.js?v=9879"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */
 (function(){
 "use strict";
@@ -7103,5 +6981,5 @@ addEventListener("hashchange",sync);addEventListener("popstate",sync);document.a
 #intro .ui p{font-weight:800;text-shadow:0 2px 10px #000}
 #enter-btn{background:linear-gradient(180deg,#fff3b0,#ffd23f 42%,#ff8a00)!important;color:#241300!important;border:2px solid #fff3b0!important;box-shadow:0 0 28px rgba(255,170,30,.65),0 8px 24px rgba(0,0,0,.7)!important;font-style:italic}
 body.attract-on header,body.attract-on nav,body.attract-on footer{display:none!important}
-</style><style>/* v6141 itch embed nav: sticky menu, side-games art cards, contained plates */.screen-bar{position:sticky!important;top:0;z-index:9000;background:linear-gradient(180deg,rgba(5,8,16,.96),rgba(5,8,16,.88));backdrop-filter:blur(6px);padding:8px 4px;border-bottom:2px solid rgba(255,46,166,.55)}.screen-back{min-height:48px!important;min-width:118px;font-size:17px!important}[data-screen="clubhouse"].sec{border:1px solid rgba(55,200,255,.35);border-radius:16px;background:linear-gradient(160deg,rgba(20,26,44,.92),rgba(7,10,20,.94)),url(art/nightmeet-backdrop-land.webp?v=9878) center 70%/cover;padding:14px;margin:12px 0}.battle button,.battle .card{min-height:118px;background:linear-gradient(180deg,rgba(10,14,26,.72),rgba(10,14,26,.94)),url(art/nightmeet-backdrop-land.webp?v=9878) center 78%/cover!important;border:2px solid rgba(255,210,63,.5)!important;border-radius:14px!important;color:#fff!important}.quiz-opt{min-height:56px!important;background:linear-gradient(90deg,rgba(255,46,166,.18),rgba(55,200,255,.14))!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:12px!important}body.subpage{padding-bottom:24px!important}</style><div id="checkout-loading" hidden role="alertdialog" aria-label="Opening secure checkout"><style>#checkout-loading{position:fixed;inset:0;z-index:21000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(2,4,10,.5),rgba(2,4,10,.92)),url(art/nightmeet-backdrop-land.webp?v=9878) center/cover;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:22px;box-sizing:border-box}#checkout-loading[hidden]{display:none}#checkout-loading img{width:min(460px,84vw)}#checkout-loading .chk{width:min(460px,84vw);height:14px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/28px 14px;border:2px solid #ffd23f}#checkout-loading .bar{width:min(420px,82vw);height:14px;border:2px solid #ff2ea6;border-radius:99px;overflow:hidden;background:rgba(0,0,0,.65)}#checkout-loading .bar i{display:block;height:100%;width:45%;background:linear-gradient(90deg,#ffd23f,#ff2ea6,#37c8ff);animation:bootload 1s ease-in-out infinite alternate}#checkout-loading button{min-height:52px;padding:12px 22px;border-radius:12px;border:2px solid #37c8ff;background:#0a1224;color:#fff;font-weight:900;font-size:16px}</style><img src="art/logo-primary-alpha.webp" alt="Spool Club"><div class="chk"></div><h2 style="margin:0;color:#ffd23f;font-style:italic">INSERT COIN…</h2><div class="bar"><i></i></div><p id="checkout-status" style="font-weight:800;margin:0">Opening secure Stripe checkout…</p><p style="color:#c8d4e6;margin:0">Sold by Spool Club (Queston Safety Systems LLC)<br>After payment you return here and coins drop into your garage.</p><button type="button" id="checkout-cancel">◀ STAY IN THE CLUB</button></div><script>/* v6141 branded checkout loading, clear status, return path */(function(){var ov=document.getElementById("checkout-loading"),st=document.getElementById("checkout-status"),timer=null;document.getElementById("checkout-cancel").onclick=function(){clearTimeout(timer);ov.hidden=true;};document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"]');if(!a)return;e.preventDefault();ov.hidden=false;st.textContent="Opening secure Stripe checkout — "+(a.textContent||"").trim()+"…";timer=setTimeout(function(){st.textContent="Heading to Stripe… you will return to Spool Club after payment.";location.href=a.href;},1100);});var claim=document.getElementById("coin-claim");if(claim&&claim.style.display!=="none"&&claim.textContent){claim.innerHTML+=" <br><a href=\"#drag-body\" data-goto=\"home\" style=\"display:inline-block;margin-top:10px;background:#ffd23f;color:#241300;padding:12px 18px;border-radius:10px;font-weight:900;text-decoration:none\">🏁 BACK TO THE STRIP — RACE</a>";}})();</script><script src="fit.js?v=9883"></script><script src="voice.js?v=9875"></script><script src="arcade-pack.js?v=9891"></script><script src="screens.js?v=9879"></script></body>
+</style><style>/* v6141 itch embed nav: sticky menu, side-games art cards, contained plates */.screen-bar{position:sticky!important;top:0;z-index:9000;background:linear-gradient(180deg,rgba(5,8,16,.96),rgba(5,8,16,.88));backdrop-filter:blur(6px);padding:8px 4px;border-bottom:2px solid rgba(255,46,166,.55)}.screen-back{min-height:48px!important;min-width:118px;font-size:17px!important}[data-screen="clubhouse"].sec{border:1px solid rgba(55,200,255,.35);border-radius:16px;background:linear-gradient(160deg,rgba(20,26,44,.92),rgba(7,10,20,.94)),url(art/nightmeet-backdrop-land.webp?v=9878) center 70%/cover;padding:14px;margin:12px 0}.battle button,.battle .card{min-height:118px;background:linear-gradient(180deg,rgba(10,14,26,.72),rgba(10,14,26,.94)),url(art/nightmeet-backdrop-land.webp?v=9878) center 78%/cover!important;border:2px solid rgba(255,210,63,.5)!important;border-radius:14px!important;color:#fff!important}.quiz-opt{min-height:56px!important;background:linear-gradient(90deg,rgba(255,46,166,.18),rgba(55,200,255,.14))!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:12px!important}body.subpage{padding-bottom:24px!important}</style><div id="checkout-loading" hidden role="alertdialog" aria-label="Opening secure checkout"><style>#checkout-loading{position:fixed;inset:0;z-index:21000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(2,4,10,.5),rgba(2,4,10,.92)),url(art/nightmeet-backdrop-land.webp?v=9878) center/cover;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:22px;box-sizing:border-box}#checkout-loading[hidden]{display:none}#checkout-loading img{width:min(460px,84vw)}#checkout-loading .chk{width:min(460px,84vw);height:14px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/28px 14px;border:2px solid #ffd23f}#checkout-loading .bar{width:min(420px,82vw);height:14px;border:2px solid #ff2ea6;border-radius:99px;overflow:hidden;background:rgba(0,0,0,.65)}#checkout-loading .bar i{display:block;height:100%;width:45%;background:linear-gradient(90deg,#ffd23f,#ff2ea6,#37c8ff);animation:bootload 1s ease-in-out infinite alternate}#checkout-loading button{min-height:52px;padding:12px 22px;border-radius:12px;border:2px solid #37c8ff;background:#0a1224;color:#fff;font-weight:900;font-size:16px}</style><img src="art/logo-primary-alpha.webp" alt="Spool Club"><div class="chk"></div><h2 style="margin:0;color:#ffd23f;font-style:italic">INSERT COIN…</h2><div class="bar"><i></i></div><p id="checkout-status" style="font-weight:800;margin:0">Opening secure Stripe checkout…</p><p style="color:#c8d4e6;margin:0">Sold by Spool Club (Queston Safety Systems LLC)<br>After payment you return here and coins drop into your garage.</p><button type="button" id="checkout-cancel">◀ STAY IN THE CLUB</button></div><script>/* v6141 branded checkout loading, clear status, return path */(function(){var ov=document.getElementById("checkout-loading"),st=document.getElementById("checkout-status"),timer=null;document.getElementById("checkout-cancel").onclick=function(){clearTimeout(timer);ov.hidden=true;};document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"]');if(!a)return;e.preventDefault();ov.hidden=false;st.textContent="Opening secure Stripe checkout — "+(a.textContent||"").trim()+"…";timer=setTimeout(function(){st.textContent="Heading to Stripe… you will return to Spool Club after payment.";location.href=a.href;},1100);});var claim=document.getElementById("coin-claim");if(claim&&claim.style.display!=="none"&&claim.textContent){claim.innerHTML+=" <br><a href=\"#drag-body\" data-goto=\"home\" style=\"display:inline-block;margin-top:10px;background:#ffd23f;color:#241300;padding:12px 18px;border-radius:10px;font-weight:900;text-decoration:none\">🏁 BACK TO THE STRIP — RACE</a>";}})();</script><script src="fit.js?v=9883"></script><script src="voice.js?v=9875"></script><script src="arcade-pack.js?v=9892"></script><script src="screens.js?v=9879"></script></body>
 </html>

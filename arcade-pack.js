@@ -29,9 +29,10 @@ var css=[
 ".sp-btn{min-height:48px;padding:10px 20px;border-radius:12px;border:2px solid #00f0ff;background:rgba(8,20,30,.92);color:#aef4ff;font-weight:900;font-size:15px;letter-spacing:.04em;cursor:pointer;touch-action:manipulation}",
 ".sp-btn.gold{border-color:#f5b841;color:#ffd23f;background:rgba(30,22,2,.92)}",
 ".sp-btn:active{transform:scale(.96)}",
+"#spool-credits .roll-clip{position:absolute;left:0;right:0;top:9dvh;bottom:84px;overflow:hidden;z-index:1}",
 "#spool-credits .roll{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;align-items:center;gap:2.6dvh;padding:0 16px;will-change:transform}",
 "#spool-credits.play .roll{animation:spRoll 60s linear forwards}",
-"@keyframes spRoll{from{transform:translateY(96dvh)}to{transform:translateY(-112%)}}",
+"@keyframes spRoll{from{transform:translateY(calc(91dvh - 84px))}to{transform:translateY(-100%)}}",
 "@media(prefers-reduced-motion:reduce){#spool-credits.play .roll{animation-duration:100s}}",
 /* CREDITS FLEET PARADE (owner Dec 17, 2026 19:22 MST): the whole
    roster victory-laps the bottom band, fastest first (quarter-mile
@@ -117,6 +118,7 @@ var css=[
 ".roll .r-gold{color:#f5b841;font-weight:900;font-style:italic;font-size:clamp(22px,5.4vw,38px);text-shadow:0 0 16px rgba(245,184,65,.6),0 3px 0 #000}",
 ".roll .r-name{color:#eef3fb;font-weight:900;font-size:clamp(16px,3.6vw,24px)}",
 ".roll .r-role{color:#9fb0c3;font-size:clamp(12px,2.4vw,15px);font-weight:700;margin-top:-1.6dvh}",
+".roll .r-copy{color:#9fb0c3;font-size:11px;font-weight:700;letter-spacing:.06em;line-height:1.55;max-width:92vw}",
 ".sp-skip{position:absolute;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:2}",
 /* HOW TO PLAY: one screen, both orientations */
 "#spool-howto{background:linear-gradient(180deg,rgba(5,8,16,.94),rgba(5,8,16,.98));justify-content:flex-start;padding-top:max(10px,env(safe-area-inset-top))}",
@@ -138,7 +140,7 @@ function mk(id,html){ var d=document.createElement("div"); d.id=id; d.className=
 
 var ending=mk("spool-ending","");
 var credits=mk("spool-credits",
- '<div class="roll" aria-label="Spool Club credits">'+
+ '<div class="roll-clip"><div class="roll" aria-label="Spool Club credits">'+
  '<img class="r-logo" src="art/logo-primary-alpha.webp" alt="Spool Club">'+
  '<div class="r-small">A QUESTON SAFETY SYSTEMS LLC ARCADE</div>'+
  '<div class="r-big" style="margin-top:2dvh">STARRING THE CREW</div>'+
@@ -160,7 +162,9 @@ var credits=mk("spool-credits",
  '<div class="r-gold">Queston Ryan</div>'+
  '<div class="r-gold" style="margin-top:3.5dvh">THANK YOU FOR PLAYING</div>'+
  '<div class="r-small">SPOOL CLUB · FREE FOREVER</div>'+
- '</div>'+
+ '<div class="r-copy" style="margin-top:3.5dvh">© 2026 Queston Safety Systems LLC. All rights reserved.</div>'+
+ '<div class="r-copy">Spool Club and all characters are trademarks of Queston Safety Systems LLC.</div>'+
+ '</div></div>'+
  '<div class="parade" id="parade-lane" aria-hidden="true"></div>'+
  '<button type="button" class="sp-btn sp-skip" id="credits-skip">SELECT ▸ SKIP</button>');
 
@@ -195,6 +199,7 @@ var finale=mk("spool-finale",
  '<div class="fin-name">QUESTON RYAN</div>'+
  '<div class="fin-thanks">★ THANK YOU FOR PLAYING ★</div>'+
  '<div class="fin-small">SPOOL CLUB · FREE FOREVER</div>'+
+ '<div class="fin-small">© 2026 Queston Safety Systems LLC. All rights reserved.</div>'+
  '</div>'+
  '<div class="fin-bubble" id="fin-bubble">“Cute. Now do a perfect shift.”<small>— MIA “BOOST” REYES · NEON CREW</small></div>'+
  '<button type="button" class="fin-encore" id="fin-encore"><img src="art/kong-canonical.webp" alt=""><span><b>KONG VICTORY DANCE</b><i>ENCORE AVAILABLE</i></span></button>'+
