@@ -1,0 +1,37 @@
+{
+ "verdicts": {
+  "MAGLEV: drivetrain state is exact zeros in the shipped physics": {
+   "pass": true,
+   "extra": "{\"rpm\":0,\"slip\":0,\"shake\":0,\"cslip\":0,\"bog\":false,\"engV\":0,\"wheelV\":0}"
+  },
+  "THREE SPEEDS: engine >= wheel >= road at every sampled step of the launch": {
+   "pass": true,
+   "extra": "396 samples"
+  },
+  "CLUTCH: launch slip is real at the hit and converges as the clutch locks": {
+   "pass": true,
+   "extra": "early cslip 12.8 m/s, late 0.10, clutch end 1.00"
+  },
+  "SHAKE AGREEMENT: body shake reads the state slip (same tire, same band)": {
+   "pass": true,
+   "extra": "389/389 samples agree, worst delta 0.020"
+  },
+  "BOG: a short shift puts the state in bog (shift source) with measured bog time": {
+   "pass": true,
+   "extra": ""
+  },
+  "MECHANICAL VERDICT: a deciding bog is named with the shadow-measured cost": {
+   "pass": true,
+   "extra": "{\"msg\":\"📸 PHOTO FINISH!😔 OUTRUN. The Love Letter takes it by 0.15s (1.8 car lengths). Lost it to a bog — .29s in the hole. Run it back.🌡️ Track 113°F · Wind +7.9 mph tail · DA 429 ft · Lane grip 0.997/0.987 · small effect — s\",\"named\":0.29,\"derived\":0.286}"
+  },
+  "MECHANICAL VERDICT: no margin is ever named that the shadow record does not support": {
+   "pass": true,
+   "extra": "1 named margins re-derived"
+  },
+  "LIMITER: held gears produce redline events with positive measured deficit and a faster shadow": {
+   "pass": true,
+   "extra": "{\"limEvs\":3,\"defVs\":[2.998,2.75,2.535],\"shET\":12.756,\"et\":13.900733333332882,\"limHits\":3}"
+  }
+ },
+ "allPass": true
+}

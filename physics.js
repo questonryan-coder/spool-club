@@ -292,6 +292,7 @@ function accelAt(A0,v,p,cap,st){
  // spins the tire up and grip falls (see tireState). Solver re-anchors
  // A0/vk under this model, so 0-60 + quarter ET calibration holds.
  var _ts=tireState(st&&st.car,p,v,Math.max(0,a),st&&st.heat01);
+ if(st) st._ts=_ts; /* v9888: the tire state THIS step actually used, published back on the step state — the drivetrain state (and through it every reader) reads the sim's own number, never a parallel recomputation */
  if(a>_ts.gripCap) a=_ts.gripCap;
  if(st&&st.tL!==undefined&&st.tL<2.5){          // launch ramp (plane/load/snap)
   var ramp=1-Math.exp(-Math.max(0,st.tL)/p.launchTau);
@@ -405,9 +406,109 @@ function machine(zero,top,car){
  }
  _machCache[key]=best; return best;
 }
+// ============ v9888 MECHANICAL TRUTH phase 3: THE DRIVETRAIN STATE ====
+// One state per car that everything reads: gear, engine RPM, clutch
+// engagement and slip, and the THREE SPEEDS that must agree — engine
+// speed, driven-wheel speed, road speed (TRUESPOOL P1: three speeds,
+// one truth). Bog and limiter are physical STATES here with entry/exit
+// conditions, not scripted penalties; tire shake reads the state's own
+// slip, so body, smoke and state can never disagree. The step is pure:
+// the sim feeds it only quantities it already measured (the tire state
+// accelAt itself used this step, the gear the car is actually in, the
+// tach-law ceilings the dash uses). Maglev: no drivetrain — the state
+// is exact zeros forever, probe-verified like every phase before it.
+function _dc01(x){ return x<0?0:(x>1?1:x); }
+function shakeBand(slip, mph){ /* the v9884 shake band, single-sourced:
+   bodyFactors reads THIS law now (fed the state's slip), so the band
+   the body feels and the band the state publishes are one computation */
+ var b=_dc01(((+slip||0)-0.14)/0.18)*(1-_dc01(((+slip||0)-0.85)/0.35));
+ return b*(0.35+0.65*_dc01((+mph||0)/25));
+}
+var _DRV_HZ={car:7,bike:9,kart:8,topfuel:6,rocket:4,train:3,rig:5,sway:6,hover:0};
+function driveNew(car,o){
+ o=o||{};
+ var cls=clsOf(car), eng=String((car&&car.engine)||'').toLowerCase(); /* lowercased like machineProfile's own EV test */
+ var ev=!!(car&&(car.thruster||/electric|motor|thruster/.test(eng)));
+ var direct=ev||cls==='hover'; /* EV law: direct drive, no clutch to slip, instant torque cannot bog. Hover: no contact patch at all. */
+ var ceil=(o.ceilMph||[]).map(function(m){return m/2.23694;});
+ return {
+  id:car?car.id:'', maglev:!!(car&&car.id==='maglevneedle'), ev:ev, direct:direct,
+  gears:Math.max(1,(o.gears|0)||1), ceil:ceil, cap:(o.capMs||0)||(ceil.length?ceil[ceil.length-1]:0),
+  hold:(o.hold==null?null:o.hold), holdModelled:!(o.hold!=null),
+  tauC:o.tauC||0.55, hz:_DRV_HZ[cls]==null?7:_DRV_HZ[cls], depth:cls==='topfuel'?0.05:(cls==='rocket'?0.04:0.03),
+  gear:0, tach:0, rpm:0, rpmLim:0, engV:0, wheelV:0, roadV:0,
+  slip:0, transfer:0, ratio:0, tire:null,
+  clutch:direct?1:0, clutchState:direct?'direct':'staged', clutchSlip:0,
+  bog:false, bogSrc:'', bogT:0, bogRuns:0, _launchBog:false,
+  limiter:false, limT:0, limHits:0,
+  shake:0, lastShift:null, shifts:[], events:[], t:0, _shiftT:-9
+ };
+}
+function driveStep(st,inp,dt){
+ if(st.maglev){ st.t+=dt; return st; } /* exact zeros, forever */
+ var v=Math.max(0,inp.v||0), t=inp.t||0, tL=inp.tL||0;
+ var gear=Math.max(0,Math.min(st.gears-1,inp.gear|0));
+ var ceilG=st.ceil[gear]||st.cap||v;
+ var tach=ceilG>0?v/ceilG:0;
+ if(gear!==st.gear&&st.t>0){
+  var pc=st.ceil[st.gear]||st.cap||v;
+  var drop=(pc>0?v/pc:0)-tach;
+  st.lastShift={from:st.gear,to:gear,drop:+Math.max(0,drop).toFixed(3),t:+tL.toFixed(3)};
+  st.shifts.push(st.lastShift); if(st.shifts.length>24)st.shifts.shift();
+  st._shiftT=t;
+  if(!st.direct) st.clutch=Math.min(st.clutch,0.45); /* the shift interrupts torque: the clutch dips, then re-engages */
+ }
+ st.gear=gear; st.tach=tach; st.roadV=v;
+ if(inp.tire){ st.tire=inp.tire; st.slip=inp.tire.slip; st.transfer=inp.tire.transfer; st.ratio=inp.tire.ratio; }
+ st.wheelV=v*(1+st.slip);
+ var tau=(t-st._shiftT<0.3)?0.07:st.tauC;
+ if(!st.direct) st.clutch=1-(1-st.clutch)*Math.exp(-dt/Math.max(0.02,tau)); else st.clutch=1;
+ var c=st.clutch;
+ /* engine speed: locked, the engine IS the driven wheel (one shaft —
+    engine speed and wheel speed are the same number). Slipping, the
+    engine runs ahead toward the launch hold: the player's own needle
+    at green when he launched it; the AI lane has no needle, so its
+    hold is unpublished (holdModelled) and its engine reads the wheel. */
+ var wheelFrac=ceilG>0?st.wheelV/ceilG:0;
+ var holdFrac=st.hold!=null?st.hold:wheelFrac;
+ var engFrac=wheelFrac+(1-c)*Math.max(0,holdFrac-wheelFrac);
+ st.rpm=engFrac; st.engV=engFrac*ceilG; st.clutchSlip=Math.max(0,st.engV-st.wheelV);
+ st.clutchState=st.direct?'direct':((t-st._shiftT<0.12)?'shift':(c<0.985?'slipping':'locked'));
+ /* BOG: revs fell out of the band under load and the car sags until
+    they recover. Two honest entries: the launch (the needle the driver
+    actually held — flagged by the launch producer, the only place a
+    launch bog is observable) and the shift (derived here: after a
+    gear change the tach fraction is a measurement, and below the
+    floor with grip (not spin) and demand, the engine is bogged).
+    Exit has hysteresis so the state cannot flicker. Direct-drive
+    cars cannot bog — instant torque has no band to fall out of. */
+ var demand=(inp.demand01==null?1:inp.demand01);
+ if(st.direct){ if(st.bog){st.bog=false;st.bogSrc='';} }
+ else if(!st.bog){
+  if(st._launchBog&&tL<1.35&&st.slip<0.30){ st.bog=true; st.bogSrc='launch'; st.bogRuns++; }
+  else if(st.gears>=2&&tach<0.36&&st.slip<0.30&&demand>0.4&&v>1.5&&(t-st._shiftT)<1.6&&st._shiftT>-9){ st.bog=true; st.bogSrc='shift'; st.bogRuns++; } /* floor 0.36: a floor-shift landing measures ~0.34 of the new band on the tach law; a zone shift lands >= ~0.44 and never enters */
+ } else {
+  if(tach>0.44||st.slip>=0.30||(st.bogSrc==='launch'&&tL>=1.35)){ st.bog=false; st.bogSrc=''; }
+ }
+ if(st.bog) st.bogT+=dt;
+ /* LIMITER: the top of the band. A geared car kisses it on the way to
+    a redline shift (counted); in the last gear at the speed cap it is
+    SUSTAINED, and the engine reading bounces with the car's own
+    character (hz/depth) — a state reading for phase 5's sound and any
+    future reader; the speed integration never sees the bounce. */
+ var atTop=gear>=st.gears-1&&st.cap>0&&v>=st.cap*0.995;
+ var limNow=tach>=0.985||atTop;
+ if(limNow&&!st.limiter) st.limHits++;
+ st.limiter=limNow; if(limNow) st.limT+=dt;
+ st.rpmLim=atTop?(1-st.depth*(0.5+0.5*Math.sin(2*Math.PI*st.hz*t))):st.rpm;
+ st.shake=shakeBand(st.slip, v*2.23694);
+ st.t+=dt;
+ return st;
+}
 var api={version:131,PHYS_VERSION:PHYS_VERSION,CLASS:CLASS,clsOf:clsOf,profile:profile,
  SCALE_BIBLE:SCALE_BIBLE,scaleOf:scaleOf,machineProfile:machineProfile,powerband:powerband,gearAt:gearAt,GEAR_EXP:GEAR_EXP,gearCeilings:gearCeilings,quarterTrap:quarterTrap,accelAt:accelAt,
- boostFactor:boostFactor,tireMu:tireMu,heatFactor:heatFactor,tireState:tireState,simTo:simTo,solveA0:solveA0,machine:machine,legacyET:legacyET,STEP:1/240};
+ boostFactor:boostFactor,tireMu:tireMu,heatFactor:heatFactor,tireState:tireState,simTo:simTo,solveA0:solveA0,machine:machine,legacyET:legacyET,STEP:1/240,
+ shakeBand:shakeBand,driveNew:driveNew,driveStep:driveStep};
 if(typeof module!=="undefined"&&module.exports) module.exports=api;
 root.__spoolPhys=api;
 })(typeof window!=="undefined"?window:globalThis);

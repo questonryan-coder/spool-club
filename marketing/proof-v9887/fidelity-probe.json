@@ -10,7 +10,7 @@
     },
     "FIDELITY: no blur outside the tire silhouette at speed": {
       "pass": true,
-      "detail": "ring Δ parked->stage3: supra +2.2 · nightforge +0.8 · phantom -0.0 · nissanz -2.0 · m4 -0.9 · r34 -0.0 · m5g90 -0.3"
+      "detail": "ring Δ parked->stage3: supra +2.2 · nightforge +0.9 · phantom -0.0 · nissanz -2.1 · m4 -0.8 · r34 -0.0 · m5g90 -0.4"
     },
     "SPOKE-HARMONIC RETENTION (anti-swirl): dark wheel (nightforge) stage-3 frame keeps its own spoke harmonic": {
       "pass": true,
@@ -30,11 +30,11 @@
     },
     "STREAKS: telemetry zero at rest": {
       "pass": true,
-      "detail": "32 pre-race samples, all zero: true"
+      "detail": "33 pre-race samples, all zero: true"
     },
     "STREAKS: length follows v x 13 / 48 at speed": {
       "pass": true,
-      "detail": "94 samples >40 mph, worst err 0.8%"
+      "detail": "95 samples >40 mph, worst err 0.8%"
     },
     "STREAKS: alpha earned by speed": {
       "pass": true,
@@ -55,7 +55,7 @@
         },
         "stage3": {
           "angStd": 15.999874577795852,
-          "ringMean": 40.60027410289669,
+          "ringMean": 40.56005404236924,
           "fitOff": [
             -1.8,
             9.9
@@ -94,7 +94,7 @@
         },
         "stage3": {
           "angStd": 17.694527465232166,
-          "ringMean": 28.01437227338841,
+          "ringMean": 28.10376005816786,
           "fitOff": [
             -5.8,
             -9.1
@@ -172,7 +172,7 @@
         },
         "stage3": {
           "angStd": 52.90409373895927,
-          "ringMean": 112.79665352260866,
+          "ringMean": 112.645319663513,
           "fitOff": [
             -0.5,
             -50.5
@@ -210,8 +210,8 @@
           ]
         },
         "stage3": {
-          "angStd": 61.931149244878966,
-          "ringMean": 109.52220280112039,
+          "angStd": 61.92864570521079,
+          "ringMean": 109.61311260504203,
           "fitOff": [
             -7.2,
             -45.8
@@ -250,7 +250,7 @@
         },
         "stage3": {
           "angStd": 31.470779132596448,
-          "ringMean": 58.33515909090899,
+          "ringMean": 58.321420798897975,
           "fitOff": [
             -7.8,
             -17.7
@@ -289,7 +289,7 @@
         },
         "stage3": {
           "angStd": 32.93884404736376,
-          "ringMean": 77.6163870607913,
+          "ringMean": 77.49369436698208,
           "fitOff": [
             -11.2,
             -12.7
@@ -368,7 +368,7 @@
         "shiftMag": 0
       }
     },
-    "streakSamples": 151,
+    "streakSamples": 152,
     "darkSeqCaptured": {
       "crawl": true,
       "mid": true,

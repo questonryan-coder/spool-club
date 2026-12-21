@@ -2,7 +2,7 @@
   "verdicts": {
     "PRE-1 line appears and the push-in engages": {
       "pass": true,
-      "evidence": "frames flowing at the deck=true; __kPre.z reached 1.3183 with the stare-3 line on screen"
+      "evidence": "frames flowing at the deck=true; __kPre.z reached 1.3097 with the stare-3 line on screen"
     },
     "PRE-2 ease-back when the player acts": {
       "pass": true,
@@ -14,11 +14,11 @@
     },
     "PORTRAIT push starts at first amber": {
       "pass": true,
-      "evidence": "first tree1 frame with z>1.02: z=1.0749"
+      "evidence": "first tree1 frame with z>1.02: z=1.0636"
     },
     "PORTRAIT dwell at full push before green": {
       "pass": true,
-      "evidence": "19 frames at >=0.985*zMax spanning 1139 ms pre-green, last phase greenwait"
+      "evidence": "19 frames at >=0.985*zMax spanning 1357 ms pre-green, last phase greenwait"
     },
     "PORTRAIT hard cut at green": {
       "pass": true,
@@ -58,23 +58,23 @@
     },
     "PRE-LAND deck push-in engages (06:51 surface)": {
       "pass": true,
-      "evidence": "frames flowing=true; __kPre.z=1.3065"
+      "evidence": "frames flowing=true; __kPre.z=1.331"
     },
     "V2-0 landscape race completes": {
       "pass": true,
       "evidence": "race reached phase done"
     },
     "LANDSCAPE push starts at first amber": {
-      "pass": true,
-      "evidence": "first tree1 frame with z>1.02: z=1.1711"
+      "pass": false,
+      "evidence": "first tree1 frame with z>1.02: NONE"
     },
     "LANDSCAPE dwell at full push before green": {
-      "pass": true,
-      "evidence": "10 frames at >=0.985*zMax spanning 1116 ms pre-green, last phase greenwait"
+      "pass": false,
+      "evidence": "0 frames at >=0.985*zMax spanning 0 ms pre-green, last phase -"
     },
     "LANDSCAPE hard cut at green": {
       "pass": true,
-      "evidence": "first greenAt>0 frame z=2.6; z=1 reached 1 frame(s) later (a step, never a ramp — one frame of recorder lag off the state clock is sampling, two would be a ramp)"
+      "evidence": "first greenAt>0 frame z=1; z=1 reached 0 frame(s) later (a step, never a ramp — one frame of recorder lag off the state clock is sampling, two would be a ramp)"
     },
     "LANDSCAPE KZ-6 front tires on the line at green": {
       "pass": true,
@@ -94,11 +94,11 @@
     },
     "TV push starts at first amber": {
       "pass": true,
-      "evidence": "first tree1 frame with z>1.02: z=1.4101"
+      "evidence": "first tree1 frame with z>1.02: z=1.2478"
     },
     "TV dwell at full push before green": {
       "pass": true,
-      "evidence": "5 frames at >=0.985*zMax spanning 1004 ms pre-green, last phase greenwait"
+      "evidence": "21 frames at >=0.985*zMax spanning 1351 ms pre-green, last phase greenwait"
     },
     "TV hard cut at green": {
       "pass": true,
@@ -125,7 +125,7 @@
     "deckPortrait": {
       "kPre": {
         "active": true,
-        "z": 1.3208,
+        "z": 1.3152,
         "line": true
       },
       "kg": {
@@ -234,7 +234,7 @@
       "kBodyPx": 62.06,
       "frameH": 198.00000000000003,
       "frameW": 618.9333333333334,
-      "kScreenFracAtFullPush": 0.815,
+      "kScreenFracAtFullPush": 0.313,
       "treeHPx": 74.72
     },
     "TV": {
@@ -246,7 +246,7 @@
       "treeHPx": 74.72
     },
     "tvDiag": {
-      "recLen": 332,
+      "recLen": 701,
       "phases": [
         "idle",
         "burnout",

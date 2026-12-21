@@ -1,0 +1,10 @@
+{
+ "observation": "Dedicated in-page-tapper race (supra vs r34, quarter) built to land one genuine SHORT grade: the tap raced the limiter at the top of gear 2 (zone [70.4, 88.7], GOOD envelope ends 98.7) and graded SHORT at pct 100, err 11.",
+ "events": [
+  {"type": "limiter", "src": "shift", "defV": 0.664},
+  {"type": "bog", "src": "shift", "defV": 2.24}
+ ],
+ "lastShiftQ": {"grade": "SHORT", "pct": 100, "zone": [70.4, 88.7], "err": 11},
+ "shadowET": 12.421, "realET": 12.671, "totalMeasuredCost": 0.25,
+ "note": "A clean control run the same hour (no qualified events) measured shadowET 12.336 vs real ET 12.336 — the shadow is the car itself when nothing is removed. Early-SHORT (below the zone) is a narrow window by design: the RPM floor (55) plus the GOOD envelope (zone start - 22) leaves [55, zone-22) only on high-zone cars, and tap latency eats most of it; the late window (zone top + 10, 100) is where this one was caught."
+}

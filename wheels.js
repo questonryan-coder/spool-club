@@ -377,6 +377,8 @@ function bodyFactors(st){
  var mph=Math.max(0,st.mph||0);
  var band=_bc01((slip-0.14)/0.18)*(1-_bc01((slip-0.85)/0.35));
  var shakeAmp=band*(0.35+0.65*_bc01(mph/25));
+ if(window.PHYS&&PHYS.shakeBand){ /* v9888: the band law is single-sourced in physics (the drivetrain state's own shake) — same formula, one implementation, so body and state can never disagree */
+  shakeAmp=PHYS.shakeBand(slip,mph); band=shakeAmp/(0.35+0.65*_bc01(mph/25)); }
  var drop=_bc01(st.shiftDrop||0);
  var lurch=Math.min(3.1,drop*3.1*comp);
  return {transfer:+transfer.toFixed(3),slip:+slip.toFixed(3),comp:comp,sus:+sus.toFixed(3),trDeg:+trDeg.toFixed(3),dive:+dive.toFixed(3),tgt:+(sus+dive).toFixed(3),squatFrac:+squatFrac.toFixed(4),shakeAmp:+shakeAmp.toFixed(3),lurch:+lurch.toFixed(3),drop:+drop.toFixed(3),accel:+a.toFixed(2),maglev:false};

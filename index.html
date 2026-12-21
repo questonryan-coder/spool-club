@@ -1706,7 +1706,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
 </div>
 <script src="logo.js?v=9874"></script>
 <script src="cars.js?v=9880"></script>
-<script src="physics.js?v=9881"></script><script src="wheels.js?v=9887"></script><script src="consequences.js?v=9864"></script><script src="story/drivers-data.js?v=9865"></script><script src="soul.js?v=9872"></script>
+<script src="physics.js?v=9888"></script><script src="wheels.js?v=9888"></script><script src="consequences.js?v=9864"></script><script src="story/drivers-data.js?v=9865"></script><script src="soul.js?v=9872"></script>
 <script src="tracksfx.js?v=9866"></script><script src="hazardfx.js?v=9857"></script><script src="juice.js?v=9858"></script>
 <script src="arcade.js?v=9840"></script>
 <script>
@@ -2899,7 +2899,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   }
   var greenAt=0, raceStart=0, lastT=0, sweepStart=0, simT=0, sweepSim=-1;
   var P=null, R=null, G=null; // player, rival, ghost racers
-  function newRacer(A0,top,reactS,prof){ return {A0:A0,cap:top*0.44704,prof:prof||PHYS.CLASS.car,skill:1,topF:1,fd:0,x:0,v:0,a:0,react:reactS,launched:false,sp:{},spM:{},dragF:1,dragTill:0,penF:1,penTill:0,boostF:1,boostStart:-9,boostTill:0,curGear:0,gearsCount:0,doneAbs:-1,doneET:-1,xAtLoss:-1,stumbles:[]}; } /* v9884: a = the sim's realized signed acceleration (stepRacer dv/dt), the body model's decel/dive input */
+  function newRacer(A0,top,reactS,prof){ return {A0:A0,cap:top*0.44704,prof:prof||PHYS.CLASS.car,skill:1,topF:1,fd:0,x:0,v:0,a:0,react:reactS,launched:false,sp:{},spM:{},dragF:1,dragTill:0,penF:1,penTill:0,boostF:1,boostStart:-9,boostTill:0,curGear:0,gearsCount:0,doneAbs:-1,doneET:-1,xAtLoss:-1,stumbles:[],drv:null,drvOn:false,_drvEv:null,_penQual:false,_dragQual:false,_launchF:1,_holdFrac:null,_shV:0,_shX:0,_shET:-1}; } /* v9884: a = the sim's realized signed acceleration (stepRacer dv/dt), the body model's decel/dive input */ /* v9888: drv = the drivetrain state; _sh* = the counterfactual shadow (stepDrivetrain) */
   /* ===== v9864 CONSEQUENCES (consequences.js holds the pure model) =====
      Damage with a memory: per-car contact force for the EVENT (the
      bracket day), persisted; PRISTINE -> SCRAPED -> BENT. BENT bends
@@ -4289,7 +4289,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     function _fxRivShift(){ return {age:_fxRivShiftAge(),drop:_fxRivDrop}; } /* v9884: age + measured drop in one read (the tracker is idempotent per frame — repeat reads change nothing) */
     function _fxFor(isYou){ var rc=isYou?P:R; if(!rc||!rc.launched||!window.SpoolWheels||!SpoolWheels.factors)return null;
      var age=simT-(rc.react||0);
-     var tire=(PHYS.tireState)?PHYS.tireState(isYou?pick:rival,rc.prof,rc.v,rc.A0/(1+rc.v/((rc.prof&&rc.prof.vk)||26)),isYou?burnHeat/100:0.74):null;
+     var tire=(phase==="racing"&&rc.drv&&rc.drv.tire)?rc.drv.tire:((PHYS.tireState)?PHYS.tireState(isYou?pick:rival,rc.prof,rc.v,rc.A0/(1+rc.v/((rc.prof&&rc.prof.vk)||26)),isYou?burnHeat/100:0.74):null); /* v9888: during a race the factors read the DRIVETRAIN STATE's tire — the very tire state accelAt used this step — not a parallel recomputation with an approximated demand */
      return SpoolWheels.factors({mph:rc.v*2.23694,rpmPct:isYou?curPct/100:_fxRpmFrac(rc),throttle:tire?Math.max(0,Math.min(1,tire.ratio)):Math.max(0,Math.min(1,isYou?curPct/100:_fxRpmFrac(rc))),tire:tire,slip:(age<1.1)?Math.max(0,1-age/1.1):0,heat01:isYou?burnHeat/100:0.74,launchAge:age,shiftAge:isYou?(cvShiftFlame>0?Math.max(0,tsec-cvShiftFlame):9):_fxRivShiftAge(),shiftSeverity:isYou?cvShiftSeverity:0,shiftPerfect:isYou&&!!cvShiftPerfect,shiftGood:isYou&&shiftGrades.length>0&&shiftGrades[shiftGrades.length-1]==="GOOD",nosFlow:_fxNosFlow(rc,isYou,age),brake:phase==="done",offLine:Math.max(0,Math.min(1,(Math.abs(rc.lat||0)-1.8)/2.6)),bottoming:(rc.botTill||0)>simT}); } /* v9867: offLine = the v9864 lateral wander read as a 0..1 excursion past the groove's edge (1.8 m of free lane, full dust at 4.4 m — the wall is at 4.57); bottoming = the producer's banked strike window on this racer */
     /* v9884 IDLE SHAKE, engine-proportional: the staging jitter's
        amplitude is the machine's own idle character — power density
@@ -4347,7 +4347,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      cx=Math.max(w/2-14,Math.min(W-w/2+14,cx));
      var squat=0,jit=0,_botDrop=0;
      if(isYou){if(phase==="burnout"||phase.indexOf("tree")===0||phase==="greenwait")jit=Math.sin(tsec*70)*_idleAmp(car,phase);else if(P&&P.launched)jit=_bodyShakeY("you",car);
-      var _tgt=0,_trT=0,_baseT=0,_dipT=false;if(P&&P.launched){var _tireY84=(PHYS.tireState)?PHYS.tireState(car,P.prof,P.v,P.A0/(1+P.v/(P.prof.vk||26)),burnHeat/100):null;var _bfY84=(window.SpoolWheels&&SpoolWheels.bodyFactors)?SpoolWheels.bodyFactors({carId:car.id,mph:P.v*2.23694,accel:(typeof P.a==="number"?P.a:0),tire:_tireY84,wheelie:(PHYS.machineProfile?PHYS.machineProfile(car).wheelie:1),cls:PHYS.clsOf(car),shiftDrop:(cvShiftFlame>0&&tsec-cvShiftFlame<0.34)?cvShiftDrop:0}):null;
+      var _tgt=0,_trT=0,_baseT=0,_dipT=false;if(P&&P.launched){var _tireY84=(phase==="racing"&&P.drv&&P.drv.tire)?P.drv.tire:((PHYS.tireState)?PHYS.tireState(car,P.prof,P.v,P.A0/(1+P.v/(P.prof.vk||26)),burnHeat/100):null); /* v9888: the state's tire while racing */var _bfY84=(window.SpoolWheels&&SpoolWheels.bodyFactors)?SpoolWheels.bodyFactors({carId:car.id,mph:P.v*2.23694,accel:(typeof P.a==="number"?P.a:0),tire:_tireY84,wheelie:(PHYS.machineProfile?PHYS.machineProfile(car).wheelie:1),cls:PHYS.clsOf(car),shiftDrop:(cvShiftFlame>0&&tsec-cvShiftFlame<0.34)?cvShiftDrop:0}):null;
        if(_bfY84){_trT=_bfY84.trDeg;_baseT=_bfY84.sus-_trT;_tgt=_bfY84.tgt;if(cvShiftFlame>0&&tsec-cvShiftFlame<0.32){_tgt-=_bfY84.lurch;_dipT=true;}}} /* v9884: the pitch target IS the body model — transfer pitch + wheelie extra + decel dive from SpoolWheels.bodyFactors, the shift dip sized by the MEASURED rpm drop (cvShiftDrop). Supersedes the canned base (3.2/.6 x wheelie, boost 1.3, fixed -1.2 dip, transfer x 4.5). v9867 floor semantics preserved exactly: _baseT + _trT = the sustained no-dip target the bottoming floor reads. */
       pitchYouV+=((_tgt-pitchYou)*90-pitchYouV*11)*dt;pitchYou+=pitchYouV*dt;squat=pitchYou+(window.SpoolJuice?SpoolJuice.pitchDeg(tsec):0); /* v8997 1.5deg shift pitch */
       if(P&&P.launched&&phase==="racing"&&(simT-(P.react||0))<4){ var _bk=_bot9867(P,pitchYou,pitchYouV,_baseT,_trT,_dipT);
@@ -4356,7 +4356,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
       var _bAgeY=P?simT-(P.botFireT||-9):-9; if(_bAgeY>=0&&_bAgeY<0.35){ var _bEnvY=(1-_bAgeY/0.35)*(P.botK||0); squat-=2.2*_bEnvY; _botDrop=3.5*_bEnvY; } /* v9867 chassis settle: pitch dip + body drop, both proportional to k, 0.35 s */
      }else{if(R&&R.launched)jit=_bodyShakeY("riv",car);
       var _baseT2=0,_tgt2=0,_trT2=0;
-      if(R&&R.launched){var _tireR84=(PHYS.tireState)?PHYS.tireState(car,R.prof,R.v,R.A0/(1+R.v/(R.prof.vk||26)),0.74):null;var _sfR84=_fxRivShift();var _bfR84=(window.SpoolWheels&&SpoolWheels.bodyFactors)?SpoolWheels.bodyFactors({carId:car.id,mph:R.v*2.23694,accel:(typeof R.a==="number"?R.a:0),tire:_tireR84,wheelie:(PHYS.machineProfile?PHYS.machineProfile(car).wheelie:1),cls:PHYS.clsOf(car),shiftDrop:(_sfR84.age<0.34?_sfR84.drop:0)}):null;
+      if(R&&R.launched){var _tireR84=(phase==="racing"&&R.drv&&R.drv.tire)?R.drv.tire:((PHYS.tireState)?PHYS.tireState(car,R.prof,R.v,R.A0/(1+R.v/(R.prof.vk||26)),0.74):null); /* v9888: the state's tire while racing */var _sfR84=_fxRivShift();var _bfR84=(window.SpoolWheels&&SpoolWheels.bodyFactors)?SpoolWheels.bodyFactors({carId:car.id,mph:R.v*2.23694,accel:(typeof R.a==="number"?R.a:0),tire:_tireR84,wheelie:(PHYS.machineProfile?PHYS.machineProfile(car).wheelie:1),cls:PHYS.clsOf(car),shiftDrop:(_sfR84.age<0.34?_sfR84.drop:0)}):null;
        if(_bfR84){_trT2=_bfR84.trDeg;_baseT2=_bfR84.sus-_trT2;_tgt2=_bfR84.tgt;if(_sfR84.age<0.32)_tgt2-=_bfR84.lurch;}} /* v9884: the rival rides the same body model — his gear changes are detected from speed (_fxRivShift) and his drop measured off the band fractions, so his lurch is as real as the player's; v9867 floor inputs (_baseT2/_trT2) keep their meaning */
       pitchRivV+=((_tgt2-pitchRiv)*90-pitchRivV*11)*dt;pitchRiv+=pitchRivV*dt;squat=pitchRiv;
       if(R&&R.launched&&phase==="racing"&&(simT-(R.react||0))<4) _bot9867(R,pitchRiv,pitchRivV,_baseT2,_trT2,false); /* v9867: the rival bottoms too — seen (fountain, settle, his own time cost), not heard */
@@ -4382,7 +4382,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
       /* v3421 monster glow = underglow ellipse only, no shadowBlur on sprite */
       var _composed=false;
       if(window.SpoolWheels&&!isGhost){var _rc=isYou?P:R,_lmph=(_rc&&_rc.launched)?_rc.v*2.23694:0,_age=_rc?simT-(_rc.react||0):9;
-       var _tire=(_rc&&_rc.launched&&PHYS.tireState)?PHYS.tireState(car,_rc.prof,_rc.v,_rc.A0/(1+_rc.v/(_rc.prof.vk||26)),isYou?burnHeat/100:0.74):null; /* v7317 */
+       var _tire=(phase==="racing"&&_rc&&_rc.drv&&_rc.drv.tire)?_rc.drv.tire:((_rc&&_rc.launched&&PHYS.tireState)?PHYS.tireState(car,_rc.prof,_rc.v,_rc.A0/(1+_rc.v/(_rc.prof.vk||26)),isYou?burnHeat/100:0.74):null); /* v7317 */ /* v9888: while racing, the drawn car reads the drivetrain state's tire — the sim's own step state */
        _composed=SpoolWheels.drawCar(g,car,w,h,_sb,{mph:_lmph,burnout:phase==="burnout",tire:_tire,slip:(_rc&&_rc.launched&&_age<1.1)?Math.max(0,1-_age/1.1):0,nitro:isYou?(P&&P.boostTill>simT):(racingNow&&_age>2.2&&_age<3.1),dt:dt,mirror:_mirror,lane:isYou?"you":"riv",reduced:REDUCED,brake:phase==="done",launchAge:(_rc&&_rc.launched)?_age:9,shiftAge:(isYou&&cvShiftFlame>0)?Math.max(0,tsec-cvShiftFlame):9,shiftPerfect:isYou&&!!cvShiftPerfect,shiftGood:isYou&&shiftGrades.length>0&&shiftGrades[shiftGrades.length-1]==="GOOD",rpmPct:isYou?curPct/100:_fxRpmFrac(_rc),throttle:_tire?Math.max(0,Math.min(1,_tire.ratio)):0.5,heat01:isYou?burnHeat/100:0.74,nosFlow:_fxNosFlow(_rc,isYou,_age),shiftSeverity:isYou?cvShiftSeverity:0,accel:(_rc&&typeof _rc.a==="number")?_rc.a:null,wheelie:(PHYS.machineProfile?PHYS.machineProfile(car).wheelie:1),cls:PHYS.clsOf(car),shiftDrop:isYou?((cvShiftFlame>0&&tsec-cvShiftFlame<0.34)?cvShiftDrop:0):(function(){var s84=_fxRivShift();return s84.age<0.34?s84.drop:0;})(),dmg:(isYou&&SC)?SC.dmgStateOf(Math.max(cqState(car.id).f,(P&&car.id===(pick&&pick.id)?(P.dmgF||0):0))):0,dmgSide:(isYou?(P&&car.id===(pick&&pick.id)?(P.dmgSide||-1):cqState(car.id).side||-1):-1),fail:(isYou&&P)?(P.fail||null):null,failAge:(isYou&&P&&P.fail)?(performance.now()/1000-(P.failWall||0)):0,noseDir:(car.sideArt||(typeof NOSE_RIGHT!=="undefined"&&NOSE_RIGHT[car.id]))?1:-1},iw,ih,img); /* v9864: damage state (banked U this race's live force), failure state + age, nose direction for the crumple corner */ /* v9741 grounded-arcade state feed: launch/shift ages + grades for pitch + backfire */ /* v9857: factor inputs added — rpm/throttle/heat/nitrous-flow/shift-severity feed SpoolWheels.factors */} /* v6453 baked whole tire+rim layers, no overlay */
       if(!_composed)g.drawImage(img,srcX,srcY,srcW,srcH,-w/2,-h,w,h);
       g.shadowBlur=0;g.filter="none";
@@ -5507,14 +5507,74 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    if(rc.v>30&&rc.topF) f*=rc.topF; if(rc.fd) f*=1+rc.fd*(0.012-0.00045*rc.v); if(rc.gears) f*=gearFactor(rc.gears[Math.min(rc.curGear||0,rc.gears.length-1)]||0,rc.v);
    var _g=rc.gearsCount?Math.min(rc.curGear||0,rc.gearsCount-1):PHYS.gearAt(rc.v,rc.cap,rc.prof);
    var _cf=window.__spoolCond?window.__spoolCond.factor(rc.v):1; /* v233 DA+wind, capped ~1.5%, skill wins */
-   rc.v+=accelAt(rc.A0,rc.v,rc.prof,rc.cap,{tL:tL,gear:_g,gears:rc.gearsCount||undefined,car:rc.car,heat01:(rc===P?burnHeat/100:0.74)})*f*rc.skill*_cf*dt; /* v7317 tire slip/heat model */ if(rc.v>rc.cap) rc.v=rc.cap;
+   var _st88={tL:tL,gear:_g,gears:rc.gearsCount||undefined,car:rc.car,heat01:(rc===P?burnHeat/100:0.74)};
+   var _a088=accelAt(rc.A0,rc.v,rc.prof,rc.cap,_st88); /* v9888: the step state is kept — accelAt publishes the tire state it used on it (_st88._ts) */
+   rc.v+=_a088*f*rc.skill*_cf*dt; /* v7317 tire slip/heat model */ if(rc.v>rc.cap) rc.v=rc.cap;
    rc.a=dt>0?(rc.v-_vP9884)/dt:0; /* v9884 realized signed accel for the body model */
+   if(rc.drvOn) stepDrivetrain(rc,_st88._ts,_a088,f,_cf,tL,tAbs,dt); /* v9888: the drivetrain state + counterfactual shadow step with the sim, off the sim's own numbers */
    rc.x+=rc.v*dt;
    for(var i=0;i<SPLITS.length;i++){
     var d=SPLITS[i][0];
     if(rc.sp[SPLITS[i][1]]===undefined && rc.x>=d){ rc.sp[SPLITS[i][1]]=tL; rc.spM[SPLITS[i][1]]=rc.v*2.23694; }
    }
    if(rc.x>=DIST){ rc.doneAbs=tAbs; rc.doneET=tL; }
+  }
+  /* ===== v9888 MECHANICAL TRUTH phase 3: DRIVETRAIN STATE WIRING =====
+     stepRacer feeds each launched racer's drivetrain state (PHYS.driveNew/
+     driveStep in physics.js) the quantities the step itself measured:
+     the tire state accelAt used, the gear the car is actually in, the
+     realized pre-factor accel. Readers (body, factors, drawCar) read
+     the state's tire during a race — three speeds, one truth.
+     THE SHADOW: alongside each racer runs a counterfactual twin stepped
+     with the SAME integrator and the SAME factor schedule, except that
+     qualified mechanical-event factors (a bogged launch's launch term,
+     a SHORT/REDLINE shift's penalty) are removed as they occur, and the
+     shift velocity steps are never applied to it. The stripe-time gap
+     between a car and its shadow is therefore the sim's OWN answer to
+     "what did the mechanics cost" — measured, never invented. Per-event
+     shares come from each event's deficit-accel integral at equal
+     speed; only the total is exact, and the report says so. */
+  function drvInit(rc){
+   var car=rc.car; if(!car||!PHYS.driveNew) return null;
+   var n,ceil;
+   if(rc===P){ n=rc.gearsCount||gearsFor(car); var _b88=gearBandsFor(car); ceil=_b88?_b88.ceil:PHYS.gearCeilings(PHYS.quarterTrap(car.zero,car.top,car),car.top,n); } /* gearBandsFor is null for single-speed machines (topfuel/rocket/train) — the ceilings formula is the fallback, same as the rival branch */
+   else { n=(rc.prof&&rc.prof.gears)||gearsFor(car); ceil=PHYS.gearCeilings(PHYS.quarterTrap(car.zero,car.top,car),car.top,n); }
+   var st=PHYS.driveNew(car,{gears:n,ceilMph:ceil,capMs:rc.cap,hold:(rc===P?rc._holdFrac:null),tauC:Math.max(0.3,Math.min(1.4,((rc.prof&&rc.prof.launchTau)||0.3)*2))});
+   if(rc===P&&rc._dragQual) st._launchBog=true;
+   rc.drv=st; return st;
+  }
+  function closeDrvEv(rc,tAbs){
+   var ev=rc._drvEv; if(!ev) return; rc._drvEv=null;
+   ev.t1=+tAbs.toFixed(3); ev.defV=+ev.defV.toFixed(3);
+   if(rc.drv) rc.drv.events.push(ev);
+  }
+  function stepDrivetrain(rc,tire,a0,f,cf,tL,tAbs,dt){
+   var st=rc.drv; if(!st){ try{ st=drvInit(rc); }catch(e){ st=null; } if(!st){ rc.drvOn=false; return; } } /* the state layer must never kill a race: any init failure retires the layer for this racer, the race itself runs on */
+   /* the shadow: same step, same schedule, qualified factors removed */
+   var fsh=f;
+   if(rc._penQual&&tAbs<(rc.penTill||0)&&rc.penF) fsh=f/rc.penF;
+   if(rc._dragQual&&tAbs<rc.dragTill&&rc.dragF) fsh=f/rc.dragF*(rc.dragF-rc._launchF+1);
+   {
+    var _sg=rc.gearsCount?Math.min(rc.curGear||0,rc.gearsCount-1):PHYS.gearAt(rc._shV,rc.cap,rc.prof);
+    var _sa=accelAt(rc.A0,rc._shV,rc.prof,rc.cap,{tL:tL,gear:_sg,gears:rc.gearsCount||undefined,car:rc.car,heat01:(rc===P?burnHeat/100:0.74)});
+    var _scf=window.__spoolCond?window.__spoolCond.factor(rc._shV):1;
+    rc._shV+=_sa*fsh*rc.skill*_scf*dt; if(rc._shV<0)rc._shV=0; if(rc._shV>rc.cap)rc._shV=rc.cap;
+    rc._shX+=rc._shV*dt;
+    if(rc._shET<0&&rc._shX>=DIST) rc._shET=tL;
+   }
+   /* per-event deficit integral at equal speed (the attribution share) */
+   var ev=rc._drvEv;
+   if(ev){
+    if(tAbs>=ev.till){ closeDrvEv(rc,tAbs); }
+    else {
+     var fcf=f;
+     if(ev.kind==='pen'&&tAbs<(rc.penTill||0)&&rc.penF) fcf=f/rc.penF;
+     else if(ev.kind==='drag'&&tAbs<rc.dragTill&&rc.dragF) fcf=f/rc.dragF*(rc.dragF-rc._launchF+1);
+     if(fcf>f) ev.defV+=a0*(fcf-f)*rc.skill*cf*dt;
+    }
+   }
+   var gear=(rc===P)?(rc.curGear||0):PHYS.gearAt(rc.v,rc.cap,rc.prof);
+   PHYS.driveStep(st,{v:rc.v,tL:tL,t:tAbs,gear:gear,tire:tire||null,demand01:rc.A0>0?Math.max(0,Math.min(1.2,a0/rc.A0)):1},dt);
   }
   /* v9864: a component failure lands — the run is OVER for that car.
      doneET stays -1 forever: the slip records a DNF, never a fake ET.
@@ -5664,14 +5724,16 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      var _fm=el("drag-msg"); if(_fm){ _fm.innerHTML="🐢 <b>TOO EARLY</b> — that gear needs revs first. The box only shifts above "+Math.round(_fl)+"% of the band; short-shifting just bogs it."; _fm.style.opacity="1"; clearTimeout(window.__msgFade); window.__msgFade=setTimeout(function(){ if(typeof phase!=="undefined"&&phase==="racing") _fm.style.opacity="0"; },1600); }
      return; }
    }
+   if(P){ closeDrvEv(P,simT); P._penQual=false; } /* v9888: any real shift supersedes an open mechanical event — its factor is about to be overwritten; the grade below may open its own */
    try{ tone(1500,900,0.07,"square",0.03); }catch(e){}
    engCut(); setShiftFlash(false);
    var pct=auto?100:curPct; // v156 live sweep value at tap-down
    var z=shiftZone(pick,gear), note, now=performance.now();
-   if(auto){ shiftGrades.push("REDLINE"); addTrauma(0.18); buzz([40,50,40]); shiftStreak=0; P.penF=0.62; P.penTill=simT+1.05*penMul; P.v*=0.982; note="\u{1F4A5} REDLINE \u2014 the car falls flat"; }
-   else if(pct>=z[0]&&pct<=z[1]){ shiftGrades.push("PERFECT"); addTrauma(0.15); shiftStreak=(shiftStreak||0)+1; if(window.__passTask) window.__passTask("perfect"); maxStreak=Math.max(maxStreak,shiftStreak); P.dragF=(1.14+0.05*(PHYS.machineProfile?PHYS.machineProfile(pick).shift:1))+Math.min(0.12,(shiftStreak-1)*0.04); /* v198 shift quality per box */ P.dragTill=simT+0.4+Math.min(0.25,(shiftStreak-1)*0.06); buzz(35); note="\u2728 PERFECT SHIFT"+(shiftStreak>1?" \u00d7"+shiftStreak+" STREAK":"")+" \u2014 it surges"; var bd=el("drag-body"); if(bd){ bd.classList.remove("dragshake"); void bd.offsetWidth; bd.classList.add("dragshake"); setTimeout(function(){ bd.classList.remove("dragshake"); },320); } }
+   if(auto){ shiftGrades.push("REDLINE"); addTrauma(0.18); buzz([40,50,40]); shiftStreak=0; P.penF=0.62; P.penTill=simT+1.05*penMul; P.v*=0.982; P._penQual=true; P._drvEv={type:"limiter",src:"shift",kind:"pen",t0:simT,till:P.penTill,defV:P.v*(1/0.982-1)}; note="\u{1F4A5} REDLINE \u2014 the car falls flat"; } /* v9888: qualified mechanical event — the limiter's cost is measured against the shadow */
+   else if(pct>=z[0]&&pct<=z[1]){ shiftGrades.push("PERFECT"); addTrauma(0.15); shiftStreak=(shiftStreak||0)+1; if(window.__passTask) window.__passTask("perfect"); maxStreak=Math.max(maxStreak,shiftStreak); P.dragF=(1.14+0.05*(PHYS.machineProfile?PHYS.machineProfile(pick).shift:1))+Math.min(0.12,(shiftStreak-1)*0.04); /* v198 shift quality per box */ P.dragTill=simT+0.4+Math.min(0.25,(shiftStreak-1)*0.06); P._dragQual=false; buzz(35); note="\u2728 PERFECT SHIFT"+(shiftStreak>1?" \u00d7"+shiftStreak+" STREAK":"")+" \u2014 it surges"; var bd=el("drag-body"); if(bd){ bd.classList.remove("dragshake"); void bd.offsetWidth; bd.classList.add("dragshake"); setTimeout(function(){ bd.classList.remove("dragshake"); },320); } } /* v9888: a PERFECT shift's drag window is a bonus, never the launch window — the launch-bog qualification ends with it */
    else if(pct>=z[0]-22&&pct<=z[1]+10){ shiftGrades.push("GOOD"); shiftStreak=0; P.penF=0.86-0.03*(PHYS.machineProfile?PHYS.machineProfile(pick).shift:1); P.penTill=simT+0.65*penMul; P.v*=0.994; buzz(15); note="Good shift \u2014 a small stumble"; }
-   else { shiftGrades.push("SHORT"); shiftStreak=0; P.penF=0.58; P.penTill=simT+0.95*penMul; P.v*=0.978; buzz([25,40,25]); note="\u{1F422} SHORT-SHIFTED \u2014 it bogs"; }
+   else { shiftGrades.push("SHORT"); shiftStreak=0; P.penF=0.58; P.penTill=simT+0.95*penMul; P.v*=0.978; P._penQual=true; P._drvEv={type:"bog",src:"shift",kind:"pen",t0:simT,till:P.penTill,defV:P.v*(1/0.978-1)}; buzz([25,40,25]); note="\u{1F422} SHORT-SHIFTED \u2014 it bogs"; } /* v9888: qualified mechanical event — the bog's cost is measured against the shadow */
+   if(P) P._lastShiftQ={grade:shiftGrades[shiftGrades.length-1]||"",pct:Math.round(pct),zone:[z[0],z[1]],err:Math.round(Math.max(0,z[0]-pct,pct-z[1]))}; /* v9888: shift quality as measured facts — the grade, where the needle was, the car's live window, and the miss distance outside it (TRUESPOOL P2: the window is a measurement) */
    /* v208 DOM shift flame deleted: canvas particles */
    /* v9857: shift severity for the spark law — 0 on PERFECT/GOOD (clean
       gears make flame, never sparks); a miss is graded by how far the
@@ -5814,6 +5876,46 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      gapNote=win?(" Won it on the light \u2014 "+rtShort86(rtP86)+" vs "+rtShort86(rtR86)+"."):(" Lost it on the light \u2014 "+rtShort86(rtP86)+" vs "+rtShort86(rtR86)+".");
     }
    }
+   /* v9888 MECHANICAL VERDICTS (SIGNATURE N3 — the mechanical edition
+      v9886 deferred to): a mechanical cause is named ONLY when the
+      drivetrain state's record makes its margin honest. The margin is
+      the counterfactual shadow's stripe gap (the sim re-stepped with
+      the event's factor removed — an exact total), split across events
+      by their deficit-accel integrals. Qualified types: a bog (bogged
+      launch, SHORT shift) and the limiter (REDLINE) — their causes are
+      single removable factors. NOT qualified, and why: clutch slip at
+      a clean launch and wheelspin (their counterfactual is a different
+      driver input, not a malfunction — the light already judges input),
+      tire shake/spin (a symptom priced inside the tire model; there is
+      no separate factor to remove), the AI lane's scripted stumbles
+      (factor events with no drivetrain-state signature). The rule is
+      loser-relative, so it is symmetric by construction: it reads the
+      LOSER's events, whoever lost. In AI races only the player runs a
+      manual box, so in practice it names the player's bog/limiter in a
+      loss; a win-side naming waits on a mode whose other lane produces
+      qualified events (the P2 guest grader tops out at penF 0.86 — no
+      bog/limiter grades exist on that path yet). Precedence: the
+      owner's reaction rule above fires first; this speaks only when
+      the light did not decide. It fires only when the top event's
+      share of the measured cost exceeds the whole margin AND carries
+      at least 60% of the loser's mechanical deficit — death by a
+      thousand cuts names nothing. */
+   var mechNote="";
+   if(!gapNote&&!P.fail&&!R.fail&&P.doneET>0&&R.doneET>0){
+    closeDrvEv(P,simT); closeDrvEv(R,simT);
+    var _L88=win?R:P, _LD88=_L88.drv;
+    if(_LD88&&_LD88.events.length&&_L88._shET>0&&_L88.doneET>0){
+     var _tot88=_L88.doneET-_L88._shET, _def88=0, _top88=null;
+     for(var _ei88=0;_ei88<_LD88.events.length;_ei88++){ var _e88=_LD88.events[_ei88]; _def88+=_e88.defV; if(!_top88||_e88.defV>_top88.defV) _top88=_e88; }
+     if(_top88&&_def88>0&&_tot88>0.005){
+      var _topCost88=_tot88*(_top88.defV/_def88);
+      if(_topCost88>mov&&_top88.defV>=0.6*_def88){
+       var _cs88=_topCost88.toFixed(2).replace(/^0(?=\.)/,"");
+       mechNote=win?(" Won it on his "+(_top88.type==="bog"?"bog":"limiter")+" \u2014 "+_cs88+"s in the hole."):(" Lost it "+(_top88.type==="bog"?"to a bog":"on the limiter")+" \u2014 "+_cs88+"s in the hole.");
+      }
+     }
+    }
+   }
    prevBestET=counts?(bestET[pick.id]!==undefined?bestET[pick.id]:null):null;
    var newBest=false, newMPH=false, distBestNote="";
    if(counts&&!P.fail&&(!bestET[pick.id]||myET<bestET[pick.id]-0.005)){ bestET[pick.id]=Math.round(myET*100)/100; save("spoolclub_bestet",bestET); newBest=true; }
@@ -5836,10 +5938,10 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     window.__spoolStreak=(window.__spoolStreak||0)+1; buzz([60,40,60,40,120]); try{ coinSound(); }catch(e){} winSting(); try{ if(window.__spoolSfx){ window.__spoolSfx.win(); window.__spoolSfx.marginCall(mov,true); if(window.__spoolStreak>=2) window.__spoolSfx.streakCall(window.__spoolStreak); if(mov<0.3) window.__spoolSfx.crowdSwell(1); } }catch(e){}
     if(counts&&!p2Mode){ wins[pick.id]=(wins[pick.id]||0)+1; save("spoolclub_wins",wins); }
     eliteNote = (!counts||p2Mode) ? "" : (wins[pick.id]===3 ? (pick.monster?"<br>\u{1F47B}\u2B50 <b>APEX!</b> "+esc(pick.name)+" now has 3 drag wins \u2014 fully unleashed for good: quicker concept 0\u201360, +5% garage value.":"<br>\u2B50 <b>ELITE!</b> "+esc(pick.name)+" now has 3 drag wins \u2014 dialed in for good: quicker 0\u201360, +5% garage value.") : (isElite(pick.id)?"<br>\u2B50 Elite win \u2014 "+wins[pick.id]+" career drag wins in this car.":(isApex(pick.id)?"<br>\u{1F47B}\u2B50 Apex win \u2014 "+wins[pick.id]+" career drag wins in this monster.":"")));
-    msg="\u{1F3C6} <b>YOU WIN</b> by "+mov.toFixed(2)+"s ("+lengths.toFixed(1)+" car lengths) over the "+esc(rival.name)+"."+gapNote+(gained?" +6 coins!":"")+ladderNote;
+    msg="\u{1F3C6} <b>YOU WIN</b> by "+mov.toFixed(2)+"s ("+lengths.toFixed(1)+" car lengths) over the "+esc(rival.name)+"."+gapNote+mechNote+(gained?" +6 coins!":"")+ladderNote;
    } else {
     window.__spoolStreak=0; buzz(120); try{ loseSound(); }catch(e){} loseSting(); try{ if(window.__spoolSfx){ window.__spoolSfx.lose(); window.__spoolSfx.marginCall(mov,false); if(mov<0.3) window.__spoolSfx.crowdSwell(0.8); } }catch(e){}
-    msg="\u{1F614} <b>OUTRUN.</b> The "+esc(rival.name)+" takes it by "+mov.toFixed(2)+"s ("+lengths.toFixed(1)+" car lengths)."+gapNote+" Run it back.";
+    msg="\u{1F614} <b>OUTRUN.</b> The "+esc(rival.name)+" takes it by "+mov.toFixed(2)+"s ("+lengths.toFixed(1)+" car lengths)."+gapNote+mechNote+" Run it back.";
    }
    if(P.fail){ /* v9864: the failure IS the result — it replaces the win/loss story whole */
     msg=(P.fail==="engine"
@@ -6189,6 +6291,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     else if(needle>=z[0]-12&&needle<=z[1]+10){ launchF=0.95; launchDur=600; launchNote="Decent launch"; launchSmokeAmt=0.5; }
     else if(needle<z[0]-12){ launchF=0.70; launchDur=1100; launchNote="\u{1F422} Bogged the launch"; launchSmokeAmt=0.3; }
     else { launchF=0.86-0.10*(PHYS.machineProfile?PHYS.machineProfile(pick).grip:1); launchDur=900; launchNote="\u{1F4A8} Wheelspin off the line"; /* v198 low grip spins harder */ launchSmokeAmt=1; }
+    var launchKind88=(launchNote.indexOf("Bogged")>=0)?"bog":((launchNote.indexOf("Wheelspin")>=0||launchNote.indexOf("WHEELIE FAIL")>=0)?"spin":"clean"); /* v9888: the launch's mechanical kind, read off the branch that priced it — before the slept-on-the-tree note rewrites the label */
     if(autoLaunched) launchNote="😴 Slept on the tree — auto-launch (revs were "+(launchNote.indexOf("Perfect")>=0?"perfect":launchNote.indexOf("Decent")>=0?"decent":launchNote.indexOf("Wheelspin")>=0?"overcooked":"bogged")+", reaction was not)"; /* v166 slept+decent reconciled */
     addTrauma(0.5); if(window.SpoolJuice)SpoolJuice.shake("launch"); /* v8997 */ setShiftFlash(false); buzz(launchNote.indexOf("Perfect")>=0&&!autoLaunched?[25,40,25]:30);
     if(!keepRival) pickRival(); keepRival=false; cvPreload(pick); cvPreload(rival); /* v2173 */
@@ -6202,6 +6305,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     P.gears=loanerMode?null:gearsOf(pick.id,gearsFor(pick)); P.curGear=0;
     if(P.gears) P.cap*=gearCapMul(P.gears[P.gears.length-1]||0);
     P.dragF=(launchF+burnBonus+(-myTune[1])*0.008)*(window.__spoolCond?window.__spoolCond.grip(1):1); /* v233 lane 1 grip */ P.dragTill=launchDur/1000*(launchF<1?penMul:1);
+    P._launchF=launchF; P._holdFrac=needle/100; P.drvOn=true; if(launchKind88==="bog"){ P._dragQual=true; P._drvEv={type:"bog",src:"launch",kind:"drag",t0:0,till:P.dragTill,defV:0}; } /* v9888: the needle he actually held becomes the clutch's launch hold; a bogged launch is a qualified mechanical event — its launch term is what the shadow removes */
     var _rm=machOf(rival), rivA0=_rm.A0*(2-rivalTuned)*0.94*(0.99+Math.random()*0.02); // club driver: a human leaves ~6% on the table vs the car's best possible
     R=newRacer(rivA0,rival.top, 0.25+Math.random()*0.30,_rm.prof); R.car=rival; /* v7317 */ R.topF=rival.stream?3.0:(rival.rig?1.25:(rival.bike?1.12:1)); // human reaction, not a robot's
     R.stumbles=[{at:1.5+Math.random()*3,done:false},{at:4.5+Math.random()*3,done:false}];
@@ -6229,6 +6333,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      for(var si=0;si<16;si++){ sMid=(sLo+sHi)/2; if(simTo(sA0,rival.top,sMid,DIST,0,_rm.prof).t>shareGhost.et) sLo=sMid; else sHi=sMid; }
      R=newRacer(sA0,rival.top,shareGhost.rt,_rm.prof); R.car=rival; R.skill=sMid; R.stumbles=[];
     }
+    if(R) R.drvOn=true; /* v9888: whichever rival the mode branches settled on gets a drivetrain state too */
     G=null;
     if(distKey==="4"&&bestET[pick.id]&&p2Mode!=="ghost"&&!shareMode){
      var gLo=0.90,gHi=1.10,gMid=1;
@@ -6259,6 +6364,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   /* v5901 Player 2 phone-join hooks — host authoritative, inputs only.
      Solo path untouched: every branch requires window.__p2Armed. */
   var p2LaunchTs=0,p2Gear=0,p2Nitro=false,p2Foul=false,p2RematchRequested=false; /* v9854: P2 may ask; only the host confirms */
+  function drvSum88(rc){ var d=rc&&rc.drv; if(!d) return null; return {gear:d.gear,tach:+d.tach.toFixed(2),rpm:+d.rpm.toFixed(2),rpmLim:+d.rpmLim.toFixed(2),engV:+d.engV.toFixed(1),wheelV:+d.wheelV.toFixed(1),roadV:+d.roadV.toFixed(1),slip:+d.slip.toFixed(2),clutch:+d.clutch.toFixed(2),cs:d.clutchState,cslip:+d.clutchSlip.toFixed(1),bog:d.bog,bogSrc:d.bogSrc,bogT:+d.bogT.toFixed(2),lim:d.limiter,limHits:d.limHits,shake:+d.shake.toFixed(2),shifts:d.shifts.length,lastDrop:d.lastShift?d.lastShift.drop:null,ev:d.events.map(function(e){return {type:e.type,src:e.src,defV:e.defV};}),openEv:rc._drvEv?rc._drvEv.type:null,shET:rc._shET>0?+rc._shET.toFixed(3):-1,shX:+rc._shX.toFixed(1),q:(rc._lastShiftQ||null)}; } /* v9888: the drivetrain state, published for probes and any future reader */
   window.__spoolP2={
    state:function(){ var fin=SPLITS[SPLITS.length-1][1]; return {phase:phase,simT:simT,
      greenAt:greenAt?Date.now()-(performance.now()-greenAt):0,
@@ -6266,7 +6372,8 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      dist:DIST,distLab:distLab(),rematchRequested:p2RematchRequested,
      pX:P?P.x:0,pV:P?P.v:0,pMph:P?P.v*2.23694:0,pGear:P?(P.curGear||0):0,pLaunched:!!(P&&P.launched),pReact:P?P.react:null,pDoneET:P?P.doneET:-1,pTrap:P&&P.spM&&P.spM[fin]!==undefined?P.spM[fin]:null,
      rX:R?R.x:0,rV:R?R.v:0,rGear:R?(R.curGear||0):0,rMph:R?R.v*2.23694:0,rLaunched:!!(R&&R.launched),rReact:R?R.react:null,rDoneET:R?R.doneET:-1,rTrap:R&&R.spM&&R.spM[fin]!==undefined?R.spM[fin]:null,
-     win:(phase==="done"&&P&&R)?(P.doneAbs<=R.doneAbs):null};},
+     win:(phase==="done"&&P&&R)?(P.doneAbs<=R.doneAbs):null,
+     pDrv:drvSum88(P),rDrv:drvSum88(R)};}, /* v9888 */
    setRival:function(id){ if(phase!=="idle"&&phase!=="done"&&phase!=="foul")return false;
      var c=anyCar(id); if(!c)return false; rival=c; rivalTuned=1; keepRival=true;
      cvPreload(rival); render("\u{1F19A} CHALLENGER in Lane 2 — "+esc(spoolFullName(c))+". Stage it when ready."); return true; },
