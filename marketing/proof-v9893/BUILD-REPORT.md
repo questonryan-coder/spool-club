@@ -2,7 +2,7 @@
 
 **Date:** Dec 21, 2026 · **Worktree:** `~/workspace/spool-club-v9845` (branch v9845-characters) · **Ships as:** CACHE `spoolclub-v9893`
 **Diag:** diag/test-v9837.js: **742/759 — the fail set is byte-identical to the v9892 baseline** (same 17: 9 `probe:` environment verdicts + 8 assertions encoding behavior the owner ordered changed in v9892). No new fails, no fixed-by-accident fails. The v9880 tree assertion still passes: drawTree keeps its `var tx=ctx.worldX(0)` read — the gap is added on top of it (see below).
-**Live verify:** (filled in at ship — see the ship-log commit)
+**Live verify:** commits d03d5e43 (code) + f29735fa (report) pushed to BOTH branches (origin/v9845-characters + origin/master at f29735fa); GitHub Pages build for f29735fa reported `built`. Live byte-verification via curl against www.spoolclubcars.com: **md5 MATCH 3/3 — index.html, sw.js, arcade-pack.js**; live sw.js serves CACHE `spoolclub-v9893`. Visual proof was captured from the local worktree build (the same bytes, md5-identical to live); the probe rig's captures are local-server renders by design, and no live-URL screenshot was needed for this single-anchor change.
 
 ## The one fix — the tree gets a slight gap from K (owner, Dec 21: "Give K and the tree a slight gap")
 
