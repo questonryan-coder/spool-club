@@ -976,6 +976,9 @@ body.race-fs.race-result #drag-body>#drag-msg,body.race-fs.race-done #drag-body>
  body.race-live #drag-gap{font-size:11px!important}
  body.race-live #drag-clock{font-size:10.5px!important}
 }
+</style><style>/* v9890 verdict row: at the verdict the dash wraps — the mid column takes its own full-width row, so the verdict line can never paint under the N2O gauge or the gear block (owner's phone catch, Dec 20) */
+body.race-live #drag-dash.dash-done,body.race-result #drag-dash.dash-done{flex-wrap:wrap!important;max-height:none!important}
+body.race-live #drag-dash.dash-done #dash-mid,body.race-result #drag-dash.dash-done #dash-mid{flex:1 1 100%!important;order:9}
 </style><style>/* v3421 all-device arcade: 48px targets, TV focus, deck safe area */
 body.race-result:not(.race-fs) #rematch-btn,body.race-result:not(.race-fs) #share-slip{min-height:48px!important}
 #result-exit{min-height:48px!important}
@@ -4339,6 +4342,38 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      }
      return 0;
     }
+    /* v9890 REFLECTION TRUTH — one masked reflection for every renderer.
+       The old code flipped the sprite and then painted a dark fade
+       RECTANGLE over it; the rectangle's hard edges were the "squares in
+       car reflections" the owner caught on his phone (Dec 20). Now the
+       flipped sprite is drawn into a scratch canvas and erased with
+       destination-out gradients — vertical: full strength at the contact
+       line, alpha reaches zero at 80% of the depth; horizontal: the side
+       edges feather out. No painted rectangle exists anywhere, so no
+       rectangular boundary can show. squash = the old scale(1,-s). */
+    var _reflScratch=null;
+    function _spoolReflection(img,srcX,srcY,srcW,srcH,w,h,squash){
+     var wd=Math.max(2,Math.ceil(w)), dep=Math.max(2,Math.ceil(h*squash));
+     if(!_reflScratch)_reflScratch=document.createElement("canvas");
+     if(_reflScratch.width<wd||_reflScratch.height<dep){_reflScratch.width=wd;_reflScratch.height=dep;}
+     var c=_reflScratch.getContext("2d");
+     c.setTransform(1,0,0,1,0,0); c.globalCompositeOperation="source-over"; c.globalAlpha=1;
+     c.clearRect(0,0,wd,dep);
+     c.save(); c.translate(wd/2,0); c.scale(1,-squash);
+     c.drawImage(img,srcX,srcY,srcW,srcH,-w/2,-h,w,h);
+     c.restore();
+     c.globalCompositeOperation="destination-out";
+     var vg=c.createLinearGradient(0,0,0,dep);
+     vg.addColorStop(0,"rgba(0,0,0,0)"); vg.addColorStop(.35,"rgba(0,0,0,.35)"); vg.addColorStop(.62,"rgba(0,0,0,.80)"); vg.addColorStop(.80,"rgba(0,0,0,1)"); vg.addColorStop(1,"rgba(0,0,0,1)");
+     c.fillStyle=vg; c.fillRect(0,0,wd,dep);
+     var hg=c.createLinearGradient(0,0,wd,0);
+     hg.addColorStop(0,"rgba(0,0,0,1)"); hg.addColorStop(.12,"rgba(0,0,0,0)"); hg.addColorStop(.88,"rgba(0,0,0,0)"); hg.addColorStop(1,"rgba(0,0,0,1)");
+     c.fillStyle=hg; c.fillRect(0,0,wd,dep);
+     c.globalCompositeOperation="source-over";
+     _reflScratch._wd=wd; _reflScratch._dep=dep;
+     return _reflScratch;
+    }
+    window.__spoolRefl=_spoolReflection;
     function _drawSide(car,cx,baseY,w,alpha,isYou,isGhost){
      if(legendT0>0&&phase==="moment"&&!isYou&&car&&car.id==="maglevneedle"&&SOUL){ drawMaglevComposite(g,cx,baseY,w); return; } /* v9865: during the moment the rival Maglev is the composite — its own pixels, opened */
      var img=_sideImg(car,isYou),iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;
@@ -4376,8 +4411,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      if(rollK>0||rollFlip!==1){g.translate(0,-h/2);g.scale(1,rollFlip);g.translate(0,h/2);}
      var _mirror=!car.sideArt&&!NOSE_RIGHT[car.id];if(_mirror)g.scale(-1,1);
      if(iw){
-      if(rollK<.98){g.save();g.globalAlpha=alpha*.17*(1-rollK); /* v4221 wet mirror reflection toward ultimate target; v3421 reflection: no per-frame canvas filter (freeze suspect) */g.translate(0,3);g.scale(1,-.28);g.drawImage(img,srcX,srcY,srcW,srcH,-w/2,-h,w,h);g.restore();g.filter="none";
-       var _rf=g.createLinearGradient(0,2,0,h*.42);_rf.addColorStop(0,"rgba(10,14,22,0)");_rf.addColorStop(1,"rgba(10,14,22,.82)") /* v4221 */;g.fillStyle=_rf;g.fillRect(-w*.32,2,w*.82,h*.42); /* v4293 reflection fade clear of flame */}
+      if(rollK<.98){var _rc9890=_spoolReflection(img,srcX,srcY,srcW,srcH,w,h,.28);g.save();g.globalAlpha=alpha*.17*(1-rollK); /* v9890 REFLECTION TRUTH: masked fade via helper — the painted fade rectangle that read as a square slab is gone */g.drawImage(_rc9890,0,0,_rc9890._wd,_rc9890._dep,-w/2,3,w,_rc9890._dep);g.restore();}
       if(isYou&&p2Mode==="barn"){var _bp=barnState().parts;g.globalAlpha=.72+_bp/12*.28; /* v3421 barn dim via alpha, no per-frame canvas filter */}
       /* v3421 monster glow = underglow ellipse only, no shadowBlur on sprite */
       var _composed=false;
@@ -4851,10 +4885,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
        var _fx0=-w/2+(1-Math.pow(1-_u0,1.65))*w, _fx1=-w/2+(1-Math.pow(1-_u1,1.65))*w;
        var _dh=h*(1-0.20*_um), _dy=-_dh-h*0.09*_um;
        g.drawImage(img,srcX+srcW*_u0,srcY,srcW/14+1,srcH,_fx0,_dy,Math.max(1,_fx1-_fx0+0.6),_dh); } }
-     if(rollK<0.98){ g.save(); g.globalAlpha=alpha*reflA*(1-rollK); /* v3421 reflection: no per-frame canvas filter */ g.translate(0,2); g.scale(1,-0.30);
-     g.drawImage(img,srcX,srcY,srcW,srcH,-w/2,-h,w,h); g.restore(); /* v3421 reflection single draw, warp only for car */
-     var _rf=g.createLinearGradient(0,2,0,h*0.46); _rf.addColorStop(0,"rgba(10,14,22,0)"); _rf.addColorStop(1,"rgba(10,14,22,.94)"); /* i51 reflection fade */
-     g.fillStyle=_rf; g.fillRect(-w/2,2,w,h*0.46); } /* v209 pass7 wet reflection fades into asphalt */
+     if(rollK<0.98){ var _rc9890b=_spoolReflection(img,srcX,srcY,srcW,srcH,w,h,0.30); g.save(); g.globalAlpha=alpha*reflA*(1-rollK); /* v9890 REFLECTION TRUTH: masked fade via helper — the painted fade rectangle is gone here too */ g.drawImage(_rc9890b,0,0,_rc9890b._wd,_rc9890b._dep,-w/2,2,w,_rc9890b._dep); g.restore(); }
      if(isYou&&p2Mode==="barn"){ var bp=barnState().parts; g.globalAlpha=0.72+bp/12*0.28; /* v3421 barn dim via alpha, no per-frame canvas filter */ }
      /* v3421 monster glow contained without shadowBlur */
      _drawWarp(); /* v220 */
@@ -5433,7 +5464,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    h+='<div id="drag-progress" aria-hidden="true" style="position:relative;height:22px;background:rgba(13,16,21,.62);border:1px solid rgba(35,40,51,.62);border-radius:8px;margin-bottom:6px;overflow:hidden">'+SPLITS.slice(0,-1).map(function(sp){return '<div title="'+sp[1]+'" style="position:absolute;left:calc(10px + '+(sp[0]/DIST).toFixed(4)+' * (100% - 20px));top:0;bottom:0;width:1px;background:rgba(74,85,104,.62)"></div>'+(sp[1]==="1/8"?'<span style="position:absolute;left:calc(12px + '+(sp[0]/DIST).toFixed(4)+' * (100% - 20px));top:5px;font-size:8.5px;color:#8a93a3;font-weight:800">1/8</span>':''); /* v212 progress labels never collide: START / 1/8 / distance only */}).join("") /* v205 markers at true split fractions for selected distance */+'<div style="position:absolute;right:0;top:0;bottom:0;width:9px;background:repeating-conic-gradient(#e8e8e8 0% 25%,#14161c 0% 50%);background-size:7px 7px"></div><span style="position:absolute;left:16px;top:4px;font-size:9px;color:#8a93a3;font-weight:800;letter-spacing:1px">START</span><span style="position:absolute;right:16px;top:4px;font-size:9px;color:#f5c542;font-weight:800;letter-spacing:1px">' + distLab() + '</span><div id="prog-riv" style="position:absolute;top:2px;left:10px;width:11px;height:8px;border-radius:4px;background:#e5484d;transform:translateX(-50%)"></div><div id="prog-ghost" style="position:absolute;top:12px;left:10px;width:11px;height:8px;border-radius:4px;background:rgba(245,197,66,.55);transform:translateX(-50%);display:none"></div><div id="prog-you" style="position:absolute;top:12px;left:10px;width:13px;height:8px;border-radius:4px;background:#2e7cf6;box-shadow:0 0 8px rgba(46,124,246,.8);transform:translateX(-50%)"></div></div>';
    h+='<div id="drag-dash" style="display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,rgba(20,25,34,.82),rgba(11,14,20,.82));border:1px solid #232833;border-radius:10px;padding:4px 14px;margin-bottom:6px">';
    h+=tachSVG();
-   h+='<div style="flex:1;text-align:center"><b id="drag-mph" style="font-size:34px;font-variant-numeric:tabular-nums;line-height:1">0</b> <span style="font-size:11px;color:var(--mut)">MPH</span><div id="drag-gap" style="font-size:13px;font-weight:700;color:var(--mut);margin-top:2px">\u2014</div><div id="drag-clock" style="font-size:12px;color:#8a93a3;font-variant-numeric:tabular-nums;margin-top:2px">ET 0.00s</div></div>';
+   h+='<div id="dash-mid" style="flex:1;text-align:center"><b id="drag-mph" style="font-size:34px;font-variant-numeric:tabular-nums;line-height:1">0</b> <span style="font-size:11px;color:var(--mut)">MPH</span><div id="drag-gap" style="font-size:13px;font-weight:700;color:var(--mut);margin-top:2px">\u2014</div><div id="drag-clock" style="font-size:12px;color:#8a93a3;font-variant-numeric:tabular-nums;margin-top:2px">ET 0.00s</div></div>';
    h+='<div id="nos-gauge" role="meter" aria-label="Nitrous charge" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span>N₂O</span><span class="bar"><span class="fill" id="nos-fill" style="display:block"></span></span><span id="nos-state">READY</span></div>';
    h+='<div style="text-align:center;min-width:92px;flex:none"><div id="drag-gear" style="font-size:17px;white-space:nowrap;font-weight:800;color:#f5c542">\u2014</div><div style="font-size:10px;letter-spacing:1.5px;color:var(--mut)">GEAR</div></div>';
    h+='</div>';
@@ -5933,7 +5964,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   }
   function finish(t){
    phase="done"; document.body.classList.add("race-finish-hold"); /* v168 hold the finish scene 1.75s before slip layout/scroll */
-   setTimeout(function(){ if(phase!=="done") return; document.body.classList.remove("race-live","race-running"); document.body.classList.remove("race-finish-hold"); document.body.classList.add("race-result"); resultStage(); },1750); dragState.__races=(dragState.__races||0)+1; save("spoolclub_drag",dragState); FIRST_RACE=false; clr(); engStop(); startCoast(); setShiftFlash(false); /* v9884: the shutdown coast outlives raceLoop — the finish scene must watch both cars roll to a real stop (wheels obey v, and v now reaches 0) */
+   setTimeout(function(){ if(phase!=="done") return; document.body.classList.remove("race-live","race-running"); document.body.classList.remove("race-finish-hold"); document.body.classList.add("race-result"); resultStage(); var g9890=el("drag-gap"); if(g9890&&window.__fitDragGap&&g9890.textContent) window.__fitDragGap(g9890.textContent); /* v9890: re-fit the verdict in the result layout — its base font is larger there, and the race-live fit never shrank it */ },1750); dragState.__races=(dragState.__races||0)+1; save("spoolclub_drag",dragState); FIRST_RACE=false; clr(); engStop(); startCoast(); setShiftFlash(false); /* v9884: the shutdown coast outlives raceLoop — the finish scene must watch both cars roll to a real stop (wheels obey v, and v now reaches 0) */
    try{ if(window.__spoolSfx) window.__spoolSfx.heartbeatStop(); }catch(e){}
    cqBankDamage(); /* v9864: whatever the wall wrote on her this race is in the event record now */
    // extrapolate a loser who never crossed inside the window
@@ -6151,6 +6182,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    keepRival=true; render(msg); keepRival=false;
    // v156: dash shows the finished run, not a reset 0/—/ET 0.00 next to the slip
    var fm=el("drag-mph"); if(fm) fm.textContent=Math.round(mph);
+   var fdash9890=el("drag-dash"); if(fdash9890) fdash9890.classList.add("dash-done"); /* v9890: verdict gets its own row before the fit measures it */
    var fg=el("drag-gap"); if(fg){ fg.textContent=(win?"🏆 WIN by ":"OUTRUN by ")+mov.toFixed(2)+"s · "+lengths.toFixed(1)+" lengths · R/T you "+rtFmt()+" · rival "+rtFmtR()+(autoLaunched?" · tree decided it":""); fg.style.color=win?"#37d67a":"#e5484d"; if(window.__fitDragGap) window.__fitDragGap(fg.textContent); } /* v9879: "reaction cost the race" -> "tree decided it" (same fact, drag slang, shorter) + the fit law applies to the finish line too */
    var fc=el("drag-clock"); if(fc) fc.textContent="ET "+myET.toFixed(2)+"s · "+Math.round(mph)+" mph trap";
    setGearUI(gearsFor(pick),gearsFor(pick)); /* v212 gear stays a number on result, never a flag icon */
@@ -6974,7 +7006,7 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="ledger.js?v=9848"></script>
 <script src="prizecounter.js?v=9870"></script>
 <script src="leaderboard.js?v=7461"></script>
-<script src="attract.js?v=9878"></script>
+<script src="attract.js?v=9890"></script>
 <script src="polish.js?v=9883"></script>
 <script src="racefs.js?v=9848"></script>
 <script src="xbox.js?v=9848"></script>

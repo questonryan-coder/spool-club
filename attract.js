@@ -855,11 +855,37 @@ function drawStripCone(cx,gy,h){
   ctx.strokeStyle="rgba(255,196,140,.55)";ctx.lineWidth=Math.max(.7,h*0.014);ctx.beginPath();ctx.ellipse(cx,y1+h*0.004,bt*0.60,Math.max(.9,h*0.015),0,Math.PI*1.02,Math.PI*1.48);ctx.stroke();
   ctx.strokeStyle="rgba(255,46,166,.45)";ctx.beginPath();ctx.ellipse(cx,y1+h*0.004,bt*0.60,Math.max(.9,h*0.015),0,Math.PI*1.55,Math.PI*1.95);ctx.stroke();
 }
+/* v9890 REFLECTION TRUTH (attract twin of the index.html helper): the
+   flipped reflection is erased with destination-out gradients —
+   vertical fade to zero at 80% of depth, feathered side edges — so its
+   alpha can never terminate in a hard cut at the sprite's far edge. */
+var _atScratch=null;
+function _atRefl(im,w,h,squash){
+  var wd=Math.max(2,Math.ceil(w)), dep=Math.max(2,Math.ceil(h*squash));
+  if(!_atScratch)_atScratch=document.createElement("canvas");
+  if(_atScratch.width<wd||_atScratch.height<dep){_atScratch.width=wd;_atScratch.height=dep;}
+  var c=_atScratch.getContext("2d");
+  c.setTransform(1,0,0,1,0,0); c.globalCompositeOperation="source-over"; c.globalAlpha=1;
+  c.clearRect(0,0,wd,dep);
+  c.save(); c.translate(wd/2,0); c.scale(1,-squash);
+  c.drawImage(im,-w/2,-h,w,h);
+  c.restore();
+  c.globalCompositeOperation="destination-out";
+  var vg=c.createLinearGradient(0,0,0,dep);
+  vg.addColorStop(0,"rgba(0,0,0,0)"); vg.addColorStop(.35,"rgba(0,0,0,.35)"); vg.addColorStop(.62,"rgba(0,0,0,.80)"); vg.addColorStop(.80,"rgba(0,0,0,1)"); vg.addColorStop(1,"rgba(0,0,0,1)");
+  c.fillStyle=vg; c.fillRect(0,0,wd,dep);
+  var hg=c.createLinearGradient(0,0,wd,0);
+  hg.addColorStop(0,"rgba(0,0,0,1)"); hg.addColorStop(.12,"rgba(0,0,0,0)"); hg.addColorStop(.88,"rgba(0,0,0,0)"); hg.addColorStop(1,"rgba(0,0,0,1)");
+  c.fillStyle=hg; c.fillRect(0,0,wd,dep);
+  c.globalCompositeOperation="source-over";
+  _atScratch._wd=wd; _atScratch._dep=dep;
+  return _atScratch;
+}
 function drawCarAt(car,cx,base,w,mph,st,hot,noReflect){
   var im=imgSide(car); if(!im||!im.complete||!im.naturalWidth)return;
   var h=w*im.naturalHeight/im.naturalWidth, x=cx-w/2;
-  if(!noReflect){ctx.save();ctx.globalAlpha=.38;ctx.translate(x,base+4);ctx.scale(1,-0.44);
-  ctx.drawImage(im,0,-h,w,h);ctx.restore();}
+  if(!noReflect){var _arc9890=_atRefl(im,w,h,0.44);ctx.save();ctx.globalAlpha=.38; /* v9890: masked fade — no hard alpha cut at the sprite's far edge */
+  ctx.drawImage(_arc9890,0,0,_arc9890._wd,_arc9890._dep,x,base+4,w,_arc9890._dep);ctx.restore();}
   if(!noReflect){ctx.save();var ug=ctx.createRadialGradient(cx,base+5,4,cx,base+5,w*.52);
   ug.addColorStop(0,"rgba("+hot+",.34)");ug.addColorStop(1,"rgba("+hot+",0)");
   ctx.fillStyle=ug;ctx.beginPath();ctx.ellipse(cx,base+5,w*.52,12,0,0,7);ctx.fill();

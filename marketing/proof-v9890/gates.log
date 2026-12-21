@@ -1,0 +1,41 @@
+=== probe-fidelity-v9887 ===
+PASS FIDELITY: ring does not translate under a half turn — supra 0px · nightforge 0px · phantom 0px · nissanz 0px · m4 0px · r34 0px · m5g90 0px
+PASS STREAKS: telemetry zero at rest — 15 pre-race samples, all zero: true
+PASS STREAKS: length follows v x 13 / 48 at speed — 85 samples >40 mph, worst err 0.8%
+PASS STREAKS: alpha earned by speed — 53 samples >80 mph, min alpha 0.126
+=== probe-fidelity-v9887 rc=0 ===
+=== probe-verdict-v9886 ===
+   true
+  ]
+ }
+}
+=== probe-verdict-v9886 rc=0 ===
+=== probe-wheel-v9882 ===
+PASS FAMILIES: all 96 roster cars classified — {"streamliner":4,"street":61,"open-wheel":2,"hazard-bike":8,"kart":4,"rig-monster":4,"none":5,"bogie-6":3,"novelty":3,"drag-rail":2}
+PASS STAGE LAW: thresholds + hysteresis pure (5->0, 15->1, 40->2, 100->3, 20 holds 2, 3 drops 1->0... reads [0,1,2,3,2,0]) — [0,1,2,3,2,0]
+PASS MAGLEV: no wheels, no discs, untouched by the pass (sentinel telemetry never replaced; supra control publishes 2 discs) — maglev=null control={"car":"supra","lane":"unit","mph":60,"discs":2,"wheels":[{"i":0,"drv":true,"om":81.3,"stage":3,"vs":26.82,"v":26.82,"rm
+PASS LOW ~5 MPH CALM CRAWL (unit): fed a hooked state, the driven wheel turns at road speed (vs = v), stage <=1 — the ghost-disc defect is dead — crushking @5mph vs 2.35 v 2.24 om 7.1 stage 0
+=== probe-wheel-v9882 rc=0 ===
+=== probe-obj-v9881 ===
+PASS OBJ-TV trap scenery renders (sand in frame, placement-shortened rig) — race done=true; mouthXPx=460.4 (rig shutdown 95 m: mouth at DIST+21.85); sand-warm pixels in the trap band: {"sandPx":508,"totalPx":537,"frac":0.946}
+PASS OBJ-TV trap nets + end wall positioned by live math (bible addresses) — endXPx=1028.4 netXPx=910.1/969.3 — finite positions off the bible addresses; they sit past every viewport’s reachable frame (the sim halts at the stripe), the standing v9867 scenery limitation named in the report
+SHOT trap-tv.png
+PROBE ALL PASS (this run: 18 verdicts)
+=== probe-obj-v9881 rc=0 ===
+=== probe-body-v9884 ===
+PASS MAGLEV DRAW: at 120 mph the Maglev publishes zero body motion (levitation law) — {"car":"maglevneedle","lane":"unit","pitch":0,"squatPx":0,"shakeAmp":0,"shakeY":0,"accel":8.33,"transfer":0,"tgt":0,"lurch":0,"drop":0,"slip":0,"rest":false}
+PASS UNIT LAUNCH BUILD-UP: fed a launch state for 40 frames, the body winds up (pitch > 1.0 deg, squat > 2 px) — {"car":"supra","lane":"unit","pitch":1.324,"squatPx":9.28,"shakeAmp":0.889,"shakeY":-1.55,"accel":14,"transfer":0.42,"tgt":3.78,"lurch":0,"drop":0,"slip":0.3,"rest":false}
+PASS UNIT STAGING RESET: a parked draw after motion reads exact rest — {"car":"supra","lane":"unit","pitch":0,"squatPx":0,"shakeAmp":0,"shakeY":0,"accel":0,"transfer":0,"tgt":0,"lurch":0,"drop":0,"slip":0,"rest":true}
+BODY PROBE: ALL PASS
+=== probe-body-v9884 rc=0 ===
+=== probe-kship-v9880 ===
+PASS TV K at bible scale vs tree — K kBodyPx/ppmF=1.520 m; tree/K px ratio=1.204 (law 1.204)
+SHOT kz-fullpush-tv.png
+PASS NUM-1 garage + showroom cards carry the roster numbers — garage supra="#12 · Spool Club Ironblock" biturbo="#1 · Spool Club Twinheart" | showroom supra="#12 · Ironblock  ✓ IN YOUR GARAGE" biturbo="#1 · Twinheart" maglev="#96 · Maglev Needle Train Monster" kingvolt="#95 · Kingvolt V4-E" errs=[]
+PROBE FAILS (this run): PORTRAIT push starts at first amber, PORTRAIT dwell at full push before green, PORTRAIT K unmissable at full push, TREE-2 bulb sequence follows the staging state
+=== probe-kship-v9880 rc=0 ===
+=== survival-shipped ===
+ALIVE            Console mode: title-safe stage inset + two-step big text (v9848 P8)
+ALIVE            Merch ruling: Spool Club merch ONLY in-game (negative check)
+
+DEAD/MISSING: 1

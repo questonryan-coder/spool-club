@@ -1,0 +1,39 @@
+PASS PRE-1 line appears and the push-in engages — frames flowing at the deck=true; __kPre.z reached 1.38 with the stare-3 line on screen
+SHOT deck-prestage-portrait.png
+PASS PRE-2 ease-back when the player acts — phase left idle=true; __kPre.z 950 ms after the action=1
+PASS V2-0 portrait race completes — race reached phase done
+FAIL PORTRAIT push starts at first amber — first tree1 frame with z>1.02: NONE
+FAIL PORTRAIT dwell at full push before green — 0 frames at >=0.985*zMax spanning 0 ms pre-green, last phase -
+PASS PORTRAIT hard cut at green — first greenAt>0 frame z=1; z=1 reached 0 frame(s) later (a step, never a ramp — one frame of recorder lag off the state clock is sampling, two would be a ramp)
+PASS PORTRAIT KZ-6 front tires on the line at green — last pre-green frame youFrontToLineM=0 rivFrontToLineM=0
+PASS PORTRAIT tree at bible scale — tree hPx/ppmF=1.830 m, wPx/ppmF=0.460 m
+PASS PORTRAIT K at bible scale vs tree — K kBodyPx/ppmF=1.520 m; tree/K px ratio=1.204 (law 1.204)
+FAIL PORTRAIT K unmissable at full push — K on-screen body fraction at zMax = 0.101 of frame height in frame units (zMax 3.574)
+FAIL TREE-2 bulb sequence follows the staging state — tree1 s1=false tree2 a1=false tree3 a2=false greenwait a3=false racing grn=false
+CLONE MISSED kz-fullpush-portrait.png
+SHOT tree-amber1-portrait.png
+PASS HUD-1 natural return lands on staging values — after race + back: phase=idle dash={"mph":"0","gap":"—","clock":"ET 0.00s","gear":"—","nos":"READY","spent":false,"phase":"idle"}
+SHOT hud-staging-portrait.png
+PASS HUD-2 corrupt dash heals at idle within a frame or two — frames flowing=true; owner-evidence values written by hand at idle; 500 ms later: {"mph":"0","gap":"—","clock":"ET 0.00s","gear":"—","nos":"READY","spent":false}
+PASS TREE-3 foul lights the red bulb (and only red) — phase foul=true bulbs={"s1":false,"s2":false,"a1":false,"a2":false,"a3":false,"grn":false,"red":true}
+SHOT tree-foul-portrait.png
+PASS PRE-LAND deck push-in engages (06:51 surface) — frames flowing=true; __kPre.z=1.3734
+SHOT deck-prestage-landscape.png
+PASS V2-0 landscape race completes — race reached phase done
+FAIL LANDSCAPE push starts at first amber — first tree1 frame with z>1.02: NONE
+FAIL LANDSCAPE dwell at full push before green — 0 frames at >=0.985*zMax spanning 0 ms pre-green, last phase -
+PASS LANDSCAPE hard cut at green — first greenAt>0 frame z=1; z=1 reached 0 frame(s) later (a step, never a ramp — one frame of recorder lag off the state clock is sampling, two would be a ramp)
+PASS LANDSCAPE KZ-6 front tires on the line at green — last pre-green frame youFrontToLineM=0 rivFrontToLineM=0
+PASS LANDSCAPE tree at bible scale — tree hPx/ppmF=1.830 m, wPx/ppmF=0.460 m
+PASS LANDSCAPE K at bible scale vs tree — K kBodyPx/ppmF=1.520 m; tree/K px ratio=1.204 (law 1.204)
+CLONE MISSED kz-fullpush-landscape.png
+PASS V2-0 TV race completes — race reached phase done
+PASS TV push starts at first amber — first tree1 frame with z>1.02: z=1.074
+PASS TV dwell at full push before green — 4 frames at >=0.985*zMax spanning 1323 ms pre-green, last phase greenwait
+PASS TV hard cut at green — first greenAt>0 frame z=2.6; z=1 reached 1 frame(s) later (a step, never a ramp — one frame of recorder lag off the state clock is sampling, two would be a ramp)
+PASS TV KZ-6 front tires on the line at green — last pre-green frame youFrontToLineM=0 rivFrontToLineM=0
+PASS TV tree at bible scale — tree hPx/ppmF=1.830 m, wPx/ppmF=0.460 m
+PASS TV K at bible scale vs tree — K kBodyPx/ppmF=1.520 m; tree/K px ratio=1.204 (law 1.204)
+SHOT kz-fullpush-tv.png
+PASS NUM-1 garage + showroom cards carry the roster numbers — garage supra="#12 · Spool Club Ironblock" biturbo="#1 · Spool Club Twinheart" | showroom supra="#12 · Ironblock  ✓ IN YOUR GARAGE" biturbo="#1 · Twinheart" maglev="#96 · Maglev Needle Train Monster" kingvolt="#95 · Kingvolt V4-E" errs=[]
+PROBE FAILS (this run): PORTRAIT push starts at first amber, PORTRAIT dwell at full push before green, PORTRAIT K unmissable at full push, TREE-2 bulb sequence follows the staging state, LANDSCAPE push starts at first amber, LANDSCAPE dwell at full push before green

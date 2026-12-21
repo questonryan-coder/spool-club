@@ -1,0 +1,3 @@
+--- K CONTROL ---
+PASS NUM-1 garage + showroom cards carry the roster numbers — garage supra="#12 · Spool Club Ironblock" biturbo="#1 · Spool Club Twinheart" | showroom supra="#12 · Ironblock  ✓ IN YOUR GARAGE" biturbo="#1 · Twinheart" maglev="#96 · Maglev Needle Train Monster" kingvolt="#95 · Kingvolt V4-E" errs=[]
+PROBE FAILS (this run): PORTRAIT push starts at first amber, PORTRAIT dwell at full push before green, PORTRAIT K unmissable at full push, TREE-2 bulb sequence follows the staging state, LANDSCAPE push starts at first amber, LANDSCAPE dwell at full push before green
