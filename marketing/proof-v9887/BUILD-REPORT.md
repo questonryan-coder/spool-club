@@ -67,3 +67,11 @@ Honest description: at race scale the wheels now read as **spokes in motion** at
 ## Honest score: 8.8/10
 
 The defect class is dead and now guarded by a metric that provably separates the artifact from the fix (control-measured on both builds) plus an eyeball record at phone scale for a light-wheel car, a dark-wheel car, and the owner's exact rival car. What keeps it from 9+: the ghost echoes are a sampled approximation of a true exposure (9 positions, not a continuous integration — chosen *because* the continuous integral is the swirl, but a real long-exposure photograph sits between the two); stage-2 harmonic retention varies widely by wheel (0.41–1.07, informational only); and the first-build cost per car, while lower than the retired averages (17 rotated draws vs 46), is still paid inside the first staging frames. The 4K ceiling from v9885 stands unchanged: this is 4K-grade motion fidelity at the game's canvas cap, not 4K resolution.
+
+## Ship log — LIVE BYTE-VERIFIED
+
+Pushed to `origin/master` and `origin/v9845-characters` (feature commit `794dd519`). After the Pages lag (6 polls on the previous build), the live site at **www.spoolclubcars.com** serves byte-identical files, md5 3/3:
+
+- `index.html` — `7696abf068e088c4d2feb34da1fd0059`
+- `sw.js` — `7de29f6fa7cc802ed6e50164a723f1d4` (CACHE `spoolclub-v9887`)
+- `wheels.js` — `91f992d44b817227808fed3b57e8bab7`
