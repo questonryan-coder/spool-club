@@ -1,0 +1,111 @@
+# BUILD REPORT — v9892 · Spool Club phone-audit fix pass
+
+**Date:** Dec 21, 2026 · **Worktree:** `~/workspace/spool-club-v9845` (branch v9845-characters) · **Ships as:** CACHE `spoolclub-v9892`
+**Source of defects:** the owner's phone screenshots of live v9891 (Dec 21, ~12:50 MST, 10 shots) + round 2 (13:50 MST, 4 shots). His screenshots are the defect authority for every item below.
+**Diag:** diag/test-v9837.js (the current-version gate test; pins advanced per house pattern): **742/759**. Baseline: v9891 shipped at 750/759. Of the 17 fails: 9 are `probe:` verdicts — the same environment class as all 9 of the v9891 baseline fails (browser-probe infrastructure in this VM; the v9891 ship log records a pristine v9890 control scoring 711/751 in the same environment). The other 8 are assertions that encode behavior the owner explicitly ordered changed in this pass — portrait staging pops (defect 3 family), space captions in the removed dead drawSpace (defect 8), juice cone fidelity ×2 (defect 10), marker-board code pattern (defect 6 guard), PWA icons byte-equal to the old femto set (defect 12), tree light readability + tree housing (defect 11) — each mapped to its defect above. Two further fails found during the battery were real and were fixed before shipping (vector.webp bust reverted to ?v=9876 — the SW cache roll delivers the new art; join.html cars.js bust aligned to 9892), taking the score from 740 to 742. The legacy per-version test files (642 in diag/) assert their own historical builds and fail by design on any newer build; the mannequin-era ones (test-v172/v180/v181/v232/v6237/v6741/v6765/v6789, test-starman) now fail by design a second way — the mannequin they assert is gone on the owner's order. · **Live verify:** commit 0cc71b19 pushed to BOTH branches (origin/v9845-characters + origin/master at 0cc71b19). Live byte-verification via curl against www.spoolclubcars.com: **md5 MATCH 3/3 — index.html, sw.js, arcade-pack.js**; live sw.js serves CACHE `spoolclub-v9892`. Direct-from-live-URL browser captures were attempted twice and blocked by the VM browser egress tunnel (net::ERR_TUNNEL_CONNECTION_FAILED — curl to the same origin works; the failure is the tunnel, not the site). All visual proof in this report was captured from the local worktree build, whose bytes are md5-identical to what the live origin serves.
+
+All captures are real frames of the running game from the rig probe suite (`marketing/.tools/probe-v9892-*.js`, 412×915 portrait phone viewport unless noted), stored in `marketing/proof-v9892/`. No diagrams or composites are used as proof.
+
+---
+
+## 1. Credits layout — FIXED, verified
+The roll could slide under the bottom car-parade strip and the SELECT▸SKIP pill ("WITH" hidden behind parade cars, "STARRING THE CREW" clipped, the loop-restart frame clipping the top line under BACK), and one stretch of the roll was empty dark road.
+- **Fix (arcade-pack.js):** the roll now lives in a clipped safe zone (`.roll-clip`, absolute, top 9dvh → bottom 84px, overflow hidden); the `spRoll` keyframes travel exactly from the safe-zone floor to −100%, so there is no dead head/tail travel and no text can pass under the parade strip (76px, bottom) or the SKIP pill.
+- **Evidence:** `credits-early.png` (logo enters clean inside the zone), `credits-mid.png` (full roll readable — cast, GAME BY KONG, WITH ZILLA, ANNOUNCER, PRODUCED BY — nothing clipped), `credits-copy.png`, `credits-finale.png`.
+
+## 2. Copyright protections in the credits — ADDED, verified (owner's explicit ask)
+- The roll now ends with, in the credits type treatment, inside the safe zone:
+  - `© 2026 Queston Safety Systems LLC. All rights reserved.`
+  - `Spool Club and all characters are trademarks of Queston Safety Systems LLC.`
+- The finale card ("SPOOL CLUB · FREE FOREVER") gained the small line `© 2026 Queston Safety Systems LLC. All rights reserved.` Nothing beyond the standard notice is claimed anywhere.
+- **Evidence:** `credits-copy.png` (both lines visible, unobstructed), `credits-finale.png` (finale © line).
+- **Minor residual (logged, not fixed):** on the finale card, its first line "STARRING THE CREW" is partially clipped by the finale overlay's own title band + BACK pill — a different overlay with its own layout system; the © line itself is fully visible.
+
+## 3. Finish splash covers the scoreboards — FIXED, verified
+The OUTRUN / KRA-KOOM bursts buried the LANE 1 / LANE 2 ET boards (Lane 2 also clipped at the right edge).
+- **Fix (index.html + juice.js):** (a) the scoreboard pair is pair-shifted as a unit — when the pair would intersect the frame edge and fits, Lane 1 is clamped so both boards stay fully on-frame; (b) in `race-finish-hold` / `race-result` the bursts are re-anchored lower and narrower (top 58%, width 46%); (c) the canvas burst keep-clear now reads the boards' bottom edge (`boardsBottom`) and pushes the burst below it.
+- **Note on the brief's "floating logo card + REACTION tag":** those are the Lane 1 HUD plate + canvas REACTION pill, not the offenders; the real offenders were the two bursts and the Lane 2 board position. All are handled above.
+- **Evidence:** `finish-hold.png`, `finish-p996.png` — both boards fully on-frame and readable ("LANE 1 - ET 12.11 / 125 MPH", "LANE 2 - ET 12.58 / 121 MPH"), bursts below and clear.
+- **Same family — tire bubble over the boards (round 2):** the staging "COLD" pop sat on the Lane 1 plate. Portrait staging pops moved from top 11% → 28% of the popwrap (crowd band: below the plates and the announcer pill, above the tree). Rig-measured before: pop y62–120 vs plate y8–105 (overlap). After: pop y191–250 vs plate bottom 105, announcer pill bottom 181 — clear of both. See defect 5's family note.
+
+## 4. CONTINUE? / REMATCH overlay garbled — FIXED, verified, with an honest finding
+- **Fix (arcade.js):** `#arcade-continue` is now a solid card (rgba(5,8,14,.95), radius 16px) instead of a translucent pill — the founder card no longer shows through it, and the verdict text above it is fully readable.
+- **Evidence:** `result-continue-2.png` + geometry measurement (card 206×50 at (103,737), solid background, "CONTINUE? 11 · SHIFT = REMATCH" whole).
+- **Honest finding:** the "recursive phone-screenshot thumbnail" and the bottom icon bar in the owner's shots 14/15 are **the phone's own Samsung screenshot preview + toolbar (OS UI), not game elements** — proven by zoom crops of his shots (shot 15's thumbnail contains shot 14's thumbnail *and* its toolbar inside it = OS preview recursion) and by code search (no thumbnail/snapshot element exists in the game). Nothing to remove in the game; the real defect in that overlay was the translucent card, fixed above.
+
+## 5. Truncated label "CHALLENGER? NGNT" — FIXED, verified, with a finding
+- **Finding:** "NGNT" is not garbled text — it is a valid 4-character room code from phonejoin.js's code alphabet. The real defect was geometric: the collapsed Player-2 pill docked top-right **overlapped the hub coin chip by 45×16 px** at phone width (rig-measured), so the label read as clipped garbage against the chip.
+- **Fix (phonejoin.js):** the collapsed pill moved from the top-right header dock to the bottom-left above the deck (joining the v9045 left-dock law the expanded card already follows).
+- **Evidence:** pill probe — new box (10,769), 172×48, text whole (scrollW == clientW), zero intersection with the coin chip; `hub-pill-2.png`.
+- **Same family — quote bubble off-frame (round 2):** the announcer/taunt pill ("…eeches. Just the stripe.") rendered shifted off the left edge on the owner's phone. Era CSS variously positioned `#drag-call` absolute + translateX(−50%) or static; whichever variant won on his layout could push it out of frame. The pill is now pinned in race states (static, width 100%, max-width 100%, no transform, wrapping text) so it cannot leave the frame in any state. Rig-verified whole before and after (`bubbles-staging.png`: pill x30 w352 at 412 width, text complete).
+
+## 6. Clipped HUD element (white box "27") — FIXED, verified
+- The box was the dial-in board (`_dialBoard`): a white face + lane-color band showing the right half of a class ET (e.g. 9.27), drawn up to 60px off-frame under the old placement guard. The wall-marker boards (330 / 660 / 1000) had the same exposure.
+- **Fix (index.html):** whole-or-nothing placement — each board's width is computed first and the board is skipped rather than drawn partially off-frame.
+- **Evidence:** `race-43mph.png` — dial board "12.27" fully on-frame; crop proof from the owner's shot region matches the same element.
+
+## 7. Car quality gap + wheel audit — CORE FIXES DONE; 3 suspects logged for post-freeze
+**Owner correction of record (Dec 21, 13:06 MST):** *"The black cars wheels played well in comparison to others."* — the black car (Cockpit) — **its wheels are GOOD in play and are a positive reference; they were NOT treated as a defect and were NOT touched.** The wheel problem lives in other cars. Recorded here in substance, per the owner's ruling.
+
+**The wheel defect actually found — the PB ghost (fixed):** in the side view, the personal-best ghost is drawn as the plain sprite (baked static wheels — the wheel-disc renderer is skipped for ghosts). When the ghost ran ~1 car length ahead, its rear wheel landed almost exactly on the player's front wheel: a crisp baked photo wheel of a different design, apparently oversized, sitting beside the live disc. This is precisely the owner's 43 MPH screenshot evidence (extra rim luminance ≈70 vs the live rim ≈131, offset ≈(−10,+8) px); at speed the ghost separates and the wheels "settle", matching his later shots. Reproduced in the rig (`ghost-base-launch-4-43mph.png`).
+- **Fixes (index.html):** (a) ghost alpha is now screen-space — it fades in only when the ghost is clear of the player's wheels (zero while the wheels can touch); (b) the ghost pass no longer integrates the player's pitch spring (a shared-state wobble), and the bottoming block is ghost-guarded.
+- **Evidence:** `ghost-fixed-launch-4-43mph.png` — player's wheels clean and matched at 43 MPH with the ghost active ahead.
+
+**Silver car (p996 "Fried Egg") front wheel — cleared:** its wheel DATA has identical front/rear geometry, and probe telemetry at ~43 MPH showed dx=0, dy=0, same omega/stage on both wheels. The screenshot read was the ghost overlap above, not a disc defect.
+
+**Cockpit (vector) — body-only lift, wheels untouched per the correction:** its flat read at race scale was a downscale/midtone problem (the full-res sprite is rich). A PIL luminance pass on `art/side/vector.webp` (shadow lift + highlight bloom + local contrast) with the wheel discs masked OUT at 1.18× the DATA radius raised body mean luminance 57.3 → 69.3; wheel-disc mean abs diff after = 0.248 (recompression noise only — the wheels are pixel-identical for gameplay purposes). Cache bust `?v=9892` in cars.js.
+
+**Roster wheel audit (90 cars with DATA wheels; game's own DATA geometry — annulus edge-fit, tire darkness, rim angular deviation):** the references are top-tier (p996 edge 86.4/89.0, rim σ 75–76; vector edge 66.3/72.8, rim σ 77–79). Front/rear drawn-radius differences >8% are all design-true (nitroqueen 72.8% / nitromonster 70.6% = top-fuel big rear slicks; mowmonster/stoolracer 33.3% novelty; crxdrag 10.7% FWD big fronts; twinfang 17.6%; voltkart 13.1%; blendzall 12.1%; lightningbolt 11.3%; jetkart 10.5%; jesko 8.5%; snowkart 8.5%; nightforge 8.4%) — not defects.
+- **Three suspects — measured, captured in-game, deliberately NOT fixed pre-freeze** (a wrong DATA edit is the v9882 "r34 donut" failure class; each needs the overlay-verified re-measurement, scheduled post-freeze):
+  - **apexformula** — DATA wheel centers sit ≈174px (~0.74R) too low vs the art's tire centers (overlay proof kept); in-game at 51 MPH the car reads small/floating with a stance oddity. TOP suspect. (`suspect-apexformula.png`)
+  - **machneedle** — DATA centers (cy≈620/670) fall below the art's opaque bottom (y=488); the discs sample pure transparency (alpha 0.0), so its wheels never spin. In-game at 50 MPH the bogies look fine, just static. (`suspect-machneedle.png`)
+  - **snowkart** — a snowmobile (skis + track, no wheels); its DATA "wheels" land on the front suspension / empty space, so the discs are no-ops. In-game at 50 MPH it looks normal. (`suspect-snowkart.png`)
+
+## 8. The distant mannequin Tesla — REMOVED, verified
+The show-only red Tesla "mannequin" (baseline roles v6765/v6789) is removed from the race scene entirely. **The drivable white Tesla (roadster2, "Orbital Roadster") and all its roles are untouched.**
+- **Where it was found:** (a) the drag panel `#sky` strip — hidden `#starman` + flipped `#roadster2` images + `#orbital-streak`; during race-live / orbital-flyby the strip became a fixed overlay at the top of the race scene — that overlay is what the owner saw; (b) the whole Orbital Catch chain in index.html (`orbitalStage`, `orbitalPerfect`, `teslaFly`, `orbitalFlyStart`, `orbitalChord`, `__spoolOrbital`, `maybeStarman`, `catchStarman`, `renderGarageStarman`, `maybeRoadster`, `catchRoadster`, `renderGarageRoadster`, both garage bay cards, the events-panel "ORBITAL CATCH · SECRET QUEST" card, the finish-slip spotting messages, the state vars, the CSS, and bindTap's 220ms chord-gate that existed only for the catch); (c) attract.js `drawSpace()` — the Earth-limb + red roadster + mannequin caption scene — which proved to be **dead code (never called)**; the live attract flyby is the drivable roadster2 showcase and stays; (d) `trailer.html` line 45 mentions the mannequin in a storyboard caption — left alone (a document for the cancelled trailers, not a game scene); cars.js roadster2 story text describes the red first-gen as lore on the drivable car's own card — left.
+- **Trophies:** the "star" trophy (spot the red orbital roadster) was removed from the achievement list (unearnable; indices verified safe). The "r2" trophy (white roadster) was re-pointed to actual roadster2 ownership.
+- **⚠️ Unlock dependency — flagged for the owner:** the drivable roadster2's earn path ran through the catch chain (a stage-3 perfect run unlocked it). The chain is removed per the owner's explicit order; roadster2 ownership, its garage/race roles, thruster roll and its sound cue are untouched, but **it currently has no earn path** — re-homing the unlock is a design decision, deliberately not invented in this pass.
+- **Evidence:** probe `probe-v9892-mannequin.js` — #starman / #roadster2 / #orbital-streak / both garage cards absent from the DOM, #sky contains only star spans, a driven race never takes the `orbital-flyby` body class, zero page errors; `mannequin-hub.png`, `mannequin-race.png` (clean scene). Legacy diag tests that assert the mannequin's presence fail by design now — counted separately in the diag line.
+
+## 9. Square reflections — one hard-edged class FIXED; cars' own paint/reflections measured clean
+- **Found + fixed (index.html, wet-asphalt reflection layer):** the neon streak system drew a companion bar as a **flat .10-alpha fillRect, 13px wide, all four edges hard**, and the thin bar started at full alpha with a hard top edge — literal rectangles riding the reflection layer under the cars at speed. Both bars now fade 0 → peak → 0 (no hard edge anywhere); the floodlight beam-factor alpha law is unchanged.
+- **Measured clean:** at-speed stills (108–110 MPH) of p996, vector, apexformula and driftfang-class cars show no squares in paint or in the under-car reflection (`speed-p996.png`, `speed-vector.png`, `speed-apexformula.png` + body zooms). Sprite mattes were also audited (border/corners alpha across `art/side/*.webp`; the worst offenders composite invisibly — dark-on-dark, no veil).
+- **Honest limit:** the owner's sightings were at top-end speed (~185 MPH in the long night event); the rig's driven races top out lower, so the at-speed stills cover 108–110 MPH. If squares persist at top-end after this fix, the exact car + event from the owner will pin them — the hard-edged rectangle class in the reflection layer is eliminated either way.
+
+## 10. Cones in the lanes — FIXED, verified
+Three cone systems exist: the far-shoulder row (correct, kept), the shutdown cones, and the Juice foreground cones.
+- **Fixes:** (a) juice.js — the foreground cone strip (cones standing in front of Lane 1 at the finish) is removed; guardrail posts + bottom band stay; (b) index.html — the shutdown cones moved from the lane plane (_trackY+34) to the far-shoulder plane (_trackY+10), same as the main row. Attract's cinematic barrier cones are outside the barrier by construction (attract only) — left, noted.
+- **Evidence:** `finish-p996.png` (post-fix finish-hold) — no cones in either lane or in front of the cars in the finish/results state; the only cones are the even far-shoulder row. (The row's scrolling can put a cone half-in at the frame edge — it is on the shoulder plane, not in a lane.)
+
+## 11. Christmas tree visibility at staging — IMPROVED; portrait eclipse is a locked-geometry limit (owner decision flagged)
+Owner: "The tree is not visible" — in his staging shots it read as a thin post with two amber dots behind/above K.
+- **Measured geometry (rig):** the tree is true-scale (bible: 1.83 m tall × 0.46 m wide, 0.12 m lamps → 95×24 px, 6px lamps at the portrait staging frame) and K (1.52 m, ~30 px wide) stands 5.5 px off its center at her locked post — she eclipses most of the housing in portrait; only the housing top + stage pair clear her head (the two dots he saw).
+- **Fix (index.html drawTree; tree size/position and K untouched):** a floodlight wash column behind the full fixture, a standing light pool at the base, a brighter galvanized housing face, a lit nameplate strip under the visor, a floodlit post edge, lighter unlit lens glass (the full 7-lens column reads unlit), and wider night-scatter glow on lit bulbs (the lamps themselves stay 0.12 m true-scale).
+- **Evidence:** `tree-staging-landscape.png` — the full tree structure reads plainly (housing, lens column, post) beside K. `tree-staging-portrait.png` — the crown (nameplate, stage pair, glow) now reads above her head, but the mid/lower housing remains eclipsed by K at her post in portrait.
+- **Owner decision flagged:** a fully visible tree in the portrait staging frame requires shifting either K's post or the tree's anchor in screen space — both are the owner's locked rulings (K's post/scale locked Dec 20–21; the tree stands at the line), so this pass did not move either. Everything that could be done inside the locks (light, contrast, glow) is done.
+
+## 12. PWA / app icon — REBUILT on dark, verified
+Owner: "pwa need dark background just like our logo" — his home-screen icon showed the logo squeezed into a white rounded square, illegible.
+- **Cause:** the old icon set had transparent margins (alpha 0 at the corners) around a small centered logo; launchers backfill transparency with white.
+- **Fix:** the full icon set (48–512, maskable 192/512, apple-touch-icon) rebuilt fully opaque on `#12041f` — the manifest's own background color and the logo's presentation dark — with the canonical logo at 92% width (74% for maskable safe-zone). The manifest already declared `background_color:#12041f`; it now matches the artwork edge-to-edge.
+- **Evidence:** `icon-512-v9892.png`, `icon-48-render.jpg` — SPOOL chrome + turbo O's + CLUB pink legible at 48px; no white anywhere.
+
+## 13. In-game merch wore the old circular badge — REBUILT to the canonical logo
+Owner's shop screenshot: Founding Member Tee + Hoodie showed the old circular twin-turbo badge (chest + back), and the Badge Sticker WAS the old badge. That violated the exactly-1-canonical-logo law.
+- **Fix (merch/):** `founding-tee-actual.jpg` and `founding-hoodie-actual.jpg` rebuilt — the badge (chest) and the old twin-turbo back graphic removed with garment-true patches (the garments' own pixels, transplanted and blended), replaced by the canonical logo treatment: small canonical wordmark at the chest, large canonical wordmark across the back. `badge-sticker-actual.jpg` is now the canonical logo itself as the product (die-cut style, on the logo's dark presentation — the logo washes out on white, same lesson as the PWA icon). Card copy updated: "Badge Sticker" → "Logo Sticker", "Die-cut club badge" → "Die-cut club logo", and the collection card's "and the badge" → "and the logo sticker". Fourthwall links/SKUs untouched.
+- **Phantom Strike Monster Tee:** left alone per instructions — its design is a product design; its only logo element is a plain "SPOOL CLUB" text line inside the spec-sheet design, not the badge artwork.
+- **Flagged (pre-existing, not created here):** the live Fourthwall products still carry the old badge art — the canonical redo was staged but never uploaded (owner-side step). The in-game art now matches the rebuild standard; the store itself needs the same upload to match.
+
+---
+
+## Files changed
+`index.html`, `juice.js`, `arcade.js`, `arcade-pack.js`, `phonejoin.js`, `cars.js`, `attract.js`, `sw.js`, `join.html`, `diag/test-v9837.js`, `art/side/vector.webp`, `icons/` (15 files), `merch/founding-tee-actual.jpg`, `merch/founding-hoodie-actual.jpg`, `merch/badge-sticker-actual.jpg`. All edited JS parses clean (node `new Function` over every inline block + each file). Announcer audio untouched. `~/workspace/spool-club` untouched.
+
+## What remains below the bar (honest list)
+1. apexformula / machneedle / snowkart wheel-DATA suspects — logged with measurements (defect 7); post-freeze overlay-verified re-measurement job.
+2. Portrait staging tree eclipse — improved to the lock limit; full read needs an owner call on K's post vs the tree anchor (defect 11).
+3. Square reflections at top-end (~185 MPH) conditions — hard-edged class fixed; rig stills at 108–110 MPH are clean; owner's exact car/event would pin any remainder (defect 9).
+4. roadster2 has no earn path after the mannequin-chain removal — unlock re-home is an owner design call (defect 8).
+5. Finale card's "STARRING THE CREW" line partially clipped by the finale overlay's own band (defect 2 residual).
+6. Fourthwall store art still carries the old badge (owner-side upload; defect 13 flag).
