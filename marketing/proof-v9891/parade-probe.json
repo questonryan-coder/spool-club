@@ -1,0 +1,158 @@
+{
+  "verdicts": {
+    "ROSTER 96 + ALL RESOLVE": {
+      "pass": true,
+      "evidence": "ids=96 unresolved=[]"
+    },
+    "ALL 96 SEEN CROSSING": {
+      "pass": true,
+      "evidence": "distinct ids seen active (either lane — the 60 s roll hands over to the finale mid-loop): 96/96"
+    },
+    "ROLLING TRUTH dth/dx == 1/r (wheels true to ground travelled)": {
+      "pass": true,
+      "evidence": "8/8 cars measured directly, all within 12% (direct sample is frame-starvation-limited; the same identity is covered fleet-wide by the feed + translation verdicts below) — nitroqueen dth/dx 8.76 vs 1/r 8.77 deg/px (err 0%, dx 789px) · jeskov4e dth/dx 4.95 vs 1/r 4.91 deg/px (err 1%, dx 610px) · zr1 dth/dx 5.62 vs 1/r 5.62 deg/px (err 0%, dx 568px) · fordgt dth/dx 5.75 vs 1/r 5.74 deg/px (err 0%, dx 546px) · m4 dth/dx 6.09 vs 1/r 6.12 deg/px (err 0%, dx 548px) · crushking dth/dx 7.16 vs 1/r 7.22 deg/px (err 1%, dx 208px)"
+    },
+    "FEED UNMANGLED om == mph/rm": {
+      "pass": true,
+      "evidence": "80/80 cars within 8% — nitroqueen om 38.70 vs fed 38.74 rad/s (err 0%) · nitromonster om 40.80 vs fed 40.78 rad/s (err 0%) · jeskov4e om 17.80 vs fed 17.88 rad/s (err 0%) · nightforge om 18.00 vs fed 18.02 rad/s (err 0%) · zr1xv4e om 19.20 vs fed 19.24 rad/s (err 0%)"
+    },
+    "TRANSLATION == FED GROUND SPEED (parade clock)": {
+      "pass": true,
+      "evidence": "supra dx/dsimT 189 vs fed 188 px/s (err 0%, via snapshots) · r34 dx/dsimT 193 vs fed 192 px/s (err 0%, via snapshots) · m4 dx/dsimT 215 vs fed 215 px/s (err 0%, via snapshots) · fordgt dx/dsimT 191 vs fed 191 px/s (err 0%, via snapshots) · crushking dx/dsimT 186 vs fed 185 px/s (err 1%, via snapshots) · zr1 dx/dsimT 214 vs fed 215 px/s (err 0%, via snapshots)"
+    },
+    "MAGLEV CLEAN (no wheels, no flip, no fake rotation)": {
+      "pass": true,
+      "evidence": "samples=15 lanes=[\"finale-lane\"] wheels=0 flips=[1]"
+    },
+    "ORBITAL ROLL (credits): flip sweeps to inversion, angle integrates to 2PI": {
+      "pass": true,
+      "evidence": "recorder minFlip=-1.00 maxK=1.00 angle=6.283 (2PI=6.283) dbgMax=6.283 snapSamples=19"
+    },
+    "NO OTHER CAR ROTATES (credits)": {
+      "pass": true,
+      "evidence": "every non-thruster sample at flip exactly 1"
+    },
+    "NO DRAW ERRORS (credits)": {
+      "pass": true,
+      "evidence": "drawn=7446 errors=0 spawns=100 simT=19.13"
+    },
+    "FINALE LANE RUNS (cars cross, wheels turn)": {
+      "pass": true,
+      "evidence": "distinct=24 wheeled-telemetry samples=361"
+    },
+    "ORBITAL ROLL (finale lane)": {
+      "pass": true,
+      "evidence": "recorder minFlip=-0.99 angle=6.283 snapSamples=25"
+    },
+    "NO OTHER CAR ROTATES (finale)": {
+      "pass": true,
+      "evidence": "clean"
+    },
+    "ZERO PAGE ERRORS + ZERO DRAW ERRORS (both lanes)": {
+      "pass": true,
+      "evidence": "pageErrors=[] drawErrors=0"
+    }
+  },
+  "metrics": {
+    "rolling": [
+      "nitroqueen dth/dx 8.76 vs 1/r 8.77 deg/px (err 0%, dx 789px)",
+      "jeskov4e dth/dx 4.95 vs 1/r 4.91 deg/px (err 1%, dx 610px)",
+      "zr1 dth/dx 5.62 vs 1/r 5.62 deg/px (err 0%, dx 568px)",
+      "fordgt dth/dx 5.75 vs 1/r 5.74 deg/px (err 0%, dx 546px)",
+      "m4 dth/dx 6.09 vs 1/r 6.12 deg/px (err 0%, dx 548px)",
+      "crushking dth/dx 7.16 vs 1/r 7.22 deg/px (err 1%, dx 208px)",
+      "supra dth/dx 5.85 vs 1/r 5.81 deg/px (err 1%, dx 171px)",
+      "r34 dth/dx 5.73 vs 1/r 5.70 deg/px (err 0%, dx 67px)"
+    ],
+    "feed": [
+      "nitroqueen om 38.70 vs fed 38.74 rad/s (err 0%)",
+      "nitromonster om 40.80 vs fed 40.78 rad/s (err 0%)",
+      "jeskov4e om 17.80 vs fed 17.88 rad/s (err 0%)",
+      "nightforge om 18.00 vs fed 18.02 rad/s (err 0%)",
+      "zr1xv4e om 19.20 vs fed 19.24 rad/s (err 0%)",
+      "twinfang om 13.60 vs fed 13.55 rad/s (err 0%)",
+      "roadster2 om 17.20 vs fed 17.20 rad/s (err 0%)",
+      "sonicpursuit om 18.80 vs fed 18.83 rad/s (err 0%)",
+      "stormarc om 18.60 vs fed 18.56 rad/s (err 0%)",
+      "lumentrail om 12.40 vs fed 12.33 rad/s (err 1%)",
+      "hazardcrx om 18.90 vs fed 18.97 rad/s (err 0%)",
+      "hassserafini om 16.90 vs fed 16.93 rad/s (err 0%)",
+      "phantom om 17.80 vs fed 17.75 rad/s (err 0%)",
+      "crimsoncapsule om 13.70 vs fed 13.68 rad/s (err 0%)",
+      "crxdrag om 16.70 vs fed 16.66 rad/s (err 0%)",
+      "carbonwraith om 18.30 vs fed 18.29 rad/s (err 0%)",
+      "ackattack om 22.30 vs fed 22.35 rad/s (err 0%)",
+      "podroller om 15.00 vs fed 15.04 rad/s (err 0%)",
+      "salvanoscbx om 16.00 vs fed 15.99 rad/s (err 0%)",
+      "lightningbolt om 22.60 vs fed 22.62 rad/s (err 0%)",
+      "dawnscanner om 20.00 vs fed 20.05 rad/s (err 0%)",
+      "bandit1216 om 15.00 vs fed 14.90 rad/s (err 1%)",
+      "apexformula om 26.00 vs fed 26.01 rad/s (err 0%)",
+      "nightscanner om 21.50 vs fed 21.40 rad/s (err 0%)",
+      "indyapex om 23.90 vs fed 23.84 rad/s (err 0%)",
+      "dunereins om 33.50 vs fed 33.46 rad/s (err 0%)",
+      "zr1 om 21.20 vs fed 21.13 rad/s (err 0%)",
+      "sf90 om 21.90 vs fed 21.81 rad/s (err 0%)",
+      "saltreins om 35.80 vs fed 35.76 rad/s (err 0%)",
+      "jesko om 19.40 vs fed 19.51 rad/s (err 1%)",
+      "venomf5 om 21.40 vs fed 21.40 rad/s (err 0%)",
+      "turbos992 om 21.30 vs fed 21.27 rad/s (err 0%)",
+      "f8 om 21.10 vs fed 21.13 rad/s (err 0%)",
+      "superkart om 12.00 vs fed 12.06 rad/s (err 0%)",
+      "saleens7tt om 21.50 vs fed 21.40 rad/s (err 0%)",
+      "p1 om 20.80 vs fed 20.73 rad/s (err 0%)",
+      "f488 om 19.90 vs fed 19.91 rad/s (err 0%)",
+      "r35 om 22.20 vs fed 22.22 rad/s (err 0%)",
+      "m720 om 19.80 vs fed 19.78 rad/s (err 0%)",
+      "fordgt om 19.10 vs fed 19.10 rad/s (err 0%)",
+      "mc20 om 18.90 vs fed 18.97 rad/s (err 0%)",
+      "sonicneedle om 55.10 vs fed 55.13 rad/s (err 0%)",
+      "machneedle om 50.40 vs fed 50.39 rad/s (err 0%)",
+      "snowkart om 18.00 vs fed 18.02 rad/s (err 0%)",
+      "jetkart om 11.40 vs fed 11.38 rad/s (err 0%)",
+      "p997 om 19.40 vs fed 19.51 rad/s (err 1%)",
+      "voltkart om 9.70 vs fed 9.62 rad/s (err 1%)",
+      "dbs om 20.10 vs fed 20.18 rad/s (err 0%)",
+      "blendzall om 11.80 vs fed 11.79 rad/s (err 0%)",
+      "chromerig om 51.30 vs fed 51.34 rad/s (err 0%)",
+      "m4 om 22.90 vs fed 22.89 rad/s (err 0%)",
+      "m5g90 om 21.70 vs fed 21.81 rad/s (err 1%)",
+      "p959 om 19.10 vs fed 19.10 rad/s (err 0%)",
+      "bentley om 21.10 vs fed 21.13 rad/s (err 0%)",
+      "stackrig om 49.70 vs fed 49.72 rad/s (err 0%)",
+      "xj220 om 20.70 vs fed 20.73 rad/s (err 0%)",
+      "amggt om 21.30 vs fed 21.40 rad/s (err 0%)",
+      "rs6 om 20.50 vs fed 20.46 rad/s (err 0%)",
+      "f40 om 18.10 vs fed 18.15 rad/s (err 0%)",
+      "giulia om 21.90 vs fed 21.95 rad/s (err 0%)",
+      "ct6v om 21.00 vs fed 21.00 rad/s (err 0%)",
+      "s8 om 21.50 vs fed 21.54 rad/s (err 0%)",
+      "callaway om 21.10 vs fed 21.13 rad/s (err 0%)",
+      "p996 om 20.00 vs fed 20.05 rad/s (err 0%)",
+      "vector om 19.50 vs fed 19.51 rad/s (err 0%)",
+      "sl65 om 21.20 vs fed 21.27 rad/s (err 0%)",
+      "mudking om 24.70 vs fed 24.65 rad/s (err 0%)",
+      "nissanz om 19.60 vs fed 19.64 rad/s (err 0%)",
+      "p993 om 21.60 vs fed 21.54 rad/s (err 0%)",
+      "crushking om 23.30 vs fed 23.30 rad/s (err 0%)",
+      "supra om 19.00 vs fed 19.10 rad/s (err 1%)",
+      "mowmonster om 23.60 vs fed 23.57 rad/s (err 0%)",
+      "gto288 om 19.40 vs fed 19.37 rad/s (err 0%)",
+      "skyline2027 om 18.50 vs fed 18.56 rad/s (err 0%)",
+      "r34 om 19.10 vs fed 19.10 rad/s (err 0%)",
+      "gto3000 om 21.60 vs fed 21.54 rad/s (err 0%)",
+      "rx7 om 19.80 vs fed 19.78 rad/s (err 0%)",
+      "wagoneer om 26.00 vs fed 26.01 rad/s (err 0%)",
+      "railneedle om 69.20 vs fed 69.22 rad/s (err 0%)",
+      "raptor om 25.10 vs fed 25.06 rad/s (err 0%)"
+    ],
+    "translation": [
+      "supra dx/dsimT 189 vs fed 188 px/s (err 0%, via snapshots)",
+      "r34 dx/dsimT 193 vs fed 192 px/s (err 0%, via snapshots)",
+      "m4 dx/dsimT 215 vs fed 215 px/s (err 0%, via snapshots)",
+      "fordgt dx/dsimT 191 vs fed 191 px/s (err 0%, via snapshots)",
+      "crushking dx/dsimT 186 vs fed 185 px/s (err 1%, via snapshots)",
+      "zr1 dx/dsimT 214 vs fed 215 px/s (err 0%, via snapshots)"
+    ]
+  }
+}

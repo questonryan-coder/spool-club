@@ -1,0 +1,195 @@
+=== drivetrain-v9888 ===
+PASS MAGLEV: drivetrain state is exact zeros in the shipped physics — {"rpm":0,"slip":0,"shake":0,"cslip":0,"bog":false,"engV":0,"wheelV":0}
+PASS THREE SPEEDS: engine >= wheel >= road at every sampled step of the launch — 240 samples
+PASS CLUTCH: launch slip is real at the hit and converges as the clutch locks — early cslip 7.9 m/s, late 0.00, clutch end 1.00
+PASS SHAKE AGREEMENT: body shake reads the state slip (same tire, same band) — 235/235 samples agree, worst delta 0.020
+R2a attempt 1: bogSeen=true grades=[{"type":"bog","src":"launch","defV":2.682}]
+PASS BOG: a short shift puts the state in bog (shift source) with measured bog time
+R2 attempt 1: {"win":true,"etP":12.54,"rtP":0.49,"rtR":0.43,"shET":12.534,"ev":[],"named":false,"light":false}
+PROBE ERROR Error: Attempted to use detached Frame 'F7EB54F95737CD69C67EF780CEA6DB5A'.
+    at CdpFrame.<anonymous> (file:///home/hatch/workspace/spool-club/marketing/.tools/node_modules/puppeteer-core/lib/puppeteer/util/decorators.js:99:23)
+    at CdpPage.goto (file:///home/hatch/workspace/spool-club/marketing/.tools/node_modules/puppeteer-core/lib/puppeteer/api/Page.js:559:39)
+    at setup (/home/hatch/workspace/spool-club-v9845/marketing/.tools/cap9867-lib.js:31:14)
+    at /home/hatch/workspace/spool-club-v9845/marketing/.tools/probe-drivetrain-v9888.js:143:28
+[exit=124]
+=== wheel-v9882 ===
+PASS PARKED: staging ships the untouched sprite (no discs at standstill) — {"parked":true,"discs":0,"wheels":[],"car":"supra","lane":"you"}
+FAIL LOW ~5 MPH: non-driven wheel turns at road speed (omega = v/r, stage 0, spokes read) — no racing sample in 3.5-7 mph with wheel telemetry
+FAIL LAUNCH: driven wheel surface speed beats road speed by the slip gap — no launch-burst sample (driven om>20 under 14 mph)
+FAIL MID: 30-55 rad/s reads stage 2 (44-degree arc) — no mid-band sample
+PASS HIGH: >85 rad/s reads stage 3 (band smear, hub + lip kept) — om 158.3 stage 3 mph 116.27
+PASS DRAG-RAIL: nitroqueen turns all three wheels (slick, runner, wheelie bar) — discs 3 wheels 0:33.1 1:0.1 2:0.1
+PASS LOW ~5 MPH KART: the superkart still spins its tire at crawl (physics slip, recorded honestly) and the blur stays structured (stage <=2, the wheel own spokes smeared, never a featureless disc) — kart mph 4.43 driven vs 9.96 vs road 1.31 (slip gap real); band sample stage 2
+FAIL LANDSCAPE: high band reached, stage 3 — no high sample
+FAIL PROBE COMPLETED — TargetCloseError: Protocol error (Emulation.setTouchEmulationEnabled): Session closed. Most likely the page has been closed.
+    at CdpCDPSession.send (file:///home/hatch/workspace/spool-club/marketing/.tools/node_modules/puppeteer-core/lib/puppeteer/cdp/CdpSession.js:69:35)
+    at #applyViewport (file:///home/hatch/workspace/spool-club/marketing/.tools/node_modules/puppeteer-core/lib/puppeteer/cdp/EmulationManager.js:148:32)
+    at EmulatedState.<anonymous> (file:///home/hatch/workspace/spool-club/marketing/.tools/node_modules/puppeteer-core/lib/puppeteer/util/decorators.js:146:23)
+    at file:///home/hatch/workspace/spool-club/marketing/.tools/node_modules/puppeteer-core/lib/puppeteer/cdp/EmulationManager.js:66:33
+    at Array.map (<anonymous>)
+    at EmulatedState.sync (file:///home/hatch/workspace/spool-club/marketing/.tools/node_modules/puppeteer-core/lib/puppeteer/cdp/EmulationManager.js:65:58)
+    at EmulatedState.setState (file:///home/hatch/workspace/spool-club/marketing/.tools/node_modules/puppeteer-core/lib/puppeteer/cdp/EmulationManager.js:59:20)
+    at EmulationManager.emulateViewport (file:///home/hatch/workspace/spool-club/marketing/.tools/node_modules/puppeteer-core/lib/puppeteer/cdp/EmulationManager.js:334:39)
+    at CdpPage.setViewport (file:///home/hatch/workspace/spool-club/marketing/.tools/node_modules/puppeteer-core/lib/puppeteer/cdp/Page.js:1047:58)
+    at /home/hatch/workspace/spool-club-v9845/marketing/.tools/probe-wheel-v9882.js:155:16
+[exit=124]
+=== obj-v9881 ===
+PASS OBJ-PORTRAIT wall band = bible 1.01 m — bandPx/ppmF = 1.01 m (band 52.7 px at 52.16 px/m)
+PASS OBJ-PORTRAIT mast crossarm at 24.4 m, fixture top 25.08 m — crossM=24.4 fixTopM=25.075 (stand plane 9.68 px/m)
+PASS OBJ-PORTRAIT cone at bible 0.71 m — cone hPx=37 at plane 52.16 px/m = 0.709 m
+PASS OBJ-PORTRAIT marker + dial boards at bible size — marker 0.899x0.600 m; dial 0.899x0.619 m, top 1.12 m on a 0.5 m post
+PASS OBJ-PORTRAIT scoreboard at bible size on bible post — score 3.700x2.400 m on a 1 m post
+PASS OBJ-PORTRAIT trap math live (mouth/end/nets finite from bible) — mouthM=747.02 endM=820.17 lenM=73.15 nets at 57.91/65.53 m, netH 2.4 m
+PASS OBJ-PORTRAIT stand tier rises recorded (bible riser deviation named in report) — tier rises (stand-plane m): 0.903, 0.903, 0.903 vs bible riser 0.30 — the stand is a band-capped plane; deviation + reason in BUILD-REPORT
+PASS OBJ bible root cause: no shutdownLen key exists (the dead trap reader) — live bible: shutdownLen=undefined, shutdown=619 — the v9867 code read the missing key and NaN-killed the trap
+PASS OBJ bible carries the v9881 entries (fence/dialPost/netW, UNSOURCED-flagged) — {"shutdown":619,"fenceH":1.1,"fencePost":2.7,"dialPost":0.5,"netW":1.35}
+SHOT staging-portrait.png (deck flowing=true)
+PASS OBJ-PORTRAIT race completes (finish frame for the boards) — race reached phase done
+SHOT finish-portrait.png
+PASS OBJ-LANDSCAPE wall band = bible 1.01 m — bandPx/ppmF = 1.01 m (band 41.2 px at 40.83 px/m)
+PASS OBJ-LANDSCAPE mast crossarm at 24.4 m, fixture top 25.08 m — crossM=24.4 fixTopM=25.075 (stand plane 5.74 px/m)
+PASS OBJ-LANDSCAPE cone at bible 0.71 m — cone hPx=29 at plane 40.83 px/m = 0.71 m
+SHOT staging-landscape.png
+PASS OBJ-TV wall band = bible 1.01 m — bandPx/ppmF = 1.01 m (band 41.2 px at 40.83 px/m)
+PASS OBJ-TV mast crossarm at 24.4 m, fixture top 25.08 m — crossM=24.4 fixTopM=25.075 (stand plane 5.74 px/m)
+PASS OBJ-TV cone at bible 0.71 m — cone hPx=29 at plane 40.83 px/m = 0.71 m
+SHOT staging-tv.png
+FAIL OBJ-TV trap scenery renders (sand in frame, placement-shortened rig) — race done=false; mouthXPx=465 (rig shutdown 95 m: mouth at DIST+21.85); sand-warm pixels in the trap band: {"sandPx":524,"totalPx":537,"frac":0.976}
+PASS OBJ-TV trap nets + end wall positioned by live math (bible addresses) — endXPx=1032.9 netXPx=914.6/973.8 — finite positions off the bible addresses; they sit past every viewport’s reachable frame (the sim halts at the stripe), the standing v9867 scenery limitation named in the report
+SHOT trap-tv.png
+PROBE FAILS (this run): OBJ-TV trap scenery renders (sand in frame, placement-shortened rig)
+[exit=1]
+=== body-v9884 ===
+PASS STAGING REST: at the tree the body reads exact rest (pitch 0, squat 0, shake 0 — parked reset) — {"car":"nitroqueen","lane":"you","pitch":0,"squatPx":0,"shakeAmp":0,"shakeY":0,"accel":0,"transfer":0,"tgt":0,"lurch":0,"drop":0,"slip":0,"rest":true}
+FAIL SQUAT SCALES WITH POWER: Top Fuel launch pitch >= 2.2 deg (inner layer) and >= 2.5x the mild sedan — nitroqueen peak 0.00 deg vs z32 peak 0.53 deg (ratio 0.0x)
+FAIL TIRE SHAKE: amplitude opens in the slip band under power (slip>=0.2 sample with shakeAmp>0.25) — no in-band sample
+PASS K PUSH (portrait, normal flow): z peaks >= 2.6 with a dwell at depth — zPeak 3.57 frames>2.4: 18
+PASS SHIFT LURCH: pitch dips follow gear changes (>=2 shifts with a >=0.25 deg dip inside 0.45 s) — shifts 4 dropPulses 3 dips 3 [g1:0.49/drop0.217 g2:0.25/drop0.144 g3:0.33/drop0.209 g4:0/drop0.099]
+PASS SHUTDOWN: post-stripe coast is real (accel < -1.5 at speed), the nose dives (>=0.3 deg), speed bleeds — peak 118.34 mph, cross@118.34 mph, dive peak -1.16 deg, stopped true, rest rep after stop false
+PASS TREE GEOMETRY at staging (housing >= 70 px tall on the portrait stage, bulbs state live) — hPx 95.45 bulbs {"s1":true,"s2":true,"a1":true,"a2":true,"a3":true,"grn":true,"red":false}
+FAIL K PUSH UNDER OS REDUCE-MOTION: the push still renders (the game a11y toggle is the only veto now) — zPeak under emulated reduce = 1.00
+FAIL probe completed without exception — Protocol error (Emulation.setEmulatedMedia): Session closed. Most likely the page has been closed.
+BODY PROBE: 4 FAIL
+[exit=124]
+=== verdict-v9886 ===
+A attempt nissanz vs r34 delay 820 {"win":false,"rtP":1.274,"rtR":0.54,"etP":12.69,"etR":13.24,"clause":true}
+A PRODUCED: OUTRUN. The Screenstar takes it by 0.18s (2.1 car lengths). Lost it on the light — 1.274 vs .540. Run it back.Lost on the holeshot — your ET was quicker, but the rival's reaction b
+B attempt supra vs supra delay 880 {"win":false,"rtP":1.202,"rtR":0.52,"etP":12.94,"etR":12.94,"clause":true}
+B PRODUCED: OUTRUN. The Ironblock takes it by 0.68s (7.8 car lengths). Lost it on the light — 1.202 vs .520. Run it back.Lost on the holeshot — your ET was quicker, but the rival's reaction be
+C attempt r34 vs supra delay 0 {"win":false,"rtP":0.522,"rtR":0.363,"etP":13.16,"etR":13.02,"clause":true}
+file:///home/hatch/workspace/spool-club/marketing/.tools/node_modules/puppeteer-core/lib/puppeteer/cdp/LifecycleWatcher.js:33
+    #error = new Error('LifecycleWatcher terminated');
+             ^
+
+Error: Navigating frame was detached
+    at <instance_members_initializer> (file:///home/hatch/workspace/spool-club/marketing/.tools/node_modules/puppeteer-core/lib/puppeteer/cdp/LifecycleWatcher.js:33:14)
+    at new LifecycleWatcher (file:///home/hatch/workspace/spool-club/marketing/.tools/node_modules/puppeteer-core/lib/puppeteer/cdp/LifecycleWatcher.js:37:16)
+    at CdpFrame.goto (file:///home/hatch/workspace/spool-club/marketing/.tools/node_modules/puppeteer-core/lib/puppeteer/cdp/Frame.js:155:29)
+    at CdpFrame.<anonymous> (file:///home/hatch/workspace/spool-club/marketing/.tools/node_modules/puppeteer-core/lib/puppeteer/util/decorators.js:101:27)
+    at CdpPage.goto (file:///home/hatch/workspace/spool-club/marketing/.tools/node_modules/puppeteer-core/lib/puppeteer/api/Page.js:559:39)
+    at Object.setup (/home/hatch/workspace/spool-club-v9845/marketing/.tools/cap9867-lib.js:45:14)
+    at async /home/hatch/workspace/spool-club-v9845/marketing/.tools/probe-verdict-v9886.js:97:11 {
+  cause: Error: LifecycleWatcher disposed
+      at LifecycleWatcher.dispose (file:///home/hatch/workspace/spool-club/marketing/.tools/node_modules/puppeteer-core/lib/puppeteer/cdp/LifecycleWatcher.js:185:29)
+      at CdpFrame.goto (file:///home/hatch/workspace/spool-club/marketing/.tools/node_modules/puppeteer-core/lib/puppeteer/cdp/Frame.js:179:25)
+      at async CdpPage.goto (file:///home/hatch/workspace/spool-club/marketing/.tools/node_modules/puppeteer-core/lib/puppeteer/api/Page.js:559:16)
+      at async Object.setup (/home/hatch/workspace/spool-club-v9845/marketing/.tools/cap9867-lib.js:45:3)
+      at async /home/hatch/workspace/spool-club-v9845/marketing/.tools/probe-verdict-v9886.js:97:11
+}
+
+Node.js v24.22.1
+[exit=124]
+=== fidelity-v9887 ===
+PASS FIDELITY: dark wheel (nightforge) keeps spoke structure at top end — retention 0.968 (stage3 angStd 17.7 vs parked 18.3)
+PASS FIDELITY: light wheel (supra) keeps spoke structure at top end — retention 0.746
+PASS FIDELITY: no blur outside the tire silhouette at speed — ring Δ parked->stage3: supra +2.3 · nightforge +0.9 · phantom -0.0 · nissanz -2.0 · m4 -0.9 · r34 -0.0 · m5g90 -0.4
+PASS SPOKE-HARMONIC RETENTION (anti-swirl): dark wheel (nightforge) stage-3 frame keeps its own spoke harmonic — retention 0.543 at k*=3 (telemetry stage 3, om 169.1); the retired smear build measured 0.074 on this car under this same check
+PASS SPOKE-HARMONIC RETENTION (anti-swirl): light wheel (supra) stage-3 frame keeps its own spoke harmonic — retention 0.453 at k*=11; the retired smear build measured 0.350 on this car under this same check
+PASS SPOKE-HARMONIC RETENTION (anti-swirl): every audit car incl. m5g90 keeps its spoke harmonic at stage 3 — min retention 0.453 (gate 0.40; smear control range 0.066-0.350, ghost calibration range 0.470-0.561) — supra k*11 0.453 · nightforge k*3 0.543 · phantom k*4 0.569 · nissanz k*11 0.482 · m4 k*4 0.511 · r34 k*4 0.459 · m5g90 k*15 0.481
+PASS FIDELITY: ring does not translate under a half turn — supra 0px · nightforge 0px · phantom 0px · nissanz 0px · m4 0px · r34 0px · m5g90 0px
+PASS STREAKS: telemetry zero at rest — 219 pre-race samples, all zero: true
+FAIL STREAKS: length follows v x 13 / 48 at speed — 0 samples >40 mph, worst err 0.0%
+FAIL STREAKS: alpha earned by speed — 0 samples >80 mph, min alpha n/a
+[exit=0]
+=== kship-v9880 ===
+PASS PRE-1 line appears and the push-in engages — frames flowing at the deck=true; __kPre.z reached 1.38 with the stare-3 line on screen
+SHOT deck-prestage-portrait.png
+PASS PRE-2 ease-back when the player acts — phase left idle=true; __kPre.z 950 ms after the action=1
+FAIL V2-0 portrait race completes — race reached phase done
+PASS PORTRAIT push starts at first amber — first tree1 frame with z>1.02: z=1.3399
+PASS PORTRAIT dwell at full push before green — 4 frames at >=0.985*zMax spanning 1090 ms pre-green, last phase greenwait
+PASS PORTRAIT hard cut at green — first greenAt>0 frame z=3.5743; z=1 reached 1 frame(s) later (a step, never a ramp — one frame of recorder lag off the state clock is sampling, two would be a ramp)
+PASS PORTRAIT KZ-6 front tires on the line at green — last pre-green frame youFrontToLineM=0 rivFrontToLineM=0
+PASS PORTRAIT tree at bible scale — tree hPx/ppmF=1.830 m, wPx/ppmF=0.460 m
+PASS PORTRAIT K at bible scale vs tree — K kBodyPx/ppmF=1.520 m; tree/K px ratio=1.204 (law 1.204)
+PASS PORTRAIT K unmissable at full push — K on-screen body fraction at zMax = 0.360 of frame height in frame units (zMax 3.574)
+FAIL TREE-2 bulb sequence follows the staging state — tree1 s1=true tree2 a1=false tree3 a2=true greenwait a3=true racing grn=true
+SHOT kz-fullpush-portrait.png
+SHOT tree-amber1-portrait.png
+PASS HUD-1 natural return lands on staging values — after race + back: phase=idle dash={"mph":"0","gap":"—","clock":"ET 0.00s","gear":"—","nos":"READY","spent":false,"phase":"idle"}
+SHOT hud-staging-portrait.png
+PASS HUD-2 corrupt dash heals at idle within a frame or two — frames flowing=true; owner-evidence values written by hand at idle; 500 ms later: {"mph":"0","gap":"—","clock":"ET 0.00s","gear":"—","nos":"READY","spent":false}
+PASS TREE-3 foul lights the red bulb (and only red) — phase foul=true bulbs={"s1":false,"s2":false,"a1":false,"a2":false,"a3":false,"grn":false,"red":true}
+SHOT tree-foul-portrait.png
+PASS PRE-LAND deck push-in engages (06:51 surface) — frames flowing=false; __kPre.z=1.38
+SHOT deck-prestage-landscape.png
+PASS V2-0 landscape race completes — race reached phase done
+PASS LANDSCAPE push starts at first amber — first tree1 frame with z>1.02: z=1.213
+PASS LANDSCAPE dwell at full push before green — 3 frames at >=0.985*zMax spanning 1181 ms pre-green, last phase greenwait
+PASS LANDSCAPE hard cut at green — first greenAt>0 frame z=2.6; z=1 reached 1 frame(s) later (a step, never a ramp — one frame of recorder lag off the state clock is sampling, two would be a ramp)
+PASS LANDSCAPE KZ-6 front tires on the line at green — last pre-green frame youFrontToLineM=0 rivFrontToLineM=0
+PASS LANDSCAPE tree at bible scale — tree hPx/ppmF=1.830 m, wPx/ppmF=0.460 m
+PASS LANDSCAPE K at bible scale vs tree — K kBodyPx/ppmF=1.520 m; tree/K px ratio=1.204 (law 1.204)
+SHOT kz-fullpush-landscape.png
+PASS V2-0 TV race completes — race reached phase done
+FAIL TV push starts at first amber — first tree1 frame with z>1.02: NONE
+FAIL TV dwell at full push before green — 0 frames at >=0.985*zMax spanning 0 ms pre-green, last phase -
+PASS TV hard cut at green — first greenAt>0 frame z=1; z=1 reached 0 frame(s) later (a step, never a ramp — one frame of recorder lag off the state clock is sampling, two would be a ramp)
+PASS TV KZ-6 front tires on the line at green — last pre-green frame youFrontToLineM=0 rivFrontToLineM=0
+PASS TV tree at bible scale — tree hPx/ppmF=1.830 m, wPx/ppmF=0.460 m
+PASS TV K at bible scale vs tree — K kBodyPx/ppmF=1.520 m; tree/K px ratio=1.204 (law 1.204)
+CLONE MISSED kz-fullpush-tv.png
+PASS NUM-1 garage + showroom cards carry the roster numbers — garage supra="#12 · Spool Club Ironblock" biturbo="#1 · Spool Club Twinheart" | showroom supra="#12 · Ironblock  ✓ IN YOUR GARAGE" biturbo="#1 · Twinheart" maglev="#96 · Maglev Needle Train Monster" kingvolt="#95 · Kingvolt V4-E" errs=[]
+PROBE FAILS (this run): V2-0 portrait race completes, TREE-2 bulb sequence follows the staging state, TV push starts at first amber, TV dwell at full push before green
+[exit=1]
+=== survival-v9847 ===
+[LOADED-BUT-DEAD] xbox.js layer (nav/ring/achievements) — export v127; spatial move + .xb-focus ring OK; snapshot machines=10; achievements unlocked by check(): []
+[ALIVE] xbox TV/big-text bar — {"bar":true,"bigToggles":true}
+[ALIVE] xbox TV safe-zone mode (?tv=1) — {"cls":true,"tvFn":true}
+[ALIVE] xbox gamepad nav (fake pad) — {"f1":true,"moved":true,"f2cls":"xb-focus cab-focus"}
+[ALIVE] P2 host card + room code — {"card":true,"code":"AXEG","toggle":"CHALLENGER? AXEG"}
+[ALIVE] P2 QR + link status — {"canvas":true,"darkSamples":4105,"link":"LINK: OFFLINE — REOPEN TO REHOST"}
+[ALIVE] P2 join surface (join.html) — {"inputs":3,"btns":["JOIN AS PLAYER 2","CLUB","GARAGE","RACE","PRIZES","RECORDS","PICK YOUR CAR","OPEN LIVE RACE","I'M READY","YOUR LANE 2 CAR","SELECT FOR LANE 2","SELECT FOR LANE 2","SELECT FOR LANE 2","SELECT FOR LANE
+[LOADED-BUT-DEAD] P2 end-to-end handshake (hello->accept->welcome) — join page sent no hello the host could see within ~11s (WS path)
+[LOADED-BUT-DEAD] Standard Run (founder door) — {"stdText":false,"modeBtn":true,"screen":"home","cls":"dev-phone lowfx xb-big xb-big2 drag-near p2-expanded"}
+[ALIVE] Credits via hub button — {"open":true,"play":true}
+[ALIVE] Victory dance egg (finale ENCORE) — finale={"open":"spool-finale","finale":{"open":true,"bubble":true}} dance={"open":"spool-dance","track":{"playing":true}}
+[ALIVE] Credits via post-career ROLL CREDITS — {"open":true,"play":true}
+[LOADED-BUT-DEAD] Cast poster in attract (?attract=1) — {"attract":true,"on":true,"imgs":1,"loaded":1,"beat":"4"}
+[ALIVE] Comic bubbles (staging taunt) — bubble: "🔥 COLD"
+[ALIVE] Gamepad race map (RT in staging) — before={"phase":"tree3","simT":0,"greenAt":0,"pick":"z32","pickName":"Mainframe","rival":"nissanz","rivalName":"Love Letter","dist":402.34,"distLab":"1/4 MILE","rematchRequested":false,"pX":0,"pV":0,"pMph":0,"pGear":0,"pLaunched":false,"pReact":null,"pDoneET":-1,"pTrap":null,"rX":0,"rV":0,"rGear":0,"rMph":0,"rLaunched":false,"rReact":null,"rDoneET":-1,"rTrap":null,"win":null,"pDrv":null,"rDrv":null,"pSig":null,"rSig":null,"sSigY":{"fam":"turbo","boost":0.053,"boostEff":0.053,"surge":0,"flutter":0,"flame":0,"nos":"purging","purgeT":0.45,"nosFlow":0,"chutes":0,"chute":"packed","chuteOpen":0,"rollP":0,"rollFlip":1,"rollK":0,"rollActive":false,"rollDone":false},"sSigR":{"fam":"turbo","boost":0.133,"boostEff":0.133,"surge":0,"flutter":0,"flame":0,"nos":"purging","purgeT":0.45,"nosFlow":0,"chutes":0,"chute":"packed","chuteOpen":0,"rollP":0,"rollFlip":1,"rollK":0,"rollActive":false,"rollDone":false}} after={"phase":"foul","simT":0,"greenAt":0,"pick":"z32","pickName":"Mainframe","rival":"nissanz","rivalName":"Love Letter","dist":402.34,"distLab":"1/4 MILE","rematchRequested":false,"pX":0,"pV":0,"pMph":0,"pGear":0,"pLaunched":false,"pReact":null,"pDoneET":-1,"pTrap":null,"rX":0,"rV":0,"rGear":0,"rMph":0,"rLaunched":false,"rReact":null,"rDoneET":-1,"rTrap":null,"win":null,"pDrv":null,"rDrv":null,"pSig":null,"rSig":null,"sSigY":{"fam":"turbo","boost":0.053,"boostEff":0.053,"surge":0,"flutter":0,"flame":0,"nos":"purging","purgeT":0.45,"nosFlow":0,"chutes":0,"chute":"packed","chuteOpen":0,"rollP":0,"rollFlip":1,"rollK":0,"rollActive":false,"rollDone":false},"sSigR":{"fam":"turbo","boost":0.133,"boostEff":0.133,"surge":0,"flutter":0,"flame":0,"nos":"purging","purgeT":0.45,"nosFlow":0,"chutes":0,"chute":"packed","chuteOpen":0,"rollP":0,"rollFlip":1,"rollK":0,"rollActive":false,"rollDone":false}}
+[LOADED-BUT-DEAD] Announcer single-voice (REAL clock) — lines=3 maxSim=2 raceDone=true 0.02s/3.71s 5.48s/2.4s 4.71s/1.98s
+[LOADED-BUT-DEAD] Scale law (v9846, scaleOf order) — {"export":true,"rig":1,"kart":1,"fuel":1,"rigTall":false,"order":false} — full drawn-order proof rides capture-scale-v9846
+
+=== SURVIVAL TABLE ===
+LOADED-BUT-DEAD  xbox.js layer (nav/ring/achievements)
+ALIVE            xbox TV/big-text bar
+ALIVE            xbox TV safe-zone mode (?tv=1)
+ALIVE            xbox gamepad nav (fake pad)
+ALIVE            P2 host card + room code
+ALIVE            P2 QR + link status
+ALIVE            P2 join surface (join.html)
+LOADED-BUT-DEAD  P2 end-to-end handshake (hello->accept->welcome)
+LOADED-BUT-DEAD  Standard Run (founder door)
+ALIVE            Credits via hub button
+ALIVE            Victory dance egg (finale ENCORE)
+ALIVE            Credits via post-career ROLL CREDITS
+LOADED-BUT-DEAD  Cast poster in attract (?attract=1)
+ALIVE            Comic bubbles (staging taunt)
+ALIVE            Gamepad race map (RT in staging)
+LOADED-BUT-DEAD  Announcer single-voice (REAL clock)
+LOADED-BUT-DEAD  Scale law (v9846, scaleOf order)
+
+DEAD/MISSING: 6
+[exit=1]
+BATTERY DONE

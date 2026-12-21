@@ -38,8 +38,7 @@ var css=[
    ranking order), wheels under the at-speed motion-blur treatment */
 "#spool-credits .parade,#spool-finale .parade{position:absolute;left:0;right:0;bottom:0;height:76px;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,rgba(3,5,10,0),rgba(3,5,10,.52) 34%);border-top:2px solid rgba(245,184,65,.22);z-index:1}",
 "#spool-credits .parade::after,#spool-finale .parade::after{content:'';position:absolute;left:0;right:0;bottom:7px;height:4px;background:repeating-linear-gradient(90deg,rgba(245,184,65,.5) 0 26px,transparent 26px 52px)}",
-"#spool-credits .parade img,#spool-finale .parade img{position:absolute;left:0;bottom:12px;height:44px;width:auto;opacity:.92;filter:blur(.5px) brightness(1.07);will-change:transform;animation-name:paradeDrive;animation-timing-function:linear;animation-fill-mode:forwards}",
-"@keyframes paradeDrive{from{transform:translateX(-360px)}to{transform:translateX(106vw)}}", /* v9846 entry offset widened from -190px: the widest parade machine at true scale (Top Fuel, ~200px) now starts fully off-screen */
+"#spool-credits .parade canvas.parade-cv,#spool-finale .parade canvas.parade-cv{position:absolute;left:0;top:0;width:100%;height:100%}", /* v9891: the CSS img glide (paradeDrive) is retired — the parade is drawn on one canvas per lane through the wheel system, wheels turning at ground speed */
 "#spool-credits .sp-skip{z-index:3}",
 /* CREDITS FINALE (owner Dec 18, 2026 01:32 MST): after the parade
    the credits settle into ONE composed scene — KONG + Mia at the
@@ -316,12 +315,20 @@ document.addEventListener("keydown",function(e){
 /* ---- CREDITS FLEET PARADE: ranked order (fastest first) from
    marketing/quarter-mile-rankings-all-cars.md, computed with the
    game's own physics Dec 17, 2026. Sprites are the roster's own
-   side art; at speed they carry the motion-blur treatment. ---- */
-var PARADE_IDS=["nitroqueen","nitromonster","jeskov4e","nightforge","zr1xv4e","twinfang","roadster2","sonicpursuit","stormarc","lumentrail","hazardcrx","hassserafini","phantom","crimsoncapsule","crxdrag","carbonwraith","podroller","salvanoscbx","dawnscanner","bandit1216","apexformula","nightscanner","indyapex","zr1","sf90","jesko","venomf5","turbos992","f8","superkart","saleens7tt","p1","f488","r35","m720","fordgt","mc20","snowkart","jetkart","p997","voltkart","dbs","blendzall","chromerig","m4","m5g90","p959","bentley","stackrig","xj220","amggt","rs6","f40","giulia","ct6v","s8","callaway","p996","vector","sl65","mudking","nissanz","p993","crushking","supra","mowmonster","gto288","skyline2027","r34","gto3000","rx7","wagoneer","raptor","sho","r33","legacyb4","r32","alpina","z32","soarer","stagea","cosmo","biturbo","stoolracer"];
+   side art; at speed they carry the motion-blur treatment.
+   v9891 (owner Dec 21, 2026): THE FULL ROSTER — all 96 cars parade,
+   the 12 the roll used to skip inserted at their rankings-file ET
+   positions (the parked five included: the parade is the whole
+   fleet's victory lap, not the active shelf's). ---- */
+var PARADE_IDS=["nitroqueen","nitromonster","jeskov4e","nightforge","zr1xv4e","twinfang","roadster2","sonicpursuit","stormarc","lumentrail","hazardcrx","hassserafini","phantom","crimsoncapsule","crxdrag","carbonwraith","ackattack","driftfang","podroller","floatfang","salvanoscbx","lightningbolt","dawnscanner","bandit1216","apexformula","nightscanner","indyapex","dunereins","zr1","sf90","saltreins","jesko","venomf5","turbos992","f8","superkart","saleens7tt","p1","f488","r35","m720","fordgt","mc20","hydrofang","wavefang","sonicneedle","machneedle","snowkart","jetkart","p997","voltkart","dbs","blendzall","chromerig","m4","m5g90","p959","bentley","stackrig","xj220","amggt","rs6","f40","giulia","ct6v","s8","callaway","p996","vector","sl65","mudking","nissanz","p993","crushking","supra","mowmonster","gto288","skyline2027","r34","gto3000","rx7","wagoneer","railneedle","raptor","sho","r33","legacyb4","r32","maglevneedle","alpina","z32","soarer","stagea","cosmo","biturbo","stoolracer"];
 var paradeTimer=null, paradeIdx=0;
 function carRecord(id){
  try{
   var all=(typeof CARS!=="undefined"?CARS:[]).concat(typeof MONSTERS!=="undefined"?MONSTERS:[]);
+  /* v9891: the parked five resolve here too — lookup only. Nothing
+     iterates PARKED into garage/showroom/race; this makes the five
+     reachable by the parade (and only by whoever asks by id). */
+  if(typeof PARKED!=="undefined") all=all.concat(PARKED);
   for(var i=0;i<all.length;i++) if(all[i].id===id) return all[i];
  }catch(e){}
  return null;
@@ -344,36 +351,128 @@ function paradeRoar(id,dur){
   S.paradeRoar(S.familyOf(rec.engine,rec.monster,rec.thruster,rec.cls||(rec.bike?"bike":undefined)),rec.hp,dur,openOv===finale?0.55:1);
  }catch(e){}
 }
+/* ---- v9891 THE FULL-ROSTER PARADE PASS (owner Dec 21, 2026):
+   the parade is drawn on ONE canvas per lane under a single rAF
+   loop, every car through SpoolWheels.drawCar — the same renderer
+   the races use — fed the car's true ground speed (its px/s over
+   the lane converted through its own scale-law length), so the
+   wheels turn exactly as fast as the car rolls, no more, no less.
+   The old CSS glide carried static sprites: the wheels never
+   turned. The Orbital Roadster (roadster2, the roster's one
+   thruster car) fires its burst at mid-crossing and the v9889
+   PHYS.sig state owns the roll — progress, flip, lift all read
+   from the state, drawn with the race side view's own transform
+   (vertical flip + lift arc about the car's centre). No other
+   car's body ever leaves flip=1. The Maglev and the other
+   wheel-less machines carry no wheel data, so no discs exist to
+   draw — they cross on the sprite alone, as they are. ---- */
+var paradeCars={"parade-lane":[],"finale-lane":[]};
+var paradeRaf=null, paradeLastT=0;
+var paradeImgCache={};
+var paradeDbg={spawns:0,drawn:0,errors:0,rollMaxAngle:0,simT:0};
+function paradeReduced(){ try{ return !!REDUCED; }catch(e){ return false; } }
+function paradeImg(src){
+ var im=paradeImgCache[src];
+ if(!im){ im=new Image(); im.src=src; paradeImgCache[src]=im; }
+ return im;
+}
+function paradeScaleOf(rec){ try{ var P=window.__spoolPhys; if(P&&P.scaleOf) return P.scaleOf(rec); }catch(e){} return null; }
+function paradeCanvas(lane){
+ var cv=lane.querySelector("canvas.parade-cv");
+ if(!cv){ cv=document.createElement("canvas"); cv.className="parade-cv"; lane.appendChild(cv); }
+ var dpr=Math.max(1,Math.min(2,window.devicePixelRatio||1));
+ var W=lane.clientWidth||window.innerWidth||800, H=lane.clientHeight||76;
+ var bw=Math.round(W*dpr), bh=Math.round(H*dpr);
+ if(cv.width!==bw||cv.height!==bh){ cv.width=bw; cv.height=bh; }
+ return {cv:cv,ctx:cv.getContext("2d"),dpr:dpr,W:W,H:H};
+}
 function spawnParadeCar(){
  var lane=document.getElementById(openOv===finale?"finale-lane":"parade-lane");
  if(!lane||(openOv!==credits&&openOv!==finale)) return;
  if(paradeIdx>=PARADE_IDS.length) paradeIdx=0; /* loop if the roll outlasts the fleet */
  var id=PARADE_IDS[paradeIdx]; paradeIdx++;
+ var rec=carRecord(id);
  var src=carSprite(id);
- if(!src) return;
+ if(!src||!rec) return;
  var dur=3.1+Math.random()*0.6;
- var img=document.createElement("img");
- img.src=src; img.alt="";
  /* v9846 Compressed Truth (scale plan §4c): parade height derives from the
     machine's REAL height — clamp(24, 62, 40 x (H/1.28)^0.55) — on one fixed
     12px ground line, with NO per-spawn size jitter (a car's size is its
     identity). Duration jitter stays. Was: random 38–48px tall, random
     11–16px bottom — every vehicle the same height, trucks smallest. */
- var _ph=44; try{ var _so=window.__spoolPhys&&window.__spoolPhys.scaleOf(carRecord(id)); if(_so&&_so.h) _ph=Math.max(24,Math.min(62,Math.round(40*Math.pow(_so.h/1.28,0.55)))); }catch(e){}
- img.style.height=_ph+"px";
- img.style.bottom="12px";
- img.style.animationDuration=dur.toFixed(2)+"s";
- img.addEventListener("animationend",function(){ img.remove(); });
- lane.appendChild(img);
+ var _ph=44; var _so=paradeScaleOf(rec); if(_so&&_so.h) _ph=Math.max(24,Math.min(62,Math.round(40*Math.pow(_so.h/1.28,0.55))));
+ var laneW=lane.clientWidth||window.innerWidth||800;
+ var wEst=_so? _ph*(_so.len/_so.h) : _ph*2.2; /* sprite aspect estimate until the art lands; entry offset only */
+ var inst={id:id,rec:rec,img:paradeImg(src),h:_ph,w:0,x:-(wEst+40),dur:dur,
+  speed:(laneW+wEst+130)/dur,laneId:lane.id,sig:null,rollFired:false,
+  flip:1,rollK:0,rollAngle:0,mph:0,wm:null,wheels:-1,ready:false};
+ if(rec.thruster){ try{ var P2=window.__spoolPhys; if(P2&&P2.sigNew) inst.sig=P2.sigNew(rec,{}); }catch(e){ inst.sig=null; } }
+ try{ var WD=window.SpoolWheels&&SpoolWheels.DATA[rec.id]; inst.wheels=WD?WD.w.length:0; }catch(e){ inst.wheels=-1; }
+ paradeCars[lane.id].push(inst);
+ paradeDbg.spawns++;
  paradeRoar(id,dur);
+}
+function paradeFrame(t){
+ paradeRaf=null;
+ if(!paradeTimer){ paradeLastT=0; return; }
+ var dt=paradeLastT? Math.max(0.001,Math.min(0.05,(t-paradeLastT)/1000)) : 1/60;
+ paradeLastT=t;
+ paradeDbg.simT+=dt; /* the parade's own clock: probes measure translation against this, not the wall */
+ if(openOv===credits||openOv===finale){
+  var laneId=openOv===finale?"finale-lane":"parade-lane";
+  var lane=document.getElementById(laneId);
+  if(lane){
+   var box=paradeCanvas(lane), ctx=box.ctx;
+   ctx.setTransform(box.dpr,0,0,box.dpr,0,0);
+   ctx.clearRect(0,0,box.W,box.H);
+   var base=box.H-12; /* the fixed 12px ground line */
+   var list=paradeCars[laneId];
+   for(var i=list.length-1;i>=0;i--){
+    var inst=list[i];
+    if(inst.x>box.W+90){ list.splice(i,1); continue; }
+    var img=inst.img;
+    if(!(img.complete&&img.naturalWidth)) continue; /* art still loading: the car holds off-screen */
+    if(!inst.ready){ inst.ready=true; inst.w=inst.h*img.naturalWidth/img.naturalHeight; }
+    inst.x+=inst.speed*dt;
+    var cx=inst.x+inst.w/2;
+    var so=paradeScaleOf(inst.rec), lenM=so?so.len:4.5;
+    var vMps=inst.speed/(inst.w/lenM); /* ground speed: px/s over this car's own px-per-metre */
+    var mph=vMps*2.23694;
+    inst.mph=mph;
+    var flip=1, rollK=0, lift=0;
+    if(inst.sig){
+     var fire=!inst.rollFired && cx>=box.W/2; /* the burst fires at mid-crossing */
+     if(fire) inst.rollFired=true;
+     try{ window.__spoolPhys.sigStep(inst.sig,{burstActive:fire,burstClean:true,burstDur:0.9,demand01:0,tach:0,v:vMps,flow:0},dt); }catch(e){}
+     var R=inst.sig.roll;
+     if(R&&(R.active||R.p>0)){ flip=R.flip; rollK=R.k; lift=rollK*rollK*(inst.h*0.95+20); inst.rollAngle=R.angle; if(R.angle>paradeDbg.rollMaxAngle) paradeDbg.rollMaxAngle=R.angle; }
+    }
+    inst.flip=flip; inst.rollK=rollK;
+    ctx.save();
+    ctx.translate(cx,base-lift);
+    if(flip!==1){ ctx.translate(0,-inst.h/2); ctx.scale(1,flip); ctx.translate(0,inst.h/2); } /* the race side view's own roll transform (v187/v9889) */
+    var ok=false;
+    try{ ok=!!(window.SpoolWheels&&SpoolWheels.drawCar(ctx,inst.rec,inst.w,inst.h,[0,0,1,1],{mph:mph,dt:dt,reduced:paradeReduced(),lane:"parade:"+laneId},img.naturalWidth,img.naturalHeight,img)); }catch(e){ paradeDbg.errors++; }
+    if(ok){
+     paradeDbg.drawn++;
+     if(inst.wheels>0){ var wm=window.__wheelMotion; inst.wm=(wm&&wm.car===inst.id)?{car:wm.car,discs:wm.discs,wheels:(wm.wheels||[]).map(function(w){return {i:w.i,om:w.om,th:w.th,stage:w.stage,vs:w.vs,v:w.v,rm:w.rm};})}:inst.wm; }
+    } else { ctx.drawImage(img,-inst.w/2,-inst.h,inst.w,inst.h); paradeDbg.errors++; }
+    ctx.restore();
+   }
+  }
+ }
+ paradeRaf=requestAnimationFrame(paradeFrame);
 }
 function startParade(){
  stopParade(); paradeIdx=0;
  spawnParadeCar();
  paradeTimer=setInterval(spawnParadeCar,580);
+ if(!paradeRaf){ paradeLastT=0; paradeRaf=requestAnimationFrame(paradeFrame); }
 }
 function stopParade(){
  if(paradeTimer){ clearInterval(paradeTimer); paradeTimer=null; }
+ if(paradeRaf){ cancelAnimationFrame(paradeRaf); paradeRaf=null; }
+ paradeCars={"parade-lane":[],"finale-lane":[]};
  ["parade-lane","finale-lane"].forEach(function(id){ var lane=document.getElementById(id); if(lane) lane.innerHTML=""; });
 }
 /* ---- STRIP ENGINE BED (owner Dec 18, 2026 01:32 MST — "maybe
@@ -632,5 +731,5 @@ var danceExit=document.getElementById("dance-exit");
 if(danceExit) danceExit.addEventListener("click",function(e){ e.stopPropagation(); backToFinale(); });
 dance.addEventListener("click",function(){ if(openOv===dance) backToFinale(); });
 
-window.__spoolPack={version:9837,showEnding:showEnding,showCredits:showCredits,showHowto:showHowto,showFinale:showFinale,showDance:showDance,finishCredits:finishCredits,close:goHub,open:function(){ return openOv?openOv.id:null; },parade:function(){ return {idx:paradeIdx,running:!!paradeTimer,ids:PARADE_IDS.length}; },roar:function(){ var S=window.__spoolSfx; return {ready:!!(S&&S.paradeRoar),muted:S?S.state().muted:null,ctxState:S?S.state().ctxState:null}; },bed:function(){ var S=window.__spoolSfx; return S&&S.stripBedState?S.stripBedState():{on:false}; },track:function(){ return {playing:!!TRK.ctx}; },finale:function(){ var b=el("fin-bubble"); return {open:openOv===finale,bubble:!!(b&&b.classList.contains("on"))}; }};
+window.__spoolPack={version:9837,showEnding:showEnding,showCredits:showCredits,showHowto:showHowto,showFinale:showFinale,showDance:showDance,finishCredits:finishCredits,close:goHub,open:function(){ return openOv?openOv.id:null; },parade:function(){ var act=[]; ["parade-lane","finale-lane"].forEach(function(L){ paradeCars[L].forEach(function(c){ act.push({id:c.id,lane:L,x:Math.round(c.x),w:Math.round(c.w),mph:+c.mph.toFixed(1),flip:+c.flip.toFixed(3),rollK:+c.rollK.toFixed(3),rollAngle:+c.rollAngle.toFixed(3),wheels:c.wheels,wm:c.wm}); }); }); var unres=[]; for(var i=0;i<PARADE_IDS.length;i++){ if(!carRecord(PARADE_IDS[i])) unres.push(PARADE_IDS[i]); } return {idx:paradeIdx,running:!!paradeTimer,ids:PARADE_IDS.length,unresolved:unres,active:act,dbg:{spawns:paradeDbg.spawns,drawn:paradeDbg.drawn,errors:paradeDbg.errors,rollMaxAngle:+paradeDbg.rollMaxAngle.toFixed(3),simT:+paradeDbg.simT.toFixed(2)}}; },roar:function(){ var S=window.__spoolSfx; return {ready:!!(S&&S.paradeRoar),muted:S?S.state().muted:null,ctxState:S?S.state().ctxState:null}; },bed:function(){ var S=window.__spoolSfx; return S&&S.stripBedState?S.stripBedState():{on:false}; },track:function(){ return {playing:!!TRK.ctx}; },finale:function(){ var b=el("fin-bubble"); return {open:openOv===finale,bubble:!!(b&&b.classList.contains("on"))}; }};
 })();
