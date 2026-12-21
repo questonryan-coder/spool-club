@@ -125,3 +125,18 @@ still one-cause — until Mechanical Truth ③ lands the state that makes
 bog/limiter/spin attributable, a loss the light didn't decide gets no
 named cause in the headline (the slip's cost list remains the only
 diagnosis), and that is a deliberate honesty limit, not an oversight.
+
+## Ship log
+
+- Build commit **b41fbfc9** on v9845-characters, pushed to both
+  origin/master and origin/v9845-characters (both at b41fbfc9; the
+  second also repairs that branch's lag at v9884).
+- **Live byte-verified** after ~3 min of Pages lag (the check first
+  chased the apex domain's 301 to www — the verify host is
+  www.spoolclubcars.com): index.html md5 8dfafad5…, sw.js f160174f…,
+  diag/test-v9837.js 59945f62… — **3/3 match** with the shipped tree.
+  Live sw.js carries CACHE `spoolclub-v9886`; live index.html carries
+  the new verdict wording.
+- Gates at ship: diag 669/669 · verdict probe 5/5 · wheel 14/14 ·
+  object 18/18 · K 30/30 · body 20/20 · survival identical to the
+  v9885 baseline.
