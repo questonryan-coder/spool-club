@@ -4,7 +4,7 @@
 
 **Diag:** `diag/test-v9837.js`: **742/759 — the fail set is byte-identical to the v9892/v9893 baseline** (9 `probe:` environment verdicts + 8 assertions encoding owner-ordered v9892 changes). Two cache-bust assertions (v9847 racefs, v9848 device) initially failed because this pass legitimately changed those two files; their pins advanced to `?v=9894` with the files, restoring 742. No new real fails.
 
-**Live verify:** (filled at ship time — see the ship log at the bottom.)
+**Live verify:** commits b3198529 (code) + eccde810 (report) pushed to BOTH branches (origin/v9845-characters + origin/master at eccde810); GitHub Pages build for eccde810 reported `built`. Live byte-verification via curl against www.spoolclubcars.com: **md5 MATCH 3/3 — index.html (b6eeb890…), sw.js (f0755122…), arcade-pack.js (04846389…)**; live sw.js serves CACHE `spoolclub-v9894`. Visual proof was captured from the local worktree build (the same bytes, md5-identical to live) via the probe rig, per the house pattern.
 
 ## The build
 
@@ -58,4 +58,8 @@ The asterisk: the decision's loudest signal (the pop) shares the standard 0.95 s
 
 ## Ship log
 
-(filled at ship time)
+- Code commit **b3198529**, report commit **eccde810**, both pushed to `origin/v9845-characters` and `origin/master` (both at eccde810).
+- Pages build for eccde810: `built` (checked via the Pages builds API after ~7 min in `building`).
+- Live md5 (www.spoolclubcars.com): index.html **b6eeb8906bb919a7bd15e2e7b8fa0b2e MATCH** · sw.js **f07551229bdb9c7afe5e60bb5596de38 MATCH** · arcade-pack.js **04846389636f7bfd6cd574c342782d1c MATCH** — 3/3.
+- Live sw.js CACHE: `spoolclub-v9894`.
+- Diag at ship: 742/759, baseline-identical fail set.
