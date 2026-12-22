@@ -1,0 +1,42 @@
+{
+ "tag": "ship-stackrig",
+ "pick": "stackrig",
+ "rival": "nitroqueen",
+ "top": 120,
+ "shots": {
+  "staging": {
+   "phase": "burnout",
+   "mph": 0,
+   "gear": 0,
+   "pick": "stackrig"
+  },
+  "launch": {
+   "phase": "racing",
+   "mph": 6,
+   "gear": 0,
+   "pick": "stackrig",
+   "exh": 0.906
+  },
+  "shift": {
+   "phase": "racing",
+   "mph": 35,
+   "gear": 2,
+   "pick": "stackrig",
+   "exh": 0.589
+  },
+  "check": {
+   "phase": "racing",
+   "mph": 48,
+   "gear": 3,
+   "pick": "stackrig",
+   "exh": 0.43
+  }
+ },
+ "errors": [],
+ "got": {
+  "staging": true,
+  "launch": true,
+  "shift": true,
+  "check": true
+ }
+}

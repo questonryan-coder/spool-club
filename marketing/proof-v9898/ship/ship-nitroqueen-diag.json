@@ -1,0 +1,42 @@
+{
+ "tag": "ship-nitroqueen",
+ "pick": "nitroqueen",
+ "rival": "stackrig",
+ "top": 150,
+ "shots": {
+  "staging": {
+   "phase": "burnout",
+   "mph": 0,
+   "gear": 0,
+   "pick": "nitroqueen"
+  },
+  "launch": {
+   "phase": "racing",
+   "mph": 6,
+   "gear": 0,
+   "pick": "nitroqueen",
+   "exh": 1.282
+  },
+  "check": {
+   "phase": "racing",
+   "mph": 51,
+   "gear": 0,
+   "pick": "nitroqueen",
+   "exh": 0.299
+  },
+  "topend": {
+   "phase": "racing",
+   "mph": 157,
+   "gear": 0,
+   "pick": "nitroqueen",
+   "exh": 0.442
+  }
+ },
+ "errors": [],
+ "got": {
+  "staging": true,
+  "launch": true,
+  "check": true,
+  "top": true
+ }
+}

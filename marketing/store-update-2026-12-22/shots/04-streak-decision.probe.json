@@ -1,0 +1,79 @@
+{
+ "scenario": "A",
+ "startedAt": "2026-12-22T12:50:33.079Z",
+ "errors": [],
+ "decision": {
+  "combo": {
+   "phase": "racing",
+   "gear": 2,
+   "shifts": 6,
+   "pct": 51,
+   "zone": [
+    62.599999999999994,
+    81.8
+   ],
+   "streak": 2,
+   "aligned": false,
+   "pot": 2,
+   "bank": 0,
+   "prem": false,
+   "dec": true,
+   "lost": 0,
+   "runit": {
+    "pot": 0,
+    "streak": 0,
+    "mul": 1,
+    "riding": false
+   }
+  },
+  "bar": {
+   "inline": "flex",
+   "inlinePrio": "important",
+   "computed": "flex",
+   "h": 54,
+   "w": 820,
+   "x": 550,
+   "y": 742,
+   "bankTxt": "▲ BANK IT · +2 SAFE"
+  },
+  "fs": true
+ },
+ "afterBankClick": {
+  "clicked": true,
+  "combo": {
+   "phase": "racing",
+   "gear": 2,
+   "shifts": 6,
+   "pct": 73,
+   "zone": [
+    62.599999999999994,
+    81.8
+   ],
+   "streak": 2,
+   "aligned": false,
+   "pot": 0,
+   "bank": 2,
+   "prem": false,
+   "dec": false,
+   "lost": 0,
+   "runit": {
+    "pot": 0,
+    "streak": 0,
+    "mul": 1,
+    "riding": false
+   }
+  },
+  "bar": {
+   "inline": "none",
+   "inlinePrio": "important",
+   "computed": "none",
+   "h": 0,
+   "w": 0,
+   "x": 0,
+   "y": 0,
+   "bankTxt": "▲ BANK IT · +2 SAFE"
+  }
+ },
+ "verdict": "PASS: bar painted (computed flex, real rect) in popout and BANK IT click banked the pot",
+ "finishedAt": "2026-12-22T12:50:59.989Z"
+}

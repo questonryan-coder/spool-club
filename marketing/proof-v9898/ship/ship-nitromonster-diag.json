@@ -1,0 +1,42 @@
+{
+ "tag": "ship-nitromonster",
+ "pick": "nitromonster",
+ "rival": "stackrig",
+ "top": 150,
+ "shots": {
+  "staging": {
+   "phase": "burnout",
+   "mph": 0,
+   "gear": 0,
+   "pick": "nitromonster"
+  },
+  "launch": {
+   "phase": "racing",
+   "mph": 4,
+   "gear": 0,
+   "pick": "nitromonster"
+  },
+  "check": {
+   "phase": "racing",
+   "mph": 63,
+   "gear": 0,
+   "pick": "nitromonster"
+  },
+  "topend": {
+   "phase": "racing",
+   "mph": 151,
+   "gear": 0,
+   "pick": "nitromonster"
+  }
+ },
+ "errors": [],
+ "woke_launch": true,
+ "woke_check": true,
+ "woke_topend": true,
+ "got": {
+  "staging": true,
+  "launch": true,
+  "check": true,
+  "top": true
+ }
+}

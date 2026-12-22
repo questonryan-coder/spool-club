@@ -1,0 +1,50 @@
+{
+ "tag": "ship2-chromerig",
+ "pick": "chromerig",
+ "rival": "nitroqueen",
+ "top": 120,
+ "shots": {
+  "staging": {
+   "phase": "burnout",
+   "mph": 0,
+   "gear": 0,
+   "pick": "chromerig"
+  },
+  "launch": {
+   "phase": "racing",
+   "mph": 4,
+   "gear": 0,
+   "pick": "chromerig"
+  },
+  "shift": {
+   "phase": "racing",
+   "mph": 38,
+   "gear": 2,
+   "pick": "chromerig"
+  },
+  "check": {
+   "phase": "racing",
+   "mph": 58,
+   "gear": 3,
+   "pick": "chromerig"
+  },
+  "topend": {
+   "phase": "racing",
+   "mph": 120,
+   "gear": 5,
+   "pick": "chromerig"
+  }
+ },
+ "errors": [],
+ "woke_launch": true,
+ "woke_shift": true,
+ "woke_check": true,
+ "woke_topend": true,
+ "got": {
+  "staging": true,
+  "launch": true,
+  "shift": true,
+  "check": true,
+  "top": true
+ }
+}

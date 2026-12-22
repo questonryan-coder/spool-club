@@ -1,0 +1,50 @@
+{
+ "tag": "ship3-chromerig",
+ "pick": "chromerig",
+ "rival": "stackrig",
+ "top": 100,
+ "shots": {
+  "staging": {
+   "phase": "burnout",
+   "mph": 0,
+   "gear": 0,
+   "pick": "chromerig"
+  },
+  "launch": {
+   "phase": "racing",
+   "mph": 6,
+   "gear": 0,
+   "pick": "chromerig",
+   "exh": 0.922
+  },
+  "shift": {
+   "phase": "racing",
+   "mph": 37,
+   "gear": 2,
+   "pick": "chromerig",
+   "exh": 0.69
+  },
+  "check": {
+   "phase": "racing",
+   "mph": 48,
+   "gear": 2,
+   "pick": "chromerig",
+   "exh": 0.462
+  },
+  "topend": {
+   "phase": "racing",
+   "mph": 101,
+   "gear": 5,
+   "pick": "chromerig",
+   "exh": 0.448
+  }
+ },
+ "errors": [],
+ "got": {
+  "staging": true,
+  "launch": true,
+  "shift": true,
+  "check": true,
+  "top": true
+ }
+}
