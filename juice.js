@@ -76,7 +76,7 @@ var Juice={
      }
      if(!env.racing&&env.px<2){S.lead=0;S.finDone=false;} if(env.dist&&env.px>=env.dist&&!S.finDone){S.finDone=true;Juice.callout("finish");}
      Juice.beats(g,W,H,tsec,env.phase||"",env.mph||0,env.px||0,env.dist||0,lowFx,env);
-     Juice.foreground(g,W,H,env.px||0,env.youBase||H,lowFx);
+     if(S._fgT!==tsec){S._fgT=tsec;Juice.foreground(g,W,H,env.px||0,env.youBase||H,lowFx);} /* v9895: the scene's plane() call normally beats this to the frame token (posts behind the cars); this fallback keeps the plane alive on any surface that never calls plane() */
      Juice.drawCutin(g,W,H,tsec); Juice.drawComic(g,W,H,tsec,axles,lowFx);
    }
    /* 1-frame white flash */
@@ -215,6 +215,17 @@ var Juice={
    S.cutWho=h;
    S.cutLine=kind==="perfect"?"PERFECT SHIFT!":kind==="lead-you"?"YOU TAKE THE LEAD!":
              kind==="lead-riv"?"RIVAL PULLS AHEAD!":"EAT MY BOOST!";
+ },
+ /* v9895 (owner phone audit Dec 21): the guardrail posts used to paint
+    inside Juice.draw — which the scene calls AFTER both cars — so a
+    post crossed the silver car's cabin mid-race. The scene now calls
+    plane() BEFORE the cars; a per-frame token (the frame's tsec) makes
+    the two call sites exclusive: whichever runs first in a frame draws
+    the plane, the other stands down. One plane per frame, unchanged
+    art, correct depth. */
+ plane:function(g,W,H,tsec,px,youBase,lowFx){
+   if(S._fgT===tsec)return; S._fgT=tsec;
+   Juice.foreground(g,W,H,px,youBase,lowFx);
  },
  /* v9021 foreground plane 1.4x track speed (track=13, fg=18.2):
     guardrail posts in the bottom strip only, below near lane,
