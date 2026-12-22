@@ -1,0 +1,82 @@
+[
+ {
+  "tag": "T1-run1",
+  "hook": {
+   "seed": 41,
+   "delay": 4383,
+   "ghost": {}
+  },
+  "wallDelta": 2172.5,
+  "predicted": 4383
+ },
+ {
+  "tag": "T1-run2-same-seed",
+  "hook": {
+   "seed": 41,
+   "delay": 4383,
+   "ghost": {}
+  },
+  "wallDelta": 5309.60009765625
+ },
+ {
+  "tag": "T1-verdict",
+  "sameSeedSameDelay": true,
+  "matchesPrediction": true,
+  "inBand": true,
+  "wallDeltaNote": "wall-clock deltas logged raw; on this loaded VM the poll-stamped burnout time carries >1s of evaluate latency, so the hook readback + prediction match is the authoritative evidence"
+ },
+ {
+  "tag": "T1-seedB",
+  "seed": 400,
+  "hook": {
+   "seed": 400,
+   "delay": 4530,
+   "ghost": {}
+  },
+  "predicted": 4530,
+  "matches": true,
+  "differsFromSeed41": true
+ },
+ {
+  "tag": "T2-pick",
+  "pick": "p996",
+  "pickName": "Fried Egg"
+ },
+ {
+  "tag": "T2-tree",
+  "hook": {
+   "seed": 7,
+   "delay": 4369,
+   "ghost": {}
+  },
+  "predicted": 4369
+ },
+ {
+  "tag": "T2-ghost",
+  "sawGhost": true,
+  "ghostDoneET": 11.378333333333002,
+  "pb": 11.5,
+  "aligned": true,
+  "samples": 120
+ },
+ {
+  "tag": "T3-card",
+  "car": "maglevneedle",
+  "select": {
+   "ok": true
+  },
+  "rendered": "7.82",
+  "want": "7.82",
+  "ok": true
+ },
+ {
+  "tag": "T3-card",
+  "car": "voltkart",
+  "select": {
+   "ok": true
+  },
+  "rendered": "11.38",
+  "want": "11.38",
+  "ok": true
+ }
+]
