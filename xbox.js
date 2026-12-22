@@ -69,7 +69,7 @@ var ACH=[
  {id:"ten-machines",icon:"🏁",name:"Collector",desc:"Own 10 machines",test:function(s){return s.machines>=10;}},
  {id:"fifty-machines",icon:"👑",name:"Garage Royalty",desc:"Own 50 machines",test:function(s){return s.machines>=50;}},
  {id:"top-fuel",icon:"🔥",name:"Nitro Blood",desc:"Unlock a Top Fuel dragster",test:function(s){return s.hasTopFuel;}},
- {id:"jesko",icon:"⚡",name:"King's Keys",desc:"Own the Jesko Absolut V4-E",test:function(s){return s.hasJesko;}},
+ {id:"jesko",icon:"⚡",name:"King's Keys",desc:"Own the Goldchaser V4-E",test:function(s){return s.hasJesko;}},
  {id:"perfect-streak",icon:"✨",name:"Perfect Streak",desc:"3 perfect shifts in a day",test:function(s){return s.perfectDay>=3;}},
  {id:"streak-7",icon:"📅",name:"Daily Driver",desc:"7-day play streak",test:function(s){return s.streak>=7;}},
  {id:"sub-8",icon:"🚀",name:"Seven-Second Club",desc:"Quarter mile under 8.00s",test:function(s){return s.bestEt>0&&s.bestEt<8;}},
