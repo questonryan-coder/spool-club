@@ -480,6 +480,21 @@ function factors(st){
  var nos=(st.nosFlow==null?(st.nitro?0.8:0):_c01(st.nosFlow));
  var topEnd=_sm01(70,190,mph);
  var exhaust=0.16+0.34*rpm+0.18*throttle+1.30*launchPulse+0.50*cleanShift+0.85*missShift*sev+1.25*nos+0.30*topEnd;
+ /* v9902 CRUISE FLOOR (owner board verdict, executed in the finish pass):
+    under power at speed the exhaust factor never falls below a small
+    floor that rises with the top-end band — between events the raw sum
+    could sag toward ~0.33 and the renderer's flicker then caught empty
+    instants at cruise (the single-speed Queen at 172 mph, the Monster
+    at 156; measured live in the finish pass: the Queen's rpm factor is
+    0 for the whole run — a one-gear car has no band to sweep — so her
+    cruise rested on throttle + top-end alone, 0.33-0.49 across the run).
+    The floor (0.36 rising to 0.46 at the top band) sits far under the
+    launch/nitrous values and everything above it is still the factor
+    sum. Parked law is untouched: below 60 mph there is no floor at all,
+    and _flameK's staging gate still returns 0 at the line. A car on the
+    brakes (st.brake — the coast) gets no floor either: the floor is a
+    cruise value, never a constant loop. */
+ if(mph>=60&&!st.brake) exhaust=Math.max(exhaust,0.36+0.10*topEnd);
  var smoke=Math.min(1.6,(spinExcess*(0.35+0.75*load)+wrinkle*0.35+legacySlip*0.30)*heatSmoke*(0.45+0.55*Math.max(launchPulse,Math.min(1,mph/60))));
  var dry=1-(st.surfaceWet==null?0.72:_c01(st.surfaceWet));
  var dust=Math.min(1,_sm01(25,150,mph)*(0.25+0.75*spinExcess)*dry+legacySlip*0.25*dry);
