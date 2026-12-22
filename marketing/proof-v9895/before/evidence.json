@@ -1,0 +1,484 @@
+[
+ {
+  "tag": "staging-idle-landscape",
+  "bulbs": {
+   "s1": false,
+   "s2": false,
+   "a1": false,
+   "a2": false,
+   "a3": false,
+   "grn": false,
+   "red": false
+  }
+ },
+ {
+  "tag": "staging-poll-landscape",
+  "shiftCueAtStaging": [
+   {
+    "phase": "tree3",
+    "opacity": 0.998761,
+    "text": "SHIFT!"
+   },
+   {
+    "phase": "tree3",
+    "opacity": 1,
+    "text": "SHIFT!"
+   },
+   {
+    "phase": "tree3",
+    "opacity": 1,
+    "text": "SHIFT!"
+   },
+   {
+    "phase": "tree3",
+    "opacity": 1,
+    "text": "SHIFT!"
+   },
+   {
+    "phase": "greenwait",
+    "opacity": 1,
+    "text": "SHIFT!"
+   }
+  ],
+  "pops": [
+   {
+    "phase": "tree1",
+    "text": "🔥 COLD",
+    "x": 144,
+    "y": 60,
+    "w": 334,
+    "h": 48,
+    "vw": 915
+   },
+   {
+    "phase": "tree1",
+    "text": "COLD",
+    "x": 39,
+    "y": 45,
+    "w": 543,
+    "h": 78,
+    "vw": 915
+   },
+   {
+    "phase": "tree1",
+    "text": "COLD",
+    "x": 74,
+    "y": 50,
+    "w": 474,
+    "h": 68,
+    "vw": 915
+   }
+  ],
+  "phases": [
+   "idle",
+   "burnout",
+   "tree1",
+   "tree2",
+   "tree3",
+   "greenwait"
+  ]
+ },
+ {
+  "tag": "race-mid-shot",
+  "rivRearX": -14,
+  "rivFrontX": 125.6,
+  "youRearX": 64.4,
+  "W": 625,
+  "mph": 105
+ },
+ {
+  "tag": "race-rival-edge-landscape",
+  "minRivRearX": -14,
+  "W": 625,
+  "at": {
+   "rivRearX": -14,
+   "rivFrontX": 125.6,
+   "youRearX": 64.4,
+   "W": 625,
+   "mph": 91
+  }
+ },
+ {
+  "tag": "result-landscape",
+  "msg": {
+   "x": 68,
+   "y": 12,
+   "w": 780,
+   "h": 284,
+   "right": 848,
+   "bottom": 296,
+   "display": "block",
+   "opacity": "1",
+   "text": "YOU WIN by 1.85s (21.8 car lengths) over the Cockpit. +6 coi"
+  },
+  "slip": {
+   "x": 79,
+   "y": 250,
+   "w": 758,
+   "h": 647,
+   "right": 837,
+   "bottom": 898,
+   "display": "block",
+   "opacity": "1",
+   "text": "· TIMESLIP · 1/4 MILEYOUZero LagRIVALCockpitR/T1.339s0.506s6"
+  },
+  "cont": {
+   "x": 235,
+   "y": 266,
+   "w": 446,
+   "h": 33,
+   "right": 680,
+   "bottom": 298,
+   "display": "block",
+   "opacity": "1",
+   "text": "CONTINUE? 12 · SHIFT = REMATCH"
+  },
+  "p2": {
+   "x": 39,
+   "y": 264,
+   "w": 161,
+   "h": 44,
+   "right": 200,
+   "bottom": 308,
+   "display": "block",
+   "opacity": "1",
+   "text": "#p2join-card{position:fixed;right:10px;bottom:10px;z-index:1"
+  }
+ },
+ {
+  "tag": "idle-after-race-landscape",
+  "bulbs": {
+   "s1": false,
+   "s2": false,
+   "a1": false,
+   "a2": false,
+   "a3": false,
+   "grn": true,
+   "red": false
+  }
+ },
+ {
+  "tag": "staging-idle-portrait",
+  "bulbs": {
+   "s1": false,
+   "s2": false,
+   "a1": false,
+   "a2": false,
+   "a3": false,
+   "grn": false,
+   "red": false
+  }
+ },
+ {
+  "tag": "staging-poll-portrait",
+  "shiftCueAtStaging": [
+   {
+    "phase": "tree1",
+    "opacity": 0.381901,
+    "text": "SHIFT!"
+   },
+   {
+    "phase": "tree1",
+    "opacity": 0.947265,
+    "text": "SHIFT!"
+   },
+   {
+    "phase": "tree1",
+    "opacity": 0.998752,
+    "text": "SHIFT!"
+   },
+   {
+    "phase": "tree1",
+    "opacity": 1,
+    "text": "SHIFT!"
+   },
+   {
+    "phase": "tree1",
+    "opacity": 1,
+    "text": "SHIFT!"
+   },
+   {
+    "phase": "tree1",
+    "opacity": 1,
+    "text": "SHIFT!"
+   },
+   {
+    "phase": "tree2",
+    "opacity": 0.778079,
+    "text": "SHIFT!"
+   },
+   {
+    "phase": "tree2",
+    "opacity": 0.94665,
+    "text": "SHIFT!"
+   },
+   {
+    "phase": "tree2",
+    "opacity": 1,
+    "text": "SHIFT!"
+   },
+   {
+    "phase": "tree2",
+    "opacity": 1,
+    "text": "SHIFT!"
+   },
+   {
+    "phase": "tree2",
+    "opacity": 1,
+    "text": "SHIFT!"
+   },
+   {
+    "phase": "tree2",
+    "opacity": 1,
+    "text": "SHIFT!"
+   },
+   {
+    "phase": "tree2",
+    "opacity": 0.619062,
+    "text": "SHIFT!"
+   },
+   {
+    "phase": "tree2",
+    "opacity": 0.0529121,
+    "text": "SHIFT!"
+   }
+  ],
+  "pops": [
+   {
+    "phase": "tree1",
+    "text": "COLD",
+    "x": 69,
+    "y": 206,
+    "w": 147,
+    "h": 41,
+    "vw": 412
+   },
+   {
+    "phase": "tree1",
+    "text": "COLD",
+    "x": 49,
+    "y": 201,
+    "w": 185,
+    "h": 51,
+    "vw": 412
+   },
+   {
+    "phase": "tree1",
+    "text": "COLD",
+    "x": 37,
+    "y": 197,
+    "w": 210,
+    "h": 58,
+    "vw": 412
+   },
+   {
+    "phase": "tree1",
+    "text": "COLD",
+    "x": 25,
+    "y": 194,
+    "w": 234,
+    "h": 65,
+    "vw": 412
+   },
+   {
+    "phase": "tree1",
+    "text": "COLD",
+    "x": 23,
+    "y": 194,
+    "w": 238,
+    "h": 66,
+    "vw": 412
+   },
+   {
+    "phase": "tree1",
+    "text": "COLD",
+    "x": 29,
+    "y": 195,
+    "w": 226,
+    "h": 62,
+    "vw": 412
+   },
+   {
+    "phase": "tree1",
+    "text": "COLD",
+    "x": 37,
+    "y": 197,
+    "w": 210,
+    "h": 58,
+    "vw": 412
+   }
+  ],
+  "phases": [
+   "idle",
+   "burnout",
+   "tree1",
+   "tree2",
+   "tree3",
+   "greenwait"
+  ]
+ },
+ {
+  "tag": "race-mid-shot",
+  "rivRearX": 129.8,
+  "rivFrontX": 319.9,
+  "youRearX": -14,
+  "W": 430,
+  "mph": 105
+ },
+ {
+  "tag": "race-rival-edge-portrait",
+  "minRivRearX": 22.9,
+  "W": 430,
+  "at": {
+   "rivRearX": 22.9,
+   "rivFrontX": 213.1,
+   "youRearX": 8,
+   "W": 430,
+   "mph": 0
+  }
+ },
+ {
+  "tag": "result-portrait",
+  "logo": {
+   "w": 65,
+   "h": 34,
+   "naturalW": 2944,
+   "naturalH": 1520,
+   "opacity": "1",
+   "filter": "none"
+  },
+  "msg": {
+   "x": 12,
+   "y": 12,
+   "w": 387,
+   "h": 773,
+   "right": 400,
+   "bottom": 785,
+   "display": "block",
+   "opacity": "1",
+   "text": "OUTRUN. The Gearjumper takes it by 0.42s (6.0 car lengths). "
+  },
+  "msgInfo": {
+   "scrollH": 1093,
+   "clientH": 771,
+   "csBg": "rgba(6, 9, 16, 0.88)"
+  },
+  "slip": {
+   "x": 23,
+   "y": 400,
+   "w": 365,
+   "h": 629,
+   "right": 389,
+   "bottom": 1029,
+   "display": "block",
+   "opacity": "1",
+   "text": "· TIMESLIP · 1/4 MILEYOUZero LagRIVALGearjumperR/T1.301s0.71"
+  },
+  "cont": {
+   "x": 103,
+   "y": 737,
+   "w": 206,
+   "h": 50,
+   "right": 309,
+   "bottom": 787,
+   "display": "block",
+   "opacity": "1",
+   "text": "CONTINUE? 12 · SHIFT = REMATCH"
+  },
+  "p2": {
+   "x": 8,
+   "y": 777,
+   "w": 145,
+   "h": 42,
+   "right": 153,
+   "bottom": 819,
+   "display": "block",
+   "opacity": "1",
+   "text": "#p2join-card{position:fixed;right:10px;bottom:10px;z-index:1"
+  }
+ },
+ {
+  "tag": "result-portrait-scrolled"
+ },
+ {
+  "tag": "hub-tutorial",
+  "tut": null,
+  "tutInner": {
+   "cardW": 0,
+   "cardX": 0,
+   "vw": 412,
+   "docScrollW": 412,
+   "innerScrollW": 0,
+   "innerClientW": 0,
+   "cardScrollW": 0,
+   "cardClientW": 0
+  }
+ },
+ {
+  "tag": "hub-xbbar",
+  "xbBar": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "right": 0,
+   "bottom": 0
+  },
+  "btns": [
+   {
+    "id": "xb-tv-btn",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   {
+    "id": "xb-big-btn",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   {
+    "id": "xb-ach-btn",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 0,
+    "bottom": 0
+   }
+  ],
+  "pagerText": null
+ },
+ {
+  "tag": "hub-queston-pill",
+  "scrolled": true,
+  "found": true,
+  "btn": {
+   "x": 103,
+   "y": -105,
+   "w": 91,
+   "h": 21,
+   "right": 194,
+   "bottom": -84
+  },
+  "pill": {
+   "x": 8,
+   "y": 767,
+   "w": 186,
+   "h": 52,
+   "right": 194,
+   "bottom": 819
+  },
+  "overlap": {
+   "ox": 91,
+   "oy": 0,
+   "area": 0
+  }
+ }
+]
