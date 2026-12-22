@@ -255,6 +255,7 @@ var howto=mk("spool-howto",
  '</div>'+
  '<div class="how-rules">'+
  '<div>✨ <b>PERFECT SHIFTS:</b> shift inside the green zone on the tach. Chain PERFECTs for a combo — a miss breaks it.</div>'+
+ '<div>🚦 <b>THE WAIT:</b> the wait for green is set by the race itself — the same wait for you and for your ghost, every time that race runs.</div>'+
  '<div>🏁 <b>FINAL GEAR:</b> hold <b>NITROUS</b> through the stripe to take the win. A tap won\u2019t do it — hold it.</div>'+
  '<div>🛸 <b>THE COMBO:</b> when the Orbital Flyby streaks across mid-race, press <b>SHIFT + NITROUS at the same time</b> to catch the chord.</div>'+
  '<div>👑 <b>THE BRACKET:</b> beat Mia, then Dex, then <b>Boss Ricky</b> in the Crew Bracket to take the crown — and the pot.</div>'+
