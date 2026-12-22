@@ -1,0 +1,50 @@
+{
+ "errors": [
+  "console: WebSocket connection to 'wss://ecnawhabavqcajxfrjkd.supabase.co/realtime/v1/websocket?apikey=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjbmF3aGFiYXZxY2",
+  "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+  "console: WebSocket connection to 'wss://ecnawhabavqcajxfrjkd.supabase.co/realtime/v1/websocket?apikey=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjbmF3aGFiYXZxY2",
+  "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+  "console: WebSocket connection to 'wss://ecnawhabavqcajxfrjkd.supabase.co/realtime/v1/websocket?apikey=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjbmF3aGFiYXZxY2",
+  "console: WebSocket connection to 'wss://ecnawhabavqcajxfrjkd.supabase.co/realtime/v1/websocket?apikey=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjbmF3aGFiYXZxY2",
+  "console: WebSocket connection to 'wss://ecnawhabavqcajxfrjkd.supabase.co/realtime/v1/websocket?apikey=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjbmF3aGFiYXZxY2",
+  "console: WebSocket connection to 'wss://ecnawhabavqcajxfrjkd.supabase.co/realtime/v1/websocket?apikey=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjbmF3aGFiYXZxY2",
+  "console: WebSocket connection to 'wss://ecnawhabavqcajxfrjkd.supabase.co/realtime/v1/websocket?apikey=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjbmF3aGFiYXZxY2",
+  "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+  "console: WebSocket connection to 'wss://ecnawhabavqcajxfrjkd.supabase.co/realtime/v1/websocket?apikey=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjbmF3aGFiYXZxY2",
+  "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+  "console: WebSocket connection to 'wss://ecnawhabavqcajxfrjkd.supabase.co/realtime/v1/websocket?apikey=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjbmF3aGFiYXZxY2",
+  "console: WebSocket connection to 'wss://ecnawhabavqcajxfrjkd.supabase.co/realtime/v1/websocket?apikey=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjbmF3aGFiYXZxY2",
+  "console: WebSocket connection to 'wss://ecnawhabavqcajxfrjkd.supabase.co/realtime/v1/websocket?apikey=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjbmF3aGFiYXZxY2",
+  "console: WebSocket connection to 'wss://ecnawhabavqcajxfrjkd.supabase.co/realtime/v1/websocket?apikey=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjbmF3aGFiYXZxY2",
+  "console: WebSocket connection to 'wss://ecnawhabavqcajxfrjkd.supabase.co/realtime/v1/websocket?apikey=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjbmF3aGFiYXZxY2"
+ ],
+ "steps": {
+  "enter": {
+   "reached": true,
+   "ms": 55
+  },
+  "drop": {
+   "before": "{\"garage\":0,\"coins\":\"0\"}",
+   "state1": "{\"bCollect\":{\"vis\":true,\"top\":878,\"h\":52,\"disabled\":false},\"dropSecHidden\":false,\"wsok\":true}",
+   "state2": "{\"bCollect\":{\"vis\":true,\"top\":682,\"h\":52}}",
+   "after": "{\"garage\":0,\"coins\":\"0\"}",
+   "clicked": true
+  },
+  "raceScreen": "{\"canvas\":true,\"cw\":1280,\"ch\":630,\"phase\":\"tree1\",\"pick\":\"f488\"}",
+  "seedCount": 92,
+  "reentryBootMs": 11736,
+  "reentry": {
+   "reached": true,
+   "ms": 87
+  },
+  "garage1": "{\"imgs\":92,\"cards\":0,\"pagerBtns\":[],\"htmlLen\":95962}",
+  "garageScrollSteps": 1,
+  "garageUniqueImgs": 92,
+  "phoneEnter": {
+   "reached": true,
+   "ms": 62
+  },
+  "attract": "{\"attractEl\":true,\"vis\":true,\"canvases\":4}",
+  "join": "{\"text\":\"PLAYER 2 · FULL CLIENT The whole club on your phone — garage, live race, Prize Counter and records — locked to Lane 2. The host screen stays in charge of the race. YOU ARE LANE 2 DEVICE SAVE · DMXZ12O\"}"
+ }
+}
