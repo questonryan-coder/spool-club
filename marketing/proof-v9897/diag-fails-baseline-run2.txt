@@ -1,0 +1,14 @@
+FAIL v9880 TREE: light carries readability (halo + white-hot core + ground spill keyed to lit state — brightness IS the bulb state)
+FAIL portrait staging pops yield to tree
+FAIL space captions fitted via fitLine
+FAIL v9856 CONES: juice foreground cone got the same fidelity (base plate, collar station) at its capped near-plane height
+FAIL v9858 CONE FACTS (juice): the foreground port carries the same profile, both bands and both rims at its capped 40px
+FAIL v9861 MARKER BOARDS: reflective wall boards at 330/660/1000 ft (100.58/201.17/304.8 m), 0.9x0.6 m at far-plane scale
+FAIL all 14 PWA icons byte-equal staged femto set
+FAIL v9880 probe: TREE-2 bulb sequence follows the staging state
+FAIL v9881 probe: OBJ-TV trap scenery renders (sand in frame, placement-shortened rig)
+FAIL v9882 probe: PARKED: staging ships the untouched sprite (no discs at standstill)
+FAIL v9884 owner gate: tree housing catches the floodlights (halo + rim + glass lenses)
+FAIL v9884 probe: SQUAT SCALES WITH POWER: Top Fuel launch pitch >= 2.2 deg (inner layer) and >= 2.5x the mild sedan
+FAIL v9884 probe: TIRE SHAKE: amplitude opens in the slip band under power (slip>=0.2 sample with shakeAmp>0.25)
+FAIL v9887 probe: SPOKE-HARMONIC RETENTION (anti-swirl): every audit car incl. m5g90 keeps its spoke harmonic at stage 3

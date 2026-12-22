@@ -1,0 +1,64 @@
+[
+ {
+  "tag": "D-decbar",
+  "decSeen": true,
+  "endPhase": null,
+  "sample": {
+   "combo": {
+    "phase": "racing",
+    "gear": 2,
+    "shifts": 6,
+    "pct": 52,
+    "zone": [
+     62.599999999999994,
+     81.8
+    ],
+    "streak": 2,
+    "aligned": false,
+    "pot": 2,
+    "bank": 0,
+    "prem": false,
+    "dec": true,
+    "lost": 0,
+    "runit": {
+     "pot": 0,
+     "streak": 0,
+     "mul": 1,
+     "riding": false
+    }
+   },
+   "bar": {
+    "inline": "flex",
+    "computed": "flex",
+    "h": 54,
+    "w": 820,
+    "y": 742,
+    "bankTxt": "▲ BANK IT · +2 SAFE",
+    "runTxt": "▼ RUN IT · +1 / PERFECT"
+   },
+   "fs": true,
+   "fsEl": true
+  },
+  "verdict": "PASS — bar paints in popout (computed flex, h>0)"
+ },
+ {
+  "tag": "W-f488",
+  "endPhase": "done",
+  "raceFrames": 23
+ },
+ {
+  "tag": "W-snowkart",
+  "endPhase": "done",
+  "raceFrames": 24
+ },
+ {
+  "tag": "W-lightningbolt",
+  "endPhase": "foul",
+  "raceFrames": 0
+ },
+ {
+  "tag": "W-f40",
+  "endPhase": "done",
+  "raceFrames": 25
+ }
+]

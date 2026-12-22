@@ -1,0 +1,32 @@
+[
+ {
+  "tag": "C-select-snowkart-a1",
+  "pick": "snowkart",
+  "pickName": "Snow Monster Snowmobile"
+ },
+ {
+  "tag": "C-race-snowkart-a1",
+  "endPhase": "done",
+  "frames": 25
+ },
+ {
+  "tag": "C-select-lightningbolt-a1",
+  "pick": "lightningbolt",
+  "pickName": "Twin-Engine Streamliner ’78"
+ },
+ {
+  "tag": "C-race-lightningbolt-a1",
+  "endPhase": "done",
+  "frames": 23
+ },
+ {
+  "tag": "C-select-f40-a1",
+  "pick": "f40",
+  "pickName": "Addio"
+ },
+ {
+  "tag": "C-race-f40-a1",
+  "endPhase": "done",
+  "frames": 23
+ }
+]

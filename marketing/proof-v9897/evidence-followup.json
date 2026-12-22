@@ -1,0 +1,30 @@
+[
+ {
+  "tag": "S-f488-staging",
+  "endPhase": "done",
+  "frames": 25,
+  "phases": [
+   "burnout",
+   "tree1",
+   "tree2",
+   "tree3",
+   "greenwait",
+   "racing",
+   "done"
+  ]
+ },
+ {
+  "tag": "L-lightningbolt-attempt1",
+  "endPhase": "done",
+  "frames": 23,
+  "phases": [
+   "burnout",
+   "tree1",
+   "tree2",
+   "tree3",
+   "greenwait",
+   "racing",
+   "done"
+  ]
+ }
+]
