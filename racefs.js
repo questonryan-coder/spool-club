@@ -97,6 +97,9 @@ st.textContent=[
 "body.race-fs #drag-body>.ctrlwrap,body.race-fs #drag-body>#fs-hint,body.race-fs #drag-body>#drag-btn,body.race-fs #drag-body>#nos-btn{display:none!important}",
 "body.race-fs #drag-body>.rpmwrap{display:block!important;position:absolute!important;left:calc(50% - min(410px,38vw))!important;right:auto!important;width:min(820px,76vw)!important;bottom:calc(var(--cab-h,150px) + 8px)!important;z-index:8;pointer-events:none;margin:0!important} /* v5949 compact centered rpm */",
 "body.race-fs #drag-body>#drag-dash{display:flex!important;position:absolute!important;left:calc(50% - min(410px,38vw))!important;right:auto!important;width:min(820px,76vw)!important;max-width:min(820px,76vw)!important;height:72px!important;max-height:72px!important;min-height:0!important;bottom:calc(var(--cab-h,150px) + 54px)!important;top:auto!important; /* v7533 dash clears rpm label (was overlapped/clipped) */z-index:9;padding:4px 18px!important;gap:10px!important;box-sizing:border-box!important;overflow:hidden!important;margin:0!important;justify-content:space-between!important;background:linear-gradient(180deg,rgba(10,18,36,.94),rgba(4,7,14,.94))!important;border:2px solid rgba(245,197,66,.55)!important;border-radius:14px!important} /* v5949 compact centered dash, no empty blue band */",
+"body.race-fs #drag-body>#dec-bar{display:none!important;position:absolute!important;left:calc(50% - min(410px,38vw))!important;right:auto!important;width:min(820px,76vw)!important;max-width:min(820px,76vw)!important;bottom:calc(var(--cab-h,150px) + 132px)!important;top:auto!important;z-index:10;margin:0!important;padding:0!important;box-sizing:border-box!important} /* v9897 STREAK LADDER BAR PAINTS IN THE POPOUT (sweep decprobe finding): dec-bar was never fs-kept nor slotted, so the v199 hide-all rule beat decPaint's inline flex and the BANK IT / RUN IT choice never painted on the default race surface. Now: fs-keep tagged, parked in the done-msg band (a live decision and the result sheet never coexist), display owned by decPaint — its inline style is set with !important priority (index decPaint), which is the one author level above this sheet; this rule's none!important holds the bar shut whenever no decision is live. */",
+"@media (orientation:portrait){body.race-fs #drag-body>#dec-bar{left:8px!important;width:calc(100dvw - 16px)!important;max-width:calc(100dvw - 16px)!important}}",
+"@media (orientation:landscape) and (max-height:560px){body.race-fs #drag-body>#dec-bar{bottom:calc(var(--cab-h,150px) + 44px)!important}}",
 "body.race-fs #drag-gear{white-space:nowrap!important;font-size:17px!important}body.race-fs #drag-dash>div:last-child{min-width:92px!important;flex:none!important}",
 "body.race-fs #drag-body>#drag-dash svg{width:54px!important;height:54px!important;flex:none}",
 "body.race-fs #drag-body>#drag-msg{display:none!important}",
@@ -124,7 +127,7 @@ function tag(){
  var db=el("drag-body"); if(!db) return;
  if(__taggedDb===db&&__taggedScene===el("drag-scene")&&el("fs-exit")&&el("fs-hint")) return; /* v3421 tag cache: render() swaps scene node, that re-tags */
  var card=db.parentElement; if(card) card.classList.add("race-card");
- ["drag-scene","drag-progress","drag-dash","drag-msg","drag-btn","nos-btn"].forEach(function(id){
+ ["drag-scene","drag-progress","drag-dash","drag-msg","drag-btn","nos-btn","dec-bar"].forEach(function(id){
   var n=el(id); if(n&&n.parentElement===db) n.classList.add("fs-keep");
  });
  var rpmW=db.querySelector(".rpmwrap"); if(rpmW&&rpmW.parentElement===db){rpmW.classList.add("fs-keep","fs-rpm");}

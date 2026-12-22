@@ -5919,7 +5919,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   function comboEarn(){ var chain=shiftStreak+(comboLaunchAligned?1:0); comboPot+=Math.ceil(chain/2)+(comboPrem?1:0); }
   function comboBreak(){ if(comboPot>0){ comboLost+=comboPot; comboPot=0; } comboPrem=false; comboDec=false; decPaint(); }
   function comboMsg(html){ var m=el("drag-msg"); if(m){ m.innerHTML=html; m.style.opacity="1"; clearTimeout(window.__msgFade); window.__msgFade=setTimeout(function(){ if(typeof phase!=="undefined"&&phase==="racing") m.style.opacity="0"; },1700); } }
-  function decPaint(){ var bar=el("dec-bar"); var live=(phase==="racing"&&comboDec&&comboPot>0); if(bar){ bar.style.display=live?"flex":"none"; if(live){ var b=el("dec-bank"), r=el("dec-run"); if(b) b.textContent="▲ BANK IT · +"+comboPot+" SAFE"; if(r) r.textContent=comboPrem?"▼ RUN IT · PREMIUM LIVE":"▼ RUN IT · +1 / PERFECT"; } }
+  function decPaint(){ var bar=el("dec-bar"); var live=(phase==="racing"&&comboDec&&comboPot>0); if(bar){ bar.style.setProperty("display",live?"flex":"none","important"); if(live){ var b=el("dec-bank"), r=el("dec-run"); if(b) b.textContent="▲ BANK IT · +"+comboPot+" SAFE"; if(r) r.textContent=comboPrem?"▼ RUN IT · PREMIUM LIVE":"▼ RUN IT · +1 / PERFECT"; } }
    /* v9894 fs surfacing: in race-fs the column (dec-bar AND the ctrl
       meter) is display:none by the layout's own law — the cabinet deck
       is the control row and #drag-msg is the in-race text channel
