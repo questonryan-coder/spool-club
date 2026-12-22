@@ -36,6 +36,7 @@ var CLASS={
  legend:  {vk:26,kd:0.00018,trac:20.0,wt:0.35,launchTau:0.10,launchSoft:0.25,pb:0.05,nosRamp:0.12,gears:6,len:5.2,h:1.25},
  truck:   {vk:19,kd:0.00040,trac:13.5,wt:0.45,launchTau:0.30,launchSoft:0.35,pb:0.04,nosRamp:0.22,gears:5,len:5.2,h:3.7},
  formula: {vk:28,kd:0.00026,trac:20.0,wt:0.85,launchTau:0.08,launchSoft:0.20,pb:0.06,nosRamp:0.12,gears:8,len:5.6,h:1.0},
+ sphere:  {vk:38,kd:0.00013,trac:23.0,wt:0.30,launchTau:0.07,launchSoft:0.14,pb:0.03,nosRamp:0.20,gears:2,len:8.8,h:2.5},
  boat:    {vk:40,kd:0.00012,trac:19.0,wt:0.10,launchTau:0.60,launchSoft:0.55,pb:0.02,nosRamp:0.26,gears:2,len:9.0,h:2.5},
  train:   {vk:52,kd:0.00008,trac:15.0,wt:0.10,launchTau:0.80,launchSoft:0.60,pb:0.01,nosRamp:0.35,gears:2,len:26.0,h:3.4},
  absurd:  {vk:18,kd:0.00020,trac:12.5,wt:0.20,launchTau:0.10,launchSoft:0.25,pb:0.06,nosRamp:0.12,gears:5,len:2.6,h:1.1}
@@ -386,7 +387,8 @@ var MTUNE={
  snowkart:{dz:-0.005,ks:0.233},
  mowmonster:{dz:0.156,ks:0.04,kd:1.6},
  stoolracer:{dz:-2.5},
- roadster2:{dz:-0.025,ks:0.103,kd:1.6}
+ roadster2:{dz:-0.025,ks:0.103,kd:1.6},
+ wavefang:{dz:0,ks:5.954}
 };
 var _machCache={};
 function machine(zero,top,car){

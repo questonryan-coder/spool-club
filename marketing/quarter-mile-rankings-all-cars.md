@@ -7,8 +7,9 @@ pair traps ~2% under card at an exact card ET; Stool Racer's card pair — 16.50
 54 MPH top speed — is mutually impossible, it runs 17.61 @ 54). Real-car times are computed by
 the same physics the game races with.
 
-Roster: 84 active cars (50 factory + 34 Monsters). The 12 non-strip vehicles were parked by
-owner ruling on Dec 18, 2026 (one track for now) — listed at the end, back in a later release.
+Roster: 85 active cars (50 factory + 35 Monsters). The non-strip vehicles parked by
+owner ruling on Dec 18, 2026 (one track for now) are listed at the end; seven returned in v9855
+and the Orbfang — Wavefang rebuilt on four rubber spheres — returned in v9899. Four remain parked.
 
 1. **Nitro Queen Top Fuel Dragster** — 5.85s @ 304 MPH · Monster
 2. **Nitro Monster Top Fuel Dragster** — 5.9s @ 300 MPH · Monster
@@ -28,72 +29,73 @@ owner ruling on Dec 18, 2026 (one track for now) — listed at the end, back in 
 16. **Carbon Wraith Concept** — 8.5s @ 162 MPH · Monster
 17. **Podroller V4-E** — 8.8s @ 160 MPH · Monster
 18. **Inline-Six Twin-Turbo Monster** — 8.9s @ 158 MPH · Monster
-19. **Dawn Wedge Boost Legend** — 9.2s @ 156 MPH · Monster
-20. **Twin-Turbo 1216 Naked-Bike Monster** — 9.2s @ 152 MPH · Monster
-21. **Apex Formula Twin-Turbo Monster** — 9.3s @ 152 MPH · Monster
-22. **Night Wedge Boost Legend** — 9.4s @ 150 MPH · Monster
-23. **Indy Apex Twin-Turbo Monster** — 9.5s @ 155 MPH · Monster
-24. **Kilohorse** — 9.61s @ 154 MPH
-25. **Tri-Motor** — 9.61s @ 154 MPH
-26. **Gearjumper** — 9.94s @ 149 MPH
-27. **Twister** — 9.94s @ 149 MPH
-28. **Daily Rocket** — 10.1s @ 147 MPH
-29. **Encore** — 10.25s @ 145 MPH
-30. **250cc Superkart Twin-Turbo Monster** — 10.4s @ 128 MPH · Monster
-31. **Centurion** — 10.41s @ 143 MPH
-32. **Torquefill** — 10.41s @ 143 MPH
-33. **Zero Lag** — 10.41s @ 142 MPH
-34. **Takumi** — 10.55s @ 141 MPH
-35. **Polite Violence** — 10.55s @ 141 MPH
-36. **The Grudge** — 10.55s @ 141 MPH
-37. **Comeback** — 10.55s @ 141 MPH
-38. **Snow Monster Snowmobile** — 10.6s @ 132 MPH · Monster
-39. **Jet Kart Twin-Turbo Monster** — 10.8s @ 126 MPH · Monster
-40. **Strip Bully** — 10.84s @ 137 MPH
-41. **Volt Kart Twin-Turbo Monster** — 10.9s @ 120 MPH · Monster
-42. **Impolite** — 10.98s @ 136 MPH
-43. **1961 Outboard-Kart Twin-Turbo Monster** — 11.00s @ 122 MPH · Monster
-44. **Chromerig Wasteland Rig** — 11.2s @ 136 MPH · Monster
-45. **Big Grille** — 11.26s @ 132 MPH
-46. **Heavyweight** — 11.26s @ 132 MPH
-47. **Allrad** — 11.39s @ 131 MPH
-48. **Clubroom** — 11.39s @ 131 MPH
-49. **Stackrig Wasteland Rig** — 11.5s @ 130 MPH · Monster
-50. **Absolution** — 11.52s @ 130 MPH
-51. **Longhood** — 11.65s @ 128 MPH
-52. **Storm Wagon** — 11.65s @ 128 MPH
-53. **Addio** — 11.78s @ 127 MPH
-54. **Clover** — 11.78s @ 127 MPH
-55. **One-Off** — 11.78s @ 127 MPH
-56. **Boardroom** — 11.78s @ 127 MPH
-57. **Ohio Maul** — 11.9s @ 126 MPH
-58. **Fried Egg** — 12.03s @ 124 MPH
-59. **Cockpit** — 12.27s @ 122 MPH
-60. **Silk Hammer** — 12.27s @ 122 MPH
-61. **Mud King Monster Truck** — 12.3s @ 108 MPH · Monster
-62. **Love Letter** — 12.39s @ 121 MPH
-63. **Aircooled** — 12.39s @ 121 MPH
-64. **Crush King Monster Truck** — 12.5s @ 105 MPH · Monster
-65. **Ironblock** — 12.74s @ 118 MPH
-66. **Mow Monster Lawnmower** — 12.8s @ 104 MPH · Monster
-67. **Gruppo** — 12.85s @ 117 MPH
-68. **Grandkid** — 12.85s @ 117 MPH
-69. **Screenstar** — 12.96s @ 116 MPH
-70. **Showcase** — 13.07s @ 115 MPH
-71. **Twinrotor** — 13.07s @ 115 MPH
-72. **School Run** — 13.18s @ 114 MPH
-73. **Trophy Truck** — 13.39s @ 112 MPH
-74. **Accountant** — 13.39s @ 112 MPH
-75. **Ringrunner** — 13.39s @ 112 MPH
-76. **Valley** — 13.5s @ 111 MPH
-77. **Kaiju** — 13.6s @ 111 MPH
-78. **Boost Dial** — 13.6s @ 111 MPH
-79. **Mainframe** — 13.71s @ 110 MPH
-80. **Off Radar** — 13.81s @ 109 MPH
-81. **Cardigan** — 13.91s @ 108 MPH
-82. **Moonshot** — 14.01s @ 108 MPH
-83. **Twinheart** — 14.5s @ 104 MPH
-84. **Stool Racer Bar Stool Monster** — 16.5s @ 52 MPH · Monster
+19. **Orbfang** — 9.09s @ 185 MPH · Monster
+20. **Dawn Wedge Boost Legend** — 9.2s @ 156 MPH · Monster
+21. **Twin-Turbo 1216 Naked-Bike Monster** — 9.2s @ 152 MPH · Monster
+22. **Apex Formula Twin-Turbo Monster** — 9.3s @ 152 MPH · Monster
+23. **Night Wedge Boost Legend** — 9.4s @ 150 MPH · Monster
+24. **Indy Apex Twin-Turbo Monster** — 9.5s @ 155 MPH · Monster
+25. **Kilohorse** — 9.61s @ 154 MPH
+26. **Tri-Motor** — 9.61s @ 154 MPH
+27. **Gearjumper** — 9.94s @ 149 MPH
+28. **Twister** — 9.94s @ 149 MPH
+29. **Daily Rocket** — 10.1s @ 147 MPH
+30. **Encore** — 10.25s @ 145 MPH
+31. **250cc Superkart Twin-Turbo Monster** — 10.4s @ 128 MPH · Monster
+32. **Centurion** — 10.41s @ 143 MPH
+33. **Torquefill** — 10.41s @ 143 MPH
+34. **Zero Lag** — 10.41s @ 142 MPH
+35. **Takumi** — 10.55s @ 141 MPH
+36. **Polite Violence** — 10.55s @ 141 MPH
+37. **The Grudge** — 10.55s @ 141 MPH
+38. **Comeback** — 10.55s @ 141 MPH
+39. **Snow Monster Snowmobile** — 10.6s @ 132 MPH · Monster
+40. **Jet Kart Twin-Turbo Monster** — 10.8s @ 126 MPH · Monster
+41. **Strip Bully** — 10.84s @ 137 MPH
+42. **Volt Kart Twin-Turbo Monster** — 10.9s @ 120 MPH · Monster
+43. **Impolite** — 10.98s @ 136 MPH
+44. **1961 Outboard-Kart Twin-Turbo Monster** — 11.00s @ 122 MPH · Monster
+45. **Chromerig Wasteland Rig** — 11.2s @ 136 MPH · Monster
+46. **Big Grille** — 11.26s @ 132 MPH
+47. **Heavyweight** — 11.26s @ 132 MPH
+48. **Allrad** — 11.39s @ 131 MPH
+49. **Clubroom** — 11.39s @ 131 MPH
+50. **Stackrig Wasteland Rig** — 11.5s @ 130 MPH · Monster
+51. **Absolution** — 11.52s @ 130 MPH
+52. **Longhood** — 11.65s @ 128 MPH
+53. **Storm Wagon** — 11.65s @ 128 MPH
+54. **Addio** — 11.78s @ 127 MPH
+55. **Clover** — 11.78s @ 127 MPH
+56. **One-Off** — 11.78s @ 127 MPH
+57. **Boardroom** — 11.78s @ 127 MPH
+58. **Ohio Maul** — 11.9s @ 126 MPH
+59. **Fried Egg** — 12.03s @ 124 MPH
+60. **Cockpit** — 12.27s @ 122 MPH
+61. **Silk Hammer** — 12.27s @ 122 MPH
+62. **Mud King Monster Truck** — 12.3s @ 108 MPH · Monster
+63. **Love Letter** — 12.39s @ 121 MPH
+64. **Aircooled** — 12.39s @ 121 MPH
+65. **Crush King Monster Truck** — 12.5s @ 105 MPH · Monster
+66. **Ironblock** — 12.74s @ 118 MPH
+67. **Mow Monster Lawnmower** — 12.8s @ 104 MPH · Monster
+68. **Gruppo** — 12.85s @ 117 MPH
+69. **Grandkid** — 12.85s @ 117 MPH
+70. **Screenstar** — 12.96s @ 116 MPH
+71. **Showcase** — 13.07s @ 115 MPH
+72. **Twinrotor** — 13.07s @ 115 MPH
+73. **School Run** — 13.18s @ 114 MPH
+74. **Trophy Truck** — 13.39s @ 112 MPH
+75. **Accountant** — 13.39s @ 112 MPH
+76. **Ringrunner** — 13.39s @ 112 MPH
+77. **Valley** — 13.5s @ 111 MPH
+78. **Kaiju** — 13.6s @ 111 MPH
+79. **Boost Dial** — 13.6s @ 111 MPH
+80. **Mainframe** — 13.71s @ 110 MPH
+81. **Off Radar** — 13.81s @ 109 MPH
+82. **Cardigan** — 13.91s @ 108 MPH
+83. **Moonshot** — 14.01s @ 108 MPH
+84. **Twinheart** — 14.5s @ 104 MPH
+85. **Stool Racer Bar Stool Monster** — 16.5s @ 52 MPH · Monster
 
 ## Parked — returning in a later release (not in the current game)
 
@@ -108,7 +110,6 @@ streamliners don't race a drag strip. Their records and art are preserved in the
 - **Dune Reins Twin-Jet Chariot** — 9.6s @ 240 MPH · Monster
 - **Salt Reins Twin-Jet Chariot** — 9.8s @ 248 MPH · Monster
 - **Hydrofang Fastest Boat Monster** — 10.2s @ 230 MPH · Monster
-- **Wavefang Fastest Boat Monster** — 10.4s @ 238 MPH · Monster
 - **Sonic Needle Rocket Car** — 10.5s @ 420 MPH · Monster
 - **Mach Needle Rocket Car** — 10.8s @ 435 MPH · Monster
 - **Rail Needle Train Monster** — 13.2s @ 292 MPH · Monster

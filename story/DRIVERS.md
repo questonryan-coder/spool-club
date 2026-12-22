@@ -8,9 +8,9 @@
 
 ## THE LAW
 
-1. **Coverage is total.** All 91 active vehicles (50 CARS + 41 MONSTERS) have exactly one registered driver. No vehicle is driverless, no vehicle is shared, no driver holds more than four vehicles — and the only drivers holding more than one are the cast, by design.
+1. **Coverage is total.** All 92 active vehicles (50 CARS + 42 MONSTERS) have exactly one registered driver. No vehicle is driverless, no vehicle is shared, no driver holds more than four vehicles — and the only drivers holding more than one are the cast, by design.
 2. **Story drives the match.** A signature car belongs to a cast member because of who they are, not what the car runs. Regulars are matched by tag-fit (below), and every regular's one-line story references their actual machine — its class, its era, its character.
-3. **The five parked machines hold no drivers** (Hydrofang, Wavefang, Floatfang, Driftfang, Rail Needle — not in the game). If one returns to the active fleet, it takes a regular by the same tag-fit rules *before* it ships. Parked royalty is still royalty; it just isn't racing.
+3. **The four parked machines hold no drivers** (Hydrofang, Floatfang, Driftfang, Rail Needle — not in the game). If one returns to the active fleet, it takes a regular by the same tag-fit rules *before* it ships. Parked royalty is still royalty; it just isn't racing. **The first return under this law after the Needles: Wavefang** — rebuilt on four driven rubber spheres as the **Orbfang** (v9899, owner order Dec 22, 2026), and she took her regular, Rae “Wake” Callister, before she shipped.
 
 ---
 
@@ -116,13 +116,13 @@ A machine like that does not get a regular. Its registered driver is **KONG** (h
 
 ## THE REGULARS — HOW THE MATCHING WORKS
 
-The other **71 vehicles** are driven by **71 club regulars** — one vehicle each, frozen in `drivers.json`. They were matched by **tag-fit**:
+The other **72 vehicles** are driven by **72 club regulars** — one vehicle each, frozen in `drivers.json`. They were matched by **tag-fit**:
 
 - **Vehicle tags** come from the roster data itself: set/era (Pioneers, JDM Golden Age, Euro Legends, Modern Monsters, Deep Cuts; the Monster classes — bike, kart, top fuel, rocket, chariot, rig, truck, formula, boat-class, absurd, vault/concept), temperament implied by the machine (a 1961 outboard kart is *vintage*; an 11,000 hp dragster is *serious*; a bar stool is *absurd* and gets a driver who treats it like a religion).
 - **Driver personas** carry the same tags: era, class, temperament. The veteran ends up in the old iron; the physicist ends up in the plasma car; the brothers end up in the twin Scanner wedges — one Night, one Dawn, feuding eternally.
 - **Story first, always.** The tag gets a driver to the right neighborhood; the one-line story makes the match undeniable by referencing the machine itself — its engine, its record, its scandal, its joke.
 
-Named storylines already live in the regulars, because a club is a web, not a list: Vince Moretti's Kingvolt *is* the Final's crown, and Lena Vost's Goldchaser V4-E exists to run it down. Henrik Lange preaches air-cooled; his sister Greta drives the water-cooled Fried Egg to watch his eye twitch. Eddie Marchetti keeps three Twinhearts alive; his sister Sofia wins the family argument in the Comeback. Sal Vano drives the bike that carries his name. The Nightforge's driver is listed only as "The Benefactor," and the Orbital Roadster's as "E. Vasquez" — a club this size is allowed two people nobody can quite account for.
+Named storylines already live in the regulars, because a club is a web, not a list: Vince Moretti's Kingvolt *is* the Final's crown, and Lena Vost's Goldchaser V4-E exists to run it down. Henrik Lange preaches air-cooled; his sister Greta drives the water-cooled Fried Egg to watch his eye twitch. Eddie Marchetti keeps three Twinhearts alive; his sister Sofia wins the family argument in the Comeback. Sal Vano drives the bike that carries his name. The Nightforge's driver is listed only as "The Benefactor," and the Orbital Roadster's as "E. Vasquez" — a club this size is allowed two people nobody can quite account for. And Rae “Wake” Callister followed her hull ashore: six seasons chasing the water record in the boat, now driving the Orbfang, the boat that grew wheels.
 
 Every regular carries a **medallion color** (their garage-card color) in the data.
 
@@ -130,20 +130,20 @@ Every regular carries a **medallion color** (their garage-card color) in the dat
 
 ## COVERAGE — THE PROOF
 
-Verified by script against the live roster (`cars.js`: CARS 50 + MONSTERS 41), Dec 19, 2026:
+Verified by script against the live roster (`cars.js`: CARS 50 + MONSTERS 42), Dec 22, 2026:
 
 | | Count |
 |---|---|
-| Active vehicles | **91** |
+| Active vehicles | **92** |
 | Driven by cast signatures | 19 (Queston 3 · Nealon 3 · Mia 3 · Dex 3 · Ricky 3 · Zeke 4) |
 | Driven by KONG | 1 (Maglev Needle) |
-| Driven by regulars | 71 |
-| **Total assigned** | **91 / 91** |
+| Driven by regulars | 72 |
+| **Total assigned** | **92 / 92** |
 | Duplicate assignments | 0 |
 | Unassigned active vehicles | 0 |
 | Drivers holding >4 vehicles | 0 |
 | Officials with no vehicle (by law) | The Keeper, K |
-| Parked, unassigned by design | 5 (see The Law, §3) |
+| Parked, unassigned by design | 4 (see The Law, §3) |
 
 *Data: `story/drivers.json`. This pass is data only — no gameplay surface reads it yet. The wiring pass (garage driver line, bracket intros, announcer knowledge) comes next and reads the JSON, never the reverse.*
 

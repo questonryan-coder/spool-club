@@ -2,23 +2,22 @@
  "meta": {
   "title": "Spool Club — Driver Bible",
   "version": "v9863-drivers-1",
-  "date": "2026-12-19",
+  "date": "2026-12-22",
   "law": "Every active vehicle has exactly one driver. Every character has a storyline. Matches are made by story first, tags second. This file is the single source of truth; gameplay surfaces read it, never the reverse.",
   "source": "Vehicle roster extracted live from cars.js (CARS + MONSTERS); dimensions/classes per physics.js DIMS + CLASS.",
   "counts": {
-   "active_vehicles": 91,
+   "active_vehicles": 92,
    "cast_driven": 19,
    "kong_driven": 1,
-   "regular_driven": 71,
-   "total_assigned": 91,
+   "regular_driven": 72,
+   "total_assigned": 92,
    "parked_unassigned": [
     "floatfang",
     "driftfang",
     "hydrofang",
-    "wavefang",
     "railneedle"
    ],
-   "parked_note": "The five parked machines (hydrofang, wavefang, floatfang, driftfang, railneedle) are not in the game and hold no drivers. If one returns to the active fleet, it takes a regular by the same tag-fit rules before it ships."
+   "parked_note": "The four parked machines (hydrofang, floatfang, driftfang, railneedle) are not in the game and hold no drivers. Wavefang returned to the active fleet as the Orbfang in v9899 and took a regular before it shipped. If another returns to the active fleet, it takes a regular by the same tag-fit rules before it ships."
   }
  },
  "cast": [
@@ -1083,6 +1082,18 @@
     "temperament": "absent"
    },
    "story_line": "The Orbital Roadster flies on blue jets and its driver answers to a name the entry form spells three different ways — E. Vasquez has never been seen at the counter, but the car is always fueled, always legal, and always gone by dawn."
+  },
+  {
+   "id": "reg-wavefang",
+   "name": "Rae “Wake” Callister",
+   "trait": "water-record chaser",
+   "vehicle_id": "wavefang",
+   "medallion_color": "#1abc9c",
+   "tags": {
+    "era": "boat-class",
+    "temperament": "fearless"
+   },
+   "story_line": "Rae chased the water record in this hull for six seasons, launching soft and living for the top end. When the boat grew four rubber spheres and came ashore as the Orbfang, she came with it — and the launch that was always its weakness turns out to be the whole point on land. Nobody hooks a turbine like the woman who used to float it."
   }
  ]
 }

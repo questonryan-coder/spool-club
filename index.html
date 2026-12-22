@@ -1718,8 +1718,8 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
  </div>
 </div>
 <script src="logo.js?v=9874"></script>
-<script src="cars.js?v=9896"></script>
-<script src="physics.js?v=9889"></script><script src="wheels.js?v=9897"></script><script src="consequences.js?v=9864"></script><script src="story/drivers-data.js?v=9865"></script><script src="soul.js?v=9872"></script>
+<script src="cars.js?v=9899"></script>
+<script src="physics.js?v=9899"></script><script src="wheels.js?v=9899"></script><script src="consequences.js?v=9864"></script><script src="story/drivers-data.js?v=9899"></script><script src="soul.js?v=9872"></script>
 <script src="tracksfx.js?v=9866"></script><script src="hazardfx.js?v=9857"></script><script src="juice.js?v=9895"></script>
 <script src="arcade.js?v=9892"></script>
 <script>
@@ -2038,7 +2038,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
  var bAll=MONSTERS.filter(function(m){return m.bike&&!m.secret;}).length, bGot=MONSTERS.filter(function(m){return m.bike&&inGarage(m.id);}).length, bDone=(bGot===bAll);
  if(bDone){ setsDone++; if(!setBonus["bike"]){ setBonus["bike"]=true; save("spoolclub_setbonus",setBonus); coins.bal+=100; save("spoolclub_coins",coins); var scb=document.getElementById("st-coins"); if(scb) scb.textContent=coins.bal; } }
  sh+='<div class="setrow"><div class="top"><b>🏍️ Two-Wheel Twin Monsters <span style="color:var(--mut);font-weight:600">· RECORD-MOLD TWIN-TURBO MACHINES + 1 CONCEPT</span>'+(bDone?' <span style="color:var(--gold)">★ COMPLETE · +100 COINS</span>':'')+'</b><span>'+bGot+' / '+bAll+'</span></div><div class="bar"><i style="width:'+Math.round(bGot/bAll*100)+'%;'+(bDone?'background:linear-gradient(90deg,#8a6d1f,#f5c542)':'background:linear-gradient(90deg,#0d5c63,#2dd4bf)')+'"></i></div><div style="font-size:12px;color:var(--mut);margin-top:4px">The twin-engine streamliners and twin-turbo legends — unlock them in the Vault below. Narrow wheelie-launch zone: perfect launches pay, greedy ones loop.</div></div>';
- var CLSMETA={chariot:["🐎 Twin-Jet Chariots","Cable sway launch, 500 mph class top end."],hover:["🛸 Hover Monsters","No wheelspin, floaty launch."],rig:["🏜️ Wasteland Rigs","Unstoppable momentum, slow launch."],legend:["🌃 Wedge Boost Legends","Boost jump on clean nitrous."],kart:["🏎️ Kart Monsters","Violent launch, tiny top end."],topfuel:["🔥 Top Fuel Dragsters","11,000 hp exhibition violence."],rocket:["🚀 Rocket Cars","Supersonic homage, mile kings."],truck:["🛻 Monster Trucks","66-inch tires, building-fall launch."],formula:["🏁 Formula / Indy Cornering","Grip and launch control."],boat:["🚤 Fastest Boats","317 mph water record homage."],train:["🚄 Fastest Trains","357-375 mph rail homage."],absurd:["🤪 Absurd Records","Snowmobile, mower, bar stool. Real records."]};
+ var CLSMETA={chariot:["🐎 Twin-Jet Chariots","Cable sway launch, 500 mph class top end."],hover:["🛸 Hover Monsters","No wheelspin, floaty launch."],rig:["🏜️ Wasteland Rigs","Unstoppable momentum, slow launch."],legend:["🌃 Wedge Boost Legends","Boost jump on clean nitrous."],kart:["🏎️ Kart Monsters","Violent launch, tiny top end."],topfuel:["🔥 Top Fuel Dragsters","11,000 hp exhibition violence."],rocket:["🚀 Rocket Cars","Supersonic homage, mile kings."],truck:["🛻 Monster Trucks","66-inch tires, building-fall launch."],formula:["🏁 Formula / Indy Cornering","Grip and launch control."],boat:["🚤 Fastest Boats","317 mph water record homage."],train:["🚄 Fastest Trains","357-375 mph rail homage."],absurd:["🤪 Absurd Records","Snowmobile, mower, bar stool. Real records."],sphere:["🔮 Sphere Monsters","Four driven rubber spheres — grip from every direction at once."]};
  Object.keys(CLSMETA).forEach(function(k){ var all=MONSTERS.filter(function(m){return m.cls===k&&!m.secret;}); if(!all.length) return; var got=all.filter(function(m){return inGarage(m.id);}).length; var done=got===all.length;
   if(done&&!setBonus["cls_"+k]){ setBonus["cls_"+k]=true; save("spoolclub_setbonus",setBonus); coins.bal+=100; save("spoolclub_coins",coins); var scx2=document.getElementById("st-coins"); if(scx2) scx2.textContent=coins.bal; }
   sh+='<div class="setrow"><div class="top"><b>'+CLSMETA[k][0]+(done?' <span style="color:var(--gold)">★ COMPLETE · +100 COINS</span>':'')+'</b><span>'+got+' / '+all.length+'</span></div><div class="bar"><i style="width:'+Math.round(got/all.length*100)+'%;background:linear-gradient(90deg,#5e35b1,#2dd4bf)"></i></div><div style="font-size:12px;color:var(--mut);margin-top:4px">'+CLSMETA[k][1]+' Unlock in the Vault.</div></div>'; });
@@ -2285,8 +2285,8 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
  var g=document.getElementById("garage");
  if(!garage.length){ g.innerHTML='<div class="empty">Your garage is empty. Collect today\'s drop to park your first legend.</div>'; }
  else{
-   var bayOrder=Object.keys(SETS).concat(["monster","bike","chariot","hover","rig","legend","kart","topfuel","rocket","truck","formula","boat","train","absurd"]);
-   var bayName=function(k){ var BN={bike:"🏍️ Two-Wheel Bay",chariot:"🐎 Twin-Jet Chariot Bay",hover:"🛸 Hover Bay",rig:"🏜️ Wasteland Rig Bay",legend:"🌃 Wedge Boost Legend Bay",kart:"🏎️ Kart Bay",topfuel:"🔥 Top Fuel Bay",rocket:"🚀 Rocket Bay",truck:"🛻 Monster Truck Bay",formula:"🏁 Formula Bay",boat:"🚤 Boat Bay",train:"🚄 Train Bay",absurd:"🤪 Absurd Records Bay"}; return BN[k]||(k==="monster"?"👻 Monster Bay — concept builds":("🏠 "+SETS[k].name+" Bay")); };
+   var bayOrder=Object.keys(SETS).concat(["monster","bike","chariot","hover","rig","legend","kart","topfuel","rocket","truck","formula","boat","train","absurd","sphere"]);
+   var bayName=function(k){ var BN={bike:"🏍️ Two-Wheel Bay",chariot:"🐎 Twin-Jet Chariot Bay",hover:"🛸 Hover Bay",rig:"🏜️ Wasteland Rig Bay",legend:"🌃 Wedge Boost Legend Bay",kart:"🏎️ Kart Bay",topfuel:"🔥 Top Fuel Bay",rocket:"🚀 Rocket Bay",truck:"🛻 Monster Truck Bay",formula:"🏁 Formula Bay",boat:"🚤 Boat Bay",train:"🚄 Train Bay",absurd:"🤪 Absurd Records Bay",sphere:"🔮 Sphere Bay"}; return BN[k]||(k==="monster"?"👻 Monster Bay — concept builds":("🏠 "+SETS[k].name+" Bay")); };
    var entries=garage.slice().reverse().sort(function(a,b){ var ca=anyCar(a.id),cb=anyCar(b.id); return bayOrder.indexOf(ca?(ca.cls||(ca.bike?"bike":(ca.monster?"monster":ca.set))):"monster")-bayOrder.indexOf(cb?(cb.cls||(cb.bike?"bike":(cb.monster?"monster":cb.set))):"monster"); });
    var gh='', lastBay=null;
    entries.forEach(function(e){
@@ -2371,7 +2371,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    var bid=b.getAttribute("data-id"); var bc=monsterById(bid); if(!bc||inGarage(bid)||coins.bal<bc.price) return;
    coins.bal-=bc.price; save("spoolclub_coins",coins); garage.push({id:bid,day:di,monster:true,bike:true}); save("spoolclub_garage",garage); playSting(bc,false);
   });});
-  var CLSHOP={chariot:"🐎 TWIN-JET CHARIOTS",hover:"🛸 HOVER MONSTERS",rig:"🏜️ WASTELAND RIGS",legend:"🌃 TURBO-BOOST LEGENDS",kart:"🏎️ KART MONSTERS",topfuel:"🔥 TOP FUEL DRAGSTERS",rocket:"🚀 ROCKET CARS",truck:"🛻 MONSTER TRUCKS",formula:"🏁 FORMULA / INDY",boat:"🚤 FASTEST BOATS",train:"🚄 FASTEST TRAINS",absurd:"🤪 ABSURD RECORDS"};
+  var CLSHOP={chariot:"🐎 TWIN-JET CHARIOTS",hover:"🛸 HOVER MONSTERS",rig:"🏜️ WASTELAND RIGS",legend:"🌃 TURBO-BOOST LEGENDS",kart:"🏎️ KART MONSTERS",topfuel:"🔥 TOP FUEL DRAGSTERS",rocket:"🚀 ROCKET CARS",truck:"🛻 MONSTER TRUCKS",formula:"🏁 FORMULA / INDY",boat:"🚤 FASTEST BOATS",train:"🚄 FASTEST TRAINS",absurd:"🤪 ABSURD RECORDS",sphere:"🔮 SPHERE MONSTERS"};
   Object.keys(CLSHOP).forEach(function(k){ var list=MONSTERS.filter(function(m){return m.cls===k&&!m.secret;}); if(!list.length) return;
    var ch='<div style="margin-top:16px"><div class="bay-h" style="font-weight:800;font-size:16px">'+CLSHOP[k]+'</div><div class="mini-grid">';
    list.forEach(function(m){ var own=inGarage(m.id);
