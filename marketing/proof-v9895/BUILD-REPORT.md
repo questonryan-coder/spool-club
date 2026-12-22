@@ -31,4 +31,4 @@ Played as the owner plays it: staging finally reads clean — no phantom SHIFT! 
 
 ## Ship log
 
-_(live verification appended at ship time)_
+Commits 19480064 (code) + c27fb317 (report) pushed to BOTH branches (origin/v9845-characters + origin/master at c27fb317); GitHub Pages build for c27fb317 reported `built`. Live byte-verification via curl against www.spoolclubcars.com: **md5 MATCH 3/3 — index.html (12920891…), sw.js (2c4cd53b…), arcade-pack.js (04846389…)**; live sw.js serves CACHE `spoolclub-v9895`. Diag at ship: 742/759, baseline-identical fail set. Visual proof was captured from the local worktree build (the same bytes, md5-identical to live) via the probe rig, per the house pattern. The owner's phone on the live build remains the final verdict.
