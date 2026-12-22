@@ -176,3 +176,17 @@ next wheel audit starts.
   v9855 returnees as parked (pre-existing staleness, not this car's).
 - The intro wiring (staged 4K) is the next queue slot, with its owed phone
   load check — untouched here, per assignment.
+
+Ship log — live md5 (local == live origin, verified on poll try 15; Pages served v9898 bytes through try 14):
+
+- `index.html` — 13cd9f1860eb9d3af153f059cf4bb778
+- `sw.js` — 91017197d064d986ba74662ab6f78ff3
+- `cars.js` — 62be76b1ae86c48351049f3b4bf09823
+- `physics.js` — bb50306982ad5b0d1c8c80f97c22f653
+- `wheels.js` — 5df98f68a72cb33e6466a6cb67e3c912
+- `arcade-pack.js` — 7228d6f45119c90562d4a5e44707a975
+- `story/drivers-data.js` — e3a9d9876d8a06fd5372dbd9d9f5bbc1
+- `art/side/wavefang.webp` — ca8df9087d92d2f92ab6d8f8676a284c
+- `art/bikes/wavefang.jpg` — e3bb368644c8792a1fee826acfd5c36e
+
+Live CACHE: `spoolclub-v9899`. Branches: origin/master + origin/v9845-characters at 12a6c2a3 (build 63f032d5, busts 3c5f880f, report ba87bd42, sources 12a6c2a3).
