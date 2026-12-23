@@ -4632,9 +4632,9 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      var ppm=w/((PHYS.scaleOf(car).disp||4.6)*4.6);
      var sizeK=sig.chute==="pilot"?0.18:sig.chuteOpen;
      var D=sig.chuteDiam*ppm*sizeK; if(D<3)return;
-     var trailM=sig.chute==="pilot"?(0.4+3.4*Math.min(1,(sig.chuteT||0)/0.3)):(sig.chute==="slack"?3.2:3.8);
+     var trailM=sig.chute==="pilot"?(0.4+2.0*Math.min(1,(sig.chuteT||0)/0.3)):(sig.chute==="slack"?2.2:2.3); /* RUTHLESS PASS (Dec 22): the 3.8 m trail parked the canopy a full car-length behind the tail at mid-body height — at true-scale diameter it read as two giant discs floating detached from the car (owner shot 20508_183). Diameter stays TRUE SCALE (physics law); the fix is geometry: trail 2.3 m, canopy seated at roofline height, far canopy tucked in. */
      var fall=sig.chute==="slack"?Math.max(0,1-sig.chuteOpen/0.5):0;
-     var ax=cx-nd*(w/2+trailM*ppm), ay=baseY-h*0.52+fall*(h*0.40);
+     var ax=cx-nd*(w/2+trailM*ppm), ay=baseY-h*0.42+fall*(h*0.40);
      var packX=cx-nd*w*0.5, packY=baseY-h*0.55;
      function canopy(ox,oy,d,alpha){ /* v9902 BLOSSOM, NOT A SIGN: the v9889 paint — a clean saturated ellipse, three straight seams converging on a dark hub — read at giant-class scale as two giant orange warning-sign discs mid-track (bug sweep: Stackrig-vs-Queen and Chromerig-vs-Queen captures, pre-existing on the control build). Same state, same true-scale diameter, same trail geometry: the canopy now paints as fabric — a scalloped blossom edge, six curved panel seams, a lit crescent and a shaded skirt, a touch translucent so the track reads through it like nylon under floodlights. */
       var rx=d*0.52, ry=d*0.44;
@@ -4648,9 +4648,9 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
       for(var si2=0;si2<6;si2++){ var sa=Math.PI*(0.12+0.76*si2/5), ex2=ox+Math.cos(sa)*rx*0.96, ey2=oy+Math.sin(sa)*ry*0.96; g.beginPath(); g.moveTo(ox,oy-d*0.05); g.quadraticCurveTo(ox+(ex2-ox)*0.5+(ey2-oy)*0.08,oy+(ey2-oy)*0.5-(ex2-ox)*0.08,ex2,ey2); g.stroke(); }
       g.fillStyle="rgba(96,40,14,"+(alpha*0.6)+")"; g.beginPath(); g.arc(ox,oy-d*0.05,d*0.05,0,7); g.fill(); }
      g.save();
-     g.strokeStyle="rgba(232,238,244,.8)"; g.lineWidth=Math.max(1,ppm*0.035);
-     g.beginPath(); g.moveTo(packX,packY); g.lineTo(ax-nd*D*0.30,ay-D*0.1); g.moveTo(packX,packY); g.lineTo(ax+nd*D*0.28,ay+D*0.16); g.stroke(); /* the two shroud lines */
-     if(sig.chutes>1) canopy(ax+nd*D*0.34,ay-D*0.30,D*0.9,0.78); /* the far canopy of a two-canopy class, up-screen and behind */
+     g.strokeStyle="rgba(232,238,244,.8)"; g.lineWidth=Math.max(1.6,ppm*0.05);
+     g.beginPath(); g.moveTo(packX,packY); g.lineTo(ax-nd*D*0.30,ay-D*0.1); g.moveTo(packX,packY); g.lineTo(ax,ay+D*0.02); g.moveTo(packX,packY); g.lineTo(ax+nd*D*0.28,ay+D*0.16); g.stroke(); /* three shroud lines, readable at phone scale (was two hairlines) */
+     if(sig.chutes>1) canopy(ax+nd*D*0.22,ay-D*0.18,D*0.88,0.78); /* the far canopy of a two-canopy class, tucked behind the near one (was +0.34D/-0.30D: a second disc floating off on its own) */
      canopy(ax,ay,D,0.88);
      g.restore();}
     function _purge89(car,sig,geom,baseY){ /* v9889 NITROUS PURGE: vapour at the cowl while the bottle state says 'purging' — a procedure, not exhaust: white N2O vapour, no flame, gone in half a second. Rendered only while the staging state runs it down. */
@@ -5914,14 +5914,23 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
       computed base (11px live) to a 9px floor until the string fits
       the slot; it runs only when the text changes (the writer below
       already gates on change), so the race loop pays ~nothing. */
+   var _fitGapCache=new Map();
    function fitGap(gh){
     if(!gh) return;
-    gh.style.removeProperty("font-size");
+    var txt=gh.textContent||"";
     var w=gh.clientWidth; if(!w) return;
-    if(gh.scrollWidth<=w) return;
-    var s=parseFloat(getComputedStyle(gh).fontSize)||11;
-    while(gh.scrollWidth>w&&s>9){ s-=0.5; gh.style.setProperty("font-size",s+"px","important"); }
-   }
+    var key=txt+"|"+w, hit=_fitGapCache.get(key);
+    if(hit!==undefined){ if(hit>0) gh.style.setProperty("font-size",hit+"px","important"); else gh.style.removeProperty("font-size"); return; }
+    gh.style.removeProperty("font-size");
+    var res=0;
+    if(gh.scrollWidth>w){
+     var s=parseFloat(getComputedStyle(gh).fontSize)||11;
+     while(gh.scrollWidth>w&&s>9){ s-=0.5; gh.style.setProperty("font-size",s+"px","important"); }
+     res=s;
+    }
+    if(_fitGapCache.size>128)_fitGapCache.clear();
+    _fitGapCache.set(key,res);
+   } /* RUTHLESS PASS D5 (Dec 22): the gap string changes ~10x/s in a race and the old body forced a layout (clientWidth/scrollWidth reads + a style-write loop) on EVERY change — 1,091 ms of a 4x-throttled race profile. The fit result is a pure function of (text, slot width): memoize it; repeats now cost one style write and zero layout reads. */
    window.__fitDragGap=function(txt){ var gh=el("drag-gap"); if(gh){ gh.textContent=txt; fitGap(gh); } };
    var mphNow=Math.round(P.v*2.23694);
    if(mphNow!==hudMph){ hudMph=mphNow; if(!window.__hMph||!document.body.contains(window.__hMph))window.__hMph=el("drag-mph"); if(window.__hMph) window.__hMph.textContent=mphNow; }

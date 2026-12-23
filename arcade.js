@@ -197,7 +197,18 @@ function showJudge(name,et){
 function paintShow(){
  var host=document.getElementById("garage"); if(!host||document.getElementById("spool-show")) return;
  var best=S.scores&&S.scores[0]?S.scores[0]:null;
- var j=showJudge(best?best.car:"YOUR HERO CAR",best?best.et:0);
+ if((S.showBest&&S.showBest.car==="YOUR HERO CAR")||(Array.isArray(S.showShelf)&&S.showShelf.some(function(x){return x.car==="YOUR HERO CAR";}))){ if(S.showBest&&S.showBest.car==="YOUR HERO CAR")delete S.showBest; if(Array.isArray(S.showShelf))S.showShelf=S.showShelf.filter(function(x){return x.car!=="YOUR HERO CAR";}); save(); } /* scrub the fabricated entry the old fallback wrote into existing saves */
+ if(!best||!best.car){ /* RUTHLESS PASS (Dec 22): with no recorded slip the old code judged a car literally named "YOUR HERO CAR", awarded it a PODIUM and shelved the trophy — a fabricated result in front of a player who has never raced. Honest empty state instead; nothing is written to showBest/showShelf until a real slip exists. */
+  var d0=document.createElement("div"); d0.id="spool-show";
+  d0.style.cssText="border:2px solid var(--crew-accent,#ff2e88);border-radius:14px;padding:14px;margin:0 0 14px;background:linear-gradient(180deg,rgba(255,46,136,.10),rgba(5,8,14,.82));text-align:center";
+  d0.innerHTML="<div style='font-weight:900;font-style:italic;letter-spacing:.08em'>SHOW MODE · JUDGED SHOW-AND-GO</div>"+
+   "<div style='font-size:13px;color:var(--mut,#9fb0c3);margin:4px 0'>Neon underglow row · stance judged · slip judged. Style and speed, both count.</div>"+
+   "<div style='font-size:15px;font-weight:900'>NO JUDGED RUNS YET</div>"+
+   "<div style='font-size:13px;color:var(--mut,#9fb0c3);margin-top:3px'>Set a slip in any race and your hero car takes the row — judged on its real ET.</div>";
+  host.parentNode.insertBefore(d0,host);
+  return;
+ }
+ var j=showJudge(best.car,best.et);
  if(!S.showBest||j.total>S.showBest.total){ S.showBest={car:j.car,total:j.total,trophy:j.trophy}; }
  if(!Array.isArray(S.showShelf))S.showShelf=[];
  if(!S.showShelf.some(function(x){return x.car===j.car&&x.total===j.total;})){ S.showShelf.unshift({car:j.car,total:j.total,trophy:j.trophy,cls:j.cls}); S.showShelf=S.showShelf.slice(0,6); }
