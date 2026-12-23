@@ -119,6 +119,13 @@ var WM_T=[8,24,64]; /* omega thresholds rad/s: stage0 <8, stage1 <24, stage2 <64
    ghost builds at 0.39-0.65. */
 var WM_EXP=1/48;
 var WM_ARC=[0,14,44,150];
+/* Per-wheel stage-3 ghost overrides (car#idx -> [echoes, strength]).
+   The global stage-3 recipe (9 echoes / 0.50 over the 150-degree arc)
+   is calibrated on the audit fleet; a wheel whose parked harmonic
+   profile is dominated by low-order mass instead of spoke structure
+   can wash out under it. Overrides are admitted ONLY with a measured
+   harmonic (probe-wheel unit leg) before and after. */
+var WM_GHOST_OVR={"m4#1":[9,0.40]}; /* m4 front: measured sweep Dec 22 (probe-m4sweep, QA unit-leg math): (9,0.50)=0.380 FAIL, (7,0.42)=0.473, (9,0.40)=0.503 PASS — same echoes, softer strength; the thin dark spokes were being washed out by their own echo train. */
 function _wmStage(om,prev){ var s=prev|0; while(s<3&&om>WM_T[s])s++; while(s>0&&om<WM_T[s-1]*0.82)s--; return s; }
 var _wm={}; /* per lane|car: {th:{idx:theta}, sg:{idx:stage}, sph:{idx:smoke phase}} */
 function _wmKey(st,car){ return (st.lane||'')+'|'+(car?car.id:''); }
@@ -317,7 +324,8 @@ function _wmBuild(img,iw,ih,car,idx,box,w,h){
  var base=document.createElement('canvas'); base.width=base.height=S;
  var bx=base.getContext('2d'); if(!bx)return null;
  bx.drawImage(img,cxS-side/2,cyS-side/2,side,side,0,0,S,S);
- var gst1=_wmGhost(base,S,R,WM_ARC[1],3,0.45), gst2=_wmGhost(base,S,R,WM_ARC[2],5,0.50), gst3=_wmGhost(base,S,R,WM_ARC[3],9,0.50);
+ var _go3=WM_GHOST_OVR[car.id+"#"+idx];
+ var gst1=_wmGhost(base,S,R,WM_ARC[1],3,0.45), gst2=_wmGhost(base,S,R,WM_ARC[2],5,0.50), gst3=_wmGhost(base,S,R,WM_ARC[3],_go3?_go3[0]:9,_go3?_go3[1]:0.50);
  var built={stages:[_wmMask(base,S,R),_wmMask(_wmStageImg(gst1,base,S,R),S,R),_wmMask(_wmStageImg(gst2,base,S,R),S,R),_wmMask(_wmStageImg(gst3,base,S,R),S,R)],S:S,R:R,ofx:offx,ofy:offy};
  per[k]=built; return built;
 }
