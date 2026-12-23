@@ -1450,6 +1450,38 @@ body.race-finish-hold #drag-popwrap{display:block!important}
    readable for the whole hold. Staging/racing pops keep their
    locked placement above. */
 body.race-finish-hold #drag-popwrap .dragpop.burst,body.race-result #drag-popwrap .dragpop.burst{top:58%!important;width:46%!important;max-width:46%!important}
+/* v9908 VERDICT-BURST LANE ANCHOR (owner phone, Dec 23): the 58%
+   centre band is nobody's lane — in the owner's finish shot the
+   rival was passing mid-screen when the burst fired, so WINNER!
+   printed directly ON the losing car. The burst now rides the
+   WINNING car's lane band, offset above that car's roofline:
+   player win -> 66% (rig-measured fs portrait: rival band ends
+   ~60%, player roofline ~74%, burst half-height ~5.6% — the burst
+   spans ~60-72%, clear of both cars); rival win (OUTRUN) -> 41%
+   (spans ~35-47%: below the ET boards, which end ~33%, and above
+   the rival roofline ~48.5%). PHOTO FINISH keeps the centred 58% —
+   a dead heat has no losing car to bury. Burst art, size and the
+   1.7s hold lifecycle are untouched. */
+body.race-finish-hold #drag-popwrap .dragpop.burst.burst-you,body.race-result #drag-popwrap .dragpop.burst.burst-you{top:66%!important}
+body.race-finish-hold #drag-popwrap .dragpop.burst.burst-riv,body.race-result #drag-popwrap .dragpop.burst.burst-riv{top:41%!important}
+/* v9908 RESULT BACK PLACEMENT (owner phone, Dec 23): in the result
+   state the fixed BACK pill inherited index's race rule
+   (body.race-fs #global-back{top:44%!important}, written for the
+   live strip) — mid-viewport, left edge, exactly where the
+   auto-scrolled timeslip's label column sits: it hid R/T outright
+   and clipped 60'. nav.js's race-result intent (top:64px) never
+   won the cascade against that !important. The result state now
+   wins it, in both layouts: fullscreen — the pill parks at 29vh,
+   in the fence band under the ET boards (rig-measured at 390x844:
+   boards end ~29vh, the highest result sheet top edge ~34.6vh,
+   so a 40px pill at 29vh ends ~34.3vh — clear of the white card
+   at any scroll position, portrait and landscape alike);
+   windowed — the v9453 header spot above the card (safe-area +
+   64px). During the pass itself nothing changes:
+   race-live still hides the pill (fit.js round 9) and the
+   finish-hold keeps its mid-left spot until the result lands. */
+body.race-result.race-fs #global-back{top:29vh!important}
+body.race-result:not(.race-fs) #global-back{top:calc(env(safe-area-inset-top,0px) + 64px)!important}
 /* v9892 ANNOUNCER PILL PIN (owner phone audit Dec 21): on the owner's
    phone the taunt pill rendered shifted off the left frame edge — only
    the quote's tail visible ("...eeches. Just the stripe."). Era rules
@@ -1469,6 +1501,17 @@ body.reduced-motion #drag-popwrap .cfetti{display:none}
 @media (orientation:landscape) and (max-height:520px){
  #drag-popwrap .dragpop{font-size:15px!important}
  #drag-popwrap .dragpop.burst{width:300px!important;max-width:70%!important}
+ /* v9908: in short landscape the two lanes fill the strip (rig-
+    measured rooflines ~32% / ~68% of the scene) and the finish-hold
+    burst at 46% width stands ~65% of the scene tall — no lane band
+    can hold it clear of both cars (the 66% player anchor still
+    crossed the winning Longhood's roofline). Verdict bursts shrink
+    to 220px and dock in the top band over the finish-board zone —
+    above BOTH rooflines, on scenery only — for the 1.7s hold.
+    Portrait keeps the lane anchors above; this rule's higher
+    specificity is what lets the shrink actually apply in the
+    finish window (the 46% hold rule out-specified the 300px cap). */
+ body.race-finish-hold #drag-popwrap .dragpop.burst,body.race-result #drag-popwrap .dragpop.burst{width:220px!important;max-width:34%!important;top:15%!important}
 }
 /* -- 4. CYAN QUOTE BUBBLE (#drag-call): deep navy, cyan border, gold
       hard shadow. Position/size rules above stay untouched. -- */
@@ -1719,7 +1762,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
 </div>
 <script src="logo.js?v=9874"></script>
 <script src="cars.js?v=9902"></script>
-<script src="physics.js?v=9899"></script><script src="wheels.js?v=9902"></script><script src="consequences.js?v=9864"></script><script src="story/drivers-data.js?v=9899"></script><script src="soul.js?v=9872"></script>
+<script src="physics.js?v=9899"></script><script src="wheels.js?v=9908"></script><script src="consequences.js?v=9864"></script><script src="story/drivers-data.js?v=9899"></script><script src="soul.js?v=9872"></script>
 <script src="tracksfx.js?v=9866"></script><script src="hazardfx.js?v=9857"></script><script src="juice.js?v=9895"></script>
 <script src="arcade.js?v=9892"></script>
 <script>
@@ -3071,7 +3114,8 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   for(var i=0;i<14;i++){ var c=document.createElement("div"); c.className="cfetti"; c.style.background=cols[i%4]; c.style.left=(28+Math.random()*44)+"%"; c.style.top="16%"; c.style.animationDelay=(Math.random()*0.18).toFixed(2)+"s"; w.appendChild(c); (function(n){ setTimeout(function(){ if(n.parentNode) n.parentNode.removeChild(n); },1600); })(c); } }
  function dragPop(txt,color,kind){ var w=el("drag-popwrap"); if(!w) return; var d=w.firstElementChild; if(!d){d=document.createElement("div");w.appendChild(d);} d.className=""; void d.offsetWidth;
   if(!kind){ if(/PHOTO FINISH/.test(txt)||/^OUTRUN/.test(txt)) kind="burst-magenta"; else if(/WINNER/.test(txt)) kind="burst-gold"; }
-  if(kind==="burst-gold"||kind==="burst-magenta"){ d.className="dragpop burst"; d.removeAttribute("data-acc"); d.style.color=""; d.style.fontSize=""; d.innerHTML=burstSVG(txt,kind==="burst-gold"); fitBurst(d); if(kind==="burst-gold") popConfetti(w); return; }
+  if(kind==="burst-gold"||kind==="burst-magenta"){ /* v9908: the verdict burst carries its lane — burst-you (player won) / burst-riv (rival won) anchor it to the WINNING car's lane band in the finish-hold CSS below; PHOTO FINISH stays centred. */
+   d.className="dragpop burst"+(kind==="burst-gold"?" burst-you":(/^OUTRUN/.test(txt)?" burst-riv":"")); d.removeAttribute("data-acc"); d.style.color=""; d.style.fontSize=""; d.innerHTML=burstSVG(txt,kind==="burst-gold"); fitBurst(d); if(kind==="burst-gold") popConfetti(w); return; }
   var acc="gold"; if(color){ var c=String(color).toLowerCase(); if(c==="#ff5d5d"||c==="#ff9d5c") acc="magenta"; else if(c==="#37d67a"||c==="#7cc4ff"||c==="#5db1ff"||c==="#4dc3ff") acc="cyan"; }
   d.className="dragpop"+(kind==="staging"?" staging-pop":""); d.setAttribute("data-acc",acc); d.style.color=""; d.innerHTML=""; hypeWords(d,txt); fitPop(d);
  } /* v9840 one pop node reused; spans/svg rebuilt per pop (a few per race) */

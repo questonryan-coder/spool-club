@@ -280,8 +280,25 @@ function _wmBuild(img,iw,ih,car,idx,box,w,h){
     var rx2=Math.round(2*qx-px2),ry2=Math.round(2*qy-py2);
     if(rx2<0||ry2<0||rx2>=sS||ry2>=sS)continue;
     var o1=(py2*sS+px2)*4,o2=(ry2*sS+rx2)*4;
-    var l1=idt[o1+3]<160?255:(idt[o1]*299+idt[o1+1]*587+idt[o1+2]*114)/1000;
-    var l2=idt[o2+3]<160?255:(idt[o2]*299+idt[o2+1]*587+idt[o2+2]*114)/1000;
+    /* v9908 VOID-SKIP (owner phone, Dec 23): a pair counts only when
+       BOTH sides are real art (alpha>=160). The old rule scored a
+       transparent side as 255 (bright), so on a bottom-cropped wheel
+       — whose annulus hangs off the sprite's lower edge — the DATA
+       centre's miss was dominated by dark-tire-vs-void pairs, and
+       dragging the centre UP (dark pairing with dark) "won" the
+       proof past the 20% margin and took up to the full +-0.20r
+       clamp (measured on the owner's Longhood: dx -7.4 / dy -13.8
+       draw-px at w=900, BOTH wheels, while the uncropped Heavyweight
+       proved 0/0). The disc then rotated around a centre ~0.18r
+       above the axle: the tire swept a fattened annulus (~1.2r,
+       spilling out of the arch) and dragged fender paint around
+       inside the mask — the oversized smeared rear wheel in the
+       owner's 193 MPH shot. Skipping void pairs removes the bias at
+       the source: the proof now measures only the tire's own
+       rotational symmetry, on every car, cropped or not. */
+    if(idt[o1+3]<160||idt[o2+3]<160)continue;
+    var l1=(idt[o1]*299+idt[o1+1]*587+idt[o1+2]*114)/1000;
+    var l2=(idt[o2]*299+idt[o2+1]*587+idt[o2+2]*114)/1000;
     sm+=Math.abs(l1-l2); sn++;
    }
    return sn?sm/sn:1e9;
