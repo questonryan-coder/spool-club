@@ -132,7 +132,22 @@ window.SpoolJoinPure=PURE;
 
 // ---------- transport: raw Phoenix channels over Supabase Realtime ----------
 function transport(code,onMsg,onStatus){
-  var topic="realtime:race-"+code,ws=null,ref=0,closed=false,hb=null,retry=0;
+  var topic="realtime:race-"+code,ws=null,ref=0,closed=false,hb=null,retry=0,dead=false,reviveArmed=false;
+  /* v9903 LINK RECOVERY (owner phone, Dec 22 — "LINK: OFFLINE — REOPEN TO
+     REHOST" on the live surface): the relay itself is verified healthy
+     (project REST/auth/realtime answer; the game's exact channel join
+     returns phx_reply ok in ~1s). The failure is client-side: a phone
+     tab that gets frozen/backgrounded (the owner was app-switching) has
+     its socket closed by the server, the old 6-retry/~30s budget burns
+     while the tab is still frozen, and the link then LATCHES closed —
+     only a manual reopen revived it. Now: a long retry budget while
+     the page lives, and when the budget does exhaust, the transport
+     arms a revive on visibility-return / focus / online and re-hosts
+     the SAME room automatically. */
+  function armRevive(){ if(reviveArmed)return; reviveArmed=true;
+    var rv=function(){ if(dead&&!closed){ dead=false; retry=0; connect(); } };
+    document.addEventListener("visibilitychange",function(){ if(!document.hidden)rv(); });
+    window.addEventListener("focus",rv); window.addEventListener("online",rv); }
   function send(event,payload){ if(ws&&ws.readyState===1)
     ws.send(JSON.stringify({topic:topic,event:event,payload:payload,ref:String(++ref)})); }
   function connect(){
@@ -146,7 +161,7 @@ function transport(code,onMsg,onStatus){
       if(m.event==="broadcast"&&m.payload)onMsg(m.payload.event,m.payload.payload||{});
       if(m.event==="phx_reply"&&m.payload&&m.payload.status==="ok")onStatus&&onStatus("joined");
     }catch(err){} };
-    ws.onclose=function(){ clearInterval(hb); if(!closed&&retry<6){ retry++; onStatus&&onStatus("reconnecting",retry); setTimeout(connect,Math.min(8000,800*retry)); } else onStatus&&onStatus("closed"); };
+    ws.onclose=function(){ clearInterval(hb); if(!closed&&retry<40){ retry++; onStatus&&onStatus("reconnecting",retry); setTimeout(connect,Math.min(15000,800*retry)); } else if(!closed){ dead=true; onStatus&&onStatus("closed"); armRevive(); } };
     ws.onerror=function(){ try{ws.close();}catch(e){} };
   }
   connect();
@@ -184,14 +199,14 @@ card.className='p2-collapsed';card.innerHTML='<style>#p2join-card{position:fixed
  'body.race-live #p2join-card,body.race-running #p2join-card,body.initials-open #p2join-card,body:has(#intro:not(.gone)) #p2join-card{display:none!important}'+
  'body.attract-on #p2join-card{top:auto;bottom:12px;right:12px;width:168px;box-sizing:border-box;max-width:calc(100vw - 24px);padding:7px 8px;font-size:11px;z-index:10002;overflow-wrap:anywhere}body.attract-on #p2join-card canvas{width:76px;height:76px}body.attract-on #p2join-card .p2-toggle{width:100%;box-sizing:border-box;font-size:12px!important;padding:10px 8px!important;white-space:normal;line-height:1.15}body.attract-on #p2join-card .code{font-size:20px}body.attract-challenger #p2join-card{box-shadow:0 10px 30px rgba(0,0,0,.65),0 0 34px rgba(255,46,166,.65)} /* v6141 P2 contained bottom-right reserve, never clipped/deck */'+
  'body.race-result #p2join-card{top:10px;bottom:auto;transform:scale(.84);transform-origin:top right}'+
- '#p2join-card.p2-collapsed{top:auto!important;bottom:calc(96px + env(safe-area-inset-bottom))!important;left:8px!important;right:auto!important;width:auto!important; /* v9892 (owner phone audit Dec 21): the v9453 top-right header dock collided with the hub coin chip — measured 45x16px overlap with #fit-coins at 412px wide, the garbled stack in the owner screenshot. The pill now docks bottom-left above the deck, joining the v9045 left-dock law the expanded card already follows; clear of the header, the coin chip and the deck. */padding:0!important;border-radius:99px}#p2join-card.p2-collapsed .p2-body{display:none}#p2join-card .p2-toggle{min-height:48px!important;border-radius:99px!important;background:linear-gradient(90deg,#ff2ea6,#7b2ff7)!important;color:#fff!important;padding:10px 16px!important;font-size:14px;white-space:nowrap}body.attract-on #p2join-card.p2-collapsed{width:auto!important} /* v6141 P2 docked collapsible, never covers content */'+'#p2join-card canvas{width:88px;height:88px;background:#fff;border-radius:10px;display:block;margin:5px auto}'+
+ '#p2join-card.p2-collapsed{top:50%!important;bottom:auto!important;left:auto!important;right:0!important;transform:translateY(-50%);width:auto!important; /* v9903 EDGE-TAB DOCK (owner phone audit Dec 22): every free-floating dock has now covered content on the owner phone — top-right covered the coin chip, bottom-left covered the staging tach, the v9895 hub dock covered card text. The collapsed pill is a slim vertical tab on the right edge at mid-height: ~26px of screen edge, over card margins and track, never over a control, a counter or body text, on every screen and orientation. The expanded card keeps its centered modal dock. */padding:0!important;border-radius:14px 0 0 14px}#p2join-card.p2-collapsed .p2-toggle{writing-mode:vertical-rl;min-height:0!important;padding:14px 7px!important;font-size:12px!important;letter-spacing:.08em}#p2join-card.p2-collapsed .p2-body{display:none}#p2join-card .p2-toggle{min-height:48px!important;border-radius:99px!important;background:linear-gradient(90deg,#ff2ea6,#7b2ff7)!important;color:#fff!important;padding:10px 16px!important;font-size:14px;white-space:nowrap}body.attract-on #p2join-card.p2-collapsed{width:auto!important} /* v6141 P2 docked collapsible, never covers content */'+'#p2join-card canvas{width:88px;height:88px;background:#fff;border-radius:10px;display:block;margin:5px auto}'+
  '@keyframes p2joinPulse{0%,100%{box-shadow:0 10px 30px rgba(0,0,0,.65),0 0 14px rgba(255,46,166,.30)}50%{box-shadow:0 10px 30px rgba(0,0,0,.65),0 0 30px rgba(255,46,166,.65)}}#p2join-card{animation:p2joinPulse 1.8s ease-in-out infinite}@media(prefers-reduced-motion:reduce){#p2join-card{animation:none}}'+'#p2join-card .code{font-size:25px;line-height:1.05;letter-spacing:.22em;color:#ffd23f;font-weight:900}'+
  '#p2join-card .free{color:#37d67a;font-size:11px;letter-spacing:.06em}'+
  '#p2join-card button{min-height:44px;border-radius:10px;border:0;padding:8px 12px;'+
  'font-weight:900;background:linear-gradient(180deg,#ffd23f,#f5a623);color:#2a1800;cursor:pointer}'+
  '@media(max-width:560px){#p2join-card{left:8px;right:auto;bottom:calc(88px + env(safe-area-inset-bottom));width:152px;padding:7px 8px;font-size:11px}#p2join-card canvas{width:112px;height:112px}body.attract-on #p2join-card{top:auto;bottom:calc(88px + env(safe-area-inset-bottom));left:8px;right:auto;width:152px;box-sizing:border-box;padding:7px 8px;font-size:11px}body.attract-on #p2join-card canvas{width:112px;height:112px}body.race-result #p2join-card{transform:scale(.8);transform-origin:bottom left}body:not(.attract-on):not(.race-live):not(.race-result){padding-bottom:170px}#p2join-card .code{font-size:22px}} /* v9045 phone 2P: left dock clear of pager/deck, QR scannable */ /* v6021 phone P2 docked, home scrolls clear */'
  +'body.race-result #p2join-card{display:none!important} /* v9895 (owner phone audit Dec 21): in the result state the collapsed pill floated over the timeslip\'s lower rows. The race-live state already dismisses the pill the same way; the result state now does too — it returns when the result flow exits. */'
- +'@media(max-width:640px){body:has(#hub-sec:not([hidden])) #p2join-card.p2-collapsed{top:calc(6px + env(safe-area-inset-top))!important;bottom:auto!important;left:auto!important;right:10px!important}body:has(#hub-sec:not([hidden])) #p2join-card.p2-collapsed .p2-toggle{font-size:11.5px;padding:8px 11px;min-height:40px}} /* v9895 (owner phone audit Dec 21): on the portrait hub the bottom-left dock floated over the crew cards and covered the QUESTON card\'s STANDARD RUN button. The hub dock is now the header band\'s free top-right strip, compact — right of the coin chip, clear of MENU, and above every card, so the pill can never cover a card or its action button. Other screens keep the v9892 bottom-left dock. */</style>'+
++'</style>'+ // v9903: the v9895 hub top-right dock rule that used to live in this stylesheet is REMOVED — its guard body:has(#hub-sec:not([hidden])) is true on EVERY screen (sections are paged by the screen system, never given [hidden]), so the "hub-only" dock fired game-wide and covered the coin count (rig-measured 53.5x15.5px overlap with #fit-coins), the staging tachometer and Hero Cup card text. The v9903 edge-tab dock in the collapsed rule above is now the one dock for every screen.
  '<button type="button" class="p2-toggle" id="p2join-toggle" aria-expanded="false">CHALLENGER? '+code+'</button><div class="p2-body">'+'<div style="color:#ff7ad9;letter-spacing:.08em">CHALLENGER?</div>'+
  '<div>SCAN TO RACE</div><canvas id="p2join-qr" width="208" height="208" role="img" aria-label="QR code to join as Player 2"></canvas>'+
  '<div class="code">'+code+'</div><div class="free">FIRST CHALLENGER RACE FREE</div><div style="font-size:10.5px;color:#9aa5b5">Scan or enter code · no split-screen</div>'+

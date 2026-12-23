@@ -1,0 +1,74 @@
+[
+ {
+  "tag": "md5-live-vs-local",
+  "index.html": {
+   "live": "4f8e702cc244ec5d4de32740c0ecbd97",
+   "local": "3bf36bf79fe894193be6acd4fb772f65",
+   "match": false
+  },
+  "sw.js": {
+   "live": "4f8e702cc244ec5d4de32740c0ecbd97",
+   "local": "5c12b9da73d21003f93734bef7266575",
+   "match": false
+  },
+  "arcade-pack.js": {
+   "live": "4f8e702cc244ec5d4de32740c0ecbd97",
+   "local": "65ab3b5682c3439baf3f84361cd6fc31",
+   "match": false
+  }
+ },
+ {
+  "tag": "base",
+  "mode": "LOCAL FALLBACK (live unreachable from rig)",
+  "base": "http://127.0.0.1:9921/?store=1"
+ },
+ {
+  "tag": "drop-card"
+ },
+ {
+  "tag": "roster-ids",
+  "count": 0
+ },
+ {
+  "tag": "race1-staging",
+  "ok": true
+ },
+ {
+  "tag": "shot-zoom",
+  "z": 2.3062,
+  "phase": "tree2"
+ },
+ {
+  "tag": "shot-stripe",
+  "lead": 378,
+  "dist": 402.34,
+  "gapM": 56.9,
+  "pMph": 144,
+  "rMph": 116
+ },
+ {
+  "tag": "race1-fired",
+  "zoom": true,
+  "stripe": true
+ },
+ {
+  "tag": "shot-timeslip"
+ },
+ {
+  "tag": "shot-decision",
+  "pot": 2,
+  "streak": 2,
+  "gear": 2,
+  "dec": true
+ },
+ {
+  "tag": "decision-attempt",
+  "att": 1,
+  "ok": true,
+  "got": true
+ },
+ {
+  "tag": "shot-parade",
+  "maxActiveSeen": 11
+ }
+]

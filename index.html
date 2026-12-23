@@ -1478,7 +1478,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
       magenta hard shadow. -- */
 .spool-champ{background:linear-gradient(180deg,#ffe27a,#f5b841 55%,#ff8a3d);border:3px solid #0b0e17;border-radius:12px;box-shadow:0 0 0 3px #f5b841,6px 6px 0 rgba(255,30,138,.85);color:#0b0e17;font-family:"Arial Black",system-ui,sans-serif;animation:champpop9840 .45s cubic-bezier(.2,1.6,.4,1)}
 @keyframes champpop9840{0%{opacity:0;transform:scale(.6)}55%{opacity:1;transform:scale(1.09)}100%{opacity:1;transform:scale(1)}}
-</style><script src="icons.js?v=9867"></script></head>
+</style><script src="icons.js?v=9903"></script></head>
 <body><div id="boot-splash" role="status" aria-label="Loading Spool Club"><style>#boot-splash{position:fixed;inset:0;z-index:20000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(2,4,10,.45),rgba(2,4,10,.88)),url(art/nightmeet-backdrop-land.webp?v=9878) center/cover;font-family:system-ui,sans-serif;color:#fff;text-align:center;padding:20px;box-sizing:border-box}#boot-splash img{width:min(520px,86vw)}#boot-splash .chk{width:min(520px,86vw);height:14px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/28px 14px;border:2px solid #ffd23f}#boot-splash .bar{width:min(420px,80vw);height:12px;border:2px solid #ff2ea6;border-radius:99px;overflow:hidden;background:rgba(0,0,0,.6)}#boot-splash .bar i{display:block;height:100%;width:40%;background:linear-gradient(90deg,#ffd23f,#ff2ea6,#37c8ff);animation:bootload 1.1s ease-in-out infinite alternate}@keyframes bootload{from{transform:translateX(-30%)}to{transform:translateX(190%)}}#boot-splash b{letter-spacing:.18em;color:#ffd23f;font-style:italic}@media(prefers-reduced-motion:reduce){#boot-splash .bar i{animation:none;width:100%}}</style><img src="art/logo-primary-alpha.webp" alt="Spool Club"><div class="chk"></div><b>LOADING THE NIGHT MEET…</b><div class="bar"><i></i></div><span>INSERT COIN · FREE RACE AVAILABLE</span></div><script>addEventListener("DOMContentLoaded",function(){setTimeout(function(){var b=document.getElementById("boot-splash");if(b)b.remove();},450)});setTimeout(function(){var b=document.getElementById("boot-splash");if(b)b.remove();},6000);</script>
 <a class="skip-link" href="#drop-card" data-goto="drop">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
 
@@ -2646,7 +2646,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     meterSet(lab+" — hold needle in green"+(burnGrade?" · burnout: "+burnGrade:""),needle,z,Math.round(needle)+"%","linear-gradient(90deg,#2e7cf6,#37d67a)"); return; }
    if(phase==="racing"&&P){ var nz=(nosUsed||gear>=shiftsFor(pick))?null:nosWindow(pick,gear);
     if(comboDec){ meterSet("🎰 POT +"+comboPot+" RIDING — ▲ BANK IT · ▼ RUN IT"+(comboPrem?" · PREMIUM LIVE":""),Math.min(100,comboPot*6),null,"+"+comboPot,"linear-gradient(90deg,#f5c542,#37d67a)"); return; } /* v9894: a live decision owns the meter — it is the time-critical read */
-    if(shiftStreak>=2){ meterSet("✨ PERFECT-SHIFT STREAK ×"+shiftStreak+" — pot +"+comboPot+(comboBank>0?" · "+comboBank+" banked":"")+(comboPrem?" · premium +1":"")+" · miss breaks it",Math.min(100,shiftStreak*20),null,"×"+shiftStreak,"linear-gradient(90deg,#37d67a,#f5c542)"); return; }
+    if(shiftStreak>=2){ meterSet("✨ PERFECT-SHIFT STREAK ×"+shiftStreak+" — pot +"+comboPot+(comboBank>0?" · "+comboBank+" banked":"")+(comboPrem?" · premium +1":"")+(STORE_MODE?" · pays at the stripe":" · miss breaks it"),Math.min(100,shiftStreak*20),null,"×"+shiftStreak,"linear-gradient(90deg,#37d67a,#f5c542)"); return; }
     if(nz){ var inW=curPct>=nz[0]&&curPct<=nz[1]; meterSet("🔥 NITROUS WINDOW ("+clsOf(pick)+") — fire in the orange"+(inW?" · NOW!":""),curPct,nz,inW?"FIRE!":Math.round(curPct)+"%","linear-gradient(90deg,#ff9d5c,#d63a3a)"); return; }
     if(gear>=shiftsFor(pick)){ meterSet("🏁 TOP END — ride it out",Math.min(100,P.v*2.23694/3),null,Math.round(P.v*2.23694)+" mph","#5db1ff"); return; } /* v9717 TOP END label only in the final gear — it used to show in ANY gear once nitrous was spent */
     meterSet("⬆ SHIFT — tap in the green zone",curPct,shiftZone(pick,gear),Math.round(curPct)+"%","linear-gradient(90deg,#2e7cf6,#37d67a)"); return; }
@@ -5988,7 +5988,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      consecutive PERFECT grades), the premium the player armed, and the
      gears still to come. No timers, no cosmetic counters. */
   function comboEarn(){ var chain=shiftStreak+(comboLaunchAligned?1:0); comboPot+=Math.ceil(chain/2)+(comboPrem?1:0); }
-  function comboBreak(){ if(comboPot>0){ comboLost+=comboPot; comboPot=0; } comboPrem=false; comboDec=false; decPaint(); }
+  function comboBreak(){ if(comboPot>0){ if(STORE_MODE){ comboBank+=comboPot; } else { comboLost+=comboPot; } comboPot=0; } comboPrem=false; comboDec=false; decPaint(); } /* v9903 STORE GATE (owner ruling Dec 23): in the Store build a miss BANKS the combo pot instead of burning it — the combo pays out, nothing rides, nothing burns (same law as the v9902 ladder gate). Normal builds untouched. */
   function comboMsg(html){ var m=el("drag-msg"); if(m){ m.innerHTML=html; m.style.opacity="1"; clearTimeout(window.__msgFade); window.__msgFade=setTimeout(function(){ if(typeof phase!=="undefined"&&phase==="racing") m.style.opacity="0"; },1700); } }
   function decPaint(){ var bar=el("dec-bar"); var live=(phase==="racing"&&comboDec&&comboPot>0); if(bar){ bar.style.setProperty("display",live?"flex":"none","important"); if(live){ var b=el("dec-bank"), r=el("dec-run"); if(b) b.textContent="▲ BANK IT · +"+comboPot+" SAFE"; if(r) r.textContent=comboPrem?"▼ RUN IT · PREMIUM LIVE":"▼ RUN IT · +1 / PERFECT"; } }
    /* v9894 fs surfacing: in race-fs the column (dec-bar AND the ctrl
@@ -6066,7 +6066,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    /* v9894: the decision point is a fact of the state after every shift —
       a pot of 2+ with gears still to come is a live BANK/RUN choice;
       TOP END closes it (nothing left to risk the pot against). */
-   if(phase==="racing"){ comboDec=(comboPot>=2&&gear<shiftsFor(pick)); decPaint(); }
+   if(phase==="racing"){ comboDec=(!STORE_MODE&&comboPot>=2&&gear<shiftsFor(pick)); decPaint(); }
   }
   function resultStage(delayMs){ /* v160 post-race scene alive; v167 scroll delayed so the stripe crossing is seen before the slip */
    var _go=function(){ requestAnimationFrame(function(){ requestAnimationFrame(function(){
@@ -6263,7 +6263,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    if(!P.fail&&!window.__p2Armed){
     var cbTot=comboBank+comboPot;
     if(counts){
-     if(cbTot>0){ coins.bal+=cbTot; save("spoolclub_coins",coins); msg+="<br>🎰 <b>SHIFT COMBO</b> — "+(comboLaunchAligned?"launch link ✨ · ":"")+(comboBank>0?comboBank+" banked":"")+(comboBank>0&&comboPot>0?" + ":"")+(comboPot>0?comboPot+" rode it home":"")+" = <b>+"+cbTot+" coins</b>"+(comboPrem?" · ran the premium":"")+(comboLost>0?" · (an earlier pot of "+comboLost+" died on a miss)":"")+"."; }
+     if(cbTot>0){ coins.bal+=cbTot; save("spoolclub_coins",coins); if(STORE_MODE){ msg+="<br>🎰 <b>SHIFT COMBO</b> — perfect-shift chain: <b>+"+cbTot+" coins</b> paid straight to your balance. (Store build: the combo pays out — nothing rides, nothing burns.)"; } else msg+="<br>🎰 <b>SHIFT COMBO</b> — "+(comboLaunchAligned?"launch link ✨ · ":"")+(comboBank>0?comboBank+" banked":"")+(comboBank>0&&comboPot>0?" + ":"")+(comboPot>0?comboPot+" rode it home":"")+" = <b>+"+cbTot+" coins</b>"+(comboPrem?" · ran the premium":"")+(comboLost>0?" · (an earlier pot of "+comboLost+" died on a miss)":"")+"."; }
      else if(comboLost>0){ msg+="<br>🎰 <b>SHIFT COMBO</b> — the pot died on a miss (−"+comboLost+"). Bank it earlier next run."; }
     } else if(cbTot>0){ msg+="<br>🎰 <b>SHIFT COMBO</b> — +"+cbTot+" earned, but the pot only pays on the real quarter."; }
    }
@@ -7116,8 +7116,8 @@ if("requestIdleCallback" in window)requestIdleCallback(load,{timeout:2500});else
 })();
 </script>
 <div id="showroom360"></div><!-- v9903: showroom host at top level — its own fixed overlay surface (showroom.js styles + wires it); no longer inside the garage section/pager -->
-<script src="showroom.js?v=9902"></script>
-<script src="qr.js?v=6261"></script><script src="phonejoin.js?v=9895"></script><script src="nav.js?v=9879"></script>
+<script src="showroom.js?v=9903"></script>
+<script src="qr.js?v=6261"></script><script src="phonejoin.js?v=9903"></script><script src="nav.js?v=9879"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */
 (function(){
 "use strict";
