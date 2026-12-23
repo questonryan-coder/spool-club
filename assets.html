@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spool Club — Asset Board</title>
+<meta name="theme-color" content="#0b1026">
+<style>
+ :root{ --bg:#0b1026; --panel:#131a38; --panel2:#0e1430; --line:#2a3565; --gold:#f5b841; --pink:#ff5da2; --cyan:#39c2d7; --txt:#eef1ff; --dim:#9aa5d6; }
+ *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+ body{ margin:0; background:var(--bg); color:var(--txt); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+ header{ position:sticky; top:0; z-index:5; background:rgba(11,16,38,.96); padding:14px 14px 10px; border-bottom:1px solid var(--line); }
+ h1{ margin:0; font-size:21px; letter-spacing:.06em; } h1 .gold{ color:var(--gold); }
+ #stats{ color:var(--dim); font-size:12.5px; margin-top:3px; }
+ #q{ width:100%; margin-top:10px; background:var(--panel); color:var(--txt); border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-size:15px; min-height:44px; }
+ nav{ display:flex; gap:7px; overflow-x:auto; padding:10px 12px 2px; scrollbar-width:none; } nav::-webkit-scrollbar{ display:none; }
+ nav a{ flex:0 0 auto; color:var(--txt); text-decoration:none; background:var(--panel); border:1px solid var(--line); border-radius:99px; padding:7px 12px; font-size:12.5px; }
+ nav a b{ color:var(--gold); }
+ section{ padding:14px 12px 4px; }
+ section h2{ margin:0 0 4px; font-size:16.5px; letter-spacing:.04em; } section h2 .n{ color:var(--gold); font-size:13px; }
+ section .note{ color:var(--dim); font-size:12px; margin:0 0 8px; }
+ .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); gap:8px; }
+ .tile{ background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; padding:0; color:var(--txt); cursor:pointer; font:inherit; text-align:left; }
+ .tile .im{ height:76px; display:flex; align-items:center; justify-content:center; background:#070b1e; overflow:hidden; }
+ .tile img{ width:100%; height:100%; object-fit:contain; display:block; }
+ .tile .im svg{ width:44px; height:44px; }
+ .tile span{ display:block; padding:6px 8px 7px; font-size:11px; line-height:1.25; word-break:break-word; }
+ .tile span i{ display:block; font-style:normal; color:var(--dim); font-size:10px; margin-top:1px; }
+ #lightWrap{ position:fixed; inset:0; z-index:20; background:rgba(3,5,14,.9); display:none; align-items:center; justify-content:center; padding:18px; }
+ #lightWrap.show{ display:flex; }
+ #light{ background:var(--panel2); border:1px solid var(--gold); border-radius:16px; max-width:680px; width:100%; max-height:92dvh; overflow:auto; padding:14px; text-align:center; }
+ #light img{ max-width:100%; max-height:62dvh; object-fit:contain; }
+ #light svg{ width:min(300px,70vw); height:auto; }
+ #light h3{ margin:10px 0 2px; font-size:17px; } #light .p{ color:var(--dim); font-size:12px; word-break:break-all; }
+ #lightBack{ margin-top:12px; background:var(--panel); color:var(--txt); border:1px solid var(--cyan); border-radius:10px; padding:11px 22px; font-size:14px; min-height:44px; }
+ .foot{ padding:18px 14px 30px; color:var(--dim); font-size:12px; line-height:1.55; }
+ a{ color:var(--cyan); }
+</style>
+</head>
+<body>
+<header>
+ <h1>SPOOL CLUB <span class="gold">· ASSET BOARD</span></h1>
+ <div id="stats">Loading every asset…</div>
+ <input id="q" type="search" placeholder="Search all assets — try “kong”, “wheel”, “goldchaser”…" aria-label="Search assets">
+</header>
+<nav id="chips"></nav>
+<main id="board"></main>
+<p class="foot">Every tile is a real file the game ships or shows. Production scraps (raw takes, contact sheets, upload staging) are working files, not game assets, and are not boarded here. Roster tiles open the same car in <a href="fleet.html">Fleet HQ</a> for editing and upgrades. <a href="./">← Back to the game</a></p>
+
+<div id="lightWrap"><div id="light" role="dialog" aria-modal="true"></div></div>
+
+<script src="asset-manifest.js"></script>
+<script>
+"use strict";
+var $=function(id){ return document.getElementById(id); };
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(m){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]; }); }
+var M=window.ASSET_MANIFEST;
+var NOTES={ bg:"The 18-asset race scene’s 4K 2.5D sprites, downsampled from the 16K 3D masters (Queston Safety Systems LLC).",
+  icons:"The Sound-Animated Icon glyphs — original vector art, drawn live by the game.",
+  crew:"The cast: K, KONG, the Keeper, drivers and the crowd — the audience is the cast, never stock people.",
+  side:"Every side-profile file on disk, including alternates the roster tiles don’t use.",
+  cardart:"The photographic card faces used in the garage and showroom." };
+function iconSVG(ic,size){ return '<svg viewBox="0 0 32 32" fill="none" stroke="#f5b841" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+esc(ic.path)+'"/></svg>'; }
+function render(){
+ var secs=M.sections.map(function(s){
+   var tiles=s.items.map(function(it,i){ return '<button class="tile" data-sec="'+s.id+'" data-i="'+i+'"><span class="im"><img loading="lazy" src="'+esc(it.img)+'" alt=""></span><span>'+esc(it.name)+'<i>'+esc(it.sub||"")+'</i></span></button>'; }).join("");
+   return '<section id="sec-'+s.id+'"><h2>'+esc(s.title)+' <span class="n">'+s.count+'</span></h2>'+(NOTES[s.id]?'<p class="note">'+esc(NOTES[s.id])+'</p>':"")+'<div class="grid">'+tiles+'</div></section>';
+ }).join("");
+ var iconTiles=M.icons.map(function(ic,i){ return '<button class="tile" data-sec="icons" data-i="'+i+'"><span class="im">'+iconSVG(ic)+'</span><span>'+esc(ic.name)+'<i>icon glyph</i></span></button>'; }).join("");
+ secs+='<section id="sec-icons"><h2>Icons — Sound-Animated Glyphs <span class="n">'+M.icons.length+'</span></h2><p class="note">'+esc(NOTES.icons)+'</p><div class="grid">'+iconTiles+'</div></section>';
+ $("board").innerHTML=secs;
+ $("stats").textContent=M.total+" assets · "+(M.sections.length+1)+" types · every tile is a real game file";
+ $("chips").innerHTML=M.sections.map(function(s){ return '<a href="#sec-'+s.id+'">'+esc(s.title.split(" — ")[0])+' <b>'+s.count+'</b></a>'; }).join("")+'<a href="#sec-icons">Icons <b>'+M.icons.length+'</b></a>';
+}
+function openLight(sec,i){
+ var html="";
+ if(sec==="icons"){ var ic=M.icons[i]; html=iconSVG(ic)+'<h3>'+esc(ic.name)+'</h3><div class="p">Sound-Animated Icon glyph · icons.js · owned by Queston Safety Systems LLC</div>'; }
+ else{ var s=null; M.sections.forEach(function(x){ if(x.id===sec) s=x; }); var it=s.items[i];
+   html='<img src="'+esc(it.img)+'" alt=""><h3>'+esc(it.name)+'</h3><div class="p">'+esc(it.sub||"")+'<br>'+esc(it.img)+'</div>'
+   +((sec==="cars"||sec==="monsters"||sec==="parked")?'<div class="p" style="margin-top:8px"><a href="fleet.html">Open in Fleet HQ to edit / upgrade →</a></div>':""); }
+ $("light").innerHTML=html+'<br><button id="lightBack">◀ BACK</button>';
+ $("lightWrap").classList.add("show");
+ $("lightBack").onclick=function(){ $("lightWrap").classList.remove("show"); };
+}
+$("board").addEventListener("click",function(ev){ var t=ev.target.closest(".tile"); if(t) openLight(t.getAttribute("data-sec"),parseInt(t.getAttribute("data-i"),10)); });
+$("lightWrap").addEventListener("click",function(ev){ if(ev.target===this) this.classList.remove("show"); });
+$("q").addEventListener("input",function(){
+ var q=this.value.toLowerCase().trim();
+ document.querySelectorAll(".tile").forEach(function(t){ t.style.display=(!q||t.textContent.toLowerCase().indexOf(q)>=0)?"":"none"; });
+ document.querySelectorAll("section").forEach(function(sec){ var any=false; sec.querySelectorAll(".tile").forEach(function(t){ if(t.style.display!=="none") any=true; }); sec.style.display=any?"":"none"; });
+});
+render();
+</script>
+</body>
+</html>

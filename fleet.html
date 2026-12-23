@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spool Club — Fleet HQ</title>
+<meta name="theme-color" content="#0b1026">
+<style>
+ :root{ --bg:#0b1026; --panel:#131a38; --panel2:#0e1430; --line:#2a3565; --gold:#f5b841; --pink:#ff5da2; --cyan:#39c2d7; --txt:#eef1ff; --dim:#9aa5d6; }
+ *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+ body{ margin:0; background:var(--bg); color:var(--txt); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+ header{ position:sticky; top:0; z-index:5; background:linear-gradient(180deg,#0b1026 78%,rgba(11,16,38,0)); padding:14px 14px 8px; }
+ h1{ margin:0; font-size:21px; letter-spacing:.06em; } h1 .gold{ color:var(--gold); }
+ #stats{ color:var(--dim); font-size:12.5px; margin-top:3px; }
+ .controls{ display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; }
+ .controls input[type=search], .controls select{ background:var(--panel); color:var(--txt); border:1px solid var(--line); border-radius:10px; padding:9px 10px; font-size:14px; min-height:42px; }
+ #q{ flex:1 1 150px; }
+ .tgl{ background:var(--panel); color:var(--txt); border:1px solid var(--line); border-radius:10px; padding:9px 12px; font-size:13.5px; min-height:42px; }
+ .tgl.on{ border-color:var(--gold); color:var(--gold); }
+ #grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); gap:10px; padding:10px 12px 110px; }
+ .card{ background:var(--panel); border:1px solid var(--line); border-radius:14px; overflow:hidden; text-align:left; padding:0; color:var(--txt); width:100%; cursor:pointer; position:relative; font:inherit; }
+ .card img{ width:100%; height:86px; object-fit:contain; background:#070b1e; display:block; }
+ .card .b{ padding:8px 10px 10px; }
+ .card b{ display:block; font-size:14.5px; line-height:1.15; }
+ .card .meta{ color:var(--dim); font-size:11.5px; margin-top:2px; }
+ .card .spec{ font-size:12px; margin-top:4px; }
+ .chip{ display:inline-block; font-size:9.5px; font-weight:700; letter-spacing:.08em; padding:2px 6px; border-radius:99px; border:1px solid var(--line); color:var(--dim); vertical-align:2px; }
+ .chip.rare{ color:#7fd4ff; } .chip.monster{ color:#b388ff; border-color:#5e35b1; } .chip.epic{ color:#c99aff; } .chip.legendary{ color:var(--gold); border-color:var(--gold); }
+ .bdg{ display:inline-block; font-size:10px; font-weight:700; padding:2px 6px; border-radius:6px; margin-top:5px; margin-right:4px; }
+ .bdg.own{ background:#173a24; color:#6fe08a; } .bdg.stg{ background:#16283f; color:#5db1ff; } .bdg.edt{ background:#3a2c10; color:var(--gold); }
+ .selbox{ position:absolute; top:6px; left:6px; width:26px; height:26px; border-radius:8px; border:2px solid var(--cyan); background:rgba(7,11,30,.75); display:none; align-items:center; justify-content:center; font-size:16px; color:var(--cyan); }
+ body.selecting .selbox{ display:flex; } .card.picked{ outline:2px solid var(--cyan); }
+ #bulkbar{ position:fixed; left:0; right:0; bottom:0; z-index:8; background:var(--panel2); border-top:1px solid var(--gold); padding:10px 12px calc(10px + env(safe-area-inset-bottom)); display:none; flex-wrap:wrap; gap:7px; align-items:center; }
+ #bulkbar.show{ display:flex; } #bulkbar .n{ font-weight:700; margin-right:2px; }
+ .bb{ background:var(--panel); color:var(--txt); border:1px solid var(--line); border-radius:10px; padding:9px 11px; font-size:13px; min-height:40px; }
+ .bb.gold{ border-color:var(--gold); color:var(--gold); }
+ #sheetWrap{ position:fixed; inset:0; z-index:20; background:rgba(3,5,14,.72); display:none; }
+ #sheetWrap.show{ display:block; }
+ #sheet{ position:absolute; left:0; right:0; bottom:0; max-height:92dvh; overflow:auto; background:var(--panel2); border-top:2px solid var(--gold); border-radius:18px 18px 0 0; padding:14px 16px calc(18px + env(safe-area-inset-bottom)); }
+ #sheet img.hero{ width:100%; max-height:190px; object-fit:contain; background:#070b1e; border-radius:12px; }
+ #sheet h2{ margin:10px 0 2px; font-size:20px; }
+ #sheet .sub{ color:var(--dim); font-size:12.5px; }
+ #sheet .story{ font-size:13.5px; line-height:1.45; color:#cfd6ff; margin-top:8px; }
+ .frow{ display:flex; align-items:center; gap:9px; margin-top:11px; flex-wrap:wrap; }
+ .frow label{ flex:0 0 86px; color:var(--dim); font-size:12.5px; }
+ .frow input, .frow select{ flex:1 1 120px; background:var(--panel); color:var(--txt); border:1px solid var(--line); border-radius:9px; padding:9px; font-size:14px; min-height:40px; }
+ .sect{ margin-top:16px; border-top:1px solid var(--line); padding-top:10px; font-size:12px; letter-spacing:.09em; color:var(--gold); font-weight:700; }
+ .stepper{ display:flex; align-items:center; gap:10px; }
+ .stepper button{ width:44px; height:44px; border-radius:12px; border:1px solid var(--line); background:var(--panel); color:var(--txt); font-size:20px; }
+ .stepper .nm{ font-size:13.5px; }
+ input[type=range]{ flex:1; accent-color:var(--pink); min-height:40px; }
+ .row2{ display:flex; gap:7px; flex-wrap:wrap; margin-top:14px; }
+ .xbtn{ flex:1 1 auto; background:var(--panel); color:var(--txt); border:1px solid var(--line); border-radius:10px; padding:11px; font-size:13.5px; min-height:44px; }
+ .xbtn.gold{ border-color:var(--gold); color:var(--gold); } .xbtn.danger{ border-color:#7a2e3a; color:#ff8f9f; }
+ #toast{ position:fixed; left:50%; transform:translateX(-50%); bottom:96px; z-index:30; background:#1d2a52; border:1px solid var(--gold); color:var(--txt); padding:9px 14px; border-radius:99px; font-size:13.5px; display:none; }
+ .foot{ padding:0 14px 26px; color:var(--dim); font-size:12px; line-height:1.5; }
+ a{ color:var(--cyan); }
+</style>
+</head>
+<body>
+<header>
+ <h1>SPOOL CLUB <span class="gold">· FLEET HQ</span></h1>
+ <div id="stats">Loading the fleet…</div>
+ <div class="controls">
+  <input id="q" type="search" placeholder="Search name, engine, set…" aria-label="Search cars">
+  <select id="fSet" aria-label="Filter by set"><option value="">All sets</option></select>
+  <select id="fRar" aria-label="Filter by rarity"><option value="">All rarities</option></select>
+  <select id="sort" aria-label="Sort cars">
+   <option value="num">Roster #</option><option value="name">Name</option><option value="hp">HP ↓</option>
+   <option value="zero">0–60 ↑</option><option value="top">Top speed ↓</option><option value="val">Value ↓</option><option value="stage">Stage ↓</option>
+  </select>
+  <button class="tgl" id="ownTgl">Owned only</button>
+  <button class="tgl" id="selTgl">Select</button>
+ </div>
+</header>
+
+<main id="grid" aria-live="polite"></main>
+
+<p class="foot">Fleet HQ is the owner's workbench. Roster edits are stored on this device and marked ✎ — export them and hand the file to KONG to bake into the live build. Upgrade stages, paint and garage changes write to the game's own storage, so the game itself honors them on its next load. <a href="./">← Back to the game</a></p>
+
+<div id="bulkbar">
+ <span class="n" id="bulkN">0 picked</span>
+ <button class="bb gold" id="bStageUp">Stage +1</button>
+ <button class="bb gold" id="bStageMax">Stage MAX</button>
+ <button class="bb" id="bOwn">Add to garage</button>
+ <button class="bb" id="bUnown">Remove from garage</button>
+ <button class="bb" id="bClear">Done</button>
+</div>
+
+<div id="sheetWrap"><div id="sheet" role="dialog" aria-modal="true"></div></div>
+<div id="toast"></div>
+<input type="file" id="impFile" accept="application/json" hidden>
+
+<script src="cars.js?v=9902"></script>
+<script>
+"use strict";
+var $=function(id){ return document.getElementById(id); };
+function load(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
+function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(m){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]; }); }
+function money(v){ if(v>=1000) return "$"+(v/1000).toFixed(v>=10000?0:1).replace(/\.0$/,"")+"M"; return "$"+v+"k"; }
+
+var FLEET=CARS.concat(typeof MONSTERS!=="undefined"?MONSTERS:[], typeof PARKED!=="undefined"?PARKED:[]);
+var edits=load("fleet_edits",{});
+var mods=load("spoolclub_mods",{});
+var garage=load("spoolclub_garage",[]);
+var STAGE_COST=[30,60,120,250];
+var STAGE_NAMES=["Intake & Tune","Bigger Turbos","Sticky Tires & Lightweight","👻 MONSTER STAGE — Full Send"];
+var MSTAGE_NAMES=["Endurance Map I — Hot Tune","Endurance Map II — Full Boost","Endurance Map III — Unrestricted"];
+function maxStage(c){ return c.monster?3:4; }
+function stageOf(id){ var v=mods[id]; return (typeof v==="number"&&v>0)?Math.min(v,4):0; }
+function stageName(c,st){ if(st<=0) return "Stock"; if(c.monster) return MSTAGE_NAMES[st-1]||("Map "+st); return STAGE_NAMES[st-1]||("Stage "+st); }
+function inGarage(id){ return garage.indexOf(id)>=0; }
+function car(id){ for(var i=0;i<FLEET.length;i++) if(FLEET[i].id===id) return FLEET[i]; return null; }
+function eff(c){ var e=edits[c.id]||{}; var o={}; for(var k in c) o[k]=c[k]; for(var k2 in e) o[k2]=e[k2]; return o; }
+
+var selecting=false, picked={};
+function toast(msg){ var t=$("toast"); t.textContent=msg; t.style.display="block"; clearTimeout(t._h); t._h=setTimeout(function(){ t.style.display="none"; },2200); }
+
+function render(){
+ var q=($("q").value||"").toLowerCase(), fs=$("fSet").value, fr=$("fRar").value, ownOnly=$("ownTgl").classList.contains("on"), sort=$("sort").value;
+ var list=FLEET.map(eff).filter(function(c){
+   if(fs&&c.set!==fs) return false; if(fr&&c.rarity!==fr) return false; if(ownOnly&&!inGarage(c.id)) return false;
+   if(q){ var hay=(c.name+" "+c.engine+" "+(c.set||"")+" "+c.id+" "+(c.years||"")).toLowerCase(); if(hay.indexOf(q)<0) return false; }
+   return true;
+ });
+ list.sort(function(a,b){ if(sort==="name") return a.name.localeCompare(b.name); if(sort==="hp") return b.hp-a.hp; if(sort==="zero") return a.zero-b.zero; if(sort==="top") return b.top-a.top; if(sort==="val") return b.val-a.val; if(sort==="stage") return stageOf(b.id)-stageOf(a.id); return (a.num||0)-(b.num||0); });
+ var ownedN=0, upN=0, tot=0; FLEET.forEach(function(c){ if(inGarage(c.id)) ownedN++; if(stageOf(c.id)>0) upN++; tot+=(eff(c).val||0); });
+ $("stats").textContent=FLEET.length+" cars · "+ownedN+" in your garage · "+upN+" upgraded · roster value "+money(tot)+(Object.keys(edits).length?" · "+Object.keys(edits).length+" edited ✎":"");
+ $("grid").innerHTML=list.map(function(c){
+   var st=stageOf(c.id), painted=mods.__paint&&mods.__paint[c.id];
+   return '<button class="card'+(picked[c.id]?' picked':'')+'" data-id="'+esc(c.id)+'">'
+   +'<span class="selbox">'+(picked[c.id]?"✓":"")+'</span>'
+   +'<img loading="lazy" src="'+esc(c.sideArt||c.art||"")+'" alt="">'
+   +'<span class="b"><b>'+esc(c.name)+' <span class="chip '+esc((c.rarity||"").toLowerCase())+'">'+esc((c.rarity||"").toUpperCase())+'</span></b>'
+   +'<span class="meta">#'+(c.num||"—")+' · '+esc(c.set||"monster")+' · '+esc(c.years||"")+'</span>'
+   +'<span class="spec">'+c.hp+' hp · 0–60 '+c.zero+'s · '+c.top+' mph · '+money(c.val||0)+'</span><br>'
+   +(inGarage(c.id)?'<span class="bdg own">IN GARAGE</span>':"")
+   +(st>0?'<span class="bdg stg">⚙ '+(c.monster?"MAP ":"STAGE ")+st+'</span>':"")
+   +(painted?'<span class="bdg stg">🎨 PAINTED</span>':"")
+   +(edits[c.id]?'<span class="bdg edt">✎ EDITED</span>':"")
+   +'</span></button>';
+ }).join("")||'<p style="color:var(--dim);padding:8px">No cars match that filter.</p>';
+ var n=Object.keys(picked).length;
+ $("bulkbar").classList.toggle("show",selecting&&n>0);
+ $("bulkN").textContent=n+" picked";
+}
+
+function openSheet(id){
+ var raw=car(id); if(!raw) return; var c=eff(raw), st=stageOf(id), mx=maxStage(raw);
+ var hue=(mods.__paint&&mods.__paint[id])||0;
+ var f=function(label,key,type,step){ return '<div class="frow"><label for="sf_'+key+'">'+label+'</label><input id="sf_'+key+'" data-k="'+key+'" type="'+(type||"text")+'" '+(step?'step="'+step+'"':"")+' value="'+esc(c[key])+'"></div>'; };
+ $("sheet").innerHTML=
+  '<img class="hero" src="'+esc(c.sideArt||c.art||"")+'" alt="">'
+  +'<h2>'+esc(c.name)+'</h2><div class="sub">#'+(c.num||"—")+' · '+esc(c.set||"monster")+' · '+esc(c.rarity||"")+(raw.monster?" · 👻 MONSTER CLASS":"")+'</div>'
+  +'<div class="story">'+esc(c.story||"")+'</div>'
+  +'<div class="sect">ROSTER DATA '+(edits[id]?"· ✎ EDITED ON THIS DEVICE":"")+'</div>'
+  +f("Name","name")+f("Engine","engine")+f("Years","years")
+  +'<div class="frow"><label for="sf_rarity">Rarity</label><select id="sf_rarity" data-k="rarity">'+["Common","Rare","Epic","Legendary"].map(function(r){ return '<option '+(c.rarity===r?"selected":"")+'>'+r+'</option>'; }).join("")+'</select></div>'
+  +f("HP","hp","number")+f("Torque","tq","number")+f("0–60 (s)","zero","number","0.1")+f("Top (mph)","top","number")+f("Value ($k)","val","number")
+  +'<div class="sect">UPGRADES · STORED IN THE GAME</div>'
+  +'<div class="frow"><label>Stage</label><div class="stepper"><button id="stDown" aria-label="Stage down">−</button><span class="nm" id="stName">'+(st>0?("⚙ "+(raw.monster?"MAP ":"STAGE ")+st+" · "+stageName(raw,st)):"Stock — no upgrades")+'</span><button id="stUp" aria-label="Stage up">+</button></div></div>'
+  +'<div class="frow"><label for="sf_hue">Paint hue</label><input type="range" id="sf_hue" min="0" max="359" value="'+hue+'"><span id="hueVal" class="sub">'+(hue?("hue "+hue+"°"):"stock")+'</span></div>'
+  +'<div class="frow"><label>Garage</label><button class="tgl'+(inGarage(id)?" on":"")+'" id="ownBtn">'+(inGarage(id)?"✓ In your garage — tap to remove":"Add to your garage")+'</button></div>'
+  +'<div class="row2"><button class="xbtn gold" id="shSave">Save roster edits</button>'
+  +(edits[id]?'<button class="xbtn danger" id="shReset">Reset this car</button>':"")
+  +'<button class="xbtn" id="shClose">Close</button></div>';
+ $("sheetWrap").classList.add("show");
+ $("sheet").querySelectorAll("input[data-k],select[data-k]").forEach(function(inp){
+   inp.addEventListener("change",function(){ /* staged until Save */ });
+ });
+ $("shClose").onclick=closeSheet;
+ $("shSave").onclick=function(){
+   var e={};
+   $("sheet").querySelectorAll("[data-k]").forEach(function(inp){ var k=inp.getAttribute("data-k"); var v=inp.value; if(inp.type==="number") v=parseFloat(v); if(String(v)!==String(raw[k])) e[k]=v; });
+   if(Object.keys(e).length){ edits[id]=e; save("fleet_edits",edits); toast("✎ "+c.name+" edits stored on this device"); }
+   else { delete edits[id]; save("fleet_edits",edits); toast("No changes vs the roster book"); }
+   closeSheet(); render();
+ };
+ var rs=$("shReset"); if(rs) rs.onclick=function(){ delete edits[id]; save("fleet_edits",edits); toast("Edits cleared for "+c.name); closeSheet(); render(); };
+ $("stDown").onclick=function(){ setStage(id,Math.max(0,stageOf(id)-1)); openSheet(id); render(); };
+ $("stUp").onclick=function(){ setStage(id,Math.min(mx,stageOf(id)+1)); openSheet(id); render(); };
+ $("sf_hue").addEventListener("input",function(){ var v=parseInt(this.value,10); $("hueVal").textContent=v?("hue "+v+"°"):"stock"; setPaint(id,v); });
+ $("ownBtn").onclick=function(){ toggleGarage(id); openSheet(id); render(); };
+}
+function closeSheet(){ $("sheetWrap").classList.remove("show"); }
+function setStage(id,st){ if(st>0) mods[id]=st; else delete mods[id]; save("spoolclub_mods",mods); toast(car(id).name+" → "+(st>0?stageName(car(id),st):"stock")); }
+function setPaint(id,hue){ if(!mods.__paint) mods.__paint={}; if(hue) mods.__paint[id]=hue; else delete mods.__paint[id]; save("spoolclub_mods",mods); }
+function toggleGarage(id){ var i=garage.indexOf(id); if(i>=0) garage.splice(i,1); else garage.push(id); save("spoolclub_garage",garage); }
+
+$("grid").addEventListener("click",function(ev){
+ var card=ev.target.closest(".card"); if(!card) return; var id=card.getAttribute("data-id");
+ if(selecting){ if(picked[id]) delete picked[id]; else picked[id]=1; render(); }
+ else openSheet(id);
+});
+$("sheetWrap").addEventListener("click",function(ev){ if(ev.target===this) closeSheet(); });
+["q","fSet","fRar","sort"].forEach(function(id){ $(id).addEventListener("input",render); $(id).addEventListener("change",render); });
+$("ownTgl").onclick=function(){ this.classList.toggle("on"); render(); };
+$("selTgl").onclick=function(){ selecting=!selecting; this.classList.toggle("on",selecting); document.body.classList.toggle("selecting",selecting); if(!selecting) picked={}; render(); };
+function eachPicked(fn){ Object.keys(picked).forEach(fn); }
+$("bStageUp").onclick=function(){ eachPicked(function(id){ var c=car(id); setStage(id,Math.min(maxStage(c),stageOf(id)+1)); }); render(); toast("Stages raised"); };
+$("bStageMax").onclick=function(){ eachPicked(function(id){ setStage(id,maxStage(car(id))); }); render(); toast("Picked cars at MAX stage"); };
+$("bOwn").onclick=function(){ eachPicked(function(id){ if(!inGarage(id)) garage.push(id); }); save("spoolclub_garage",garage); render(); toast("Added to garage"); };
+$("bUnown").onclick=function(){ eachPicked(function(id){ var i=garage.indexOf(id); if(i>=0) garage.splice(i,1); }); save("spoolclub_garage",garage); render(); toast("Removed from garage"); };
+$("bClear").onclick=function(){ picked={}; selecting=false; $("selTgl").classList.remove("on"); document.body.classList.remove("selecting"); render(); };
+
+(function init(){
+ var sets={}, rars={};
+ FLEET.forEach(function(c){ sets[c.set||"monster"]=1; if(c.rarity) rars[c.rarity]=1; });
+ Object.keys(sets).sort().forEach(function(s){ var o=document.createElement("option"); o.value=s; o.textContent=s; $("fSet").appendChild(o); });
+ Object.keys(rars).forEach(function(s){ var o=document.createElement("option"); o.value=s; o.textContent=s; $("fRar").appendChild(o); });
+ var bar=document.querySelector("header .controls");
+ var ex=document.createElement("button"); ex.className="tgl"; ex.textContent="⬇ Export"; ex.title="Download edits + upgrades + garage as one file for KONG";
+ ex.onclick=function(){
+   var payload={ tool:"spool-fleet-hq", exported:new Date().toISOString(), edits:edits, mods:mods, garage:garage };
+   var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,1)],{type:"application/json"})); a.download="spool-fleet-export.json"; a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); },4000);
+   toast("Export downloaded — send it to KONG to bake in");
+ };
+ var im=document.createElement("button"); im.className="tgl"; im.textContent="⬆ Import"; im.onclick=function(){ $("impFile").click(); };
+ bar.appendChild(ex); bar.appendChild(im);
+ $("impFile").addEventListener("change",function(){
+   var file=this.files[0]; if(!file) return; var r=new FileReader();
+   r.onload=function(){ try{ var p=JSON.parse(r.result); if(p.edits){ edits=p.edits; save("fleet_edits",edits); } if(p.mods){ mods=p.mods; save("spoolclub_mods",mods); } if(p.garage){ garage=p.garage; save("spoolclub_garage",garage); } toast("Import applied"); render(); }catch(e){ toast("That file did not parse"); } };
+   r.readAsText(file); this.value="";
+ });
+ render();
+})();
+</script>
+</body>
+</html>
