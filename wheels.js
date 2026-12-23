@@ -325,7 +325,8 @@ function _wmBuild(img,iw,ih,car,idx,box,w,h){
  var bx=base.getContext('2d'); if(!bx)return null;
  bx.drawImage(img,cxS-side/2,cyS-side/2,side,side,0,0,S,S);
  var _go3=WM_GHOST_OVR[car.id+"#"+idx];
- var gst1=_wmGhost(base,S,R,WM_ARC[1],3,0.45), gst2=_wmGhost(base,S,R,WM_ARC[2],5,0.50), gst3=_wmGhost(base,S,R,WM_ARC[3],_go3?_go3[0]:9,_go3?_go3[1]:0.50);
+ var gst1=_wmGhost(base,S,R,WM_ARC[1],3,0.45), gst2=_wmGhost(base,S,R,WM_ARC[2],5,0.50), gst3=_wmGhost(base,S,R,WM_ARC[3],9,0.50);
+ if(_go3) gst3=_wmGhost(base,S,R,WM_ARC[3],_go3[0],_go3[1]); /* per-wheel override (WM_GHOST_OVR) rebuilds stage 3 only; the fleet default above stands as written */
  var built={stages:[_wmMask(base,S,R),_wmMask(_wmStageImg(gst1,base,S,R),S,R),_wmMask(_wmStageImg(gst2,base,S,R),S,R),_wmMask(_wmStageImg(gst3,base,S,R),S,R)],S:S,R:R,ofx:offx,ofy:offy};
  per[k]=built; return built;
 }
@@ -353,8 +354,8 @@ function _wmDiscs(g,car,w,h,Ws,st,img,box,iw,ih,fx){
   var sg=_wmStage(om,S.sg[W.idx]||0); S.sg[W.idx]=sg;
   var b=_wmBuild(img,iw,ih,car,W.idx,box,w,h);
   var dxs=0, dys=0;
-  if(b){ var bw2=Math.max(0.01,(box?box[2]-box[0]:1)), bh2=Math.max(0.01,(box?box[3]-box[1]:1)); dxs=(b.ofx||0)/iw/bw2*w; dys=(b.ofy||0)/ih/bh2*h; g.save(); g.translate(W.cx+dxs,W.cy+dys); g.rotate(st.mirror?-th:th); var kk=W.rx/b.R; g.scale(kk,kk); g.drawImage(b.stages[sg],-b.S/2,-b.S/2); g.restore(); rep.discs++; } /* st.mirror: the caller flips the whole car context (g.scale(-1,1)) — the disc crop rides the same flip as the sprite, so only the rotation sign turns with it. dxs/dys: the recenter offset converted from SOURCE px at THIS draw's size — the disc lands on the wheel the art actually carries, at any size */
-  rep.wheels.push({i:W.idx,drv:!!W.drv,om:+om.toFixed(1),stage:sg,vs:+vs.toFixed(2),v:+v.toFixed(2),rm:+rm.toFixed(3),th:+(((th*180/Math.PI)%360+360)%360).toFixed(0),dx:+dxs.toFixed(1),dy:+dys.toFixed(1)}); /* v9887: dx/dy publish the disc's drawn center offset (CENTER PROOF) so probes can sample the spinning wheel around its own true center */
+  if(b){ var bw2=Math.max(0.01,(box?box[2]-box[0]:1)), bh2=Math.max(0.01,(box?box[3]-box[1]:1)); dxs=(b.ofx||0)/iw/bw2*w; dys=(b.ofy||0)/ih/bh2*h; b.dxs=dxs; b.dys=dys; g.save(); g.translate(W.cx+dxs,W.cy+dys); g.rotate(st.mirror?-th:th); var kk=W.rx/b.R; g.scale(kk,kk); g.drawImage(b.stages[sg],-b.S/2,-b.S/2); g.restore(); rep.discs++; } /* st.mirror: the caller flips the whole car context (g.scale(-1,1)) — the disc crop rides the same flip as the sprite, so only the rotation sign turns with it. dxs/dys: the recenter offset converted from SOURCE px at THIS draw's size — the disc lands on the wheel the art actually carries, at any size. b.dxs/b.dys mirror THIS draw's offset onto the built object so the telemetry below publishes the drawn offset from the build, as the v9887 probes expect. */
+  rep.wheels.push({i:W.idx,drv:!!W.drv,om:+om.toFixed(1),stage:sg,vs:+vs.toFixed(2),v:+v.toFixed(2),rm:+rm.toFixed(3),th:+(((th*180/Math.PI)%360+360)%360).toFixed(0),dx:+((b&&b.dxs)||0).toFixed(1),dy:+((b&&b.dys)||0).toFixed(1)}); /* v9887: dx/dy publish the disc's drawn center offset (CENTER PROOF) so probes can sample the spinning wheel around its own true center */
  }
  window.__wheelMotion=rep;
 }
