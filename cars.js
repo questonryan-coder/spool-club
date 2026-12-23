@@ -221,7 +221,7 @@ const FOUNDING_DAYS = 30; // collect in the first 30 days = Founding Season stam
 
 // ===== Paddock Quiz + daily facts (added Dec 7, 2026) =====
 const QUIZ = [
- {q:"Which car was the first production car ever sold with twin turbochargers?", options:["Allrad","Twinheart","Mainframe"], correct:1, why:"The 1981 Twinheart beat everyone to it — two tiny turbos on a 2.0L V6. It is literally Day 1 of this club."},
+ {q:"Which car was the first production twin-turbo in the club's book?", options:["Allrad","Twinheart","Mainframe"], correct:1, why:"The 1981 Twinheart beat everyone to it — two tiny turbos on a 2.0L V6. It is literally Day 1 of this club."},
  {q:"What does a wastegate actually do?", options:["Cools the intake air","Vents exhaust around the turbine to control boost","Adds fuel at high rpm"], correct:1, why:"It bleeds exhaust past the turbine once target boost is reached — the turbo's own pressure regulator."},
  {q:"Which of these makes the most horsepower?", options:["Addio","Allrad","Twister"], correct:2, why:"The Twister's twin-turbo V8 makes 1,817 hp. The Addio makes 478 and the Allrad makes 444 — legends, but outgunned."},
  {q:"In turbo slang, what is a BOV?", options:["Boost output valve","Blow-off valve","Backpressure overflow vent"], correct:1, why:"The blow-off valve vents pressure when the throttle snaps shut — that 'psshh' between shifts."},
