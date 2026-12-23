@@ -78,12 +78,19 @@ var ACH=[
 function snapshot(){
  var garage=load("spoolclub_garage",[]),wins=load("spoolclub_wins",{}),
      streak=load("spoolclub_streak",{}),best=load("spoolclub_bestet",null),
-     pass=load("spoolclub_passed",{});
+     drag=load("spoolclub_drag",{});
  var ids={},wt=0,k;
  (Array.isArray(garage)?garage:[]).forEach(function(g){if(g&&g.id)ids[g.id]=1;});
  for(k in wins)wt+=Number(wins[k])||0;
- var perfect=0;try{var d=(pass.daily||{})[new Date().toISOString().slice(0,10)];if(d)perfect=d.perfect||0;}catch(e){}
- var et=0;if(typeof best==="number")et=best;else if(best&&typeof best==="object")et=Number(best.et||best.quarter||0)||0;
+ /* v9909 FINISH PATCH (owner ruling 2): both readers below pointed at
+    save shapes the game no longer writes, so Sub-8 and Perfect Streak
+    could never fire. Perfect-shift days now live in the Season Pass
+    state (spoolclub_drag.__pass.daily[date].perfect, written by
+    __passTask("perfect")); best ETs are a per-car map in
+    spoolclub_bestet ({carId: seconds}), so Sub-8 reads the best
+    (lowest) value in the map. Legacy scalar/{et} shapes still parse. */
+ var perfect=0;try{var pd=(drag.__pass&&drag.__pass.daily)||{};var _nd=new Date(),_tk=_nd.getFullYear()+"-"+(_nd.getMonth()+1)+"-"+_nd.getDate();var d=pd[_tk];if(d)perfect=d.perfect||0;}catch(e){} /* the day key is the game's own todayKey() shape — local, unpadded (the old reader's zero-padded UTC ISO key missed on single-digit days and after ~5pm local) */
+ var et=0;if(typeof best==="number")et=best;else if(best&&typeof best==="object"){et=Number(best.et||best.quarter||0)||0;for(var bk in best){var bv=Number(best[bk]);if(bv>0&&(!et||bv<et))et=bv;}}
  return {machines:Object.keys(ids).length,winsTotal:wt,
   hasTopFuel:!!(ids.nitromonster||ids.nitroqueen),hasJesko:!!ids.jeskov4e,
   perfectDay:perfect,streak:Number(streak.count)||0,bestEt:et};

@@ -158,6 +158,7 @@ var credits=mk("spool-credits",
  '<div class="r-name">THE VOICE OF THE STRIP</div><div class="r-role">an original synthesized voice</div>'+
  '<div class="r-big" style="margin-top:2dvh">PRODUCED BY</div>'+
  '<div class="r-name">QUESTON SAFETY SYSTEMS LLC</div>'+
+ '<div class="r-copy" style="margin-top:1dvh">Built on SPOOL CORE — Queston Safety Systems LLC</div>'+ /* v9909 FINISH PATCH (owner ruling 5): the family credit form, verbatim */
  '<div class="r-small" style="margin-top:3.5dvh">CREATED BY</div>'+
  '<div class="r-gold">Queston Ryan</div>'+
  '<div class="r-gold" style="margin-top:3.5dvh">THANK YOU FOR PLAYING</div>'+
@@ -195,6 +196,7 @@ var finale=mk("spool-finale",
  '<div class="fin-name">THE VOICE OF THE STRIP <span>(synthesized voice)</span></div>'+
  '<div class="fin-h">PRODUCED BY</div>'+
  '<div class="fin-name">QUESTON SAFETY SYSTEMS LLC</div>'+
+ '<div class="fin-small">Built on SPOOL CORE — Queston Safety Systems LLC</div>'+ /* v9909 ruling 5: family credit form in the settled finale too */
  '<div class="fin-h">CREATED BY</div>'+
  '<div class="fin-name">QUESTON RYAN</div>'+
  '<div class="fin-thanks">★ THANK YOU FOR PLAYING ★</div>'+

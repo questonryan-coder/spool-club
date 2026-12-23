@@ -8,7 +8,7 @@ function load(){ try{ var s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&
  return {ini:"AAA",scores:[],winStreak:0,bestWinStreak:0,comboBest:0,tauntIx:0}; }
 var S=load();
 if(!Array.isArray(S.scores)) S.scores=[];
-function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+function save(){ if(window.__spoolSaveDefer&&window.__spoolSaveDefer(KEY,S)) return; /* v9909 ruling 7: mid-race combo saves buffer into the race-save flush (see index.html) — the combo state object itself is untouched */ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
 
 var css=[

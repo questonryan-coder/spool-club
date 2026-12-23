@@ -1506,12 +1506,14 @@ body.reduced-motion #drag-popwrap .cfetti{display:none}
     burst at 46% width stands ~65% of the scene tall — no lane band
     can hold it clear of both cars (the 66% player anchor still
     crossed the winning Longhood's roofline). Verdict bursts shrink
-    to 220px and dock in the top band over the finish-board zone —
+    to 190px and dock in the top band over the finish-board zone —
     above BOTH rooflines, on scenery only — for the 1.7s hold.
-    Portrait keeps the lane anchors above; this rule's higher
-    specificity is what lets the shrink actually apply in the
-    finish window (the 46% hold rule out-specified the 300px cap). */
- body.race-finish-hold #drag-popwrap .dragpop.burst,body.race-result #drag-popwrap .dragpop.burst{width:220px!important;max-width:34%!important;top:15%!important}
+    Portrait keeps the lane anchors above. The dock selectors carry
+    the lane classes too: the lane rules' extra class out-specified
+    a plainer dock (measured live in v9908 — the 220px width landed
+    but the 15% top lost to the 66%/41% anchors), so the dock must
+    match their specificity and win on file order. */
+ body.race-finish-hold #drag-popwrap .dragpop.burst,body.race-result #drag-popwrap .dragpop.burst,body.race-finish-hold #drag-popwrap .dragpop.burst.burst-you,body.race-result #drag-popwrap .dragpop.burst.burst-you,body.race-finish-hold #drag-popwrap .dragpop.burst.burst-riv,body.race-result #drag-popwrap .dragpop.burst.burst-riv{width:190px!important;max-width:26%!important;top:17%!important}
 }
 /* -- 4. CYAN QUOTE BUBBLE (#drag-call): deep navy, cyan border, gold
       hard shadow. Position/size rules above stay untouched. -- */
@@ -1536,6 +1538,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   <button type="button" id="enter-btn">▶ PRESS START — ENTER THE CLUB</button>
   <p style="margin-top:12px;color:var(--mut);font-size:12.5px">Tap PRESS START — tap again or press Esc to skip the welcome.</p>
  </div>
+ <div id="spool-core-mark" style="position:absolute;right:12px;bottom:12px;width:132px;max-width:36vw;z-index:5;pointer-events:none"><img src="art/spool-core-mark.webp?v=9909" alt="SPOOL CORE" style="width:100%!important;height:auto!important;display:block;opacity:.88;border-radius:8px"></div> <!-- v9909 FINISH PATCH (owner ruling 5): the SPOOL CORE family tech mark, quiet in the title-screen corner (banked draft 1, HOUSE-ENGINE-CORE form: one clean wordmark, never competing with the game logo). First placement styled the img directly and a global img rule stretched it full-width (cap-caught) — the wrapper div carries the size now. The credit form rides the credits roll + finale in arcade-pack.js. -->
 </div>
 <div class="wrap">
  <header>
@@ -1761,10 +1764,10 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
  </div>
 </div>
 <script src="logo.js?v=9874"></script>
-<script src="cars.js?v=9902"></script>
+<script src="cars.js?v=9909"></script>
 <script src="physics.js?v=9899"></script><script src="wheels.js?v=9908"></script><script src="consequences.js?v=9864"></script><script src="story/drivers-data.js?v=9899"></script><script src="soul.js?v=9872"></script>
 <script src="tracksfx.js?v=9866"></script><script src="hazardfx.js?v=9857"></script><script src="juice.js?v=9895"></script>
-<script src="arcade.js?v=9892"></script>
+<script src="arcade.js?v=9909"></script>
 <script>
 (function(){
  "use strict";
@@ -1789,7 +1792,29 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
        else if(d[kk]&&typeof d[kk]==="object"&&!Array.isArray(d[kk])&&(!p[kk]||typeof p[kk]!=="object"||Array.isArray(p[kk]))) p[kk]=d[kk]; }
      return p; }
    return typeof p===typeof d?p:d; }catch(e){ return d; } }
- function save(k,v){ if(ROCKET_DEMO) return; try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } /* v185 demo never writes */
+ /* v9909 FINISH PATCH (owner ruling 7): the per-race-frame save cost.
+    Stack-traced Dec 23 (cap-v9909-diag3): in one race the Season Pass
+    saved the whole spoolclub_drag object ~15x and the arcade layer
+    saved spoolclub_arcade_v1 ~9x — every write fired from doShift
+    (__passTask and the combo saver, on every shift), each one a full
+    JSON stringify plus a synchronous localStorage write in the middle
+    of the racing frames: the hitch the owner felt on his phone, worst
+    exactly at the shift moment. Those two hot states now BUFFER while
+    a race is live and flush at the moments that matter — race end
+    (the idle sweep below lands within a second of the slip), tab
+    hide, and page hide (a reload/close flushes during unload). The
+    in-memory objects are never touched, so mid-race readers see live
+    state; persistence is byte-identical by race end. Coins, garage
+    and purchase saves are NOT deferred — they were never hot. */
+ var _raceSaveBuf={};
+ function _raceLive(){ try{ var cl=document.body&&document.body.classList; return !!(cl&&(cl.contains("race-live")||cl.contains("race-running"))); }catch(e){ return false; } } /* the race state variable lives inside the game IIFE and is not visible from this scope (rig-proven Dec 23) — the body class is the scope-free race-live signal, the same one the achievement toasts defer on. It is added at burnout and removed at foul/finish-settle/abort, so the buffer window is exactly the race. */
+ function flushRaceSaves(){ for(var fk in _raceSaveBuf){ try{ localStorage.setItem(fk,JSON.stringify(_raceSaveBuf[fk])); }catch(e){} } _raceSaveBuf={}; }
+ window.__spoolFlushRaceSaves=flushRaceSaves;
+ window.__spoolSaveDefer=function(k,v){ if((k==="spoolclub_drag"||k==="spoolclub_arcade_v1")&&_raceLive()){ _raceSaveBuf[k]=v; return true; } return false; };
+ setInterval(function(){ if(!_raceLive()) flushRaceSaves(); },1000);
+ document.addEventListener("visibilitychange",function(){ if(document.hidden) flushRaceSaves(); });
+ window.addEventListener("pagehide",flushRaceSaves);
+ function save(k,v){ if(ROCKET_DEMO) return; if(window.__spoolSaveDefer(k,v)) return; try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } /* v185 demo never writes */
  // Share/copy that NEVER silently fails: Web Share + Clipboard APIs only exist in
  // secure contexts (HTTPS). spoolclubcars.com currently serves HTTP, so on the
  // owner's phone both were undefined and the buttons did nothing. Fallback chain:
@@ -2324,22 +2349,42 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
  }
 
 
- // garage grid (newest first)
+ // garage grid — v9909 FINISH PATCH (owner ruling 9, his delegated call:
+ // page 1 is the player's own best metal, the grails directly below).
+ // Owned cars flow in ONE grid sorted by rarity, highest first (ties:
+ // newest first, the old base order); the unowned chase follows in the
+ // same rarity order in THE CHASE section under the grid. The bay
+ // grouping that used to lead the garage is retired as the default
+ // order — the set filter above still slices the shelf by set.
+ function rarityRank(c){ var R={Monster:0,Secret:0,Legendary:0,Epic:1,Rare:2,Common:3}; return (c&&R[c.rarity]!=null)?R[c.rarity]:4; }
  var g=document.getElementById("garage");
  if(!garage.length){ g.innerHTML='<div class="empty">Your garage is empty. Collect today\'s drop to park your first legend.</div>'; }
  else{
    var bayOrder=Object.keys(SETS).concat(["monster","bike","chariot","hover","rig","legend","kart","topfuel","rocket","truck","formula","boat","train","absurd","sphere"]);
    var bayName=function(k){ var BN={bike:"🏍️ Two-Wheel Bay",chariot:"🐎 Twin-Jet Chariot Bay",hover:"🛸 Hover Bay",rig:"🏜️ Wasteland Rig Bay",legend:"🌃 Wedge Boost Legend Bay",kart:"🏎️ Kart Bay",topfuel:"🔥 Top Fuel Bay",rocket:"🚀 Rocket Bay",truck:"🛻 Monster Truck Bay",formula:"🏁 Formula Bay",boat:"🚤 Boat Bay",train:"🚄 Train Bay",absurd:"🤪 Absurd Records Bay",sphere:"🔮 Sphere Bay"}; return BN[k]||(k==="monster"?"👻 Monster Bay — concept builds":("🏠 "+SETS[k].name+" Bay")); };
-   var entries=garage.slice().reverse().sort(function(a,b){ var ca=anyCar(a.id),cb=anyCar(b.id); return bayOrder.indexOf(ca?(ca.cls||(ca.bike?"bike":(ca.monster?"monster":ca.set))):"monster")-bayOrder.indexOf(cb?(cb.cls||(cb.bike?"bike":(cb.monster?"monster":cb.set))):"monster"); });
-   var gh='', lastBay=null;
+   var entries=garage.slice().reverse().sort(function(a,b){ var ca=anyCar(a.id),cb=anyCar(b.id); return rarityRank(ca)-rarityRank(cb); }); /* v9909 ruling 9: rarity leads; the reverse() base keeps newest first inside a rank (stable sort) */
+   var gh='<div class="mini-grid">', lastBay=null;
    entries.forEach(function(e){
      var c=anyCar(e.id); if(!c) return;
      var _cqS=(window.SpoolConsequences?window.SpoolConsequences.dmgStateOf(window.SpoolConsequences.forceOf(window.SpoolConsequences.loadDamage(),c.id)):0); /* v9864: garage scope reads the damage store through the module surface (the race-scope cqState is not visible here) */
      var bay=c.cls||(c.bike?"bike":(c.monster?"monster":c.set));
-     if(bay!==lastBay){ if(lastBay!==null) gh+='</div>'; lastBay=bay; var inBay=entries.filter(function(x){ var xc=anyCar(x.id); return xc&&(xc.cls||(xc.bike?"bike":(xc.monster?"monster":xc.set)))===bay; }).length; gh+='<div class="bay-h" style="font-weight:800;font-size:15px;margin:16px 0 2px">'+esc(bayName(bay))+' <span style="color:var(--mut);font-weight:600;font-size:12.5px">· '+inBay+' '+(bay==="bike"?'bike':'car')+(inBay===1?'':'s')+' · tap a card for its dossier</span></div><div class="mini-grid">'; }
+     /* v9909: no bay headers in the default flow — one rarity river, best metal first */
      gh+='<div class="mini'+(c.monster?" monster":(hasMonster(c)?" mstage":""))+'" tabindex="0" role="button" aria-label="Open dossier for '+esc(spoolFullName(c))+'" data-cid="'+c.id+'" data-hp="'+c.hp+'" data-zero="'+effZero(c)+'" data-name="'+esc(spoolFullName(c))+'" data-rarity="'+c.rarity+'" data-set="'+(c.set||'monster')+'"'+(c.monster?' data-mid="'+c.id+'"':'')+(e.golden?' style="border-color:var(--gold)"':'')+'>'+(c.art?'<img loading="lazy" decoding="async" src="'+c.art+'" alt="">':'')+'<span class="r '+c.rarity.toLowerCase()+'">'+c.rarity.toUpperCase()+'</span><b>'+esc(spoolNumTag(c)+spoolFullName(c))+'</b><span>'+c.hp+' hp · '+esc(c.years)+'</span>'+(c.monster?'<div class="f" style="color:#b388ff">'+(c.bike?'🏍️ TWO-WHEEL TWIN MONSTER \u00b7 TAP CARD FOR DOSSIER':'👻 MONSTER CLASS \u00b7 CONCEPT — FANTASY SPECS \u00b7 TAP CARD FOR DOSSIER')+'</div>':'')+(e.founding?'<div class="f">★ FOUNDING SEASON</div>':'')+(e.golden?'<div class="f">✨ GOLDEN · 2× VALUE</div>':'')+(isElite(c.id)?'<div class="f" style="color:var(--gold)">⭐ ELITE · DIALED IN · +5% VALUE</div>':'')+(isApex(c.id)?'<div class="f" style="color:#cdb4ff">👻⭐ APEX · FULLY UNLEASHED · +5% VALUE</div>':'')+(service.d===di&&service.car===c.id?'<div class="f" style="color:#ffb35c">🧰 JUST SERVICED</div>':'')+(_cqS>0?'<div class="f" style="color:'+(_cqS===2?'#ff5d5d':'#ffb35c')+'">'+(_cqS===2?'🔧 BENT — aero penalty until repaired':'🩹 SCRAPED — she wears it till the event ends')+'</div><div style="margin-top:9px"><button class="btn-collect fix-btn" data-id="'+c.id+'" style="min-height:44px;font-size:13.5px;width:100%">🔧 STRAIGHTEN &amp; REPAIR — FREE BETWEEN EVENTS</button></div>':'')+(modStage(c.id)?'<div class="f" style="color:#5db1ff">⚙ '+(c.monster?'ENDURANCE MAP ':'STAGE ')+modStage(c.id)+' · 0–60 '+effZero(c).toFixed(1)+'s</div>':'')+(hasMonster(c)?'<div class="mtech">👻 '+esc(monsterTech(c)[0])+'<small>'+esc(monsterTech(c)[1])+' Concept build — fantasy spec.</small></div>':'')+(modStage(c.id)<maxStage(c.id)?'<div style="margin-top:9px"><button class="btn-collect mod-btn" data-id="'+c.id+'" style="min-height:44px;font-size:13.5px;width:100%'+((c.monster||modStage(c.id)===3)?';background:linear-gradient(180deg,#b388ff,#5e35b1);color:#fff':'')+'" '+(coins.bal<STAGE_COST[modStage(c.id)]?'disabled':'')+'>⚙ '+(c.monster?'MAP ':'STAGE ')+(modStage(c.id)+1)+' · '+((!c.monster&&modStage(c.id)===3&&monsterTech(c))?'👻 MONSTER STAGE — '+esc(monsterTech(c)[0]):stageName(c,modStage(c.id)))+' · '+STAGE_COST[modStage(c.id)]+' COINS</button></div>':'<div class="f" style="color:var(--gold)">'+(modStage(c.id)>=4?'\u{1F47B} MONSTER STAGE \u2014 '+(monsterTech(c)?esc(monsterTech(c)[0]).toUpperCase():'FULL SEND'):(isAlpha(c)?'👑 ALPHA BUILD — FASTEST ON THE STRIP':(c.monster?'👻 FULLY UNLEASHED — NOTHING LEFT ON THE TABLE':'★ FULLY BUILT')))+'</div>')+'</div>';
    });
    gh+='</div>'; g.innerHTML=gh;
+   /* v9909 ruling 9: THE CHASE — every unowned earnable car in the
+      same rarity order, directly below the owned metal. Display cards
+      only (no data-cid): the sort/filter/dossier machinery above owns
+      the owned grid; the chase just shows the road in — each card
+      names its earn path. The four parked cars are not listed: they
+      have no earn path while parked (Dec 18 ruling), and a chase card
+      with no road in would be a promise with nothing behind it. */
+   var chaseAll=CARS.concat(MONSTERS).filter(function(c){ return !inGarage(c.id); });
+   chaseAll.sort(function(a,b){ return rarityRank(a)-rarityRank(b)||((b.num||0)-(a.num||0)); });
+   if(chaseAll.length){ var ch='<div style="margin-top:22px"><div class="bay-h" style="font-weight:800;font-size:15px">🎯 THE CHASE <span style="color:var(--mut);font-weight:600;font-size:12.5px">· '+chaseAll.length+' not yet in your garage · the grails, in rarity order</span></div><div class="mini-grid">';
+    chaseAll.forEach(function(c){ var hint=(c.role==="exhibition")?"🏁 Exhibition — beat it on the strip, or 300 in the Vault":(c.role==="vault")?"👻 Monster Vault · 300 coins":(c.role==="class")?"Class Vault · "+(c.price||300)+" coins":(c.bike)?"🏍️ Two-Wheel Vault · "+(c.price||300)+" coins":(c.id==="roadster2")?"👑 Dethrone the Drag King":(c.monster)?"👻 Monster Vault":"☀️ A future daily drop";
+     ch+='<div class="mini chase" style="opacity:.85">'+(c.art?'<img loading="lazy" decoding="async" src="'+c.art+'" alt="">':'')+'<span class="r '+c.rarity.toLowerCase()+'">'+c.rarity.toUpperCase()+'</span><b>'+esc(spoolFullName(c))+'</b><span>'+c.hp+' hp · '+esc(c.years)+'</span><div class="f" style="color:var(--gold)">'+hint+'</div></div>'; });
+    ch+='</div></div>'; g.insertAdjacentHTML("beforeend",ch); }
    document.querySelectorAll(".mod-btn").forEach(function(b){ b.addEventListener("click",function(){
      var id=b.getAttribute("data-id"), st=modStage(id); if(st>=maxStage(id)||coins.bal<STAGE_COST[st]) return;
      coins.bal-=STAGE_COST[st]; save("spoolclub_coins",coins); mods[id]=st+1; save("spoolclub_mods",mods); try{ coinSound(); }catch(e){} location.reload();
@@ -2402,6 +2447,32 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   });
   mh+='</div></div>';
   v2.insertAdjacentHTML("beforeend",mh);
+  /* v9909 FINISH PATCH (owner ruling 1): THE EXHIBITION TRIO — Hazard,
+     Phantom Strike, Carbon Drag — had NO earn path at all (not in the
+     daily drop, not in any shop), which silently capped the Monster
+     set, the train set's rivals, Maglev Needle Legend and the 100%
+     bar below complete. Both roads in, per the ruling: (a) beat one
+     in its exhibition race and it joins the garage free; (b) unlock
+     it early here at the Monster Vault standard, 300 coins. The Vault
+     price is the shortcut, never the only path. */
+  var trio=MONSTERS.filter(function(m){ return m.role==="exhibition"; });
+  if(trio.length){
+   var th='<div style="margin-top:16px"><div class="bay-h" style="font-weight:800;font-size:16px">🏁 THE EXHIBITION TRIO</div><p style="color:var(--mut);font-size:13.5px;margin:4px 0 10px">Special-event monsters that only roll in for exhibitions — no daily drop carries them. <b style="color:#e8ecf1">Beat one in its exhibition race and it joins your garage free</b>, or unlock it early for 300 coins. Beating the exhibition is a road in forever; the coins are just the shortcut.</p><div class="mini-grid">';
+   trio.forEach(function(m){
+    var own=inGarage(m.id);
+    th+='<div class="mini monster">'+(m.art?'<img loading="lazy" decoding="async" src="'+m.art+'" alt="">':'')+'<span class="r monster">EXHIBITION</span><b>'+esc(spoolFullName(m))+'</b><span>'+m.hp+' hp · '+esc(m.years)+'</span><div class="f" style="color:#b388ff">CONCEPT ¼ ≈ '+effET(m).toFixed(2)+'s @ '+m.trap+' mph</div>'+(own?'<div class="f" style="color:var(--gold)">✓ IN YOUR GARAGE</div>':'<div style="margin-top:9px;display:flex;flex-direction:column;gap:7px"><button class="btn-collect exh-btn" data-id="'+m.id+'" style="min-height:44px;font-size:14px;width:100%">🏁 EXHIBITION RACE — BEAT IT, EARN IT</button><button class="btn-collect exh-buy" data-id="'+m.id+'" style="min-height:44px;font-size:14px;width:100%;background:linear-gradient(180deg,#b388ff,#5e35b1);color:#fff" '+(coins.bal<300?"disabled":"")+'>UNLOCK · 300 COINS</button></div>')+'</div>';
+   });
+   th+='</div></div>';
+   v2.insertAdjacentHTML("beforeend",th);
+   document.querySelectorAll(".exh-buy").forEach(function(b){ b.addEventListener("click",function(){
+    if(coins.bal<300) return; var mid=b.getAttribute("data-id"); var mc=monsterById(mid); if(!mc||inGarage(mid)) return;
+    coins.bal-=300; save("spoolclub_coins",coins); garage.push({id:mid,day:di,monster:true}); save("spoolclub_garage",garage); playSting(mc,false);
+    b.disabled=true; b.textContent="✓ IN YOUR GARAGE"; var rb=b.parentElement?b.parentElement.querySelector(".exh-btn"):null; if(rb) rb.remove();
+   });});
+   document.querySelectorAll(".exh-btn").forEach(function(b){ b.addEventListener("click",function(){
+    var mid=b.getAttribute("data-id"); if(typeof startExhibition==="function") startExhibition(mid);
+   });});
+  }
   var bk=MONSTERS.filter(function(m){ return m.bike&&!m.secret; });
   var bh2='<div style="margin-top:16px"><div class="bay-h" style="font-weight:800;font-size:16px">🏍️ TWO-WHEEL TWIN MONSTERS</div><p style="color:var(--mut);font-size:13.5px;margin:4px 0 10px">The fastest twin-turbo machines on two wheels — the compound standing-mile build, fantasy V4-Es and friends. Record-mold machines, original club names and art. They race Monsters and each other; the launch zone is a wheelie tightrope.</p><div class="mini-grid">';
   bk.forEach(function(m){
@@ -4685,7 +4756,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     var SCALE_TRIM={"saleens7tt":0.883,"twinfang":1.237,"crimsoncapsule":1.176,"lumentrail":1.3,"sonicpursuit":0.855,"superkart":1.137,"blendzall":1.212,"jetkart":1.226,"voltkart":1.3,"nitromonster":0.78,"nitroqueen":0.78,"crushking":1.3,"mudking":1.3,"apexformula":0.78,"indyapex":0.78,"snowkart":1.204,"mowmonster":1.3,"stoolracer":1.3}; /* v9846 Compressed Truth: per-car height trim = clamp(realAsp/spriteAsp,[0.78,1.30]) where the sprite's proportions lie >=12% (alpha-bbox measured, marketing/vehicle-dimensions-research-2026-12-18.md); every other car is 1.0 — sprite bytes never touched, draw-time only */
     function _scaleTrim(car){return (car&&SCALE_TRIM[car.id])||1;}
     function _scaleCap(car){var s=PHYS.scaleOf(car);return (s.tall||PHYS.clsOf(car)==="bike")?0.62:0.46;} /* v9846 class-aware height cap: bikes exempt from the 0.46 squash — their aspect is their height story */
-    var EXH_TIP={"biturbo":[0.005,0.84],"gto288":[0.005,0.84],"p959":[0.005,0.72],"f40":[0.005,0.70],"callaway":[0.005,0.84],"xj220":[0.005,0.84],"r32":[0.005,0.84],"r33":[0.005,0.84],"r34":[0.005,0.84],"supra":[0.102,0.802],"rx7":[0.005,0.84],"z32":[0.005,0.84],"gto3000":[0.005,0.84],"p993":[0.005,0.84],"p996":[0.005,0.84],"f488":[0.005,0.84],"amggt":[0.005,0.84],"rs6":[0.005,0.84],"m4":[0.005,0.84],"bentley":[0.005,0.84],"r35":[0.105,0.731],"turbos992":[0.005,0.84],"m720":[0.005,0.84],"fordgt":[0.005,0.84],"zr1":[0.005,0.84],"nissanz":[0.005,0.84],"raptor":[0.055,0.80],"sf90":[0.005,0.84],"m5g90":[0.005,0.84],"p1":[0.005,0.84],"cosmo":[0.005,0.84],"stagea":[0.005,0.84],"legacyb4":[0.005,0.84],"alpina":[0.005,0.84],"vector":[0.005,0.84],"soarer":[0.005,0.84],"sl65":[0.005,0.84],"f8":[0.005,0.84],"mc20":[0.005,0.84],"giulia":[0.005,0.84],"dbs":[0.005,0.84],"p997":[0.005,0.84],"s8":[0.005,0.84],"jesko":[0.005,0.84],"venomf5":[0.005,0.84],"wagoneer":[0.045,0.80],"ct6v":[0.005,0.84],"sho":[0.005,0.84],"skyline2027":[0.005,0.84],"saleens7tt":[0.002,0.84],"zr1xv4e":[0.03,0.78],"jeskov4e":[0.061,0.725],"hazardcrx":[0.672,0.256],"phantom":[0.005,0.84],"crxdrag":[0.02,0.72],"stormarc":[0.005,0.84],"carbonwraith":[0.005,0.84],"nightforge":[0.005,0.84],"bandit1216":[0.54,0.88],"salvanoscbx":[0.314,0.82],"hassserafini":[0.307,0.915],"lightningbolt":[0.03,0.58],"ackattack":[0.02,0.58],"twinfang":[0.243,0.86],"podroller":[0.42,0.82],"crimsoncapsule":[0.154,0.814],"lumentrail":[0.564,0.888],"sonicpursuit":[0.082,0.32],"dunereins":[0.01,0.425],"saltreins":[0.01,0.5],"floatfang":[0.01,0.42],"driftfang":[0.01,0.35],"stackrig":[0.51,0.02],"chromerig":[0.52,0.02],"nightscanner":[0.21,0.86],"dawnscanner":[0.205,0.75],"superkart":[0.14,0.36],"blendzall":[0.015,0.46],"jetkart":[0.20,0.42],"voltkart":[0.01,0.55],"nitromonster":[0.10,0.06],"nitroqueen":[0.14,0.10],"sonicneedle":[0.01,0.52],"machneedle":[0.01,0.55],"crushking":[0.03,0.47],"mudking":[0.03,0.47],"apexformula":[0.01,0.70],"indyapex":[0.01,0.70],"hydrofang":[0.20,0.58],"wavefang":[0.17,0.55],"maglevneedle":[0.01,0.50],"railneedle":[0.01,0.52],"snowkart":[0.44,0.60],"mowmonster":[0.87,0.38],"stoolracer":[0.33,0.40],"roadster2":[0.020,0.720]}; /* v4173 per-car exhaust tip: rear-edge fx + 84% body-height fy from sprite alpha, all 96 */
+    var EXH_TIP={"biturbo":[0.005,0.84],"gto288":[0.005,0.84],"p959":[0.005,0.72],"f40":[0.005,0.70],"callaway":[0.005,0.84],"xj220":[0.005,0.84],"r32":[0.005,0.84],"r33":[0.005,0.84],"r34":[0.005,0.84],"supra":[0.102,0.802],"rx7":[0.005,0.84],"z32":[0.005,0.84],"gto3000":[0.005,0.84],"p993":[0.005,0.84],"p996":[0.005,0.84],"f488":[0.005,0.84],"amggt":[0.005,0.84],"rs6":[0.005,0.84],"m4":[0.005,0.84],"bentley":[0.005,0.84],"r35":[0.105,0.731],"turbos992":[0.005,0.84],"m720":[0.005,0.84],"fordgt":[0.005,0.84],"zr1":[0.005,0.84],"nissanz":[0.005,0.84],"raptor":[0.055,0.80],"sf90":[0.005,0.84],"m5g90":[0.005,0.84],"p1":[0.005,0.84],"cosmo":[0.005,0.84],"stagea":[0.005,0.84],"legacyb4":[0.005,0.84],"alpina":[0.005,0.84],"vector":[0.005,0.84],"soarer":[0.005,0.84],"sl65":[0.005,0.84],"f8":[0.005,0.84],"mc20":[0.005,0.84],"giulia":[0.005,0.84],"dbs":[0.005,0.84],"p997":[0.005,0.84],"s8":[0.005,0.84],"jesko":[0.005,0.84],"venomf5":[0.005,0.84],"wagoneer":[0.045,0.80],"ct6v":[0.005,0.84],"sho":[0.005,0.84],"skyline2027":[0.005,0.84],"saleens7tt":[0.002,0.84],"zr1xv4e":[0.03,0.78],"jeskov4e":[0.061,0.725],"hazardcrx":[0.672,0.256],"phantom":[0.005,0.84],"crxdrag":[0.02,0.72],"stormarc":[0.005,0.84],"carbonwraith":[0.005,0.84],"nightforge":[0.005,0.84],"bandit1216":[0.54,0.88],"salvanoscbx":[0.314,0.82],"hassserafini":[0.307,0.915],"lightningbolt":[0.03,0.58],"ackattack":[0.02,0.58],"twinfang":[0.243,0.86],"podroller":[0.42,0.82],"crimsoncapsule":[0.154,0.814],"lumentrail":[0.564,0.888],"sonicpursuit":[0.082,0.32],"dunereins":[0.01,0.425],"saltreins":[0.01,0.5],"floatfang":[0.01,0.42],"driftfang":[0.01,0.35],"stackrig":[0.52,0.02],"chromerig":[0.52,0.02],"nightscanner":[0.21,0.86],"dawnscanner":[0.205,0.75],"superkart":[0.14,0.36],"blendzall":[0.015,0.46],"jetkart":[0.20,0.42],"voltkart":[0.01,0.55],"nitromonster":[0.21,0.02],"nitroqueen":[0.15,0.09],"sonicneedle":[0.01,0.52],"machneedle":[0.01,0.55],"crushking":[0.03,0.47],"mudking":[0.03,0.47],"apexformula":[0.01,0.70],"indyapex":[0.01,0.70],"hydrofang":[0.20,0.58],"wavefang":[0.17,0.55],"maglevneedle":[0.01,0.50],"railneedle":[0.01,0.52],"snowkart":[0.44,0.60],"mowmonster":[0.87,0.38],"stoolracer":[0.33,0.40],"roadster2":[0.020,0.720]}; /* v4173 per-car exhaust tip: rear-edge fx + 84% body-height fy from sprite alpha, all 96 */ /* v9909 FINISH PATCH (owner ruling 3): the 4 top-exit pairings re-measured on the art itself (pixel scan of the pipe openings, Dec 23) — stackrig [0.52,0.02] (was 0.51), nitromonster [0.21,0.02] (was [0.10,0.06] — the old anchor sat over the rear tire, ~0.11 of the sprite away from the zoomie tips), nitroqueen [0.15,0.09] (was [0.14,0.10]); chromerig measured [0.52,0.02] and stands. FX only — art untouched, EXH_UP directions stand. */
     var EXH_UP={"stackrig":[-0.14,-0.99],"chromerig":[-0.14,-0.99],"nitromonster":[-0.52,-0.86],"nitroqueen":[-0.52,-0.86]}; /* v9898 TOP-EXIT DIRECTIONS: unit jet direction for the cars whose pipes point UP, read off the side art in the Dec 22 exhaust-exit audit — the two rigs blow straight up their stacks, the Top Fuel pair angle up-back off their zoomie headers. Cars not listed keep the rearward jet; Hazard keeps its own module. */
     function _tipXY(car,cx,baseY,w,h){var t=(car&&EXH_TIP[car.id])||[0.102,0.802],b=_spriteBox(car);return{x:cx+(((t[0]-b[0])/Math.max(.01,b[2]-b[0]))-0.5)*w,y:baseY-h+Math.max(0,Math.min(0.96,(t[1]-b[1])/Math.max(.01,b[3]-b[1])))*h};} /* v4197 bbox-aware exact tailpipe: tip maps through normalized sprite, wheels at base */
     /* v9857 EFFECTS LAW helpers (owner Dec 19 02:18): the live factor
@@ -6447,6 +6518,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    return s;
   }
   function finish(t){
+   flushRaceSaves(); /* v9909 ruling 7: race end is a moment that matters — the buffered hot states land before the slip's own saves */
    phase="done"; document.body.classList.add("race-finish-hold"); /* v168 hold the finish scene 1.75s before slip layout/scroll */
    setTimeout(function(){ if(phase!=="done") return; document.body.classList.remove("race-live","race-running"); document.body.classList.remove("race-finish-hold"); document.body.classList.add("race-result"); resultStage(); var g9890=el("drag-gap"); if(g9890&&window.__fitDragGap&&g9890.textContent) window.__fitDragGap(g9890.textContent); /* v9890: re-fit the verdict in the result layout — its base font is larger there, and the race-live fit never shrank it */ },1750); dragState.__races=(dragState.__races||0)+1; save("spoolclub_drag",dragState); FIRST_RACE=false; clr(); engStop(); startCoast(); setShiftFlash(false); /* v9884: the shutdown coast outlives raceLoop — the finish scene must watch both cars roll to a real stop (wheels obey v, and v now reaches 0) */
    try{ if(window.__spoolSfx) window.__spoolSfx.heartbeatStop(); }catch(e){}
@@ -6674,6 +6746,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      if(kS.out==="reset") kingMode=false;
     }
    }
+   if(win&&rival&&EXHIB_TRIO[rival.id]&&!inGarage(rival.id)){ garage.push({id:rival.id,day:di,monster:true}); save("spoolclub_garage",garage); msg+="<br>🏁 <b>EXHIBITION WON!</b> The "+esc(spoolFullName(rival))+" joins your garage — beaten on the strip, earned free."; } /* v9909 ruling 1a: the exhibition earn — any win over a trio car grants it */
    if(window.__spoolCond) msg+="<br><span style='font-size:12px;color:var(--mut)'>🌡️ "+window.__spoolCond.text()+"</span>"; /* v233 conditions on slip */
    msg+="<br><span style='font-size:13px;color:var(--mut)'>"+launchNote+(nosNote?" \u00b7 \u{1F525} "+nosNote:"")+" \u00b7 Reaction "+rtFmt()+" \u00b7 rival "+rtFmtR()+" \u00b7 "+gearsFor(pick)+" gears</span>";
    try{ if(window.__spoolArcade) msg+=window.__spoolArcade.finish({win:win,et:myET,mph:mph,car:pick.name,rival:rival.name,counts:counts,combo:maxStreak}); }catch(e){} /* v232 streak/combo/initials */
@@ -6880,6 +6953,19 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      Solo path untouched: every branch requires window.__p2Armed. */
   var p2LaunchTs=0,p2Gear=0,p2Nitro=false,p2Foul=false,p2RematchRequested=false; /* v9854: P2 may ask; only the host confirms */
   function drvSum88(rc){ var d=rc&&rc.drv; if(!d) return null; return {gear:d.gear,tach:+d.tach.toFixed(2),rpm:+d.rpm.toFixed(2),rpmLim:+d.rpmLim.toFixed(2),engV:+d.engV.toFixed(1),wheelV:+d.wheelV.toFixed(1),roadV:+d.roadV.toFixed(1),slip:+d.slip.toFixed(2),clutch:+d.clutch.toFixed(2),cs:d.clutchState,cslip:+d.clutchSlip.toFixed(1),bog:d.bog,bogSrc:d.bogSrc,bogT:+d.bogT.toFixed(2),lim:d.limiter,limHits:d.limHits,shake:+d.shake.toFixed(2),shifts:d.shifts.length,lastDrop:d.lastShift?d.lastShift.drop:null,ev:d.events.map(function(e){return {type:e.type,src:e.src,defV:e.defV};}),openEv:rc._drvEv?rc._drvEv.type:null,shET:rc._shET>0?+rc._shET.toFixed(3):-1,shX:+rc._shX.toFixed(1),q:(rc._lastShiftQ||null)}; } /* v9888: the drivetrain state, published for probes and any future reader */
+  /* v9909 FINISH PATCH (owner ruling 1a): the exhibition race — the
+     free road into the Exhibition Trio. Sets the trio car as the
+     Lane 2 rival (the same assignments __spoolP2.setRival makes) and
+     sends the player to the strip; the win grant itself lands in
+     finish() below, so the earn works however the race was started. */
+  var EXHIB_TRIO={hazardcrx:1,phantom:1,crxdrag:1};
+  function startExhibition(id){ var c=monsterById(id); if(!c||!EXHIB_TRIO[id]) return false;
+   if(phase!=="idle"&&phase!=="done"&&phase!=="foul") return false;
+   rival=c; rivalTuned=1; keepRival=true; cvPreload(rival);
+   render("🏁 EXHIBITION — beat the "+esc(spoolFullName(c))+" on the strip and it joins your garage, free. Stage it when ready.");
+   var dbx=el("drag-body"); if(dbx) dbx.scrollIntoView({block:"start"});
+   return true; }
+  window.__spoolExhibition=startExhibition;
   window.__spoolP2={
    state:function(){ var fin=SPLITS[SPLITS.length-1][1]; return {phase:phase,simT:simT,
      greenAt:greenAt?Date.now()-(performance.now()-greenAt):0,
@@ -7178,7 +7264,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   if(!setBonus._achSeeded){ ACH.forEach(function(a){ if(a[3]) achGot[a[0]]=tk; }); setBonus._ach=achGot; setBonus._achSeeded=true; save("spoolclub_setbonus",setBonus); }
   renderTrophies();
   // collection overall progress above sets
-  if(setsEl){ var allCars=CARS.length+MONSTERS.filter(function(m){return !m.secret;}).length; /* v174 secret not in collection count */
+  if(setsEl){ var allCars=CARS.length+MONSTERS.length+PARKED.length; /* v9909 FINISH PATCH (owner ruling 4): the roster is 96 everywhere — 50 cars + 42 monsters + 4 parked, secret and parked included. The old sum dropped the secret monster and all four parked cars and showed /91; other surfaces summed 92. One number now: 96. */
    var pct=Math.round(garage.length/allCars*100);
    var nx=CARS[(di+1)%CARS.length];
    setsEl.insertAdjacentHTML("beforebegin",'<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:5px"><b>Collection</b><span style="color:var(--mut)">'+garage.length+' / '+allCars+' cars · '+pct+'%</span></div><div class="bar"><i style="width:'+pct+'%;background:linear-gradient(90deg,#8a6d1f,#f5c542)"></i></div><div style="font-size:12.5px;color:var(--mut);margin-top:5px">Next drop tomorrow: <b style="color:var(--text)">'+esc(spoolFullName(nx))+'</b>'+(inGarage(nx.id)?' — already in your garage':' — new to your garage')+'</div></div>'); }
@@ -7193,14 +7279,15 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   var gh2=el2("garage-head"), gar=el2("garage");
   if(gh2&&gar&&garage.length){
    var setOpts='<option value="">All sets</option>'+Object.keys(SETS).map(function(k){ return '<option value="'+k+'">'+esc(SETS[k].name)+'</option>'; }).join("")+'<option value="monster">👻 Monster Class</option>';
-   gh2.insertAdjacentHTML("beforeend",'<div style="display:flex;gap:8px;margin-top:12px"><select id="gar-sort" aria-label="Sort garage" style="flex:1;padding:10px;border-radius:10px;background:rgba(13,16,21,.82);color:#e8ecf1;border:1px solid #232833;font-size:16px"><option value="new">Sort: Newest</option><option value="hp">Sort: Most power</option><option value="zero">Sort: Quickest 0–60</option><option value="rarity">Sort: Rarity</option><option value="name">Sort: Name A–Z</option></select><select id="gar-filter" aria-label="Filter garage by set" style="flex:1;padding:10px;border-radius:10px;background:rgba(13,16,21,.82);color:#e8ecf1;border:1px solid #232833;font-size:16px">'+setOpts+'</select></div><input id="gar-search" type="search" autocomplete="off" enterkeyhint="search" placeholder="Search your garage\u2026" aria-label="Search your garage" style="width:100%;margin-top:8px;padding:10px;border-radius:10px;background:rgba(13,16,21,.82);color:#e8ecf1;border:1px solid #232833;font-size:16px"><div style="font-size:12px;color:var(--mut);margin-top:6px">Tap any car for its full spec sheet.</div>');
+   gh2.insertAdjacentHTML("beforeend",'<div style="display:flex;gap:8px;margin-top:12px"><select id="gar-sort" aria-label="Sort garage" style="flex:1;padding:10px;border-radius:10px;background:rgba(13,16,21,.82);color:#e8ecf1;border:1px solid #232833;font-size:16px"><option value="smart" selected>Sort: Best metal first</option><option value="new">Sort: Newest</option><option value="hp">Sort: Most power</option><option value="zero">Sort: Quickest 0–60</option><option value="rarity">Sort: Rarity</option><option value="name">Sort: Name A–Z</option></select><select id="gar-filter" aria-label="Filter garage by set" style="flex:1;padding:10px;border-radius:10px;background:rgba(13,16,21,.82);color:#e8ecf1;border:1px solid #232833;font-size:16px">'+setOpts+'</select></div><input id="gar-search" type="search" autocomplete="off" enterkeyhint="search" placeholder="Search your garage\u2026" aria-label="Search your garage" style="width:100%;margin-top:8px;padding:10px;border-radius:10px;background:rgba(13,16,21,.82);color:#e8ecf1;border:1px solid #232833;font-size:16px"><div style="font-size:12px;color:var(--mut);margin-top:6px">Tap any car for its full spec sheet.</div>');
    var grid=gar.querySelector(".mini-grid");
    if(grid){ var orig=Array.prototype.slice.call(gar.querySelectorAll(".mini[data-cid]"));
-    var RAR={Legendary:0,Epic:1,Rare:2,Common:3,Monster:0};
+    var RAR={Legendary:0,Epic:1,Rare:2,Common:3,Monster:0,Secret:0};
     function applyGar(){ var mode=el2("gar-sort").value, filt=el2("gar-filter").value;
      var items=orig.slice();
      if(mode==="hp") items.sort(function(a,b){ return (+b.dataset.hp)-(+a.dataset.hp); });
      else if(mode==="zero") items.sort(function(a,b){ return (+a.dataset.zero)-(+b.dataset.zero); });
+     else if(mode==="smart") items.sort(function(a,b){ return ((RAR[a.dataset.rarity]!=null?RAR[a.dataset.rarity]:9)-(RAR[b.dataset.rarity]!=null?RAR[b.dataset.rarity]:9))||(a.dataset.name<b.dataset.name?-1:1); }); /* v9909 ruling 9: the default order IS the ruling order */
      else if(mode==="rarity") items.sort(function(a,b){ return (RAR[a.dataset.rarity]||9)-(RAR[b.dataset.rarity]||9); });
      else if(mode==="name") items.sort(function(a,b){ return a.dataset.name<b.dataset.name?-1:1; });
      var q=((el2("gar-search")||{}).value||"").toLowerCase();
@@ -7402,7 +7489,7 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="attract.js?v=9892"></script>
 <script src="polish.js?v=9895"></script>
 <script src="racefs.js?v=9897"></script>
-<script src="xbox.js?v=9901"></script>
+<script src="xbox.js?v=9909"></script>
 <script src="music.js?v=9867"></script>
 <script src="sfx.js?v=9867"></script>
 <script src="device.js?v=9894"></script>
@@ -7497,5 +7584,5 @@ addEventListener("hashchange",sync);addEventListener("popstate",sync);document.a
 #intro .ui p{font-weight:800;text-shadow:0 2px 10px #000}
 #enter-btn{background:linear-gradient(180deg,#fff3b0,#ffd23f 42%,#ff8a00)!important;color:#241300!important;border:2px solid #fff3b0!important;box-shadow:0 0 28px rgba(255,170,30,.65),0 8px 24px rgba(0,0,0,.7)!important;font-style:italic}
 body.attract-on header,body.attract-on nav,body.attract-on footer{display:none!important}
-</style><style>/* v6141 itch embed nav: sticky menu, side-games art cards, contained plates */.screen-bar{position:sticky!important;top:0;z-index:9000;background:linear-gradient(180deg,rgba(5,8,16,.96),rgba(5,8,16,.88));backdrop-filter:blur(6px);padding:8px 4px;border-bottom:2px solid rgba(255,46,166,.55)}.screen-back{min-height:48px!important;min-width:118px;font-size:17px!important}[data-screen="clubhouse"].sec{border:1px solid rgba(55,200,255,.35);border-radius:16px;background:linear-gradient(160deg,rgba(20,26,44,.92),rgba(7,10,20,.94)),url(art/nightmeet-backdrop-land.webp?v=9878) center 70%/cover;padding:14px;margin:12px 0}.battle button,.battle .card{min-height:118px;background:linear-gradient(180deg,rgba(10,14,26,.72),rgba(10,14,26,.94)),url(art/nightmeet-backdrop-land.webp?v=9878) center 78%/cover!important;border:2px solid rgba(255,210,63,.5)!important;border-radius:14px!important;color:#fff!important}.quiz-opt{min-height:56px!important;background:linear-gradient(90deg,rgba(255,46,166,.18),rgba(55,200,255,.14))!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:12px!important}body.subpage{padding-bottom:24px!important}</style><div id="checkout-loading" hidden role="alertdialog" aria-label="Opening secure checkout"><style>#checkout-loading{position:fixed;inset:0;z-index:21000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(2,4,10,.5),rgba(2,4,10,.92)),url(art/nightmeet-backdrop-land.webp?v=9878) center/cover;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:22px;box-sizing:border-box}#checkout-loading[hidden]{display:none}#checkout-loading img{width:min(460px,84vw)}#checkout-loading .chk{width:min(460px,84vw);height:14px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/28px 14px;border:2px solid #ffd23f}#checkout-loading .bar{width:min(420px,82vw);height:14px;border:2px solid #ff2ea6;border-radius:99px;overflow:hidden;background:rgba(0,0,0,.65)}#checkout-loading .bar i{display:block;height:100%;width:45%;background:linear-gradient(90deg,#ffd23f,#ff2ea6,#37c8ff);animation:bootload 1s ease-in-out infinite alternate}#checkout-loading button{min-height:52px;padding:12px 22px;border-radius:12px;border:2px solid #37c8ff;background:#0a1224;color:#fff;font-weight:900;font-size:16px}</style><img src="art/logo-primary-alpha.webp" alt="Spool Club"><div class="chk"></div><h2 style="margin:0;color:#ffd23f;font-style:italic">INSERT COIN…</h2><div class="bar"><i></i></div><p id="checkout-status" style="font-weight:800;margin:0">Opening secure Stripe checkout…</p><p style="color:#c8d4e6;margin:0">Sold by Spool Club (Queston Safety Systems LLC)<br>After payment you return here and coins drop into your garage.</p><button type="button" id="checkout-cancel">◀ STAY IN THE CLUB</button></div><script>/* v6141 branded checkout loading, clear status, return path */(function(){var ov=document.getElementById("checkout-loading"),st=document.getElementById("checkout-status"),timer=null;document.getElementById("checkout-cancel").onclick=function(){clearTimeout(timer);ov.hidden=true;};document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"]');if(!a)return;e.preventDefault();ov.hidden=false;st.textContent="Opening secure Stripe checkout — "+(a.textContent||"").trim()+"…";timer=setTimeout(function(){st.textContent="Heading to Stripe… you will return to Spool Club after payment.";location.href=a.href;},1100);});var claim=document.getElementById("coin-claim");if(claim&&claim.style.display!=="none"&&claim.textContent){claim.innerHTML+=" <br><a href=\"#drag-body\" data-goto=\"home\" style=\"display:inline-block;margin-top:10px;background:#ffd23f;color:#241300;padding:12px 18px;border-radius:10px;font-weight:900;text-decoration:none\">🏁 BACK TO THE STRIP — RACE</a>";}})();</script><script src="fit.js?v=9895"></script><script src="voice.js?v=9875"></script><script src="arcade-pack.js?v=9896"></script><script src="screens.js?v=9879"></script></body>
+</style><style>/* v6141 itch embed nav: sticky menu, side-games art cards, contained plates */.screen-bar{position:sticky!important;top:0;z-index:9000;background:linear-gradient(180deg,rgba(5,8,16,.96),rgba(5,8,16,.88));backdrop-filter:blur(6px);padding:8px 4px;border-bottom:2px solid rgba(255,46,166,.55)}.screen-back{min-height:48px!important;min-width:118px;font-size:17px!important}[data-screen="clubhouse"].sec{border:1px solid rgba(55,200,255,.35);border-radius:16px;background:linear-gradient(160deg,rgba(20,26,44,.92),rgba(7,10,20,.94)),url(art/nightmeet-backdrop-land.webp?v=9878) center 70%/cover;padding:14px;margin:12px 0}.battle button,.battle .card{min-height:118px;background:linear-gradient(180deg,rgba(10,14,26,.72),rgba(10,14,26,.94)),url(art/nightmeet-backdrop-land.webp?v=9878) center 78%/cover!important;border:2px solid rgba(255,210,63,.5)!important;border-radius:14px!important;color:#fff!important}.quiz-opt{min-height:56px!important;background:linear-gradient(90deg,rgba(255,46,166,.18),rgba(55,200,255,.14))!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:12px!important}body.subpage{padding-bottom:24px!important}</style><div id="checkout-loading" hidden role="alertdialog" aria-label="Opening secure checkout"><style>#checkout-loading{position:fixed;inset:0;z-index:21000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(2,4,10,.5),rgba(2,4,10,.92)),url(art/nightmeet-backdrop-land.webp?v=9878) center/cover;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:22px;box-sizing:border-box}#checkout-loading[hidden]{display:none}#checkout-loading img{width:min(460px,84vw)}#checkout-loading .chk{width:min(460px,84vw);height:14px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/28px 14px;border:2px solid #ffd23f}#checkout-loading .bar{width:min(420px,82vw);height:14px;border:2px solid #ff2ea6;border-radius:99px;overflow:hidden;background:rgba(0,0,0,.65)}#checkout-loading .bar i{display:block;height:100%;width:45%;background:linear-gradient(90deg,#ffd23f,#ff2ea6,#37c8ff);animation:bootload 1s ease-in-out infinite alternate}#checkout-loading button{min-height:52px;padding:12px 22px;border-radius:12px;border:2px solid #37c8ff;background:#0a1224;color:#fff;font-weight:900;font-size:16px}</style><img src="art/logo-primary-alpha.webp" alt="Spool Club"><div class="chk"></div><h2 style="margin:0;color:#ffd23f;font-style:italic">INSERT COIN…</h2><div class="bar"><i></i></div><p id="checkout-status" style="font-weight:800;margin:0">Opening secure Stripe checkout…</p><p style="color:#c8d4e6;margin:0">Sold by Spool Club (Queston Safety Systems LLC)<br>After payment you return here and coins drop into your garage.</p><button type="button" id="checkout-cancel">◀ STAY IN THE CLUB</button></div><script>/* v6141 branded checkout loading, clear status, return path */(function(){var ov=document.getElementById("checkout-loading"),st=document.getElementById("checkout-status"),timer=null;document.getElementById("checkout-cancel").onclick=function(){clearTimeout(timer);ov.hidden=true;};document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"]');if(!a)return;e.preventDefault();ov.hidden=false;st.textContent="Opening secure Stripe checkout — "+(a.textContent||"").trim()+"…";timer=setTimeout(function(){st.textContent="Heading to Stripe… you will return to Spool Club after payment.";location.href=a.href;},1100);});var claim=document.getElementById("coin-claim");if(claim&&claim.style.display!=="none"&&claim.textContent){claim.innerHTML+=" <br><a href=\"#drag-body\" data-goto=\"home\" style=\"display:inline-block;margin-top:10px;background:#ffd23f;color:#241300;padding:12px 18px;border-radius:10px;font-weight:900;text-decoration:none\">🏁 BACK TO THE STRIP — RACE</a>";}})();</script><script src="fit.js?v=9895"></script><script src="voice.js?v=9875"></script><script src="arcade-pack.js?v=9909"></script><script src="screens.js?v=9909"></script></body>
 </html>

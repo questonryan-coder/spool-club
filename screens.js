@@ -163,7 +163,9 @@ function measure(p){
     pg.fill=Math.min(H,b.bottom-o);
     if(o+H>=b.bottom-2) break;
     if(b.bottom-(o+H)<=14){ pg.fill=b.bottom-o; break; } /* v9879: a <=14px tail never becomes its own page — the span stretches to the block's end (the tail is a border/padding sliver; a page turn for 11px of border is the void-page defect in a wig, caps-caught on the landscape showroom) */
-    o+=H-6; first=false;
+    var nx=o+(H-6);
+    if(b.bottom-nx<H*0.5) nx=b.bottom-Math.ceil(H*0.5); /* v9909 FINISH PATCH (owner ruling 6): the tail span of an oversize block never ships as a sliver page — a 45px tail on a 786px window WAS the blank pager screen (shop page 5, cap-caught Dec 23: the club ledger's last two lines alone on a dark page; the drop card's tail page was the same shape at 237px). The final span now starts early enough to carry at least half a window, and the content that follows the block flows into the same window — the page reads full. Span count is unchanged; only the last boundary moves. */
+    o=nx; first=false;
    }
    pending=[]; page=null;
    return;
@@ -202,6 +204,26 @@ function measure(p){
   if(lastBottom-mv.top>H-2) break;
   prev.items.pop(); prev.fill=prev.items.length?prev.items[prev.items.length-1].bottom-prev.off:0;
   last.items.unshift(mv); last.off=mv.top; last.fill=lastBottom-last.off;
+ }
+ /* v9909 (ruling 6, second half of the class): the same no-void rule
+    for MIDDLE pages. A page that closed short because the next block
+    is tall pulls the next page's first block up when that block fits
+    WHOLE inside its window (seam law intact — blocks are never cut;
+    a glued candidate stays with its successor and is skipped). A page
+    whose only neighbour is a too-tall block keeps its short fill: it
+    carries a complete card, which is a short page, not a void. */
+ for(var pi=0;pi<plan.length-1;pi++){
+  var cp=plan[pi], np=plan[pi+1];
+  if(cp.oversize||np.oversize) continue;
+  if(cp.fill>=H*0.45) continue;
+  if(!np.items.length) continue;
+  var cand=np.items[0];
+  if(cand.glue) continue;
+  if(cand.bottom-cp.off>H-2) continue;
+  np.items.shift();
+  cp.items.push(cand); cp.fill=cand.bottom-cp.off;
+  if(np.items.length){ np.off=np.items[0].top; np.fill=np.items[np.items.length-1].bottom-np.off; }
+  else { plan.splice(pi+1,1); pi--; }
  }
  p.plan=plan; p.count=plan.length;
  if(p.index>p.count-1)p.index=p.count-1;
