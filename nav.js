@@ -15,7 +15,7 @@
    (exit, no stage) > race popout > race abort > previous screen.
    Navigation only — coins/garage/bracket/progress untouched.
    Locked parts untouched: exhaust, baked wheels, primary logo, six
-   doors, four buttons, attract structure, Tesla roles, 96 roster. */
+   doors, four buttons, attract structure, orbital-egg roles, 96 roster. */
 (function(){"use strict";
 var NAMES={home:"DRAG STRIP — NIGHT",pink:"CREW BRACKET",drop:"DAILY DROP",garage:"GARAGE",clubhouse:"CLUBHOUSE",shop:"PRIZE COUNTER",games:"SIDE GAMES",quiz:"PADDOCK QUIZ",showdown:"SPEC SHOWDOWN",streak:"PRICE STREAK",battle:"HEAD-TO-HEAD"};
 var css=document.createElement("style");css.textContent=

@@ -43,7 +43,7 @@
     },
     {
      "vehicle_id": "zr1",
-     "why": "The modern Standard — 1,064 hp of factory American flagship. When a new car claims the crown, this is the one it has to go through."
+     "why": "The modern Standard — the flagship of the modern fleet. When a new car claims the crown, this is the one it has to go through."
     }
    ]
   },
@@ -113,7 +113,7 @@
    "signature_vehicles": [
     {
      "vehicle_id": "p959",
-     "why": "A computer with a crest, built the year Dex was born — the first car that ever raced the way he thinks."
+     "why": "A computer on wheels, built the year Dex was born — the first car that ever raced the way he thinks."
     },
     {
      "vehicle_id": "turbos992",
@@ -139,7 +139,7 @@
    "signature_vehicles": [
     {
      "vehicle_id": "callaway",
-     "why": "The Ohio Maul: 254 mph in 1988, then it drove home. The loudest sentence American engineering ever said out loud — his birthright in car form."
+     "why": "The Ohio Maul: 251.4 mph on the club's long course, then it drove home. The loudest sentence the club ever said out loud — his birthright in car form."
     },
     {
      "vehicle_id": "sl65",
@@ -241,7 +241,7 @@
     "era": "1980s pioneer",
     "temperament": "devoted"
    },
-   "story_line": "Owns three Twinhearts so that on any given night one of them is running — the first twin-turbo car ever sold, kept alive by a man who has made peace with Italian electrics."
+   "story_line": "Owns three Twinhearts so that on any given night one of them is running — the club's first twin-turbo, kept alive by a man who has made peace with Italian electrics."
   },
   {
    "id": "reg-gto288",
@@ -253,7 +253,7 @@
     "era": "1980s pioneer",
     "temperament": "reverent"
    },
-   "story_line": "Drives the Gruppo the way museum pieces deserve and race cars demand — hard, twice a year, with a mechanic's blessing and a prayer for the Group B season that never happened."
+   "story_line": "Drives the Gruppo the way museum pieces deserve and race cars demand — hard, twice a year, with a mechanic's blessing and a prayer for the season that never happened."
   },
   {
    "id": "reg-xj220",
@@ -265,7 +265,7 @@
     "era": "1990s pioneer",
     "temperament": "patient"
    },
-   "story_line": "Bought his Absolution when the V6 scandal made it the cheapest 212 mph on earth, and has spent thirty years being right about it in public."
+   "story_line": "Bought his Absolution when the whole club laughed at it — the cheapest 212 mph on earth, and has spent thirty years being right about it in public."
   },
   {
    "id": "reg-r33",
@@ -277,7 +277,7 @@
     "era": "1990s JDM",
     "temperament": "loyal"
    },
-   "story_line": "First production car under eight minutes at the big German ring and somehow still the forgotten one of the trilogy — Tommy's Ringrunner is the connoisseur's argument, and he makes it at full boost."
+   "story_line": "First club car under eight minutes around the long ring course and somehow still the forgotten one of the trilogy — Tommy's Ringrunner is the connoisseur's argument, and he makes it at full boost."
   },
   {
    "id": "reg-r34",
@@ -289,7 +289,7 @@
     "era": "1990s JDM",
     "temperament": "steadfast"
    },
-   "story_line": "Bought the Screenstar before the movies and the madness, turned down life-changing money twice, and still drives it like the poster owes him miles."
+   "story_line": "Bought the Screenstar before the fame and the madness, turned down life-changing money twice, and still drives it like the poster owes him miles."
   },
   {
    "id": "reg-z32",
@@ -301,7 +301,7 @@
     "era": "1990s JDM",
     "temperament": "romantic"
    },
-   "story_line": "Styled by supercomputer in 1990 and still looks like next year — Sandra's Mainframe is the car she sketched in a notebook before she was old enough to drive it."
+   "story_line": "Styled by supercomputer and still looks like next year — Sandra's Mainframe is the car she sketched in a notebook before she was old enough to drive it."
   },
   {
    "id": "reg-gto3000",
@@ -313,7 +313,7 @@
     "era": "1990s JDM",
     "temperament": "completionist"
    },
-   "story_line": "Four-wheel steering, active aero, an exhaust with two voices — Ray's Showcase brought every gadget 1991 had, and he uses all of them, every pass, whether they help or not."
+   "story_line": "Four-wheel steering, active aero, an exhaust with two voices — Ray's Showcase brought every gadget of its era, and he uses all of them, every pass, whether they help or not."
   },
   {
    "id": "reg-p993",
@@ -325,7 +325,7 @@
     "era": "1990s Euro",
     "temperament": "orthodox"
    },
-   "story_line": "The last air-cooled Turbo is a religious artifact and Henrik is its clergy — 400 hp, no water, no apologies, and a sermon ready if you ask about the Fried Egg."
+   "story_line": "The last of the club's air-cooled Turbos is a religious artifact and Henrik is its clergy — 400 hp, no water, no apologies, and a sermon ready if you ask about the Fried Egg."
   },
   {
    "id": "reg-p996",
@@ -401,7 +401,7 @@
   },
   {
    "id": "reg-giulia",
-   "name": "Enzo Caruso",
+   "name": "Carlo Caruso",
    "trait": "Italian romantic, professional sufferer",
    "vehicle_id": "giulia",
    "medallion_color": "#78281f",
@@ -409,7 +409,7 @@
     "era": "modern Euro",
     "temperament": "romantic"
    },
-   "story_line": "Enzo's Clover has a supercar-derived heart and an Italian sense of humor about reliability — he keeps a mechanic's number in the glovebox and 505 hp under his right foot."
+   "story_line": "Carlo's Clover has a race-bred heart and an Italian sense of humor about reliability — he keeps a mechanic's number in the glovebox and 505 hp under his right foot."
   },
   {
    "id": "reg-p997",
@@ -493,7 +493,7 @@
     "era": "modern American",
     "temperament": "devout"
    },
-   "story_line": "Cole's Grudge exists because of a grudge from 1966 that was settled twice — he drives the second settlement like he's personally keeping the grudge warm."
+   "story_line": "Cole's Grudge exists because of a grudge from the club's first era that was settled twice — he drives the second settlement like he's personally keeping the grudge warm."
   },
   {
    "id": "reg-sf90",
@@ -529,7 +529,7 @@
     "era": "2010s hybrid",
     "temperament": "obsessive"
    },
-   "story_line": "Of the hybrid holy trinity, Adrian chose the one with the wildest streak — the Torquefill's electric shove out of every corner still makes him laugh out loud, alone, at speed."
+   "story_line": "Of the three hybrid kings of that era, Adrian chose the one with the wildest streak — the Torquefill's electric shove out of every corner still makes him laugh out loud, alone, at speed."
   },
   {
    "id": "reg-jesko",
@@ -541,7 +541,7 @@
     "era": "modern",
     "temperament": "absolute"
    },
-   "story_line": "Freja flew to Sweden to watch her Gearjumper being built and has never once used the word 'enough' about it — 1,280 hp is not the car's limit, it's hers, and she's closing the gap."
+   "story_line": "Freja flew north to watch her Gearjumper being built and has never once used the word 'enough' about it — 1,280 hp is not the car's limit, it's hers, and she's closing the gap."
   },
   {
    "id": "reg-wagoneer",
@@ -601,7 +601,7 @@
     "era": "1990s JDM deep cut",
     "temperament": "serene"
    },
-   "story_line": "Three rotors, sequential turbos, a gentlemen's 276 hp in a car built for executives — Ren's Moonshot is the quietest flex at the meet and the rarest rotor on the property."
+   "story_line": "Three rotors, sequential turbos, a gentlemanly 276 hp in a car built for executives — Ren's Moonshot is the quietest flex at the meet and the rarest rotor on the property."
   },
   {
    "id": "reg-stagea",
@@ -637,7 +637,7 @@
     "era": "1980s Euro deep cut",
     "temperament": "silent"
    },
-   "story_line": "In 1989 the Boost Dial was the fastest sedan on earth — Wolf's has crossed Germany at 181 mph and crosses the stripe now with the same unbothered face."
+   "story_line": "The Boost Dial was the fastest sedan of its year — Wolf's has crossed the whole country at 181 mph and crosses the stripe now with the same unbothered face."
   },
   {
    "id": "reg-vector",
@@ -673,7 +673,7 @@
     "era": "modern American deep cut",
     "temperament": "loyal"
    },
-   "story_line": "The factory built the One-Off's V8 for two years and stopped — Marcus's car is a 550 hp elegy he refuses to garage, because the last hand-built American V8 deserves witnesses."
+   "story_line": "The club built the One-Off's V8 for two years and stopped — Marcus's car is a 550 hp elegy he refuses to garage, because the last hand-built V8 in the building deserves witnesses."
   },
   {
    "id": "reg-sho",
@@ -877,7 +877,7 @@
     "era": "streamliner bike",
     "temperament": "serene"
    },
-   "story_line": "A thousand horsepower and 394 mph in a streamliner you steer lying down — Cal's heart rate on a record pass is lower than yours reading this, and the data logger has checked."
+   "story_line": "A thousand horsepower in a streamliner you steer lying down — Cal's heart rate on a record pass is lower than yours reading this, and the data logger has checked."
   },
   {
    "id": "reg-chromerig",
@@ -1049,7 +1049,7 @@
   },
   {
    "id": "reg-sonicneedle",
-   "name": "Col. Ruth Calloway (ret.)",
+   "name": "Col. Ruth Mercer (ret.)",
    "trait": "record pilot",
    "vehicle_id": "sonicneedle",
    "medallion_color": "#7fb3d5",
@@ -1057,7 +1057,7 @@
     "era": "rocket",
     "temperament": "unimpressed"
    },
-   "story_line": "The Sonic Needle is a 50,000 hp negotiation with the sound barrier — Ruth flew fast jets for a living and calls its 763 mph 'a loud commute.' She signs the waiver in pen, in full, every time."
+   "story_line": "The Sonic Needle is a 50,000 hp negotiation with the sound barrier — Ruth flew fast jets for a living and calls its top end 'a loud commute.' She signs the waiver in pen, in full, every time."
   },
   {
    "id": "reg-machneedle",
