@@ -212,7 +212,7 @@ const CARS = [
 const SETS = {
  pioneers:{name:"The Pioneers", blurb:"Where twin-turbo began — the 80s originals and the bridge to the 90s."},
  jdm:{name:"JDM Golden Age", blurb:"Japan's bubble-era arms race. Gentlemen's-agreement horsepower, unlimited ambition."},
- euro:{name:"Euro Legends", blurb:"Stuttgart, Maranello and friends — boost with a passport stamp."},
+ euro:{name:"Euro Legends", blurb:"Boost with a passport stamp — grand tourers and autobahn stormers, polished manners over violent hardware."},
  modern:{name:"Modern Monsters", blurb:"Four-figure horsepower, hybrid assist, and turbos the size of dinner plates."},
  deep:{name:"Deep Cuts", blurb:"The ones only real ones know. Wagons, rotors, and fighter-jet Americana."}
 };
@@ -231,9 +231,9 @@ const QUIZ = [
  {q:"What exactly is turbo lag?", options:["A slow wastegate","The delay while turbos spool up into boost","Heat soak in the intercooler"], correct:1, why:"The pause between flooring it and the boost arriving — the thing twin turbos and small turbos were invented to kill."},
  {q:"Which car did the Australian press nickname after a movie monster?", options:["Allrad","Kaiju","Ironblock"], correct:1, why:"The Kaiju destroyed the local touring-car scene so completely that the press named it after the monster from Japan."},
  {q:"Why do turbo cars have intercoolers?", options:["To quiet the exhaust","Compressed air gets hot — cooling it adds density and power","To cool the turbo oil"], correct:1, why:"Squeezing air heats it. Cool it back down and it carries more oxygen per lungful — more power, less knock."},
- {q:"The Addio's turbos came from…", options:["A truck division","A Japanese turbo specialist","In-house, all of it"], correct:1, why:"A Japanese turbo specialist supplied the Addio's pair — small turbos, huge consequences."},
- {q:"How many turbochargers does the famous French quad-turbo hypercar run?", options:["Two","Three","Four"], correct:2, why:"Four — the famous rule-breaker. This club stays loyal to two, but respect where due."},
- {q:"The Ohio Maul's 1988 top-speed record was…", options:["198 mph","255 mph","301 mph"], correct:1, why:"254.76 mph at Ohio's TRC in 1988 — a twin-turbo coupe, street legal, driven there and back."},
+ {q:"The Addio holds which place in club history?", options:["The first car the club ever dropped","The last car the founder signed off","The only car the founder never drove"], correct:1, why:"The founder signed the Addio off last — no ABS, no power steering, no mercy. The loudest goodbye in the book, and the club's bluest chip."},
+ {q:"The Gearjumper's 9-speed gearbox can…", options:["Only shift one gear at a time","Jump any number of gears at once","Shift itself into reverse at speed"], correct:1, why:"Nine speeds, jumped at will — the Gearjumper's box skips straight to the gear it wants, and 1,600 hp on E85 does the rest."},
+ {q:"The Ohio Maul's 1988 top-speed record was…", options:["198 mph","255 mph","301 mph"], correct:1, why:"254.76 mph in October 1988 — the record book's oldest speed entry: a twin-turbo coupe, street legal, driven there and back."},
  {q:"Boost is often measured in 'bar'. One bar is roughly…", options:["1 psi","Normal atmospheric pressure","100 psi"], correct:1, why:"1 bar ≈ 14.5 psi ≈ the air pressure around you. A car running 1 bar of boost is breathing twice as hard as nature intended."},
  {q:"Which of these is a twin-turbo HYBRID?", options:["Tri-Motor","Addio","Screenstar"], correct:0, why:"The Tri-Motor pairs a twin-turbo V8 with three electric motors — the template for the next era of this club."},
  {q:"What does it mean when a turbo 'spools'?", options:["It is overheating","It spins up until it makes real boost","The wastegate opens"], correct:1, why:"Spool is the climb — exhaust energy spinning the turbine until pressure builds. This whole club is named after that climb."}
@@ -256,21 +256,18 @@ const QUIZ = [
  });
 })();
 const FACTS = [
- "The word 'turbocharger' was shortened from 'turbosupercharger' — Alfred Büchi patented the idea in 1905, for ships and locomotives first.",
- "Aircraft got turbos before cars did: the tech proved itself keeping bombers breathing at 30,000 feet in WWII.",
- "The first turbo production car of 1962 drank a water-methanol mix called 'Turbo-Rocket Fluid'.",
- "A 1973 Can-Am twin-turbo flat-12 made around 1,500 hp. It was so dominant it killed its own series.",
- "F1's turbo era peaked with qualifying engines around 1,400 hp from just 1.5 liters — grenades with a steering wheel.",
- "One 90s flagship's dash had a boost gauge and a multi-function display showing turbo pressure — a game-console screen before game-console culture.",
+ "The word 'turbocharger' was shortened from 'turbosupercharger' — the club just calls it spool.",
+ "Turbos proved themselves in thin air first: where the air runs out, a turbo keeps an engine breathing at full strength.",
+ "The Screenstar's dash had a boost gauge and a multi-function display showing turbo pressure — a game-console screen before game-console culture.",
  "Two turbos can be smaller than one big one: they spool faster, which is the entire reason the twin setup won.",
  "Sequential turbos (Ironblock, Twinrotor) use a small turbo first, then bring a bigger one in — boost with no waiting.",
- "The great hybrid hypercar's twin-turbo V8 is paired with an electric motor that fills the torque gap while the turbos spool. Lag, deleted by software.",
+ "The Torquefill's twin-turbo V8 is paired with an electric motor that fills the torque gap while the turbos spool. Lag, deleted by software.",
  "Diesel trucks run turbos at insane duty cycles — a modern semi's turbo can outlive the truck around it.",
  "The whistle you hear is the compressor wheel moving air faster than sound at its tips. Literally a tiny sonic boom factory.",
  "Group B rally cars ran anti-lag that kept turbos spooled by firing fuel into the exhaust — the pops and flames were a feature, not a fault."
 ];
 // ===== MONSTER CLASS (v38): CONCEPT / fantasy builds — NOT factory cars, NOT part of the real roster or its sets.
-// The 50 cars above keep factory-true specs. Monsters live apart: stated numbers are concept claims, always labeled.
+// The 50 cars above carry the game's own figures. Monsters live apart: stated numbers are concept claims, always labeled.
 const MONSTERS = [
  {id:"zr1xv4e", num:95, awd:true, sideArt:"art/side/zr1xv4e.webp?v=9874", monster:true, rarity:"Monster", role:"king", name:"Kingvolt V4-E", art:"art/monster-zr1x.jpg", years:"2026 concept", engine:"5.5L twin-turbo V8 + dual axial-flux hub arrays (concept)", hp:2000, tq:1650, zero:1.42, top:250, et:7.85, trap:182, val:5000, story:"The Monster King. A concept flagship pairing a fortified 5.5L twin-turbo V8 with electric hub motors at all four corners — 2,000 fantasy horsepower and a leaderboard quarter of 7.85s no factory will ever sign. It does not exist. It does not care. Slay the Drag King, then come take its crown — win, and this card is yours."},
  {id:"jeskov4e", num:94, awd:true, sideArt:"art/side/jeskov4e.webp?v=9874", monster:true, rarity:"Monster", role:"chase", name:"Goldchaser V4-E", art:"art/monster-jesko.jpg", years:"2026 concept", engine:"5.0L twin-turbo V8 endurance-hybrid AWD (concept)", hp:1600, tq:1106, zero:1.35, top:315, et:7.42, trap:198, val:4200, story:"The apex chase car: a concept endurance-hybrid hypercar claiming 0-60 in 1.35s and a 7.42s quarter at 198 mph, with a projected top speed of 315. Pure fantasy — and the one car in the club quicker than the Monster King. It surfaces only on Golden Drops. When the gold day comes, be there."},
