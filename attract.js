@@ -1009,7 +1009,7 @@ function drawRivalSplit(now,bt){
      name/sub — the old full-bleed centre crop sliced the outer faces and
      name text at phone widths (owner shots Dec 23) */
   var crew=[{n:"NEALON",sub:"FIRST PASS RYAN",img:"art/crew/nealon.webp",c:"#9db8c9",fx:0.36},
-            {n:"MIA",sub:"BOOST REYES",img:"art/crew/mia.webp",c:"#ff1e8a",fx:0.52},
+            {n:"MIA",sub:"BOOST REYES",img:"art/crew/mia.webp",c:"#ff1e8a",fx:0.83}, /* v9912: Mia's face sits at x~0.83 of her portrait (three-quarter pose, face at the right edge) — the v9911 fx 0.52 centred the slice on her hair/back and her face fell outside the card entirely (owner Dec 23) */
             {n:"DEX",sub:"DIAL-IN PARK",img:"art/crew/dex.webp",c:"#00f0ff",fx:0.47},
             {n:"RICKY",sub:"KING VALDEZ",img:"art/crew/ricky.webp",c:"#f5b841",fx:0.45},
             {n:"QUESTON",sub:"THE STANDARD",img:"art/crew/queston.webp",c:"#ffe9a8",fx:0.60}];
