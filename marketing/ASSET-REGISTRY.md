@@ -27,6 +27,9 @@ Masters banked at: `spool-club/marketing/masters3d/` · Sprites at: `spool-club/
 | 17 | Barrier wall (0.76 m + 0.25 m boards) | wall-16k.png (15360×1475) | bg4k/wall.webp banked — in-game wall keeps the Spool logo + checker boards the plate lacks | Debris ticks at speed | Highlight sweep at the finish | Neon spill pulse (synced to the sign) |
 | 18 | Asphalt (two lanes) | asphalt-16k.png (15360×4920 texture) | bg4k/asphalt.webp banked — in-game asphalt keeps car-anchored tire grooves a flat texture can't carry | Tire noise, gain by speed | Aggregate glint pops | Wet-reflection sheen travel |
 
+## Character sound — K the flagger (Dec 23, 2026)
+K carries action sounds only, never a synthesized voice: a procedural cloth **flag snap** when her pose throws the flag (wave/green poses, the green throw stronger), and a soft cloth **settle** when she lowers it. Tied to her real pose changes in the renderer — the sound exists because the action happens, never on a loop.
+
 ## Mix law (Dec 23, 2026)
 Background beds are high-passed (asset beds 140 Hz, city bed 120 Hz) so the sub-bass belongs to the engines alone. All asset sounds are mixed whisper-level under the race audio; high-transient details (bulb tink, shutter clicks, debris ticks) are the layers that carry on phone speakers.
 

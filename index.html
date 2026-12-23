@@ -2668,6 +2668,12 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    var g=c.createGain(); g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.06,t+0.03); g.gain.exponentialRampToValueAtTime(0.0001,t+0.5);
    s.connect(f); f.connect(g); g.connect(c.destination); s.start(t,0.4); s.stop(t+0.55);
   }catch(e){} }
+ /* K'S FLAG (owner, Dec 23): action sounds only, never a voice — a cloth snap when her pose throws the flag (wave/green), a soft settle when she lowers it. 100% procedural, same idiom as fenceRattle. */
+ function flagSnap(strong){ try{ var c=AC; if(!c||dragMuted()) return; var t=c.currentTime; window.__flagSnapT=t;
+   var flick=function(t0,peak){ var s=c.createBufferSource(); s.buffer=cityBedBuffer(c); s.playbackRate.value=1.7; var f=c.createBiquadFilter(); f.type="bandpass"; f.Q.value=1.1; f.frequency.setValueAtTime(2400,t0); f.frequency.exponentialRampToValueAtTime(800,t0+0.09); var g=c.createGain(); g.gain.setValueAtTime(0.0001,t0); g.gain.exponentialRampToValueAtTime(peak,t0+0.012); g.gain.exponentialRampToValueAtTime(0.0001,t0+0.11); s.connect(f); f.connect(g); g.connect(c.destination); s.start(t0,0.4); s.stop(t0+0.13); };
+   flick(t,strong?0.20:0.12); flick(t+0.07,(strong?0.20:0.12)*0.55); }catch(e){} }
+ function flagSettle(){ try{ var c=AC; if(!c||dragMuted()) return; var t=c.currentTime; if(!window.__flagSnapT||t-window.__flagSnapT>12) return;
+   var s=c.createBufferSource(); s.buffer=cityBedBuffer(c); s.playbackRate.value=0.7; var f=c.createBiquadFilter(); f.type="lowpass"; f.frequency.value=650; var g=c.createGain(); g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.045,t+0.03); g.gain.exponentialRampToValueAtTime(0.0001,t+0.24); s.connect(f); f.connect(g); g.connect(c.destination); s.start(t,0.4); s.stop(t+0.26); }catch(e){} }
  function winSting(){ try{ tone(523,523,0.12,"square",0.05); tone(659,659,0.12,"square",0.05,0.11); tone(784,1046,0.3,"square",0.055,0.22); }catch(e){} }
  function loseSting(){ try{ tone(330,262,0.2,"sine",0.06); tone(262,196,0.34,"sine",0.06,0.18); }catch(e){} }
  // --- Drag King pure logic (node-tested in diag/test-drag-v6.js) ---
@@ -3324,7 +3330,9 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    var feetY=midY+kh*0.05;
    var reg=K_POSE_REG[pose], img=K_POSE_IMG[pose], drawn=false, rect=null;
    if(img&&img.complete&&img.naturalWidth&&reg){
-    if(pose!==_kPoseCur){ _kPoseCur=pose; }
+    if(pose!==_kPoseCur){ var _kPrev=_kPoseCur; _kPoseCur=pose;
+     if(pose==="wave"||pose==="green") flagSnap(pose==="green");
+     else if(pose==="idle"&&(_kPrev==="wave"||_kPrev==="green"||_kPrev==="flourish")) flagSettle(); }
     var sc=kh/reg.span, dw=reg.w*sc, dh=reg.h*sc, dx=kx-reg.cx*sc, dy=feetY-reg.feetY*sc;
     g.save();
     g.fillStyle="rgba(0,0,0,.35)"; g.beginPath(); g.ellipse(kx,feetY+1,Math.max(3,kh*0.16),Math.max(1.2,kh*0.018),0,0,6.2832); g.fill();
