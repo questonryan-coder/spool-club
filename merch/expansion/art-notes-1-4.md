@@ -1,3 +1,5 @@
+> **NAME LAW — SUPERSEDED IN PART (Dec 22, 2026, zero-risk elimination sweep):** these notes were written Dec 10, before the Dec 19 zero-risk ruling. Several products described below were designed around real manufacturer/model names and hero art that still carries visible manufacturer badges. Do NOT build, list, or sell from these notes until the piece passes the name law (club names only, badge-free art). Verdicts per piece: `marketing/proof-zero-risk-sweep-2026-12-22/REPORT.md`.
+
 # Merch expansion art notes — types 1–4 (garage signs, plate frames, desk mats, hats/beanies)
 
 Built 2026-12-10 with Python PIL. Type: Noto Sans Bold. Every file eyeballed after build (transparent files composited on white + magenta); defects found and fixed are noted per section. No wheel overlays/discs/rings/underglow added anywhere — wheels are exactly as in the source art. All specs copied from `cars.js` (MONSTERS + F40 entry); monster figures are concept claims and every monster piece is labeled CONCEPT. Nothing invented.

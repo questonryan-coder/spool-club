@@ -15,21 +15,21 @@ REG = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 
 # id, band file, name lines, years, hp, tq, zero, top, et, trap, engine, tag
 M = [
- ("zr1x", "zr1x-tee.png", ["CORVETTE", "ZR1X V4-E"], "2026 CONCEPT · MONSTER KING",
+ ("zr1x", "zr1x-tee.png", ["KINGVOLT", "V4-E"], "2026 CONCEPT · MONSTER KING",
   "2,000", "1,650", "1.42s", "250", "7.85s", "182",
-  "LT7 5.5L TWIN-TURBO V8 + DUAL AXIAL-FLUX HUB ARRAYS", "MONSTER CLASS"),
- ("jesko", "jesko-tee.png", ["JESKO", "ABSOLUT V4-E"], "2026 CONCEPT",
+  "5.5L TWIN-TURBO V8 + DUAL AXIAL-FLUX HUB ARRAYS", "MONSTER CLASS"),
+ ("jesko", "jesko-tee.png", ["GOLDCHASER", "V4-E"], "2026 CONCEPT",
   "1,600", "1,106", "1.35s", "315", "7.42s", "198",
   "5.0L TWIN-TURBO V8 ENDURANCE-HYBRID AWD", "MONSTER CLASS"),
- ("hazard", "hazard-tee.png", ["HONDA CR-X", "'HAZARD'"], "CONCEPT BUILD",
+ ("hazard", "hazard-tee.png", ["HAZARD", "HOOD-EXIT"], "CONCEPT BUILD",
   "2,000", "1,400", "1.9s", "205", "8.1s", "172",
-  "TURBO K-SERIES, HOOD-EXIT EVERYTHING", "MONSTER CLASS"),
+  "TURBO INLINE-FOUR, HOOD-EXIT EVERYTHING", "MONSTER CLASS"),
  ("phantom", "phantom-tee.png", ["PHANTOM", "STRIKE"], "CONCEPT BUILD",
   "1,350", "885", "1.8s", "280", "8.3s", "168",
   "4.0L TWIN-TURBO HYBRID V8", "MONSTER CLASS"),
- ("crx", "crx-tee.png", ["HONDA CR-X", "CARBON DRAG"], "CONCEPT BUILD",
+ ("crx", "crx-tee.png", ["CARBON", "DRAG"], "CONCEPT BUILD",
   "1,150", "980", "2.0s", "198", "8.4s", "165",
-  "METHANOL TURBO K-SERIES, FULL CARBON SHELL", "MONSTER CLASS"),
+  "METHANOL TURBO INLINE-FOUR, FULL CARBON SHELL", "MONSTER CLASS"),
 ]
 
 def font(path, size):

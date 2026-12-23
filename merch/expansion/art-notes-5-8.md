@@ -1,3 +1,5 @@
+> **NAME LAW — SUPERSEDED IN PART (Dec 22, 2026, zero-risk elimination sweep):** these notes were written Dec 10, before the Dec 19 zero-risk ruling. Several products described below were designed around real manufacturer/model names and hero art that still carries visible manufacturer badges. Do NOT build, list, or sell from these notes until the piece passes the name law (club names only, badge-free art). Verdicts per piece: `marketing/proof-zero-risk-sweep-2026-12-22/REPORT.md`.
+
 # Merch expansion art notes — types 5–8
 
 Built 2026-12-10 with `build-5-8.py` (PIL; NotoSans-Bold/Regular). All specs,
