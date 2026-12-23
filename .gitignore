@@ -7,3 +7,4 @@ marketing/.tools/node_modules/
 
 # build artifacts — delivered via itch/site, never committed (Dec 18, 2026: .git hit 15G from zips)
 *.zip
+marketing/held-real-names-*/
