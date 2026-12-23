@@ -128,6 +128,14 @@ var SCALE_BIBLE={
   fenceH:1.1, fencePost:2.7, // v9881 spectator fence above the wall: 1.1 m of mesh, posts at 2.7 m (v9861 render values, now bible-sourced) — UNSOURCED: no rulebook or manufacturer figure on record for spectator fencing; flagged in the v9881 proof table for the owner's call, never presented as a sourced figure
   dialPost:0.50,    // v9881 dial-board post: board bottom 0.50 m / top 1.12 m as drawn since v9861 — UNSOURCED, same flag as fenceH
   netW:1.35,        // v9881 catch-net frame depth as drawn in side view since v9867 — UNSOURCED, same flag as fenceH
+  skylineNearDist:29, skylineFarDist:65, // v9904 (owner, Dec 23) the two city planes, in car-plane-distance multiples (car plane 1.0; wall plane 1/0.93 = 1.075): a plane's px-per-metre = car-plane ppm / dist. At a 10 m car-plane distance the near row is the low-rise district ~290 m out, the far row downtown ~650 m — real city-behind-a-strip geography. Scroll-ratio check: 0.6/1.3 = 0.46 vs dist ratio 29/65 = 0.45. Tower data in index.html _skylineTile is METRES at these planes (downtown 26-74 m, mid-rise 14-34 m — real building ranges; the set is composed to the planes, not surveyed, same flag class as fenceH)
+  skylineNearTileM:110, skylineFarTileM:360, // v9904 city frontage per skyline tile (m)
+  floorH:3.1,       // v9904 office floor-to-floor height (m) — the far row's lit office strips stand one floorH tall
+  camDistM:10,      // v9904 camera anchor: the car plane sits 10 m from the camera (composed anchor, flagged like fenceH — every plane/angular size in the scene hangs off it consistently)
+  moonDeg:0.515,    // v9904 the moon's mean angular diameter, degrees (sourced astronomy) — drawn through camDistM at the car-plane focal length
+  neonSignR:0.55, neonSignH:0.72, // v9904 the night-meet neon turbo ring at the wall plane: 1.10 m across, centre 0.72 m above the wall line (composed, flagged)
+  stringSpace:0.9, stringBulbD:0.05, stringGlowR:0.28, stringSag:0.16, stringRowGap:0.28, stringAbove:3.0, // v9904 festoon strings over the stand, at the stand plane: bulbs every 0.9 m, 5 cm bulbs, 0.28 m glow, 0.16 m sag, rows 0.28 m apart, strung 3.0 m over the stand top (festoon-standard spacing; composed set, flagged)
+  fasciaH:0.30, phoneGlowR:0.16, stickLen:0.22, stickGlowR:0.20, // v9904 stand-plane smalls: fascia board 0.30 m tall; a phone's light blooms 0.16 m; a light stick is 0.22 m long inside a 0.20 m glow (real object sizes)
   note:"world section added v9859; cone/ticket entries untouched"
  },
  /* v9859d CAST STATURES — the bible source for people. Owner
