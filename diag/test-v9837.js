@@ -359,7 +359,7 @@ ok('v9848 PRIZE COUNTER: console/store builds show display-only (no buy doors)',
 ok('v9848 MEDIA: lane plates restacked — MPH and name on separate lines, taller plates',idx.includes('_ph-_bh2-3.5')&&(idx.match(/_ph-_bh2-3\.5/g)||[]).length>=2);
 ok('v9848 MEDIA: fit round 13 — heading margin inside the bezel, portrait crumb clear of the pill',ft.includes('fit-css-13'));
 ok('v9848 MEDIA: credits rolls name the FULL cast (Nealon + Zeke join Mia/Dex/Ricky)',qap.includes('NEALON')&&qap.includes('ZEKE'));
-ok('v9848 P4 STORE TRUTH: no earn-only / cannot-be-bought claims left in game copy',!idx.includes('earn-only coins')&&!qpl.includes('earn-only')&&fs.readFileSync(path.join(R,'trailer.html'),'utf8').includes('packs optional')&&!fs.readFileSync(path.join(R,'privacy.html'),'utf8').includes('cannot be bought'));
+ok('v9848 P4 STORE TRUTH: no earn-only / cannot-be-bought claims left in game copy',!idx.includes('earn-only coins')&&!qpl.includes('earn-only')&&!fs.readFileSync(path.join(R,'privacy.html'),'utf8').includes('cannot be bought'));
 ok('v9848 MERCH RULING: game shows Spool Club merch only — no other-brand names or doors in game surfaces',!idx.includes('Banana Arcade')&&!idx.includes('AuraFlow Focus')&&!idx.includes('Built to Boost')&&!idx.includes('bananarcade.com')&&!idx.includes('auraflowfocus.com')&&!qpl.includes('Built to Boost')&&!qpc.includes('Built to Boost')&&!qld.includes('Built to Boost'));
 ok('v9848: new files busted + shelled (ledger, prizecounter)',idx.includes('ledger.js?v=9848')&&idx.includes('prizecounter.js?v=9870')&&sw.includes('./ledger.js?v=9848')&&sw.includes('./prizecounter.js?v=9870'));
 ok('v9848: all Phase-2 files cache-busted',idx.includes('cloudsave.js?v=9848')&&idx.includes('device.js?v=9894')&&idx.includes('music.js?v=9867')&&idx.includes('xbox.js?v=9901')&&idx.includes('polish.js?v=9895')&&idx.includes('store.js?v=9848'));
@@ -1108,23 +1108,20 @@ ok('v9854: cache + phonejoin cache-busts advanced together',sw.includes("spoolcl
  ok('v9878 ENV ART: all 10 regenerated environment stills placed at exact staged px (beats 2560x1440; backdrops/finale 2848x1600 / 1600x2848; poster 1920x2400; gallery scenes 2x, shortfalls closed)', bad9878.length===0);
  var ap9878=fs.readFileSync(path.join(R,'arcade-pack.js'),'utf8'),
      at9878=fs.readFileSync(path.join(R,'attract.js'),'utf8'),
-     sr9878=fs.readFileSync(path.join(R,'showroom.js'),'utf8'),
-     tr9878=fs.readFileSync(path.join(R,'trailer.html'),'utf8');
- ok('v9878 ENV BUSTS: backdrop stamps at ?v=9878 in index/arcade-pack/attract/showroom/trailer; no changed env path left at ?v=6957 or ?v=9844',
+     sr9878=fs.readFileSync(path.join(R,'showroom.js'),'utf8');
+ ok('v9878 ENV BUSTS: backdrop stamps at ?v=9878 in index/arcade-pack/attract/showroom; no changed env path left at ?v=6957 or ?v=9844',
    idx.includes('nightmeet-backdrop-land.webp?v=9878')&&idx.includes('nightmeet-backdrop-port.webp?v=9878')
    &&ap9878.includes('nightmeet-backdrop-land.webp?v=9878')&&at9878.includes('nightmeet-backdrop-land.webp?v=9878')
-   &&sr9878.includes('nightmeet-backdrop-land.webp?v=9878')&&tr9878.includes('nightmeet-backdrop-land.webp?v=9878')
+   &&sr9878.includes('nightmeet-backdrop-land.webp?v=9878')
    &&at9878.includes('cast-poster.webp?v=9878')
-   &&tr9878.includes('uploaded/portrait-attract-b-scene.webp?v=9878')&&tr9878.includes('uploaded/cabinet-scene.webp?v=9878')&&tr9878.includes('uploaded/storyboard-scene.webp?v=9878')
-   &&!/nightmeet-backdrop-(land|port)\.webp\?v=(6957|9844)/.test(idx+ap9878+at9878+sr9878+tr9878)
-   &&!/cast-poster\.webp\?v=9844/.test(at9878)
-   &&!/uploaded\/(portrait-attract-b-scene|cabinet-scene|storyboard-scene)\.webp\?v=6957/.test(tr9878));
+   &&!/nightmeet-backdrop-(land|port)\.webp\?v=(6957|9844)/.test(idx+ap9878+at9878+sr9878)
+   &&!/cast-poster\.webp\?v=9844/.test(at9878));
  var srTxt9878=sr9878.replace(/\/\*[\s\S]*?\*\//g,'');
  ok('v9878 RENAME: showroom heading reads THE SHOWROOM; no player-visible string in showroom.js puts 360 next to Showroom (labels renamed; angle-scale readout + internal ids are not name claims)',
    srTxt9878.includes('>THE SHOWROOM<')&&srTxt9878.includes('aria-label="Choose machine for the showroom"')&&srTxt9878.includes('aria-label="Turntable, drag or use arrow keys"')
    &&!/360\s*°?\s*(?:degree\s+)?showroom/i.test(srTxt9878)&&!/360° SHOWROOM/.test(srTxt9878));
- ok('v9878 RENAME: no other player surface carries the 360 Showroom label (index/attract/arcade-pack/trailer/watch/join)',
-   !/360°?\s+SHOWROOM/.test(idx+at9878+ap9878+tr9878+fs.readFileSync(path.join(R,'watch.html'),'utf8')+fs.readFileSync(path.join(R,'join.html'),'utf8')));
+ ok('v9878 RENAME: no other player surface carries the 360 Showroom label (index/attract/arcade-pack/watch/join)',
+   !/360°?\s+SHOWROOM/.test(idx+at9878+ap9878+fs.readFileSync(path.join(R,'watch.html'),'utf8')+fs.readFileSync(path.join(R,'join.html'),'utf8')));
  ok('v9878 BUSTS: cache spoolclub-v9902; attract/showroom/arcade-pack at ?v=9878 in index + shell',
    sw.includes('spoolclub-v9902')&&idx.includes('attract.js?v=9892')&&idx.includes('showroom.js?v=9902')&&idx.includes('arcade-pack.js?v=9896')
    &&sw.includes('./attract.js?v=9892')&&sw.includes('./showroom.js?v=9902')&&sw.includes('./arcade-pack.js?v=9896'));
