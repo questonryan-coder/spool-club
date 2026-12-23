@@ -96,7 +96,7 @@ pdf.set_y(206); pdf.set_font('dejavu', 'B', 12); pdf.set_text_color(*GOLD)
 pdf.cell(W, 7, 'PLUS: 4 FULL-PAGE ART POSTERS', align='C', new_x='LMARGIN', new_y='NEXT')
 pdf.set_y(254); pdf.set_font('dejavu', '', 9.5); pdf.set_text_color(*MUT)
 pdf.cell(W, 6, 'Play free every day: spoolclubcars.com', align='C', new_x='LMARGIN', new_y='NEXT')
-pdf.cell(W, 6, 'Car names and model marks belong to their makers. Specs are factory figures; values are club estimates.', align='C')
+pdf.cell(W, 6, 'Every machine is an original Spool Club design. Specs are the club\u2019s own figures; values are club estimates.', align='C')
 
 # ---------- PRINT INSTRUCTIONS ----------
 pdf.add_page(); bgfill()
@@ -118,7 +118,7 @@ for head, body in steps:
     pdf.multi_cell(W - 44, 5.6, body)
     y = pdf.get_y() + 7
 pdf.set_xy(22, y + 2); pdf.set_font('dejavu', '', 10.5); pdf.set_text_color(*MUT)
-pdf.multi_cell(W - 44, 5.4, 'What is inside: 48 collector cards (6 pages) + 4 full-page posters - The Twins, Maserati Biturbo, Ferrari 288 GTO, Ferrari F40.')
+pdf.multi_cell(W - 44, 5.4, 'What is inside: 48 collector cards (6 pages) + 4 full-page posters - The Twins, Twinheart, Gruppo, Addio.')
 
 # ---------- CARD PAGES ----------
 CW, CH, GX, GY = 63.5, 88.9, 3.0, 2.0
@@ -195,9 +195,9 @@ for p in range(6):
 
 # ---------- POSTER PAGES (full-bleed) ----------
 for art, title, sub in [('hero.jpg', 'THE TWINS', 'TWIN TURBOS - THE WHOLE POINT'),
-                        ('biturbo.jpg', 'MASERATI BITURBO', 'DAY 1 - WHERE IT ALL STARTED'),
-                        ('gto288.jpg', 'FERRARI 288 GTO', 'DAY 2 - THE F40\u2019S FATHER'),
-                        ('f40.jpg', 'FERRARI F40', 'THE POSTER CAR')]:
+                        ('biturbo.jpg', 'TWINHEART', 'DAY 1 - WHERE IT ALL STARTED'),
+                        ('gto288.jpg', 'GRUPPO', 'DAY 2 - THE ADDIO\u2019S FATHER'),
+                        ('f40.jpg', 'ADDIO', 'THE POSTER CAR')]:
     pdf.add_page()
     p = poster_art(os.path.join(ROOT, 'art', art), os.path.join(TMP, 'poster-' + art))
     pdf.image(p, x=0, y=0, w=W, h=H)  # edge to edge, no margins
