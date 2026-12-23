@@ -220,6 +220,7 @@ function measure(p){
   var cand=np.items[0];
   if(cand.glue) continue;
   if(cand.bottom-cp.off>H-2) continue;
+  if(np.items.length>1 && np.items[np.items.length-1].bottom-np.items[1].top<H*0.45) continue; /* v9915 GRID donor guard: a pull that fills this page by stranding the NEXT page under the void floor only moves the void (Prize Counter crew tail: the pull lifted the crew grid up and left the supporters wall alone on a 10% page). A pull that empties the donor outright still merges the pages. */
   np.items.shift();
   cp.items.push(cand); cp.fill=cand.bottom-cp.off;
   if(np.items.length){ np.off=np.items[0].top; np.fill=np.items[np.items.length-1].bottom-np.off; }

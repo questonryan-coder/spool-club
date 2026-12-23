@@ -21,7 +21,11 @@
    car is laid out on one turntable width fraction + one ground line,
    with the v9846 Compressed Truth scale (a kart sits small on the ring,
    a giant stays full width), so the scroll reads as one collection on
-   one stage, car after car, whole and centered. */
+   one stage, car after car, whole and centered.
+   v9916 INSPECT ZOOM (owner Dec 23, 2026, Live Window): pinch /
+   double-tap / wheel zoom + drag pan inside each car's stage — the
+   collector-inspect moment — with an honest per-car cap set by the
+   sprite's own resolution. Full block at zOf/zApply below. */
 (function(){
 "use strict";
 var host=document.getElementById("showroom360"); if(!host||typeof CARS==="undefined") return;
@@ -51,7 +55,7 @@ host.setAttribute("role","dialog"); host.setAttribute("aria-label","The Showroom
 host.innerHTML=
  '<div style="position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 12px;background:linear-gradient(180deg,rgba(5,8,16,.97),rgba(5,8,16,.92));border-bottom:2px solid rgba(255,46,166,.55)">'
 +'<button id="sr-back" type="button" style="min-height:48px;min-width:104px;padding:8px 14px;border-radius:999px;border:2px solid #37c8ff;background:rgba(10,18,36,.9);color:#fff;font-weight:900;font-size:15px;cursor:pointer">◀ BACK</button>'
-+'<b style="font-size:17px;letter-spacing:.04em;color:#fff">THE SHOWROOM</b><span style="color:#9aa3ad;font-size:12px">all '+ALL.length+' machines · side profile · scroll the whole collection</span></div>'
++'<b style="font-size:17px;letter-spacing:.04em;color:#fff">THE SHOWROOM</b><span style="color:#9aa3ad;font-size:12px">all '+ALL.length+' machines · side profile · scroll the whole collection · pinch or double-tap a car to inspect it up close</span></div>'
 +'<div style="padding:12px;background:radial-gradient(ellipse at 50% 0%,#1d2a47,#070a12 72%)">'
 +'<div id="sr-scroll">'
 +ALL.map(function(c,i){
@@ -69,6 +73,7 @@ host.innerHTML=
 }).join("")
 +'</div></div></div>';
 var meta={}; /* src -> {nw,nh,box:{x,y,w,h}|null} alpha bbox, measured once */
+var zst={}; /* v9916 inspect zoom: data-i -> {z,x,y}; declared here because layout() runs before the zoom block below */
 function measure(src,img){
  if(meta[src]&&meta[src].box!==undefined)return;
  var m={nw:img.naturalWidth,nh:img.naturalHeight,box:null};
@@ -95,7 +100,7 @@ function layout(img){
  var m=meta[src];
  if(!m||!m.nw||!m.box){ /* not measured yet: safe contain, bottom-anchored, centered */
   img.style.left="4%"; img.style.width="92%"; img.style.height="82%";
-  img.style.top=""; img.style.bottom="9%"; img.style.objectFit="contain"; return;
+  img.style.top=""; img.style.bottom="9%"; img.style.objectFit="contain"; img._capZ=2; zApply(img); return;
  }
  img.style.objectFit=""; img.style.objectPosition=""; img.style.bottom="";
  var targetW=W*.94*scaleFactor(c), scale=targetW/m.box.w;
@@ -105,6 +110,10 @@ function layout(img){
  img.style.width=iw+"px"; img.style.height=ih+"px";
  img.style.left=(W/2-(m.box.x+m.box.w/2)*scale)+"px"; /* bbox center on stage center */
  img.style.top=(ground-(m.box.y+m.box.h)*scale)+"px";
+ /* v9916: the honest inspect-zoom cap for this car at this size — the
+    zoom stops where the sprite's own pixels run out (see zZoomAt) */
+ img._capZ=Math.max(1.6,Math.min(3,1.3/(scale*(window.devicePixelRatio||1))));
+ zApply(img);
 }
 var imgs=[].slice.call(host.querySelectorAll(".sr-img"));
 imgs.forEach(function(img){
@@ -114,14 +123,155 @@ imgs.forEach(function(img){
 });
 var rto=null;
 window.addEventListener("resize",function(){ if(rto)clearTimeout(rto); rto=setTimeout(function(){ imgs.forEach(layout); },120); });
+/* v9916 INSPECT ZOOM (owner Dec 23 15:57, Live Window; Layout Crew
+   charter — GRID supervises, FIT verifies): the collector-inspect moment.
+   Pinch / double-tap / wheel zooms the car's side profile inside its own
+   stage; drag pans nose to tail. The transform rides the layout box the
+   proven layout() already placed (left/top/width/height untouched) — no
+   re-render, no new pipeline, transform-only cost. The cap is HONEST,
+   per car: capZ = clamp(1.3 / (layoutScale * devicePixelRatio), 1.6, 3)
+   — the zoom stops where the sprite's own pixels run out (a 1400px kart
+   sprite caps lower than a 2800px master), never a blanket 3x into blur.
+   Zoom state lives ONLY in this closure: it resets on car change (a new
+   zoom elsewhere), on close/reopen, on resize/orientation change, and on
+   Escape — it can never leak into racing, the Daily Drop, or any other
+   surface. K's zoom (soul.js SOUL.MOMENT) is a different system and is
+   NOT touched. Locked secret cars stay a blur — no zoom wired on them. */
+var zstDeclaredAbove=true; /* zst itself is declared with meta above */
+function zOf(img){ var i=img.getAttribute("data-i"); if(!zst[i])zst[i]={z:1,x:0,y:0}; return zst[i]; }
+function zOrigin(img){
+ var m=meta[img.getAttribute("src")];
+ if(m&&m.box&&m.nw&&m.nh)return {x:(m.box.x+m.box.w/2)/m.nw*100,y:(m.box.y+m.box.h/2)/m.nh*100};
+ return {x:50,y:50};
+}
+function zResetImg(img){ var s=zOf(img); s.z=1; s.x=0; s.y=0; zApply(img); }
+function zResetAll(except){ imgs.forEach(function(im){ if(im!==except)zResetImg(im); }); }
+function zApply(img){
+ var s=zOf(img), st=img.parentElement; if(!st)return;
+ if(img._capZ&&s.z>img._capZ)s.z=img._capZ; /* a resize can lower the honest cap */
+ if(s.z<=1.001){ s.z=1; s.x=0; s.y=0; }
+ else{
+  var mx=st.clientWidth*0.85, my=st.clientHeight*0.95;
+  s.x=Math.max(-mx,Math.min(mx,s.x)); s.y=Math.max(-my,Math.min(my,s.y));
+ }
+ var o=zOrigin(img);
+ img.style.transformOrigin=o.x+"% "+o.y+"%";
+ img.style.transform=s.z>1?("translate("+s.x+"px,"+s.y+"px) scale("+s.z+")"):"";
+ st.style.touchAction=s.z>1?"none":"pan-y";
+ st.style.cursor=s.z>1?"grab":"";
+ var chip=st.querySelector(".sr-zreset"); if(chip)chip.style.display=s.z>1?"block":"none";
+}
+function zZoomAt(img,nz,cx,cy){ /* keep the stage point (cx,cy) fixed */
+ var s=zOf(img), cap=img._capZ||3;
+ nz=Math.max(1,Math.min(cap,nz));
+ if(nz>1)zResetAll(img);
+ var o=zOrigin(img);
+ var Ox=img.offsetLeft+o.x/100*img.offsetWidth, Oy=img.offsetTop+o.y/100*img.offsetHeight;
+ var r=nz/s.z;
+ s.x=cx-Ox-(cx-Ox-s.x)*r; s.y=cy-Oy-(cy-Oy-s.y)*r; s.z=nz;
+ zApply(img);
+}
+imgs.forEach(function(img){
+ var st=img.parentElement; if(!st)return;
+ var c=ALL[+img.getAttribute("data-i")];
+ if(c&&c.secret&&!owned(c.id))return; /* locked: the blur is the view */
+ var chip=document.createElement("button");
+ chip.type="button"; chip.className="sr-zreset"; chip.textContent="⟲ RESET";
+ chip.style.cssText="display:none;position:absolute;top:8px;right:8px;z-index:4;min-height:36px;padding:6px 12px;border-radius:999px;border:2px solid #37c8ff;background:rgba(5,8,16,.88);color:#fff;font-weight:800;font-size:12px;cursor:pointer";
+ chip.addEventListener("click",function(e){ e.stopPropagation(); zResetImg(img); });
+ st.appendChild(chip);
+ /* ---- touch path: pinch + pan + double-tap (decided per gesture) ---- */
+ var pinch=null, tPan=null, tapT=0, tapX=0, tapY=0, lastTouchEnd=0, tDown=null;
+ st.addEventListener("touchstart",function(e){
+  if(e.touches.length===2){
+   var a=e.touches[0], b=e.touches[1], r=st.getBoundingClientRect();
+   pinch={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),
+          cx:(a.clientX+b.clientX)/2-r.left, cy:(a.clientY+b.clientY)/2-r.top};
+   tPan=null; tDown=null; e.preventDefault();
+  }else if(e.touches.length===1){
+   var t0=e.touches[0]; tDown={t:Date.now(),x:t0.clientX,y:t0.clientY};
+   if(zOf(img).z>1)tPan={x:zOf(img).x,y:zOf(img).y,sx:t0.clientX,sy:t0.clientY,moved:false};
+  }
+ },{passive:false});
+ st.addEventListener("touchmove",function(e){
+  if(pinch&&e.touches.length===2){
+   var a=e.touches[0], b=e.touches[1], r=st.getBoundingClientRect();
+   var d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
+   if(pinch.d>0&&d>0)zZoomAt(img,zOf(img).z*d/pinch.d,(a.clientX+b.clientX)/2-r.left,(a.clientY+b.clientY)/2-r.top);
+   pinch.d=d; e.preventDefault();
+  }else if(tPan&&e.touches.length===1){
+   var t=e.touches[0], s=zOf(img);
+   s.x=tPan.x+(t.clientX-tPan.sx); s.y=tPan.y+(t.clientY-tPan.sy);
+   if(Math.abs(t.clientX-tPan.sx)+Math.abs(t.clientY-tPan.sy)>6)tPan.moved=true;
+   zApply(img); e.preventDefault();
+  }
+ },{passive:false});
+ st.addEventListener("touchend",function(e){
+  lastTouchEnd=Date.now();
+  if(e.touches.length<2)pinch=null;
+  if(e.touches.length===0){
+   var wasPan=tPan; tPan=null;
+   if(wasPan&&wasPan.moved)return;
+   if(e.changedTouches&&e.changedTouches.length){
+    var t=e.changedTouches[0], now=Date.now();
+    /* a tap is short and still — a scroll swipe that ends on the stage
+       must never read as half of a double-tap */
+    if(!tDown||now-tDown.t>300||Math.abs(t.clientX-tDown.x)+Math.abs(t.clientY-tDown.y)>14){ tDown=null; tapT=0; return; }
+    tDown=null;
+    if(now-tapT<350&&Math.abs(t.clientX-tapX)<48&&Math.abs(t.clientY-tapY)<48){
+     var r=st.getBoundingClientRect(), s=zOf(img);
+     if(s.z>1)zResetImg(img); else zZoomAt(img,Math.min(2.2,img._capZ||3),t.clientX-r.left,t.clientY-r.top);
+     tapT=0;
+    }else{ tapT=now; tapX=t.clientX; tapY=t.clientY; }
+   }
+  }
+ });
+ st.addEventListener("touchcancel",function(){ pinch=null; tPan=null; });
+ /* ---- mouse path: drag-pan + double-click-tap + wheel ---- */
+ var mPan=null, mTapT=0;
+ st.addEventListener("pointerdown",function(e){
+  if(e.pointerType!=="mouse")return;
+  if(zOf(img).z>1){ mPan={x:zOf(img).x,y:zOf(img).y,sx:e.clientX,sy:e.clientY,moved:false}; try{st.setPointerCapture(e.pointerId);}catch(_){}}
+ });
+ st.addEventListener("pointermove",function(e){
+  if(!mPan||e.pointerType!=="mouse")return;
+  var s=zOf(img);
+  s.x=mPan.x+(e.clientX-mPan.sx); s.y=mPan.y+(e.clientY-mPan.sy);
+  if(Math.abs(e.clientX-mPan.sx)+Math.abs(e.clientY-mPan.sy)>6)mPan.moved=true;
+  zApply(img);
+ });
+ st.addEventListener("pointerup",function(e){
+  if(e.pointerType!=="mouse")return;
+  var was=mPan; mPan=null;
+  if(Date.now()-lastTouchEnd<700)return; /* synthesized mouse after touch */
+  if(was&&was.moved)return;
+  var now=Date.now();
+  if(now-mTapT<350){
+   var r=st.getBoundingClientRect(), s=zOf(img);
+   if(s.z>1)zResetImg(img); else zZoomAt(img,Math.min(2.2,img._capZ||3),e.clientX-r.left,e.clientY-r.top);
+   mTapT=0;
+  }else mTapT=now;
+ });
+ st.addEventListener("pointercancel",function(){ mPan=null; });
+ st.addEventListener("wheel",function(e){
+  e.preventDefault();
+  var r=st.getBoundingClientRect();
+  zZoomAt(img,zOf(img).z*Math.exp(-e.deltaY*0.0016),e.clientX-r.left,e.clientY-r.top);
+ },{passive:false});
+});
+document.addEventListener("keydown",function(e){
+ if(e.key!=="Escape"||host.style.display==="none")return;
+ var anyZ=imgs.some(function(im){return zOf(im).z>1;});
+ if(anyZ)zResetAll(null); else closeShowroom();
+});
 function setCar(i){ /* programmatic jump: scroll the car into view, whole and centered */
  var card=document.getElementById("sr-card-"+i); if(!card)return;
  card.scrollIntoView({block:"center",behavior:"smooth"});
  var st=card.querySelector(".sr-stage");
  if(st){ var old=st.style.boxShadow; st.style.boxShadow=(old?old+",":"")+"0 0 0 3px rgba(245,197,66,.9)"; setTimeout(function(){ st.style.boxShadow=old; },1100); }
 }
-function openShowroom(){ host.style.display="block"; host.scrollTop=0; document.body.style.overflow="hidden"; }
-function closeShowroom(){ host.style.display="none"; document.body.style.overflow=""; }
+function openShowroom(){ zResetAll(null); host.style.display="block"; host.scrollTop=0; document.body.style.overflow="hidden"; }
+function closeShowroom(){ zResetAll(null); host.style.display="none"; document.body.style.overflow=""; }
 var backBtn=document.getElementById("sr-back");
 if(backBtn)backBtn.addEventListener("click",closeShowroom);
 document.addEventListener("click",function(e){
@@ -140,6 +290,9 @@ if(gar&&gar.parentElement){
 }
 window.__spool360={count:ALL.length, sideOnly:true,
  open:openShowroom, close:closeShowroom, isOpen:function(){return host.style.display!=="none";},
+ zoomState:function(i){ var img=imgs[i]; if(!img)return null; var s=zOf(img); return {z:s.z,x:s.x,y:s.y,cap:img._capZ||null}; },
+ zoomTo:function(i,z,fx,fy){ var img=imgs[i]; if(!img)return; var st=img.parentElement; zZoomAt(img,z,(fx==null?.5:fx)*st.clientWidth,(fy==null?.5:fy)*st.clientHeight); },
+ resetZoom:function(i){ if(i==null||i===undefined)zResetAll(null); else if(imgs[i])zResetImg(imgs[i]); },
  frames:function(){return ["SIDE"];},
  setCar:setCar, angle:function(){return 90;},
  setAngle:function(){},

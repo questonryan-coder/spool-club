@@ -348,6 +348,7 @@ function screenBlocked(){
 }
 function start(){
   if(state!=="off" || document.hidden || raceBusy() || !introGone() || screenBlocked()) return;
+  if(document.body && document.body.classList.contains("striplive-on")) return; /* v9917 STRIP LIVE: the living strip owns the idle screen while it is up — the exhibition attract never starts over it (its exit tap would stage a race through the background) */
   build(); preloadCard(); paintSound(); paintCredits();
   root.style.display="block";root.dataset.beat="1";document.body.classList.add("attract-on");document.body.classList.toggle("attract-reduced",REDUCED);
   document.documentElement.style.overflow="hidden";
