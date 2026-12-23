@@ -56,7 +56,7 @@ host.innerHTML=
 +'<div id="sr-scroll">'
 +ALL.map(function(c,i){
  var lock=c.secret&&!owned(c.id), own=owned(c.id);
- var side=(c.sideArt||"art/side/"+c.id+".webp").split("?")[0]+"?v=9876";
+ var side=(c.sideArt||"art/side/"+c.id+".webp").split("?")[0]+"?v=9911";
  return '<div class="sr-card" id="sr-card-'+i+'" data-car="'+esc(c.id)+'" style="margin:0 0 14px">'
  +'<div class="sr-stage" style="position:relative;height:clamp(150px,44vw,240px);border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 84%,rgba(46,124,246,.38),transparent 56%),linear-gradient(180deg,rgba(5,8,16,.18),rgba(5,8,16,.66)),url(art/nightmeet-backdrop-land.webp?v=9878) center/cover;'+(c.id==="roadster2"?"box-shadow:inset 0 0 0 3px rgba(255,210,63,.85),inset 0 0 64px rgba(255,170,40,.45);":"")+'">'
  +'<div style="position:absolute;left:9%;right:9%;bottom:6.5%;height:15%;border-radius:50%;border:2px solid rgba(245,197,66,.6);box-shadow:0 0 26px rgba(46,124,246,.55) inset,0 0 18px rgba(245,197,66,.25);background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 72%);pointer-events:none"></div>'

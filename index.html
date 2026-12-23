@@ -1764,8 +1764,8 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
  </div>
 </div>
 <script src="logo.js?v=9874"></script>
-<script src="cars.js?v=9909"></script>
-<script src="physics.js?v=9899"></script><script src="wheels.js?v=9908"></script><script src="consequences.js?v=9864"></script><script src="story/drivers-data.js?v=9899"></script><script src="soul.js?v=9872"></script>
+<script src="cars.js?v=9911"></script>
+<script src="physics.js?v=9899"></script><script src="wheels.js?v=9911"></script><script src="consequences.js?v=9864"></script><script src="story/drivers-data.js?v=9899"></script><script src="soul.js?v=9872"></script>
 <script src="tracksfx.js?v=9866"></script><script src="hazardfx.js?v=9857"></script><script src="juice.js?v=9895"></script>
 <script src="arcade.js?v=9909"></script>
 <script>
@@ -3615,16 +3615,17 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   function cvCarSrc(car){ return car.sideArt||("art/cut/"+car.id+".webp?v=156"); }
   /* v2173 preload race art at staging: fresh itch loads raced before side
      art arrived and lanes showed blue/red fallback rectangles (v2137 shot) */
-  function cvPreload(car){ if(!car) return; cvImg(cvCarSrc(car)); cvImg("art/cut/"+car.id+".webp?v=156"); cvImg(cvRearSrc(car)); } /* v5277 preload rear too: no lane ever waits on one angle */
+  function cvPreload(car){ if(!car) return; cvImg(cvCarSrc(car)); cvImg("art/cut/"+car.id+".webp?v=156"); } /* v9911 side-profile only: no rear preload — the side profile is the only angle any lane waits on */
   /* v2269 art gate: staging waits for both sprites to decode (2.5s cap)
      so a fresh load never races blue/red fallback rectangles */
   function cvArtReady(car){ if(!car) return true; var im=cvCarImg(car); return !!(im&&im.complete&&im.naturalWidth); }
   function cvDecode(car){ if(!car) return Promise.resolve(); return Promise.all([cvCarSrc(car),"art/cut/"+car.id+".webp?v=156"].map(function(src){ var im=cvImg(src); return (im.decode?im.decode().catch(function(){}):Promise.resolve()); })); }
-  /* v190 REAR-CHASE: rear 3/4 art per machine (art/rear/<id>.webp, generated
-     from owner art/specs/colors, magenta-keyed transparent). Race view uses
-     rear art when loaded; side art is the instant fallback, never empty lane. */
-  function cvRearSrc(car){ return "art/rear/"+car.id+".webp?v=9877"; }
-  function cvRearImg(car){ var im=cvImg(cvRearSrc(car)); return (im.complete&&im.naturalWidth)?im:null; }
+  /* v9911 SIDE-PROFILE ONLY (owner ruling Dec 23 13:15, whole build): the
+     v190 rear-chase art source is RETIRED. art/rear/<id>.webp files stay
+     banked in the repo but are never loaded or displayed by any surface;
+     every race lane draws the car's side profile (cvCarSrc). The rear-view
+     branches inside drawCar (bbox box, yaw warp, taillight bar) are
+     unreachable — isRear is hard-false there now. */
   // Paint: hue-rotate ONLY saturated pixels of the car's own art — tires,
   // glass, black trim and the original wheels are never touched.
   var cvPaintCache={};
@@ -3654,7 +3655,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     c._paintKey=key; cvPaintCache[key]=c; return c; /* v8877 */
    }catch(e){ return img; }
   }
-  function cvYouImg(car){ var hue=paintOf(car.id); var rear=cvRearImg(car); if(rear) return hue?paintProcess(cvRearSrc(car),hue):rear; return hue?paintProcess(cvCarSrc(car),hue):cvImg(cvCarSrc(car)); }
+  function cvYouImg(car){ var hue=paintOf(car.id); return hue?paintProcess(cvCarSrc(car),hue):cvImg(cvCarSrc(car)); } /* v9911 side-profile only (was: rear art when loaded) */
   /* v9853 GRANDSTAND CROWD REWORK (owner Dec 19, 02:02: "The crowd
      definitely needs work" — on the v9852 landscape capture): the
      v9852 full bodies stood as ~10 giants in a thin band, heads up
@@ -5358,10 +5359,9 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      _quad(_projX(_hz+8,_f),_hz+8,_projX(_hz+8,_f)+3,_hz+8,_projX(_carBaseY+4,_f)+7,_carBaseY+4,_projX(_carBaseY+4,_f)-7,_carBaseY+4,"rgba(8,8,10,.5)"); }); } /* v206 skids in lane 1 to VP */
    // cars
    function drawCar(car,wx,baseY,w,alpha,isYou,isGhost,laneCx){ /* v201 laneCx: explicit rear-chase lane center, never side-view anchor+offset */
-    var rearLoaded=!!cvRearImg(car);
-    var img=isYou?cvYouImg(car):(rearLoaded?cvRearImg(car):cvCarImg(car));
+    var img=isYou?cvYouImg(car):cvCarImg(car); /* v9911 SIDE-PROFILE ONLY: both lanes draw the side profile; rear art banked, never displayed */
     if(!(img.complete&&img.naturalWidth)&&isYou) img=cvCarImg(car);
-    var isRear=rearLoaded&&!!(img.naturalWidth||img.width);
+    var isRear=false; /* v9911: rear-view draw branches (warp/taillights/mirror) retired with the rear art */
     var iw=img.naturalWidth||img.width, ih=img.naturalHeight||img.height;
     var cx=(laneCx!=null?laneCx:X(wx)), h=w*0.34, srcH=0, srcX=0, srcY=0, srcW=iw; /* v5277 loading ghost sprite-proportioned */
     if(iw){ var cropF=isRear?1.0:((car.sideArt&&String(img.src).indexOf("/cut/")<0)?0.97:0.80); srcH=ih*cropF; var _tall=PHYS.scaleOf(car).tall;
@@ -5546,7 +5546,8 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     g.fillStyle=_eg; g.beginPath();
     g.moveTo(_ex,_ey-4*_k); g.lineTo(_ex-_dir*_el,_ey); g.lineTo(_ex,_ey+4*_k);
     g.closePath(); g.fill(); }
-   if(!REDUCED){
+   var _sideOnlyRace=true; /* v9911 SIDE-PROFILE ONLY: the rear-chase flame geometry below (down-jets at the rear bumper, rear pipe-top flames, Hazard's rear-view stack framing) retired with the rear view — on a side profile those anchors land wrong. Launch/boost FX ride the rear-anchored particle jets further down, which are side-correct. */
+   if(!REDUCED&&!_sideOnlyRace){
     var _stage=(phase==="burnout"||phase==="tree1"||phase==="tree2"||phase==="tree3"||phase==="greenwait");
     if(pick.id==="hazardcrx"){
      var _yk=(P&&P.launched?(P.boostTill>simT?1.5:(simT<0.8?1.25:0.9)):(phase==="done"&&P&&P.launched?0.5:0)); /* v9789 PARKED LAW: staging-phase Hazard flames retired (was _stage?0.78 — flames on a parked car) */
@@ -6037,7 +6038,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    h+='<div style="background:rgba(13,16,21,.82);border:1px solid #2a3038;border-radius:10px;padding:10px 12px;margin-top:12px;text-align:center"><div style="font-size:11px;letter-spacing:2px;color:#f5c542;font-weight:800">\u{1F3C1} DRAG RACER \u00b7 CAREER</div><div style="margin:7px 0 5px">'+pips+'</div><div style="font-size:12.5px;color:var(--mut)">'+(ladder.cleared?'\u{1F3C6} Ladder cleared this week \u2014 the +25 is banked. The King awaits above.':'Rung '+ladder.rung+' of 7 \u2014 every win, a quicker car \u2014 Monsters race Monsters. Clear all 7 for +25, then face the King.')+(bestET[pick.id]?'<br>Best in the '+esc(pick.name)+': <b style="color:#e8ecf1">'+bestET[pick.id].toFixed(2)+'s</b>'+(bestMPH[pick.id]?' @ '+bestMPH[pick.id].toFixed(0)+' mph':''):'')+'<br>Ladder resets in '+((7-(di%7))%7||7)+' day'+(((7-(di%7))%7||7)===1?'':'s')+' \u00b7 '+(banked?'Today\u2019s drag coin is banked \u2014 race for pride.':'Win the race: +6 coins, once a day.')+'</div></div>';
    if(!FIRST_RACE) h+=eventsPanelHTML();
    db.innerHTML=h; try{ if(window.__spoolArcade&&window.__spoolArcade.applyTheme) window.__spoolArcade.applyTheme(rival.name); if(window.__spoolArcade.sting)window.__spoolArcade.sting(rival.name); }catch(e){} /* v4053 crew theme tokens live */
-   cvCarImg(pick); cvCarImg(rival); cvImg(cvRearSrc(pick)); cvImg(cvRearSrc(rival)); cvParts=[]; cvSkid=0; cvRollStart=-9; trauma=0; camAnchor=-1; pitchYou=0; pitchYouV=0; pitchRiv=0; pitchRivV=0; setTachZone(lz); setShiftFlash(false); startCanvas();
+   cvCarImg(pick); cvCarImg(rival); cvParts=[]; /* v9911 side-profile only: rear preloads removed */ cvSkid=0; cvRollStart=-9; trauma=0; camAnchor=-1; pitchYou=0; pitchYouV=0; pitchRiv=0; pitchRivV=0; setTachZone(lz); setShiftFlash(false); startCanvas();
    db.querySelectorAll(".assist-btn").forEach(function(b){ var on=b.getAttribute("data-assist")===assistTier(); b.style.background=on?"linear-gradient(180deg,#ffd23f,#f5a623)":"#0d1015"; b.style.color=on?"#2a1800":"#9aa5b5"; b.style.border=on?"2px solid #ffd23f":"1px solid #232833"; b.setAttribute("aria-pressed",on?"true":"false"); b.addEventListener("click",function(){ try{localStorage.setItem("spoolclub_assist",b.getAttribute("data-assist"));}catch(e){} phase="idle"; render(b.getAttribute("data-assist")==="club"?"🟢 CLUB controls: wider launch + shift windows. Records labeled CLUB.":"🏆 CLASSIC controls: true windows, pro rules."); }); }); /* v4053 assist tiers */
    el("drag-car").addEventListener("change",function(){ clr(); engStop(); keepRival=false; loanerMode=false; cupMode=false; eventMode=false; shareMode=false; heritageMode=false; p2Mode=""; pick=carById(el("drag-car").value)||car; phase="idle"; render("New car staged. Watch the tree, hold the launch zone."); var _db=el("drag-car"); if(_db)_db.scrollIntoView({block:"start"}); }); /* v7245 switch lands on race card, never stale/blank page (Goldchaser) */
    db.querySelectorAll(".dist-btn").forEach(function(b){ b.addEventListener("click",function(){ clr(); engStop(); setDist(b.getAttribute("data-dist")); phase="idle"; render(distLab()+" selected"+(distKey==="4"?" — the real one.":" — practice distance, best ET kept per distance.")); }); });
@@ -7525,7 +7526,7 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="ledger.js?v=9848"></script>
 <script src="prizecounter.js?v=9870"></script>
 <script src="leaderboard.js?v=7461"></script>
-<script src="attract.js?v=9892"></script>
+<script src="attract.js?v=9911"></script>
 <script src="polish.js?v=9895"></script>
 <script src="racefs.js?v=9897"></script>
 <script src="xbox.js?v=9909"></script>
@@ -7544,8 +7545,8 @@ if("requestIdleCallback" in window)requestIdleCallback(load,{timeout:2500});else
 })();
 </script>
 <div id="showroom360"></div><!-- v9903: showroom host at top level — its own fixed overlay surface (showroom.js styles + wires it); no longer inside the garage section/pager -->
-<script src="showroom.js?v=9903"></script>
-<script src="qr.js?v=6261"></script><script src="phonejoin.js?v=9903"></script><script src="nav.js?v=9879"></script>
+<script src="showroom.js?v=9911"></script>
+<script src="qr.js?v=6261"></script><script src="phonejoin.js?v=9911"></script><script src="nav.js?v=9879"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */
 (function(){
 "use strict";
@@ -7623,5 +7624,5 @@ addEventListener("hashchange",sync);addEventListener("popstate",sync);document.a
 #intro .ui p{font-weight:800;text-shadow:0 2px 10px #000}
 #enter-btn{background:linear-gradient(180deg,#fff3b0,#ffd23f 42%,#ff8a00)!important;color:#241300!important;border:2px solid #fff3b0!important;box-shadow:0 0 28px rgba(255,170,30,.65),0 8px 24px rgba(0,0,0,.7)!important;font-style:italic}
 body.attract-on header,body.attract-on nav,body.attract-on footer{display:none!important}
-</style><style>/* v6141 itch embed nav: sticky menu, side-games art cards, contained plates */.screen-bar{position:sticky!important;top:0;z-index:9000;background:linear-gradient(180deg,rgba(5,8,16,.96),rgba(5,8,16,.88));backdrop-filter:blur(6px);padding:8px 4px;border-bottom:2px solid rgba(255,46,166,.55)}.screen-back{min-height:48px!important;min-width:118px;font-size:17px!important}[data-screen="clubhouse"].sec{border:1px solid rgba(55,200,255,.35);border-radius:16px;background:linear-gradient(160deg,rgba(20,26,44,.92),rgba(7,10,20,.94)),url(art/nightmeet-backdrop-land.webp?v=9878) center 70%/cover;padding:14px;margin:12px 0}.battle button,.battle .card{min-height:118px;background:linear-gradient(180deg,rgba(10,14,26,.72),rgba(10,14,26,.94)),url(art/nightmeet-backdrop-land.webp?v=9878) center 78%/cover!important;border:2px solid rgba(255,210,63,.5)!important;border-radius:14px!important;color:#fff!important}.quiz-opt{min-height:56px!important;background:linear-gradient(90deg,rgba(255,46,166,.18),rgba(55,200,255,.14))!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:12px!important}body.subpage{padding-bottom:24px!important}</style><div id="checkout-loading" hidden role="alertdialog" aria-label="Opening secure checkout"><style>#checkout-loading{position:fixed;inset:0;z-index:21000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(2,4,10,.5),rgba(2,4,10,.92)),url(art/nightmeet-backdrop-land.webp?v=9878) center/cover;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:22px;box-sizing:border-box}#checkout-loading[hidden]{display:none}#checkout-loading img{width:min(460px,84vw)}#checkout-loading .chk{width:min(460px,84vw);height:14px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/28px 14px;border:2px solid #ffd23f}#checkout-loading .bar{width:min(420px,82vw);height:14px;border:2px solid #ff2ea6;border-radius:99px;overflow:hidden;background:rgba(0,0,0,.65)}#checkout-loading .bar i{display:block;height:100%;width:45%;background:linear-gradient(90deg,#ffd23f,#ff2ea6,#37c8ff);animation:bootload 1s ease-in-out infinite alternate}#checkout-loading button{min-height:52px;padding:12px 22px;border-radius:12px;border:2px solid #37c8ff;background:#0a1224;color:#fff;font-weight:900;font-size:16px}</style><img src="art/logo-primary-alpha.webp" alt="Spool Club"><div class="chk"></div><h2 style="margin:0;color:#ffd23f;font-style:italic">INSERT COIN…</h2><div class="bar"><i></i></div><p id="checkout-status" style="font-weight:800;margin:0">Opening secure Stripe checkout…</p><p style="color:#c8d4e6;margin:0">Sold by Spool Club (Queston Safety Systems LLC)<br>After payment you return here and coins drop into your garage.</p><button type="button" id="checkout-cancel">◀ STAY IN THE CLUB</button></div><script>/* v6141 branded checkout loading, clear status, return path */(function(){var ov=document.getElementById("checkout-loading"),st=document.getElementById("checkout-status"),timer=null;document.getElementById("checkout-cancel").onclick=function(){clearTimeout(timer);ov.hidden=true;};document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"]');if(!a)return;e.preventDefault();ov.hidden=false;st.textContent="Opening secure Stripe checkout — "+(a.textContent||"").trim()+"…";timer=setTimeout(function(){st.textContent="Heading to Stripe… you will return to Spool Club after payment.";location.href=a.href;},1100);});var claim=document.getElementById("coin-claim");if(claim&&claim.style.display!=="none"&&claim.textContent){claim.innerHTML+=" <br><a href=\"#drag-body\" data-goto=\"home\" style=\"display:inline-block;margin-top:10px;background:#ffd23f;color:#241300;padding:12px 18px;border-radius:10px;font-weight:900;text-decoration:none\">🏁 BACK TO THE STRIP — RACE</a>";}})();</script><script src="fit.js?v=9895"></script><script src="voice.js?v=9875"></script><script src="arcade-pack.js?v=9909"></script><script src="screens.js?v=9909"></script></body>
+</style><style>/* v6141 itch embed nav: sticky menu, side-games art cards, contained plates */.screen-bar{position:sticky!important;top:0;z-index:9000;background:linear-gradient(180deg,rgba(5,8,16,.96),rgba(5,8,16,.88));backdrop-filter:blur(6px);padding:8px 4px;border-bottom:2px solid rgba(255,46,166,.55)}.screen-back{min-height:48px!important;min-width:118px;font-size:17px!important}[data-screen="clubhouse"].sec{border:1px solid rgba(55,200,255,.35);border-radius:16px;background:linear-gradient(160deg,rgba(20,26,44,.92),rgba(7,10,20,.94)),url(art/nightmeet-backdrop-land.webp?v=9878) center 70%/cover;padding:14px;margin:12px 0}.battle button,.battle .card{min-height:118px;background:linear-gradient(180deg,rgba(10,14,26,.72),rgba(10,14,26,.94)),url(art/nightmeet-backdrop-land.webp?v=9878) center 78%/cover!important;border:2px solid rgba(255,210,63,.5)!important;border-radius:14px!important;color:#fff!important}.quiz-opt{min-height:56px!important;background:linear-gradient(90deg,rgba(255,46,166,.18),rgba(55,200,255,.14))!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:12px!important}body.subpage{padding-bottom:24px!important}</style><div id="checkout-loading" hidden role="alertdialog" aria-label="Opening secure checkout"><style>#checkout-loading{position:fixed;inset:0;z-index:21000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(2,4,10,.5),rgba(2,4,10,.92)),url(art/nightmeet-backdrop-land.webp?v=9878) center/cover;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:22px;box-sizing:border-box}#checkout-loading[hidden]{display:none}#checkout-loading img{width:min(460px,84vw)}#checkout-loading .chk{width:min(460px,84vw);height:14px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/28px 14px;border:2px solid #ffd23f}#checkout-loading .bar{width:min(420px,82vw);height:14px;border:2px solid #ff2ea6;border-radius:99px;overflow:hidden;background:rgba(0,0,0,.65)}#checkout-loading .bar i{display:block;height:100%;width:45%;background:linear-gradient(90deg,#ffd23f,#ff2ea6,#37c8ff);animation:bootload 1s ease-in-out infinite alternate}#checkout-loading button{min-height:52px;padding:12px 22px;border-radius:12px;border:2px solid #37c8ff;background:#0a1224;color:#fff;font-weight:900;font-size:16px}</style><img src="art/logo-primary-alpha.webp" alt="Spool Club"><div class="chk"></div><h2 style="margin:0;color:#ffd23f;font-style:italic">INSERT COIN…</h2><div class="bar"><i></i></div><p id="checkout-status" style="font-weight:800;margin:0">Opening secure Stripe checkout…</p><p style="color:#c8d4e6;margin:0">Sold by Spool Club (Queston Safety Systems LLC)<br>After payment you return here and coins drop into your garage.</p><button type="button" id="checkout-cancel">◀ STAY IN THE CLUB</button></div><script>/* v6141 branded checkout loading, clear status, return path */(function(){var ov=document.getElementById("checkout-loading"),st=document.getElementById("checkout-status"),timer=null;document.getElementById("checkout-cancel").onclick=function(){clearTimeout(timer);ov.hidden=true;};document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"]');if(!a)return;e.preventDefault();ov.hidden=false;st.textContent="Opening secure Stripe checkout — "+(a.textContent||"").trim()+"…";timer=setTimeout(function(){st.textContent="Heading to Stripe… you will return to Spool Club after payment.";location.href=a.href;},1100);});var claim=document.getElementById("coin-claim");if(claim&&claim.style.display!=="none"&&claim.textContent){claim.innerHTML+=" <br><a href=\"#drag-body\" data-goto=\"home\" style=\"display:inline-block;margin-top:10px;background:#ffd23f;color:#241300;padding:12px 18px;border-radius:10px;font-weight:900;text-decoration:none\">🏁 BACK TO THE STRIP — RACE</a>";}})();</script><script src="fit.js?v=9895"></script><script src="voice.js?v=9875"></script><script src="arcade-pack.js?v=9911"></script><script src="screens.js?v=9909"></script></body>
 </html>

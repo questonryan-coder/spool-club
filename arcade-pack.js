@@ -16,7 +16,7 @@
    from its first second and eases down under the finale. */
 (function(){"use strict";
 var css=[
-".sp-overlay{position:fixed;inset:0;z-index:15000;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;box-sizing:border-box;color:#eef3fb;font-family:inherit}",
+".sp-overlay{position:fixed;inset:0;height:100dvh;z-index:15000;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;box-sizing:border-box;color:#eef3fb;font-family:inherit}", /* v9911: 100dvh pins the overlay to the VISIBLE viewport — inset:0 alone tracks the layout viewport, which on the owner phone left bottom-anchored strips below the fold */
 ".sp-overlay.open{display:flex}",
 "#spool-ending{background:linear-gradient(180deg,rgba(4,6,14,.72),rgba(4,6,14,.93)),url(art/nightmeet-backdrop-land.webp?v=9878) center/cover}",
 "#spool-credits{background:linear-gradient(180deg,rgba(4,6,14,.55),rgba(4,6,14,.88)),url(art/nightmeet-backdrop-land.webp?v=9878) center/cover;overflow:hidden}",
@@ -29,15 +29,15 @@ var css=[
 ".sp-btn{min-height:48px;padding:10px 20px;border-radius:12px;border:2px solid #00f0ff;background:rgba(8,20,30,.92);color:#aef4ff;font-weight:900;font-size:15px;letter-spacing:.04em;cursor:pointer;touch-action:manipulation}",
 ".sp-btn.gold{border-color:#f5b841;color:#ffd23f;background:rgba(30,22,2,.92)}",
 ".sp-btn:active{transform:scale(.96)}",
-"#spool-credits .roll-clip{position:absolute;left:0;right:0;top:9dvh;bottom:84px;overflow:hidden;z-index:1}",
-"#spool-credits .roll{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;align-items:center;gap:2.6dvh;padding:0 16px;will-change:transform}",
+"#spool-credits .roll-clip{position:absolute;left:0;right:0;top:9dvh;bottom:calc(84px + env(safe-area-inset-bottom,0px));overflow:hidden;z-index:1}",
+"#spool-credits .roll{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;align-items:center;gap:2.2dvh;padding:0 16px;will-change:transform}",
 "#spool-credits.play .roll{animation:spRoll 60s linear forwards}",
-"@keyframes spRoll{from{transform:translateY(calc(91dvh - 84px))}to{transform:translateY(-100%)}}",
+"@keyframes spRoll{from{transform:translateY(calc(91dvh - 84px - env(safe-area-inset-bottom,0px)))}to{transform:translateY(-100%)}}",
 "@media(prefers-reduced-motion:reduce){#spool-credits.play .roll{animation-duration:100s}}",
 /* CREDITS FLEET PARADE (owner Dec 17, 2026 19:22 MST): the whole
    roster victory-laps the bottom band, fastest first (quarter-mile
    ranking order), wheels under the at-speed motion-blur treatment */
-"#spool-credits .parade,#spool-finale .parade{position:absolute;left:0;right:0;bottom:0;height:76px;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,rgba(3,5,10,0),rgba(3,5,10,.52) 34%);border-top:2px solid rgba(245,184,65,.22);z-index:1}",
+"#spool-credits .parade,#spool-finale .parade{position:absolute;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);height:76px;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,rgba(3,5,10,0),rgba(3,5,10,.52) 34%);border-top:2px solid rgba(245,184,65,.22);z-index:1}", /* v9911: lane lifted by the safe-area inset so the car strip is never under the phone's gesture bar */
 "#spool-credits .parade::after,#spool-finale .parade::after{content:'';position:absolute;left:0;right:0;bottom:7px;height:4px;background:repeating-linear-gradient(90deg,rgba(245,184,65,.5) 0 26px,transparent 26px 52px)}",
 "#spool-credits .parade canvas.parade-cv,#spool-finale .parade canvas.parade-cv{position:absolute;left:0;top:0;width:100%;height:100%}", /* v9891: the CSS img glide (paradeDrive) is retired — the parade is drawn on one canvas per lane through the wheel system, wheels turning at ground speed */
 "#spool-credits .sp-skip{z-index:3}",
@@ -117,7 +117,8 @@ var css=[
 ".roll .r-big{color:#fff;font-weight:900;font-style:italic;font-size:clamp(20px,4.6vw,32px);text-shadow:0 2px 0 #000}",
 ".roll .r-gold{color:#f5b841;font-weight:900;font-style:italic;font-size:clamp(22px,5.4vw,38px);text-shadow:0 0 16px rgba(245,184,65,.6),0 3px 0 #000}",
 ".roll .r-name{color:#eef3fb;font-weight:900;font-size:clamp(16px,3.6vw,24px)}",
-".roll .r-role{color:#9fb0c3;font-size:clamp(12px,2.4vw,15px);font-weight:700;margin-top:-1.6dvh}",
+".roll .r-role{color:#9fb0c3;font-size:clamp(12px,2.4vw,15px);font-weight:700;margin-top:-1.9dvh}",
+".roll .r-legal{display:flex;flex-direction:column;align-items:center;gap:.7dvh;border-top:2px solid rgba(245,184,65,.35);padding-top:2.2dvh;margin-top:1.2dvh}", /* v9911 credits finish: the legal lines close the roll as one ruled block, not loose lines adrift */
 ".roll .r-copy{color:#9fb0c3;font-size:11px;font-weight:700;letter-spacing:.06em;line-height:1.55;max-width:92vw}",
 ".sp-skip{position:absolute;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:2}",
 /* HOW TO PLAY: one screen, both orientations */
@@ -162,9 +163,11 @@ var credits=mk("spool-credits",
  '<div class="r-small" style="margin-top:3.5dvh">CREATED BY</div>'+
  '<div class="r-gold">Queston Ryan</div>'+
  '<div class="r-gold" style="margin-top:3.5dvh">THANK YOU FOR PLAYING</div>'+
+ '<div class="r-legal">'+
  '<div class="r-small">SPOOL CLUB · FREE FOREVER</div>'+
- '<div class="r-copy" style="margin-top:3.5dvh">© 2026 Queston Safety Systems LLC. All rights reserved.</div>'+
+ '<div class="r-copy">© 2026 Queston Safety Systems LLC. All rights reserved.</div>'+
  '<div class="r-copy">Spool Club and all characters are trademarks of Queston Safety Systems LLC.</div>'+
+ '</div>'+
  '</div></div>'+
  '<div class="parade" id="parade-lane" aria-hidden="true"></div>'+
  '<button type="button" class="sp-btn sp-skip" id="credits-skip">SELECT ▸ SKIP</button>');
