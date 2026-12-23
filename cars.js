@@ -211,7 +211,7 @@ const CARS = [
 ];
 const SETS = {
  pioneers:{name:"The Pioneers", blurb:"Where twin-turbo began — the 80s originals and the bridge to the 90s."},
- jdm:{name:"JDM Golden Age", blurb:"Capped on paper, unlimited in ambition — the golden age of the club's Japanese machines."},
+ jdm:{name:"Golden Age", blurb:"Capped on paper, unlimited in ambition — the golden age of the club's Japanese machines."},
  euro:{name:"Euro Legends", blurb:"Boost with a passport stamp — grand tourers and autobahn stormers, polished manners over violent hardware."},
  modern:{name:"Modern Monsters", blurb:"Four-figure horsepower, hybrid assist, and turbos the size of dinner plates."},
  deep:{name:"Deep Cuts", blurb:"The ones only real ones know. Wagons, rotors, and fighter-jet Americana."}
