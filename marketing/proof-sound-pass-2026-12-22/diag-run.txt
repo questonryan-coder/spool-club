@@ -1,0 +1,261 @@
+DIAG AGGREGATE (all diag/test-*.js, 30 s timeout each)
+TOTAL PASS=753 FAIL=233  (assertions counted: 986)
+--- FAIL lines ---
+FAILLINE test-all-cars-render.js :: FAIL 94 unique machines
+FAILLINE test-attract-overlap-v131.js :: FAIL lane gap >=0.20H: 
+FAILLINE test-attract-overlap-v131.js :: FAIL lane2 asphalt ends above QR/TAP footer zone
+FAILLINE test-attract-overlap-v131.js :: FAIL name above spec, no collision
+FAILLINE test-attract-overlap-v131.js :: FAIL spec above lane
+FAILLINE test-attract-v124.js :: FAIL SW bumped v124+
+FAILLINE test-attract-v124.js :: FAIL SW shell caches attract + QR
+FAILLINE test-attract-v124.js :: FAIL attract never writes save/storage
+FAILLINE test-attract-v124.js :: FAIL card has >=6 matchups (1)
+FAILLINE test-attract-v124.js :: FAIL index loads attract.js
+FAILLINE test-v156.js :: FAIL NITROUS = N / ArrowRight in race 
+FAILLINE test-v156.js :: FAIL SHIFT = Space / ArrowUp in race 
+FAILLINE test-v156.js :: FAIL SW v156 
+FAILLINE test-v156.js :: FAIL gap bracket label drawn between cars 
+FAILLINE test-v156.js :: FAIL nav hidden during race-live 
+FAILLINE test-v156.js :: FAIL roster 93 machines n=92
+FAILLINE test-v156.js :: FAIL two-button control law documented in code 
+FAILLINE test-v159.js :: FAIL 4-button labels intact 
+FAILLINE test-v159.js :: FAIL SW v159 shell 
+FAILLINE test-v159.js :: FAIL TV panel sized 
+FAILLINE test-v159.js :: FAIL brushed panel-face background 
+FAILLINE test-v159.js :: FAIL center plate on panel face 
+FAILLINE test-v159.js :: FAIL dash solid + unclipped 
+FAILLINE test-v159.js :: FAIL gold trim on panel face 
+FAILLINE test-v159.js :: FAIL landscape panel ~11.5dvh+56, not 35% void 
+FAILLINE test-v159.js :: FAIL landscape single button row (same groups) 
+FAILLINE test-v159.js :: FAIL portrait vertical pairs, reserved zone 
+FAILLINE test-v159.js :: FAIL post-race content reserves panel zone 
+FAILLINE test-v159.js :: FAIL script/SW cache-bust v159 
+FAILLINE test-v160.js :: FAIL SW v160 shell 
+FAILLINE test-v160.js :: FAIL no black header strip above scene 
+FAILLINE test-v160.js :: FAIL no mixed-precision R/T displays remain 
+FAILLINE test-v160.js :: FAIL panel v3 
+FAILLINE test-v160.js :: FAIL portrait panel height fits 2 labels+bezel 
+FAILLINE test-v160.js :: FAIL resultStage called on finish AND foul 
+FAILLINE test-v160.js :: FAIL resultStage helper exists 
+FAILLINE test-v160.js :: FAIL script/SW cache-bust v160 
+FAILLINE test-v161.js :: FAIL cache-bust v161 
+FAILLINE test-v161.js :: FAIL label gaps, no wrap/clip 
+FAILLINE test-v161.js :: FAIL plate top pill portrait, no SELECT overlap 
+FAILLINE test-v161.js :: FAIL portrait reserve labels+bezel+gaps 
+FAILLINE test-v161.js :: FAIL tree small below banner 
+FAILLINE test-v162.js :: FAIL YOU plate above sill 
+FAILLINE test-v162.js :: FAIL cache-bust v162 
+FAILLINE test-v162.js :: FAIL marquee centered fitted 
+FAILLINE test-v162.js :: FAIL result padding reserve 
+FAILLINE test-v162.js :: FAIL result scrolls slip end portrait 
+FAILLINE test-v162.js :: FAIL rival nose soft clamp mid-race 
+FAILLINE test-v162.js :: FAIL tree small above banner 
+FAILLINE test-v162.js :: FAIL v161 labels kept 
+FAILLINE test-v163.js :: FAIL YOU/ghost overlap offsets
+FAILLINE test-v163.js :: FAIL cache-bust v163
+FAILLINE test-v163.js :: FAIL labels/cars PASS kept
+FAILLINE test-v163.js :: FAIL marquee static fitted tree lane
+FAILLINE test-v163.js :: FAIL slip pinned above panel rechecked
+FAILLINE test-v164.js :: FAIL YOU anchored near lane player cx
+FAILLINE test-v164.js :: FAIL YOUR BEST near-lane pill clear of rival
+FAILLINE test-v164.js :: FAIL cache-bust v164
+FAILLINE test-v164.js :: FAIL rival anchored above far-lane roof cx
+FAILLINE test-v164.js :: FAIL rival pill never over marquee
+FAILLINE test-v164.js :: FAIL slip fits above panel internal scroll
+FAILLINE test-v165.js :: FAIL YOUR BEST offset from YOU pill
+FAILLINE test-v165.js :: FAIL YOUR BEST raised opaque contrast
+FAILLINE test-v165.js :: FAIL cache-bust v165
+FAILLINE test-v165.js :: FAIL distance boards fade behind rival pill
+FAILLINE test-v165.js :: FAIL marquee drawn after floodlight poles
+FAILLINE test-v165.js :: FAIL plates above tree z8
+FAILLINE test-v165.js :: FAIL result msg bottom spacer
+FAILLINE test-v165.js :: FAIL rival pill clamped right of tree
+FAILLINE test-v166.js :: FAIL cache-bust v166
+FAILLINE test-v166.js :: FAIL landscape burnout scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL landscape done scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL landscape greenwait scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL landscape idle scene paints cars+pills in frame THREW resetDashHUD is not defined
+FAILLINE test-v166.js :: FAIL landscape racing scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL landscape tree1 scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL landscape tree2 scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL landscape tree3 scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL portrait burnout scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL portrait done scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL portrait greenwait scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL portrait idle scene paints cars+pills in frame THREW resetDashHUD is not defined
+FAILLINE test-v166.js :: FAIL portrait racing scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL portrait tree1 scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL portrait tree2 scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL portrait tree3 scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL tv burnout scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL tv done scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL tv greenwait scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL tv idle scene paints cars+pills in frame THREW resetDashHUD is not defined
+FAILLINE test-v166.js :: FAIL tv racing scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL tv tree1 scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL tv tree2 scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL tv tree3 scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL vs-best carries lengths unit
+FAILLINE test-v167.js :: FAIL auto-launch window 2.0s
+FAILLINE test-v167.js :: FAIL cache-bust v167
+FAILLINE test-v167.js :: FAIL card has 8 matchups, no third car
+FAILLINE test-v167.js :: FAIL exactly two lanes A/B
+FAILLINE test-v167.js :: FAIL exaggeration eases to true gap at stripe
+FAILLINE test-v167.js :: FAIL finish scroll delayed 1.5s, crossing seen
+FAILLINE test-v167.js :: FAIL header shrinks on short landscape
+FAILLINE test-v167.js :: FAIL panel v10
+FAILLINE test-v167.js :: FAIL photo finish: rival plate in portrait frame (NaNpx) THREW document is not defined
+FAILLINE test-v167.js :: FAIL player far ahead finish: rival plate in portrait frame (NaNpx) THREW document is not defined
+FAILLINE test-v167.js :: FAIL rival clamp unconditional
+FAILLINE test-v167.js :: FAIL rival far ahead finish: rival plate in portrait frame (NaNpx) THREW document is not defined
+FAILLINE test-v167.js :: FAIL rival far ahead mid-race: rival plate in portrait frame (NaNpx) THREW document is not defined
+FAILLINE test-v168.js :: FAIL attract FINISH only near stripe
+FAILLINE test-v168.js :: FAIL cache-bust v168
+FAILLINE test-v168.js :: FAIL first boot immediate only
+FAILLINE test-v168.js :: FAIL main FINISH never at staging
+FAILLINE test-v168.js :: FAIL portrait cars bigger carW 376 laneH 275
+FAILLINE test-v168.js :: FAIL portrait top third filled crowdY 278 laneTop 348
+FAILLINE test-v168.js :: FAIL rival 12.5 lengths ahead finish: rival framed plate NaNpx carDraws 0 THREW document is not defined
+FAILLINE test-v168.js :: FAIL rival 12.5 lengths ahead mid-race: rival framed plate NaNpx carDraws 0 THREW document is not defined
+FAILLINE test-v168.js :: FAIL rival 12.5 lengths behind finish: rival framed plate NaNpx carDraws 0 THREW document is not defined
+FAILLINE test-v168.js :: FAIL rival hard clamp + width cap
+FAILLINE test-v168.js :: FAIL slip bottom clear panel reserves
+FAILLINE test-v169.js :: FAIL cache-bust v169
+FAILLINE test-v169.js :: FAIL first tap exits into race
+FAILLINE test-v169.js :: FAIL leaderboard slide fills void
+FAILLINE test-v169.js :: FAIL race black bands filled runoff/barrier
+FAILLINE test-v169.js :: FAIL slip bottom unclipped above panel
+FAILLINE test-v170.js :: FAIL cache-bust v170
+FAILLINE test-v171.js :: FAIL 49 cars + 45 monsters = 94 machines
+FAILLINE test-v171.js :: FAIL appended last: daily-drop eligible in rotation
+FAILLINE test-v3909.js :: FAIL launch
+FAILLINE test-v3909.js :: FAIL nitrous
+FAILLINE test-v3909.js :: FAIL rival shifts
+FAILLINE test-v3909.js :: FAIL shift pop
+FAILLINE test-v3909.js :: FAIL staging pops
+FAILLINE test-v3909.js :: FAIL sw v3909
+FAILLINE test-v3933.js :: FAIL CLUB pink DOM
+FAILLINE test-v3933.js :: FAIL CLUB pink canvas
+FAILLINE test-v3933.js :: FAIL callout pot bonus
+FAILLINE test-v3933.js :: FAIL racefs slip margin-auto (later sheet agrees)
+FAILLINE test-v3933.js :: FAIL rival spray jet
+FAILLINE test-v3933.js :: FAIL sw v3933
+FAILLINE test-v3957.js :: FAIL CLUB pink DOM
+FAILLINE test-v3957.js :: FAIL CLUB pink canvas
+FAILLINE test-v3957.js :: FAIL bumper anchor
+FAILLINE test-v3957.js :: FAIL callout pot bonus
+FAILLINE test-v3957.js :: FAIL racefs slip margin-auto (later sheet agrees)
+FAILLINE test-v3957.js :: FAIL rival spray jet
+FAILLINE test-v3957.js :: FAIL sw v3957
+FAILLINE test-v3981.js :: FAIL portrait message law
+FAILLINE test-v3981.js :: FAIL sw v3981
+FAILLINE test-v4005.js :: FAIL attract exhaust
+FAILLINE test-v4005.js :: FAIL attract skyline neon
+FAILLINE test-v4005.js :: FAIL bumper anchor
+FAILLINE test-v4005.js :: FAIL sw v4005
+FAILLINE test-v4005.js :: FAIL tailpipe anchor
+FAILLINE test-v4005.js :: FAIL tapered narrow jet
+FAILLINE test-v4029.js :: FAIL attract pink neon
+FAILLINE test-v4029.js :: FAIL fat teardrop fireball
+FAILLINE test-v4029.js :: FAIL pipe core
+FAILLINE test-v4029.js :: FAIL shock diamonds axis
+FAILLINE test-v4029.js :: FAIL smoke billow
+FAILLINE test-v4029.js :: FAIL sw v4029
+FAILLINE test-v4029.js :: FAIL tree red
+FAILLINE test-v4053.js :: FAIL anchor overlaps bumper no gap
+FAILLINE test-v4053.js :: FAIL attract exhaust cap
+FAILLINE test-v4053.js :: FAIL lane height cap
+FAILLINE test-v4053.js :: FAIL length cap
+FAILLINE test-v4053.js :: FAIL skyline after crowd
+FAILLINE test-v4053.js :: FAIL sw v4053
+FAILLINE test-v7101.js :: FAIL arc -40..+40deg 17 steps
+FAILLINE test-v7101.js :: FAIL arc blur bake
+FAILLINE test-v7101.js :: FAIL blur streaks rotate slow, no strobe
+FAILLINE test-v7101.js :: FAIL gamma grade
+FAILLINE test-v7101.js :: FAIL index cache-bust
+FAILLINE test-v7101.js :: FAIL sw cache-bust
+FAILLINE test-v7101.js :: FAIL tire sidewall ring forced dark
+FAILLINE test-v7101.js :: FAIL v6981 poison guard kept
+FAILLINE test-v7125.js :: FAIL train lane-capped
+FAILLINE test-v7149.js :: FAIL attract.js UP/DOWN shows arrows
+FAILLINE test-v7149.js :: FAIL index cache-bust icons
+FAILLINE test-v7149.js :: FAIL join NITROUS flame
+FAILLINE test-v7149.js :: FAIL join.html UP/DOWN shows arrows
+FAILLINE test-v7149.js :: FAIL panel.js UP/DOWN shows arrows
+FAILLINE test-v7149.js :: FAIL pinkslip.js UP/DOWN shows arrows
+FAILLINE test-v7149.js :: FAIL sw cache v7149
+FAILLINE test-v7173.js :: FAIL index cache-bust panel
+FAILLINE test-v7173.js :: FAIL sw v7173
+FAILLINE test-v9717.js :: FAIL index physics bust 9717
+FAILLINE test-v9717.js :: FAIL sw shell physics 9717
+FAILLINE test-v9717.js :: FAIL sw v9717
+FAILLINE test-v9741.js :: FAIL OWNER LAW: every wheel hidden in motion
+FAILLINE test-v9741.js :: FAIL dive target -0.85 on brake
+FAILLINE test-v9741.js :: FAIL index wheels bust 9741
+FAILLINE test-v9741.js :: FAIL no rim extraction reintroduced
+FAILLINE test-v9741.js :: FAIL north-star burial block present
+FAILLINE test-v9741.js :: FAIL pitch capped 1.5deg
+FAILLINE test-v9741.js :: FAIL pitch pivots on rear contact patch
+FAILLINE test-v9741.js :: FAIL spark fountain launch/shift gated
+FAILLINE test-v9741.js :: FAIL sw shell wheels 9741
+FAILLINE test-v9741.js :: FAIL sw v9741
+FAILLINE test-v9741.js :: FAIL vortex alpha formula 0.25-0.55
+FAILLINE test-v9765.js :: FAIL 12 roll frames in table
+FAILLINE test-v9765.js :: FAIL 5 hero cards defined
+FAILLINE test-v9765.js :: FAIL hero card hero-c8-awd 1100x523, <120KB
+FAILLINE test-v9765.js :: FAIL hero card hero-c8-rwd 1100x523, <120KB
+FAILLINE test-v9765.js :: FAIL hero card hero-fwd-hatch 1100x523, <120KB
+FAILLINE test-v9765.js :: FAIL hero card hero-rwd-muscle 1100x523, <120KB
+FAILLINE test-v9765.js :: FAIL hero card hero-topfuel 1100x523, <120KB
+FAILLINE test-v9765.js :: FAIL heroes: 800ms dwell cycle 0..4 then wrap
+FAILLINE test-v9765.js :: FAIL index attract bust 9765
+FAILLINE test-v9765.js :: FAIL sw shell attract 9765
+FAILLINE test-v9765.js :: FAIL sw v9765
+FAILLINE test-v9765.js :: FAIL wheels.js v9741 burial intact
+FAILLINE test-v9789.js :: FAIL 12 roll frames in table
+FAILLINE test-v9789.js :: FAIL 5 hero cards defined
+FAILLINE test-v9789.js :: FAIL hero card hero-c8-awd 1100x523, <120KB
+FAILLINE test-v9789.js :: FAIL hero card hero-c8-rwd 1100x523, <120KB
+FAILLINE test-v9789.js :: FAIL hero card hero-fwd-hatch 1100x523, <120KB
+FAILLINE test-v9789.js :: FAIL hero card hero-rwd-muscle 1100x523, <120KB
+FAILLINE test-v9789.js :: FAIL hero card hero-topfuel 1100x523, <120KB
+FAILLINE test-v9789.js :: FAIL heroes: 800ms dwell cycle 0..4 then wrap
+FAILLINE test-v9789.js :: FAIL index attract bust 9789
+FAILLINE test-v9789.js :: FAIL index wheels bust 9789
+FAILLINE test-v9789.js :: FAIL roll wheels buried: worst sharpness 2.3 < 45% of crisp sprite 2.71
+FAILLINE test-v9789.js :: FAIL space captions fitted via fitLine
+FAILLINE test-v9789.js :: FAIL sw shell attract 9789
+FAILLINE test-v9789.js :: FAIL sw v9789
+FAILLINE test-v9789.js :: FAIL wheels.js v9741 burial intact
+FAILLINE test-v9837.js :: FAIL portrait staging pops yield to tree
+FAILLINE test-v9837.js :: FAIL space captions fitted via fitLine
+FAILLINE test-v9837.js :: FAIL v9846: showroom turntable scales with the machine (disp^0.7)
+FAILLINE test-v9837.js :: FAIL v9856 CONES: juice foreground cone got the same fidelity (base plate, collar station) at its capped near-plane height
+FAILLINE test-v9837.js :: FAIL v9858 CONE FACTS (juice): the foreground port carries the same profile, both bands and both rims at its capped 40px
+FAILLINE test-v9837.js :: FAIL v9861 MARKER BOARDS: reflective wall boards at 330/660/1000 ft (100.58/201.17/304.8 m), 0.9x0.6 m at far-plane scale
+FAILLINE test-v9837.js :: FAIL v9880 TREE: light carries readability (halo + white-hot core + ground spill keyed to lit state — brightness IS the bulb state)
+--- files with F>0 or P=0 ---
+FILE test-all-cars-render.js P=6 F=1
+FILE test-attract-overlap-v131.js P=1 F=4
+FILE test-attract-v124.js P=13 F=5
+FILE test-controls-v123.js P=10 F=0
+FILE test-v156.js P=31 F=7
+FILE test-v158.js P=22 F=0
+FILE test-v159.js P=26 F=12
+FILE test-v160.js P=21 F=8
+FILE test-v161.js P=7 F=5
+FILE test-v162.js P=7 F=8
+FILE test-v163.js P=4 F=5
+FILE test-v164.js P=4 F=6
+FILE test-v165.js P=6 F=8
+FILE test-v166.js P=8 F=26
+FILE test-v167.js P=16 F=13
+FILE test-v168.js P=18 F=11
+FILE test-v169.js P=12 F=5
+FILE test-v170.js P=24 F=1
+FILE test-v171.js P=14 F=2
+FILE test-v9717.js P=26 F=3
+FILE test-v9741.js P=15 F=11
+FILE test-v9765.js P=33 F=12
+FILE test-v9789.js P=46 F=15
+FILE test-v9837.js P=383 F=7

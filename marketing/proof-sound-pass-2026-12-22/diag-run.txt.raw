@@ -1,0 +1,875 @@
+FILE test-attract-overlap-v131.js P=1 F=4
+FILE test-attract-v124.js P=13 F=5
+FAILLINE test-attract-overlap-v131.js :: FAIL spec above lane
+FAILLINE test-attract-overlap-v131.js :: FAIL name above spec, no collision
+FAILLINE test-attract-overlap-v131.js :: FAIL lane gap >=0.20H: 
+FAILLINE test-attract-overlap-v131.js :: FAIL lane2 asphalt ends above QR/TAP footer zone
+FAILLINE test-attract-v124.js :: FAIL index loads attract.js
+FAILLINE test-attract-v124.js :: FAIL SW bumped v124+
+FAILLINE test-attract-v124.js :: FAIL SW shell caches attract + QR
+FAILLINE test-attract-v124.js :: FAIL attract never writes save/storage
+FAILLINE test-attract-v124.js :: FAIL card has >=6 matchups (1)
+FILE test-bikes-v121.js P=0 F=0
+FILE test-all-cars-render.js P=6 F=1
+FAILLINE test-all-cars-render.js :: FAIL 94 unique machines
+FILE test-classes-v122.js P=0 F=0
+FILE test-controls-v123.js P=10 F=0
+FILE test-device-v132.js P=0 F=0
+FILE test-drag-v6.js P=0 F=0
+FILE test-driver.js P=0 F=0
+FILE test-drops-v36.js P=0 F=0
+FILE test-monsters-parity-v39.js P=0 F=0
+FILE test-monsters-v38.js P=0 F=0
+FILE test-phone-classic-v144.js P=0 F=0
+FILE test-music-v129.js P=0 F=0
+FILE test-physics-v131.js P=0 F=0
+FILE test-polish-v125.js P=0 F=0
+FILE test-racefs-v126.js P=0 F=0
+FILE test-race-layout-v143.js P=0 F=0
+FILE test-racefs-v130.js P=0 F=0
+FILE test-render-v128.js P=0 F=0
+FILE test-starman.js P=0 F=0
+FILE test-share.js P=0 F=0
+FILE test-roadster2.js P=0 F=0
+FILE test-store-v142.js P=0 F=0
+FILE test-store-v147.js P=0 F=0
+FILE test-trapfit.js P=0 F=0
+FILE test-v1009.js P=0 F=0
+FILE test-v1021.js P=0 F=0
+FILE test-v1033.js P=0 F=0
+FILE test-v1045.js P=0 F=0
+FILE test-v1057.js P=0 F=0
+FILE test-v1069.js P=0 F=0
+FILE test-v1081.js P=0 F=0
+FILE test-v1093.js P=0 F=0
+FILE test-v1105.js P=0 F=0
+FILE test-v1117.js P=0 F=0
+FILE test-v1129.js P=0 F=0
+FILE test-v1141.js P=0 F=0
+FILE test-v1153.js P=0 F=0
+FILE test-v1165.js P=0 F=0
+FILE test-v1177.js P=0 F=0
+FILE test-v1189.js P=0 F=0
+FILE test-v1201.js P=0 F=0
+FILE test-v1213.js P=0 F=0
+FILE test-v1225.js P=0 F=0
+FILE test-v1237.js P=0 F=0
+FILE test-v1249.js P=0 F=0
+FILE test-v1285.js P=0 F=0
+FILE test-v1261.js P=0 F=0
+FILE test-v1273.js P=0 F=0
+FILE test-v1309.js P=0 F=0
+FILE test-v1297.js P=0 F=0
+FILE test-v1321.js P=0 F=0
+FILE test-v1345.js P=0 F=0
+FILE test-v1333.js P=0 F=0
+FILE test-v1357.js P=0 F=0
+FILE test-v1369.js P=0 F=0
+FILE test-v1381.js P=0 F=0
+FILE test-v1393.js P=0 F=0
+FILE test-v1405.js P=0 F=0
+FILE test-v1417.js P=0 F=0
+FILE test-v1429.js P=0 F=0
+FILE test-v1441.js P=0 F=0
+FILE test-v1477.js P=0 F=0
+FILE test-v1453.js P=0 F=0
+FILE test-v1465.js P=0 F=0
+FILE test-v1489.js P=0 F=0
+FILE test-v1501.js P=0 F=0
+FILE test-v1537.js P=0 F=0
+FILE test-v1513.js P=0 F=0
+FILE test-v1525.js P=0 F=0
+FILE test-v1549.js P=0 F=0
+FILE test-v1561.js P=0 F=0
+FILE test-v156.js P=31 F=7
+FAILLINE test-v156.js :: FAIL gap bracket label drawn between cars 
+FAILLINE test-v156.js :: FAIL roster 93 machines n=92
+FAILLINE test-v156.js :: FAIL nav hidden during race-live 
+FAILLINE test-v156.js :: FAIL SW v156 
+FAILLINE test-v156.js :: FAIL two-button control law documented in code 
+FAILLINE test-v156.js :: FAIL SHIFT = Space / ArrowUp in race 
+FAILLINE test-v156.js :: FAIL NITROUS = N / ArrowRight in race 
+FILE test-v1573.js P=0 F=0
+FILE test-v1585.js P=0 F=0
+FILE test-v158.js P=22 F=0
+FILE test-v159.js P=26 F=12
+FAILLINE test-v159.js :: FAIL gold trim on panel face 
+FAILLINE test-v159.js :: FAIL brushed panel-face background 
+FAILLINE test-v159.js :: FAIL center plate on panel face 
+FAILLINE test-v159.js :: FAIL landscape single button row (same groups) 
+FAILLINE test-v159.js :: FAIL 4-button labels intact 
+FAILLINE test-v159.js :: FAIL post-race content reserves panel zone 
+FAILLINE test-v159.js :: FAIL landscape panel ~11.5dvh+56, not 35% void 
+FAILLINE test-v159.js :: FAIL dash solid + unclipped 
+FAILLINE test-v159.js :: FAIL TV panel sized 
+FAILLINE test-v159.js :: FAIL portrait vertical pairs, reserved zone 
+FAILLINE test-v159.js :: FAIL script/SW cache-bust v159 
+FAILLINE test-v159.js :: FAIL SW v159 shell 
+FILE test-v1597.js P=0 F=0
+FILE test-v160.js P=21 F=8
+FAILLINE test-v160.js :: FAIL resultStage helper exists 
+FAILLINE test-v160.js :: FAIL resultStage called on finish AND foul 
+FAILLINE test-v160.js :: FAIL portrait panel height fits 2 labels+bezel 
+FAILLINE test-v160.js :: FAIL no black header strip above scene 
+FAILLINE test-v160.js :: FAIL no mixed-precision R/T displays remain 
+FAILLINE test-v160.js :: FAIL panel v3 
+FAILLINE test-v160.js :: FAIL script/SW cache-bust v160 
+FAILLINE test-v160.js :: FAIL SW v160 shell 
+FILE test-v1609.js P=0 F=0
+FILE test-v162.js P=7 F=8
+FAILLINE test-v162.js :: FAIL v161 labels kept 
+FAILLINE test-v162.js :: FAIL result scrolls slip end portrait 
+FAILLINE test-v162.js :: FAIL result padding reserve 
+FAILLINE test-v162.js :: FAIL marquee centered fitted 
+FAILLINE test-v162.js :: FAIL tree small above banner 
+FAILLINE test-v162.js :: FAIL YOU plate above sill 
+FAILLINE test-v162.js :: FAIL rival nose soft clamp mid-race 
+FAILLINE test-v162.js :: FAIL cache-bust v162 
+FILE test-v161.js P=7 F=5
+FAILLINE test-v161.js :: FAIL portrait reserve labels+bezel+gaps 
+FAILLINE test-v161.js :: FAIL label gaps, no wrap/clip 
+FAILLINE test-v161.js :: FAIL plate top pill portrait, no SELECT overlap 
+FAILLINE test-v161.js :: FAIL tree small below banner 
+FAILLINE test-v161.js :: FAIL cache-bust v161 
+FILE test-v1621.js P=0 F=0
+FILE test-v163.js P=4 F=5
+FAILLINE test-v163.js :: FAIL labels/cars PASS kept
+FAILLINE test-v163.js :: FAIL slip pinned above panel rechecked
+FAILLINE test-v163.js :: FAIL marquee static fitted tree lane
+FAILLINE test-v163.js :: FAIL YOU/ghost overlap offsets
+FAILLINE test-v163.js :: FAIL cache-bust v163
+FILE test-v1633.js P=0 F=0
+FILE test-v164.js P=4 F=6
+FAILLINE test-v164.js :: FAIL YOU anchored near lane player cx
+FAILLINE test-v164.js :: FAIL rival anchored above far-lane roof cx
+FAILLINE test-v164.js :: FAIL rival pill never over marquee
+FAILLINE test-v164.js :: FAIL YOUR BEST near-lane pill clear of rival
+FAILLINE test-v164.js :: FAIL slip fits above panel internal scroll
+FAILLINE test-v164.js :: FAIL cache-bust v164
+FILE test-v1645.js P=0 F=0
+FILE test-v165.js P=6 F=8
+FAILLINE test-v165.js :: FAIL rival pill clamped right of tree
+FAILLINE test-v165.js :: FAIL plates above tree z8
+FAILLINE test-v165.js :: FAIL YOUR BEST raised opaque contrast
+FAILLINE test-v165.js :: FAIL YOUR BEST offset from YOU pill
+FAILLINE test-v165.js :: FAIL marquee drawn after floodlight poles
+FAILLINE test-v165.js :: FAIL result msg bottom spacer
+FAILLINE test-v165.js :: FAIL distance boards fade behind rival pill
+FAILLINE test-v165.js :: FAIL cache-bust v165
+FILE test-v1657.js P=0 F=0
+FILE test-v166.js P=8 F=26
+FAILLINE test-v166.js :: FAIL vs-best carries lengths unit
+FAILLINE test-v166.js :: FAIL cache-bust v166
+FAILLINE test-v166.js :: FAIL portrait idle scene paints cars+pills in frame THREW resetDashHUD is not defined
+FAILLINE test-v166.js :: FAIL portrait burnout scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL portrait tree1 scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL portrait tree2 scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL portrait tree3 scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL portrait greenwait scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL portrait racing scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL portrait done scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL landscape idle scene paints cars+pills in frame THREW resetDashHUD is not defined
+FAILLINE test-v166.js :: FAIL landscape burnout scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL landscape tree1 scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL landscape tree2 scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL landscape tree3 scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL landscape greenwait scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL landscape racing scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL landscape done scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL tv idle scene paints cars+pills in frame THREW resetDashHUD is not defined
+FAILLINE test-v166.js :: FAIL tv burnout scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL tv tree1 scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL tv tree2 scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL tv tree3 scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL tv greenwait scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL tv racing scene paints cars+pills in frame THREW legendT0 is not defined
+FAILLINE test-v166.js :: FAIL tv done scene paints cars+pills in frame THREW legendT0 is not defined
+FILE test-v1669.js P=0 F=0
+FILE test-v167.js P=16 F=13
+FAILLINE test-v167.js :: FAIL card has 8 matchups, no third car
+FAILLINE test-v167.js :: FAIL exactly two lanes A/B
+FAILLINE test-v167.js :: FAIL header shrinks on short landscape
+FAILLINE test-v167.js :: FAIL rival clamp unconditional
+FAILLINE test-v167.js :: FAIL exaggeration eases to true gap at stripe
+FAILLINE test-v167.js :: FAIL finish scroll delayed 1.5s, crossing seen
+FAILLINE test-v167.js :: FAIL panel v10
+FAILLINE test-v167.js :: FAIL auto-launch window 2.0s
+FAILLINE test-v167.js :: FAIL cache-bust v167
+FAILLINE test-v167.js :: FAIL rival far ahead finish: rival plate in portrait frame (NaNpx) THREW document is not defined
+FAILLINE test-v167.js :: FAIL player far ahead finish: rival plate in portrait frame (NaNpx) THREW document is not defined
+FAILLINE test-v167.js :: FAIL photo finish: rival plate in portrait frame (NaNpx) THREW document is not defined
+FAILLINE test-v167.js :: FAIL rival far ahead mid-race: rival plate in portrait frame (NaNpx) THREW document is not defined
+FILE test-v168.js P=18 F=11
+FAILLINE test-v168.js :: FAIL first boot immediate only
+FAILLINE test-v168.js :: FAIL portrait top third filled crowdY 278 laneTop 348
+FAILLINE test-v168.js :: FAIL portrait cars bigger carW 376 laneH 275
+FAILLINE test-v168.js :: FAIL attract FINISH only near stripe
+FAILLINE test-v168.js :: FAIL main FINISH never at staging
+FAILLINE test-v168.js :: FAIL rival hard clamp + width cap
+FAILLINE test-v168.js :: FAIL slip bottom clear panel reserves
+FAILLINE test-v168.js :: FAIL cache-bust v168
+FAILLINE test-v168.js :: FAIL rival 12.5 lengths ahead finish: rival framed plate NaNpx carDraws 0 THREW document is not defined
+FAILLINE test-v168.js :: FAIL rival 12.5 lengths behind finish: rival framed plate NaNpx carDraws 0 THREW document is not defined
+FAILLINE test-v168.js :: FAIL rival 12.5 lengths ahead mid-race: rival framed plate NaNpx carDraws 0 THREW document is not defined
+FILE test-v1681.js P=0 F=0
+FILE test-v169.js P=12 F=5
+FAILLINE test-v169.js :: FAIL race black bands filled runoff/barrier
+FAILLINE test-v169.js :: FAIL leaderboard slide fills void
+FAILLINE test-v169.js :: FAIL slip bottom unclipped above panel
+FAILLINE test-v169.js :: FAIL first tap exits into race
+FAILLINE test-v169.js :: FAIL cache-bust v169
+FILE test-v1693.js P=0 F=0
+FILE test-v170.js P=24 F=1
+FAILLINE test-v170.js :: FAIL cache-bust v170
+FILE test-v1705.js P=0 F=0
+FILE test-v171.js P=14 F=2
+FAILLINE test-v171.js :: FAIL 49 cars + 45 monsters = 94 machines
+FAILLINE test-v171.js :: FAIL appended last: daily-drop eligible in rotation
+FILE test-v1717.js P=0 F=0
+FILE test-v172.js P=0 F=0
+FILE test-v173.js P=0 F=0
+FILE test-v1729.js P=0 F=0
+FILE test-v174.js P=0 F=0
+FILE test-v1741.js P=0 F=0
+FILE test-v175.js P=0 F=0
+FILE test-v1753.js P=0 F=0
+FILE test-v1765.js P=0 F=0
+FILE test-v176.js P=0 F=0
+FILE test-v177.js P=0 F=0
+FILE test-v1777.js P=0 F=0
+FILE test-v1789.js P=0 F=0
+FILE test-v178.js P=0 F=0
+FILE test-v179.js P=0 F=0
+FILE test-v180.js P=0 F=0
+FILE test-v1801.js P=0 F=0
+FILE test-v1813.js P=0 F=0
+FILE test-v181.js P=0 F=0
+FILE test-v1825.js P=0 F=0
+FILE test-v182.js P=0 F=0
+FILE test-v183.js P=0 F=0
+FILE test-v184-portrait.js P=0 F=0
+FILE test-v1837.js P=0 F=0
+FILE test-v184.js P=0 F=0
+FILE test-v1849.js P=0 F=0
+FILE test-v185.js P=0 F=0
+FILE test-v1861.js P=0 F=0
+FILE test-v186.js P=0 F=0
+FILE test-v187.js P=0 F=0
+FILE test-v1885.js P=0 F=0
+FILE test-v188.js P=0 F=0
+FILE test-v1873.js P=0 F=0
+FILE test-v1897.js P=0 F=0
+FILE test-v190.js P=0 F=0
+FILE test-v189.js P=0 F=0
+FILE test-v192.js P=0 F=0
+FILE test-v1909.js P=0 F=0
+FILE test-v191.js P=0 F=0
+FILE test-v1921.js P=0 F=0
+FILE test-v1933.js P=0 F=0
+FILE test-v193.js P=0 F=0
+FILE test-v194.js P=0 F=0
+FILE test-v1945.js P=0 F=0
+FILE test-v195.js P=0 F=0
+FILE test-v1957.js P=0 F=0
+FILE test-v196.js P=0 F=0
+FILE test-v198.js P=0 F=0
+FILE test-v1969.js P=0 F=0
+FILE test-v197.js P=0 F=0
+FILE test-v199.js P=0 F=0
+FILE test-v1981.js P=0 F=0
+FILE test-v200.js P=0 F=0
+FILE test-v1993.js P=0 F=0
+FILE test-v201.js P=0 F=0
+FILE test-v2017.js P=0 F=0
+FILE test-v2005.js P=0 F=0
+FILE test-v202.js P=0 F=0
+FILE test-v2029.js P=0 F=0
+FILE test-v203.js P=0 F=0
+FILE test-v2041.js P=0 F=0
+FILE test-v204.js P=0 F=0
+FILE test-v205.js P=0 F=0
+FILE test-v206.js P=0 F=0
+FILE test-v2053.js P=0 F=0
+FILE test-v2065.js P=0 F=0
+FILE test-v207.js P=0 F=0
+FILE test-v2077.js P=0 F=0
+FILE test-v208.js P=0 F=0
+FILE test-v2089.js P=0 F=0
+FILE test-v209.js P=0 F=0
+FILE test-v21-physics.js P=0 F=0
+FILE test-v210.js P=0 F=0
+FILE test-v2101.js P=0 F=0
+FILE test-v211.js P=0 F=0
+FILE test-v2113.js P=0 F=0
+FILE test-v212.js P=0 F=0
+FILE test-v2125.js P=0 F=0
+FILE test-v213.js P=0 F=0
+FILE test-v214.js P=0 F=0
+FILE test-v2137.js P=0 F=0
+FILE test-v2149.js P=0 F=0
+FILE test-v216.js P=0 F=0
+FILE test-v215.js P=0 F=0
+FILE test-v2161.js P=0 F=0
+FILE test-v217.js P=0 F=0
+FILE test-v2173.js P=0 F=0
+FILE test-v218.js P=0 F=0
+FILE test-v219.js P=0 F=0
+FILE test-v2185.js P=0 F=0
+FILE test-v220.js P=0 F=0
+FILE test-v2197.js P=0 F=0
+FILE test-v2209.js P=0 F=0
+FILE test-v222.js P=0 F=0
+FILE test-v221.js P=0 F=0
+FILE test-v2221.js P=0 F=0
+FILE test-v2233.js P=0 F=0
+FILE test-v223.js P=0 F=0
+FILE test-v224.js P=0 F=0
+FILE test-v2245.js P=0 F=0
+FILE test-v225.js P=0 F=0
+FILE test-v2257.js P=0 F=0
+FILE test-v2269.js P=0 F=0
+FILE test-v226.js P=0 F=0
+FILE test-v2281.js P=0 F=0
+FILE test-v227.js P=0 F=0
+FILE test-v228.js P=0 F=0
+FILE test-v229.js P=0 F=0
+FILE test-v2293.js P=0 F=0
+FILE test-v230.js P=0 F=0
+FILE test-v2305.js P=0 F=0
+FILE test-v231.js P=0 F=0
+FILE test-v2317.js P=0 F=0
+FILE test-v232.js P=0 F=0
+FILE test-v2329.js P=0 F=0
+FILE test-v233.js P=0 F=0
+FILE test-v234.js P=0 F=0
+FILE test-v2341.js P=0 F=0
+FILE test-v235.js P=0 F=0
+FILE test-v2353.js P=0 F=0
+FILE test-v236.js P=0 F=0
+FILE test-v2365.js P=0 F=0
+FILE test-v237.js P=0 F=0
+FILE test-v2377.js P=0 F=0
+FILE test-v238.js P=0 F=0
+FILE test-v2389.js P=0 F=0
+FILE test-v239.js P=0 F=0
+FILE test-v240.js P=0 F=0
+FILE test-v2401.js P=0 F=0
+FILE test-v2413.js P=0 F=0
+FILE test-v241.js P=0 F=0
+FILE test-v242.js P=0 F=0
+FILE test-v243.js P=0 F=0
+FILE test-v2425.js P=0 F=0
+FILE test-v2437.js P=0 F=0
+FILE test-v2449.js P=0 F=0
+FILE test-v244.js P=0 F=0
+FILE test-v2461.js P=0 F=0
+FILE test-v247.js P=0 F=0
+FILE test-v2473.js P=0 F=0
+FILE test-v2485.js P=0 F=0
+FILE test-v2497.js P=0 F=0
+FILE test-v250.js P=0 F=0
+FILE test-v2521.js P=0 F=0
+FILE test-v2509.js P=0 F=0
+FILE test-v253.js P=0 F=0
+FILE test-v2533.js P=0 F=0
+FILE test-survival-v9847.js P=0 F=0
+FILE test-v2545.js P=0 F=0
+FILE test-v2569.js P=0 F=0
+FILE test-v2557.js P=0 F=0
+FILE test-v2581.js P=0 F=0
+FILE test-v259.js P=0 F=0
+FILE test-v2617.js P=0 F=0
+FILE test-v2605.js P=0 F=0
+FILE test-v2593.js P=0 F=0
+FILE test-v2629.js P=0 F=0
+FILE test-v2641.js P=0 F=0
+FILE test-v265.js P=0 F=0
+FILE test-v2665.js P=0 F=0
+FILE test-v2653.js P=0 F=0
+FILE test-v2677.js P=0 F=0
+FILE test-v2689.js P=0 F=0
+FILE test-v2701.js P=0 F=0
+FILE test-v2713.js P=0 F=0
+FILE test-v2725.js P=0 F=0
+FILE test-v2737.js P=0 F=0
+FILE test-v2761.js P=0 F=0
+FILE test-v2749.js P=0 F=0
+FILE test-v277.js P=0 F=0
+FILE test-v2773.js P=0 F=0
+FILE test-v2785.js P=0 F=0
+FILE test-v2797.js P=0 F=0
+FILE test-v2833.js P=0 F=0
+FILE test-v2809.js P=0 F=0
+FILE test-v2821.js P=0 F=0
+FILE test-v2845.js P=0 F=0
+FILE test-v2857.js P=0 F=0
+FILE test-v2869.js P=0 F=0
+FILE test-v2881.js P=0 F=0
+FILE test-v289.js P=0 F=0
+FILE test-v2905.js P=0 F=0
+FILE test-v2917.js P=0 F=0
+FILE test-v2893.js P=0 F=0
+FILE test-v2929.js P=0 F=0
+FILE test-v2941.js P=0 F=0
+FILE test-v2965.js P=0 F=0
+FILE test-v2953.js P=0 F=0
+FILE test-v2977.js P=0 F=0
+FILE test-v2989.js P=0 F=0
+FILE test-v301.js P=0 F=0
+FILE test-v3001.js P=0 F=0
+FILE test-v3013.js P=0 F=0
+FILE test-v3049.js P=0 F=0
+FILE test-v3037.js P=0 F=0
+FILE test-v3025.js P=0 F=0
+FILE test-v3073.js P=0 F=0
+FILE test-v3061.js P=0 F=0
+FILE test-v3097.js P=0 F=0
+FILE test-v3085.js P=0 F=0
+FILE test-v3109.js P=0 F=0
+FILE test-v3121.js P=0 F=0
+FILE test-v3133.js P=0 F=0
+FILE test-v313.js P=0 F=0
+FILE test-v3145.js P=0 F=0
+FILE test-v3157.js P=0 F=0
+FILE test-v3181.js P=0 F=0
+FILE test-v3169.js P=0 F=0
+FILE test-v3193.js P=0 F=0
+FILE test-v3205.js P=0 F=0
+FILE test-v3217.js P=0 F=0
+FILE test-v3229.js P=0 F=0
+FILE test-v325.js P=0 F=0
+FILE test-v3241.js P=0 F=0
+FILE test-v3253.js P=0 F=0
+FILE test-v3265.js P=0 F=0
+FILE test-v3289.js P=0 F=0
+FILE test-v3277.js P=0 F=0
+FILE test-v3301.js P=0 F=0
+FILE test-v3313.js P=0 F=0
+FILE test-v3325.js P=0 F=0
+FILE test-v3349.js P=0 F=0
+FILE test-v3337.js P=0 F=0
+FILE test-v3361.js P=0 F=0
+FILE test-v337.js P=0 F=0
+FILE test-v3373.js P=0 F=0
+FILE test-v3385.js P=0 F=0
+FILE test-v3397.js P=0 F=0
+FILE test-v3409.js P=0 F=0
+FILE test-v3445.js P=0 F=0
+FILE test-v3421.js P=0 F=0
+FILE test-v349.js P=0 F=0
+FILE test-v3469.js P=0 F=0
+FILE test-v3493.js P=0 F=0
+FILE test-v3517.js P=0 F=0
+FILE test-v3565.js P=0 F=0
+FILE test-v3541.js P=0 F=0
+FILE test-v3589.js P=0 F=0
+FILE test-v3597.js P=0 F=0
+FILE test-v361.js P=0 F=0
+FILE test-v3621.js P=0 F=0
+FILE test-v3645.js P=0 F=0
+FILE test-v3669.js P=0 F=0
+FILE test-v3693.js P=0 F=0
+FILE test-v3741.js P=0 F=0
+FILE test-v3717.js P=0 F=0
+FILE test-v3765.js P=0 F=0
+FILE test-v385.js P=0 F=0
+FILE test-v3789.js P=0 F=0
+FILE test-v3837.js P=0 F=0
+FILE test-v3813.js P=0 F=0
+FILE test-v3861.js P=0 F=0
+FILE test-v3885.js P=0 F=0
+FILE test-v3909.js P=0 F=6
+FILE test-v3933.js P=0 F=6
+FAILLINE test-v3909.js :: FAIL staging pops
+FAILLINE test-v3909.js :: FAIL launch
+FAILLINE test-v3909.js :: FAIL shift pop
+FAILLINE test-v3909.js :: FAIL nitrous
+FAILLINE test-v3909.js :: FAIL rival shifts
+FAILLINE test-v3909.js :: FAIL sw v3909
+FAILLINE test-v3933.js :: FAIL racefs slip margin-auto (later sheet agrees)
+FAILLINE test-v3933.js :: FAIL rival spray jet
+FAILLINE test-v3933.js :: FAIL callout pot bonus
+FAILLINE test-v3933.js :: FAIL sw v3933
+FAILLINE test-v3933.js :: FAIL CLUB pink DOM
+FAILLINE test-v3933.js :: FAIL CLUB pink canvas
+FILE test-v3957.js P=0 F=7
+FAILLINE test-v3957.js :: FAIL racefs slip margin-auto (later sheet agrees)
+FAILLINE test-v3957.js :: FAIL rival spray jet
+FAILLINE test-v3957.js :: FAIL callout pot bonus
+FAILLINE test-v3957.js :: FAIL sw v3957
+FAILLINE test-v3957.js :: FAIL CLUB pink DOM
+FAILLINE test-v3957.js :: FAIL CLUB pink canvas
+FAILLINE test-v3957.js :: FAIL bumper anchor
+FILE test-v3981.js P=0 F=2
+FAILLINE test-v3981.js :: FAIL portrait message law
+FAILLINE test-v3981.js :: FAIL sw v3981
+FILE test-v4029.js P=0 F=7
+FAILLINE test-v4029.js :: FAIL fat teardrop fireball
+FAILLINE test-v4029.js :: FAIL pipe core
+FAILLINE test-v4029.js :: FAIL smoke billow
+FAILLINE test-v4029.js :: FAIL shock diamonds axis
+FAILLINE test-v4029.js :: FAIL attract pink neon
+FAILLINE test-v4029.js :: FAIL tree red
+FAILLINE test-v4029.js :: FAIL sw v4029
+FILE test-v4005.js P=0 F=6
+FAILLINE test-v4005.js :: FAIL tapered narrow jet
+FAILLINE test-v4005.js :: FAIL tailpipe anchor
+FAILLINE test-v4005.js :: FAIL bumper anchor
+FAILLINE test-v4005.js :: FAIL attract skyline neon
+FAILLINE test-v4005.js :: FAIL attract exhaust
+FAILLINE test-v4005.js :: FAIL sw v4005
+FILE test-v4077.js P=0 F=0
+FILE test-v4053.js P=0 F=6
+FAILLINE test-v4053.js :: FAIL lane height cap
+FAILLINE test-v4053.js :: FAIL length cap
+FAILLINE test-v4053.js :: FAIL anchor overlaps bumper no gap
+FAILLINE test-v4053.js :: FAIL skyline after crowd
+FAILLINE test-v4053.js :: FAIL attract exhaust cap
+FAILLINE test-v4053.js :: FAIL sw v4053
+FILE test-v4101.js P=0 F=0
+FILE test-v409.js P=0 F=0
+FILE test-v4149.js P=0 F=0
+FILE test-v4125.js P=0 F=0
+FILE test-v4173.js P=0 F=0
+FILE test-v4197.js P=0 F=0
+FILE test-v4221.js P=0 F=0
+FILE test-v4245.js P=0 F=0
+FILE test-v4269.js P=0 F=0
+FILE test-v4293.js P=0 F=0
+FILE test-v4317.js P=0 F=0
+FILE test-v433.js P=0 F=0
+FILE test-v4341.js P=0 F=0
+FILE test-v4365.js P=0 F=0
+FILE test-v4389.js P=0 F=0
+FILE test-v4413.js P=0 F=0
+FILE test-v4437.js P=0 F=0
+FILE test-v445.js P=0 F=0
+FILE test-v4485.js P=0 F=0
+FILE test-v4461.js P=0 F=0
+FILE test-v4509.js P=0 F=0
+FILE test-v4533.js P=0 F=0
+FILE test-v4557.js P=0 F=0
+FILE test-v457.js P=0 F=0
+FILE test-v4581.js P=0 F=0
+FILE test-v4605.js P=0 F=0
+FILE test-v4629.js P=0 F=0
+FILE test-v4653.js P=0 F=0
+FILE test-v4677.js P=0 F=0
+FILE test-v469.js P=0 F=0
+FILE test-v4701.js P=0 F=0
+FILE test-v4725.js P=0 F=0
+FILE test-v4749.js P=0 F=0
+FILE test-v4773.js P=0 F=0
+FILE test-v4797.js P=0 F=0
+FILE test-v481.js P=0 F=0
+FILE test-v4821.js P=0 F=0
+FILE test-v4845.js P=0 F=0
+FILE test-v4869.js P=0 F=0
+FILE test-v4893.js P=0 F=0
+FILE test-v493.js P=0 F=0
+FILE test-v4917.js P=0 F=0
+FILE test-v4941.js P=0 F=0
+FILE test-v4965.js P=0 F=0
+FILE test-v4989.js P=0 F=0
+FILE test-v5.js P=0 F=0
+FILE test-v5013.js P=0 F=0
+FILE test-v5037.js P=0 F=0
+FILE test-v505.js P=0 F=0
+FILE test-v5085.js P=0 F=0
+FILE test-v5061.js P=0 F=0
+FILE test-v5109.js P=0 F=0
+FILE test-v5157.js P=0 F=0
+FILE test-v5133.js P=0 F=0
+FILE test-v517.js P=0 F=0
+FILE test-v5181.js P=0 F=0
+FILE test-v5229.js P=0 F=0
+FILE test-v5205.js P=0 F=0
+FILE test-v5253.js P=0 F=0
+FILE test-v5301.js P=0 F=0
+FILE test-v5277.js P=0 F=0
+FILE test-v529.js P=0 F=0
+FILE test-v5325.js P=0 F=0
+FILE test-v5397.js P=0 F=0
+FILE test-v5349.js P=0 F=0
+FILE test-v5373.js P=0 F=0
+FILE test-v541.js P=0 F=0
+FILE test-v5445.js P=0 F=0
+FILE test-v5421.js P=0 F=0
+FILE test-v5469.js P=0 F=0
+FILE test-v5493.js P=0 F=0
+FILE test-v553.js P=0 F=0
+FILE test-v5517.js P=0 F=0
+FILE test-v5541.js P=0 F=0
+FILE test-v5565.js P=0 F=0
+FILE test-v5589.js P=0 F=0
+FILE test-v5613.js P=0 F=0
+FILE test-v565.js P=0 F=0
+FILE test-v5637.js P=0 F=0
+FILE test-v5661.js P=0 F=0
+FILE test-v5709.js P=0 F=0
+FILE test-v5685.js P=0 F=0
+FILE test-v5733.js P=0 F=0
+FILE test-v5781.js P=0 F=0
+FILE test-v577.js P=0 F=0
+FILE test-v5805.js P=0 F=0
+FILE test-v5829.js P=0 F=0
+FILE test-v5853.js P=0 F=0
+FILE test-v589.js P=0 F=0
+FILE test-v5877.js P=0 F=0
+FILE test-v5901.js P=0 F=0
+FILE test-v5925.js P=0 F=0
+FILE test-v5973.js P=0 F=0
+FILE test-v5949.js P=0 F=0
+FILE test-v5997.js P=0 F=0
+FILE test-v601.js P=0 F=0
+FILE test-v6021.js P=0 F=0
+FILE test-v6069.js P=0 F=0
+FILE test-v6093.js P=0 F=0
+FILE test-v6117.js P=0 F=0
+FILE test-v613.js P=0 F=0
+FILE test-v6141.js P=0 F=0
+FILE test-v6189.js P=0 F=0
+FILE test-v6213.js P=0 F=0
+FILE test-v625.js P=0 F=0
+FILE test-v6237.js P=0 F=0
+FILE test-v6261.js P=0 F=0
+FILE test-v6285.js P=0 F=0
+FILE test-v6309.js P=0 F=0
+FILE test-v6333.js P=0 F=0
+FILE test-v637.js P=0 F=0
+FILE test-v6357.js P=0 F=0
+FILE test-v6381.js P=0 F=0
+FILE test-v6405.js P=0 F=0
+FILE test-v6453.js P=0 F=0
+FILE test-v6477.js P=0 F=0
+FILE test-v649.js P=0 F=0
+FILE test-v6501.js P=0 F=0
+FILE test-v6549.js P=0 F=0
+FILE test-v6573.js P=0 F=0
+FILE test-v6621.js P=0 F=0
+FILE test-v6597.js P=0 F=0
+FILE test-v661.js P=0 F=0
+FILE test-v6669.js P=0 F=0
+FILE test-v6645.js P=0 F=0
+FILE test-v6717.js P=0 F=0
+FILE test-v6693.js P=0 F=0
+FILE test-v673.js P=0 F=0
+FILE test-v6741.js P=0 F=0
+FILE test-v6765.js P=0 F=0
+FILE test-v6813.js P=0 F=0
+FILE test-v6789.js P=0 F=0
+FILE test-v6837.js P=0 F=0
+FILE test-v685.js P=0 F=0
+FILE test-v6861.js P=0 F=0
+FILE test-v6885.js P=0 F=0
+FILE test-v6909.js P=0 F=0
+FILE test-v6933.js P=0 F=0
+FILE test-v6957.js P=0 F=0
+FILE test-v697.js P=0 F=0
+FILE test-v6981.js P=0 F=0
+FILE test-v7029.js P=0 F=0
+FILE test-v7005.js P=0 F=0
+FILE test-v7077.js P=0 F=0
+FILE test-v709.js P=0 F=0
+FILE test-v7101.js P=0 F=8
+FAILLINE test-v7101.js :: FAIL arc blur bake
+FAILLINE test-v7101.js :: FAIL arc -40..+40deg 17 steps
+FAILLINE test-v7101.js :: FAIL gamma grade
+FAILLINE test-v7101.js :: FAIL tire sidewall ring forced dark
+FAILLINE test-v7101.js :: FAIL blur streaks rotate slow, no strobe
+FAILLINE test-v7101.js :: FAIL v6981 poison guard kept
+FAILLINE test-v7101.js :: FAIL index cache-bust
+FAILLINE test-v7101.js :: FAIL sw cache-bust
+FILE test-v7149.js P=0 F=7
+FAILLINE test-v7149.js :: FAIL panel.js UP/DOWN shows arrows
+FAILLINE test-v7149.js :: FAIL pinkslip.js UP/DOWN shows arrows
+FAILLINE test-v7149.js :: FAIL attract.js UP/DOWN shows arrows
+FAILLINE test-v7149.js :: FAIL join.html UP/DOWN shows arrows
+FAILLINE test-v7149.js :: FAIL join NITROUS flame
+FAILLINE test-v7149.js :: FAIL sw cache v7149
+FAILLINE test-v7149.js :: FAIL index cache-bust icons
+FILE test-v7125.js P=0 F=1
+FAILLINE test-v7125.js :: FAIL train lane-capped
+FILE test-v721.js P=0 F=0
+FILE test-v7197.js P=0 F=0
+FILE test-v7173.js P=0 F=2
+FAILLINE test-v7173.js :: FAIL sw v7173
+FAILLINE test-v7173.js :: FAIL index cache-bust panel
+FILE test-v7221.js P=0 F=0
+FILE test-v7269.js P=0 F=0
+FILE test-v7245.js P=0 F=0
+FILE test-v7293.js P=0 F=0
+FILE test-v7317.js P=0 F=0
+FILE test-v733.js P=0 F=0
+FILE test-v7341.js P=0 F=0
+FILE test-v7365.js P=0 F=0
+FILE test-v7389.js P=0 F=0
+FILE test-v7437.js P=0 F=0
+FILE test-v7413.js P=0 F=0
+FILE test-v745.js P=0 F=0
+FILE test-v7461.js P=0 F=0
+FILE test-v7485.js P=0 F=0
+FILE test-v7509.js P=0 F=0
+FILE test-v7533.js P=0 F=0
+FILE test-v7557.js P=0 F=0
+FILE test-v7581.js P=0 F=0
+FILE test-v757.js P=0 F=0
+FILE test-v7605.js P=0 F=0
+FILE test-v7629.js P=0 F=0
+FILE test-v7677.js P=0 F=0
+FILE test-v7653.js P=0 F=0
+FILE test-v769.js P=0 F=0
+FILE test-v7701.js P=0 F=0
+FILE test-v7749.js P=0 F=0
+FILE test-v7725.js P=0 F=0
+FILE test-v7773.js P=0 F=0
+FILE test-v7797.js P=0 F=0
+FILE test-v7821.js P=0 F=0
+FILE test-v781.js P=0 F=0
+FILE test-v7845.js P=0 F=0
+FILE test-v7869.js P=0 F=0
+FILE test-v7917.js P=0 F=0
+FILE test-v7893.js P=0 F=0
+FILE test-v793.js P=0 F=0
+FILE test-v7941.js P=0 F=0
+FILE test-v7965.js P=0 F=0
+FILE test-v7989.js P=0 F=0
+FILE test-v8013.js P=0 F=0
+FILE test-v805.js P=0 F=0
+FILE test-v8037.js P=0 F=0
+FILE test-v8061.js P=0 F=0
+FILE test-v8085.js P=0 F=0
+FILE test-v8109.js P=0 F=0
+FILE test-v8133.js P=0 F=0
+FILE test-v8157.js P=0 F=0
+FILE test-v8205.js P=0 F=0
+FILE test-v8181.js P=0 F=0
+FILE test-v8229.js P=0 F=0
+FILE test-v817.js P=0 F=0
+FILE test-v8253.js P=0 F=0
+FILE test-v8301.js P=0 F=0
+FILE test-v8277.js P=0 F=0
+FILE test-v8325.js P=0 F=0
+FILE test-v829.js P=0 F=0
+FILE test-v8349.js P=0 F=0
+FILE test-v8373.js P=0 F=0
+FILE test-v841.js P=0 F=0
+FILE test-v8397.js P=0 F=0
+FILE test-v8421.js P=0 F=0
+FILE test-v8445.js P=0 F=0
+FILE test-v8469.js P=0 F=0
+FILE test-v8493.js P=0 F=0
+FILE test-v8517.js P=0 F=0
+FILE test-v853.js P=0 F=0
+FILE test-v8541.js P=0 F=0
+FILE test-v8565.js P=0 F=0
+FILE test-v8613.js P=0 F=0
+FILE test-v8589.js P=0 F=0
+FILE test-v8637.js P=0 F=0
+FILE test-v8661.js P=0 F=0
+FILE test-v865.js P=0 F=0
+FILE test-v8685.js P=0 F=0
+FILE test-v8709.js P=0 F=0
+FILE test-v877.js P=0 F=0
+FILE test-v8781.js P=0 F=0
+FILE test-v8805.js P=0 F=0
+FILE test-v8829.js P=0 F=0
+FILE test-v8853.js P=0 F=0
+FILE test-v8877.js P=0 F=0
+FILE test-v889.js P=0 F=0
+FILE test-v8901.js P=0 F=0
+FILE test-v8925.js P=0 F=0
+FILE test-v8949.js P=0 F=0
+FILE test-v8997.js P=0 F=0
+FILE test-v8973.js P=0 F=0
+FILE test-v901.js P=0 F=0
+FILE test-v9069.js P=0 F=0
+FILE test-v9021.js P=0 F=0
+FILE test-v9045.js P=0 F=0
+FILE test-v9093.js P=0 F=0
+FILE test-v913.js P=0 F=0
+FILE test-v9117.js P=0 F=0
+FILE test-v9141.js P=0 F=0
+FILE test-v9189.js P=0 F=0
+FILE test-v9165.js P=0 F=0
+FILE test-v9213.js P=0 F=0
+FILE test-v9237.js P=0 F=0
+FILE test-v925.js P=0 F=0
+FILE test-v9261.js P=0 F=0
+FILE test-v9333.js P=0 F=0
+FILE test-v9285.js P=0 F=0
+FILE test-v937.js P=0 F=0
+FILE test-v9381.js P=0 F=0
+FILE test-v9405.js P=0 F=0
+FILE test-v9357.js P=0 F=0
+FILE test-v9429.js P=0 F=0
+FILE test-v9453.js P=0 F=0
+FILE test-v949.js P=0 F=0
+FILE test-v9477.js P=0 F=0
+FILE test-v9501.js P=0 F=0
+FILE test-v9549.js P=0 F=0
+FILE test-v9597.js P=0 F=0
+FILE test-v9573.js P=0 F=0
+FILE test-v961.js P=0 F=0
+FILE test-v9645.js P=0 F=0
+FILE test-v9621.js P=0 F=0
+FILE test-v9693.js P=0 F=0
+FILE test-v9669.js P=0 F=0
+FILE test-v973.js P=0 F=0
+FILE test-v9741.js P=15 F=11
+FAILLINE test-v9741.js :: FAIL sw v9741
+FAILLINE test-v9741.js :: FAIL sw shell wheels 9741
+FAILLINE test-v9741.js :: FAIL index wheels bust 9741
+FAILLINE test-v9741.js :: FAIL pitch pivots on rear contact patch
+FAILLINE test-v9741.js :: FAIL pitch capped 1.5deg
+FAILLINE test-v9741.js :: FAIL dive target -0.85 on brake
+FAILLINE test-v9741.js :: FAIL north-star burial block present
+FAILLINE test-v9741.js :: FAIL OWNER LAW: every wheel hidden in motion
+FAILLINE test-v9741.js :: FAIL vortex alpha formula 0.25-0.55
+FAILLINE test-v9741.js :: FAIL spark fountain launch/shift gated
+FAILLINE test-v9741.js :: FAIL no rim extraction reintroduced
+FILE test-v9765.js P=33 F=12
+FAILLINE test-v9765.js :: FAIL sw v9765
+FAILLINE test-v9765.js :: FAIL sw shell attract 9765
+FAILLINE test-v9765.js :: FAIL index attract bust 9765
+FAILLINE test-v9765.js :: FAIL 5 hero cards defined
+FAILLINE test-v9765.js :: FAIL 12 roll frames in table
+FAILLINE test-v9765.js :: FAIL heroes: 800ms dwell cycle 0..4 then wrap
+FAILLINE test-v9765.js :: FAIL hero card hero-fwd-hatch 1100x523, <120KB
+FAILLINE test-v9765.js :: FAIL hero card hero-rwd-muscle 1100x523, <120KB
+FAILLINE test-v9765.js :: FAIL hero card hero-topfuel 1100x523, <120KB
+FAILLINE test-v9765.js :: FAIL hero card hero-c8-rwd 1100x523, <120KB
+FAILLINE test-v9765.js :: FAIL hero card hero-c8-awd 1100x523, <120KB
+FAILLINE test-v9765.js :: FAIL wheels.js v9741 burial intact
+FILE test-v9789.js P=46 F=15
+FAILLINE test-v9789.js :: FAIL sw v9789
+FAILLINE test-v9789.js :: FAIL sw shell attract 9789
+FAILLINE test-v9789.js :: FAIL index attract bust 9789
+FAILLINE test-v9789.js :: FAIL index wheels bust 9789
+FAILLINE test-v9789.js :: FAIL space captions fitted via fitLine
+FAILLINE test-v9789.js :: FAIL wheels.js v9741 burial intact
+FAILLINE test-v9789.js :: FAIL 5 hero cards defined
+FAILLINE test-v9789.js :: FAIL 12 roll frames in table
+FAILLINE test-v9789.js :: FAIL heroes: 800ms dwell cycle 0..4 then wrap
+FAILLINE test-v9789.js :: FAIL hero card hero-fwd-hatch 1100x523, <120KB
+FAILLINE test-v9789.js :: FAIL hero card hero-rwd-muscle 1100x523, <120KB
+FAILLINE test-v9789.js :: FAIL hero card hero-topfuel 1100x523, <120KB
+FAILLINE test-v9789.js :: FAIL hero card hero-c8-rwd 1100x523, <120KB
+FAILLINE test-v9789.js :: FAIL hero card hero-c8-awd 1100x523, <120KB
+FAILLINE test-v9789.js :: FAIL roll wheels buried: worst sharpness 2.3 < 45% of crisp sprite 2.71
+FILE test-v985.js P=0 F=0
+FILE test-v997.js P=0 F=0
+FILE test-voice-roadster2.js P=0 F=0
+FILE test-xbox-v127.js P=0 F=0
+FILE test-v9837.js P=383 F=7
+FAILLINE test-v9837.js :: FAIL v9880 TREE: light carries readability (halo + white-hot core + ground spill keyed to lit state — brightness IS the bulb state)
+FAILLINE test-v9837.js :: FAIL portrait staging pops yield to tree
+FAILLINE test-v9837.js :: FAIL space captions fitted via fitLine
+FAILLINE test-v9837.js :: FAIL v9846: showroom turntable scales with the machine (disp^0.7)
+FAILLINE test-v9837.js :: FAIL v9856 CONES: juice foreground cone got the same fidelity (base plate, collar station) at its capped near-plane height
+FAILLINE test-v9837.js :: FAIL v9858 CONE FACTS (juice): the foreground port carries the same profile, both bands and both rims at its capped 40px
+FAILLINE test-v9837.js :: FAIL v9861 MARKER BOARDS: reflective wall boards at 330/660/1000 ft (100.58/201.17/304.8 m), 0.9x0.6 m at far-plane scale
+FILE test-v9717.js P=26 F=3
+FAILLINE test-v9717.js :: FAIL sw v9717
+FAILLINE test-v9717.js :: FAIL sw shell physics 9717
+FAILLINE test-v9717.js :: FAIL index physics bust 9717

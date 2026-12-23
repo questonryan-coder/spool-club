@@ -1,0 +1,55 @@
+== staged
+	"input_i" : "-14.18",
+	"input_tp" : "-1.11",
+	"input_lra" : "0.00",
+	"input_thresh" : "-26.20",
+== ready
+	"input_i" : "-13.00",
+	"input_tp" : "-1.04",
+	"input_lra" : "0.00",
+	"input_thresh" : "-25.19",
+== green
+	"input_i" : "-12.89",
+	"input_tp" : "-1.03",
+	"input_lra" : "0.00",
+	"input_thresh" : "-24.23",
+== perfect
+	"input_i" : "-13.05",
+	"input_tp" : "-0.99",
+	"input_lra" : "0.00",
+	"input_thresh" : "-25.07",
+== youwin
+	"input_i" : "-13.05",
+	"input_tp" : "-0.97",
+	"input_lra" : "0.00",
+	"input_thresh" : "-25.30",
+== outrun
+	"input_i" : "-17.23",
+	"input_tp" : "-0.91",
+	"input_lra" : "0.00",
+	"input_thresh" : "-29.50",
+== record
+	"input_i" : "-11.91",
+	"input_tp" : "-0.84",
+	"input_lra" : "2.90",
+	"input_thresh" : "-23.61",
+== challenger
+	"input_i" : "-11.08",
+	"input_tp" : "-0.95",
+	"input_lra" : "2.40",
+	"input_thresh" : "-22.92",
+== continueq
+	"input_i" : "-14.56",
+	"input_tp" : "-1.04",
+	"input_lra" : "0.00",
+	"input_thresh" : "-26.58",
+== champion
+	"input_i" : "-10.42",
+	"input_tp" : "-0.77",
+	"input_lra" : "0.70",
+	"input_thresh" : "-22.20",
+== standard
+	"input_i" : "-12.75",
+	"input_tp" : "-1.29",
+	"input_lra" : "3.50",
+	"input_thresh" : "-24.11",

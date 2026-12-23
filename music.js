@@ -47,6 +47,26 @@ var CHORDS_B=[
   {root:49.00, arp:[196.00,246.94,293.66,392.00]}    // G
 ];
 function dayAlt(){ try{ return Math.floor(Date.now()/86400000)%2===1; }catch(e){ return false; } }
+/* v9903 SOUND PASS — THE CREDITS PIECE (GAP-04): a composed lead over
+   the house progression — not another bed arrangement. Eight bars
+   (Am–F–C–G twice), a singable line that climbs to the octave in bar 5
+   and cadences home to A in bar 8; it plays ONLY on the credits
+   surface, over the credits bed's own voicing (100 BPM, triangle,
+   semi −5 rides along via the bed transpose). Events are
+   [startStep, midiNote, lenSteps] on the 16-step bar grid; chord-tone
+   construction means the line sits on the B-side progression too
+   (bar 2/6: F tones over Em still resolve). Banked master rendered
+   from this same table: marketing/sound-bank-2026-12-22/ (render-credits.js). */
+var PIECE_LEAD=[
+ [0,69,4],[4,72,4],[8,76,8],
+ [16,77,4],[20,76,4],[24,72,8],
+ [32,76,4],[36,79,4],[40,76,8],
+ [48,74,4],[52,71,4],[56,67,8],
+ [64,69,4],[68,72,4],[72,76,4],[76,81,4],
+ [80,77,8],[88,76,8],
+ [96,76,4],[100,74,4],[104,71,8],
+ [112,69,16]
+];
 /* v5805 twelve original music beds/stings: one house progression,
    own tempo/transpose/arp/drums per surface. All synthesized for
    Spool Club, owned by Queston Safety Systems LLC. */
@@ -152,6 +172,15 @@ function scheduleStep(s,t){
   // arp: chiptune square lead, quiet enough to sit behind the engine
   var af=ch.arp[ARP_PATS[bd.arp][st]]*tr;
   osc(bd.wave,af,t,sd*0.95,0.075);
+  // the credits piece: composed lead, credits surface only (GAP-04)
+  if(bedName==="credits"){
+    for(var pi=0;pi<PIECE_LEAD.length;pi++){ var ev=PIECE_LEAD[pi];
+      if(ev[0]===s){ var mf=440*Math.pow(2,(ev[1]-69)/12)*tr, md=ev[2]*sd*0.94;
+        osc("triangle",mf,t,md,0.115);
+        osc("sine",mf/2,t,md,0.05);
+      }
+    }
+  }
   if(!lowFx()&&st%4===2) osc(bd.wave,af*2,t,sd*0.9,0.028); // sparkle octave
   // pad: detuned saws on bar start (skipped on lowfx)
   if(st===0&&!lowFx()){
@@ -173,7 +202,7 @@ function scheduler(){
   var ahead=lowFx()?0.18:0.12;
   while(nextTime<ctx.currentTime+ahead){
     if(!silenced()) scheduleStep(step,nextTime);
-    step=(step+1)%64; nextTime+=stepDur();
+    step=(step+1)%(bedName==="credits"?128:64); nextTime+=stepDur();
   }
 }
 function resumeCtx(){
@@ -323,6 +352,7 @@ if(window.MutationObserver&&document.body)
   {attributes:true,attributeFilter:["class","data-arcade-screen"]});
 window.__spoolMusic={
   version:5805, setBed:setBed, beds:Object.keys(BEDS),
+  piece:{name:"Credits Piece",bars:8,events:PIECE_LEAD.length,surface:"credits"},
   bed:function(){ return bedName; }, unlock:unlock, duck:duck, attractCue:attractCue,
   start:startMusic, stop:stopMusic,
   state:function(){ return {unlocked:unlocked,playing:playing,musicMuted:musicMuted,

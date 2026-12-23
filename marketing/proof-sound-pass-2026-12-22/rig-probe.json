@@ -1,0 +1,62 @@
+{
+ "errors": [
+  "console: WebSocket connection to 'wss://ecnawhabavqcajxfrjkd.supabase.co/realtime/v1/websocket?apikey=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZi",
+  "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+  "console: WebSocket connection to 'wss://ecnawhabavqcajxfrjkd.supabase.co/realtime/v1/websocket?apikey=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZi",
+  "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+  "console: WebSocket connection to 'wss://ecnawhabavqcajxfrjkd.supabase.co/realtime/v1/websocket?apikey=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZi",
+  "console: WebSocket connection to 'wss://ecnawhabavqcajxfrjkd.supabase.co/realtime/v1/websocket?apikey=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZi"
+ ],
+ "checks": {
+  "boot": {
+   "trackToday_typeof": "string",
+   "trackToday": "DRY",
+   "surface_at_boot": "DRY",
+   "sfx_keys": [
+    "trackSurface",
+    "wetBurnout",
+    "wetSpin",
+    "seedOf",
+    "trackState",
+    "grooveBuf",
+    "grooveLoading",
+    "grooveLoad",
+    "kingsGroove",
+    "catalog"
+   ],
+   "voice_lines": [
+    "staged",
+    "ready",
+    "green",
+    "perfect",
+    "youwin",
+    "outrun",
+    "record",
+    "challenger",
+    "continueq",
+    "champion",
+    "standard",
+    "bracketset",
+    "roundwon",
+    "semifinal",
+    "bracketfinal",
+    "recordbooks"
+   ],
+   "music_piece": {
+    "name": "Credits Piece",
+    "bars": 8,
+    "events": 22,
+    "surface": "credits"
+   }
+  },
+  "exercise": {
+   "groove_after_unlock": true,
+   "surface_wet": "WET",
+   "surface_dry": "DRY",
+   "wet_dry_calls_ok": true,
+   "triggers_ok": true,
+   "nowPlaying": "bracketset"
+  },
+  "finalErrors": 6
+ }
+}

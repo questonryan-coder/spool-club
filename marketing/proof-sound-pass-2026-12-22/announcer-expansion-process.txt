@@ -1,0 +1,50 @@
+bracketset pass1 I=-11.90
+bracketset pass2 I=-11.60
+bracketset pass3 I=-11.45
+== bracketset final:
+codec_name=mp3
+sample_rate=48000
+channels=2
+duration=4.031000
+size=65325
+"input_i":"-11.88", "input_tp":"-2.19",
+roundwon pass1 I=-12.48
+roundwon pass2 I=-11.76
+roundwon pass3 I=-11.41
+== roundwon final:
+codec_name=mp3
+sample_rate=48000
+channels=2
+duration=3.590292
+size=58413
+"input_i":"-11.86", "input_tp":"-1.88",
+semifinal pass1 I=-11.77
+semifinal pass2 I=-11.37
+semifinal pass3 I=-11.16
+== semifinal final:
+codec_name=mp3
+sample_rate=48000
+channels=2
+duration=3.895417
+size=63405
+"input_i":"-11.63", "input_tp":"-2.34",
+bracketfinal pass1 I=-12.31
+bracketfinal pass2 I=-11.30
+bracketfinal pass3 I=-10.83
+== bracketfinal final:
+codec_name=mp3
+sample_rate=48000
+channels=2
+duration=3.454708
+size=56109
+"input_i":"-11.28", "input_tp":"-1.88",
+recordbooks pass1 I=-11.18
+recordbooks pass2 I=-10.72
+recordbooks pass3 I=-10.50
+== recordbooks final:
+codec_name=mp3
+sample_rate=48000
+channels=2
+duration=3.386917
+size=55341
+"input_i":"-10.95", "input_tp":"-1.89",

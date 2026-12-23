@@ -185,7 +185,7 @@ function bedRev(family,vol){
 }
 var S={
  version:5805,
- unlock:function(){ var c=ensure(); return c?c.state:"none"; },
+ unlock:function(){ var c=ensure(); if(c) S.grooveLoad(); return c?c.state:"none"; },
  // menu click: short filtered tick, throttled so mash-clicks stay classy
  click:function(){
   var now=Date.now(); if(now-lastClick<60) return false; lastClick=now;
@@ -202,11 +202,35 @@ var S={
  // burnout screech: pitch climbs with tire heat; sticky chirp in the zone
  burnout:function(heat){
   var h=Math.max(0,Math.min(110,heat||45));
+  if(S.trackSurface()==="WET") return S.wetBurnout(h);
   var ok=noise(0.34,0.055,"bandpass",700+h*14,1100+h*18,0,7);
   tone("sawtooth",420+h*7,640+h*9,0.3,0.018);
   return ok;
  },
  sticky:function(){ return tone("sine",1900,2600,0.14,0.05)&&noise(0.12,0.04,"bandpass",3200,2400,0,4); },
+ /* v9903 SOUND PASS (Dec 22, 2026) — WET-surface tire voice (GAP-01,
+    open since the Dec 16 audit). State input = the day's track surface:
+    window.trackToday, set by the same code that rules grip and the
+    launch zone (TRACK_TXT) — one state, one truth (Effects Law,
+    Mechanical Truth). Wet rubber does not screech: it sprays, sizzles
+    on the water film, and the screech survives only drowned, at a
+    third of its dry voice. Dry/PREPPED paths are byte-unchanged. */
+ trackSurface:function(){
+  try{ var t=window.trackToday; return (t==="WET"||t==="PREPPED"||t==="DRY")?t:"DRY"; }catch(e){ return "DRY"; }
+ },
+ wetBurnout:function(heat){
+  var h=Math.max(0,Math.min(110,heat||45));
+  var ok=noise(0.38,0.06,"bandpass",500+h*6,850+h*8,0,1.2);
+  noise(0.3,0.035,"highpass",3800,5200,0.03);
+  tone("sawtooth",300+h*4,430+h*5,0.3,0.008);
+  for(var i=0;i<3;i++) noise(0.03,0.026,"bandpass",2300+i*450,1900,0.05+i*0.09,6);
+  return ok;
+ },
+ wetSpin:function(){
+  var ok=noise(0.5,0.06,"bandpass",900,1500,0,1.4);
+  noise(0.4,0.03,"highpass",3600,4800,0.02);
+  return ok;
+ },
  smokeOut:function(){ return noise(0.7,0.07,"lowpass",900,300,0,0.7)&&tone("sawtooth",300,120,0.5,0.04); },
  perfectShift:function(streak){
   var s=Math.min(6,streak||1), base=1180*Math.pow(1.059,s-1);
@@ -316,19 +340,35 @@ var S={
  shiftGood:function(){ return tone("sine",1046,1397,0.12,0.045); },
  shiftEarly:function(){ return tone("square",587,494,0.14,0.04); },
  shiftLate:function(){ return noise(0.18,0.05,"bandpass",800,500,0,3)&&tone("sawtooth",440,220,0.18,0.04); },
- wheelspin:function(){ return noise(0.55,0.065,"bandpass",1400,2200,0,5); },
+ wheelspin:function(){ if(S.trackSurface()==="WET") return S.wetSpin(); return noise(0.55,0.065,"bandpass",1400,2200,0,5); },
  bogged:function(){ return tone("sawtooth",180,90,0.45,0.055)&&noise(0.4,0.03,"lowpass",500,250,0,0.8); },
  photoFinish:function(){ var ok=tone("sine",72,44,0.16,0.3); tone("sine",64,40,0.13,0.2,0.19); noise(1.0,0.07,"bandpass",850,1400,0.35,0.6); return ok; },
  crowdOoh:function(){ return noise(0.9,0.055,"bandpass",700,520,0,0.7); },
  crowdGasp:function(){ return noise(0.35,0.06,"bandpass",1100,700,0,1.1); },
+ /* v9903 SOUND PASS — per-machine timbre seed (GAP-06, the Gran Turismo
+    gap): a deterministic FNV-1a hash of the car's own id picks small
+    timbre perturbations — base detune 0.970–1.030, sub-partial balance
+    0.85–1.15, noise-band center 0.88–1.12. The seed perturbs TIMBRE
+    only: family and hp (the state inputs) are never touched, so
+    Mechanical Truth holds — siblings differ the way real siblings do,
+    by build, not by song. No seedKey = the family's plain voice. */
+ seedOf:function(key){
+  if(!key) return null;
+  var h=2166136261, s=String(key);
+  for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); }
+  h>>>=0;
+  return {det:0.97+((h%1000)/1000)*0.06, part:0.85+(((h>>>10)%1000)/1000)*0.30, band:0.88+(((h>>>20)%1000)/1000)*0.24};
+ },
  /* machine signature by engine family: 21 families cover all 96 machines,
     hp pitches the rev so each machine still sounds like itself */
- machineSig:function(family,hp){
+ machineSig:function(family,hp,seedKey){
   var F={"i4":[110,4],"flat4":[98,4],"i5":[104,5],"i6":[92,6],"flat6":[87,6],
    "v6":[82,6],"v8":[65,8],"v10":[73,10],"v12":[78,12],"w12":[59,12],"rotary":[147,6],
    "monster":[49,8],"orbital":[55,12],"fan":[392,0],"jet":[196,0],"rocket":[98,0],
    "maglev":[55,0],"topfuel":[41,8],"bike":[165,4],"kart":[220,1],"rig":[44,8],"formula":[123,6]};
   var f=F[family]||F.v8, base=f[0]*(1+Math.min(1200,hp||400)/6000), ok=false;
+  var seed=S.seedOf(seedKey); if(seed) base*=seed.det;
+  var sPart=seed?seed.part:1, sBand=seed?seed.band:1;
   if(f[1]===0){ /* v9843 thrust/fan voices: a jet, a fan pod, a rocket and a
      maglev have no firing order — turbine whine + thrust noise, never the
      saw/square firing stack (same law the EV voice set in v9842) */
@@ -356,9 +396,9 @@ var S={
    return ok;
   }
   ok=tone("sawtooth",base,base*3.2,0.55,0.05)||ok;
-  tone("square",base/2,base*1.6,0.55,0.035,0.02);
+  tone("square",base/2,base*1.6,0.55,0.035*sPart,0.02);
   tone("sine",base*f[1]/2,base*f[1]*1.6,0.5,0.018,0.04);
-  noise(0.5,0.025,"bandpass",700,2400,0.05,1.4);
+  noise(0.5,0.025,"bandpass",700*sBand,2400*sBand,0.05,1.4);
   return ok;
  },
 
@@ -424,12 +464,13 @@ var S={
  },
  /* per-family idle/launch/nitro layers: 21 families x 3 = 63 sounds,
     hp pitches each machine inside its family voice */
- familyLayer:function(family,hp,layer){
+ familyLayer:function(family,hp,layer,seedKey){
   var F={"i4":[110,4],"flat4":[98,4],"i5":[104,5],"i6":[92,6],"flat6":[87,6],
    "v6":[82,6],"v8":[65,8],"v10":[73,10],"v12":[78,12],"w12":[59,12],"rotary":[147,6],
    "monster":[49,8],"orbital":[55,12],"fan":[392,0],"jet":[196,0],"rocket":[98,0],
    "maglev":[55,0],"topfuel":[41,8],"bike":[165,4],"kart":[220,1],"rig":[44,8],"formula":[123,6]};
   var f=F[family]||F.v8, base=f[0]*(1+Math.min(1600,hp||400)/7000), ok=false;
+  var seed=S.seedOf(seedKey); if(seed) base*=seed.det; /* v9903: the live layers carry the same per-machine seed as machineSig (orbital keeps its authored voiceOf profile) */
   if(f[1]===0){ /* v9843 thrust/fan family layers (idle/launch/nitro) */
    if(family==="fan"){
     if(layer==="idle"){ ok=tone("sine",base,base*1.04,0.7,0.04)||ok;
@@ -806,10 +847,43 @@ var S={
   noise(1.1,0.045,"bandpass",700,2400,0.1,1.4); return ok; },
  gearTone:function(gear){ var g=Math.max(1,Math.min(8,gear||1));
   return tone("sine",880*Math.pow(1.059,g-1),1175*Math.pow(1.059,g-1),0.1,0.035); },
+ /* v9903 SOUND PASS — KING'S VICTORY GROOVE, wired (the Form 13 orphan
+    is closed): the groove file sat referenced by no code since before
+    v9868. It now has exactly one job — the Drag King crowned sting,
+    fired from the settle's crowned branch in index.html. Stereo
+    re-render at the music standard: audio/music/kings-victory-groove.mp3
+    (bank master marketing/sound-bank-2026-12-22/kings-victory-groove-stereo.wav);
+    the original art/kings-victory-groove.wav stays banked untouched.
+    Playback rides the sfx master, so the Sound toggle and the night
+    law govern it like every other cue. Decoded on unlock so the crown
+    moment never waits on the network; a cold cache is an honest miss. */
+ grooveBuf:null, grooveLoading:false,
+ grooveLoad:function(){
+  if(S.grooveBuf||S.grooveLoading) return;
+  S.grooveLoading=true;
+  try{
+   var dc=new OfflineAudioContext(1,44100,44100);
+   fetch("audio/music/kings-victory-groove.mp3").then(function(r){ if(!r.ok) throw new Error("http "+r.status); return r.arrayBuffer(); })
+   .then(function(ab){ return dc.decodeAudioData(ab); })
+   .then(function(buf){ S.grooveBuf=buf; S.grooveLoading=false; })
+   .catch(function(){ S.grooveLoading=false; });
+  }catch(e){ S.grooveLoading=false; }
+ },
+ kingsGroove:function(){
+  var c=ensure(); if(!c) return false;
+  if(!S.grooveBuf){ S.grooveLoad(); return false; }
+  try{
+   var src=c.createBufferSource(); src.buffer=S.grooveBuf;
+   var g=c.createGain(); g.gain.value=0.9;
+   src.connect(g); g.connect(master);
+   src.start(c.currentTime+0.02);
+   return true;
+  }catch(e){ return false; }
+ },
  catalog:function(){ return {core:52,crewMotifs:6,crewVariants:18,
   machineFamilies:21,familyLayers:63,announcerCrowdResult:22,orbital:9,
-  musicBeds:12,attractCues:7,gearTones:8,
-  note:"v5805 ~160 distinct cue types, 220+ audible with variants; target 180-240"}; },
+  musicBeds:12,attractCues:7,gearTones:8,wetTire:2,kingGroove:1,
+  note:"v9903 sound pass: +WET tire voice (2), +King's Victory Groove wired, per-machine timbre seeds on machineSig/familyLayer; ~163 distinct cue types, 220+ audible with variants"}; },
  state:function(){ return {muted:muted(),ctxState:ctx?ctx.state:"none",heartbeat:!!heartTimer,version:5805}; }
 };
 // Menu clicks: every button except the race controls (they have their own

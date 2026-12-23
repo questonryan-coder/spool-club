@@ -175,6 +175,7 @@ function wireCard(card){
    var w=+b.getAttribute("data-w");
    if(!STORE&&window.__spoolCoins&&!window.__spoolCoins.add(-w)) return;
    S.active=true; S.round=0; S.wager=w; S.pot=STORE?100:w*2; S.last=""; S.lastQuote=null; S.entries=(S.entries||0)+1; S.lastWager=w; save();
+   try{ window.dispatchEvent(new CustomEvent("spool:bracket",{detail:{stage:"start",round:0}})); }catch(e){} /* v9903 SOUND PASS: KONG bracket call (voice.js) */
    paintAll();
    var db=document.getElementById("drag-body");
    if(db) db.scrollIntoView({behavior:"smooth",block:"start"});
@@ -271,6 +272,7 @@ function hookFinish(){
        window.dispatchEvent(new CustomEvent("spool:champion",{detail:window.__spoolChampion})); }catch(e){}
      } else {
       S.round+=1; S.pot+=STORE?100:S.wager*2;
+      try{ window.dispatchEvent(new CustomEvent("spool:bracket",{detail:{stage:"advance",round:S.round}})); }catch(e){} /* v9903 SOUND PASS: KONG round call (voice.js) */
       note+="<br>🏁 <b>"+esc(r.name)+" WON</b> — "+esc(r.driver)+" is beaten. Next: <b>"+esc(round().name)+" vs "+esc(round().driver)+"</b>, pot now "+S.pot+(STORE?" points":" coins")+".<br>"+esc(r.winLine);
      }
     } else {

@@ -1,0 +1,42 @@
+PASS both sfx versions load under the mock
+sibling groups found: 4
+machineSig r32 vs r33 (i6, 276 hp): before-dist=0 after-dist=0.232 unseeded==before: true
+PASS machineSig: v9902 siblings identical (r32/r33)
+PASS machineSig: seeded siblings differ (r32/r33)
+PASS machineSig: no seedKey = plain family voice preserved
+familyLayer r32 vs r33 (i6, 276 hp): before-dist=0 after-dist=0.225 unseeded==before: true
+PASS familyLayer: v9902 siblings identical (r32/r33)
+PASS familyLayer: seeded siblings differ (r32/r33)
+PASS familyLayer: no seedKey = plain family voice preserved
+  seeds: r32 det=0.982 part=0.900 band=1.063 | r33 det=1.019 part=1.016 band=1.067
+PASS seed deterministic for r32
+machineSig m720 vs f8 (v8, 710 hp): before-dist=0 after-dist=0.279 unseeded==before: true
+PASS machineSig: v9902 siblings identical (m720/f8)
+PASS machineSig: seeded siblings differ (m720/f8)
+PASS machineSig: no seedKey = plain family voice preserved
+familyLayer m720 vs f8 (v8, 710 hp): before-dist=0 after-dist=0.115 unseeded==before: true
+PASS familyLayer: v9902 siblings identical (m720/f8)
+PASS familyLayer: seeded siblings differ (m720/f8)
+PASS familyLayer: no seedKey = plain family voice preserved
+  seeds: m720 det=1.004 part=0.891 band=1.013 | f8 det=0.984 part=0.908 band=0.930
+PASS seed deterministic for m720
+machineSig zr1xv4e vs hazardcrx (monster, 2000 hp): before-dist=0 after-dist=0.411 unseeded==before: true
+PASS machineSig: v9902 siblings identical (zr1xv4e/hazardcrx)
+PASS machineSig: seeded siblings differ (zr1xv4e/hazardcrx)
+PASS machineSig: no seedKey = plain family voice preserved
+familyLayer zr1xv4e vs hazardcrx (monster, 2000 hp): before-dist=0 after-dist=0.068 unseeded==before: true
+PASS familyLayer: v9902 siblings identical (zr1xv4e/hazardcrx)
+PASS familyLayer: seeded siblings differ (zr1xv4e/hazardcrx)
+PASS familyLayer: no seedKey = plain family voice preserved
+  seeds: zr1xv4e det=1.009 part=0.912 band=1.106 | hazardcrx det=1.021 part=1.074 band=0.916
+PASS seed deterministic for zr1xv4e
+burnout(60) first noise sweep — DRY: ["s"] WET: ["s"]
+PASS PREPPED keeps the dry tire voice
+PASS WET switches burnout to the wet voice
+PASS trackSurface reads window.trackToday
+PASS wheelspin sprays on WET, screeches on DRY
+PASS unknown surface state falls back to DRY (no wet voice)
+PASS kingsGroove exists on __spoolSfx
+PASS cold cache = honest miss (no fake play)
+PASS decoded groove plays through the sfx master path
+HARNESS ALL PASS

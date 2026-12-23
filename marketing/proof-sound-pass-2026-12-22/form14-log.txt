@@ -1,0 +1,52 @@
+sting pass1 I=-15.00
+sting pass2 I=-15.01
+sting pass3 I=-15.00
+sting pass4 I=-15.01
+sting pass5 I=-15.01
+attract pass1 I=-14.42
+attract pass2 I=-14.71
+attract pass3 I=-14.86
+attract pass4 I=-14.86
+attract pass5 I=-14.88
+--- outputs ---
+== marketing/sound-bank-2026-12-22/social/intro-sting.mp3
+codec_name=mp3
+sample_rate=48000
+channels=2
+duration=4.608000
+size=111789
+"input_i":"-15.27", "input_tp":"-3.29",
+a6588a556bcfc3c90f7c981f6693a83a  marketing/sound-bank-2026-12-22/social/intro-sting.mp3
+== marketing/sound-bank-2026-12-22/social/attract-cut.mp3
+codec_name=mp3
+sample_rate=48000
+channels=2
+duration=16.000000
+size=385389
+"input_i":"-15.15", "input_tp":"-2.26",
+3510a0fde790aa987628712fcc5ccbdf  marketing/sound-bank-2026-12-22/social/attract-cut.mp3
+== marketing/sound-bank-2026-12-22/social/announcer-montage.mp3
+codec_name=mp3
+sample_rate=48000
+channels=2
+duration=31.306875
+size=627437
+"input_i":"-12.21", "input_tp":"-0.65",
+f9aaac402dcadd2544e0df77759be00d  marketing/sound-bank-2026-12-22/social/announcer-montage.mp3
+== marketing/sound-bank-2026-12-22/social/intro-audio.m4a
+codec_name=aac
+sample_rate=48000
+channels=2
+duration=10.026667
+size=202620
+"input_i":"-14.01", "input_tp":"-4.81",
+a64d30fccec990ed75851354167cd213  marketing/sound-bank-2026-12-22/social/intro-audio.m4a
+intro-audio stream md5 (must equal intro.mp4 audio 1b5c50a6516acef6651e21d9684b86b8):
+MD5=1b5c50a6516acef6651e21d9684b86b8
+--- final trim note ---
+loudnorm-only passes plateaued at sting -15.01 / attract -14.88 LUFS (wav);
+final level trim applied (sting +1.0 dB, attract +0.9 dB; wav TPs -3.03/-2.00
+left headroom) -> shipped MP3s: intro-sting -14.27 LUFS / TP -2.29,
+attract-cut -14.25 / TP -1.36. Both inside the house music standard
+(-14 +/-1, TP <= -1). Final md5s: intro-sting 29dd066799816803194f7c30cda16aa0,
+attract-cut 039a6b731108fbb80565215011622d3d.

@@ -38,7 +38,17 @@ var LINES={
  challenger:"A NEW CHALLENGER ROLLS UP TO THE LINE!",
  continueq:"CONTINUE?",
  champion:"CHAMPION OF THE STRIP!",
- standard:"The Standard rolls out. Mind your manners."
+ standard:"The Standard rolls out. Mind your manners.",
+ /* v9903 SOUND PASS (GAP-02/03): bracket-round calls + initials
+    ceremony, same house voice + locked PA treatment, calibrated
+    against the locked champion take (announcer bank INTEGRATION.md
+    expansion set). Triggers: spool:bracket (pinkslip.js) + the
+    ceremony observer below. */
+ bracketset:"THE BRACKET IS SET! WAR IS COMING!",
+ roundwon:"THAT'S THE ROUND! ON TO THE NEXT!",
+ semifinal:"SEMIFINAL! TWO WINS FROM GLORY!",
+ bracketfinal:"THE CHAMP WAITS AT THE TOP!",
+ recordbooks:"INTO THE RECORD BOOKS FOREVER!"
 };
 var KEYS=Object.keys(LINES);
 var CLIP=function(key){ return BASE+"audio/announcer-kong/"+key+".mp3"; };
@@ -123,7 +133,8 @@ function ac(){
    (record/champion/win) may cut low chatter; GREEN cuts READY (the
    tree pair is one breath); a low line that would land >0.9s late
    is dropped instead of arriving stale. Beds duck while he talks. */
-var PRIO={record:60,champion:55,youwin:50,outrun:50,green:40,ready:35,staged:30,perfect:25,standard:20,challenger:15,continueq:10};
+var PRIO={record:60,champion:55,youwin:50,outrun:50,green:40,ready:35,staged:30,perfect:25,standard:20,challenger:15,continueq:10,
+ recordbooks:45,bracketfinal:28,semifinal:24,roundwon:22,bracketset:18}; /* v9903: bracket calls below finish-class; recordbooks in the record tier */
 var curLine=null, pendLine=null;
 function duckBeds(on){
  if(!AC) return; var t=AC.currentTime;
@@ -277,6 +288,25 @@ new MutationObserver(function(){
  }).observe(el,{attributes:true,attributeFilter:["class"]});
 })();
 window.addEventListener("spool:champion",function(){ setTimeout(function(){ say("champion",{throttle:600}); },650); });
+/* v9903 SOUND PASS: Crew Bracket calls (GAP-02). pinkslip.js
+   dispatches spool:bracket at its own state transitions; the line
+   names the state that just became true. */
+window.addEventListener("spool:bracket",function(ev){
+ var d=(ev&&ev.detail)||{};
+ if(d.stage==="start") say("bracketset",{throttle:1500});
+ else if(d.stage==="advance"&&d.round===1) say("roundwon",{throttle:1200});
+ else if(d.stage==="advance"&&d.round===2) say("semifinal",{throttle:1200});
+ else if(d.stage==="advance"&&d.round===3) say("bracketfinal",{throttle:1200});
+});
+/* v9903 SOUND PASS: initials ceremony (GAP-03). The ceremony only
+   opens when a run qualifies for the top-10 board — the record
+   books moment. Observer only; arcade.js untouched. */
+new MutationObserver(function(muts){
+ for(var i=0;i<muts.length;i++) for(var j=0;j<muts[i].addedNodes.length;j++){
+  var n=muts[i].addedNodes[j];
+  if(n&&n.id==="arcade-ceremony"){ say("recordbooks",{throttle:1500}); return; }
+ }
+}).observe(document.body,{childList:true});
 wrapSfx(); wrapFinish();
 var hookT=setInterval(function(){ wrapSfx(); wrapFinish(); if(window.__spoolSfx&&window.__spoolSfx.__voiceHooked&&window.__spoolArcade&&window.__spoolArcade.__voiceHooked) clearInterval(hookT); },700);
 setTimeout(function(){ clearInterval(hookT); },20000);
