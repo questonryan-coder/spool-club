@@ -219,10 +219,31 @@ function _wmBuild(img,iw,ih,car,idx,box,w,h){
     center, not the nominal one. */
  var offx=0, offy=0;
  try{
-  var sSide=2*rS*1.5, sSc=Math.min(1,400/sSide), sS=Math.max(40,Math.round(sSide*sSc)), sR=rS*sSc;
-  var sc0=document.createElement('canvas'); sc0.width=sc0.height=sS;
-  var sx0=sc0.getContext('2d'); sx0.drawImage(img,cxS-sSide/2,cyS-sSide/2,sSide,sSide,0,0,sS,sS);
-  var idt=sx0.getImageData(0,0,sS,sS).data, ccx=sS/2, ccy=sS/2;
+  var sSide=2*rS*1.5, sSc, sS, sR, ocx, ocy;
+  var sc0=document.createElement('canvas'); var sx0;
+  if(rS<=172){ /* RUTHLESS PASS D12b (Dec 22): the proof MEASURED a
+     resampled copy of the art — drawImage downscaling (sSc as low as
+     0.44 on big wheels) runs through the device GPU's filter, whose
+     phase/rounding is hardware-dependent, so the same art could prove
+     a different center on a phone GPU than on the rig and the disc
+     landed displaced there (owner S26 Ultra, both wheels). When the
+     wheel fits, the proof now reads a PIXEL-EXACT native crop
+     (integer-aligned source origin, 1:1 scale): identical pixels on
+     every GPU, so the proof can only disagree with itself if the art
+     does. Larger wheels keep the scaled sample (their annulus does
+     not fit a native window). */
+   sSc=1; sS=Math.max(40,Math.round(sSide)); sR=rS;
+   sc0.width=sc0.height=sS; sx0=sc0.getContext('2d');
+   var sox=Math.round(cxS-sSide/2), soy=Math.round(cyS-sSide/2);
+   sx0.drawImage(img,sox,soy,sS,sS,0,0,sS,sS);
+   ocx=cxS-sox; ocy=cyS-soy;
+  } else {
+   sSc=Math.min(1,400/sSide); sS=Math.max(40,Math.round(sSide*sSc)); sR=rS*sSc;
+   sc0.width=sc0.height=sS; sx0=sc0.getContext('2d');
+   sx0.drawImage(img,cxS-sSide/2,cyS-sSide/2,sSide,sSide,0,0,sS,sS);
+   ocx=sS/2; ocy=sS/2;
+  }
+  var idt=sx0.getImageData(0,0,sS,sS).data, ccx=ocx, ccy=ocy;
   /* CENTER PROOF (v9885, replaces the v9882 annulus centroid): the
      centroid was dragged by arch/shadow mass — measured this pass
      against a dense grid on the audit cars, it put the supra 0.24R
@@ -281,17 +302,23 @@ function _wmBuild(img,iw,ih,car,idx,box,w,h){
    if(vol>vmx){ vox*=vmx/vol; voy*=vmx/vol; }
    ccx+=vox; ccy+=voy;
   }
-  offx=(ccx-sS/2)/sSc; offy=(ccy-sS/2)/sSc;
+  offx=(ccx-ocx)/sSc; offy=(ccy-ocy)/sSc;
  }catch(e2){ offx=0; offy=0; }
  cxS+=offx; cyS+=offy;
- var bw=Math.max(0.01,(box?box[2]-box[0]:1)), bh=Math.max(0.01,(box?box[3]-box[1]:1));
- var dxs=w?offx/iw/bw*w:0, dys=h?offy/ih/bh*h:0;
+ /* RUTHLESS PASS D12a (Dec 22): the recenter offset used to be baked
+    into SCREEN px (dxs/dys) from the FIRST draw's (w,h) and cached —
+    any later draw of the same car at a different size (rotation,
+    resize, DPR change, fold) drew the disc with the stale offset: a
+    displaced duplicate rim, worst exactly on phones that change
+    size. The built object now carries the offset in SOURCE px
+    (ofx/ofy) and _wmDiscs converts at draw time from the CURRENT
+    (w,h,box,iw,ih), so the disc is exact at every size. */
  var side=2*rS*1.14, sc=Math.min(1,300/side), S=Math.max(40,Math.round(side*sc)), R=rS*sc;
  var base=document.createElement('canvas'); base.width=base.height=S;
  var bx=base.getContext('2d'); if(!bx)return null;
  bx.drawImage(img,cxS-side/2,cyS-side/2,side,side,0,0,S,S);
  var gst1=_wmGhost(base,S,R,WM_ARC[1],3,0.45), gst2=_wmGhost(base,S,R,WM_ARC[2],5,0.50), gst3=_wmGhost(base,S,R,WM_ARC[3],9,0.50);
- var built={stages:[_wmMask(base,S,R),_wmMask(_wmStageImg(gst1,base,S,R),S,R),_wmMask(_wmStageImg(gst2,base,S,R),S,R),_wmMask(_wmStageImg(gst3,base,S,R),S,R)],S:S,R:R,dxs:dxs,dys:dys};
+ var built={stages:[_wmMask(base,S,R),_wmMask(_wmStageImg(gst1,base,S,R),S,R),_wmMask(_wmStageImg(gst2,base,S,R),S,R),_wmMask(_wmStageImg(gst3,base,S,R),S,R)],S:S,R:R,ofx:offx,ofy:offy};
  per[k]=built; return built;
 }
 /* Integrate + draw every wheel disc for this frame. Ws is drawCar's
@@ -317,8 +344,9 @@ function _wmDiscs(g,car,w,h,Ws,st,img,box,iw,ih,fx){
   var th=(S.th[W.idx]||0)+om*dt; S.th[W.idx]=th;
   var sg=_wmStage(om,S.sg[W.idx]||0); S.sg[W.idx]=sg;
   var b=_wmBuild(img,iw,ih,car,W.idx,box,w,h);
-  if(b){ g.save(); g.translate(W.cx+(b.dxs||0),W.cy+(b.dys||0)); g.rotate(st.mirror?-th:th); var kk=W.rx/b.R; g.scale(kk,kk); g.drawImage(b.stages[sg],-b.S/2,-b.S/2); g.restore(); rep.discs++; } /* st.mirror: the caller flips the whole car context (g.scale(-1,1)) — the disc crop rides the same flip as the sprite, so only the rotation sign turns with it. b.dxs/dys: the recenter offset in screen px — the disc lands on the wheel the art actually carries */
-  rep.wheels.push({i:W.idx,drv:!!W.drv,om:+om.toFixed(1),stage:sg,vs:+vs.toFixed(2),v:+v.toFixed(2),rm:+rm.toFixed(3),th:+(((th*180/Math.PI)%360+360)%360).toFixed(0),dx:+((b&&b.dxs)||0).toFixed(1),dy:+((b&&b.dys)||0).toFixed(1)}); /* v9887: dx/dy publish the disc's drawn center offset (CENTER PROOF) so probes can sample the spinning wheel around its own true center */
+  var dxs=0, dys=0;
+  if(b){ var bw2=Math.max(0.01,(box?box[2]-box[0]:1)), bh2=Math.max(0.01,(box?box[3]-box[1]:1)); dxs=(b.ofx||0)/iw/bw2*w; dys=(b.ofy||0)/ih/bh2*h; g.save(); g.translate(W.cx+dxs,W.cy+dys); g.rotate(st.mirror?-th:th); var kk=W.rx/b.R; g.scale(kk,kk); g.drawImage(b.stages[sg],-b.S/2,-b.S/2); g.restore(); rep.discs++; } /* st.mirror: the caller flips the whole car context (g.scale(-1,1)) — the disc crop rides the same flip as the sprite, so only the rotation sign turns with it. dxs/dys: the recenter offset converted from SOURCE px at THIS draw's size — the disc lands on the wheel the art actually carries, at any size */
+  rep.wheels.push({i:W.idx,drv:!!W.drv,om:+om.toFixed(1),stage:sg,vs:+vs.toFixed(2),v:+v.toFixed(2),rm:+rm.toFixed(3),th:+(((th*180/Math.PI)%360+360)%360).toFixed(0),dx:+dxs.toFixed(1),dy:+dys.toFixed(1)}); /* v9887: dx/dy publish the disc's drawn center offset (CENTER PROOF) so probes can sample the spinning wheel around its own true center */
  }
  window.__wheelMotion=rep;
 }
