@@ -1,7 +1,21 @@
-// Spool Club — STRIP LIVE (v9917): the living dragstrip. An arcade attract
-// mode, modernised (owner order Dec 23, 2026): the strip alive at rest,
-// built to be left on a TV as a background. VISTA owns the scene, GRID the
-// chrome/exit behaviour, SCREEN the endurance standard.
+// Spool Club — STRIP LIVE (v9917, rebuilt v9927): the living dragstrip.
+// An arcade attract mode, modernised (owner order Dec 23, 2026) and
+// REBUILT to the owner's verdict of Dec 24, 2026: "the live view is junk,
+// it is supposed to be the actual drag strip and either no cars or cars
+// in motion." The parked diorama (a staged Daily Drop car + a parked
+// guest) is GONE. What stands here now is the actual strip — the race
+// view's own venue plates and composition — either EMPTY (alive: sign
+// turning, ferris wheel turning, tree breathing, diurnal wash, track
+// neon) or with a pair GENUINELY RUNNING: exhibition cars roll in from
+// the return road, stage at the tree, launch on the lights and run the
+// full quarter on the game's real machinery (physics.js accelAt +
+// driveStep at 240 Hz, gears from gearAt, drawn by SpoolWheels.drawCar
+// with the race view's state feed, camera reframing at green on
+// drawScene's own fov/anchor law), then coast clear and the strip is
+// empty again. A pair roughly every 60-90 s; the intervals vary, nothing
+// metronomes. REDUCED motion: no car cycles at all — the empty living
+// strip only. VISTA owns the scene, GRID the chrome/exit behaviour,
+// SCREEN the endurance standard, MARQUEE/ATTRACT the cycle.
 //
 // ENTRY, two doors: (a) IDLE ATTRACT — the main menu (home screen) left
 // untouched for ~45 s slips into Strip Live on its own; (b) the STRIP LIVE
@@ -11,23 +25,26 @@
 // screen router, never scrolls, never writes save state; the exiting input
 // itself is swallowed in the capture phase so it cannot land on the menu
 // underneath. No confirm, no intermediate screen.
-// SCENE: today's venue (the v9910 day rotation, window.__spoolVenue) drawn
-// fullscreen from the game's own plates — sky, far + near skyline rows, the
-// cast stand, the wall, the asphalt — with two cars staged at the line:
-// the Daily Drop car in the near lane and a rotating cast member in the
-// far lane (slow rotation, crossfaded). K stands at her post by the tree;
-// the tree breathes its idle cycle. Every motion is driven by its real
-// factor — the gust formula and flicker law are Asset Life's own (v9904),
-// the horizon glow breathes as drawScene's does, K's pose rides the same
-// unstaged-time stare the race staging uses, the light follows the real
-// local time of day. Nothing is a flat loop pasted on.
+// SCENE: today's venue (the v9910 day rotation, window.__spoolVenue)
+// drawn fullscreen from the game's own plates — sky, far + near skyline
+// rows, the cast stand, the wall, the asphalt. K stands at her post by
+// the tree and works the tree for every pair (soul.js's beat map: stare
+// as they roll in, ready when staged, wave through the ambers, the green
+// throw, the flourish). Every motion is driven by its real factor — the
+// gust formula and flicker law are Asset Life's own (v9904), the horizon
+// glow breathes as drawScene's does, the light follows the real local
+// time of day. Nothing is a flat loop pasted on.
 // CHROME: none. While Strip Live is up there are no buttons, no HUD, no
 // text overlays — the scene only.
-// SOUND: silent by design. Idle entry has no user gesture, so audio could
-// not legitimately start there; a background must not demand attention.
+// SOUND (v9927): ON. The venue's own ambience — actx() starts the Spool
+// City bed whose heartbeat runs Asset Life's assetAudioPulse — at room
+// level, plus per-car engine voices (engInit's architecture, tach from
+// the drivetrain state) while a pair runs. The door click unlocks the
+// context like every game button; a cold idle entry stays silent under
+// the browser's autoplay law. The game's mute switch rules everything.
 // ENDURANCE (SCREEN's standard): one rAF loop capped at 30 fps, canvas
-// pixels capped like the race scene's own cap, guest rotation computed
-// from the view clock (no accumulating timers), listeners added on entry
+// pixels capped like the race scene's own cap, backdrops painted once
+// per size/plate-state in BOTH camera modes, listeners added on entry
 // and removed on exit, tab-hidden exits cleanly so a returning tab lands
 // on the undisturbed menu with venue/diurnal state resynced by
 // construction (both are pure functions of the day and the hour).
@@ -36,12 +53,17 @@
 var qs=new URLSearchParams(location.search);
 var PIN=qs.get("striplive")==="1";              // check pin, house style (cf. ?venue=): shortens the idle arm for rig verification
 var IDLE_MS=PIN?1500:45000;                     // the idle attract arm: ~45 s on the menu
-var ROTATE_MS=PIN?20000:240000;                 // guest car rotation: 4 minutes a guest, crossfaded (pin shortens it so the rig can watch a rotation land)
-var FADE_MS=1600;                               // guest crossfade — calm, this is a background
+/* v9927: the guest-rotation constants are retired with the parked cars
+   themselves; the exhibition cycle's timing lives in the CYCLE section */
 var FPS_MS=1000/30;                             // render cap: 30 fps is plenty for a living still
 var K_REG={idle:{w:369,h:1025,cx:170.5,feetY:1024.4,span:1024.0},
-           stare:{w:318,h:1026,cx:149.0,feetY:1025.2,span:1024.0}}; // K_POSE_REG (v9872), idle + stare only — her at-rest poses
+           stare:{w:318,h:1026,cx:149.0,feetY:1025.2,span:1024.0},
+           ready:{w:395,h:1332,cx:204.4,feetY:1330.6,span:1024.0},
+           wave:{w:507,h:1102,cx:192.6,feetY:1101.4,span:1024.0},
+           green:{w:418,h:1028,cx:170.8,feetY:1027.2,span:1024.0},
+           flourish:{w:479,h:1242,cx:242.0,feetY:1241.4,span:1024.0}}; // K_POSE_REG (index.html, v9872) — at-rest poses + her starter's beats
 var K_H=1.52;                                   // SOUL.K.HEIGHT_M — K is 1.52 m at her post
+var POST_X=-0.91;                               // SCALE_BIBLE.world.starterPost — her post, metres from the line
 
 /* ---------- venue + cast of the day (same formulas the game uses) ---- */
 function dayIdx(){ try{ var now=new Date(), lp=String(LAUNCH_DATE).split("-");
@@ -54,10 +76,6 @@ function poolAll(){ var p=[]; try{ if(typeof CARS!=="undefined") p=p.concat(CARS
 var POOL=poolAll();
 var DROP=null; try{ DROP=(typeof CARS!=="undefined"&&CARS.length)?CARS[DI%CARS.length]:null; }catch(e){}
 if(DROP&&!DROP.sideArt) DROP=null;
-function guestAt(slot){ if(!POOL.length) return null;
-  var c=POOL[(((DI*13+slot*7)%POOL.length)+POOL.length)%POOL.length];
-  if(DROP&&c.id===DROP.id) c=POOL[(POOL.indexOf(c)+1)%POOL.length];
-  return c; }
 
 /* ---------- assets (lazy; every draw is gated on readiness) ---------- */
 var IMG={};
@@ -74,8 +92,10 @@ function loadScene(){
   if(VENUE==="fair"){ load("fwheel","bg4k/fair-wheel.webp"); load("fgond","bg4k/fair-gondola.webp"); load("flegs","bg4k/fair-legs.webp"); } /* v9922: the ferris wheel's lifted rotating group + level-hung gondola; v9924: its legs + hub ride their own sprite in the backdrop */
   load("k-idle","art/crew-crowd/k-pose-idle.webp?v=9872");
   load("k-stare","art/crew-crowd/k-pose-stare.webp?v=9872");
-  if(DROP) load("car-drop",DROP.sideArt);
-  var g0=guestAt(0); if(g0) load("car-g0",g0.sideArt);
+  load("k-ready","art/crew-crowd/k-pose-ready.webp?v=9872");
+  load("k-wave","art/crew-crowd/k-pose-wave.webp?v=9872");
+  load("k-green","art/crew-crowd/k-pose-green.webp?v=9872");
+  load("k-flourish","art/crew-crowd/k-pose-flourish.webp?v=9872");
 }
 /* sprite content box (alpha bounds at thumbnail scale, cached per src) —
    the staging anchor: noses sit at the line, wheels on the lane base. */
@@ -123,9 +143,11 @@ function buildDom(){
 
 /* ---------- state ------------------------------------------------------ */
 var on=false, raf=0, lastInput=Date.now(), enterAt=0, lastFrame=0, flickT=0, flick=1;
+var lastDt=0.033;
 var stats={frames:0,ms:0,maxMs:0,entered:0,lastEntry:""};
 window.__striplive={isOn:function(){return on;},enter:function(){enter("api");},exit:function(){exitLive();},
-  stats:function(){ return {on:on,frames:stats.frames,avgMs:stats.frames?+(stats.ms/Math.max(1,stats.frames)).toFixed(2):0,maxMs:+stats.maxMs.toFixed(2),entered:stats.entered,lastEntry:stats.lastEntry,venue:VENUE,drop:DROP?DROP.id:null,guest:stats.guest||null}; }};
+  stats:function(){ return {on:on,frames:stats.frames,avgMs:stats.frames?+(stats.ms/Math.max(1,stats.frames)).toFixed(2):0,maxMs:+stats.maxMs.toFixed(2),entered:stats.entered,lastEntry:stats.lastEntry,venue:VENUE,drop:DROP?DROP.id:null,phase:CYC.phase,cycles:CYC.cycles,audio:AU.live,racers:CYC.racers.map(function(r){return r.car.id;})}; },
+  cycle:function(){ return {phase:CYC.phase,t:+CYC.t.toFixed(2),nextIn:+CYC.nextIn.toFixed(1),cycles:CYC.cycles,lastET:CYC.lastET,racers:CYC.racers.map(function(r){ return {id:r.car.id,lane:r.lane,x:+r.x.toFixed(1),mph:+(r.v*2.23694).toFixed(1),launched:r.launched,done:r.done,et:r.et>0?+r.et.toFixed(3):null,eng:!!r.eng}; })}; }};
 
 function introGone(){ var i=document.getElementById("intro");
   return !i||i.style.display==="none"||i.classList.contains("gone"); }
@@ -150,6 +172,7 @@ function enter(how){
   buildDom(); if(!root) return;
   loadScene();
   on=true; stats.entered++; stats.lastEntry=how; enterAt=performance.now(); lastFrame=0;
+  try{ auArm(performance.now()/1000); }catch(e){}   /* v9927: the door click is a gesture — the venue may speak */
   root.classList.add("on"); document.body.classList.add("striplive-on");
   document.body.style.overflow="hidden";
   EXIT_EV.forEach(function(ev){ window.addEventListener(ev,swallow,{capture:true,passive:false}); });
@@ -158,6 +181,8 @@ function enter(how){
 function exitLive(){
   if(!on) return;
   on=false; if(raf) cancelAnimationFrame(raf); raf=0;
+  try{ auExit(); }catch(e){}
+  try{ CYC.racers=[]; CYC.phase="quiet"; CYC.t=0; CYC.greenAt=-1; runCam.init=false; }catch(e){}
   EXIT_EV.forEach(function(ev){ window.removeEventListener(ev,swallow,{capture:true,passive:false}); });
   if(root) root.classList.remove("on");
   if(document.body){ document.body.classList.remove("striplive-on"); document.body.style.overflow=""; }
@@ -203,7 +228,9 @@ function frame(now){
       for(var b=0;b<gp.buttons.length;b++) if(gp.buttons[b]&&gp.buttons[b].pressed){ exitLive(); return; }
       for(var a=0;a<gp.axes.length;a++) if(Math.abs(gp.axes[a])>0.5){ exitLive(); return; } } }catch(e){}
   if(now-lastFrame<FPS_MS) return;
-  lastFrame=now;
+  var dtS=Math.min(0.1,Math.max(0.001,(now-lastFrame)/1000)); lastFrame=now; lastDt=dtS;
+  try{ stepCycle(dtS); }catch(e){}
+  try{ auArm(now/1000); }catch(e){}
   var t0=performance.now(); var built=draw(now/1000); var ms=performance.now()-t0;
   if(!built){ stats.frames++; stats.ms+=ms; if(ms>stats.maxMs) stats.maxMs=ms; } /* backdrop-build frames are one-off paints, not the running cost */
 }
@@ -211,16 +238,8 @@ function drawCover(g,im,x,y,w,h){ /* cover-fit a plate into a band, centre-cropp
   var s=Math.max(w/im.naturalWidth,h/im.naturalHeight), dw=im.naturalWidth*s, dh=im.naturalHeight*s;
   g.drawImage(im,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
 }
-function drawCar(g,key,base,lineX,ppm,gapM,alpha){
-  var im=IMG[key]; if(!ready(im)) return;
-  var box=contentBox(im)||{l:0,r:1,t:0,b:1};
-  var cw=4.6*ppm, dw=cw/Math.max(0.05,(box.r-box.l)), dh=dw*im.naturalHeight/im.naturalWidth;
-  var dx=lineX-gapM*ppm-box.r*dw, dy=base-box.b*dh;
-  g.save(); g.globalAlpha=alpha;
-  g.fillStyle="rgba(0,0,0,.38)"; g.beginPath();
-  g.ellipse(dx+(box.l+box.r)/2*dw,base+2,cw*0.46,Math.max(2,dh*0.05),0,0,6.2832); g.fill();
-  g.drawImage(im,dx,dy,dw,dh); g.restore();
-}
+/* v9927: the flat parked-car draw is retired — cars are drawn only by
+   drawRunCar (SpoolWheels.drawCar, the race view's composed renderer) */
 function bulb(g,x,y,r,rgb,a){
   g.save();
   var gr=g.createRadialGradient(x,y,0,x,y,r*3.1);
@@ -367,29 +386,64 @@ function draw(now){
   var ppmN=(Math.min(W*(land?0.36:0.70),land?560:380))/4.6, ppmF=ppmN*0.93;
   var midBase=(farBase+nearBase)/2, treeTop=midBase-2.55*ppmF, poleW=Math.max(3,0.09*ppmF);
   var stand=IMG.stand, sh=ready(stand)?W*stand.naturalHeight/stand.naturalWidth:0;
-  var L={horizonY:horizonY,wallH:wallH,nearBase:nearBase,farBase:farBase,lineX:lineX,ppmF:ppmF,midBase:midBase,treeTop:treeTop,poleW:poleW,sh:sh};
-  var key=W+"x"+H+"|"+DPR+"|"+plateEpoch()+"|"+VENUE, built=false;
-  if(!backCv||backKey!==key){ paintBackdrop(L); backKey=key; built=true; }
-  g.setTransform(1,0,0,1,0,0); g.drawImage(backCv,0,0);
-  g.setTransform(DPR,0,0,DPR,0,0);
-  /* v9922 FERRIS WHEEL, v9924 RE-LAYERED: the turning group rides the
-     composed anchor (slFerris) — ONE wheel, whole against the sky at
-     every size, its legs + hub standing in the backdrop underneath. It
-     turns at the race scene's 40 s motor pace, gondolas counter-hung
-     level, rim bulbs chasing on the wheel's own angle. REDUCED holds it
-     still, like every Strip Live motion. */
-  if(VENUE==="fair"&&ready(IMG.far)&&ready(IMG.fwheel)&&ready(IMG.fgond)){
-    var _slA=slFerris(L), _slS=_slA.asc;
-    var _slPhi=REDUCED?0:now*0.15708; window.__slFerrisPhi=_slPhi;
-    var _slCols=["255,217,160","255,154,106","122,208,255","255,217,160","255,122,138","255,217,160"];
-    var _slHx=_slA.x, _slHy=_slA.y, _slR=_slA.R, _slWs=345*_slS;
-    g.save(); g.translate(_slHx,_slHy); g.rotate(_slPhi); g.drawImage(IMG.fwheel,-_slWs/2,-_slWs/2,_slWs,_slWs); g.restore();
-    for(var _slGd=0;_slGd<10;_slGd++){ var _slGa=-(_slGd*0.62832+0.31)+_slPhi, _slGx=_slHx+Math.cos(_slGa)*_slR, _slGy=_slHy+Math.sin(_slGa)*_slR+1.15*_slA.ppm;
-      g.drawImage(IMG.fgond,_slGx-12*_slS,_slGy-13*_slS,24*_slS,26*_slS); }
-    for(var _slBb=0;_slBb<28;_slBb++){ var _slBa=-(_slBb*0.22440)+_slPhi, _slBi=0.30+0.70*Math.pow(Math.max(0,Math.cos(_slBb*0.89760-_slPhi*3)),2);
-      bulb(g,_slHx+Math.cos(_slBa)*_slR,_slHy+Math.sin(_slBa)*_slR,Math.max(0.8,3.2*_slS),_slCols[_slBb%6],_slBi*0.85); }
+  var L={horizonY:horizonY,wallH:wallH,nearBase:nearBase,farBase:farBase,lineX:lineX,ppmF:ppmF,ppmN:ppmN,midBase:midBase,treeTop:treeTop,poleW:poleW,sh:sh};
+  L0=L;
+  var built=false;
+  var inRun=(CYC.phase==="run"||CYC.phase==="coast");
+  if(inRun){ built=drawRunWorld(g,now,L,REDUCED); }
+  else{
+    var key=W+"x"+H+"|"+DPR+"|"+plateEpoch()+"|"+VENUE;
+    if(!backCv||backKey!==key){ paintBackdrop(L); backKey=key; built=true; }
+    g.setTransform(1,0,0,1,0,0); g.drawImage(backCv,0,0);
+    g.setTransform(DPR,0,0,DPR,0,0);
+    drawFerrisLayer(g,now,L,REDUCED);
+    drawSkyLife(g,now,L);
+    drawSignLayer(g,now,L,REDUCED);
+    /* a pair in its ground phases — rolling in, settling, on the tree:
+       drawn composed, at the staging scale, on the same lane bases */
+    if(CYC.racers.length===2){ drawRunCar(g,CYC.racers[0],L); drawRunCar(g,CYC.racers[1],L); }
+    drawTreeLayer(g,now,L,REDUCED);
+    drawKLayer(g,now,L,REDUCED,false);
   }
   var gust=gustAt(now), di=diurnal();
+
+
+  /* diurnal wash — the light of the viewer's real hour, laid over the venue */
+  if(di.dawn>0.03){ g.fillStyle="rgba(255,150,60,"+(0.10*di.dawn).toFixed(3)+")"; g.fillRect(0,0,W,H); }
+  if(di.dusk>0.03){ g.fillStyle="rgba(255,110,60,"+(0.08*di.dusk).toFixed(3)+")"; g.fillRect(0,0,W,H); }
+  if(di.day>0.03){ g.fillStyle="rgba(150,180,255,"+(0.05*di.day).toFixed(3)+")"; g.fillRect(0,0,W,H); }
+  if(di.dawn<0.2&&di.day<0.2&&di.dusk<0.2){ g.fillStyle="rgba(8,12,32,0.10)"; g.fillRect(0,0,W,H); }
+  /* a TV vignette — static, gentle, keeps the room calm */
+  var vg=g.createRadialGradient(W/2,H/2,Math.min(W,H)*0.42,W/2,H/2,Math.max(W,H)*0.78);
+  vg.addColorStop(0,"rgba(0,0,0,0)"); vg.addColorStop(1,"rgba(0,0,0,0.20)");
+  g.fillStyle=vg; g.fillRect(0,0,W,H);
+  return built;
+}
+
+
+/* ---------- shared scene layers (both camera modes) ------------------- */
+/* v9922 FERRIS WHEEL, v9924 RE-LAYERED: the turning group — drawn at a
+   composed anchor (slFerris) in the quiet strip, and once per far-tile
+   copy in the running strip, exactly as the race view draws it. It turns
+   at the race scene's 40 s motor pace, gondolas counter-hung level, rim
+   bulbs chasing on the wheel's own angle. REDUCED holds it still. */
+function drawFerrisGroup(g,hx,hy,_slA,now,REDUCED){
+  var _slS=_slA.asc;
+  var _slPhi=REDUCED?0:now*0.15708; window.__slFerrisPhi=_slPhi;
+  var _slCols=["255,217,160","255,154,106","122,208,255","255,217,160","255,122,138","255,217,160"];
+  var _slR=_slA.R, _slWs=345*_slS;
+  g.save(); g.translate(hx,hy); g.rotate(_slPhi); g.drawImage(IMG.fwheel,-_slWs/2,-_slWs/2,_slWs,_slWs); g.restore();
+  for(var _slGd=0;_slGd<10;_slGd++){ var _slGa=-(_slGd*0.62832+0.31)+_slPhi, _slGx=hx+Math.cos(_slGa)*_slR, _slGy=hy+Math.sin(_slGa)*_slR+1.15*_slA.ppm;
+    g.drawImage(IMG.fgond,_slGx-12*_slS,_slGy-13*_slS,24*_slS,26*_slS); }
+  for(var _slBb=0;_slBb<28;_slBb++){ var _slBa=-(_slBb*0.22440)+_slPhi, _slBi=0.30+0.70*Math.pow(Math.max(0,Math.cos(_slBb*0.89760-_slPhi*3)),2);
+    bulb(g,hx+Math.cos(_slBa)*_slR,hy+Math.sin(_slBa)*_slR,Math.max(0.8,3.2*_slS),_slCols[_slBb%6],_slBi*0.85); }
+}
+function drawFerrisLayer(g,now,L,REDUCED){
+  if(VENUE==="fair"&&ready(IMG.far)&&ready(IMG.fwheel)&&ready(IMG.fgond)){
+    var A=slFerris(L); drawFerrisGroup(g,A.x,A.y,A,now,REDUCED); }
+}
+function drawSkyLife(g,now,L){
+  var horizonY=L.horizonY;
   if(VENUE==="city"){
     for(var si=0;si<40;si++){ var sx=(si*97.3)%W, sy=(si*37.7)%Math.max(24,horizonY*0.62);
       g.fillStyle="rgba(235,244,255,"+(0.30+0.55*Math.abs(Math.sin(si*2.7+now*0.7))).toFixed(3)+")";
@@ -400,7 +454,10 @@ function draw(now){
   var bg2=g.createRadialGradient(W*0.5,horizonY,10,W*0.5,horizonY,W*0.55);
   bg2.addColorStop(0,"rgba("+glowC+","+brA.toFixed(3)+")"); bg2.addColorStop(1,"rgba("+glowC+",0)");
   g.fillStyle=bg2; g.fillRect(0,0,W,horizonY);
+}
+function drawSignLayer(g,now,L,REDUCED){
   /* the club's neon spool, on the stand roof, flickering by its own law */
+  var horizonY=L.horizonY, sh=L.sh, stand=IMG.stand;
   var sign=IMG.sign;
   if(ready(sign)&&ready(stand)){ var roofY=horizonY-0.905*sh+0.355*sh;
     /* v9919: drawn from the sprite's ring crop with the pole bottoms ON
@@ -458,53 +515,543 @@ function draw(now){
     g.fillStyle=sg2; g.translate(scx,roofY+2); g.scale(1,0.20); g.translate(-scx,-roofY-2);
     g.beginPath(); g.arc(scx,roofY+2,snr*1.45,0,6.2832); g.fill(); g.restore();
     g.restore(); }
-
-  /* the far lane: a cast guest, rotating on the view clock, crossfaded */
-  var slot=Math.floor(now*1000/ROTATE_MS), cur=guestAt(slot), prv=guestAt(slot-1);
-  stats.guest=cur?cur.id:null;
-  var into=(now*1000)%ROTATE_MS, fadeA=REDUCED?1:Math.min(1,into/FADE_MS);
-  if(prv&&fadeA<1){ load("car-gp",prv.sideArt); drawCar(g,"car-gp",farBase,lineX,ppmF,0.35,1-fadeA); }
-  if(cur){ load("car-g"+(slot%2),cur.sideArt); drawCar(g,"car-g"+(slot%2),farBase,lineX,ppmF,0.35,fadeA);
-    var nxt=guestAt(slot+1); if(nxt) load("car-gn",nxt.sideArt); }
-  /* the near lane: the Daily Drop car, staged all day */
-  if(DROP) drawCar(g,"car-drop",nearBase,lineX,ppmN,0.35,1);
-
-  /* the tree, breathing its idle cycle (8 s programme) — pole is backdrop */
-  var treeX=lineX;
-  var cyc=now%8, br=Math.max(2.2,0.075*ppmF);
-  var a1=cyc>2.0&&cyc<5.3, a2=cyc>2.7&&cyc<5.3, a3=cyc>3.4&&cyc<5.3, grn=cyc>=4.1&&cyc<5.3, redOn=cyc>=6.5;
-  var bx1=treeX-0.11*ppmF, bx2=treeX+0.11*ppmF, by=treeTop+0.24*ppmF, bs=0.30*ppmF;
-  bulb(g,bx1,by,br,"255,240,200",1); bulb(g,bx2,by,br,"255,240,200",1);
-  bulb(g,bx1,by+bs,br,"255,176,32",a1?1:0.12); bulb(g,bx2,by+bs,br,"255,176,32",a1?1:0.12);
-  bulb(g,bx1,by+2*bs,br,"255,176,32",a2?1:0.12); bulb(g,bx2,by+2*bs,br,"255,176,32",a2?1:0.12);
-  bulb(g,bx1,by+3*bs,br,"255,176,32",a3?1:0.12); bulb(g,bx2,by+3*bs,br,"255,176,32",a3?1:0.12);
-  bulb(g,treeX,by+4*bs,br*1.15,"64,255,120",grn?1:0.12);
-  bulb(g,treeX,by+5*bs,br*1.15,"255,64,64",redOn?1:0.12);
+}
+/* the tree's bulbs + pennant at a given line x, from a bulb state —
+   the pole itself is backdrop in the quiet strip and world-locked
+   furniture in the running strip; the bulbs are alive in both */
+function drawTreeAt(g,now,L,tx,ts,REDUCED){
+  var ppmF=L.ppmF, treeTop=L.treeTop, poleW=L.poleW;
+  var br=Math.max(2.2,0.075*ppmF);
+  var bx1=tx-0.11*ppmF, bx2=tx+0.11*ppmF, by=treeTop+0.24*ppmF, bs=0.30*ppmF;
+  bulb(g,bx1,by,br,"255,240,200",ts.stage?1:0.12); bulb(g,bx2,by,br,"255,240,200",ts.stage?1:0.12);
+  bulb(g,bx1,by+bs,br,"255,176,32",ts.a1?1:0.12); bulb(g,bx2,by+bs,br,"255,176,32",ts.a1?1:0.12);
+  bulb(g,bx1,by+2*bs,br,"255,176,32",ts.a2?1:0.12); bulb(g,bx2,by+2*bs,br,"255,176,32",ts.a2?1:0.12);
+  bulb(g,bx1,by+3*bs,br,"255,176,32",ts.a3?1:0.12); bulb(g,bx2,by+3*bs,br,"255,176,32",ts.a3?1:0.12);
+  bulb(g,tx,by+4*bs,br*1.15,"64,255,120",ts.grn?1:0.12);
+  bulb(g,tx,by+5*bs,br*1.15,"255,64,64",ts.red?1:0.12);
   /* a pennant on the tree, moving with the venue's wind (gust factor) */
+  var gust=gustAt(now);
   var fw=0.34*ppmF, fh2=0.13*ppmF, wave=REDUCED?0:Math.sin(now*6.0)*(0.10+0.30*gust)*fh2;
   g.fillStyle="#ff1e8a"; g.beginPath();
-  g.moveTo(treeX+poleW/2,treeTop+2); g.quadraticCurveTo(treeX+poleW/2+fw*0.55,treeTop+2+wave,treeX+poleW/2+fw,treeTop+2+wave*1.4);
-  g.quadraticCurveTo(treeX+poleW/2+fw*0.55,treeTop+2+fh2*0.6,treeX+poleW/2,treeTop+fh2); g.closePath(); g.fill();
-
-  /* K at her post, between the lanes at the tree — her at-rest poses ride
-     the same unstaged clock her staging stare does (idle, then the stare) */
-  var unstagedS=(performance.now()-enterAt)/1000, pose=unstagedS>25?"stare":"idle";
+  g.moveTo(tx+poleW/2,treeTop+2); g.quadraticCurveTo(tx+poleW/2+fw*0.55,treeTop+2+wave,tx+poleW/2+fw,treeTop+2+wave*1.4);
+  g.quadraticCurveTo(tx+poleW/2+fw*0.55,treeTop+2+fh2*0.6,tx+poleW/2,treeTop+fh2); g.closePath(); g.fill();
+}
+function idleTreeState(now){
+  var cyc=now%8;
+  return { stage:true, a1:cyc>2.0&&cyc<5.3, a2:cyc>2.7&&cyc<5.3, a3:cyc>3.4&&cyc<5.3,
+           grn:cyc>=4.1&&cyc<5.3, red:cyc>=6.5 };
+}
+function drawTreeLayer(g,now,L,REDUCED){
+  var ts=treeState()||idleTreeState(now);
+  drawTreeAt(g,now,L,L.lineX,ts,REDUCED);
+}
+/* K at her post — soul.js's beat map drives her through a pair's whole
+   visit; at rest she rides the same unstaged-time stare the race
+   staging uses. Her post is a world position (POST_X): the line in the
+   quiet strip, worldX(POST_X) in the running strip. */
+function drawKLayer(g,now,L,REDUCED,inRun){
+  var pose=kPose();
+  if(!pose){ var unstagedS=(performance.now()-enterAt)/1000; pose=unstagedS>25?"stare":"idle"; }
   var kim=IMG["k-"+pose], reg=K_REG[pose];
-  if(ready(kim)&&reg){ var kh=K_H*ppmF, sc=kh/reg.span, dw=reg.w*sc, dh=reg.h*sc;
-    var kx=treeX-0.55*ppmF-reg.cx*sc, feetY=midBase+kh*0.05, dy=feetY-reg.feetY*sc;
-    g.fillStyle="rgba(0,0,0,.35)"; g.beginPath(); g.ellipse(treeX-0.55*ppmF,feetY+1,Math.max(3,kh*0.16),Math.max(1.2,kh*0.018),0,0,6.2832); g.fill();
+  if(!ready(kim)){ load("k-"+pose,"art/crew-crowd/k-pose-"+pose+".webp?v=9872"); kim=IMG["k-"+pose]; }
+  if(ready(kim)&&reg){ var kh=K_H*L.ppmF, sc=kh/reg.span, dw=reg.w*sc, dh=reg.h*sc;
+    var centreX=inRun?worldX(POST_X):(L.lineX+POST_X*L.ppmF);
+    var kx=centreX-reg.cx*sc, feetY=L.midBase+kh*0.05, dy=feetY-reg.feetY*sc;
+    g.fillStyle="rgba(0,0,0,.35)"; g.beginPath(); g.ellipse(centreX,feetY+1,Math.max(3,kh*0.16),Math.max(1.2,kh*0.018),0,0,6.2832); g.fill();
     g.drawImage(kim,kx,dy,dw,dh); }
-
-  /* diurnal wash — the light of the viewer's real hour, laid over the venue */
-  if(di.dawn>0.03){ g.fillStyle="rgba(255,150,60,"+(0.10*di.dawn).toFixed(3)+")"; g.fillRect(0,0,W,H); }
-  if(di.dusk>0.03){ g.fillStyle="rgba(255,110,60,"+(0.08*di.dusk).toFixed(3)+")"; g.fillRect(0,0,W,H); }
-  if(di.day>0.03){ g.fillStyle="rgba(150,180,255,"+(0.05*di.day).toFixed(3)+")"; g.fillRect(0,0,W,H); }
-  if(di.dawn<0.2&&di.day<0.2&&di.dusk<0.2){ g.fillStyle="rgba(8,12,32,0.10)"; g.fillRect(0,0,W,H); }
-  /* a TV vignette — static, gentle, keeps the room calm */
-  var vg=g.createRadialGradient(W/2,H/2,Math.min(W,H)*0.42,W/2,H/2,Math.max(W,H)*0.78);
-  vg.addColorStop(0,"rgba(0,0,0,0)"); vg.addColorStop(1,"rgba(0,0,0,0.20)");
-  g.fillStyle=vg; g.fillRect(0,0,W,H);
+}
+/* ---------- the running strip (run + coast phases) --------------------
+   The same plates, scrolled: sky blit, far row at 0.6 parallax with the
+   ferris legs riding their tile copies, near row at 1.3, stand + wall +
+   grade screen-fixed, asphalt at the world rate, light overlay over it.
+   The tree, K, the line and the stripe are world-locked; the cars run
+   through all of it and out. */
+function drawRunWorld(g,now,L,REDUCED){
+  var built=false;
+  runCam(lastDt);
+  var key=W+"x"+H+"|"+DPR+"|"+plateEpoch()+"|"+VENUE+"|run";
+  if(!runCv1||runKey!==key){ paintRunBackdrops(L); runKey=key; built=true; }
+  g.setTransform(1,0,0,1,0,0); g.drawImage(runCv1,0,0);
+  g.setTransform(DPR,0,0,DPR,0,0);
+  var horizonY=L.horizonY, scroll=runCam.scrollM*runCam.sep;
+  var far=IMG.far, fh=horizonY*0.80, sF=fh/1067, A=null;
+  if(VENUE==="fair") A=slFerris(L);
+  if(ready(far)){ var fw=fh*far.naturalWidth/far.naturalHeight;
+    var off=-((scroll*0.6)%fw); if(off>0)off-=fw;
+    for(var fx=off;fx<W;fx+=fw){ g.drawImage(far,fx,horizonY-fh,fw,fh);
+      if(A&&ready(IMG.flegs)) g.drawImage(IMG.flegs,fx+682.67*sF-95.675*A.asc,A.y-17.29*A.asc,191*A.asc,514*A.asc); } }
+  var near=IMG.near;
+  if(ready(near)){ var nh=horizonY*0.94, nw=nh*near.naturalWidth/near.naturalHeight;
+    var noff=-((scroll*1.3)%nw); if(noff>0)noff-=nw;
+    for(var nx=noff;nx<W;nx+=nw) g.drawImage(near,nx,horizonY-nh+2,nw,nh); }
+  g.setTransform(1,0,0,1,0,0); g.drawImage(runCv2,0,0);
+  g.setTransform(DPR,0,0,DPR,0,0);
+  var asph=IMG.asph, VG=VGOF();
+  if(ready(asph)){ var ah=H-(horizonY+L.wallH), aw=ah*asph.naturalWidth/asph.naturalHeight;
+    var aoff=-((scroll)%aw); if(aoff>0)aoff-=aw;
+    g.save(); g.globalAlpha=VG.t;
+    for(var ax=aoff;ax<W;ax+=aw) g.drawImage(asph,ax,horizonY+L.wallH,aw,ah);
+    g.restore(); }
+  g.setTransform(1,0,0,1,0,0); g.drawImage(runCv3,0,0);
+  g.setTransform(DPR,0,0,DPR,0,0);
+  if(A&&ready(far)&&ready(IMG.fwheel)&&ready(IMG.fgond)){
+    var fw2=fh*far.naturalWidth/far.naturalHeight;
+    var off2=-((scroll*0.6)%fw2); if(off2>0)off2-=fw2;
+    for(var fx2=off2;fx2<W;fx2+=fw2) drawFerrisGroup(g,fx2+682.67*sF,A.y,A,now,REDUCED); }
+  drawSkyLife(g,now,L);
+  drawSignLayer(g,now,L,REDUCED);
+  /* world-locked furniture: tree pole + line at worldX(0), the finish
+     stripe at the quarter, distance cones along the lane divider */
+  var tx=worldX(0);
+  g.fillStyle="#0b0e14"; g.fillRect(tx-L.poleW/2,L.treeTop,L.poleW,L.midBase-L.treeTop+4);
+  g.fillStyle="#11141d"; g.fillRect(tx-0.30*L.ppmF,L.treeTop,0.60*L.ppmF,0.10*L.ppmF);
+  g.fillStyle="rgba(255,255,255,.10)"; g.fillRect(tx-1,horizonY+L.wallH,2,H-horizonY-L.wallH);
+  var finX=worldX(DIST_M);
+  if(finX>-80&&finX<W+80){ var cw2=Math.max(6,runCam.sep*1.1);
+    for(var fy=horizonY+L.wallH, row=0;fy<H;fy+=cw2,row++)
+      for(var fxx=0;fxx<2;fxx++){ if((row+fxx)%2===0){ g.fillStyle="rgba(240,244,248,.45)"; g.fillRect(finX+fxx*cw2,fy,cw2,Math.min(cw2,H-fy)); } } }
+  g.fillStyle="rgba(255,120,40,.85)";
+  for(var cm=30.48;cm<DIST_M;cm+=30.48){ var cxp=worldX(cm); if(cxp<-20||cxp>W+20) continue;
+    g.beginPath(); g.moveTo(cxp,L.midBase-7); g.lineTo(cxp+4,L.midBase); g.lineTo(cxp-4,L.midBase); g.closePath(); g.fill(); }
+  drawKLayer(g,now,L,REDUCED,true);
+  if(CYC.racers.length===2){ drawRunCar(g,CYC.racers[0],L); drawRunCar(g,CYC.racers[1],L); }
+  drawTreeAt(g,now,L,tx,treeState()||{stage:true},REDUCED);
   return built;
+}
+/* ================= v9927: THE CYCLE — no parked cars, ever ==============
+   The strip runs exhibition pairs on the game's own machinery: each racer
+   is stepped with physics.js's accelAt + driveStep (the same calls
+   stepRacer makes), gears from gearAt, tire state from tireState, and the
+   cars are drawn by SpoolWheels.drawCar with the race view's own state
+   feed. A pair rolls in from the return road, stages at the tree, launches
+   on the lights, runs the full quarter, coasts out, and the strip returns
+   to empty. Between pairs the strip just lives. REDUCED: no cycles at
+   all — the empty living strip only. */
+var DIST_M=402.336;                              /* the quarter, in metres */
+var CYC={ phase:"quiet", t:0, nextIn:5, racers:[], greenAt:-1, anchorX:0, cycles:0, lastET:{} };
+var rngS=(Date.now()%2147483646)+1;
+function rng(){ rngS=(rngS*16807)%2147483647; return (rngS-1)/2147483646; }
+function pickPair(){
+  if(POOL.length<2) return null;
+  var near=null, far=null, guard=0;
+  /* the Daily Drop car runs the near lane about half the time — it is
+     still today's drop, it just never sits parked any more */
+  if(DROP&&rng()<0.5) near=DROP;
+  while(!near&&guard++<40){ var c=POOL[Math.floor(rng()*POOL.length)]; if(c) near=c; }
+  guard=0;
+  while(!far&&guard++<60){ var d=POOL[Math.floor(rng()*POOL.length)]; if(d&&near&&d.id!==near.id) far=d; }
+  if(!near||!far) return null;
+  return [far,near];                             /* [far lane, near lane] */
+}
+function mkRacer(car,lane,seed){
+  var P=window.__spoolPhys; if(!P||!car) return null;
+  var prof=P.machineProfile?P.machineProfile(car):P.profile(car);
+  var cap=(car.top||150)*0.44704;
+  var A0=P.solveA0(car.zero,car.top,prof);
+  var n=(prof&&prof.gears)||6;
+  var ceil=P.gearCeilings(P.quarterTrap(car.zero,car.top,car),car.top,n);
+  var drv=null;
+  try{ drv=P.driveNew(car,{gears:n,ceilMph:ceil,capMs:cap,tauC:Math.max(0.3,Math.min(1.4,((prof&&prof.launchTau)||0.3)*2))}); }catch(e){}
+  load("car-cy"+lane,car.sideArt);
+  return { car:car, lane:lane, prof:prof, cap:cap, A0:A0, gears:n, drv:drv,
+    skill:0.965+rng()*0.06, react:0.09+rng()*0.24, seed:seed,
+    x:-52-lane*7, v:0, launched:false, done:false, et:-1, tL:0, gear:0,
+    tire:null, a:0, shiftT:-9, shiftDrop:0, lastGear:0, tach:0.08, alpha:1 };
+}
+function startCycle(){
+  var pair=pickPair(); if(!pair){ CYC.nextIn=20; return; }
+  CYC.racers=[mkRacer(pair[0],0,rng()*10),mkRacer(pair[1],1,rng()*10)];
+  if(!CYC.racers[0]||!CYC.racers[1]){ CYC.racers=[]; CYC.nextIn=20; return; }
+  CYC.phase="rollin"; CYC.t=0; CYC.greenAt=-1;
+  engStartFor(CYC.racers[0]); engStartFor(CYC.racers[1]);
+}
+function endCycle(){
+  CYC.racers.forEach(function(r){ engStopFor(r); });
+  CYC.racers=[]; CYC.phase="quiet"; CYC.t=0; CYC.greenAt=-1;
+  CYC.nextIn=PIN?(4+rng()*3):(36+rng()*24);      /* a pair every ~60-90 s */
+  CYC.cycles++;
+}
+function stepRacerSL(r,dt){
+  var P=window.__spoolPhys; if(!P) return;
+  /* substep at the sim's own 240 Hz, exactly like the race integrator */
+  var steps=Math.max(1,Math.ceil(dt/(1/240))), h=dt/steps;
+  for(var i=0;i<steps;i++){
+    if(r.launched&&!r.done){
+      /* under power until the stripe, in EVERY phase — the coast phase
+         changes the camera, not the race: a trailer still finishes */
+      r.tL+=h;
+      var gear=P.gearAt(r.v,r.cap,r.prof);
+      var tire=P.tireState(r.car,r.prof,r.v,r.A0/(1+r.v/((r.prof&&r.prof.vk)||26)),0.74);
+      var a=P.accelAt(r.A0,r.v,r.prof,r.cap,{tL:r.tL,gear:gear,gears:r.gears,car:r.car,heat01:0.74});
+      r.a=a; r.gear=gear; r.tire=tire;
+      r.v+=a*r.skill*h; if(r.v>r.cap) r.v=r.cap; if(r.v<0) r.v=0;
+      r.x+=r.v*h;
+      if(r.drv){ try{ P.driveStep(r.drv,{v:r.v,tL:r.tL,t:CYC.tAbs,gear:gear,tire:tire,demand01:Math.max(0,Math.min(1.2,a/Math.max(1,r.A0)))},h); }catch(e){} }
+      if(r.x>=DIST_M){ r.done=true; r.et=r.tL; CYC.lastET[r.car.id]=+r.et.toFixed(3); }
+    } else if(!r.launched){
+      /* staged at the beam: the drivetrain idles, the tire sits loaded */
+      r.tire=P.tireState(r.car,r.prof,0,r.A0,0.74);
+      if(r.drv){ try{ P.driveStep(r.drv,{v:0,tL:0,t:CYC.tAbs,gear:0,tire:r.tire,demand01:0.12},h); }catch(e){} }
+    } else {
+      /* done (stripe crossed, ET banked): coasting out on brakes + drag */
+      var a2=-(2.6+r.v*0.022); r.a=a2; r.v=Math.max(0,r.v+a2*h); r.x+=r.v*h;
+      r.gear=P.gearAt(r.v,r.cap,r.prof);
+      r.tire=P.tireState(r.car,r.prof,r.v,0,0.74);
+      if(r.drv){ try{ P.driveStep(r.drv,{v:r.v,tL:r.tL,t:CYC.tAbs,gear:r.gear,tire:r.tire,demand01:0},h); }catch(e){} }
+    }
+  }
+  /* tach truth: the drivetrain state's own needle when it runs */
+  var nt=(r.drv&&typeof r.drv.tach==="number")?r.drv.tach:null;
+  if(nt!==null) r.tach=nt;
+  if(r.gear!==r.lastGear){ if(r.launched){ r.shiftT=CYC.tAbs; r.shiftDrop=0.35; } r.lastGear=r.gear; }
+}
+function stepCycle(dt){
+  CYC.tAbs=(CYC.tAbs||0)+dt; CYC.t+=dt;
+  var RED=document.body&&document.body.classList.contains("reduced-motion");
+  if(RED){ if(CYC.phase!=="quiet") endCycle(); return; }
+  if(CYC.phase==="quiet"){
+    if(CYC.t>=CYC.nextIn) startCycle();
+    return;
+  }
+  var R=CYC.racers; if(R.length<2){ endCycle(); return; }
+  if(CYC.phase==="rollin"){
+    var allIn=true;
+    R.forEach(function(r){
+      if(r.x<0){
+        allIn=false;
+        var dist=-r.x, tgt=Math.min(10,Math.max(0.9,dist*1.05));
+        var dv=tgt-r.v, mx=5.5*dt;
+        r.v+=Math.max(-mx,Math.min(mx,dv)); r.x+=r.v*dt;
+        if(r.x>-0.9) r.x=Math.min(0,r.x);        /* creep the last metre */
+        if(r.x>=0||dist<0.03){ r.x=0; r.v=0; }
+        r.tire=window.__spoolPhys?window.__spoolPhys.tireState(r.car,r.prof,r.v,r.A0/(1+r.v/26),0.74):null;
+        if(r.drv){ try{ window.__spoolPhys.driveStep(r.drv,{v:r.v,tL:0,t:CYC.tAbs,gear:window.__spoolPhys.gearAt(r.v,r.cap,r.prof),tire:r.tire,demand01:0.25},dt); }catch(e){} }
+        r.tach=0.10+Math.min(0.2,r.v*0.03);
+      }
+    });
+    if(allIn||CYC.t>12){ R.forEach(function(r){ r.x=0; r.v=0; }); CYC.phase="settle"; CYC.t=0; }
+  }
+  else if(CYC.phase==="settle"){ if(CYC.t>1.25){ CYC.phase="tree"; CYC.t=0; } }
+  else if(CYC.phase==="tree"){
+    if(CYC.t>=1.9){
+      CYC.greenAt=CYC.tAbs; CYC.phase="run"; CYC.t=0;
+      try{ auSwell(); }catch(e){}
+    }
+  }
+  else if(CYC.phase==="run"){
+    var doneBefore=(R[0].done?1:0)+(R[1].done?1:0);
+    R.forEach(function(r){
+      if(!r.launched&&CYC.tAbs-CYC.greenAt>=r.react){ r.launched=true; r.tL=0; }
+      stepRacerSL(r,dt);
+    });
+    var doneNow=(R[0].done?1:0)+(R[1].done?1:0);
+    if(doneNow>doneBefore){ try{ auSwell(); }catch(e){} }   /* the stripe gets its roar */
+    var lead=Math.max(R[0].x,R[1].x);
+    if((R[0].done&&R[1].done)||lead>DIST_M+80||CYC.t>40){ CYC.phase="coast"; CYC.t=0; }
+  }
+  else if(CYC.phase==="coast"){
+    R.forEach(function(r){ stepRacerSL(r,dt); });
+    var lead2=Math.max(R[0].x,R[1].x);
+    if(lead2>DIST_M+230||(R[0].done&&R[1].done&&CYC.t>3.2)||CYC.t>11){ CYC.phase="clear"; CYC.t=0; }
+  }
+  else if(CYC.phase==="clear"){
+    /* the pair is off-frame rolling out, but the machinery still steps:
+       a trailer crosses the stripe and banks its ET during clear */
+    R.forEach(function(r){ stepRacerSL(r,dt); });
+    if(CYC.t>1.4) endCycle();
+  }
+  /* engine voices follow the machinery, every phase */
+  R.forEach(function(r){ engFollow(r,dt); });
+}
+/* tree programme by phase — the idle 8 s breathing lives in draw() for
+   the quiet strip; once a pair is in, the tree works for real */
+function treeState(){
+  if(CYC.phase==="rollin") return {stage:CYC.racers.length&&CYC.racers[0].x>=-0.01&&CYC.racers[1].x>=-0.01};
+  if(CYC.phase==="settle") return {stage:true};
+  if(CYC.phase==="tree"){ var t=CYC.t;
+    return {stage:true, a1:t>=0.4, a2:t>=0.9, a3:t>=1.4, grn:false}; }
+  if(CYC.phase==="run"||CYC.phase==="coast") return {stage:true, a1:true, a2:true, a3:true, grn:true};
+  return null;
+}
+function kPose(){
+  if(CYC.phase==="rollin") return "stare";
+  if(CYC.phase==="settle") return "ready";
+  if(CYC.phase==="tree") return "wave";
+  if(CYC.phase==="run"){ var ga=CYC.tAbs-CYC.greenAt;
+    if(ga<0.55) return "green"; if(ga<2.1) return "flourish"; return "idle"; }
+  return null;                                   /* quiet/coast: at-rest law */
+}
+
+/* ================= the run camera + composed car draw ==================
+   The camera is drawScene's own law: fov opens with the leader's speed,
+   the anchor springs (4.5/s) toward the line, world points map through
+   the leader. Lane bases and car sizes never change — only the world's
+   scale does, exactly as the race view reframes at green. */
+function runCam(dt){
+  var R=CYC.racers, lead=R.length?Math.max(R[0].x,R[1].x,0):0;
+  var leadCar=R.length?(R[0].x>=R[1].x?R[0]:R[1]):null;
+  var mph=leadCar?leadCar.v*2.23694:0;
+  var fov=86+Math.min(40,mph*0.25);
+  var sep=W/fov;
+  if(!runCam.init){ runCam.anchor=L0.lineX; runCam.init=true; }
+  var target=L0.lineX;
+  if(CYC.phase==="coast") target=L0.lineX+Math.min(W*0.5,Math.max(0,(lead-DIST_M))*sep*0.30);
+  runCam.anchor+=(target-runCam.anchor)*(1-Math.exp(-dt*4.5));
+  runCam.sep=sep; runCam.lead=lead;
+  runCam.scrollM=lead-(runCam.anchor-L0.lineX)/sep;
+  return runCam;
+}
+function worldX(wx){ return runCam.anchor+(wx-runCam.lead)*runCam.sep; }
+var L0=null;                                     /* last frame's layout */
+function frontCxFrac(car){
+  var D=window.SpoolWheels&&window.SpoolWheels.DATA&&window.SpoolWheels.DATA[car.id];
+  if(!D||!D.w||!D.w.length) return -1;
+  var mx=-1; for(var i=0;i<D.w.length;i++){ if(typeof D.w[i][0]==="number"&&D.w[i][0]>mx) mx=D.w[i][0]; }
+  return mx;                                     /* sprite fraction of the front tire centre */
+}
+function drawRunCar(g,r,L){
+  var car=r.car, im=IMG["car-cy"+r.lane];
+  if(!ready(im)) { if(car.sideArt) load("car-cy"+r.lane,car.sideArt); return; }
+  var box=contentBox(im); if(!box) return;
+  var iw=im.naturalWidth, ih=im.naturalHeight;
+  var ppm=r.lane?L.ppmN:L.ppmF, base=r.lane?L.nearBase:L.farBase;
+  var disp=1; try{ disp=window.__spoolPhys.scaleOf(car).disp||1; }catch(e){}
+  var cw=4.6*ppm*disp*(r.lane?1:0.93), ch=cw*((box.b-box.t)*ih)/Math.max(1,(box.r-box.l)*iw);
+  var inRun=(CYC.phase==="run"||CYC.phase==="coast");
+  /* the physics point is the FRONT TIRE at the beam (the race's own
+     timing): the nose sits (box.r - fc) of the sprite ahead of it */
+  var fc=frontCxFrac(car);
+  var behind=(fc>=0)?((box.r-fc)/Math.max(0.05,(box.r-box.l)))*cw:(cw*0.5);
+  var noseX=inRun?(worldX(r.x)+behind):(L.lineX+r.x*ppm+behind);
+  var cx=noseX-cw/2;
+  var mph=r.v*2.23694;
+  var st={ mph:mph, burnout:false, tire:r.tire,
+    slip:(r.launched&&(CYC.tAbs-CYC.greenAt-r.react)<1.1)?Math.max(0,1-((CYC.tAbs-CYC.greenAt-r.react)/1.1)):0,
+    nitro:false, dt:Math.min(0.05,lastDt||0.033), mirror:false, lane:r.lane?"you":"riv",
+    reduced:document.body.classList.contains("reduced-motion"),
+    brake:CYC.phase==="coast", launchAge:r.launched?(CYC.tAbs-CYC.greenAt-r.react):9,
+    shiftAge:Math.max(0,CYC.tAbs-r.shiftT), shiftPerfect:false, shiftGood:false,
+    rpmPct:Math.max(0,Math.min(1,r.tach)), throttle:r.tire?Math.max(0,Math.min(1,r.tire.ratio)):0.3,
+    heat01:0.74, nosFlow:0, shiftSeverity:0, accel:r.a,
+    wheelie:r.prof?r.prof.wheelie:1, cls:window.__spoolPhys.clsOf(car), shiftDrop:(CYC.tAbs-r.shiftT<0.34)?r.shiftDrop:0,
+    dmg:0, noseDir:1 };
+  g.save();
+  g.fillStyle="rgba(5,6,8,.55)"; g.beginPath();
+  g.ellipse(cx,base+3,cw*0.44,Math.max(2,ch*0.05),0,0,6.2832); g.fill();
+  g.translate(cx,base);
+  var composed=false;
+  if(window.SpoolWheels&&window.SpoolWheels.drawCar){
+    try{ composed=window.SpoolWheels.drawCar(g,car,cw,ch,[box.l,box.t,box.r,box.b],st,iw,ih,im); }catch(e){ composed=false; }
+  }
+  if(!composed){ g.drawImage(im,box.l*iw,box.t*ih,(box.r-box.l)*iw,(box.b-box.t)*ih,-cw/2,-ch,cw,ch); }
+  g.restore();
+}
+
+/* ================= mode B backdrops (the running strip) ================
+   The same plates, split for scroll: sky blit, far row at 0.6 parallax,
+   near row at 1.3, stand + wall + grade screen-fixed, asphalt + light
+   overlay scrolling at the world rate. Painted once per size/venue —
+   the frame-cost law holds in both modes. */
+var runCv1=null, runCv2=null, runCv3=null, runKey="";
+function paintRunBackdrops(L){
+  var VG=VGOF();
+  function mk(){ var c=document.createElement("canvas"); c.width=cv.width; c.height=cv.height; return c; }
+  runCv1=mk(); runCv2=mk(); runCv3=mk();
+  var horizonY=L.horizonY, wallH=L.wallH;
+  var g1=runCv1.getContext("2d"); g1.setTransform(DPR,0,0,DPR,0,0);
+  var sky=IMG.sky;
+  if(ready(sky)) drawCover(g1,sky,0,0,W,horizonY+2);
+  else { var sg=g1.createLinearGradient(0,0,0,horizonY); sg.addColorStop(0,"#01030a"); sg.addColorStop(.55,"#071426"); sg.addColorStop(1,"#1a2c4c"); g1.fillStyle=sg; g1.fillRect(0,0,W,horizonY+2); }
+  if(VENUE==="city"&&ready(IMG.moon)){ var mz=Math.max(20,H*0.075); g1.drawImage(IMG.moon,W*0.82-mz/2,H*0.09-mz/2,mz,mz); }
+  var g2=runCv2.getContext("2d"); g2.setTransform(DPR,0,0,DPR,0,0);
+  var stand=IMG.stand;
+  if(ready(stand)) g2.drawImage(stand,0,horizonY-0.905*L.sh,W,L.sh);
+  else { g2.fillStyle="#0a0e1a"; g2.fillRect(0,horizonY-H*0.16,W,H*0.16); }
+  var wall=IMG.wall;
+  if(ready(wall)) drawCover(g2,wall,0,horizonY,W,wallH);
+  else { g2.fillStyle="#232833"; g2.fillRect(0,horizonY,W,wallH); }
+  var ag=g2.createLinearGradient(0,horizonY+wallH,0,H);
+  ag.addColorStop(0,VG.a[0]); ag.addColorStop(.45,VG.a[1]); ag.addColorStop(1,VG.a[2]);
+  g2.fillStyle=ag; g2.fillRect(0,horizonY+wallH,W,H-horizonY-wallH);
+  if(VG.w>0){ var wg=g2.createLinearGradient(0,horizonY+wallH,0,horizonY+wallH+(H-horizonY-wallH)*0.45);
+    wg.addColorStop(0,"rgba(255,150,60,"+VG.w+")"); wg.addColorStop(1,"rgba(255,150,60,0)");
+    g2.fillStyle=wg; g2.fillRect(0,horizonY+wallH,W,(H-horizonY-wallH)*0.45); }
+  var g3=runCv3.getContext("2d"); g3.setTransform(DPR,0,0,DPR,0,0);
+  g3.save(); g3.globalCompositeOperation="lighter";
+  function poolC3(px,py,prx,pry,rgb,pa){ var pg=g3.createRadialGradient(px,py,0,px,py,prx);
+    pg.addColorStop(0,"rgba("+rgb+","+pa.toFixed(3)+")"); pg.addColorStop(1,"rgba("+rgb+",0)");
+    g3.fillStyle=pg; g3.save(); g3.translate(px,py); g3.scale(1,pry/prx); g3.translate(-px,-py);
+    g3.beginPath(); g3.arc(px,py,prx,0,6.2832); g3.fill(); g3.restore(); }
+  poolC3(W*0.5,(L.farBase+L.nearBase)/2,W*0.62,(L.nearBase-L.farBase)*0.9,"255,196,120",VG.p*0.55);
+  poolC3(L.lineX,L.farBase,W*0.30,(L.nearBase-L.farBase)*0.62,"255,196,120",VG.p);
+  poolC3(L.lineX,L.nearBase,W*0.36,(L.nearBase-L.farBase)*0.8,"255,196,120",VG.p);
+  var roofY2=horizonY-0.55*L.sh, Hd2=Math.min(W*0.185,roofY2-2,H*0.34), Wd2=Hd2*0.636;
+  var signX=Math.min(W*0.86-Wd2/2,W-Wd2-8)+Wd2/2;
+  poolC3(signX,(L.farBase+L.nearBase)/2,W*0.34,(L.nearBase-L.farBase)*1.05,"255,0,149",VG.n[0]);
+  poolC3(signX,L.farBase+6,W*0.17,(L.nearBase-L.farBase)*0.5,"255,24,252",VG.n[0]*0.8);
+  poolC3(W*0.15,(L.farBase+L.nearBase)/2,W*0.30,(L.nearBase-L.farBase)*0.9,"82,170,255",VG.n[1]);
+  poolC3(signX,roofY2+3,Wd2*1.02,Hd2*0.15,"255,0,149",0.20);
+  poolC3(signX,roofY2+2,Wd2*0.52,Hd2*0.085,"255,24,252",0.16);
+  var sd=9921; function srnd(){ sd=(sd*16807)%2147483647; return sd/2147483647; }
+  for(var si2=0;si2<12;si2++){ var sty=horizonY+wallH+srnd()*(H-horizonY-wallH)*0.8, stx=srnd()*W*0.45, stl=W*(0.22+srnd()*0.4), pk2=srnd()<0.58;
+    var sgr=g3.createLinearGradient(stx,0,stx+stl,0), rgb2=pk2?"255,0,149":"82,170,255", sal=(pk2?VG.n[0]:VG.n[1])*(0.30+srnd()*0.45);
+    sgr.addColorStop(0,"rgba("+rgb2+",0)"); sgr.addColorStop(.5,"rgba("+rgb2+","+sal.toFixed(3)+")"); sgr.addColorStop(1,"rgba("+rgb2+",0)");
+    g3.fillStyle=sgr; g3.fillRect(stx,sty,stl,1.4+srnd()*2.6); }
+  g3.restore();
+  var rg2=g3.createLinearGradient(0,0,W,0);
+  rg2.addColorStop(0,"rgba(255,0,149,"+(VG.n[0]*1.9).toFixed(3)+")");
+  rg2.addColorStop(.5,"rgba(255,24,252,"+(VG.n[0]*0.9).toFixed(3)+")");
+  rg2.addColorStop(1,"rgba(82,170,255,"+(VG.n[1]*1.9).toFixed(3)+")");
+  g3.fillStyle=rg2; g3.fillRect(0,horizonY+wallH,W,2);
+  g3.fillStyle="rgba(0,0,0,.30)"; g3.fillRect(0,L.farBase-H*0.012,W,H*0.012); g3.fillRect(0,L.nearBase-H*0.016,W,H*0.016);
+}
+function VGOF(){ return {desert:{a:["#4b3644","#33252f","#1d151e"],t:.34,w:.18,p:.13,n:[.11,.06]},
+  fair:{a:["#2c2129","#1b141f","#0e0a11"],t:.30,w:.10,p:.10,n:[.13,.08]},
+  city:{a:["#1a2130","#101623","#070a12"],t:.30,w:0,p:.08,n:[.19,.15]}}[VENUE]||{a:["#1a2130","#101623","#070a12"],t:.30,w:0,p:.08,n:[.19,.15]}; }
+
+/* ================= v9927 SOUND — the venue, audible ====================
+   Strip Live shipped silent by design; the owner's Dec 24 rebuild verdict
+   supersedes that. The ambience is not rebuilt here — it is the game's
+   OWN, reached through its public surface: __spoolRaceAudio.unlock()
+   runs the internal actx(), which starts the Spool City bed (v9904),
+   whose heartbeat runs Asset Life's assetAudioPulse (wind / crowd
+   murmur / sign hum / ferris hum + venue one-shots) on the shared race
+   context. The STRIP LIVE door click unlocks it like every game button;
+   an idle entry after earlier play finds it running; a cold idle entry
+   leaves it suspended under the browser's autoplay law, and any touch
+   exits Strip Live anyway. Mute is the game's own switch, read through
+   __spoolRaceAudio.state() (localStorage spoolclub_muted as fallback).
+   What this module adds is the one thing the beds don't have: the pair's
+   engines — one voice per racer in engInit's architecture (oscillator
+   stack + drive curve + exhaust noise), firing frequency from the car's
+   real tach (the drivetrain state's own needle), archetype flags from
+   engArchetype's own ladder (mirrored below — the originals are private
+   to the race's IIFE), on a context of this module's own (the pattern
+   crowdRoar already uses), panned by screen position, gained by lane
+   plane. On exit only these voices stop; the beds belong to the game
+   and persist exactly as they do across a race. */
+var AU={ ctx:null, live:false, armT:0 };
+function raceState(){ try{ return window.__spoolRaceAudio?window.__spoolRaceAudio.state():null; }catch(e){ return null; } }
+function auMuted(){ var st=raceState(); if(st) return !!st.muted;
+  try{ return !!JSON.parse(localStorage.getItem("spoolclub_muted")||"false"); }catch(e){ return false; } }
+function auArm(now){
+  if(now-AU.armT>1.5){ AU.armT=now;
+    if(!auMuted()){ try{ if(window.__spoolRaceAudio) window.__spoolRaceAudio.unlock(); }catch(e){}
+      try{ if(window.__spoolUnlockAudio) window.__spoolUnlockAudio(); }catch(e){} }
+    if(!AU.ctx){ try{ AU.ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ AU.ctx=null; } }
+    if(AU.ctx&&AU.ctx.state==="suspended"){ try{ var p=AU.ctx.resume(); if(p&&p.catch)p.catch(function(){}); }catch(e){} }
+  }
+  var was=AU.live;
+  AU.live=!!(AU.ctx&&AU.ctx.state==="running"&&!auMuted());
+  if(!AU.live&&was) CYC.racers.forEach(function(r){ engStopFor(r,true); });
+  return AU.live;
+}
+function auExit(){ CYC.racers.forEach(function(r){ engStopFor(r,true); }); AU.live=false; }
+function auSwell(){ /* crowdSwell's own recipe, on this module's context */
+  if(!AU.live||!AU.ctx||auMuted()) return; var c=AU.ctx;
+  try{ var dur=2.4, buf=c.createBuffer(1,Math.floor(c.sampleRate*dur),c.sampleRate), d=buf.getChannelData(0);
+    for(var i=0;i<d.length;i++){ var t=i/d.length; d[i]=(Math.random()*2-1)*Math.sin(Math.PI*t); }
+    var src=c.createBufferSource(); src.buffer=buf;
+    var f=c.createBiquadFilter(); f.type="bandpass"; f.frequency.value=700; f.Q.value=0.5;
+    var g=c.createGain(); g.gain.value=0.05; src.connect(f); f.connect(g); g.connect(c.destination); src.start();
+  }catch(e){}
+}
+/* engArchetype's ladder + the staging flag rules, mirrored (the
+   originals are private to the race's IIFE; the data is the cars' own) */
+function engCyl(e){ if(/rotary|wankel/.test(e)) return 6; if(/w12/.test(e)) return 12;
+  if(/v12|flat-12|f12/.test(e)) return 12; if(/v10/.test(e)) return 10; if(/v8/.test(e)) return 8;
+  if(/flat-6|flat 6|boxer|v6|straight-6|inline-6|i6/.test(e)) return 6;
+  if(/v5|inline-5|i5/.test(e)) return 5; if(/v4|flat-4|inline-4|i4|turbo-4/.test(e)) return 4; return 8; }
+function engArchFor(car){
+  var e=String(car.engine||"").toLowerCase(), cyl=engCyl(e), cls="car";
+  try{ cls=window.__spoolPhys.clsOf(car); }catch(_){}
+  var deep=!!car.monster;
+  if(cls==="topfuel"){ deep=true; cyl=8; }
+  else if(cls==="kart"||cls==="absurd") cyl=2;
+  else if(cls==="bike") cyl=4;
+  else if(cls==="rocket"||cls==="chariot"||cls==="hover") cyl=12;
+  else if(cls==="boat"||cls==="rig"||cls==="truck"||cls==="train") deep=true;
+  var air=(cls==="hover"||cls==="boat"||cls==="rocket"||cls==="chariot"||cls==="train");
+  var ev=(/electric|motor|thruster/.test(e)||!!car.thruster)&&!air;
+  return {cyl:cyl, ev:ev, air:air, deep:deep};
+}
+function engCurve(k){ var n=256, curve=new Float32Array(n);
+  for(var i=0;i<n;i++){ var x=i/(n-1)*2-1; curve[i]=(1+k)*x/(1+k*Math.abs(x)); } return curve; }
+/* ---------- engine voices: one per racer, engInit's architecture ------ */
+function engStartFor(r){
+  if(!r||r.eng||!AU.live||!AU.ctx) return;
+  var c=AU.ctx;
+  try{
+    var arch=engArchFor(r.car);
+    var o1=c.createOscillator(); o1.type=(arch.ev||arch.air)?"sine":"sawtooth";
+    var o2=c.createOscillator(); o2.type=(arch.ev||arch.air)?"sine":"square";
+    var o3=c.createOscillator(); o3.type=(arch.ev||arch.air)?"sine":"sawtooth";
+    var flt=c.createBiquadFilter(); flt.type="lowpass"; flt.frequency.value=arch.deep?420:900; flt.Q.value=2;
+    var sh=c.createWaveShaper(); sh.curve=engCurve(2);
+    var g=c.createGain(); g.gain.value=0;
+    var g3=c.createGain(); g3.gain.value=0.35;
+    o1.connect(flt); o2.connect(flt); o3.connect(g3); g3.connect(flt);
+    flt.connect(sh); sh.connect(g);
+    var pan=(typeof c.createStereoPanner==="function")?c.createStereoPanner():null;
+    if(pan){ g.connect(pan); pan.connect(c.destination); } else g.connect(c.destination);
+    var nb=c.createBuffer(1,c.sampleRate,c.sampleRate), nd=nb.getChannelData(0);
+    for(var i=0;i<nd.length;i++) nd[i]=Math.random()*2-1;
+    var ns=c.createBufferSource(); ns.buffer=nb; ns.loop=true;
+    var nf=c.createBiquadFilter(); nf.type="bandpass"; nf.frequency.value=600; nf.Q.value=0.8;
+    var ng=c.createGain(); ng.gain.value=0;
+    ns.connect(nf); nf.connect(ng); if(pan){ ng.connect(pan); } else ng.connect(c.destination);
+    o1.start(); o2.start(); o3.start(); ns.start();
+    r.eng={o1:o1,o2:o2,o3:o3,flt:flt,gain:g,pan:pan,noise:ns,nflt:nf,ngain:ng,arch:arch};
+  }catch(e){ r.eng=null; }
+}
+function engStopFor(r,hard){
+  if(!r||!r.eng) return; var e=r.eng; r.eng=null;
+  try{ var t=AU.ctx?AU.ctx.currentTime:0;
+    e.gain.gain.setTargetAtTime(0.0001,t,hard?0.03:0.10); if(e.ngain) e.ngain.gain.setTargetAtTime(0.0001,t,0.08);
+    setTimeout(function(){ try{e.o1.stop();}catch(_){} try{e.o2.stop();}catch(_){} try{e.o3.stop();}catch(_){} try{e.noise.stop();}catch(_){} },hard?120:450);
+  }catch(_){}
+}
+function engFollow(r){
+  if(!AU.live) return;
+  if(!r.eng){ engStartFor(r); if(!r.eng) return; }
+  if(auMuted()){ engStopFor(r,true); return; }
+  var e=r.eng, c=AU.ctx, t=c.currentTime, A=e.arch;
+  /* the needle the voice sings: staged revs while the tree runs, the
+     drivetrain's own tach under power, a low roll-in idle before that */
+  var p;
+  if(CYC.phase==="settle"||CYC.phase==="tree"){ p=0.30+0.38*Math.pow(Math.max(0,Math.sin(CYC.tAbs*2.3+r.seed*5.0)),3)+0.10*Math.sin(CYC.tAbs*17+r.seed); }
+  else if(r.launched||CYC.phase==="coast") p=Math.max(0,Math.min(1,r.tach));
+  else p=0.08+Math.min(0.18,r.v*0.025);
+  p=Math.max(0.02,Math.min(1,p));
+  var laneG=r.lane?1:0.55, stateG=(CYC.phase==="rollin")?0.4:((CYC.phase==="settle"||CYC.phase==="tree")?0.85:1);
+  try{
+    if(A.ev){ var f=110*Math.pow(3000/110,p);
+      e.o1.frequency.setTargetAtTime(f,t,0.03); e.o2.frequency.setTargetAtTime(f*1.006,t,0.03);
+      e.o3.frequency.setTargetAtTime(55*(1+p),t,0.03);
+      e.flt.frequency.setTargetAtTime(4000+p*3000,t,0.05);
+      e.ngain.gain.setTargetAtTime((0.007+p*0.036)*laneG*stateG,t,0.06);
+      e.gain.gain.setTargetAtTime((0.10+p*0.16)*laneG*stateG,t,0.03);
+    } else if(A.air){ var af=392*Math.pow(2.6,p);
+      e.o1.frequency.setTargetAtTime(af,t,0.04); e.o2.frequency.setTargetAtTime(af*2.01,t,0.04);
+      e.o3.frequency.setTargetAtTime(55*(1+p/1.6),t,0.04);
+      e.flt.frequency.setTargetAtTime(5000+p*3400,t,0.05);
+      e.ngain.gain.setTargetAtTime((0.028+p*0.11)*laneG*stateG,t,0.06);
+      e.gain.gain.setTargetAtTime((0.08+p*0.14)*laneG*stateG,t,0.03);
+    } else {
+      var rpm=A.deep?700+p*5500:900+p*7500;
+      var fire=rpm/60*(A.cyl||8)/2, base=A.deep?fire*0.22:fire*0.5;
+      e.o1.frequency.setTargetAtTime(base,t,0.03);
+      e.o2.frequency.setTargetAtTime(base/2,t,0.03);
+      e.o3.frequency.setTargetAtTime(base*1.5,t,0.03);
+      e.flt.frequency.setTargetAtTime((A.deep?300:500)+p*1400+p*p*35,t,0.05);
+      e.nflt.frequency.setTargetAtTime(500+p*2600,t,0.06);
+      e.ngain.gain.setTargetAtTime((0.014+p*0.08)*laneG*stateG,t,0.06);
+      var lvl=(0.13+p*0.16)*laneG*stateG;
+      if(p>=0.96) lvl*=((Math.sin(t*2*Math.PI*14)>0)?1:0.22);   /* limiter bounce, engSet's own */
+      e.gain.gain.setTargetAtTime(lvl,t,0.02);
+    }
+    if(e.pan&&runCam.sep){ var sx=worldX(r.x); e.pan.pan.setTargetAtTime(Math.max(-0.6,Math.min(0.6,(sx/Math.max(1,W))*2-1)),t,0.1); }
+  }catch(_){}
 }
 
 buildDom();
