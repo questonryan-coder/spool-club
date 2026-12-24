@@ -302,6 +302,13 @@ function paintBackdrop(L){
   poolC(signX,(L.farBase+L.nearBase)/2,W*0.34,(L.nearBase-L.farBase)*1.05,"255,0,149",VG.n[0]);
   poolC(signX,L.farBase+6,W*0.17,(L.nearBase-L.farBase)*0.5,"255,24,252",VG.n[0]*0.8);
   poolC(W*0.15,(L.farBase+L.nearBase)/2,W*0.30,(L.nearBase-L.farBase)*0.9,"82,170,255",VG.n[1]);
+  /* v9923 SIGN ANCHOR: the sign's pink also spills on the ROOF plane it
+     stands on — light tying the ring to the building (owner Dec 24:
+     "What is the neon wheel in sky?"). roofY2 is the frame draw's own
+     roof plane (horizonY-0.55*sh); signX/Hd2/Wd2 are the frame geometry
+     recomputed above. */
+  poolC(signX,roofY2+3,Wd2*1.02,Hd2*0.15,"255,0,149",0.20);
+  poolC(signX,roofY2+2,Wd2*0.52,Hd2*0.085,"255,24,252",0.16);
   var sd=9921; function srnd(){ sd=(sd*16807)%2147483647; return sd/2147483647; }
   for(var si2=0;si2<12;si2++){ var sty=horizonY+wallH+srnd()*(H-horizonY-wallH)*0.8, stx=srnd()*W*0.45, stl=W*(0.22+srnd()*0.4), pk2=srnd()<0.58;
     var sgr=g.createLinearGradient(stx,0,stx+stl,0), rgb2=pk2?"255,0,149":"82,170,255", sal=(pk2?VG.n[0]:VG.n[1])*(0.30+srnd()*0.45);
@@ -369,29 +376,60 @@ function draw(now){
   /* the club's neon spool, on the stand roof, flickering by its own law */
   var sign=IMG.sign;
   if(ready(sign)&&ready(stand)){ var roofY=horizonY-0.905*sh+0.355*sh;
-    /* v9919: drawn from the sprite's ring crop (rings + poles, no dead
-       margin) with the pole bottoms ON the roof plane, plus the halo and
-       the six rotating blades the main scene gives it, all riding the same
-       flicker — the bare full-sprite ring at this size read as a floating
-       target reticle, not the club's neon (owner's Dec 23 staging shots). */
+    /* v9919: drawn from the sprite's ring crop with the pole bottoms ON
+       the roof plane, plus the halo and the six blades, all riding the
+       same flicker. v9923 ANCHOR + MOTOR (owner Dec 24 01:13 "anchor the
+       sign so it reads as a rooftop sign", 01:14 "Animate it"): the
+       sprite's own poles are 27 px of dark art — under 3 px on a phone —
+       so the ring still floated in the sky. The sign now stands on drawn
+       steel that survives the small screen: two posts at the sprite
+       poles' own x (±0.703 of the ring radius, measured on the sprite),
+       a crossbar, braces and foot plates on the roofline, and a dark hub
+       housing at the axle. And the wheel TURNS: the ring crop (poles
+       excluded — the steel replaces them) and the six blades rotate as
+       one rigid group at a rooftop motor pace, one revolution per 16 s,
+       under the same halo + flicker. The steel never flickers (it is not
+       neon) and REDUCED holds the wheel still. */
     var Hd=Math.min(W*0.185,roofY-2,H*0.34), Wd=Hd*0.636;
     var dx=Math.min(W*0.86-Wd/2,W-Wd-8), sy=roofY-Hd;
     var scx=dx+Wd/2, scy=sy+Hd*0.318, snr=Hd*0.317, fl=0.35+0.65*flickAt(now);
+    var phi=REDUCED?0:now*0.3927; /* 2π/16 — one revolution per 16 s */
     g.save();
     var hg=g.createRadialGradient(scx,scy,0,scx,scy,snr*2.1);
     hg.addColorStop(0,"rgba(255,64,192,"+(0.30*fl).toFixed(3)+")");
     hg.addColorStop(0.55,"rgba(64,224,255,"+(0.13*fl).toFixed(3)+")");
     hg.addColorStop(1,"rgba(64,224,255,0)");
     g.fillStyle=hg; g.beginPath(); g.arc(scx,scy,snr*2.1,0,6.2832); g.fill();
-    g.globalAlpha=fl;
-    g.drawImage(sign,280,194,462,726,dx,sy,Wd,Hd);
-    g.strokeStyle="rgba(210,238,255,"+(0.9*fl).toFixed(3)+")"; g.lineWidth=Math.max(1.5,snr*0.09); g.lineCap="round";
-    var ba=now*0.0008;
-    for(var bi=0;bi<6;bi++){ var a2=ba+bi*1.0472;
+    /* the fixed steel: posts, braces, crossbar, feet, hub housing */
+    var pw=Math.max(3.2,snr*0.16), postDX=snr*0.703, postTop=scy+snr*0.70;
+    g.strokeStyle="#07090f"; g.fillStyle="#07090f"; g.lineCap="round"; g.lineWidth=pw;
+    g.beginPath(); g.moveTo(scx-postDX,postTop); g.lineTo(scx-postDX,roofY); g.stroke();
+    g.beginPath(); g.moveTo(scx+postDX,postTop); g.lineTo(scx+postDX,roofY); g.stroke();
+    var braceY=postTop+(roofY-postTop)*0.52; g.lineWidth=Math.max(2,pw*0.72);
+    g.beginPath(); g.moveTo(scx-postDX,braceY); g.lineTo(scx-postDX-snr*0.30,roofY-1); g.stroke();
+    g.beginPath(); g.moveTo(scx+postDX,braceY); g.lineTo(scx+postDX+snr*0.30,roofY-1); g.stroke();
+    var barH=Math.max(2.5,pw*0.85);
+    g.fillRect(scx-postDX-snr*0.34,roofY-barH,(postDX+snr*0.34)*2,barH);
+    g.fillRect(scx-postDX-pw*1.1,roofY-2,pw*2.2,2); g.fillRect(scx+postDX-pw*1.1,roofY-2,pw*2.2,2);
+    g.beginPath(); g.arc(scx,scy,snr*0.30,0,6.2832); g.fill();
+    /* the rotating wheel group — ring + blades, one rigid body */
+    g.save(); g.translate(scx,scy); g.rotate(phi); g.globalAlpha=fl;
+    g.drawImage(sign,280,194,462,462,-snr,-snr,2*snr,2*snr);
+    g.strokeStyle="rgba(210,238,255,"+(0.9*fl).toFixed(3)+")"; g.lineWidth=Math.max(1.5,snr*0.09);
+    for(var bi=0;bi<6;bi++){ var a2=bi*1.0472;
       g.beginPath();
-      g.moveTo(scx+Math.cos(a2)*snr*0.18,scy+Math.sin(a2)*snr*0.18);
-      g.lineTo(scx+Math.cos(a2)*snr*0.58,scy+Math.sin(a2)*snr*0.58);
+      g.moveTo(Math.cos(a2)*snr*0.18,Math.sin(a2)*snr*0.18);
+      g.lineTo(Math.cos(a2)*snr*0.58,Math.sin(a2)*snr*0.58);
       g.stroke(); }
+    g.restore();
+    /* roof spill shimmer — the thrown light breathes a trace in step
+       with the wheel (two soft pulses a revolution, never a strobe) */
+    g.save(); g.globalCompositeOperation="lighter";
+    var shimA=(0.045+0.028*Math.sin(phi*2))*fl;
+    var sg2=g.createRadialGradient(scx,roofY+2,0,scx,roofY+2,snr*1.45);
+    sg2.addColorStop(0,"rgba(255,0,149,"+shimA.toFixed(3)+")"); sg2.addColorStop(1,"rgba(255,0,149,0)");
+    g.fillStyle=sg2; g.translate(scx,roofY+2); g.scale(1,0.20); g.translate(-scx,-roofY-2);
+    g.beginPath(); g.arc(scx,roofY+2,snr*1.45,0,6.2832); g.fill(); g.restore();
     g.restore(); }
 
   /* the far lane: a cast guest, rotating on the view clock, crossfaded */
