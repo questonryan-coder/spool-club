@@ -265,9 +265,9 @@ function paintBackdrop(L){
      the far edge (desert/fair), and light pools at the line, so the staged
      cars sit ON a lit track instead of floating on a void (owner's Dec 23
      staging shots: "the track is a black void"). */
-  var VG={desert:{a:["#4b3644","#33252f","#1d151e"],t:.34,w:.18,p:.13},
-          fair:{a:["#2c2129","#1b141f","#0e0a11"],t:.30,w:.10,p:.10},
-          city:{a:["#1a2130","#101623","#070a12"],t:.30,w:0,p:.08}}[VENUE]||{a:["#1a2130","#101623","#070a12"],t:.30,w:0,p:.08};
+  var VG={desert:{a:["#4b3644","#33252f","#1d151e"],t:.34,w:.18,p:.13,n:[.11,.06]},
+          fair:{a:["#2c2129","#1b141f","#0e0a11"],t:.30,w:.10,p:.10,n:[.13,.08]},
+          city:{a:["#1a2130","#101623","#070a12"],t:.30,w:0,p:.08,n:[.19,.15]}}[VENUE]||{a:["#1a2130","#101623","#070a12"],t:.30,w:0,p:.08,n:[.19,.15]}; /* v9921: n = the logo-neon strength [pink, cyan] per venue — city fullest, desert dusk-true */
   var ag=g.createLinearGradient(0,horizonY+wallH,0,H);
   ag.addColorStop(0,VG.a[0]); ag.addColorStop(.45,VG.a[1]); ag.addColorStop(1,VG.a[2]); g.fillStyle=ag; g.fillRect(0,horizonY+wallH,W,H-horizonY-wallH);
   var asph=IMG.asph;
@@ -283,7 +283,36 @@ function paintBackdrop(L){
   pool(W*0.5,(L.farBase+L.nearBase)/2,W*0.62,(L.nearBase-L.farBase)*0.9,VG.p*0.55);
   pool(L.lineX,L.farBase,W*0.30,(L.nearBase-L.farBase)*0.62,VG.p);
   pool(L.lineX,L.nearBase,W*0.36,(L.nearBase-L.farBase)*0.8,VG.p);
+  /* v9921 TRACK COLOUR (owner Dec 24 00:04 — "give the track more of the
+     color like the logo has"): the sign's own light lands on the track.
+     The palette is the logo's sampled neon (hot pink #ff0095, azure cyan
+     #52aaff, glow magenta #ff18fc — art/logo-primary-alpha.webp): a pink
+     throw pooled on the ground under the sign (its centre recomputed from
+     the same roof geometry the frame draw uses), a magenta core at the far
+     lane, a cyan counter-pool across the strip, and wet sheen streaks
+     smeared along the ground. Light on asphalt — the v9919 grades and the
+     plate are untouched underneath. */
+  function poolC(px,py,prx,pry,rgb,pa){ var pg=g.createRadialGradient(px,py,0,px,py,prx);
+    pg.addColorStop(0,"rgba("+rgb+","+pa.toFixed(3)+")"); pg.addColorStop(1,"rgba("+rgb+",0)");
+    g.fillStyle=pg; g.save(); g.translate(px,py); g.scale(1,pry/prx); g.translate(-px,-py);
+    g.beginPath(); g.arc(px,py,prx,0,6.2832); g.fill(); g.restore(); }
+  var roofY2=horizonY-0.55*L.sh, Hd2=Math.min(W*0.185,roofY2-2,H*0.34), Wd2=Hd2*0.636;
+  var signX=Math.min(W*0.86-Wd2/2,W-Wd2-8)+Wd2/2;
+  poolC(signX,(L.farBase+L.nearBase)/2,W*0.34,(L.nearBase-L.farBase)*1.05,"255,0,149",VG.n[0]);
+  poolC(signX,L.farBase+6,W*0.17,(L.nearBase-L.farBase)*0.5,"255,24,252",VG.n[0]*0.8);
+  poolC(W*0.15,(L.farBase+L.nearBase)/2,W*0.30,(L.nearBase-L.farBase)*0.9,"82,170,255",VG.n[1]);
+  var sd=9921; function srnd(){ sd=(sd*16807)%2147483647; return sd/2147483647; }
+  for(var si2=0;si2<12;si2++){ var sty=horizonY+wallH+srnd()*(H-horizonY-wallH)*0.8, stx=srnd()*W*0.45, stl=W*(0.22+srnd()*0.4), pk2=srnd()<0.58;
+    var sgr=g.createLinearGradient(stx,0,stx+stl,0), rgb2=pk2?"255,0,149":"82,170,255", sal=(pk2?VG.n[0]:VG.n[1])*(0.30+srnd()*0.45);
+    sgr.addColorStop(0,"rgba("+rgb2+",0)"); sgr.addColorStop(.5,"rgba("+rgb2+","+sal.toFixed(3)+")"); sgr.addColorStop(1,"rgba("+rgb2+",0)");
+    g.fillStyle=sgr; g.fillRect(stx,sty,stl,1.4+srnd()*2.6); }
   g.restore();
+  /* v9921: the neon rim — signage light catching the asphalt's far edge */
+  var rg2=g.createLinearGradient(0,0,W,0);
+  rg2.addColorStop(0,"rgba(255,0,149,"+(VG.n[0]*1.9).toFixed(3)+")");
+  rg2.addColorStop(.5,"rgba(255,24,252,"+(VG.n[0]*0.9).toFixed(3)+")");
+  rg2.addColorStop(1,"rgba(82,170,255,"+(VG.n[1]*1.9).toFixed(3)+")");
+  g.fillStyle=rg2; g.fillRect(0,horizonY+wallH,W,2);
   /* lane grooves + the line */
   g.fillStyle="rgba(0,0,0,.30)"; g.fillRect(0,L.farBase-H*0.012,W,H*0.012); g.fillRect(0,L.nearBase-H*0.016,W,H*0.016);
   g.fillStyle="rgba(255,255,255,.10)"; g.fillRect(L.lineX-1,horizonY+wallH,2,H-horizonY-wallH);
