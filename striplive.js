@@ -760,8 +760,12 @@ function stepCycle(dt){
     R.forEach(function(r){ stepRacerSL(r,dt); });
     if(CYC.t>1.4) endCycle();
   }
-  /* engine voices follow the machinery, every phase */
-  R.forEach(function(r){ engFollow(r,dt); });
+  /* engine voices follow the machinery, every phase — the LIVE list,
+     never this frame's stale capture: the clear phase's endCycle()
+     empties CYC.racers, and following the stale array past it
+     resurrected the pair's just-stopped voices (v9929 leak fix —
+     the guard in engFollow is the second lock on the same door) */
+  CYC.racers.forEach(function(r){ engFollow(r,dt); });
 }
 /* tree programme by phase — the idle 8 s breathing lives in draw() for
    the quiet strip; once a pair is in, the tree works for real */
@@ -929,7 +933,10 @@ function VGOF(){ return {desert:{a:["#4b3644","#33252f","#1d151e"],t:.34,w:.18,p
    to the race's IIFE), on a context of this module's own (the pattern
    crowdRoar already uses), panned by screen position, gained by lane
    plane. On exit only these voices stop; the beds belong to the game
-   and persist exactly as they do across a race. */
+   and persist exactly as they do across a race. A voice lives and
+   dies WITH its racer's cycle membership (v9929): endCycle stops the
+   pair's voices, and no code path may follow or restart a voice for
+   a racer no longer in CYC.racers — the quiet strip is engine-silent. */
 var AU={ ctx:null, live:false, armT:0 };
 function raceState(){ try{ return window.__spoolRaceAudio?window.__spoolRaceAudio.state():null; }catch(e){ return null; } }
 function auMuted(){ var st=raceState(); if(st) return !!st.muted;
@@ -1013,7 +1020,13 @@ function engStopFor(r,hard){
 }
 function engFollow(r){
   if(!AU.live) return;
-  if(!r.eng){ engStartFor(r); if(!r.eng) return; }
+  if(!r.eng){ /* a voice is only ever born for a racer IN the cycle —
+     a retired racer's stopped voice stays stopped (v9929: following a
+     racer past endCycle resurrected its voice at full gain, and with
+     the pair gone nothing ever stopped it again — the orphans droned
+     through every quiet phase, stacking +2 voices per cycle) */
+    if(CYC.racers.indexOf(r)<0) return;
+    engStartFor(r); if(!r.eng) return; }
   if(auMuted()){ engStopFor(r,true); return; }
   var e=r.eng, c=AU.ctx, t=c.currentTime, A=e.arch;
   /* the needle the voice sings: staged revs while the tree runs, the
