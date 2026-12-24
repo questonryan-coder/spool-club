@@ -88,6 +88,7 @@ function loadScene(){
   load("far","bg4k/"+(VENUE==="city"?"far":VENUE+"-far")+".webp");
   load("near","bg4k/"+(VENUE==="city"?"near":VENUE+"-near")+".webp");
   load("stand","bg4k/stand.webp"); load("wall","bg4k/wall.webp");
+  load("cband","bg4k/crowd-band.webp"); /* v9930: the photographic crowd band (the stand sprite's own crowd, as a layer) — drawn per frame with the cycle-driven sway; see drawCrowdBand */
   load("asph","bg4k/asphalt.webp"); load("sign","bg4k/sign.webp"); load("moon","bg4k/moon.webp");
   if(VENUE==="fair"){ load("fwheel","bg4k/fair-wheel.webp"); load("fgond","bg4k/fair-gondola.webp"); load("flegs","bg4k/fair-legs.webp"); } /* v9922: the ferris wheel's lifted rotating group + level-hung gondola; v9924: its legs + hub ride their own sprite in the backdrop */
   load("k-idle","art/crew-crowd/k-pose-idle.webp?v=9872");
@@ -396,6 +397,7 @@ function draw(now){
     if(!backCv||backKey!==key){ paintBackdrop(L); backKey=key; built=true; }
     g.setTransform(1,0,0,1,0,0); g.drawImage(backCv,0,0);
     g.setTransform(DPR,0,0,DPR,0,0);
+    drawCrowdBand(g,now,L,REDUCED);
     drawFerrisLayer(g,now,L,REDUCED);
     drawSkyLife(g,now,L);
     drawSignLayer(g,now,L,REDUCED);
@@ -437,6 +439,26 @@ function drawFerrisGroup(g,hx,hy,_slA,now,REDUCED){
     g.drawImage(IMG.fgond,_slGx-12*_slS,_slGy-13*_slS,24*_slS,26*_slS); }
   for(var _slBb=0;_slBb<28;_slBb++){ var _slBa=-(_slBb*0.22440)+_slPhi, _slBi=0.30+0.70*Math.pow(Math.max(0,Math.cos(_slBb*0.89760-_slPhi*3)),2);
     bulb(g,hx+Math.cos(_slBa)*_slR,hy+Math.sin(_slBa)*_slR,Math.max(0.8,3.2*_slS),_slCols[_slBb%6],_slBi*0.85); }
+}
+/* v9930 REAL AUDIENCE (owner Dec 24 15:25: "real audience. See
+   dragstrip."): the stand's crowd is a photographic plate now (baked
+   into stand.webp; the same plate fills the race's grandstand tile —
+   one crowd, both surfaces). In the composed view the band also rides
+   as a layer over its baked twin, swaying on the cycle's own state —
+   a murmur in the quiet, rising as the tree runs down, a swell as the
+   pair clears (the finish reaction lands as this view returns) — the
+   ROAR/SWAY law on this surface's state machine, with the crowd SOUND
+   already paired to the same beats (auSwell's green + stripe swells).
+   Amplitude stays at a few px: the crowd shifts, it never slides.
+   REDUCED: no overlay — the baked crowd only, still. */
+var _slExcite=0.3;
+function drawCrowdBand(g,now,L,REDUCED){
+  if(REDUCED||!L.sh||!ready(IMG.cband)) return;
+  var tgt=CYC.phase==="tree"?(0.55+0.45*Math.min(1,CYC.t/1.9)):CYC.phase==="settle"?0.55:CYC.phase==="rollin"?0.45:CYC.phase==="clear"?1:0.3;
+  _slExcite+=(tgt-_slExcite)*0.06;
+  var s=Math.max(0.6,W/412), amp=(0.35+0.65*_slExcite)*s;
+  var bx=Math.sin(now*0.9)*1.6*amp, by=Math.sin(now*0.57+1.3)*0.9*amp;
+  g.drawImage(IMG.cband,bx,L.horizonY-0.524*L.sh+by,W,0.502*L.sh);
 }
 function drawFerrisLayer(g,now,L,REDUCED){
   if(VENUE==="fair"&&ready(IMG.far)&&ready(IMG.fwheel)&&ready(IMG.fgond)){
