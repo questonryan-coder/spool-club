@@ -1,12 +1,13 @@
-// Ferris parts renders: node render3d-fairparts.js <plate|wheel|gondola>
+// Ferris parts renders: node render3d-fairparts.js <plate|legs|wheel|gondola>
 // Renders scene3d-fairparts.html far layer tx=0 with the parts flag, output
 // masters3d/fair-far-tile0-<parts>.png — same puppeteer route as render3d-venues.js.
+// v9924: plate = wheel-free far plate; legs = legs+hub+hub bulb only.
 const puppeteer = require(require('path').join(__dirname, 'node_modules', 'puppeteer-core'));
 const fs = require('fs'), path = require('path');
 const EXE = path.join(__dirname, 'chrome-headless-shell/linux-161.0.8218.0/chrome-headless-shell-linux64/chrome-headless-shell');
 const OUT = '/home/hatch/workspace/spool-club-v9845/marketing/masters3d';
 const parts = process.argv[2];
-if (!['plate', 'wheel', 'gondola'].includes(parts)) { console.error('usage: node render3d-fairparts.js <plate|wheel|gondola>'); process.exit(1); }
+if (!['plate', 'legs', 'wheel', 'gondola'].includes(parts)) { console.error('usage: node render3d-fairparts.js <plate|legs|wheel|gondola>'); process.exit(1); }
 (async () => {
   const browser = await puppeteer.launch({ executablePath: EXE, args: ['--no-sandbox', '--disable-dev-shm-usage', '--enable-unsafe-swiftshader'] });
   const page = await browser.newPage();

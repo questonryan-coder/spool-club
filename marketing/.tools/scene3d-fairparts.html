@@ -61,22 +61,26 @@ var CFG = {
     var r=rng(2024);
     var steel=new THREE.MeshStandardMaterial({color:0x1c2030, roughness:0.7, metalness:0.4});
     var darkBody=new THREE.MeshStandardMaterial({color:0x14182a, roughness:0.95});
-    // ---- ferris wheel (x=64, R=15.5, hub y=17.5)
+    // ---- ferris wheel (x=64, R=15.5, hub y=46.5 — v9924 RE-LAYER: raised so the
+    // whole disc reads against the sky above the grandstand silhouette; the legs
+    // keep the original cradle offsets — feet (cx±2.59, 0.42), tops flanking the
+    // hub at (cx±8.21, cy+1.08) — as parametric struts at the new height)
     (function(){
-      var g=new THREE.Group(), cx=64, cy=17.5, R=15.5;
+      var g=new THREE.Group(), cx=64, cy=46.5, R=15.5;
       var spin=new THREE.Group(); g.add(spin); var gons=[];
       var rim=new THREE.Mesh(new THREE.TorusGeometry(R,0.32,10,72), steel); rim.position.set(cx,cy,0); spin.add(rim);
       var rim2=new THREE.Mesh(new THREE.TorusGeometry(R*0.68,0.22,8,56), steel); rim2.position.set(cx,cy,0); spin.add(rim2);
       for(var i=0;i<8;i++){ var sp=box(0.20,R*2*0.94,0.20,steel); var a=i*Math.PI/8; sp.rotation.z=a; sp.position.set(cx,cy,0); spin.add(sp); }
       var hub=new THREE.Mesh(new THREE.CylinderGeometry(1.15,1.15,1.4,14), steel); hub.rotation.x=Math.PI/2; hub.position.set(cx,cy,0); g.add(hub);
-      [-1,1].forEach(function(s){ var leg=box(0.55,cy+1.5,0.55,steel); leg.position.set(cx+s*5.4,(cy+1.5)/2,0); leg.rotation.z=-s*0.30; g.add(leg); });
+      function strut(x1,y1,x2,y2){ var dx=x2-x1, dy=y2-y1, len=Math.sqrt(dx*dx+dy*dy); var m=box(0.55,len,0.55,steel); m.position.set((x1+x2)/2,(y1+y2)/2,0); m.rotation.z=-Math.atan2(dx,dy); return m; }
+      [-1,1].forEach(function(s){ g.add(strut(cx+s*2.59,0.42,cx+s*8.21,cy+1.08)); });
       var bulbCols=[0xffd9a0,0xff9a6a,0x7ad0ff,0xffd9a0,0xff7a8a,0xffd9a0];
       for(var bIdx=0;bIdx<28;bIdx++){ var ba=bIdx/28*Math.PI*2; var bulb=new THREE.Mesh(new THREE.SphereGeometry(0.30,8,8), new THREE.MeshBasicMaterial({color:bulbCols[bIdx%bulbCols.length]}));
         bulb.position.set(cx+Math.cos(ba)*R, cy+Math.sin(ba)*R, 0.35); spin.add(bulb); }
       for(var gd=0;gd<10;gd++){ var ga=gd/10*Math.PI*2 + 0.31; var gon=box(1.5,1.7,1.3, new THREE.MeshStandardMaterial({color:0x232038, roughness:0.8}));
         gon.position.set(cx+Math.cos(ga)*R, cy+Math.sin(ga)*R-1.15, 0); g.add(gon); gons.push(gon); }
       var hubBulb=new THREE.Mesh(new THREE.SphereGeometry(0.5,8,8), new THREE.MeshBasicMaterial({color:0xffe9b0})); hubBulb.position.set(cx,cy,0.8); g.add(hubBulb);
-      scene.add(g); window.__wheelSpin=spin; window.__wheelGons=gons;
+      scene.add(g); window.__wheelSpin=spin; window.__wheelGons=gons; window.__wheelAll=g;
     })();
     // ---- far grandstand (x 150..212): body + sloped roof + warm light line
     (function(){
@@ -188,7 +192,12 @@ var cfg = CFG[LAYER];
 cfg.build();
 var PARTS=Q.parts||'';
 if(PARTS&&LAYER==='far'){
-  if(PARTS==='plate'){ if(window.__wheelSpin)window.__wheelSpin.visible=false; (window.__wheelGons||[]).forEach(function(m){ m.visible=false; }); }
+  if(PARTS==='plate'){ if(window.__wheelAll)window.__wheelAll.visible=false; } /* v9924: the plate is wheel-free — legs+hub ship as their own sprite */
+  else if(PARTS==='legs'){ /* v9924: legs + hub + hub bulb only — keep the wheel group's static parts, hide the spin group, the gondolas, and every other mesh in the scene */
+    var keepL={}; if(window.__wheelAll)window.__wheelAll.traverse(function(o){ keepL[o.uuid]=1; });
+    if(window.__wheelSpin)window.__wheelSpin.traverse(function(o){ delete keepL[o.uuid]; });
+    (window.__wheelGons||[]).forEach(function(m){ delete keepL[m.uuid]; });
+    scene.traverse(function(o){ if(o.isMesh&&!keepL[o.uuid]) o.visible=false; }); }
   else if(PARTS==='wheel'||PARTS==='gondola'){
     var keepRoot=(PARTS==='wheel')?window.__wheelSpin:(window.__wheelGons||[])[0];
     if(keepRoot) keepRoot.traverse(function(o){ o.userData.__keep=1; });

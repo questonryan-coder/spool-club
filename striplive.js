@@ -71,7 +71,7 @@ function loadScene(){
   load("near","bg4k/"+(VENUE==="city"?"near":VENUE+"-near")+".webp");
   load("stand","bg4k/stand.webp"); load("wall","bg4k/wall.webp");
   load("asph","bg4k/asphalt.webp"); load("sign","bg4k/sign.webp"); load("moon","bg4k/moon.webp");
-  if(VENUE==="fair"){ load("fwheel","bg4k/fair-wheel.webp"); load("fgond","bg4k/fair-gondola.webp"); } /* v9922: the ferris wheel's lifted rotating group + level-hung gondola */
+  if(VENUE==="fair"){ load("fwheel","bg4k/fair-wheel.webp"); load("fgond","bg4k/fair-gondola.webp"); load("flegs","bg4k/fair-legs.webp"); } /* v9922: the ferris wheel's lifted rotating group + level-hung gondola; v9924: its legs + hub ride their own sprite in the backdrop */
   load("k-idle","art/crew-crowd/k-pose-idle.webp?v=9872");
   load("k-stare","art/crew-crowd/k-pose-stare.webp?v=9872");
   if(DROP) load("car-drop",DROP.sideArt);
@@ -236,7 +236,27 @@ function bulb(g,x,y,r,rgb,a){
    Only what genuinely moves is drawn per frame: stars, the breathing
    glow, the flickering sign, the cars, the tree's bulbs, the pennant, K. */
 var backCv=null, backKey="";
-function plateEpoch(){ var n=0; ["sky","far","near","stand","wall","asph","moon"].forEach(function(k){ if(ready(IMG[k])) n++; }); return n; }
+function plateEpoch(){ var n=0; ["sky","far","near","stand","wall","asph","moon","flegs"].forEach(function(k){ if(ready(IMG[k])) n++; }); return n; }
+/* v9924 FERRIS ANCHOR: the wheel's composed place on this surface. The far
+   plate is wheel-free now and the wheel was raised in its master (hub at
+   plate y 528.05, 50.5 m up the 100 m band), so at portrait sizes the plate
+   anchor already sets the whole disc against the sky. Where the stand's
+   roofline would still cut the disc — landscape's short sky — the anchor
+   LIFTS the wheel (and trims its radius in the shortest skies) until the
+   full disc and the bottom gondola's hang clear the roof: hubY is the
+   higher of the plate seat and the roof-clearing seat, and if even the
+   disc top would leave the frame the radius shrinks to fit. ONE wheel is
+   drawn, whole — the tiling never strands a cut copy at a frame edge. */
+function slFerris(L){
+  var fh=L.horizonY*0.80, s=fh/1067, R=165.33*s, ppm=R/15.5;
+  var roofY=L.horizonY-0.55*L.sh;
+  var hubX=682.67*s, hubY=L.horizonY-fh+528.05*s;
+  var lift=roofY-R-2.36875*ppm-5;
+  if(lift<hubY) hubY=lift;
+  if(hubY-R<4){ R=(roofY-9)/(2+2.36875/15.5); ppm=R/15.5; hubY=roofY-R-2.36875*ppm-5; }
+  hubX=Math.max(R+4,Math.min(W-R-4,hubX));
+  return {x:hubX, y:hubY, R:R, ppm:ppm, asc:ppm/10.6667};
+}
 function paintBackdrop(L){
   backCv=document.createElement("canvas"); backCv.width=cv.width; backCv.height=cv.height;
   var g=backCv.getContext("2d"); g.setTransform(DPR,0,0,DPR,0,0);
@@ -250,6 +270,12 @@ function paintBackdrop(L){
   var far=IMG.far, near=IMG.near;
   if(ready(far)){ var fh=horizonY*0.80, fw=fh*far.naturalWidth/far.naturalHeight;
     for(var fx=0;fx<W;fx+=fw) g.drawImage(far,fx,horizonY-fh,fw,fh); }
+  /* v9924: the ferris wheel's legs + hub stand here in the backdrop, at the
+     composed anchor — drawn after the far row, before the near row and the
+     stand, so the grandstand swallows the legs' feet exactly like a wheel
+     standing behind the stands; the turning group rides per frame in draw(). */
+  if(VENUE==="fair"&&ready(IMG.flegs)){ var _faL=slFerris(L);
+    g.drawImage(IMG.flegs,_faL.x-95.675*_faL.asc,_faL.y-17.29*_faL.asc,191*_faL.asc,514*_faL.asc); }
   if(ready(near)){ var nh=horizonY*0.94, nw=nh*near.naturalWidth/near.naturalHeight;
     for(var nx=0;nx<W;nx+=nw) g.drawImage(near,nx,horizonY-nh+2,nw,nh); }
   /* the cast stand — the strip's furniture travels to every ground */
@@ -346,22 +372,23 @@ function draw(now){
   if(!backCv||backKey!==key){ paintBackdrop(L); backKey=key; built=true; }
   g.setTransform(1,0,0,1,0,0); g.drawImage(backCv,0,0);
   g.setTransform(DPR,0,0,DPR,0,0);
-  /* v9922 FERRIS WHEEL: the fair far plate in the backdrop ships with the
-     rotating group lifted out; it turns here at the race scene's 40 s
-     motor pace, gondolas counter-hung level, rim bulbs chasing on the
-     wheel's own angle. REDUCED holds it still, like every Strip Live
-     motion. Plate mapping mirrors paintBackdrop's far row exactly. */
+  /* v9922 FERRIS WHEEL, v9924 RE-LAYERED: the turning group rides the
+     composed anchor (slFerris) — ONE wheel, whole against the sky at
+     every size, its legs + hub standing in the backdrop underneath. It
+     turns at the race scene's 40 s motor pace, gondolas counter-hung
+     level, rim bulbs chasing on the wheel's own angle. REDUCED holds it
+     still, like every Strip Live motion. */
   if(VENUE==="fair"&&ready(IMG.far)&&ready(IMG.fwheel)&&ready(IMG.fgond)){
-    var _slFh=horizonY*0.80, _slFw=_slFh*IMG.far.naturalWidth/IMG.far.naturalHeight, _slS=_slFw/IMG.far.naturalWidth;
+    var _slA=slFerris(L), _slS=_slA.asc;
     var _slPhi=REDUCED?0:now*0.15708; window.__slFerrisPhi=_slPhi;
     var _slCols=["255,217,160","255,154,106","122,208,255","255,217,160","255,122,138","255,217,160"];
-    for(var _slFx=0;_slFx<W;_slFx+=_slFw){ var _slHx=_slFx+682.67*_slS, _slHy=horizonY-_slFh+837.4*_slS, _slR=165.33*_slS, _slWs=345*_slS;
-      g.save(); g.translate(_slHx,_slHy); g.rotate(_slPhi); g.drawImage(IMG.fwheel,-_slWs/2,-_slWs/2,_slWs,_slWs); g.restore();
-      for(var _slGd=0;_slGd<10;_slGd++){ var _slGa=-(_slGd*0.62832+0.31)+_slPhi, _slGx=_slHx+Math.cos(_slGa)*_slR, _slGy=_slHy+Math.sin(_slGa)*_slR+12.27*_slS;
-        g.drawImage(IMG.fgond,_slGx-12*_slS,_slGy-13*_slS,24*_slS,26*_slS); }
-      for(var _slBb=0;_slBb<28;_slBb++){ var _slBa=-(_slBb*0.22440)+_slPhi, _slBi=0.30+0.70*Math.pow(Math.max(0,Math.cos(_slBb*0.89760-_slPhi*3)),2);
-        bulb(g,_slHx+Math.cos(_slBa)*_slR,_slHy+Math.sin(_slBa)*_slR,Math.max(0.8,3.2*_slS),_slCols[_slBb%6],_slBi*0.85); }
-    } }
+    var _slHx=_slA.x, _slHy=_slA.y, _slR=_slA.R, _slWs=345*_slS;
+    g.save(); g.translate(_slHx,_slHy); g.rotate(_slPhi); g.drawImage(IMG.fwheel,-_slWs/2,-_slWs/2,_slWs,_slWs); g.restore();
+    for(var _slGd=0;_slGd<10;_slGd++){ var _slGa=-(_slGd*0.62832+0.31)+_slPhi, _slGx=_slHx+Math.cos(_slGa)*_slR, _slGy=_slHy+Math.sin(_slGa)*_slR+1.15*_slA.ppm;
+      g.drawImage(IMG.fgond,_slGx-12*_slS,_slGy-13*_slS,24*_slS,26*_slS); }
+    for(var _slBb=0;_slBb<28;_slBb++){ var _slBa=-(_slBb*0.22440)+_slPhi, _slBi=0.30+0.70*Math.pow(Math.max(0,Math.cos(_slBb*0.89760-_slPhi*3)),2);
+      bulb(g,_slHx+Math.cos(_slBa)*_slR,_slHy+Math.sin(_slBa)*_slR,Math.max(0.8,3.2*_slS),_slCols[_slBb%6],_slBi*0.85); }
+  }
   var gust=gustAt(now), di=diurnal();
   if(VENUE==="city"){
     for(var si=0;si<40;si++){ var sx=(si*97.3)%W, sy=(si*37.7)%Math.max(24,horizonY*0.62);
