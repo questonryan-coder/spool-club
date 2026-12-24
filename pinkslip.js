@@ -10,6 +10,7 @@ function load(){ var d={active:false,round:0,wager:0,pot:0,night:1,titles:0,last
  try{ var s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&typeof s==="object") return Object.assign(d,s); }catch(e){}
  return d; } /* v3421 bracket depth state, old saves migrate by defaults */
 var S=load();
+var enterNote=""; /* v9925: the honest answer an unaffordable ENTER tap leaves on the card (survives paintCard re-renders because cardHTML carries it) */
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
 var ROUNDS=[
@@ -67,6 +68,7 @@ var css=[
 "#ps-card button{min-height:48px;padding:0 18px;border-radius:999px;font-weight:900;font-size:15px;cursor:pointer;border:2px solid #37e6ff;background:rgba(10,22,34,.82) /* v5469 bracket button translucent */;color:#37e6ff}",
 "#ps-card button.ps-go{border-color:rgba(255,46,166,.88);background:linear-gradient(180deg,rgba(255,46,166,.88),rgba(179,0,107,.88)) /* v5445 bracket GO translucent slim */;color:#fff;box-shadow:0 4px 12px rgba(255,46,166,.32)}",
 "#ps-card button:disabled{opacity:.4;cursor:default}",
+"#ps-card button.ps-short{opacity:.45} /* v9925 GAUNTLET FIX (finding #4b): an unaffordable ENTER stays dimmed but is no longer disabled — a tap must ANSWER (see the note in wireCard), never land in silence */",
 "#ps-card button:focus-visible{outline:3px solid #37e6ff;outline-offset:3px}",
 ".ps-ladder{display:flex;gap:6px;justify-content:center;margin:10px 0 2px;flex-wrap:wrap}",
 ".ps-rung{border:1px solid #2a3342;border-radius:10px;padding:6px 10px;font-size:12px;font-weight:800;color:#9fb0c3;display:inline-flex;align-items:center;gap:6px}",
@@ -151,9 +153,10 @@ function cardHTML(){
    h+='<div class="ps-row"><button type="button" class="ps-go" id="ps-enter" data-w="0">ENTER THE BRACKET — FREE</button></div>';
   } else {
    h+='<div class="ps-row">'+[10,25,50].map(function(w){
-     return '<button type="button" class="ps-go" id="ps-enter-'+w+'" data-w="'+w+'" '+(bal<w?"disabled":"")+">ENTER · "+w+" COINS"+(S.lastWager===w?" · LAST":"")+"</button>";
+     return '<button type="button" class="ps-go'+(bal<w?" ps-short":"")+'" id="ps-enter-'+w+'" data-w="'+w+'">ENTER · '+w+' COINS'+(S.lastWager===w?" · LAST":"")+'</button>';
    }).join("")+"</div>";
    h+='<div class="ps-note">Balance: '+bal+' coins · Four wins pays 10× your entry.</div>';
+   if(enterNote) h+='<div class="ps-note" id="ps-enter-note" role="status" style="border:1px solid #ffd23f;border-radius:10px;padding:6px 9px;background:rgba(60,44,0,.35)">'+esc(enterNote)+'</div>';
   }
  }
  return h;
@@ -173,7 +176,8 @@ function wireCard(card){
  card.querySelectorAll("[data-w]").forEach(function(b){
   b.addEventListener("click",function(){
    var w=+b.getAttribute("data-w");
-   if(!STORE&&window.__spoolCoins&&!window.__spoolCoins.add(-w)) return;
+   if(!STORE&&window.__spoolCoins&&!window.__spoolCoins.add(-w)){ enterNote="Not enough coins — ENTER · "+w+" COINS needs "+w+", you have "+coins()+". Wins pay coins on the Drag Strip (RACE door → STAGE IT), and today's Drop collect pays +10 at the DAILY DROP door."; paintCard(); return; } /* v9925 GAUNTLET FIX (finding #4b): the old guard returned in silence behind a disabled button — a 0-coin newbie tapped the hub's loudest CTA and got nothing at all. Now the tap answers on the card: what it costs, what you have, and where coins come from. */
+   enterNote="";
    S.active=true; S.round=0; S.wager=w; S.pot=STORE?100:w*2; S.last=""; S.lastQuote=null; S.entries=(S.entries||0)+1; S.lastWager=w; save();
    try{ window.dispatchEvent(new CustomEvent("spool:bracket",{detail:{stage:"start",round:0}})); }catch(e){} /* v9903 SOUND PASS: KONG bracket call (voice.js) */
    paintAll();

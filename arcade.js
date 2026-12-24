@@ -8,6 +8,8 @@ function load(){ try{ var s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&
  return {ini:"AAA",scores:[],winStreak:0,bestWinStreak:0,comboBest:0,tauntIx:0}; }
 var S=load();
 if(!Array.isArray(S.scores)) S.scores=[];
+if(!S.pb||typeof S.pb!=="object"){ S.pb={}; S.scores.forEach(function(r){ if(r&&r.car&&(S.pb[r.car]===undefined||r.et<S.pb[r.car])) S.pb[r.car]=r.et; }); } /* v9925: per-car bests, seeded from the board — the board only holds runs the player chose to SAVE, so finish() maintains this map on every counted run; it is the player's real best in each car, saved or not */
+var ceremonyCtl=null; /* v9925 GAUNTLET FIX (finding #1, the trapping half): the open ceremony's screen + closer — flowTick dismisses it the moment the player changes screens, so it can never follow them across the club */
 function save(){ if(window.__spoolSaveDefer&&window.__spoolSaveDefer(KEY,S)) return; /* v9909 ruling 7: mid-race combo saves buffer into the race-save flush (see index.html) — the combo state object itself is untouched */ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
 
@@ -243,8 +245,20 @@ function paintCrewBoard(){
  d.querySelectorAll("[data-callout]").forEach(function(b){ b.addEventListener("click",function(){ S.callout=S.callout===b.getAttribute("data-callout")?"":b.getAttribute("data-callout"); save(); d.remove(); paintCrewBoard(); }); });
 }
 function applyTheme(name){ var t=themeFor(name); try{ document.body.style.setProperty("--crew-accent",t.accent); document.body.style.setProperty("--crew-glow",t.glow); document.body.setAttribute("data-crew",t.nick); window.__crewAccent=t.accent; }catch(e){} return t; }
-function qualifies(et){
+function qualifies(et,car){
  if(!(et>0)) return false;
+ /* v9925 GAUNTLET FIX (finding #1, the lying half): the board is global,
+    but a HIGH SCORE is personal — the old rule fired the ceremony for
+    any run that merely held a top-10 seat, so a slower run in a car you
+    already run well still claimed NEW HIGH SCORE (Gauntlet VERDICT-A:
+    race 2 was 11.66 against an own best of 10.92, modal fired anyway).
+    Now the run must beat the best prior ET recorded for THIS car. A
+    car's first recorded run still earns the ceremony by taking a board
+    seat under the old rule. The best is read from S.pb — the per-car
+    best map finish() maintains on EVERY counted run — not from the
+    board alone: the board only holds runs the player saved initials
+    for, and a best you ran is a best whether you saved it or not. */
+ if(car&&S.pb&&S.pb[car]!==undefined) return et<S.pb[car];
  if(S.scores.length<10) return true;
  return et<S.scores[S.scores.length-1].et;
 }
@@ -255,6 +269,7 @@ function tableHTML(limit){
 }
 function ceremony(run,tries){
  if(document.getElementById("arcade-ceremony")) return false;
+ if(run&&run.screen&&(document.body.getAttribute("data-arcade-screen")||"home")!==run.screen) return false; /* v9925: the player left the strip before the ceremony landed — the modal does not chase them onto another screen */
  var _b=document.body.classList; /* v4773 nothing blocks: blind 2.1s timer could land initials over next pass after fast REMATCH; defer until result/menu */
  if(_b.contains("race-running")||(_b.contains("race-live")&&!_b.contains("race-result"))){ if((tries|0)<100) setTimeout(function(){ ceremony(run,(tries|0)+1); },1200); return false; }
  var ini=(S.ini||"AAA").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,3);
@@ -274,6 +289,7 @@ function ceremony(run,tries){
   '<button type="button" class="arc-skip" id="arc-skip">Skip</button>'+
   (S.scores.length?'<div class="arc-table">'+tableHTML(5)+'</div>':'')+'</div>';
  document.body.appendChild(wrap); document.body.classList.add("initials-open"); /* v5949 initials separate from timeslip */
+ ceremonyCtl={screen:(run&&run.screen)||(document.body.getAttribute("data-arcade-screen")||"home"),close:close};
  try{ if(window.__spoolSfx&&window.__spoolSfx.fanfare) window.__spoolSfx.fanfare(); }catch(e){}
  var CH="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
  function paint(){ letters.forEach(function(ch,i){ document.getElementById("arc-l"+i).textContent=ch; }); }
@@ -284,7 +300,7 @@ function ceremony(run,tries){
    letters[i]=CH[(ix+d+CH.length)%CH.length]; paint();
   });
  });
- function close(){ document.body.classList.remove("initials-open"); wrap.remove(); document.removeEventListener("keydown",keys,true); }
+ function close(){ if(ceremonyCtl&&ceremonyCtl.close===close) ceremonyCtl=null; document.body.classList.remove("initials-open"); wrap.remove(); document.removeEventListener("keydown",keys,true); }
  function commit(){
   S.ini=letters.join("");
   S.scores.push({ini:S.ini,et:Math.round(run.et*100)/100,mph:Math.round(run.mph*10)/10,
@@ -340,8 +356,10 @@ function finish(run){
   }
   if(run.combo&&run.combo>=3) note+="<br><b>PERFECT-SHIFT COMBO ×"+run.combo+"</b> — best ×"+Math.max(S.comboBest,run.combo)+".";
   save(); paintFire();
-  if(qualifies(run.et)){
-   var r={et:run.et,mph:run.mph||0,car:run.car||""};
+  var wasBest=qualifies(run.et,run.car); /* judged against the best BEFORE this run */
+  if(run.car&&run.et>0){ if(!S.pb)S.pb={}; if(S.pb[run.car]===undefined||run.et<S.pb[run.car]){ S.pb[run.car]=Math.round(run.et*100)/100; save(); } } /* v9925: every counted run maintains the car's best (a DNF arrives with et -1 and never touches it) */
+  if(wasBest){
+   var r={et:run.et,mph:run.mph||0,car:run.car||"",screen:document.body.getAttribute("data-arcade-screen")||"home"};
    setTimeout(function(){ ceremony(r); },2100); /* after finish-hold, never covers stripe */
   }
  }
@@ -363,6 +381,7 @@ paintFire(); paintShow(); paintCrewBoard();
    interaction so reading the slip is never yanked away. */
 var contEl=pill("arcade-continue"), contN=0, contTimer=0, flowLast="", contSpent=false, wasFs=false;
 function flowTick(){
+ if(ceremonyCtl&&(document.body.getAttribute("data-arcade-screen")||"home")!==ceremonyCtl.screen){ var _cc=ceremonyCtl.close; ceremonyCtl=null; try{ _cc(); }catch(e){} } /* v9925: a screen change dismisses the ceremony — BACK, Skip, Save and Escape already closed it; now navigation does too */
  var b=document.body, scr=b.getAttribute("data-arcade-screen")||"home";
  // v3469: class checks first; ceremony/attract DOM probes only off-race,
  // and a live race with flow already "race" exits before any probe.

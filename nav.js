@@ -83,6 +83,17 @@ function goScreen(name){
 }
 function goHome(){goScreen("home");}
 document.getElementById("nav-home").onclick=function(){
+ /* v9925 GAUNTLET FIX (finding #4c): on the title screen this button was
+    a dead tap (VERDICT-A measured a 0.54% pixel diff) — the gate was up
+    while the screen already read "home", so goHome() returned without
+    moving. MENU means "take me to the menu": while the gate is up, walk
+    its own doors — PRESS START, then its tap-again skip — and land on
+    the hub like the button promises. */
+ var intro=document.getElementById("intro");
+ if(intro&&!intro.classList.contains("gone")){
+  var eb=document.getElementById("enter-btn");
+  if(eb){ eb.click(); intro.click(); return; }
+ }
  /* MENU is explicit home; record where we were so BACK can return */
  if(cur()!=="home"&&stack[stack.length-1]!==cur())stack.push(cur());
  goHome();

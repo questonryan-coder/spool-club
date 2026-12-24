@@ -250,7 +250,7 @@ function wrapFinish(){
     say(run.win?"youwin":"outrun",{throttle:600});
     var pb={}; try{ pb=JSON.parse(localStorage.getItem("spoolclub_voice_pb")||"{}"); }catch(e){}
     var prev=pb[run.car];
-    var isRec=(prev&&run.et<prev)||(!prev&&window.__spoolArcade.qualifies&&window.__spoolArcade.qualifies(run.et));
+    var isRec=(prev&&run.et<prev)||(!prev&&window.__spoolArcade.qualifies&&window.__spoolArcade.qualifies(run.et,run.car)); /* v9925: qualifies is per-car now — the record call follows the same rule as the ceremony */
     if(!prev||run.et<prev){ pb[run.car]=run.et; try{ localStorage.setItem("spoolclub_voice_pb",JSON.stringify(pb)); }catch(e){} }
     if(isRec) setTimeout(function(){ say("record",{throttle:600}); },1150);
    }
