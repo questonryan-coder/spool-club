@@ -623,7 +623,7 @@ function sigStep(st,inp,dt){
  }
  return st;
 }
-var api={version:131,PHYS_VERSION:PHYS_VERSION,CLASS:CLASS,clsOf:clsOf,profile:profile,
+var api={version:131,PHYS_VERSION:PHYS_VERSION,DIMS:DIMS,CLASS:CLASS,clsOf:clsOf,profile:profile,
  SCALE_BIBLE:SCALE_BIBLE,scaleOf:scaleOf,machineProfile:machineProfile,powerband:powerband,gearAt:gearAt,GEAR_EXP:GEAR_EXP,gearCeilings:gearCeilings,quarterTrap:quarterTrap,accelAt:accelAt,
  boostFactor:boostFactor,tireMu:tireMu,heatFactor:heatFactor,tireState:tireState,simTo:simTo,solveA0:solveA0,machine:machine,legacyET:legacyET,STEP:1/240,
  shakeBand:shakeBand,driveNew:driveNew,driveStep:driveStep,sigNew:sigNew,sigStep:sigStep};

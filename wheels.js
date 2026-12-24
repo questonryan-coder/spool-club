@@ -360,7 +360,7 @@ function _wmDiscs(g,car,w,h,Ws,st,img,box,iw,ih,fx){
  var leg=Math.max(0,Math.min(1,st.slip||0));
  var ts=(st.tire&&typeof st.tire.slip==='number')?st.tire.slip:0;
  var slipR=Math.min(1.6,Math.max(ts,leg*1.15));
- var D=(typeof DIMS!=='undefined'&&car)?DIMS[car.id]:null;
+ var D=(typeof __spoolPhys!=='undefined'&&__spoolPhys.DIMS&&car)?__spoolPhys.DIMS[car.id]:null; /* v9918 D1 FIX: DIMS is declared inside physics.js's IIFE — the old bare-global lookup never resolved in-page, so D was always null and the 0.33 m fallback fired fleet-wide (kart wheels turning at 0.34-0.38x their true rate, the monster truck at 1.8x). physics.js now exports DIMS on __spoolPhys; the fallback below survives only for contexts with no physics loaded. */
  var rep={car:car.id,lane:st.lane||'',mph:+((st.mph||0).toFixed(1)),discs:0,wheels:[]};
  for(var n=0;n<Ws.length;n++){ var W=Ws[n];
   var rm=D?Math.max(0.09,W.rx*D.len/w):0.33;
@@ -481,7 +481,7 @@ function bodyStep(car,st,dt,Ws,w,h){
  S.pv+=((tgt-S.pitch)*90-S.pv*11)*dt; S.pitch+=S.pv*dt;
  /* shake phase advances on the driven wheel's own rotation */
  var omD=0;
- if(Ws&&Ws.length){ var D=(typeof DIMS!=='undefined'&&car)?DIMS[car.id]:null;
+ if(Ws&&Ws.length){ var D=(typeof __spoolPhys!=='undefined'&&__spoolPhys.DIMS&&car)?__spoolPhys.DIMS[car.id]:null; /* v9918 D1 FIX: same __spoolPhys.DIMS feed as _wmDiscs — the body-shake omega rides the driven wheel's TRUE radius too */
   for(var n=0;n<Ws.length;n++){ if(Ws[n].drv){ var rm=D?Math.max(0.09,Ws[n].rx*D.len/w):0.33; omD=(mph*0.44704*(1+bf.slip))/rm; break; } } }
  S.shakePh+=Math.min(omD*3,140)*dt;
  var shakeY=bf.shakeAmp*Math.sin(S.shakePh)*Math.min(2.2,h*0.02);
