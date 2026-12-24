@@ -71,6 +71,7 @@ function loadScene(){
   load("near","bg4k/"+(VENUE==="city"?"near":VENUE+"-near")+".webp");
   load("stand","bg4k/stand.webp"); load("wall","bg4k/wall.webp");
   load("asph","bg4k/asphalt.webp"); load("sign","bg4k/sign.webp"); load("moon","bg4k/moon.webp");
+  if(VENUE==="fair"){ load("fwheel","bg4k/fair-wheel.webp"); load("fgond","bg4k/fair-gondola.webp"); } /* v9922: the ferris wheel's lifted rotating group + level-hung gondola */
   load("k-idle","art/crew-crowd/k-pose-idle.webp?v=9872");
   load("k-stare","art/crew-crowd/k-pose-stare.webp?v=9872");
   if(DROP) load("car-drop",DROP.sideArt);
@@ -338,6 +339,22 @@ function draw(now){
   if(!backCv||backKey!==key){ paintBackdrop(L); backKey=key; built=true; }
   g.setTransform(1,0,0,1,0,0); g.drawImage(backCv,0,0);
   g.setTransform(DPR,0,0,DPR,0,0);
+  /* v9922 FERRIS WHEEL: the fair far plate in the backdrop ships with the
+     rotating group lifted out; it turns here at the race scene's 40 s
+     motor pace, gondolas counter-hung level, rim bulbs chasing on the
+     wheel's own angle. REDUCED holds it still, like every Strip Live
+     motion. Plate mapping mirrors paintBackdrop's far row exactly. */
+  if(VENUE==="fair"&&ready(IMG.far)&&ready(IMG.fwheel)&&ready(IMG.fgond)){
+    var _slFh=horizonY*0.80, _slFw=_slFh*IMG.far.naturalWidth/IMG.far.naturalHeight, _slS=_slFw/IMG.far.naturalWidth;
+    var _slPhi=REDUCED?0:now*0.15708; window.__slFerrisPhi=_slPhi;
+    var _slCols=["255,217,160","255,154,106","122,208,255","255,217,160","255,122,138","255,217,160"];
+    for(var _slFx=0;_slFx<W;_slFx+=_slFw){ var _slHx=_slFx+682.67*_slS, _slHy=horizonY-_slFh+837.4*_slS, _slR=165.33*_slS, _slWs=345*_slS;
+      g.save(); g.translate(_slHx,_slHy); g.rotate(_slPhi); g.drawImage(IMG.fwheel,-_slWs/2,-_slWs/2,_slWs,_slWs); g.restore();
+      for(var _slGd=0;_slGd<10;_slGd++){ var _slGa=-(_slGd*0.62832+0.31)+_slPhi, _slGx=_slHx+Math.cos(_slGa)*_slR, _slGy=_slHy+Math.sin(_slGa)*_slR+12.27*_slS;
+        g.drawImage(IMG.fgond,_slGx-12*_slS,_slGy-13*_slS,24*_slS,26*_slS); }
+      for(var _slBb=0;_slBb<28;_slBb++){ var _slBa=-(_slBb*0.22440)+_slPhi, _slBi=0.30+0.70*Math.pow(Math.max(0,Math.cos(_slBb*0.89760-_slPhi*3)),2);
+        bulb(g,_slHx+Math.cos(_slBa)*_slR,_slHy+Math.sin(_slBa)*_slR,Math.max(0.8,3.2*_slS),_slCols[_slBb%6],_slBi*0.85); }
+    } }
   var gust=gustAt(now), di=diurnal();
   if(VENUE==="city"){
     for(var si=0;si<40;si++){ var sx=(si*97.3)%W, sy=(si*37.7)%Math.max(24,horizonY*0.62);
