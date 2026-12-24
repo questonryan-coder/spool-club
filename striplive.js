@@ -259,10 +259,31 @@ function paintBackdrop(L){
   var wall=IMG.wall;
   if(ready(wall)) drawCover(g,wall,0,horizonY,W,wallH);
   else { g.fillStyle="#232833"; g.fillRect(0,horizonY,W,wallH); }
+  /* v9919: the ground grade is the VENUE's dusk, not one black for every
+     strip — desert keeps the sunset in the asphalt, fair keeps midway
+     warmth, city stays cool night. Then the 4K plate, a warm afterglow on
+     the far edge (desert/fair), and light pools at the line, so the staged
+     cars sit ON a lit track instead of floating on a void (owner's Dec 23
+     staging shots: "the track is a black void"). */
+  var VG={desert:{a:["#4b3644","#33252f","#1d151e"],t:.34,w:.18,p:.13},
+          fair:{a:["#2c2129","#1b141f","#0e0a11"],t:.30,w:.10,p:.10},
+          city:{a:["#1a2130","#101623","#070a12"],t:.30,w:0,p:.08}}[VENUE]||{a:["#1a2130","#101623","#070a12"],t:.30,w:0,p:.08};
   var ag=g.createLinearGradient(0,horizonY+wallH,0,H);
-  ag.addColorStop(0,"#14171d"); ag.addColorStop(1,"#05060a"); g.fillStyle=ag; g.fillRect(0,horizonY+wallH,W,H-horizonY-wallH);
+  ag.addColorStop(0,VG.a[0]); ag.addColorStop(.45,VG.a[1]); ag.addColorStop(1,VG.a[2]); g.fillStyle=ag; g.fillRect(0,horizonY+wallH,W,H-horizonY-wallH);
   var asph=IMG.asph;
-  if(ready(asph)){ g.save(); g.globalAlpha=0.26; drawCover(g,asph,0,horizonY+wallH,W,H-horizonY-wallH); g.restore(); }
+  if(ready(asph)){ g.save(); g.globalAlpha=VG.t; drawCover(g,asph,0,horizonY+wallH,W,H-horizonY-wallH); g.restore(); }
+  if(VG.w>0){ var wg=g.createLinearGradient(0,horizonY+wallH,0,horizonY+wallH+(H-horizonY-wallH)*0.45);
+    wg.addColorStop(0,"rgba(255,150,60,"+VG.w+")"); wg.addColorStop(1,"rgba(255,150,60,0)");
+    g.fillStyle=wg; g.fillRect(0,horizonY+wallH,W,(H-horizonY-wallH)*0.45); }
+  g.save(); g.globalCompositeOperation="lighter";
+  function pool(px,py,prx,pry,pa){ var pg=g.createRadialGradient(px,py,0,px,py,prx);
+    pg.addColorStop(0,"rgba(255,196,120,"+pa+")"); pg.addColorStop(1,"rgba(255,196,120,0)");
+    g.fillStyle=pg; g.save(); g.translate(px,py); g.scale(1,pry/prx); g.translate(-px,-py);
+    g.beginPath(); g.arc(px,py,prx,0,6.2832); g.fill(); g.restore(); }
+  pool(W*0.5,(L.farBase+L.nearBase)/2,W*0.62,(L.nearBase-L.farBase)*0.9,VG.p*0.55);
+  pool(L.lineX,L.farBase,W*0.30,(L.nearBase-L.farBase)*0.62,VG.p);
+  pool(L.lineX,L.nearBase,W*0.36,(L.nearBase-L.farBase)*0.8,VG.p);
+  g.restore();
   /* lane grooves + the line */
   g.fillStyle="rgba(0,0,0,.30)"; g.fillRect(0,L.farBase-H*0.012,W,H*0.012); g.fillRect(0,L.nearBase-H*0.016,W,H*0.016);
   g.fillStyle="rgba(255,255,255,.10)"; g.fillRect(L.lineX-1,horizonY+wallH,2,H-horizonY-wallH);
@@ -301,9 +322,31 @@ function draw(now){
   g.fillStyle=bg2; g.fillRect(0,0,W,horizonY);
   /* the club's neon spool, on the stand roof, flickering by its own law */
   var sign=IMG.sign;
-  if(ready(sign)&&ready(stand)){ var ssz=Math.min(H*0.15,W*0.17), roofY=horizonY-0.905*sh+0.355*sh;
-    g.save(); g.globalAlpha=0.35+0.65*flickAt(now);
-    g.drawImage(sign,Math.min(W*0.795,W-ssz-10),roofY-ssz,ssz,ssz); g.restore(); }
+  if(ready(sign)&&ready(stand)){ var roofY=horizonY-0.905*sh+0.355*sh;
+    /* v9919: drawn from the sprite's ring crop (rings + poles, no dead
+       margin) with the pole bottoms ON the roof plane, plus the halo and
+       the six rotating blades the main scene gives it, all riding the same
+       flicker — the bare full-sprite ring at this size read as a floating
+       target reticle, not the club's neon (owner's Dec 23 staging shots). */
+    var Hd=Math.min(W*0.185,roofY-2,H*0.34), Wd=Hd*0.636;
+    var dx=Math.min(W*0.86-Wd/2,W-Wd-8), sy=roofY-Hd;
+    var scx=dx+Wd/2, scy=sy+Hd*0.318, snr=Hd*0.317, fl=0.35+0.65*flickAt(now);
+    g.save();
+    var hg=g.createRadialGradient(scx,scy,0,scx,scy,snr*2.1);
+    hg.addColorStop(0,"rgba(255,64,192,"+(0.30*fl).toFixed(3)+")");
+    hg.addColorStop(0.55,"rgba(64,224,255,"+(0.13*fl).toFixed(3)+")");
+    hg.addColorStop(1,"rgba(64,224,255,0)");
+    g.fillStyle=hg; g.beginPath(); g.arc(scx,scy,snr*2.1,0,6.2832); g.fill();
+    g.globalAlpha=fl;
+    g.drawImage(sign,280,194,462,726,dx,sy,Wd,Hd);
+    g.strokeStyle="rgba(210,238,255,"+(0.9*fl).toFixed(3)+")"; g.lineWidth=Math.max(1.5,snr*0.09); g.lineCap="round";
+    var ba=now*0.0008;
+    for(var bi=0;bi<6;bi++){ var a2=ba+bi*1.0472;
+      g.beginPath();
+      g.moveTo(scx+Math.cos(a2)*snr*0.18,scy+Math.sin(a2)*snr*0.18);
+      g.lineTo(scx+Math.cos(a2)*snr*0.58,scy+Math.sin(a2)*snr*0.58);
+      g.stroke(); }
+    g.restore(); }
 
   /* the far lane: a cast guest, rotating on the view clock, crossfaded */
   var slot=Math.floor(now*1000/ROTATE_MS), cur=guestAt(slot), prv=guestAt(slot-1);
