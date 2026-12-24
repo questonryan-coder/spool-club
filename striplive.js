@@ -4,9 +4,9 @@
 // it is supposed to be the actual drag strip and either no cars or cars
 // in motion." The parked diorama (a staged Daily Drop car + a parked
 // guest) is GONE. What stands here now is the actual strip — the race
-// view's own venue plates and composition — either EMPTY (alive: sign
-// turning, ferris wheel turning, tree breathing, diurnal wash, track
-// neon) or with a pair GENUINELY RUNNING: exhibition cars roll in from
+// view's own venue plates and composition — either EMPTY (alive: the
+// fascia name board lit, ferris wheel turning, tree breathing, diurnal
+// wash, track neon) or with a pair GENUINELY RUNNING: exhibition cars roll in from
 // the return road, stage at the tree, launch on the lights and run the
 // full quarter on the game's real machinery (physics.js accelAt +
 // driveStep at 240 Hz, gears from gearAt, drawn by SpoolWheels.drawCar
@@ -89,7 +89,7 @@ function loadScene(){
   load("near","bg4k/"+(VENUE==="city"?"near":VENUE+"-near")+".webp");
   load("stand","bg4k/stand.webp"); load("wall","bg4k/wall.webp");
   load("cband","bg4k/crowd-band.webp"); /* v9930: the photographic crowd band (the stand sprite's own crowd, as a layer) — drawn per frame with the cycle-driven sway; see drawCrowdBand */
-  load("asph","bg4k/asphalt.webp"); load("sign","bg4k/sign.webp"); load("moon","bg4k/moon.webp");
+  load("asph","bg4k/asphalt.webp"); load("moon","bg4k/moon.webp"); /* v9931: the neon medallion's sprite is no longer loaded — the fascia name board is drawn, not sprited (see drawSignLayer) */
   if(VENUE==="fair"){ load("fwheel","bg4k/fair-wheel.webp"); load("fgond","bg4k/fair-gondola.webp"); load("flegs","bg4k/fair-legs.webp"); } /* v9922: the ferris wheel's lifted rotating group + level-hung gondola; v9924: its legs + hub ride their own sprite in the backdrop */
   load("k-idle","art/crew-crowd/k-pose-idle.webp?v=9872");
   load("k-stare","art/crew-crowd/k-pose-stare.webp?v=9872");
@@ -478,65 +478,41 @@ function drawSkyLife(g,now,L){
   g.fillStyle=bg2; g.fillRect(0,0,W,horizonY);
 }
 function drawSignLayer(g,now,L,REDUCED){
-  /* the club's neon spool, on the stand roof, flickering by its own law */
-  var horizonY=L.horizonY, sh=L.sh, stand=IMG.stand;
-  var sign=IMG.sign;
-  if(ready(sign)&&ready(stand)){ var roofY=horizonY-0.905*sh+0.355*sh;
-    /* v9919: drawn from the sprite's ring crop with the pole bottoms ON
-       the roof plane, plus the halo and the six blades, all riding the
-       same flicker. v9923 ANCHOR + MOTOR (owner Dec 24 01:13 "anchor the
-       sign so it reads as a rooftop sign", 01:14 "Animate it"): the
-       sprite's own poles are 27 px of dark art — under 3 px on a phone —
-       so the ring still floated in the sky. The sign now stands on drawn
-       steel that survives the small screen: two posts at the sprite
-       poles' own x (±0.703 of the ring radius, measured on the sprite),
-       a crossbar, braces and foot plates on the roofline, and a dark hub
-       housing at the axle. And the wheel TURNS: the ring crop (poles
-       excluded — the steel replaces them) and the six blades rotate as
-       one rigid group at a rooftop motor pace, one revolution per 16 s,
-       under the same halo + flicker. The steel never flickers (it is not
-       neon) and REDUCED holds the wheel still. */
-    var Hd=Math.min(W*0.185,roofY-2,H*0.34), Wd=Hd*0.636;
-    var dx=Math.min(W*0.86-Wd/2,W-Wd-8), sy=roofY-Hd;
-    var scx=dx+Wd/2, scy=sy+Hd*0.318, snr=Hd*0.317, fl=0.35+0.65*flickAt(now);
-    var phi=REDUCED?0:now*0.3927; /* 2π/16 — one revolution per 16 s */
-    g.save();
-    var hg=g.createRadialGradient(scx,scy,0,scx,scy,snr*2.1);
-    hg.addColorStop(0,"rgba(255,64,192,"+(0.30*fl).toFixed(3)+")");
-    hg.addColorStop(0.55,"rgba(64,224,255,"+(0.13*fl).toFixed(3)+")");
-    hg.addColorStop(1,"rgba(64,224,255,0)");
-    g.fillStyle=hg; g.beginPath(); g.arc(scx,scy,snr*2.1,0,6.2832); g.fill();
-    /* the fixed steel: posts, braces, crossbar, feet, hub housing */
-    var pw=Math.max(3.2,snr*0.16), postDX=snr*0.703, postTop=scy+snr*0.70;
-    g.strokeStyle="#07090f"; g.fillStyle="#07090f"; g.lineCap="round"; g.lineWidth=pw;
-    g.beginPath(); g.moveTo(scx-postDX,postTop); g.lineTo(scx-postDX,roofY); g.stroke();
-    g.beginPath(); g.moveTo(scx+postDX,postTop); g.lineTo(scx+postDX,roofY); g.stroke();
-    var braceY=postTop+(roofY-postTop)*0.52; g.lineWidth=Math.max(2,pw*0.72);
-    g.beginPath(); g.moveTo(scx-postDX,braceY); g.lineTo(scx-postDX-snr*0.30,roofY-1); g.stroke();
-    g.beginPath(); g.moveTo(scx+postDX,braceY); g.lineTo(scx+postDX+snr*0.30,roofY-1); g.stroke();
-    var barH=Math.max(2.5,pw*0.85);
-    g.fillRect(scx-postDX-snr*0.34,roofY-barH,(postDX+snr*0.34)*2,barH);
-    g.fillRect(scx-postDX-pw*1.1,roofY-2,pw*2.2,2); g.fillRect(scx+postDX-pw*1.1,roofY-2,pw*2.2,2);
-    g.beginPath(); g.arc(scx,scy,snr*0.30,0,6.2832); g.fill();
-    /* the rotating wheel group — ring + blades, one rigid body */
-    g.save(); g.translate(scx,scy); g.rotate(phi); g.globalAlpha=fl;
-    g.drawImage(sign,280,194,462,462,-snr,-snr,2*snr,2*snr);
-    g.strokeStyle="rgba(210,238,255,"+(0.9*fl).toFixed(3)+")"; g.lineWidth=Math.max(1.5,snr*0.09);
-    for(var bi=0;bi<6;bi++){ var a2=bi*1.0472;
-      g.beginPath();
-      g.moveTo(Math.cos(a2)*snr*0.18,Math.sin(a2)*snr*0.18);
-      g.lineTo(Math.cos(a2)*snr*0.58,Math.sin(a2)*snr*0.58);
-      g.stroke(); }
-    g.restore();
-    /* roof spill shimmer — the thrown light breathes a trace in step
-       with the wheel (two soft pulses a revolution, never a strobe) */
-    g.save(); g.globalCompositeOperation="lighter";
-    var shimA=(0.045+0.028*Math.sin(phi*2))*fl;
-    var sg2=g.createRadialGradient(scx,roofY+2,0,scx,roofY+2,snr*1.45);
-    sg2.addColorStop(0,"rgba(255,0,149,"+shimA.toFixed(3)+")"); sg2.addColorStop(1,"rgba(255,0,149,0)");
-    g.fillStyle=sg2; g.translate(scx,roofY+2); g.scale(1,0.20); g.translate(-scx,-roofY-2);
-    g.beginPath(); g.arc(scx,roofY+2,snr*1.45,0,6.2832); g.fill(); g.restore();
-    g.restore(); }
+  /* v9931 FASCIA NAME BOARD (owner verdict Dec 24 16:07 MST: "Swap the
+     sign for the fascia name board"): the rotating neon medallion is
+     GONE — it existed nowhere on the actual track. The club's name now
+     rides the grandstand fascia as a track name board: a dark board
+     band under the stand's roof edge, cyan keyline, SPOOL CLUB in bold
+     italic letters in the logo's hot pink, lit like painted signage
+     with a gentle mains hum flicker, its pink spilling a trace onto the
+     crowd's top rows. Architecture, not ornament — static track
+     signage; nothing on the stand turns, and REDUCED changes nothing.
+     The medallion code path (ring crop, drawn steel, motor) is removed
+     outright, not parked; the ground/roof light pools in the backdrop
+     and run draws stay — they are the board's light now. */
+  var horizonY=L.horizonY, sh=L.sh;
+  if(!sh) return;
+  var standTop=horizonY-0.905*sh;
+  var bx=W*0.09, bw=W*0.82, by=standTop+0.118*sh, bh=0.128*sh;
+  var fl=0.86+0.14*flickAt(now);
+  g.save();
+  var sp=g.createLinearGradient(0,by+bh,0,by+bh+bh*1.1);
+  sp.addColorStop(0,"rgba(255,0,149,"+(0.10*fl).toFixed(3)+")"); sp.addColorStop(1,"rgba(255,0,149,0)");
+  g.fillStyle=sp; g.fillRect(bx,by+bh,bw,bh*1.1);
+  g.fillStyle="#070a14"; g.fillRect(bx,by,bw,bh);
+  g.strokeStyle="rgba(82,170,255,0.85)"; g.lineWidth=Math.max(1.5,bh*0.045);
+  g.strokeRect(bx,by,bw,bh);
+  g.fillStyle="rgba(255,24,252,0.16)"; g.fillRect(bx,by,bw,bh*0.16);
+  var fs=bh*0.62;
+  g.font="italic 900 "+fs+"px system-ui, sans-serif";
+  g.textAlign="center"; g.textBaseline="middle";
+  try{ g.letterSpacing=(fs*0.14)+"px"; }catch(e){}
+  g.shadowColor="rgba(255,0,149,0.85)"; g.shadowBlur=bh*0.30*fl;
+  g.fillStyle="rgba(255,"+Math.round(40+30*fl)+",170,1)";
+  g.fillText("SPOOL CLUB",bx+bw/2,by+bh*0.54);
+  g.shadowBlur=0;
+  try{ g.letterSpacing="0px"; }catch(e){}
+  g.restore();
 }
 /* the tree's bulbs + pennant at a given line x, from a bulb state —
    the pole itself is backdrop in the quiet strip and world-locked
