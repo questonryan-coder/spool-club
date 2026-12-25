@@ -165,12 +165,49 @@ function layout(img){
  img.style.width=iw+"px"; img.style.height=ih+"px";
  img.style.left=(W/2-(m.box.x+m.box.w/2)*scale)+"px"; /* bbox center on stage center */
  img.style.top=(ground-(m.box.y+m.box.h)*scale)+"px";
+ drvLayout(img,iw,ih); /* v9947: the driver overlay rides the same layout box */
  /* v9916: the honest inspect-zoom cap for this car at this size — the
     zoom stops where the sprite's own pixels run out (see zZoomAt) */
  img._capZ=Math.max(1.6,Math.min(3,1.3/(scale*(window.devicePixelRatio||1))));
  zApply(img);
 }
 var imgs=[].slice.call(host.querySelectorAll(".sr-img"));
+/* v9947 DRIVER PILOT (owner Dec 25): the pilot cars carry a seated
+   driver on this surface too — an overlay element laid over the car's
+   own img with the SAME box layout() computes, clipped by the register's
+   cabinClip polygon (percentages of the driver canvas), at the
+   register's driverAlpha for windowed cars. It is the shipped draw
+   path's geometry (drivers.js), not a second system: same seat pin,
+   same scale, same clip. Locked secret cars get no overlay (the blur
+   is the view, same as zoom). */
+var drvByI={};
+imgs.forEach(function(img){
+ var c=ALL[+img.getAttribute("data-i")];
+ if(!c||(c.secret&&!owned(c.id)))return;
+ var seat=(typeof SpoolDrivers!=="undefined")?SpoolDrivers.SEATS[c.id]:null;
+ if(!seat||seat.cockpitMode==="none")return;
+ var o=document.createElement("img");
+ o.className="sr-drv"; o.src=SpoolDrivers.SRC; o.alt=""; o.draggable=false;
+ o.style.cssText="position:absolute;pointer-events:none;display:none";
+ img.parentElement.appendChild(o);
+ drvByI[img.getAttribute("data-i")]={el:o,seat:seat};
+});
+function drvLayout(img,iw,ih){
+ var dv=drvByI[img.getAttribute("data-i")]; if(!dv)return;
+ var m=meta[img.getAttribute("src")]; if(!m||!m.nw||!m.nh){ dv.el.style.display="none"; return; }
+ var seat=dv.seat, asp=m.nw/m.nh;
+ var cwF=seat.driverScale/asp;              /* driver canvas width, sprite-x fractions */
+ var cl=seat.seatX-0.5*cwF, ct=seat.seatY-seat.driverScale;
+ dv.el.style.left=(parseFloat(img.style.left)+cl*iw)+"px";
+ dv.el.style.top=(parseFloat(img.style.top)+ct*ih)+"px";
+ dv.el.style.width=(cwF*iw)+"px";
+ dv.el.style.height=(seat.driverScale*ih)+"px";
+ dv.el.style.clipPath="polygon("+seat.cabinClip.map(function(p){
+  return ((p[0]-cl)/cwF*100).toFixed(2)+"% "+((p[1]-ct)/seat.driverScale*100).toFixed(2)+"%";
+ }).join(",")+")";
+ dv.el.style.opacity=seat.cockpitMode==="windowed"?seat.driverAlpha:1;
+ dv.el.style.display="block";
+}
 function noteMeasured(img){ /* a fresh measure can raise MAXH (drawn beats spec): refit the fleet */
  var c=ALL[+img.getAttribute("data-i")], m=meta[img.getAttribute("src")];
  if(c&&m&&m.box){ var dh=drawnHEff(c,m); if(dh>MAXH+0.001){ MAXH=dh; imgs.forEach(layout); return true; } }
@@ -230,6 +267,16 @@ function zApply(img){
  var o=zOrigin(img);
  img.style.transformOrigin=o.x+"% "+o.y+"%";
  img.style.transform=s.z>1?("translate("+s.x+"px,"+s.y+"px) scale("+s.z+")"):"";
+ /* v9947: the driver overlay takes the IDENTICAL transform about the
+    IDENTICAL stage point (its own origin % is recomputed from the
+    shared point, since % origins are relative to each element's box) */
+ var dv=drvByI[img.getAttribute("data-i")];
+ if(dv){
+  var Ox=img.offsetLeft+o.x/100*img.offsetWidth, Oy=img.offsetTop+o.y/100*img.offsetHeight;
+  var ew=dv.el.offsetWidth||1, eh=dv.el.offsetHeight||1;
+  dv.el.style.transformOrigin=((Ox-dv.el.offsetLeft)/ew*100)+"% "+((Oy-dv.el.offsetTop)/eh*100)+"%";
+  dv.el.style.transform=img.style.transform;
+ }
  st.style.touchAction=s.z>1?"none":"pan-y";
  st.style.cursor=s.z>1?"grab":"";
  var chip=st.querySelector(".sr-zreset"); if(chip)chip.style.display=s.z>1?"block":"none";

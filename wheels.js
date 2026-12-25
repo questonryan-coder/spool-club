@@ -695,6 +695,7 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
  if(mph<1.5&&!(st.launchAge<0.12)&&!(st.slip>0.02)){ /* PARKED LAW: untouched sprite, zero overlay — but a car inside the launch instant (burst window / slip) is LAUNCHING, not parked: full FX path so backfire+pitch+vortex engage from frame one instead of popping in at 1.5 MPH. v9789 (owner Dec17): the old !burn exception is RETIRED — the burnout phase is still 0 MPH in staging, and the owner's staging capture showed its smoke/plume pouring off a parked car. At standstill EVERY staging phase (idle, burnout, tree, greenwait) is parked: sprite + static shadow only. Burnout feedback lives in the meter/popups/sound, not in FX on the car. */
   g.drawImage(img,box[0]*iw,box[1]*ih,bw*iw,bh*ih,-w/2,-h,w,h);
   if(st.dmg)_drawDamage(g,car,w,h,st); /* v9864: parked law keeps the sprite itself untouched — her damage overlay is part of the car, drawn from her own pixels' geometry */
+  if(window.SpoolDrivers)SpoolDrivers.draw(g,car,w,h,box); /* v9947 DRIVER PILOT: the seated driver is part of the car (authored into the drivers.js register, clipped to the cabin) — a staged car has its driver in the seat, like the real thing on the line. Pilot set only; cockpitMode none never draws. */
   window.__comicCover={mph:0,parked:true,original:true,extraction:false};
   window.__wheelMotion={parked:true,discs:0,wheels:[],car:car?car.id:'',lane:st.lane||''};
   /* WARM-UP: staging lasts seconds — spend them building this car's
@@ -760,6 +761,7 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
  g.save();
  g.translate(piv.cx,piv.wy);g.rotate(-(pitchDeg+shakeP)*Math.PI/180);g.translate(-piv.cx,-piv.wy+squatPx+shakeY);
  g.drawImage(img,box[0]*iw,box[1]*ih,bw*iw,bh*ih,-w/2,-h,w,h);
+ if(window.SpoolDrivers)SpoolDrivers.draw(g,car,w,h,box); /* v9947 DRIVER PILOT: drawn inside the same chassis pitch/squat transform as the body, so the driver rides the launch with the car, clipped to the cabin opening */
  /* v9882: her own wheels, turning at their true rate, drawn inside
     the same pitch transform so they stay glued to the sprite */
  if(Ws.length)_wmDiscs(g,car,w,h,Ws,st,img,box,iw,ih,fx);
