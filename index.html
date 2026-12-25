@@ -1584,6 +1584,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    </div>
    <div class="hub-row">
     <button type="button" class="hub-btn" id="hub-howto">❓ HOW TO PLAY</button>
+    <button type="button" class="hub-btn" id="hub-share" data-spool-share="1">📤 SHARE</button>
     <button type="button" class="hub-btn" id="hub-credits">🎬 CREDITS</button>
     <span class="hub-toggles" id="hub-toggles"></span>
    </div>
@@ -7210,7 +7211,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    window.__lastSlip="\u{1F3C1} Spool Club Drag Racer V100 \u2014 "+pick.name+" vs "+rival.name+": "+(win?"WIN":"loss")+" by "+mov.toFixed(2)+"s \u00b7 ET "+myET.toFixed(2)+"s"+(mph?" @ "+mph.toFixed(0)+" mph":"")+" \u00b7 R/T "+rtFmt()+". One twin-turbo legend drops every day: https://spoolclubcars.com";
    var dm2=el("drag-msg");
    if(dm2){ var rb2=document.createElement("div"); rb2.style.cssText="display:flex;gap:8px;margin-top:12px";
-    rb2.style.flexWrap="wrap"; rb2.innerHTML='<button id="rematch-btn" class="btn-collect" style="flex:1 1 40%;min-height:48px;font-size:15px">\u{1F501} REMATCH</button><button id="change-car-btn" class="btn-pass" style="flex:1 1 40%;min-height:48px;font-size:15px">\u{1F697} CHANGE CAR</button><button id="menu-btn" class="btn-pass" style="flex:1 1 40%;min-height:48px;font-size:15px">\u{1F3C1} MENU</button><button id="share-slip" class="btn-pass" style="flex:1 1 40%;min-height:48px;font-size:15px">\u{1F4E4} Share timeslip</button>';
+    rb2.style.flexWrap="wrap"; rb2.innerHTML='<button id="rematch-btn" class="btn-collect" style="flex:1 1 40%;min-height:48px;font-size:15px">\u{1F501} REMATCH</button><button id="change-car-btn" class="btn-pass" style="flex:1 1 40%;min-height:48px;font-size:15px">\u{1F697} CHANGE CAR</button><button id="menu-btn" class="btn-pass" style="flex:1 1 40%;min-height:48px;font-size:15px">\u{1F3C1} MENU</button><button id="share-slip" class="btn-pass" style="flex:1 1 40%;min-height:48px;font-size:15px">\u{1F4E4} Share timeslip</button><button id="share-qr-btn" class="btn-collect" data-spool-share="1" style="flex:1 1 40%;min-height:48px;font-size:15px">\u{1F4E4} SHARE / CHALLENGE</button>';
     dm2.appendChild(rb2);
     var rmb=el("rematch-btn"); if(rmb) rmb.addEventListener("click",function(){ keepRival=true; phase="idle"; onTap(); });
     var ccb=el("change-car-btn"); if(ccb) ccb.addEventListener("click",function(){ document.body.classList.remove("race-result","race-live","race-finish-hold","cab-inview","race-running"); render("Pick your weapon \u2014 then stage it."); var sel=el("drag-car"); var db3=el("drag-body"); if(db3) db3.scrollIntoView({block:"start"}); if(sel) sel.focus(); });
@@ -7951,7 +7952,7 @@ if("requestIdleCallback" in window)requestIdleCallback(load,{timeout:2500});else
 </script>
 <div id="showroom360"></div><!-- v9903: showroom host at top level — its own fixed overlay surface (showroom.js styles + wires it); no longer inside the garage section/pager -->
 <script src="showroom.js?v=9941"></script>
-<script src="qr.js?v=6261"></script><script src="phonejoin.js?v=9911"></script><script src="nav.js?v=9925"></script>
+<script src="qr.js?v=6261"></script><script src="phonejoin.js?v=9911"></script><script src="nav.js?v=9925"></script><script src="share.js?v=9946"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */
 (function(){
 "use strict";
