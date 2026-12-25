@@ -384,7 +384,7 @@ function draw(now){
   /* v9935 FRAMING (owner Dec 24 18:15 + 18:27: cars as close and big as
      possible, whole track in frame, K a main attraction): the ANGLE moves —
      portrait horizon 0.46 -> 0.42 and the lane bases converge 0.42 -> 0.36,
-     a lower, steeper view down the strip. The staging SCALE does not move:
+     a lower, steeper view down the strip. The staging SCALE did not move at v9935:
      it was measured fleet-wide this pass (every car's content box + front-
      tire fraction + true length through drawRunCar's own staged geometry)
      and already sits at the fit ceiling — at 412 wide the binding pair
@@ -401,11 +401,59 @@ function draw(now){
   var stand=IMG.stand, sh=ready(stand)?W*stand.naturalHeight/stand.naturalWidth:0;
   var L={horizonY:horizonY,wallH:wallH,nearBase:nearBase,farBase:farBase,lineX:lineX,ppmF:ppmF,ppmN:ppmN,midBase:midBase,treeTop:treeTop,poleW:poleW,sh:sh};
   L0=L;
+  /* v9936 BARELY-FIT FRAMING (owner law Dec 24 19:34 — where it
+     differs from the 18:27 note above, this law supersedes it: the
+     scale now moves, as a camera, per matchup): the cycle's frame
+     anchors to the larger content box of the two staged cars — that
+     box spans 96.5% of the binding dimension (width against the
+     frame; height against the room above its lane base) — both cars
+     ride the one factor so relative scale stays true, and the whole
+     composition (tree, K, wall, light pools) pans with the fitted
+     lineX so the staged span sits inside the frame with its breath
+     of margin. The fitted box is the PITCH-SWEPT box (the car's
+     own launch-pitch ceiling from SpoolWheels.bodyFactors, spring
+     overshoot included, plus the squat/shake allowance) — the same
+     return the race view took when a landscape launch frame clipped
+     a tail past the unrotated fit. K's size is ppmF-derived: she
+     grows only where the camera honestly grows her, never on her
+     own. No pair staged or art not ready: factor 1, no pan. */
+  var _slFit={F:1,shift:0,anchor:"",bind:"",cars:[]};
+  (function(){
+    if(!CYC.racers||CYC.racers.length<2) return;
+    var m=W*0.0175, best=null, cars=[];
+    for(var li=0;li<2;li++){ var r=CYC.racers[li]; if(!r||!r.car) return;
+      var im=IMG["car-cy"+r.lane]; if(!ready(im)) return;
+      var box=contentBox(im); if(!box) return;
+      var iw=im.naturalWidth, ih=im.naturalHeight; if(!iw||!ih) return;
+      var ppm=r.lane?ppmN:ppmF, base=r.lane?nearBase:farBase, disp=1;
+      try{ disp=window.__spoolPhys.scaleOf(r.car).disp||1; }catch(e){}
+      var cw=4.6*ppm*disp*(r.lane?1:0.93), ch=cw*((box.b-box.t)*ih)/Math.max(1,(box.r-box.l)*iw);
+      var fc=frontCxFrac(r.car), behind=(fc>=0)?((box.r-fc)/Math.max(0.05,(box.r-box.l)))*cw:(cw*0.5);
+      var th=10*Math.PI/180;
+      try{ var bf=(window.SpoolWheels&&SpoolWheels.bodyFactors)?SpoolWheels.bodyFactors({carId:r.car.id,cls:window.__spoolPhys.clsOf(r.car),wheelie:(window.__spoolPhys.machineProfile?window.__spoolPhys.machineProfile(r.car).wheelie:1),tire:{transfer:0.45,slip:0},accel:0,mph:0,shiftDrop:0}):null; if(bf) th=Math.min(12,Math.max(0,bf.tgt)*1.15)*Math.PI/180; }catch(e){}
+      var cs=Math.cos(th), sn=Math.sin(th), cwS=cw*cs+ch*sn, chS=ch*cs+cw*sn+0.05*ch;
+      cars.push({id:r.car.id,cw:cwS,ch:chS,centre:behind-cw/2});
+      var cd=[[0.965*W/cwS,"width"],[(base-H*0.0175)/chS,"height"]];
+      for(var ci=0;ci<2;ci++){ if(!best||cd[ci][0]<best[0]) best=[cd[ci][0],r.car.id,cd[ci][1]]; }
+    }
+    if(!best) return;
+    var F=best[0];
+    function ext(f){ var lo=1e18,hi=-1e18; for(var i=0;i<cars.length;i++){ var n=f*(cars[i].centre+cars[i].cw/2), t=f*(cars[i].centre-cars[i].cw/2); if(t<lo)lo=t; if(n>hi)hi=n; } return [lo,hi]; }
+    var ex=ext(F);
+    if(ex[1]-ex[0]>W-2*m){ F*=(W-2*m)/(ex[1]-ex[0]); ex=ext(F); }
+    var shift=0, lo2=m-(lineX+ex[0]), hi2=(W-m)-(lineX+ex[1]);
+    if(lo2>0) shift=lo2; else if(hi2<0) shift=hi2;
+    var lx2=Math.max(W*0.12,Math.min(W*0.90,lineX+shift)); shift=lx2-lineX;
+    L.ppmN=ppmN*F; L.ppmF=ppmF*F; L.lineX=lx2;
+    L.treeTop=midBase-2.55*L.ppmF; L.poleW=Math.max(3,0.09*L.ppmF);
+    _slFit={F:+F.toFixed(3),shift:+shift.toFixed(1),anchor:best[1],bind:best[2],cars:cars.map(function(c){ var n=lx2+F*(c.centre+c.cw/2); return {id:c.id,cw:+(F*c.cw).toFixed(1),ch:+(F*c.ch).toFixed(1),nose:+n.toFixed(1),tail:+(n-F*c.cw).toFixed(1)}; })};
+  })();
+  window.__slFit=_slFit;
   var built=false;
   var inRun=(CYC.phase==="run"||CYC.phase==="coast");
   if(inRun){ built=drawRunWorld(g,now,L,REDUCED); }
   else{
-    var key=W+"x"+H+"|"+DPR+"|"+plateEpoch()+"|"+VENUE;
+    var key=W+"x"+H+"|"+DPR+"|"+plateEpoch()+"|"+VENUE+"|"+Math.round(L.lineX)+"|"+Math.round(L.ppmN*10); /* v9936: the bake carries the fitted line + plane, so a reframed cycle repaints its backdrop once */
     if(!backCv||backKey!==key){ paintBackdrop(L); backKey=key; built=true; }
     g.setTransform(1,0,0,1,0,0); g.drawImage(backCv,0,0);
     g.setTransform(DPR,0,0,DPR,0,0);
@@ -579,7 +627,7 @@ function drawKLayer(g,now,L,REDUCED,inRun){
 function drawRunWorld(g,now,L,REDUCED){
   var built=false;
   runCam(lastDt);
-  var key=W+"x"+H+"|"+DPR+"|"+plateEpoch()+"|"+VENUE+"|run";
+  var key=W+"x"+H+"|"+DPR+"|"+plateEpoch()+"|"+VENUE+"|run"+"|"+Math.round(L.lineX)+"|"+Math.round(L.ppmN*10); /* v9936: fitted line + plane in the run bake key, same law as the stage bake */
   if(!runCv1||runKey!==key){ paintRunBackdrops(L); runKey=key; built=true; }
   g.setTransform(1,0,0,1,0,0); g.drawImage(runCv1,0,0);
   g.setTransform(DPR,0,0,DPR,0,0);
