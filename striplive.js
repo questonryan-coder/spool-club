@@ -1023,7 +1023,7 @@ function auSwell(){ /* crowdSwell's own recipe, on this module's context */
 }
 /* engArchetype's ladder + the staging flag rules, mirrored (the
    originals are private to the race's IIFE; the data is the cars' own) */
-function engCyl(e){ if(/rotary|wankel/.test(e)) return 6; if(/w12/.test(e)) return 12;
+function engCyl(e){ if(/rotary|wankel|rotor/.test(e)) return 6; /* v9936 mirror: rotor joins the test (cosmo) */ if(/w12/.test(e)) return 12;
   if(/v12|flat-12|f12/.test(e)) return 12; if(/v10/.test(e)) return 10; if(/v8/.test(e)) return 8;
   if(/flat-6|flat 6|boxer|v6|straight-6|inline-6|i6/.test(e)) return 6;
   if(/v5|inline-5|i5/.test(e)) return 5; if(/v4|flat-4|inline-4|i4|turbo-4/.test(e)) return 4; return 8; }
@@ -1038,7 +1038,7 @@ function engArchFor(car){
   else if(cls==="boat"||cls==="rig"||cls==="truck"||cls==="train") deep=true;
   var air=(cls==="hover"||cls==="boat"||cls==="rocket"||cls==="chariot"||cls==="train");
   var ev=(/electric|motor|thruster/.test(e)||!!car.thruster)&&!air;
-  return {cyl:cyl, ev:ev, air:air, deep:deep};
+  return {cyl:cyl, ev:ev, air:air, deep:deep, fmt:(cyl===12&&!deep&&!ev&&!air)}; /* v9936 mirror: the formant class gate, same as index */
 }
 function engCurve(k){ var n=256, curve=new Float32Array(n);
   for(var i=0;i<n;i++){ var x=i/(n-1)*2-1; curve[i]=(1+k)*x/(1+k*Math.abs(x)); } return curve; }
@@ -1050,13 +1050,17 @@ function engStartFor(r){
     var arch=engArchFor(r.car);
     var o1=c.createOscillator(); o1.type=(arch.ev||arch.air)?"sine":"sawtooth";
     var o2=c.createOscillator(); o2.type=(arch.ev||arch.air)?"sine":"square";
-    var o3=c.createOscillator(); o3.type=(arch.ev||arch.air)?"sine":"sawtooth";
+    var o3=c.createOscillator(); o3.type=(arch.ev||arch.air||arch.fmt)?"sine":"sawtooth";
     var flt=c.createBiquadFilter(); flt.type="lowpass"; flt.frequency.value=arch.deep?420:900; flt.Q.value=2;
     var sh=c.createWaveShaper(); sh.curve=engCurve(2);
     var g=c.createGain(); g.gain.value=0;
     var g3=c.createGain(); g3.gain.value=0.35;
     o1.connect(flt); o2.connect(flt); o3.connect(g3); g3.connect(flt);
-    flt.connect(sh); sh.connect(g);
+    var form=null, hp=null;
+    if(arch.fmt){ form=c.createBiquadFilter(); form.type="peaking"; form.frequency.value=320; form.Q.value=1.1; form.gain.value=4;
+      hp=c.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=32; hp.Q.value=0.707;
+      flt.connect(form); form.connect(sh); sh.connect(hp); hp.connect(g); }
+    else { flt.connect(sh); sh.connect(g); }
     var pan=(typeof c.createStereoPanner==="function")?c.createStereoPanner():null;
     if(pan){ g.connect(pan); pan.connect(c.destination); } else g.connect(c.destination);
     var nb=c.createBuffer(1,c.sampleRate,c.sampleRate), nd=nb.getChannelData(0);
@@ -1066,7 +1070,7 @@ function engStartFor(r){
     var ng=c.createGain(); ng.gain.value=0;
     ns.connect(nf); nf.connect(ng); if(pan){ ng.connect(pan); } else ng.connect(c.destination);
     o1.start(); o2.start(); o3.start(); ns.start();
-    r.eng={o1:o1,o2:o2,o3:o3,flt:flt,gain:g,pan:pan,noise:ns,nflt:nf,ngain:ng,arch:arch};
+    r.eng={o1:o1,o2:o2,o3:o3,flt:flt,gain:g,pan:pan,noise:ns,nflt:nf,ngain:ng,arch:arch,form:form,hp:hp,g3:g3,ph:0,jcy:-1,jdet:0,jamp:1,tlast:-1,loadS:0.75}; /* v9936: FMT nodes + jitter/load state ride the voice */
   }catch(e){ r.eng=null; }
 }
 function engStopFor(r,hard){
@@ -1111,6 +1115,25 @@ function engFollow(r){
     } else {
       var rpm=A.deep?700+p*5500:900+p*7500;
       var fire=rpm/60*(A.cyl||8)/2, base=A.deep?fire*0.22:fire*0.5;
+      if(A.fmt){ /* v9936 mirror of engSet's FMT branch — identical constants, load from the cycle phase */
+       var ldT=(CYC.phase==="settle"||CYC.phase==="tree")?0.25:(r.launched?0.9:((CYC.phase==="coast")?0.1:0.3));
+       e.loadS+=(ldT-e.loadS)*0.25;
+       if(e.tlast>=0){ var _dtS=Math.min(0.1,Math.max(0,t-e.tlast)); e.ph+=fire*_dtS; var _cyS=Math.floor(e.ph);
+        if(_cyS!==e.jcy){ e.jcy=_cyS; var _h1S=Math.sin(_cyS*127.1)*43758.5453; _h1S-=Math.floor(_h1S); var _h2S=Math.sin(_cyS*311.7)*12543.123; _h2S-=Math.floor(_h2S); e.jdet=(_h1S-0.5)*0.007; e.jamp=0.975+0.05*_h2S; } }
+       e.tlast=t;
+       var _bjS=base*(1+e.jdet), _ldS=e.loadS, pp=p*100;
+       e.o1.frequency.setTargetAtTime(_bjS,t,0.03);
+       e.o2.frequency.setTargetAtTime(_bjS/2,t,0.03);
+       e.o3.frequency.setTargetAtTime(_bjS*6,t,0.03);
+       if(e.g3) e.g3.gain.setTargetAtTime(0.03+0.09*_ldS,t,0.05);
+       e.flt.frequency.setTargetAtTime((420+pp*8+pp*pp*0.11)*(0.82+0.18*_ldS),t,0.05);
+       if(e.form) e.form.gain.setTargetAtTime(4+5*_ldS,t,0.05);
+       e.nflt.frequency.setTargetAtTime(500+pp*18,t,0.06);
+       e.ngain.gain.setTargetAtTime((0.014+p*0.08)*(0.7+0.5*_ldS)*laneG*stateG,t,0.06);
+       var lvlS=(0.13+p*0.16)*e.jamp*laneG*stateG;
+       if(pp>=96) lvlS*=((Math.sin(t*2*Math.PI*14)>0)?1:0.22);
+       e.gain.gain.setTargetAtTime(lvlS,t,0.02);
+      } else {
       e.o1.frequency.setTargetAtTime(base,t,0.03);
       e.o2.frequency.setTargetAtTime(base/2,t,0.03);
       e.o3.frequency.setTargetAtTime(base*1.5,t,0.03);
@@ -1120,6 +1143,7 @@ function engFollow(r){
       var lvl=(0.13+p*0.16)*laneG*stateG;
       if(p>=0.96) lvl*=((Math.sin(t*2*Math.PI*14)>0)?1:0.22);   /* limiter bounce, engSet's own */
       e.gain.gain.setTargetAtTime(lvl,t,0.02);
+      }
     }
     if(e.pan&&runCam.sep){ var sx=worldX(r.x); e.pan.pan.setTargetAtTime(Math.max(-0.6,Math.min(0.6,(sx/Math.max(1,W))*2-1)),t,0.1); }
   }catch(_){}
