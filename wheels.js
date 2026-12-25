@@ -985,10 +985,22 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
   var key=_wmKey(st,car), S=_wm[key]||(_wm[key]={th:{},sg:{},sph:{}});
   var ph=S.sph[W.idx]||0; ph+=dt9741*(0.35+0.85*amt); S.sph[W.idx]=ph;
   var vK=Math.min(1,mph/26);
+  /* v9937 SMOKE FORM (owner photo defect Dec 24, VERDICT-1): the chain's
+     spread scaled with (0.30+0.70*vK), so at the launch instant (vK~0)
+     all 7 puffs compressed into ~0.7 radii of the patch and their
+     0.52-1.57 radii stacked into a pale ball ON the wheel face, against
+     this effect's own v9882 law. The factor model is untouched; the
+     GEOMETRY now obeys it: puffs are born small at the contact patch,
+     the backward spread has a floor (wheelspin throws smoke back even
+     at zero road speed - drift follows slip, not just mph), and the
+     rise is quadratic in age, so young puffs stay on the ground line
+     behind the tire and climb only as they travel. At vK=1 the chain
+     keeps the same plume endpoints as before. */
+  var sK=0.55+0.45*vK;
   for(var i=0;i<7;i++){ var tt=((ph*0.5+i/7)%1+1)%1;
    var a=amt*0.34*Math.sin(Math.PI*Math.min(1,tt*1.12))*(dust?0.7:1);
    if(a<0.01)continue;
-   puff(W.cx-W.rx*(0.30+tt*2.05)*(0.30+0.70*vK), W.wy-W.ry*(0.05+tt*(0.95-0.55*vK)), W.rx*(0.52+tt*1.05), a, dust&&i%2===0);
+   puff(W.cx-W.rx*(0.30+tt*2.05)*sK, W.wy-W.ry*(0.04+tt*tt*(0.85-0.45*vK)), W.rx*(0.16+tt*1.15), a, dust&&i%2===0);
   }
  }
  e.w.forEach(function(wh,idx){
