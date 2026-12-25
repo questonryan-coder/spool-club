@@ -210,9 +210,10 @@ window.addEventListener("resize",function(){ if(rto)clearTimeout(rto); rto=setTi
    NOT touched. Locked secret cars stay a blur — no zoom wired on them. */
 var zstDeclaredAbove=true; /* zst itself is declared with meta above */
 function zOf(img){ var i=img.getAttribute("data-i"); if(!zst[i])zst[i]={z:1,x:0,y:0}; return zst[i]; }
+function zBox(img){ var m=meta[img.getAttribute("src")]; return (m&&m.box&&m.nw&&m.nh)?m.box:null; }
 function zOrigin(img){
  var m=meta[img.getAttribute("src")];
- if(m&&m.box&&m.nw&&m.nh)return {x:(m.box.x+m.box.w/2)/m.nw*100,y:(m.box.y+m.box.h/2)/m.nh*100};
+ if(m&&m.box&&m.nw&&m.nh)return {x:(m.box.x+m.box.w/2)/m.nw*100,y:(m.box.y+m.box.h)/m.nh*100}; /* v9941: origin = the bottom tire-contact line, not the bbox centre — zoom grows the car UP from its disc, never off it */
  return {x:50,y:50};
 }
 function zResetImg(img){ var s=zOf(img); s.z=1; s.x=0; s.y=0; zApply(img); }
@@ -223,7 +224,8 @@ function zApply(img){
  if(s.z<=1.001){ s.z=1; s.x=0; s.y=0; }
  else{
   var mx=st.clientWidth*0.85, my=st.clientHeight*0.95;
-  s.x=Math.max(-mx,Math.min(mx,s.x)); s.y=Math.max(-my,Math.min(my,s.y));
+  s.x=Math.max(-mx,Math.min(mx,s.x));
+  s.y=zBox(img)?Math.max(0,Math.min(my,s.y)):Math.max(-my,Math.min(my,s.y)); /* v9941 GROUND CLAMP: a measured car may sink under inspection pan but never lifts off the disc line */
  }
  var o=zOrigin(img);
  img.style.transformOrigin=o.x+"% "+o.y+"%";
@@ -232,14 +234,16 @@ function zApply(img){
  st.style.cursor=s.z>1?"grab":"";
  var chip=st.querySelector(".sr-zreset"); if(chip)chip.style.display=s.z>1?"block":"none";
 }
-function zZoomAt(img,nz,cx,cy){ /* keep the stage point (cx,cy) fixed */
+function zZoomAt(img,nz,cx,cy){ /* zoom fit: horizontally the stage point (cx) stays fixed; vertically the GROUND point (bbox bottom centre, the origin) stays on the disc line at every fit — with the origin on the tire-contact line the bottom's rendered height is z-independent, so s.y seats to 0 (v9941; was: tap point fixed on both axes around the bbox centre, which sank tall cars through the disc at fit and floated them after the recovery pan) */
  var s=zOf(img), cap=img._capZ||3;
  nz=Math.max(1,Math.min(cap,nz));
  if(nz>1)zResetAll(img);
  var o=zOrigin(img);
  var Ox=img.offsetLeft+o.x/100*img.offsetWidth, Oy=img.offsetTop+o.y/100*img.offsetHeight;
  var r=nz/s.z;
- s.x=cx-Ox-(cx-Ox-s.x)*r; s.y=cy-Oy-(cy-Oy-s.y)*r; s.z=nz;
+ s.x=cx-Ox-(cx-Ox-s.x)*r;
+ if(zBox(img))s.y=0; else s.y=cy-Oy-(cy-Oy-s.y)*r;
+ s.z=nz;
  zApply(img);
 }
 imgs.forEach(function(img){
