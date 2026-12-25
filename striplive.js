@@ -312,9 +312,9 @@ function paintBackdrop(L){
      the far edge (desert/fair), and light pools at the line, so the staged
      cars sit ON a lit track instead of floating on a void (owner's Dec 23
      staging shots: "the track is a black void"). */
-  var VG={desert:{a:["#4b3644","#33252f","#1d151e"],t:.34,w:.18,p:.13,n:[.11,.06]},
+  var VG={desert:{a:["#232b3d","#141a28","#070a12"],t:.52,w:0,p:.16,n:[.19,.15]},
           fair:{a:["#2c2129","#1b141f","#0e0a11"],t:.30,w:.10,p:.10,n:[.13,.08]},
-          city:{a:["#1a2130","#101623","#070a12"],t:.30,w:0,p:.08,n:[.19,.15]}}[VENUE]||{a:["#1a2130","#101623","#070a12"],t:.30,w:0,p:.08,n:[.19,.15]}; /* v9921: n = the logo-neon strength [pink, cyan] per venue — city fullest, desert dusk-true */
+          city:{a:["#1a2130","#101623","#070a12"],t:.30,w:0,p:.08,n:[.19,.15]}}[VENUE]||{a:["#1a2130","#101623","#070a12"],t:.30,w:0,p:.08,n:[.19,.15]}; /* v9921: n = the logo-neon strength [pink, cyan] per venue. v9935: the desert is rebuilt as a NIGHT MEET (owner Dec 24 18:15) — its grade is now the attract strip's own asphalt family (#232b3d -> #141a28 -> #070a12, attract.js drawStrip), the wet plate carries at t=.52, the warm dawn afterglow is gone (w:0), and its neon runs at full city strength */
   var ag=g.createLinearGradient(0,horizonY+wallH,0,H);
   ag.addColorStop(0,VG.a[0]); ag.addColorStop(.45,VG.a[1]); ag.addColorStop(1,VG.a[2]); g.fillStyle=ag; g.fillRect(0,horizonY+wallH,W,H-horizonY-wallH);
   var asph=IMG.asph;
@@ -381,8 +381,20 @@ function draw(now){
   var g=ctx; if(!g||!W) return;
   var REDUCED=document.body.classList.contains("reduced-motion");
   var land=W>=H;
-  var horizonY=H*(land?0.60:0.46), wallH=Math.max(9,H*0.045);
-  var nearBase=H-Math.max(14,H*0.055), farBase=horizonY+wallH+(nearBase-horizonY-wallH)*0.42;
+  /* v9935 FRAMING (owner Dec 24 18:15 + 18:27: cars as close and big as
+     possible, whole track in frame, K a main attraction): the ANGLE moves —
+     portrait horizon 0.46 -> 0.42 and the lane bases converge 0.42 -> 0.36,
+     a lower, steeper view down the strip. The staging SCALE does not move:
+     it was measured fleet-wide this pass (every car's content box + front-
+     tire fraction + true length through drawRunCar's own staged geometry)
+     and already sits at the fit ceiling — at 412 wide the binding pair
+     (apexformula's nose overhang, raptor's tail) sums to the frame width
+     at the shipped ppm, so any increase clips ordinary cars that fit
+     today (proof: spool-strip-aesthetic-proof/fleet-fit). K grows only
+     where the camera honestly grows her: she stands at midBase, which the
+     steeper convergence raises in frame. Scale stays metres x ppm. */
+  var horizonY=H*(land?0.60:0.42), wallH=Math.max(9,H*0.045);
+  var nearBase=H-Math.max(14,H*0.055), farBase=horizonY+wallH+(nearBase-horizonY-wallH)*0.36;
   var lineX=W*(land?0.58:0.78);
   var ppmN=(Math.min(W*(land?0.36:0.70),land?560:380))/4.6, ppmF=ppmN*0.93;
   var midBase=(farBase+nearBase)/2, treeTop=midBase-2.55*ppmF, poleW=Math.max(3,0.09*ppmF);
@@ -472,7 +484,7 @@ function drawSkyLife(g,now,L){
       g.beginPath(); g.arc(sx,sy,si%7?0.8:1.3,0,6.2832); g.fill(); }
   }
   /* horizon glow — breathes, as drawScene's does */
-  var brA=0.05+0.04*Math.sin(now*0.16), glowC=VENUE==="desert"?"255,150,60":(VENUE==="fair"?"200,120,80":"70,110,190");
+  var brA=0.05+0.04*Math.sin(now*0.16), glowC=VENUE==="desert"?"120,90,255":(VENUE==="fair"?"200,120,80":"70,110,190"); /* v9935: desert horizon glow is the night skyline's violet now, not dawn amber */
   var bg2=g.createRadialGradient(W*0.5,horizonY,10,W*0.5,horizonY,W*0.55);
   bg2.addColorStop(0,"rgba("+glowC+","+brA.toFixed(3)+")"); bg2.addColorStop(1,"rgba("+glowC+",0)");
   g.fillStyle=bg2; g.fillRect(0,0,W,horizonY);
@@ -907,7 +919,7 @@ function paintRunBackdrops(L){
   g3.fillStyle=rg2; g3.fillRect(0,horizonY+wallH,W,2);
   g3.fillStyle="rgba(0,0,0,.30)"; g3.fillRect(0,L.farBase-H*0.012,W,H*0.012); g3.fillRect(0,L.nearBase-H*0.016,W,H*0.016);
 }
-function VGOF(){ return {desert:{a:["#4b3644","#33252f","#1d151e"],t:.34,w:.18,p:.13,n:[.11,.06]},
+function VGOF(){ return {desert:{a:["#232b3d","#141a28","#070a12"],t:.52,w:0,p:.16,n:[.19,.15]},
   fair:{a:["#2c2129","#1b141f","#0e0a11"],t:.30,w:.10,p:.10,n:[.13,.08]},
   city:{a:["#1a2130","#101623","#070a12"],t:.30,w:0,p:.08,n:[.19,.15]}}[VENUE]||{a:["#1a2130","#101623","#070a12"],t:.30,w:0,p:.08,n:[.19,.15]}; }
 
