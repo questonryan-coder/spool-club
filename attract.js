@@ -60,6 +60,7 @@ for(var _ri=0;_ri<12;_ri++){
   ROLL_SRC.push("art/attract/roll/roll-a"+("00"+(_ri*30+20)).slice(-3)+".webp?v=9934");
 }
 var ROLL_Q0=0.14, ROLL_Q1=0.84; /* the roll window inside the flyby beat */
+var attractHissQ=-1; /* v9939: thruster-hiss frame state (PYRO/BURST cross-check: the hiss fires on the same state transitions that flare the jets — bite at q=0.04 where _rk starts rising, arrest at ROLL_Q1 where the settle flare runs) */
 function rollAngleAt(q){ /* roll angle in degrees — the driven profile */
   if(q<=ROLL_Q0) return 0;
   if(q>=ROLL_Q1){ var tq=(q-ROLL_Q1)/0.13; /* settle wobble, decaying */
@@ -985,6 +986,11 @@ function drawFlyby(now,bt){
   var roadTop=H*0.80,roadBot=H*0.94;
   drawStrip(W,H,land,REDUCED?0:now/14,roadTop,roadBot);
   var car=byId("roadster2"),q=REDUCED?0.5:Math.max(0,Math.min(1,bt/BEAT_MS));
+  if(!REDUCED&&attractHissQ>=0&&window.__spoolSfx&&window.__spoolSfx.coldGasHiss){
+    if(attractHissQ<0.04&&q>=0.04) window.__spoolSfx.coldGasHiss(); /* jets bite */
+    if(attractHissQ<ROLL_Q1&&q>=ROLL_Q1) window.__spoolSfx.coldGasHiss(); /* jets arrest the roll */
+  }
+  if(!REDUCED) attractHissQ=q;
   /* v9934: the vertical path carries the roll's physics — an anticipation
      dip as the jets bite before the roll, the arc itself, and a decaying
      settle bob after the roll completes. _rk is the roll's angular speed

@@ -327,6 +327,12 @@ var S={
  orbitalCatch:function(){ var ok=tone("sine",523,1046,0.4,0.05); [784,1046,1568,2093].forEach(function(f,i){tone("square",f,f,0.2,0.045,0.16+i*0.13);}); noise(1.2,0.05,"bandpass",1200,2400,0.3,1); return ok; },
  barrelRoll:function(){ var ok=tone("sine",440,1320,0.55,0.045); tone("sine",660,1760,0.55,0.03,0.08); noise(0.7,0.05,"bandpass",800,2200,0,1.6); return ok; },
  thruster:function(){ var ok=noise(0.8,0.1,"lowpass",400,1600,0,0.8); tone("sawtooth",65,196,0.7,0.06); return ok; },
+ /* v9939: the Orbital Roadster's cold-gas thruster — a high-pressure
+    pneumatic hiss (shaped white noise, sharp high-pass + a resonant
+    sweep), fired as an EVENT by attract.js on the roll's jet-bite and
+    jet-arrest frames. Never a loop; attract only — race physics has
+    no thruster event. */
+ coldGasHiss:function(){ var a=noise(0.34,0.13,"highpass",3000,4300,0,0.7); var b=noise(0.30,0.10,"bandpass",5400,2300,0.02,6); return a||b; },
  stageUp:function(){ var ok=tone("square",587,587,0.1,0.045); tone("square",880,880,0.1,0.045,0.1); tone("square",1175,1175,0.22,0.05,0.2); return ok; },
  bracketWin:function(){ var ok=tone("square",659,659,0.12,0.05); [880,1046,1318].forEach(function(f,i){tone("square",f,f,0.18,0.05,0.12*(i+1));}); noise(1.4,0.06,"bandpass",800,1400,0.2,0.6); return ok; },
  bracketLose:function(){ var ok=tone("sine",440,349,0.24,0.055); tone("sine",349,262,0.42,0.055,0.22); return ok; },
