@@ -367,8 +367,29 @@ function paintBackdrop(L){
   rg2.addColorStop(.5,"rgba(255,24,252,"+(VG.n[0]*0.9).toFixed(3)+")");
   rg2.addColorStop(1,"rgba(82,170,255,"+(VG.n[1]*1.9).toFixed(3)+")");
   g.fillStyle=rg2; g.fillRect(0,horizonY+wallH,W,2);
+  /* v9948 (environment-pass fix list item 3): FLOODLIGHT SPILL — the
+     stand's lights wash down the barrier wall and pool faintly on the
+     asphalt below it, so the wall stops cutting the frame in two and the
+     crowd tier blends into the racing surface. One soft cool wash,
+     strongest at the wall base, gone before the far lane. */
+  var _spill=g.createLinearGradient(0,horizonY+wallH,0,L.farBase+(L.nearBase-L.farBase)*0.30);
+  _spill.addColorStop(0,"rgba(196,218,255,0.11)"); _spill.addColorStop(0.55,"rgba(170,196,240,0.045)"); _spill.addColorStop(1,"rgba(170,196,240,0)");
+  g.fillStyle=_spill; g.fillRect(0,horizonY+wallH,W,(L.farBase+(L.nearBase-L.farBase)*0.30)-horizonY-wallH);
   /* lane grooves + the line */
   g.fillStyle="rgba(0,0,0,.30)"; g.fillRect(0,L.farBase-H*0.012,W,H*0.012); g.fillRect(0,L.nearBase-H*0.016,W,H*0.016);
+  /* v9948 (fix list item 4): BURNOUT RUBBER — the upper asphalt band
+     between the wall and the far lane was clean, dead tarmac; a working
+     strip is rubbered in at the line. A soft-edged dark streak trails
+     up-track from each lane's line (where the burnouts happen) and runs
+     a short way down-track (the launch polish), darkest at the far lane
+     where the band was emptiest. Lengths are metres x the lane's own
+     ppm — texture placed by the track's geometry, not decoration. */
+  function rubber(base,ppm,al){ var x0=L.lineX-5.4*ppm, x1=L.lineX+1.8*ppm, hh=Math.max(2,H*0.011);
+    var gl=g.createLinearGradient(x0,0,x1,0);
+    gl.addColorStop(0,"rgba(0,0,0,0)"); gl.addColorStop(0.30,"rgba(0,0,0,"+al+")"); gl.addColorStop(0.78,"rgba(0,0,0,"+(al*0.9).toFixed(3)+")"); gl.addColorStop(1,"rgba(0,0,0,0)");
+    g.fillStyle=gl; g.fillRect(x0,base-hh,x1-x0,hh);
+    g.fillStyle="rgba(0,0,0,"+(al*0.55).toFixed(3)+")"; g.fillRect(x0+1.1*ppm,base-hh-1.5,(x1-x0)*0.52,1.5); }
+  rubber(L.farBase,L.ppmF,0.36); rubber(L.nearBase,L.ppmN,0.27);
   g.fillStyle="rgba(255,255,255,.10)"; g.fillRect(L.lineX-1,horizonY+wallH,2,H-horizonY-wallH);
   g.fillStyle="rgba(255,255,255,.20)";
   for(var ly=L.farBase-26;ly<L.farBase-4;ly+=11) g.fillRect(L.lineX-3,ly,6,5);
@@ -564,6 +585,14 @@ function drawSignLayer(g,now,L,REDUCED){
   var bx=W*0.09, bw=W*0.82, by=standTop+0.118*sh, bh=0.128*sh;
   var fl=0.86+0.14*flickAt(now);
   g.save();
+  /* v9948 (fix list item 3): the board's own BLOOM — a soft pink halo
+     breathed out around the whole sign on the same mains hum, so the
+     fascia reads as lit neon from across the track, not a flat sticker.
+     Drawn under the board (the board and letters stay crisp on top). */
+  g.save(); g.globalCompositeOperation="lighter";
+  var bl=g.createRadialGradient(bx+bw/2,by+bh/2,1,bx+bw/2,by+bh/2,bw*0.60);
+  bl.addColorStop(0,"rgba(255,0,149,"+(0.12*fl).toFixed(3)+")"); bl.addColorStop(0.55,"rgba(255,24,252,"+(0.05*fl).toFixed(3)+")"); bl.addColorStop(1,"rgba(255,0,149,0)");
+  g.fillStyle=bl; g.beginPath(); g.arc(bx+bw/2,by+bh/2,bw*0.60,0,6.2832); g.fill(); g.restore();
   var sp=g.createLinearGradient(0,by+bh,0,by+bh+bh*1.1);
   sp.addColorStop(0,"rgba(255,0,149,"+(0.10*fl).toFixed(3)+")"); sp.addColorStop(1,"rgba(255,0,149,0)");
   g.fillStyle=sp; g.fillRect(bx,by+bh,bw,bh*1.1);
@@ -912,6 +941,17 @@ function drawRunCar(g,r,L){
   g.save();
   g.fillStyle="rgba(5,6,8,.55)"; g.beginPath();
   g.ellipse(cx,base+3,cw*0.44,Math.max(2,ch*0.05),0,0,6.2832); g.fill();
+  /* v9948 (fix list item 2): the broad ellipse alone left staged cars
+     reading pasted on — no weight at the contact line. A tight AO core
+     now sits directly under the chassis (darkest at the ground line,
+     feathering up) plus a darker core ellipse, the same two-layer read
+     the race view's _drawSide carries. Ground only — the parked sprite
+     itself stays untouched, per the parked law. */
+  var _aog=g.createLinearGradient(0,base-1,0,base+6);
+  _aog.addColorStop(0,"rgba(0,0,0,0.42)"); _aog.addColorStop(1,"rgba(0,0,0,0)");
+  g.fillStyle=_aog; g.fillRect(cx-cw*0.47,base-1,cw*0.94,7);
+  g.fillStyle="rgba(0,0,0,.40)"; g.beginPath();
+  g.ellipse(cx,base+2,cw*0.36,Math.max(1.5,ch*0.028),0,0,6.2832); g.fill();
   g.translate(cx,base);
   var composed=false;
   if(window.SpoolWheels&&window.SpoolWheels.drawCar){
