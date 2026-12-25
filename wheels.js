@@ -126,6 +126,7 @@ var WM_ARC=[0,14,44,150];
    can wash out under it. Overrides are admitted ONLY with a measured
    harmonic (probe-wheel unit leg) before and after. */
 var WM_GHOST_OVR={"m4#1":[9,0.40]}; /* m4 front: measured sweep Dec 22 (probe-m4sweep, QA unit-leg math): (9,0.50)=0.380 FAIL, (7,0.42)=0.473, (9,0.40)=0.503 PASS — same echoes, softer strength; the thin dark spokes were being washed out by their own echo train. */
+var WM_PROOF_OVR={"wavefang#0":[0,0],"wavefang#1":[0,0]}; /* v9933 ORBFANG (owner adjudication Dec 24: "Orbfang needs work, especially on rear wheel"): the v9885 centre proof's 180-degree self-overlap criterion is captured by Orbfang's swirl-tread spheres — its optimum sits at the +-0.20R clamp, ~0.19R off the axle hub, on BOTH wheels, so the proof drags the pivot off the hub and the hub cap orbits (hub-tracked e 0.176R rear / 0.202R front on the shipped build). The v9899 DATA seating was right all along: DATA centres sit 0.008R / 0.016R from the measured hub centroids (523,540) / (1927,585) source px. The ring-fit T the v9927 sweep used for this car is a phantom (a sphere's latitude rings project off-centre); compensating DATA toward it makes the hub orbit WORSE (0.245R / 0.363R, measured). Override: for these two wheels the DATA centre stands — proof offset zeroed. Same admission rule as WM_GHOST_OVR: measured before and after (orbit-frame hub tracking + red/cyan overlay, spool-orbfang-wheel-fix-proof). */
 function _wmStage(om,prev){ var s=prev|0; while(s<3&&om>WM_T[s])s++; while(s>0&&om<WM_T[s-1]*0.82)s--; return s; }
 var _wm={}; /* per lane|car: {th:{idx:theta}, sg:{idx:stage}, sph:{idx:smoke phase}} */
 function _wmKey(st,car){ return (st.lane||'')+'|'+(car?car.id:''); }
@@ -328,6 +329,7 @@ function _wmBuild(img,iw,ih,car,idx,box,w,h){
   }
   offx=(ccx-ocx)/sSc; offy=(ccy-ocy)/sSc;
  }catch(e2){ offx=0; offy=0; }
+ var _po=WM_PROOF_OVR[car.id+"#"+idx]; if(_po){ offx=_po[0]; offy=_po[1]; } /* per-wheel centre-proof override (WM_PROOF_OVR): the DATA centre stands for the listed wheels */
  cxS+=offx; cyS+=offy;
  /* RUTHLESS PASS D12a (Dec 22): the recenter offset used to be baked
     into SCREEN px (dxs/dys) from the FIRST draw's (w,h) and cached —
