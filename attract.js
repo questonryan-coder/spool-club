@@ -42,12 +42,32 @@ var HERO_MS=667; /* per-card dwell inside the 4s heroes beat — v9844: 6 cards
    (5 heroes + cast poster) x 667ms = 4002ms ≈ the beat, so EVERY card in the
    rotation actually shows each lap at the same dwell (was 800ms x 5). */
 function heroCardAt(bt){ if(REDUCED) return 0; var n=Math.floor(bt/HERO_MS)%HEROES.length; return n<0?n+HEROES.length:n; }
-/* v9765 ROADSTER ROLL BAKE: 12 frames, roll spans q 0.12..0.88 of the flyby
-   beat (frame 3 = roof pass, 6 = inverted flank, 9 = underside pass). */
-var ROLL_N=12, ROLL_SRC=[];
-for(var _ri=0;_ri<ROLL_N;_ri++) ROLL_SRC.push("art/attract/roll/roll-"+("0"+_ri).slice(-2)+".webp?v=9911");
-function rollFrameAt(q){ if(REDUCED) return 0; if(q<=0.12||q>=0.88) return 0;
-  return Math.min(ROLL_N-1, Math.floor(((q-0.12)/0.76)*ROLL_N)); }
+/* v9765 ROADSTER ROLL BAKE: 12 anchor poses, 30 deg steps (frame 3 = roof
+   pass, 6 = inverted flank, 9 = underside pass).
+   v9934 (owner Dec 24 18:04: "The orbital roadster can still be a better
+   animation in the attract"): 24 intermediate poses at 10 deg steps,
+   derived FROM the anchors by the same squash/shade recipe
+   (diag/make-roll-intermediates-v9934.py) — the roll now steps at 10 deg,
+   and playback runs a DRIVEN profile instead of the old constant rate:
+   spin-up snap into the roll, angular speed bottoming at the inverted
+   apex (the hang over the top, where the arc hangs too), snap out, then a
+   decaying settle wobble as the car catches itself. Anchors keep their
+   ?v=9911 bust (bytes unchanged); intermediates carry ?v=9934. */
+var ROLL_N=36, ROLL_SRC=[];
+for(var _ri=0;_ri<12;_ri++){
+  ROLL_SRC.push("art/attract/roll/roll-"+("0"+_ri).slice(-2)+".webp?v=9911");
+  ROLL_SRC.push("art/attract/roll/roll-a"+("00"+(_ri*30+10)).slice(-3)+".webp?v=9934");
+  ROLL_SRC.push("art/attract/roll/roll-a"+("00"+(_ri*30+20)).slice(-3)+".webp?v=9934");
+}
+var ROLL_Q0=0.14, ROLL_Q1=0.84; /* the roll window inside the flyby beat */
+function rollAngleAt(q){ /* roll angle in degrees — the driven profile */
+  if(q<=ROLL_Q0) return 0;
+  if(q>=ROLL_Q1){ var tq=(q-ROLL_Q1)/0.13; /* settle wobble, decaying */
+    return tq>=1 ? 360 : 360+8*Math.sin(tq*Math.PI*3.4)*Math.exp(-3*tq); }
+  var u=(q-ROLL_Q0)/(ROLL_Q1-ROLL_Q0);
+  return 360*(u+0.45*Math.sin(2*Math.PI*u)/(2*Math.PI)); }
+function rollFrameAt(q){ if(REDUCED) return 0;
+  var f=Math.floor(rollAngleAt(q)/10)%ROLL_N; return f<0?f+ROLL_N:f; }
 
 var SFN=(typeof window!=="undefined"&&window.spoolFullName)||function(c){return "Spool Club "+((c&&c.name)||"");}; /* v9865 naming law; typeof guard (v9865 resume): the diag harness evals this block without a window — same behaviour in the browser, where the main script's hoisted export is already set */
 function esc(s){ return String(s==null?"":s).replace(/[&<>\"']/g,function(ch){
@@ -965,14 +985,26 @@ function drawFlyby(now,bt){
   var roadTop=H*0.80,roadBot=H*0.94;
   drawStrip(W,H,land,REDUCED?0:now/14,roadTop,roadBot);
   var car=byId("roadster2"),q=REDUCED?0.5:Math.max(0,Math.min(1,bt/BEAT_MS));
-  var cx=W*(0.16+q*0.68),cy=H*(0.46-Math.sin(q*Math.PI)*0.13),cw=Math.min(W*0.92,640);
+  /* v9934: the vertical path carries the roll's physics — an anticipation
+     dip as the jets bite before the roll, the arc itself, and a decaying
+     settle bob after the roll completes. _rk is the roll's angular speed
+     normalized 0..1 across the driven profile; it drives the jet flare
+     below (jets work hardest starting/stopping the rotation, coast over
+     the top — the same state, not a decoration loop). */
+  var _rk=0,_dip=0,_bob=0;
+  if(!REDUCED){
+    if(q>0.04&&q<ROLL_Q0){ var _aq=(q-0.04)/(ROLL_Q0-0.04); _dip=Math.sin(_aq*Math.PI)*H*0.012; _rk=_aq*0.35; }
+    else if(q>=ROLL_Q0&&q<ROLL_Q1){ var _u2=(q-ROLL_Q0)/(ROLL_Q1-ROLL_Q0); _rk=(0.45+0.45*Math.cos(2*Math.PI*_u2))/0.9; }
+    else if(q>=ROLL_Q1){ var _tq3=Math.min(1,(q-ROLL_Q1)/0.13); _bob=Math.sin(_tq3*Math.PI*3.4)*Math.exp(-3*_tq3)*H*0.010; _rk=0.3*Math.exp(-3*_tq3); }
+  }
+  var cx=W*(0.16+q*0.68),cy=H*(0.46-Math.sin(q*Math.PI)*0.13)+_dip+_bob,cw=Math.min(W*0.92,640);
   /* v9911 framing: the car never leaves the frame — travel is clamped to the
      slack between the car width and the viewport (owner shot: nose exiting
      right at q→1, where the old centre path put the right edge at 1.30W) */
   cx=W/2+(q-0.5)*Math.min(W*0.68,Math.max(0,W-cw-16));
   /* blue cold-gas jets behind */
   ctx.save();ctx.lineCap="round";
-  for(var j=0;j<4;j++){var jy=cy+(j-1.5)*16,jl=cw*(0.20+0.05*Math.sin(now/30+j*1.7));
+  for(var j=0;j<4;j++){var jy=cy+(j-1.5)*16,jl=cw*(0.20+0.05*Math.sin(now/30+j*1.7))*(1+0.55*_rk); /* v9934: flare keyed to roll speed (_rk) */
     var jg=ctx.createLinearGradient(cx-cw*0.30,0,cx-cw*0.30-jl,0);
     jg.addColorStop(0,"rgba(255,255,255,.98)");jg.addColorStop(.3,"rgba(140,205,255,.95)");jg.addColorStop(1,"rgba(50,120,255,0)");
     ctx.strokeStyle=jg;ctx.lineWidth=7;ctx.shadowColor="rgba(80,170,255,.9)";ctx.shadowBlur=16;
@@ -983,10 +1015,13 @@ function drawFlyby(now,bt){
   var lift=Math.sin(q*Math.PI), shW=cw*0.82*(1-0.42*lift), shY=H*0.868;
   ctx.save();ctx.globalAlpha=0.52-0.30*lift;
   ctx.fillStyle="#000";ctx.beginPath();ctx.ellipse(cx,shY,shW/2,Math.max(5,shW*0.055),0,0,7);ctx.fill();ctx.restore();
-  /* v9765 BAKED BARREL ROLL: 12-frame sequence replaces the flat 2D scale
+  /* v9765 BAKED BARREL ROLL: baked pose sequence replaces the flat 2D scale
      trick — side / roof pass / inverted flank / underside pass / side,
-     squash + shade + smear baked in (diag/make-v9765-art.py). Falls back to
-     the live sprite until the frames land so the flyby never blanks. */
+     squash + shade + smear baked in (diag/make-v9765-art.py). v9934: 36
+     poses at 10 deg steps (diag/make-roll-intermediates-v9934.py) played
+     on the driven rollAngleAt profile — never a constant-rate loop. Falls
+     back to the live sprite until the frames land so the flyby never
+     blanks. */
   var _rf=imgSrc(ROLL_SRC[rollFrameAt(q)]), baseY=cy+cw*0.12;
   if(_rf.complete&&_rf.naturalWidth){
     var fh=cw*_rf.naturalHeight/_rf.naturalWidth;
