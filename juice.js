@@ -12,7 +12,7 @@
 "use strict";
 var S={kx:0,kv:0,lastT:0,shakeKind:"",hitUntil:0,hitMs:0,ringT:-9,
        flashFrames:0,pitchT:-9,nitroOn:false,zoom:1,lastKind:"",
-       counts:{launch:0,shift:0,nitro:0,hit:0},callT:-9,callTxt:'',callKind:'',callN:0,surgeT:-9,finDone:false,burstT:-9,cutT:-9,cutWho:0,cutLine:"",cutKind:"",lead:0,lastCut:-9,strobeDone:false,fgOff:0,boardsBottom:0};
+       counts:{launch:0,shift:0,nitro:0,hit:0},callT:-9,callTxt:'',callKind:'',callN:0,surgeT:-9,finDone:false,burstT:-9,cutT:-9,cutWho:0,cutLine:"",cutKind:"",lead:0,lastCut:-9,strobeDone:false,fgOff:0,boardsBottom:0,cutPend:null,cutFin:false,_lastH:0};
 var CREW=[{n:"MIA \u201cBOOST\u201d REYES",img:"art/crew/mia.webp",c:"#ff2ea6"},{n:"DEX \u201cDIAL-IN\u201d PARK",img:"art/crew/dex.webp",c:"#37c8ff"},{n:"RICKY \u201cKING\u201d VALDEZ",img:"art/crew/ricky.webp",c:"#ffd23f"}];
 CREW.forEach(function(c){try{c.el=new Image();c.el.src=c.img;}catch(e){}});
 function reduced(){try{return document.body.classList.contains("reduced-motion")||
@@ -66,7 +66,7 @@ var Juice={
  },
  fovBoost:function(){return 0;},         /* zoom handles FOV-feel now */
  draw:function(g,W,H,tsec,nitro,lowFx,axles,env){
-   Juice.nitro(nitro);
+   Juice.nitro(nitro); S._lastH=H; /* v9944: stage height for the cutin short-stage gate */
    if(env&&typeof env.boardsBottom==="number"&&env.boardsBottom>0)S.boardsBottom=env.boardsBottom; /* v9892 scoreboard lower edge, for the finish burst keep-clear */
    if(env){ /* v9021 lead-change cut-in, hysteresis + cooldown */
      if(env.racing&&Math.abs(env.px-env.rx)>2.3){
@@ -74,7 +74,7 @@ var Juice={
        if(S.lead&&ld!==S.lead)Juice.cutin(ld>0?"lead-you":"lead-riv",env.rival);
        S.lead=ld;
      }
-     if(!env.racing&&env.px<2){S.lead=0;S.finDone=false;} if(env.dist&&env.px>=env.dist&&!S.finDone){S.finDone=true;Juice.callout("finish");}
+     if(!env.racing&&env.px<2){S.lead=0;S.finDone=false;S.cutPend=null;S.cutFin=false;} if(env.dist&&env.px>=env.dist&&!S.finDone){S.finDone=true;Juice.callout("finish"); if(S.cutPend){ S.cutT=tsec; S.cutKind=S.cutPend.kind; S.cutWho=S.cutPend.who; S.cutLine=S.cutPend.line; S.cutFin=true; S.cutPend=null; } /* v9944: a held short-stage cut-in fires once, here in the finish window */ }
      Juice.beats(g,W,H,tsec,env.phase||"",env.mph||0,env.px||0,env.dist||0,lowFx,env);
      if(S._fgT!==tsec){S._fgT=tsec;Juice.foreground(g,W,H,env.px||0,env.youBase||H,lowFx);} /* v9895: the scene's plane() call normally beats this to the frame token (posts behind the cars); this fallback keeps the plane alive on any surface that never calls plane() */
      Juice.drawCutin(g,W,H,tsec); Juice.drawComic(g,W,H,tsec,axles,lowFx);
@@ -210,11 +210,20 @@ var Juice={
  },
 
  cutin:function(kind,rivalName){
-   var t=now()/1000; if(t-S.lastCut<3.2)return; S.lastCut=t; S.cutT=t; S.cutKind=kind;
+   var t=now()/1000; if(t-S.lastCut<3.2)return; S.lastCut=t;
    var h=0,s=String(rivalName||""); for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%3;
-   S.cutWho=h;
-   S.cutLine=kind==="perfect"?"PERFECT SHIFT!":kind==="lead-you"?"YOU TAKE THE LEAD!":
+   var line=kind==="perfect"?"PERFECT SHIFT!":kind==="lead-you"?"YOU TAKE THE LEAD!":
              kind==="lead-riv"?"RIVAL PULLS AHEAD!":"EAT MY BOOST!";
+   /* v9944 SHORT-STAGE DEFERRAL (z-order campaign Round 6 — owner: the
+      rivalry banner covered the dark car's cockpit mid-race). The card
+      is fixed at y=86 logical: fine in a tall stage (crowd band), but a
+      short stage (landscape, H<300) has NO car-free band at that depth —
+      the card lands on the near car's cockpit. In a short stage the
+      cut-in is held and fired once in the finish window (drawCutin's
+      cutFin placement, the finish burst's own keep-clear rule), never
+      over a cockpit mid-race. Tall stages keep the live card. */
+   if(S._lastH&&S._lastH<300){ S.cutPend={kind:kind,who:h,line:line}; return; }
+   S.cutT=t; S.cutKind=kind; S.cutWho=h; S.cutLine=line; S.cutFin=false;
  },
  /* v9895 (owner phone audit Dec 21): the guardrail posts used to paint
     inside Juice.draw — which the scene calls AFTER both cars — so a
@@ -309,6 +318,7 @@ var Juice={
    var a=tsec-S.cutT; if(a<0||a>1.5)return;
    var p=a<0.18?a/0.18:a>1.25?Math.max(0,(1.5-a)/0.25):1;
    var cw=Math.min(212,W*0.56), ch=52, x=(W-cw)/2, y=86-(1-p)*16;
+   if(S.cutFin){ var _fcy=Math.min(Math.max(150,H*0.38),H*0.55); y=_fcy-ch/2-(1-p)*10; } /* v9944: finish-window placement — the drawComic finish rule (below the boards, capped at 55% of stage height) */
    var c=CREW[S.cutWho];
    g.save(); g.globalAlpha=p;
    g.fillStyle="rgba(248,250,255,.96)";

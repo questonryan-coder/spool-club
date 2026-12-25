@@ -1766,7 +1766,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
 <script src="logo.js?v=9874"></script>
 <script src="cars.js?v=9941"></script>
 <script src="physics.js?v=9918"></script><script src="wheels.js?v=9941"></script><script src="consequences.js?v=9864"></script><script src="story/drivers-data.js?v=9899"></script><script src="soul.js?v=9872"></script>
-<script src="tracksfx.js?v=9866"></script><script src="hazardfx.js?v=9857"></script><script src="juice.js?v=9895"></script>
+<script src="tracksfx.js?v=9866"></script><script src="hazardfx.js?v=9857"></script><script src="juice.js?v=9944"></script>
 <script src="arcade.js?v=9925"></script>
 <script>
 (function(){
@@ -3588,7 +3588,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    },
    zMaxFor:function(tall,H,kh){ if(!(kh>0)) return 1; var z=((tall?0.36:0.52)*H)/kh; return Math.max(2.6,Math.min(4.8,z)); } /* cap 4.8 (was 4.0): the first K-ship probe measured portrait zMax riding the 4.0 cap at a 0.306 frame fraction — short of the 0.36 the fraction promises; the cap now sits past the fraction at phone sizes so the designed depth lands */
   };
-  function soulBubble(g,txt,x,y,alpha){ /* comic bubble: white, dark ink, tail down toward the speaker */
+  function soulBubble(g,txt,x,y,alpha,W,topClear){ /* comic bubble: white, dark ink, tail down toward the speaker */
    g.save(); g.globalAlpha=Math.max(0,Math.min(1,alpha));
    g.font="800 11px system-ui,sans-serif";
    var words=String(txt).split(" "), lines=[], cur="";
@@ -3596,6 +3596,15 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    if(cur)lines.push(cur);
    var bw=0; lines.forEach(function(L){ bw=Math.max(bw,g.measureText(L).width); }); bw+=16;
    var bh=lines.length*13.5+9, bx=x-bw, by=y-bh;
+   /* v9944 PLATE CLAMP (z-order campaign Round 6): the bubble grows up
+      and left from the speaker's head; in a short (landscape) stage her
+      head is high, so the bubble rode up over the LANE 2 plate (rig
+      capture: the stare bubble eating the plate's lower rows). When
+      the caller supplies the stage width + the plate band's lower
+      edge, the bubble is clamped inside the stage and below the
+      plates. The tail still points at her head from the clamped box. */
+   if(W) bx=Math.max(4,Math.min(bx,W-bw-4));
+   if(topClear) by=Math.max(topClear,by);
    g.fillStyle="#f7f3e8"; g.strokeStyle="#14100a"; g.lineWidth=1.6;
    g.beginPath();
    if(g.roundRect) g.roundRect(bx,by,bw,bh,7); else g.rect(bx,by,bw,bh);
@@ -3740,7 +3749,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     else if(pose==="ready") bub=SOUL.K.BUBBLES.ready;
     else if(pose==="thumb") bub=SOUL.K.BUBBLES.thumb;
     else if(pose==="flourish"&&phase==="done") bub=SOUL.K.BUBBLES.flourish;
-    if(bub) soulBubble(g,bub,dx+dw*0.55,dy+reg.headY*sc-2,1);
+    if(bub) soulBubble(g,bub,dx+dw*0.55,dy+reg.headY*sc-2,1,W,(ctx&&ctx.plateBottom)||0);
    }
    window.__kGeom={pose:pose,postX:SOUL.K.POST_X,drawn:drawn,W:W,H:H,
     lineX:+ctx.worldX(0).toFixed(1),kX:+kx.toFixed(1),kFeetY:+feetY.toFixed(1),kBodyPx:+kh.toFixed(2),
@@ -5476,7 +5485,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     var _rivPos=_drawSide(rival,_rivCx,_rivBase,_rivW,1,false,false);
     if(racingNow&&Math.abs(_rivCx-_rivPos.cx)>8){var _dir=_rivCx>_rivPos.cx?1:-1,_tagY=_rivBase-_rivPos.h-12;if(!tallScene){var _phT=Math.max(54,Math.min(60,H*.30));if(_tagY<20+_phT)_tagY=20+_phT;} /* v9914: landscape only — the tag's natural line sits inside the lane-plate band (plate bottom = 6+_ph); drop it clear of the plates. Portrait (tallScene) untouched. */ g.save();g.fillStyle="rgba(255,138,138,.85)";g.font="900 12px system-ui,sans-serif" /* v4581 rival edge slim */;g.textAlign=_dir>0?"right":"left";g.fillText(_dir>0?"RIVAL ▶":"◀ RIVAL",_dir>0?W-10:10,_tagY);g.restore();} /* v225 clamped rival never lies: edge indicator */
     try{ drawTree(g,W,H,_midY,_ppmF,{worldX:_worldX,gapScale:_gapScale}); }catch(e){} /* v9880: the tree stands in the world between the far car and the near car — K still draws after it, in front of the post */
-    try{ drawK(g,W,H,_midY,_ppmF,{worldX:_worldX,gapScale:_gapScale,ppmYou:_baseW/4.6,ppmRiv:_baseW/4.6*0.93,youFrontX:_youGeom.cx+_youOff0,youRearX:_youGeom.cx-_youGeom.w/2,rivFrontX:_rivPos.cx+_rivOff0,rivRearX:_rivPos.cx-_rivW/2}); }catch(e){} /* v9895 (owner phone audit Dec 21): K now draws at her true depth — far car, tree, K, THEN the near car. She stood LAST in the old order, so at staging her feet painted over the near car's front fender and she read as standing ON the car; at her post beside the tree she is BEHIND the near car's plane and the car occludes her, never the reverse. Her ctx reads _youGeom (the geometry twin of the player draw, same clamp) because _youPos does not exist yet at this depth. v9872: K at her world-anchored post; ctx carries the rendered car geometry so her distances are measured off the same numbers the frame was drawn with */ /* v9864: lateral drift moves her inside the lane (lat+ = toward the far wall = up-screen) — 0.55 screen factor: the lane's visual depth compresses true metres (full _ppmF would put her through the drawn wall before the physics wall) */
+    try{ drawK(g,W,H,_midY,_ppmF,{worldX:_worldX,gapScale:_gapScale,ppmYou:_baseW/4.6,ppmRiv:_baseW/4.6*0.93,youFrontX:_youGeom.cx+_youOff0,youRearX:_youGeom.cx-_youGeom.w/2,rivFrontX:_rivPos.cx+_rivOff0,rivRearX:_rivPos.cx-_rivW/2,plateBottom:6+(tallScene?Math.max(62,Math.min(76,H*0.13)):Math.max(54,Math.min(60,H*0.30)))}); }catch(e){} /* v9944: plateBottom = the lane plates' lower edge (the plate block's own formula) — K's speech bubble clamps below it */ /* v9895 (owner phone audit Dec 21): K now draws at her true depth — far car, tree, K, THEN the near car. She stood LAST in the old order, so at staging her feet painted over the near car's front fender and she read as standing ON the car; at her post beside the tree she is BEHIND the near car's plane and the car occludes her, never the reverse. Her ctx reads _youGeom (the geometry twin of the player draw, same clamp) because _youPos does not exist yet at this depth. v9872: K at her world-anchored post; ctx carries the rendered car geometry so her distances are measured off the same numbers the frame was drawn with */ /* v9864: lateral drift moves her inside the lane (lat+ = toward the far wall = up-screen) — 0.55 screen factor: the lane's visual depth compresses true metres (full _ppmF would put her through the drawn wall before the physics wall) */
     if(P&&P.sig) _drawChute89(pick,P.sig,_youGeom.cx,_youBase,_youGeom.w,_youGeom.h); /* v9889: your canopy, same law */
     var _youPos=_drawSide(pick,_youCx,_youBase-(P?(P.lat||0)*_ppmF*0.55:0),_youW,1,true,false);
     if(window.SpoolHazard&&!REDUCED){var _hsa=cvShiftFlame>0?tsec-cvShiftFlame:9; var _fxcB=_fxClipOn(); /* v9943: hazard over-draw clipped out of the dash rect */
