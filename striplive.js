@@ -462,10 +462,18 @@ function draw(now){
     drawSkyLife(g,now,L);
     drawSignLayer(g,now,L,REDUCED);
     /* a pair in its ground phases — rolling in, settling, on the tree:
-       drawn composed, at the staging scale, on the same lane bases */
-    if(CYC.racers.length===2){ drawRunCar(g,CYC.racers[0],L); drawRunCar(g,CYC.racers[1],L); }
+       drawn composed, at the staging scale, on the same lane bases.
+       v9942 LANE-DEPTH ORDER (owner phone audit Dec 25): far car, then
+       the tree, then K, then the near car — the order the race view has
+       carried since v9895. The old sequence painted both cars first and
+       the tree + K over them, so her feet floated over the near car's
+       door and the bulbs sat on its roof; at her post between the lanes
+       she is BEHIND the near car's plane and the car occludes her,
+       never the reverse. */
+    if(CYC.racers.length===2) drawRunCar(g,CYC.racers[0],L);
     drawTreeLayer(g,now,L,REDUCED);
     drawKLayer(g,now,L,REDUCED,false);
+    if(CYC.racers.length===2) drawRunCar(g,CYC.racers[1],L);
   }
   var gust=gustAt(now), di=diurnal();
 
@@ -671,9 +679,13 @@ function drawRunWorld(g,now,L,REDUCED){
   g.fillStyle="rgba(255,120,40,.85)";
   for(var cm=30.48;cm<DIST_M;cm+=30.48){ var cxp=worldX(cm); if(cxp<-20||cxp>W+20) continue;
     g.beginPath(); g.moveTo(cxp,L.midBase-7); g.lineTo(cxp+4,L.midBase); g.lineTo(cxp-4,L.midBase); g.closePath(); g.fill(); }
-  drawKLayer(g,now,L,REDUCED,true);
-  if(CYC.racers.length===2){ drawRunCar(g,CYC.racers[0],L); drawRunCar(g,CYC.racers[1],L); }
+  /* v9942 LANE-DEPTH ORDER, running strip: the same far -> tree -> K ->
+     near sequence as the ground phases (the bulbs painted after both
+     cars here, so a car passing the tree wore the lights on its roof) */
+  if(CYC.racers.length===2) drawRunCar(g,CYC.racers[0],L);
   drawTreeAt(g,now,L,tx,treeState()||{stage:true},REDUCED);
+  drawKLayer(g,now,L,REDUCED,true);
+  if(CYC.racers.length===2) drawRunCar(g,CYC.racers[1],L);
   return built;
 }
 /* ================= v9927: THE CYCLE — no parked cars, ever ==============
