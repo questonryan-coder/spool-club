@@ -4543,6 +4543,24 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    var S=tallScene?Math.max(0.62,W0/430):Math.min(H0/198,Math.max(0.62,W0/520)), W=W0/S, H=Math.max(198,H0/S), TY=Math.min(H-198,Math.max(240,H*0.42)); /* v196 portrait: cap sky/horizon stretch, extra height is road depth between lanes, never empty dark sky */
    var g=cv._ctx||(cv._ctx=cv.getContext("2d") /* v166 plain context: desynchronized alpha:false blanked staging on device GPU */); g.setTransform(dpr,0,0,dpr,0,0); g.fillStyle="#05070d"; g.fillRect(0,0,W0,H0); g.setTransform(dpr*S,0,0,dpr*S,0,0);
    g.imageSmoothingEnabled=true; g.imageSmoothingQuality="high"; /* v6813 car quality restore: never medium smoothing on retina */
+   /* v9943 HUD CLAMP (z-order campaign Round 3 — owner: Top Fuel zoomie
+      flame over the MPH/N2O telemetry bar at 193 MPH). Mechanism: the
+      dash is a DOM overlay (z-9) with a TRANSLUCENT background, and in
+      landscape it floats inside the scene's top band; canvas effects
+      are length-capped only against car/lane metrics (v7005/v4053),
+      never against the HUD — an up-exit (EXH_UP) jet on a full-width
+      landscape car can span the whole scene height and burn straight
+      through the bar's band, glowing through the translucent bar.
+      Class fix: every canvas EFFECT pass in this scene (exhaust/hazard
+      jets, the particle pass, hazard over-draw, purge vapour) is
+      clipped to the canvas minus the dash's rect, mapped into stage
+      coordinates. Cars and world keep passing behind the bar (the
+      console read); effects obey the same occlusion. No overlap (dash
+      off-canvas) = no clip. */
+   var _hudR=null;
+   { var _dbEl=el("drag-dash"); if(_dbEl){ var _srct=scene.getBoundingClientRect(), _drct=_dbEl.getBoundingClientRect(); if(_drct.width>0&&_drct.height>0&&_srct.width>0){ var _hx0=(_drct.left-_srct.left)/S, _hy0=(_drct.top-_srct.top)/S, _hx1=(_drct.right-_srct.left)/S, _hy1=(_drct.bottom-_srct.top)/S; var _cx0=Math.max(0,_hx0), _cy0=Math.max(0,_hy0), _cx1=Math.min(W,_hx1), _cy1=Math.min(H,_hy1); if(_cx1>_cx0&&_cy1>_cy0) _hudR={x:_cx0,y:_cy0,w:_cx1-_cx0,h:_cy1-_cy0}; } } }
+   function _fxClipOn(){ if(!_hudR) return false; g.save(); g.beginPath(); g.rect(0,0,W,H); g.rect(_hudR.x,_hudR.y,_hudR.w,_hudR.h); g.clip("evenodd"); return true; }
+   function _fxClipOff(_on){ if(_on) g.restore(); }
    var px=P?P.x:0, rx=R?R.x:0, gx=G?G.x:-999;
    var racingNow=(phase==="racing");
    var mph=(P&&racingNow)?P.v*2.23694:0;
@@ -5446,12 +5464,13 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      g.restore();}
     if(!REDUCED){
      var _yk=_flameK(true)*(pick.monster||pick.thruster?1.25:1), _rk=_flameK(false)*(rival.monster?1.25:1);
+     var _fxcA=_fxClipOn(); /* v9943: exhaust/hazard jets clipped out of the dash rect */
      if(_yk>0.03){ /* v9789: Hazard's Math.max(.5,...) floor must not resurrect flames on a parked car — FX calls only exist when k says the car is working */
       if(pick.id==="hazardcrx")_hazard(_youGeom.cx,_youBase,_youGeom.w,_youGeom.h,Math.max(.5,_yk*.8),"blue",true);
       else _exhaust(_youGeom.cx,_youBase,_youGeom.w,_yk,1.7,!!(pick.monster||pick.hyper||pick.thruster),_youGeom.h,"blue",pick);} /* v6765 quad blue jets */
      if(_rk>0.03){
       if(rival.id==="hazardcrx")_hazard(_rivGeom.cx,_rivBase,_rivGeom.w,_rivGeom.h,Math.max(.5,_rk*.8),"orange",false);
-      else _exhaust(_rivGeom.cx,_rivBase,_rivGeom.w,_rk,4.9,!!(rival.monster||rival.hyper||rival.thruster),_rivGeom.h,rival.thruster?"blue":"orange",rival);}} /* v6765 white Orbital Roadster blue jets in either lane */
+      else _exhaust(_rivGeom.cx,_rivBase,_rivGeom.w,_rk,4.9,!!(rival.monster||rival.hyper||rival.thruster),_rivGeom.h,rival.thruster?"blue":"orange",rival);} _fxClipOff(_fxcA); } /* v6765 white Orbital Roadster blue jets in either lane */
     if(R&&R.sig) _drawChute89(rival,R.sig,_rivGeom.cx,_rivBase,_rivGeom.w,_rivGeom.h); /* v9889: the rival's canopy trails behind its car, under the sprite */
     if(window.SpoolJuice&&SpoolJuice.plane)SpoolJuice.plane(g,W,H,tsec,px,_youBase,_lowFx); /* v9895 (owner phone audit Dec 21): the near-plane guardrail posts paint HERE, behind both cars — Juice.draw's old call ran after the cars, so a post crossed the silver car's cabin mid-race. The plane is frame-tokened inside juice.js: whichever call comes first in a frame draws it, the other stands down. */
     var _rivPos=_drawSide(rival,_rivCx,_rivBase,_rivW,1,false,false);
@@ -5460,9 +5479,9 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     try{ drawK(g,W,H,_midY,_ppmF,{worldX:_worldX,gapScale:_gapScale,ppmYou:_baseW/4.6,ppmRiv:_baseW/4.6*0.93,youFrontX:_youGeom.cx+_youOff0,youRearX:_youGeom.cx-_youGeom.w/2,rivFrontX:_rivPos.cx+_rivOff0,rivRearX:_rivPos.cx-_rivW/2}); }catch(e){} /* v9895 (owner phone audit Dec 21): K now draws at her true depth — far car, tree, K, THEN the near car. She stood LAST in the old order, so at staging her feet painted over the near car's front fender and she read as standing ON the car; at her post beside the tree she is BEHIND the near car's plane and the car occludes her, never the reverse. Her ctx reads _youGeom (the geometry twin of the player draw, same clamp) because _youPos does not exist yet at this depth. v9872: K at her world-anchored post; ctx carries the rendered car geometry so her distances are measured off the same numbers the frame was drawn with */ /* v9864: lateral drift moves her inside the lane (lat+ = toward the far wall = up-screen) — 0.55 screen factor: the lane's visual depth compresses true metres (full _ppmF would put her through the drawn wall before the physics wall) */
     if(P&&P.sig) _drawChute89(pick,P.sig,_youGeom.cx,_youBase,_youGeom.w,_youGeom.h); /* v9889: your canopy, same law */
     var _youPos=_drawSide(pick,_youCx,_youBase-(P?(P.lat||0)*_ppmF*0.55:0),_youW,1,true,false);
-    if(window.SpoolHazard&&!REDUCED){var _hsa=cvShiftFlame>0?tsec-cvShiftFlame:9;
+    if(window.SpoolHazard&&!REDUCED){var _hsa=cvShiftFlame>0?tsec-cvShiftFlame:9; var _fxcB=_fxClipOn(); /* v9943: hazard over-draw clipped out of the dash rect */
      if(rival.id==="hazardcrx")SpoolHazard.drawOver(g,_rivPos.cx,_rivBase,_rivPos.w,_rivPos.h,{k:_rk,t:tsec,dt:dt,phase:phase,lane:"riv",nitro:racingNow&&simT>2.2&&simT<3.1});
-     if(pick.id==="hazardcrx")SpoolHazard.drawOver(g,_youPos.cx,_youBase,_youPos.w,_youPos.h,{k:_yk,t:tsec,dt:dt,phase:phase,lane:"you",shiftAge:_hsa,shiftPerfect:cvShiftPerfect,nitro:P&&P.boostTill>simT,rpmPct:curPct/100,nosArmed:!nosUsed&&phase==="racing"});} /* v8853 glow/spinner/livery over sprite */
+     if(pick.id==="hazardcrx")SpoolHazard.drawOver(g,_youPos.cx,_youBase,_youPos.w,_youPos.h,{k:_yk,t:tsec,dt:dt,phase:phase,lane:"you",shiftAge:_hsa,shiftPerfect:cvShiftPerfect,nitro:P&&P.boostTill>simT,rpmPct:curPct/100,nosArmed:!nosUsed&&phase==="racing"}); _fxClipOff(_fxcB); } /* v8853 glow/spinner/livery over sprite */
 
     /* v9789 PARKED LAW: the anti-lag crackle (burnout-phase tailpipe sparks,
        both lanes) is RETIRED with the rest of the staging FX — sparks off a
@@ -5494,10 +5513,12 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
        cvSpawn(_pos.cx+(_rear?-0.32:0.30)*_pos.w+(Math.random()-.5)*10,_base-2,-(24+(_mph||0)*0.35)*(0.7+Math.random()*0.6),-6-Math.random()*16,0.9,7+6*_fx.dust,"rgba(168,152,124,"+(0.13+0.17*_fx.dust).toFixed(2)+")",20+18*_fx.dust); } _exp-=1; } };
     _dSp9867(window.__fxYou,_youPos,_youBase,P?P.v*2.23694:0); _dSp9867(window.__fxRiv,_rivPos,_rivBase,R?R.v*2.23694:0);
     if(cvWinParty>0&&!REDUCED){cvWinParty-=dt;for(var _cf=0;_cf<4;_cf++)cvSpawn(Math.random()*W,-6,(Math.random()-.5)*40,60+Math.random()*80,1.6,3.2,["rgba(245,197,66,.95)","rgba(55,214,122,.95)","rgba(77,163,255,.95)","rgba(255,93,93,.95)"][_cf%4],0);}
+    var _fxcC=_fxClipOn(); /* v9943: the particle pass (smoke, sparks, nitrous jets, confetti) clipped out of the dash rect */
     for(var _pi=cvParts.length-1;_pi>=0;_pi--){var _pt=cvParts[_pi];_pt.t+=dt;if(_pt.t>=_pt.life){cvParts.splice(_pi,1);continue;}
      _pt.x+=_pt.vx*dt;_pt.y+=_pt.vy*dt;_pt.vy+=(_pt.grow>0?-34:14)*dt; /* v4317 smoke buoyancy rises, sparks fall */ var _pr=Math.max(1,_pt.size+_pt.grow*_pt.t);g.globalAlpha=(1-_pt.t/_pt.life)*.72;
      if(_pt.grow>0){var _pg=g.createRadialGradient(_pt.x,_pt.y,0,_pt.x,_pt.y,_pr);_pg.addColorStop(0,_pt.color);_pg.addColorStop(1,_pt.color.replace(/,[\d.]+\)$/,',0)'));g.fillStyle=_pg;}else g.fillStyle=_pt.color; /* v4317 soft radial smoke alpha 0 edge, no hard bubble */
      g.beginPath();g.arc(_pt.x,_pt.y,_pr,0,7);g.fill();}
+    _fxClipOff(_fxcC);
     g.globalAlpha=1;
     if(racingNow&&P&&DIST-px<28&&DIST-px>-6){var _lb=Math.min(9,Math.max(0,(28-(DIST-px))*.45));g.fillStyle="rgba(0,0,0,.5)"; /* v4581 sideways letterbox slim translucent, finish stays visible */g.fillRect(0,0,W,_lb);g.fillRect(0,H-_lb,W,_lb);if(Math.abs(DIST-px)<3){g.fillStyle="rgba(255,255,255,.1)"; /* v4581 sideways finish flash light */g.fillRect(0,0,W,H);}}
     var _vgK=W+"x"+H+"x"+(tallScene?1:0)+"x"+Math.round(((tallScene?.13:.2)+Math.min(.07,mph/1400))*50), _vg=(drawScene._vgC&&drawScene._vgC.k===_vgK)?drawScene._vgC.g:null;
@@ -5510,7 +5531,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
        ceiling 0.016, under the mix). Re-asserted every drawn frame;
        sfx.js kills the voice itself when the calls stop (scene left). */
     try{ if(window.__spoolSfx) window.__spoolSfx.humSet(_beamA); }catch(e){}
-    if(!REDUCED){ _purge89(pick,(P&&P.sig)||_stageSigYou,_youGeom,_youBase); _purge89(rival,(R&&R.sig)||_stageSigRiv,_rivGeom,_rivBase); } /* v9889: purge vapour at each cowl while its bottle state is purging */
+    if(!REDUCED){ var _fxcD=_fxClipOn(); _purge89(pick,(P&&P.sig)||_stageSigYou,_youGeom,_youBase); _purge89(rival,(R&&R.sig)||_stageSigRiv,_rivGeom,_rivBase); _fxClipOff(_fxcD); } /* v9889: purge vapour at each cowl while its bottle state is purging */ /* v9943: purge vapour clipped out of the dash rect */
     if(window.SpoolJuice)SpoolJuice.draw(g,W,H,tsec,!!nitroKick,_lowFx,(typeof _youPos!=="undefined"&&_youPos)?(pick.awd?[{x:_youPos.cx-_youPos.w*.32,y:_youBase-_youPos.h*.16},{x:_youPos.cx+_youPos.w*.32,y:_youBase-_youPos.h*.16}]:[{x:_youPos.cx-_youPos.w*.32,y:_youBase-_youPos.h*.16}]):null,{px:px,rx:rx,mph:mph,phase:phase,racing:racingNow,dist:DIST,rival:rival&&rival.name,youBase:_youBase,burnHeat:burnHeat,nosFlow:(P&&P.launched)?_fxNosFlow(P,true,simT-(P.react||0)):0,fxSmoke:(window.__fxYou&&window.__fxYou.smoke)||0,boardsBottom:(typeof _sbBase==="number"&&isFinite(_sbBase))?_sbBase:0}); /* v9021 stage2 env + v8997 speed lines/vignette pulse/hit flash, under plates */ /* v9857: env gains burnHeat/nosFlow/fxSmoke so the ambience layer reads causes too */ /* v9892: env gains boardsBottom (the top-end scoreboards' lower edge) so the finish burst can be kept clear of the boards */
     // gap label
     /* v4461 canvas gap pill deleted: dash carries gap, nothing blocks far lane */
