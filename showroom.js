@@ -25,21 +25,72 @@
    v9916 INSPECT ZOOM (owner Dec 23, 2026, Live Window): pinch /
    double-tap / wheel zoom + drag pan inside each car's stage — the
    collector-inspect moment — with an honest per-car cap set by the
-   sprite's own resolution. Full block at zOf/zApply below. */
+   sprite's own resolution. Full block at zOf/zApply below.
+   v9940 SHOWROOM AUDIT FIXES (owner photos Dec 24, 2026 23:00-23:07):
+   (1) ONE COMMON TRUE SCALE — every card now renders at a single
+   metres-to-pixels constant K fitted Barely-Fit-style on the fleet's
+   largest effective content box (physics scaleOf disp = the house
+   Compressed Truth for >6.2 m giants, true metres below that); the
+   v9846/v9903 per-car fill-the-card normalization is GONE from this
+   surface, so a 2.00 m Trophy Truck stands honestly taller than a
+   1.12 m Gruppo. (2) GROUND ANCHOR — every car's lowest drawn point
+   (its alpha-bbox bottom: the very lowest part of the vehicle as
+   drawn) sits exactly on the one common ground line, as before, now
+   under the common scale too. (3) HEADER — solid opaque backing (the
+   translucent gradient let captions/stages ghost through while
+   scrolling) and the game's fixed #global-back pill is hidden while
+   the Showroom is open (it rendered on top of this surface's own
+   BACK, offset a few px — the ghost double BACK in the owner's
+   photos). (4) SPEC LINES — imperial first, metric in parentheses
+   (owner standing preference Dec 23). (5) COUNT COPY — the header
+   names what this surface actually lists: the collectable machines,
+   with the parked four noted as parked (roster total stays 96 =
+   92 collectable + 4 PARKED, which nothing in the game iterates).
+   (6) WHEEL GHOSTING — several sprites carry semi-transparent tire
+   bands (worst: zr1 annulus alpha ~50, f488 ~83, sf90 front-lower
+   ~70 vs ~250 on solid cars); over the stage's bright blue floor
+   glow they washed out see-through ("wheels half gone"). The stage
+   floor is darkened under the car (glow moved up + weakened, floor
+   band deepened, platform disc centre darkened) so the art's own
+   alpha reads as tire, not glass. The sprites themselves are NOT
+   redrawn here — Zero Lag's tire is thin grey in the art itself
+   (see the v9940 verdict file for the art/rendering split). */
 (function(){
 "use strict";
 var host=document.getElementById("showroom360"); if(!host||typeof CARS==="undefined") return;
 var ALL=CARS.concat(typeof MONSTERS!=="undefined"?MONSTERS:[]);
 function owned(id){ try{return JSON.parse(localStorage.getItem("spoolclub_garage")||"[]").some(function(g){return g.id===id;});}catch(e){return false;} }
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-function dimsOf(c){ /* v9846: the spec line carries the car's real dimensions */
- try{ var s=window.__spoolPhys&&window.__spoolPhys.scaleOf(c); if(s&&s.len) return " · "+s.len.toFixed(2)+" m long · "+s.h.toFixed(2)+" m tall"; }catch(e){}
+function ftIn(m){ /* v9940: imperial first (owner Dec 23 standing preference) */
+ var t=Math.round(m*39.3701), f=Math.floor(t/12), i=t-f*12; return f+" ft "+i+" in";
+}
+function dimsOf(c){ /* v9846 real dimensions; v9940 imperial first, metric in parentheses */
+ try{ var s=window.__spoolPhys&&window.__spoolPhys.scaleOf(c); if(s&&s.len) return " · "+ftIn(s.len)+" long ("+s.len.toFixed(2)+" m) · "+ftIn(s.h)+" tall ("+s.h.toFixed(2)+" m)"; }catch(e){}
  return "";
 }
-function scaleFactor(c){ /* v9846 Compressed Truth */
- var _sf=1; try{ var _so=window.__spoolPhys&&window.__spoolPhys.scaleOf(c); if(_so&&_so.disp) _sf=Math.min(1,Math.pow(_so.disp,0.7)); }catch(e){}
- return _sf;
+/* v9940 COMMON TRUE SCALE (owner Dec 24 23:05): ONE metres-to-pixels
+   constant for every card. Effective length = physics disp x 4.6 m —
+   disp is the house Compressed Truth (true metres to 6.2 m, sqrt-
+   compressed and capped beyond), so giants stay capped the same way
+   the race surface caps them and everything else is true. MAXL is
+   data-only and exact; MAXH starts from spec heights and is raised
+   by each sprite's DRAWN height (bbox aspect x effective length) as
+   its measure lands, so the fit never trusts the spec over the art. */
+var MAXL=10.58, MAXH=0; /* 10.58 = the disp cap 2.30 x 4.6 m */
+function lenEff(c){
+ try{ var s=window.__spoolPhys&&window.__spoolPhys.scaleOf(c); if(s&&s.disp) return s.disp*4.6; }catch(e){}
+ return 4.6;
 }
+function specHEff(c){
+ try{ var s=window.__spoolPhys&&window.__spoolPhys.scaleOf(c); if(s&&s.len&&s.h) return s.h*(lenEff(c)/s.len); }catch(e){}
+ return 1.3;
+}
+function drawnHEff(c,m){
+ if(m&&m.box&&m.box.w){ try{ var s=window.__spoolPhys&&window.__spoolPhys.scaleOf(c); if(s&&s.len) return (m.box.h/m.box.w)*lenEff(c); }catch(e){} }
+ return specHEff(c);
+}
+ALL.forEach(function(c){ var le=lenEff(c); if(le>MAXL)MAXL=le; var he=specHEff(c); if(he>MAXH)MAXH=he; });
+if(!(MAXH>0))MAXH=3.8;
 var startIdx=0;
 ALL.forEach(function(c,i){ if(c.id==="r34") startIdx=i; });
 /* v9903 SURFACE (owner ruling Dec 22 ~17:07): the showroom is its OWN
@@ -52,18 +103,19 @@ ALL.forEach(function(c,i){ if(c.id==="r34") startIdx=i; });
    raw OS chrome inside a styled game) — the scroll is the picker. */
 host.style.cssText="position:fixed;inset:0;z-index:9700;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#070a12;display:none"; /* z 9700: above the screen pager bar (9600), which otherwise paints over the overlay's bottom edge; below the CHALLENGER edge tab (10002) */
 host.setAttribute("role","dialog"); host.setAttribute("aria-label","The Showroom — every machine, side profile");
+var NPARK=(typeof PARKED!=="undefined"&&PARKED&&PARKED.length)?PARKED.length:0;
 host.innerHTML=
- '<div style="position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 12px;background:linear-gradient(180deg,rgba(5,8,16,.97),rgba(5,8,16,.92));border-bottom:2px solid rgba(255,46,166,.55)">'
+ '<div style="position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 12px;background:#050810;box-shadow:0 8px 22px rgba(0,0,0,.5);border-bottom:2px solid rgba(255,46,166,.55)">'
 +'<button id="sr-back" type="button" style="min-height:48px;min-width:104px;padding:8px 14px;border-radius:999px;border:2px solid #37c8ff;background:rgba(10,18,36,.9);color:#fff;font-weight:900;font-size:15px;cursor:pointer">◀ BACK</button>'
-+'<b style="font-size:17px;letter-spacing:.04em;color:#fff">THE SHOWROOM</b><span style="color:#9aa3ad;font-size:12px">all '+ALL.length+' machines · side profile · scroll the whole collection · pinch or double-tap a car to inspect it up close</span></div>'
++'<b style="font-size:17px;letter-spacing:.04em;color:#fff">THE SHOWROOM</b><span style="color:#9aa3ad;font-size:12px">the '+ALL.length+' collectable machines · side profile · scroll the whole collection · every machine on one true scale'+(NPARK?' · '+NPARK+' more stand parked off the roster':'')+' · pinch or double-tap a car to inspect it up close</span></div>'
 +'<div style="padding:12px;background:radial-gradient(ellipse at 50% 0%,#1d2a47,#070a12 72%)">'
 +'<div id="sr-scroll">'
 +ALL.map(function(c,i){
  var lock=c.secret&&!owned(c.id), own=owned(c.id);
  var side=(c.sideArt||"art/side/"+c.id+".webp").split("?")[0]+"?v=9911";
  return '<div class="sr-card" id="sr-card-'+i+'" data-car="'+esc(c.id)+'" style="margin:0 0 14px">'
- +'<div class="sr-stage" style="position:relative;height:clamp(150px,44vw,240px);border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 84%,rgba(46,124,246,.38),transparent 56%),linear-gradient(180deg,rgba(5,8,16,.18),rgba(5,8,16,.66)),url(art/nightmeet-backdrop-land.webp?v=9878) center/cover;'+(c.id==="roadster2"?"box-shadow:inset 0 0 0 3px rgba(255,210,63,.85),inset 0 0 64px rgba(255,170,40,.45);":"")+'">'
- +'<div style="position:absolute;left:9%;right:9%;bottom:6.5%;height:15%;border-radius:50%;border:2px solid rgba(245,197,66,.6);box-shadow:0 0 26px rgba(46,124,246,.55) inset,0 0 18px rgba(245,197,66,.25);background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 72%);pointer-events:none"></div>'
+ +'<div class="sr-stage" style="position:relative;height:clamp(150px,44vw,240px);border-radius:12px;overflow:hidden;background:radial-gradient(ellipse 95% 42% at 50% 88%,rgba(2,4,9,.88),rgba(2,4,9,.5) 55%,transparent 78%),radial-gradient(ellipse at 50% 26%,rgba(46,124,246,.20),transparent 55%),linear-gradient(180deg,rgba(5,8,16,.18),rgba(5,8,16,.55) 55%,rgba(3,5,10,.90)),url(art/nightmeet-backdrop-land.webp?v=9878) center/cover;'+(c.id==="roadster2"?"box-shadow:inset 0 0 0 3px rgba(255,210,63,.85),inset 0 0 64px rgba(255,170,40,.45);":"")+'">'
+ +'<div style="position:absolute;left:9%;right:9%;bottom:6.5%;height:15%;border-radius:50%;border:2px solid rgba(245,197,66,.6);box-shadow:0 0 26px rgba(46,124,246,.28) inset,0 0 18px rgba(245,197,66,.25);background:radial-gradient(ellipse,rgba(0,0,0,.85),transparent 72%);pointer-events:none"></div>'
  +'<img class="sr-img" data-i="'+i+'" alt="'+(lock?"Secret machine":esc(c.name))+'" draggable="false" loading="lazy" decoding="async" src="'+esc(side)+'" style="position:absolute;pointer-events:none;'+(lock?"filter:blur(14px) brightness(.55) drop-shadow(0 14px 18px rgba(0,0,0,.65));":"filter:drop-shadow(0 14px 18px rgba(0,0,0,.65));")+'">'
  +'<span style="position:absolute;top:10px;left:10px;background:rgba(0,0,0,.68);color:#f5c542;font-weight:800;font-size:12px;padding:5px 10px;border-radius:999px;pointer-events:none">'+(c.id==="roadster2"?"WHITE ROADSTER · DRIVABLE · WINNABLE · ":"")+'SIDE</span>'
  +'</div>'
@@ -103,8 +155,11 @@ function layout(img){
   img.style.top=""; img.style.bottom="9%"; img.style.objectFit="contain"; img._capZ=2; zApply(img); return;
  }
  img.style.objectFit=""; img.style.objectPosition=""; img.style.bottom="";
- var targetW=W*.94*scaleFactor(c), scale=targetW/m.box.w;
- var maxH=H*.80; if(m.box.h*scale>maxH)scale=maxH/m.box.h;
+ /* v9940: the ONE common scale — K px per effective metre, fitted on
+    the fleet's largest content box (Barely-Fit: width 94% / height
+    80% of the stage, whichever binds); this car's uniform sprite
+    scale follows from its own effective length, nothing else. */
+ var K=Math.min(.94*W/MAXL,.80*H/MAXH), scale=K*lenEff(c)/m.box.w;
  var iw=m.nw*scale, ih=m.nh*scale;
  var ground=H*.885; /* one ground line for every car */
  img.style.width=iw+"px"; img.style.height=ih+"px";
@@ -116,10 +171,26 @@ function layout(img){
  zApply(img);
 }
 var imgs=[].slice.call(host.querySelectorAll(".sr-img"));
+function noteMeasured(img){ /* a fresh measure can raise MAXH (drawn beats spec): refit the fleet */
+ var c=ALL[+img.getAttribute("data-i")], m=meta[img.getAttribute("src")];
+ if(c&&m&&m.box){ var dh=drawnHEff(c,m); if(dh>MAXH+0.001){ MAXH=dh; imgs.forEach(layout); return true; } }
+ return false;
+}
 imgs.forEach(function(img){
- function go(){ measure(img.getAttribute("src"),img); layout(img); }
+ function go(){ measure(img.getAttribute("src"),img); if(!noteMeasured(img))layout(img); }
  if(img.complete&&img.naturalWidth)go();
  img.addEventListener("load",go);
+});
+/* v9940: preload every sprite off-DOM at build time so all measures
+   (and therefore the one common scale) settle before the owner
+   scrolls — the scroll never watches cars resize into truth. */
+ALL.forEach(function(c,i){
+ var card=imgs[i]; if(!card)return;
+ var src=card.getAttribute("src");
+ if(meta[src]&&meta[src].box)return;
+ var pre=new Image();
+ pre.onload=function(){ measure(src,pre); if(!noteMeasured(card))layout(card); };
+ pre.src=src;
 });
 var rto=null;
 window.addEventListener("resize",function(){ if(rto)clearTimeout(rto); rto=setTimeout(function(){ imgs.forEach(layout); },120); });
@@ -270,8 +341,16 @@ function setCar(i){ /* programmatic jump: scroll the car into view, whole and ce
  var st=card.querySelector(".sr-stage");
  if(st){ var old=st.style.boxShadow; st.style.boxShadow=(old?old+",":"")+"0 0 0 3px rgba(245,197,66,.9)"; setTimeout(function(){ st.style.boxShadow=old; },1100); }
 }
-function openShowroom(){ zResetAll(null); host.style.display="block"; host.scrollTop=0; document.body.style.overflow="hidden"; }
-function closeShowroom(){ zResetAll(null); host.style.display="none"; document.body.style.overflow=""; }
+/* v9940: the game's fixed #global-back pill (nav.js, z 22000) renders
+   ON TOP of this overlay (z 9700) a few px off this surface's own
+   BACK — the ghost double BACK in the owner's Dec 24 photos. Same
+   remedy the attract/race surfaces use: a body class that hides the
+   pill while this surface is open. */
+var gbStyle=document.createElement("style");
+gbStyle.textContent="body.showroom-on #global-back{display:none!important}";
+document.head.appendChild(gbStyle);
+function openShowroom(){ zResetAll(null); host.style.display="block"; host.scrollTop=0; document.body.style.overflow="hidden"; document.body.classList.add("showroom-on"); }
+function closeShowroom(){ zResetAll(null); host.style.display="none"; document.body.style.overflow=""; document.body.classList.remove("showroom-on"); }
 var backBtn=document.getElementById("sr-back");
 if(backBtn)backBtn.addEventListener("click",closeShowroom);
 document.addEventListener("click",function(e){
