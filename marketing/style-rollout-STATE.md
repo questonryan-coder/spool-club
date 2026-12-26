@@ -237,7 +237,11 @@ byte-identical to canon. Legacy pins advanced: superkart/blendzall/jetkart 7821,
 voltkart 9914, mowmonster 9849.
 Pins: sideArt ?v=9973 (8 cars); cars.js ?v=9973; CACHE spoolclub-v9973; striplive
 stays 9970, showroom stays 9967. Staging: marketing/style-rollout-staging/batch6/.
-Live verification + capture: filled at ship below.
+Live verification: Pages flipped ~5.5 min after push (commit 08d6a8d1); all 8
+sprites + cars.js md5 byte-equal on www. In-scene captures (local rig,
+md5-verified live bytes): marketing/style-rollout-captures/batch6/
+v9973-drag-mc20-portrait.png, v9973-drag-superkart-landscape.png. Batch 6 score:
+9/10 (clean art pass; the batch's cost was the /tmp wipe recovery, absorbed).
 
 ## ROLLOUT COMPLETE — FINAL SUMMARY (Dec 26, 2026)
 All 68 photographic side sprites on the triage list repainted into the one
