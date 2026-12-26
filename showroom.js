@@ -128,7 +128,7 @@ ALL.forEach(function(c,i){ if(c.id==="r34") startIdx=i; });
    closes with its own in-flow BACK bar; nothing of it lives in the
    stage pager any more. The native <select> picker is GONE (owner:
    raw OS chrome inside a styled game) — the scroll is the picker. */
-host.style.cssText="position:fixed;inset:0;z-index:9700;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#070a12;display:none"; /* z 9700: above the screen pager bar (9600), which otherwise paints over the overlay's bottom edge; below the CHALLENGER edge tab (10002) */
+host.style.cssText="position:fixed;inset:0;z-index:9700;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#070a12;display:none"; /* z 9700: above the screen pager bar (9600), which otherwise paints over the overlay's bottom edge; the CHALLENGER edge tab (10002) sits above this in z but is suppressed while the surface is open (SR-3, below) */
 host.setAttribute("role","dialog"); host.setAttribute("aria-label","The Showroom — every machine, side profile");
 var NPARK=(typeof PARKED!=="undefined"&&PARKED&&PARKED.length)?PARKED.length:0;
 host.innerHTML=
@@ -392,9 +392,18 @@ imgs.forEach(function(img){
  });
  st.addEventListener("pointercancel",function(){ mPan=null; });
  st.addEventListener("wheel",function(e){
+  /* v9954 SR-2 (Showroom Round 3): at true scale the wheel belongs to
+     the LIST — the event is left untouched (no preventDefault) and the
+     host scroller takes it, so a desktop player can wheel through the
+     collection again. Wheel-zoom lives where the player asked for it:
+     inside inspect (z>1), or with a modifier held (ctrl/cmd — which is
+     also how a trackpad pinch arrives). The moment zoom settles back
+     to z=1 the wheel hands the list back. Touch path untouched. */
+  var s0=zOf(img);
+  if(s0.z<=1&&!e.ctrlKey&&!e.metaKey)return;
   e.preventDefault();
   var r=st.getBoundingClientRect();
-  zZoomAt(img,zOf(img).z*Math.exp(-e.deltaY*0.0016),e.clientX-r.left,e.clientY-r.top);
+  zZoomAt(img,s0.z*Math.exp(-e.deltaY*0.0016),e.clientX-r.left,e.clientY-r.top);
  },{passive:false});
 });
 document.addEventListener("keydown",function(e){
@@ -414,7 +423,15 @@ function setCar(i){ /* programmatic jump: scroll the car into view, whole and ce
    remedy the attract/race surfaces use: a body class that hides the
    pill while this surface is open. */
 var gbStyle=document.createElement("style");
-gbStyle.textContent="body.showroom-on #global-back{display:none!important}";
+/* v9954 SR-3 (Showroom Round 3): the CHALLENGER? drawer (phonejoin.js,
+   card z 10001 / attract 10002, backdrop 10000) paints OVER this
+   surface's cards the same way the BACK pill did — the owner's Dec 25
+   screenshot has its pink edge tab sitting on Twister's card
+   mid-scroll. Same remedy, same body class: while the Showroom is
+   open the drawer and its backdrop are hidden; the moment the surface
+   closes they return exactly as they were, and on every other surface
+   the tab is untouched. */
+gbStyle.textContent="body.showroom-on #global-back{display:none!important}body.showroom-on #p2join-card,body.showroom-on #p2join-backdrop{display:none!important}";
 document.head.appendChild(gbStyle);
 function openShowroom(){ zResetAll(null); host.style.display="block"; imgs.forEach(layout); host.scrollTop=0; document.body.style.overflow="hidden"; document.body.classList.add("showroom-on"); }
 function closeShowroom(){ zResetAll(null); host.style.display="none"; document.body.style.overflow=""; document.body.classList.remove("showroom-on"); }
