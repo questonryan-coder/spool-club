@@ -143,7 +143,7 @@ var ending=mk("spool-ending","");
 var credits=mk("spool-credits",
  '<div class="roll-clip"><div class="roll" aria-label="Spool Club credits">'+
  '<img class="r-logo" src="art/logo-primary-alpha.webp" alt="Spool Club">'+
- '<div class="r-small">A QUESTON SAFETY SYSTEMS LLC ARCADE</div>'+
+ '<div class="r-small">A SPOOL CLUB ARCADE</div>'+
  '<div class="r-big" style="margin-top:2dvh">STARRING THE CREW</div>'+
  '<div class="r-name">NEALON “FIRST PASS” RYAN</div><div class="r-role">First Pass · the Bracket Opener</div>'+
  '<div class="r-name">MIA “BOOST” REYES</div><div class="r-role">Neon Crew · the Quarter Final</div>'+
@@ -158,15 +158,14 @@ var credits=mk("spool-credits",
  '<div class="r-big" style="margin-top:2dvh">ANNOUNCER</div>'+
  '<div class="r-name">THE VOICE OF THE STRIP</div><div class="r-role">an original synthesized voice</div>'+
  '<div class="r-big" style="margin-top:2dvh">PRODUCED BY</div>'+
- '<div class="r-name">QUESTON SAFETY SYSTEMS LLC</div>'+
- '<div class="r-copy" style="margin-top:1dvh">Built on SPOOL CORE — Queston Safety Systems LLC</div>'+ /* v9909 FINISH PATCH (owner ruling 5): the family credit form, verbatim */
+ '<div class="r-name">KONG</div>'+
+ '<div class="r-copy" style="margin-top:1dvh">Built on SPOOL CORE</div>'+ /* v9909 FINISH PATCH (owner ruling 5): the family credit form — Pass 1 (Dec 25, legal-once law): the LLC tail came off this line; the credits' single LLC occurrence is the © line in the legal block below */
  '<div class="r-small" style="margin-top:3.5dvh">CREATED BY</div>'+
  '<div class="r-gold">Queston Ryan</div>'+
  '<div class="r-gold" style="margin-top:3.5dvh">THANK YOU FOR PLAYING</div>'+
  '<div class="r-legal">'+
  '<div class="r-small">SPOOL CLUB · FREE FOREVER</div>'+
  '<div class="r-copy">© 2026 Queston Safety Systems LLC. All rights reserved.</div>'+
- '<div class="r-copy">Spool Club and all characters are trademarks of Queston Safety Systems LLC.</div>'+
  '</div>'+
  '</div></div>'+
  '<div class="parade" id="parade-lane" aria-hidden="true"></div>'+
@@ -198,13 +197,12 @@ var finale=mk("spool-finale",
  '<div class="fin-h">ANNOUNCER</div>'+
  '<div class="fin-name">THE VOICE OF THE STRIP <span>(synthesized voice)</span></div>'+
  '<div class="fin-h">PRODUCED BY</div>'+
- '<div class="fin-name">QUESTON SAFETY SYSTEMS LLC</div>'+
- '<div class="fin-small">Built on SPOOL CORE — Queston Safety Systems LLC</div>'+ /* v9909 ruling 5: family credit form in the settled finale too */
+ '<div class="fin-name">KONG</div>'+
+ '<div class="fin-small">Built on SPOOL CORE</div>'+ /* v9909 ruling 5: family credit form in the settled finale too — Pass 1 (Dec 25, legal-once law): LLC tails removed here as well; the finale follows the roll, whose legal block carries the one LLC line */
  '<div class="fin-h">CREATED BY</div>'+
  '<div class="fin-name">QUESTON RYAN</div>'+
  '<div class="fin-thanks">★ THANK YOU FOR PLAYING ★</div>'+
  '<div class="fin-small">SPOOL CLUB · FREE FOREVER</div>'+
- '<div class="fin-small">© 2026 Queston Safety Systems LLC. All rights reserved.</div>'+
  '</div>'+
  '<div class="fin-bubble" id="fin-bubble">“Cute. Now do a perfect shift.”<small>— MIA “BOOST” REYES · NEON CREW</small></div>'+
  '<button type="button" class="fin-encore" id="fin-encore"><img src="art/kong-canonical.webp" alt=""><span><b>KONG VICTORY DANCE</b><i>ENCORE AVAILABLE</i></span></button>'+
