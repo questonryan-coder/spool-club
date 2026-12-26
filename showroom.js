@@ -54,7 +54,23 @@
    band deepened, platform disc centre darkened) so the art's own
    alpha reads as tire, not glass. The sprites themselves are NOT
    redrawn here — Zero Lag's tire is thin grey in the art itself
-   (see the v9940 verdict file for the art/rendering split). */
+   (see the v9940 verdict file for the art/rendering split).
+   v9953 ROUND 2 / SR-1 (Showroom 100-round campaign, owner Dec 25
+   22:11 "Showroom need 100 rounds"): the v9940 settled math was
+   honest, but every card reached it through a FILL-THE-CARD FALLBACK
+   (92% x 82%, bottom 9%) that held until the sprite's runtime canvas
+   measure landed — 0.39x-5.75x off true scale, Gearjumper at 2.17x
+   on the owner's own phone. The bbox of a finished art file is a
+   static fact, so it is now BAKED at build time: showroom-boxes.js
+   (diag/bake-showroom-boxes.js, the identical 180px / alpha>24
+   measure run in the rig's Chromium) loads before this file, meta is
+   keyed by CAR ID, MAXH is final at first paint, and layout never
+   reads a runtime decode. The fallback is DELETED — a car with no
+   baked box renders at the one common scale from its spec aspect.
+   The livery swap still only replaces pixels: layout keys off the
+   baked table by id, never off img.src, so a swapped (or failed)
+   data-URL can neither feed nor corrupt a layout. The v9940 off-DOM
+   preload loop is gone with the measure it fed. */
 (function(){
 "use strict";
 var host=document.getElementById("showroom360"); if(!host||typeof CARS==="undefined") return;
@@ -91,6 +107,17 @@ function drawnHEff(c,m){
 }
 ALL.forEach(function(c){ var le=lenEff(c); if(le>MAXL)MAXL=le; var he=specHEff(c); if(he>MAXH)MAXH=he; });
 if(!(MAXH>0))MAXH=3.8;
+/* v9953 (SR-1): BAKED BOXES — meta is seeded here, keyed by CAR ID,
+   from window.__srBoxes (showroom-boxes.js, loaded before this file;
+   baked by diag/bake-showroom-boxes.js with the identical measure).
+   The drawn-height pass below makes MAXH FINAL before the first
+   layout: the common scale never settles mid-scroll again. */
+var meta={}; /* car id -> {nw,nh,box:{x,y,w,h}|null} — baked at build time, never runtime-measured */
+(function(){ var B=(typeof window!=="undefined"&&window.__srBoxes)||{};
+ ALL.forEach(function(c){ var b=B[c.id]; if(b)meta[c.id]={nw:b[0],nh:b[1],box:{x:b[2],y:b[3],w:b[4],h:b[5]}}; });
+ ALL.forEach(function(c){ var m=meta[c.id]; if(m&&m.box){ var dh=drawnHEff(c,m); if(dh>MAXH)MAXH=dh; } });
+})();
+function metaFor(img){ var c=ALL[+img.getAttribute("data-i")]; return c?(meta[c.id]||null):null; }
 var startIdx=0;
 ALL.forEach(function(c,i){ if(c.id==="r34") startIdx=i; });
 /* v9903 SURFACE (owner ruling Dec 22 ~17:07): the showroom is its OWN
@@ -125,35 +152,19 @@ host.innerHTML=
  +'</div>';
 }).join("")
 +'</div></div></div>';
-var meta={}; /* src -> {nw,nh,box:{x,y,w,h}|null} alpha bbox, measured once */
+/* meta + metaFor are declared with the scale block above (v9953: baked, keyed by car id). The runtime canvas measure() is DELETED — it lives on only in diag/bake-showroom-boxes.js, at build time. */
 var zst={}; /* v9916 inspect zoom: data-i -> {z,x,y}; declared here because layout() runs before the zoom block below */
-function measure(src,img){
- if(meta[src]&&meta[src].box!==undefined)return;
- var m={nw:img.naturalWidth,nh:img.naturalHeight,box:null};
- try{
-  var S=180, cv=document.createElement("canvas"),
-      sc=Math.min(1,S/Math.max(m.nw,m.nh));
-  cv.width=Math.max(1,Math.round(m.nw*sc)); cv.height=Math.max(1,Math.round(m.nh*sc));
-  var cx=cv.getContext("2d",{willReadFrequently:true});
-  cx.drawImage(img,0,0,cv.width,cv.height);
-  var d=cx.getImageData(0,0,cv.width,cv.height).data,
-      x0=cv.width,y0=cv.height,x1=-1,y1=-1;
-  for(var y=0;y<cv.height;y++)for(var x=0;x<cv.width;x++){
-   if(d[(y*cv.width+x)*4+3]>24){ if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; }
-  }
-  if(x1>=0)m.box={x:x0/sc,y:y0/sc,w:(x1-x0+1)/sc,h:(y1-y0+1)/sc};
- }catch(e){ m.box=null; }
- meta[src]=m;
-}
 function layout(img){
  var stage=img.parentElement; if(!stage)return;
  var W=stage.clientWidth,H=stage.clientHeight; if(!W||!H)return;
  var c=ALL[+img.getAttribute("data-i")];
- var src=img.getAttribute("src");
- var m=meta[src];
- if(!m||!m.nw||!m.box){ /* not measured yet: safe contain, bottom-anchored, centered */
-  img.style.left="4%"; img.style.width="92%"; img.style.height="82%";
-  img.style.top=""; img.style.bottom="9%"; img.style.objectFit="contain"; img._capZ=2; zApply(img); return;
+ var m=metaFor(img);
+ if(!m||!m.nw||!m.box){ /* v9953: no baked box for this car — the ONE common scale still rules, sized from the spec aspect and grounded on the same line; the fill-the-card fallback (92% x 82% / bottom 9%) is DELETED, it rendered cars at 0.39x-5.75x true scale */
+  var K0=Math.min(.94*W/MAXL,.80*H/MAXH), wpx=K0*lenEff(c), hpx=K0*specHEff(c);
+  img.style.objectFit=""; img.style.objectPosition=""; img.style.bottom="";
+  img.style.width=wpx+"px"; img.style.height=hpx+"px";
+  img.style.left=((W-wpx)/2)+"px"; img.style.top=(H*.885-hpx)+"px";
+  img._capZ=2; zApply(img); return;
  }
  img.style.objectFit=""; img.style.objectPosition=""; img.style.bottom="";
  /* v9940: the ONE common scale — K px per effective metre, fitted on
@@ -195,7 +206,7 @@ imgs.forEach(function(img){
 });
 function drvLayout(img,iw,ih){
  var dv=drvByI[img.getAttribute("data-i")]; if(!dv)return;
- var m=meta[img.getAttribute("src")]; if(!m||!m.nw||!m.nh){ dv.el.style.display="none"; return; }
+ var m=metaFor(img); if(!m||!m.nw||!m.nh){ dv.el.style.display="none"; return; }
  var seat=dv.seat, asp=m.nw/m.nh;
  var cwF=seat.driverScale/asp;              /* driver canvas width, sprite-x fractions */
  var cl=seat.seatX-0.5*cwF, ct=seat.seatY-seat.driverScale;
@@ -209,17 +220,17 @@ function drvLayout(img,iw,ih){
  dv.el.style.opacity=seat.cockpitMode==="windowed"?seat.driverAlpha:1;
  dv.el.style.display="block";
 }
-function noteMeasured(img){ /* a fresh measure can raise MAXH (drawn beats spec): refit the fleet */
- var c=ALL[+img.getAttribute("data-i")], m=meta[img.getAttribute("src")];
- if(c&&m&&m.box){ var dh=drawnHEff(c,m); if(dh>MAXH+0.001){ MAXH=dh; imgs.forEach(layout); return true; } }
- return false;
-}
 imgs.forEach(function(img){
- function go(){ measure(img.getAttribute("src"),img); if(!noteMeasured(img))layout(img);
+ layout(img); /* v9953: layout from baked data at build — a hidden host has no stage size yet, so this lands for real in openShowroom; either way no decode is ever awaited */
+ function go(){ layout(img);
   /* v9949 HOUSE LIVERY: an equipped, earned livery dresses the card —
-     alpha/dims are unchanged by the process, so measure/layout above
-     stay true. The swap retries briefly: the process can decline
-     while its art (sprite decode, the FM seal) is still arriving. */
+     alpha/dims are unchanged by the process, so the baked layout above
+     stays true. The swap retries briefly: the process can decline
+     while its art (sprite decode, the FM seal) is still arriving.
+     v9953: the swap replaces img.src with a data-URL; layout keys off
+     the baked table by car id, so the swapped src can neither feed
+     nor corrupt it — the load this swap fires re-runs layout() and
+     gets the identical box. */
   if(!img._livTried){ img._livTried=1;
    var livCar=ALL[+img.getAttribute("data-i")];
    if(window.SpoolLiveries&&livCar&&SpoolLiveries.forCar(livCar.id)&&SpoolLiveries.equipped(livCar.id)===SpoolLiveries.forCar(livCar.id).brand){
@@ -229,17 +240,11 @@ imgs.forEach(function(img){
  if(img.complete&&img.naturalWidth)go();
  img.addEventListener("load",go);
 });
-/* v9940: preload every sprite off-DOM at build time so all measures
-   (and therefore the one common scale) settle before the owner
-   scrolls — the scroll never watches cars resize into truth. */
-ALL.forEach(function(c,i){
- var card=imgs[i]; if(!card)return;
- var src=card.getAttribute("src");
- if(meta[src]&&meta[src].box)return;
- var pre=new Image();
- pre.onload=function(){ measure(src,pre); if(!noteMeasured(card))layout(card); };
- pre.src=src;
-});
+/* v9953: the v9940 off-DOM preload loop is GONE — it existed only to
+   feed the runtime measure (92 sprite decodes, ~25.5 MB, at every
+   page build). Layout needs no decode now; the card sprites lazy-load
+   as the player scrolls and each lands in a box that is already
+   final. (SR-4's up-front tax dies with SR-1's fix.) */
 var rto=null;
 window.addEventListener("resize",function(){ if(rto)clearTimeout(rto); rto=setTimeout(function(){ imgs.forEach(layout); },120); });
 /* v9916 INSPECT ZOOM (owner Dec 23 15:57, Live Window; Layout Crew
@@ -258,9 +263,9 @@ window.addEventListener("resize",function(){ if(rto)clearTimeout(rto); rto=setTi
    NOT touched. Locked secret cars stay a blur — no zoom wired on them. */
 var zstDeclaredAbove=true; /* zst itself is declared with meta above */
 function zOf(img){ var i=img.getAttribute("data-i"); if(!zst[i])zst[i]={z:1,x:0,y:0}; return zst[i]; }
-function zBox(img){ var m=meta[img.getAttribute("src")]; return (m&&m.box&&m.nw&&m.nh)?m.box:null; }
+function zBox(img){ var m=metaFor(img); return (m&&m.box&&m.nw&&m.nh)?m.box:null; }
 function zOrigin(img){
- var m=meta[img.getAttribute("src")];
+ var m=metaFor(img);
  if(m&&m.box&&m.nw&&m.nh)return {x:(m.box.x+m.box.w/2)/m.nw*100,y:(m.box.y+m.box.h)/m.nh*100}; /* v9941: origin = the bottom tire-contact line, not the bbox centre — zoom grows the car UP from its disc, never off it */
  return {x:50,y:50};
 }
@@ -411,7 +416,7 @@ function setCar(i){ /* programmatic jump: scroll the car into view, whole and ce
 var gbStyle=document.createElement("style");
 gbStyle.textContent="body.showroom-on #global-back{display:none!important}";
 document.head.appendChild(gbStyle);
-function openShowroom(){ zResetAll(null); host.style.display="block"; host.scrollTop=0; document.body.style.overflow="hidden"; document.body.classList.add("showroom-on"); }
+function openShowroom(){ zResetAll(null); host.style.display="block"; imgs.forEach(layout); host.scrollTop=0; document.body.style.overflow="hidden"; document.body.classList.add("showroom-on"); }
 function closeShowroom(){ zResetAll(null); host.style.display="none"; document.body.style.overflow=""; document.body.classList.remove("showroom-on"); }
 var backBtn=document.getElementById("sr-back");
 if(backBtn)backBtn.addEventListener("click",closeShowroom);
@@ -437,8 +442,8 @@ window.__spool360={count:ALL.length, sideOnly:true,
  frames:function(){return ["SIDE"];},
  setCar:setCar, angle:function(){return 90;},
  setAngle:function(){},
- measured:function(){ return imgs.map(function(img){ var m=meta[img.getAttribute("src")]; return !!(m&&m.box); }); },
- cards:function(){ return imgs.map(function(img){ var st=img.parentElement, r=img.getBoundingClientRect(), sr=st.getBoundingClientRect(), m=meta[img.getAttribute("src")];
+ measured:function(){ return imgs.map(function(img){ var m=metaFor(img); return !!(m&&m.box); }); },
+ cards:function(){ return imgs.map(function(img){ var st=img.parentElement, r=img.getBoundingClientRect(), sr=st.getBoundingClientRect(), m=metaFor(img);
    var out={ car:ALL[+img.getAttribute("data-i")].id, img:{x:+r.x.toFixed(1),y:+r.y.toFixed(1),w:+r.width.toFixed(1),h:+r.height.toFixed(1)}, stage:{x:+sr.x.toFixed(1),y:+sr.y.toFixed(1),w:+sr.width.toFixed(1),h:+sr.height.toFixed(1)},
      measured:!!(m&&m.box), loaded:!!(img.complete&&img.naturalWidth) };
    if(m&&m.box&&m.nw){ var kx=r.width/m.nw, ky=r.height/m.nh;
