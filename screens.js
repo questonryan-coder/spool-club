@@ -93,11 +93,12 @@ function racing(){var c=document.body.classList;return c.contains("race-live")||
    become blocks; transparent wrappers (plain divs that only group
    blocks) recurse too; headings and the twin-strip GLUE to the block
    they name; the hub stays whole (fit.js sizes it to the stage). */
-var FLOW_IDS={"prize-counter":1,"ps-card":1,"cy-card":1,"garage":1,"vault":1,"clubhouse-store":1,"crew":1,"sets":1,"trophies":1};
+var FLOW_IDS={"prize-counter":1,"ps-card":1,"cy-card":1,"garage":1,"vault":1,"clubhouse-store":1,"crew":1,"sets":1,"trophies":1,"spool-crew-board":1};
 var CARD_SEL=".card,.mini,.pc-top,.pc-shelf,.pc-counter-line,.ps-stage,.hub-cc,.sg-row";
 function isCard(el){ try{ return !!(el.matches&&el.matches(CARD_SEL)); }catch(e){ return false; } }
 function isFlow(el){
  if(el.id&&FLOW_IDS[el.id]) return true;
+ if(el.id&&el.id.indexOf("cy-sec-")===0) return true; /* v9949 GRID STRUCTURE PASS (audit fixes 1+2): the clubhouse card's named sections (cy-sec-look/train/crew/wall/log/coach/ladder) decompose into their own sub-blocks, and the crew championship board joins FLOW_IDS — both were monolith blocks that stranded their page half-empty (clubhouse page 1 filled 37%, garage page 1 60%) and forced the sections behind them into blind oversize spans. Breaks now fall between sub-blocks; no block is ever cut, no content moves. */
  if(el.classList&&(el.classList.contains("pc-case")||el.classList.contains("mini-grid")||el.classList.contains("beats"))) return true;
  return false;
 }
@@ -114,7 +115,7 @@ function collect(track){
   var kids=el.children;
   for(var i=0;i<kids.length;i++){ var k=kids[i];
    if(k.classList&&k.classList.contains("screen-bar")){ out.push({el:k,glue:true}); continue; }
-   if(k.tagName==="H2"||k.id==="twin-strip"||(k.classList&&(k.classList.contains("ps-h")||k.classList.contains("bay-h")))){ out.push({el:k,glue:true}); continue; }
+   if(k.tagName==="H2"||k.id==="twin-strip"||(k.classList&&(k.classList.contains("ps-h")||k.classList.contains("bay-h")||k.classList.contains("cy-h")))){ out.push({el:k,glue:true}); continue; } /* v9949: .cy-h section headings glue to the block they name, same law as .bay-h — a clubhouse heading never strands at a page bottom now that its section decomposes */
    if(k.id==="hub-sec"){ out.push({el:k,glue:false}); continue; }
    if(isFlow(k)||isTransparent(k)){ walk(k); continue; }
    out.push({el:k,glue:false});

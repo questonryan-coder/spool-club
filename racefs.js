@@ -118,7 +118,27 @@ st.textContent=[
 "@media (orientation:landscape) and (max-height:560px){body.race-fs #drag-body>#drag-dash{top:calc(env(safe-area-inset-top,0px) + 6px)!important;bottom:auto!important;left:50%!important;transform:translateX(-50%);width:min(352px,42vw)!important;max-width:min(352px,42vw)!important;height:60px!important;max-height:60px!important;padding:3px 12px!important}body.race-fs #drag-body>#drag-dash svg{width:42px!important;height:42px!important}body.race-fs #drag-mph{font-size:23px!important}body.race-fs #drag-body>#drag-call{top:calc(env(safe-area-inset-top,0px) + 74px)!important}}",
 "body.race-fs.race-done #drag-body>#drag-msg,body.race-fs.race-result #drag-body>#drag-msg{bottom:calc(var(--cab-h,150px) + 12px)!important;max-height:calc(100dvh - var(--cab-h,150px) - 24px)!important}",
 "@media (orientation:portrait){body.race-fs #drag-body>#drag-dash{left:8px!important;width:calc(100dvw - 16px)!important;max-width:calc(100dvw - 16px)!important;height:62px!important;max-height:62px!important;padding:3px 10px!important}body.race-fs #drag-body>.rpmwrap{left:8px!important;width:calc(100dvw - 16px)!important}body.race-fs #drag-body>#drag-dash svg{width:50px!important;height:50px!important}body.race-fs #drag-mph{font-size:24px!important}}",
-"body.race-fs{--cab-btn:clamp(54px,min(17vw,13.5dvh),104px)!important;--cab-h:calc(var(--cab-btn) + 48px)!important /* c04 */;overflow:hidden!important}body.race-fs .race-card{position:fixed!important;inset:0!important;width:100dvw!important;height:100dvh!important;max-width:100dvw!important;max-height:100dvh!important;overflow:hidden!important}body.race-fs #drag-body{width:100dvw!important;height:100dvh!important;max-width:100dvw!important;max-height:100dvh!important;box-sizing:border-box!important;overflow:hidden!important}body.race-fs #cab-panel{display:flex!important;height:var(--cab-h)!important;max-height:34dvh!important}body.race-fs #drag-scene{min-height:0!important;min-width:0!important}" /* v205 popout fits viewport every state */
+"body.race-fs{--cab-btn:clamp(54px,min(17vw,13.5dvh),104px)!important;--cab-h:calc(var(--cab-btn) + 48px)!important /* c04 */;overflow:hidden!important}body.race-fs .race-card{position:fixed!important;inset:0!important;width:100dvw!important;height:100dvh!important;max-width:100dvw!important;max-height:100dvh!important;overflow:hidden!important}body.race-fs #drag-body{width:100dvw!important;height:100dvh!important;max-width:100dvw!important;max-height:100dvh!important;box-sizing:border-box!important;overflow:hidden!important}body.race-fs #cab-panel{display:flex!important;height:var(--cab-h)!important;max-height:34dvh!important}body.race-fs #drag-scene{min-height:0!important;min-width:0!important}" /* v205 popout fits viewport every state */,
+/* v9949 GRID STRUCTURE PASS (audit fix 4): every post-race action sat
+   below the fold — the slip paper is 664px and the button row under it
+   bottomed at ~126% of frame height, so the player scrolled the msg
+   panel ~240px to reach SHARE. Two moves, spacing only, no data cut:
+   (1) DOCK — the action row (the drag-msg child that holds
+   #rematch-btn) goes position:sticky bottom:0 inside the scrolling
+   msg panel: it rides at the panel's visible bottom edge (panel
+   bottom = 86% of frame) until its natural position scrolls into
+   view, then rests in flow above the streak-ladder panel as before.
+   Opaque ground so the slip never ghosts through it. (2) TIGHTEN —
+   the fs slip's spacing (paper padding, masthead plate, row padding,
+   trace width) trims ~7% of the paper's height; type and data are
+   untouched (deeper cuts would shrink the printed slip below the
+   readability the owner locked in v9895). */
+"body.race-result #drag-msg>div:has(>#rematch-btn),body.race-done #drag-msg>div:has(>#rematch-btn){position:sticky!important;bottom:0!important;z-index:6!important;background:rgba(10,14,22,.97)!important;border-top:1px solid #232833!important;border-radius:8px!important;padding:8px 6px 6px!important}",
+"body.race-fs.race-result #drag-msg .timeslip,body.race-fs.race-done #drag-msg .timeslip{padding:5px 10px 6px!important}",
+"body.race-fs.race-result #drag-msg .timeslip>div:first-child,body.race-fs.race-done #drag-msg .timeslip>div:first-child{padding-bottom:3px!important;margin-bottom:5px!important}",
+"body.race-fs.race-result #drag-msg .timeslip>div:first-child>span,body.race-fs.race-done #drag-msg .timeslip>div:first-child>span{padding:2px 8px 3px!important}",
+"body.race-fs.race-result #drag-msg .timeslip td,body.race-fs.race-done #drag-msg .timeslip td{padding:0.2px 0!important}",
+"body.race-fs.race-result #drag-msg .timeslip svg,body.race-fs.race-done #drag-msg .timeslip svg{width:88%!important;margin-left:auto!important;margin-right:auto!important}"
 ].join("\n");
 document.head.appendChild(st);
 function el(id){return document.getElementById(id);}

@@ -105,9 +105,10 @@ host.style.cssText="position:fixed;inset:0;z-index:9700;overflow-y:auto;-webkit-
 host.setAttribute("role","dialog"); host.setAttribute("aria-label","The Showroom — every machine, side profile");
 var NPARK=(typeof PARKED!=="undefined"&&PARKED&&PARKED.length)?PARKED.length:0;
 host.innerHTML=
- '<div style="position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 12px;background:#050810;box-shadow:0 8px 22px rgba(0,0,0,.5);border-bottom:2px solid rgba(255,46,166,.55)">'
+ '<div style="position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:8px 12px;background:#050810;box-shadow:0 8px 22px rgba(0,0,0,.5);border-bottom:2px solid rgba(255,46,166,.55)">'
 +'<button id="sr-back" type="button" style="min-height:48px;min-width:104px;padding:8px 14px;border-radius:999px;border:2px solid #37c8ff;background:rgba(10,18,36,.9);color:#fff;font-weight:900;font-size:15px;cursor:pointer">◀ BACK</button>'
-+'<b style="font-size:17px;letter-spacing:.04em;color:#fff">THE SHOWROOM</b><span style="color:#9aa3ad;font-size:12px">the '+ALL.length+' collectable machines · side profile · scroll the whole collection · every machine on one true scale'+(NPARK?' · '+NPARK+' more stand parked off the roster':'')+' · pinch or double-tap a car to inspect it up close</span></div>'
+/* v9949 GRID STRUCTURE PASS (audit fix 5): the header's descriptive span used to sit BESIDE the title in the flex row, so on portrait it wrapped into a ~135px-wide column ~7 lines tall and the sticky bar ate 120px before card 1 (audit-measured). The copy now stacks UNDER the title across the full remaining width and is condensed — every fact survives: count, side profile, scroll, one true scale, parked count, inspect gesture. Flagged condensations: "every machine on one true scale" -> "one true scale"; "more stand parked off the roster" -> "parked off the roster"; "a car to inspect it up close" -> "to inspect up close". */
++'<div style="min-width:0"><b style="font-size:17px;letter-spacing:.04em;color:#fff">THE SHOWROOM</b><div style="color:#9aa3ad;font-size:11px;line-height:1.25;margin-top:2px">the '+ALL.length+' collectable machines · side profile · scroll the whole collection · one true scale'+(NPARK?' · '+NPARK+' parked off the roster':'')+' · pinch or double-tap to inspect up close</div></div></div>'
 +'<div style="padding:12px;background:radial-gradient(ellipse at 50% 0%,#1d2a47,#070a12 72%)">'
 +'<div id="sr-scroll">'
 +ALL.map(function(c,i){
@@ -214,7 +215,17 @@ function noteMeasured(img){ /* a fresh measure can raise MAXH (drawn beats spec)
  return false;
 }
 imgs.forEach(function(img){
- function go(){ measure(img.getAttribute("src"),img); if(!noteMeasured(img))layout(img); }
+ function go(){ measure(img.getAttribute("src"),img); if(!noteMeasured(img))layout(img);
+  /* v9949 HOUSE LIVERY: an equipped, earned livery dresses the card —
+     alpha/dims are unchanged by the process, so measure/layout above
+     stay true. The swap retries briefly: the process can decline
+     while its art (sprite decode, the FM seal) is still arriving. */
+  if(!img._livTried){ img._livTried=1;
+   var livCar=ALL[+img.getAttribute("data-i")];
+   if(window.SpoolLiveries&&livCar&&SpoolLiveries.forCar(livCar.id)&&SpoolLiveries.equipped(livCar.id)===SpoolLiveries.forCar(livCar.id).brand){
+    var livTry=function(n){ try{ if(SpoolLiveries.showroomSwap(img,livCar))return; }catch(e){} if(n<10) setTimeout(function(){ livTry(n+1); },450); };
+    livTry(0);
+   } } }
  if(img.complete&&img.naturalWidth)go();
  img.addEventListener("load",go);
 });
