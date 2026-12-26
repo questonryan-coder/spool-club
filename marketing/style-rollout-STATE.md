@@ -104,12 +104,35 @@ v9964-drag-supra-landscape.png (Ironblock in the near lane) — both render in t
 style, wheels seated. Batch 1 score: 9/10 (two regenerations needed on background
 discipline; method hardened for later batches).
 
-### Batch 2 — NEXT (resume point)
+### Batch 2 — SHIPPED v9965 (Dec 26, 2026)
 Cars: gto3000, p993, p996, f488, amggt, rs6, m4, r35, turbos992, m720, fordgt, zr1
-FLAG-AMP in batch: amggt 1.201, r35 1.047. SR-5 bake watch also names p993 + m4.
-Watch items: m4 carries a small colourful door sticker in its photo art (game's own
-sticker class — inspect the repaint at zoom; no real brand marks may survive); f488 is at
-?v=9911 (not 9876) in cars.js; zr1 also at ?v=9911. Suite expectations touching this
-batch: the v9873 BUSTS block asserts m4 at 9876 (advance in step when m4 ships); the
-wave1 chain asserts the 9911 group (driftfang, zr1, sf90, f8, f488) — advance zr1 + f488
-in step. Use the strengthened flat-background prompt wording from batch 1 from the start.
+Method notes: strengthened flat-background prompt from the start — zero background
+defects this batch. LESSON (prompt color words): the generation prompts named colors
+from memory and were WRONG for 6 cars (gto3000 is white, p993 yellow, amggt yellow,
+rs6 gray, r35 blue, m720 blue, fordgt blue, zr1 a red mid-engine car). The model
+followed the source image over the words in every case except m4, which came out white
+against its lime-green original and was regenerated with the correct color + the
+explicit clean-fender instruction (its small "50"-style fender sticker is gone; the
+lime livery is intact). RULE for later batches: read each car's color/form off the
+actual sprite before writing its prompt, and diff colors explicitly at QA.
+NAME LAW zoom scrub: clean on all 12 (amggt grille is plain slats, no star).
+FLAG-AMP in batch (flag only): amggt 1.201, r35 1.047. SR-5 bake watch also names
+p993 + m4.
+Gate: bake byte-identical for all 12 (stoolracer-only delta, not committed). PIT WALL
+906/925 (904 + 2 new v9965 assertions), FAIL set byte-identical to canon. In-step suite
+advances: v9873 BUSTS m4 expectation 9876 -> 9965; wave1 chain batch-2 branch added,
+9911 group shrunk to driftfang/sf90/f8.
+Pins: sideArt ?v=9965 (12 cars); cars.js ?v=9965; CACHE spoolclub-v9965; striplive
+stays 9962, showroom stays 9963. Staging: marketing/style-rollout-staging/batch2/.
+Live verification + capture: filled at ship below.
+
+### Batch 3 — NEXT (resume point)
+Cars: nissanz, raptor, sf90, m5g90, p1, cosmo, stagea, legacyb4, alpina, vector, soarer, sl65
+FLAG-AMP in batch: sf90 1.042, m5g90 1.034, sl65 1.170. SR-5 bake watch also names
+cosmo + alpina.
+Watch items: p1 + alpina sideArt pins are at ?v=9873 (not 9876); sf90 at ?v=9911.
+Suite expectations touching this batch: the v9873 BUSTS block asserts p1 at 9873
+(advance in step); the wave1 chain's 9911 group is now driftfang/sf90/f8 (sf90 leaves
+it when it ships); the v9871 ART block also asserts p1/maglevneedle-era pins — check
+line ~909 when shipping. READ COLORS OFF THE SPRITES before writing prompts (batch 2
+lesson).
