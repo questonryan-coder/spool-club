@@ -767,7 +767,7 @@ body:not(.race-fs) #drag-scene{border-radius:12px!important} /* r08 */
 @media(orientation:landscape) and (max-height:500px){#drag-dash svg{width:48px!important}} /* r33 */
 </style><style>/* v217 round2 r34-r66 target-style */
 #drag-msg{max-width:min(680px,94dvw)!important;margin-inline:auto!important} /* r34 */
-body.race-live #drag-msg,body.race-fs #drag-msg{pointer-events:none!important} /* r35 */
+body.race-live #drag-msg,body.race-fs:not(.race-result):not(.race-done) #drag-msg{pointer-events:none!important} /* r35 — v9976: the RESULTS state is excluded. This !important none silently beat the line-620 pointer-events:auto restore, so in the fs popout the whole results panel was tap-dead (rig-verified Dec 26: every results button computed pointer-events:none and elementFromPoint at their centers returned the scene canvas). REMATCH still answered via its non-tap triggers (cabinet SHIFT = REMATCH); CHANGE CAR has none — the owner's dead button. During the race itself the msg stays click-through exactly as before. */
 #shift-cue{font-style:italic!important;letter-spacing:.08em!important;text-shadow:0 0 18px rgba(255,122,26,.9),0 2px 4px #000!important} /* r36 */
 #shift-flash{pointer-events:none!important} /* r37 */
 @media(orientation:portrait){#shift-cue{bottom:24%!important}} /* r38 */
@@ -1480,7 +1480,17 @@ body.race-finish-hold #drag-popwrap .dragpop.burst.burst-riv,body.race-result #d
    64px). During the pass itself nothing changes:
    race-live still hides the pill (fit.js round 9) and the
    finish-hold keeps its mid-left spot until the result lands. */
-body.race-result.race-fs #global-back{top:29vh!important}
+/* v9976 (owner phone, Dec 26): the 29vh park above assumed the sheet's
+   top edge stays at ~34.6vh — true at 390x844 portrait, FALSE in
+   landscape: the fs sheet is bottom-anchored and grows UP from the
+   deck, and with a full slip (crew row + combo + dial + best-ET
+   lines) its top edge reached ~29vh on the owner's phone, so the
+   pill sat ON the sheet's first lines (the PERFECT-SHIFT COMBO line
+   ran under it). In the fs result state the pill now goes home to
+   the top-left corner — the same corner nav.js parks it in during
+   the initials ceremony — clear of the sheet at any height it can
+   grow to; the windowed rule below is untouched. */
+body.race-result.race-fs #global-back{top:max(8px,env(safe-area-inset-top))!important}
 body.race-result:not(.race-fs) #global-back{top:calc(env(safe-area-inset-top,0px) + 64px)!important}
 /* v9892 ANNOUNCER PILL PIN (owner phone audit Dec 21): on the owner's
    phone the taunt pill rendered shifted off the left frame edge — only
