@@ -359,25 +359,36 @@ var imgs=[].slice.call(host.querySelectorAll(".sr-img"));
    register's driverAlpha for windowed cars. It is the shipped draw
    path's geometry (drivers.js), not a second system: same seat pin,
    same scale, same clip. Locked secret cars get no overlay (the blur
-   is the view, same as zoom). */
+   is the view, same as zoom).
+   v9979 (owner rejected v9977 on THIS surface's live zoom): the claim
+   above was only half true — the overlay hardcoded the V1 figure
+   (SpoolDrivers.SRC) and V1's square-canvas anchor math for EVERY car,
+   so the Dec 26 figure variants (reclined/seated/helmet) never reached
+   the showroom: the formula pair wore the bolt-upright V1 pilot here
+   while the canvas surfaces wore the reclined figure the passes had
+   verified. The overlay now takes the seat row's OWN figure record
+   (src, pivot, aspect) from SpoolDrivers.FIGURES — the same record
+   SpoolDrivers.draw consumes — so the two surfaces cannot diverge
+   again. v1 rows compute identically to the old math. */
 var drvByI={};
 imgs.forEach(function(img){
  var c=ALL[+img.getAttribute("data-i")];
  if(!c||(c.secret&&!owned(c.id)))return;
  var seat=(typeof SpoolDrivers!=="undefined")?SpoolDrivers.SEATS[c.id]:null;
  if(!seat||seat.cockpitMode==="none")return;
+ var fig=(typeof SpoolDrivers!=="undefined"&&SpoolDrivers.FIGURES)?(SpoolDrivers.FIGURES[seat.figure||"v1"]||SpoolDrivers.FIGURES.v1):null;
  var o=document.createElement("img");
- o.className="sr-drv"; o.src=SpoolDrivers.SRC; o.alt=""; o.draggable=false;
+ o.className="sr-drv"; o.src=fig?fig.src:SpoolDrivers.SRC; o.alt=""; o.draggable=false;
  o.style.cssText="position:absolute;pointer-events:none;display:none";
  img.parentElement.appendChild(o);
- drvByI[img.getAttribute("data-i")]={el:o,seat:seat};
+ drvByI[img.getAttribute("data-i")]={el:o,seat:seat,fig:fig};
 });
 function drvLayout(img,iw,ih){
  var dv=drvByI[img.getAttribute("data-i")]; if(!dv)return;
  var m=metaFor(img); if(!m||!m.nw||!m.nh){ dv.el.style.display="none"; return; }
- var seat=dv.seat, asp=m.nw/m.nh;
- var cwF=seat.driverScale/asp;              /* driver canvas width, sprite-x fractions */
- var cl=seat.seatX-0.5*cwF, ct=seat.seatY-seat.driverScale;
+ var seat=dv.seat, fig=dv.fig, asp=m.nw/m.nh;
+ var cwF=seat.driverScale*(fig?fig.aspect:1)/asp;   /* driver canvas width, sprite-x fractions — the figure's true aspect, as in SpoolDrivers.draw (v9979: was driverScale/asp, the square-canvas assumption) */
+ var cl=seat.seatX-(fig?fig.pivot[0]:0.5)*cwF, ct=seat.seatY-(fig?fig.pivot[1]:1)*seat.driverScale; /* the figure's own pivot anchors on the seat pin, exactly as the canvas draw places it */
  dv.el.style.left=(parseFloat(img.style.left)+cl*iw)+"px";
  dv.el.style.top=(parseFloat(img.style.top)+ct*ih)+"px";
  dv.el.style.width=(cwF*iw)+"px";
