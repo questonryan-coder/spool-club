@@ -117,14 +117,18 @@
   +"#share-modal{position:fixed;inset:0;z-index:26000;display:flex;align-items:center;justify-content:center}"
   +"#share-modal[hidden]{display:none}"
   +"#share-modal .share-backdrop{position:absolute;inset:0;background:rgba(2,4,10,.8)}"
-  +"#share-modal .share-card{position:relative;background:#0d1322;border:2px solid #f5c542;border-radius:16px;padding:18px 18px 14px;text-align:center;width:min(92vw,392px);max-height:94dvh;overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,.6)}"
+  +"#share-modal .share-card{position:relative;background:#0d1322;border:2px solid #f5c542;border-radius:16px;padding:18px 18px 14px;text-align:center;width:min(92vw,392px);max-height:94vh;max-height:94dvh;overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,.6)}"
+
   +"#share-modal .share-title{font-weight:900;letter-spacing:.08em;font-size:17px;color:#f5c542;margin-bottom:12px}"
   +"#share-qr-canvas{width:min(72vw,300px);height:auto;display:block;margin:0 auto;border-radius:10px}"
   +"#share-modal .share-sub{color:var(--mut,#9aa3ad);font-size:13px;margin:10px 0 2px}"
   +"#share-modal .share-btn{display:block;width:100%;min-height:52px;margin-top:10px;border-radius:12px;border:2px solid #37c8ff;background:#12203a;color:#fff;font-weight:900;font-size:15.5px;cursor:pointer}"
   +"#share-modal .share-btn.primary{background:linear-gradient(180deg,#f5c542,#b8860b);border-color:#f5c542;color:#191919}"
   +"#share-modal .share-btn.ghost{background:none;border-color:rgba(255,255,255,.3);color:#e8ecf1}"
-  +"#share-toast{min-height:22px;margin-top:8px;color:#f5c542;font-weight:800;font-size:13.5px}";
+  +"#share-toast{min-height:22px;margin-top:8px;color:#f5c542;font-weight:800;font-size:13.5px}"
+  +"#share-modal .share-side{display:contents}"
+  +"@media (orientation:landscape) and (max-height:600px){#share-modal .share-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:16px;width:min(94vw,600px);padding:12px 16px 10px}#share-modal .share-title{flex:1 1 100%;margin-bottom:4px}#share-qr-canvas{width:auto;height:min(290px,calc(94dvh - 96px));margin:0;flex:0 0 auto}#share-modal .share-side{display:flex;flex-direction:column;flex:1 1 210px;min-width:200px}#share-modal .share-side .share-btn:first-of-type{margin-top:2px}}";
+  /* v9978 (Dec 26 sweep M2): the portrait card is ~687px tall — in a 412px phone-landscape viewport its top (and the QR's top rows) sat above the frame, unscannable. Short landscape now lays the card out as a row: title across the top, QR card left at a height keyed to the viewport (scaled, never cropped — the full code stays in frame), sub + actions in a side column. Portrait is untouched (.share-side is display:contents there). These rules ride at the END of the sheet so they win source order over the base canvas/card rules. */
   document.head.appendChild(st);
   modal=document.createElement("div");
   modal.id="share-modal"; modal.hidden=true;
@@ -132,11 +136,13 @@
    +'<div class="share-card" role="dialog" aria-modal="true" aria-label="Share Spool Club">'
    +'<div class="share-title">\u{1F4E4} SHARE SPOOL CLUB</div>'
    +'<canvas id="share-qr-canvas" width="720" height="920"></canvas>'
+   +'<div class="share-side">'
    +'<p class="share-sub">Point a camera at the code \u2014 or send the link and call them out.</p>'
    +'<button type="button" class="share-btn primary" id="share-link-btn">\u{1F4E4} SHARE LINK</button>'
    +'<button type="button" class="share-btn" id="share-save-btn">\u{1F4F2} SAVE QR</button>'
    +'<button type="button" class="share-btn ghost" id="share-close-btn" data-share-close="1">\u25C0 BACK</button>'
    +'<div id="share-toast" role="status" aria-live="polite"></div>'
+   +'</div>'
    +'</div>';
   document.body.appendChild(modal);
   document.getElementById("share-link-btn").addEventListener("click",doShare);
