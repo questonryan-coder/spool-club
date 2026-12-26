@@ -177,7 +177,12 @@ v9971 assertions), FAIL set byte-identical to canon. In-step suite advances: wav
 batch-4 branch added, 9911 group shrunk to driftfang alone.
 Pins: sideArt ?v=9971 (11 cars; f8 from 9911); cars.js ?v=9971; CACHE spoolclub-v9971;
 striplive stays 9970, showroom stays 9967. Staging: marketing/style-rollout-staging/
-batch4/. Live verification + capture: filled at ship below.
+batch4/. Live verification: Pages flipped ~5.5 min after push (commit 278603b6);
+all 11 sprites + cars.js md5 byte-equal on www. In-scene captures (local rig,
+md5-verified live bytes): marketing/style-rollout-captures/batch4/
+v9971-drag-jesko-portrait.png, v9971-drag-wagoneer-landscape.png (School Run staged,
+K flagging). Batch 4 score: 8.5/10 (jeskov4e deferred on generator errors; f8 smear
+flagged unresolved by design of this lane).
 Anchor note: the pilot's /tmp crowd-band anchor was lost to a /tmp cleanup mid-batch;
 a replacement band was re-cropped from the pilot's own strip capture and is now
 PERSISTED at marketing/style-rollout-staging/style-anchor-crowd-band.png — use it for
