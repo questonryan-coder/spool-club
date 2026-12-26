@@ -44,39 +44,72 @@ var NORM_H=0.96;                    /* DRIVER_PILOT_V1 figure span, canvas fract
 var ALPHA_MIN=0.35, ALPHA_MAX=0.75; /* VAL-12 locked band (spec + code, Dec 25 00:14) */
 var SRC="art/driver/driver-pilot-v1.png";
 
+/* FIGURE VARIANTS (Dec 26, 2026 — owner verdict on the finish-push captures:
+   the V1 figure sits bolt upright with its hands up by the helmet, so on
+   open-cockpit cars he read PERCHED ON the car instead of seated IN it, and
+   through sedan glass the raised hands read as waving at the window). Each
+   variant is the SAME driver in the SAME locked livery, re-posed — never a
+   new character. A seat row names its figure with figure:"<key>" (absent =
+   "v1", the original upright kart pose). pivot = the pelvis point in the
+   figure's own canvas fractions (the point the seat pin anchors); normH =
+   the crown-to-pelvis span in canvas-height fractions (VAL-12's crown law
+   reads the seat figure's own normH); aspect = canvas width/height in
+   pixels (the draw keeps the canvas's true aspect — never distorted).
+   - v1:       upright, hands high — karts with a high wheel, the reins.
+   - reclined: formula recline — torso ~30 deg above horizontal, head low,
+               arms forward-DOWN, hands together at the wheel, legs long
+               and low. For halo/open-wheel cockpits, where only helmet +
+               shoulders + arms may show above the rim.
+   - seated:   upright in a car seat, leaning slightly back, arms forward
+               and DOWN, hands together low at the wheel in his lap. For
+               windowed cabins and low-wheel open cars. */
+var FIGURES={
+ v1:{src:SRC,pivot:[0.50,1.00],normH:0.96,aspect:1},
+ reclined:{src:"art/driver/driver-pilot-reclined.png",pivot:[0.499,0.907],normH:0.810,aspect:2},
+ seated:{src:"art/driver/driver-pilot-seated.png",pivot:[0.459,0.875],normH:0.833,aspect:1}
+};
+function figOf(seat){ return FIGURES[(seat&&seat.figure)||"v1"]||null; }
+
 var SEATS={
- gto288:{cockpitMode:"windowed",seatX:0.472,seatY:0.474,driverScale:0.208,roofYAtSeat:0.262,driverAlpha:0.62,
-  cabinClip:[[0.424,0.282],[0.485,0.266],[0.560,0.276],[0.578,0.330],[0.572,0.455],[0.500,0.466],[0.436,0.460]]},
- f40:{cockpitMode:"windowed",seatX:0.458,seatY:0.340,driverScale:0.229,roofYAtSeat:0.108,driverAlpha:0.50,
-  cabinClip:[[0.408,0.128],[0.470,0.112],[0.545,0.135],[0.568,0.220],[0.556,0.326],[0.470,0.332],[0.414,0.300]]},
- alpina:{cockpitMode:"windowed",seatX:0.505,seatY:0.318,driverScale:0.271,roofYAtSeat:0.048,driverAlpha:0.70,
-  cabinClip:[[0.478,0.065],[0.550,0.052],[0.625,0.100],[0.615,0.300],[0.500,0.308],[0.482,0.200]]},
- dunereins:{cockpitMode:"open",seatX:0.562,seatY:0.478,driverScale:0.435,roofYAtSeat:null,
+ gto288:{cockpitMode:"windowed",figure:"seated",seatX:0.480,seatY:0.641,driverScale:0.360,roofYAtSeat:0.262,driverAlpha:0.75,
+  /* Seat fix 2026-12-26: SEATED figure, crown-anchored — crown 0.280 just under the glass top, back on the painted seat, hands low toward the wheel; clip re-traced to the FULL glass (the old clip was a small polygon around the old figure and waist-cut any correctly sized driver). Bright cyan glass keeps him the quietest of the windowed four even at the 0.75 band max — silhouette correct, contrast low; recorded honestly in the fix audit. */
+  cabinClip:[[0.385,0.285],[0.430,0.268],[0.520,0.268],[0.565,0.285],[0.600,0.360],[0.612,0.450],[0.580,0.470],[0.390,0.473]]},
+ f40:{cockpitMode:"windowed",figure:"seated",seatX:0.472,seatY:0.445,driverScale:0.360,roofYAtSeat:0.098,driverAlpha:0.58,
+  /* Seat fix 2026-12-26: SEATED figure scaled to the painted bucket seat (the old 0.229 fit floated a small bust mid-glass); crown 0.135, back at the seat's front face, arm reaching down-forward with the hand at the glass bottom toward the wheel; clip re-traced to the full glass. */
+  cabinClip:[[0.395,0.115],[0.440,0.095],[0.520,0.095],[0.565,0.115],[0.600,0.200],[0.615,0.300],[0.600,0.335],[0.400,0.340]]},
+ alpina:{cockpitMode:"windowed",figure:"seated",seatX:0.500,seatY:0.402,driverScale:0.360,roofYAtSeat:0.048,driverAlpha:0.70,
+  /* Seat fix 2026-12-26: SEATED figure — the old V1 row was the owner's named offender (hands pressed up against the glass, floating mid-window). Crown 0.100 under the glass top, torso filling the sedan glass, arm forward-down, hand low at the dash line; clip re-traced to the full front side glass. */
+  cabinClip:[[0.472,0.080],[0.500,0.062],[0.575,0.058],[0.615,0.085],[0.652,0.200],[0.648,0.270],[0.600,0.312],[0.475,0.315]]},
+ dunereins:{cockpitMode:"open",figure:"seated",seatX:0.522,seatY:0.508,driverScale:0.465,roofYAtSeat:null,
   bodyBounds:{aftX:0.001,foreX:0.999}, /* measured: the side sprite's alpha bbox spans the full frame (jet pods aft, wheel fore) */
-  cabinClip:[[0.475,0.100],[0.520,0.035],[0.635,0.045],[0.680,0.300],[0.665,0.440],[0.655,0.545],[0.545,0.550],[0.500,0.420]]},
- saltreins:{cockpitMode:"open",seatX:0.617,seatY:0.662,driverScale:0.435,roofYAtSeat:null,
+  /* Seat fix 2026-12-26: the V1 row floated the driver FORWARD of his (visibly empty) seat, bottom cut flat, hands gripping the roll cage. SEATED figure with the pin shifted aft onto the painted cushion and sunk: back meets the seat back, arms forward-DOWN toward the wheel (this car's wheel sits low on a long column — V1's fixed high hands could never reach it). Clip bottom extended so the shins drop into the dark footwell instead of slicing at the cushion. */
+  cabinClip:[[0.475,0.100],[0.520,0.035],[0.635,0.045],[0.680,0.300],[0.665,0.440],[0.660,0.600],[0.545,0.600],[0.500,0.420]]},
+ saltreins:{cockpitMode:"open",figure:"seated",seatX:0.577,seatY:0.692,driverScale:0.485,roofYAtSeat:null,
   bodyBounds:{aftX:0.001,foreX:0.999}, /* measured: alpha bbox x 4..2796 of 2800 (jet pods aft, wheel fore) — same full-frame span as dunereins */
-  cabinClip:[[0.562,0.245],[0.64,0.218],[0.712,0.228],[0.768,0.375],[0.782,0.465],[0.73,0.635],[0.6,0.652],[0.55,0.47]]},
- voltkart:{cockpitMode:"open",seatX:0.44,seatY:0.36,driverScale:0.24,roofYAtSeat:null,
-  /* Batch 2026-12-26: belly-tank cockpit oval measured x 0.37-0.52, rim y~0.19-0.33; driver tucks low in the tank, crown 0.13 just under the headrest fairing line. Render-verified: helmet and shoulders fill the opening, hands at the rim toward the hidden wheel. */
+  /* Seat fix 2026-12-26: same correction as dunereins — SEATED figure, pin aft onto the purple cushion, back at the seat back, hands down toward the low wheel; clip bottom extended into the footwell. */
+  cabinClip:[[0.562,0.245],[0.640,0.218],[0.712,0.228],[0.768,0.375],[0.782,0.465],[0.740,0.700],[0.600,0.700],[0.550,0.470]]},
+ voltkart:{cockpitMode:"open",figure:"seated",seatX:0.44,seatY:0.40,driverScale:0.30,roofYAtSeat:null,
+  /* Batch 2026-12-26: belly-tank cockpit oval measured x 0.37-0.52, rim y~0.19-0.33. Seat fix 2026-12-26: SEATED figure (V1's hands hung raised mid-air inside the tank); crown 0.122 just under the headrest fairing line, shoulders fill the opening, arm angles down-forward toward the hidden wheel. Clip unchanged (the tank oval). */
   cabinClip:[[0.365,0.33],[0.37,0.2],[0.4,0.09],[0.46,0.065],[0.505,0.1],[0.525,0.19],[0.515,0.3],[0.47,0.345],[0.4,0.345]]},
- supra:{cockpitMode:"windowed",seatX:0.385,seatY:0.305,driverScale:0.185,roofYAtSeat:0.102,driverAlpha:0.65,
-  /* Batch 2026-12-26: semi-transparent smoky glass with a legibly painted interior (headrest at full x~0.345, steering wheel at the mirror base) — windowed by the spec test. Pin on the painted pan just forward of the headrest; crown 0.127 under the 0.102 glass top at the pin; render-verified: helmet and torso read clearly through the glass, hands toward the wheel. */
-  cabinClip:[[0.305,0.13],[0.34,0.105],[0.47,0.1],[0.545,0.14],[0.565,0.22],[0.55,0.29],[0.42,0.3],[0.315,0.27]]},
- superkart:{cockpitMode:"open",seatX:0.475,seatY:0.5,driverScale:0.55,roofYAtSeat:null,
-  /* Batch 2026-12-26: kart seat back measured at x~0.44-0.51 behind the engine; pan hidden behind the sidepod, pin at the pod's top line (0.475/0.50). A kart driver is the tallest part of the machine — crown -0.028, just above the sprite frame, which the stage absorbs (fleet fit max 80% of stage height). Hands land on the high kart wheel (0.565/0.13) almost exactly. Render-verified. */
-  cabinClip:[[0.395,0.55],[0.408,0.22],[0.435,-0.05],[0.505,-0.08],[0.55,-0.02],[0.578,0.12],[0.568,0.32],[0.575,0.5],[0.46,0.55]]},
- jetkart:{cockpitMode:"open",seatX:0.475,seatY:0.5,driverScale:0.52,roofYAtSeat:null,
-  /* Batch 2026-12-26: kart seat back measured at x~0.44-0.50; pin at the sidepod top line (0.475/0.50), crown 0.001 at the frame top — the driver is the machine's tallest part, as on a real kart. Hands land at the wheel's top rim (wheel 0.545/0.24). Render-verified. */
-  cabinClip:[[0.4,0.55],[0.415,0.25],[0.44,-0.03],[0.51,-0.055],[0.555,0.02],[0.575,0.16],[0.56,0.36],[0.565,0.52],[0.46,0.55]]},
- indyapex:{cockpitMode:"open",seatX:0.545,seatY:0.42,driverScale:0.3,roofYAtSeat:null,
-  /* RE-DERIVED 2026-12-26 for the v9967 visibility re-cut: the staged values were measured on the old center-cropped sprite; the restored sprite (complete car, true proportions) puts the halo opening at x 0.475-0.615, floor y 0.405, read off a 0.05-fraction grid overlay at native res. driverScale 0.30 = the Indy Apex verified value — both cars share identical framing in the new exports. First clip traced the opening underside and clipped the helmet away on the draw-path render-verify; clip re-looped OVER the halo bar (census F1 read) and re-verified before ship. */
+ supra:{cockpitMode:"windowed",figure:"seated",seatX:0.431,seatY:0.399,driverScale:0.320,roofYAtSeat:0.102,driverAlpha:0.65,
+  /* Batch 2026-12-26: semi-transparent smoky glass with a legibly painted interior (headrest at full x~0.345, steering wheel at the mirror base) — windowed by the spec test. Seat fix 2026-12-26: SEATED figure at the painted seat's own scale (the old 0.185 V1 fit read as a small bust at the B-pillar); crown 0.120 under the 0.102 glass top, torso fills the glass, hand low toward the wheel at the mirror base; clip re-traced to the full glass. */
+  cabinClip:[[0.400,0.115],[0.460,0.102],[0.560,0.105],[0.625,0.130],[0.660,0.220],[0.655,0.285],[0.580,0.300],[0.405,0.298]]},
+ superkart:{cockpitMode:"open",seatX:0.495,seatY:0.52,driverScale:0.55,roofYAtSeat:null,
+  /* Batch 2026-12-26: kart seat back measured at x~0.44-0.51 behind the engine; pan hidden behind the sidepod. A kart driver is the tallest part of the machine — crown just above the sprite frame, which the stage absorbs (fleet fit max 80% of stage height). Seat fix 2026-12-26: pin +0.020 forward so V1's hands land ON the high kart wheel's rim (they hovered just short), +0.020 sunk; clip bottom re-traced along the sidepod top line so the legs tuck behind the pod instead of slicing flat across the thighs. Render-verified: glove on the rim, back in the bucket. */
+  cabinClip:[[0.395,0.56],[0.408,0.22],[0.435,-0.05],[0.505,-0.08],[0.55,-0.02],[0.578,0.12],[0.568,0.32],[0.575,0.54],[0.47,0.585]]},
+ jetkart:{cockpitMode:"open",seatX:0.520,seatY:0.52,driverScale:0.54,roofYAtSeat:null,
+  /* Batch 2026-12-26: kart seat back measured at x~0.44-0.50; crown at the frame top — the driver is the machine's tallest part, as on a real kart. Seat fix 2026-12-26: pin forward + scale up so the hands reach the wheel, and the clip's right side widened to the rim — the old clip edge AMPUTATED the reaching hands at x~0.566, which is why they read as hovering short of the wheel. Render-verified: glove on the rim. */
+  cabinClip:[[0.400,0.56],[0.415,0.25],[0.440,-0.03],[0.510,-0.055],[0.555,0.02],[0.615,0.14],[0.605,0.36],[0.590,0.53],[0.465,0.575]]},
+ indyapex:{cockpitMode:"open",figure:"reclined",seatX:0.552,seatY:0.48,driverScale:0.3,roofYAtSeat:null,
+  /* RE-DERIVED 2026-12-26 for the v9967 visibility re-cut: the staged values were measured on the old center-cropped sprite; the restored sprite (complete car, true proportions) puts the halo opening at x 0.475-0.615, floor y 0.405, read off a 0.05-fraction grid overlay at native res. Both cars share identical framing in the new exports. First clip traced the opening underside and clipped the helmet away on the draw-path render-verify; clip re-looped OVER the halo bar (census F1 read) and re-verified before ship.
+     Seat fix 2026-12-26 (owner verdict on the finish-push captures — the V1 figure sat bolt upright with hands up by the helmet and read PERCHED ON the car): RECLINED figure, pin sunk into the tub (seatY 0.42 -> 0.48) so only helmet + shoulders + arms show above the rim, low inside the halo, hands forward-down at the wheel. Clip unchanged (the halo loop). Render-verified at native res and in the showroom frame. */
   cabinClip:[[0.465,0.4],[0.465,0.26],[0.49,0.205],[0.56,0.19],[0.62,0.215],[0.655,0.28],[0.64,0.36],[0.6,0.415],[0.545,0.42],[0.5,0.41]]},
- blendzall:{cockpitMode:"open",seatX:0.35,seatY:0.43,driverScale:0.33,roofYAtSeat:null,
-  /* Batch 2026-12-26: open lakester cockpit, cream bucket seat measured on the sprite (pan 0.35/0.43, back top y~0.24). Clip bulges over the seat to enclose the helmet (crown 0.104) and falls down the cowl so the arms cannot spill onto the nose. Render-verified seated in the bowl; hands reach forward short of the small painted wheel at 0.545 — the pilot figure's fixed reach, same class as Salt Reins' recorded note. */
-  cabinClip:[[0.26,0.45],[0.255,0.25],[0.29,0.1],[0.36,0.075],[0.43,0.1],[0.47,0.2],[0.565,0.245],[0.6,0.33],[0.585,0.42],[0.4,0.455],[0.3,0.45]]},
- apexformula:{cockpitMode:"open",seatX:0.545,seatY:0.42,driverScale:0.3,roofYAtSeat:null,
-  /* RE-DERIVED 2026-12-26 for the v9967 visibility re-cut: the staged values were measured on the old center-cropped sprite; the restored sprite (complete car, true proportions) puts the halo opening at x 0.475-0.615, floor y 0.405, read off a 0.05-fraction grid overlay at native res. driverScale 0.30 = the Indy Apex verified value — both cars share identical framing in the new exports. First clip traced the opening underside and clipped the helmet away on the draw-path render-verify; clip re-looped OVER the halo bar (census F1 read) and re-verified before ship. */
+ blendzall:{cockpitMode:"open",figure:"seated",seatX:0.35,seatY:0.42,driverScale:0.36,roofYAtSeat:null,
+  /* Batch 2026-12-26: open lakester cockpit, cream bucket seat measured on the sprite (pan 0.35/0.43, back top y~0.24). Seat fix 2026-12-26: SEATED figure (V1 perched on the seat's front lip with hands raised well short of the low cowl wheel); pin in the bowl, arms forward-DOWN toward the wheel — the hands still stop short of the small painted wheel at 0.545, the figure family's fixed reach, but they now angle down at it from a seated posture instead of waving above it. Clip bottom re-traced along the cockpit rim so the legs lie along the seat instead of slicing at the cushion's mid-line. */
+  cabinClip:[[0.26,0.52],[0.255,0.25],[0.29,0.1],[0.36,0.075],[0.43,0.1],[0.47,0.2],[0.565,0.245],[0.6,0.33],[0.585,0.42],[0.48,0.52],[0.38,0.575],[0.29,0.555]]},
+ apexformula:{cockpitMode:"open",figure:"reclined",seatX:0.552,seatY:0.48,driverScale:0.3,roofYAtSeat:null,
+  /* RE-DERIVED 2026-12-26 for the v9967 visibility re-cut: the staged values were measured on the old center-cropped sprite; the restored sprite (complete car, true proportions) puts the halo opening at x 0.475-0.615, floor y 0.405, read off a 0.05-fraction grid overlay at native res. Both cars share identical framing in the new exports. First clip traced the opening underside and clipped the helmet away on the draw-path render-verify; clip re-looped OVER the halo bar (census F1 read) and re-verified before ship.
+     Seat fix 2026-12-26: RECLINED figure + sunken pin, same correction as indyapex (identical framing). Render-verified at native res and in the showroom frame. */
   cabinClip:[[0.465,0.4],[0.465,0.26],[0.49,0.205],[0.56,0.19],[0.62,0.215],[0.655,0.28],[0.64,0.36],[0.6,0.415],[0.545,0.42],[0.5,0.41]]},
  biturbo:{cockpitMode:"none"} /* Twinheart #1: opaque black glass (spec classification) — control row, never drawn */
 };
@@ -94,6 +127,7 @@ function validate(id,seat,wheelEntry){
  function num(v){return typeof v==="number"&&isFinite(v);}
  if(!num(seat.seatX)||!num(seat.seatY))errs.push("seatX/seatY not numeric");
  if(!num(seat.driverScale)||seat.driverScale<=0)errs.push("driverScale not a positive number");
+ if(seat.figure!==undefined&&!FIGURES[seat.figure])errs.push("figure variant unknown: "+seat.figure);
  if(!Array.isArray(seat.cabinClip)||seat.cabinClip.length<3)errs.push("VAL-12: cabinClip needs >= 3 points");
  else seat.cabinClip.forEach(function(p,i){ if(!Array.isArray(p)||p.length<2||!num(p[0])||!num(p[1]))errs.push("VAL-12: cabinClip["+i+"] not a numeric [x,y]"); });
  /* VAL-11: wheel tuples + axle span */
@@ -128,7 +162,7 @@ function validate(id,seat,wheelEntry){
  }else if(mode==="windowed"){
   if(!num(seat.roofYAtSeat))errs.push("VAL-12: windowed car "+id+" needs a numeric roofYAtSeat");
   else if(num(seat.seatY)&&num(seat.driverScale)){
-   var crownY=seat.seatY-NORM_H*seat.driverScale;
+   var _fig=figOf(seat), crownY=seat.seatY-(_fig?_fig.normH:NORM_H)*seat.driverScale;
    if(crownY<seat.roofYAtSeat)errs.push("VAL-12: "+id+" helmet crown "+crownY.toFixed(3)+" pierces roofYAtSeat "+seat.roofYAtSeat);
   }
   if(!num(seat.driverAlpha))errs.push("VAL-12: windowed car "+id+" needs driverAlpha in ["+ALPHA_MIN+".."+ALPHA_MAX+"]");
@@ -148,36 +182,45 @@ function validateAll(data){
    exactly as the wheel tuples do. Callers invoke this INSIDE whatever
    transform the body itself is under (parked: identity; moving: the
    chassis pitch/squat transform), so the driver rides the chassis. */
-var _img=null,_ready=false;
-function ensureImg(){
- if(_img)return _img;
- _img=new Image();
- _img.onload=function(){_ready=true;};
- _img.onerror=function(){_ready=false;};
- _img.src=SRC;
- return _img;
+var _imgs={};
+function ensureImg(key){
+ key=key||"v1";
+ if(_imgs[key])return _imgs[key].img;
+ var fig=FIGURES[key]; if(!fig)return null;
+ var rec={img:new Image(),ready:false};
+ rec.img.onload=function(){rec.ready=true;};
+ rec.img.onerror=function(){rec.ready=false;};
+ rec.img.src=fig.src;
+ _imgs[key]=rec;
+ return rec.img;
+}
+function allReady(){
+ return Object.keys(FIGURES).every(function(k){ return _imgs[k]&&_imgs[k].ready; });
 }
 function draw(g,car,w,h,box){
  var seat=car&&SEATS[car.id];
  if(!seat||seat.cockpitMode==="none")return false;
- ensureImg(); if(!_ready)return false;
+ var fig=figOf(seat); if(!fig)return false;
+ var key=seat.figure||"v1";
+ ensureImg(key);
+ var rec=_imgs[key]; if(!rec||!rec.ready)return false;
  var bw=Math.max(.01,box[2]-box[0]),bh=Math.max(.01,box[3]-box[1]);
  function LX(fx){return -w/2+(fx-box[0])/bw*w;}
  function LY(fy){return -h+(fy-box[1])/bh*h;}
  var cH=seat.driverScale/bh*h;   /* canvas height in local px */
- var cW=cH;                      /* the canvas is square in pixels — the figure is never distorted */
- var dx=LX(seat.seatX)-0.5*cW, dy=LY(seat.seatY)-cH; /* pelvis pivot (0.5, 1.0) on the seat pin */
+ var cW=cH*fig.aspect;           /* the canvas keeps its true aspect — the figure is never distorted */
+ var dx=LX(seat.seatX)-fig.pivot[0]*cW, dy=LY(seat.seatY)-fig.pivot[1]*cH; /* the figure's pelvis pivot on the seat pin */
  g.save();
  g.beginPath();
  seat.cabinClip.forEach(function(p,i){ var x=LX(p[0]),y=LY(p[1]); if(i===0)g.moveTo(x,y); else g.lineTo(x,y); });
  g.closePath(); g.clip();
  if(seat.cockpitMode==="windowed")g.globalAlpha=seat.driverAlpha;
- g.drawImage(_img,dx,dy,cW,cH);
+ g.drawImage(rec.img,dx,dy,cW,cH);
  g.restore();
- if(typeof window!=="undefined")window.__driverDrawn={car:car.id,mode:seat.cockpitMode,alpha:seat.cockpitMode==="windowed"?seat.driverAlpha:1};
+ if(typeof window!=="undefined")window.__driverDrawn={car:car.id,mode:seat.cockpitMode,figure:key,alpha:seat.cockpitMode==="windowed"?seat.driverAlpha:1};
  return true;
 }
 
-if(typeof window!=="undefined")window.SpoolDrivers={SEATS:SEATS,SRC:SRC,NORM_H:NORM_H,ALPHA_MIN:ALPHA_MIN,ALPHA_MAX:ALPHA_MAX,validate:validate,validateAll:validateAll,draw:draw,ensureImg:ensureImg,ready:function(){return _ready;}};
-if(typeof module!=="undefined"&&module.exports)module.exports={SEATS:SEATS,validate:validate,validateAll:validateAll,NORM_H:NORM_H};
+if(typeof window!=="undefined")window.SpoolDrivers={SEATS:SEATS,SRC:SRC,FIGURES:FIGURES,NORM_H:NORM_H,ALPHA_MIN:ALPHA_MIN,ALPHA_MAX:ALPHA_MAX,validate:validate,validateAll:validateAll,draw:draw,ensureImg:ensureImg,allReady:allReady,ready:function(){return !!(_imgs.v1&&_imgs.v1.ready);}};
+if(typeof module!=="undefined"&&module.exports)module.exports={SEATS:SEATS,FIGURES:FIGURES,validate:validate,validateAll:validateAll,NORM_H:NORM_H};
 })();
