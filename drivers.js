@@ -54,6 +54,9 @@ var SEATS={
  dunereins:{cockpitMode:"open",seatX:0.562,seatY:0.478,driverScale:0.435,roofYAtSeat:null,
   bodyBounds:{aftX:0.001,foreX:0.999}, /* measured: the side sprite's alpha bbox spans the full frame (jet pods aft, wheel fore) */
   cabinClip:[[0.475,0.100],[0.520,0.035],[0.635,0.045],[0.680,0.300],[0.665,0.440],[0.655,0.545],[0.545,0.550],[0.500,0.420]]},
+ saltreins:{cockpitMode:"open",seatX:0.617,seatY:0.662,driverScale:0.435,roofYAtSeat:null,
+  bodyBounds:{aftX:0.001,foreX:0.999}, /* measured: alpha bbox x 4..2796 of 2800 (jet pods aft, wheel fore) — same full-frame span as dunereins */
+  cabinClip:[[0.562,0.245],[0.64,0.218],[0.712,0.228],[0.768,0.375],[0.782,0.465],[0.73,0.635],[0.6,0.652],[0.55,0.47]]},
  biturbo:{cockpitMode:"none"} /* Twinheart #1: opaque black glass (spec classification) — control row, never drawn */
 };
 
