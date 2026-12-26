@@ -17,7 +17,7 @@ fs.mkdirSync(OUT, { recursive: true });
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.mp3': 'audio/mpeg', '.mp4': 'video/mp4', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml' };
 const server = http.createServer((req, res) => { let p = decodeURIComponent(req.url.split('?')[0]); if (p === '/') p = '/index.html'; fs.readFile(path.join(ROOT, p), (e, d) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'Content-Type': MIME[path.extname(p)] || 'application/octet-stream' }); res.end(d); }); });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const exe = path.join(__dirname, '..', 'marketing', '.tools', 'chrome-headless-shell/linux-161.0.8218.0/chrome-headless-shell-linux64/chrome-headless-shell');
+const exe = process.env.SR_CHROME || path.join(__dirname, '..', 'marketing', '.tools', 'chrome-headless-shell/linux-161.0.8218.0/chrome-headless-shell-linux64/chrome-headless-shell');
 const PORT = 9956;
 const BASE = LIVE ? 'https://www.spoolclubcars.com' : 'http://127.0.0.1:' + PORT;
 const { CARS, MONSTERS } = new Function(fs.readFileSync(path.join(ROOT, 'cars.js'), 'utf8') + ';return {CARS:CARS,MONSTERS:MONSTERS};')();
@@ -82,10 +82,20 @@ async function capCard(page, id, name) {
 
 (async () => {
   if (!LIVE) await new Promise(r => server.listen(PORT, r));
-  const browser = await puppeteer.launch({ executablePath: exe, args: ['--no-sandbox', '--disable-dev-shm-usage', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
+  const launchArgs = ['--no-sandbox', '--disable-dev-shm-usage', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'];
+  let proxyAuth = null;
+  if (LIVE && process.env.HTTPS_PROXY) { // the VM egress proxy (curl uses it via env; the headless shell needs it explicitly — resolved to an IP because the shell cannot resolve the internal proxy hostname)
+    const u = new URL(process.env.HTTPS_PROXY);
+    const ip = await new Promise((res, rej) => require('dns').lookup(u.hostname, (e, a) => e ? rej(e) : res(a)));
+    const host = ip.includes(':') ? '[' + ip + ']:' + u.port : ip + ':' + u.port;
+    launchArgs.push('--proxy-server=' + u.protocol + '//' + host);
+    if (u.username) proxyAuth = { username: decodeURIComponent(u.username), password: decodeURIComponent(u.password) };
+  }
+  const browser = await puppeteer.launch({ executablePath: exe, args: launchArgs });
 
   // ---- Phase A: cold cache, immediate probe + fast-scroll captures ----
   let page = await browser.newPage();
+  if (proxyAuth) await page.authenticate(proxyAuth);
   await page.setViewport({ width: 412, height: 915, deviceScaleFactor: 1, hasTouch: true, isMobile: true });
   page.on('pageerror', e => console.log('PAGEERROR', String(e).slice(0, 160)));
   await openShowroom(page);
@@ -104,6 +114,7 @@ async function capCard(page, id, name) {
 
   // ---- Phase B: FM livery on jesko — layout must not move ----
   page = await browser.newPage();
+  if (proxyAuth) await page.authenticate(proxyAuth);
   await page.setViewport({ width: 412, height: 915, deviceScaleFactor: 1, hasTouch: true, isMobile: true });
   page.on('pageerror', e => console.log('PAGEERROR-B', String(e).slice(0, 160)));
   await page.evaluateOnNewDocument(() => {
