@@ -210,8 +210,13 @@ chain batch-5 branch added, 9913 pair shrunk to ackattack, 9967 group shrunk to
 snowkart/nitromonster. Legacy pins found + advanced: salvanoscbx 7725, chromerig
 7797, crushking/mudking 7893.
 Pins: sideArt ?v=9972 (13 cars); cars.js ?v=9972; CACHE spoolclub-v9972; striplive
-stays 9970, showroom stays 9967. Staging: marketing/style-rollout-staging/batch5/.
-Live verification + capture: filled at ship below.
+stays 9970, showroom stays 9967. Staging: marketing/style-rollout-staging/batch5/. Live verification: Pages flipped
+~5 min after push (commit 4c2c4241; the first verify loop was SIGTERM'd by the
+runtime and re-run clean); all 13 sprites + cars.js md5 byte-equal on www. In-scene
+captures (local rig, md5-verified live bytes): marketing/style-rollout-captures/
+batch5/v9972-drag-hazardcrx-portrait.png, v9972-drag-crushking-landscape.png.
+Batch 5 score: 9.5/10 (the wild-machine batch landed clean first pass, hazard
+livery intact).
 
 ### Batch 6 — FINAL BATCH (resume point)
 Cars: superkart, blendzall, jetkart, voltkart, nitromonster, nitroqueen, mowmonster,
