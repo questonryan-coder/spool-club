@@ -238,6 +238,8 @@ var dance=mk("spool-dance",
 function danceVidFallback(){ var sc=el("dance-screen"); if(sc) sc.classList.add("novid"); }
 function danceVidPlay(){
  var v=el("dance-vid"); if(!v) return;
+ var sc=el("dance-screen"); if(sc) sc.classList.remove("novid"); /* v9961: every ask is a FRESH attempt — the fallback latch left by any earlier transient (a hiccuped preload at page load, a rejected play) must not hide a clip that can play now; the still returns only if THIS attempt genuinely fails */
+ try{ if(v.networkState===3||v.error) v.load(); }catch(e){} /* a failed resource selection (NETWORK_NO_SOURCE) never retries on play() alone — re-run selection so a recovered network/SW can still deliver the clip */
  try{ v.currentTime=0; }catch(e){}
  try{ var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){ danceVidFallback(); }); }catch(e){ danceVidFallback(); }
 }
