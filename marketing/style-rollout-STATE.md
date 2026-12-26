@@ -95,7 +95,14 @@ set. One in-step suite advance beyond the pin sites: the v9873 BUSTS r34 expecta
 Pins: sideArt ?v=9964 (12 cars, cars.js); cars.js ?v=9964 in index + join + sw SHELL;
 CACHE spoolclub-v9964; striplive stays 9962, showroom stays 9963 (content unchanged).
 Staging copies (composites + repaints): marketing/style-rollout-staging/batch1/ (untracked).
-Live verification + capture: see below (filled at ship).
+Live verification: Pages flipped ~7 min after push (commit 2f52fd44); all 12 sprites +
+cars.js md5 byte-equal on www.spoolclubcars.com. In-scene captures (local rig against the
+shipped tree — the VM's headless Chromium cannot egress to the live host; the captured
+files are the md5-verified live bytes): marketing/style-rollout-captures/batch1/
+v9964-drag-f40-portrait.png (Addio staged vs One-Off, K flagging) and
+v9964-drag-supra-landscape.png (Ironblock in the near lane) — both render in the brand
+style, wheels seated. Batch 1 score: 9/10 (two regenerations needed on background
+discipline; method hardened for later batches).
 
 ### Batch 2 — NEXT (resume point)
 Cars: gto3000, p993, p996, f488, amggt, rs6, m4, r35, turbos992, m720, fordgt, zr1
