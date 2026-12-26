@@ -198,6 +198,31 @@ function layout(img){
  img._capZ=Math.max(1.6,Math.min(8,1.3/(scale*(window.devicePixelRatio||1))));
  zApply(img);
 }
+/* v9958 SR-10 (Showroom Round 7): the livery swap attempt, factored
+   out of go() so openShowroom can RE-ARM it. The v9949 one-shot
+   (_livTried set once, 10 retries x 450ms, then never again) had a
+   session-permanent failure: process() declines an FM swap until the
+   FM seal art decodes, so a seal slower than the ~4.5s retry window
+   (a cold cache on a slow connection) cost the car its livery for
+   the WHOLE session — proven by starving the seal 6.5s at the server:
+   the swap never landed even 12s after the seal arrived. Now: the
+   retry window is longer (24 x 450ms), exhaustion RE-ARMS instead of
+   dying, a mid-session equip is picked up (the one-shot is only
+   consumed when a try loop actually starts), and every open retries
+   any car whose livery has not landed. */
+function livArm(img){
+ if(img._livDone||img._livTried)return;
+ var livCar=ALL[+img.getAttribute("data-i")];
+ if(!(window.SpoolLiveries&&livCar&&SpoolLiveries.forCar(livCar.id)&&SpoolLiveries.equipped(livCar.id)===SpoolLiveries.forCar(livCar.id).brand))return;
+ if((img.getAttribute("src")||"").indexOf("data:")===0){ img._livDone=1; return; }
+ img._livTried=1;
+ var livTry=function(n){
+  try{ if(SpoolLiveries.showroomSwap(img,livCar)){ img._livDone=1; return; } }catch(e){}
+  if(n<24) setTimeout(function(){ livTry(n+1); },450);
+  else img._livTried=0; /* window exhausted — re-arm for the next open */
+ };
+ livTry(0);
+}
 var imgs=[].slice.call(host.querySelectorAll(".sr-img"));
 /* v9947 DRIVER PILOT (owner Dec 25): the pilot cars carry a seated
    driver on this surface too — an overlay element laid over the car's
@@ -240,18 +265,14 @@ imgs.forEach(function(img){
  function go(){ layout(img);
   /* v9949 HOUSE LIVERY: an equipped, earned livery dresses the card —
      alpha/dims are unchanged by the process, so the baked layout above
-     stays true. The swap retries briefly: the process can decline
-     while its art (sprite decode, the FM seal) is still arriving.
+     stays true. The swap retries while its art (sprite decode, the FM
+     seal) is still arriving.
      v9953: the swap replaces img.src with a data-URL; layout keys off
      the baked table by car id, so the swapped src can neither feed
      nor corrupt it — the load this swap fires re-runs layout() and
-     gets the identical box. */
-  if(!img._livTried){ img._livTried=1;
-   var livCar=ALL[+img.getAttribute("data-i")];
-   if(window.SpoolLiveries&&livCar&&SpoolLiveries.forCar(livCar.id)&&SpoolLiveries.equipped(livCar.id)===SpoolLiveries.forCar(livCar.id).brand){
-    var livTry=function(n){ try{ if(SpoolLiveries.showroomSwap(img,livCar))return; }catch(e){} if(n<10) setTimeout(function(){ livTry(n+1); },450); };
-    livTry(0);
-   } } }
+     gets the identical box.
+     v9958: the attempt itself lives in livArm() above (SR-10 re-arm). */
+  livArm(img); }
  if(img.complete&&img.naturalWidth)go();
  img.addEventListener("load",go);
 });
@@ -325,9 +346,19 @@ function zApply(img){
     shared point, since % origins are relative to each element's box) */
  var dv=drvByI[img.getAttribute("data-i")];
  if(dv){
-  var Ox=img.offsetLeft+o.x/100*img.offsetWidth, Oy=img.offsetTop+o.y/100*img.offsetHeight;
-  var ew=dv.el.offsetWidth||1, eh=dv.el.offsetHeight||1;
-  dv.el.style.transformOrigin=((Ox-dv.el.offsetLeft)/ew*100)+"% "+((Oy-dv.el.offsetTop)/eh*100)+"%";
+  /* v9958 SR-9 (Showroom Round 7, the owner's-garage walk): the shared
+     pivot and both boxes are read from the FRACTIONAL style geometry
+     layout()/drvLayout() set — never offsetLeft/offsetWidth, which are
+     rounded to whole px. The rounding error in the driver's pivot grew
+     with zoom: rig-measured a constant 1.83px off-model at saltreins'
+     cap 5.42, identical at every pan extreme (pan contributed zero —
+     the offset scaled by exactly z but sat (1-z)*epsilon off the car,
+     epsilon ~= 0.41px of compounded integer rounding). Style values
+     keep the driver's pivot on the car's pivot to float precision. */
+  var Ox=(parseFloat(img.style.left)||0)+o.x/100*(parseFloat(img.style.width)||0),
+      Oy=(parseFloat(img.style.top)||0)+o.y/100*(parseFloat(img.style.height)||0);
+  var ew=parseFloat(dv.el.style.width)||1, eh=parseFloat(dv.el.style.height)||1;
+  dv.el.style.transformOrigin=((Ox-(parseFloat(dv.el.style.left)||0))/ew*100)+"% "+((Oy-(parseFloat(dv.el.style.top)||0))/eh*100)+"%";
   dv.el.style.transform=img.style.transform;
  }
  st.style.touchAction=s.z>1?"none":"pan-y";
@@ -483,7 +514,7 @@ var gbStyle=document.createElement("style");
    the tab is untouched. */
 gbStyle.textContent="body.showroom-on #global-back{display:none!important}body.showroom-on #p2join-card,body.showroom-on #p2join-backdrop{display:none!important}";
 document.head.appendChild(gbStyle);
-function openShowroom(){ zResetAll(null); host.style.display="block"; imgs.forEach(layout); host.scrollTop=0; document.body.style.overflow="hidden"; document.body.classList.add("showroom-on"); }
+function openShowroom(){ zResetAll(null); host.style.display="block"; imgs.forEach(layout); imgs.forEach(livArm); host.scrollTop=0; document.body.style.overflow="hidden"; document.body.classList.add("showroom-on"); }
 function closeShowroom(){ zResetAll(null); host.style.display="none"; document.body.style.overflow=""; document.body.classList.remove("showroom-on"); }
 var backBtn=document.getElementById("sr-back");
 if(backBtn)backBtn.addEventListener("click",closeShowroom);
