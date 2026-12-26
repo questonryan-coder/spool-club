@@ -132,7 +132,36 @@
    v9940 law darkened, so semi-transparent tire art still reads as
    tire. The 41 canvas-edge sprites' missing tire bottoms are ART
    (the SR-5 re-export class, art pipeline) — this ship makes the
-   slice read as contact; it does not invent tire pixels. */
+   slice read as contact; it does not invent tire pixels.
+   v9962 SR-12 — THE PLATE SHRINKS (owner ruling Dec 26, 2026, on
+   the live v9960 Mudking capture: "Beautiful but, make and model
+   needs to be smaller to view all of vehicle"): the v9959 plate
+   (name 15px / rarity 9px, up to ~290px wide on the long roster
+   names) sat on the tall trucks — pixel-measured under the old
+   plate on a 412px phone stage, 6 cars lost real sprite pixels
+   to it (chromerig −36.5px of cab, stackrig −29.5, mudking −15.3,
+   crushking −11.6, saltreins −9.4, dunereins −6.4). The plate is
+   now viewport-clamped: name clamp(8.5px,2.1vw,13.5px), rarity
+   clamp(6px,1.55vw,9px) with a pinned 1.2 line-height, tighter
+   clamped padding and insets, and a max-width of
+   clamp(124px,32%,460px) so a long name wraps inside a narrow
+   plate instead of stretching across the stage — narrow buys
+   more than tall costs, because the rigs' tall content lives in
+   the middle columns and the right columns are hood-low. On the
+   phone stage the plate renders 124x34 (was ~290x44 on the long
+   names); on desktop it caps at 13.5px/9px, a notch under the old
+   15px/9px, and never reaches a sprite at all. Verified in the
+   rig's Chromium against the real rendered plate + sprite alpha
+   (diag probe, all 92 cards, both viewports): ZERO cars lose a
+   single opaque pixel to the plate — worst phone clearance
+   chromerig +3.0px, then stackrig +7.3, mudking +18.6; the plate
+   rect still crosses the transparent corner of three alpha
+   bboxes (chromerig/stackrig/mudking) where no vehicle pixel
+   exists. The plate stays top-right, the lockup stays top-left,
+   the SR-8 reset chip stays bottom-right; NAME LAW unchanged
+   (roster names only; locked secret cars read CLASSIFIED /
+   SECRET MACHINE). Layout, scale, ground line, zoom, glow —
+   untouched. */
 (function(){
 "use strict";
 var host=document.getElementById("showroom360"); if(!host||typeof CARS==="undefined") return;
@@ -234,7 +263,7 @@ host.innerHTML=
  +'<div class="sr-glow" style="position:absolute;border-radius:50%;background:radial-gradient(ellipse,rgba(64,200,255,.20),rgba(64,200,255,.07) 45%,rgba(255,46,166,.05) 62%,transparent 75%);pointer-events:none"></div>'
  +'<img class="sr-img" data-i="'+i+'" alt="'+(lock?"Secret machine":esc(c.name))+'" draggable="false" loading="lazy" decoding="async" src="'+esc(side)+'" style="position:absolute;pointer-events:none;'+(lock?"filter:blur(14px) brightness(.55) drop-shadow(0 14px 18px rgba(0,0,0,.65));":"filter:drop-shadow(0 14px 18px rgba(0,0,0,.65));")+'">'
  +'<img src="art/logo-primary-alpha.webp" alt="Spool Club" style="position:absolute;top:8px;left:10px;height:32px;width:auto;pointer-events:none">'
- +'<span style="position:absolute;top:8px;right:10px;text-align:right;background:linear-gradient(135deg,rgba(10,6,20,.90),rgba(24,8,30,.90));border:1.5px solid rgba(255,46,166,.8);border-radius:9px;padding:5px 11px 7px;box-shadow:0 0 16px rgba(255,46,166,.35),inset 0 0 14px rgba(46,124,246,.16);pointer-events:none">'+(lock?'<span style="display:block;color:#ff5fc8;font-size:9px;font-weight:800;letter-spacing:.28em">CLASSIFIED</span><span style="display:block;color:#fff;font-size:15px;font-weight:900;letter-spacing:.05em;line-height:1.15">SECRET MACHINE</span>':'<span style="display:block;color:#ff5fc8;font-size:9px;font-weight:800;letter-spacing:.28em">'+esc(String(c.rarity||"").toUpperCase())+'</span><span style="display:block;color:#fff;font-size:15px;font-weight:900;letter-spacing:.05em;line-height:1.15">'+esc(String(c.name).toUpperCase())+'</span>')+'</span>'
+ +'<span style="position:absolute;top:clamp(2px,.6vw,8px);right:clamp(7px,1.7vw,10px);max-width:clamp(124px,32%,460px);text-align:right;background:linear-gradient(135deg,rgba(10,6,20,.90),rgba(24,8,30,.90));border:1.5px solid rgba(255,46,166,.8);border-radius:9px;padding:clamp(2px,.5vw,5px) clamp(8px,1.9vw,11px) clamp(2px,.5vw,7px);box-shadow:0 0 16px rgba(255,46,166,.35),inset 0 0 14px rgba(46,124,246,.16);pointer-events:none">'+(lock?'<span style="display:block;color:#ff5fc8;font-size:clamp(6px,1.55vw,9px);font-weight:800;letter-spacing:.22em;line-height:1.2">CLASSIFIED</span><span style="display:block;color:#fff;font-size:clamp(8.5px,2.1vw,13.5px);font-weight:900;letter-spacing:.03em;line-height:1.15">SECRET MACHINE</span>':'<span style="display:block;color:#ff5fc8;font-size:clamp(6px,1.55vw,9px);font-weight:800;letter-spacing:.22em;line-height:1.2">'+esc(String(c.rarity||"").toUpperCase())+'</span><span style="display:block;color:#fff;font-size:clamp(8.5px,2.1vw,13.5px);font-weight:900;letter-spacing:.03em;line-height:1.15">'+esc(String(c.name).toUpperCase())+'</span>')+'</span>'
  +'<span style="position:absolute;top:48px;left:10px;background:rgba(0,0,0,.68);color:#f5c542;font-weight:800;font-size:12px;padding:5px 10px;border-radius:999px;pointer-events:none">'+(c.id==="roadster2"?"WHITE ROADSTER · DRIVABLE · WINNABLE · ":"")+'SIDE</span>'
  +'</div>'
  +'<div style="text-align:center;font-weight:800;font-size:16px;margin-top:7px">'+(lock?"Secret machine":esc((window.__spoolNumTag?window.__spoolNumTag(c):"")+c.name))+(own?"  ✓ IN YOUR GARAGE":"")+'</div>'
