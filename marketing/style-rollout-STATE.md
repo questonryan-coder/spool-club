@@ -218,19 +218,45 @@ batch5/v9972-drag-hazardcrx-portrait.png, v9972-drag-crushking-landscape.png.
 Batch 5 score: 9.5/10 (the wild-machine batch landed clean first pass, hazard
 livery intact).
 
-### Batch 6 — FINAL BATCH (resume point)
+### Batch 6 — SHIPPED v9973 (Dec 26, 2026) — FINAL BATCH, ROLLOUT COMPLETE
 Cars: superkart, blendzall, jetkart, voltkart, nitromonster, nitroqueen, mowmonster,
-mc20 (8 cars — the photographic list is exhausted after these; 68 of 68)
-FLAG-AMP in batch: superkart 1.069, blendzall 1.060, jetkart 1.043, voltkart 1.043,
-mowmonster 1.030. SR-5 bake watch also names superkart, blendzall, jetkart, voltkart,
-mowmonster.
-Watch items: karts are 1400-wide canvases; nitromonster/nitroqueen/mc20 are 2800.
-nitromonster sideArt sits in the chain's 9967 group with snowkart (split it out in
-step); mc20 at ?v=9876 default. READ COLORS OFF THE SPRITES before writing prompts.
-Use the PERSISTED anchor: marketing/style-rollout-staging/style-anchor-crowd-band.png.
-After batch 6: the rollout is COMPLETE — final STATE summary (68 cars repainted in 6
-batches + pilot pair, versions v9962-v9973), full-fleet FLAG-AMP list stands as the
-geometry lane's input.
+mc20 (8)
+A VM restart wiped /tmp mid-batch (the batch-5 verify loop was SIGTERM'd in the same
+event): the pilot's composite script was restored verbatim from the session record
+into marketing/style-rollout-staging/tools/, the canon failset was re-derived from
+the shipped v9972 tree (920/939, 19 fails — identical), and all batch-6 work moved
+into the workspace staging tree. Colors read off the sprites first: zero defects.
+voltkart carries a dedicated render-bake assertion (v9914) — its pin expectation was
+advanced in step; the composite grafts the original alpha, so the bake's seating is
+pixel-preserved and the wheels.js fit is untouched (asserted).
+FLAG-AMP in batch (flag only): superkart 1.069, blendzall 1.060, jetkart 1.043,
+voltkart 1.043, mowmonster 1.030. SR-5 bake watch also names superkart, blendzall,
+jetkart, voltkart, mowmonster in this batch.
+Gate: bake byte-identical. PIT WALL 922/941 (920 + 2 new v9973 assertions), FAIL set
+byte-identical to canon. Legacy pins advanced: superkart/blendzall/jetkart 7821,
+voltkart 9914, mowmonster 9849.
+Pins: sideArt ?v=9973 (8 cars); cars.js ?v=9973; CACHE spoolclub-v9973; striplive
+stays 9970, showroom stays 9967. Staging: marketing/style-rollout-staging/batch6/.
+Live verification + capture: filled at ship below.
+
+## ROLLOUT COMPLETE — FINAL SUMMARY (Dec 26, 2026)
+All 68 photographic side sprites on the triage list repainted into the one
+painterly-neon brand style, plus the v9962 pilot pair (bentley/Clubroom,
+ct6v/One-Off) and K's 7 strip poses from the pilot itself: 70 production sprites +
+7 poses. Batches: 1 = v9964 (12), 2 = v9965 (12), 3 = v9966 (12), 4 = v9971 (11,
+jeskov4e deferred then cleared in 5), 5 = v9972 (13), 6 = v9973 (8). Every batch:
+bake byte-identical, PIT WALL fail set byte-identical to the round8 canonical set,
+live md5 byte-verification after the Pages flip, in-scene captures per batch under
+marketing/style-rollout-captures/. The 25 illustrative sprites were skipped by
+triage (already in style); stoolracer was excluded (driver-first rebuild, shipped
+separately as v9968); snowkart stayed at its v9967 pin (illustrative-borderline,
+deferred in the driver census for its empty wheels entry — not a style-lane call).
+Standing flags handed to the geometry lane: the full FLAG-AMP list (25 cars, in the
+triage section above) + the bake's SR-5 full-frame watch (35 cars) + f8's black
+flank smear (Pass 2/J1; survived two repaint attempts — the generator reads it as
+design) + the visibility audit's needles note (appended below by that pass:
+sonicneedle/machneedle need REFRAME from their own generation, never a graft, if
+their sliced fin tips are ever treated).
 
 ## VISIBILITY-AUDIT FLAG — NEEDLES REFRAME, DO NOT GRAFT (finish push, Dec 26, 2026)
 sonicneedle + machneedle: the fin tips are sliced at the sprite's top edge in the LIVE

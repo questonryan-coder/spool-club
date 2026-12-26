@@ -1,0 +1,940 @@
+PASS sw v9847
+PASS sw shell attract 9845
+PASS tree no shrink transform
+PASS v9880 TREE: the DOM overlay tree is GONE (no element, no bulb ids, no sediment selectors, no setDot writer)
+PASS v9880 TREE: the tree renders in the canvas at bible scale, world-anchored at the line (drawTree reads SCALE_BIBLE treeH/treeW)
+PASS v9880 TREE: bulb state is a pure read of the staging state (treeBulbs off phase/greenAt/treeStage2At; the 2300 ms stamp replaced the DOM writer)
+FAIL v9880 TREE: light carries readability (halo + white-hot core + ground spill keyed to lit state — brightness IS the bulb state)
+PASS v9880 OCCLUSION: draw order is rival, tree, player, K — she renders in front of the post on every form factor
+FAIL portrait staging pops yield to tree
+PASS tree callouts yield
+PASS index attract bust 9845
+PASS index wheels bust 9843
+PASS loop is 20s / 5 beats
+PASS beat names include heroes at 5
+PASS heroes beat dispatched
+PASS roll + hero preloads wired
+PASS roll art cache-busted 9911 (v9911 wheel-perfection re-bake; heroes at ?v=9877)
+PASS test hooks exported
+PASS poster: art file ships
+PASS poster: intro beat wired (element + gate + ended handoff)
+PASS poster: intro presentation is contain-fit on a blurred backdrop
+PASS poster: attract card in heroes rotation (contain-fit branch)
+PASS poster: six cards share the 4s beat dwell
+PASS poster: NOT precached (heroes art pattern: runtime SWR only)
+PASS beat-5 foot forced visible
+PASS beat-5 foot hide rule gone
+PASS fitLine shrinks before chopping
+PASS flyby caption fitted via fitLine
+PASS cinematic caption fitted via fitLine
+FAIL space captions fitted via fitLine
+PASS flameK: every staging phase returns 0
+PASS exhaust calls gated on k (hazard floor cannot resurrect)
+PASS anti-lag crackle retired
+PASS renderer-1 burnout smoke retired
+PASS renderer-2 hazard staging flames retired
+PASS renderer-2 tree smoke retired
+PASS renderer-2 burnout smoke retired
+PASS wheels.js parked gate has no burnout exception
+PASS wheels.js v9741 burial intact
+PASS 6 attract cards defined (5 heroes + cast poster)
+PASS hero accents strictly locked palette
+PASS no real model names in captions
+PASS 36 roll poses in table (v9934: 12 anchors + 24 intermediates at 10 deg steps)
+PASS roll: parked ends are frame 0
+PASS roll: roof pass at q~0.27 (frame 9)
+PASS roll: inverted flank at q~0.49 (frame 18)
+PASS roll: underside pass at q~0.712 (frame 27)
+PASS roll: monotonic sweep 0..35 across the roll window
+PASS roll: reduced-motion frozen at frame 0
+PASS v9934: settle wobble after the roll (frames 0/35 only, parked by q=0.97)
+PASS v9934: roll table is angle-ordered (anchors at idx 0/9/18/27, last is a350)
+PASS v9934: 24 intermediate poses on disk (roll-a010..a350)
+PASS v9934: driven profile wired in attract (rollAngleAt + dip/settle + jet flare keyed to roll speed)
+PASS heroes: 667ms dwell cycle 0..5 then wrap (poster slot 5 shows every lap)
+PASS heroes: reduced-motion holds first card
+PASS heroes: negative bt can never index out of range
+PASS drawRace lt normalized (stale-frame negative-lt fix)
+PASS hero card hero-fwd-hatch 2200x1046, <500KB (v9877 batch-2 2x; 0.63x of the 3494x1661 largest display — generator ceiling, manifest heroes note)
+PASS hero card hero-rwd-muscle 2200x1046, <500KB (v9877 batch-2 2x; 0.63x of the 3494x1661 largest display — generator ceiling, manifest heroes note)
+PASS hero card hero-topfuel 2200x1046, <500KB (v9877 batch-2 2x; 0.63x of the 3494x1661 largest display — generator ceiling, manifest heroes note)
+PASS hero card hero-c8-rwd 2200x1046, <500KB (v9877 batch-2 2x; 0.63x of the 3494x1661 largest display — generator ceiling, manifest heroes note)
+PASS hero card hero-c8-awd 2200x1046, <500KB (v9877 batch-2 2x; 0.63x of the 3494x1661 largest display — generator ceiling, manifest heroes note)
+PASS 12 roll frames on disk, all 1455x360
+PASS roll frame 0 full height
+PASS roll frame 3 roof pass squashed hard (<68% of frame 0)
+PASS roll frame 9 underside squashed hard (<68% of frame 0)
+PASS roll frame 9 is a flat pan (lum sigma <6)
+PASS roll frame 9 underside is dark (<50% frame 0 light)
+PASS roll frame 6 inverted flank back to full height
+PASS roll frame 11 reopens near full height
+PASS roll wheels PERFECTED (v9911 owner item 6): worst sharpness 19.55 >= 45% of crisp sprite 6.62 (was the buried-disc law: <45% and <4)
+PASS staging: rival exhaust zone clean (0 flame px, dirty was ~144)
+PASS staging: player exhaust zone clean (242 flame px, dirty was 1164)
+PASS staging: player smoke zone clean (16 smoke px, dirty was 901)
+PASS heroes: foot band lit (72.84 mean lum, v9765 was 10.35)
+PASS physics gear law intact (v9717)
+PASS RX-7 TOP END entry still ~106mph
+PASS roadster2 roster entry untouched
+PASS captures exist
+PASS index: hub section present
+PASS index: BEAT THE CREW cards on hub (v9859b: five, bracket order)
+PASS index: new scripts busted 9837
+PASS sw: shell carries new scripts
+PASS fit: hub sized to stage + header leaves menu flow
+PASS fit: bracket card landscape grid + zoom finish
+PASS fit: screen bars yield on pink/drop/garage landscape
+PASS voice: all 11 callouts authored (clip lines)
+PASS voice: sound-toggle gated, KONG clips + beds wired
+PASS voice: hooks into sfx + finish
+PASS boss: armBoss + bossCarId wired
+PASS boss: FINAL BOSS framing in card
+PASS quotes: lastQuote recorded + rendered
+PASS champion: spool:champion dispatched
+PASS ladder: portrait thumbs + accent frames
+PASS pack: Created by Queston Ryan in credits
+PASS pack: KONG + Zilla credits kept; LLC exactly once in the credits flow (Pass 1 legal-once law, Dec 25 — supersedes the v9909 all-caps header pin)
+PASS pack: roll is 60s, parade lane present
+PASS pack: finale scene + Mia coda bubble
+PASS pack: parade roar wired per car, zero audio files
+PASS pack: howto covers the combo
+PASS credits: tableau stays REMOVED (owner rejected the collage)
+PASS credits: natural finish settles into the finale scene
+PASS finale: composed scene, credits text left, parade along the bottom
+PASS bed: strip engine bed under the roll from the first second
+PASS encore: dance ONLY behind the tag, restored, exits to the finale
+PASS roar: panned hp-scaled flyby, per-car family + hp from roster
+PASS parade: 96 cars, Nitro Queen first, Stool Racer last
+PASS parade: the ranked 84 keep their exact relative order
+PASS v9891 parade: every PARADE_ID resolves (CARS+MONSTERS+PARKED)
+PASS v9891 parade: every roster car parades (none left out)
+PASS v9891 parade: the 12 sit at their rankings-file ET positions
+PASS v9891 parade: canvas renderer through the wheel system (no img glide left)
+PASS v9891 parade: parked five resolve by id lookup only
+PASS v9891 parade: Orbital roll reads the v9889 sig state (no canned spin)
+PASS v9891 parade: telemetry hook carries wheels + flip + roll angle
+PASS v9891 BUSTS: cache spoolclub-v9939; arcade-pack at ?v=9891 in index + shell
+PASS trio: hub + four play screens exist
+PASS trio: game bodies moved, ids intact
+PASS trio: screen manager TITLES registers all five
+PASS trio: nav NAMES + fit compaction present
+PASS hub: six door cards + jumpbar retired
+PASS chrome: coins chip in nav
+PASS chrome: NO fullscreen button (owner ruling)
+PASS race-view law: BACK + EXIT pills off the strip during a pass
+PASS fit captures exist (new7 set)
+PASS journey captures exist (ending/credits/finale/dance)
+PASS v9845: portraits ship (queston/nealon/zeke crew webps)
+PASS v9845: bracket is 4 rivals in order (Nealon, Mia, Dex, Ricky)
+PASS v9845: bracket clamp + final gates at round 3
+PASS v9845: bracket copy — four rounds, four wins pays 10x
+PASS v9845: Nealon record carries the spec (Rookie Strip, First Pass, spec style/weak/talk)
+PASS v9845: cycles crew dossiers = 4, Nealon first, rotation length-based
+PASS v9845: cycles Nealon dossier (spec talk/style/weak, Biturbo car, cyan-grey)
+PASS v9845+v9859b: founder card on hub — SAME hub-cc format as the hosts, gold ring + FOUNDER tag only (owner Dec 19 supersedes set-apart)
+PASS v9845: founder tap routes to the Standard Run, not the bracket
+PASS v9845: Standard Run wired (mode, Ford GT line at 10.55, ghost-style calibration)
+PASS v9845: Standard Run copy law (ran WITH / Standard holds)
+PASS v9845: Standard Run unranked (no club points, no board submit, practice class)
+PASS v9845: Zeke frames the tune surface (portrait + plate + rotating shop lines)
+PASS v9845: standard voice key (line + clip + shell precache)
+PASS v9845: attract crew rotation = 5 panels, rung order, founder last in gold-white
+PASS v9845: hub bracket door names all four rivals
+PASS v9845: grep gate — zero FULL MUTATION epithets in game source
+PASS v9846: giant retune (exponent 0.50, ceiling 2.30)
+PASS v9846: heartland exact (linear truth untouched)
+PASS v9846: race width order never inverts (active roster, monotonic in length)
+PASS v9846: giants separate (no width tie among active >6.2m)
+PASS v9846: height trim table ships (18 measured liars, clamped band)
+PASS v9846: trim + class cap applied in BOTH race geometry paths
+FAIL v9846: showroom turntable scales with the machine (disp^0.7)
+PASS v9846: showroom spec line carries real dimensions
+PASS v9846: parade sized from real height (formula, fixed ground, no size jitter)
+PASS v9846: parade entry offset widened for true-scale widths
+PASS v9846: orbital pilot restyle swapped in (neon candidate, cache-busted)
+PASS v9846: changed-file busts bumped (physics/showroom/arcade-pack)
+PASS v9847: voice is a single channel (scheduler + priority + pending slot)
+PASS v9847: green cuts ready, finish-class cuts chatter, stale lows drop
+PASS v9847: beds duck under the voice
+PASS v9847: lanes spread so car height fits the separation
+PASS v9847: race car width capped by stage height (short-wide balloon fix)
+PASS v9847: far lane at 0.93 perspective (was 1.083x taller than near)
+PASS v9847: lane plates widened, name window widened
+PASS v9847: panel corner text stays hidden on short landscape
+PASS v9847: short-landscape dash moves to top-center sky gap
+PASS v9847: empty call pill never renders; done sheet gets full height
+PASS v9847: voice/racefs cache-busted
+PASS v9847: hub round 10 — CREDITS findability compaction ships
+PASS v9847: fit cache-busted
+PASS v9847: hub measured fit guarantees one-screen hub on any device
+PASS v9847: future theme no longer white-washes the bracket card
+PASS v9847: cycles cache-busted
+PASS v9847: cabinet focus — ring follows focus, focus lands on every screen
+PASS v9847: cabinet key bridge — arrows cycle single-page screens, Enter confirms
+PASS v9847: cabinet 1080p upscale ships in fit round 11
+PASS v9847: Screens Get Borders — BRANDED frame: gold/navy/cyan bezel, checker deck strip, dark deck in every theme
+PASS v9847: PERMANENT survival gate exists and drives every marquee feature
+PASS v9848 P3: cloudsave carries achievements + display prefs
+PASS v9848 P3: achievements union-merge (monotonic, no whole-save-wins loss)
+PASS v9848 P2: save guard — checksummed last-good backup + boot restore
+PASS v9848 P2 fix: guard tick NEVER backs up a corrupt state (gate-caught defect)
+PASS v9848 P1: gamepad disconnect handler + pad-hold freeze + branded prompt
+PASS v9848 P1: race loop freezes on pad hold (dt=0, the hit-stop path)
+PASS v9848 P2: race snapshot on suspend + interrupted-race restore to staging
+PASS v9848 P5: sfx master unified at 1.00 under the night law (1.28 drift killed)
+PASS v9848 P5: night law scales every master (music/sfx/voice carry nightF)
+PASS v9848 P5: music fatigue — alternate-day chord family, announcer chain untouched
+PASS v9848 P5: crowd bed rebalanced to the unified discipline (0.36, doubled to 0.72 by the v9867 rider (a) staging raise — SUPERSEDED v9875: crowd staged 4.92 by the Cycle 1 living-room mix, see the v9875 block)
+PASS v9848 P8: big text is two-step (xb-big2), console stage gets the title-safe inset
+PASS v9848 P8: tach shift zone is pattern + colour (not colour-only)
+PASS v9848 P7: club ledger ships — earn-once table, stage costs, regPay, 460 math
+PASS v9848 PRIZE COUNTER: glass-case shelves, Keeper, ticket tags 300/40/50, slide redemption
+PASS v9848 PRIZE COUNTER: console/store builds show display-only (no buy doors)
+PASS v9848 MEDIA: lane plates restacked — MPH and name on separate lines, taller plates
+PASS v9848 MEDIA: fit round 13 — heading margin inside the bezel, portrait crumb clear of the pill
+PASS v9848 MEDIA: credits rolls name the FULL cast (Nealon + Zeke join Mia/Dex/Ricky)
+PASS v9848 P4 STORE TRUTH: no earn-only / cannot-be-bought claims left in game copy
+PASS v9848 MERCH RULING: game shows Spool Club merch only — no other-brand names or doors in game surfaces
+PASS v9848: new files busted + shelled (ledger, prizecounter)
+PASS v9848: all Phase-2 files cache-busted
+PASS v9848 ATTRACT repairs: poster frame takes the poster aspect — poster fills its frame
+PASS v9848 ATTRACT repairs: caption drawn ONCE for the dominant card (no crossfade double-print)
+PASS v9848 ATTRACT elevation: announcer come-ons on title + parade beats via the locked voice chain
+PASS v9848 ATTRACT: cache-busted
+PASS v9851+v9859d+v9862: CAST_CROWD carries all SEVEN human cast members at true statures (owner-corrected: Queston 1.88, Nealon 1.83; K 1.52 joins the stands in v9862)
+PASS v9851: KONG is NOT in the crowd in any form (credits/easter-egg only)
+PASS v9851: cast drawn into the race crowd at the fence/stand planes
+PASS v9851+v9862: all seven crowd mattes exist on disk (the shipped -full derivatives)
+PASS v9851: hub crew cards reframed to the founder pattern (thumb + name beside, never over the face)
+PASS v9851: announcer perfect call CLIMBS with the streak (1.00 natural, +0.045/step, cap 1.22; the 23:44 descent is undone — rate-down was a slow-motion effect, owner Dec 19 00:12)
+PASS v9851: cache + changed files busted (fit, voice)
+PASS v9851: THE KEEPER redesigned — hood up, face shadowed, mask across the lower face, gold drawstrings; the gold visor is gone
+PASS v9851: Keeper label + counter copy untouched, prizecounter busted
+PASS v9851 PALETTE LAW: price pills carry dark ink that actually wins (.pc-prize .pc-tag #2a1800 over the span rule)
+PASS v9851 PALETTE LAW: pager is navy/gold both directions (blue-up/pink-down retired), screens busted
+PASS v9851 PALETTE LAW: counter cards lifted off the case (gradient panel + stronger border), CTA takes reserved pink
+PASS v9852->v9862 CROWD: the Keeper is OUT of CAST_CROWD (Prize Counter only; the tier-end egg is retired) and K is the seventh member
+PASS v9852->v9862 CROWD: seeded per-race arrangement (dragState.__races seed via _crowdSeed; the fill rides its own LCG stream)
+PASS v9852+v9862 CROWD: full-body derivatives are what ships — masters never referenced
+PASS v9852+v9862 CROWD: the seven crowd full-body derivatives exist on disk (<=512px webp; the keeper derivative remains for the counter, unused by the stands)
+PASS v9852->v9862 CROWD: figures drawn crown-to-feet at full stature on the stand scale law (dh = st x tier ppm; bust fraction long retired)
+PASS v9852 P2: makeHandshake ships in the node-tested PURE section
+PASS v9852 P2 script: first hello prompts the host (no auto-accept)
+PASS v9852 P2 script: accept issues the lane token + welcome action
+PASS v9852 P2 script: dropped first welcome — same-device re-hello re-sends welcome (wedge fixed)
+PASS v9852 P2 script: different device still rejected pre-ack (no hijack)
+PASS v9852 P2 script: welcomed ack lands and stops the resend loop
+PASS v9852 P2 script: post-ack re-hello with token is a rejoin welcome
+PASS v9852 P2 script: post-ack foreign device + bad token rejected
+PASS v9852 P2 host: welcome resend loop + RESEND WELCOME button + welcomed handler wired
+PASS v9852 P2 controller: persistent device id, welcomed ack, heartbeat re-hello until welcomed
+PASS v9852: phonejoin busted on host page, controller page, and shell (cache token since advanced)
+PASS v9852 KEEPER AT THE COUNTER: full-body keeper derivative referenced in the counter build
+PASS v9852 KEEPER AT THE COUNTER: derivative exists on disk (counter-sized webp)
+PASS v9852 KEEPER AT THE COUNTER: he stands BEHIND the counter — counter front panel layers over the figure (z2 over z1), stage clips the rest
+PASS v9852 KEEPER AT THE COUNTER: KEEPER_SVG kept as the load-failure fallback
+PASS v9902 ANNOUNCER IS KONG: announcer() chips every call with KONG (his voice, his face — the v9852 Keeper chip retired; no surface may hint KONG = the Keeper)
+PASS v9902 ANNOUNCER IS KONG: KONG torso derivative exists on disk
+PASS v9852 KEEPER ANNOUNCER: call text still lands as plain textContent in the pill span (queue/fade comparisons untouched)
+PASS v9853 GRANDSTAND: four seating tiers with depth grades defined (floor/scale ladder)
+PASS v9853->v9862 GRANDSTAND: band pre-rendered as ONE tile (architecture + cast baked into tile A since v9862; the v9853 layer B is deleted) with per-tier seat-back segments
+PASS v9853 CROWD: cast at half their v9852 on-screen height (CAST_H=0.5)
+PASS v9853->v9862 CROWD: spacing law — no member repeats within the previous two placements, in the tile fill and in the reaction slots alike
+PASS v9853->v9862 CROWD: crowns clamped inside the band by construction — the tier ppm is anchored to the crown clamp for the tallest member, so heads can never enter the HUD zone
+PASS v9853->v9862 CROWD: the generic mass is GONE — no vector figure painter survives; the stands are the cast mattes via the graded sprite cache
+PASS v9853 GRANDSTAND: race scene no longer tiles the old dot pattern into the band
+PASS v9854 P2 CLIENT: join page is a full Lane 2 client (club/garage/race/prizes/records + live canvas)
+PASS v9854 P2 CLIENT: four-button deck remains inside the full client race view
+PASS v9854 P2 SAVE: profile is keyed to the persistent spool_p2_device identity, never host save keys
+PASS v9854 P2 SYNC: direct pick + rematch kinds are whitelisted and host-confirmed
+PASS v9854 P2 HOST STATE: full race snapshot carries both racers, distance and rematch flag
+PASS v9854 P2 HOST INPUT: pick applies through anyCar setRival and rematch only arms a request
+PASS v9854: cache + phonejoin cache-busts advanced together
+PASS v9854 P2 PURE: default + normalized profile carries the device identity
+PASS v9854 P2 PURE: visual pick validation accepts roster cars and rejects parked/unknown ids
+PASS v9854 P2 SIM: pick -> shift -> rematch inputs validate in sequence; replayed seq is dropped
+PASS v9854 P2 SIM: race-view interpolation advances both lanes by velocity without mutating the host snapshot
+PASS v9854 P2 SIM: result settles standings once (dedupe by resultId) and records the visual pick
+PASS v9855 RETURN: roster counts — 50 CARS + 42 MONSTERS = 92 active, PARKED holds exactly the 4 stayers (advanced v9899: Orbfang returned)
+PASS v9855 RETURN: all 7 returnees resolve via anyCar (garage/showroom/pick/rival surfaces)
+PASS v9855 RETURN: the 4 stayers resolve nowhere (boat, hovers, Rail Needle stay parked)
+PASS v9855 RETURN: returnee data intact (prices/specs/stories as parked)
+PASS v9855 SCALE: returnee display scale sane under the compressed law (Needle at the 2.30 ceiling)
+PASS v9855 P2 GARAGE: returnees are challenger-eligible on the P2 client, stayers are not
+PASS v9855 NEEDLE FX: needleFX package wired (stage function, rocket route, maglev wheels=none, exhaust profile)
+PASS v9855: cache + cars.js cache-busts advanced together
+PASS v9856 ONE GOLD: the counter runs on the true brand gold #ffd23f only — no second gold anywhere past the Keeper SVG
+PASS v9856 PILLS: price tags are drawn tickets — dark ink #2a1800 printed on #ffd23f, perforation dashed, SPOOL CLUB face
+PASS v9856 TICKETS: the header balance is printed on the big drawn ticket (id pc-bal rides the denomination)
+PASS v9856 TEAR: the redeem beat tears the stub (tear element, perforation stub, tear-off animation, timed removal)
+PASS v9856 COPY: counter body copy brightened off the dim gray-blue (#d9e4f2 shelves/notes, #c3d2e6 header/keeper)
+PASS v9856 COUNTER FRONT: a real surface — lit deck (::before), panel seams (::after), PRIZE COUNTER nameplate; Keeper z-layering untouched
+PASS v9856 CONES: femto draw shared by the lane row and the shutdown row, height from the bible via the car width law
+FAIL v9856 CONES: juice foreground cone got the same fidelity (base plate, collar station) at its capped near-plane height
+PASS v9856 BIBLE: SCALE_BIBLE records the cone (0.71 m, base 0.36) and the ticket (5.08 x 2.54 cm) beside DIMS
+PASS v9856: cache + changed-file busts advanced together (prizecounter, juice, physics; join.html physics follows)
+PASS v9857 FACTOR MODEL: SpoolWheels.factors exists and is the single source for wheel/tire/exhaust intensities
+PASS v9857 EXHAUST: computed from rpm/throttle/launch/top-end — idle < cruise < top-end < launch
+PASS v9857 NITROUS: flame follows bottle FLOW — full bottle burns far harder than a nearly-empty one at identical speed/rpm
+PASS v9857 SMOKE: tire smoke rises with slip x heat x driven load (launch smoke > cruise smoke)
+PASS v9857 SPARK LAW (model): clean shift = 0 sparks, speed+launch alone = 0 sparks
+PASS v9857 SPARK LAW (model): missed shift sparks inside its window, graded by severity, and stops after it
+PASS v9857 SPARK LAW (model): bottoming is a genuine spark cause
+PASS v9857 BEAM: floodlight beam factor grows with airborne smoke (darkness x particulate)
+PASS v9857 EXHAUST WIRING: _flameK reads the factor model — constant cruise lick and rival sine pops retired
+PASS v9857 NITROUS WIRING: player flow = real boostFactor ramp x bottle remaining; rival spray is a burn envelope
+PASS v9857 SEVERITY: doShift grades the miss (0 clean, REDLINE full grind) and feeds wheels + tailpipe sparks
+PASS v9857 SPARK LAW (wheels): routine mid-band RWD sparks deleted; fountain + contact sparks read fx.spark only
+PASS v9857 LAUNCH SMOKE: spawn count/size/alpha computed from factor smoke, both lanes (was fixed puffs)
+PASS v9857 BEAM/CROWD WIRING: floodlight cones + wet sheen read _beamA; crowd phones/sticks ride _excite
+PASS v9857 SPEED LINES: count + alpha scale continuously with speed (were fixed 22 at two alphas)
+PASS v9857 JUICE: staging haze + rubber smoke read env.burnHeat; nitro lines/vignette read env.nosFlow; 150+ streaks scale past 150
+PASS v9857 HAZARD: wastegate blow-off is PSI-scaled; shimmer spawns from racing heat with PSI-carried alpha; embers gated to snap/peak
+PASS v9857 ATTRACT: hero burnout smoke + exhaust read burnout elapsed x machine load (power-to-weight)
+PASS v9857 READOUT: the frame factor surface is exposed for captures/diag (window.__effectsFX)
+PASS v9857 UNTOUCHED: needleFX staging, Maglev exhaust profile, v9856 counter/cones/tickets
+PASS v9857: cache + changed-file busts advanced together (wheels, hazardfx, juice, attract)
+PASS v9858 CONE FACTS (index): two MUTCD night bands at their real stations (.446-.589 + .661-.875 of height), true-cone widths (10.5in foot / 2.2in top)
+PASS v9858 CONE PROFILE (index): curved silhouette from a sampled profile function — fillet flare, convex taper, domed cap — not a straight trapezoid
+PASS v9858 CONE BRAND (index): night-meet rims — cyan down the left silhouette, magenta #ff2ea6 down the right — over the stepped painterly floodlit body
+PASS v9858 CONE DETAILS (index): hollow top opening with lit rim arc, bevelled base plate with neon corner kisses, two-part car-style contact shadow
+FAIL v9858 CONE FACTS (juice): the foreground port carries the same profile, both bands and both rims at its capped 40px
+PASS v9858 CONE (attract): flat triangles RETIRED on both attract surfaces — the shared real-cone draw serves the foreground row and the wall-band pair
+PASS v9858 CONE LAW HELD: height still from the bible via the car width law; SCALE_BIBLE untouched (0.71 / 0.36)
+PASS v9858: cache + changed-file busts advanced together (juice, attract)
+PASS v9859 WORLD BIBLE: SCALE_BIBLE.world carries the researched strip (lane 9.14 / strip 18.29 / walls 0.76+1.07 / tree 1.83 / pole 24.4 / shutdown 619 / quarter 402.34); cone+ticket untouched
+PASS v9859 WORLD BAKE: skyline tiles, string layer, wall tile and asphalt layer baked once per size and blitted per frame
+PASS v9859 SKYLINE DEPTH: far row dimmer at 0.6x parallax behind the baked near row; windows + beacon still twinkle per frame
+PASS v9859 WALL TRUTH: stepped concrete + weather streaks + tire scuffs baked into the wall tile; logo/checker parity kept (segment 0 = logo)
+PASS v9859 ASPHALT TRUTH: aggregate speckle + TWO tire paths per lane groove (dark near path, fainter far path) in the bake
+PASS v9859 FLOODLIGHT -> v9861 FEMTO MAST: stand-plane scale derived from the crowd itself (_ppmS = tier-0 hRef / 1.76 — since v9862 tier-0 hRef IS a 1.76 m cast figure; the v9861 anchor divided the old mass glyph), crossarm at exactly 24.4*_ppmS, tapered 0.55->0.30 shaft, four 0.45x0.55 luminaires; beam in five painterly steps on the untouched _beamA law
+PASS v9859 GANTRY + TOP END: twin-chord truss posts, framed sign with lit-tube neon + amber corner marker lamps (the v9859 screen-space sand tint + catch net was SUPERSEDED by v9867: the trap now renders world-scaled from SCALE_BIBLE.world — see the v9867 SHUTDOWN checks)
+PASS v9859 STAND FASCIA + FENCE: stepped fascia with pinstripe replaces the flat bar; fence rails get posts
+PASS v9859: cache + physics busts advanced together (index, join, shell)
+PASS v9859b FIVE CARDS, BRACKET ORDER: Nealon, Mia, Dex, Ricky, then Queston the final — exactly five hub-cc cards in the list
+PASS v9859b NEALON CARD: his own crew art + his bracket epithet FIRST PASS (pinkslip ROUNDS[0]) + his host colour #9db8c9
+PASS v9859b ONE FORMAT: Queston rides the shared hub-cc box/name (no hub-founder-plate, no founder-only img sizing anywhere in fit)
+PASS v9859b NO KONG CARD: the announcer/Keeper is never a beatable opponent — no KONG name card in the list
+PASS v9859b+c FULL WIDTH PORTRAIT: card list counter-zooms against the hub fit zoom (calc((100vw - 24px)/var(--hubz,1)); fitHub publishes --hubz) and the hub right gutter is retired (pager bottom-docked)
+PASS v9859b PAGER GUARD: on the hub the pager docks as a bottom bar in a reserved 64px band — usable, never over a card; the screen-page pager gutter stands down so the hub centers on the true frame
+PASS v9859b: cache rev letter + fit bust advanced (the card fix reaches installed clients)
+PASS v9859d BIBLE CAST: SCALE_BIBLE.cast carries the owner-corrected statures (Queston 1.88, Nealon 1.83; Mia/Dex/Zeke/Ricky unchanged)
+PASS v9859d KONG IN THE BIBLE: 1.70 m upright + 2.6 m arm span recorded as scale data (v9859e: entry restructured into three forms — see PASS 29)
+PASS v9859d+v9862 CAST_CROWD MIRRORS THE BIBLE for the seven humans (K added at her bible 1.52); KONG is NOT a crowd figure and NOT in the crowd data
+PASS v9859d->v9862 KEEPER UNDISCLOSED + OUT: no keeper entry exists in CAST_CROWD at all — he is at the Prize Counter only, and nothing in the crowd data states any height for him
+PASS v9859d: cache rev letter + physics bust advanced together (rev letter rolls forward with later v9859 items)
+PASS v9859e THREE FORMS: silverback 1.70, human 2.03, mix 1.90 — all recorded with form labels + the 2.6 m span
+PASS v9859e EGG DISCIPLINE: the human-form height leaks NOWHERE in the game surface (2.03 absent from index.html) and no surface links KONG to the Keeper
+PASS v9859e: cache rev e + physics bust advanced together (v9860: cache rolled to v9860, physics bust stands at 9859e — physics.js untouched)
+PASS v9860->v9862 FIGURE PAINTER RETIRED: _fig and its CROWD_* palettes are deleted from the game — the only figures in the stands are the cast mattes
+PASS v9860->v9862 TIER GRADE: cast sprites carry the depth grade (three brightness bands over the v9853 cast grade: filter + source-atop shade + shin fade)
+PASS v9860->v9862 VARIETY: placement, seeded horizontal flips and the three grade bands — the mattes themselves are never redrawn
+PASS v9860->v9862 REAL MATTES: the crowd loads the shipped full-body derivatives for all seven members
+PASS v9860->v9862 THE FILL: cast packed shoulder to shoulder at 0.94-1.16 figure-widths on the tier scale law, aisles kept empty
+PASS v9860->v9862 REACTION GAPS IN THE BAKE: the reaction slots punch real gaps in the tile (same 5.2-parallax phase law), so a jumping fan never doubles a baked figure
+PASS v9860+v9862 REACTION LAYER: cast-fan sprites baked once per seed (_reactFans/_reactCache) and drawn per frame from the crowd section
+PASS v9860 EXCITEMENT WIRING: the fans' motion is the factor itself — react = clamp((_excite-0.30)/0.70), bounce and sway amplitudes proportional to react, still at idle
+PASS v9860 FACTOR READOUT: the frame exports the live crowd reaction (crowdR beside excite) for captures/diag
+PASS v9860+v9862 LAWS HELD: spacing law in fill + slots (no repeat within previous 2), seat-back strips still eat fan shins, KONG is not a crowd figure in any layer
+PASS v9860: cache rev advanced to spoolclub-v9939 (index + sw only; physics bust stands at 9859e)
+PASS v9861 WORLD BIBLE EXTENDED: board zone 0.25 / mast anatomy (0.55 base, 0.30 top, crossarm 1.80x0.25, luminaires 0.45x0.55) / waterbox 4.6 / dial 0.9x0.62 / marker 0.9x0.6 / scoreboard 3.7x2.4 on 1.0 posts; v9859 entries untouched
+PASS v9861 FEMTO WALL: _trackY is a measured 1.01 m at the far-plane ppm (_ppmF = car-law/4.6 x 0.93 x the v9936 Barely-Fit factor), not an H fraction; _barY and the crowd band untouched
+PASS v9861 WALL ZONES: board zone is the top 24.75% of the tile, concrete the lower 75.25% (0.76 of 1.01); neon rides the joint; logo + checker live in the board zone
+PASS v9861 ASPHALT: far groove falloff window tightened (b-11) so the taller wall clips nothing; tire paths unchanged
+PASS v9861 FENCE: 1.1 m of mesh at far-plane scale, posts at 2.7 m, scrolling with the wall parallax (px*11) — no more screen-fixed fence
+PASS v9861 WATER BOX: 4.6 m wet patch world-anchored behind the line in both lanes (wx -5.6..-1.0), static sheen, no time term
+FAIL v9861 MARKER BOARDS: reflective wall boards at 330/660/1000 ft (100.58/201.17/304.8 m), 0.9x0.6 m at far-plane scale
+PASS v9861 DIAL BOARDS: one per lane at far-plane scale; player board reads window.__dial when set, else the car class ET; rival board reads the rival class ET
+PASS v9861 SCOREBOARDS: true far-plane size (3.7x2.4 m on 1.0 m posts) past the gantry, fed by the most recent completed pass per lane (doneET + finish-split trap MPH), held in window.__lastBoards
+PASS v9861: cache rev + physics busts advanced together (spoolclub-v9939; physics 9861 / 9861d in shell; join follows)
+PASS v9862 FAKE AUDIENCE ELIMINATED: no _fig painter, no CROWD_* palettes, no _gradeCol anywhere in the game
+PASS v9862 CAST FILL: the seven mattes are baked into stand tile A at bible statures (clamp-anchored tier ppm), recorded per figure for the scale probe
+PASS v9862 K IN THE STANDS: K (1.52) is the seventh crowd member and her crowd derivative exists
+PASS v9862 KEEPER OUT + KONG OUT: neither appears in the crowd data (Keeper = Prize Counter only; gorilla = credits/dance law)
+PASS v9862 BIBLE: SCALE_BIBLE.cast gains K at 1.52 (5 ft 0 in, flagger note)
+PASS v9862 REACTIONS: cast fans on the unchanged factor wiring (react = clamp((_excite-0.30)/0.70); whole-figure motion only)
+PASS v9862 CONCEPT TRACK: cvCrowdPattern draws the same cast mattes at tile scale — no fake audience survives anywhere
+PASS v9862: cache + busts advanced together (spoolclub-v9939; physics 9862 in index, shell and join)
+PASS v9863 FLAGSHIPS RENAMED: the Monster King is the Kingvolt V4-E, the apex chase car is the Goldchaser V4-E
+PASS v9863 ZERO-RISK DISPLAY NAMES: no manufacturer, model, trim or chassis code survives in any machine name
+PASS v9863 HERITAGE SCRUB: the duel strings carry no chassis code (2027 vs THE LEGEND; the legend holds)
+PASS v9863: cache + changed-file busts advanced together (spoolclub-v9939; cars/attract/physics 9863 in index, shell and join)
+PASS v9864 MODEL LOADS: pure module, no DOM at load (hash/rng/store/failure/trace surfaces present)
+PASS v9864 CLEAN PASS = EXACTLY 0% ENGINE RISK: points at/below the floor (incl. ONE free redline at 34) price to zero
+PASS v9864 ENGINE MODEL: risk scales with abuse and caps at 5% per exposure event (70 pts = cap; 102 pts = three redlines, still cap)
+PASS v9864 CLEAN PASS = EXACTLY 0% TIRE RISK: needs a SMOKED-OUT tire (>=95) AND a violent launch — either alone is zero
+PASS v9864 DAMAGE STATES: PRISTINE < 8 <= SCRAPED < 30 <= BENT (thresholds from the model, not the test)
+PASS v9864 DAMAGE MEMORY: force accumulates across contacts inside the event, the side is remembered, repair clears one car only
+PASS v9864 NEW EVENT RESET: a stored record from a previous day loads as a fresh event (every car pristine)
+PASS v9864 BENT COSTS REAL TIME: profile kd x BENT_KD_MUL on a clone makes the same car strictly slower over the quarter (Supra, sim-verified)
+PASS v9864 HONEST SPLITS SOURCE: simTo at the physical boards (330/660/1000 ft + finish) is strictly monotonic in time AND trap speed
+PASS v9864 TRACE: tracePoints maps [x_m, mph] samples into the viewBox, clamped, empty-safe
+PASS v9864 WIRING: module ships in the page, engine calls cqFail, doShift banks exposure + drift kick, raceLoop judges contact at the bible wall margin (3.42 m)
+PASS v9864 DAMAGE ART: wheels draws _drawDamage from the car own pixels (seeded by car id) on BOTH the parked and rolling paths; failure FX spawn steam (engine) and wheel smoke + flaps (tire)
+PASS v9864 DNF HONESTY: finish() never extrapolates a failed car, never fills its splits, never lets it win, never banks a best ET or a board submit from it
+PASS v9864 SLIP: DNF row replaces the ET, margin goes to dashes, trap MPH prints at EVERY split, the speed trace + the failure note ship
+PASS v9864 VOICE: sfx gains the failure sting + scrape tick; NO new recorded KONG clip is claimed or referenced (the announcer text line carries the call)
+PASS v9864 GARAGE: the card shows SCRAPED/BENT honestly with a free between-events repair; the Pit Crew service straightens too
+PASS v9864 NO BEAMNG ANYTHING: no BeamNG name, asset or content reference anywhere in the shipped code (principles only)
+PASS v9864 FAILURE FX USES ONLY REAL wheels.js APIS: immediate puffs (puff2) + DATA wheel geometry — no imagined spawn()/wheelGeom()/ang (the unit render caught all three; the scene froze on a failure before this check existed)
+PASS v9864 DIAL BOARDS NEVER PRINT NaN: finite guard on the value + machine-record class ET fallback (v9861 fallback read a .et field regular cars do not carry)
+PASS v9865 SOUL MODEL: soul.js loads with K/MOMENT/SPOOL/LEGEND + driverIndex
+PASS v9865 DRIVERS DATA: drivers-data.js is the JSON, content-identical (91 required, version v9863-drivers-1)
+PASS v9865 DRIVER BOOK: Maglev driver reads KONG; Kingvolt = Vince Moretti; Goldchaser = Lena Vost; K and the Keeper hold zero vehicles
+PASS v9865 K STARE: the Staging Stare escalates on real unstaged time (steps at 2.5/6/11 s)
+PASS v9865 K BEATS — REWRITTEN v9872 (owner Dec 20: the seven-pose real-staging beat map): staging = stare, both staged/armed = ready, ambers = wave, green = the throw (550 ms) then flourish (to 2100 ms), foul = thumb, verdict held 3000 ms at done, then idle at her post
+PASS v9865 K VERDICTS — REWRITTEN v9872: the verdict is the race RESULT (the reaction-time tiers belonged to the retired one-matte model): win = flourish, loss = thumb, no result = thumb (she does not flourish a race you did not win)
+PASS v9865 MOMENT CLOCK: locked 4.0 s = 1.2 open + 1.6 hold + 0.8 close + 0.4 quiet; angle 0 outside, 38 in the hold, easing both ways
+PASS v9865 MOMENT HIM: KONG visible only while truly open; the line lives in the hold only; camera in over the open, back by the tree
+PASS v9865 MOMENT SEALED: closed state draws the stock sprite (pixel-identity branch) and the composite only intercepts in the moment phase
+PASS v9865 MOMENT ASSETS: tub + canopy cut from the vehicle's own side art exist and differ from the stock sprite
+PASS v9865 LEGEND GATE: full collection (90, Maglev itself excluded) AND the Final beaten — nothing less opens it
+PASS v9865 SPOOL IDENTITY: boss and owned builds are the same curve — same A0, same profile, parameter for parameter
+PASS v9865 LEGEND BALANCE: flawless Goldchaser wins by a nose, a merely great run loses, the Maglev traps 340+ and launches like it is charging (60 ft a full second back)
+PASS v9865 WIRING: soul + drivers-data ship in the page; K draws at the tree; the moment gates the burnout; both spool call sites live
+FAIL v9865 naming law GAME-WIDE (owner Dec 19 19:12): spoolFullName helper + window export in index.html; >=40 full-name call sites across cards/panels/announcer/quiz/rankings/messages; attract/showroom/prizecounter/cycles present through it; tight contexts stay short (time slip + tach label carry no prefix); data names carry NO prefix (presentation layer only)
+PASS v9865 MAKE+MODEL (owner naming law, Dec 19 19:11): Spool Club is the make — full display names on the garage cards and the duel card; data names and tight HUD/slip contexts keep the short model name
+PASS v9865 WIRING: dossiers carry driver lines (both kinds), the bracket Scout carries the story hook, the Maglev is EARNED ONLY in the class shop
+PASS v9865 RESUME CANOPY FRONT HINGE (owner correction Dec 19 19:24): MAGGEO hinge = the FRONT (nose-side) edge of the footprint (hingeX 0.59683 = prof last x), the shell rotates +ang (tips FORWARD toward the nose), the rear-hinge -ang form is gone
+PASS v9865 RESUME BOARD NaN CLASS (owner defect Dec 19 19:32): every in-race canvas board guards at the draw site — score boards check isFinite on et AND mph, the dial boards keep the v9864 isFinite guard; no board can render NaN
+PASS v9865 RESUME SPOOLFULLNAME HOIST: the helper is defined at IIFE scope entry (before var DAY and before the first render caller), so a no-shim page load cannot throw ReferenceError at init (the v9866 survival deaths / v9867 shim were this defect)
+PASS v9865 RESUME SOUL HELPERS HOISTED: soulDriverFor/soulDriverHTML + SOUL_DRIVERS are defined at IIFE scope entry (before the Phase 3 dossier section that calls them), so opening any dossier renders its DRIVER line instead of throwing ReferenceError (caught live in the resume captures: both dossier opens errored, no driver line)
+PASS v9865 RESUME MODAL DRIVER LINE: openCar (the garage-card modal players actually open) carries soulDriverHTML too — the first build wired only the in-page slot renderers, so the modal showed no driver line (caught live: Addio modal, index probing perfect)
+PASS v9865 RESUME CANOPY ASSETS: tub + canopy cuts rebuilt from the stock sprite at native 1400x264 (hard footprint mask, lossless) and on disk beside the sprite
+PASS v9866 MODEL LOADS: pure factor law, no DOM/WebAudio at load (knock/scrape/hum/rattle/relay/catchNet surfaces present)
+PASS v9866 SILENCE AT ZERO FACTORS: no strike, no contact, no beam, no speed, no change, no trap state — every law returns silence
+PASS v9866 KNOCK LAW: energy and body fall with impact speed — 5 mph ticks (no crackle, high body), 60 mph cracks (crackle on, body loaded down, peak > 0.2)
+PASS v9866 SCRAPE LAW: gain is proportional to contact force and the band climbs with slide speed (brush < press < grind)
+PASS v9866 HUM LAW: level is proportional to the beam factor, capped UNDER the mix at 0.016, on a true 120 Hz mains stack
+PASS v9866 RATTLE LAW: no pressure wave under 40 mph; past it the board shudder grows with the passing speed
+PASS v9866 WIRING: the page ships the model; the knock fires on wall-contact ENTRY priced by road speed; the scrape is driven per frame in contact and zeroed on exit
+PASS v9866 WIRING: marker rattle keys off the player own split crossings; the relay clicks only when a posted ET changes; the hum rides the published beam factor
+PASS v9866 SYNTH + MIX LAW: all five voices exist in sfx, feed ONE track bus into the existing master, and the bus ducks under the announcer (nowPlaying poll) — no audio files anywhere in the pass
+PASS v9866 NO CONSTANT BEDS: the hum and scrape are factor-driven voices with a dead-man switch and idle stop, never free-running loops (no setInterval starts them; humSet/scrapeSet are the only doors)
+PASS v9866 HOTFIX — SUPERSEDED v9872 (owner Dec 20 00:31/01:01: "she just stays on the track behind the cars"): the gear gate is REMOVED — the Dec 19 defect (screen-pinned K riding the camera) is closed by the world anchor itself, not by hiding her; the gate string must not exist anywhere in the page
+PASS v9867 BIBLE: SCALE_BIBLE.world carries the surveyed shutdown (trap 73.15 m, depth 0.45, nets 57.91/65.53 m, net 2.4 m)
+PASS v9867 DUST MODEL: factors() grows dust from the off-line excursion on a dry strip (0.38 weight, 8-60 mph knee); no offLine input, no change
+PASS v9867 DUST FEED: _fxFor reads the v9864 lateral wander as offLine (free lane 1.8 m, full at 4.4 m) and the banked bottoming window
+PASS v9867 DUST EMITTER: the player-FX block serves both cars from the factor (spawn expectation dust x 5.0, contact-patch births, sandy alpha riding the factor)
+PASS v9867 BOTTOMING PRODUCER: the strike is read off the pitch spring against the NO-DIP settle floor (arm +1.2 deg, fire at pv <= -8 deg/s through the floor, k = |pv|/28 clamped, 0.45 s window banked)
+PASS v9867 BOTTOMING COST: stepRacer charges the window (accel x (1 - 0.28k)) — a strike costs real time
+PASS v9867 BOTTOMING SHOW+SOUND: chassis settle in _drawSide, the sfx bottomHit voice on the track bus, the __effectsFX.bot readout
+PASS v9867 UNDERBODY SPARKS: the bottoming cause throws a dedicated underbody fountain in wheels (flat streaks + ground glow at the strike point)
+PASS v9867 SHUTDOWN IS WORLD: the trap renders through _worldX from SCALE_BIBLE.world; the screen vignette (_sdX wash, W-60 net posts) is deleted, not moved
+PASS v9867 SHUTDOWN DETAILS: mouth lip, worked-sand streaks every 6 m, end berm, catch nets at both surveyed stations, label + cones at world stations past the stripe
+PASS v9867 ATTRACT WALL: drawStrip builds the femto wall and the flat band is gone from drawStrip (one #39445c survives, in the dead drawRace path only)
+PASS v9867 ATTRACT CROWD: the 7 cast mattes stand behind the attract wall at true statures (Keeper + gorilla excluded by the cast list), seeded tile, backdrop-parallax scroll
+PASS v9867 RIDER (a) STAGING: engine nominal raised end to end (lvl 0.13+p*0.0016, idle 0.16), beds doubled on the voice bus (staging SUPERSEDED v9875: crowd 4.92 / pits 0.85 — the 2.25x balance retired by the Cycle 1 re-balance), MUSIC_VOL 0.30 — masters and comps untouched
+PASS v9867 RIDER (b) FREEZE FIX: screens content-growth no longer applies per frame (racing gate + 250 ms coalesce); icons walks only changed subtrees (200 ms coalesce); the race vignette gradient is cached; the wheel-less pivot carries rx (the NaN-gradient class)
+PASS v9867 RIDER (c) PORTRAITS: all 7 crew portraits re-cut from the 1600x2848 femto masters (owner-set standards, marketing/4k-native) at the SAME 0.5926 aspect — native >= 900 px wide, no upscale anywhere in the chain
+PASS v9867 K-GATE REGRESSION — SUPERSEDED v9872: the gate this guarded is retired by the owner world-anchor law; the regression now reads the other way — no gear/phase early-return may exist in drawK, and her x must be the world anchor
+PASS v9867 BUSTS: cache spoolclub-v9939; changed files at ?v=9867 (wheels/attract/sfx/voice/music/screens/icons); tracksfx stays 9866 (untouched)
+PASS v9870 CARD CUTS: five chest-up cuts from the 1600x2848 femto masters at exact native dims (aspect 1.30, no upscale; Queston from queston-femto-final.webp)
+PASS v9870 KEEPER CUT: keeper-counter-4k.webp at native 1050x1155 from keeper-femto.webp (was the 151x380 counter derivative, the smallest portrait asset in the game)
+PASS v9870 HUB: Beat the Crew cards load the -card cuts at ?v=9870 and the card box grew to the founder pattern at the new aspect (118x91 desktop)
+PASS v9870 BRACKET: stage portrait loads the card cut; pink + shop sections reclaim the pager gutter (margin-right -62px / -68px) so the frame fills edge to edge
+PASS v9870 PRIZE COUNTER: Keeper stage rebuilt large (320px desktop / 340px phone), counter front low so he TOWERS behind it, plate at z-index 3 above the seam layer at 13px — PRIZE COUNTER whole
+PASS v9870 BUSTS: cache spoolclub-v9939; changed files at ?v=9870 (fit/pinkslip/prizecounter) in index + shell
+PASS v9871 ART: 12 vehicle assets re-generated at exactly 2x native px (K method, design-locked) for maglevneedle/jeskov4e/p1/zr1xv4e
+PASS v9871 INDY APEX REAR: re-rendered LEVEL at 2240x1312 (the old rear art was itself a diagonal action composition — the root cause of the owner tumbling-car screenshot; new frame sits flat on its wheels)
+FAIL v9871 SHOWROOM TRUE STOPS ONLY: no mirrored frames (flip:-1 gone), 4 stops x 90deg, no squash transform
+FAIL v9871 SHOWROOM CONTROLS OFF STAGE: transport row below the stage; no sr-spin/sr-prev/sr-next inside #sr-stage
+PASS v9871 BUSTS: cache spoolclub-v9939; cars/showroom/attract at ?v=9871 in index + shell; upgraded side art at ?v=9871 in cars.js; showroom art URLs at ?v=9871
+PASS v9872 POSE ASSETS: the seven green-flag cutouts ship as alpha webps at the Phase-1-registered crops (built by marketing/.tools/build-k-pose-assets-v9872.py from the proven cutouts, body span normalised to 1024 px)
+PASS v9872 REGISTRATION: K_POSE_REG in the page — every pose span is exactly 1024 (her 1.52 m), feetY-headY == span within rounding, so the renderer scale kh/span makes her body true at every pose with one feet baseline
+PASS v9872 POST IN THE BIBLE: SCALE_BIBLE.world.starterPost === -0.91 (sourced: tree on the line between the lanes, starter one pace up-track) and soul K.POST_X reads the same -0.91; HEIGHT_M stays 1.52
+PASS v9872 WORLD ANCHOR: drawK takes the world ctx, places her at worldX(POST_X), swaps mattes by SOUL.K.pose with HARD cuts (the proven mp4 method — a crossfade double-exposed two registered poses into a ghost in the first v9872 captures and was removed), and writes __kGeom every frame; the old one-matte draw (k-full flagger + canvas checkered overlay) is gone from drawK
+PASS v9872 NO DISAPPEARANCE: no gear/phase early-return anywhere in drawK — she is drawn at her post on every frame the world is drawn (the race leaves her; the camera, not a gate, takes her out of frame)
+PASS v9872 FRONT-TIRE ANCHOR: wheeled cars anchor by the front tire (SpoolWheels.DATA through SPRITE_BOX, screen orientation) via _frontOffPx; _worldX rides _anchorCxAt; player + rival draw centres and the moment camera all read the same anchor; wheel-less machines keep centre anchor (no front tire exists)
+PASS v9872 MEASURED GEOMETRY SURFACE: the drawK call site passes the rendered car geometry (front/rear screen x for both cars, both plane scales) so __kGeom reports car-front-to-line, K-to-line and K-to-car-rear in world metres off the same numbers the frame was drawn with
+PASS v9872 BUSTS: cache spoolclub-v9939; soul + physics at ?v=9872 in index + shell; physics follows in join.html; pose art at ?v=9872
+PASS v9873 SPRITE ALPHA GATE: every showroom sprite is an alpha-carrying WebP (VP8X+alpha or VP8L) -- the flattened-black-matte class cannot ship again
+PASS v9873 NAV LAW: screen-bars are built title-only -- no in-page MENU pill (.screen-back button) is generated anywhere; the chrome BACK + menu page is the single navigation pattern
+PASS v9873 BUSTS: cache spoolclub-v9939; cars/showroom at ?v=9874 in index + shell; showroom art URLs at ?v=9874; repaired side art (r34/m4/p1/maglevneedle) at ?v=9873 in cars.js, scrubbed pair (zr1xv4e/jeskov4e) at ?v=9874
+PASS KZ-1 factor exists, timer-free
+PASS KZ-2 guard order (hard guards first)
+PASS KZ-3 single-source camera mapping
+PASS KZ-4 soul timing constants locked
+PASS KZ-5 probe verdict
+PASS KZ-6 probe verdict
+PASS KZ-7 probe verdict
+PASS KZ-8 probe verdict
+PASS KZ-9 probe verdict
+PASS KZ-10a probe verdict
+PASS KZ-10b probe verdict
+PASS KZ-11 probe verdict
+PASS KZ-12 probe verdict
+PASS logo asset decodes exactly 2944x1520
+PASS logo brand twin byte-identical
+PASS logo.js RATIO is 1520/2944, stale ratio gone
+FAIL all 14 PWA icons byte-equal staged femto set
+PASS sw CACHE v9874 + logo in precache SHELL
+PASS scrubbed art dims preserved
+PASS scrub before/after proof crops exist
+PASS v9875 MIX: crowd bed staged 4.92 (file -34.83 LUFS -> ~-21.0 LUFS at its node, mid-band)
+PASS v9875 MIX: pits bed staged 0.85 (+8.5 dB; file TP -9.83 caps the clean lift — crowd-forward re-balance, residual named in the build report)
+PASS v9875 MIX: beds route through the presence bus (lowshelf 180 Hz + peaking 2.8 kHz -> master), announcer path untouched
+PASS v9875 MIX: presence compensation is factor-driven — 0.55 x the night attenuation in dB, flat by day, driven off spool-night
+PASS v9875 MIX: ducking law preserved — beds scale x0.45 under a line (incl. beds born under a line), announcer master still 0.92 x nightF
+PASS v9875 MIX: bedState probe exported on __spoolVoice (staged + live node gains + presence)
+PASS v9875 MIX: runtime probe verdicts all PASS (staging, ducking x0.45 + restore, night presence, master law)
+PASS v9876 WAVE1 ART: all 148 batch-2 front+side views placed at exact staged px (2x originals)
+PASS v9876 WAVE1 BUSTS: every wave-1 side car carries sideArt ?v=9876 in cars.js
+PASS v9876 BUSTS (v9911 updated): cache spoolclub-v9939; cars/showroom busted in index + shell; showroom frames are SIDE URLs only (item 11 — front/rear frame URLs retired with the v9903 side-only showroom)
+PASS v9877 WAVE2 ART: all 72 batch-2 rear+hero files placed at exact staged px (rears 2x originals; heroes 2200x1046)
+PASS v9877 BUSTS (v9911 updated): attract heroes at ?v=9877 except the FWD hatch CUTOUT at ?v=9911 (item 7a); roll frames re-baked + busted at ?v=9911 (item 6)
+PASS v9911 SIDE-ONLY: attract loads NO front/rear art (item 11 — rear-chase source retired, files banked)
+PASS v9911 SIDE-ONLY: showroom references NO front/rear art (side-only since v9903; item 11 whole-build law); side stamp at ?v=9911
+PASS v9877 BUSTS (v9911 updated): cache spoolclub-v9939; attract/showroom busted in index + shell; race loads NO rear art (item 11 side-only — cvRearSrc retired)
+PASS v9877 PROBE: roadster2 wheel reference re-baselined to the frozen diag copy — sprite_sharp pinned at the wave-1-measured [7.89, 6.62]
+PASS v9878 ENV ART: all 10 regenerated environment stills placed at exact staged px (beats 2560x1440; backdrops/finale 2848x1600 / 1600x2848; poster 1920x2400; gallery scenes 2x, shortfalls closed)
+PASS v9878 ENV BUSTS: backdrop stamps at ?v=9878 in index/arcade-pack/attract/showroom; no changed env path left at ?v=6957 or ?v=9844
+FAIL v9878 RENAME: showroom heading reads THE SHOWROOM; no player-visible string in showroom.js puts 360 next to Showroom (labels renamed; angle-scale readout + internal ids are not name claims)
+PASS v9878 RENAME: no other player surface carries the 360 Showroom label (index/attract/arcade-pack/watch/join)
+PASS v9878 BUSTS: cache spoolclub-v9939; attract/showroom/arcade-pack at ?v=9878 in index + shell
+PASS v9879 PAGER: pages are packed from content blocks (FLOW_IDS + collect + overlap merge + glue), the blind height-slice formula is gone
+PASS v9879 PAGER: secs size to content (min-height:0), the frame-fill reclaim stands down (!important margin-right:0), and a >641px pg-on gutter is reserved so the pager never covers content
+PASS v9879 PAGER: probe surface exposed (window.__spoolPages.plan) for the seam-law gate
+PASS v9879 PAGER DOCK: on the hub screen at phone widths the page window and hub panel end 64px early (pager docks across the bottom), and fitHub never clears a fitted zoom on a hidden zero-height measure
+PASS v9879 NAV LAW: MENU renders on the hub only — nav.js sync() hides #nav-home on every sub-page (BACK only; the menu is a page reached by backing out)
+PASS v9879 HUB FILL: crew cards carry bible signature machine + physics ET + rivalry record + affordability-law RACE button (fillHubCards in fit.js)
+PASS v9879 AFFORDABILITY (garage): purchase buttons are loud pink while affordable, muted grey while disabled — CSS keys color to the disabled attribute the generators already set
+PASS v9879 HUD FIT LAW: #drag-gap carries no ellipsis clip; fitGap + __fitDragGap ship; the clipped copy is shortened honestly ("on your best", "tree decided it"); the compact short-landscape dash sizes to content (fit-css-15, max 94vw)
+PASS v9879 EXHIBIT: Mechanical Truth before-exhibit filed (owner phone screenshot Dec 20 06:21, md5-identical to source)
+PASS v9879 BUSTS: cache spoolclub-v9939; fit/nav/screens at ?v=9879 in index + shell
+PASS v9880: join.html loads the same cars build
+PASS v9880: KZOOM V2 runs a 2 s push
+PASS v9880: zMax fractions deepened (tall 0.36 / landscape 0.52)
+PASS v9880: zMax clamp widened to [2.6, 4.8]
+PASS v9880: the push eases out to full depth and holds the asymptote until the green cut (the dwell beat)
+PASS v9880: pre-stage moment publishes its state
+PASS v9880: pre-stage push is a gentle 1.38x lean-in
+PASS v9880: pre-stage engages only on the stare-3 line
+PASS v9880: stale-HUD reset exists
+PASS v9880: idle frames hold the dash at staging values
+PASS v9880: clearRaceState resets the dash with the state
+PASS v9880: roster num field on all 96 cars
+PASS v9880: roster numbers match ROSTER-NUMBERS.md (endpoints, mid, parked kin)
+PASS v9880: showroom name carries the number via the shared helper
+PASS v9880: K-ship probe record exists
+PASS v9880 probe: PRE-1 line appears and the push-in engages
+PASS v9880 probe: PRE-2 ease-back when the player acts
+PASS v9880 probe: HUD-1 natural return lands on staging values
+PASS v9880 probe: HUD-2 corrupt dash heals at idle within a frame or two
+FAIL v9880 probe: TREE-2 bulb sequence follows the staging state
+PASS v9880 probe: TREE-3 foul lights the red bulb (and only red)
+PASS v9880 probe: NUM-1 garage + showroom cards carry the roster numbers
+PASS v9880 probe: PORTRAIT push starts at first amber
+PASS v9880 probe: PORTRAIT dwell at full push before green
+PASS v9880 probe: PORTRAIT hard cut at green
+PASS v9880 probe: PORTRAIT KZ-6 front tires on the line at green
+PASS v9880 probe: PORTRAIT tree at bible scale
+PASS v9880 probe: PORTRAIT K at bible scale vs tree
+PASS v9880 probe: PORTRAIT K unmissable at full push
+PASS v9880 probe: LANDSCAPE tree at bible scale
+PASS v9880 probe: LANDSCAPE K at bible scale vs tree
+PASS v9880 probe: TV tree at bible scale
+PASS v9880 probe: TV K at bible scale vs tree
+PASS v9881: every-object geometry recorder published
+PASS v9881: trap reads the bible shutdown key (the shutdownLen NaN is dead)
+PASS v9881: catch-net frame depth reads the bible netW
+PASS v9881: dial-board top is bible dialPost + board height
+PASS v9881: fence reads the bible (fenceH/fencePost)
+PASS v9881: floodlight fall lands on the asphalt, riding _beamA
+PASS v9881: scoreboard digits carry the LED bloom (light carries)
+PASS v9881: dial board carries the floodlight sheen
+PASS v9881: bible carries fence/dialPost/netW entries
+PASS v9881: bible has no shutdownLen key (root-cause guard)
+PASS v9881: object probe record exists
+PASS v9881 probe: OBJ-PORTRAIT wall band = bible 1.01 m
+PASS v9881 probe: OBJ-PORTRAIT mast crossarm at 24.4 m, fixture top 25.08 m
+PASS v9881 probe: OBJ-PORTRAIT cone at bible 0.71 m
+PASS v9881 probe: OBJ-PORTRAIT marker + dial boards at bible size
+PASS v9881 probe: OBJ-PORTRAIT scoreboard at bible size on bible post
+PASS v9881 probe: OBJ-PORTRAIT trap math live (mouth/end/nets finite from bible)
+PASS v9881 probe: OBJ-PORTRAIT stand tier rises recorded (bible riser deviation named in report)
+PASS v9881 probe: OBJ bible root cause: no shutdownLen key exists (the dead trap reader)
+PASS v9881 probe: OBJ bible carries the v9881 entries (fence/dialPost/netW, UNSOURCED-flagged)
+PASS v9881 probe: OBJ-PORTRAIT race completes (finish frame for the boards)
+PASS v9881 probe: OBJ-LANDSCAPE wall band = bible 1.01 m
+PASS v9881 probe: OBJ-LANDSCAPE mast crossarm at 24.4 m, fixture top 25.08 m
+PASS v9881 probe: OBJ-LANDSCAPE cone at bible 0.71 m
+PASS v9881 probe: OBJ-TV wall band = bible 1.01 m
+PASS v9881 probe: OBJ-TV mast crossarm at 24.4 m, fixture top 25.08 m
+PASS v9881 probe: OBJ-TV cone at bible 0.71 m
+FAIL v9881 probe: OBJ-TV trap scenery renders (sand in frame, placement-shortened rig)
+PASS v9881 probe: OBJ-TV trap nets + end wall positioned by live math (bible addresses)
+PASS v9882 family map covers the roster (96 classified)
+PASS v9882 stage thresholds WM_T=[8,24,64]
+PASS v9882 stage law carries hysteresis (x0.82 fall)
+PASS v9882 rotation integrates omega*dt
+PASS v9882 driven wheels turn at v*(1+slip)
+PASS v9882 launch burst rides the sim launch envelope + throttle
+PASS v9882 stage 3 smears the spoke band only (0.33R-0.87R)
+PASS v9882 rotated stages composite over the static base ring (bodywork never rotates)
+PASS v9882 crop recenters on the tire ring (annulus centroid)
+PASS v9882 telemetry publishes window.__wheelMotion
+PASS v9882 vortex veil retired (no burial strings remain)
+PASS v9882 factor smoke draws puffs at the contact patch, never the face
+PASS v9882 parked law intact (staging ships the sprite alone)
+PASS v9882 maglev carries no wheel geometry
+PASS v9882 exports FAMILY + stage law for probes
+PASS v9882 wheel probe record exists
+FAIL v9882 probe: PARKED: staging ships the untouched sprite (no discs at standstill)
+PASS v9882 probe: LOW ~5 MPH: non-driven wheel turns at road speed (omega = v/r, stage 0, spokes read)
+PASS v9882 probe: LAUNCH: driven wheel surface speed beats road speed by the slip gap
+PASS v9882 probe: MID: 30-55 rad/s reads stage 2 (44-degree arc)
+PASS v9882 probe: HIGH: >85 rad/s reads stage 3 (band smear, hub + lip kept)
+PASS v9882 probe: DRAG-RAIL: nitroqueen turns all three wheels (slick, runner, wheelie bar)
+PASS v9882 probe: FAMILIES: all 96 roster cars classified
+PASS v9882 probe: MAGLEV: no wheels, no discs, untouched by the pass (sentinel telemetry never replaced; supra control publishes 2 discs)
+PASS v9882 probe: LOW ~5 MPH CALM CRAWL (unit): fed a hooked state, the driven wheel turns at road speed (vs = v), stage <=1 — the ghost-disc defect is dead
+PASS v9883 gate: enter click can no longer dismiss its own gate (intro-UI clicks return early)
+PASS v9883 gate chip: element ships with the skip label
+PASS v9883 gate chip: visible exactly under .playing / .poster-on, never intercepts taps
+PASS v9883 gate chip: poster beat renames it to the continue verb
+PASS v9883 RACE door: aims at the STAGE IT control, deck top only as fallback
+PASS v9883 RACE door: settle loop carries the corrective flip for the TV span straddle
+PASS v9883 tutorial: final Race! button lands on STAGE IT (same settle loop)
+PASS v9883 busts: fit + polish at 9883 in index + shell, CACHE spoolclub-v9939
+PASS v9883 funnel probe record exists
+PASS v9883 probe: GATE CHIP: visible while the film plays, reads TAP TO SKIP
+PASS v9883 probe: POSTER CHIP: beat renames the chip to TAP TO CONTINUE, still visible
+PASS v9883 probe: RACE DOOR: lands with STAGE IT in view, zero DOWN flips
+PASS v9883 probe: TUTORIAL: final button reads Race! and lands on STAGE IT
+PASS v9883 probe: GUIDED PATH: 5 taps from PRESS START to first control (burnout live)
+PASS v9883 probe: COLD ENTRY LANDSCAPE: chip visible + RACE door lands on STAGE IT
+PASS v9883 probe: COLD ENTRY TV: chip visible + RACE door lands on STAGE IT
+PASS v9884 body: compliance table ships (14 classes)
+PASS v9884 body: pure model + integrator + parked reset ship
+PASS v9884 body: telemetry publishes __bodyState + __bodyByKey
+PASS v9884 body: exports for probes
+PASS v9884 body: maglev returns exact zeros (levitation law)
+PASS v9884 body: canned v9741 envelopes superseded (no _dive integrator state remains)
+PASS v9884 sim: realized accel captured in stepRacer (rc.a)
+PASS v9884 sim: shutdown coast steps a finished car to a stop
+PASS v9884 sim: measured shift drop from gear ceilings (tach law)
+PASS v9884 owner gate: done-phase coast loop keeps the finish scene honest
+PASS v9884 owner gate: coast loop is identity-guarded + only steps finished/failed racers
+PASS v9884 owner gate: REDUCED is the in-game a11y choice only (no OS media-query default)
+FAIL v9884 owner gate: tree housing catches the floodlights (halo + rim + glass lenses)
+PASS v9884 audit 3: rival call banner dropped below the lane plates (+122px)
+PASS v9884 audit 4: SHIFT! cue centered over the tach
+PASS v9884 busts: wheels at 9884 in index + shell, CACHE spoolclub-v9939
+PASS v9884 body probe record exists
+PASS v9884 probe: STAGING REST: at the tree the body reads exact rest (pitch 0, squat 0, shake 0 — parked reset)
+FAIL v9884 probe: SQUAT SCALES WITH POWER: Top Fuel launch pitch >= 2.2 deg (inner layer) and >= 2.5x the mild sedan
+FAIL v9884 probe: TIRE SHAKE: amplitude opens in the slip band under power (slip>=0.2 sample with shakeAmp>0.25)
+PASS v9884 probe: K PUSH (portrait, normal flow): z peaks >= 2.6 with a dwell at depth
+PASS v9884 probe: SHIFT LURCH: pitch dips follow gear changes (>=2 shifts with a >=0.25 deg dip inside 0.45 s)
+PASS v9884 probe: SHUTDOWN: post-stripe coast is real (accel < -1.5 at speed), the nose dives (>=0.3 deg), speed bleeds
+PASS v9884 probe: TREE GEOMETRY at staging (housing >= 70 px tall on the portrait stage, bulbs state live)
+PASS v9884 probe: K PUSH UNDER OS REDUCE-MOTION: the push still renders (the game a11y toggle is the only veto now)
+PASS v9884 probe: LANDSCAPE: launch squat present (peak pitch >= 2.2 deg)
+PASS v9884 probe: TV: launch squat present (peak pitch >= 2.2 deg)
+PASS v9884 probe: UNIT compliance table covers all 14 physics classes
+PASS v9884 probe: UNIT squat scaling: full-transfer fuel car sus >= 3x mild sedan sus
+PASS v9884 probe: UNIT wheelie extra: at equal transfer, wheelie 1.8 lifts >= 1.4x wheelie 0.4
+PASS v9884 probe: UNIT shake law: zero slip = exactly 0; band slip opens it; full spin closes it
+PASS v9884 probe: UNIT lurch law: no drop = no lurch; a 0.85 drop lurches >= 2.2 deg
+PASS v9884 probe: UNIT dive law: decel -6 m/s^2 dives <= -2.5 deg; accel never dives
+PASS v9884 probe: UNIT MAGLEV: bodyFactors returns exact zeros under full inputs
+PASS v9884 probe: MAGLEV DRAW: at 120 mph the Maglev publishes zero body motion (levitation law)
+PASS v9884 probe: UNIT LAUNCH BUILD-UP: fed a launch state for 40 frames, the body winds up (pitch > 1.0 deg, squat > 2 px)
+PASS v9884 probe: UNIT STAGING RESET: a parked draw after motion reads exact rest
+PASS v9884 hold probe record exists
+PASS v9884 probe: VERDICT HOLD wheels stop with the car
+PASS v9884 zoom probe record exists
+PASS v9884 probe: PRE-STAGE LEAN-IN renders at phone size
+PASS v9884 probe: REDUCED-MOTION GATE mechanism proven (emulated reduce suppresses the push on the pre-fix default)
+PASS v9885 shutter: one 1/48 s exposure sizes every stage arc
+PASS v9885->v9887 lineage: band arc + full-circle average both retired, the ghost builder owns the stages
+PASS v9887 stages: ghost builds consume the shutter arcs (3 echoes/0.45, 5/0.50, 9/0.50)
+PASS v9887 ghost composite: echoes over the crisp wheel inside the spoke band only
+PASS v9885 containment: mask ends the disc at 0.92R inside the sidewall
+PASS v9885 center proof: self-overlap proof with a >20% margin gate
+PASS v9885 center proof: refine bounded to the coarse cell, offset clamped to 0.20R
+PASS v9885 exports: shutter law published for probes
+PASS v9885 streaks: computed from actual velocity on the patch-plane rate
+PASS v9885 busts: wheels at 9885 in index + shell, CACHE spoolclub-v9939
+PASS v9885 fidelity probe record exists
+PASS v9885 probe: FIDELITY: dark wheel (nightforge) keeps spoke structure at top end
+PASS v9885 probe: FIDELITY: light wheel (supra) keeps spoke structure at top end
+PASS v9885 probe: FIDELITY: no blur outside the tire silhouette at speed
+PASS v9885 probe: FIDELITY: ring does not translate under a half turn
+PASS v9885 probe: STREAKS: telemetry zero at rest
+PASS v9885 probe: STREAKS: length follows v x 13 / 48 at speed
+PASS v9885 probe: STREAKS: alpha earned by speed
+PASS v9886 gap rule: reaction decides = same direction as result AND |R/T gap| > |ET gap|, from tracked totals only
+PASS v9886 guards: no clause on a DNF, an unfinished car, an unlaunched player or a reaction-less rival
+PASS v9886 wording: symmetric, plain, drag-true — won it / lost it on the light, both R/Ts named
+PASS v9886 verdict lines carry the clause (win after the margin sentence, loss before Run it back) — v9888: the mechanical clause rides in the same slot, after the light clause
+PASS v9886 verdict frame: dash finish line shows BOTH reaction times (tree-decided note preserved)
+PASS v9886 verdict frame: message footer shows BOTH reaction times
+PASS v9886 good-parts lock: the slip is untouched — its R/T row still reads the same two tracked times
+PASS v9886 busts: CACHE spoolclub-v9939 (index.html is the only changed surface; no file busts move)
+PASS v9886 verdict probe record exists
+PASS v9886 probe: CASE A: quicker ET, lost on the light — verdict names the reaction gap
+PASS v9886 probe: CASE B: equal-ish ETs, reaction gap exceeds ET gap — verdict names it
+PASS v9886 probe: CASE C: player wins on the light with the slower ET — verdict says so
+PASS v9886 probe: CONTROL: ET decides (reaction gap smaller) — no light clause, verdict unchanged in kind
+PASS v9886 probe: FRAME: both reaction times on the dash finish line in every case
+PASS v9887 ghost builder: discrete echoes replace every running-average stage build
+PASS v9887 echoes: copies of the car's own wheel spread across the shutter arc, endpoints included
+PASS v9887 telemetry: the disc's drawn center offset is published per wheel (dx/dy)
+PASS v9887 good-parts lock: shutter law, arcs and 0.92R containment unchanged
+PASS v9887 busts: wheels at 9887 in index + shell, CACHE spoolclub-v9939
+PASS v9887 fidelity probe record exists
+PASS v9887 probe: FIDELITY: dark wheel (nightforge) keeps spoke structure at top end
+PASS v9887 probe: FIDELITY: light wheel (supra) keeps spoke structure at top end
+PASS v9887 probe: FIDELITY: no blur outside the tire silhouette at speed
+PASS v9887 probe: SPOKE-HARMONIC RETENTION (anti-swirl): dark wheel (nightforge) stage-3 frame keeps its own spoke harmonic
+PASS v9887 probe: SPOKE-HARMONIC RETENTION (anti-swirl): light wheel (supra) stage-3 frame keeps its own spoke harmonic
+FAIL v9887 probe: SPOKE-HARMONIC RETENTION (anti-swirl): every audit car incl. m5g90 keeps its spoke harmonic at stage 3
+PASS v9887 probe: FIDELITY: ring does not translate under a half turn
+PASS v9887 probe: STREAKS: telemetry zero at rest
+PASS v9887 probe: STREAKS: length follows v x 13 / 48 at speed
+PASS v9887 probe: STREAKS: alpha earned by speed
+PASS v9888 physics: the drivetrain state ships (driveNew/driveStep/shakeBand exported; accelAt publishes its tire state)
+PASS v9888 state law: three speeds from one step — engine follows the wheel when locked, runs ahead toward the launch hold while slipping
+PASS v9888 bog law: a state with entry/exit — launch flag or post-shift tach below the floor with grip and demand; hysteresis exit; direct-drive cannot bog
+PASS v9888 limiter law: kiss counted at the band top; sustained only in the last gear at the cap, reading bounces with the car character — integration never sees it
+PASS v9888 shake: the band law is single-sourced in physics and bodyFactors reads it when physics is present
+PASS v9888 wiring: stepRacer steps the state off the step's own numbers (the accelAt state object, its tire, its pre-factor accel)
+PASS v9888 single-speed guard: drvInit survives gearBandsFor null (topfuel/rocket/train are single-speed — bands are null by design) via the ceilings fallback, and a state-init failure retires the layer instead of killing the race (found live: nitroqueen froze at the line at simT 0.1235 before this guard)
+PASS v9888 shadow: the counterfactual twin removes ONLY qualified factors (pen of a qualified grade, the launch term of a bogged launch) and never takes the shift velocity step
+PASS v9888 events: producers open qualified events — bogged launch (drag), SHORT (bog/pen), REDLINE (limiter/pen); any shift closes the open event first
+PASS v9888 verdict: mechanical naming is loser-relative, shadow-priced, dominance-gated, and silent when the light decided
+PASS v9888 readers: factors, body and the drawn car read the state's tire while racing (staging/done keep the legacy read)
+PASS v9888 shift quality: measured facts exposed (grade, needle, the live window, miss distance) and the state published on the probe surface
+PASS v9888 busts: cache spoolclub-v9939; physics + wheels at 9888 in index, shell and join
+PASS v9888 unit: a floor (SHORT) shift landing puts the state in bog; a zone landing never does
+PASS v9888 unit: Maglev state is exact zeros under hostile inputs (no drivetrain, no theatre)
+PASS v9888 unit: EV state is direct drive (clutch locked from birth, no bog possible)
+PASS v9888 unit: sustained limiter at the cap — state on, reading bounces inside its depth, speed untouched
+PASS v9888 unit: shake band points hold (0 at slip 0.05, in-band at 0.45, 0 at 1.30)
+PASS v9888 drivetrain probe record exists
+PASS v9888 probe: CLUTCH: launch slip is real at the hit and converges as the clutch locks
+PASS v9888 probe: THREE SPEEDS: engine >= wheel >= road at every sampled step of the launch
+PASS v9888 probe: SHAKE AGREEMENT: body shake reads the state slip (same tire, same band)
+PASS v9888 probe: BOG: a short shift puts the state in bog (shift source) with measured bog time
+PASS v9888 probe: LIMITER: held gears produce redline events with positive measured deficit and a faster shadow
+PASS v9888 probe: MECHANICAL VERDICT: a deciding bog is named with the shadow-measured cost
+PASS v9888 probe: MECHANICAL VERDICT: no margin is ever named that the shadow record does not support
+PASS v9888 probe: MAGLEV: drivetrain state is exact zeros in the shipped physics
+PASS v9889 physics: the signature state ships (sigNew/sigStep exported beside driveNew/driveStep)
+PASS v9889 taxonomy: one classification — machineProfile’s own regex tests (turbo / supercharg|blower / electric|motor|thruster), precedence maglev > thruster > turbo > blower > ev > none
+PASS v9889 turbo law: boost chases a rev-gated target with spool lag (0.45 up / 0.18 down); flutter is turbo-only, boost-gated, on a measured shift or lift; surge is the stable-ceiling gap at low shaft speed
+PASS v9889 blower law: boost is a direct function of RPM (tau 0.03, no lag term to share with the turbo) and flutter/surge are zeroed in its branch
+PASS v9889 nitrous law: armed -> purging -> purged -> hit -> spent in the state; the hit reads boostFactor flow off the racer’s own window (_sigFlow89), the burst duration is the tune-priced window (nt already in boostTill)
+PASS v9889 burst law: burstActive is the boost WINDOW (a mistimed thruster fire sets boostF=1.0 — the shot still happened and the state spends it); clean/mistimed are state facts set by the fire handlers (player + P2 guest)
+PASS v9889 flame law: header flames exist ONLY on the fuel class and ONLY at the launch hit, a limiter bounce (pulsed by rpmLim), or the post-stripe overrun
+PASS v9889 chute law: carriers by in-game trap class (>=150 one canopy, >=200 two, diameter by class; hover/boat/train never), sequence pilot -> blossom -> full -> slack stepped from the coast state
+PASS v9889 chute drag: an open canopy is real drag in the coast decel (-9 m/s^2 at deployment speed, fading as the car slows)
+PASS v9889 roll law: the Orbital’s roll is state-integrated from the burst (dur = the burst window; the v187 ease profile is state-owned); a mistimed burst latches roll.done with progress zero
+PASS v9889 roll render: both draw sites read the state’s progress (cvRollStart clock remains only as the fail-safe if the layer retired)
+PASS v9889 wiring: stepRacer steps signatures in the racing branch (off the drv state’s rpm/limiter/shift facts) and in the coast branch (lifted inputs); staging steps on oscLoop with the purge on the tree1 beat; racers adopt the staging bottle at launch; sigInit failure retires the layer, never the race
+PASS v9889 readers: flame + flutter testify at the exhaust tip through _flameK; chutes render behind the car at its own display scale; purge vapour renders only while the state says purging; probe surface carries pSig/rSig/sSigY/sSigR
+PASS v9889 busts: cache spoolclub-v9939; physics at 9889 in index, shell and join (wheels.js untouched at 9888)
+PASS v9889 unit: fleet census by the one taxonomy (turbo fleet, one thruster, one maglev, four no-boost machines, ZERO blowers — reported, not manufactured)
+PASS v9889 unit: turbo lag vs blower instant — at 0.15 s the blower is built and the turbo is not (the families share no effect)
+PASS v9889 unit: flutter never fires under steady demand and fires on the lift (negative + positive controls)
+PASS v9889 unit: the roll completes exactly one turn on a clean burst and never starts on a mistimed one
+PASS v9889 unit: chute class table on real cars (nitroqueen two 3.0 m canopies at a ~298 trap; supra carries none; roadster2 none despite a 184 trap — it flies)
+PASS v9889 unit: Maglev signature state is exact zeros under hostile inputs
+PASS v9889 signature probe record exists
+PASS v9889 probe: TURBO: boost spools with lag (low at 0.15 s, built by 1.5 s)
+PASS v9889 probe: FLUTTER: fires on lift-off and on a high-boost shift — and never under steady demand
+PASS v9889 probe: SURGE: present at low tach under load, gone at revs
+PASS v9889 probe: BLOWER: instant boost tied to RPM, no lag shared with the turbo, no flutter in its vocabulary
+PASS v9889 probe: EV LAW: thruster car carries no boost/flame/flutter theatre and no chutes (it flies)
+PASS v9889 probe: PLASMA: no boost state at all (fam none) — signatures produce nothing the state does not contain
+PASS v9889 probe: NITROUS STATE: armed -> purging -> purged -> hit -> spent, and never purging without the purge event
+PASS v9889 probe: HEADER FLAMES: fuel car flames at the launch hit, the limiter and the overrun — and is dark in cruise; a non-fuel car NEVER flames
+PASS v9889 probe: CHUTES: sequence packed -> pilot -> blossom -> full -> slack with open reaching 1; non-carrier stays packed forever
+PASS v9889 probe: BARREL ROLL (unit): clean burst completes exactly one turn (angle 2pi, lift peaking mid-roll); mistimed burst and no burst both produce NO roll
+PASS v9889 probe: MAGLEV: signature state is exact zeros under hostile inputs
+PASS v9889 probe: PURGE LIVE: the bottle purges at the tree and is purged before launch
+PASS v9889 probe: TURBO LIVE: in a real run the boost is still building at the hit and is built a second later (lag, live)
+PASS v9889 probe: CHUTE LIVE: nitroqueen deploys pilot -> blossom -> full in the coast and the car stops
+PASS v9889 probe: FLAME LIVE: the fuel car flames at the launch hit in a real run
+PASS v9889 probe: FLUTTER LIVE: the stripe lift flutters the turbo state (nitroqueen is twin-turbo)
+PASS v9889 probe: BARREL ROLL LIVE: a clean in-window fire rolls the Orbital — progress completes, lift peaks mid-roll
+PASS v9889 probe: BARREL ROLL LIVE (negative): a mistimed burst fires (state goes firing -> spent) and produces NO roll — progress never leaves zero
+PASS v9899 ORBFANG: record lives in MONSTERS as Orbfang — sphere class, sway gone, stream kept, side art at ?v=9899
+PASS v9899 ORBFANG: card is the measured truth (2.55 / 9.09 @ 185 / 330) and the sim reproduces it
+PASS v9899 ORBFANG: PARKED holds exactly the 4 stayers and no wavefang record
+PASS v9899 ORBFANG PHYSICS: sphere class + MTUNE ship
+PASS v9899 ORBFANG WHEELS (seating VINDICATED at v9933 — owner defect report Dec 24 18:02 MST "Orbfang needs work, especially on rear wheel" led to full re-measurement: the v9899 centres sit 0.008R rear / 0.016R front from the art's measured hub centroids (523,540) / (1927,585) source px, so the DATA was never the defect — the v9885 centre proof was dragging both pivots to its +-0.20R clamp on this swirl-tread art; the fix is the WM_PROOF_OVR override pinned in the v9933 block, NOT a DATA move. The v9927 sweep's ring-fit T for this car is a phantom: a sphere's latitude rings project off-centre): sphere family registered, exhaust at the stack-bank centroid
+PASS v9899 ORBFANG DRIVER: Rae Wake Callister assigned before ship; book counts 92/72/92, parked 4
+PASS v9899 ORBFANG SURFACES: sphere registered in garage bay names/order, class meta and shop shelves (a new cls must name its bay or the garage render throws)
+PASS v9899 BUSTS: cache spoolclub-v9939; cars/physics/wheels/drivers-data at ?v=9899 in index + shell
+PASS v9900 INTRO: wired intro.mp4 is the load-gated 1080p ship encode (3,115,817 B — re-encoded in the Dec 22 staged build, pin updated at the v9903 ship Dec 23)
+PASS v9900 INTRO: 960x540 presentation cap lifted — the treated film fills its frame at >=900px, hero-poster backing kept
+PASS v9900 INTRO: play gate untouched (Dec 8 ruling — app open only, never on in-app reloads)
+PASS v9900 BUSTS: cache spoolclub-v9939; intro.mp4 rides the SW network-first list (no ?v pin, no precache)
+PASS v9901 NAME LAW: King's Keys achievement names the Spool car — desc "Own the Goldchaser V4-E"
+PASS v9901 NAME LAW: the phrase "Jesko Absolut" survives in NO shipped root file (visible string purged; internal ids untouched)
+PASS v9901 BUSTS: cache spoolclub-v9939; xbox.js at ?v=9901 in index + shell
+PASS v9902 CRUISE FLOOR: a lugging cruise (rpm 0, throttle .05, 100 mph) is lifted to the floor — plume never fully empty under power at speed
+PASS v9902 CRUISE FLOOR: above the floor the factor sum still rules (the Queen profile at 172 mph reads its own sum, ~0.47)
+PASS v9902 CRUISE FLOOR: no floor on the brakes (coast) and none parked — the floor is a cruise value, not a loop
+PASS v9902 STORE GATE: in STORE_MODE the ladder pays straight to balance, pot never exists, streak still counts
+PASS v9902 STORE GATE: the BANK/RUN fork is never offered in the Store build (offer branch store-gated)
+PASS v9902 ROADSTER2 RE-HOME: the first Drag King crown grants the Orbital Roadster (Monster King pattern, once)
+PASS v9902 ROADSTER2 RE-HOME: garage bay card renders for owners (the #roadster-card anchor finally has a card)
+PASS v9902 ROADSTER2 COPY: no player surface still promises the removed Orbital Catch
+PASS v9902 CANOPY BLOSSOM: the chute paints as fabric — scalloped blossom edge + curved panel seams replace the clean warning-disc ellipse
+PASS v9902 SHOP LINK: the sticker card points at the live Logo Sticker slug (Badge slug retired by the Fourthwall rename)
+PASS v9902 BUSTS: cache spoolclub-v9939; wheels/cars/showroom at ?v=9902 in index + shell, join follows cars
+PASS v9914 GAP LAW: the dash gap readout IS the true position gap — gapL=(P.x-R.x)/4.6 in hudGap, AHEAD/BEHIND keyed to the sign of gapL, so the counter reconciles in both directions by construction (rig-verified: max |readout-true| 0.05 lengths across a full losing BEHIND race, Longhood vs Heavyweight)
+PASS v9914 K BUBBLE LAW: staging quips ride the stare/ready poses only — drawK draws a bubble for stare/ready/thumb and for flourish only at phase done; the pose map sends tree1 to ready, ambers to wave (no bubble) and racing to green/flourish (no bubble), so a staging quip can never outlive the tree (rig-measured: pose leaves stare at tree1, before launch)
+PASS v9914 RIVAL TAG: landscape-only plate clearance — the rival edge-tag baseline is clamped below the lane-plate band (20+_phT) when !tallScene; the portrait (tallScene) path is untouched
+PASS v9914 VOLTKART RENDER: slot-1 rear wheel carries the dedicated render bake — sideArt rebusted ?v=9914 in cars.js; the wheels.js fit is untouched (render seated at the fitted centre/radii)
+PASS v9914 BUSTS: cache spoolclub-v9939; cars.js at ?v=9914 in index + shell + join
+PASS v9915 FLEX VOID: the row-era flex shorthand no longer becomes a vertical basis in the phone column layout — tickets and keeper size to content at <=640px (the 230px dead band under YOUR TICKETS)
+PASS v9915 MERCH GRID: the gear grid carries id=pc-merch-grid and goes 2-up at phone widths — no more 1-column 1370px block stranding its heading alone on a 12% page
+PASS v9915 LANDSCAPE KEEPER: short-landscape stage height is capped to the pager window (100dvh - 180px) so the counter head is never sliced by the pager, and the keeper column hugs the photo at 345px (no pillar-boxing)
+PASS v9915 TRAILING TRIMS: the phone shelf trims live at the END of the counter stylesheet (after .pc-sliding) where they win the cascade over the later-declared base shelf rules; #crew top margin trimmed so the crew cards stay with their heading page at 360px
+PASS v9915 DONOR GUARD: the pager middle-page pull never strands its donor page under the 45% void floor (crew-grid pull had left the supporters wall alone on a 10% page); a pull that empties the donor still merges
+PASS v9915 BUSTS: cache spoolclub-v9939; prizecounter + screens at ?v=9915 in index + shell; cars.js stays ?v=9914
+PASS v9917 STRIP LIVE DOORS: the living strip has two doors — the idle attract arm (45000 ms on the menu) and the STRIP LIVE hub door
+PASS v9917 EXIT LAW: any input (pointer/touch/mouse/key/wheel/move + controller poll) exits in the capture phase with the input swallowed, and the module never calls the screen router or writes save state — the menu returns exactly as it was
+PASS v9917 SCENE (v9928 REBUILD law): today’s venue plates (window.__spoolVenue), K at her post from the registered poses, and the backdrop painted once per size/plate-state (frame-cost law) — and NO parked cars ever: the Daily Drop car is picked up by the exhibition cycle and RUN, never staged (owner verdict Dec 24 09:58 — "either no cars or cars in motion")
+PASS v9917 ATTRACT GUARD: the legacy exhibition attract never starts over Strip Live (its exit tap would stage a race through the background)
+PASS v9917 BUSTS (amended v9936): cache spoolclub-v9939; striplive at ?v=9936 in index + shell (was ?v=9935 in v9935; ?v=9921 in v9921), attract at ?v=9934 in index + shell; striplive network-first in the worker
+PASS v9942 STRIP LIVE STAGING ORDER: far car, tree, K, near car in the ground phases — K and the bulbs render between the lanes, never over the near car
+PASS v9942 STRIP LIVE RUN ORDER: far car, tree bulbs, K, near car in the running strip — the same lane-depth sequence
+PASS v9942 BUSTS: cache spoolclub-v9960; striplive at ?v=9942 in index + shell
+PASS v9943 HUD CLAMP: drawScene maps the DOM dash rect into stage coordinates and clips every canvas effect pass out of it (evenodd clip: full stage minus dash rect)
+PASS v9943 HUD CLAMP SITES: exhaust/hazard jets, hazard over-draw, particle pass and purge vapour all draw inside the clamp
+PASS v9943 BUSTS: cache spoolclub-v9960 (index.html carries the clamp; no per-file bust of its own)
+PASS v9944 CUTIN SHORT-STAGE DEFERRAL: in a short stage (H<300) the lead-change cut-in is held (cutPend) and fired once in the finish window — never over a cockpit mid-race; tall stages keep the live card
+PASS v9944 BUBBLE PLATE CLAMP: soulBubble clamps inside the stage and below the lane plates when the caller supplies the plate band; drawK receives plateBottom from the plate block formula
+PASS v9944 BUSTS: cache spoolclub-v9960; juice at ?v=9944 in index + shell
+PASS v9945 BUBBLE CLAMP EXTENDED: at the finish the plate-clamp band grows by the reaction row (16px) so K’s finish bubble never covers the REACTION readout
+PASS v9945 BUSTS: cache spoolclub-v9960
+PASS v9918 D1 RADIUS EXPORT: physics exports the DIMS table on __spoolPhys — all 96 roster dims ride the api (the table wheels.js always needed)
+PASS v9918 D1 RADIUS FEED: wheels.js reads dims from __spoolPhys at BOTH sites (disc omega + body-shake omega); the dead bare-global lookup is gone
+PASS v9918 BUSTS: cache spoolclub-v9939; physics + wheels at ?v=9918 in index + shell; join follows physics
+PASS v9919 STRIP LIVE GROUND: the backdrop asphalt is graded per venue (desert dusk plum, fair warm night, city cool night), the 4K plate rides at the venue alpha, and additive light pools land at the line in both lanes — no venue stages on a black void
+PASS v9919 STRIP LIVE SIGN (v9931 updated): the club’s name rides the grandstand fascia as a track name board — dark board band under the roof edge, cyan keyline, the canonical logo artwork on the board (v9970 logo law); the rotating neon medallion that once stood on the roof is GONE (owner verdict Dec 24 16:07 — see the v9931 pins)
+PASS v9919 RACE ASPHALT: the staging bake is venue-graded (city keeps the v233 stops; desert/fair bake dusk warmth + amber wall-base glow) and the bake cache key carries the venue
+PASS v9919 BUSTS (v9921 updated): cache spoolclub-v9939; striplive at ?v=9921 in index + shell; physics + wheels busts stand at 9918 (frozen this pass)
+PASS v9935 DESERT IS A NIGHT MEET in Strip Live: the venue grade is the attract strip asphalt family in BOTH grade copies (backdrop + VGOF), the wet plate carries at t=.52, dawn afterglow w:0, neon at full city strength
+PASS v9935 FRAMING: the angle moved (portrait horizon 0.42, lane convergence 0.36) and the staging scale STANDS at the measured fleet-fit ceiling (ppm formula + portrait lineX untouched)
+PASS v9935 SKY LIFE: Strip Live desert horizon glow is skyline violet, and the race sky gives the desert its star flares + meteors back (night-sky events, no longer dawn-gated)
+PASS v9935 RACE VENUE TRUTH: VENUE_INFO calls the desert a NIGHT MEET with the violet glow, and the staging bake takes the night stops (no dusk plum, no amber)
+PASS v9935 PLATES: the four primary-strip plates carry the night rebuild (substantial new art in bg4k, none of them the old dusk files)
+PASS v9920 CLEANUP: front/rear views banked, not shipped (side-only law)
+PASS v9920 CLEANUP: shipped art tree carries no generation scratch (no media-generation-* under art/)
+PASS v9920 CLEANUP: no game source references the bank (the bank is not a runtime path)
+PASS v9920 BUSTS: cache spoolclub-v9939; no file busts changed (cleanup removes files, it does not edit them)
+PASS v9921 PALETTE: the sampled logo neon (255,0,149 / 82,170,255 / 255,24,252) is the track-light palette in BOTH surfaces
+PASS v9921 RACE ASPHALT: the bake throws logo neon over the v9919 grades — per-venue strength table, twin pools, seeded sheen streaks, wall-base rim — and the bake cache key still carries the venue
+PASS v9921 STRIP LIVE GROUND (v9931 updated): the signage light lands on the track — pink throw pooled under the stand (roof geometry recomputed; the fascia board’s light since v9931), cyan counter-pool, sheen streaks, wall-base rim — inside the v9919 per-venue grades
+PASS v9921 BUSTS: cache spoolclub-v9939; striplive at ?v=9921 in index + shell; physics + wheels busts stand at 9918 (frozen)
+PASS v9922 FERRIS PLATE (v9924 updated): the fair far plate ships wheel-free — the rotating group and the legs + hub sprite load beside the plates
+PASS v9922 FERRIS DRAW (v9924 updated): the group turns at one revolution per 40 s (0.15708 rad/s) on the far row in BOTH surfaces; gondolas drawn upright at their rim points with the 1.15 m hang — level at every angle
+PASS v9922 FERRIS LIGHT + SOUND: the rim bulbs chase on the wheel angle (3 chase cycles a revolution) in both surfaces; the fair ambience carries the motor hum off the same angle and one creak a revolution — procedural, fair only
+PASS v9922 BUSTS: cache spoolclub-v9939; striplive at ?v=9922 in index + shell; physics + wheels busts stand at 9918 (frozen)
+PASS v9923 SIGN ANCHOR (v9931 updated): the drawn-steel medallion mount is GONE with the medallion — the name board is architecture, painted on the stand fascia itself; nothing stands on the roof and no steel is drawn
+PASS v9923 SIGN MOTOR (v9931 updated): nothing on the stand turns — the board is static track signage whose only life is a gentle mains flicker (0.86+0.14 of flickAt); there is no wheel for REDUCED to hold still
+PASS v9923 ROOF SPILL (v9931 updated): the signage pink still pools on the roof plane (backdrop, at the frame draw’s own roof geometry — the board’s light now) and the board spills a soft gradient onto the crowd’s top rows, keyed to the mains flicker, not a wheel
+PASS v9923 BUSTS: cache spoolclub-v9939; striplive at ?v=9923 in index + shell; physics + wheels busts stand at 9918 (frozen)
+PASS v9924 RELAYER PLATE: the fair far plate is wheel-free at the raised placement — the legs + hub ship as their own sprite, preloaded in the race shell and loaded by Strip Live
+PASS v9924 RELAYER RACE: the wheel rides at its raised master placement — hub 50.5 plate-metres up the band — with the legs + hub sprite drawn under the turning group at every tile copy
+PASS v9924 RELAYER STRIP LIVE: ONE composed anchor — the plate seat, lifted (and trimmed in the shortest skies) until the full disc + the bottom gondola hang clear the stand roofline; the legs stand in the backdrop at the same anchor
+PASS v9924 BUSTS: cache spoolclub-v9939; striplive at ?v=9924 in index + shell; physics + wheels busts stand at 9918 (frozen)
+PASS v9925 MODAL TRUTH: the initials ceremony fires only on a true new best for THAT car — qualifies(et,car) reads the per-car best map finish() maintains on every counted run (seeded from the board at load); a first recorded run still earns its seat under the old top-10 rule; the voice record call follows the same rule
+PASS v9925 MODAL DISMISS: the ceremony can never follow the player — it records the screen it opened on, refuses to land after the player leaves that screen, and flowTick closes it the moment data-arcade-screen moves
+PASS v9925 PAYOUT + FUNNEL: one truthful RACE PAYOUT line settles on the slip (the delta against the balance at finish() entry); the tutorial Race! button clicks STAGE IT once it is in view; an unaffordable crew ENTER answers on the card instead of sitting disabled; the title MENU walks the intro gate's own doors
+PASS v9925 DROP SEAT + BUSTS: the drop actions render under the car's name — first screenful at phone sizes, one seat only (no second actions block after the story); cache spoolclub-v9939 with arcade/polish/pinkslip/nav/voice at ?v=9925 in index + shell
+PASS v9926 WAGON CENTRES: the Storm Wagon (rs6) wheel fits sit on the art's true centres — rear moved (-44,+20) source px, front (+54,+15) source px from the v9897 fit, measured on the game's own renders (rim-circle fit at theta 0 vs the mirrored disc rim at theta 180, cross-checked against the tyre silhouette); radii unchanged; the old eccentric fit is gone
+PASS v9926 BUSTS: cache spoolclub-v9939; wheels at ?v=9926 in index + shell
+PASS v9927 ECCENTRICITY SWEEP: fleet-wide probe (owner order Dec 24, pulled forward from the January bank) — 98 wheel centres across 59 cars corrected onto the art's true rim centres, measured on the game's own renderer (rim ring fit on the source art vs the build's effective pivot = DATA centre + proof offset; fixed-point + grid iteration per wheel, verified by re-probe: every corrected wheel reads <=0.047R, median 0.013R); radii and drive untouched; the 24 proof-bistable wheels (incl. f488 both, rs6 front) plus 3 wheels under prior dedicated-seating pins (wavefang both, voltkart rear) keep their shipped fits and are banked with the diagnosis
+PASS v9927 BUSTS: cache spoolclub-v9939; wheels at ?v=9927 in index + shell
+PASS v9928 NO PARKED CARS: the staged Daily Drop draw and the parked guest rotation are GONE from Strip Live -- no car is ever drawn standing in the scene
+PASS v9928 THE CYCLE: exhibition pairs run on the game's real machinery -- physics accelAt + driveStep at 240 Hz substeps, gearAt gears, tireState tires, solveA0 launches, machineProfile profiles, SpoolWheels.drawCar composed draws, the race camera law (fov 86+mph*0.25, anchor spring 4.5)
+PASS v9928 CADENCE: quiet living intervals between pairs -- first pair ~5 s in, then a varied 36-60 s of quiet (a race roughly every 60-90 s, never a metronome); the Daily Drop car is weighted into the near lane
+PASS v9928 SOUND ON: the venue speaks through the game's own public audio surface (__spoolRaceAudio.unlock/state -- the Spool City bed + Asset Life pulse it starts), per-car engine voices sing the drivetrain tach off engArchetype's mirrored ladder; the silent-by-design law is superseded
+PASS v9928 REDUCED LAW: with reduced-motion on, the cycle never starts -- the empty living strip only
+PASS v9928 K WORKS THE TREE: her poses ride soul's beat map through a pair's visit (stare in, ready staged, wave on the ambers, green throw, flourish) from the full pose registry
+PASS v9928 BUSTS: cache spoolclub-v9939; striplive at ?v=9928 in index + shell
+PASS v9929 NO RESURRECTION: stepCycle follows engine voices on the LIVE racer list, never the frame’s stale capture — the clear phase’s endCycle() empties CYC.racers, and the old stale-array follow restarted the pair’s just-stopped voices at full gain (instrumented: +2 orphan voices per cycle, quiet-phase gainSum 1.15 → 2.24 → 3.89 across three cycles)
+PASS v9929 VOICE LIVES WITH THE CYCLE: engFollow never births a voice for a racer outside CYC.racers — a retired racer’s stopped voice stays stopped, so the quiet strip is engine-silent by construction
+PASS v9929 BUSTS: cache spoolclub-v9939; striplive at ?v=9929 in index + shell
+PASS v9930 ONE CROWD, BOTH SURFACES: the photographic plate (bg4k/crowd-photo.webp, generated, QSS-owned) fills the race grandstand tile under the cast, and Strip Live’s stand carries the same plate (baked into bg4k/stand.webp) — the capsule crowd is gone from the strip
+PASS v9930 PHOTO MASS IN THE TILE (v9932 slice updated): _buildStandTileA draws one plate slice per tier (v9932: quarters of the plate’s front window — see the v9932 pins) under the cast fill, shaded toward the stand grade; the crowd cache key carries the plate’s readiness so the tile rebuilds when it lands
+PASS v9930 DRIVEN SWAY: Strip Live’s crowd band rides as a layer over its baked twin, swaying on the cycle state (murmur in the quiet, rising through the tree, a swell on clear) — never a constant loop; REDUCED draws no overlay
+PASS v9930 CAST LAWS HELD: CAST_CROWD is untouched (seven members, true statures, the featured + reaction layers ride on top of the mass) — the photo replaces the capsule/empty read, not the cast
+PASS v9930 BUSTS: cache spoolclub-v9939; striplive at ?v=9930 in index + shell
+PASS v9931 FASCIA BOARD: the club’s name rides the grandstand fascia at all three venues — dark board band under the roof edge (standTop+0.118*sh, 0.128*sh tall, 82% of the frame wide), cyan keyline, the canonical logo artwork with a lit-sign glow (v9970 logo law), gentle mains flicker, pink spill onto the crowd’s top rows
+PASS v9931 MEDALLION GONE: the rotating neon medallion code path is REMOVED, not parked — no ring crop draw, no motor rotation, no drawn steel, and the sign sprite is no longer loaded; the race surface is untouched (it never had a sign — that was the point)
+PASS v9931 BUSTS: cache spoolclub-v9939; striplive at ?v=9931 in index + shell
+PASS v9932 FRONT-WINDOW SLICES: the race tile quarters the crowd plate’s front window (y 0.45..0.967 of the plate — the near rows) instead of its full 15-row depth, so the photographic mass reads seated-human against the cast in every tier (audit: back tier was 0.18x, now 0.7-1.0x)
+PASS v9932 BUSTS: cache spoolclub-v9939; striplive at ?v=9932 in index + shell
+PASS v9933 ORBFANG PROOF OVERRIDE: WM_PROOF_OVR zeroes the centre-proof offset for both Orbfang wheels and _wmBuild honours it (the proof's 180-degree self-overlap optimum on this swirl-tread sphere art sits at its +-0.20R clamp, ~0.19R off the axle hub, so the shipped pivots sat 0.176R rear / 0.202R front from the hubs by orbit-frame hub tracking and the hub caps visibly orbited; with the offset zeroed the pivots stand on the v9899 DATA centres, 0.008R / 0.016R from the measured hub centroids — DATA itself is NOT moved: compensating DATA toward the sweep's ring-fit T was built and measured WORSE, 0.245R / 0.363R hub orbit, and is rejected in the record)
+PASS v9937 SMOKE FORM: the tire-smoke chain obeys its own v9882 law at the launch instant (owner photo defect Dec 24, VERDICT-1 — the old spread scaled with (0.30+0.70*vK), so at vK~0 all 7 puffs compressed onto the patch and their 0.52-1.57 radii stacked into a pale ball ON the wheel face; the factor model is untouched: puffs are now born at 0.16 radii at the contact patch and grow 0.16+tt*1.15, the backward spread has the floor sK=0.55+0.45*vK (drift follows slip, not just mph), and the rise is quadratic in age (0.04+tt*tt*(0.85-0.45*vK)) so young puffs stay on the ground line behind the tire; at vK=1 the plume endpoints match the old chain)
+PASS v9936 BARELY-FIT FRAMING (race): the fit block computes _fitF from both cars content boxes at the unfitted base (SPRITE_BOX + SCALE_TRIM + class cap, the _sideGeom formula), the anchor spans 96.5% of the binding dimension, and the applied factor rides _bwA, _baseW and _ppmF — one camera factor for the whole car plane, K and world included
+PASS v9936 BARELY-FIT: a grow factor eases back over the first 30 m (the staging camera hands over to the chase framing); a shrink factor holds for the whole run — an overflowing vehicle never fits mid-race either
+PASS v9936 BARELY-FIT (Strip Live): per-cycle fit on the staged pair — the same 96.5% law on the positioned span, a fitted lineX pan, telemetry at window.__slFit, and both backdrop bake keys carry the fitted line + plane
+PASS v9937 BUSTS: cache spoolclub-v9939; wheels at ?v=9937 in index + shell
+PASS v9938 FMT GATE: the formant rebuild serves exactly the non-deep, non-EV, non-AIR 12-cylinder class — staged once, before engInit
+PASS v9938 FMT INSTRUMENT (index): fixed 320 Hz formant (Q 1.1, gain driven 4+5*load), 32 Hz measured floor, turbo-whine osc3 at base*6, muffled load-scaled ceiling
+PASS v9938 FMT JITTER: deterministic per firing cycle (hash of the cycle index only — no Math.random in the FMT branch, no random walk)
+PASS v9938 DRIVEN LOAD: callers pass the throttle truth — staging revs unloaded (0.25), in-gear from boost+acceleration, top-gear 0.6 / shutdown coast 0.05
+PASS v9938 ROTARY REPAIR: the archetype test hears "rotor" in BOTH surfaces (cosmo's 3-rotor raced as a V8 while sfx already called it rotary)
+PASS v9938 STRIP LIVE MIRROR (amended v9939): same gate, same constants (320 Hz / Q 1.1 / 32 Hz / base*6 / 4+5*load), load from the cycle phase; the o3 drive gained the v9939 turbo branch — boost-state whine for turbo FMT voices, the base*6 line kept as the non-turbo fallback (the plain needle drive froze the spool, the bug the turbo build fixed)
+PASS v9938 FMT SET IS EXACTLY THE THREE GTs: evaluating the shipped archetype over the fleet, the formant class = bentley + dbs + sl65 and nothing else
+PASS v9938 BUSTS: cache spoolclub-v9939; striplive at ?v=9938 in index + shell
+PASS v9939 TRB HARD GATE: params are computed at race start beside the FMT gate, and engTrbParams returns null for EV/AIR voices before any allocation — the compressor/BOV graph is never built for them
+PASS v9939 BOOST MODEL: first-order lag on throttle x RPM-gate (never RPM alone), tau per turbo class from the register
+PASS v9939 WHINE (amended v9939): pitch and level derive from boost (pow 1.25 / 1.6 curves), 6.5 kHz sibilance ceiling on the stack, FMT osc3 driven by boost with the RPM line kept only as fallback — index implements the drive as two sites (the tick drives osc3 from the boost curve wf for FMT voices; engSet's FMT branch keeps the _bj*6 line), where Strip Live uses the ternary; same law, both surfaces
+PASS v9939 BOV: three register profiles on the high-boost lift, and the vent dumps the boost state so the next roll-on re-spools
+PASS v9939 BURBLE: overrun pops scheduled on firing-cycle intervals the hash skips (irregular by construction), gain scaled by exhaust class
+PASS v9939 SHIFT POP: the engCut shift event fires the exhaust pop (boost-scaled)
+PASS v9939 CRANK GATE: pattern buffer gates the voice gain as an audio param; the shipped pattern averages exactly 1.0 over its cycle (pitch never drifts)
+PASS v9939 GEAR WHINE: straight-cut layer driven by wheel speed (afxState mph), never RPM — it climbs through the shifts
+PASS v9939 FMT EXHAUST LP: post-formant low-pass by exhaust class (open 7000 / sport 4500 / muffled 2500)
+PASS v9939 STRIP LIVE MIRROR: same params function, same pattern, same BOV table, tick from the cycle load
+PASS v9939 THRUSTER HISS: coldGasHiss is a shaped-noise EVENT cue (sharp high-pass + resonant sweep), fired by attract on the jet-bite and jet-arrest frames only
+PASS v9939 FLEET PARAMS: evaluating the shipped engTrbParams over the fleet — NONE set is exactly the 5 register cars, bentley vents RECIRC, rs6 is MID/ATMOS, crushking BIG/FLUTTER, f40 flat-plane with no crank gate, plasma concepts keep even crank
+PASS v9940 COMMON SCALE: one metres-to-pixels K for every card, fitted on the fleet maxima; per-car scale derives from effective length only (no per-car normalization left)
+PASS v9940 GROUND ANCHOR: every car seated by its lowest drawn point (alpha-bbox bottom) on the one common ground line
+PASS v9940 HEADER: solid opaque backing (no ghost-through while scrolling) + the fixed global-back pill hides while the Showroom is open (no ghost double BACK)
+PASS v9940 SPEC LINES: imperial first, metric in parentheses, data-driven for every car
+PASS v9940 COUNT COPY: header names the collectable machines and notes the parked remainder (roster 96 = 92 + 4 PARKED, data-driven)
+PASS v9940 DARK FLOOR: stage floor darkened under the car so semi-transparent tire art reads as tire, not glass (glow up + weakened, floor band + disc centre deepened)
+PASS v9940 BUSTS: cache spoolclub-v9960; showroom at ?v=9940 in index + shell
+PASS v9941 GHOST CLASS CLOSED (Defect 1): Boost Dial + Carbon Wraith body paint opaque again — body alpha medians 255/255 (ghost build read 0/118; fleet norm ~253). ART defect proven: the v9911 cuts were luminance-keyed (alpha tracks brightness; dark paint eaten, RGB unrecoverable where alpha hit 0); no blend mode and no fade exist in the renderer, and the ghost persisted in a settled rig capture. Sprites rebuilt from the fleet solid cinematic masters at the same 2800px canvases; the other five v9911 replacements probe solid
+PASS v9941 WHEEL DATA RE-MEASURED for the two rebuilt sprites (ground-constrained bottom-arc fit + radial edge polish, overlay-verified against the tires)
+PASS v9941 GROUND-ANCHORED ZOOM (Defect 2): transform origin on the bottom tire-contact line (bbox bottom centre), every zoom fit re-seats (s.y=0 for a measured car), pan clamp never lifts a measured car off the disc line (s.y>=0) — the centre-origin tap-anchor that sank tall cars at fit and floated them after the recovery pan is gone
+PASS v9941 BUSTS: cache spoolclub-v9960; cars/wheels/showroom at ?v=9941 in index + shell; join follows cars; rebuilt side sprites (alpina, carbonwraith) at ?v=9941 in cars.js
+PASS v9946 BUSTS: cache spoolclub-v9960; share.js at ?v=9946 in index + shell, network-first in the SW
+PASS v9946 SHARE TRIGGERS: lobby hub SHARE button + post-race SHARE / CHALLENGE button both carry data-spool-share; no other surface gains a share trigger
+PASS v9946 QR SELF-CONTAINED: share.js draws the QR on canvas from the vendored qrcode lib, encodes the club front door, 4-module quiet zone, no fetch/CDN/image service anywhere in the module
+PASS v9946 SHARE ACTIONS: SHARE LINK fires navigator.share (title + text + url) with clipboard fallback + COPIED toast; SAVE QR downloads the card canvas as PNG
+PASS v9946 MODAL MANNERS: dialog starts hidden, Escape closes, focus returns to the opener, close is a BACK button (BACK-only law)
+PASS v9946 FOUNDING BANNER: mounts inside the lobby hub only, Phoenix-date days-left to the Jan 5 2027 close, and refuses to render once the close has passed
+PASS v9962 BUSTS: cache spoolclub-v9972; cars + striplive at ?v=9962 in index + shell; join follows cars
+PASS v9962 STYLE PILOT ART: bentley + ct6v sideArt rebusted at ?v=9962 in cars.js; K pose art at ?v=9962 in striplive (preloads + dynamic loader) and on the index race screen
+PASS v9964 BUSTS: cache spoolclub-v9972; cars at ?v=9964 in index + shell; join follows cars; striplive stays 9962, showroom stays 9963
+PASS v9964 STYLE ROLLOUT BATCH 1: 12 photographic side sprites (biturbo, gto288, p959, f40, callaway, xj220, r32, r33, r34, supra, rx7, z32) repainted into the one brand style by the v9962 pilot method — repaint bbox-aligned onto the original canvas, ORIGINAL alpha grafted, NAME LAW scrubbed; sideArt rebusted at ?v=9964 in cars.js
+PASS v9965 BUSTS: cache spoolclub-v9972; cars at ?v=9965 in index + shell; join follows cars; striplive stays 9962, showroom stays 9963
+PASS v9965 STYLE ROLLOUT BATCH 2: 12 photographic side sprites (gto3000, p993, p996, f488, amggt, rs6, m4, r35, turbos992, m720, fordgt, zr1) repainted into the one brand style by the v9962 pilot method — repaint bbox-aligned onto the original canvas, ORIGINAL alpha grafted, NAME LAW scrubbed (m4 fender sticker removed, lime livery kept); sideArt rebusted at ?v=9965 in cars.js
+PASS v9966 BUSTS: cache spoolclub-v9972; cars at ?v=9966 in index + shell; join follows cars; striplive stays 9962, showroom stays 9963
+PASS v9966 STYLE ROLLOUT BATCH 3: 12 photographic side sprites (nissanz, raptor, sf90, m5g90, p1, cosmo, stagea, legacyb4, alpina, vector, soarer, sl65) repainted into the one brand style by the v9962 pilot method — repaint bbox-aligned onto the original canvas, ORIGINAL alpha grafted, NAME LAW scrubbed; sideArt rebusted at ?v=9966 in cars.js
+PASS v9967 BUSTS: cache spoolclub-v9972; cars + showroom + wheels + showroom-boxes at ?v=9967 in index + shell; join follows cars; striplive stays 9962
+PASS v9967 VISIBILITY RE-CUTS: apexformula + indyapex + snowkart + nitromonster side sprites re-exported COMPLETE from their masters (rear wings, airbox, skis, injector hat restored — the v9876 exports were center-crops); sideArt rebusted at ?v=9967 in cars.js; showroom side stamp advances 9911 -> 9967 so returning browsers actually fetch the restored art
+PASS v9968 BUSTS: cache spoolclub-v9972; cars at ?v=9968 in index + shell; join follows cars; showroom + wheels + showroom-boxes stay 9967, striplive stays 9962
+PASS v9968 STOOL RACER V2: driver-first rebuild landed (Gary Lum seated figure designed first, bars + fork built to his grip; fork 12.8 -> 26.2 in, rake 22.2 -> 15.8 deg); sideArt rebusted at ?v=9968; baked-driver sprite carries NO drivers.js seat row by law
+PASS v9969 BUSTS: cache spoolclub-v9972; drivers at ?v=9969 in index + shell; cars stays 9968, showroom + wheels + boxes stay 9967, striplive stays 9962
+PASS v9969 DRIVER BATCH: 7 new seatings land via the export bridge (Ironblock #12 windowed, Blendzall #53, Superkart #56, Voltkart #57, Jetkart #61, Indy Apex #66, Apex Formula #72) — 13 SEATS rows total, validateAll clean at the bridge gate; the two formula seats re-derived on the v9967 restored sprites and render-verified through SpoolDrivers.draw (helmet inside the halo, the F1 read)
+PASS v9970 BUSTS: cache spoolclub-v9972; share + striplive at ?v=9970 in index + shell; drivers stays 9969, cars stays 9968, showroom + wheels + boxes stay 9967
+PASS v9970 LOGO LAW (owner Dec 26): every DISPLAY instance of the club name is the canonical logo artwork — the share/QR card header and the strip fascia board both draw art/logo-primary-alpha.webp via SpoolLogo at native aspect; no typeset SPOOL CLUB lettering remains in share.js or striplive.js; the fascia keeps its board, keyline, bloom, spill and flicker (the sign the owner praised, carrying the real mark)
+PASS v9971 BUSTS: cache spoolclub-v9972; cars at ?v=9971 in index + shell; join follows cars; striplive stays 9970, showroom stays 9967
+PASS v9971 STYLE ROLLOUT BATCH 4: 11 photographic side sprites (f8, giulia, dbs, p997, s8, jesko, venomf5, wagoneer, sho, skyline2027, saleens7tt) repainted into the one brand style by the v9962 pilot method — repaint bbox-aligned onto the original canvas, ORIGINAL alpha grafted, NAME LAW scrubbed; jeskov4e deferred to batch 5 (generator errors, pin untouched at 9874); sideArt rebusted at ?v=9971 in cars.js
+PASS v9972 BUSTS: cache spoolclub-v9972; cars at ?v=9972 in index + shell; join follows cars; striplive stays 9970, showroom stays 9967
+PASS v9972 STYLE ROLLOUT BATCH 5: 13 photographic side sprites (jeskov4e, hazardcrx, crxdrag, dawnscanner, nightscanner, apexformula, indyapex, lightningbolt, salvanoscbx, chromerig, stackrig, crushking, mudking) repainted into the one brand style by the v9962 pilot method — repaint bbox-aligned onto the original canvas, ORIGINAL alpha grafted, NAME LAW scrubbed (hazardcrx keeps its own designed HAZARD livery graphic, no real brand marks); sideArt rebusted at ?v=9972 in cars.js
+920/939

@@ -1,0 +1,19 @@
+FAIL all 14 PWA icons byte-equal staged femto set
+FAIL portrait staging pops yield to tree
+FAIL space captions fitted via fitLine
+FAIL v9846: showroom turntable scales with the machine (disp^0.7)
+FAIL v9856 CONES: juice foreground cone got the same fidelity (base plate, collar station) at its capped near-plane height
+FAIL v9858 CONE FACTS (juice): the foreground port carries the same profile, both bands and both rims at its capped 40px
+FAIL v9861 MARKER BOARDS: reflective wall boards at 330/660/1000 ft (100.58/201.17/304.8 m), 0.9x0.6 m at far-plane scale
+FAIL v9865 naming law GAME-WIDE (owner Dec 19 19:12): spoolFullName helper + window export in index.html; >=40 full-name call sites across cards/panels/announcer/quiz/rankings/messages; attract/showroom/prizecounter/cycles present through it; tight contexts stay short (time slip + tach label carry no prefix); data names carry NO prefix (presentation layer only)
+FAIL v9871 SHOWROOM CONTROLS OFF STAGE: transport row below the stage; no sr-spin/sr-prev/sr-next inside #sr-stage
+FAIL v9871 SHOWROOM TRUE STOPS ONLY: no mirrored frames (flip:-1 gone), 4 stops x 90deg, no squash transform
+FAIL v9878 RENAME: showroom heading reads THE SHOWROOM; no player-visible string in showroom.js puts 360 next to Showroom (labels renamed; angle-scale readout + internal ids are not name claims)
+FAIL v9880 TREE: light carries readability (halo + white-hot core + ground spill keyed to lit state — brightness IS the bulb state)
+FAIL v9880 probe: TREE-2 bulb sequence follows the staging state
+FAIL v9881 probe: OBJ-TV trap scenery renders (sand in frame, placement-shortened rig)
+FAIL v9882 probe: PARKED: staging ships the untouched sprite (no discs at standstill)
+FAIL v9884 owner gate: tree housing catches the floodlights (halo + rim + glass lenses)
+FAIL v9884 probe: SQUAT SCALES WITH POWER: Top Fuel launch pitch >= 2.2 deg (inner layer) and >= 2.5x the mild sedan
+FAIL v9884 probe: TIRE SHAKE: amplitude opens in the slip band under power (slip>=0.2 sample with shakeAmp>0.25)
+FAIL v9887 probe: SPOKE-HARMONIC RETENTION (anti-swirl): every audit car incl. m5g90 keeps its spoke harmonic at stage 3
