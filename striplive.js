@@ -91,12 +91,12 @@ function loadScene(){
   load("cband","bg4k/crowd-band.webp"); /* v9930: the photographic crowd band (the stand sprite's own crowd, as a layer) — drawn per frame with the cycle-driven sway; see drawCrowdBand */
   load("asph","bg4k/asphalt.webp"); load("moon","bg4k/moon.webp"); /* v9931: the neon medallion's sprite is no longer loaded — the fascia name board is drawn, not sprited (see drawSignLayer) */
   if(VENUE==="fair"){ load("fwheel","bg4k/fair-wheel.webp"); load("fgond","bg4k/fair-gondola.webp"); load("flegs","bg4k/fair-legs.webp"); } /* v9922: the ferris wheel's lifted rotating group + level-hung gondola; v9924: its legs + hub ride their own sprite in the backdrop */
-  load("k-idle","art/crew-crowd/k-pose-idle.webp?v=9872");
-  load("k-stare","art/crew-crowd/k-pose-stare.webp?v=9872");
-  load("k-ready","art/crew-crowd/k-pose-ready.webp?v=9872");
-  load("k-wave","art/crew-crowd/k-pose-wave.webp?v=9872");
-  load("k-green","art/crew-crowd/k-pose-green.webp?v=9872");
-  load("k-flourish","art/crew-crowd/k-pose-flourish.webp?v=9872");
+  load("k-idle","art/crew-crowd/k-pose-idle.webp?v=9962");
+  load("k-stare","art/crew-crowd/k-pose-stare.webp?v=9962");
+  load("k-ready","art/crew-crowd/k-pose-ready.webp?v=9962");
+  load("k-wave","art/crew-crowd/k-pose-wave.webp?v=9962");
+  load("k-green","art/crew-crowd/k-pose-green.webp?v=9962");
+  load("k-flourish","art/crew-crowd/k-pose-flourish.webp?v=9962");
 }
 /* sprite content box (alpha bounds at thumbnail scale, cached per src) —
    the staging anchor: noses sit at the line, wheels on the lane base. */
@@ -648,7 +648,7 @@ function drawKLayer(g,now,L,REDUCED,inRun){
   var pose=kPose();
   if(!pose){ var unstagedS=(performance.now()-enterAt)/1000; pose=unstagedS>25?"stare":"idle"; }
   var kim=IMG["k-"+pose], reg=K_REG[pose];
-  if(!ready(kim)){ load("k-"+pose,"art/crew-crowd/k-pose-"+pose+".webp?v=9872"); kim=IMG["k-"+pose]; }
+  if(!ready(kim)){ load("k-"+pose,"art/crew-crowd/k-pose-"+pose+".webp?v=9962"); kim=IMG["k-"+pose]; }
   if(ready(kim)&&reg){ var kh=K_H*L.ppmF, sc=kh/reg.span, dw=reg.w*sc, dh=reg.h*sc;
     var centreX=inRun?worldX(POST_X):(L.lineX+POST_X*L.ppmF);
     var kx=centreX-reg.cx*sc, feetY=L.midBase+kh*0.05, dy=feetY-reg.feetY*sc;
