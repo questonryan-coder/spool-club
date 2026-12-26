@@ -158,13 +158,53 @@ themselves are md5-verified live, and the raptor frame proves the batch in scene
 Batch 3 score: 9.5/10 (cleanest batch yet — the read-colors-first rule eliminated
 the regen class).
 
-### Batch 4 — NEXT (resume point)
-Cars: f8, giulia, dbs, p997, s8, jesko, venomf5, wagoneer, sho, skyline2027, saleens7tt, jeskov4e
-FLAG-AMP in batch: jesko 1.215, venomf5 1.237, wagoneer 1.050. SR-5 bake watch also
-names s8 + wagoneer.
-Watch items: f8 at ?v=9911 (the chain's 9911 group is down to driftfang/f8 — f8 leaves
-it when it ships, leaving driftfang alone); jeskov4e at ?v=9874 (v9871 + v9873 BUSTS
-both assert the zr1xv4e/jeskov4e pair at 9874 — split jeskov4e out in step, zr1xv4e
-stays); f8's sprite carries a known black smear on its flank (Pass 2 item — the style
-repaint does not fix geometry; check whether the repaint's flank reads clean and note
-it either way). READ COLORS OFF THE SPRITES before writing prompts.
+### Batch 4 — SHIPPED v9971 (Dec 26, 2026) — 11 of 12 cars
+Cars: f8, giulia, dbs, p997, s8, jesko, venomf5, wagoneer, sho, skyline2027, saleens7tt
+(jeskov4e DEFERRED to batch 5: its generation failed twice — the 2800x672 request
+breached the generator's 4:1 ratio cap and the corrected 2800x704 retry hit a
+generator internal error; its pin stays at 9874, untouched.)
+Shipped on top of the parallel passes' v9967-v9970 (stool rebuild, driver batch, logo
+law): pins advanced from cache v9970 / cars v9968. Colors read off the sprites first:
+zero color defects. NAME LAW zoom scrub clean on all 11.
+f8 SMEAR VERDICT: the known black smear (Pass 2 / J1 defect) survived BOTH the
+faithful repaint AND a dedicated regeneration with explicit removal wording — the
+generator treats it as design. The shipped repaint is the faithful one; the smear
+remains a flagged pre-existing defect for its own fix pass, NOT introduced or worsened
+here. FLAG-AMP in batch (flag only): jesko 1.215, venomf5 1.237, wagoneer 1.050.
+SR-5 bake watch also names s8 + wagoneer.
+Gate: bake FULLY byte-identical (no delta at all). PIT WALL 918/937 (916 + 2 new
+v9971 assertions), FAIL set byte-identical to canon. In-step suite advances: wave1
+batch-4 branch added, 9911 group shrunk to driftfang alone.
+Pins: sideArt ?v=9971 (11 cars; f8 from 9911); cars.js ?v=9971; CACHE spoolclub-v9971;
+striplive stays 9970, showroom stays 9967. Staging: marketing/style-rollout-staging/
+batch4/. Live verification + capture: filled at ship below.
+Anchor note: the pilot's /tmp crowd-band anchor was lost to a /tmp cleanup mid-batch;
+a replacement band was re-cropped from the pilot's own strip capture and is now
+PERSISTED at marketing/style-rollout-staging/style-anchor-crowd-band.png — use it for
+all later batches (do not rely on /tmp).
+
+### Batch 5 — NEXT (resume point)
+Cars: hazardcrx, crxdrag, dawnscanner, nightscanner, apexformula, indyapex,
+lightningbolt, salvanoscbx, chromerig, stackrig, crushking, mudking + jeskov4e (13)
+FLAG-AMP in batch: apexformula 1.054, indyapex 1.032, lightningbolt 1.039, chromerig
+1.039, stackrig 1.048, crushking 1.087, mudking 1.078, hazardcrx 1.000.
+Watch items: dawnscanner at ?v=9913 (chain branch with ackattack — split it out in
+step); apexformula/indyapex sideArt moved to ?v=9967 by the driver-batch era (chain
+branch exists — they leave it when they ship); jeskov4e at ?v=9874 (v9871 + v9873
+BUSTS assert the zr1xv4e/jeskov4e pair — split jeskov4e out, zr1xv4e stays);
+salvanoscbx is a MOTORCYCLE (hazard-bike family) — prompt it as a bike, and its
+canvas is 1400-wide. Karts/rigs in this batch are 1400-wide canvases too (chromerig
+1400x644) — check each canvas size before setting the generation size, and keep the
+long:short ratio under 4:1 (jeskov4e's lesson: 2800x704 works, 2800x672 does not).
+READ COLORS OFF THE SPRITES before writing prompts. Use the PERSISTED anchor:
+marketing/style-rollout-staging/style-anchor-crowd-band.png.
+
+## VISIBILITY-AUDIT FLAG — NEEDLES REFRAME, DO NOT GRAFT (finish push, Dec 26, 2026)
+sonicneedle + machneedle: the fin tips are sliced at the sprite's top edge in the LIVE
+sprites. Their art/bikes masters are a DIFFERENT design generation (weathered
+twin-engine) than the live sprites (polished needle), so a master re-cut would swap
+designs — the visibility audit deliberately did NOT re-cut them. When the rollout
+reaches the needles: REFRAME from their own generation (repaint at a framing that
+keeps the full fin in frame), never alpha-graft the truncated sprite — grafting
+preserves the slice. Same caution for any car whose master is a different generation
+than its live sprite: check generation before re-cutting.
