@@ -92,7 +92,47 @@
    click-path fix is in the chip's own handlers, position-free; the
    Round 6 rig only requires the chip inside the stage). Layout,
    scale, ground line, zoom caps, pan bounds, driver pivot and the
-   livery re-arm are all untouched. */
+   livery re-arm are all untouched.
+   v9960 HERO FIT + CONTACT GLOW (owner ruling Dec 26, 2026, on the
+   live v9959 phone capture: "Good style but where's the bottom of
+   the cars and why so small?"): two presentation defects, one ship.
+   (1) SIZE — the v9940 fit anchors the ONE common scale on the
+   fleet's extremes, and the extreme tail is three needle trains at
+   10.1-10.6 m effective: every ordinary car paid for them, rendering
+   at ~37% of stage width / ~17% of stage height on a phone — a
+   small car in a big room. The showroom's display length now
+   extends the house Compressed Truth (physics disp already
+   sqrt-compresses past 6.2 m for the race surface): lenEff stays
+   EXACT to 5.0 m effective (73 of 92 machines — every ordinary car
+   keeps its exact true size against its neighbours) and
+   power-compresses beyond it (dispCurve, exponent 0.55), so the
+   giants still read biggest, still fit the stage whole, and no
+   longer tax the fleet. The fit formula itself is byte-unchanged
+   (Math.min(.94*W/MAXL,.80*H/MAXH); scale=K*lenEff/m.box.w) — only
+   lenEff's tail changed, so MAXL settles at the curve's 7.56 m cap
+   and MAXH at chromerig's compressed drawn height. Zoom caps and
+   pan bounds derive from the rendered size as always (Round 5
+   formulas untouched; a bigger base render honestly lowers the
+   per-car cap, the sprite's pixels are the same pixels).
+   (2) THE BOTTOM — pixel evidence, not geometry: the layout always
+   seated the bbox bottom exactly on the ground line, but a tire's
+   lower third is matte black over the disc's near-black centre
+   (rgba(0,0,0,.85) by the v9940 tire-alpha law), so at phone size
+   the eye loses the tire where it meets the disc and the car reads
+   sliced at the rim — worst on the 41 sprites whose art reaches
+   the canvas bottom edge, whose lowest row is a wide flat slice
+   with no contact detail of its own. The fix is the reference's
+   own device: a soft CONTACT GLOW on the disc under each car (a
+   .sr-glow ellipse laid under the sprite in layout(), sized from
+   the car's own rendered width, centred on its ground contact) —
+   the black tire now sits ON a lit disc and reads as a whole tire
+   with a contact patch, the way the style reference's car does.
+   The glow is floor, not car: it does not zoom, does not move, and
+   its peak (.20 cyan) stays far under the bright floor wash the
+   v9940 law darkened, so semi-transparent tire art still reads as
+   tire. The 41 canvas-edge sprites' missing tire bottoms are ART
+   (the SR-5 re-export class, art pipeline) — this ship makes the
+   slice read as contact; it does not invent tire pixels. */
 (function(){
 "use strict";
 var host=document.getElementById("showroom360"); if(!host||typeof CARS==="undefined") return;
@@ -114,9 +154,10 @@ function dimsOf(c){ /* v9846 real dimensions; v9940 imperial first, metric in pa
    data-only and exact; MAXH starts from spec heights and is raised
    by each sprite's DRAWN height (bbox aspect x effective length) as
    its measure lands, so the fit never trusts the spec over the art. */
-var MAXL=10.58, MAXH=0; /* 10.58 = the disp cap 2.30 x 4.6 m */
+var MAXL=7.56, MAXH=0; /* v9960: the display-curve cap — dispCurve tops the disp cap's 10.58 m out at 5.0*(10.58/5.0)^0.55 = 7.55 m; the loop below still raises MAXL from the fleet itself, the floor is the curve's ceiling */
+function dispCurve(x){ return x<=5.0?x:5.0*Math.pow(x/5.0,0.55); } /* v9960 HERO FIT: exact to 5.0 m effective, power-compressed beyond — see the header block */
 function lenEff(c){
- try{ var s=window.__spoolPhys&&window.__spoolPhys.scaleOf(c); if(s&&s.disp) return s.disp*4.6; }catch(e){}
+ try{ var s=window.__spoolPhys&&window.__spoolPhys.scaleOf(c); if(s&&s.disp) return dispCurve(s.disp*4.6); }catch(e){}
  return 4.6;
 }
 function specHEff(c){
@@ -127,8 +168,18 @@ function drawnHEff(c,m){
  if(m&&m.box&&m.box.w){ try{ var s=window.__spoolPhys&&window.__spoolPhys.scaleOf(c); if(s&&s.len) return (m.box.h/m.box.w)*lenEff(c); }catch(e){} }
  return specHEff(c);
 }
-ALL.forEach(function(c){ var le=lenEff(c); if(le>MAXL)MAXL=le; var he=specHEff(c); if(he>MAXH)MAXH=he; });
-if(!(MAXH>0))MAXH=3.8;
+/* v9960: spec heights seed MAXH only for a car with NO baked box
+   (the fallback path sizes such a car from its spec aspect, so its
+   spec height is the honest reserve). A boxed car's height enters
+   MAXH by its DRAWN height in the v9953 pass below — the v9940
+   rule was "never trust the spec over the art", and in the bake
+   era the art is always measured before first paint. The old
+   seed-everything rule let the two monster trucks' physics cab
+   heights (3.67/3.64 m spec vs 2.61/2.53 m as drawn) reserve a
+   third again of every stage's height for cars that never draw
+   that tall — the second half of the "why so small" tax. */
+var SRB=(typeof window!=="undefined"&&window.__srBoxes)||{};
+ALL.forEach(function(c){ var le=lenEff(c); if(le>MAXL)MAXL=le; if(!SRB[c.id]){ var he=specHEff(c); if(he>MAXH)MAXH=he; } });
 /* v9953 (SR-1): BAKED BOXES — meta is seeded here, keyed by CAR ID,
    from window.__srBoxes (showroom-boxes.js, loaded before this file;
    baked by diag/bake-showroom-boxes.js with the identical measure).
@@ -139,6 +190,14 @@ var meta={}; /* car id -> {nw,nh,box:{x,y,w,h}|null} — baked at build time, ne
  ALL.forEach(function(c){ var b=B[c.id]; if(b)meta[c.id]={nw:b[0],nh:b[1],box:{x:b[2],y:b[3],w:b[4],h:b[5]}}; });
  ALL.forEach(function(c){ var m=meta[c.id]; if(m&&m.box){ var dh=drawnHEff(c,m); if(dh>MAXH)MAXH=dh; } });
 })();
+/* v9960 SR-11: the no-data fallback (MAXH=3.8) applies ONLY when no
+   height was measured at all. It used to sit BEFORE the drawn pass,
+   where it silently FLOORED MAXH: harmless while the drawn max
+   (3.808, uncompressed) sat a hair above it, but the v9960 curve
+   brought the true drawn max to 3.038 — under the floor — and the
+   fleet rendered at the fallback's K (33.3 phone) instead of the
+   fit's (41.7) until the Round 6 rig caught the settled mismatch. */
+if(!(MAXH>0))MAXH=3.8;
 function metaFor(img){ var c=ALL[+img.getAttribute("data-i")]; return c?(meta[c.id]||null):null; }
 /* v9955 SR-7 (Showroom Round 4): the dead r34 startIdx is DELETED —
    it was computed here and read NOWHERE (worktree-wide grep: the only
@@ -172,6 +231,7 @@ host.innerHTML=
  +'<div class="sr-stage" style="position:relative;height:clamp(150px,44vw,240px);border-radius:12px;overflow:hidden;background:radial-gradient(ellipse 95% 42% at 50% 88%,rgba(2,4,9,.88),rgba(2,4,9,.5) 55%,transparent 78%),radial-gradient(ellipse at 50% 26%,rgba(46,124,246,.16),transparent 55%),linear-gradient(180deg,rgba(5,8,16,.10),rgba(5,8,16,.38) 55%,rgba(3,5,10,.90)),url(art/showroom-neon-backdrop-land.webp?v=9959) center/cover;'+(c.id==="roadster2"?"box-shadow:inset 0 0 0 3px rgba(255,210,63,.85),inset 0 0 64px rgba(255,170,40,.45);":"box-shadow:inset 0 0 0 1.5px rgba(255,46,166,.40),inset 0 0 46px rgba(255,46,166,.10),inset 0 0 60px rgba(46,124,246,.12);")+'">'
  +'<div style="position:absolute;left:8%;right:8%;bottom:5.5%;height:17%;border-radius:50%;border:2px solid rgba(55,200,255,.9);box-shadow:0 0 24px rgba(55,200,255,.45),0 0 44px rgba(255,46,166,.30),inset 0 0 30px rgba(255,46,166,.30),inset 0 0 22px rgba(46,124,246,.35);background:radial-gradient(ellipse,rgba(0,0,0,.85),rgba(6,4,14,.62) 55%,rgba(16,6,26,.30) 78%);pointer-events:none"></div>'
  +'<div style="position:absolute;left:15.5%;right:15.5%;bottom:8.3%;height:11.5%;border-radius:50%;border:1.5px solid rgba(255,46,166,.65);box-shadow:0 0 14px rgba(255,46,166,.30),inset 0 0 16px rgba(55,200,255,.22);background:radial-gradient(ellipse,rgba(0,0,0,.82),transparent 75%);pointer-events:none"></div>'
+ +'<div class="sr-glow" style="position:absolute;border-radius:50%;background:radial-gradient(ellipse,rgba(64,200,255,.20),rgba(64,200,255,.07) 45%,rgba(255,46,166,.05) 62%,transparent 75%);pointer-events:none"></div>'
  +'<img class="sr-img" data-i="'+i+'" alt="'+(lock?"Secret machine":esc(c.name))+'" draggable="false" loading="lazy" decoding="async" src="'+esc(side)+'" style="position:absolute;pointer-events:none;'+(lock?"filter:blur(14px) brightness(.55) drop-shadow(0 14px 18px rgba(0,0,0,.65));":"filter:drop-shadow(0 14px 18px rgba(0,0,0,.65));")+'">'
  +'<img src="art/logo-primary-alpha.webp" alt="Spool Club" style="position:absolute;top:8px;left:10px;height:32px;width:auto;pointer-events:none">'
  +'<span style="position:absolute;top:8px;right:10px;text-align:right;background:linear-gradient(135deg,rgba(10,6,20,.90),rgba(24,8,30,.90));border:1.5px solid rgba(255,46,166,.8);border-radius:9px;padding:5px 11px 7px;box-shadow:0 0 16px rgba(255,46,166,.35),inset 0 0 14px rgba(46,124,246,.16);pointer-events:none">'+(lock?'<span style="display:block;color:#ff5fc8;font-size:9px;font-weight:800;letter-spacing:.28em">CLASSIFIED</span><span style="display:block;color:#fff;font-size:15px;font-weight:900;letter-spacing:.05em;line-height:1.15">SECRET MACHINE</span>':'<span style="display:block;color:#ff5fc8;font-size:9px;font-weight:800;letter-spacing:.28em">'+esc(String(c.rarity||"").toUpperCase())+'</span><span style="display:block;color:#fff;font-size:15px;font-weight:900;letter-spacing:.05em;line-height:1.15">'+esc(String(c.name).toUpperCase())+'</span>')+'</span>'
@@ -184,6 +244,18 @@ host.innerHTML=
 +'</div></div></div>';
 /* meta + metaFor are declared with the scale block above (v9953: baked, keyed by car id). The runtime canvas measure() is DELETED — it lives on only in diag/bake-showroom-boxes.js, at build time. */
 var zst={}; /* v9916 inspect zoom: data-i -> {z,x,y}; declared here because layout() runs before the zoom block below */
+/* v9960 CONTACT GLOW: the .sr-glow ellipse is floor dressing laid
+   under the sprite — sized from the car's own rendered content
+   width, centred on the stage centre (the bbox centre rides there
+   by construction), straddling the one ground line. It is NOT part
+   of the car: zApply never transforms it, so under inspect zoom it
+   stays on the disc exactly where the contact patch sits. */
+function glowFor(img,bw,ground,W){
+ var g=img._glow||(img._glow=img.parentElement?img.parentElement.querySelector(".sr-glow"):null); if(!g)return;
+ var gw=bw*1.22, gh=Math.max(9,bw*0.20);
+ g.style.width=gw+"px"; g.style.height=gh+"px";
+ g.style.left=((W-gw)/2)+"px"; g.style.top=(ground-gh*0.40)+"px";
+}
 function layout(img){
  var stage=img.parentElement; if(!stage)return;
  var W=stage.clientWidth,H=stage.clientHeight; if(!W||!H)return;
@@ -194,6 +266,7 @@ function layout(img){
   img.style.objectFit=""; img.style.objectPosition=""; img.style.bottom="";
   img.style.width=wpx+"px"; img.style.height=hpx+"px";
   img.style.left=((W-wpx)/2)+"px"; img.style.top=(H*.885-hpx)+"px";
+  glowFor(img,wpx,H*.885,W);
   img._capZ=2; zApply(img); return;
  }
  img.style.objectFit=""; img.style.objectPosition=""; img.style.bottom="";
@@ -207,6 +280,7 @@ function layout(img){
  img.style.width=iw+"px"; img.style.height=ih+"px";
  img.style.left=(W/2-(m.box.x+m.box.w/2)*scale)+"px"; /* bbox center on stage center */
  img.style.top=(ground-(m.box.y+m.box.h)*scale)+"px";
+ glowFor(img,m.box.w*scale,ground,W);
  drvLayout(img,iw,ih); /* v9947: the driver overlay rides the same layout box */
  /* v9916: the honest inspect-zoom cap for this car at this size — the
     zoom stops where the sprite's own pixels run out (see zZoomAt).

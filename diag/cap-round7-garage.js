@@ -6,7 +6,8 @@
 //     independent in-page listener counts the TouchEvents the page
 //     actually receives, so delivery is proven, not assumed. Pinch in
 //     (z tracks the finger-distance ratio), pinch to the honest cap
-//     (superkart's 8 ceiling AND phantom's sub-ceiling cap), pinch back
+//     (both cars' sub-ceiling derived caps since v9960; superkart's cap
+//     bound at the 8 ceiling before it), pinch back
 //     out to z=1, and a pinch WHILE PANNED (no jump on release, pan
 //     stays inside the derived bounds). If CDP touch cannot be
 //     delivered in this shell at all, the section reports RIG-LIMIT
@@ -56,10 +57,11 @@ const ALL = CARS.concat(MONSTERS);
 const PHYS = require(path.join(ROOT, 'physics.js'));
 const win = {}; new Function('window', fs.readFileSync(path.join(ROOT, 'showroom-boxes.js'), 'utf8'))(win);
 const BAKED = win.__srBoxes;
-const lenEff = c => { try { const s = PHYS.scaleOf(c); if (s && s.disp) return s.disp * 4.6; } catch (e) {} return 4.6; };
+const dispCurve = x => x <= 5.0 ? x : 5.0 * Math.pow(x / 5.0, 0.55); /* v9960 HERO FIT (owner ruling Dec 26, 2026) — mirrors showroom.js lenEff: exact to 5.0 m effective, power-compressed beyond */
+const lenEff = c => { try { const s = PHYS.scaleOf(c); if (s && s.disp) return dispCurve(s.disp * 4.6); } catch (e) {} return 4.6; };
 const specH = c => { try { const s = PHYS.scaleOf(c); if (s && s.len && s.h) return s.h * (lenEff(c) / s.len); } catch (e) {} return 1.3; };
-let MAXL = 10.58, MAXH = 0;
-ALL.forEach(c => { const le = lenEff(c); if (le > MAXL) MAXL = le; const he = specH(c); if (he > MAXH) MAXH = he; });
+let MAXL = 7.56, MAXH = 0; /* v9960: the display-curve cap, as in showroom.js */
+ALL.forEach(c => { const le = lenEff(c); if (le > MAXL) MAXL = le; if (!BAKED[c.id]) { const he = specH(c); if (he > MAXH) MAXH = he; } }); /* v9960: spec heights seed MAXH only for boxless cars, as in showroom.js; boxed cars enter by drawn height below */
 ALL.forEach(c => { const b = BAKED[c.id]; if (b) { const dh = (b[5] / b[4]) * lenEff(c); if (dh > MAXH) MAXH = dh; } });
 const ftIn = m => { const t = Math.round(m * 39.3701), f = Math.floor(t / 12), i = t - f * 12; return f + ' ft ' + i + ' in'; };
 const idxOf = id => ALL.findIndex(c => c.id === id);
@@ -154,7 +156,7 @@ async function cdpPinch(page, cx, cy, dFrom, dTo, steps, sampleFn) {
     // independent delivery witness: counts the TouchEvents the page receives
     await page.evaluate(() => { window.__touchSeen = { start: 0, move: 0, end: 0, twoFingerStarts: 0 }; const h = document.getElementById('showroom360'); ['touchstart', 'touchmove', 'touchend'].forEach(t => h.addEventListener(t, e => { const k = t === 'touchstart' ? 'start' : t === 'touchmove' ? 'move' : 'end'; window.__touchSeen[k]++; if (t === 'touchstart' && e.touches.length === 2) window.__touchSeen.twoFingerStarts++; }, true)); });
 
-    // ---- A+B: superkart — pinch in tracks the ratio, then clamps at the 8 ceiling ----
+    // ---- A+B: superkart — pinch in tracks the ratio, then clamps at its cap (the 8 ceiling pre-v9960; the derived per-car cap under v9960) ----
     let delivered = false;
     {
       const i = idxOf('superkart');
@@ -179,7 +181,8 @@ async function cdpPinch(page, cx, cy, dFrom, dTo, steps, sampleFn) {
         // widen from the current spread to the cap: fresh pinch starting at z~6.33
         const g2 = await cdpPinch(page, c.x, c.y, 60, 330, 10, zOf); // ratio 5.5x on top -> far past cap
         const zs2 = await zStateOf(i);
-        check('P1 pinch to cap (superkart): z clamps exactly at the per-car cap (8 ceiling)', Math.abs(zs2.z - zs2.cap) < 0.01 && Math.abs(zs2.cap - 8) < 0.001, 'z=' + zs2.z + ' cap=' + zs2.cap);
+        /* v9960: superkart's derived cap is 6.700, under the 8.0 sanity ceiling — the hero-fit base render grew ~40% and the locked Round 5 cap formula derives caps from the rendered size, so the per-car cap binds first (pre-v9960 the cap exceeded 8 and the ceiling bound). Assertion now mirrors the phantom check below: z clamps exactly at the honest per-car cap, and the cap is the binding bound. */
+        check('P1 pinch to cap (superkart): z clamps exactly at the per-car cap (cap binds under v9960)', Math.abs(zs2.z - zs2.cap) < 0.01 && zs2.cap < 7.99, 'z=' + zs2.z + ' cap=' + zs2.cap);
         await page.screenshot({ path: path.join(OUT, 'p1-superkart-pinch-at-cap.png') });
         await g2.release(); await sleep(200);
         // pinch back out to 1

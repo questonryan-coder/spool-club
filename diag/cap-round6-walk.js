@@ -55,10 +55,11 @@ const ALL = CARS.concat(MONSTERS);
 const PHYS = require(path.join(ROOT, 'physics.js'));
 const win = {}; new Function('window', fs.readFileSync(path.join(ROOT, 'showroom-boxes.js'), 'utf8'))(win);
 const BAKED = win.__srBoxes;
-const lenEff = c => { try { const s = PHYS.scaleOf(c); if (s && s.disp) return s.disp * 4.6; } catch (e) {} return 4.6; };
+const dispCurve = x => x <= 5.0 ? x : 5.0 * Math.pow(x / 5.0, 0.55); /* v9960 HERO FIT (owner ruling Dec 26, 2026) — mirrors showroom.js lenEff: exact to 5.0 m effective, power-compressed beyond */
+const lenEff = c => { try { const s = PHYS.scaleOf(c); if (s && s.disp) return dispCurve(s.disp * 4.6); } catch (e) {} return 4.6; };
 const specH = c => { try { const s = PHYS.scaleOf(c); if (s && s.len && s.h) return s.h * (lenEff(c) / s.len); } catch (e) {} return 1.3; };
-let MAXL = 10.58, MAXH = 0;
-ALL.forEach(c => { const le = lenEff(c); if (le > MAXL) MAXL = le; const he = specH(c); if (he > MAXH) MAXH = he; });
+let MAXL = 7.56, MAXH = 0; /* v9960: the display-curve cap, as in showroom.js */
+ALL.forEach(c => { const le = lenEff(c); if (le > MAXL) MAXL = le; if (!BAKED[c.id]) { const he = specH(c); if (he > MAXH) MAXH = he; } }); /* v9960: spec heights seed MAXH only for boxless cars, as in showroom.js; boxed cars enter by drawn height below */
 ALL.forEach(c => { const b = BAKED[c.id]; if (b) { const dh = (b[5] / b[4]) * lenEff(c); if (dh > MAXH) MAXH = dh; } });
 const ftIn = m => { const t = Math.round(m * 39.3701), f = Math.floor(t / 12), i = t - f * 12; return f + ' ft ' + i + ' in'; };
 const idxOf = id => ALL.findIndex(c => c.id === id);
@@ -254,7 +255,8 @@ const synthDrag = (page, i, dx, dy) => page.evaluate((i, dx, dy) => {
       await settleStage(page, i);
       await page.evaluate(i => window.__spool360.zoomTo(i, 999, 0.5, 0.5), i); await sleep(150);
       const zs0 = await zStateOf(i), cd0 = await cardOf(i);
-      check('W3 giant (stoolracer): zoom to the 8.0 sanity ceiling', zs0 && Math.abs(zs0.z - 8) < 0.001, 'z=' + (zs0 && zs0.z) + ' cap=' + (zs0 && zs0.cap));
+      /* v9960: stoolracer's derived cap (7.956) now sits UNDER the 8.0 sanity ceiling — the hero-fit base render grew ~40%, and the locked Round 5 cap formula derives caps from the rendered size, so the per-car cap binds first. The assertion is the effective ceiling min(cap, 8): zoom-to-max must land exactly on whichever bound binds (pre-v9960 this car's cap exceeded 8 and the sanity ceiling bound). */
+      check('W3 giant (stoolracer): zoom to its effective ceiling min(cap, 8.0)', zs0 && Math.abs(zs0.z - Math.min(zs0.cap, 8)) < 0.001, 'z=' + (zs0 && zs0.z) + ' cap=' + (zs0 && zs0.cap));
       const sr = await stageRect(i);
       const cx = sr.x + sr.w / 2, cy = sr.y + sr.h / 2;
       await page.mouse.move(cx, cy); await page.mouse.down();
