@@ -354,6 +354,19 @@ imgs.forEach(function(img){
  chip.type="button"; chip.className="sr-zreset"; chip.textContent="⟲ RESET";
  chip.style.cssText="display:none;position:absolute;top:8px;right:8px;z-index:4;min-height:36px;padding:6px 12px;border-radius:999px;border:2px solid #37c8ff;background:rgba(5,8,16,.88);color:#fff;font-weight:800;font-size:12px;cursor:pointer";
  chip.addEventListener("click",function(e){ e.stopPropagation(); zResetImg(img); });
+ /* v9957 SR-8 (Showroom Round 6, the stranger's walk): a DESKTOP mouse
+    press on this chip never reached its click handler — the stage's
+    pointerdown handler below calls st.setPointerCapture() for any press
+    at z>1, and pointer capture retargets the following pointerup AND
+    click to the STAGE, so a single click on ⟲ RESET did nothing at all
+    (it merely armed the stage's double-tap detector; only a double-click
+    reset, by accident of that path). Touch was unaffected (no explicit
+    capture is taken on the touch path, so the tap's click lands on the
+    chip). The chip now stops its own pointerdown/touchstart from ever
+    reaching the stage handlers: the press belongs to the button, the
+    click lands on the button, one click resets — mouse and touch alike. */
+ chip.addEventListener("pointerdown",function(e){ e.stopPropagation(); });
+ chip.addEventListener("touchstart",function(e){ e.stopPropagation(); },{passive:true});
  st.appendChild(chip);
  /* ---- touch path: pinch + pan + double-tap (decided per gesture) ---- */
  var pinch=null, tPan=null, tapT=0, tapX=0, tapY=0, lastTouchEnd=0, tDown=null;

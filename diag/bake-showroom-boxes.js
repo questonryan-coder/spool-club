@@ -46,6 +46,11 @@ const PHYS = require(path.join(ROOT, 'physics.js'));
           if (d[(y * cv.width + x) * 4 + 3] > 24) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
         }
         if (x1 >= 0) m.box = { x: x0 / sc, y: y0 / sc, w: (x1 - x0 + 1) / sc, h: (y1 - y0 + 1) / sc };
+        /* v9957 SR-5 (Showroom Round 6): keep the MEASURE-SCALE edges —
+           the full-frame watch below reasons at the bake's own
+           resolution, where a margin of <=1 measure px is not a margin
+           the measure can prove exists. */
+        if (x1 >= 0) m.edge = { x0: x0, y0: y0, x1: x1, y1: y1, cw: cv.width, ch: cv.height };
       } catch (e) { m.box = null; }
       return m;
     }
@@ -105,4 +110,43 @@ const PHYS = require(path.join(ROOT, 'physics.js'));
   console.log('worst settled carW deviation vs Round 1 CSV:', worstW.toFixed(2), 'px (' + worstWId + ')');
   const j = baked['jesko'];
   console.log('jesko (Gearjumper) baked:', JSON.stringify(j), 'box frac', (j.box.w / j.nw).toFixed(4));
+
+  // --- SR-5 FULL-FRAME WATCH (v9957, Showroom Round 6) ---
+  // A sprite whose alpha bbox reaches the frame edge has NO transparent
+  // margin the layout can trust: the ground anchor sits on the frame's
+  // bottom edge and drawn height includes any in-frame padding, so a
+  // future re-export of such a sprite can silently float or sink the
+  // car. "Full-frame within a hair" is defined AT THE BAKE'S OWN
+  // RESOLUTION: every margin (left/top/right/bottom, in measure px) is
+  // <= 1 — below that, the 180px measure cannot prove a margin exists.
+  // This watch fires LOUDLY on every bake: the known SR-5 cars stay
+  // named until their art is re-exported with a real margin (an
+  // art-pipeline call — this tool never touches art), and any NEW car
+  // that slips into the class is named the first bake after it happens,
+  // so an 18th full-frame sprite can never arrive silently.
+  const SR5_REGISTER = ['wagoneer', 'bandit1216', 'hassserafini', 'twinfang', 'podroller', 'crimsoncapsule', 'sonicpursuit', 'chromerig', 'superkart', 'blendzall', 'voltkart', 'crushking']; // the 12 cars named in DEFECT-REGISTER SR-5
+  const flagged = [];
+  for (const c of ALL) {
+    const m = baked[c.id];
+    if (!m || !m.edge) continue;
+    const L = m.edge.x0, T = m.edge.y0, R = m.edge.cw - 1 - m.edge.x1, B = m.edge.ch - 1 - m.edge.y1;
+    if (L <= 1 && T <= 1 && R <= 1 && B <= 1) flagged.push({ id: c.id, L: L, T: T, R: R, B: B });
+  }
+  if (flagged.length) {
+    console.log('');
+    console.log('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!');
+    console.log('!! SR-5 FULL-FRAME WATCH: ' + flagged.length + ' sprite(s) have NO provable transparent');
+    console.log('!! margin (every bbox margin <= 1 measure px). The ground anchor trusts');
+    console.log('!! the frame edge on these cars — a re-export can silently float/sink');
+    console.log('!! them. Art re-exports are an art-pipeline call; until then these cars');
+    console.log('!! stay named here on EVERY bake:');
+    for (const f of flagged) console.log('!!   ' + f.id + '  (margins L' + f.L + ' T' + f.T + ' R' + f.R + ' B' + f.B + ' measure px)');
+    console.log('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!');
+  } else {
+    console.log('SR-5 FULL-FRAME WATCH: clear — every sprite carries a provable transparent margin.');
+  }
+  const blind = SR5_REGISTER.filter(id => !flagged.some(f => f.id === id));
+  if (blind.length) console.log('SR-5 WATCH WARNING: register-named cars NOT flagged by the measure criterion (watch may be blind):', blind.join(','));
+  const fresh = flagged.filter(f => !SR5_REGISTER.includes(f.id)).map(f => f.id);
+  if (fresh.length) console.log('SR-5 WATCH: ' + fresh.length + ' flagged car(s) beyond the register\'s named 12 (the reproducible census — see DEFECT-REGISTER SR-5, Round 6 note):', fresh.join(','));
 })().catch(e => { console.error('BAKE FAILED', e); process.exit(1); });
