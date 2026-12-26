@@ -184,8 +184,18 @@ function layout(img){
  img.style.top=(ground-(m.box.y+m.box.h)*scale)+"px";
  drvLayout(img,iw,ih); /* v9947: the driver overlay rides the same layout box */
  /* v9916: the honest inspect-zoom cap for this car at this size — the
-    zoom stops where the sprite's own pixels run out (see zZoomAt) */
- img._capZ=Math.max(1.6,Math.min(3,1.3/(scale*(window.devicePixelRatio||1))));
+    zoom stops where the sprite's own pixels run out (see zZoomAt).
+    v9956 SR-6 (Showroom Round 5; owner ruling Dec 26 00:36 — "whatever
+    is best for game" = the HEADROOM variant): the ceiling is 8, not 3.
+    Round 4 measured the old 3.0 ceiling binding 91–92 of 92 cars — the
+    per-car formula under it was already honest; the ceiling was the
+    blanket. At 8 the formula rules per car (2.13 chromerig → 8.00 for
+    the smallest sprites at phone DPR 3, median ≈ 7.45); the 8 sanity
+    bound keeps inspect from becoming a pixel safari on those smallest
+    sprites (stoolracer's uncapped value is 11.0). NOT the pixel-strict
+    numerator-1.0 variant — the owner was offered both and chose
+    best-for-game. Pan bounds scale with z in zApply (same round). */
+ img._capZ=Math.max(1.6,Math.min(8,1.3/(scale*(window.devicePixelRatio||1))));
  zApply(img);
 }
 var imgs=[].slice.call(host.querySelectorAll(".sr-img"));
@@ -258,9 +268,10 @@ window.addEventListener("resize",function(){ if(rto)clearTimeout(rto); rto=setTi
    stage; drag pans nose to tail. The transform rides the layout box the
    proven layout() already placed (left/top/width/height untouched) — no
    re-render, no new pipeline, transform-only cost. The cap is HONEST,
-   per car: capZ = clamp(1.3 / (layoutScale * devicePixelRatio), 1.6, 3)
+   per car: capZ = clamp(1.3 / (layoutScale * devicePixelRatio), 1.6, 8)
+   (v9956: ceiling 3 → 8, SR-6 Round 5 — see layout() for the ruling)
    — the zoom stops where the sprite's own pixels run out (a 1400px kart
-   sprite caps lower than a 2800px master), never a blanket 3x into blur.
+   sprite caps lower than a 2800px master), never a blanket ceiling into blur.
    Zoom state lives ONLY in this closure: it resets on car change (a new
    zoom elsewhere), on close/reopen, on resize/orientation change, and on
    Escape — it can never leak into racing, the Daily Drop, or any other
@@ -281,9 +292,30 @@ function zApply(img){
  if(img._capZ&&s.z>img._capZ)s.z=img._capZ; /* a resize can lower the honest cap */
  if(s.z<=1.001){ s.z=1; s.x=0; s.y=0; }
  else{
-  var mx=st.clientWidth*0.85, my=st.clientHeight*0.95;
-  s.x=Math.max(-mx,Math.min(mx,s.x));
-  s.y=zBox(img)?Math.max(0,Math.min(my,s.y)):Math.max(-my,Math.min(my,s.y)); /* v9941 GROUND CLAMP: a measured car may sink under inspection pan but never lifts off the disc line */
+  /* v9956 SR-6 (Showroom Round 5): pan bounds are DERIVED FROM THE
+     RENDERED CAR at the current z — half the rendered extent about the
+     zoom origin, per axis. Any point of the car can be brought to the
+     stage centre (nose-to-tail inspect at any allowed zoom — the point
+     of the raised cap), and the car can never be dragged off into the
+     void: its rendered box always covers the stage centre. (Was: fixed
+     ±0.85 stage widths / 0.95 stage heights at every z — at a 7x cap a
+     player could pan only a fraction of a zoomed car's width, while a
+     small car could be dragged wholly off-stage into empty backdrop.) */
+  var box=zBox(img);
+  if(box){
+   var sc5=img.offsetWidth/metaFor(img).nw, bw5=box.w*sc5*s.z, bh5=box.h*sc5*s.z;
+   var mx5=bw5/2;
+   /* vertical: the origin is the tire-contact line, so the bbox bottom
+      rides at ground + s.y at every z (z-independent, v9941); the sink
+      bound lets the bbox top reach the stage centre and no further */
+   var my=Math.max(0,bh5-(st.clientHeight*0.885-st.clientHeight/2));
+   s.x=Math.max(-mx5,Math.min(mx5,s.x));
+   s.y=Math.max(0,Math.min(my,s.y)); /* v9941 GROUND CLAMP: a measured car may sink under inspection pan but never lifts off the disc line */
+  }else{
+   var mx6=img.offsetWidth*s.z/2, my6=img.offsetHeight*s.z/2;
+   s.x=Math.max(-mx6,Math.min(mx6,s.x));
+   s.y=Math.max(-my6,Math.min(my6,s.y));
+  }
  }
  var o=zOrigin(img);
  img.style.transformOrigin=o.x+"% "+o.y+"%";
@@ -303,7 +335,7 @@ function zApply(img){
  var chip=st.querySelector(".sr-zreset"); if(chip)chip.style.display=s.z>1?"block":"none";
 }
 function zZoomAt(img,nz,cx,cy){ /* zoom fit: horizontally the stage point (cx) stays fixed; vertically the GROUND point (bbox bottom centre, the origin) stays on the disc line at every fit — with the origin on the tire-contact line the bottom's rendered height is z-independent, so s.y seats to 0 (v9941; was: tap point fixed on both axes around the bbox centre, which sank tall cars through the disc at fit and floated them after the recovery pan) */
- var s=zOf(img), cap=img._capZ||3;
+ var s=zOf(img), cap=img._capZ||8; /* v9956: fallback matches the SR-6 ceiling (layout always sets _capZ first) */
  nz=Math.max(1,Math.min(cap,nz));
  if(nz>1)zResetAll(img);
  var o=zOrigin(img);
@@ -363,7 +395,7 @@ imgs.forEach(function(img){
     tDown=null;
     if(now-tapT<350&&Math.abs(t.clientX-tapX)<48&&Math.abs(t.clientY-tapY)<48){
      var r=st.getBoundingClientRect(), s=zOf(img);
-     if(s.z>1)zResetImg(img); else zZoomAt(img,Math.min(2.2,img._capZ||3),t.clientX-r.left,t.clientY-r.top);
+     if(s.z>1)zResetImg(img); else zZoomAt(img,Math.min(2.2,img._capZ||8),t.clientX-r.left,t.clientY-r.top);
      tapT=0;
     }else{ tapT=now; tapX=t.clientX; tapY=t.clientY; }
    }
@@ -391,7 +423,7 @@ imgs.forEach(function(img){
   var now=Date.now();
   if(now-mTapT<350){
    var r=st.getBoundingClientRect(), s=zOf(img);
-   if(s.z>1)zResetImg(img); else zZoomAt(img,Math.min(2.2,img._capZ||3),e.clientX-r.left,e.clientY-r.top);
+   if(s.z>1)zResetImg(img); else zZoomAt(img,Math.min(2.2,img._capZ||8),e.clientX-r.left,e.clientY-r.top);
    mTapT=0;
   }else mTapT=now;
  });
