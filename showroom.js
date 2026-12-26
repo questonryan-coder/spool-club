@@ -70,7 +70,29 @@
    The livery swap still only replaces pixels: layout keys off the
    baked table by id, never off img.src, so a swapped (or failed)
    data-URL can neither feed nor corrupt a layout. The v9940 off-DOM
-   preload loop is gone with the measure it fed. */
+   preload loop is gone with the measure it fed.
+   v9959 NEON SHOWROOM RESTYLE (owner Dec 26, 2026, brand reference
+   marketing/brand-prep/showroom-style-reference-2026-12-26.png):
+   presentation layer ONLY — every card's stage now wears the neon
+   arcade showroom of the reference: a dedicated backdrop
+   (art/showroom-neon-backdrop-land.webp — pink neon left, cyan neon
+   right, palms, skyline window, glossy dark floor, NO text baked in;
+   the nightmeet backdrop asset itself is untouched, other surfaces
+   still use it), the gold platform ring becomes a glowing TURNTABLE
+   DISC (cyan neon rim + magenta inner ring, centre kept dark per the
+   v9940 tire-alpha law), the canonical Spool Club lockup
+   (art/logo-primary-alpha.webp, the ONLY logo asset per logo.js brand
+   law — no filter, no recreation) sits in the stage's TOP-LEFT
+   corner, and a neon name plate in the TOP-RIGHT corner carries the
+   car's SPOOL CLUB roster name + rarity (NAME LAW: Spool Club is the
+   make for every vehicle — a real manufacturer/model name never
+   appears on this surface; locked secret cars read SECRET MACHINE).
+   The SIDE chip moves under the lockup; the inspect RESET chip moves
+   to bottom-right so it never collides with the name plate (SR-8's
+   click-path fix is in the chip's own handlers, position-free; the
+   Round 6 rig only requires the chip inside the stage). Layout,
+   scale, ground line, zoom caps, pan bounds, driver pivot and the
+   livery re-arm are all untouched. */
 (function(){
 "use strict";
 var host=document.getElementById("showroom360"); if(!host||typeof CARS==="undefined") return;
@@ -147,10 +169,13 @@ host.innerHTML=
  var lock=c.secret&&!owned(c.id), own=owned(c.id);
  var side=(c.sideArt||"art/side/"+c.id+".webp").split("?")[0]+"?v=9911";
  return '<div class="sr-card" id="sr-card-'+i+'" data-car="'+esc(c.id)+'" style="margin:0 0 14px">'
- +'<div class="sr-stage" style="position:relative;height:clamp(150px,44vw,240px);border-radius:12px;overflow:hidden;background:radial-gradient(ellipse 95% 42% at 50% 88%,rgba(2,4,9,.88),rgba(2,4,9,.5) 55%,transparent 78%),radial-gradient(ellipse at 50% 26%,rgba(46,124,246,.20),transparent 55%),linear-gradient(180deg,rgba(5,8,16,.18),rgba(5,8,16,.55) 55%,rgba(3,5,10,.90)),url(art/nightmeet-backdrop-land.webp?v=9878) center/cover;'+(c.id==="roadster2"?"box-shadow:inset 0 0 0 3px rgba(255,210,63,.85),inset 0 0 64px rgba(255,170,40,.45);":"")+'">'
- +'<div style="position:absolute;left:9%;right:9%;bottom:6.5%;height:15%;border-radius:50%;border:2px solid rgba(245,197,66,.6);box-shadow:0 0 26px rgba(46,124,246,.28) inset,0 0 18px rgba(245,197,66,.25);background:radial-gradient(ellipse,rgba(0,0,0,.85),transparent 72%);pointer-events:none"></div>'
+ +'<div class="sr-stage" style="position:relative;height:clamp(150px,44vw,240px);border-radius:12px;overflow:hidden;background:radial-gradient(ellipse 95% 42% at 50% 88%,rgba(2,4,9,.88),rgba(2,4,9,.5) 55%,transparent 78%),radial-gradient(ellipse at 50% 26%,rgba(46,124,246,.16),transparent 55%),linear-gradient(180deg,rgba(5,8,16,.10),rgba(5,8,16,.38) 55%,rgba(3,5,10,.90)),url(art/showroom-neon-backdrop-land.webp?v=9959) center/cover;'+(c.id==="roadster2"?"box-shadow:inset 0 0 0 3px rgba(255,210,63,.85),inset 0 0 64px rgba(255,170,40,.45);":"box-shadow:inset 0 0 0 1.5px rgba(255,46,166,.40),inset 0 0 46px rgba(255,46,166,.10),inset 0 0 60px rgba(46,124,246,.12);")+'">'
+ +'<div style="position:absolute;left:8%;right:8%;bottom:5.5%;height:17%;border-radius:50%;border:2px solid rgba(55,200,255,.9);box-shadow:0 0 24px rgba(55,200,255,.45),0 0 44px rgba(255,46,166,.30),inset 0 0 30px rgba(255,46,166,.30),inset 0 0 22px rgba(46,124,246,.35);background:radial-gradient(ellipse,rgba(0,0,0,.85),rgba(6,4,14,.62) 55%,rgba(16,6,26,.30) 78%);pointer-events:none"></div>'
+ +'<div style="position:absolute;left:15.5%;right:15.5%;bottom:8.3%;height:11.5%;border-radius:50%;border:1.5px solid rgba(255,46,166,.65);box-shadow:0 0 14px rgba(255,46,166,.30),inset 0 0 16px rgba(55,200,255,.22);background:radial-gradient(ellipse,rgba(0,0,0,.82),transparent 75%);pointer-events:none"></div>'
  +'<img class="sr-img" data-i="'+i+'" alt="'+(lock?"Secret machine":esc(c.name))+'" draggable="false" loading="lazy" decoding="async" src="'+esc(side)+'" style="position:absolute;pointer-events:none;'+(lock?"filter:blur(14px) brightness(.55) drop-shadow(0 14px 18px rgba(0,0,0,.65));":"filter:drop-shadow(0 14px 18px rgba(0,0,0,.65));")+'">'
- +'<span style="position:absolute;top:10px;left:10px;background:rgba(0,0,0,.68);color:#f5c542;font-weight:800;font-size:12px;padding:5px 10px;border-radius:999px;pointer-events:none">'+(c.id==="roadster2"?"WHITE ROADSTER · DRIVABLE · WINNABLE · ":"")+'SIDE</span>'
+ +'<img src="art/logo-primary-alpha.webp" alt="Spool Club" style="position:absolute;top:8px;left:10px;height:32px;width:auto;pointer-events:none">'
+ +'<span style="position:absolute;top:8px;right:10px;text-align:right;background:linear-gradient(135deg,rgba(10,6,20,.90),rgba(24,8,30,.90));border:1.5px solid rgba(255,46,166,.8);border-radius:9px;padding:5px 11px 7px;box-shadow:0 0 16px rgba(255,46,166,.35),inset 0 0 14px rgba(46,124,246,.16);pointer-events:none">'+(lock?'<span style="display:block;color:#ff5fc8;font-size:9px;font-weight:800;letter-spacing:.28em">CLASSIFIED</span><span style="display:block;color:#fff;font-size:15px;font-weight:900;letter-spacing:.05em;line-height:1.15">SECRET MACHINE</span>':'<span style="display:block;color:#ff5fc8;font-size:9px;font-weight:800;letter-spacing:.28em">'+esc(String(c.rarity||"").toUpperCase())+'</span><span style="display:block;color:#fff;font-size:15px;font-weight:900;letter-spacing:.05em;line-height:1.15">'+esc(String(c.name).toUpperCase())+'</span>')+'</span>'
+ +'<span style="position:absolute;top:48px;left:10px;background:rgba(0,0,0,.68);color:#f5c542;font-weight:800;font-size:12px;padding:5px 10px;border-radius:999px;pointer-events:none">'+(c.id==="roadster2"?"WHITE ROADSTER · DRIVABLE · WINNABLE · ":"")+'SIDE</span>'
  +'</div>'
  +'<div style="text-align:center;font-weight:800;font-size:16px;margin-top:7px">'+(lock?"Secret machine":esc((window.__spoolNumTag?window.__spoolNumTag(c):"")+c.name))+(own?"  ✓ IN YOUR GARAGE":"")+'</div>'
  +'<div style="text-align:center;color:#9aa3ad;font-size:12.5px">'+(lock?"Earn it by dethroning the Drag King — then see it here.":(c.hp+" hp · 0–60 "+c.zero+"s · top "+c.top+" mph · "+(c.years||"")+dimsOf(c)))+'</div>'
@@ -383,7 +408,7 @@ imgs.forEach(function(img){
  if(c&&c.secret&&!owned(c.id))return; /* locked: the blur is the view */
  var chip=document.createElement("button");
  chip.type="button"; chip.className="sr-zreset"; chip.textContent="⟲ RESET";
- chip.style.cssText="display:none;position:absolute;top:8px;right:8px;z-index:4;min-height:36px;padding:6px 12px;border-radius:999px;border:2px solid #37c8ff;background:rgba(5,8,16,.88);color:#fff;font-weight:800;font-size:12px;cursor:pointer";
+ chip.style.cssText="display:none;position:absolute;bottom:8px;right:8px;z-index:4;min-height:36px;padding:6px 12px;border-radius:999px;border:2px solid #37c8ff;background:rgba(5,8,16,.88);color:#fff;font-weight:800;font-size:12px;cursor:pointer"; /* v9959: bottom-right — the top-right corner now carries the car's name plate */
  chip.addEventListener("click",function(e){ e.stopPropagation(); zResetImg(img); });
  /* v9957 SR-8 (Showroom Round 6, the stranger's walk): a DESKTOP mouse
     press on this chip never reached its click handler — the stage's
