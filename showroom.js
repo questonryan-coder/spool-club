@@ -118,8 +118,13 @@ var meta={}; /* car id -> {nw,nh,box:{x,y,w,h}|null} — baked at build time, ne
  ALL.forEach(function(c){ var m=meta[c.id]; if(m&&m.box){ var dh=drawnHEff(c,m); if(dh>MAXH)MAXH=dh; } });
 })();
 function metaFor(img){ var c=ALL[+img.getAttribute("data-i")]; return c?(meta[c.id]||null):null; }
-var startIdx=0;
-ALL.forEach(function(c,i){ if(c.id==="r34") startIdx=i; });
+/* v9955 SR-7 (Showroom Round 4): the dead r34 startIdx is DELETED —
+   it was computed here and read NOWHERE (worktree-wide grep: the only
+   hits were these two lines; the similarly named locals in diag tools
+   are unrelated). The v9903-era "open at your car" intent has no
+   consumer and no current-state meaning: openShowroom() opens at the
+   top by design ("the scroll is the picker"), and setCar(i) is the
+   live programmatic jump. Dead intent misleads audits; it is gone. */
 /* v9903 SURFACE (owner ruling Dec 22 ~17:07): the showroom is its OWN
    surface — a fixed full-screen overlay with its own styled scroll —
    never a card inside the garage pager (two surfaces sharing one pager
