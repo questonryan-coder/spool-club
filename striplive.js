@@ -600,15 +600,19 @@ function drawSignLayer(g,now,L,REDUCED){
   g.strokeStyle="rgba(82,170,255,0.85)"; g.lineWidth=Math.max(1.5,bh*0.045);
   g.strokeRect(bx,by,bw,bh);
   g.fillStyle="rgba(255,24,252,0.16)"; g.fillRect(bx,by,bw,bh*0.16);
-  var fs=bh*0.62;
-  g.font="italic 900 "+fs+"px system-ui, sans-serif";
-  g.textAlign="center"; g.textBaseline="middle";
-  try{ g.letterSpacing=(fs*0.14)+"px"; }catch(e){}
-  g.shadowColor="rgba(255,0,149,0.85)"; g.shadowBlur=bh*0.30*fl;
-  g.fillStyle="rgba(255,"+Math.round(40+30*fl)+",170,1)";
-  g.fillText("SPOOL CLUB",bx+bw/2,by+bh*0.54);
-  g.shadowBlur=0;
-  try{ g.letterSpacing="0px"; }catch(e){}
+  /* LOGO LAW (owner Dec 26, 2026): the club's name is the canonical logo
+     artwork or it does not appear. The fascia board now carries
+     art/logo-primary-alpha.webp at native aspect via SpoolLogo, centered
+     on the board and height-fitted to the band, on the same mains flicker
+     (alpha) and pink glow (shadow) the painted letters had. The board,
+     keyline, bloom and spill are unchanged — the sign the owner praised,
+     carrying the real mark. */
+  if(window.SpoolLogo){
+   g.save(); g.globalAlpha=fl;
+   g.shadowColor="rgba(255,0,149,0.85)"; g.shadowBlur=bh*0.30*fl;
+   window.SpoolLogo.draw(g, bx+bw/2, by+bh*0.95, 0, {width:(bh*0.90)/(1520/2944)});
+   g.restore();
+  }
   g.restore();
 }
 /* the tree's bulbs + pennant at a given line x, from a bulb state —

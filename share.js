@@ -43,14 +43,17 @@
   var ctx=cardCv.getContext("2d"), W=cardCv.width, H=cardCv.height;
   ctx.fillStyle="#0a0e1a"; ctx.fillRect(0,0,W,H);
   ctx.strokeStyle="#f5c542"; ctx.lineWidth=6; ctx.strokeRect(10,10,W-20,H-20);
-  ctx.fillStyle="#f5c542"; ctx.textAlign="center"; ctx.textBaseline="middle";
-  ctx.font="900 64px system-ui,sans-serif";
-  ctx.fillText("SPOOL CLUB",W/2,86);
-  ctx.fillStyle="#e8ecf1"; ctx.font="700 27px system-ui,sans-serif";
-  ctx.fillText("FREE ARCADE DRAG RACING",W/2,140);
+  ctx.textAlign="center"; ctx.textBaseline="middle";
+  /* LOGO LAW (owner Dec 26, 2026): the card header is the canonical logo
+     artwork via SpoolLogo — never typeset lettering. The lockup carries
+     its own ARCADE DRAG RACING line, so the old typeset subtitle goes
+     with it; the QR panel shrinks to make room for the full lockup at
+     native aspect. If the asset has not decoded yet, the probe under
+     buildCard rebuilds the card the moment it lands. */
+  if(window.SpoolLogo) window.SpoolLogo.draw(ctx,W/2,272,0,{width:470});
   var qr=qrcode(0,"M"); qr.addData(GAME_URL); qr.make();
-  var n=qr.getModuleCount(), quiet=4, panel=560, cell=Math.floor(panel/(n+2*quiet)), qrPx=(n+2*quiet)*cell;
-  var px=Math.round((W-qrPx)/2), py=196;
+  var n=qr.getModuleCount(), quiet=4, panel=470, cell=Math.floor(panel/(n+2*quiet)), qrPx=(n+2*quiet)*cell;
+  var px=Math.round((W-qrPx)/2), py=306;
   ctx.fillStyle="#ffffff"; ctx.fillRect(px-14,py-14,qrPx+28,qrPx+28);
   ctx.fillStyle="#000000";
   for(var r=0;r<n;r++) for(var c=0;c<n;c++) if(qr.isDark(r,c)) ctx.fillRect(px+(c+quiet)*cell,py+(r+quiet)*cell,cell,cell);
@@ -60,6 +63,7 @@
   ctx.fillText("POINT YOUR CAMERA \u00B7 JUMP IN FREE",W/2,py+qrPx+116);
   built=true;
  }
+ try{ var _logoProbe=new Image(); _logoProbe.onload=function(){ if(built){ built=false; if(modal&&!modal.hidden) buildCard(); } }; _logoProbe.src=(window.SpoolLogo&&window.SpoolLogo.src)||"art/logo-primary-alpha.webp"; }catch(e){}
 
  /* ---------- Modal ---------- */
  function toast(msg){
