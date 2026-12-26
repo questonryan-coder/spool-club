@@ -188,21 +188,44 @@ a replacement band was re-cropped from the pilot's own strip capture and is now
 PERSISTED at marketing/style-rollout-staging/style-anchor-crowd-band.png — use it for
 all later batches (do not rely on /tmp).
 
-### Batch 5 — NEXT (resume point)
-Cars: hazardcrx, crxdrag, dawnscanner, nightscanner, apexformula, indyapex,
-lightningbolt, salvanoscbx, chromerig, stackrig, crushking, mudking + jeskov4e (13)
-FLAG-AMP in batch: apexformula 1.054, indyapex 1.032, lightningbolt 1.039, chromerig
-1.039, stackrig 1.048, crushking 1.087, mudking 1.078, hazardcrx 1.000.
-Watch items: dawnscanner at ?v=9913 (chain branch with ackattack — split it out in
-step); apexformula/indyapex sideArt moved to ?v=9967 by the driver-batch era (chain
-branch exists — they leave it when they ship); jeskov4e at ?v=9874 (v9871 + v9873
-BUSTS assert the zr1xv4e/jeskov4e pair — split jeskov4e out, zr1xv4e stays);
-salvanoscbx is a MOTORCYCLE (hazard-bike family) — prompt it as a bike, and its
-canvas is 1400-wide. Karts/rigs in this batch are 1400-wide canvases too (chromerig
-1400x644) — check each canvas size before setting the generation size, and keep the
-long:short ratio under 4:1 (jeskov4e's lesson: 2800x704 works, 2800x672 does not).
-READ COLORS OFF THE SPRITES before writing prompts. Use the PERSISTED anchor:
-marketing/style-rollout-staging/style-anchor-crowd-band.png.
+### Batch 5 — SHIPPED v9972 (Dec 26, 2026) — all 13 cars incl. jeskov4e
+Cars: jeskov4e, hazardcrx, crxdrag, dawnscanner, nightscanner, apexformula, indyapex,
+lightningbolt, salvanoscbx, chromerig, stackrig, crushking, mudking
+jeskov4e's generation succeeded on the batch's first attempt — the batch-4 deferral
+is CLEARED. Colors/forms read off the sprites first (these are wild custom machines:
+twin-turbo wedges, open-wheelers, a streamliner, a baked-rider motorcycle, two rigs,
+two monster trucks): zero color defects, zero background defects. hazardcrx kept its
+own designed HAZARD door livery, rendered crisply (the car's identity graphic, not a
+real brand mark). NAME LAW zoom scrub otherwise clean. apexformula/indyapex canvases
+had changed to 2800x686 in the v9967 era — measured before generating (ratio rule:
+2800-wide needs >= 700 tall at generation; composites rescale to canvas).
+FLAG-AMP in batch (flag only): apexformula 1.054, indyapex 1.032, lightningbolt
+1.039, chromerig 1.039, stackrig 1.048, crushking 1.087, mudking 1.078, hazardcrx
+1.000. SR-5 bake watch also names salvanoscbx, chromerig, stackrig, crushking,
+mudking, indyapex in this batch.
+Gate: bake byte-identical. PIT WALL 920/939 (918 + 2 new v9972 assertions), FAIL set
+byte-identical to canon. In-step suite advances: v9871 + v9873 BUSTS jeskov4e splits
+from the 9874 pair (zr1xv4e stays); v9967 block apexformula/indyapex split; wave1
+chain batch-5 branch added, 9913 pair shrunk to ackattack, 9967 group shrunk to
+snowkart/nitromonster. Legacy pins found + advanced: salvanoscbx 7725, chromerig
+7797, crushking/mudking 7893.
+Pins: sideArt ?v=9972 (13 cars); cars.js ?v=9972; CACHE spoolclub-v9972; striplive
+stays 9970, showroom stays 9967. Staging: marketing/style-rollout-staging/batch5/.
+Live verification + capture: filled at ship below.
+
+### Batch 6 — FINAL BATCH (resume point)
+Cars: superkart, blendzall, jetkart, voltkart, nitromonster, nitroqueen, mowmonster,
+mc20 (8 cars — the photographic list is exhausted after these; 68 of 68)
+FLAG-AMP in batch: superkart 1.069, blendzall 1.060, jetkart 1.043, voltkart 1.043,
+mowmonster 1.030. SR-5 bake watch also names superkart, blendzall, jetkart, voltkart,
+mowmonster.
+Watch items: karts are 1400-wide canvases; nitromonster/nitroqueen/mc20 are 2800.
+nitromonster sideArt sits in the chain's 9967 group with snowkart (split it out in
+step); mc20 at ?v=9876 default. READ COLORS OFF THE SPRITES before writing prompts.
+Use the PERSISTED anchor: marketing/style-rollout-staging/style-anchor-crowd-band.png.
+After batch 6: the rollout is COMPLETE — final STATE summary (68 cars repainted in 6
+batches + pilot pair, versions v9962-v9973), full-fleet FLAG-AMP list stands as the
+geometry lane's input.
 
 ## VISIBILITY-AUDIT FLAG — NEEDLES REFRAME, DO NOT GRAFT (finish push, Dec 26, 2026)
 sonicneedle + machneedle: the fin tips are sliced at the sprite's top edge in the LIVE
