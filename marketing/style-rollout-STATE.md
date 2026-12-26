@@ -147,8 +147,12 @@ advances: v9871 BUSTS + v9873 BUSTS p1 expectations 9873 -> 9966 (maglevneedle k
 on the first gate run, fixed in step).
 Pins: sideArt ?v=9966 (12 cars; p1 from 9873, alpina from 9941, sf90 from 9911);
 cars.js ?v=9966; CACHE spoolclub-v9966; striplive stays 9962, showroom stays 9963.
-Staging: marketing/style-rollout-staging/batch3/. Live verification + capture: filled
-at ship below.
+Staging: marketing/style-rollout-staging/batch3/. Live verification: Pages flipped
+after push (commit c291addb); all 12 sprites + cars.js md5 byte-equal on www.
+In-scene captures (local rig, md5-verified live bytes):
+marketing/style-rollout-captures/batch3/v9966-drag-raptor-portrait.png,
+v9966-drag-alpina-landscape.png, v9966-drag-p1-portrait.png. Batch 3 score: 9.5/10
+(cleanest batch yet — the read-colors-first rule eliminated the regen class).
 
 ### Batch 4 — NEXT (resume point)
 Cars: f8, giulia, dbs, p997, s8, jesko, venomf5, wagoneer, sho, skyline2027, saleens7tt, jeskov4e
