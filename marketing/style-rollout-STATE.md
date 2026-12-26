@@ -130,13 +130,33 @@ marketing/style-rollout-captures/batch2/v9965-drag-p993-portrait.png,
 v9965-drag-m4-landscape.png, v9965-drag-amggt-portrait.png. Batch 2 score: 9/10 (one
 regeneration for the m4 color; zero background defects with the hardened prompt).
 
-### Batch 3 — NEXT (resume point)
+### Batch 3 — SHIPPED v9966 (Dec 26, 2026)
 Cars: nissanz, raptor, sf90, m5g90, p1, cosmo, stagea, legacyb4, alpina, vector, soarer, sl65
-FLAG-AMP in batch: sf90 1.042, m5g90 1.034, sl65 1.170. SR-5 bake watch also names
-cosmo + alpina.
-Watch items: p1 + alpina sideArt pins are at ?v=9873 (not 9876); sf90 at ?v=9911.
-Suite expectations touching this batch: the v9873 BUSTS block asserts p1 at 9873
-(advance in step); the wave1 chain's 9911 group is now driftfang/sf90/f8 (sf90 leaves
-it when it ships); the v9871 ART block also asserts p1/maglevneedle-era pins — check
-line ~909 when shipping. READ COLORS OFF THE SPRITES before writing prompts (batch 2
-lesson).
+Colors read off the actual sprites before prompting (batch 2 lesson applied): nissanz
+yellow, raptor blue truck, sf90 red, m5g90 gray, p1 orange, cosmo burgundy, stagea
+silver, legacyb4 pale blue, alpina navy, vector black, soarer white, sl65 silver —
+zero color defects, zero regenerations, zero background defects. NAME LAW zoom scrub
+clean on all 12 (alpina's turbine wheels are clean design, no lettering).
+FLAG-AMP in batch (flag only): sf90 1.042, m5g90 1.034, sl65 1.170. SR-5 bake watch
+also names cosmo + alpina.
+Gate: bake byte-identical for all 12 (stoolracer-only delta, not committed). PIT WALL
+908/927 (906 + 2 new v9966 assertions), FAIL set byte-identical to canon. In-step suite
+advances: v9871 BUSTS + v9873 BUSTS p1 expectations 9873 -> 9966 (maglevneedle keeps
+9873); wave1 chain batch-3 branch added, 9911 group shrunk to driftfang/f8, and the
+9941 pair shrunk to carbonwraith alone (alpina was hiding there — the chain caught it
+on the first gate run, fixed in step).
+Pins: sideArt ?v=9966 (12 cars; p1 from 9873, alpina from 9941, sf90 from 9911);
+cars.js ?v=9966; CACHE spoolclub-v9966; striplive stays 9962, showroom stays 9963.
+Staging: marketing/style-rollout-staging/batch3/. Live verification + capture: filled
+at ship below.
+
+### Batch 4 — NEXT (resume point)
+Cars: f8, giulia, dbs, p997, s8, jesko, venomf5, wagoneer, sho, skyline2027, saleens7tt, jeskov4e
+FLAG-AMP in batch: jesko 1.215, venomf5 1.237, wagoneer 1.050. SR-5 bake watch also
+names s8 + wagoneer.
+Watch items: f8 at ?v=9911 (the chain's 9911 group is down to driftfang/f8 — f8 leaves
+it when it ships, leaving driftfang alone); jeskov4e at ?v=9874 (v9871 + v9873 BUSTS
+both assert the zr1xv4e/jeskov4e pair at 9874 — split jeskov4e out in step, zr1xv4e
+stays); f8's sprite carries a known black smear on its flank (Pass 2 item — the style
+repaint does not fix geometry; check whether the repaint's flank reads clean and note
+it either way). READ COLORS OFF THE SPRITES before writing prompts.
