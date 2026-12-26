@@ -57,6 +57,27 @@ var SEATS={
  saltreins:{cockpitMode:"open",seatX:0.617,seatY:0.662,driverScale:0.435,roofYAtSeat:null,
   bodyBounds:{aftX:0.001,foreX:0.999}, /* measured: alpha bbox x 4..2796 of 2800 (jet pods aft, wheel fore) — same full-frame span as dunereins */
   cabinClip:[[0.562,0.245],[0.64,0.218],[0.712,0.228],[0.768,0.375],[0.782,0.465],[0.73,0.635],[0.6,0.652],[0.55,0.47]]},
+ voltkart:{cockpitMode:"open",seatX:0.44,seatY:0.36,driverScale:0.24,roofYAtSeat:null,
+  /* Batch 2026-12-26: belly-tank cockpit oval measured x 0.37-0.52, rim y~0.19-0.33; driver tucks low in the tank, crown 0.13 just under the headrest fairing line. Render-verified: helmet and shoulders fill the opening, hands at the rim toward the hidden wheel. */
+  cabinClip:[[0.365,0.33],[0.37,0.2],[0.4,0.09],[0.46,0.065],[0.505,0.1],[0.525,0.19],[0.515,0.3],[0.47,0.345],[0.4,0.345]]},
+ supra:{cockpitMode:"windowed",seatX:0.385,seatY:0.305,driverScale:0.185,roofYAtSeat:0.102,driverAlpha:0.65,
+  /* Batch 2026-12-26: semi-transparent smoky glass with a legibly painted interior (headrest at full x~0.345, steering wheel at the mirror base) — windowed by the spec test. Pin on the painted pan just forward of the headrest; crown 0.127 under the 0.102 glass top at the pin; render-verified: helmet and torso read clearly through the glass, hands toward the wheel. */
+  cabinClip:[[0.305,0.13],[0.34,0.105],[0.47,0.1],[0.545,0.14],[0.565,0.22],[0.55,0.29],[0.42,0.3],[0.315,0.27]]},
+ superkart:{cockpitMode:"open",seatX:0.475,seatY:0.5,driverScale:0.55,roofYAtSeat:null,
+  /* Batch 2026-12-26: kart seat back measured at x~0.44-0.51 behind the engine; pan hidden behind the sidepod, pin at the pod's top line (0.475/0.50). A kart driver is the tallest part of the machine — crown -0.028, just above the sprite frame, which the stage absorbs (fleet fit max 80% of stage height). Hands land on the high kart wheel (0.565/0.13) almost exactly. Render-verified. */
+  cabinClip:[[0.395,0.55],[0.408,0.22],[0.435,-0.05],[0.505,-0.08],[0.55,-0.02],[0.578,0.12],[0.568,0.32],[0.575,0.5],[0.46,0.55]]},
+ jetkart:{cockpitMode:"open",seatX:0.475,seatY:0.5,driverScale:0.52,roofYAtSeat:null,
+  /* Batch 2026-12-26: kart seat back measured at x~0.44-0.50; pin at the sidepod top line (0.475/0.50), crown 0.001 at the frame top — the driver is the machine's tallest part, as on a real kart. Hands land at the wheel's top rim (wheel 0.545/0.24). Render-verified. */
+  cabinClip:[[0.4,0.55],[0.415,0.25],[0.44,-0.03],[0.51,-0.055],[0.555,0.02],[0.575,0.16],[0.56,0.36],[0.565,0.52],[0.46,0.55]]},
+ indyapex:{cockpitMode:"open",seatX:0.545,seatY:0.42,driverScale:0.3,roofYAtSeat:null,
+  /* RE-DERIVED 2026-12-26 for the v9967 visibility re-cut: the staged values were measured on the old center-cropped sprite; the restored sprite (complete car, true proportions) puts the halo opening at x 0.475-0.615, floor y 0.405, read off a 0.05-fraction grid overlay at native res. driverScale 0.30 = the Indy Apex verified value — both cars share identical framing in the new exports. First clip traced the opening underside and clipped the helmet away on the draw-path render-verify; clip re-looped OVER the halo bar (census F1 read) and re-verified before ship. */
+  cabinClip:[[0.465,0.4],[0.465,0.26],[0.49,0.205],[0.56,0.19],[0.62,0.215],[0.655,0.28],[0.64,0.36],[0.6,0.415],[0.545,0.42],[0.5,0.41]]},
+ blendzall:{cockpitMode:"open",seatX:0.35,seatY:0.43,driverScale:0.33,roofYAtSeat:null,
+  /* Batch 2026-12-26: open lakester cockpit, cream bucket seat measured on the sprite (pan 0.35/0.43, back top y~0.24). Clip bulges over the seat to enclose the helmet (crown 0.104) and falls down the cowl so the arms cannot spill onto the nose. Render-verified seated in the bowl; hands reach forward short of the small painted wheel at 0.545 — the pilot figure's fixed reach, same class as Salt Reins' recorded note. */
+  cabinClip:[[0.26,0.45],[0.255,0.25],[0.29,0.1],[0.36,0.075],[0.43,0.1],[0.47,0.2],[0.565,0.245],[0.6,0.33],[0.585,0.42],[0.4,0.455],[0.3,0.45]]},
+ apexformula:{cockpitMode:"open",seatX:0.545,seatY:0.42,driverScale:0.3,roofYAtSeat:null,
+  /* RE-DERIVED 2026-12-26 for the v9967 visibility re-cut: the staged values were measured on the old center-cropped sprite; the restored sprite (complete car, true proportions) puts the halo opening at x 0.475-0.615, floor y 0.405, read off a 0.05-fraction grid overlay at native res. driverScale 0.30 = the Indy Apex verified value — both cars share identical framing in the new exports. First clip traced the opening underside and clipped the helmet away on the draw-path render-verify; clip re-looped OVER the halo bar (census F1 read) and re-verified before ship. */
+  cabinClip:[[0.465,0.4],[0.465,0.26],[0.49,0.205],[0.56,0.19],[0.62,0.215],[0.655,0.28],[0.64,0.36],[0.6,0.415],[0.545,0.42],[0.5,0.41]]},
  biturbo:{cockpitMode:"none"} /* Twinheart #1: opaque black glass (spec classification) — control row, never drawn */
 };
 
