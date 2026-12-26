@@ -124,7 +124,11 @@ advances: v9873 BUSTS m4 expectation 9876 -> 9965; wave1 chain batch-2 branch ad
 9911 group shrunk to driftfang/sf90/f8.
 Pins: sideArt ?v=9965 (12 cars); cars.js ?v=9965; CACHE spoolclub-v9965; striplive
 stays 9962, showroom stays 9963. Staging: marketing/style-rollout-staging/batch2/.
-Live verification + capture: filled at ship below.
+Live verification: Pages flipped ~6.5 min after push (commit 2856ce35); all 12 sprites
++ cars.js md5 byte-equal on www. In-scene captures (local rig, md5-verified live bytes):
+marketing/style-rollout-captures/batch2/v9965-drag-p993-portrait.png,
+v9965-drag-m4-landscape.png, v9965-drag-amggt-portrait.png. Batch 2 score: 9/10 (one
+regeneration for the m4 color; zero background defects with the hardened prompt).
 
 ### Batch 3 — NEXT (resume point)
 Cars: nissanz, raptor, sf90, m5g90, p1, cosmo, stagea, legacyb4, alpina, vector, soarer, sl65
