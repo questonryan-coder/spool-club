@@ -3674,6 +3674,7 @@ body.race-result #drag-call:empty{display:none!important}
    var B=PHYS.SCALE_BIBLE.world, th=B.treeH*ppmF, tw=B.treeW*ppmF;
    var tx=ctx.worldX(0)+TREE_GAP_M*ctx.gapScale, baseY=midY+th*0.05, topY=baseY-th, st=treeBulbs();
    var litN=(st.s1?0.3:0)+(st.s2?0.3:0)+(st.a1?0.5:0)+(st.a2?0.5:0)+(st.a3?0.5:0)+(st.grn?1:0)+(st.red?0.8:0);
+   var _tall=!!(ctx&&ctx.tall), _washA=_tall?0.46:0.32, _washB=_tall?0.22:0.15, _haloA=_tall?"0.18":"0.13", _haloR=_tall?13:11, _spillF=_tall?0.30:0.22; /* v9990 PORTRAIT LIGHT (owner Dec 27: "can hardly see the light in portrait mode"): on tall frames the fixture's OWN light turns up — floodlight wash, sky halo, bulb bloom radius, ground spill — while the lamp cores stay true 0.12 m and the tree's size/position are untouched (the v9892 lever); landscape reads the old values */
    /* v9948 (fix list item 1, grounding half): the post used to meet the
       asphalt on one thin shadow ellipse and read as floating over the
       lane. It now stands on a base pad — a wide, low dark plate under the
@@ -3682,7 +3683,7 @@ body.race-result #drag-call:empty{display:none!important}
    g.fillStyle="rgba(2,3,6,.42)"; g.beginPath(); g.ellipse(tx,baseY+2,Math.max(4,tw*1.02),Math.max(1.6,th*0.024),0,0,6.2832); g.fill();
    g.fillStyle="rgba(0,0,0,.52)"; g.beginPath(); g.ellipse(tx,baseY+1.5,Math.max(3,tw*0.62),Math.max(1.2,th*0.016),0,0,6.2832); g.fill();
    if(litN>0){ var scol=st.grn?"55,214,122":(st.red?"229,72,77":"245,166,35"), sp=g.createRadialGradient(tx,baseY,1,tx,baseY,tw*2.3);
-    sp.addColorStop(0,"rgba("+scol+","+(0.22*Math.min(1,litN)).toFixed(3)+")"); sp.addColorStop(1,"rgba("+scol+",0)");
+    sp.addColorStop(0,"rgba("+scol+","+(_spillF*Math.min(1,litN)).toFixed(3)+")"); sp.addColorStop(1,"rgba("+scol+",0)");
     g.fillStyle=sp; g.beginPath(); g.ellipse(tx,baseY+1,tw*2.3,Math.max(2,th*0.05),0,0,6.2832); g.fill(); }
    var houseB=topY+th*0.64;
    g.fillStyle="#3a4763"; g.fillRect(tx-Math.max(1,0.045*ppmF),houseB,Math.max(2,0.09*ppmF),baseY-houseB);
@@ -3696,7 +3697,7 @@ body.race-result #drag-call:empty{display:none!important}
       a faint sky-halo behind it so the silhouette separates from the
       crowd at z=1 — the bulbs still carry the light, the box reads.) */
    var _halo=g.createRadialGradient(tx,topY+th*0.32,1,tx,topY+th*0.32,tw*1.9);
-   _halo.addColorStop(0,"rgba(130,165,215,0.13)"); _halo.addColorStop(1,"rgba(130,165,215,0)");
+   _halo.addColorStop(0,"rgba(130,165,215,"+_haloA+")"); _halo.addColorStop(1,"rgba(130,165,215,0)");
    g.fillStyle=_halo; g.fillRect(tx-tw*1.9,topY-th*0.2,tw*3.8,th*0.95);
    /* v9892 TREE VISIBILITY (owner Dec 21: "the tree is not visible" at
       staging on his phone — v9884's housing lift was not enough: at the
@@ -3707,7 +3708,7 @@ body.race-result #drag-call:empty{display:none!important}
       one lit structure at phone size. Size, position and the true-scale
       0.12 m lamps are unchanged; K is untouched. */
    var _wash=g.createRadialGradient(tx,baseY-th*0.5,1,tx,baseY-th*0.5,tw*3.2);
-   _wash.addColorStop(0,"rgba(150,185,235,0.32)"); _wash.addColorStop(0.55,"rgba(120,155,215,0.15)"); _wash.addColorStop(1,"rgba(120,155,215,0)");
+   _wash.addColorStop(0,"rgba(150,185,235,"+_washA+")"); _wash.addColorStop(0.55,"rgba(120,155,215,"+_washB+")"); _wash.addColorStop(1,"rgba(120,155,215,0)");
    g.fillStyle=_wash; g.save(); g.beginPath(); g.ellipse(tx,baseY-th*0.5,tw*3.2,th*0.78,0,0,6.2832); g.fill(); g.restore();
    g.fillStyle="rgba(170,200,245,0.10)"; g.beginPath(); g.ellipse(tx,baseY+1.5,tw*1.5,Math.max(2,th*0.035),0,0,6.2832); g.fill(); /* standing light pool at the base, lit or not */
    var hg=g.createLinearGradient(tx-tw/2,0,tx+tw/2,0); hg.addColorStop(0,"#9db1d1"); hg.addColorStop(0.5,"#5d7297"); hg.addColorStop(1,"#33445f"); /* v9892b: floodlit galvanized face — a night-meet tree is one of the brightest objects on the strip; the face must separate from the asphalt at phone size even where K's silhouette crosses it */
@@ -3719,7 +3720,7 @@ body.race-result #drag-call:empty{display:none!important}
    g.fillStyle="rgba(205,222,248,.5)"; g.fillRect(tx-tw/2-1,topY-2,tw+2,1);
    var br=0.06*ppmF;
    function bulb(bx,by,on,col){
-    if(on){ var halo=g.createRadialGradient(bx,by,br*0.4,bx,by,br*11); halo.addColorStop(0,col+"6e"); halo.addColorStop(0.35,col+"3d"); halo.addColorStop(1,col+"00"); g.fillStyle=halo; g.beginPath(); g.arc(bx,by,br*11,0,6.2832); g.fill(); /* v9892: night scatter widened (lamp stays 0.12 m true scale — the glow is the floodlight bloom a real lamp throws on a phone sensor) */
+    if(on){ var halo=g.createRadialGradient(bx,by,br*0.4,bx,by,br*_haloR); halo.addColorStop(0,col+"6e"); halo.addColorStop(0.35,col+"3d"); halo.addColorStop(1,col+"00"); g.fillStyle=halo; g.beginPath(); g.arc(bx,by,br*_haloR,0,6.2832); g.fill(); /* v9892: night scatter widened (lamp stays 0.12 m true scale — the glow is the floodlight bloom a real lamp throws on a phone sensor) */
      var core=g.createRadialGradient(bx-br*0.35,by-br*0.35,br*0.1,bx,by,br); core.addColorStop(0,"#fffbe8"); core.addColorStop(0.42,col); core.addColorStop(0.78,col); core.addColorStop(1,"rgba(0,0,0,.55)"); g.fillStyle=core; g.beginPath(); g.arc(bx,by,br,0,6.2832); g.fill(); }
     else { var dk=g.createRadialGradient(bx-br*0.35,by-br*0.35,br*0.1,bx,by,br); dk.addColorStop(0,"#c3d0e2"); dk.addColorStop(0.58,"#67768e"); dk.addColorStop(1,"#2e3949"); /* v9892b: unlit glass lifted again — the full 7-lens column must read as structure at staging, not only when lit */ g.fillStyle=dk; g.beginPath(); g.arc(bx,by,br,0,6.2832); g.fill(); } /* v9884: unlit lenses read as glass at phone size (were near-black — the bulb column disappeared between the lit pair) */
     g.strokeStyle="rgba(5,7,13,.9)"; g.lineWidth=Math.max(0.7,br*0.16); g.beginPath(); g.arc(bx,by,br,0,6.2832); g.stroke();
@@ -4104,7 +4105,7 @@ body.race-result #drag-call:empty{display:none!important}
   }
   /* ---- v9853 grandstand geometry: one truth for all three layers */
   function _crowdScale(W,H,tallScene){ var _bwC=tallScene?Math.min(W*.60,300):Math.min(W*.40,380,H*1.02); /* _baseW formula twin (cf. _bw3) */
-   var _rvB=H*(tallScene?0.575:0.610), _yuB=H*(tallScene?0.83:0.888);
+   var _rvB=H*(tallScene?0.645:0.610), _yuB=H*(tallScene?0.865:0.888); /* v9990: tall lane bases raised with the drawScene pair (portrait framing, owner Dec 27) — landscape literals untouched */
    return {bw:_bwC, perspAt:function(y){ return 0.93-(_rvB-y)*(0.07/Math.max(1,_yuB-_rvB)); }}; } /* the lane planes' own perspective, evaluated at a ground line */
   function _standGeom(W,H,tallScene,_crowdTop,_barY){
    var B=_barY-_crowdTop, sc=_crowdScale(W,H,tallScene);
@@ -4861,7 +4862,7 @@ body.race-result #drag-call:empty{display:none!important}
    (function(){ function _fitPitchDeg(car){ try{ var bf=(window.SpoolWheels&&SpoolWheels.bodyFactors)?SpoolWheels.bodyFactors({carId:car.id,cls:PHYS.clsOf(car),wheelie:(PHYS.machineProfile?PHYS.machineProfile(car).wheelie:1),tire:{transfer:0.45,slip:0},accel:0,mph:0,shiftDrop:0}):null; if(!bf) return 10; return Math.min(12,Math.max(0,bf.tgt)*1.15); }catch(e){ return 10; } }
     function _fitBox(car,w){ var img=cvCarImg(car); if(!img) return null; var iw=img.naturalWidth||img.width, ih=img.naturalHeight||img.height; if(!iw||!ih) return null; var sb=SPRITE_BOX[car.id]||[0,0,1,1], bw=Math.max(.01,sb[2]-sb[0]), bh=Math.max(.01,sb[3]-sb[1]); var s=PHYS.scaleOf(car), cap=(s.tall||PHYS.clsOf(car)==="bike")?0.62:0.46; var h=Math.min(w*(ih*bh)/(iw*bw)*(SCALE_TRIM[car.id]||1),w*cap); var th=_fitPitchDeg(car)*Math.PI/180, cs=Math.cos(th), sn=Math.sin(th); return {w:w*cs+h*sn,h:h*cs+w*sn+0.05*h}; }
     _fbY=_fitBox(pick,_bw0*PHYS.scaleOf(pick).disp); _fbR=_fitBox(rival,_bw0*PHYS.scaleOf(rival).disp*.93);
-    var _yB=H*(tallScene?0.83:0.888), _rB=H*(tallScene?0.575:0.610), _mT=H*0.0175, _best=null, _cand=[];
+    var _yB=H*(tallScene?0.865:0.888), _rB=H*(tallScene?0.645:0.610), _mT=H*0.0175, _best=null, _cand=[];
     if(_fbY) _cand.push([0.965*W/_fbY.w,pick.id,"width"],[(_yB-_mT)/_fbY.h,pick.id,"height"]);
     if(_fbR) _cand.push([0.965*W/_fbR.w,rival.id,"width"],[(_rB-_mT)/_fbR.h,rival.id,"height"]);
     for(var _fi=0;_fi<_cand.length;_fi++){ if(!_best||_cand[_fi][0]<_best[0]) _best=_cand[_fi]; }
@@ -4882,7 +4883,7 @@ body.race-result #drag-call:empty{display:none!important}
       transforms, which is how the X()/_worldX() mappings drifted.) */
    var _gapScale=Math.max(6,Math.min(12,W/72)); /* v225 gap scale fits stage width */
    var _ppmF=((tallScene?Math.min(W*.60,300):Math.min(W*.40,380,H*1.02))/4.6)*0.93*_fitA; /* far-plane px-per-metre (car-plane _baseW/4.6 at the 0.93 far-shoulder factor); v9936: the fitted car plane — x_fitA, the Barely-Fit camera factor from the fit block above; the metre truths it carries (1.01 m wall, 1.1 m fence, K at 1.52 m) are unchanged, they render at the fitted plane */
-   var _rivBase=H*(tallScene?0.575:0.610), _youBase=H*(tallScene?0.83:0.888), _midY=(_rivBase+_youBase)/2+H*.012; /* v227 lanes spread; v9847 wider spread (0.24H -> 0.278H landscape, tall compressed) so a sports car's height fits inside the lane separation instead of crossing the other car (owner Dec 18) */
+   var _rivBase=H*(tallScene?0.645:0.610), _youBase=H*(tallScene?0.865:0.888), _midY=(_rivBase+_youBase)/2+H*.012; /* v9990 PORTRAIT FRAMING (owner Dec 27: "the track can be more level and then the beautiful background will be more visible"): tall lane bases 0.575/0.83 -> 0.645/0.865 at every site (crowdScale twins, fit block, here, the zoom twin) — the pair moves together, _midY/K/cars read the same single source; landscape untouched */ /* v227 lanes spread; v9847 wider spread (0.24H -> 0.278H landscape, tall compressed) so a sports car's height fits inside the lane separation instead of crossing the other car (owner Dec 18) */
    function _worldX(_wx){return _anchorCxAt(px)+(_wx-px)*_gapScale;}
    trauma=Math.max(0,trauma-dt*1.2);
    var shakeAmp=trauma*trauma*6+((pick&&clsOf(pick)==="topfuel"&&racingNow&&simT<1.2)?3.2:0)+((rival&&clsOf(rival)==="topfuel"&&racingNow&&simT<1.2)?2.2:0)+(racingNow&&mph>55?Math.min(1.2,(mph-55)/60):0)+nitroKick*0.8;
@@ -4890,7 +4891,7 @@ body.race-result #drag-call:empty{display:none!important}
    if(window.SpoolJuice&&!REDUCED){var _jo=SpoolJuice.offset(tsec,!!nitroKick,mph); if(_jo.x||_jo.y)g.translate(_jo.x,_jo.y);
    var _jz=SpoolJuice.zoom(); if(_jz!==1){g.translate(W/2,H/2);g.scale(_jz,_jz);g.translate(-W/2,-H/2);} } /* v8997 spring kick + micro-shake + 1.025 nitro zoom, canvas only */
    if(legendT0>0&&phase==="moment"&&SOUL){ var _mt=(performance.now()-legendT0)/1000, _zt=SOUL.MOMENT.zoomAt(_mt); /* v9865: the moment camera — in on the open, held for the line, back before the tree */
-    if(_zt>0.001){ var _bwM=tallScene?Math.min(W*.60,300):Math.min(W*.40,380,H*1.02), _rvW=_bwM*PHYS.scaleOf(rival).disp*0.93, _rvH=_rvW*(264/1400), _rcx=_anchorCxAt(0), _cpx=_rcx+(MAGGEO.seat-0.5)*_rvW, _cpy=(tallScene?H*0.572:H*0.610)-_rvH+MAGGEO.sill*_rvH, _zz=1+0.8*_zt;
+    if(_zt>0.001){ var _bwM=tallScene?Math.min(W*.60,300):Math.min(W*.40,380,H*1.02), _rvW=_bwM*PHYS.scaleOf(rival).disp*0.93, _rvH=_rvW*(264/1400), _rcx=_anchorCxAt(0), _cpx=_rcx+(MAGGEO.seat-0.5)*_rvW, _cpy=(tallScene?H*0.642:H*0.610)-_rvH+MAGGEO.sill*_rvH, _zz=1+0.8*_zt;
      g.translate(_cpx,_cpy); g.scale(_zz,_zz); g.translate(-_cpx,-_cpy); } }
    /* v9874 K ZOOM transform: after the juice zoom, in the moment
       zoom's slot family — the two never share a frame (the moment is
@@ -4931,7 +4932,7 @@ body.race-result #drag-call:empty{display:none!important}
       Side art both lanes, clear gap, cinematic night track. Rear-chase
       kept in attract/showroom. Physics/controls/HUD contracts untouched. */
    {
-    var _skyEnd=H*(tallScene?0.24:0.28), _crowdTop=H*(tallScene?0.185:0.23), _barY=H*(tallScene?0.325:0.375), _trackY=_barY+1.01*_ppmF;
+    var _skyEnd=H*(tallScene?0.30:0.28), _crowdTop=H*(tallScene?0.255:0.23), _barY=H*(tallScene?0.395:0.375), _trackY=_barY+1.01*_ppmF; /* v9990: tall band raised (skyEnd .24->.30, crowdTop .185->.255, barY .325->.395) so the venue opens up in portrait; landscape literals untouched */
     var _gmS0=_standGeom(W,H,tallScene,_crowdTop,_barY), _ppmS0=_gmS0.tiers[0].hRef/1.76; /* v9904: the stand plane px-per-metre (the floodlight mast anchor, hoisted) — strings, fascia, phones and sticks are assets sized off it */ /* v227 track dominant, crowd distant; v9847 tall track top raised so the portrait world compresses instead of stretching (owner Dec 18). v9861 FEMTO WALL: _trackY is no longer a fixed fraction of H — the wall band is a MEASURED 1.01 m (0.76 m concrete + 0.25 m board zone, SCALE_BIBLE.world wallLine + board) at the far-plane px-per-metre _ppmF (the _drawCone law: car-plane _baseW/4.6 at the 0.93 far-shoulder factor). _barY — and with it the whole crowd band — is untouched; the asphalt top gives the room, and the far groove's falloff window was tightened in _bakeAsphalt so nothing clips. v9874: _ppmF itself is hoisted above the transform stack (single source). */
     var _vSky=(VENUE!=="city")?BG3D[VENUE+"-sky"]:null;
     if(_vSky){ g.drawImage(_vSky,0,0,W,_barY+2); } else { var _sky=g.createLinearGradient(0,0,0,_skyEnd); _sky.addColorStop(0,"#01030a");_sky.addColorStop(.55,"#071426");_sky.addColorStop(1,"#1a2c4c"); g.fillStyle=_sky; g.fillRect(0,0,W,_barY); } /* v9910: a venue sky plate carries its own gradient + baked stars (desert dawn, fair night); the code sky stays the city's — and the fallback everywhere while a plate loads */
@@ -5732,7 +5733,7 @@ body.race-result #drag-call:empty{display:none!important}
     if(window.SpoolJuice&&SpoolJuice.plane)SpoolJuice.plane(g,W,H,tsec,px,_youBase,_lowFx); /* v9895 (owner phone audit Dec 21): the near-plane guardrail posts paint HERE, behind both cars — Juice.draw's old call ran after the cars, so a post crossed the silver car's cabin mid-race. The plane is frame-tokened inside juice.js: whichever call comes first in a frame draws it, the other stands down. */
     var _rivPos=_drawSide(rival,_rivCx,_rivBase,_rivW,1,false,false);
     if(racingNow&&Math.abs(_rivCx-_rivPos.cx)>8){var _dir=_rivCx>_rivPos.cx?1:-1,_tagY=_rivBase-_rivPos.h-12;if(!tallScene){var _phT=Math.max(54,Math.min(60,H*.30));if(_tagY<20+_phT)_tagY=20+_phT;} /* v9914: landscape only — the tag's natural line sits inside the lane-plate band (plate bottom = 6+_ph); drop it clear of the plates. Portrait (tallScene) untouched. */ g.save();g.fillStyle="rgba(255,138,138,.85)";g.font="900 12px system-ui,sans-serif" /* v4581 rival edge slim */;g.textAlign=_dir>0?"right":"left";g.fillText(_dir>0?"RIVAL ▶":"◀ RIVAL",_dir>0?W-10:10,_tagY);g.restore();} /* v225 clamped rival never lies: edge indicator */
-    try{ drawTree(g,W,H,_midY,_ppmF,{worldX:_worldX,gapScale:_gapScale}); }catch(e){} /* v9880: the tree stands in the world between the far car and the near car — K still draws after it, in front of the post */
+    try{ drawTree(g,W,H,_midY,_ppmF,{worldX:_worldX,gapScale:_gapScale,tall:tallScene}); }catch(e){} /* v9880: the tree stands in the world between the far car and the near car — K still draws after it, in front of the post */
     try{ drawK(g,W,H,_midY,_ppmF,{worldX:_worldX,gapScale:_gapScale,ppmYou:_baseW/4.6,ppmRiv:_baseW/4.6*0.93,youFrontX:_youGeom.cx+_youOff0,youRearX:_youGeom.cx-_youGeom.w/2,rivFrontX:_rivPos.cx+_rivOff0,rivRearX:_rivPos.cx-_rivW/2,plateBottom:6+(tallScene?Math.max(62,Math.min(76,H*0.13)):Math.max(54,Math.min(60,H*0.30)))+(reactMs>=0&&(phase==="done"||phase==="foul")?16:0)}) /* v9945: at the finish the reaction readout prints 13px under the plates — the clamp band extends over it, so K's finish bubble never eats the REACTION line (Round 7 capture: bubble corner over the label) */; }catch(e){} /* v9944: plateBottom = the lane plates' lower edge (the plate block's own formula) — K's speech bubble clamps below it */ /* v9895 (owner phone audit Dec 21): K now draws at her true depth — far car, tree, K, THEN the near car. She stood LAST in the old order, so at staging her feet painted over the near car's front fender and she read as standing ON the car; at her post beside the tree she is BEHIND the near car's plane and the car occludes her, never the reverse. Her ctx reads _youGeom (the geometry twin of the player draw, same clamp) because _youPos does not exist yet at this depth. v9872: K at her world-anchored post; ctx carries the rendered car geometry so her distances are measured off the same numbers the frame was drawn with */ /* v9864: lateral drift moves her inside the lane (lat+ = toward the far wall = up-screen) — 0.55 screen factor: the lane's visual depth compresses true metres (full _ppmF would put her through the drawn wall before the physics wall) */
     if(P&&P.sig) _drawChute89(pick,P.sig,_youGeom.cx,_youBase,_youGeom.w,_youGeom.h); /* v9889: your canopy, same law */
     var _youPos=_drawSide(pick,_youCx,_youBase-(P?(P.lat||0)*_ppmF*0.55:0),_youW,1,true,false);
