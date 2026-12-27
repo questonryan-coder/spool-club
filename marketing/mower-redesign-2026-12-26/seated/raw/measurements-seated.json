@@ -1,0 +1,21 @@
+{
+ "note": "Visual-grounding bboxes (norm 0-1000) on the machine plates, 2048x1216. Ground row = rear-tire bottom; caster offset = ground - caster bottom, in image px.",
+ "S1": {
+  "tire_bottom": 997,
+  "caster_bottom": 997,
+  "caster_above_ground_px": 0.0,
+  "tire_dia_norm": 422
+ },
+ "S2": {
+  "tire_bottom": 997,
+  "caster_bottom": 996,
+  "caster_above_ground_px": 1.2,
+  "tire_dia_norm": 421
+ },
+ "S3": {
+  "tire_bottom": 995,
+  "caster_bottom": 994,
+  "caster_above_ground_px": 1.2,
+  "tire_dia_norm": 419
+ }
+}
