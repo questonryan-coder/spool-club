@@ -600,12 +600,14 @@ function sigStep(st,inp,dt){
  } else st.flame=0;
  /* --- parachutes: stepped from the coast state, sequence is earned --- */
  if(st.chutes>0&&inp.coast){
-  var ct=inp.coastT||0;
+  var ct=(inp.chuteT==null?-1:inp.chuteT); /* v9992: the canopy sequence is earned at the STRIPE, not at the lift — chuteT is the time since the car's own physical crossing (stepSignatureCoast derives it from rc.stripeT); a car that never crossed (finish()'s extrapolated loser, a failure) passes null and stays packed forever, while flutter and the overrun flame keep reading coastT from the lift, as they should */
+  if(ct>=0){
   if(st.chute==='packed'&&ct>=0.12){ st.chute='pilot'; st.chuteT=0; st.deployV=Math.max(20,v); }
   else if(st.chute==='pilot'){ st.chuteT+=dt; st.chuteOpen=0.12*Math.min(1,st.chuteT/0.3); if(st.chuteT>=0.3){ st.chute='blossom'; st.chuteT=0; } }
   else if(st.chute==='blossom'){ st.chuteT+=dt; st.chuteOpen=0.12+0.88*Math.min(1,st.chuteT/0.7); if(st.chuteT>=0.7){ st.chute='full'; st.chuteOpen=1; st.chuteT=0; } }
   else if(st.chute==='full'){ st.chuteOpen=1; if(v<3.6){ st.chute='slack'; st.chuteT=0; } }
   else if(st.chute==='slack'){ st.chuteOpen+=(0.12-st.chuteOpen)*(1-Math.exp(-dt/0.4)); }
+  }
  }
  /* --- the Orbital Roadster barrel roll: the burst IS the roll --- */
  if(st.thruster){

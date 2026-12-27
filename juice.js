@@ -245,13 +245,15 @@ var Juice={
    g.save();
    g.fillStyle="rgba(10,14,24,.85)"; g.fillRect(0,H-16,W,16);
    g.fillStyle="rgba(255,46,166,.5)"; g.fillRect(0,H-16,W,2);
+   /* v9992 (owner Dec 27: blue timing poles standing ON the track between the lanes): the posts were anchored to H-64 whatever the lane geometry — on short landscape stages that plants the post body and its ball in the near lane's groove band. A post now hangs from the near lane's own base line: top = max(H-64, youBase+10), so it can never rise into the racing surface; portrait geometry is unchanged (there H-64 already sits below youBase+10). */
+   var _pTop=Math.max(H-64,(youBase||H)+10), _pH=H-_pTop;
    for(var x=off-240;x<W+240;x+=240){
      /* post */
-     var pg=g.createLinearGradient(x,0,x+12,0);
+     if(_pH>=18){ var pg=g.createLinearGradient(x,0,x+12,0);
      pg.addColorStop(0,"rgba(6,8,14,.95)");pg.addColorStop(.5,"rgba(70,84,110,.9)");pg.addColorStop(1,"rgba(6,8,14,.95)");
-     g.fillStyle=pg; g.fillRect(x,H-64,11,64);
-     g.fillStyle="rgba(55,200,255,.75)"; g.fillRect(x+4,H-64,2.5,64);
-     g.fillStyle="rgba(255,248,226,.9)"; g.beginPath();g.arc(x+5.5,H-68,4,0,7);g.fill();
+     g.fillStyle=pg; g.fillRect(x,_pTop,11,_pH);
+     g.fillStyle="rgba(55,200,255,.75)"; g.fillRect(x+4,_pTop,2.5,_pH); }
+     g.fillStyle="rgba(255,248,226,.9)"; g.beginPath();g.arc(x+5.5,_pTop-4,4,0,7);g.fill();
      /* v9892 OWNER RULING (Dec 21): foreground cones REMOVED — they stood in front of the near lane in the finish/results state. Cones live at the track edges/shutdown only, never on the racing surface in front of or behind the cars. The guardrail posts + bottom band stay. */
    }
    g.restore();

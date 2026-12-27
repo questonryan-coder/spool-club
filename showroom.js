@@ -258,8 +258,8 @@ host.innerHTML=
  var side=(c.sideArt||"art/side/"+c.id+".webp").split("?")[0]+"?v=9989";
  return '<div class="sr-card" id="sr-card-'+i+'" data-car="'+esc(c.id)+'" style="margin:0 0 14px">'
  +'<div class="sr-stage" style="position:relative;height:clamp(150px,44vw,240px);border-radius:12px;overflow:hidden;background:radial-gradient(ellipse 95% 42% at 50% 88%,rgba(2,4,9,.88),rgba(2,4,9,.5) 55%,transparent 78%),radial-gradient(ellipse at 50% 26%,rgba(46,124,246,.16),transparent 55%),linear-gradient(180deg,rgba(5,8,16,.10),rgba(5,8,16,.38) 55%,rgba(3,5,10,.90)),url(art/showroom-neon-backdrop-land.webp?v=9959) center/cover;'+(c.id==="roadster2"?"box-shadow:inset 0 0 0 3px rgba(255,210,63,.85),inset 0 0 64px rgba(255,170,40,.45);":"box-shadow:inset 0 0 0 1.5px rgba(255,46,166,.40),inset 0 0 46px rgba(255,46,166,.10),inset 0 0 60px rgba(46,124,246,.12);")+'">'
- +'<div style="position:absolute;left:8%;right:8%;bottom:5.5%;height:17%;border-radius:50%;border:2px solid rgba(55,200,255,.9);box-shadow:0 0 24px rgba(55,200,255,.45),0 0 44px rgba(255,46,166,.30),inset 0 0 30px rgba(255,46,166,.30),inset 0 0 22px rgba(46,124,246,.35);background:radial-gradient(ellipse,rgba(0,0,0,.85),rgba(6,4,14,.62) 55%,rgba(16,6,26,.30) 78%);pointer-events:none"></div>'
- +'<div style="position:absolute;left:15.5%;right:15.5%;bottom:8.3%;height:11.5%;border-radius:50%;border:1.5px solid rgba(255,46,166,.65);box-shadow:0 0 14px rgba(255,46,166,.30),inset 0 0 16px rgba(55,200,255,.22);background:radial-gradient(ellipse,rgba(0,0,0,.82),transparent 75%);pointer-events:none"></div>'
+ +'<div class="sr-ring-o" style="position:absolute;left:8%;right:8%;bottom:5.5%;height:17%;border-radius:50%;border:2px solid rgba(55,200,255,.9);box-shadow:0 0 24px rgba(55,200,255,.45),0 0 44px rgba(255,46,166,.30),inset 0 0 30px rgba(255,46,166,.30),inset 0 0 22px rgba(46,124,246,.35);background:radial-gradient(ellipse,rgba(0,0,0,.85),rgba(6,4,14,.62) 55%,rgba(16,6,26,.30) 78%);pointer-events:none"></div>'
+ +'<div class="sr-ring-i" style="position:absolute;left:15.5%;right:15.5%;bottom:8.3%;height:11.5%;border-radius:50%;border:1.5px solid rgba(255,46,166,.65);box-shadow:0 0 14px rgba(255,46,166,.30),inset 0 0 16px rgba(55,200,255,.22);background:radial-gradient(ellipse,rgba(0,0,0,.82),transparent 75%);pointer-events:none"></div>'
  +'<div class="sr-glow" style="position:absolute;border-radius:50%;background:radial-gradient(ellipse,rgba(64,200,255,.20),rgba(64,200,255,.07) 45%,rgba(255,46,166,.05) 62%,transparent 75%);pointer-events:none"></div>'
  +'<img class="sr-img" data-i="'+i+'" alt="'+(lock?"Secret machine":esc(c.name))+'" draggable="false" loading="lazy" decoding="async" src="'+esc(side)+'" style="position:absolute;pointer-events:none;'+(lock?"filter:blur(14px) brightness(.55) drop-shadow(0 14px 18px rgba(0,0,0,.65));":"filter:drop-shadow(0 14px 18px rgba(0,0,0,.65));")+'">'
  +'<img src="art/logo-primary-alpha.webp" alt="Spool Club" style="position:absolute;top:8px;left:10px;height:32px;width:auto;pointer-events:none">'
@@ -285,6 +285,14 @@ function glowFor(img,bw,ground,W){
  g.style.width=gw+"px"; g.style.height=gh+"px";
  g.style.left=((W-gw)/2)+"px"; g.style.top=(ground-gh*0.40)+"px";
 }
+/* v9992 PLATFORM RING SCALES TO THE VEHICLE (owner Dec 27: the ring was one size for everything — 6-ft karts floated in a huge empty ring while big cars filled it): the decorative platform now sizes from the car's own rendered content width, centred on the stage centre and straddling the one ground line — the glow's law. Car-to-car true scale is untouched; only the ring moves. Like the glow, zApply never transforms it. */
+function ringsFor(img,bw,ground,W){
+ var st=img.parentElement; if(!st)return;
+ var o=st.querySelector(".sr-ring-o"), i2=st.querySelector(".sr-ring-i"); if(!o||!i2)return;
+ var ow=bw*1.30, oh=Math.max(7,ow*0.135), iw2=bw*1.02, ih2=Math.max(5,iw2*0.115);
+ o.style.left=((W-ow)/2)+"px"; o.style.right="auto"; o.style.width=ow+"px"; o.style.height=oh+"px"; o.style.top=(ground-oh/2)+"px"; o.style.bottom="auto";
+ i2.style.left=((W-iw2)/2)+"px"; i2.style.right="auto"; i2.style.width=iw2+"px"; i2.style.height=ih2+"px"; i2.style.top=(ground-ih2/2)+"px"; i2.style.bottom="auto";
+}
 function layout(img){
  var stage=img.parentElement; if(!stage)return;
  var W=stage.clientWidth,H=stage.clientHeight; if(!W||!H)return;
@@ -295,7 +303,7 @@ function layout(img){
   img.style.objectFit=""; img.style.objectPosition=""; img.style.bottom="";
   img.style.width=wpx+"px"; img.style.height=hpx+"px";
   img.style.left=((W-wpx)/2)+"px"; img.style.top=(H*.885-hpx)+"px";
-  glowFor(img,wpx,H*.885,W);
+  glowFor(img,wpx,H*.885,W); ringsFor(img,wpx,H*.885,W);
   img._capZ=2; zApply(img); return;
  }
  img.style.objectFit=""; img.style.objectPosition=""; img.style.bottom="";
@@ -309,7 +317,7 @@ function layout(img){
  img.style.width=iw+"px"; img.style.height=ih+"px";
  img.style.left=(W/2-(m.box.x+m.box.w/2)*scale)+"px"; /* bbox center on stage center */
  img.style.top=(ground-(m.box.y+m.box.h)*scale)+"px";
- glowFor(img,m.box.w*scale,ground,W);
+ glowFor(img,m.box.w*scale,ground,W); ringsFor(img,m.box.w*scale,ground,W);
  drvLayout(img,iw,ih); /* v9947: the driver overlay rides the same layout box */
  /* v9916: the honest inspect-zoom cap for this car at this size — the
     zoom stops where the sprite's own pixels run out (see zZoomAt).

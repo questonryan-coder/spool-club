@@ -356,9 +356,10 @@ function computeLayout(){
    gondolas counter-hung level, rim bulbs chasing on the wheel angle. */
 function slFerris(L){
   var farPPM=L.farPPM; if(!(farPPM>0)) return null;
-  var fS=Math.min(2.2,(L.crowdTop-2)/(66.67*farPPM)); if(!(fS>0.2))fS=0.2;
-  var flS=farPPM/10.6667;
-  return { x:W*0.36-L.px*0.6, y:L.crowdTop+2-50.5*fS*farPPM, R:15.5*fS*farPPM,
+  /* v9992 HALF-WHEEL (owner Dec 27 11:39 — the race's amended law, shared): bigger, hub at the stands' roofline, top half only */
+  var fRT=Math.min(L.crowdTop-H*0.025,W*0.34), fS=Math.max(0.2,Math.min(4.5,fRT/(15.5*farPPM)));
+  var flS=farPPM/10.6667, fR=15.5*fS*farPPM;
+  return { x:W*0.36-L.px*0.6, y:L.crowdTop+2+fR*0.04, R:fR,
            asc:flS*fS, ppm:fS*farPPM, ws:32.3438*fS*farPPM };
 }
 function drawFerrisGroup(g,hx,hy,_slA,now,REDUCED){
@@ -383,16 +384,16 @@ function draw(now){
   g.setTransform(DPR,0,0,DPR,0,0);
   /* the sky: the venue's own plate to the wall line (the race's rule —
      the city keeps the code sky; the fallback is the same gradient) */
-  var vSky=(KIT&&VENUE!=="city")?KIT.bg3d[VENUE+"-sky"]:null;
-  if(vSky&&vSky.complete&&vSky.naturalWidth){ g.drawImage(vSky,0,0,W,barY+2); }
-  else { var sky=g.createLinearGradient(0,0,0,L.skyEnd); sky.addColorStop(0,"#01030a"); sky.addColorStop(.55,"#071426"); sky.addColorStop(1,"#1a2c4c"); g.fillStyle=sky; g.fillRect(0,0,W,barY); }
+  /* v9992 SKY PLATE REMOVED (owner ruling Dec 27 11:31 — the same ruling as the race surface): the sphere stack is the sky; every venue takes the code gradient. */
+  var sky=g.createLinearGradient(0,0,0,L.skyEnd); sky.addColorStop(0,"#01030a"); sky.addColorStop(.55,"#071426"); sky.addColorStop(1,"#1a2c4c"); g.fillStyle=sky; g.fillRect(0,0,W,barY);
   /* the one sign's neon state — computed every frame, in frame or not,
      exactly as the race computes it (the surge fires on the green
      457 m from the board, as a real sign behaves) */
   var phaseR=slPhaseRace();
   var bbN=KIT?KIT.bbNeon(now,phaseR,slGreenMs,slFinishT):{i:0.86,chase:0};
   if(KIT) KIT.starField(g,W,L.skyEnd);       /* the STAR SPHERE, shared */
-  if(KIT) KIT.moonDraw(g,W,H,now,px,DIST_M); /* the MOON, shared — anchored over the eighth-mile */
+  if(KIT) KIT.moonDraw(g,W,H,now,px,DIST_M);
+  if(KIT&&KIT.cloudDraw) KIT.cloudDraw(g,W,H,px); /* v9992: the clouds in the world sphere's upper inside, shared with the race */ /* the MOON, shared — anchored over the eighth-mile */
   /* the breathing horizon glow, the venue's own colour */
   var glowC=KIT?KIT.venueInfo[VENUE].glow:"70,110,190";
   var brA=0.05+0.04*Math.sin(now*0.16), brg=g.createRadialGradient(W*0.5,barY,10,W*0.5,barY,W*0.55);
