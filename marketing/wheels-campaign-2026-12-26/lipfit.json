@@ -1,0 +1,1919 @@
+{
+ "ackattack": [
+  {
+   "idx": 0,
+   "lipDx": 9.9,
+   "lipDy": 33.0,
+   "lipR": 120.5,
+   "coh": 54.67,
+   "cohData": 26.26,
+   "sharp": 2.08
+  }
+ ],
+ "alpina": [
+  {
+   "idx": 0,
+   "lipDx": -28.1,
+   "lipDy": 12.1,
+   "lipR": 148.7,
+   "coh": 94.93,
+   "cohData": 29.48,
+   "sharp": 3.22
+  },
+  {
+   "idx": 1,
+   "lipDx": 0.0,
+   "lipDy": 0.0,
+   "lipR": 158.3,
+   "coh": 76.72,
+   "cohData": 76.72,
+   "sharp": 1.0
+  }
+ ],
+ "amggt": [
+  {
+   "idx": 0,
+   "lipDx": -4.9,
+   "lipDy": 48.8,
+   "lipR": 178.1,
+   "coh": 140.94,
+   "cohData": 30.23,
+   "sharp": 4.66
+  },
+  {
+   "idx": 1,
+   "lipDx": -41.9,
+   "lipDy": 4.7,
+   "lipR": 174.7,
+   "coh": 127.54,
+   "cohData": 27.64,
+   "sharp": 4.61
+  }
+ ],
+ "apexformula": [
+  {
+   "idx": 0,
+   "lipDx": 4.2,
+   "lipDy": 8.4,
+   "lipR": 211.0,
+   "coh": 23.7,
+   "cohData": 14.74,
+   "sharp": 1.61
+  },
+  {
+   "idx": 1,
+   "lipDx": -9.0,
+   "lipDy": 26.9,
+   "lipR": 201.6,
+   "coh": 24.94,
+   "cohData": 16.45,
+   "sharp": 1.52
+  }
+ ],
+ "bandit1216": [
+  {
+   "idx": 0,
+   "lipDx": 3.2,
+   "lipDy": 34.8,
+   "lipR": 118.6,
+   "coh": 43.36,
+   "cohData": 20.67,
+   "sharp": 2.1
+  },
+  {
+   "idx": 1,
+   "lipDx": 6.4,
+   "lipDy": -9.6,
+   "lipR": 132.7,
+   "coh": 43.02,
+   "cohData": 35.55,
+   "sharp": 1.21
+  }
+ ],
+ "bentley": [
+  {
+   "idx": 0,
+   "lipDx": 60.7,
+   "lipDy": 17.3,
+   "lipR": 171.3,
+   "coh": 35.87,
+   "cohData": 16.17,
+   "sharp": 2.22
+  },
+  {
+   "idx": 1,
+   "lipDx": 25.5,
+   "lipDy": 25.5,
+   "lipR": 176.6,
+   "coh": 40.1,
+   "cohData": 17.43,
+   "sharp": 2.3
+  }
+ ],
+ "biturbo": [
+  {
+   "idx": 0,
+   "lipDx": 14.2,
+   "lipDy": -46.0,
+   "lipR": 116.8,
+   "coh": 84.5,
+   "cohData": 21.59,
+   "sharp": 3.91
+  },
+  {
+   "idx": 1,
+   "lipDx": -14.2,
+   "lipDy": -28.3,
+   "lipR": 139.8,
+   "coh": 105.42,
+   "cohData": 33.99,
+   "sharp": 3.1
+  }
+ ],
+ "blendzall": [
+  {
+   "idx": 0,
+   "lipDx": -1.9,
+   "lipDy": 27.1,
+   "lipR": 62.1,
+   "coh": 56.19,
+   "cohData": 16.81,
+   "sharp": 3.34
+  },
+  {
+   "idx": 1,
+   "lipDx": 6.8,
+   "lipDy": 23.7,
+   "lipR": 55.5,
+   "coh": 66.29,
+   "cohData": 26.95,
+   "sharp": 2.46
+  }
+ ],
+ "callaway": [
+  {
+   "idx": 0,
+   "lipDx": -4.3,
+   "lipDy": 29.8,
+   "lipR": 155.5,
+   "coh": 71.98,
+   "cohData": 29.19,
+   "sharp": 2.47
+  },
+  {
+   "idx": 1,
+   "lipDx": 4.2,
+   "lipDy": 0.0,
+   "lipR": 153.9,
+   "coh": 94.67,
+   "cohData": 66.46,
+   "sharp": 1.42
+  }
+ ],
+ "carbonwraith": [
+  {
+   "idx": 0,
+   "lipDx": -14.0,
+   "lipDy": 46.6,
+   "lipR": 153.8,
+   "coh": 54.46,
+   "cohData": 22.08,
+   "sharp": 2.47
+  },
+  {
+   "idx": 1,
+   "lipDx": 4.2,
+   "lipDy": 8.4,
+   "lipR": 151.2,
+   "coh": 43.94,
+   "cohData": 38.02,
+   "sharp": 1.16
+  }
+ ],
+ "chromerig": [
+  {
+   "idx": 0,
+   "lipDx": -4.3,
+   "lipDy": 11.4,
+   "lipR": 44.2,
+   "coh": 46.28,
+   "cohData": 27.1,
+   "sharp": 1.71
+  },
+  {
+   "idx": 1,
+   "lipDx": -2.9,
+   "lipDy": 13.0,
+   "lipR": 62.8,
+   "coh": 37.09,
+   "cohData": 32.15,
+   "sharp": 1.15
+  },
+  {
+   "idx": 2,
+   "lipDx": 20.0,
+   "lipDy": -4.3,
+   "lipR": 60.4,
+   "coh": 25.37,
+   "cohData": 16.75,
+   "sharp": 1.51
+  }
+ ],
+ "cosmo": [
+  {
+   "idx": 0,
+   "lipDx": -0.0,
+   "lipDy": 19.5,
+   "lipR": 131.0,
+   "coh": 75.72,
+   "cohData": 41.58,
+   "sharp": 1.82
+  },
+  {
+   "idx": 1,
+   "lipDx": -0.0,
+   "lipDy": -3.9,
+   "lipR": 143.2,
+   "coh": 87.47,
+   "cohData": 62.71,
+   "sharp": 1.39
+  }
+ ],
+ "crimsoncapsule": [
+  {
+   "idx": 0,
+   "lipDx": -6.2,
+   "lipDy": -15.6,
+   "lipR": 124.7,
+   "coh": 42.92,
+   "cohData": 26.09,
+   "sharp": 1.64
+  },
+  {
+   "idx": 1,
+   "lipDx": -0.0,
+   "lipDy": -2.9,
+   "lipR": 124.7,
+   "coh": 35.73,
+   "cohData": 34.1,
+   "sharp": 1.05
+  }
+ ],
+ "crushking": [
+  {
+   "idx": 0,
+   "lipDx": 33.1,
+   "lipDy": -0.0,
+   "lipR": 125.8,
+   "coh": 30.6,
+   "cohData": 16.77,
+   "sharp": 1.82
+  },
+  {
+   "idx": 1,
+   "lipDx": -38.5,
+   "lipDy": -22.5,
+   "lipR": 123.6,
+   "coh": 27.75,
+   "cohData": 15.64,
+   "sharp": 1.77
+  }
+ ],
+ "crxdrag": [
+  {
+   "idx": 0,
+   "lipDx": -44.4,
+   "lipDy": -32.3,
+   "lipR": 165.6,
+   "coh": 35.82,
+   "cohData": 27.99,
+   "sharp": 1.28
+  },
+  {
+   "idx": 1,
+   "lipDx": 0.0,
+   "lipDy": -15.2,
+   "lipR": 140.5,
+   "coh": 73.63,
+   "cohData": 54.3,
+   "sharp": 1.36
+  }
+ ],
+ "ct6v": [
+  {
+   "idx": 0,
+   "lipDx": -20.0,
+   "lipDy": 0.0,
+   "lipR": 150.0,
+   "coh": 46.69,
+   "cohData": 23.54,
+   "sharp": 1.98
+  },
+  {
+   "idx": 1,
+   "lipDx": 24.6,
+   "lipDy": 36.8,
+   "lipR": 153.4,
+   "coh": 48.2,
+   "cohData": 22.66,
+   "sharp": 2.13
+  }
+ ],
+ "dawnscanner": [
+  {
+   "idx": 0,
+   "lipDx": -28.2,
+   "lipDy": 28.2,
+   "lipR": 128.8,
+   "coh": 41.19,
+   "cohData": 19.49,
+   "sharp": 2.11
+  },
+  {
+   "idx": 1,
+   "lipDx": -25.9,
+   "lipDy": 47.4,
+   "lipR": 146.5,
+   "coh": 61.51,
+   "cohData": 27.28,
+   "sharp": 2.25
+  }
+ ],
+ "dbs": [
+  {
+   "idx": 0,
+   "lipDx": -4.8,
+   "lipDy": 14.5,
+   "lipR": 179.4,
+   "coh": 35.42,
+   "cohData": 21.67,
+   "sharp": 1.63
+  },
+  {
+   "idx": 1,
+   "lipDx": 0.0,
+   "lipDy": 8.3,
+   "lipR": 185.8,
+   "coh": 35.97,
+   "cohData": 23.43,
+   "sharp": 1.54
+  }
+ ],
+ "dunereins": [
+  {
+   "idx": 0,
+   "lipDx": 36.5,
+   "lipDy": 0.0,
+   "lipR": 252.7,
+   "coh": 68.54,
+   "cohData": 48.07,
+   "sharp": 1.43
+  }
+ ],
+ "f40": [
+  {
+   "idx": 0,
+   "lipDx": -17.5,
+   "lipDy": 21.9,
+   "lipR": 162.1,
+   "coh": 108.11,
+   "cohData": 53.59,
+   "sharp": 2.02
+  },
+  {
+   "idx": 1,
+   "lipDx": -13.0,
+   "lipDy": 17.3,
+   "lipR": 157.7,
+   "coh": 102.0,
+   "cohData": 55.52,
+   "sharp": 1.84
+  }
+ ],
+ "f488": [
+  {
+   "idx": 0,
+   "lipDx": -0.0,
+   "lipDy": 4.1,
+   "lipR": 160.0,
+   "coh": 57.25,
+   "cohData": 48.21,
+   "sharp": 1.19
+  },
+  {
+   "idx": 1,
+   "lipDx": -4.1,
+   "lipDy": 28.5,
+   "lipR": 148.5,
+   "coh": 61.01,
+   "cohData": 33.06,
+   "sharp": 1.85
+  }
+ ],
+ "f8": [
+  {
+   "idx": 0,
+   "lipDx": 12.5,
+   "lipDy": 49.9,
+   "lipR": 156.0,
+   "coh": 36.78,
+   "cohData": 21.69,
+   "sharp": 1.7
+  },
+  {
+   "idx": 1,
+   "lipDx": -8.3,
+   "lipDy": 41.6,
+   "lipR": 164.4,
+   "coh": 36.11,
+   "cohData": 24.97,
+   "sharp": 1.45
+  }
+ ],
+ "fordgt": [
+  {
+   "idx": 0,
+   "lipDx": -3.9,
+   "lipDy": -15.4,
+   "lipR": 167.9,
+   "coh": 56.01,
+   "cohData": 25.17,
+   "sharp": 2.23
+  },
+  {
+   "idx": 1,
+   "lipDx": 0.0,
+   "lipDy": 4.5,
+   "lipR": 161.3,
+   "coh": 47.23,
+   "cohData": 33.02,
+   "sharp": 1.43
+  }
+ ],
+ "giulia": [
+  {
+   "idx": 0,
+   "lipDx": -4.1,
+   "lipDy": 4.1,
+   "lipR": 163.5,
+   "coh": 67.88,
+   "cohData": 37.82,
+   "sharp": 1.79
+  },
+  {
+   "idx": 1,
+   "lipDx": 0.0,
+   "lipDy": -4.6,
+   "lipR": 162.7,
+   "coh": 60.56,
+   "cohData": 49.82,
+   "sharp": 1.22
+  }
+ ],
+ "gto288": [
+  {
+   "idx": 0,
+   "lipDx": -19.2,
+   "lipDy": 28.8,
+   "lipR": 140.8,
+   "coh": 91.77,
+   "cohData": 29.85,
+   "sharp": 3.07
+  },
+  {
+   "idx": 1,
+   "lipDx": 17.7,
+   "lipDy": 17.7,
+   "lipR": 141.6,
+   "coh": 77.13,
+   "cohData": 42.46,
+   "sharp": 1.82
+  }
+ ],
+ "gto3000": [
+  {
+   "idx": 0,
+   "lipDx": -4.1,
+   "lipDy": 20.7,
+   "lipR": 151.3,
+   "coh": 93.06,
+   "cohData": 44.18,
+   "sharp": 2.11
+  },
+  {
+   "idx": 1,
+   "lipDx": 12.9,
+   "lipDy": 17.1,
+   "lipR": 150.0,
+   "coh": 95.74,
+   "cohData": 48.02,
+   "sharp": 1.99
+  }
+ ],
+ "hassserafini": [
+  {
+   "idx": 0,
+   "lipDx": -9.9,
+   "lipDy": -19.7,
+   "lipR": 124.8,
+   "coh": 46.87,
+   "cohData": 21.08,
+   "sharp": 2.22
+  },
+  {
+   "idx": 1,
+   "lipDx": 0.0,
+   "lipDy": 8.8,
+   "lipR": 117.3,
+   "coh": 38.8,
+   "cohData": 32.71,
+   "sharp": 1.19
+  }
+ ],
+ "hazardcrx": [
+  {
+   "idx": 0,
+   "lipDx": 3.8,
+   "lipDy": 53.6,
+   "lipR": 124.5,
+   "coh": 64.51,
+   "cohData": 25.48,
+   "sharp": 2.53
+  },
+  {
+   "idx": 1,
+   "lipDx": -0.0,
+   "lipDy": 17.5,
+   "lipR": 138.0,
+   "coh": 43.01,
+   "cohData": 35.13,
+   "sharp": 1.22
+  }
+ ],
+ "indyapex": [
+  {
+   "idx": 0,
+   "lipDx": 0.0,
+   "lipDy": 13.1,
+   "lipR": 209.3,
+   "coh": 26.11,
+   "cohData": 12.91,
+   "sharp": 2.02
+  },
+  {
+   "idx": 1,
+   "lipDx": -8.5,
+   "lipDy": 12.7,
+   "lipR": 201.4,
+   "coh": 25.58,
+   "cohData": 13.57,
+   "sharp": 1.89
+  }
+ ],
+ "jesko": [
+  {
+   "idx": 0,
+   "lipDx": -15.2,
+   "lipDy": 7.6,
+   "lipR": 174.8,
+   "coh": 74.19,
+   "cohData": 31.27,
+   "sharp": 2.37
+  },
+  {
+   "idx": 1,
+   "lipDx": 28.0,
+   "lipDy": 7.0,
+   "lipR": 164.5,
+   "coh": 56.76,
+   "cohData": 22.71,
+   "sharp": 2.5
+  }
+ ],
+ "jeskov4e": [
+  {
+   "idx": 0,
+   "lipDx": 0.0,
+   "lipDy": 28.9,
+   "lipR": 163.1,
+   "coh": 46.55,
+   "cohData": 21.77,
+   "sharp": 2.14
+  },
+  {
+   "idx": 1,
+   "lipDx": -0.0,
+   "lipDy": 10.9,
+   "lipR": 148.5,
+   "coh": 39.56,
+   "cohData": 25.29,
+   "sharp": 1.56
+  }
+ ],
+ "jetkart": [
+  {
+   "idx": 0,
+   "lipDx": -23.7,
+   "lipDy": 19.4,
+   "lipR": 69.9,
+   "coh": 99.47,
+   "cohData": 16.73,
+   "sharp": 5.95
+  },
+  {
+   "idx": 1,
+   "lipDx": -5.3,
+   "lipDy": -12.4,
+   "lipR": 62.8,
+   "coh": 86.9,
+   "cohData": 24.43,
+   "sharp": 3.56
+  }
+ ],
+ "legacyb4": [
+  {
+   "idx": 0,
+   "lipDx": 0.0,
+   "lipDy": 3.8,
+   "lipR": 143.6,
+   "coh": 101.5,
+   "cohData": 71.83,
+   "sharp": 1.41
+  },
+  {
+   "idx": 1,
+   "lipDx": -15.5,
+   "lipDy": 3.9,
+   "lipR": 143.2,
+   "coh": 112.45,
+   "cohData": 41.75,
+   "sharp": 2.69
+  }
+ ],
+ "lumentrail": [
+  {
+   "idx": 0,
+   "lipDx": 0.0,
+   "lipDy": 3.6,
+   "lipR": 140.6,
+   "coh": 73.18,
+   "cohData": 63.78,
+   "sharp": 1.15
+  },
+  {
+   "idx": 1,
+   "lipDx": 3.5,
+   "lipDy": 0.0,
+   "lipR": 140.0,
+   "coh": 81.75,
+   "cohData": 45.22,
+   "sharp": 1.81
+  }
+ ],
+ "m4": [
+  {
+   "idx": 0,
+   "lipDx": -4.1,
+   "lipDy": 8.2,
+   "lipR": 163.1,
+   "coh": 53.93,
+   "cohData": 33.28,
+   "sharp": 1.62
+  },
+  {
+   "idx": 1,
+   "lipDx": 29.4,
+   "lipDy": 12.6,
+   "lipR": 161.6,
+   "coh": 59.69,
+   "cohData": 23.8,
+   "sharp": 2.51
+  }
+ ],
+ "m5g90": [
+  {
+   "idx": 0,
+   "lipDx": 32.2,
+   "lipDy": 39.4,
+   "lipR": 159.3,
+   "coh": 47.59,
+   "cohData": 24.81,
+   "sharp": 1.92
+  },
+  {
+   "idx": 1,
+   "lipDx": -49.6,
+   "lipDy": 24.8,
+   "lipR": 148.8,
+   "coh": 38.89,
+   "cohData": 22.02,
+   "sharp": 1.77
+  }
+ ],
+ "m720": [
+  {
+   "idx": 0,
+   "lipDx": 21.1,
+   "lipDy": 59.1,
+   "lipR": 169.0,
+   "coh": 34.46,
+   "cohData": 17.54,
+   "sharp": 1.96
+  },
+  {
+   "idx": 1,
+   "lipDx": 23.7,
+   "lipDy": 43.4,
+   "lipR": 163.6,
+   "coh": 37.58,
+   "cohData": 18.78,
+   "sharp": 2.0
+  }
+ ],
+ "machneedle": [
+  {
+   "idx": 0,
+   "lipDx": 11.2,
+   "lipDy": 2.8,
+   "lipR": 42.0,
+   "coh": 35.56,
+   "cohData": 25.72,
+   "sharp": 1.38
+  },
+  {
+   "idx": 1,
+   "lipDx": 3.9,
+   "lipDy": 10.7,
+   "lipR": 30.3,
+   "coh": 36.69,
+   "cohData": 22.24,
+   "sharp": 1.65
+  },
+  {
+   "idx": 2,
+   "lipDx": 0.8,
+   "lipDy": -6.7,
+   "lipR": 29.9,
+   "coh": 37.42,
+   "cohData": 26.29,
+   "sharp": 1.42
+  },
+  {
+   "idx": 3,
+   "lipDx": 7.7,
+   "lipDy": 5.1,
+   "lipR": 35.5,
+   "coh": 39.88,
+   "cohData": 23.87,
+   "sharp": 1.67
+  },
+  {
+   "idx": 4,
+   "lipDx": -11.1,
+   "lipDy": -7.2,
+   "lipR": 35.7,
+   "coh": 26.49,
+   "cohData": 15.21,
+   "sharp": 1.74
+  },
+  {
+   "idx": 5,
+   "lipDx": -4.0,
+   "lipDy": -2.4,
+   "lipR": 37.7,
+   "coh": 36.1,
+   "cohData": 26.49,
+   "sharp": 1.36
+  }
+ ],
+ "mc20": [
+  {
+   "idx": 0,
+   "lipDx": -13.3,
+   "lipDy": 31.1,
+   "lipR": 175.4,
+   "coh": 42.96,
+   "cohData": 20.86,
+   "sharp": 2.06
+  },
+  {
+   "idx": 1,
+   "lipDx": 8.3,
+   "lipDy": 4.1,
+   "lipR": 173.9,
+   "coh": 42.55,
+   "cohData": 32.73,
+   "sharp": 1.3
+  }
+ ],
+ "mowmonster": [
+  {
+   "idx": 0,
+   "lipDx": 10.5,
+   "lipDy": -42.0,
+   "lipR": 136.5,
+   "coh": 32.53,
+   "cohData": 26.17,
+   "sharp": 1.24
+  },
+  {
+   "idx": 1,
+   "lipDx": -9.9,
+   "lipDy": -18.2,
+   "lipR": 68.3,
+   "coh": 22.48,
+   "cohData": 11.23,
+   "sharp": 2.0
+  }
+ ],
+ "mudking": [
+  {
+   "idx": 0,
+   "lipDx": 29.8,
+   "lipDy": -26.5,
+   "lipR": 131.0,
+   "coh": 31.17,
+   "cohData": 22.74,
+   "sharp": 1.37
+  },
+  {
+   "idx": 1,
+   "lipDx": -22.6,
+   "lipDy": -19.4,
+   "lipR": 140.3,
+   "coh": 29.3,
+   "cohData": 22.77,
+   "sharp": 1.29
+  }
+ ],
+ "nightforge": [
+  {
+   "idx": 0,
+   "lipDx": 60.7,
+   "lipDy": 52.0,
+   "lipR": 140.9,
+   "coh": 32.1,
+   "cohData": 20.36,
+   "sharp": 1.58
+  },
+  {
+   "idx": 1,
+   "lipDx": -4.0,
+   "lipDy": 0.0,
+   "lipR": 148.6,
+   "coh": 39.88,
+   "cohData": 36.11,
+   "sharp": 1.1
+  }
+ ],
+ "nightscanner": [
+  {
+   "idx": 0,
+   "lipDx": -48.5,
+   "lipDy": 40.4,
+   "lipR": 127.4,
+   "coh": 28.41,
+   "cohData": 14.42,
+   "sharp": 1.97
+  },
+  {
+   "idx": 1,
+   "lipDx": -15.8,
+   "lipDy": 3.9,
+   "lipR": 132.3,
+   "coh": 54.66,
+   "cohData": 27.35,
+   "sharp": 2.0
+  }
+ ],
+ "nissanz": [
+  {
+   "idx": 0,
+   "lipDx": -4.1,
+   "lipDy": -0.0,
+   "lipR": 172.1,
+   "coh": 69.35,
+   "cohData": 36.62,
+   "sharp": 1.89
+  },
+  {
+   "idx": 1,
+   "lipDx": -0.0,
+   "lipDy": -4.2,
+   "lipR": 170.8,
+   "coh": 63.98,
+   "cohData": 47.84,
+   "sharp": 1.34
+  }
+ ],
+ "nitromonster": [
+  {
+   "idx": 0,
+   "lipDx": 39.0,
+   "lipDy": -68.3,
+   "lipR": 183.0,
+   "coh": 27.02,
+   "cohData": 16.51,
+   "sharp": 1.64
+  },
+  {
+   "idx": 1,
+   "lipDx": 3.7,
+   "lipDy": 0.0,
+   "lipR": 67.1,
+   "coh": 27.26,
+   "cohData": 24.31,
+   "sharp": 1.12
+  },
+  {
+   "idx": 2,
+   "lipDx": 1.7,
+   "lipDy": -1.7,
+   "lipR": 62.0,
+   "coh": 17.22,
+   "cohData": 14.73,
+   "sharp": 1.17
+  }
+ ],
+ "nitroqueen": [
+  {
+   "idx": 0,
+   "lipDx": 11.3,
+   "lipDy": -11.3,
+   "lipR": 118.3,
+   "coh": 28.85,
+   "cohData": 13.64,
+   "sharp": 2.11
+  },
+  {
+   "idx": 1,
+   "lipDx": 2.0,
+   "lipDy": 0.0,
+   "lipR": 83.0,
+   "coh": 72.5,
+   "cohData": 71.1,
+   "sharp": 1.02
+  },
+  {
+   "idx": 2,
+   "lipDx": 3.6,
+   "lipDy": -0.0,
+   "lipR": 74.8,
+   "coh": 45.52,
+   "cohData": 35.5,
+   "sharp": 1.28
+  }
+ ],
+ "p1": [
+  {
+   "idx": 0,
+   "lipDx": 23.8,
+   "lipDy": 19.8,
+   "lipR": 164.3,
+   "coh": 52.78,
+   "cohData": 21.78,
+   "sharp": 2.42
+  },
+  {
+   "idx": 1,
+   "lipDx": 0.0,
+   "lipDy": 7.9,
+   "lipR": 157.6,
+   "coh": 49.48,
+   "cohData": 36.96,
+   "sharp": 1.34
+  }
+ ],
+ "p959": [
+  {
+   "idx": 0,
+   "lipDx": 4.3,
+   "lipDy": 51.6,
+   "lipR": 161.3,
+   "coh": 81.19,
+   "cohData": 24.37,
+   "sharp": 3.33
+  },
+  {
+   "idx": 1,
+   "lipDx": 8.7,
+   "lipDy": -4.4,
+   "lipR": 148.2,
+   "coh": 70.05,
+   "cohData": 53.69,
+   "sharp": 1.3
+  }
+ ],
+ "p993": [
+  {
+   "idx": 0,
+   "lipDx": 0.0,
+   "lipDy": 0.0,
+   "lipR": 169.6,
+   "coh": 97.09,
+   "cohData": 97.09,
+   "sharp": 1.0
+  },
+  {
+   "idx": 1,
+   "lipDx": -0.0,
+   "lipDy": 4.1,
+   "lipR": 168.8,
+   "coh": 90.25,
+   "cohData": 61.84,
+   "sharp": 1.46
+  }
+ ],
+ "p996": [
+  {
+   "idx": 0,
+   "lipDx": 3.9,
+   "lipDy": 15.7,
+   "lipR": 142.9,
+   "coh": 74.38,
+   "cohData": 46.23,
+   "sharp": 1.61
+  },
+  {
+   "idx": 1,
+   "lipDx": -34.9,
+   "lipDy": 3.9,
+   "lipR": 145.3,
+   "coh": 57.22,
+   "cohData": 22.71,
+   "sharp": 2.52
+  }
+ ],
+ "p997": [
+  {
+   "idx": 0,
+   "lipDx": 0.0,
+   "lipDy": 0.0,
+   "lipR": 170.4,
+   "coh": 128.46,
+   "cohData": 128.46,
+   "sharp": 1.0
+  },
+  {
+   "idx": 1,
+   "lipDx": -17.7,
+   "lipDy": 8.9,
+   "lipR": 174.9,
+   "coh": 75.91,
+   "cohData": 43.94,
+   "sharp": 1.73
+  }
+ ],
+ "phantom": [
+  {
+   "idx": 0,
+   "lipDx": -34.1,
+   "lipDy": 6.8,
+   "lipR": 151.9,
+   "coh": 35.82,
+   "cohData": 18.65,
+   "sharp": 1.92
+  },
+  {
+   "idx": 1,
+   "lipDx": 48.3,
+   "lipDy": 24.1,
+   "lipR": 144.8,
+   "coh": 33.58,
+   "cohData": 13.62,
+   "sharp": 2.47
+  }
+ ],
+ "podroller": [
+  {
+   "idx": 0,
+   "lipDx": -27.7,
+   "lipDy": 34.6,
+   "lipR": 124.5,
+   "coh": 96.92,
+   "cohData": 29.74,
+   "sharp": 3.26
+  },
+  {
+   "idx": 1,
+   "lipDx": 6.7,
+   "lipDy": 26.7,
+   "lipR": 125.1,
+   "coh": 72.72,
+   "cohData": 31.06,
+   "sharp": 2.34
+  }
+ ],
+ "r32": [
+  {
+   "idx": 0,
+   "lipDx": -4.1,
+   "lipDy": 20.6,
+   "lipR": 145.9,
+   "coh": 100.48,
+   "cohData": 43.14,
+   "sharp": 2.33
+  },
+  {
+   "idx": 1,
+   "lipDx": 7.8,
+   "lipDy": 11.7,
+   "lipR": 148.6,
+   "coh": 129.43,
+   "cohData": 66.05,
+   "sharp": 1.96
+  }
+ ],
+ "r33": [
+  {
+   "idx": 0,
+   "lipDx": -4.0,
+   "lipDy": 56.1,
+   "lipR": 150.4,
+   "coh": 120.68,
+   "cohData": 23.41,
+   "sharp": 5.16
+  },
+  {
+   "idx": 1,
+   "lipDx": -8.1,
+   "lipDy": 40.7,
+   "lipR": 150.6,
+   "coh": 152.91,
+   "cohData": 30.08,
+   "sharp": 5.08
+  }
+ ],
+ "r34": [
+  {
+   "idx": 0,
+   "lipDx": 54.6,
+   "lipDy": 21.0,
+   "lipR": 147.0,
+   "coh": 76.33,
+   "cohData": 18.93,
+   "sharp": 4.03
+  },
+  {
+   "idx": 1,
+   "lipDx": -8.5,
+   "lipDy": -4.2,
+   "lipR": 148.4,
+   "coh": 69.86,
+   "cohData": 61.68,
+   "sharp": 1.13
+  }
+ ],
+ "r35": [
+  {
+   "idx": 0,
+   "lipDx": -4.4,
+   "lipDy": 4.4,
+   "lipR": 164.4,
+   "coh": 84.95,
+   "cohData": 57.69,
+   "sharp": 1.47
+  },
+  {
+   "idx": 1,
+   "lipDx": -8.9,
+   "lipDy": 22.2,
+   "lipR": 168.9,
+   "coh": 73.92,
+   "cohData": 30.2,
+   "sharp": 2.45
+  }
+ ],
+ "railneedle": [
+  {
+   "idx": 0,
+   "lipDx": 4.5,
+   "lipDy": 7.8,
+   "lipR": 34.7,
+   "coh": 43.34,
+   "cohData": 21.58,
+   "sharp": 2.01
+  },
+  {
+   "idx": 1,
+   "lipDx": -1.2,
+   "lipDy": 8.1,
+   "lipR": 43.9,
+   "coh": 41.21,
+   "cohData": 23.07,
+   "sharp": 1.79
+  },
+  {
+   "idx": 2,
+   "lipDx": 1.2,
+   "lipDy": 2.4,
+   "lipR": 46.5,
+   "coh": 37.22,
+   "cohData": 30.31,
+   "sharp": 1.23
+  },
+  {
+   "idx": 3,
+   "lipDx": 0.0,
+   "lipDy": 0.0,
+   "lipR": 44.9,
+   "coh": 50.07,
+   "cohData": 50.07,
+   "sharp": 1.0
+  },
+  {
+   "idx": 4,
+   "lipDx": 0.0,
+   "lipDy": 2.4,
+   "lipR": 42.5,
+   "coh": 51.4,
+   "cohData": 42.79,
+   "sharp": 1.2
+  },
+  {
+   "idx": 5,
+   "lipDx": 0.0,
+   "lipDy": 6.9,
+   "lipR": 44.9,
+   "coh": 49.7,
+   "cohData": 26.74,
+   "sharp": 1.86
+  }
+ ],
+ "raptor": [
+  {
+   "idx": 0,
+   "lipDx": 4.7,
+   "lipDy": 4.7,
+   "lipR": 149.1,
+   "coh": 28.6,
+   "cohData": 23.56,
+   "sharp": 1.21
+  },
+  {
+   "idx": 1,
+   "lipDx": -0.0,
+   "lipDy": 66.4,
+   "lipR": 154.1,
+   "coh": 25.93,
+   "cohData": 16.5,
+   "sharp": 1.57
+  }
+ ],
+ "roadster2": [
+  {
+   "idx": 0,
+   "lipDx": -61.5,
+   "lipDy": -4.7,
+   "lipR": 182.0,
+   "coh": 29.58,
+   "cohData": 18.06,
+   "sharp": 1.64
+  },
+  {
+   "idx": 1,
+   "lipDx": -61.1,
+   "lipDy": 48.0,
+   "lipR": 222.7,
+   "coh": 38.67,
+   "cohData": 16.42,
+   "sharp": 2.35
+  }
+ ],
+ "rs6": [
+  {
+   "idx": 0,
+   "lipDx": -3.6,
+   "lipDy": 7.2,
+   "lipR": 170.3,
+   "coh": 65.12,
+   "cohData": 37.97,
+   "sharp": 1.72
+  },
+  {
+   "idx": 1,
+   "lipDx": 11.0,
+   "lipDy": -3.7,
+   "lipR": 161.2,
+   "coh": 51.87,
+   "cohData": 39.83,
+   "sharp": 1.3
+  }
+ ],
+ "rx7": [
+  {
+   "idx": 0,
+   "lipDx": 47.7,
+   "lipDy": 25.7,
+   "lipR": 155.9,
+   "coh": 93.57,
+   "cohData": 34.29,
+   "sharp": 2.73
+  },
+  {
+   "idx": 1,
+   "lipDx": -40.3,
+   "lipDy": 25.7,
+   "lipR": 159.6,
+   "coh": 102.43,
+   "cohData": 37.8,
+   "sharp": 2.71
+  }
+ ],
+ "s8": [
+  {
+   "idx": 0,
+   "lipDx": -28.1,
+   "lipDy": 16.1,
+   "lipR": 160.8,
+   "coh": 92.14,
+   "cohData": 28.51,
+   "sharp": 3.23
+  },
+  {
+   "idx": 1,
+   "lipDx": -0.0,
+   "lipDy": -4.2,
+   "lipR": 161.7,
+   "coh": 68.34,
+   "cohData": 45.5,
+   "sharp": 1.5
+  }
+ ],
+ "saleens7tt": [
+  {
+   "idx": 0,
+   "lipDx": -10.7,
+   "lipDy": 42.9,
+   "lipR": 164.5,
+   "coh": 29.05,
+   "cohData": 19.15,
+   "sharp": 1.52
+  },
+  {
+   "idx": 1,
+   "lipDx": -27.7,
+   "lipDy": 41.5,
+   "lipR": 150.5,
+   "coh": 31.65,
+   "cohData": 16.03,
+   "sharp": 1.97
+  }
+ ],
+ "saltreins": [
+  {
+   "idx": 0,
+   "lipDx": 4.6,
+   "lipDy": -9.2,
+   "lipR": 176.5,
+   "coh": 92.2,
+   "cohData": 87.86,
+   "sharp": 1.05
+  }
+ ],
+ "salvanoscbx": [
+  {
+   "idx": 0,
+   "lipDx": -3.4,
+   "lipDy": 10.3,
+   "lipR": 111.4,
+   "coh": 42.82,
+   "cohData": 21.29,
+   "sharp": 2.01
+  },
+  {
+   "idx": 1,
+   "lipDx": 6.0,
+   "lipDy": 30.0,
+   "lipR": 112.4,
+   "coh": 43.34,
+   "cohData": 29.33,
+   "sharp": 1.48
+  }
+ ],
+ "sf90": [
+  {
+   "idx": 0,
+   "lipDx": 0.0,
+   "lipDy": 0.0,
+   "lipR": 162.4,
+   "coh": 38.02,
+   "cohData": 38.02,
+   "sharp": 1.0
+  },
+  {
+   "idx": 1,
+   "lipDx": 3.5,
+   "lipDy": -3.5,
+   "lipR": 160.0,
+   "coh": 43.11,
+   "cohData": 24.96,
+   "sharp": 1.73
+  }
+ ],
+ "sho": [
+  {
+   "idx": 0,
+   "lipDx": -32.5,
+   "lipDy": 40.6,
+   "lipR": 152.4,
+   "coh": 68.71,
+   "cohData": 19.94,
+   "sharp": 3.45
+  },
+  {
+   "idx": 1,
+   "lipDx": 28.2,
+   "lipDy": 28.2,
+   "lipR": 149.2,
+   "coh": 56.5,
+   "cohData": 21.79,
+   "sharp": 2.59
+  }
+ ],
+ "skyline2027": [
+  {
+   "idx": 0,
+   "lipDx": -40.4,
+   "lipDy": -4.0,
+   "lipR": 145.4,
+   "coh": 23.37,
+   "cohData": 17.68,
+   "sharp": 1.32
+  },
+  {
+   "idx": 1,
+   "lipDx": -40.6,
+   "lipDy": -36.5,
+   "lipR": 134.0,
+   "coh": 26.31,
+   "cohData": 26.3,
+   "sharp": 1.0
+  }
+ ],
+ "sl65": [
+  {
+   "idx": 0,
+   "lipDx": 20.7,
+   "lipDy": 58.0,
+   "lipR": 169.7,
+   "coh": 85.54,
+   "cohData": 22.79,
+   "sharp": 3.75
+  },
+  {
+   "idx": 1,
+   "lipDx": -33.0,
+   "lipDy": 33.0,
+   "lipR": 168.9,
+   "coh": 118.71,
+   "cohData": 28.44,
+   "sharp": 4.17
+  }
+ ],
+ "soarer": [
+  {
+   "idx": 0,
+   "lipDx": 23.7,
+   "lipDy": 31.6,
+   "lipR": 149.9,
+   "coh": 137.85,
+   "cohData": 27.17,
+   "sharp": 5.07
+  },
+  {
+   "idx": 1,
+   "lipDx": -0.0,
+   "lipDy": 21.0,
+   "lipR": 147.1,
+   "coh": 110.51,
+   "cohData": 31.63,
+   "sharp": 3.49
+  }
+ ],
+ "sonicneedle": [
+  {
+   "idx": 0,
+   "lipDx": 1.4,
+   "lipDy": 6.2,
+   "lipR": 26.2,
+   "coh": 24.56,
+   "cohData": 11.48,
+   "sharp": 2.14
+  },
+  {
+   "idx": 1,
+   "lipDx": 5.1,
+   "lipDy": 9.3,
+   "lipR": 30.2,
+   "coh": 19.63,
+   "cohData": 15.23,
+   "sharp": 1.29
+  },
+  {
+   "idx": 2,
+   "lipDx": -9.6,
+   "lipDy": -0.7,
+   "lipR": 26.2,
+   "coh": 32.36,
+   "cohData": 16.34,
+   "sharp": 1.98
+  },
+  {
+   "idx": 3,
+   "lipDx": -9.9,
+   "lipDy": 9.1,
+   "lipR": 25.5,
+   "coh": 49.53,
+   "cohData": 18.17,
+   "sharp": 2.73
+  },
+  {
+   "idx": 4,
+   "lipDx": -3.5,
+   "lipDy": 3.5,
+   "lipR": 26.8,
+   "coh": 40.82,
+   "cohData": 23.14,
+   "sharp": 1.76
+  },
+  {
+   "idx": 5,
+   "lipDx": -3.5,
+   "lipDy": 3.5,
+   "lipR": 26.8,
+   "coh": 40.82,
+   "cohData": 23.14,
+   "sharp": 1.76
+  }
+ ],
+ "sonicpursuit": [
+  {
+   "idx": 0,
+   "lipDx": -11.0,
+   "lipDy": 40.3,
+   "lipR": 133.7,
+   "coh": 49.13,
+   "cohData": 31.3,
+   "sharp": 1.57
+  },
+  {
+   "idx": 1,
+   "lipDx": 0.0,
+   "lipDy": 3.4,
+   "lipR": 139.1,
+   "coh": 51.04,
+   "cohData": 35.55,
+   "sharp": 1.44
+  }
+ ],
+ "stackrig": [
+  {
+   "idx": 0,
+   "lipDx": -21.4,
+   "lipDy": 27.5,
+   "lipR": 94.7,
+   "coh": 43.9,
+   "cohData": 28.87,
+   "sharp": 1.52
+  },
+  {
+   "idx": 1,
+   "lipDx": -30.8,
+   "lipDy": 50.1,
+   "lipR": 135.0,
+   "coh": 39.41,
+   "cohData": 23.62,
+   "sharp": 1.67
+  },
+  {
+   "idx": 2,
+   "lipDx": 11.8,
+   "lipDy": 27.6,
+   "lipR": 143.7,
+   "coh": 36.99,
+   "cohData": 30.73,
+   "sharp": 1.2
+  }
+ ],
+ "stagea": [
+  {
+   "idx": 0,
+   "lipDx": -3.8,
+   "lipDy": 15.2,
+   "lipR": 138.7,
+   "coh": 100.23,
+   "cohData": 65.68,
+   "sharp": 1.53
+  },
+  {
+   "idx": 1,
+   "lipDx": 11.7,
+   "lipDy": 39.0,
+   "lipR": 140.4,
+   "coh": 105.83,
+   "cohData": 36.58,
+   "sharp": 2.89
+  }
+ ],
+ "stoolracer": [
+  {
+   "idx": 0,
+   "lipDx": 46.5,
+   "lipDy": 69.8,
+   "lipR": 203.5,
+   "coh": 31.35,
+   "cohData": 21.6,
+   "sharp": 1.45
+  },
+  {
+   "idx": 1,
+   "lipDx": 9.3,
+   "lipDy": -18.5,
+   "lipR": 98.8,
+   "coh": 33.55,
+   "cohData": 22.73,
+   "sharp": 1.48
+  }
+ ],
+ "stormarc": [
+  {
+   "idx": 0,
+   "lipDx": 12.5,
+   "lipDy": -0.0,
+   "lipR": 158.9,
+   "coh": 71.87,
+   "cohData": 45.74,
+   "sharp": 1.57
+  },
+  {
+   "idx": 1,
+   "lipDx": -0.0,
+   "lipDy": 7.6,
+   "lipR": 152.6,
+   "coh": 85.46,
+   "cohData": 48.12,
+   "sharp": 1.78
+  }
+ ],
+ "superkart": [
+  {
+   "idx": 0,
+   "lipDx": 28.7,
+   "lipDy": -28.7,
+   "lipR": 63.6,
+   "coh": 24.32,
+   "cohData": 19.15,
+   "sharp": 1.27
+  },
+  {
+   "idx": 1,
+   "lipDx": 1.8,
+   "lipDy": -14.1,
+   "lipR": 61.6,
+   "coh": 94.5,
+   "cohData": 24.81,
+   "sharp": 3.81
+  }
+ ],
+ "supra": [
+  {
+   "idx": 0,
+   "lipDx": -0.0,
+   "lipDy": 8.4,
+   "lipR": 161.1,
+   "coh": 111.0,
+   "cohData": 79.31,
+   "sharp": 1.4
+  },
+  {
+   "idx": 1,
+   "lipDx": -0.0,
+   "lipDy": 8.3,
+   "lipR": 160.2,
+   "coh": 110.73,
+   "cohData": 76.33,
+   "sharp": 1.45
+  }
+ ],
+ "turbos992": [
+  {
+   "idx": 0,
+   "lipDx": -14.5,
+   "lipDy": 4.8,
+   "lipR": 183.9,
+   "coh": 41.26,
+   "cohData": 29.0,
+   "sharp": 1.42
+  },
+  {
+   "idx": 1,
+   "lipDx": 4.7,
+   "lipDy": 18.6,
+   "lipR": 177.1,
+   "coh": 40.38,
+   "cohData": 30.88,
+   "sharp": 1.31
+  }
+ ],
+ "twinfang": [
+  {
+   "idx": 0,
+   "lipDx": -33.9,
+   "lipDy": 37.3,
+   "lipR": 110.2,
+   "coh": 42.67,
+   "cohData": 19.12,
+   "sharp": 2.23
+  },
+  {
+   "idx": 1,
+   "lipDx": 5.4,
+   "lipDy": -10.9,
+   "lipR": 104.7,
+   "coh": 37.06,
+   "cohData": 27.13,
+   "sharp": 1.37
+  }
+ ],
+ "vector": [
+  {
+   "idx": 0,
+   "lipDx": -16.3,
+   "lipDy": 16.3,
+   "lipR": 152.6,
+   "coh": 77.78,
+   "cohData": 50.18,
+   "sharp": 1.55
+  },
+  {
+   "idx": 1,
+   "lipDx": -8.2,
+   "lipDy": 12.3,
+   "lipR": 147.0,
+   "coh": 86.81,
+   "cohData": 50.58,
+   "sharp": 1.72
+  }
+ ],
+ "venomf5": [
+  {
+   "idx": 0,
+   "lipDx": -21.1,
+   "lipDy": 12.7,
+   "lipR": 145.6,
+   "coh": 22.35,
+   "cohData": 12.78,
+   "sharp": 1.75
+  },
+  {
+   "idx": 1,
+   "lipDx": -51.6,
+   "lipDy": -43.0,
+   "lipR": 169.9,
+   "coh": 26.66,
+   "cohData": 19.37,
+   "sharp": 1.38
+  }
+ ],
+ "voltkart": [
+  {
+   "idx": 0,
+   "lipDx": -3.7,
+   "lipDy": -13.1,
+   "lipR": 65.9,
+   "coh": 70.39,
+   "cohData": 25.23,
+   "sharp": 2.79
+  },
+  {
+   "idx": 1,
+   "lipDx": 0.0,
+   "lipDy": 0.0,
+   "lipR": 56.6,
+   "coh": 61.35,
+   "cohData": 61.35,
+   "sharp": 1.0
+  }
+ ],
+ "wagoneer": [
+  {
+   "idx": 0,
+   "lipDx": -33.0,
+   "lipDy": 33.0,
+   "lipR": 162.8,
+   "coh": 99.31,
+   "cohData": 20.4,
+   "sharp": 4.87
+  },
+  {
+   "idx": 1,
+   "lipDx": 22.6,
+   "lipDy": 36.2,
+   "lipR": 183.1,
+   "coh": 74.55,
+   "cohData": 21.03,
+   "sharp": 3.55
+  }
+ ],
+ "wavefang": [
+  {
+   "idx": 0,
+   "lipDx": -44.5,
+   "lipDy": -89.0,
+   "lipR": 307.1,
+   "coh": 47.44,
+   "cohData": 27.81,
+   "sharp": 1.71
+  },
+  {
+   "idx": 1,
+   "lipDx": 50.3,
+   "lipDy": -7.2,
+   "lipR": 222.6,
+   "coh": 61.08,
+   "cohData": 32.98,
+   "sharp": 1.85
+  }
+ ],
+ "xj220": [
+  {
+   "idx": 0,
+   "lipDx": 38.5,
+   "lipDy": 7.0,
+   "lipR": 153.9,
+   "coh": 103.35,
+   "cohData": 31.9,
+   "sharp": 3.24
+  },
+  {
+   "idx": 1,
+   "lipDx": -8.1,
+   "lipDy": 12.2,
+   "lipR": 146.1,
+   "coh": 110.88,
+   "cohData": 55.16,
+   "sharp": 2.01
+  }
+ ],
+ "z32": [
+  {
+   "idx": 0,
+   "lipDx": -3.9,
+   "lipDy": 0.0,
+   "lipR": 154.1,
+   "coh": 95.75,
+   "cohData": 85.2,
+   "sharp": 1.12
+  },
+  {
+   "idx": 1,
+   "lipDx": -19.4,
+   "lipDy": 27.1,
+   "lipR": 149.1,
+   "coh": 83.78,
+   "cohData": 58.05,
+   "sharp": 1.44
+  }
+ ],
+ "zr1": [
+  {
+   "idx": 0,
+   "lipDx": 4.1,
+   "lipDy": 36.5,
+   "lipR": 162.1,
+   "coh": 41.72,
+   "cohData": 20.87,
+   "sharp": 2.0
+  },
+  {
+   "idx": 1,
+   "lipDx": -12.5,
+   "lipDy": 33.3,
+   "lipR": 162.5,
+   "coh": 38.91,
+   "cohData": 24.1,
+   "sharp": 1.61
+  }
+ ],
+ "zr1xv4e": [
+  {
+   "idx": 0,
+   "lipDx": 0.0,
+   "lipDy": 0.0,
+   "lipR": 149.6,
+   "coh": 86.56,
+   "cohData": 86.56,
+   "sharp": 1.0
+  },
+  {
+   "idx": 1,
+   "lipDx": 0.0,
+   "lipDy": 0.0,
+   "lipR": 145.4,
+   "coh": 103.34,
+   "cohData": 103.34,
+   "sharp": 1.0
+  }
+ ]
+}

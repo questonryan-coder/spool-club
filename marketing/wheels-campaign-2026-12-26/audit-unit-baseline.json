@@ -1,0 +1,3284 @@
+{
+ "cars": {
+  "ackattack": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 184.7,
+     "dxR": 0.027,
+     "dyR": 0.196,
+     "retention": 0.154,
+     "domK": 2,
+     "parkedAmp": 5.74,
+     "tireLumParked": 58.4,
+     "tireLumSpeed": 20.8,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.429
+    }
+   ]
+  },
+  "alpina": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 176.7,
+     "dxR": -0.143,
+     "dyR": 0.051,
+     "retention": 0.17,
+     "domK": 2,
+     "parkedAmp": 8.41,
+     "tireLumParked": 28.5,
+     "tireLumSpeed": 21.7,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.43
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 178.6,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.79,
+     "domK": 16,
+     "parkedAmp": 3.92,
+     "tireLumParked": 29,
+     "tireLumSpeed": 23.3,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.413
+    }
+   ]
+  },
+  "amggt": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 151,
+     "dxR": -0.015,
+     "dyR": 0.199,
+     "retention": 1.801,
+     "domK": 4,
+     "parkedAmp": 2.51,
+     "tireLumParked": 72.5,
+     "tireLumSpeed": 23.6,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.45
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 153.5,
+     "dxR": -0.199,
+     "dyR": 0.022,
+     "retention": 0.318,
+     "domK": 2,
+     "parkedAmp": 5.77,
+     "tireLumParked": 45.8,
+     "tireLumSpeed": 33.4,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.423
+    }
+   ]
+  },
+  "apexformula": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 142.5,
+     "dxR": -0.007,
+     "dyR": 0.201,
+     "retention": 0.194,
+     "domK": 2,
+     "parkedAmp": 3.17,
+     "tireLumParked": 53.8,
+     "tireLumSpeed": 30.2,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.446
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 129,
+     "dxR": -0.016,
+     "dyR": 0.201,
+     "retention": 0.101,
+     "domK": 2,
+     "parkedAmp": 7.22,
+     "tireLumParked": 33.8,
+     "tireLumSpeed": 45,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.447
+    }
+   ]
+  },
+  "bandit1216": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 252.2,
+     "dxR": 0.037,
+     "dyR": 0.198,
+     "retention": 0.171,
+     "domK": 3,
+     "parkedAmp": 3.27,
+     "tireLumParked": 37.5,
+     "tireLumSpeed": 29.5,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.444
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 242.3,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.574,
+     "domK": 16,
+     "parkedAmp": 2.64,
+     "tireLumParked": 27.6,
+     "tireLumSpeed": 23.5,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.429
+    }
+   ]
+  },
+  "bentley": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 159.4,
+     "dxR": 0.19,
+     "dyR": 0.065,
+     "retention": 0.203,
+     "domK": 16,
+     "parkedAmp": 3.01,
+     "tireLumParked": 21.6,
+     "tireLumSpeed": 22.2,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.427
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 162.4,
+     "dxR": 0.118,
+     "dyR": 0.118,
+     "retention": 0.613,
+     "domK": 8,
+     "parkedAmp": 2.52,
+     "tireLumParked": 27.3,
+     "tireLumSpeed": 21.3,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.42
+    }
+   ]
+  },
+  "biturbo": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 228.2,
+     "dxR": 0.042,
+     "dyR": -0.196,
+     "retention": 0.314,
+     "domK": 12,
+     "parkedAmp": 8.03,
+     "tireLumParked": 38.4,
+     "tireLumSpeed": 31.6,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.415
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 221.5,
+     "dxR": -0.037,
+     "dyR": -0.196,
+     "retention": 0.224,
+     "domK": 11,
+     "parkedAmp": 10.34,
+     "tireLumParked": 61,
+     "tireLumSpeed": 29.7,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.415
+    }
+   ]
+  },
+  "blendzall": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 480.5,
+     "dxR": -0.034,
+     "dyR": 0.198,
+     "retention": 0.088,
+     "domK": 5,
+     "parkedAmp": 5.45,
+     "tireLumParked": 37.3,
+     "tireLumSpeed": 17,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.445
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 533.7,
+     "dxR": 0.043,
+     "dyR": 0.196,
+     "retention": 0.072,
+     "domK": 3,
+     "parkedAmp": 9.88,
+     "tireLumParked": 82.8,
+     "tireLumSpeed": 30.5,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.435
+    }
+   ]
+  },
+  "callaway": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 175.6,
+     "dxR": -0.028,
+     "dyR": 0.145,
+     "retention": 0.282,
+     "domK": 6,
+     "parkedAmp": 5.71,
+     "tireLumParked": 10.3,
+     "tireLumSpeed": 21.4,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.418
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 174.6,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.414,
+     "domK": 5,
+     "parkedAmp": 9.66,
+     "tireLumParked": 29.5,
+     "tireLumSpeed": 23.1,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.417
+    }
+   ]
+  },
+  "carbonwraith": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 152.4,
+     "dxR": -0.047,
+     "dyR": 0.196,
+     "retention": 0.11,
+     "domK": 4,
+     "parkedAmp": 1.87,
+     "tireLumParked": 35.1,
+     "tireLumSpeed": 15.4,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.423
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 164.2,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.36,
+     "domK": 3,
+     "parkedAmp": 2.26,
+     "tireLumParked": 18.1,
+     "tireLumSpeed": 16.8,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.439
+    }
+   ]
+  },
+  "chromerig": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 106.8,
+     "dxR": -0.041,
+     "dyR": 0.196,
+     "retention": 0.236,
+     "domK": 2,
+     "parkedAmp": 4.77,
+     "tireLumParked": 50,
+     "tireLumSpeed": 35.2,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.447
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 105.4,
+     "dxR": -0.01,
+     "dyR": 0.199,
+     "retention": 0.096,
+     "domK": 2,
+     "parkedAmp": 4.19,
+     "tireLumParked": 50.4,
+     "tireLumSpeed": 35.1,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.427
+    },
+    {
+     "idx": 2,
+     "stage": 3,
+     "om": 106.4,
+     "dxR": 0.139,
+     "dyR": 0.144,
+     "retention": 0.264,
+     "domK": 3,
+     "parkedAmp": 4.77,
+     "tireLumParked": 27.8,
+     "tireLumSpeed": 27.5,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.441
+    }
+   ]
+  },
+  "cosmo": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 178.2,
+     "dxR": -0.011,
+     "dyR": 0.09,
+     "retention": 0.403,
+     "domK": 5,
+     "parkedAmp": 12.59,
+     "tireLumParked": 18,
+     "tireLumSpeed": 18.7,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.432
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 174.8,
+     "dxR": -0.011,
+     "dyR": -0.027,
+     "retention": 0.521,
+     "domK": 5,
+     "parkedAmp": 12.79,
+     "tireLumParked": 28.7,
+     "tireLumSpeed": 22.6,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.447
+    }
+   ]
+  },
+  "crimsoncapsule": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 238.9,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.392,
+     "domK": 2,
+     "parkedAmp": 3.28,
+     "tireLumParked": 20.7,
+     "tireLumSpeed": 18.5,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.442
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 253.9,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.28,
+     "domK": 8,
+     "parkedAmp": 1.99,
+     "tireLumParked": 30.3,
+     "tireLumSpeed": 24.1,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.431
+    }
+   ]
+  },
+  "crushking": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 97.4,
+     "dxR": 0.142,
+     "dyR": 0.142,
+     "retention": 0.55,
+     "domK": 2,
+     "parkedAmp": 5.97,
+     "tireLumParked": 34.8,
+     "tireLumSpeed": 38.7,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.447
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 100.4,
+     "dxR": -0.147,
+     "dyR": 0.135,
+     "retention": 0.354,
+     "domK": 2,
+     "parkedAmp": 8.46,
+     "tireLumParked": 37.8,
+     "tireLumSpeed": 32.9,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.446
+    }
+   ]
+  },
+  "crxdrag": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 220.8,
+     "dxR": 0.055,
+     "dyR": 0.193,
+     "retention": 0.332,
+     "domK": 2,
+     "parkedAmp": 6.09,
+     "tireLumParked": 49.2,
+     "tireLumSpeed": 43.5,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.423
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 234.7,
+     "dxR": -0.039,
+     "dyR": -0.089,
+     "retention": 0.959,
+     "domK": 8,
+     "parkedAmp": 5.26,
+     "tireLumParked": 39.6,
+     "tireLumSpeed": 34.4,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.436
+    }
+   ]
+  },
+  "ct6v": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 160.5,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.491,
+     "domK": 12,
+     "parkedAmp": 5.29,
+     "tireLumParked": 36.6,
+     "tireLumSpeed": 27.5,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.437
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 152.4,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.062,
+     "domK": 12,
+     "parkedAmp": 4.26,
+     "tireLumParked": 25,
+     "tireLumSpeed": 22.5,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.441
+    }
+   ]
+  },
+  "dawnscanner": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 187.7,
+     "dxR": -0.154,
+     "dyR": 0.125,
+     "retention": 0.137,
+     "domK": 4,
+     "parkedAmp": 5.71,
+     "tireLumParked": 37.1,
+     "tireLumSpeed": 35.6,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.419
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 149.2,
+     "dxR": 0.116,
+     "dyR": 0.164,
+     "retention": 0.21,
+     "domK": 8,
+     "parkedAmp": 3.75,
+     "tireLumParked": 40.2,
+     "tireLumSpeed": 23.3,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.436
+    }
+   ]
+  },
+  "dbs": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 146.7,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.451,
+     "domK": 10,
+     "parkedAmp": 4.31,
+     "tireLumParked": 13,
+     "tireLumSpeed": 11.8,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.428
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 167.3,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.296,
+     "domK": 2,
+     "parkedAmp": 4.67,
+     "tireLumParked": 29.4,
+     "tireLumSpeed": 22.8,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.427
+    }
+   ]
+  },
+  "driftfang": {
+   "wheels": [],
+   "note": "no fitted wheels"
+  },
+  "dunereins": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 84.7,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.583,
+     "domK": 6,
+     "parkedAmp": 2.59,
+     "tireLumParked": 47.6,
+     "tireLumSpeed": 39.8,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.428
+    }
+   ]
+  },
+  "f40": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 175.5,
+     "dxR": -0.077,
+     "dyR": 0.091,
+     "retention": 0.132,
+     "domK": 6,
+     "parkedAmp": 7.09,
+     "tireLumParked": 17,
+     "tireLumSpeed": 21.6,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.447
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 172.8,
+     "dxR": -0.065,
+     "dyR": 0.092,
+     "retention": 0.478,
+     "domK": 5,
+     "parkedAmp": 5.63,
+     "tireLumParked": 16.8,
+     "tireLumSpeed": 17.4,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.433
+    }
+   ]
+  },
+  "f488": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 169,
+     "dxR": 0.146,
+     "dyR": -0.119,
+     "retention": 0.291,
+     "domK": 15,
+     "parkedAmp": 6.45,
+     "tireLumParked": 41.5,
+     "tireLumSpeed": 71.4,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.426
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 164.1,
+     "dxR": -0.143,
+     "dyR": -0.119,
+     "retention": 0.54,
+     "domK": 2,
+     "parkedAmp": 6.96,
+     "tireLumParked": 46.3,
+     "tireLumSpeed": 68.3,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.426
+    }
+   ]
+  },
+  "f8": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 160.3,
+     "dxR": 0.016,
+     "dyR": 0.182,
+     "retention": 0.411,
+     "domK": 4,
+     "parkedAmp": 3.54,
+     "tireLumParked": 49.8,
+     "tireLumSpeed": 42.2,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.429
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 155.6,
+     "dxR": -0.182,
+     "dyR": 0.006,
+     "retention": 0.29,
+     "domK": 3,
+     "parkedAmp": 5.55,
+     "tireLumParked": 53.9,
+     "tireLumSpeed": 48.6,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.429
+    }
+   ]
+  },
+  "floatfang": {
+   "wheels": [],
+   "note": "no fitted wheels"
+  },
+  "fordgt": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 182.4,
+     "dxR": 0.092,
+     "dyR": -0.179,
+     "retention": 0.4,
+     "domK": 12,
+     "parkedAmp": 3.43,
+     "tireLumParked": 23.3,
+     "tireLumSpeed": 32.9,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.413
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 152.6,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.517,
+     "domK": 6,
+     "parkedAmp": 1.8,
+     "tireLumParked": 14,
+     "tireLumSpeed": 13.4,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.447
+    }
+   ]
+  },
+  "giulia": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 174.5,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.3,
+     "domK": 6,
+     "parkedAmp": 3.06,
+     "tireLumParked": 30.1,
+     "tireLumSpeed": 23.2,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.424
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 153.1,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.241,
+     "domK": 2,
+     "parkedAmp": 4.58,
+     "tireLumParked": 19.6,
+     "tireLumSpeed": 16.4,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.447
+    }
+   ]
+  },
+  "gto288": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 244.2,
+     "dxR": -0.069,
+     "dyR": 0.189,
+     "retention": 0.152,
+     "domK": 6,
+     "parkedAmp": 11.05,
+     "tireLumParked": 50.7,
+     "tireLumSpeed": 39.9,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.428
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 214.3,
+     "dxR": 0.104,
+     "dyR": 0.092,
+     "retention": 0.82,
+     "domK": 2,
+     "parkedAmp": 8.11,
+     "tireLumParked": 37.6,
+     "tireLumSpeed": 20.5,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.415
+    }
+   ]
+  },
+  "gto3000": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 176.5,
+     "dxR": -0.039,
+     "dyR": 0.092,
+     "retention": 0.505,
+     "domK": 5,
+     "parkedAmp": 14.05,
+     "tireLumParked": 17.6,
+     "tireLumSpeed": 16.9,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.422
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 170.8,
+     "dxR": 0.038,
+     "dyR": 0.093,
+     "retention": 0.452,
+     "domK": 5,
+     "parkedAmp": 11.6,
+     "tireLumParked": 13.2,
+     "tireLumSpeed": 18.2,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.444
+    }
+   ]
+  },
+  "hassserafini": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 217.2,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.631,
+     "domK": 8,
+     "parkedAmp": 3.2,
+     "tireLumParked": 27.2,
+     "tireLumSpeed": 23.4,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.436
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 236.2,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.246,
+     "domK": 2,
+     "parkedAmp": 6.14,
+     "tireLumParked": 38.6,
+     "tireLumSpeed": 31,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.432
+    }
+   ]
+  },
+  "hazardcrx": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 232.6,
+     "dxR": 0.019,
+     "dyR": 0.2,
+     "retention": 0.218,
+     "domK": 6,
+     "parkedAmp": 2.38,
+     "tireLumParked": 62.1,
+     "tireLumSpeed": 29.7,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.423
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 203.5,
+     "dxR": 0,
+     "dyR": 0.202,
+     "retention": 0.186,
+     "domK": 3,
+     "parkedAmp": 2.57,
+     "tireLumParked": 56.4,
+     "tireLumSpeed": 25.2,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.447
+    }
+   ]
+  },
+  "hydrofang": {
+   "wheels": [],
+   "note": "no fitted wheels"
+  },
+  "indyapex": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 150.1,
+     "dxR": -0.027,
+     "dyR": 0.199,
+     "retention": 0.119,
+     "domK": 2,
+     "parkedAmp": 5.94,
+     "tireLumParked": 45.8,
+     "tireLumSpeed": 43.3,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.419
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 149.9,
+     "dxR": -0.017,
+     "dyR": 0.198,
+     "retention": 0.145,
+     "domK": 2,
+     "parkedAmp": 4.34,
+     "tireLumParked": 47.3,
+     "tireLumSpeed": 32.1,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.425
+    }
+   ]
+  },
+  "jesko": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 191.4,
+     "dxR": 0.198,
+     "dyR": -0.035,
+     "retention": 0.84,
+     "domK": 16,
+     "parkedAmp": 4.47,
+     "tireLumParked": 36.8,
+     "tireLumSpeed": 30.8,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.435
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 201.7,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.775,
+     "domK": 16,
+     "parkedAmp": 4.29,
+     "tireLumParked": 37.5,
+     "tireLumSpeed": 31.8,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.432
+    }
+   ]
+  },
+  "jeskov4e": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 176.1,
+     "dxR": 0.128,
+     "dyR": 0.153,
+     "retention": 0.155,
+     "domK": 10,
+     "parkedAmp": 3.42,
+     "tireLumParked": 38.7,
+     "tireLumSpeed": 24.6,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.427
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 200.8,
+     "dxR": -0.199,
+     "dyR": -0.012,
+     "retention": 0.193,
+     "domK": 2,
+     "parkedAmp": 5.62,
+     "tireLumParked": 36.3,
+     "tireLumSpeed": 29.3,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.424
+    }
+   ]
+  },
+  "jetkart": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 389.4,
+     "dxR": -0.154,
+     "dyR": 0.127,
+     "retention": 0.071,
+     "domK": 3,
+     "parkedAmp": 8.15,
+     "tireLumParked": 45.7,
+     "tireLumSpeed": 32,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.438
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 460.2,
+     "dxR": -0.05,
+     "dyR": -0.142,
+     "retention": 0.764,
+     "domK": 8,
+     "parkedAmp": 8.94,
+     "tireLumParked": 31.2,
+     "tireLumSpeed": 24.8,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.417
+    }
+   ]
+  },
+  "legacyb4": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 189,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.41,
+     "domK": 5,
+     "parkedAmp": 19.85,
+     "tireLumParked": 19.8,
+     "tireLumSpeed": 14.6,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.424
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 187.1,
+     "dxR": -0.076,
+     "dyR": 0.027,
+     "retention": 0.529,
+     "domK": 5,
+     "parkedAmp": 13.79,
+     "tireLumParked": 15.8,
+     "tireLumSpeed": 17.6,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.447
+    }
+   ]
+  },
+  "lightningbolt": {
+   "wheels": [],
+   "note": "no fitted wheels"
+  },
+  "lumentrail": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 214,
+     "dxR": 0,
+     "dyR": 0.012,
+     "retention": 0.727,
+     "domK": 4,
+     "parkedAmp": 1.37,
+     "tireLumParked": 29.5,
+     "tireLumSpeed": 25.3,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.449
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 211.3,
+     "dxR": 0.013,
+     "dyR": 0,
+     "retention": 0.517,
+     "domK": 6,
+     "parkedAmp": 1.42,
+     "tireLumParked": 19.1,
+     "tireLumSpeed": 17.9,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.432
+    }
+   ]
+  },
+  "m4": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 171.6,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.34,
+     "domK": 3,
+     "parkedAmp": 3.45,
+     "tireLumParked": 29.3,
+     "tireLumSpeed": 21.4,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.446
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 166.7,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.451,
+     "domK": 2,
+     "parkedAmp": 3.08,
+     "tireLumParked": 16.9,
+     "tireLumSpeed": 16.3,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.439
+    }
+   ]
+  },
+  "m5g90": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 183.6,
+     "dxR": -0.14,
+     "dyR": 0.14,
+     "retention": 0.157,
+     "domK": 14,
+     "parkedAmp": 4.85,
+     "tireLumParked": 21.2,
+     "tireLumSpeed": 23,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.441
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 185.5,
+     "dxR": 0.087,
+     "dyR": 0.179,
+     "retention": 0.158,
+     "domK": 2,
+     "parkedAmp": 4.7,
+     "tireLumParked": 25.2,
+     "tireLumSpeed": 21.8,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.414
+    }
+   ]
+  },
+  "m720": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 174.8,
+     "dxR": 0.147,
+     "dyR": 0.136,
+     "retention": 0.255,
+     "domK": 16,
+     "parkedAmp": 4,
+     "tireLumParked": 40.3,
+     "tireLumSpeed": 20.3,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.43
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 181.8,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.536,
+     "domK": 16,
+     "parkedAmp": 3.92,
+     "tireLumParked": 27.6,
+     "tireLumSpeed": 21.9,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.421
+    }
+   ]
+  },
+  "machneedle": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 204.6,
+     "dxR": 0.126,
+     "dyR": 0.157,
+     "retention": 0.276,
+     "domK": 16,
+     "parkedAmp": 0.68,
+     "tireLumParked": 65.6,
+     "tireLumSpeed": 32.7,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.417
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 196.3,
+     "dxR": -0.015,
+     "dyR": 0.196,
+     "retention": 0.032,
+     "domK": 4,
+     "parkedAmp": 0.57,
+     "tireLumParked": 50.7,
+     "tireLumSpeed": 26.7,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.359
+    },
+    {
+     "idx": 2,
+     "stage": 3,
+     "om": 229.1,
+     "dxR": -0.123,
+     "dyR": 0.123,
+     "retention": 0.055,
+     "domK": 3,
+     "parkedAmp": 0.73,
+     "tireLumParked": 25.4,
+     "tireLumSpeed": 22.3,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.41
+    },
+    {
+     "idx": 3,
+     "stage": 3,
+     "om": 217.2,
+     "dxR": 0.155,
+     "dyR": 0.138,
+     "retention": 0.435,
+     "domK": 2,
+     "parkedAmp": 0.96,
+     "tireLumParked": 72.2,
+     "tireLumSpeed": 30.5,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.377
+    },
+    {
+     "idx": 4,
+     "stage": 3,
+     "om": 233.6,
+     "dxR": -0.148,
+     "dyR": 0.13,
+     "retention": null,
+     "domK": 14,
+     "parkedAmp": 0.4,
+     "tireLumParked": 30.8,
+     "tireLumSpeed": 22.5,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.296
+    },
+    {
+     "idx": 5,
+     "stage": 3,
+     "om": 233.6,
+     "dxR": -0.167,
+     "dyR": 0.093,
+     "retention": 0.295,
+     "domK": 14,
+     "parkedAmp": 0.58,
+     "tireLumParked": 40.8,
+     "tireLumSpeed": 26,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.296
+    }
+   ]
+  },
+  "maglevneedle": {
+   "wheels": [],
+   "note": "no fitted wheels"
+  },
+  "mc20": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 161.7,
+     "dxR": -0.11,
+     "dyR": 0.166,
+     "retention": 0.488,
+     "domK": 2,
+     "parkedAmp": 3.06,
+     "tireLumParked": 24.6,
+     "tireLumSpeed": 27.7,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.427
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 168.3,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.397,
+     "domK": 11,
+     "parkedAmp": 4.19,
+     "tireLumParked": 31.9,
+     "tireLumSpeed": 24.3,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.424
+    }
+   ]
+  },
+  "mowmonster": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 199.5,
+     "dxR": -0.023,
+     "dyR": 0.198,
+     "retention": 0.202,
+     "domK": 2,
+     "parkedAmp": 4.79,
+     "tireLumParked": 27.2,
+     "tireLumSpeed": 30.6,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.432
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 409.9,
+     "dxR": 0.009,
+     "dyR": 0.2,
+     "retention": 0.319,
+     "domK": 2,
+     "parkedAmp": 0.95,
+     "tireLumParked": 19.4,
+     "tireLumSpeed": 18.7,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.426
+    }
+   ]
+  },
+  "mudking": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 93.6,
+     "dxR": -0.013,
+     "dyR": 0.2,
+     "retention": 0.074,
+     "domK": 2,
+     "parkedAmp": 5.14,
+     "tireLumParked": 55.7,
+     "tireLumSpeed": 34.6,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.444
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 96.2,
+     "dxR": 0.011,
+     "dyR": 0.199,
+     "retention": 0.169,
+     "domK": 2,
+     "parkedAmp": 5.25,
+     "tireLumParked": 60.3,
+     "tireLumSpeed": 29.3,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.439
+    }
+   ]
+  },
+  "nightforge": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 161.1,
+     "dxR": 0.17,
+     "dyR": 0.105,
+     "retention": 0.367,
+     "domK": 2,
+     "parkedAmp": 8.51,
+     "tireLumParked": 32.7,
+     "tireLumSpeed": 24.6,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.428
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 168.8,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.71,
+     "domK": 2,
+     "parkedAmp": 1.78,
+     "tireLumParked": 24.2,
+     "tireLumSpeed": 22.7,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.431
+    }
+   ]
+  },
+  "nightscanner": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 163.8,
+     "dxR": -0.138,
+     "dyR": 0.146,
+     "retention": 0.46,
+     "domK": 2,
+     "parkedAmp": 5.83,
+     "tireLumParked": 25.5,
+     "tireLumSpeed": 18.5,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.421
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 162.9,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.535,
+     "domK": 2,
+     "parkedAmp": 4.46,
+     "tireLumParked": 24.7,
+     "tireLumSpeed": 20.4,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.418
+    }
+   ]
+  },
+  "nissanz": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 184.6,
+     "dxR": -0.149,
+     "dyR": 0.132,
+     "retention": 0.41,
+     "domK": 15,
+     "parkedAmp": 3.11,
+     "tireLumParked": 28.3,
+     "tireLumSpeed": 26.1,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.422
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 178.4,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.522,
+     "domK": 11,
+     "parkedAmp": 3.81,
+     "tireLumParked": 29.2,
+     "tireLumSpeed": 22.6,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.415
+    }
+   ]
+  },
+  "nitromonster": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 68,
+     "dxR": -0.109,
+     "dyR": 0.166,
+     "retention": 0.155,
+     "domK": 2,
+     "parkedAmp": 17.07,
+     "tireLumParked": 43,
+     "tireLumSpeed": 37.2,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.42
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 174.9,
+     "dxR": 0.144,
+     "dyR": 0.144,
+     "retention": 0.633,
+     "domK": 2,
+     "parkedAmp": 4.32,
+     "tireLumParked": 25.3,
+     "tireLumSpeed": 22.1,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.44
+    },
+    {
+     "idx": 2,
+     "stage": 3,
+     "om": 185,
+     "dxR": 0.169,
+     "dyR": 0.102,
+     "retention": 0.568,
+     "domK": 2,
+     "parkedAmp": 3.34,
+     "tireLumParked": 31.8,
+     "tireLumSpeed": 23.3,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.438
+    }
+   ]
+  },
+  "nitroqueen": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 88.4,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.444,
+     "domK": 2,
+     "parkedAmp": 4.89,
+     "tireLumParked": 33.8,
+     "tireLumSpeed": 30.7,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.413
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 161.1,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 1.156,
+     "domK": 16,
+     "parkedAmp": 4.36,
+     "tireLumParked": 31.7,
+     "tireLumSpeed": 37.1,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.4
+    },
+    {
+     "idx": 2,
+     "stage": 3,
+     "om": 179,
+     "dxR": -0.123,
+     "dyR": -0.156,
+     "retention": 0.287,
+     "domK": 2,
+     "parkedAmp": 5.14,
+     "tireLumParked": 60.3,
+     "tireLumSpeed": 62,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.392
+    }
+   ]
+  },
+  "p1": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 184.8,
+     "dxR": 0.179,
+     "dyR": 0.093,
+     "retention": 0.329,
+     "domK": 2,
+     "parkedAmp": 4.08,
+     "tireLumParked": 40,
+     "tireLumSpeed": 34.5,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.414
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 180.4,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.273,
+     "domK": 11,
+     "parkedAmp": 4.06,
+     "tireLumParked": 33.1,
+     "tireLumSpeed": 26.9,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.421
+    }
+   ]
+  },
+  "p959": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 182.6,
+     "dxR": 0.024,
+     "dyR": 0.199,
+     "retention": 0.195,
+     "domK": 6,
+     "parkedAmp": 11.12,
+     "tireLumParked": 66.9,
+     "tireLumSpeed": 12.9,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.439
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 180.1,
+     "dxR": 0.041,
+     "dyR": 0.014,
+     "retention": 0.429,
+     "domK": 5,
+     "parkedAmp": 10.91,
+     "tireLumParked": 16.9,
+     "tireLumSpeed": 19.6,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.42
+    }
+   ]
+  },
+  "p993": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 188.3,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.432,
+     "domK": 5,
+     "parkedAmp": 20.9,
+     "tireLumParked": 26.2,
+     "tireLumSpeed": 22.5,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.443
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 193.9,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.512,
+     "domK": 5,
+     "parkedAmp": 24.45,
+     "tireLumParked": 23.7,
+     "tireLumSpeed": 19.4,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.449
+    }
+   ]
+  },
+  "p996": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 192.9,
+     "dxR": -0.026,
+     "dyR": 0.064,
+     "retention": 0.492,
+     "domK": 10,
+     "parkedAmp": 8.02,
+     "tireLumParked": 13.5,
+     "tireLumSpeed": 13.8,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.431
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 194.9,
+     "dxR": -0.202,
+     "dyR": 0,
+     "retention": 0.374,
+     "domK": 16,
+     "parkedAmp": 10.12,
+     "tireLumParked": 44.6,
+     "tireLumSpeed": 27.2,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.446
+    }
+   ]
+  },
+  "p997": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 179,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.502,
+     "domK": 10,
+     "parkedAmp": 11.98,
+     "tireLumParked": 29.1,
+     "tireLumSpeed": 23.7,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.436
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 170.1,
+     "dxR": -0.077,
+     "dyR": 0.027,
+     "retention": 0.634,
+     "domK": 8,
+     "parkedAmp": 5.86,
+     "tireLumParked": 16.8,
+     "tireLumSpeed": 17.7,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.431
+    }
+   ]
+  },
+  "phantom": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 208.9,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.324,
+     "domK": 5,
+     "parkedAmp": 4.1,
+     "tireLumParked": 27.6,
+     "tireLumSpeed": 23.4,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.424
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 200.8,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.874,
+     "domK": 8,
+     "parkedAmp": 3.41,
+     "tireLumParked": 20.4,
+     "tireLumSpeed": 16.9,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.41
+    }
+   ]
+  },
+  "podroller": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 210.7,
+     "dxR": -0.089,
+     "dyR": 0.179,
+     "retention": 0.406,
+     "domK": 2,
+     "parkedAmp": 6,
+     "tireLumParked": 45.9,
+     "tireLumSpeed": 30.1,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.449
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 218.4,
+     "dxR": 0.038,
+     "dyR": 0.197,
+     "retention": 0.303,
+     "domK": 2,
+     "parkedAmp": 5.64,
+     "tireLumParked": 46.3,
+     "tireLumSpeed": 25.7,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.436
+    }
+   ]
+  },
+  "r32": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 179.3,
+     "dxR": -0.025,
+     "dyR": 0.079,
+     "retention": 0.419,
+     "domK": 5,
+     "parkedAmp": 5.65,
+     "tireLumParked": 18.2,
+     "tireLumSpeed": 13.4,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.434
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 188.4,
+     "dxR": 0.026,
+     "dyR": 0.064,
+     "retention": 0.42,
+     "domK": 5,
+     "parkedAmp": 7.19,
+     "tireLumParked": 29.5,
+     "tireLumSpeed": 25.3,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.432
+    }
+   ]
+  },
+  "r33": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 178.6,
+     "dxR": -0.018,
+     "dyR": 0.198,
+     "retention": 0.407,
+     "domK": 8,
+     "parkedAmp": 9.34,
+     "tireLumParked": 53.8,
+     "tireLumSpeed": 14.9,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.433
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 176,
+     "dxR": -0.04,
+     "dyR": 0.196,
+     "retention": 0.523,
+     "domK": 16,
+     "parkedAmp": 7.95,
+     "tireLumParked": 29.3,
+     "tireLumSpeed": 23.3,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.448
+    }
+   ]
+  },
+  "r34": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 173.5,
+     "dxR": 0.14,
+     "dyR": 0.14,
+     "retention": 0.389,
+     "domK": 2,
+     "parkedAmp": 3.37,
+     "tireLumParked": 38.6,
+     "tireLumSpeed": 23.4,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.439
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 171.9,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.443,
+     "domK": 8,
+     "parkedAmp": 2.04,
+     "tireLumParked": 26.7,
+     "tireLumSpeed": 30.2,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.425
+    }
+   ]
+  },
+  "r35": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 160.1,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.311,
+     "domK": 11,
+     "parkedAmp": 3.37,
+     "tireLumParked": 16.9,
+     "tireLumSpeed": 16.9,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.426
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 160.1,
+     "dxR": -0.04,
+     "dyR": 0.066,
+     "retention": 0.218,
+     "domK": 4,
+     "parkedAmp": 3.86,
+     "tireLumParked": 13.3,
+     "tireLumSpeed": 14.5,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.426
+    }
+   ]
+  },
+  "railneedle": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 119.9,
+     "dxR": 0.066,
+     "dyR": 0.185,
+     "retention": 0.45,
+     "domK": 12,
+     "parkedAmp": 0.77,
+     "tireLumParked": 42.7,
+     "tireLumSpeed": 27.3,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.45
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 115.8,
+     "dxR": -0.025,
+     "dyR": 0.204,
+     "retention": 0.549,
+     "domK": 2,
+     "parkedAmp": 1.68,
+     "tireLumParked": 48.9,
+     "tireLumSpeed": 31.1,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.4
+    },
+    {
+     "idx": 2,
+     "stage": 3,
+     "om": 113.8,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.157,
+     "domK": 3,
+     "parkedAmp": 0.95,
+     "tireLumParked": 38.3,
+     "tireLumSpeed": 32.6,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.376
+    },
+    {
+     "idx": 3,
+     "stage": 3,
+     "om": 112.4,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.63,
+     "domK": 16,
+     "parkedAmp": 1.92,
+     "tireLumParked": 26.4,
+     "tireLumSpeed": 26.2,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.4
+    },
+    {
+     "idx": 4,
+     "stage": 3,
+     "om": 110.5,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.901,
+     "domK": 16,
+     "parkedAmp": 0.97,
+     "tireLumParked": 31.6,
+     "tireLumSpeed": 26.4,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.376
+    },
+    {
+     "idx": 5,
+     "stage": 3,
+     "om": 112.4,
+     "dxR": 0,
+     "dyR": 0.204,
+     "retention": 0.409,
+     "domK": 16,
+     "parkedAmp": 1.4,
+     "tireLumParked": 37.3,
+     "tireLumSpeed": 25.6,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.4
+    }
+   ]
+  },
+  "raptor": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 122.1,
+     "dxR": 0,
+     "dyR": 0.199,
+     "retention": 0.363,
+     "domK": 2,
+     "parkedAmp": 3.24,
+     "tireLumParked": 19,
+     "tireLumSpeed": 23.2,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.423
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 120.1,
+     "dxR": 0.022,
+     "dyR": 0.199,
+     "retention": 0.353,
+     "domK": 2,
+     "parkedAmp": 3.44,
+     "tireLumParked": 27.9,
+     "tireLumSpeed": 18.3,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.43
+    }
+   ]
+  },
+  "roadster2": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 161.7,
+     "dxR": -0.146,
+     "dyR": 0.139,
+     "retention": 0.01,
+     "domK": 2,
+     "parkedAmp": 13.28,
+     "tireLumParked": 95.4,
+     "tireLumSpeed": 62.2,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.423
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 175,
+     "dxR": -0.133,
+     "dyR": 0.151,
+     "retention": 0.091,
+     "domK": 2,
+     "parkedAmp": 9.99,
+     "tireLumParked": 104.5,
+     "tireLumSpeed": 56.5,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.435
+    }
+   ]
+  },
+  "rs6": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 185.7,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.381,
+     "domK": 14,
+     "parkedAmp": 6.08,
+     "tireLumParked": 46.4,
+     "tireLumSpeed": 35.8,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.423
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 183.7,
+     "dxR": -0.149,
+     "dyR": 0.137,
+     "retention": 0.153,
+     "domK": 15,
+     "parkedAmp": 4.35,
+     "tireLumParked": 36.7,
+     "tireLumSpeed": 25.5,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.448
+    }
+   ]
+  },
+  "rx7": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 213,
+     "dxR": -0.141,
+     "dyR": -0.141,
+     "retention": 0.29,
+     "domK": 4,
+     "parkedAmp": 11.74,
+     "tireLumParked": 44.5,
+     "tireLumSpeed": 54.6,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.446
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 206.8,
+     "dxR": 0.08,
+     "dyR": -0.185,
+     "retention": 0.085,
+     "domK": 7,
+     "parkedAmp": 11.75,
+     "tireLumParked": 51,
+     "tireLumSpeed": 50.7,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.446
+    }
+   ]
+  },
+  "s8": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 160.7,
+     "dxR": -0.158,
+     "dyR": 0.121,
+     "retention": 0.245,
+     "domK": 8,
+     "parkedAmp": 5.45,
+     "tireLumParked": 33.9,
+     "tireLumSpeed": 26.4,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.43
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 153.8,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.322,
+     "domK": 16,
+     "parkedAmp": 8.74,
+     "tireLumParked": 28.6,
+     "tireLumSpeed": 26.7,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.439
+    }
+   ]
+  },
+  "saleens7tt": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 196.5,
+     "dxR": 0.041,
+     "dyR": 0.198,
+     "retention": 0.017,
+     "domK": 3,
+     "parkedAmp": 4.37,
+     "tireLumParked": 12.3,
+     "tireLumSpeed": 20.6,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.442
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 197.2,
+     "dxR": -0.2,
+     "dyR": 0,
+     "retention": 0.128,
+     "domK": 3,
+     "parkedAmp": 4.59,
+     "tireLumParked": 14.8,
+     "tireLumSpeed": 15.6,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.448
+    }
+   ]
+  },
+  "saltreins": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 107.5,
+     "dxR": -0.199,
+     "dyR": -0.023,
+     "retention": 0.198,
+     "domK": 6,
+     "parkedAmp": 2.61,
+     "tireLumParked": 36.3,
+     "tireLumSpeed": 32.4,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.447
+    }
+   ]
+  },
+  "salvanoscbx": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 214.4,
+     "dxR": -0.114,
+     "dyR": 0.163,
+     "retention": 0.161,
+     "domK": 2,
+     "parkedAmp": 5.81,
+     "tireLumParked": 34.1,
+     "tireLumSpeed": 38.5,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.44
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 238.1,
+     "dxR": 0.059,
+     "dyR": 0.192,
+     "retention": 0.46,
+     "domK": 2,
+     "parkedAmp": 4.24,
+     "tireLumParked": 36.4,
+     "tireLumSpeed": 26.9,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.426
+    }
+   ]
+  },
+  "sf90": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 162.9,
+     "dxR": 0.182,
+     "dyR": -0.061,
+     "retention": 0.234,
+     "domK": 3,
+     "parkedAmp": 6.87,
+     "tireLumParked": 43.2,
+     "tireLumSpeed": 51.3,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.417
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 175.3,
+     "dxR": -0.196,
+     "dyR": -0.011,
+     "retention": 0.207,
+     "domK": 2,
+     "parkedAmp": 5.25,
+     "tireLumParked": 51.9,
+     "tireLumSpeed": 48.1,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.416
+    }
+   ]
+  },
+  "sho": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 160.2,
+     "dxR": -0.152,
+     "dyR": 0.131,
+     "retention": 0.388,
+     "domK": 16,
+     "parkedAmp": 3.19,
+     "tireLumParked": 23.8,
+     "tireLumSpeed": 15.7,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.414
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 161.4,
+     "dxR": 0.143,
+     "dyR": 0.106,
+     "retention": 0.156,
+     "domK": 14,
+     "parkedAmp": 3.26,
+     "tireLumParked": 24.1,
+     "tireLumSpeed": 21.2,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.425
+    }
+   ]
+  },
+  "skyline2027": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 176.5,
+     "dxR": 0.117,
+     "dyR": 0.16,
+     "retention": 0.119,
+     "domK": 2,
+     "parkedAmp": 5.97,
+     "tireLumParked": 42.8,
+     "tireLumSpeed": 32.8,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.423
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 170.6,
+     "dxR": -0.127,
+     "dyR": 0.156,
+     "retention": 0.117,
+     "domK": 3,
+     "parkedAmp": 3.7,
+     "tireLumParked": 42.9,
+     "tireLumSpeed": 34.6,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.416
+    }
+   ]
+  },
+  "sl65": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 178.3,
+     "dxR": 0.057,
+     "dyR": 0.192,
+     "retention": 0.566,
+     "domK": 2,
+     "parkedAmp": 12.51,
+     "tireLumParked": 75.3,
+     "tireLumSpeed": 23.3,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.424
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 174,
+     "dxR": -0.175,
+     "dyR": 0.1,
+     "retention": 0.241,
+     "domK": 2,
+     "parkedAmp": 9.57,
+     "tireLumParked": 44.4,
+     "tireLumSpeed": 25.9,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.431
+    }
+   ]
+  },
+  "snowkart": {
+   "wheels": [],
+   "note": "no fitted wheels"
+  },
+  "soarer": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 174.9,
+     "dxR": 0.116,
+     "dyR": 0.142,
+     "retention": 0.099,
+     "domK": 6,
+     "parkedAmp": 14.77,
+     "tireLumParked": 32.5,
+     "tireLumSpeed": 19.8,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.42
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 159.3,
+     "dxR": -0.014,
+     "dyR": 0.13,
+     "retention": 0.639,
+     "domK": 5,
+     "parkedAmp": 9.58,
+     "tireLumParked": 13.7,
+     "tireLumSpeed": 14.7,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.437
+    }
+   ]
+  },
+  "sonicneedle": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 297,
+     "dxR": 0.022,
+     "dyR": 0.194,
+     "retention": null,
+     "domK": 8,
+     "parkedAmp": 0.23,
+     "tireLumParked": 7.5,
+     "tireLumSpeed": 41.3,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.293
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 240.7,
+     "dxR": 0.122,
+     "dyR": 0.157,
+     "retention": null,
+     "domK": 13,
+     "parkedAmp": 0.49,
+     "tireLumParked": 28.5,
+     "tireLumSpeed": 23.6,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.397
+    },
+    {
+     "idx": 2,
+     "stage": 3,
+     "om": 297,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.137,
+     "domK": 4,
+     "parkedAmp": 0.64,
+     "tireLumParked": 21.2,
+     "tireLumSpeed": 39.9,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.293
+    },
+    {
+     "idx": 3,
+     "stage": 3,
+     "om": 239.4,
+     "dxR": -0.143,
+     "dyR": 0.125,
+     "retention": null,
+     "domK": 16,
+     "parkedAmp": 0.48,
+     "tireLumParked": 22.1,
+     "tireLumSpeed": 33,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.431
+    },
+    {
+     "idx": 4,
+     "stage": 3,
+     "om": 228.3,
+     "dxR": -0.068,
+     "dyR": 0.188,
+     "retention": null,
+     "domK": 4,
+     "parkedAmp": 0.43,
+     "tireLumParked": 25.5,
+     "tireLumSpeed": 22.9,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.364
+    },
+    {
+     "idx": 5,
+     "stage": 3,
+     "om": 228.3,
+     "dxR": -0.068,
+     "dyR": 0.188,
+     "retention": null,
+     "domK": 4,
+     "parkedAmp": 0.43,
+     "tireLumParked": 25.5,
+     "tireLumSpeed": 22.9,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.364
+    }
+   ]
+  },
+  "sonicpursuit": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 198.9,
+     "dxR": -0.062,
+     "dyR": 0.189,
+     "retention": 0.336,
+     "domK": 2,
+     "parkedAmp": 3.17,
+     "tireLumParked": 38.2,
+     "tireLumSpeed": 23.9,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.448
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 208.6,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.538,
+     "domK": 2,
+     "parkedAmp": 3.73,
+     "tireLumParked": 28,
+     "tireLumSpeed": 23.4,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.434
+    }
+   ]
+  },
+  "stackrig": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 104.5,
+     "dxR": -0.087,
+     "dyR": 0.183,
+     "retention": 0.636,
+     "domK": 16,
+     "parkedAmp": 4.99,
+     "tireLumParked": 57.9,
+     "tireLumSpeed": 46.1,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.447
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 82.8,
+     "dxR": -0.057,
+     "dyR": 0.191,
+     "retention": 0.802,
+     "domK": 16,
+     "parkedAmp": 3.72,
+     "tireLumParked": 35.1,
+     "tireLumSpeed": 15.1,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.414
+    },
+    {
+     "idx": 2,
+     "stage": 3,
+     "om": 81.1,
+     "dxR": 0.041,
+     "dyR": 0.195,
+     "retention": 0.163,
+     "domK": 2,
+     "parkedAmp": 5.1,
+     "tireLumParked": 22.7,
+     "tireLumSpeed": 33.8,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.423
+    }
+   ]
+  },
+  "stagea": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 183.8,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.495,
+     "domK": 6,
+     "parkedAmp": 5.4,
+     "tireLumParked": 21.1,
+     "tireLumSpeed": 25.9,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.435
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 179.1,
+     "dxR": 0.038,
+     "dyR": 0.196,
+     "retention": 0.152,
+     "domK": 10,
+     "parkedAmp": 4.33,
+     "tireLumParked": 56.1,
+     "tireLumSpeed": 19.3,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.436
+    }
+   ]
+  },
+  "stoolracer": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 269.7,
+     "dxR": -0.3,
+     "dyR": 0,
+     "retention": 0.471,
+     "domK": 2,
+     "parkedAmp": 9,
+     "tireLumParked": 50.7,
+     "tireLumSpeed": 36.5,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.442
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 493.2,
+     "dxR": -0.082,
+     "dyR": 0.289,
+     "retention": 0.636,
+     "domK": 2,
+     "parkedAmp": 8.65,
+     "tireLumParked": 31.7,
+     "tireLumSpeed": 33.5,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.429
+    }
+   ]
+  },
+  "stormarc": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 172.4,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.241,
+     "domK": 15,
+     "parkedAmp": 3.54,
+     "tireLumParked": 32.1,
+     "tireLumSpeed": 27.8,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.445
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 183.4,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.158,
+     "domK": 15,
+     "parkedAmp": 4.64,
+     "tireLumParked": 37.6,
+     "tireLumSpeed": 32,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.429
+    }
+   ]
+  },
+  "superkart": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 429.9,
+     "dxR": 0.183,
+     "dyR": 0.079,
+     "retention": 0.082,
+     "domK": 4,
+     "parkedAmp": 10.45,
+     "tireLumParked": 61.5,
+     "tireLumSpeed": 36.2,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.436
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 486.6,
+     "dxR": 0.013,
+     "dyR": -0.155,
+     "retention": 1.195,
+     "domK": 16,
+     "parkedAmp": 7.44,
+     "tireLumParked": 25.7,
+     "tireLumSpeed": 21.9,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.423
+    }
+   ]
+  },
+  "supra": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 177.3,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.334,
+     "domK": 10,
+     "parkedAmp": 9.46,
+     "tireLumParked": 16.5,
+     "tireLumSpeed": 13.1,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.444
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 173,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.328,
+     "domK": 10,
+     "parkedAmp": 8.91,
+     "tireLumParked": 20.9,
+     "tireLumSpeed": 18.2,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.416
+    }
+   ]
+  },
+  "turbos992": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 152.5,
+     "dxR": 0.113,
+     "dyR": 0.164,
+     "retention": 0.003,
+     "domK": 6,
+     "parkedAmp": 2.53,
+     "tireLumParked": 21.2,
+     "tireLumSpeed": 23.4,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.431
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 158.4,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.373,
+     "domK": 6,
+     "parkedAmp": 3.39,
+     "tireLumParked": 13,
+     "tireLumSpeed": 11.6,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.423
+    }
+   ]
+  },
+  "twinfang": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 224.7,
+     "dxR": -0.087,
+     "dyR": 0.18,
+     "retention": 0.136,
+     "domK": 3,
+     "parkedAmp": 5.39,
+     "tireLumParked": 36.8,
+     "tireLumSpeed": 32.3,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.435
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 271.9,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.621,
+     "domK": 5,
+     "parkedAmp": 2.4,
+     "tireLumParked": 18.1,
+     "tireLumSpeed": 18.6,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.436
+    }
+   ]
+  },
+  "vector": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 188.5,
+     "dxR": -0.065,
+     "dyR": 0.08,
+     "retention": 0.475,
+     "domK": 5,
+     "parkedAmp": 8.49,
+     "tireLumParked": 24.4,
+     "tireLumSpeed": 26.3,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.448
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 182.4,
+     "dxR": -0.04,
+     "dyR": 0.051,
+     "retention": 0.459,
+     "domK": 5,
+     "parkedAmp": 7.36,
+     "tireLumParked": 16.7,
+     "tireLumSpeed": 18.9,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.443
+    }
+   ]
+  },
+  "venomf5": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 170.1,
+     "dxR": -0.14,
+     "dyR": 0.143,
+     "retention": 0.387,
+     "domK": 2,
+     "parkedAmp": 9.88,
+     "tireLumParked": 83.6,
+     "tireLumSpeed": 56.6,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.432
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 162.1,
+     "dxR": -0.195,
+     "dyR": 0.038,
+     "retention": 0.629,
+     "domK": 3,
+     "parkedAmp": 3.64,
+     "tireLumParked": 73,
+     "tireLumSpeed": 38.8,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.439
+    }
+   ]
+  },
+  "voltkart": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 472.2,
+     "dxR": -0.051,
+     "dyR": -0.142,
+     "retention": 0.912,
+     "domK": 8,
+     "parkedAmp": 6.26,
+     "tireLumParked": 28.7,
+     "tireLumSpeed": 25.3,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.42
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 514.1,
+     "dxR": 0.097,
+     "dyR": 0.177,
+     "retention": 0.883,
+     "domK": 16,
+     "parkedAmp": 9.18,
+     "tireLumParked": 78.9,
+     "tireLumSpeed": 46,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.415
+    }
+   ]
+  },
+  "wagoneer": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 130.3,
+     "dxR": -0.037,
+     "dyR": 0.197,
+     "retention": 0.598,
+     "domK": 15,
+     "parkedAmp": 6.1,
+     "tireLumParked": 28.2,
+     "tireLumSpeed": 21.8,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.436
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 136.1,
+     "dxR": 0.085,
+     "dyR": 0.183,
+     "retention": 0.37,
+     "domK": 15,
+     "parkedAmp": 7.43,
+     "tireLumParked": 31.1,
+     "tireLumSpeed": 20.6,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.435
+    }
+   ]
+  },
+  "wavefang": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 2,
+     "om": 42.8,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 1.085,
+     "domK": 3,
+     "parkedAmp": 6.19,
+     "tireLumParked": 59.6,
+     "tireLumSpeed": 59.7,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.44
+    },
+    {
+     "idx": 1,
+     "stage": 2,
+     "om": 53.1,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 1.277,
+     "domK": 2,
+     "parkedAmp": 8.04,
+     "tireLumParked": 72.3,
+     "tireLumSpeed": 68.1,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.439
+    }
+   ]
+  },
+  "xj220": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 194.4,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.313,
+     "domK": 9,
+     "parkedAmp": 11.81,
+     "tireLumParked": 46.5,
+     "tireLumSpeed": 39.9,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.432
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 162.7,
+     "dxR": -0.051,
+     "dyR": 0.051,
+     "retention": 0.366,
+     "domK": 6,
+     "parkedAmp": 11.27,
+     "tireLumParked": 15,
+     "tireLumSpeed": 14.8,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.416
+    }
+   ]
+  },
+  "z32": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 201.9,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.386,
+     "domK": 5,
+     "parkedAmp": 16.86,
+     "tireLumParked": 30.7,
+     "tireLumSpeed": 30.7,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.416
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 195,
+     "dxR": -0.065,
+     "dyR": 0.129,
+     "retention": 0.217,
+     "domK": 6,
+     "parkedAmp": 11.72,
+     "tireLumParked": 48.4,
+     "tireLumSpeed": 21.9,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.446
+    }
+   ]
+  },
+  "zr1": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 166.5,
+     "dxR": 0.156,
+     "dyR": 0.107,
+     "retention": 3.087,
+     "domK": 4,
+     "parkedAmp": 1.12,
+     "tireLumParked": 38.9,
+     "tireLumSpeed": 38.4,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.42
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 155.5,
+     "dxR": 0.107,
+     "dyR": 0.157,
+     "retention": 1.539,
+     "domK": 16,
+     "parkedAmp": 1.53,
+     "tireLumParked": 53.4,
+     "tireLumSpeed": 36.1,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.432
+    }
+   ]
+  },
+  "zr1xv4e": {
+   "wheels": [
+    {
+     "idx": 0,
+     "stage": 3,
+     "om": 172.9,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.441,
+     "domK": 5,
+     "parkedAmp": 9.04,
+     "tireLumParked": 46.3,
+     "tireLumSpeed": 33.1,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.438
+    },
+    {
+     "idx": 1,
+     "stage": 3,
+     "om": 190.1,
+     "dxR": 0,
+     "dyR": 0,
+     "retention": 0.408,
+     "domK": 5,
+     "parkedAmp": 11.43,
+     "tireLumParked": 44.4,
+     "tireLumSpeed": 37.3,
+     "alphaParked": 1,
+     "alphaSpeed": 1,
+     "fitMedR": 1.423
+    }
+   ]
+  }
+ },
+ "errors": []
+}

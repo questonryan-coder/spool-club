@@ -1,0 +1,1682 @@
+{
+ "ackattack": [
+  {
+   "idx": 0,
+   "n": 79,
+   "botDx": 3.7,
+   "botDy": -117.7,
+   "botR": 290.4,
+   "botRmsR": 0.036
+  }
+ ],
+ "alpina": [
+  {
+   "idx": 0,
+   "n": 92,
+   "botDx": -9.9,
+   "botDy": -21.8,
+   "botR": 224.4,
+   "botRmsR": 0.011
+  },
+  {
+   "idx": 1,
+   "n": 90,
+   "botDx": 0.3,
+   "botDy": -15.2,
+   "botR": 217.1,
+   "botRmsR": 0.006
+  }
+ ],
+ "amggt": [
+  {
+   "idx": 0,
+   "n": 91,
+   "botDx": 6.2,
+   "botDy": 3.5,
+   "botR": 263.6,
+   "botRmsR": 0.009
+  },
+  {
+   "idx": 1,
+   "n": 64,
+   "botDx": -32.1,
+   "botDy": -88.9,
+   "botR": 306.9,
+   "botRmsR": 0.012
+  }
+ ],
+ "apexformula": [
+  {
+   "idx": 0,
+   "n": 85,
+   "botDx": 9.7,
+   "botDy": -44.5,
+   "botR": 253.2,
+   "botRmsR": 0.02
+  },
+  {
+   "idx": 1,
+   "n": 88,
+   "botDx": -5.9,
+   "botDy": -23.4,
+   "botR": 242.5,
+   "botRmsR": 0.03
+  }
+ ],
+ "bandit1216": [
+  {
+   "idx": 0,
+   "n": 33,
+   "botDx": 12.5,
+   "botDy": 35.5,
+   "botR": 169.8,
+   "botRmsR": 0.002
+  },
+  {
+   "idx": 1,
+   "n": 92,
+   "botDx": 2.8,
+   "botDy": -9.7,
+   "botR": 176.0,
+   "botRmsR": 0.007
+  }
+ ],
+ "bentley": [
+  {
+   "idx": 0,
+   "n": 66,
+   "botDx": 59.7,
+   "botDy": -31.9,
+   "botR": 263.6,
+   "botRmsR": 0.008
+  },
+  {
+   "idx": 1,
+   "n": 91,
+   "botDx": 20.9,
+   "botDy": -13.0,
+   "botR": 253.4,
+   "botRmsR": 0.007
+  }
+ ],
+ "biturbo": [
+  {
+   "idx": 0,
+   "n": 26,
+   "botDx": 48.9,
+   "botDy": -26.0,
+   "botR": 170.0,
+   "botRmsR": 0.003
+  },
+  {
+   "idx": 1,
+   "n": 93,
+   "botDx": -3.2,
+   "botDy": -34.6,
+   "botR": 206.6,
+   "botRmsR": 0.012
+  }
+ ],
+ "blendzall": [
+  {
+   "idx": 0,
+   "n": 5
+  },
+  {
+   "idx": 1,
+   "n": 84,
+   "botDx": 1.5,
+   "botDy": 16.2,
+   "botR": 90.1,
+   "botRmsR": 0.007
+  }
+ ],
+ "callaway": [
+  {
+   "idx": 0,
+   "n": 94,
+   "botDx": 7.5,
+   "botDy": -14.3,
+   "botR": 241.4,
+   "botRmsR": 0.012
+  },
+  {
+   "idx": 1,
+   "n": 95,
+   "botDx": 3.7,
+   "botDy": -59.3,
+   "botR": 253.4,
+   "botRmsR": 0.01
+  }
+ ],
+ "carbonwraith": [
+  {
+   "idx": 0,
+   "n": 75,
+   "botDx": -0.8,
+   "botDy": -19.3,
+   "botR": 268.9,
+   "botRmsR": 0.019
+  },
+  {
+   "idx": 1,
+   "n": 84,
+   "botDx": -0.1,
+   "botDy": -33.1,
+   "botR": 234.9,
+   "botRmsR": 0.022
+  }
+ ],
+ "chromerig": [
+  {
+   "idx": 0,
+   "n": 13
+  },
+  {
+   "idx": 1,
+   "n": 16
+  },
+  {
+   "idx": 2,
+   "n": 44,
+   "botDx": -75.7,
+   "botDy": 112.1,
+   "botR": 63.6,
+   "botRmsR": 0.045
+  }
+ ],
+ "cosmo": [
+  {
+   "idx": 0,
+   "n": 95,
+   "botDx": 6.2,
+   "botDy": -36.8,
+   "botR": 238.0,
+   "botRmsR": 0.026
+  },
+  {
+   "idx": 1,
+   "n": 95,
+   "botDx": -6.8,
+   "botDy": -63.5,
+   "botR": 244.2,
+   "botRmsR": 0.017
+  }
+ ],
+ "crimsoncapsule": [
+  {
+   "idx": 0,
+   "n": 95,
+   "botDx": 3.2,
+   "botDy": -30.2,
+   "botR": 184.5,
+   "botRmsR": 0.005
+  },
+  {
+   "idx": 1,
+   "n": 92,
+   "botDx": -4.6,
+   "botDy": -7.3,
+   "botR": 164.4,
+   "botRmsR": 0.005
+  }
+ ],
+ "crushking": [
+  {
+   "idx": 0,
+   "n": 31,
+   "botDx": 54.3,
+   "botDy": 61.1,
+   "botR": 145.0,
+   "botRmsR": 0.009
+  },
+  {
+   "idx": 1,
+   "n": 31,
+   "botDx": -67.3,
+   "botDy": 36.5,
+   "botR": 162.8,
+   "botRmsR": 0.002
+  }
+ ],
+ "crxdrag": [
+  {
+   "idx": 0,
+   "n": 16
+  },
+  {
+   "idx": 1,
+   "n": 95,
+   "botDx": -9.4,
+   "botDy": -48.4,
+   "botR": 232.5,
+   "botRmsR": 0.006
+  }
+ ],
+ "ct6v": [
+  {
+   "idx": 0,
+   "n": 95,
+   "botDx": -1.6,
+   "botDy": -62.8,
+   "botR": 247.7,
+   "botRmsR": 0.012
+  },
+  {
+   "idx": 1,
+   "n": 93,
+   "botDx": 19.1,
+   "botDy": 4.1,
+   "botR": 222.3,
+   "botRmsR": 0.011
+  }
+ ],
+ "dawnscanner": [
+  {
+   "idx": 0,
+   "n": 94,
+   "botDx": -9.2,
+   "botDy": -18.5,
+   "botR": 216.7,
+   "botRmsR": 0.027
+  },
+  {
+   "idx": 1,
+   "n": 93,
+   "botDx": -2.0,
+   "botDy": -76.2,
+   "botR": 298.0,
+   "botRmsR": 0.033
+  }
+ ],
+ "dbs": [
+  {
+   "idx": 0,
+   "n": 95,
+   "botDx": 12.1,
+   "botDy": -36.8,
+   "botR": 269.4,
+   "botRmsR": 0.011
+  },
+  {
+   "idx": 1,
+   "n": 93,
+   "botDx": -6.0,
+   "botDy": -24.4,
+   "botR": 252.4,
+   "botRmsR": 0.007
+  }
+ ],
+ "dunereins": [
+  {
+   "idx": 0,
+   "n": 95,
+   "botDx": 31.9,
+   "botDy": -30.2,
+   "botR": 341.6,
+   "botRmsR": 0.026
+  }
+ ],
+ "f40": [
+  {
+   "idx": 0,
+   "n": 95,
+   "botDx": -0.7,
+   "botDy": -22.8,
+   "botR": 256.5,
+   "botRmsR": 0.012
+  },
+  {
+   "idx": 1,
+   "n": 92,
+   "botDx": -15.9,
+   "botDy": -16.2,
+   "botR": 239.6,
+   "botRmsR": 0.015
+  }
+ ],
+ "f488": [
+  {
+   "idx": 0,
+   "n": 30,
+   "botDx": -2.0,
+   "botDy": 2.0,
+   "botR": 184.7,
+   "botRmsR": 0.003
+  },
+  {
+   "idx": 1,
+   "n": 90,
+   "botDx": 4.0,
+   "botDy": 2.3,
+   "botR": 189.3,
+   "botRmsR": 0.01
+  }
+ ],
+ "f8": [
+  {
+   "idx": 0,
+   "n": 94,
+   "botDx": -3.9,
+   "botDy": 35.4,
+   "botR": 189.7,
+   "botRmsR": 0.003
+  },
+  {
+   "idx": 1,
+   "n": 87,
+   "botDx": -14.8,
+   "botDy": 34.3,
+   "botR": 186.9,
+   "botRmsR": 0.003
+  }
+ ],
+ "fordgt": [
+  {
+   "idx": 0,
+   "n": 92,
+   "botDx": 9.5,
+   "botDy": -85.9,
+   "botR": 268.2,
+   "botRmsR": 0.007
+  },
+  {
+   "idx": 1,
+   "n": 93,
+   "botDx": 6.8,
+   "botDy": -56.7,
+   "botR": 265.4,
+   "botRmsR": 0.012
+  }
+ ],
+ "giulia": [
+  {
+   "idx": 0,
+   "n": 95,
+   "botDx": 11.1,
+   "botDy": -55.4,
+   "botR": 254.8,
+   "botRmsR": 0.014
+  },
+  {
+   "idx": 1,
+   "n": 74,
+   "botDx": 2.6,
+   "botDy": -55.9,
+   "botR": 265.7,
+   "botRmsR": 0.009
+  }
+ ],
+ "gto288": [
+  {
+   "idx": 0,
+   "n": 0
+  },
+  {
+   "idx": 1,
+   "n": 68,
+   "botDx": 13.0,
+   "botDy": 2.2,
+   "botR": 211.2,
+   "botRmsR": 0.009
+  }
+ ],
+ "gto3000": [
+  {
+   "idx": 0,
+   "n": 95,
+   "botDx": 3.1,
+   "botDy": -47.6,
+   "botR": 256.9,
+   "botRmsR": 0.026
+  },
+  {
+   "idx": 1,
+   "n": 95,
+   "botDx": 2.2,
+   "botDy": -30.9,
+   "botR": 242.9,
+   "botRmsR": 0.023
+  }
+ ],
+ "hassserafini": [
+  {
+   "idx": 0,
+   "n": 95,
+   "botDx": 0.9,
+   "botDy": -47.6,
+   "botR": 204.4,
+   "botRmsR": 0.008
+  },
+  {
+   "idx": 1,
+   "n": 90,
+   "botDx": -1.5,
+   "botDy": -0.5,
+   "botR": 163.3,
+   "botRmsR": 0.007
+  }
+ ],
+ "hazardcrx": [
+  {
+   "idx": 0,
+   "n": 10
+  },
+  {
+   "idx": 1,
+   "n": 92,
+   "botDx": 2.3,
+   "botDy": -21.8,
+   "botR": 243.1,
+   "botRmsR": 0.01
+  }
+ ],
+ "indyapex": [
+  {
+   "idx": 0,
+   "n": 87,
+   "botDx": 7.0,
+   "botDy": -24.9,
+   "botR": 239.9,
+   "botRmsR": 0.018
+  },
+  {
+   "idx": 1,
+   "n": 87,
+   "botDx": -5.6,
+   "botDy": -28.6,
+   "botR": 236.6,
+   "botRmsR": 0.023
+  }
+ ],
+ "jesko": [
+  {
+   "idx": 0,
+   "n": 65,
+   "botDx": 6.3,
+   "botDy": -27.0,
+   "botR": 257.5,
+   "botRmsR": 0.007
+  },
+  {
+   "idx": 1,
+   "n": 54,
+   "botDx": 41.6,
+   "botDy": -28.4,
+   "botR": 244.4,
+   "botRmsR": 0.005
+  }
+ ],
+ "jeskov4e": [
+  {
+   "idx": 0,
+   "n": 93,
+   "botDx": 4.6,
+   "botDy": -42.8,
+   "botR": 242.2,
+   "botRmsR": 0.016
+  },
+  {
+   "idx": 1,
+   "n": 94,
+   "botDx": 12.3,
+   "botDy": -37.4,
+   "botR": 213.1,
+   "botRmsR": 0.009
+  }
+ ],
+ "jetkart": [
+  {
+   "idx": 0,
+   "n": 56,
+   "botDx": -14.2,
+   "botDy": -10.9,
+   "botR": 141.0,
+   "botRmsR": 0.005
+  },
+  {
+   "idx": 1,
+   "n": 95,
+   "botDx": -8.4,
+   "botDy": -18.7,
+   "botR": 100.9,
+   "botRmsR": 0.005
+  }
+ ],
+ "legacyb4": [
+  {
+   "idx": 0,
+   "n": 95,
+   "botDx": 8.7,
+   "botDy": -56.3,
+   "botR": 239.9,
+   "botRmsR": 0.021
+  },
+  {
+   "idx": 1,
+   "n": 93,
+   "botDx": -19.4,
+   "botDy": -26.6,
+   "botR": 215.1,
+   "botRmsR": 0.008
+  }
+ ],
+ "lumentrail": [
+  {
+   "idx": 0,
+   "n": 94,
+   "botDx": 12.8,
+   "botDy": -12.9,
+   "botR": 197.1,
+   "botRmsR": 0.004
+  },
+  {
+   "idx": 1,
+   "n": 95,
+   "botDx": -2.2,
+   "botDy": -7.9,
+   "botR": 184.6,
+   "botRmsR": 0.003
+  }
+ ],
+ "m4": [
+  {
+   "idx": 0,
+   "n": 95,
+   "botDx": 8.5,
+   "botDy": -60.1,
+   "botR": 261.4,
+   "botRmsR": 0.028
+  },
+  {
+   "idx": 1,
+   "n": 95,
+   "botDx": 19.1,
+   "botDy": -29.7,
+   "botR": 243.4,
+   "botRmsR": 0.02
+  }
+ ],
+ "m5g90": [
+  {
+   "idx": 0,
+   "n": 78,
+   "botDx": 5.2,
+   "botDy": -34.0,
+   "botR": 216.5,
+   "botRmsR": 0.052
+  },
+  {
+   "idx": 1,
+   "n": 76,
+   "botDx": -19.0,
+   "botDy": -61.0,
+   "botR": 239.0,
+   "botRmsR": 0.043
+  }
+ ],
+ "m720": [
+  {
+   "idx": 0,
+   "n": 68,
+   "botDx": -5.0,
+   "botDy": -286.7,
+   "botR": 498.1,
+   "botRmsR": 0.032
+  },
+  {
+   "idx": 1,
+   "n": 71,
+   "botDx": -4.1,
+   "botDy": -170.7,
+   "botR": 372.6,
+   "botRmsR": 0.039
+  }
+ ],
+ "machneedle": [
+  {
+   "idx": 0,
+   "n": 45,
+   "botDx": 22.0,
+   "botDy": -6.1,
+   "botR": 63.9,
+   "botRmsR": 0.027
+  },
+  {
+   "idx": 1,
+   "n": 56,
+   "botDx": 2.9,
+   "botDy": 15.9,
+   "botR": 47.1,
+   "botRmsR": 0.013
+  },
+  {
+   "idx": 2,
+   "n": 93,
+   "botDx": -0.0,
+   "botDy": -4.0,
+   "botR": 45.8,
+   "botRmsR": 0.009
+  },
+  {
+   "idx": 3,
+   "n": 40,
+   "botDx": -33.7,
+   "botDy": 45.8,
+   "botR": 18.4,
+   "botRmsR": 0.077
+  },
+  {
+   "idx": 4,
+   "n": 29,
+   "botDx": -16.9,
+   "botDy": 12.7,
+   "botR": 34.5,
+   "botRmsR": 0.011
+  },
+  {
+   "idx": 5,
+   "n": 26,
+   "botDx": -13.4,
+   "botDy": 20.9,
+   "botR": 28.7,
+   "botRmsR": 0.009
+  }
+ ],
+ "mc20": [
+  {
+   "idx": 0,
+   "n": 90,
+   "botDx": -7.8,
+   "botDy": -23.0,
+   "botR": 271.6,
+   "botRmsR": 0.007
+  },
+  {
+   "idx": 1,
+   "n": 94,
+   "botDx": -2.2,
+   "botDy": -43.2,
+   "botR": 260.1,
+   "botRmsR": 0.008
+  }
+ ],
+ "mowmonster": [
+  {
+   "idx": 0,
+   "n": 90,
+   "botDx": 5.8,
+   "botDy": -15.5,
+   "botR": 188.4,
+   "botRmsR": 0.016
+  },
+  {
+   "idx": 1,
+   "n": 93,
+   "botDx": -0.1,
+   "botDy": 7.0,
+   "botR": 76.3,
+   "botRmsR": 0.015
+  }
+ ],
+ "mudking": [
+  {
+   "idx": 0,
+   "n": 37,
+   "botDx": 3.8,
+   "botDy": 11.9,
+   "botR": 195.5,
+   "botRmsR": 0.011
+  },
+  {
+   "idx": 1,
+   "n": 18
+  }
+ ],
+ "nightforge": [
+  {
+   "idx": 0,
+   "n": 55,
+   "botDx": -86.3,
+   "botDy": 193.5,
+   "botR": 76.4,
+   "botRmsR": 0.194
+  },
+  {
+   "idx": 1,
+   "n": 82,
+   "botDx": -4.9,
+   "botDy": -103.5,
+   "botR": 284.3,
+   "botRmsR": 0.018
+  }
+ ],
+ "nightscanner": [
+  {
+   "idx": 0,
+   "n": 85,
+   "botDx": -37.2,
+   "botDy": 25.5,
+   "botR": 205.9,
+   "botRmsR": 0.016
+  },
+  {
+   "idx": 1,
+   "n": 95,
+   "botDx": 7.2,
+   "botDy": -48.1,
+   "botR": 245.1,
+   "botRmsR": 0.03
+  }
+ ],
+ "nissanz": [
+  {
+   "idx": 0,
+   "n": 94,
+   "botDx": 12.5,
+   "botDy": -73.5,
+   "botR": 274.5,
+   "botRmsR": 0.015
+  },
+  {
+   "idx": 1,
+   "n": 95,
+   "botDx": -5.5,
+   "botDy": -47.8,
+   "botR": 256.5,
+   "botRmsR": 0.02
+  }
+ ],
+ "nitromonster": [
+  {
+   "idx": 0,
+   "n": 94,
+   "botDx": -0.4,
+   "botDy": -90.8,
+   "botR": 333.9,
+   "botRmsR": 0.025
+  },
+  {
+   "idx": 1,
+   "n": 84,
+   "botDx": -3.8,
+   "botDy": -17.3,
+   "botR": 108.7,
+   "botRmsR": 0.02
+  },
+  {
+   "idx": 2,
+   "n": 61,
+   "botDx": 18.6,
+   "botDy": -52.1,
+   "botR": 142.0,
+   "botRmsR": 0.027
+  }
+ ],
+ "nitroqueen": [
+  {
+   "idx": 0,
+   "n": 95,
+   "botDx": 22.7,
+   "botDy": -44.1,
+   "botR": 235.4,
+   "botRmsR": 0.012
+  },
+  {
+   "idx": 1,
+   "n": 95,
+   "botDx": -2.5,
+   "botDy": -2.0,
+   "botR": 101.6,
+   "botRmsR": 0.004
+  },
+  {
+   "idx": 2,
+   "n": 39,
+   "botDx": 7.2,
+   "botDy": 8.7,
+   "botR": 91.6,
+   "botRmsR": 0.103
+  }
+ ],
+ "p1": [
+  {
+   "idx": 0,
+   "n": 71,
+   "botDx": 45.0,
+   "botDy": -120.7,
+   "botR": 336.0,
+   "botRmsR": 0.013
+  },
+  {
+   "idx": 1,
+   "n": 93,
+   "botDx": 0.5,
+   "botDy": -47.1,
+   "botR": 247.3,
+   "botRmsR": 0.012
+  }
+ ],
+ "p959": [
+  {
+   "idx": 0,
+   "n": 95,
+   "botDx": 21.7,
+   "botDy": 0.5,
+   "botR": 246.3,
+   "botRmsR": 0.011
+  },
+  {
+   "idx": 1,
+   "n": 94,
+   "botDx": 2.8,
+   "botDy": -33.8,
+   "botR": 240.1,
+   "botRmsR": 0.007
+  }
+ ],
+ "p993": [
+  {
+   "idx": 0,
+   "n": 93,
+   "botDx": 9.3,
+   "botDy": -56.1,
+   "botR": 255.9,
+   "botRmsR": 0.007
+  },
+  {
+   "idx": 1,
+   "n": 95,
+   "botDx": -2.9,
+   "botDy": -21.4,
+   "botR": 232.9,
+   "botRmsR": 0.009
+  }
+ ],
+ "p996": [
+  {
+   "idx": 0,
+   "n": 95,
+   "botDx": 17.1,
+   "botDy": -63.8,
+   "botR": 253.8,
+   "botRmsR": 0.012
+  },
+  {
+   "idx": 1,
+   "n": 55,
+   "botDx": -44.0,
+   "botDy": -84.1,
+   "botR": 263.3,
+   "botRmsR": 0.006
+  }
+ ],
+ "p997": [
+  {
+   "idx": 0,
+   "n": 92,
+   "botDx": 15.3,
+   "botDy": -54.1,
+   "botR": 262.3,
+   "botRmsR": 0.007
+  },
+  {
+   "idx": 1,
+   "n": 92,
+   "botDx": -14.3,
+   "botDy": -31.8,
+   "botR": 245.2,
+   "botRmsR": 0.009
+  }
+ ],
+ "phantom": [
+  {
+   "idx": 0,
+   "n": 65,
+   "botDx": -6.7,
+   "botDy": -703.2,
+   "botR": 871.1,
+   "botRmsR": 0.012
+  },
+  {
+   "idx": 1,
+   "n": 63,
+   "botDx": 18.1,
+   "botDy": -107.8,
+   "botR": 285.3,
+   "botRmsR": 0.025
+  }
+ ],
+ "podroller": [
+  {
+   "idx": 0,
+   "n": 29,
+   "botDx": -6.4,
+   "botDy": 33.2,
+   "botR": 188.1,
+   "botRmsR": 0.003
+  },
+  {
+   "idx": 1,
+   "n": 39,
+   "botDx": 1.4,
+   "botDy": 23.8,
+   "botR": 188.6,
+   "botRmsR": 0.004
+  }
+ ],
+ "r32": [
+  {
+   "idx": 0,
+   "n": 90,
+   "botDx": 8.6,
+   "botDy": -75.7,
+   "botR": 270.6,
+   "botRmsR": 0.029
+  },
+  {
+   "idx": 1,
+   "n": 95,
+   "botDx": -3.3,
+   "botDy": -67.7,
+   "botR": 257.0,
+   "botRmsR": 0.029
+  }
+ ],
+ "r33": [
+  {
+   "idx": 0,
+   "n": 95,
+   "botDx": 1.3,
+   "botDy": -40.3,
+   "botR": 262.2,
+   "botRmsR": 0.052
+  },
+  {
+   "idx": 1,
+   "n": 95,
+   "botDx": -17.3,
+   "botDy": -31.6,
+   "botR": 247.1,
+   "botRmsR": 0.046
+  }
+ ],
+ "r34": [
+  {
+   "idx": 0,
+   "n": 55,
+   "botDx": 61.8,
+   "botDy": -30.7,
+   "botR": 249.7,
+   "botRmsR": 0.006
+  },
+  {
+   "idx": 1,
+   "n": 92,
+   "botDx": -12.0,
+   "botDy": -23.6,
+   "botR": 217.3,
+   "botRmsR": 0.007
+  }
+ ],
+ "r35": [
+  {
+   "idx": 0,
+   "n": 74,
+   "botDx": 13.2,
+   "botDy": -55.8,
+   "botR": 256.7,
+   "botRmsR": 0.005
+  },
+  {
+   "idx": 1,
+   "n": 91,
+   "botDx": -22.1,
+   "botDy": -60.2,
+   "botR": 280.5,
+   "botRmsR": 0.02
+  }
+ ],
+ "railneedle": [
+  {
+   "idx": 0,
+   "n": 58,
+   "botDx": 6.0,
+   "botDy": -0.0,
+   "botR": 68.7,
+   "botRmsR": 0.008
+  },
+  {
+   "idx": 1,
+   "n": 92,
+   "botDx": -2.0,
+   "botDy": 5.1,
+   "botR": 64.3,
+   "botRmsR": 0.006
+  },
+  {
+   "idx": 2,
+   "n": 90,
+   "botDx": 3.6,
+   "botDy": -1.1,
+   "botR": 66.0,
+   "botRmsR": 0.008
+  },
+  {
+   "idx": 3,
+   "n": 92,
+   "botDx": -0.3,
+   "botDy": -1.2,
+   "botR": 62.6,
+   "botRmsR": 0.008
+  },
+  {
+   "idx": 4,
+   "n": 95,
+   "botDx": -0.9,
+   "botDy": -0.4,
+   "botR": 62.5,
+   "botRmsR": 0.008
+  },
+  {
+   "idx": 5,
+   "n": 89,
+   "botDx": -0.3,
+   "botDy": 3.4,
+   "botR": 66.4,
+   "botRmsR": 0.009
+  }
+ ],
+ "raptor": [
+  {
+   "idx": 0,
+   "n": 92,
+   "botDx": 8.9,
+   "botDy": 2.4,
+   "botR": 256.6,
+   "botRmsR": 0.018
+  },
+  {
+   "idx": 1,
+   "n": 23,
+   "botDx": -6.2,
+   "botDy": 109.4,
+   "botR": 231.0,
+   "botRmsR": 0.003
+  }
+ ],
+ "roadster2": [
+  {
+   "idx": 0,
+   "n": 50,
+   "botDx": -29.4,
+   "botDy": -207.7,
+   "botR": 425.0,
+   "botRmsR": 0.026
+  },
+  {
+   "idx": 1,
+   "n": 52,
+   "botDx": -24.8,
+   "botDy": -180.2,
+   "botR": 386.0,
+   "botRmsR": 0.018
+  }
+ ],
+ "rs6": [
+  {
+   "idx": 0,
+   "n": 82,
+   "botDx": 4.8,
+   "botDy": -183.4,
+   "botR": 356.8,
+   "botRmsR": 0.043
+  },
+  {
+   "idx": 1,
+   "n": 95,
+   "botDx": -5.4,
+   "botDy": -137.1,
+   "botR": 315.3,
+   "botRmsR": 0.04
+  }
+ ],
+ "rx7": [
+  {
+   "idx": 0,
+   "n": 82,
+   "botDx": 3.0,
+   "botDy": 38.5,
+   "botR": 157.4,
+   "botRmsR": 0.05
+  },
+  {
+   "idx": 1,
+   "n": 79,
+   "botDx": 0.4,
+   "botDy": 24.1,
+   "botR": 168.8,
+   "botRmsR": 0.053
+  }
+ ],
+ "s8": [
+  {
+   "idx": 0,
+   "n": 93,
+   "botDx": -21.9,
+   "botDy": -42.5,
+   "botR": 251.1,
+   "botRmsR": 0.011
+  },
+  {
+   "idx": 1,
+   "n": 95,
+   "botDx": -4.6,
+   "botDy": -40.2,
+   "botR": 233.6,
+   "botRmsR": 0.009
+  }
+ ],
+ "saleens7tt": [
+  {
+   "idx": 0,
+   "n": 57,
+   "botDx": 0.0,
+   "botDy": -46.7,
+   "botR": 236.0,
+   "botRmsR": 0.055
+  },
+  {
+   "idx": 1,
+   "n": 77,
+   "botDx": -4.4,
+   "botDy": -73.1,
+   "botR": 248.0,
+   "botRmsR": 0.039
+  }
+ ],
+ "saltreins": [
+  {
+   "idx": 0,
+   "n": 95,
+   "botDx": -9.1,
+   "botDy": -53.6,
+   "botR": 281.0,
+   "botRmsR": 0.03
+  }
+ ],
+ "salvanoscbx": [
+  {
+   "idx": 0,
+   "n": 94,
+   "botDx": 9.1,
+   "botDy": -12.3,
+   "botR": 187.1,
+   "botRmsR": 0.009
+  },
+  {
+   "idx": 1,
+   "n": 90,
+   "botDx": 3.3,
+   "botDy": 25.9,
+   "botR": 151.5,
+   "botRmsR": 0.006
+  }
+ ],
+ "sf90": [
+  {
+   "idx": 0,
+   "n": 89,
+   "botDx": -1.9,
+   "botDy": -0.9,
+   "botR": 185.9,
+   "botRmsR": 0.002
+  },
+  {
+   "idx": 1,
+   "n": 95,
+   "botDx": 6.2,
+   "botDy": -4.2,
+   "botR": 183.1,
+   "botRmsR": 0.003
+  }
+ ],
+ "sho": [
+  {
+   "idx": 0,
+   "n": 95,
+   "botDx": -23.0,
+   "botDy": -61.0,
+   "botR": 273.9,
+   "botRmsR": 0.033
+  },
+  {
+   "idx": 1,
+   "n": 95,
+   "botDx": 24.7,
+   "botDy": -45.0,
+   "botR": 257.4,
+   "botRmsR": 0.029
+  }
+ ],
+ "skyline2027": [
+  {
+   "idx": 0,
+   "n": 56,
+   "botDx": -6.0,
+   "botDy": -19.6,
+   "botR": 251.4,
+   "botRmsR": 0.036
+  },
+  {
+   "idx": 1,
+   "n": 60,
+   "botDx": -12.4,
+   "botDy": 13.2,
+   "botR": 217.8,
+   "botRmsR": 0.035
+  }
+ ],
+ "sl65": [
+  {
+   "idx": 0,
+   "n": 37,
+   "botDx": -30.2,
+   "botDy": 97.2,
+   "botR": 148.7,
+   "botRmsR": 0.029
+  },
+  {
+   "idx": 1,
+   "n": 60,
+   "botDx": 7.3,
+   "botDy": 95.9,
+   "botR": 151.3,
+   "botRmsR": 0.041
+  }
+ ],
+ "soarer": [
+  {
+   "idx": 0,
+   "n": 77,
+   "botDx": 9.4,
+   "botDy": 8.3,
+   "botR": 194.6,
+   "botRmsR": 0.052
+  },
+  {
+   "idx": 1,
+   "n": 95,
+   "botDx": -5.7,
+   "botDy": -81.4,
+   "botR": 284.3,
+   "botRmsR": 0.039
+  }
+ ],
+ "sonicneedle": [
+  {
+   "idx": 0,
+   "n": 12
+  },
+  {
+   "idx": 1,
+   "n": 47,
+   "botDx": 9.6,
+   "botDy": 6.5,
+   "botR": 38.4,
+   "botRmsR": 0.027
+  },
+  {
+   "idx": 2,
+   "n": 74,
+   "botDx": -1.0,
+   "botDy": 3.7,
+   "botR": 32.8,
+   "botRmsR": 0.046
+  },
+  {
+   "idx": 3,
+   "n": 65,
+   "botDx": -1.8,
+   "botDy": 16.1,
+   "botR": 31.8,
+   "botRmsR": 0.043
+  },
+  {
+   "idx": 4,
+   "n": 95,
+   "botDx": 0.6,
+   "botDy": -15.9,
+   "botR": 58.0,
+   "botRmsR": 0.048
+  },
+  {
+   "idx": 5,
+   "n": 95,
+   "botDx": 0.6,
+   "botDy": -15.9,
+   "botR": 58.0,
+   "botRmsR": 0.048
+  }
+ ],
+ "sonicpursuit": [
+  {
+   "idx": 0,
+   "n": 42,
+   "botDx": 0.2,
+   "botDy": 31.7,
+   "botR": 202.4,
+   "botRmsR": 0.002
+  },
+  {
+   "idx": 1,
+   "n": 94,
+   "botDx": -1.1,
+   "botDy": -2.8,
+   "botR": 190.0,
+   "botRmsR": 0.005
+  }
+ ],
+ "stackrig": [
+  {
+   "idx": 0,
+   "n": 46,
+   "botDx": -3.4,
+   "botDy": 4.5,
+   "botR": 184.3,
+   "botRmsR": 0.009
+  },
+  {
+   "idx": 1,
+   "n": 95,
+   "botDx": -2.2,
+   "botDy": 13.7,
+   "botR": 208.0,
+   "botRmsR": 0.028
+  },
+  {
+   "idx": 2,
+   "n": 90,
+   "botDx": -1.2,
+   "botDy": -3.5,
+   "botR": 211.1,
+   "botRmsR": 0.018
+  }
+ ],
+ "stagea": [
+  {
+   "idx": 0,
+   "n": 95,
+   "botDx": 10.3,
+   "botDy": -17.7,
+   "botR": 207.9,
+   "botRmsR": 0.007
+  },
+  {
+   "idx": 1,
+   "n": 95,
+   "botDx": 1.1,
+   "botDy": 9.7,
+   "botR": 210.9,
+   "botRmsR": 0.012
+  }
+ ],
+ "stoolracer": [
+  {
+   "idx": 0,
+   "n": 55,
+   "botDx": -42.4,
+   "botDy": 10.4,
+   "botR": 299.0,
+   "botRmsR": 0.052
+  },
+  {
+   "idx": 1,
+   "n": 0
+  }
+ ],
+ "stormarc": [
+  {
+   "idx": 0,
+   "n": 91,
+   "botDx": 2.9,
+   "botDy": -39.2,
+   "botR": 230.7,
+   "botRmsR": 0.022
+  },
+  {
+   "idx": 1,
+   "n": 87,
+   "botDx": -0.5,
+   "botDy": -38.2,
+   "botR": 230.7,
+   "botRmsR": 0.011
+  }
+ ],
+ "superkart": [
+  {
+   "idx": 0,
+   "n": 33,
+   "botDx": -56.4,
+   "botDy": 137.3,
+   "botR": 71.0,
+   "botRmsR": 0.127
+  },
+  {
+   "idx": 1,
+   "n": 94,
+   "botDx": -1.6,
+   "botDy": -22.4,
+   "botR": 106.1,
+   "botRmsR": 0.006
+  }
+ ],
+ "supra": [
+  {
+   "idx": 0,
+   "n": 95,
+   "botDx": 9.8,
+   "botDy": -36.8,
+   "botR": 242.4,
+   "botRmsR": 0.013
+  },
+  {
+   "idx": 1,
+   "n": 95,
+   "botDx": -8.3,
+   "botDy": -27.0,
+   "botR": 234.1,
+   "botRmsR": 0.009
+  }
+ ],
+ "turbos992": [
+  {
+   "idx": 0,
+   "n": 95,
+   "botDx": 2.5,
+   "botDy": -57.3,
+   "botR": 295.1,
+   "botRmsR": 0.024
+  },
+  {
+   "idx": 1,
+   "n": 93,
+   "botDx": -0.3,
+   "botDy": -34.9,
+   "botR": 266.1,
+   "botRmsR": 0.017
+  }
+ ],
+ "twinfang": [
+  {
+   "idx": 0,
+   "n": 27,
+   "botDx": -2.0,
+   "botDy": 36.9,
+   "botR": 180.5,
+   "botRmsR": 0.003
+  },
+  {
+   "idx": 1,
+   "n": 95,
+   "botDx": -1.1,
+   "botDy": -4.2,
+   "botR": 138.8,
+   "botRmsR": 0.007
+  }
+ ],
+ "vector": [
+  {
+   "idx": 0,
+   "n": 95,
+   "botDx": 0.3,
+   "botDy": -53.1,
+   "botR": 259.9,
+   "botRmsR": 0.024
+  },
+  {
+   "idx": 1,
+   "n": 92,
+   "botDx": -18.4,
+   "botDy": -11.4,
+   "botR": 207.8,
+   "botRmsR": 0.01
+  }
+ ],
+ "venomf5": [
+  {
+   "idx": 0,
+   "n": 56,
+   "botDx": 4.7,
+   "botDy": 110.3,
+   "botR": 132.4,
+   "botRmsR": 0.102
+  },
+  {
+   "idx": 1,
+   "n": 31,
+   "botDx": -62.9,
+   "botDy": -248.1,
+   "botR": 432.8,
+   "botRmsR": 0.01
+  }
+ ],
+ "voltkart": [
+  {
+   "idx": 0,
+   "n": 93,
+   "botDx": -0.7,
+   "botDy": -23.4,
+   "botR": 117.4,
+   "botRmsR": 0.005
+  },
+  {
+   "idx": 1,
+   "n": 92,
+   "botDx": -7.3,
+   "botDy": -4.2,
+   "botR": 88.3,
+   "botRmsR": 0.006
+  }
+ ],
+ "wagoneer": [
+  {
+   "idx": 0,
+   "n": 92,
+   "botDx": -19.1,
+   "botDy": 10.7,
+   "botR": 259.6,
+   "botRmsR": 0.011
+  },
+  {
+   "idx": 1,
+   "n": 76,
+   "botDx": 26.7,
+   "botDy": 18.8,
+   "botR": 249.8,
+   "botRmsR": 0.015
+  }
+ ],
+ "wavefang": [
+  {
+   "idx": 0,
+   "n": 0
+  },
+  {
+   "idx": 1,
+   "n": 0
+  }
+ ],
+ "xj220": [
+  {
+   "idx": 0,
+   "n": 69,
+   "botDx": 40.7,
+   "botDy": -13.2,
+   "botR": 210.3,
+   "botRmsR": 0.011
+  },
+  {
+   "idx": 1,
+   "n": 95,
+   "botDx": -13.3,
+   "botDy": -25.0,
+   "botR": 227.4,
+   "botRmsR": 0.013
+  }
+ ],
+ "z32": [
+  {
+   "idx": 0,
+   "n": 95,
+   "botDx": 9.7,
+   "botDy": -46.0,
+   "botR": 241.5,
+   "botRmsR": 0.009
+  },
+  {
+   "idx": 1,
+   "n": 95,
+   "botDx": -13.9,
+   "botDy": -14.1,
+   "botR": 236.8,
+   "botRmsR": 0.013
+  }
+ ],
+ "zr1": [
+  {
+   "idx": 0,
+   "n": 91,
+   "botDx": -3.5,
+   "botDy": 37.8,
+   "botR": 174.1,
+   "botRmsR": 0.015
+  },
+  {
+   "idx": 1,
+   "n": 90,
+   "botDx": -11.5,
+   "botDy": 44.4,
+   "botR": 172.3,
+   "botRmsR": 0.02
+  }
+ ],
+ "zr1xv4e": [
+  {
+   "idx": 0,
+   "n": 92,
+   "botDx": 10.0,
+   "botDy": -35.4,
+   "botR": 228.6,
+   "botRmsR": 0.008
+  },
+  {
+   "idx": 1,
+   "n": 90,
+   "botDx": -4.3,
+   "botDy": -34.4,
+   "botR": 208.4,
+   "botRmsR": 0.009
+  }
+ ]
+}

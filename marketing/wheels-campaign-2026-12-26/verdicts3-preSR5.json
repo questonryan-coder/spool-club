@@ -1,0 +1,822 @@
+{
+ "ackattack#0": {
+  "appliedR": 0.198,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "alpina#0": {
+  "appliedR": 0.152,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "alpina#1": {
+  "appliedR": 0.0,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "amggt#0": {
+  "appliedR": 0.2,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "amggt#1": {
+  "appliedR": 0.2,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "apexformula#0": {
+  "appliedR": 0.201,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "apexformula#1": {
+  "appliedR": 0.202,
+  "basis": "TIRE-clean+LIP",
+  "verdict": "OVERRIDE",
+  "off": [
+   -6.0,
+   14.2
+  ]
+ },
+ "bandit1216#0": {
+  "appliedR": 0.201,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "bandit1216#1": {
+  "appliedR": 0.0,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "bentley#0": {
+  "appliedR": 0.201,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "bentley#1": {
+  "appliedR": 0.167,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "biturbo#0": {
+  "appliedR": 0.2,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "biturbo#1": {
+  "appliedR": 0.199,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "blendzall#0": {
+  "appliedR": 0.201,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "blendzall#1": {
+  "appliedR": 0.201,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "callaway#0": {
+  "appliedR": 0.148,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "callaway#1": {
+  "appliedR": 0.0,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "carbonwraith#0": {
+  "appliedR": 0.202,
+  "basis": "TIRE-clean",
+  "verdict": "OVERRIDE",
+  "off": [
+   -1.5,
+   16.2
+  ]
+ },
+ "carbonwraith#1": {
+  "appliedR": 0.0,
+  "basis": "TIRE-clean",
+  "verdict": "KEEP-APPLIED (consensus ~= applied)"
+ },
+ "chromerig#0": {
+  "appliedR": 0.2,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "chromerig#1": {
+  "appliedR": 0.199,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "chromerig#2": {
+  "appliedR": 0.2,
+  "verdict": "KEEP-APPLIED (LIP closer to applied)"
+ },
+ "cosmo#0": {
+  "appliedR": 0.091,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "cosmo#1": {
+  "appliedR": 0.029,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "crimsoncapsule#0": {
+  "appliedR": 0.0,
+  "verdict": "CONTESTED (LIP only, far from both)"
+ },
+ "crimsoncapsule#1": {
+  "appliedR": 0.0,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "crushking#0": {
+  "appliedR": 0.201,
+  "verdict": "KEEP-APPLIED (LIP closer to applied)"
+ },
+ "crushking#1": {
+  "appliedR": 0.2,
+  "verdict": "CONTESTED (LIP only, far from both)"
+ },
+ "crxdrag#0": {
+  "appliedR": 0.201,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "crxdrag#1": {
+  "appliedR": 0.097,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "ct6v#0": {
+  "verdict": "STANDING-ADJUDICATION"
+ },
+ "ct6v#1": {
+  "verdict": "STANDING-ADJUDICATION"
+ },
+ "dawnscanner#0": {
+  "appliedR": 0.198,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "dawnscanner#1": {
+  "appliedR": 0.201,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "dbs#0": {
+  "appliedR": 0.0,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "dbs#1": {
+  "appliedR": 0.0,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "dunereins#0": {
+  "appliedR": 0.0,
+  "verdict": "CONTESTED (LIP only, far from both)"
+ },
+ "f40#0": {
+  "appliedR": 0.119,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "f40#1": {
+  "appliedR": 0.113,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "f488#0": {
+  "appliedR": 0.188,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "f488#1": {
+  "appliedR": 0.186,
+  "verdict": "CONTESTED (TIRE vs LIP)"
+ },
+ "f8#0": {
+  "appliedR": 0.183,
+  "verdict": "KEEP-APPLIED (LIP confirms applied over TIRE)"
+ },
+ "f8#1": {
+  "appliedR": 0.182,
+  "basis": "TIRE-clean+LIP",
+  "verdict": "OVERRIDE",
+  "off": [
+   -14.8,
+   34.4
+  ]
+ },
+ "fordgt#0": {
+  "appliedR": 0.201,
+  "verdict": "CONTESTED (LIP only, far from both)"
+ },
+ "fordgt#1": {
+  "appliedR": 0.0,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "giulia#0": {
+  "appliedR": 0.0,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "giulia#1": {
+  "appliedR": 0.0,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "gto288#0": {
+  "appliedR": 0.201,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "gto288#1": {
+  "appliedR": 0.139,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "gto3000#0": {
+  "appliedR": 0.1,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "gto3000#1": {
+  "appliedR": 0.1,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "hassserafini#0": {
+  "appliedR": 0.0,
+  "verdict": "CONTESTED (LIP only, far from both)"
+ },
+ "hassserafini#1": {
+  "appliedR": 0.0,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "hazardcrx#0": {
+  "appliedR": 0.201,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "hazardcrx#1": {
+  "appliedR": 0.202,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "indyapex#0": {
+  "appliedR": 0.201,
+  "verdict": "CONTESTED (TIRE vs LIP)"
+ },
+ "indyapex#1": {
+  "appliedR": 0.199,
+  "basis": "TIRE-clean+LIP",
+  "verdict": "OVERRIDE",
+  "off": [
+   -5.5,
+   4.2
+  ]
+ },
+ "jesko#0": {
+  "appliedR": 0.201,
+  "verdict": "CONTESTED (LIP only, far from both)"
+ },
+ "jesko#1": {
+  "appliedR": 0.0,
+  "verdict": "CONTESTED (LIP only, far from both)"
+ },
+ "jeskov4e#0": {
+  "appliedR": 0.199,
+  "verdict": "KEEP-APPLIED (LIP closer to applied)"
+ },
+ "jeskov4e#1": {
+  "appliedR": 0.199,
+  "verdict": "CONTESTED (LIP only, far from both)"
+ },
+ "jetkart#0": {
+  "appliedR": 0.2,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "jetkart#1": {
+  "appliedR": 0.151,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "legacyb4#0": {
+  "appliedR": 0.0,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "legacyb4#1": {
+  "appliedR": 0.081,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "lumentrail#0": {
+  "appliedR": 0.012,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "lumentrail#1": {
+  "appliedR": 0.013,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "m4#0": {
+  "appliedR": 0.0,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "m4#1": {
+  "verdict": "STANDING-ADJUDICATION"
+ },
+ "m5g90#0": {
+  "appliedR": 0.198,
+  "verdict": "CONTESTED (LIP only, far from both)"
+ },
+ "m5g90#1": {
+  "appliedR": 0.199,
+  "verdict": "CONTESTED (TIRE vs LIP)"
+ },
+ "m720#0": {
+  "appliedR": 0.2,
+  "verdict": "KEEP-APPLIED (LIP closer to applied)"
+ },
+ "m720#1": {
+  "appliedR": 0.0,
+  "verdict": "CONTESTED (LIP only, far from both)"
+ },
+ "machneedle#0": {
+  "appliedR": 0.201,
+  "verdict": "KEEP-APPLIED (LIP closer to applied)"
+ },
+ "machneedle#1": {
+  "appliedR": 0.197,
+  "basis": "TIRE-clean",
+  "verdict": "OVERRIDE",
+  "off": [
+   3.3,
+   12.3
+  ]
+ },
+ "machneedle#2": {
+  "appliedR": 0.174,
+  "verdict": "CONTESTED (LIP only, far from both)"
+ },
+ "machneedle#3": {
+  "appliedR": 0.208,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "machneedle#4": {
+  "appliedR": 0.197,
+  "verdict": "CONTESTED (LIP only, far from both)"
+ },
+ "machneedle#5": {
+  "appliedR": 0.191,
+  "verdict": "CONTESTED (LIP only, far from both)"
+ },
+ "mc20#0": {
+  "appliedR": 0.199,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "mc20#1": {
+  "appliedR": 0.0,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "mowmonster#0": {
+  "appliedR": 0.199,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "mowmonster#1": {
+  "appliedR": 0.2,
+  "verdict": "CONTESTED (TIRE vs LIP)"
+ },
+ "mudking#0": {
+  "appliedR": 0.2,
+  "verdict": "CONTESTED (LIP only, far from both)"
+ },
+ "mudking#1": {
+  "appliedR": 0.199,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "nightforge#0": {
+  "appliedR": 0.2,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "nightforge#1": {
+  "appliedR": 0.0,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "nightscanner#0": {
+  "appliedR": 0.201,
+  "basis": "TIRE-clean",
+  "verdict": "KEEP-APPLIED (consensus ~= applied)"
+ },
+ "nightscanner#1": {
+  "appliedR": 0.0,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "nissanz#0": {
+  "appliedR": 0.199,
+  "basis": "LIP acquits DATA",
+  "verdict": "OVERRIDE",
+  "off": [
+   0.0,
+   0.0
+  ]
+ },
+ "nissanz#1": {
+  "appliedR": 0.0,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "nitromonster#0": {
+  "appliedR": 0.199,
+  "verdict": "CONTESTED (LIP only, far from both)"
+ },
+ "nitromonster#1": {
+  "appliedR": 0.204,
+  "basis": "TIRE-clean",
+  "verdict": "OVERRIDE",
+  "off": [
+   2.0,
+   3.6
+  ]
+ },
+ "nitromonster#2": {
+  "appliedR": 0.197,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "nitroqueen#0": {
+  "appliedR": 0.0,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "nitroqueen#1": {
+  "appliedR": 0.0,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "nitroqueen#2": {
+  "appliedR": 0.199,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "p1#0": {
+  "appliedR": 0.202,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "p1#1": {
+  "appliedR": 0.0,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "p959#0": {
+  "appliedR": 0.2,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "p959#1": {
+  "appliedR": 0.043,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "p993#0": {
+  "appliedR": 0.0,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "p993#1": {
+  "appliedR": 0.0,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "p996#0": {
+  "appliedR": 0.069,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "p996#1": {
+  "appliedR": 0.202,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "p997#0": {
+  "appliedR": 0.0,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "p997#1": {
+  "appliedR": 0.082,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "phantom#0": {
+  "appliedR": 0.0,
+  "verdict": "CONTESTED (LIP only, far from both)"
+ },
+ "phantom#1": {
+  "appliedR": 0.0,
+  "verdict": "CONTESTED (LIP only, far from both)"
+ },
+ "podroller#0": {
+  "appliedR": 0.2,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "podroller#1": {
+  "appliedR": 0.201,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "r32#0": {
+  "appliedR": 0.083,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "r32#1": {
+  "appliedR": 0.069,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "r33#0": {
+  "appliedR": 0.199,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "r33#1": {
+  "appliedR": 0.2,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "r34#0": {
+  "appliedR": 0.198,
+  "verdict": "KEEP-APPLIED (LIP closer to applied)"
+ },
+ "r34#1": {
+  "appliedR": 0.0,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "r35#0": {
+  "appliedR": 0.0,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "r35#1": {
+  "appliedR": 0.077,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "railneedle#0": {
+  "appliedR": 0.196,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "railneedle#1": {
+  "appliedR": 0.206,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "railneedle#2": {
+  "appliedR": 0.0,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "railneedle#3": {
+  "appliedR": 0.0,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "railneedle#4": {
+  "appliedR": 0.0,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "railneedle#5": {
+  "appliedR": 0.204,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "raptor#0": {
+  "appliedR": 0.199,
+  "basis": "TIRE-clean",
+  "verdict": "OVERRIDE",
+  "off": [
+   7.1,
+   29.4
+  ]
+ },
+ "raptor#1": {
+  "appliedR": 0.2,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "roadster2#0": {
+  "appliedR": 0.202,
+  "verdict": "KEEP-APPLIED (LIP closer to applied)"
+ },
+ "roadster2#1": {
+  "appliedR": 0.201,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "rs6#0": {
+  "appliedR": 0.0,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "rs6#1": {
+  "appliedR": 0.202,
+  "verdict": "CONTESTED (LIP only, far from both)"
+ },
+ "rx7#0": {
+  "appliedR": 0.199,
+  "verdict": "CONTESTED (LIP only, far from both)"
+ },
+ "rx7#1": {
+  "appliedR": 0.202,
+  "verdict": "CONTESTED (LIP only, far from both)"
+ },
+ "s8#0": {
+  "appliedR": 0.199,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "s8#1": {
+  "appliedR": 0.0,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "saleens7tt#0": {
+  "appliedR": 0.202,
+  "verdict": "KEEP-APPLIED (LIP closer to applied)"
+ },
+ "saleens7tt#1": {
+  "appliedR": 0.2,
+  "verdict": "KEEP-APPLIED (LIP closer to applied)"
+ },
+ "saltreins#0": {
+  "appliedR": 0.2,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "salvanoscbx#0": {
+  "appliedR": 0.199,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "salvanoscbx#1": {
+  "appliedR": 0.201,
+  "basis": "TIRE-clean+LIP",
+  "verdict": "KEEP-APPLIED (consensus ~= applied)"
+ },
+ "sf90#0": {
+  "appliedR": 0.192,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "sf90#1": {
+  "appliedR": 0.196,
+  "basis": "TIRE-clean+LIP",
+  "verdict": "OVERRIDE",
+  "off": [
+   4.5,
+   22.1
+  ]
+ },
+ "sho#0": {
+  "appliedR": 0.201,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "sho#1": {
+  "appliedR": 0.178,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "skyline2027#0": {
+  "appliedR": 0.198,
+  "verdict": "CONTESTED (LIP only, far from both)"
+ },
+ "skyline2027#1": {
+  "appliedR": 0.201,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "sl65#0": {
+  "appliedR": 0.2,
+  "verdict": "KEEP-APPLIED (LIP closer to applied)"
+ },
+ "sl65#1": {
+  "appliedR": 0.202,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "soarer#0": {
+  "appliedR": 0.183,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "soarer#1": {
+  "appliedR": 0.131,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "sonicneedle#0": {
+  "appliedR": 0.195,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "sonicneedle#1": {
+  "appliedR": 0.199,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "sonicneedle#2": {
+  "appliedR": 0.0,
+  "verdict": "CONTESTED (LIP only, far from both)"
+ },
+ "sonicneedle#3": {
+  "appliedR": 0.19,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "sonicneedle#4": {
+  "appliedR": 0.2,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "sonicneedle#5": {
+  "appliedR": 0.2,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "sonicpursuit#0": {
+  "appliedR": 0.199,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "sonicpursuit#1": {
+  "appliedR": 0.0,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "stackrig#0": {
+  "appliedR": 0.203,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "stackrig#1": {
+  "appliedR": 0.199,
+  "verdict": "KEEP-APPLIED (LIP closer to applied)"
+ },
+ "stackrig#2": {
+  "appliedR": 0.199,
+  "basis": "TIRE-clean",
+  "verdict": "OVERRIDE",
+  "off": [
+   0.1,
+   11.0
+  ]
+ },
+ "stagea#0": {
+  "appliedR": 0.0,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "stagea#1": {
+  "appliedR": 0.2,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "stoolracer#0": {
+  "appliedR": 0.3,
+  "verdict": "CONTESTED (LIP only, far from both)"
+ },
+ "stoolracer#1": {
+  "appliedR": 0.3,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "stormarc#0": {
+  "appliedR": 0.0,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "stormarc#1": {
+  "appliedR": 0.0,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "superkart#0": {
+  "appliedR": 0.199,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "superkart#1": {
+  "appliedR": 0.156,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "supra#0": {
+  "appliedR": 0.0,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "supra#1": {
+  "appliedR": 0.0,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "turbos992#0": {
+  "appliedR": 0.199,
+  "verdict": "CONTESTED (LIP only, far from both)"
+ },
+ "turbos992#1": {
+  "appliedR": 0.0,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "twinfang#0": {
+  "appliedR": 0.2,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "twinfang#1": {
+  "appliedR": 0.0,
+  "verdict": "CONTESTED (TIRE vs LIP)"
+ },
+ "vector#0": {
+  "appliedR": 0.103,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "vector#1": {
+  "appliedR": 0.065,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "venomf5#0": {
+  "appliedR": 0.2,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "venomf5#1": {
+  "appliedR": 0.199,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "voltkart#0": {
+  "appliedR": 0.151,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "voltkart#1": {
+  "appliedR": 0.202,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "wagoneer#0": {
+  "appliedR": 0.2,
+  "verdict": "KEEP-APPLIED (LIP closer to applied)"
+ },
+ "wagoneer#1": {
+  "appliedR": 0.202,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "wavefang#0": {
+  "verdict": "STANDING-ADJUDICATION"
+ },
+ "wavefang#1": {
+  "verdict": "STANDING-ADJUDICATION"
+ },
+ "xj220#0": {
+  "appliedR": 0.0,
+  "verdict": "CONTESTED (LIP only, far from both)"
+ },
+ "xj220#1": {
+  "appliedR": 0.072,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "z32#0": {
+  "appliedR": 0.0,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "z32#1": {
+  "appliedR": 0.144,
+  "verdict": "KEEP-APPLIED (LIP confirms)"
+ },
+ "zr1#0": {
+  "appliedR": 0.189,
+  "verdict": "KEEP-APPLIED (LIP closer to applied)"
+ },
+ "zr1#1": {
+  "appliedR": 0.19,
+  "verdict": "KEEP-APPLIED (LIP closer to applied)"
+ },
+ "zr1xv4e#0": {
+  "appliedR": 0.0,
+  "verdict": "NO-OPINION (keep applied)"
+ },
+ "zr1xv4e#1": {
+  "appliedR": 0.0,
+  "verdict": "NO-OPINION (keep applied)"
+ }
+}

@@ -1,0 +1,1904 @@
+{
+ "ackattack": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.006,
+    "PROOF": 0.079
+   },
+   "winner": "DATA",
+   "spreadR": 0.198
+  }
+ ],
+ "alpina": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.01,
+    "PROOF": 0.01,
+    "FIT": 0.01
+   },
+   "winner": "DATA",
+   "spreadR": 0.152
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.005,
+    "FIT": 0.005
+   },
+   "winner": "DATA",
+   "spreadR": 0.065
+  }
+ ],
+ "amggt": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.467,
+    "PROOF": 0.668
+   },
+   "winner": "DATA",
+   "spreadR": 0.2
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.609,
+    "PROOF": 0.631
+   },
+   "winner": "DATA",
+   "spreadR": 0.2
+  }
+ ],
+ "apexformula": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.01,
+    "PROOF": 0.086,
+    "FIT": 0.01
+   },
+   "winner": "DATA",
+   "spreadR": 0.303
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.089,
+    "PROOF": 0.098,
+    "FIT": 0.04
+   },
+   "winner": "FIT",
+   "spreadR": 0.202
+  }
+ ],
+ "bandit1216": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.013,
+    "PROOF": 0.006,
+    "FIT": 0.006
+   },
+   "winner": "PROOF",
+   "spreadR": 0.225
+  }
+ ],
+ "bentley": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.009,
+    "PROOF": 0.009,
+    "FIT": 0.009
+   },
+   "winner": "DATA",
+   "spreadR": 0.299
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.005,
+    "FIT": 0.005
+   },
+   "winner": "DATA",
+   "spreadR": 0.177
+  }
+ ],
+ "biturbo": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 1.198,
+    "PROOF": 1.0
+   },
+   "winner": "PROOF",
+   "spreadR": 0.2
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 1.181,
+    "PROOF": 0.983
+   },
+   "winner": "PROOF",
+   "spreadR": 0.199
+  }
+ ],
+ "blendzall": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.01,
+    "PROOF": 0.01
+   },
+   "winner": "DATA",
+   "spreadR": 0.201
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.024,
+    "PROOF": 0.024,
+    "FIT": 0.024
+   },
+   "winner": "DATA",
+   "spreadR": 0.201
+  }
+ ],
+ "callaway": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.009,
+    "PROOF": 0.047,
+    "FIT": 0.009
+   },
+   "winner": "DATA",
+   "spreadR": 0.274
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.019,
+    "PROOF": 0.019,
+    "FIT": 0.01
+   },
+   "winner": "FIT",
+   "spreadR": 0.211
+  }
+ ],
+ "carbonwraith": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.009,
+    "PROOF": 0.013,
+    "FIT": 0.009
+   },
+   "winner": "DATA",
+   "spreadR": 0.202
+  }
+ ],
+ "chromerig": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.014,
+    "PROOF": 0.014,
+    "FIT": 0.014
+   },
+   "winner": "DATA",
+   "spreadR": 0.2
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.014,
+    "PROOF": 0.014
+   },
+   "winner": "DATA",
+   "spreadR": 0.199
+  },
+  {
+   "idx": 2,
+   "scores": {
+    "DATA": 0.014,
+    "PROOF": 0.014
+   },
+   "winner": "DATA",
+   "spreadR": 0.2
+  }
+ ],
+ "cosmo": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.005,
+    "FIT": 0.005
+   },
+   "winner": "DATA",
+   "spreadR": 0.209
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.005,
+    "FIT": 0.005
+   },
+   "winner": "DATA",
+   "spreadR": 0.279
+  }
+ ],
+ "crimsoncapsule": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.006,
+    "PROOF": 0.006,
+    "FIT": 0.006
+   },
+   "winner": "DATA",
+   "spreadR": 0.153
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.007,
+    "PROOF": 0.007,
+    "FIT": 0.007
+   },
+   "winner": "DATA",
+   "spreadR": 0.045
+  }
+ ],
+ "crushking": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.284,
+    "PROOF": 0.139
+   },
+   "winner": "PROOF",
+   "spreadR": 0.201
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.237,
+    "PROOF": 0.081
+   },
+   "winner": "PROOF",
+   "spreadR": 0.2
+  }
+ ],
+ "crxdrag": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.005
+   },
+   "winner": "DATA",
+   "spreadR": 0.201
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.011,
+    "PROOF": 0.011,
+    "FIT": 0.011
+   },
+   "winner": "DATA",
+   "spreadR": 0.228
+  }
+ ],
+ "ct6v": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.1,
+    "PROOF": 0.1,
+    "FIT": 0.01
+   },
+   "winner": "FIT",
+   "spreadR": 0.158
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.01,
+    "PROOF": 0.01,
+    "FIT": 0.01
+   },
+   "winner": "DATA",
+   "spreadR": 0.191
+  }
+ ],
+ "dawnscanner": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.011,
+    "PROOF": 0.011,
+    "FIT": 0.011
+   },
+   "winner": "DATA",
+   "spreadR": 0.198
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.07
+   },
+   "winner": "DATA",
+   "spreadR": 0.201
+  }
+ ],
+ "dbs": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.004,
+    "PROOF": 0.004,
+    "FIT": 0.004
+   },
+   "winner": "DATA",
+   "spreadR": 0.152
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.005,
+    "FIT": 0.005
+   },
+   "winner": "DATA",
+   "spreadR": 0.116
+  }
+ ],
+ "dunereins": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.007,
+    "PROOF": 0.007,
+    "FIT": 0.007
+   },
+   "winner": "DATA",
+   "spreadR": 0.109
+  }
+ ],
+ "f40": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.082
+   },
+   "winner": "DATA",
+   "spreadR": 0.119
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.009,
+    "PROOF": 0.088,
+    "FIT": 0.009
+   },
+   "winner": "DATA",
+   "spreadR": 0.306
+  }
+ ],
+ "f488": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.025,
+    "PROOF": 0.133,
+    "FIT": 0.03
+   },
+   "winner": "DATA",
+   "spreadR": 0.206
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.093,
+    "PROOF": 0.069,
+    "FIT": 0.103
+   },
+   "winner": "PROOF",
+   "spreadR": 0.194
+  }
+ ],
+ "f8": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.178,
+    "PROOF": 0.043,
+    "FIT": 0.024
+   },
+   "winner": "FIT",
+   "spreadR": 0.183
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.091,
+    "PROOF": 0.043,
+    "FIT": 0.034
+   },
+   "winner": "FIT",
+   "spreadR": 0.194
+  }
+ ],
+ "fordgt": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.005
+   },
+   "winner": "DATA",
+   "spreadR": 0.201
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.004,
+    "PROOF": 0.004,
+    "FIT": 0.004
+   },
+   "winner": "DATA",
+   "spreadR": 0.207
+  }
+ ],
+ "giulia": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.005,
+    "FIT": 0.005
+   },
+   "winner": "DATA",
+   "spreadR": 0.186
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.004,
+    "PROOF": 0.004,
+    "FIT": 0.004
+   },
+   "winner": "DATA",
+   "spreadR": 0.224
+  }
+ ],
+ "gto288": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.281,
+    "PROOF": 0.475
+   },
+   "winner": "DATA",
+   "spreadR": 0.201
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.379,
+    "PROOF": 0.469
+   },
+   "winner": "DATA",
+   "spreadR": 0.139
+  }
+ ],
+ "gto3000": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.014,
+    "FIT": 0.005
+   },
+   "winner": "DATA",
+   "spreadR": 0.233
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.033,
+    "FIT": 0.005
+   },
+   "winner": "DATA",
+   "spreadR": 0.226
+  }
+ ],
+ "hassserafini": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.012,
+    "PROOF": 0.012,
+    "FIT": 0.012
+   },
+   "winner": "DATA",
+   "spreadR": 0.203
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.007,
+    "PROOF": 0.007,
+    "FIT": 0.007
+   },
+   "winner": "DATA",
+   "spreadR": 0.045
+  }
+ ],
+ "hazardcrx": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.052,
+    "FIT": 0.005
+   },
+   "winner": "DATA",
+   "spreadR": 0.202
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.123,
+    "PROOF": 0.324
+   },
+   "winner": "DATA",
+   "spreadR": 0.202
+  }
+ ],
+ "indyapex": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.101,
+    "FIT": 0.005
+   },
+   "winner": "DATA",
+   "spreadR": 0.229
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.024,
+    "PROOF": 0.099,
+    "FIT": 0.009
+   },
+   "winner": "FIT",
+   "spreadR": 0.199
+  }
+ ],
+ "jesko": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.747,
+    "PROOF": 0.716
+   },
+   "winner": "PROOF",
+   "spreadR": 0.201
+  }
+ ],
+ "jeskov4e": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.082,
+    "FIT": 0.005
+   },
+   "winner": "DATA",
+   "spreadR": 0.307
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.011,
+    "PROOF": 0.017,
+    "FIT": 0.011
+   },
+   "winner": "DATA",
+   "spreadR": 0.328
+  }
+ ],
+ "jetkart": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.009,
+    "PROOF": 0.009,
+    "FIT": 0.009
+   },
+   "winner": "DATA",
+   "spreadR": 0.21
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.023,
+    "PROOF": 0.023,
+    "FIT": 0.023
+   },
+   "winner": "DATA",
+   "spreadR": 0.23
+  }
+ ],
+ "legacyb4": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.005,
+    "FIT": 0.005
+   },
+   "winner": "DATA",
+   "spreadR": 0.203
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.005,
+    "FIT": 0.005
+   },
+   "winner": "DATA",
+   "spreadR": 0.163
+  }
+ ],
+ "lumentrail": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.011,
+    "PROOF": 0.011,
+    "FIT": 0.011
+   },
+   "winner": "DATA",
+   "spreadR": 0.097
+  }
+ ],
+ "m4": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.005,
+    "FIT": 0.005
+   },
+   "winner": "DATA",
+   "spreadR": 0.188
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.005,
+    "FIT": 0.005
+   },
+   "winner": "DATA",
+   "spreadR": 0.092
+  }
+ ],
+ "m5g90": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.006,
+    "PROOF": 0.073,
+    "FIT": 0.006
+   },
+   "winner": "DATA",
+   "spreadR": 0.212
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.006,
+    "PROOF": 0.113,
+    "FIT": 0.006
+   },
+   "winner": "DATA",
+   "spreadR": 0.199
+  }
+ ],
+ "m720": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.057
+   },
+   "winner": "DATA",
+   "spreadR": 0.2
+  }
+ ],
+ "machneedle": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.021,
+    "PROOF": 0.021
+   },
+   "winner": "DATA",
+   "spreadR": 0.201
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.041,
+    "PROOF": 0.041,
+    "FIT": 0.041
+   },
+   "winner": "DATA",
+   "spreadR": 0.261
+  },
+  {
+   "idx": 2,
+   "scores": {
+    "DATA": 0.024,
+    "PROOF": 0.048,
+    "FIT": 0.024
+   },
+   "winner": "DATA",
+   "spreadR": 0.26
+  },
+  {
+   "idx": 3,
+   "scores": {
+    "DATA": 0.023,
+    "PROOF": 0.023
+   },
+   "winner": "DATA",
+   "spreadR": 0.208
+  },
+  {
+   "idx": 4,
+   "scores": {
+    "DATA": 0.05,
+    "PROOF": 0.075
+   },
+   "winner": "DATA",
+   "spreadR": 0.197
+  },
+  {
+   "idx": 5,
+   "scores": {
+    "DATA": 0.025,
+    "PROOF": 0.025
+   },
+   "winner": "DATA",
+   "spreadR": 0.191
+  }
+ ],
+ "mc20": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.09
+   },
+   "winner": "DATA",
+   "spreadR": 0.199
+  }
+ ],
+ "mowmonster": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.006,
+    "PROOF": 0.097,
+    "FIT": 0.006
+   },
+   "winner": "DATA",
+   "spreadR": 0.24
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.012,
+    "PROOF": 0.085,
+    "FIT": 0.012
+   },
+   "winner": "DATA",
+   "spreadR": 0.2
+  }
+ ],
+ "mudking": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.006,
+    "PROOF": 0.006,
+    "FIT": 0.006
+   },
+   "winner": "DATA",
+   "spreadR": 0.2
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.012,
+    "PROOF": 0.012,
+    "FIT": 0.012
+   },
+   "winner": "DATA",
+   "spreadR": 0.199
+  }
+ ],
+ "nightforge": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.014,
+    "PROOF": 0.005,
+    "FIT": 0.028
+   },
+   "winner": "PROOF",
+   "spreadR": 0.291
+  }
+ ],
+ "nightscanner": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.005,
+    "FIT": 0.005
+   },
+   "winner": "DATA",
+   "spreadR": 0.243
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.005,
+    "FIT": 0.005
+   },
+   "winner": "DATA",
+   "spreadR": 0.253
+  }
+ ],
+ "nissanz": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.082,
+    "FIT": 0.01
+   },
+   "winner": "DATA",
+   "spreadR": 0.473
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.005,
+    "FIT": 0.005
+   },
+   "winner": "DATA",
+   "spreadR": 0.218
+  }
+ ],
+ "nitromonster": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.041,
+    "PROOF": 0.066,
+    "FIT": 0.102
+   },
+   "winner": "DATA",
+   "spreadR": 0.294
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.011,
+    "PROOF": 0.054,
+    "FIT": 0.011
+   },
+   "winner": "DATA",
+   "spreadR": 0.204
+  },
+  {
+   "idx": 2,
+   "scores": {
+    "DATA": 0.011,
+    "PROOF": 0.011,
+    "FIT": 0.207
+   },
+   "winner": "DATA",
+   "spreadR": 0.415
+  }
+ ],
+ "nitroqueen": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.032,
+    "PROOF": 0.032,
+    "FIT": 0.005
+   },
+   "winner": "FIT",
+   "spreadR": 0.17
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.05,
+    "PROOF": 0.05,
+    "FIT": 0.01
+   },
+   "winner": "FIT",
+   "spreadR": 0.125
+  },
+  {
+   "idx": 2,
+   "scores": {
+    "DATA": 0.011,
+    "PROOF": 0.089,
+    "FIT": 0.044
+   },
+   "winner": "DATA",
+   "spreadR": 0.423
+  }
+ ],
+ "p1": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.005
+   },
+   "winner": "DATA",
+   "spreadR": 0.202
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.005,
+    "FIT": 0.005
+   },
+   "winner": "DATA",
+   "spreadR": 0.196
+  }
+ ],
+ "p959": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.14,
+    "FIT": 0.005
+   },
+   "winner": "DATA",
+   "spreadR": 0.471
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.124,
+    "PROOF": 0.138,
+    "FIT": 0.005
+   },
+   "winner": "FIT",
+   "spreadR": 0.135
+  }
+ ],
+ "p993": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.005,
+    "FIT": 0.005
+   },
+   "winner": "DATA",
+   "spreadR": 0.225
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.005,
+    "FIT": 0.005
+   },
+   "winner": "DATA",
+   "spreadR": 0.11
+  }
+ ],
+ "p996": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.01,
+    "PROOF": 0.051
+   },
+   "winner": "DATA",
+   "spreadR": 0.069
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.026,
+    "PROOF": 0.026
+   },
+   "winner": "DATA",
+   "spreadR": 0.202
+  }
+ ],
+ "p997": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.005,
+    "FIT": 0.005
+   },
+   "winner": "DATA",
+   "spreadR": 0.257
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.009,
+    "PROOF": 0.009,
+    "FIT": 0.009
+   },
+   "winner": "DATA",
+   "spreadR": 0.146
+  }
+ ],
+ "phantom": [
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.006,
+    "PROOF": 0.006,
+    "FIT": 0.012
+   },
+   "winner": "DATA",
+   "spreadR": 0.269
+  }
+ ],
+ "podroller": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.04,
+    "PROOF": 0.012,
+    "FIT": 0.012
+   },
+   "winner": "PROOF",
+   "spreadR": 0.2
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.006,
+    "PROOF": 0.006,
+    "FIT": 0.006
+   },
+   "winner": "DATA",
+   "spreadR": 0.201
+  }
+ ],
+ "r32": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.068,
+    "FIT": 0.005
+   },
+   "winner": "DATA",
+   "spreadR": 0.279
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.031,
+    "FIT": 0.005
+   },
+   "winner": "DATA",
+   "spreadR": 0.272
+  }
+ ],
+ "r33": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.015,
+    "PROOF": 0.055,
+    "FIT": 0.015
+   },
+   "winner": "DATA",
+   "spreadR": 0.31
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.093,
+    "FIT": 0.005
+   },
+   "winner": "DATA",
+   "spreadR": 0.237
+  }
+ ],
+ "r34": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.543,
+    "PROOF": 0.681
+   },
+   "winner": "DATA",
+   "spreadR": 0.198
+  }
+ ],
+ "r35": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.072,
+    "PROOF": 0.072,
+    "FIT": 0.005
+   },
+   "winner": "FIT",
+   "spreadR": 0.105
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.009,
+    "FIT": 0.005
+   },
+   "winner": "DATA",
+   "spreadR": 0.376
+  }
+ ],
+ "railneedle": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.018,
+    "PROOF": 0.018,
+    "FIT": 0.018
+   },
+   "winner": "DATA",
+   "spreadR": 0.196
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.017,
+    "PROOF": 0.017,
+    "FIT": 0.017
+   },
+   "winner": "DATA",
+   "spreadR": 0.206
+  },
+  {
+   "idx": 2,
+   "scores": {
+    "DATA": 0.017,
+    "PROOF": 0.017,
+    "FIT": 0.017
+   },
+   "winner": "DATA",
+   "spreadR": 0.069
+  },
+  {
+   "idx": 4,
+   "scores": {
+    "DATA": 0.017,
+    "PROOF": 0.017,
+    "FIT": 0.017
+   },
+   "winner": "DATA",
+   "spreadR": 0.056
+  },
+  {
+   "idx": 5,
+   "scores": {
+    "DATA": 0.017,
+    "PROOF": 0.017,
+    "FIT": 0.017
+   },
+   "winner": "DATA",
+   "spreadR": 0.204
+  }
+ ],
+ "raptor": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.009,
+    "PROOF": 0.004,
+    "FIT": 0.004
+   },
+   "winner": "PROOF",
+   "spreadR": 0.199
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.008,
+    "PROOF": 0.008
+   },
+   "winner": "DATA",
+   "spreadR": 0.2
+  }
+ ],
+ "roadster2": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.144,
+    "PROOF": 0.283
+   },
+   "winner": "DATA",
+   "spreadR": 0.202
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.11,
+    "PROOF": 0.261
+   },
+   "winner": "DATA",
+   "spreadR": 0.201
+  }
+ ],
+ "rs6": [
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.104
+   },
+   "winner": "DATA",
+   "spreadR": 0.202
+  }
+ ],
+ "rx7": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.011,
+    "PROOF": 0.011,
+    "FIT": 0.093
+   },
+   "winner": "DATA",
+   "spreadR": 0.368
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.016,
+    "PROOF": 0.011,
+    "FIT": 0.055
+   },
+   "winner": "PROOF",
+   "spreadR": 0.338
+  }
+ ],
+ "s8": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.02,
+    "PROOF": 0.139
+   },
+   "winner": "DATA",
+   "spreadR": 0.199
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.129,
+    "PROOF": 0.129,
+    "FIT": 0.005
+   },
+   "winner": "FIT",
+   "spreadR": 0.166
+  }
+ ],
+ "saleens7tt": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.006,
+    "PROOF": 0.084
+   },
+   "winner": "DATA",
+   "spreadR": 0.202
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.017,
+    "PROOF": 0.012,
+    "FIT": 0.012
+   },
+   "winner": "PROOF",
+   "spreadR": 0.377
+  }
+ ],
+ "saltreins": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.009,
+    "PROOF": 0.009,
+    "FIT": 0.009
+   },
+   "winner": "DATA",
+   "spreadR": 0.2
+  }
+ ],
+ "salvanoscbx": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.006,
+    "PROOF": 0.082,
+    "FIT": 0.006
+   },
+   "winner": "DATA",
+   "spreadR": 0.233
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.06,
+    "PROOF": 0.013,
+    "FIT": 0.013
+   },
+   "winner": "PROOF",
+   "spreadR": 0.201
+  }
+ ],
+ "sf90": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.13,
+    "PROOF": 0.024,
+    "FIT": 0.139
+   },
+   "winner": "PROOF",
+   "spreadR": 0.295
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.015,
+    "PROOF": 0.115,
+    "FIT": 0.035
+   },
+   "winner": "DATA",
+   "spreadR": 0.25
+  }
+ ],
+ "sho": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.025,
+    "FIT": 0.01
+   },
+   "winner": "DATA",
+   "spreadR": 0.332
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.01,
+    "PROOF": 0.01,
+    "FIT": 0.01
+   },
+   "winner": "DATA",
+   "spreadR": 0.325
+  }
+ ],
+ "skyline2027": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.005,
+    "FIT": 0.005
+   },
+   "winner": "DATA",
+   "spreadR": 0.252
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.005,
+    "FIT": 0.128
+   },
+   "winner": "DATA",
+   "spreadR": 0.342
+  }
+ ],
+ "sl65": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.464,
+    "PROOF": 0.657
+   },
+   "winner": "DATA",
+   "spreadR": 0.2
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.573,
+    "PROOF": 0.675
+   },
+   "winner": "DATA",
+   "spreadR": 0.202
+  }
+ ],
+ "soarer": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.01,
+    "PROOF": 0.071,
+    "FIT": 0.198
+   },
+   "winner": "DATA",
+   "spreadR": 0.273
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.109
+   },
+   "winner": "DATA",
+   "spreadR": 0.131
+  }
+ ],
+ "sonicneedle": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.058,
+    "PROOF": 0.058
+   },
+   "winner": "DATA",
+   "spreadR": 0.195
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.024,
+    "PROOF": 0.047
+   },
+   "winner": "DATA",
+   "spreadR": 0.199
+  },
+  {
+   "idx": 2,
+   "scores": {
+    "DATA": 0.058,
+    "PROOF": 0.058,
+    "FIT": 0.117
+   },
+   "winner": "DATA",
+   "spreadR": 0.268
+  },
+  {
+   "idx": 3,
+   "scores": {
+    "DATA": 0.049,
+    "PROOF": 0.049
+   },
+   "winner": "DATA",
+   "spreadR": 0.19
+  },
+  {
+   "idx": 4,
+   "scores": {
+    "DATA": 0.023,
+    "PROOF": 0.162,
+    "FIT": 0.023
+   },
+   "winner": "DATA",
+   "spreadR": 0.234
+  },
+  {
+   "idx": 5,
+   "scores": {
+    "DATA": 0.023,
+    "PROOF": 0.162,
+    "FIT": 0.023
+   },
+   "winner": "DATA",
+   "spreadR": 0.234
+  }
+ ],
+ "sonicpursuit": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.049,
+    "PROOF": 0.005,
+    "FIT": 0.005
+   },
+   "winner": "PROOF",
+   "spreadR": 0.199
+  }
+ ],
+ "stackrig": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.013,
+    "PROOF": 0.013,
+    "FIT": 0.013
+   },
+   "winner": "DATA",
+   "spreadR": 0.203
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.01,
+    "PROOF": 0.01,
+    "FIT": 0.01
+   },
+   "winner": "DATA",
+   "spreadR": 0.199
+  },
+  {
+   "idx": 2,
+   "scores": {
+    "DATA": 0.01,
+    "PROOF": 0.051,
+    "FIT": 0.01
+   },
+   "winner": "DATA",
+   "spreadR": 0.199
+  }
+ ],
+ "stagea": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.221,
+    "PROOF": 0.221,
+    "FIT": 0.011
+   },
+   "winner": "FIT",
+   "spreadR": 0.212
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.046,
+    "PROOF": 0.246,
+    "FIT": 0.005
+   },
+   "winner": "FIT",
+   "spreadR": 0.455
+  }
+ ],
+ "stoolracer": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.42,
+    "PROOF": 0.571
+   },
+   "winner": "DATA",
+   "spreadR": 0.3
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.162,
+    "PROOF": 0.428
+   },
+   "winner": "DATA",
+   "spreadR": 0.3
+  }
+ ],
+ "stormarc": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.057,
+    "PROOF": 0.057,
+    "FIT": 0.01
+   },
+   "winner": "FIT",
+   "spreadR": 0.081
+  }
+ ],
+ "superkart": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.019,
+    "PROOF": 0.01
+   },
+   "winner": "PROOF",
+   "spreadR": 0.199
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.011,
+    "PROOF": 0.011,
+    "FIT": 0.011
+   },
+   "winner": "DATA",
+   "spreadR": 0.249
+  }
+ ],
+ "supra": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.01,
+    "PROOF": 0.01,
+    "FIT": 0.01
+   },
+   "winner": "DATA",
+   "spreadR": 0.137
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.01,
+    "PROOF": 0.01,
+    "FIT": 0.01
+   },
+   "winner": "DATA",
+   "spreadR": 0.105
+  }
+ ],
+ "turbos992": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.004,
+    "PROOF": 0.107,
+    "FIT": 0.017
+   },
+   "winner": "DATA",
+   "spreadR": 0.406
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.004,
+    "PROOF": 0.004,
+    "FIT": 0.004
+   },
+   "winner": "DATA",
+   "spreadR": 0.134
+  }
+ ],
+ "twinfang": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.071,
+    "PROOF": 0.012,
+    "FIT": 0.012
+   },
+   "winner": "PROOF",
+   "spreadR": 0.22
+  }
+ ],
+ "vector": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.005,
+    "FIT": 0.005
+   },
+   "winner": "DATA",
+   "spreadR": 0.241
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.01,
+    "PROOF": 0.01,
+    "FIT": 0.01
+   },
+   "winner": "DATA",
+   "spreadR": 0.124
+  }
+ ],
+ "venomf5": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.417,
+    "PROOF": 0.559
+   },
+   "winner": "DATA",
+   "spreadR": 0.2
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.712,
+    "PROOF": 0.749
+   },
+   "winner": "DATA",
+   "spreadR": 0.199
+  }
+ ],
+ "voltkart": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.021,
+    "PROOF": 0.021,
+    "FIT": 0.021
+   },
+   "winner": "DATA",
+   "spreadR": 0.219
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.012,
+    "PROOF": 0.108,
+    "FIT": 0.012
+   },
+   "winner": "DATA",
+   "spreadR": 0.29
+  }
+ ],
+ "wagoneer": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.119,
+    "PROOF": 0.318,
+    "FIT": 0.008
+   },
+   "winner": "FIT",
+   "spreadR": 0.324
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.084,
+    "PROOF": 0.265
+   },
+   "winner": "DATA",
+   "spreadR": 0.202
+  }
+ ],
+ "xj220": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.006,
+    "PROOF": 0.006,
+    "FIT": 0.097
+   },
+   "winner": "DATA",
+   "spreadR": 0.189
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.044,
+    "FIT": 0.005
+   },
+   "winner": "DATA",
+   "spreadR": 0.147
+  }
+ ],
+ "z32": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.005,
+    "FIT": 0.005
+   },
+   "winner": "DATA",
+   "spreadR": 0.195
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.005,
+    "PROOF": 0.005,
+    "FIT": 0.005
+   },
+   "winner": "DATA",
+   "spreadR": 0.198
+  }
+ ],
+ "zr1": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.074,
+    "PROOF": 0.114,
+    "FIT": 0.015
+   },
+   "winner": "FIT",
+   "spreadR": 0.189
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.067,
+    "PROOF": 0.149,
+    "FIT": 0.034
+   },
+   "winner": "FIT",
+   "spreadR": 0.214
+  }
+ ],
+ "zr1xv4e": [
+  {
+   "idx": 0,
+   "scores": {
+    "DATA": 0.01,
+    "PROOF": 0.01,
+    "FIT": 0.01
+   },
+   "winner": "DATA",
+   "spreadR": 0.175
+  },
+  {
+   "idx": 1,
+   "scores": {
+    "DATA": 0.011,
+    "PROOF": 0.011,
+    "FIT": 0.011
+   },
+   "winner": "DATA",
+   "spreadR": 0.15
+  }
+ ]
+}
