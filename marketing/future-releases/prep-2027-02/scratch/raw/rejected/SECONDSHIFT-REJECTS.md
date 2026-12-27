@@ -1,0 +1,4 @@
+# Second Shift (#104) side candidates — rejects (2026-12-24)
+Winner: gen-secondshift-side.webp (dark green wagon, kept in scratch/raw/) — strongest continuous clearcoat environment streak + roofline rim light of the three, clearest roof rails, glass shows headrests + steering wheel with depth, cleanest plain steel wheels in well-formed arches, no spoiler, no badges/text.
+- secondshift-cand1-silver.webp (silver-grey): REJECT — glass flatter and more opaque (less interior depth), small rear roof lip reads as a spoiler hint, busier front bumper intake detail; surfacing a step below the winner.
+- secondshift-cand2-white.webp (off-white): REJECT — white paint washes out shutlines and surfacing detail, black mirror housing reads as a trim mismatch, visible lower fog lamp and small rear roof spoiler add sporty/trim detail the sleeper brief does not name.
