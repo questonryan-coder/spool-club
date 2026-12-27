@@ -17,5 +17,17 @@
   "caster_bottom": 994,
   "caster_above_ground_px": 1.2,
   "tire_dia_norm": 419
+ },
+ "W1": {
+  "tire_bottom": 996,
+  "caster_bottom": 997,
+  "caster_above_ground_px": -1.2,
+  "tire_dia_norm": 419
+ },
+ "W2": {
+  "tire_bottom": 997,
+  "caster_bottom": 997,
+  "caster_above_ground_px": 0.0,
+  "tire_dia_norm": 421
  }
 }
