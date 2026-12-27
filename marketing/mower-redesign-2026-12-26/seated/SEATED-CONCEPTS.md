@@ -22,8 +22,10 @@ Owner's ruling on D — Neon Works (Dec 26, 21:41 MST, verbatim): *"Okay very ni
 | S1 — Rear Saddle | on the line (0 px) |
 | S2 — Cockpit | on the line (≈1 px — inside measurement noise) |
 | S3 — Tractor Throne | on the line (≈1 px — inside measurement noise) |
+| W1 — Ape Line | on the line (≈1 px — inside measurement noise) |
+| W2 — Scoop Throne | on the line (0 px) |
 
-All three hold the ground-line law as drawn — the failure mode that killed direction C in the first pass does not recur here.
+All five hold the ground-line law as drawn — the failure mode that killed direction C in the first pass does not recur here.
 
 ---
 
@@ -50,10 +52,32 @@ All three hold the ground-line law as drawn — the failure mode that killed dir
 
 ---
 
-## Ranked read
+## The wild pair — added on the owner's word (Dec 26, 21:47 MST: *"Be creative."*)
 
-1. **S1 — REAR SADDLE.** The seating change with the least collateral damage: the machine's stance, length, and D-surfaces survive almost untouched, the controls are the ones a mower actually steers with, and the rider's weight sits where the machine wants it. It answers the owner's ruling most literally — a seating arrangement and steering, added to Neon Works, not a re-invention of it. Lowest build risk of the three: seat bracket + bars + pegs graft onto the existing plate geometry.
-2. **S3 — TRACTOR THRONE.** The most memorable silhouette and the strongest monster-tractor character; it ranks second because the enthroned rider shrinks the machine's menace and the wheel foreshortens badly in side view — a real cost in a game that is *only* side view.
-3. **S2 — COCKPIT.** The sportiest and the best "race car" read, but it spends the most of what made D the pick — the finished deck surfaces — and hides the rider's feet behind the pipes. If the owner wants the car to feel like a dragster first and a mower second, this is his variant; as a Mow Monster, it dilutes the mower most.
+The three S variants above are the cautious pass. The owner then explicitly licensed boldness, so two more variants push the seat/steering architecture as far as the locked laws allow. The laws did not loosen — same engine, tires, caster, livery family, side elevation, measured ground line, true-scale rider with hands on the steering. Only the imagination widened.
 
-**Files:** 6 plates in this folder (machine + hero per variant); `raw/` holds the six generations, the build script, and the measurement record. Nothing here is wired, shipped, or live — v9981 stands.
+## W1 — APE LINE
+`variant-W1-ape-line.png` · `variant-W1-ape-line-hero.png`
+
+**Seat/steering architecture:** there is no bolted-on seat. The deck's raised center spine — D's own signature structure — flows up and back and **grows into a low solo saddle** on a short chrome spring mount, just ahead of the rear tire. Steering is a set of tall chrome **ape-hanger bars** on a raked riser column: the bars sweep up to shoulder height and back to the rider, who sits leaned back with both arms raised to the grips, feet forward on low pegs. Chopper geometry, end to end.
+**Stance and rider read:** the most distinctive silhouette in the whole pass. The ape hangers give the rear half of the car a second vertical gesture that answers the scoop, and the rider's raised-arms, laid-back posture is pure character — nobody else in the fleet sits like this, because nobody else's machine is shaped like this. The seat being the spine means the seating reads as *grown*, not *installed*: the one variant where seat, deck, and steering are a single gesture.
+**Honest weaknesses:** the chopper posture is a cruiser's, not a racer's — leaned back, arms up; if the owner wants the rider to read as attacking the strip, this posture argues the other way. Ape hangers are also the least precision-looking steering here (they're bars, not a wheel), and their height makes the bars the first thing the eye lands on after the scoop. Build risk is real: the spine-to-saddle flow has to be re-arted as one continuous form, the hardest single surface in the set.
+
+## W2 — SCOOP THRONE
+`variant-W2-scoop-throne.png` · `variant-W2-scoop-throne-hero.png`
+
+**Seat/steering architecture:** the seat's backrest is a **second polished-aluminum blower scoop** — a smaller twin of the engine's intake — mounted behind the rider as a shell with a black cushion inset on its face. The machine carries two scoops: one feeds the engine, one holds the driver. Steering is a low, wide chrome **drag bar** on a short column; pegs flank the engine.
+**Stance and rider read:** the twin-scoop rhyme is the most ownable idea in the pass — it could belong to no other car. Two tall polished verticals bookend the machine, the rider sits upright between them against the metal shell, and the whole rear reads as a throne built from the car's own vocabulary.
+**Honest weaknesses:** as drawn, the backrest shell reads boxier than the intake scoop — more polished tank than flared scoop mouth; the rhyme is there but a build must shape the flare into the shell or the joke lands at half strength. The tall shell also adds a big flat reflective surface that will catch scene light differently from every other panel, and the drag bar is the plainest steering of the five — the variant spends all its invention on the seat and none on the controls.
+
+---
+
+## Ranked read (all five)
+
+1. **W1 — APE LINE. The wild one wins.** It is the only variant where the seat is not equipment added to the machine but the machine's own architecture — D's spine was already the car's signature, and growing the saddle out of it makes the seating inevitable rather than applied. The ape hangers do what the owner's creativity license asked for: the steering *is* the character. It keeps nearly all of D's surfaces, holds the ground line, and its costs (cruiser posture, bars-over-wheel) are taste calls, not defects. If the Mow Monster is the fleet's character car — and it is — this is its seat.
+2. **S1 — REAR SADDLE.** The best of the safe three and the lowest-risk build in the set: mower-native controls, weight over the drive tire, stance untouched. It ranks second, not first, only because it adds a seat to the car while W1 makes the car *be* the seat. If the owner wants the ruling answered with zero drama, this is still the pick.
+3. **W2 — SCOOP THRONE.** The most ownable single idea (the twin scoop) held back by its own execution — the shell needs its flare shaped in a build, and the drag bar is an afterthought. Concept strength beats S3's polish; with the flare fixed it could challenge S1.
+4. **S3 — TRACTOR THRONE.** Fully realized and full of character, but the enthroned rider shrinks the machine and the near-horizontal wheel foreshortens in the only view the game has. A good variant that the side-elevation law quietly taxes.
+5. **S2 — COCKPIT.** The sportiest read and the weakest Mow Monster: it spends the most D-surface, hides the rider's feet behind the zoomies, and trades the mower for a go-kart. Ranked last of the five — not bad, just the least *this car*.
+
+**Files:** 10 plates in this folder (machine + hero per variant); `raw/` holds the ten generations, the build scripts, and the measurement record. Nothing here is wired, shipped, or live — v9981 stands.
