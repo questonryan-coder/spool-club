@@ -1,0 +1,5 @@
+# September rejects
+- fullbreakfast r1: ground-shadow remnant under body survived cutout (smudge visible on white/mid-grey evidence composites, #106 defect class); wheel contact rows rear 724 vs front 716 = 8 px spread, over the 6 px gate.
+- fullbreakfast r2: contacts passed (spread 1 px) but a faint ground-shadow smudge survived under the rear tyre/sill on the white + mid-grey evidence composites (#106 defect class) — rejected on the evidence sheet.
+- fullbreakfast r3: soft shadow pool under the sill survived the cutout (grey oval on evidence composites, middle contact blob at row 737) and dragged the front contact row to 762 vs rear 752 (spread 10 px as processed) — rejected on the evidence sheet; retained as repair candidate if r4 fails.
+- tonup r1: design truth held (clip-ons, humped seat cowl, turbos at the engine) but the bike sat small in the middle of the frame with wide empty margins — not spanning the full width, so the native master would bank far below the set's resolution class. Re-rolled for full-frame framing.
