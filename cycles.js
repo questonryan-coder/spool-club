@@ -634,7 +634,6 @@ function spotHTML(){ var log=S.passLog||[]; if(!log.length) return "";
  var best=log.slice().sort(function(a,b){return a.et-b.et;})[0];
  return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#ff7e47">🔦 GARAGE SPOTLIGHT</div><div class="cy-note"><b>'+esc(best.car||'Your car')+'</b> holds your fastest slip: '+Number(best.et).toFixed(2)+'s @ '+Math.round(best.mph||0)+' mph.</div>'; }
 /* v277 CLUBHOUSE v277 — loop keeps rolling */
-function loopHTML(){ return ""; /* v5997 loop text removed */ }
 
 /* v278 QUALIFYING — best-three average seeds your bracket spot */
 function qualHTML(){ var log=(S.passLog||[]).slice().sort(function(a,b){return a.et-b.et;});
@@ -683,7 +682,6 @@ function exportText(){ seedLifetime(); return "SPOOL CLUB PASS LOG — lifetime 
 function resetHTML(){ var has=false; try{has=!!localStorage.getItem(KEY+"_backup");}catch(e){}
  return '<hr style="border-color:#1c2a3d;margin:14px 0"><div class="cy-h" style="color:#9fb0c3">🧹 CLUBHOUSE RESET</div><div class="cy-note">Clears clubhouse stats only. Cars, coins, garage untouched. A backup is saved first — restore anytime.</div><button type="button" id="cy-reset">'+(S.__resetArm?'TAP AGAIN TO CONFIRM':'RESET CLUBHOUSE STATS')+'</button>'+(has?'<button type="button" id="cy-restore">↩️ RESTORE BACKUP</button>':''); }
 /* v289 CLUBHOUSE v289 — loop keeps rolling */
-function loop2HTML(){ return ""; /* v5997 loop text removed */ }
 
 /* v290 REACTION LAB — trainer grade */
 function reactHTML(){ if(!S.bestRT) return ""; var g=S.bestRT<0.15?"S — PRO TREE":S.bestRT<0.22?"A — SHARP":S.bestRT<0.32?"B — CLUB": "C — KEEP SWINGING";
@@ -718,9 +716,7 @@ function bestPassHTML(){ var log=S.passLog||[]; if(!log.length) return ""; var b
 /* v299 CLUB PLEDGE — tap to pledge tonight */
 function pledgeHTML(){ return '<div class="cy-note">✋ CLUB PLEDGE: '+(S.pledges||0)+' nights pledged.</div><button type="button" id="cy-pledge">I RACE TONIGHT</button>'; }
 /* v300 THREE HUNDRED — milestone */
-function threeHTML(){ return '<div class="cy-h" style="color:#ffd23f">🏆 v300 — THREE HUNDRED UPGRADES DEEP</div><div class="cy-note">Sideways, loud, bracket heart. Still analyzing, still improving.</div>'; }
 /* v301 LOOP — keeps rolling */
-function loop3HTML(){ return ""; /* v5997 loop text removed */ }
 
 /* v302 PHOTO FINISH — close wins in log (margin unknown, win+slow ET proxy honest) */
 function photoHTML(){ var log=S.passLog||[]; if(!log.length) return "";
@@ -741,14 +737,12 @@ function streakHTML(){ if(!S.checkinStreak) return ""; return '<div class="cy-no
 /* v309 RESPECT BOARD */
 function respect2HTML(){ return '<div class="cy-note">🤝 RESPECT GIVEN: '+(S.respect||0)+' · CHANTS: '+(S.chants||0)+'</div>'; }
 /* v310 TEN-TEN — 310 deep */
-function tenHTML(){ return '<div class="cy-note">🔟 v310 — ten past three hundred, zero quit.</div>'; }
 /* v311 RIVAL REMATCH READY */
 function rematch2HTML(){ var log=S.passLog||[]; if(!log.length||log[0].win) return ""; return '<div class="cy-note">⚔️ REMATCH READY: '+(log[0].rival?esc(log[0].rival):"your last rival")+' took the last one. Answer tonight.</div>'; }
 /* v312 SESSION TARGET */
 function targetHTML(){ var log=S.passLog||[]; if(!log.length) return ""; var best=Math.min.apply(null,log.map(function(r){return r.et;}));
  return '<div class="cy-note">🎯 SESSION TARGET: beat <b>'+best.toFixed(2)+'s</b> — your best logged ET.</div>'; }
 /* v313 LOOP */
-function loop4HTML(){ return ""; /* v5997 loop text removed */ }
 
 /* v338 LIFETIME STREAK — current + best win run, kept forever */
 function lifeStreakHTML(){ seedLifetime(); var L=S.life; if(!L.races) return "";
@@ -5520,7 +5514,6 @@ function weekdayTwinHTML(){ var t=weekdayTwin(),body;
  '<button type="button" id="cy-weekdaytwin-copy">COPY WEEKDAY TWIN</button>'+
  '<button type="button" class="cy-go" id="cy-weekdaytwin-race">\u{1F3C1} SAME WEEKDAY, SAME NUMBER</button>'+
  '<div class="cy-note" id="cy-weekdaytwin-msg" aria-live="polite"></div>'; }
-function batch2353HTML(){ return weekdayTwinHTML(); }
 
 /* v2354-v2365 TWENTY-THIRD SLIP — twenty-third pass of each race day vs every other pass */
 function twentyThirdSlip(){ var log=(S.passLog||[]).filter(function(r){return isFinite(r.et)&&r.et>0&&r.ts;}).slice().sort(function(a,b){return (a.ts||0)-(b.ts||0);});
@@ -5547,7 +5540,6 @@ function twentyThirdSlipHTML(){ var t=twentyThirdSlip(),body;
  '<button type="button" id="cy-twentythirdslip-copy">COPY TWENTY-THIRD SLIP</button>'+
  '<button type="button" class="cy-go" id="cy-twentythirdslip-race">\u{1F3C1} RUN PASS TWENTY-THREE</button>'+
  '<div class="cy-note" id="cy-twentythirdslip-msg" aria-live="polite"></div>'; }
-function batch2365HTML(){ return twentyThirdSlipHTML(); }
 
 /* v2366-v2377 WEEKDAY TRAP TWIN — trap speed within 0.5 mph of an earlier pass the SAME day of week vs unmatched slips */
 function weekdayTrapTwin(){ var log=(S.passLog||[]).filter(function(r){return isFinite(r.et)&&r.et>0&&isFinite(r.mph)&&r.mph>0&&r.ts;}).slice().sort(function(a,b){return (a.ts||0)-(b.ts||0);});
@@ -6798,7 +6790,6 @@ function nineteenSlipHTML(){ var t=nineteenSlip(),body;
  '<button type="button" id="cy-nineteenslip-copy">COPY NINETEEN SLIP</button>'+
  '<button type="button" class="cy-go" id="cy-nineteenslip-race">\u{1F3C1} RUN THE NINETEEN</button>'+
  '<div class="cy-note" id="cy-nineteenslip-msg" aria-live="polite"></div>'; }
-function batch2905HTML(){ return nineteenSlipHTML(); }
 
 /* v2906-v2917 SCORE — whether your score slips (20th) stack up vs every other pass */
 function scoreSlip(){ var log=(S.passLog||[]).filter(function(r){return isFinite(r.et)&&r.et>0&&r.ts;}).slice().sort(function(a,b){return (a.ts||0)-(b.ts||0);});
@@ -6825,7 +6816,6 @@ function scoreSlipHTML(){ var t=scoreSlip(),body;
  '<button type="button" id="cy-scoreslip-copy">COPY SCORE SLIP</button>'+
  '<button type="button" class="cy-go" id="cy-scoreslip-race">\u{1F3C1} RUN THE SCORE</button>'+
  '<div class="cy-note" id="cy-scoreslip-msg" aria-live="polite"></div>'; }
-function batch2917HTML(){ return scoreSlipHTML(); }
 
 /* v2918-v2929 BLACKJACK — whether your blackjack slips (21st) stack up vs every other pass */
 function blackjackSlip(){ var log=(S.passLog||[]).filter(function(r){return isFinite(r.et)&&r.et>0&&r.ts;}).slice().sort(function(a,b){return (a.ts||0)-(b.ts||0);});
@@ -6852,7 +6842,6 @@ function blackjackSlipHTML(){ var t=blackjackSlip(),body;
  '<button type="button" id="cy-blackjackslip-copy">COPY BLACKJACK SLIP</button>'+
  '<button type="button" class="cy-go" id="cy-blackjackslip-race">\u{1F3C1} HIT THE BLACKJACK</button>'+
  '<div class="cy-note" id="cy-blackjackslip-msg" aria-live="polite"></div>'; }
-function batch2929HTML(){ return blackjackSlipHTML(); }
 
 /* v2930-v2941 TWENTY-TWO — whether your twenty-two slips (22nd) stack up vs every other pass */
 function twentyTwoSlip(){ var log=(S.passLog||[]).filter(function(r){return isFinite(r.et)&&r.et>0&&r.ts;}).slice().sort(function(a,b){return (a.ts||0)-(b.ts||0);});
@@ -6879,7 +6868,6 @@ function twentyTwoSlipHTML(){ var t=twentyTwoSlip(),body;
  '<button type="button" id="cy-twentytwoslip-copy">COPY TWENTY-TWO SLIP</button>'+
  '<button type="button" class="cy-go" id="cy-twentytwoslip-race">\u{1F3C1} RUN THE TWENTY-TWO</button>'+
  '<div class="cy-note" id="cy-twentytwoslip-msg" aria-live="polite"></div>'; }
-function batch2941HTML(){ return twentyTwoSlipHTML(); }
 
 /* v2942-v2953 TWENTY-THREE — whether your twenty-three slips (23rd) stack up vs every other pass */
 function twentyThreeSlip(){ var log=(S.passLog||[]).filter(function(r){return isFinite(r.et)&&r.et>0&&r.ts;}).slice().sort(function(a,b){return (a.ts||0)-(b.ts||0);});
