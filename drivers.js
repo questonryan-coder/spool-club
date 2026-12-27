@@ -70,12 +70,20 @@ var SRC="art/driver/driver-pilot-v1.png";
                a clipped full figure can still read as a body in the
                opening on SOME surface; with this asset there is no body
                to read. Pivot = the chin point (bbox bottom-centre);
-               normH 1.00 = the tight crop's full height. */
+               normH 1.00 = the tight crop's full height.
+   - standing: STANDING RIDER (v9981) — photoreal full figure in the
+               pilot's livery (white/yellow helmet, black/yellow suit),
+               braced riding stance, generated for the Mower's platform:
+               feet planted, arms steep, gloves together at hip height
+               working the handle controls. Pivot = the boot midpoint at
+               the sole line; normH 1.00 = the tight crop's full height;
+               a soft contact shadow is baked under the boots. */
 var FIGURES={
  v1:{src:SRC,pivot:[0.50,1.00],normH:0.96,aspect:1},
  reclined:{src:"art/driver/driver-pilot-reclined.png",pivot:[0.499,0.907],normH:0.810,aspect:2},
  seated:{src:"art/driver/driver-pilot-seated.png",pivot:[0.459,0.875],normH:0.833,aspect:1},
- helmet:{src:"art/driver/driver-helmet.png",pivot:[0.50,1.00],normH:1.00,aspect:0.8828}
+ helmet:{src:"art/driver/driver-helmet.png",pivot:[0.50,1.00],normH:1.00,aspect:0.8828},
+ standing:{src:"art/driver/driver-standing.png",pivot:[0.540,1.00],normH:1.00,aspect:0.3198}
 };
 function figOf(seat){ return FIGURES[(seat&&seat.figure)||"v1"]||null; }
 
@@ -120,7 +128,11 @@ var SEATS={
  apexformula:{cockpitMode:"open",figure:"helmet",seatX:0.508,seatY:0.470,driverScale:0.19,roofYAtSeat:null,
   /* HELMET-ONLY CORRECTIVE 2026-12-26 (v9979): same fix as indyapex (identical framing) — figure "helmet" (the pilot's helmet alone, extracted from the reclined figure; nothing below the chin exists in the asset), driverScale 0.19 (full helmet height = 1.24x the rim-to-halo band), seatY 0.470 (chin point; crown 0.280 under the halo underside, 27% of the helmet below the rim), seatX 0.508 (rear edge 0.487 against the opening's rear). Root cause of the v9977 live failure was the showroom overlay drawing the V1 figure with V1 anchor math for every car — fixed in showroom.js the same pass. See the indyapex row for the full measured account. Canvas diff vs no-driver: visible x 0.487-0.528, y 0.283-0.424. Verified on the LIVE showroom. */
   cabinClip:[[0.478,0.42],[0.478,0.345],[0.495,0.295],[0.53,0.27],[0.575,0.267],[0.608,0.30],[0.605,0.35],[0.598,0.422],[0.55,0.428]]},
- biturbo:{cockpitMode:"none"} /* Twinheart #1: opaque black glass (spec classification) — control row, never drawn */
+ biturbo:{cockpitMode:"none"}, /* Twinheart #1: opaque black glass (spec classification) — control row, never drawn */
+ mowmonster:{cockpitMode:"open",figure:"standing",seatX:0.055,seatY:0.807,driverScale:1.215,roofYAtSeat:null,
+  seatException:{reason:"The rider STANDS on the rear platform aft of the rear axle (owner platform ruling) — the pin is the platform standing point on the deck surface, not a cockpit seat; no seat exists inside the axle span on this machine.",approvedBy:"Queston (owner), 2026-12-26 18:38 MST"},
+  /* PLATFORM RIDER 2026-12-26 (v9981 — owner: "I think it needs a platform for the driver" + "Throttle and brake."): the v9981 plate carries a stand-on platform (diamond-plate deck + strut + trailing caster, contact row 829 = the fleet ground line, Δ 0 vs both wheels) and real handle controls (right twist grip + thumb lever, left brake perch + squeeze blade, cables down the tube). The rider is the separate STANDING figure (plate stays clean beneath, One Main Art Piece law): fit solved from the figure's own measured geometry — gloves at +0.062H / 0.433H above the boot-midpoint pivot land on the control cluster (gloves (140,235) sprite px: near glove wraps the grip's right end + thumb lever, far glove at the brake perch with fingers over the blade root), soles on the deck surface (pin y 675 sprite px = deck top at the standing zone), boots span sprite x 43-111 fully on the deck, toes occluded by the rear tire via the clip's tire-arc right boundary (deck does the same). driverScale 1.215 = a 1016px rider on the 836px sprite = 1.78 m at the sprite's 561 px/m — true scale; the crown rides 0.41 sprite-heights above the frame, absorbed by the stage like the kart rows. Harness-verified before wiring (marketing/mower-platform-2026-12-26/raw/harness2-*): hands on the controls, feet on the deck, braced lean — the riding read holds. */
+  cabinClip:[[-0.075,-0.42],[0.175,-0.42],[0.175,0.20],[0.165,0.36],[0.115,0.40],[0.108,0.56],[0.098,0.66],[0.093,0.80],[0.10,0.845],[-0.075,0.845]]}
 };
 
 /* ---------- VAL-11 / VAL-12 gate (spec Step 0, finalized) ----------
