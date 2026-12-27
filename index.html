@@ -8110,7 +8110,11 @@ body.attract-on header,body.attract-on nav,body.attract-on footer{display:none!i
    silent failure, never blocks play. */
 window.__spoolViewport=function(){ try{ var ph=matchMedia("(pointer:coarse)").matches&&Math.min(screen.width||999,screen.height||999)<600; if(!ph) return "desktop"; return matchMedia("(orientation:portrait)").matches?"phone_portrait":"phone_landscape"; }catch(e){ return "desktop"; } };
 window.__spoolCount=function(ev,car,vp){ try{
-  var U=window.SUPABASE_URL, K=window.SUPABASE_ANON_KEY; if(!U||!K) return;
+  /* v9982: cloudsave.js keeps its URL/key inside its IIFE closure — they
+     are NOT window globals (v9981 read window.* and silently no-opped).
+     The counter carries its own copy of the same public values: the anon
+     key is a public shipped value (identical to cloudsave.js). */
+  var U="https://ecnawhabavqcajxfrjkd.supabase.co", K="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjbmF3aGFiYXZxY2FqeGZyamtkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNjEzMTgsImV4cCI6MjExMjgzNzMxOH0.ED4oBEFVJiYcNWI_wttiNka7oHFUhdTukDXB5VsJCVQ";
   fetch(U+"/rest/v1/rpc/spool_count_inc",{method:"POST",keepalive:true,headers:{"apikey":K,"Authorization":"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({p_event:ev,p_car:car||"",p_viewport:vp||""})}).catch(function(){});
 }catch(e){} };
 (function(){ try{
