@@ -4089,7 +4089,7 @@ body.race-result #drag-call:empty{display:none!important}
      if(cand.n!==lastA&&cand.n!==lastB){ f=cand; break; } tries++; }
     if(!f) f=CAST_CROWD[s2%CAST_CROWD.length];
     lastB=lastA; lastA=f.n;
-    slots.push({fx:(s2+0.5)/rows.length+(rnd()-0.5)*0.03,row:rows[s2],sp:4.5+rnd()*3,ph:rnd()*6.28,f:f,flip:rnd()<0.5,band:(rnd()*3)|0});
+    slots.push({fx:(s2+0.5)/rows.length+(rnd()-0.5)*0.03,row:rows[s2],sp:4.5+rnd()*3,ph:rnd()*6.28,f:f,flip:rnd()<0.5,band:(rnd()*3)|0,hf:0.7+rnd()*0.6,iv:0.6+rnd()*0.9,hop:-1,nxt:-1,hops:0,hopH:0,waveSeen:-9}); /* v9985: hf/iv = per-fan hop height / interval factors; hop/nxt/hops/hopH/waveSeen = the driven hop state (see _crowdLife) */
    }
    _reactSlotCache={key:seed,slots:slots}; return slots;
   }
@@ -4231,6 +4231,56 @@ body.race-result #drag-call:empty{display:none!important}
   }
   var _standCache={key:"",A:null,gm:null};
   var _lastStandGm=null; /* v9862: the geometry the cast layer last built (the reaction layer reuses it) */
+  /* ---- v9985 CROWD LIFE (owner Dec 27, 00:50: "Crowd has to move
+     unless, they can fly"): the v9862 crowd was a baked painting
+     plus 14 fans on a sine whose factor sat at 0.25 at staging —
+     the react clamp read 0 and the whole stand stood frozen
+     mid-cheer (the owner's own staging captures). The fix is a
+     DRIVEN state, not a loop: _crowdLife.E is an energy with
+     causes — a staging SETTLE floor (never zero: the crowd
+     breathes and shifts its weight while it waits), a race base,
+     nitrous holding it high, and two IMPULSES, the launch and the
+     finish, each firing a surge WAVE that travels the stand
+     (waveT/waveAmp/waveC), popping fans in seat order as its front
+     passes and rolling through the baked mass as a sectioned
+     swell. A win surges harder than a loss; after the finish the
+     energy decays back to a results settle. Two consumers ride
+     the state: the mass (_drawCastCrowd blits the tile in
+     sections on _crowdMassOff) and the featured fans
+     (_drawCrowdReact: scheduled hops on a gravity parabola —
+     fast off the ground, hang at the top, land, rest — at
+     per-fan rates, so the band never bounces in unison and
+     nobody hovers). _excite still drives the phone lights,
+     light sticks and audio exactly as before; this state is
+     bodies only. */
+  var _crowdLife={t:0,E:0.12,seed:-1,launchSeen:-9,finishSeen:-9,waveT:-9,waveAmp:0,waveAge:9,waveC:-1,waveEnv:0,doneWin:null,W:1};
+  function _crowdLifeStep(tsec,phase,racingNow){
+   var cl=_crowdLife, dt=Math.min(0.1,Math.max(0,tsec-cl.t)); cl.t=tsec;
+   var seed=_crowdSeed(); if(cl.seed!==seed){ cl.seed=seed; cl.E=0.12; cl.waveT=-9; cl.waveAmp=0; cl.doneWin=null; }
+   if(AFX.launchT>0&&cl.launchSeen!==AFX.launchT){ cl.launchSeen=AFX.launchT; cl.waveT=tsec; cl.waveAmp=1; cl.E=Math.max(cl.E,0.92); } /* the launch impulse */
+   if(phase==="done"&&AFX.finishT>0&&cl.finishSeen!==AFX.finishT){ cl.finishSeen=AFX.finishT; /* the finish impulse — the result read exactly as finish() reads it */
+    cl.doneWin=null;
+    if(P&&!P.fail){ if(R&&R.fail) cl.doneWin=true; else if(R&&P.doneAbs!=null&&R.doneAbs!=null) cl.doneWin=P.doneAbs<=R.doneAbs; }
+    else if(P&&P.fail) cl.doneWin=false;
+    cl.waveT=tsec; cl.waveAmp=cl.doneWin===true?1:(cl.doneWin===false?0.72:0.6); cl.E=Math.max(cl.E,cl.doneWin===false?0.78:0.95); }
+   var tgt=0.12; /* the staging settle floor — life, not zero */
+   if(racingNow){ tgt=0.45; if(P&&P.boostTill>simT) tgt=0.78; if(AFX.launchT>0&&tsec-AFX.launchT<1.4) tgt=1; }
+   else if(phase==="done"){ var fa=AFX.finishT>0?tsec-AFX.finishT:9; tgt=0.18+((cl.doneWin===false?0.55:0.75)-0.18)*Math.exp(-fa/2.4); } /* the results settle */
+   cl.E+=(tgt-cl.E)*Math.min(1,dt*(tgt>cl.E?5.5:1.6)); /* fast attack, slow release — caused motion has a shape */
+   cl.waveAge=tsec-cl.waveT; cl.waveC=-0.12+cl.waveAge*0.85; cl.waveEnv=(cl.waveAge>=0&&cl.waveAge<4)?cl.waveAmp*Math.exp(-cl.waveAge/1.5):0;
+  }
+  function _crowdMassOff(x){ /* the baked mass stirs: two slow
+     components at different wavelengths and speeds (never one
+     unison bob) plus the surge wave packet while a wave is live.
+     ~0.5 px at the staging settle, ~1-3 px under race energy,
+     ~5 px under the wave front. Half-pixel snapped (the v9903
+     seam law: fractional offsets smear). */
+   var E=_crowdLife.E, t=_crowdLife.t, a=0.5+3.0*E*E;
+   var y=a*(0.62*Math.sin(x*0.013-t*1.15)+0.38*Math.sin(x*0.031+t*1.9+1.7));
+   if(_crowdLife.waveEnv>0.02){ var dx=x/Math.max(1,_crowdLife.W)-_crowdLife.waveC; y-=5.2*_crowdLife.waveEnv*Math.exp(-(dx*dx)/0.026); }
+   return Math.round(y*2)/2;
+  }
+  function _crowdHopGap(E){ return 26*Math.pow(0.045,Math.max(0,Math.min(1,(E-0.10)/0.90))); } /* mean seconds between one fan's hops at energy E: ~24 s at the staging settle, ~8 s at race base, ~1.2 s at full surge — x14 fans at staggered phases, the band always has life and never a unison bounce */
   function _drawCastCrowd(g,W,H,tallScene,_crowdTop,_barY,_trackY,px){
    var B=_barY-_crowdTop; if(B<24) return;
    var seed=_crowdSeed(), key=W+"x"+H+"x"+(tallScene?1:0)+"s"+seed+((_crowdPhoto.complete&&_crowdPhoto.naturalWidth)?"p":""); /* v9930: the tile rebuilds once the crowd plate lands */
@@ -4245,12 +4295,22 @@ body.race-result #drag-call:empty{display:none!important}
       fix is in _buildStandTileA (the x=0 aisle now also bakes at x=720). */
    window.__crowdDebug={seed:seed,figs:gm2.figs,tiers:gm2.tiers.map(function(t){ return {floor:t.floor,hRef:+t.hRef.toFixed(2)}; }),top:_crowdTop,B:B}; /* v9862 diag surface: every baked figure's member/stature/drawn height, for the scale probe */
    g.fillStyle="#0a0f1c"; g.fillRect(0,_crowdTop,W,B);
-   for(x=off-STAND_TILE_W;x<W;x+=STAND_TILE_W) g.drawImage(_standCache.A,x,_crowdTop);
+   _crowdLife.W=W;
+   if((typeof REDUCED!=="undefined"&&REDUCED)||_crowdLife.E<0.03){ for(x=off-STAND_TILE_W;x<W;x+=STAND_TILE_W) g.drawImage(_standCache.A,x,_crowdTop); }
+   else { /* v9985: the tile blits in 92px sections, each riding _crowdMassOff — the same pixels and the same art, ~8x the draw calls, no per-figure work; the mass stirs and the surge wave rolls through it */
+    for(var _sx0=off-STAND_TILE_W;_sx0<W;_sx0+=92){ var _swd=Math.min(92,W-_sx0); if(_swd<=0) break;
+     var _srcX=(((_sx0-off)%STAND_TILE_W)+STAND_TILE_W)%STAND_TILE_W, _yo=_crowdMassOff(_sx0+_swd/2), _rem=STAND_TILE_W-_srcX;
+     if(_swd<=_rem) g.drawImage(_standCache.A,_srcX,0,_swd,B,_sx0,_crowdTop+_yo,_swd,B);
+     else { g.drawImage(_standCache.A,_srcX,0,_rem,B,_sx0,_crowdTop+_yo,_rem,B); g.drawImage(_standCache.A,0,0,_swd-_rem,B,_sx0+_rem,_crowdTop+_yo,_swd-_rem,B); } } }
   }
   /* ---- v9862: the crowd REACTS — cast fans on the factor model.
      The v9857/v9860 wiring is untouched: bounce and sway amplitude
      are proportional to react = clamp((_excite-0.30)/0.70), still
      at staging idle; kill the excitement and the crowd sits down.
+     (v9985 SUPERSEDES the motion model above: react is now the
+     driven _crowdLife energy and the bounce is a scheduled
+     gravity-parabola hop — see the CROWD LIFE block. WHO moves,
+     the slots and the seat-back law are unchanged.)
      What changed is WHO moves: the sprites are the cast mattes
      (graded per slot tier by _castSprite), one per slot, moving as
      whole figures only — never bent, squashed or redrawn. Their
@@ -4274,7 +4334,7 @@ body.race-result #drag-call:empty{display:none!important}
   }
   function _drawCrowdReact(g,W,H,tallScene,_crowdTop,_barY,px,tsec,excite){
    var B=_barY-_crowdTop; if(B<24) return;
-   var react=Math.max(0,Math.min(1,((excite||0.25)-0.30)/0.70));
+   var react=_crowdLife.E; /* v9985: the fans ride the DRIVEN crowd energy (see _crowdLifeStep) — the v9860 excite-clamp read 0 at staging and froze them solid; the energy's staging floor is life, not zero */
    window.__crowdReact=+react.toFixed(3);
    var gm=(_lastStandGm&&_lastStandGm.W===W&&_lastStandGm.tall===tallScene)?_lastStandGm:_standGeom(W,H,tallScene,_crowdTop,_barY);
    var F=_reactFans(_crowdSeed()), still=(typeof REDUCED!=="undefined"&&REDUCED);
@@ -4282,10 +4342,19 @@ body.race-result #drag-call:empty{display:none!important}
     var dh=T.hRef*1.45; if(T.floor-dh<_crowdTop+6) continue; /* crown guard: a jumping fan never enters the fascia/HUD zone */
     var dw=dh*(spr.CW/F.FH), dch=dh*(F.CH/F.FH);
     var sx=s.fx*W-px*5.2; if(sx<-dw||sx>W+dw) continue;
-    var bob=still?0:-Math.abs(Math.sin(tsec*s.sp+s.ph))*7*react;
-    var sway=still?0:Math.sin(tsec*s.sp*0.47+s.ph)*1.6*react;
-    g.globalAlpha=0.32+0.68*react;
-    g.drawImage(spr.c,sx-dw/2+sway,T.floor-dch+bob,dw,dch);
+    var hopY=0, hopAct=0; /* v9985: scheduled hops on a gravity parabola (4*hu*(1-hu) — fast off the ground, hang at the top, land, rest), replacing the retired sine bob; the surge wave starts hops in seat order as its front passes each fan */
+    if(!still){
+     if(_crowdLife.waveEnv>0.05&&s.waveSeen!==_crowdLife.waveT&&_crowdLife.waveC>=(sx-dw/2)/Math.max(1,W)-0.02){ s.waveSeen=_crowdLife.waveT; if(s.hop<0){ s.hop=tsec; s.hopH=dh*(0.05+0.13*_crowdLife.waveEnv)*s.hf; } }
+     if(s.hop>=0){ var hu=(tsec-s.hop)/0.46;
+      if(hu>=1){ s.hop=-1; s.hops++; s.nxt=tsec+_crowdHopGap(react)*s.iv*(0.7+0.6*((s.hops*0.618)%1)); }
+      else { hopY=-s.hopH*4*hu*(1-hu); hopAct=1; } }
+     if(s.hop<0){ if(s.nxt<0) s.nxt=tsec+1+(s.ph%3)+_crowdHopGap(react)*s.iv*0.5;
+      if(tsec>=s.nxt){ s.hop=tsec; s.hopH=dh*(0.04+0.09*react)*s.hf; } }
+    }
+    var sway=still?0:Math.sin(tsec*0.45*(0.8+s.iv*0.3)+s.ph)*(0.5+1.1*react)*(1-hopAct); /* the seated weight-shift: slow, per-fan rate, grows with the energy, stills while airborne */
+    var shy=still?0:Math.sin(tsec*0.30+s.ph*2.1)*0.4*(0.5+react)*(1-hopAct);
+    g.globalAlpha=0.34+0.66*Math.max(react,hopAct?0.8:0);
+    g.drawImage(spr.c,sx-dw/2+sway,T.floor-dch+hopY+shy,dw,dch);
     g.globalAlpha=1;
     _stripRun(g,sx-dw*0.42,dw*0.84,T.strip,T.floor); /* the tier's own seat-back eats their shins, exactly as it does for the baked cast */
    }
@@ -4789,6 +4858,7 @@ body.race-result #drag-call:empty{display:none!important}
        var _sby2=_bsY+_sw*PHYS.SCALE_BIBLE.world.stringRowGap*_ppmS0+Math.sin(_sb3/W*Math.PI*3+_sw)*PHYS.SCALE_BIBLE.world.stringSag*_ppmS0+2;
        var _sg3=g.createRadialGradient(_sb3,_sby2,0,_sb3,_sby2,7); _sg3.addColorStop(0,"rgba(255,230,160,"+(0.35*_wv).toFixed(3)+")"); _sg3.addColorStop(1,"rgba(255,230,160,0)"); g.fillStyle=_sg3; g.beginPath(); g.arc(_sb3,_sby2,7,0,7); g.fill(); } }
      g.restore();}
+    _crowdLifeStep(tsec,phase,racingNow); /* v9985: the crowd's driven energy steps before the stand draws — the mass swell and the fans both read this frame's state */
     // grandstand crowd full width
     _drawCastCrowd(g,W,H,tallScene,_crowdTop,_barY,_trackY,px); /* v9862: the pre-rendered stand — architecture + the cast at scale in one bake (see crowd section) — before fence lines / phone lights / floodlight cones wash over the stands */
     var _fh=PHYS.SCALE_BIBLE.world.fasciaH*_ppmS0, _fasc=g.createLinearGradient(0,_crowdTop-_fh,0,_crowdTop+1);_fasc.addColorStop(0,"#1a2438");_fasc.addColorStop(.45,"#0d1322");_fasc.addColorStop(1,"#04060c");g.fillStyle=_fasc;g.fillRect(0,_crowdTop-_fh,W,_fh+1);g.fillStyle="rgba(205,225,250,.42)";g.fillRect(0,_crowdTop-_fh,W,Math.max(1,_fh*0.2));g.fillStyle="rgba(245,184,65,.32)";g.fillRect(0,_crowdTop-_fh*0.28,W,1); /* v9904: the fascia is a 0.30 m board at the stand plane */g.fillStyle="rgba(0,0,0,.5)";g.fillRect(0,_crowdTop,W,1.6); /* v9859 stand fascia: lit top face, stepped steel face, gold pinstripe, shadow line — the tile-A fascia language at full width (was a flat 6px bar, v9852). Draw order unchanged: after the cast layer, before fence lines / phone lights / floodlight cones wash over the stands */
