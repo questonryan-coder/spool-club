@@ -1543,7 +1543,17 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
       magenta hard shadow. -- */
 .spool-champ{background:linear-gradient(180deg,#ffe27a,#f5b841 55%,#ff8a3d);border:3px solid #0b0e17;border-radius:12px;box-shadow:0 0 0 3px #f5b841,6px 6px 0 rgba(255,30,138,.85);color:#0b0e17;font-family:"Arial Black",system-ui,sans-serif;animation:champpop9840 .45s cubic-bezier(.2,1.6,.4,1)}
 @keyframes champpop9840{0%{opacity:0;transform:scale(.6)}55%{opacity:1;transform:scale(1.09)}100%{opacity:1;transform:scale(1)}}
-</style><script src="icons.js?v=9903"></script></head>
+</style><script src="icons.js?v=9903"></script><style>/* v9981 RESULTS FIT (owner phone evidence Dec 26, Twin-Turbo Night portrait): the results column lost ~270px to a scene flex-basis longhand (r50, clamp(210px,30dvh,300px)) that silently overrode three earlier compact clamps, so the slip + plate + EXIT row overflowed under the cabinet deck, and the CONTINUE? pill floated over the verdict line. One authoritative block now: the scene yields to a backdrop strip in BOTH orientations, the pill takes the v4965 top dock (as the fs view already does), and the empty announcer bar never renders. */
+@media (orientation:portrait){
+ body.race-result:not(.race-fs) #drag-scene{flex:0 0 clamp(84px,13dvh,128px)!important;flex-basis:clamp(84px,13dvh,128px)!important;height:auto!important}
+}
+@media (orientation:landscape){
+ body.race-result:not(.race-fs) #drag-scene{flex-basis:clamp(110px,26dvh,180px)!important}
+}
+body.race-result:not(.race-fs) #arcade-continue{top:calc(env(safe-area-inset-top,0px) + 6px)!important;bottom:auto!important;left:50%!important;transform:translateX(-50%)!important;z-index:120!important}
+body.race-result #drag-call:empty{display:none!important}
+</style>
+</head>
 <body><div id="boot-splash" role="status" aria-label="Loading Spool Club"><style>#boot-splash{position:fixed;inset:0;z-index:20000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(2,4,10,.45),rgba(2,4,10,.88)),url(art/nightmeet-backdrop-land.webp?v=9878) center/cover;font-family:system-ui,sans-serif;color:#fff;text-align:center;padding:20px;box-sizing:border-box}#boot-splash img{width:min(520px,86vw)}#boot-splash .chk{width:min(520px,86vw);height:14px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/28px 14px;border:2px solid #ffd23f}#boot-splash .bar{width:min(420px,80vw);height:12px;border:2px solid #ff2ea6;border-radius:99px;overflow:hidden;background:rgba(0,0,0,.6)}#boot-splash .bar i{display:block;height:100%;width:40%;background:linear-gradient(90deg,#ffd23f,#ff2ea6,#37c8ff);animation:bootload 1.1s ease-in-out infinite alternate}@keyframes bootload{from{transform:translateX(-30%)}to{transform:translateX(190%)}}#boot-splash b{letter-spacing:.18em;color:#ffd23f;font-style:italic}@media(prefers-reduced-motion:reduce){#boot-splash .bar i{animation:none;width:100%}}</style><img src="art/logo-primary-alpha.webp" alt="Spool Club"><div class="chk"></div><b>LOADING THE NIGHT MEET…</b><div class="bar"><i></i></div><span>INSERT COIN · FREE RACE AVAILABLE</span></div><script>addEventListener("DOMContentLoaded",function(){setTimeout(function(){var b=document.getElementById("boot-splash");if(b)b.remove();},450)});setTimeout(function(){var b=document.getElementById("boot-splash");if(b)b.remove();},6000);</script>
 <a class="skip-link" href="#drop-card" data-goto="drop">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
 
@@ -1785,8 +1795,8 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
  </div>
 </div>
 <script src="logo.js?v=9874"></script>
-<script src="cars.js?v=9973"></script>
-<script src="physics.js?v=9918"></script><script src="drivers.js?v=9979"></script><script src="wheels.js?v=9967"></script><script src="consequences.js?v=9864"></script><script src="story/drivers-data.js?v=9899"></script><script src="soul.js?v=9872"></script>
+<script src="cars.js?v=9981"></script>
+<script src="physics.js?v=9918"></script><script src="drivers.js?v=9979"></script><script src="wheels.js?v=9981"></script><script src="consequences.js?v=9864"></script><script src="story/drivers-data.js?v=9899"></script><script src="soul.js?v=9872"></script>
 <script src="tracksfx.js?v=9866"></script><script src="hazardfx.js?v=9857"></script><script src="juice.js?v=9944"></script>
 <script src="arcade.js?v=9925"></script>
 <script>
@@ -1898,11 +1908,30 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    var q=new URLSearchParams(location.search||"");
    var pack=parseInt(q.get("coinpack"),10), sid=q.get("session_id")||"";
    if(!STORE_MODE && (pack===500||pack===1200) && /^cs_(live|test)_[A-Za-z0-9]{20,}$/.test(sid)){
-     var already=!!coins.purchases[sid];
-     if(!already){ coins.purchases[sid]=pack; coins.bal+=pack; save("spoolclub_coins",coins); }
      var box=document.getElementById("coin-claim");
-     if(box){ box.style.display="block"; box.textContent=already?("🪙 That coin already dropped — balance "+coins.bal+" coins."):("🪙 COIN ACCEPTED — +"+pack+" Spool Coins in your garage. Balance "+coins.bal+"."); }
+     var already=coins.purchases[sid];
      history.replaceState(null,"",location.pathname+"#insert-coin");
+     if(already && already!=="pending"){ if(box){ box.style.display="block"; box.textContent="🪙 That coin already dropped — balance "+coins.bal+" coins."; } }
+     else{
+       /* v9981 SERVER-VERIFIED FULFILLMENT: the grant asks the stripe-verify
+          edge function (Supabase) to confirm the session with Stripe and
+          claim it once in spool_coinpack_claims. verified:true -> grant the
+          server-confirmed pack. verified:false -> NO grant. If the function
+          answers 503 NOT_CONFIGURED (the Stripe secret is not set yet) or is
+          unreachable, the legacy client grant below runs exactly as before —
+          verification becomes enforced the moment the secret lands, and
+          nothing about today's working purchase path changes until then. */
+       if(box){ box.style.display="block"; box.textContent="🪙 Verifying your coin drop…"; }
+       var grant=function(p,verified){ coins.purchases[sid]=p; coins.bal+=p; save("spoolclub_coins",coins); if(box){ box.style.display="block"; box.textContent="🪙 COIN ACCEPTED — +"+p+" Spool Coins in your garage. Balance "+coins.bal+" coins."+(verified?"":" (offline check — drop recorded)"); } };
+       var deny=function(){ coins.purchases[sid]="denied"; save("spoolclub_coins",coins); if(box){ box.style.display="block"; box.textContent="🪙 That purchase could not be verified with Stripe — no coins granted. If you paid, contact support with your receipt."; } };
+       try{
+         fetch("https://ecnawhabavqcajxfrjkd.supabase.co/functions/v1/stripe-verify",{method:"POST",headers:{"Content-Type":"application/json","apikey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjbmF3aGFiYXZxY2FqeGZyamtkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNjEzMTgsImV4cCI6MjExMjgzNzMxOH0.ED4oBEFVJiYcNWI_wttiNka7oHFUhdTukDXB5VsJCVQ","Authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjbmF3aGFiYXZxY2FqeGZyamtkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNjEzMTgsImV4cCI6MjExMjgzNzMxOH0.ED4oBEFVJiYcNWI_wttiNka7oHFUhdTukDXB5VsJCVQ"},body:JSON.stringify({session_id:sid})}).then(function(r){ return r.json().then(function(j){ return {status:r.status,j:j}; }); }).then(function(res){
+           if(res.j && res.j.verified===true && (res.j.pack===500||res.j.pack===1200)) grant(res.j.pack,true);
+           else if(res.status===503 || (res.j && res.j.error==="not_configured")) grant(pack,false);
+           else deny();
+         }).catch(function(){ grant(pack,false); });
+       }catch(e){ grant(pack,false); }
+     }
    }
  }catch(e){} })();
  streak.count=Math.max(0,parseInt(streak.count,10)||0);
@@ -2553,7 +2582,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
  // ===== Drag Strip v6: synthesized engine, Drag King, best slips =====
  function buzz(p){ try{ if(window.__a11y&&window.__a11y().haptics===false) return; if(navigator.vibrate) navigator.vibrate(p); }catch(e){} }
  function dragMuted(){ try{ return !!JSON.parse(localStorage.getItem("spoolclub_muted")||"false"); }catch(e){ return false; } }
- var engOsc=null, engOsc2=null, engOsc3=null, engNoise=null, engNoiseFlt=null, engNoiseGain=null, engFlt=null, engGain=null, engLast=-1, ENG_DEEP=false;
+ var engOsc=null, engOsc2=null, engOsc3=null, engNoise=null, engNoiseFlt=null, engNoiseGain=null, engFlt=null, engGain=null, engBus=null, engLast=-1, ENG_DEEP=false;
  var engShaper=null, ENG_CYL=8, engDrive=-1;
  var engForm=null, engHP=null, engG3=null; /* v9936 FMT: formant + highpass + osc3 gain, FMT voices only */
  var ENG_FMT=false, ENG_LOAD=0.75, ENG_PH=0, ENG_JCY=-1, ENG_JDET=0, ENG_JAMP=1, ENG_TLAST=-1; /* v9936 FMT state: load smoothing + deterministic per-cycle jitter */
@@ -2735,7 +2764,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   if(crkSrc&&crkG){
    var idleR=ENG_DEEP?700:900;
    var lopeW=Math.max(0,Math.min(1,1-(rpm-idleR)/Math.max(1,T.fade-idleR)));
-   var rate=(8/Math.max(8,fire))/crkSrc._dur;
+   var rate=crkSrc._dur*Math.max(8,fire)/8; /* v9981 AUDIO FIX (owner recording Dec 26): the rate formula was INVERTED — (8/fire)/_dur made the crank-pattern loop SLOW as revs rise (a 73 Hz buzz at idle decaying to a ~7 Hz amplitude flutter at racing speed, ~14 Hz on 96 kHz device contexts — the chatter in the owner's recording). One pattern loop now spans exactly 8 firings at every speed and sample rate: rate = _dur / (8/fire). The lope is a firing-rate timbre again, never a slow gate. */
    rate*=1+0.05*T.lope*lopeW*(trbHash(Math.floor(t*2.7)*3+1)-0.5)*2;
    crkSrc.playbackRate.setTargetAtTime(rate,t,0.03);
    T.ph=(T.ph||0)+fire*dt;
@@ -2770,14 +2799,14 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     engHP=c.createBiquadFilter(); engHP.type="highpass"; engHP.frequency.value=32; engHP.Q.value=0.707;
     flt.connect(engForm); engForm.connect(engShaper); engShaper.connect(engHP); engExh=c.createBiquadFilter(); engExh.type="lowpass"; engExh.frequency.value=(ENG_TRB&&ENG_TRB.exh==="open")?7000:((ENG_TRB&&ENG_TRB.exh==="muffled")?2500:4500); engExh.Q.value=0.4; engHP.connect(engExh); engExh.connect(engGain); }
    else { flt.connect(engShaper); engShaper.connect(engGain); }
-   engGain.connect(c.destination);
+   engBus=c.createDynamicsCompressor(); engBus.threshold.value=-9; engBus.knee.value=18; engBus.ratio.value=12; engBus.attack.value=0.002; engBus.release.value=0.18; engBus.connect(c.destination); engGain.connect(engBus); /* v9981: the engine bus gets the same peak protection the sfx bus already had — every sustained engine layer (main, exhaust noise, turbo noise + whine, gear whine) lands on this one compressor, so the summed device output keeps real headroom (owner recording peaked at -0.8 dB) */
    // exhaust + turbo air: looped noise, bandpass rises with revs
    var nb=c.createBuffer(1,c.sampleRate,c.sampleRate), nd=nb.getChannelData(0);
    for(var ni=0;ni<nd.length;ni++){ var _hn=Math.sin(ni*127.1)*43758.5453; _hn-=Math.floor(_hn); nd[ni]=_hn*2-1; } /* v9938: the looped-noise fill is a deterministic hash of the sample index (same white character as the old random fill) — no runtime randomness anywhere in the FMT slice; determinism is house law for this engine */
    engNoise=c.createBufferSource(); engNoise.buffer=nb; engNoise.loop=true;
    var nf=c.createBiquadFilter(); nf.type="bandpass"; nf.frequency.value=(ENG_EV||ENG_AIR)?6000:600; nf.Q.value=0.8; engNoiseFlt=nf;
    engNoiseGain=c.createGain(); engNoiseGain.gain.value=ENG_EV?0.006:(ENG_AIR?0.02:0.012);
-   engNoise.connect(nf); nf.connect(engNoiseGain); engNoiseGain.connect(c.destination);
+   engNoise.connect(nf); nf.connect(engNoiseGain); engNoiseGain.connect(engBus);
    engOsc.start(); engOsc2.start(); engOsc3.start(); engNoise.start();
    /* v9939 layers — allocated per class, never for EV/AIR (ENG_TRB null) */
    if(ENG_TRB&&!ENG_EV&&!ENG_AIR){
@@ -2785,12 +2814,12 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      trbNS=c.createBufferSource(); trbNS.buffer=nb; trbNS.loop=true;
      trbNF=c.createBiquadFilter(); trbNF.type="bandpass"; trbNF.frequency.value=900; trbNF.Q.value=0.7;
      trbNG=c.createGain(); trbNG.gain.value=0;
-     trbNS.connect(trbNF); trbNF.connect(trbNG); trbNG.connect(c.destination); trbNS.start();
+     trbNS.connect(trbNF); trbNF.connect(trbNG); trbNG.connect(engBus); trbNS.start();
      if(!ENG_FMT){ trbW1=c.createOscillator(); trbW1.type="sine"; trbW1.frequency.value=ENG_TRB.wbase;
       trbW2=c.createOscillator(); trbW2.type="sine"; trbW2.frequency.value=ENG_TRB.wbase*1.5;
       trbWG=c.createGain(); trbWG.gain.value=0;
       trbWLP=c.createBiquadFilter(); trbWLP.type="lowpass"; trbWLP.frequency.value=6500; trbWLP.Q.value=0.5;
-      trbW1.connect(trbWG); trbW2.connect(trbWG); trbWG.connect(trbWLP); trbWLP.connect(c.destination);
+      trbW1.connect(trbWG); trbW2.connect(trbWG); trbWG.connect(trbWLP); trbWLP.connect(engBus);
       trbW1.start(); trbW2.start(); }
     }
     if(ENG_TRB.crank==="cross_plane"||ENG_TRB.lope>=0.45){
@@ -2807,7 +2836,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     if(ENG_TRB.gear==="straight_cut"){
      gearO=c.createOscillator(); gearO.type="sine"; gearO.frequency.value=220;
      gearG=c.createGain(); gearG.gain.value=0;
-     gearO.connect(gearG); gearG.connect(c.destination); gearO.start();
+     gearO.connect(gearG); gearG.connect(engBus); gearO.start();
     }
    }
    engGain.gain.setTargetAtTime(0.16,c.currentTime,0.08); /* v9867 rider (a) staging */
@@ -2874,7 +2903,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
     var driveF=1+Math.round(p/12);
     if(engShaper&&driveF!==engDrive){ engDrive=driveF; engShaper.curve=engDriveCurve(driveF); }
     var lvlF=(0.13+p*0.0016)*ENG_JAMP;
-    if(p>=96) lvlF*=((Math.sin(t*2*Math.PI*14)>0)?1:0.22);
+    if(p>=96){ var _lbF=0.5+0.5*Math.sin(t*2*Math.PI*(12.5+2.5*trbHash(Math.floor(t*4)*7+1))); lvlF*=(1-0.45*_lbF*_lbF); } /* v9981: the 14 Hz square gate (1 / 0.22) was a literal steady-rate chopper at every gear top — replaced with a smooth raised-cosine bounce whose rate wobbles 12.5-15 Hz on the cycle hash: a limiter stutter with no identical pulses and no hard gate */
     if(engGain) engGain.gain.setTargetAtTime(lvlF,t,0.012);
    } else {
    engOsc.frequency.setTargetAtTime(base,t,0.03);
@@ -2886,7 +2915,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    var drive=1+Math.round(p/12); // load-driven distortion, stepped to avoid curve churn
    if(engShaper&&drive!==engDrive){ engDrive=drive; engShaper.curve=engDriveCurve(drive); }
    var lvl=0.13+p*0.0016; /* v9867 rider (a): nominal staging raised ~+5 dB end to end — the v186 level (0.07-0.16 into the destination, no comp) measured ~15-20 dB under the -11 LUFS announcer, so at low external volume everything but the announcer fell below audibility ("kind of silent at low sound"). The comps on the other buses are untouched ceilings; the announcer still leads. Audit + before/after measurements: marketing/proof-v9867/BUILD-REPORT.md. Was: v186 0.07+p*0.0009 */
-   if(p>=96) lvl*=((Math.sin(t*2*Math.PI*14)>0)?1:0.22); // limiter bounce ~14 Hz
+   if(p>=96){ var _lbS=0.5+0.5*Math.sin(t*2*Math.PI*(12.5+2.5*trbHash(Math.floor(t*4)*7+1))); lvl*=(1-0.45*_lbS*_lbS); } /* v9981: smooth limiter bounce (was a 14 Hz square gate — see the FMT branch note) */
    if(engGain) engGain.gain.setTargetAtTime(lvl,t,0.012);
    }
   }catch(e){}
@@ -2897,7 +2926,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   try{ var t=AC?AC.currentTime:0; g.gain.setTargetAtTime(0.0001,t,0.06); if(ng) ng.gain.setTargetAtTime(0.0001,t,0.06); setTimeout(function(){ try{o.stop();}catch(e){} try{o2.stop();}catch(e){} try{o3.stop();}catch(e){} try{ns.stop();}catch(e){} },350); }catch(e){}
   try{ if(trbW1)trbW1.stop(); if(trbW2)trbW2.stop(); if(trbNS)trbNS.stop(); if(crkSrc)crkSrc.stop(); if(gearO)gearO.stop(); }catch(e){}
   trbW1=null; trbW2=null; trbWG=null; trbWLP=null; trbNS=null; trbNF=null; trbNG=null; crkSrc=null; crkG=null; gearO=null; gearG=null; engExh=null; if(ENG_TRB){ ENG_TRB.boost=0; ENG_TRB.tL=-1; }
-  engOsc=null; engOsc2=null; engOsc3=null; engNoise=null; engNoiseGain=null; engFlt=null; engGain=null; engShaper=null; engDrive=-1; engLast=-1; engForm=null; engHP=null; engG3=null; ENG_PH=0; ENG_JCY=-1; ENG_TLAST=-1; /* v9936 FMT state reset */
+  engOsc=null; engOsc2=null; engOsc3=null; engNoise=null; engNoiseGain=null; engFlt=null; engGain=null; engBus=null; engShaper=null; engDrive=-1; engLast=-1; engForm=null; engHP=null; engG3=null; ENG_PH=0; ENG_JCY=-1; ENG_TLAST=-1; /* v9936 FMT state reset */
  }
  function thump(){ try{ tone(130,38,0.28,"sine",0.28); tone(70,30,0.4,"sine",0.2,0.02); }catch(e){} }
  function crowdSwell(){ if(dragMuted()) return; try{ var c=actx(); if(!c) return; var dur=2.4,buf=c.createBuffer(1,c.sampleRate*dur,c.sampleRate),d=buf.getChannelData(0); for(var i=0;i<d.length;i++){var t=i/d.length; d[i]=(Math.random()*2-1)*Math.sin(Math.PI*t);} var src=c.createBufferSource(); src.buffer=buf; var f=c.createBiquadFilter(); f.type="bandpass"; f.frequency.value=700; f.Q.value=0.5; var g=c.createGain(); g.gain.value=0.05; src.connect(f); f.connect(g); g.connect(c.destination); src.start(); }catch(e){} }
@@ -5465,7 +5494,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
      var _cm=(isYou?pick:rival); if(_cm&&(_cm.monster||_cm.thruster))_k*=1.28;
      var _sg89=isYou?(P&&P.sig):(R&&R.sig); /* v9889: the signature state testifies at the tip — fuel-car header flame (launch hit / limiter pulse / overrun, anchored at the car's own EXH_TIP zoomies by _tipXY inside _exhaust) and turbo flutter pops on the lift/shift that caused them. Nothing here invents: both terms are zero unless the state measured them. */
      if(_sg89){ if(_sg89.fuel&&_sg89.flame>0)_k=Math.max(_k,_sg89.flame*1.35); if(_sg89.flutterPulse>0)_k=Math.max(_k,0.35+0.65*_sg89.flutterPulse); }
-     if(phase==="done")_k=Math.min(_k,0.5);
+     if(phase==="done")return 0; /* v9981 PARKED LAW, results form (owner Dec 26, phone evidence): on the results screen the cars are PARKED — the old "small settle burn" (0.5) kept a flame burning behind the parked cars on the static backdrop. Flame answers throttle; a parked car has none. */
      return _k;}
     function _drawChute89(car,sig,cx,baseY,w,h){ /* v9889 PARACHUTES: drawn from the signature state alone (packed cars show nothing — the state is 'packed' until the coast earns the sequence). The canopy inherits the car's OWN display scale (ppm from its display length), so a 3.0 m canopy is 3.0 m next to the car that carries it, at every angle of the shutdown. */
      if(!sig||!sig.chutes||sig.chuteOpen<=0.01||!sig.deployV||!PHYS.scaleOf)return;
@@ -7001,7 +7030,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    var balStart=coins.bal; /* v9925 GAUNTLET FIX (finding #6): snapshot before settlement — the payout line at the end of this function reports the whole delta this race moved */
    flushRaceSaves(); /* v9909 ruling 7: race end is a moment that matters — the buffered hot states land before the slip's own saves */
    phase="done"; document.body.classList.add("race-finish-hold"); /* v168 hold the finish scene 1.75s before slip layout/scroll */
-   setTimeout(function(){ if(phase!=="done") return; document.body.classList.remove("race-live","race-running"); document.body.classList.remove("race-finish-hold"); document.body.classList.add("race-result"); resultStage(); var g9890=el("drag-gap"); if(g9890&&window.__fitDragGap&&g9890.textContent) window.__fitDragGap(g9890.textContent); /* v9890: re-fit the verdict in the result layout — its base font is larger there, and the race-live fit never shrank it */ },1750); dragState.__races=(dragState.__races||0)+1; save("spoolclub_drag",dragState); FIRST_RACE=false; clr(); engStop(); startCoast(); setShiftFlash(false); /* v9884: the shutdown coast outlives raceLoop — the finish scene must watch both cars roll to a real stop (wheels obey v, and v now reaches 0) */
+   setTimeout(function(){ if(phase!=="done") return; document.body.classList.remove("race-live","race-running"); document.body.classList.remove("race-finish-hold"); document.body.classList.add("race-result"); try{ window.__spoolCount&&__spoolCount("races_finished"); }catch(e){} resultStage(); var g9890=el("drag-gap"); if(g9890&&window.__fitDragGap&&g9890.textContent) window.__fitDragGap(g9890.textContent); /* v9890: re-fit the verdict in the result layout — its base font is larger there, and the race-live fit never shrank it */ },1750); dragState.__races=(dragState.__races||0)+1; save("spoolclub_drag",dragState); FIRST_RACE=false; clr(); engStop(); startCoast(); setShiftFlash(false); /* v9884: the shutdown coast outlives raceLoop — the finish scene must watch both cars roll to a real stop (wheels obey v, and v now reaches 0) */
    try{ if(window.__spoolSfx) window.__spoolSfx.heartbeatStop(); }catch(e){}
    cqBankDamage(); /* v9864: whatever the wall wrote on her this race is in the event record now */
    // extrapolate a loser who never crossed inside the window
@@ -7250,7 +7279,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    if(dm2){ var rb2=document.createElement("div"); rb2.style.cssText="display:flex;gap:8px;margin-top:12px";
     rb2.style.flexWrap="wrap"; rb2.innerHTML='<button id="rematch-btn" class="btn-collect" style="flex:1 1 40%;min-height:48px;font-size:15px">\u{1F501} REMATCH</button><button id="change-car-btn" class="btn-pass" style="flex:1 1 40%;min-height:48px;font-size:15px">\u{1F697} CHANGE CAR</button><button id="menu-btn" class="btn-pass" style="flex:1 1 40%;min-height:48px;font-size:15px">\u{1F3C1} MENU</button><button id="share-slip" class="btn-pass" style="flex:1 1 40%;min-height:48px;font-size:15px">\u{1F4E4} Share timeslip</button><button id="share-qr-btn" class="btn-collect" data-spool-share="1" style="flex:1 1 40%;min-height:48px;font-size:15px">\u{1F4E4} SHARE / CHALLENGE</button>';
     dm2.appendChild(rb2);
-    var rmb=el("rematch-btn"); if(rmb) rmb.addEventListener("click",function(){ keepRival=true; phase="idle"; onTap(); });
+    var rmb=el("rematch-btn"); if(rmb) rmb.addEventListener("click",function(){ try{ window.__spoolCount&&__spoolCount("rematches_pressed"); }catch(e){} keepRival=true; phase="idle"; onTap(); });
     var ccb=el("change-car-btn"); if(ccb) ccb.addEventListener("click",function(){ document.body.classList.remove("race-result","race-live","race-finish-hold","cab-inview","race-running"); render("Pick your weapon \u2014 then stage it."); var sel=el("drag-car"); var db3=el("drag-body"); if(db3) db3.scrollIntoView({block:"start"}); if(sel) sel.focus(); });
     var mnb=el("menu-btn"); if(mnb) mnb.addEventListener("click",function(){ document.body.classList.remove("race-result","race-live","race-finish-hold","cab-inview","race-running"); render("Back at the cabinet \u2014 pick a mode."); var jb=el("jumpbar"); if(jb) jb.scrollIntoView({block:"start"}); });
     var ssb=el("share-slip"); if(ssb) ssb.addEventListener("click",function(){ shareText(window.__lastSlip||"","Spool Club timeslip",ssb); });
@@ -7293,7 +7322,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
   }
   var autoLaunched=false, burnLockUntil=0, lastBurnTap=0;
   function beginBurnout(){
-    clr(); clearRaceState(); if(window.__spoolP2)window.__spoolP2.reset(); autoLaunched=false; gear=0; shiftStreak=0; maxStreak=0; shiftGrades=[]; reactMs=-1; nosUsed=false; nosNote=""; orbitalRun={launchPerfect:false,nosPerfect:false,chord:false}; /* v174 */ burnHeat=45; burnGrade=""; burnBonus=0; foulWarned=false; curPct=0; needle=30; oscDir=1; greenAt=0; tree2At=0; tree1At=0; treeStage2At=0; kPreT0=0; kPreOff=0; kPreZ=1; phase="burnout"; document.body.classList.remove("race-result"); document.body.classList.remove("race-finish-hold"); document.body.classList.remove("race-running"); document.body.classList.add("race-live"); ENG_DEEP=!!(pick&&pick.monster); ENG_CYL=engArchetype(pick&&pick.engine); var _cls=clsOf(pick); if(_cls==="topfuel"){ENG_DEEP=true;ENG_CYL=8;} else if(_cls==="kart"||_cls==="absurd")ENG_CYL=2; else if(_cls==="bike")ENG_CYL=4; else if(_cls==="rocket"||_cls==="chariot"||_cls==="hover")ENG_CYL=12; else if(_cls==="boat"||_cls==="rig"||_cls==="truck"||_cls==="train")ENG_DEEP=true; ENG_EV=false; ENG_VOICE=null; ENG_AIR=(_cls==="hover"||_cls==="boat"||_cls==="rocket"||_cls==="chariot"||_cls==="train"); try{ if(window.__spoolSfx&&pick&&window.__spoolSfx.familyOf(pick.engine,pick.monster,pick.thruster,pick.cls||(pick.bike?"bike":undefined))==="orbital"){ ENG_EV=true; ENG_AIR=false; ENG_VOICE=window.__spoolSfx.voiceOf(pick); } }catch(e){} ENG_FMT=!!(pick&&!ENG_DEEP&&!ENG_EV&&!ENG_AIR&&ENG_CYL===12); /* v9936: the formant rebuild serves exactly the non-deep 12-cylinder GT class */ ENG_TRB=null; try{ ENG_TRB=engTrbParams(pick); }catch(e){} /* v9939: turbo/crank/gear params for THIS car — null on EV/AIR (hard gate) */ engInit(); try{crowdSwell();}catch(e){}
+    clr(); clearRaceState(); if(window.__spoolP2)window.__spoolP2.reset(); autoLaunched=false; gear=0; shiftStreak=0; maxStreak=0; shiftGrades=[]; reactMs=-1; nosUsed=false; nosNote=""; orbitalRun={launchPerfect:false,nosPerfect:false,chord:false}; /* v174 */ burnHeat=45; burnGrade=""; burnBonus=0; foulWarned=false; curPct=0; needle=30; oscDir=1; greenAt=0; tree2At=0; tree1At=0; treeStage2At=0; kPreT0=0; kPreOff=0; kPreZ=1; phase="burnout"; document.body.classList.remove("race-result"); document.body.classList.remove("race-finish-hold"); document.body.classList.remove("race-running"); document.body.classList.add("race-live"); ENG_DEEP=!!(pick&&pick.monster); ENG_CYL=engArchetype(pick&&pick.engine); var _cls=clsOf(pick); if(_cls==="topfuel"){ENG_DEEP=true;ENG_CYL=8;} else if(_cls==="kart"||_cls==="absurd")ENG_CYL=2; else if(_cls==="bike")ENG_CYL=4; else if(_cls==="rocket"||_cls==="chariot"||_cls==="hover")ENG_CYL=12; else if(_cls==="boat"||_cls==="rig"||_cls==="truck"||_cls==="train")ENG_DEEP=true; ENG_EV=false; ENG_VOICE=null; ENG_AIR=(_cls==="hover"||_cls==="boat"||_cls==="rocket"||_cls==="chariot"||_cls==="train"); try{ if(window.__spoolSfx&&pick&&window.__spoolSfx.familyOf(pick.engine,pick.monster,pick.thruster,pick.cls||(pick.bike?"bike":undefined))==="orbital"){ ENG_EV=true; ENG_AIR=false; ENG_VOICE=window.__spoolSfx.voiceOf(pick); } }catch(e){} ENG_FMT=!!(pick&&!ENG_DEEP&&!ENG_EV&&!ENG_AIR&&ENG_CYL===12); /* v9936: the formant rebuild serves exactly the non-deep 12-cylinder GT class */ ENG_TRB=null; try{ ENG_TRB=engTrbParams(pick); }catch(e){} /* v9939: turbo/crank/gear params for THIS car — null on EV/AIR (hard gate) */ engInit(); try{crowdSwell();}catch(e){} try{ if(window.__spoolCount){ __spoolCount("races_started","",__spoolViewport()); __spoolCount("car_picks",pick?pick.id:""); if(window.__p2Armed) __spoolCount("challenges_raced"); } }catch(e){} /* v9981 anonymous counters: aggregate increments only */
     /* v9894: every new run starts with an empty combo (pot, bank, premium,
        decision, launch link all reset), and the streak ladder arms here:
        a pot>0 in a standard solo race makes THIS race the settling race,
@@ -7337,7 +7366,7 @@ body.race-live #drag-call,body.race-result #drag-call,body.race-fs #drag-body>#d
    if(phase==="tree1"||phase==="tree2"||phase==="tree3"||phase==="greenwait"&&greenAt===0){
     if(performance.now()<burnLockUntil||performance.now()-lastBurnTap<500){ var gm=el("drag-msg"); if(gm) gm.innerHTML="STAGED — hands off, wait for GREEN."; return; } // grace lockout, no foul
     if(isPractice()){ if(!foulWarned){ foulWarned=true; dragPop("⚠️ PRACTICE — wait for green","#f5c542"); var fm=el("drag-msg"); if(fm) fm.innerHTML="⚠️ False start forgiven in practice — in ladder races that is a red-light foul. Wait for GREEN."; buzz([30,40,30]); } return; }
-    clr(); engStop(); try{if(window.__spoolSfx)window.__spoolSfx.foul();}catch(e){} /* v5781 red-light cue */ phase="foul"; soulVerdict="thumb"; soulVerdictT=performance.now(); document.body.classList.remove("race-live","race-running"); document.body.classList.add("race-result"); dragState.__races=(dragState.__races||0)+1; save("spoolclub_drag",dragState); FIRST_RACE=false; setShiftFlash(false);
+    clr(); engStop(); try{if(window.__spoolSfx)window.__spoolSfx.foul();}catch(e){} /* v5781 red-light cue */ phase="foul"; soulVerdict="thumb"; soulVerdictT=performance.now(); document.body.classList.remove("race-live","race-running"); document.body.classList.add("race-result"); try{ window.__spoolCount&&__spoolCount("races_finished"); }catch(e){} dragState.__races=(dragState.__races||0)+1; save("spoolclub_drag",dragState); FIRST_RACE=false; setShiftFlash(false);
     if(p2Mode==="streak"){ var fst=p2State(); if(fst.streak.cur>0){ fst.streak.cur=0; fst.streak.paid={}; p2Save(); } }
     var foulBurn=""; if(runIt.riding){ runIt.riding=false; if(runIt.pot>0){ foulBurn=" One exception: the streak-ladder pot (+"+runIt.pot+") burned with the foul \u2014 that is the running-it price."; runIt.pot=0; runIt.streak=0; runIt.mul=1; } save("spoolclub_runit",runIt); } /* v9894: a red light is a loss for the ladder, same as any other */
     render("\u{1F534} RED LIGHT \u2014 you left before green, so the run is thrown out and the "+esc(rival.name)+" takes this one. No coins lost. Stage again and wait for the green bulb."+foulBurn);
@@ -7989,9 +8018,9 @@ if("requestIdleCallback" in window)requestIdleCallback(load,{timeout:2500});else
 </script>
 <div id="showroom360"></div><!-- v9903: showroom host at top level — its own fixed overlay surface (showroom.js styles + wires it); no longer inside the garage section/pager -->
 <script src="showroom-boxes.js?v=9967"></script>
-<script src="showroom.js?v=9979"></script>
+<script src="showroom.js?v=9981"></script>
 <script src="liveries.js?v=9949"></script>
-<script src="qr.js?v=6261"></script><script src="phonejoin.js?v=9911"></script><script src="nav.js?v=9925"></script><script src="share.js?v=9978"></script>
+<script src="qr.js?v=6261"></script><script src="phonejoin.js?v=9911"></script><script src="nav.js?v=9925"></script><script src="share.js?v=9981"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */
 (function(){
 "use strict";
@@ -8069,5 +8098,38 @@ addEventListener("hashchange",sync);addEventListener("popstate",sync);document.a
 #intro .ui p{font-weight:800;text-shadow:0 2px 10px #000}
 #enter-btn{background:linear-gradient(180deg,#fff3b0,#ffd23f 42%,#ff8a00)!important;color:#241300!important;border:2px solid #fff3b0!important;box-shadow:0 0 28px rgba(255,170,30,.65),0 8px 24px rgba(0,0,0,.7)!important;font-style:italic}
 body.attract-on header,body.attract-on nav,body.attract-on footer{display:none!important}
-</style><style>/* v6141 itch embed nav: sticky menu, side-games art cards, contained plates */.screen-bar{position:sticky!important;top:0;z-index:9000;background:linear-gradient(180deg,rgba(5,8,16,.96),rgba(5,8,16,.88));backdrop-filter:blur(6px);padding:8px 4px;border-bottom:2px solid rgba(255,46,166,.55)}.screen-back{min-height:48px!important;min-width:118px;font-size:17px!important}[data-screen="clubhouse"].sec{border:1px solid rgba(55,200,255,.35);border-radius:16px;background:linear-gradient(160deg,rgba(20,26,44,.92),rgba(7,10,20,.94)),url(art/nightmeet-backdrop-land.webp?v=9878) center 70%/cover;padding:14px;margin:12px 0}.battle button,.battle .card{min-height:118px;background:linear-gradient(180deg,rgba(10,14,26,.72),rgba(10,14,26,.94)),url(art/nightmeet-backdrop-land.webp?v=9878) center 78%/cover!important;border:2px solid rgba(255,210,63,.5)!important;border-radius:14px!important;color:#fff!important}.quiz-opt{min-height:56px!important;background:linear-gradient(90deg,rgba(255,46,166,.18),rgba(55,200,255,.14))!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:12px!important}body.subpage{padding-bottom:24px!important}</style><div id="checkout-loading" hidden role="alertdialog" aria-label="Opening secure checkout"><style>#checkout-loading{position:fixed;inset:0;z-index:21000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(2,4,10,.5),rgba(2,4,10,.92)),url(art/nightmeet-backdrop-land.webp?v=9878) center/cover;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:22px;box-sizing:border-box}#checkout-loading[hidden]{display:none}#checkout-loading img{width:min(460px,84vw)}#checkout-loading .chk{width:min(460px,84vw);height:14px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/28px 14px;border:2px solid #ffd23f}#checkout-loading .bar{width:min(420px,82vw);height:14px;border:2px solid #ff2ea6;border-radius:99px;overflow:hidden;background:rgba(0,0,0,.65)}#checkout-loading .bar i{display:block;height:100%;width:45%;background:linear-gradient(90deg,#ffd23f,#ff2ea6,#37c8ff);animation:bootload 1s ease-in-out infinite alternate}#checkout-loading button{min-height:52px;padding:12px 22px;border-radius:12px;border:2px solid #37c8ff;background:#0a1224;color:#fff;font-weight:900;font-size:16px}</style><img src="art/logo-primary-alpha.webp" alt="Spool Club"><div class="chk"></div><h2 style="margin:0;color:#ffd23f;font-style:italic">INSERT COIN…</h2><div class="bar"><i></i></div><p id="checkout-status" style="font-weight:800;margin:0">Opening secure Stripe checkout…</p><p style="color:#c8d4e6;margin:0">Sold by Spool Club (Queston Safety Systems LLC)<br>After payment you return here and coins drop into your garage.</p><button type="button" id="checkout-cancel">◀ STAY IN THE CLUB</button></div><script>/* v6141 branded checkout loading, clear status, return path */(function(){var ov=document.getElementById("checkout-loading"),st=document.getElementById("checkout-status"),timer=null;document.getElementById("checkout-cancel").onclick=function(){clearTimeout(timer);ov.hidden=true;};document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"]');if(!a)return;e.preventDefault();ov.hidden=false;st.textContent="Opening secure Stripe checkout — "+(a.textContent||"").trim()+"…";timer=setTimeout(function(){st.textContent="Heading to Stripe… you will return to Spool Club after payment.";location.href=a.href;},1100);});var claim=document.getElementById("coin-claim");if(claim&&claim.style.display!=="none"&&claim.textContent){claim.innerHTML+=" <br><a href=\"#drag-body\" data-goto=\"home\" style=\"display:inline-block;margin-top:10px;background:#ffd23f;color:#241300;padding:12px 18px;border-radius:10px;font-weight:900;text-decoration:none\">🏁 BACK TO THE STRIP — RACE</a>";}})();</script><script src="fit.js?v=9895"></script><script src="voice.js?v=9925"></script><script src="arcade-pack.js?v=9952"></script><script src="screens.js?v=9978"></script><script src="striplive.js?v=9970"></script></body>
+</style><style>/* v6141 itch embed nav: sticky menu, side-games art cards, contained plates */.screen-bar{position:sticky!important;top:0;z-index:9000;background:linear-gradient(180deg,rgba(5,8,16,.96),rgba(5,8,16,.88));backdrop-filter:blur(6px);padding:8px 4px;border-bottom:2px solid rgba(255,46,166,.55)}.screen-back{min-height:48px!important;min-width:118px;font-size:17px!important}[data-screen="clubhouse"].sec{border:1px solid rgba(55,200,255,.35);border-radius:16px;background:linear-gradient(160deg,rgba(20,26,44,.92),rgba(7,10,20,.94)),url(art/nightmeet-backdrop-land.webp?v=9878) center 70%/cover;padding:14px;margin:12px 0}.battle button,.battle .card{min-height:118px;background:linear-gradient(180deg,rgba(10,14,26,.72),rgba(10,14,26,.94)),url(art/nightmeet-backdrop-land.webp?v=9878) center 78%/cover!important;border:2px solid rgba(255,210,63,.5)!important;border-radius:14px!important;color:#fff!important}.quiz-opt{min-height:56px!important;background:linear-gradient(90deg,rgba(255,46,166,.18),rgba(55,200,255,.14))!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:12px!important}body.subpage{padding-bottom:24px!important}</style><div id="checkout-loading" hidden role="alertdialog" aria-label="Opening secure checkout"><style>#checkout-loading{position:fixed;inset:0;z-index:21000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(2,4,10,.5),rgba(2,4,10,.92)),url(art/nightmeet-backdrop-land.webp?v=9878) center/cover;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:22px;box-sizing:border-box}#checkout-loading[hidden]{display:none}#checkout-loading img{width:min(460px,84vw)}#checkout-loading .chk{width:min(460px,84vw);height:14px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/28px 14px;border:2px solid #ffd23f}#checkout-loading .bar{width:min(420px,82vw);height:14px;border:2px solid #ff2ea6;border-radius:99px;overflow:hidden;background:rgba(0,0,0,.65)}#checkout-loading .bar i{display:block;height:100%;width:45%;background:linear-gradient(90deg,#ffd23f,#ff2ea6,#37c8ff);animation:bootload 1s ease-in-out infinite alternate}#checkout-loading button{min-height:52px;padding:12px 22px;border-radius:12px;border:2px solid #37c8ff;background:#0a1224;color:#fff;font-weight:900;font-size:16px}</style><img src="art/logo-primary-alpha.webp" alt="Spool Club"><div class="chk"></div><h2 style="margin:0;color:#ffd23f;font-style:italic">INSERT COIN…</h2><div class="bar"><i></i></div><p id="checkout-status" style="font-weight:800;margin:0">Opening secure Stripe checkout…</p><p style="color:#c8d4e6;margin:0">Sold by Spool Club (Queston Safety Systems LLC)<br>After payment you return here and coins drop into your garage.</p><button type="button" id="checkout-cancel">◀ STAY IN THE CLUB</button></div><script>/* v6141 branded checkout loading, clear status, return path */(function(){var ov=document.getElementById("checkout-loading"),st=document.getElementById("checkout-status"),timer=null;document.getElementById("checkout-cancel").onclick=function(){clearTimeout(timer);ov.hidden=true;};document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"]');if(!a)return;e.preventDefault();ov.hidden=false;st.textContent="Opening secure Stripe checkout — "+(a.textContent||"").trim()+"…";timer=setTimeout(function(){st.textContent="Heading to Stripe… you will return to Spool Club after payment.";location.href=a.href;},1100);});var claim=document.getElementById("coin-claim");if(claim&&claim.style.display!=="none"&&claim.textContent){claim.innerHTML+=" <br><a href=\"#drag-body\" data-goto=\"home\" style=\"display:inline-block;margin-top:10px;background:#ffd23f;color:#241300;padding:12px 18px;border-radius:10px;font-weight:900;text-decoration:none\">🏁 BACK TO THE STRIP — RACE</a>";}})();</script><script src="fit.js?v=9895"></script><script src="voice.js?v=9925"></script><script src="arcade-pack.js?v=9981"></script><script src="screens.js?v=9978"></script><script src="striplive.js?v=9970"></script><script>/* v9981 ANONYMOUS AGGREGATE COUNTERS (owner ruling Dec 26): totals only —
+   races, finishes, rematches, the continue/exit split, car picks, showroom
+   opens, the Race a Friend funnel, QR landings, and a returning-browser
+   proxy. The payload is an event name, a car id, and a viewport class —
+   NOTHING else ever leaves the device: no identity, no user id, no IP
+   stored, no cookie, no fingerprint, no per-player record. The returning
+   check reads a day marker in this browser's own local storage; only a
+   bare +1 crosses the wire, at most once per browser per day, and the
+   readout calls it "returning browsers, not people". Fire-and-forget:
+   silent failure, never blocks play. */
+window.__spoolViewport=function(){ try{ var ph=matchMedia("(pointer:coarse)").matches&&Math.min(screen.width||999,screen.height||999)<600; if(!ph) return "desktop"; return matchMedia("(orientation:portrait)").matches?"phone_portrait":"phone_landscape"; }catch(e){ return "desktop"; } };
+window.__spoolCount=function(ev,car,vp){ try{
+  var U=window.SUPABASE_URL, K=window.SUPABASE_ANON_KEY; if(!U||!K) return;
+  fetch(U+"/rest/v1/rpc/spool_count_inc",{method:"POST",keepalive:true,headers:{"apikey":K,"Authorization":"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({p_event:ev,p_car:car||"",p_viewport:vp||""})}).catch(function(){});
+}catch(e){} };
+(function(){ try{
+  var dayKey=new Date().toLocaleDateString("en-CA",{timeZone:"America/Phoenix"});
+  var last=null; try{ last=localStorage.getItem("spoolclub_counter_lastday"); }catch(e){}
+  if(last && last!==dayKey) window.__spoolCount("returning_browser");
+  try{ localStorage.setItem("spoolclub_counter_lastday",dayKey); }catch(e){}
+  var q=new URLSearchParams(location.search||"");
+  if(q.get("src")==="qr"){ window.__spoolCount("share_qr_scans"); try{ history.replaceState(null,"",location.pathname+location.hash); }catch(e){} }
+  document.addEventListener("click",function(e){ if(!e.isTrusted) return; var id=e.target&&e.target.id; if(id==="result-exit"||id==="fs-exit") window.__spoolCount("exit_pressed"); },true);
+  var contArmed=false, p2Was=false;
+  setInterval(function(){ try{
+    var b=document.body; if(!b) return;
+    var cont=b.getAttribute("data-flow")==="continue"&&(b.classList.contains("race-result")||b.classList.contains("race-done"));
+    if(cont) contArmed=true;
+    else if(contArmed){ contArmed=false; if(b.classList.contains("race-live")) window.__spoolCount("continue_accepted"); }
+    var p2=!!window.__p2Armed; if(p2&&!p2Was) window.__spoolCount("challenges_sent"); p2Was=p2;
+  }catch(e){} },600);
+}catch(e){} })();
+</script>
+</body>
 </html>

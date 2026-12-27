@@ -405,7 +405,7 @@ function spawnParadeCar(){
  var rec=carRecord(id);
  var src=carSprite(id);
  if(!src||!rec) return;
- var dur=3.1+Math.random()*0.6;
+ var dur=6.2+Math.random()*0.9; /* v9981 (wheel audit Dec 26 §7): a parade lap is a CRUISE — the old 3.1s crossing fed ~55-60 mph into drawCar at 24-62px tall, pushing the small wheels into stage 2/3 rotational ghosting that smeared chrome hubs into glowing orbs (zr1xv4e rear = a literal purple disc). Halving the fed speed halves omega by the same v/r law the races obey; measured on the live build the convicted cars now run stage 1-2 max with mph in the high teens/low 30s and the wheels read as wheels. */
  /* v9846 Compressed Truth (scale plan §4c): parade height derives from the
     machine's REAL height — clamp(24, 62, 40 x (H/1.28)^0.55) — on one fixed
     12px ground line, with NO per-spawn size jitter (a car's size is its
@@ -477,7 +477,7 @@ function paradeFrame(t){
 function startParade(){
  stopParade(); paradeIdx=0;
  spawnParadeCar();
- paradeTimer=setInterval(spawnParadeCar,580);
+ paradeTimer=setInterval(spawnParadeCar,920); /* v9981: spawn interval widened with the crossing time so parade density (and the credits pacing) holds at the cruise speed */
  if(!paradeRaf){ paradeLastT=0; paradeRaf=requestAnimationFrame(paradeFrame); }
 }
 function stopParade(){

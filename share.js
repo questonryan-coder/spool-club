@@ -51,7 +51,7 @@
      native aspect. If the asset has not decoded yet, the probe under
      buildCard rebuilds the card the moment it lands. */
   if(window.SpoolLogo) window.SpoolLogo.draw(ctx,W/2,272,0,{width:470});
-  var qr=qrcode(0,"M"); qr.addData(GAME_URL); qr.make();
+  var qr=qrcode(0,"M"); qr.addData(GAME_URL+"?src=qr"); qr.make(); /* v9981: the QR (and only the QR) carries ?src=qr so a scan landing is countable as an anonymous aggregate — the copy-link still uses the bare GAME_URL */
   var n=qr.getModuleCount(), quiet=4, panel=470, cell=Math.floor(panel/(n+2*quiet)), qrPx=(n+2*quiet)*cell;
   var px=Math.round((W-qrPx)/2), py=306;
   ctx.fillStyle="#ffffff"; ctx.fillRect(px-14,py-14,qrPx+28,qrPx+28);

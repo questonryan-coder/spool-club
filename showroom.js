@@ -653,7 +653,7 @@ var gbStyle=document.createElement("style");
    the tab is untouched. */
 gbStyle.textContent="body.showroom-on #global-back{display:none!important}body.showroom-on #p2join-card,body.showroom-on #p2join-backdrop{display:none!important}";
 document.head.appendChild(gbStyle);
-function openShowroom(){ zResetAll(null); host.style.display="block"; imgs.forEach(layout); imgs.forEach(livArm); host.scrollTop=0; document.body.style.overflow="hidden"; document.body.classList.add("showroom-on"); }
+function openShowroom(){ try{ window.__spoolCount&&__spoolCount("showroom_opens"); }catch(e){} zResetAll(null); host.style.display="block"; imgs.forEach(layout); imgs.forEach(livArm); host.scrollTop=0; document.body.style.overflow="hidden"; document.body.classList.add("showroom-on"); }
 function closeShowroom(){ zResetAll(null); host.style.display="none"; document.body.style.overflow=""; document.body.classList.remove("showroom-on"); }
 var backBtn=document.getElementById("sr-back");
 if(backBtn)backBtn.addEventListener("click",closeShowroom);
