@@ -687,15 +687,75 @@ function _failFX(g,car,w,h,box,st,iw,ih){
   g.restore();
  }
 }
+/* v9981 SCENE LIGHT (owner Dec 26 18:49, Lane 1 synthesis ruling: "the
+   photoreal body is the truth AND the strip's neon style must survive —
+   the neon lives in the SCENE's light, never in repainting the car").
+   Every drawCar surface is a night meet (all three venues are night
+   meets since v9935), so the car is lit BY the scene here: a cool night
+   grade settled over the silhouette, a floodlight rim crescent along the
+   top edges, and the venue's glow pooling under the chassis. The
+   sprite's own pixels are never modified — both passes are cached
+   silhouette composites of the untouched sprite, the same class as the
+   v3421 monster underglow. This is scene light, not car FX: the PARKED
+   LAW is untouched (zero exhaust FX, zero motion state at standstill —
+   a parked car under floodlights is still lit by them). Showroom/studio
+   surfaces never call drawCar (DOM plates), so plate light stays clean
+   there by construction. */
+var _litCache=new Map();
+function _litGlowRGB(){ try{ var vi=window.VENUE_INFO,v=window.VENUE; if(vi&&v&&vi[v]&&vi[v].glow)return vi[v].glow; }catch(e){} return "96,140,255"; }
+function _litCanvases(img,iw,ih){
+ var hit=_litCache.get(img); if(hit){ _litCache.delete(img); _litCache.set(img,hit); return hit; }
+ var out=null;
+ try{
+  var sh=document.createElement('canvas'); sh.width=iw; sh.height=ih;
+  var sg=sh.getContext('2d'); sg.drawImage(img,0,0,iw,ih);
+  sg.globalCompositeOperation='source-in';
+  var gr=sg.createLinearGradient(0,0,0,ih);
+  gr.addColorStop(0,'rgba(14,20,46,0.42)'); gr.addColorStop(0.45,'rgba(10,14,34,0.21)'); gr.addColorStop(1,'rgba(5,7,18,0.33)');
+  sg.fillStyle=gr; sg.fillRect(0,0,iw,ih);
+  var rm=document.createElement('canvas'); rm.width=iw; rm.height=ih;
+  var rg=rm.getContext('2d'); rg.drawImage(img,0,0,iw,ih);
+  rg.globalCompositeOperation='source-in';
+  var gr2=rg.createLinearGradient(0,0,0,ih*0.55);
+  gr2.addColorStop(0,'rgba(168,216,255,0.95)'); gr2.addColorStop(1,'rgba(168,216,255,0.25)');
+  rg.fillStyle=gr2; rg.fillRect(0,0,iw,ih);
+  rg.globalCompositeOperation='destination-out';
+  rg.drawImage(img,0,Math.max(3,Math.round(ih*0.009)),iw,ih); /* erase the interior: what survives is a true rim band along the top contour (roof, hood, spoiler), not a wash */
+  out={shade:sh,rim:rm};
+ }catch(e){ out=null; }
+ if(out){ _litCache.set(img,out); while(_litCache.size>10){ _litCache.delete(_litCache.keys().next().value); } }
+ return out;
+}
+function _litPass(g,w,h,box,bw,bh,iw,ih,img,st){
+ if(st&&st.noLight)return;
+ var L=_litCanvases(img,iw,ih); if(!L)return;
+ var sx=box[0]*iw, sy=box[1]*ih, sw2=bw*iw, sh2=bh*ih;
+ if(!(st&&st.reduced)){
+  g.save(); g.globalCompositeOperation='screen'; g.globalAlpha=0.85;
+  g.drawImage(L.rim,sx,sy,sw2,sh2,-w/2,-h-Math.max(1,h*0.002),w,h); g.restore();
+ }
+ g.save(); if(st&&st.reduced)g.globalAlpha=0.7;
+ g.drawImage(L.shade,sx,sy,sw2,sh2,-w/2,-h,w,h); g.restore();
+}
+function _litGlow(g,cx,cy,rx,ry,alpha){
+ var rgb=_litGlowRGB();
+ g.save(); g.globalCompositeOperation='lighter';
+ var gr=g.createRadialGradient(cx,cy,0,cx,cy,rx);
+ gr.addColorStop(0,'rgba('+rgb+','+alpha.toFixed(3)+')'); gr.addColorStop(1,'rgba('+rgb+',0)');
+ g.fillStyle=gr; g.translate(cx,cy); g.scale(1,ry/rx); g.translate(-cx,-cy);
+ g.beginPath(); g.arc(cx,cy,rx,0,7); g.fill(); g.restore();
+}
 function drawCar(g,car,w,h,box,st,iw,ih,img){
  if(!img||!(img.naturalWidth||img.width))return false;
  st=st||{};iw=iw||img.naturalWidth||img.width;ih=ih||img.naturalHeight||img.height;
  var mph=Math.max(0,st.mph||0),burn=!!st.burnout;
  var bw=Math.max(.01,box[2]-box[0]),bh=Math.max(.01,box[3]-box[1]);
  if(mph<1.5&&!(st.launchAge<0.12)&&!(st.slip>0.02)){ /* PARKED LAW: untouched sprite, zero overlay — but a car inside the launch instant (burst window / slip) is LAUNCHING, not parked: full FX path so backfire+pitch+vortex engage from frame one instead of popping in at 1.5 MPH. v9789 (owner Dec17): the old !burn exception is RETIRED — the burnout phase is still 0 MPH in staging, and the owner's staging capture showed its smoke/plume pouring off a parked car. At standstill EVERY staging phase (idle, burnout, tree, greenwait) is parked: sprite + static shadow only. Burnout feedback lives in the meter/popups/sound, not in FX on the car. */
+  _litGlow(g,0,1.5,w*0.44,Math.max(3,h*0.08),(st&&st.reduced)?0.12:0.24); /* v9981 scene light: the venue's glow pools under a staged car too (light, not FX) */
   g.drawImage(img,box[0]*iw,box[1]*ih,bw*iw,bh*ih,-w/2,-h,w,h);
   if(st.dmg)_drawDamage(g,car,w,h,st); /* v9864: parked law keeps the sprite itself untouched — her damage overlay is part of the car, drawn from her own pixels' geometry */
   if(window.SpoolDrivers)SpoolDrivers.draw(g,car,w,h,box); /* v9947 DRIVER PILOT: the seated driver is part of the car (authored into the drivers.js register, clipped to the cabin) — a staged car has its driver in the seat, like the real thing on the line. Pilot set only; cockpitMode none never draws. */
+  _litPass(g,w,h,box,bw,bh,iw,ih,img,st); /* v9981 scene light over body + driver (silhouette passes only — the sprite itself stays untouched) */
   window.__comicCover={mph:0,parked:true,original:true,extraction:false};
   window.__wheelMotion={parked:true,discs:0,wheels:[],car:car?car.id:'',lane:st.lane||''};
   /* WARM-UP: staging lasts seconds — spend them building this car's
@@ -754,6 +814,7 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
    var obg=g.createLinearGradient(0,_wyB-0.5,0,_wyB+5);
    obg.addColorStop(0,'rgba(0,0,0,'+(0.34*_sm9741(2,40,mph)).toFixed(3)+')');obg.addColorStop(1,'rgba(0,0,0,0)');
    g.fillStyle=obg;g.fillRect(Math.min(_x0,_x1),_wyB-0.5,Math.abs(_x1-_x0),5.5);}}
+ if(Ws.length){ var _gx0=Ws[0].cx-Ws[0].rx*0.4, _gx1=Ws[Ws.length-1].cx+Ws[Ws.length-1].rx*0.4; _litGlow(g,(_gx0+_gx1)/2,Ws[0].wy+1.5,Math.max(10,(_gx1-_gx0)/2),Math.max(3,h*0.08),(st&&st.reduced)?0.11:0.22); } /* v9981 scene light: venue glow pooling under the chassis, drawn with the ground plane so the body sits IN the pool */
  /* UNTOUCHED SPRITE under a rear-contact-patch pivot pitch (body only) */
  var piv=Ws.length?Ws[0]:{cx:-w*0.30,cy:0,ry:0,wy:0,rx:w*0.09}; /* v9867: the wheel-less fallback pivot carried no rx — the aero-ribbon block reads piv.rx, so a wheel-less car at 80+ mph built a NaN gradient and threw (the attract drawCarAt page error in the v9867 capture log). rx now defaults to a plausible wheel radius. */
  for(var _pi2=1;_pi2<Ws.length;_pi2++)if(Ws[_pi2].cx<piv.cx)piv=Ws[_pi2];
@@ -766,6 +827,7 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
     the same pitch transform so they stay glued to the sprite */
  if(Ws.length)_wmDiscs(g,car,w,h,Ws,st,img,box,iw,ih,fx);
  g.restore();
+ _litPass(g,w,h,box,bw,bh,iw,ih,img,st); /* v9981 scene light over the composed car (body + driver + discs); pitch offset at speed is a few px and both passes are soft silhouettes, so the unrotated pass stays registered */
  /* --- v9741 tailpipe backfire burst: launch + PERFECT/GOOD shifts --- */
  var bfAge=9;
  if(lAge<bfAge)bfAge=lAge;
