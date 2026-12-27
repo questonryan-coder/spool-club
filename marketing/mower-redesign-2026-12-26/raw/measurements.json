@@ -1,0 +1,102 @@
+{
+ "A": {
+  "tire_dia_px": 672.4,
+  "ground_row": 1636.5,
+  "caster_bottom": 1613.4,
+  "caster_above_ground_px": 23.1,
+  "px_per_m": 1077.7,
+  "graft_scale": 1.921,
+  "pin": [
+   108.3,
+   1340.6
+  ],
+  "gloves": [
+   227.3,
+   510.0
+  ],
+  "grip_center": [
+   130.7,
+   424.4
+  ],
+  "grip_right_edge": 217.4,
+  "glove_err_vs_grip_center": [
+   96.5,
+   85.6
+  ]
+ },
+ "B": {
+  "tire_dia_px": 687.2,
+  "ground_row": 1636.5,
+  "caster_bottom": 1639.8,
+  "caster_above_ground_px": -3.3,
+  "px_per_m": 1101.5,
+  "graft_scale": 1.963,
+  "pin": [
+   103.0,
+   1334.1
+  ],
+  "gloves": [
+   224.6,
+   485.1
+  ],
+  "grip_center": [
+   132.1,
+   416.9
+  ],
+  "grip_right_edge": 217.4,
+  "glove_err_vs_grip_center": [
+   92.5,
+   68.2
+  ]
+ },
+ "C": {
+  "tire_dia_px": 634.5,
+  "ground_row": 1626.6,
+  "caster_bottom": 1488.1,
+  "caster_above_ground_px": 138.4,
+  "px_per_m": 1017.0,
+  "graft_scale": 1.813,
+  "pin": [
+   71.8,
+   1347.4
+  ],
+  "gloves": [
+   184.0,
+   563.6
+  ],
+  "grip_center": [
+   112.8,
+   501.0
+  ],
+  "grip_right_edge": 192.6,
+  "glove_err_vs_grip_center": [
+   71.2,
+   62.6
+  ]
+ },
+ "D": {
+  "tire_dia_px": 690.5,
+  "ground_row": 1639.8,
+  "caster_bottom": 1641.4,
+  "caster_above_ground_px": -1.6,
+  "px_per_m": 1106.8,
+  "graft_scale": 1.973,
+  "pin": [
+   113.6,
+   1335.9
+  ],
+  "gloves": [
+   235.7,
+   482.9
+  ],
+  "grip_center": [
+   133.5,
+   418.6
+  ],
+  "grip_right_edge": 220.2,
+  "glove_err_vs_grip_center": [
+   102.3,
+   64.3
+  ]
+ }
+}
