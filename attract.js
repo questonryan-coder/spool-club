@@ -495,26 +495,6 @@ function onBeat(beat){ /* v6693 storyboard beat transitions + audio */
     document.body.classList.add("attract-challenger"); } /* v9333 */
   paintCredits();
 }
-function showEndCard(){ /* v6693 beat 4: photo finish + INSERT COIN + challenger + QR */
-  var slide=el("attract-slide"); if(!slide||!race) return;
-  var winA=race.pA.et<=race.pB.et, w=winA?race.A:race.B, wp=winA?race.pA:race.pB;
-  results.unshift({name:w.name,et:wp.et,mph:wp.mph,lab:DIST_LAB[race.m.d]}); results=results.slice(0,5);
-  var top=null;
-  try{ var _arc=JSON.parse(localStorage.getItem("spoolclub_arcade_v1")||"null");
-    if(_arc&&_arc.scores&&_arc.scores.length) top=_arc.scores[0]; }catch(e){}
-  var _nx=CARD[cardIdx%CARD.length];
-  slide.innerHTML='<div style="width:min(430px,92vw);background:rgba(8,10,20,.92);border:2px solid rgba(255,46,166,.75);border-radius:18px;padding:18px 20px;text-align:left;box-shadow:0 18px 44px rgba(0,0,0,.8)">'+
-   '<div style="font-style:italic;font-weight:900;font-size:clamp(26px,3vw,40px);color:#ff5fc0;text-shadow:0 0 18px rgba(255,46,166,.8)">INSERT COIN</div>'+
-   '<div style="font-weight:900;font-size:clamp(17px,1.8vw,24px);margin-top:6px">BEAT THE CHALLENGER</div>'+
-   '<div style="color:#cfe0f2;margin-top:4px">'+esc(SFN(w))+' — '+wp.et.toFixed(2)+'s @ '+Math.round(wp.mph)+' mph</div>'+
-   (top?'<div style="color:#f5c542;font-weight:800;margin-top:4px">HIGH SCORE '+esc(top.ini)+' '+Number(top.et).toFixed(2)+'s</div>'
-       :'<div style="color:#f5c542;font-weight:800;margin-top:4px">HIGH SCORE — YOUR NAME HERE</div>')+
-   '<div style="display:flex;gap:14px;align-items:center;margin-top:12px">'+
-   '<img src="art/qr-spoolclub.png" alt="Scan to race" style="width:104px;height:104px;border-radius:10px;background:#fff;padding:5px">'+
-   '<div style="color:#cfe0f2;font-size:14px;line-height:1.45">Scan to join the queue<br><b style="color:#fff">NEXT: '+esc(_nx.title)+'</b><br>Tap anywhere to race free</div></div></div>';
-  slide.style.background="transparent"; slide.style.display="flex";
-  document.body.classList.add("attract-challenger");
-}
 function drawCinematic(now,lt,beat){ /* v6741 ATTRACT IS 3D HIGH QUALITY: cinematic 3/4 beats.
    The actual 2D side race appears ONLY as the beat-4 finish-line sneak peek. */
   var W=root.clientWidth,H=root.clientHeight,dpr=Math.max(1,Math.min(2,window.devicePixelRatio||1,Math.sqrt(2600000/Math.max(1,W*H))));
