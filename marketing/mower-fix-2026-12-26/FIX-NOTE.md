@@ -93,3 +93,13 @@ the flattest plates don't carry. Neither is an orientation defect. The style is 
 which now differs from the fleet's painterly-neon rollout finish — that is the owner's
 One Main Art Piece law (photoreal plates) applied as ruled; the fleet-wide style question
 remains the owner's pending call, untouched by this fix.
+
+## Live verification (www.spoolclubcars.com, after the Pages flip)
+
+- sw.js on www serves CACHE `spoolclub-v9980`; md5 byte-equality worktree = www for
+  mowmonster.webp, wheels.js, cars.js, sw.js, index.html, showroom-boxes.js.
+- Real captures (this folder): `live-showroom-card.png` + `live-showroom-zoom.png` —
+  the Mower in the live showroom in true side profile, level on the turntable line in
+  both views; at inspect zoom the rear tire reads as a flat sidewall disc (no tread
+  face), the scoop is edge-on, the four header pipes sweep parallel with level mouths,
+  and the front caster sits on the same line as the rear contact patch.
