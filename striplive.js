@@ -1,12 +1,13 @@
-// Spool Club — STRIP LIVE (v9917, rebuilt v9927): the living dragstrip.
+// Spool Club — STRIP LIVE (v9917, rebuilt v9927, rebuilt v9989): the living dragstrip.
 // An arcade attract mode, modernised (owner order Dec 23, 2026) and
 // REBUILT to the owner's verdict of Dec 24, 2026: "the live view is junk,
 // it is supposed to be the actual drag strip and either no cars or cars
 // in motion." The parked diorama (a staged Daily Drop car + a parked
 // guest) is GONE. What stands here now is the actual strip — the race
-// view's own venue plates and composition — either EMPTY (alive: the
-// fascia name board lit, ferris wheel turning, tree breathing, diurnal
-// wash, track neon) or with a pair GENUINELY RUNNING: exhibition cars roll in from
+// view's own scene, shared function for function (v9989, owner ruling
+// Dec 27: "match the actual strip exactly") — either EMPTY (alive: the
+// crowd breathing on its settle floor, ferris wheel turning, tree lit,
+// the one sign's neon idling) or with a pair GENUINELY RUNNING: exhibition cars roll in from
 // the return road, stage at the tree, launch on the lights and run the
 // full quarter on the game's real machinery (physics.js accelAt +
 // driveStep at 240 Hz, gears from gearAt, drawn by SpoolWheels.drawCar
@@ -26,14 +27,18 @@
 // itself is swallowed in the capture phase so it cannot land on the menu
 // underneath. No confirm, no intermediate screen.
 // SCENE: today's venue (the v9910 day rotation, window.__spoolVenue)
-// drawn fullscreen from the game's own plates — sky, far + near skyline
-// rows, the cast stand, the wall, the asphalt. K stands at her post by
+// drawn fullscreen from the race's own scene machinery, shared through
+// window.__spoolSceneKit — sky plate, star sphere, moon, terrain,
+// metric skyline rows, festoon strings, the cast crowd, fascia, fence,
+// floodlight masts, wall, asphalt, and the one billboard at DIST+55.
+// K stands at her post by
 // the tree and works the tree for every pair (soul.js's beat map: stare
 // as they roll in, ready when staged, wave through the ambers, the green
 // throw, the flourish). Every motion is driven by its real factor — the
-// gust formula and flicker law are Asset Life's own (v9904), the horizon
-// glow breathes as drawScene's does, the light follows the real local
-// time of day. Nothing is a flat loop pasted on.
+// gust formula is Asset Life's own (v9904), the horizon glow breathes
+// as drawScene's does, the crowd's energy and the sign's flicker are
+// driven by the cycle's own launch and finish. Nothing is a flat loop
+// pasted on.
 // CHROME: none. While Strip Live is up there are no buttons, no HUD, no
 // text overlays — the scene only.
 // SOUND (v9927): ON. The venue's own ambience — actx() starts the Spool
@@ -43,11 +48,12 @@
 // context like every game button; a cold idle entry stays silent under
 // the browser's autoplay law. The game's mute switch rules everything.
 // ENDURANCE (SCREEN's standard): one rAF loop capped at 30 fps, canvas
-// pixels capped like the race scene's own cap, backdrops painted once
-// per size/plate-state in BOTH camera modes, listeners added on entry
+// pixels capped like the race scene's own cap; the scene's bakes are
+// the race's own cached bakes (skyline tiles, strings, wall, asphalt,
+// the stand tile), listeners added on entry
 // and removed on exit, tab-hidden exits cleanly so a returning tab lands
-// on the undisturbed menu with venue/diurnal state resynced by
-// construction (both are pure functions of the day and the hour).
+// on the undisturbed menu with venue state resynced by construction
+// (the venue is a pure function of the day).
 (function(){
 "use strict";
 var qs=new URLSearchParams(location.search);
@@ -84,13 +90,10 @@ function load(key,src){ var im=IMG[key];
   im=new Image(); im._slsrc=src; im.src=src; IMG[key]=im; return im; }
 function ready(im){ return !!(im&&im.complete&&im.naturalWidth); }
 function loadScene(){
-  load("sky","bg4k/"+(VENUE==="city"?"sky":VENUE+"-sky")+".webp");
-  load("far","bg4k/"+(VENUE==="city"?"far":VENUE+"-far")+".webp");
-  load("near","bg4k/"+(VENUE==="city"?"near":VENUE+"-near")+".webp");
-  load("stand","bg4k/stand.webp"); load("wall","bg4k/wall.webp");
-  load("cband","bg4k/crowd-band.webp"); /* v9930: the photographic crowd band (the stand sprite's own crowd, as a layer) — drawn per frame with the cycle-driven sway; see drawCrowdBand */
-  load("asph","bg4k/asphalt.webp"); load("moon","bg4k/moon.webp"); load("moonmap","bg4k/moonmap.webp"); load("terrain","bg4k/terrain.webp"); /* v9986: the moon sphere's texture + the world-sphere terrain plate */ /* v9931: the neon medallion's sprite is no longer loaded — the fascia name board is drawn, not sprited (see drawSignLayer) */
-  if(VENUE==="fair"){ load("fwheel","bg4k/fair-wheel.webp"); load("fgond","bg4k/fair-gondola.webp"); load("flegs","bg4k/fair-legs.webp"); } /* v9922: the ferris wheel's lifted rotating group + level-hung gondola; v9924: its legs + hub ride their own sprite in the backdrop */
+  /* v9989: the venue plates are the race's own BG3D set (loaded by
+     index.html and read through the scene kit) — this module loads
+     only the ferris group and K's poses. */
+  if(VENUE==="fair"){ load("fwheel","bg4k/fair-wheel.webp"); load("fgond","bg4k/fair-gondola.webp"); load("flegs","bg4k/fair-legs.webp"); } /* v9922: the ferris wheel's lifted rotating group + level-hung gondola; v9924: its legs + hub */
   load("k-idle","art/crew-crowd/k-pose-idle.webp?v=9962");
   load("k-stare","art/crew-crowd/k-pose-stare.webp?v=9962");
   load("k-ready","art/crew-crowd/k-pose-ready.webp?v=9962");
@@ -98,6 +101,7 @@ function loadScene(){
   load("k-green","art/crew-crowd/k-pose-green.webp?v=9962");
   load("k-flourish","art/crew-crowd/k-pose-flourish.webp?v=9962");
 }
+
 /* sprite content box (alpha bounds at thumbnail scale, cached per src) —
    the staging anchor: noses sit at the line, wheels on the lane base. */
 var BOX={};
@@ -183,7 +187,7 @@ function exitLive(){
   if(!on) return;
   on=false; if(raf) cancelAnimationFrame(raf); raf=0;
   try{ auExit(); }catch(e){}
-  try{ CYC.racers=[]; CYC.phase="quiet"; CYC.t=0; CYC.greenAt=-1; runCam.init=false; }catch(e){}
+  try{ CYC.racers=[]; CYC.phase="quiet"; CYC.t=0; CYC.greenAt=-1; camSL.init=false; slGreenMs=-1; slLaunchT=-1; slFinishT=-1; slWin=null; }catch(e){}
   EXIT_EV.forEach(function(ev){ window.removeEventListener(ev,swallow,{capture:true,passive:false}); });
   if(root) root.classList.remove("on");
   if(document.body){ document.body.classList.remove("striplive-on"); document.body.style.overflow=""; }
@@ -213,11 +217,9 @@ function sizeCanvas(){
 
 /* ---------- factors (Asset Life's own drivers, v9904) ------------------ */
 function gustAt(t){ return Math.max(0,Math.min(1,0.5+0.5*Math.sin(t*0.23)+0.3*Math.sin(t*0.071+2))); }
-function flickAt(t){ if(t-flickT>0.12){ flickT=t; var r=Math.random(); flick=r<0.06?0.25+Math.random()*0.3:(r<0.12?0.6+Math.random()*0.25:0.92+Math.random()*0.08); } return flick; }
-function diurnal(){ var n=new Date(), hr=n.getHours()+n.getMinutes()/60;
-  var bump=function(c,w){ var d=Math.abs(hr-c); d=Math.min(d,24-d); return Math.max(0,1-d/w); };
-  return { dawn:bump(6.8,1.6), day:bump(13,5.2), dusk:bump(18.6,1.5) };
-}
+/* v9989: flickAt + the diurnal wash are retired with the SL-only neon —
+   the sign's flicker is the race's hashed _bbNeon now, and this surface
+   no longer changes with the viewer's time of day (the race doesn't). */
 
 /* ---------- the scene --------------------------------------------------- */
 function frame(now){
@@ -235,10 +237,6 @@ function frame(now){
   var t0=performance.now(); var built=draw(now/1000); var ms=performance.now()-t0;
   if(!built){ stats.frames++; stats.ms+=ms; if(ms>stats.maxMs) stats.maxMs=ms; } /* backdrop-build frames are one-off paints, not the running cost */
 }
-function drawCover(g,im,x,y,w,h){ /* cover-fit a plate into a band, centre-cropped */
-  var s=Math.max(w/im.naturalWidth,h/im.naturalHeight), dw=im.naturalWidth*s, dh=im.naturalHeight*s;
-  g.drawImage(im,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
-}
 /* v9927: the flat parked-car draw is retired — cars are drawn only by
    drawRunCar (SpoolWheels.drawCar, the race view's composed renderer) */
 function bulb(g,x,y,r,rgb,a){
@@ -249,425 +247,273 @@ function bulb(g,x,y,r,rgb,a){
   g.globalAlpha=0.35+0.65*a; g.fillStyle="rgb("+rgb+")";
   g.beginPath(); g.arc(x,y,r,0,6.2832); g.fill(); g.restore();
 }
-/* The static scene (sky, skylines, stand, wall, asphalt, the line, the
-   tree pole) is painted ONCE per size/plate-state into a backdrop canvas
-   and blitted each frame — a background that runs for hours must not
-   re-scale 4K plates 30 times a second (SCREEN's frame-cost standard).
-   Only what genuinely moves is drawn per frame: stars, the breathing
-   glow, the flickering sign, the cars, the tree's bulbs, the pennant, K. */
-var backCv=null, backKey="";
-function plateEpoch(){ var n=0; ["sky","far","near","stand","wall","asph","moon","flegs"].forEach(function(k){ if(ready(IMG[k])) n++; }); return n; }
-/* v9924 FERRIS ANCHOR: the wheel's composed place on this surface. The far
-   plate is wheel-free now and the wheel was raised in its master (hub at
-   plate y 528.05, 50.5 m up the 100 m band), so at portrait sizes the plate
-   anchor already sets the whole disc against the sky. Where the stand's
-   roofline would still cut the disc — landscape's short sky — the anchor
-   LIFTS the wheel (and trims its radius in the shortest skies) until the
-   full disc and the bottom gondola's hang clear the roof: hubY is the
-   higher of the plate seat and the roof-clearing seat, and if even the
-   disc top would leave the frame the radius shrinks to fit. ONE wheel is
-   drawn, whole — the tiling never strands a cut copy at a frame edge. */
-function slFerris(L){
-  var fh=L.horizonY*0.80, s=fh/1067, R=165.33*s, ppm=R/15.5;
-  var roofY=L.horizonY-0.55*L.sh;
-  var hubX=682.67*s, hubY=L.horizonY-fh+528.05*s;
-  var lift=roofY-R-2.36875*ppm-5;
-  if(lift<hubY) hubY=lift;
-  if(hubY-R<4){ R=(roofY-9)/(2+2.36875/15.5); ppm=R/15.5; hubY=roofY-R-2.36875*ppm-5; }
-  hubX=Math.max(R+4,Math.min(W-R-4,hubX));
-  return {x:hubX, y:hubY, R:R, ppm:ppm, asc:ppm/10.6667};
+/* ---------- v9989: THE SCENE IS THE RACE'S SCENE -----------------------
+   Owner ruling Dec 27: "Strip live needs an update, match the actual
+   strip exactly, the layout of the actual race is the better 1."
+   This module no longer paints its own strip. Every layer comes from
+   the race's own machinery through window.__spoolSceneKit (index.html):
+   the shared star field and moon, the shared skyline tiles, terrain,
+   festoon strings, the cast crowd driven by _crowdLife (fed this
+   cycle's own launch/finish signals), fascia, fence, masts, the wall
+   and asphalt bakes, and the one billboard — drawn by the race's own
+   _drawBillboard at DIST+55 on the shared gap-scale mapping. Geometry
+   comes from the shared _venueGeom; the cameras are drawScene's two
+   mappings (gap scale for the world, fov/anchor for the car plane);
+   the fit is the race's Barely-Fit law on the staged pair. What stays
+   Strip Live's own: the cycle, the tree, K, the car draw feed, the
+   voices. The old SL-only stack (plate backdrop bakes, its own star
+   seed, its own neon, the swaying crowd band, the diurnal wash, the
+   TV vignette, the old boards-by-the-line sign) is retired outright. */
+var slGreenMs=-1, slLaunchT=-1, slFinishT=-1, slWin=null;
+var camSL={anchor:0,sep:1,init:false};
+function worldX(wx){ return camSL.anchor+(wx-(L0?L0.px:0))*camSL.sep; } /* the car plane (drawScene's X mapping) */
+function gapX(L,wx){ return L.anchorCx+(wx-L.px)*L.gapScale; }        /* the world plane (drawScene's _worldX mapping) */
+function slPhaseRace(){
+  if(CYC.phase==="run"||CYC.phase==="coast") return "racing";
+  if(CYC.phase==="clear") return "done";
+  return "staging";
 }
-function paintBackdrop(L){
-  backCv=document.createElement("canvas"); backCv.width=cv.width; backCv.height=cv.height;
-  var g=backCv.getContext("2d"); g.setTransform(DPR,0,0,DPR,0,0);
-  var horizonY=L.horizonY, wallH=L.wallH;
-  var sky=IMG.sky;
-  if(ready(sky)) drawCover(g,sky,0,0,W,horizonY+2);
-  else { var sg=g.createLinearGradient(0,0,0,horizonY); sg.addColorStop(0,"#01030a"); sg.addColorStop(.55,"#071426"); sg.addColorStop(1,"#1a2c4c"); g.fillStyle=sg; g.fillRect(0,0,W,horizonY+2); }
-  _slStars(g,horizonY); var _pm=_slMoonXY(0,horizonY); _slMoonDrawAt(g,_pm.cx,_pm.cy,_pm.D,performance.now()/1000); /* v9986: the STAR SPHERE + the MOON baked into the quiet sky (the moon at its eighth-mile anchor bearing from the line; the backdrop rebakes on a 16 s bucket so the sphere's turn advances across a session) — every venue, not just the city */
-  /* skyline rows (far smaller, near larger — depth), bottoms at the stand.
-     The plates are the race strip's own tiles: they wrap by design. */
-  var far=IMG.far, near=IMG.near;
-  if(ready(IMG.terrain)){ var th2=horizonY*0.36, tw2=th2*15; for(var tx2=0;tx2<W;tx2+=tw2) g.drawImage(IMG.terrain,tx2,horizonY+2-th2,tw2,th2); } /* v9986 WORLD SPHERE, lower half: the terrain shell behind the skyline — fields, tree line, water */
-  if(ready(far)){ var fh=horizonY*0.80, fw=fh*far.naturalWidth/far.naturalHeight;
-    for(var fx=0;fx<W;fx+=fw) g.drawImage(far,fx,horizonY-fh,fw,fh); }
-  /* v9924: the ferris wheel's legs + hub stand here in the backdrop, at the
-     composed anchor — drawn after the far row, before the near row and the
-     stand, so the grandstand swallows the legs' feet exactly like a wheel
-     standing behind the stands; the turning group rides per frame in draw(). */
-  if(VENUE==="fair"&&ready(IMG.flegs)){ var _faL=slFerris(L);
-    g.drawImage(IMG.flegs,_faL.x-95.675*_faL.asc,_faL.y-17.29*_faL.asc,191*_faL.asc,514*_faL.asc); }
-  if(ready(near)){ var nh=horizonY*0.94, nw=nh*near.naturalWidth/near.naturalHeight;
-    for(var nx=0;nx<W;nx+=nw) g.drawImage(near,nx,horizonY-nh+2,nw,nh); }
-  /* the cast stand — the strip's furniture travels to every ground */
-  var stand=IMG.stand;
-  if(ready(stand)) g.drawImage(stand,0,horizonY-0.905*L.sh,W,L.sh);
-  else { g.fillStyle="#0a0e1a"; g.fillRect(0,horizonY-H*0.16,W,H*0.16); }
-  /* wall + asphalt */
-  var wall=IMG.wall;
-  if(ready(wall)) drawCover(g,wall,0,horizonY,W,wallH);
-  else { g.fillStyle="#232833"; g.fillRect(0,horizonY,W,wallH); }
-  /* v9919: the ground grade is the VENUE's dusk, not one black for every
-     strip — desert keeps the sunset in the asphalt, fair keeps midway
-     warmth, city stays cool night. Then the 4K plate, a warm afterglow on
-     the far edge (desert/fair), and light pools at the line, so the staged
-     cars sit ON a lit track instead of floating on a void (owner's Dec 23
-     staging shots: "the track is a black void"). */
-  var VG={desert:{a:["#232b3d","#141a28","#070a12"],t:.52,w:0,p:.16,n:[.19,.15]},
-          fair:{a:["#2c2129","#1b141f","#0e0a11"],t:.30,w:.10,p:.10,n:[.13,.08]},
-          city:{a:["#1a2130","#101623","#070a12"],t:.30,w:0,p:.08,n:[.19,.15]}}[VENUE]||{a:["#1a2130","#101623","#070a12"],t:.30,w:0,p:.08,n:[.19,.15]}; /* v9921: n = the logo-neon strength [pink, cyan] per venue. v9935: the desert is rebuilt as a NIGHT MEET (owner Dec 24 18:15) — its grade is now the attract strip's own asphalt family (#232b3d -> #141a28 -> #070a12, attract.js drawStrip), the wet plate carries at t=.52, the warm dawn afterglow is gone (w:0), and its neon runs at full city strength */
-  var ag=g.createLinearGradient(0,horizonY+wallH,0,H);
-  ag.addColorStop(0,VG.a[0]); ag.addColorStop(.45,VG.a[1]); ag.addColorStop(1,VG.a[2]); g.fillStyle=ag; g.fillRect(0,horizonY+wallH,W,H-horizonY-wallH);
-  var asph=IMG.asph;
-  if(ready(asph)){ g.save(); g.globalAlpha=VG.t; drawCover(g,asph,0,horizonY+wallH,W,H-horizonY-wallH); g.restore(); }
-  if(VG.w>0){ var wg=g.createLinearGradient(0,horizonY+wallH,0,horizonY+wallH+(H-horizonY-wallH)*0.45);
-    wg.addColorStop(0,"rgba(255,150,60,"+VG.w+")"); wg.addColorStop(1,"rgba(255,150,60,0)");
-    g.fillStyle=wg; g.fillRect(0,horizonY+wallH,W,(H-horizonY-wallH)*0.45); }
-  g.save(); g.globalCompositeOperation="lighter";
-  function pool(px,py,prx,pry,pa){ var pg=g.createRadialGradient(px,py,0,px,py,prx);
-    pg.addColorStop(0,"rgba(255,196,120,"+pa+")"); pg.addColorStop(1,"rgba(255,196,120,0)");
-    g.fillStyle=pg; g.save(); g.translate(px,py); g.scale(1,pry/prx); g.translate(-px,-py);
-    g.beginPath(); g.arc(px,py,prx,0,6.2832); g.fill(); g.restore(); }
-  pool(W*0.5,(L.farBase+L.nearBase)/2,W*0.62,(L.nearBase-L.farBase)*0.9,VG.p*0.55);
-  pool(L.lineX,L.farBase,W*0.30,(L.nearBase-L.farBase)*0.62,VG.p);
-  pool(L.lineX,L.nearBase,W*0.36,(L.nearBase-L.farBase)*0.8,VG.p);
-  /* v9921 TRACK COLOUR (owner Dec 24 00:04 — "give the track more of the
-     color like the logo has"): the sign's own light lands on the track.
-     The palette is the logo's sampled neon (hot pink #ff0095, azure cyan
-     #52aaff, glow magenta #ff18fc — art/logo-primary-alpha.webp): a pink
-     throw pooled on the ground under the sign (its centre recomputed from
-     the same roof geometry the frame draw uses), a magenta core at the far
-     lane, a cyan counter-pool across the strip, and wet sheen streaks
-     smeared along the ground. Light on asphalt — the v9919 grades and the
-     plate are untouched underneath. */
-  function poolC(px,py,prx,pry,rgb,pa){ var pg=g.createRadialGradient(px,py,0,px,py,prx);
-    pg.addColorStop(0,"rgba("+rgb+","+pa.toFixed(3)+")"); pg.addColorStop(1,"rgba("+rgb+",0)");
-    g.fillStyle=pg; g.save(); g.translate(px,py); g.scale(1,pry/prx); g.translate(-px,-py);
-    g.beginPath(); g.arc(px,py,prx,0,6.2832); g.fill(); g.restore(); }
-  var roofY2=horizonY-0.55*L.sh, Hd2=Math.min(W*0.185,roofY2-2,H*0.34), Wd2=Hd2*0.636;
-  var signX=Math.min(W*0.86-Wd2/2,W-Wd2-8)+Wd2/2;
-  poolC(signX,(L.farBase+L.nearBase)/2,W*0.34,(L.nearBase-L.farBase)*1.05,"255,0,149",VG.n[0]);
-  poolC(signX,L.farBase+6,W*0.17,(L.nearBase-L.farBase)*0.5,"255,24,252",VG.n[0]*0.8);
-  poolC(W*0.15,(L.farBase+L.nearBase)/2,W*0.30,(L.nearBase-L.farBase)*0.9,"82,170,255",VG.n[1]);
-  /* v9923 SIGN ANCHOR: the sign's pink also spills on the ROOF plane it
-     stands on — light tying the ring to the building (owner Dec 24:
-     "What is the neon wheel in sky?"). roofY2 is the frame draw's own
-     roof plane (horizonY-0.55*sh); signX/Hd2/Wd2 are the frame geometry
-     recomputed above. */
-  poolC(signX,roofY2+3,Wd2*1.02,Hd2*0.15,"255,0,149",0.20);
-  poolC(signX,roofY2+2,Wd2*0.52,Hd2*0.085,"255,24,252",0.16);
-  var sd=9921; function srnd(){ sd=(sd*16807)%2147483647; return sd/2147483647; }
-  for(var si2=0;si2<12;si2++){ var sty=horizonY+wallH+srnd()*(H-horizonY-wallH)*0.8, stx=srnd()*W*0.45, stl=W*(0.22+srnd()*0.4), pk2=srnd()<0.58;
-    var sgr=g.createLinearGradient(stx,0,stx+stl,0), rgb2=pk2?"255,0,149":"82,170,255", sal=(pk2?VG.n[0]:VG.n[1])*(0.30+srnd()*0.45);
-    sgr.addColorStop(0,"rgba("+rgb2+",0)"); sgr.addColorStop(.5,"rgba("+rgb2+","+sal.toFixed(3)+")"); sgr.addColorStop(1,"rgba("+rgb2+",0)");
-    g.fillStyle=sgr; g.fillRect(stx,sty,stl,1.4+srnd()*2.6); }
-  g.restore();
-  /* v9921: the neon rim — signage light catching the asphalt's far edge */
-  var rg2=g.createLinearGradient(0,0,W,0);
-  rg2.addColorStop(0,"rgba(255,0,149,"+(VG.n[0]*1.9).toFixed(3)+")");
-  rg2.addColorStop(.5,"rgba(255,24,252,"+(VG.n[0]*0.9).toFixed(3)+")");
-  rg2.addColorStop(1,"rgba(82,170,255,"+(VG.n[1]*1.9).toFixed(3)+")");
-  g.fillStyle=rg2; g.fillRect(0,horizonY+wallH,W,2);
-  /* v9948 (environment-pass fix list item 3): FLOODLIGHT SPILL — the
-     stand's lights wash down the barrier wall and pool faintly on the
-     asphalt below it, so the wall stops cutting the frame in two and the
-     crowd tier blends into the racing surface. One soft cool wash,
-     strongest at the wall base, gone before the far lane. */
-  var _spill=g.createLinearGradient(0,horizonY+wallH,0,L.farBase+(L.nearBase-L.farBase)*0.30);
-  _spill.addColorStop(0,"rgba(196,218,255,0.11)"); _spill.addColorStop(0.55,"rgba(170,196,240,0.045)"); _spill.addColorStop(1,"rgba(170,196,240,0)");
-  g.fillStyle=_spill; g.fillRect(0,horizonY+wallH,W,(L.farBase+(L.nearBase-L.farBase)*0.30)-horizonY-wallH);
-  /* lane grooves + the line */
-  g.fillStyle="rgba(0,0,0,.30)"; g.fillRect(0,L.farBase-H*0.012,W,H*0.012); g.fillRect(0,L.nearBase-H*0.016,W,H*0.016);
-  /* v9948 (fix list item 4): BURNOUT RUBBER — the upper asphalt band
-     between the wall and the far lane was clean, dead tarmac; a working
-     strip is rubbered in at the line. A soft-edged dark streak trails
-     up-track from each lane's line (where the burnouts happen) and runs
-     a short way down-track (the launch polish), darkest at the far lane
-     where the band was emptiest. Lengths are metres x the lane's own
-     ppm — texture placed by the track's geometry, not decoration. */
-  function rubber(base,ppm,al){ var x0=L.lineX-5.4*ppm, x1=L.lineX+1.8*ppm, hh=Math.max(2,H*0.011);
-    var gl=g.createLinearGradient(x0,0,x1,0);
-    gl.addColorStop(0,"rgba(0,0,0,0)"); gl.addColorStop(0.30,"rgba(0,0,0,"+al+")"); gl.addColorStop(0.78,"rgba(0,0,0,"+(al*0.9).toFixed(3)+")"); gl.addColorStop(1,"rgba(0,0,0,0)");
-    g.fillStyle=gl; g.fillRect(x0,base-hh,x1-x0,hh);
-    g.fillStyle="rgba(0,0,0,"+(al*0.55).toFixed(3)+")"; g.fillRect(x0+1.1*ppm,base-hh-1.5,(x1-x0)*0.52,1.5); }
-  rubber(L.farBase,L.ppmF,0.36); rubber(L.nearBase,L.ppmN,0.27);
-  g.fillStyle="rgba(255,255,255,.10)"; g.fillRect(L.lineX-1,horizonY+wallH,2,H-horizonY-wallH);
-  g.fillStyle="rgba(255,255,255,.20)";
-  for(var ly=L.farBase-26;ly<L.farBase-4;ly+=11) g.fillRect(L.lineX-3,ly,6,5);
-  for(var ly2=L.nearBase-34;ly2<L.nearBase-5;ly2+=13) g.fillRect(L.lineX-4,ly2,8,6);
-  /* the tree pole (its bulbs are alive, so they stay in the frame draw) */
-  g.fillStyle="#0b0e14"; g.fillRect(L.lineX-L.poleW/2,L.treeTop,L.poleW,L.midBase-L.treeTop+4);
-  g.fillStyle="#11141d"; g.fillRect(L.lineX-0.30*L.ppmF,L.treeTop,0.60*L.ppmF,0.10*L.ppmF);
+function slExcite(){ /* the race's _excite law on this cycle's own state */
+  var e=0.25;
+  if(CYC.phase==="run"||CYC.phase==="coast"){ e=0.55; if(slLaunchT>0&&(performance.now()/1000-slLaunchT)<1.2) e=1; }
+  if(CYC.phase==="clear") e=0.85;
+  return e;
 }
-function draw(now){
-  var g=ctx; if(!g||!W) return;
-  var REDUCED=document.body.classList.contains("reduced-motion");
-  var land=W>=H;
-  /* v9935 FRAMING (owner Dec 24 18:15 + 18:27: cars as close and big as
-     possible, whole track in frame, K a main attraction): the ANGLE moves —
-     portrait horizon 0.46 -> 0.42 and the lane bases converge 0.42 -> 0.36,
-     a lower, steeper view down the strip. The staging SCALE did not move at v9935:
-     it was measured fleet-wide this pass (every car's content box + front-
-     tire fraction + true length through drawRunCar's own staged geometry)
-     and already sits at the fit ceiling — at 412 wide the binding pair
-     (apexformula's nose overhang, raptor's tail) sums to the frame width
-     at the shipped ppm, so any increase clips ordinary cars that fit
-     today (proof: spool-strip-aesthetic-proof/fleet-fit). K grows only
-     where the camera honestly grows her: she stands at midBase, which the
-     steeper convergence raises in frame. Scale stays metres x ppm. */
-  var horizonY=H*(land?0.60:0.42), wallH=Math.max(9,H*0.045);
-  var nearBase=H-Math.max(14,H*0.055), farBase=horizonY+wallH+(nearBase-horizonY-wallH)*0.36;
-  var lineX=W*(land?0.58:0.78);
-  var ppmN=(Math.min(W*(land?0.36:0.70),land?560:380))/4.6, ppmF=ppmN*0.93;
-  var midBase=(farBase+nearBase)/2, treeTop=midBase-2.55*ppmF, poleW=Math.max(3,0.09*ppmF);
-  var stand=IMG.stand, sh=ready(stand)?W*stand.naturalHeight/stand.naturalWidth:0;
-  var L={horizonY:horizonY,wallH:wallH,nearBase:nearBase,farBase:farBase,lineX:lineX,ppmF:ppmF,ppmN:ppmN,midBase:midBase,treeTop:treeTop,poleW:poleW,sh:sh};
-  L0=L;
-  /* v9936 BARELY-FIT FRAMING (owner law Dec 24 19:34 — where it
-     differs from the 18:27 note above, this law supersedes it: the
-     scale now moves, as a camera, per matchup): the cycle's frame
-     anchors to the larger content box of the two staged cars — that
-     box spans 96.5% of the binding dimension (width against the
-     frame; height against the room above its lane base) — both cars
-     ride the one factor so relative scale stays true, and the whole
-     composition (tree, K, wall, light pools) pans with the fitted
-     lineX so the staged span sits inside the frame with its breath
-     of margin. The fitted box is the PITCH-SWEPT box (the car's
-     own launch-pitch ceiling from SpoolWheels.bodyFactors, spring
-     overshoot included, plus the squat/shake allowance) — the same
-     return the race view took when a landscape launch frame clipped
-     a tail past the unrotated fit. K's size is ppmF-derived: she
-     grows only where the camera honestly grows her, never on her
-     own. No pair staged or art not ready: factor 1, no pan. */
-  var _slFit={F:1,shift:0,anchor:"",bind:"",cars:[]};
-  (function(){
-    if(!CYC.racers||CYC.racers.length<2) return;
-    var m=W*0.0175, best=null, cars=[];
-    for(var li=0;li<2;li++){ var r=CYC.racers[li]; if(!r||!r.car) return;
-      var im=IMG["car-cy"+r.lane]; if(!ready(im)) return;
-      var box=contentBox(im); if(!box) return;
-      var iw=im.naturalWidth, ih=im.naturalHeight; if(!iw||!ih) return;
-      var ppm=r.lane?ppmN:ppmF, base=r.lane?nearBase:farBase, disp=1;
-      try{ disp=window.__spoolPhys.scaleOf(r.car).disp||1; }catch(e){}
-      var cw=4.6*ppm*disp*(r.lane?1:0.93), ch=cw*((box.b-box.t)*ih)/Math.max(1,(box.r-box.l)*iw);
-      var fc=frontCxFrac(r.car), behind=(fc>=0)?((box.r-fc)/Math.max(0.05,(box.r-box.l)))*cw:(cw*0.5);
-      var th=10*Math.PI/180;
-      try{ var bf=(window.SpoolWheels&&SpoolWheels.bodyFactors)?SpoolWheels.bodyFactors({carId:r.car.id,cls:window.__spoolPhys.clsOf(r.car),wheelie:(window.__spoolPhys.machineProfile?window.__spoolPhys.machineProfile(r.car).wheelie:1),tire:{transfer:0.45,slip:0},accel:0,mph:0,shiftDrop:0}):null; if(bf) th=Math.min(12,Math.max(0,bf.tgt)*1.15)*Math.PI/180; }catch(e){}
-      var cs=Math.cos(th), sn=Math.sin(th), cwS=cw*cs+ch*sn, chS=ch*cs+cw*sn+0.05*ch;
-      cars.push({id:r.car.id,cw:cwS,ch:chS,centre:behind-cw/2});
-      var cd=[[0.965*W/cwS,"width"],[(base-H*0.0175)/chS,"height"]];
-      for(var ci=0;ci<2;ci++){ if(!best||cd[ci][0]<best[0]) best=[cd[ci][0],r.car.id,cd[ci][1]]; }
-    }
-    if(!best) return;
-    var F=best[0];
-    function ext(f){ var lo=1e18,hi=-1e18; for(var i=0;i<cars.length;i++){ var n=f*(cars[i].centre+cars[i].cw/2), t=f*(cars[i].centre-cars[i].cw/2); if(t<lo)lo=t; if(n>hi)hi=n; } return [lo,hi]; }
-    var ex=ext(F);
-    if(ex[1]-ex[0]>W-2*m){ F*=(W-2*m)/(ex[1]-ex[0]); ex=ext(F); }
-    var shift=0, lo2=m-(lineX+ex[0]), hi2=(W-m)-(lineX+ex[1]);
-    if(lo2>0) shift=lo2; else if(hi2<0) shift=hi2;
-    var lx2=Math.max(W*0.12,Math.min(W*0.90,lineX+shift)); shift=lx2-lineX;
-    L.ppmN=ppmN*F; L.ppmF=ppmF*F; L.lineX=lx2;
-    L.treeTop=midBase-2.55*L.ppmF; L.poleW=Math.max(3,0.09*L.ppmF);
-    _slFit={F:+F.toFixed(3),shift:+shift.toFixed(1),anchor:best[1],bind:best[2],cars:cars.map(function(c){ var n=lx2+F*(c.centre+c.cw/2); return {id:c.id,cw:+(F*c.cw).toFixed(1),ch:+(F*c.ch).toFixed(1),nose:+n.toFixed(1),tail:+(n-F*c.cw).toFixed(1)}; })};
-  })();
-  window.__slFit=_slFit;
-  var built=false;
-  var inRun=(CYC.phase==="run"||CYC.phase==="coast");
-  if(inRun){ built=drawRunWorld(g,now,L,REDUCED); }
-  else{
-    var key=W+"x"+H+"|"+DPR+"|"+plateEpoch()+"|"+VENUE+"|"+Math.round(L.lineX)+"|"+Math.round(L.ppmN*10); /* v9936: the bake carries the fitted line + plane, so a reframed cycle repaints its backdrop once *+"|"+Math.floor(performance.now()/16000);
-    if(!backCv||backKey!==key){ paintBackdrop(L); backKey=key; built=true; }
-    g.setTransform(1,0,0,1,0,0); g.drawImage(backCv,0,0);
-    g.setTransform(DPR,0,0,DPR,0,0);
-    drawCrowdBand(g,now,L,REDUCED);
-    drawFerrisLayer(g,now,L,REDUCED);
-    drawSkyLife(g,now,L);
-    /* a pair in its ground phases — rolling in, settling, on the tree:
-       drawn composed, at the staging scale, on the same lane bases.
-       v9942 LANE-DEPTH ORDER (owner phone audit Dec 25): far car, then
-       the tree, then K, then the near car — the order the race view has
-       carried since v9895. The old sequence painted both cars first and
-       the tree + K over them, so her feet floated over the near car's
-       door and the bulbs sat on its roof; at her post between the lanes
-       she is BEHIND the near car's plane and the car occludes her,
-       never the reverse. */
-    if(CYC.racers.length===2) drawRunCar(g,CYC.racers[0],L);
-    drawTreeLayer(g,now,L,REDUCED);
-    drawKLayer(g,now,L,REDUCED,false);
-    if(CYC.racers.length===2) drawRunCar(g,CYC.racers[1],L);
+function slFitBox(r,w){ /* drawScene's _fitBox, fed by the kit's shared sprite data */
+  var KIT=window.__spoolSceneKit; if(!KIT) return null;
+  var im=IMG["car-cy"+r.lane]; if(!ready(im)) return null;
+  var iw=im.naturalWidth||im.width, ih=im.naturalHeight||im.height; if(!iw||!ih) return null;
+  var sb=KIT.spriteBox[r.car.id]||[0,0,1,1], bw=Math.max(.01,sb[2]-sb[0]), bh=Math.max(.01,sb[3]-sb[1]);
+  var P=window.__spoolPhys; if(!P) return null;
+  var s=P.scaleOf(r.car), cap=(s.tall||P.clsOf(r.car)==="bike")?0.62:0.46;
+  var h=Math.min(w*(ih*bh)/(iw*bw)*(KIT.scaleTrim[r.car.id]||1),w*cap);
+  var pd=10;
+  try{ var bf=(window.SpoolWheels&&SpoolWheels.bodyFactors)?SpoolWheels.bodyFactors({carId:r.car.id,cls:P.clsOf(r.car),wheelie:(P.machineProfile?P.machineProfile(r.car).wheelie:1),tire:{transfer:0.45,slip:0},accel:0,mph:0,shiftDrop:0}):null; if(bf) pd=Math.min(12,Math.max(0,bf.tgt)*1.15); }catch(e){}
+  var th=pd*Math.PI/180, cs=Math.cos(th), sn=Math.sin(th);
+  return {w:w*cs+h*sn, h:h*cs+w*sn+0.05*h};
+}
+function slFrontOff(car,w){ /* drawScene's _frontOffPx: the front tire's offset from the draw centre (sideArt cars: nose right, no mirror) */
+  var D=window.SpoolWheels&&window.SpoolWheels.DATA?window.SpoolWheels.DATA[car.id]:null;
+  if(!D||!D.w||!D.w.length) return 0;
+  var KIT=window.__spoolSceneKit, sb=(KIT&&KIT.spriteBox[car.id])||[0,0,1,1], bw=Math.max(.01,sb[2]-sb[0]), best=null;
+  for(var i=0;i<D.w.length;i++){ var u=(D.w[i][0]-sb[0])/bw; if(best===null||u>best) best=u; }
+  return (best-0.5)*w;
+}
+function computeLayout(){
+  var KIT=window.__spoolSceneKit;
+  var tall=H>W*0.72;
+  var vg=KIT?KIT.venueGeom(W,H,tall):{bw0:(tall?Math.min(W*0.60,300):Math.min(W*0.40,380,H*1.02)),ppmF0:0,gapScale:10,anchorBase:W*(tall?0.44:0.36),skyEnd:H*(tall?0.24:0.28),crowdTop:H*(tall?0.185:0.23),barY:H*(tall?0.325:0.375),rivBase:H*(tall?0.575:0.610),youBase:H*(tall?0.83:0.888)};
+  if(!KIT) vg.ppmF0=(vg.bw0/4.6)*0.93;
+  var R=CYC.racers, inRunPh=(CYC.phase==="run"||CYC.phase==="coast"||CYC.phase==="clear");
+  var px=(inRunPh&&R.length===2)?Math.max(0,R[1].x):0;   /* px is the near racer's travel, as P.x is the race's */
+  /* the race's Barely-Fit law on the staged pair (v9936, shared formula + shared data) */
+  var fitF=1, fitAnchor="", fitBind="", fbY=null, fbR=null;
+  if(KIT&&R.length===2&&window.__spoolPhys){
+    fbY=slFitBox(R[1],vg.bw0*window.__spoolPhys.scaleOf(R[1].car).disp);
+    fbR=slFitBox(R[0],vg.bw0*window.__spoolPhys.scaleOf(R[0].car).disp*0.93);
+    var yB=vg.youBase, rB=vg.rivBase, mT=H*0.0175, best=null;
+    if(fbY){ var c1=0.965*W/fbY.w, c2=(yB-mT)/fbY.h; best=(c1<c2)?[c1,R[1].car.id,"width"]:[c2,R[1].car.id,"height"]; }
+    if(fbR){ var c3=0.965*W/fbR.w, c4=(rB-mT)/fbR.h, bv=(c3<c4)?c3:c4, bb2=(c3<c4)?"width":"height";
+      if(!best||bv<best[0]) best=[bv,R[0].car.id,bb2]; }
+    if(best){ fitF=best[0]; fitAnchor=best[1]; fitBind=best[2]; }
   }
-  var gust=gustAt(now), di=diurnal();
-
-
-  /* diurnal wash — the light of the viewer's real hour, laid over the venue */
-  if(di.dawn>0.03){ g.fillStyle="rgba(255,150,60,"+(0.10*di.dawn).toFixed(3)+")"; g.fillRect(0,0,W,H); }
-  if(di.dusk>0.03){ g.fillStyle="rgba(255,110,60,"+(0.08*di.dusk).toFixed(3)+")"; g.fillRect(0,0,W,H); }
-  if(di.day>0.03){ g.fillStyle="rgba(150,180,255,"+(0.05*di.day).toFixed(3)+")"; g.fillRect(0,0,W,H); }
-  if(di.dawn<0.2&&di.day<0.2&&di.dusk<0.2){ g.fillStyle="rgba(8,12,32,0.10)"; g.fillRect(0,0,W,H); }
-  /* a TV vignette — static, gentle, keeps the room calm */
-  var vg=g.createRadialGradient(W/2,H/2,Math.min(W,H)*0.42,W/2,H/2,Math.max(W,H)*0.78);
-  vg.addColorStop(0,"rgba(0,0,0,0)"); vg.addColorStop(1,"rgba(0,0,0,0.20)");
-  g.fillStyle=vg; g.fillRect(0,0,W,H);
-  return built;
+  var fitEase=(px<=0)?1:Math.max(0,1-px/30), fitA=fitF<1?fitF:1+(fitF-1)*fitEase;
+  var ppmF=vg.ppmF0*fitA, bwA=vg.bw0*fitA;
+  var dispY=1, dispR=1;
+  if(R.length===2&&window.__spoolPhys){ try{ dispY=window.__spoolPhys.scaleOf(R[1].car).disp||1; dispR=window.__spoolPhys.scaleOf(R[0].car).disp||1; }catch(e){} }
+  var youW=bwA*dispY, rivW=bwA*dispR*0.93;
+  var stageShift=0;
+  if(R.length===2){ var yOff=slFrontOff(R[1].car,youW), rOff=slFrontOff(R[0].car,rivW);
+    stageShift=Math.max(0,yOff+youW/2+8-vg.anchorBase,rOff+rivW/2+8-vg.anchorBase); }
+  var anchorCx=vg.anchorBase+stageShift*((px<=0)?1:Math.max(0,1-px/30));
+  var midY=(vg.rivBase+vg.youBase)/2+H*0.012;
+  var L={ tall:tall, skyEnd:vg.skyEnd, crowdTop:vg.crowdTop, barY:vg.barY, trackY:vg.barY+1.01*ppmF,
+    ppmF:ppmF, ppmN:ppmF/0.93, gapScale:vg.gapScale, anchorBase:vg.anchorBase, anchorCx:anchorCx, stageShift:stageShift,
+    rivBase:vg.rivBase, youBase:vg.youBase, farBase:vg.rivBase, nearBase:vg.youBase, midBase:midY,
+    px:px, fitF:fitF, fitA:fitA, bwA:bwA, youW:youW, rivW:rivW };
+  L.treeTop=midY-1.74*ppmF; L.poleW=Math.max(3,0.09*ppmF); /* v9989: the race's tree law (drawTree: treeH 1.83 m at ppmF, base at midY+0.05*th — the bulb stack spans 1.74 m and its foot lands on midY, exactly as the race's tree stands; the old SL 2.55 lift put the crown in the sky once the shared fit grew ppmF) */
+  var SB=KIT?KIT.phys.SCALE_BIBLE.world:null;
+  L.farPPM=SB?(ppmF/0.93)/SB.skylineFarDist:0; L.nearPPM=SB?(ppmF/0.93)/SB.skylineNearDist:0;
+  /* the car camera: drawScene's fov + anchor law, driven by the near racer */
+  var racingNow=(CYC.phase==="run"||CYC.phase==="coast");
+  var lead=R.length?Math.max(R[0].x,R[1].x,0):0, leadCar=R.length?(R[0].x>=R[1].x?R[0]:R[1]):null;
+  var mph=(racingNow&&R.length===2)?R[1].v*2.23694:0;
+  var fov=86+Math.min(40,mph*0.25), ppm=W/fov;
+  var stageOff=Math.min(Math.max(youW,rivW)*1.24/2+12,W*0.42);
+  var anchorT=Math.max(stageOff,Math.min(0.34*W,stageOff+px*ppm*0.92));
+  if(!camSL.init||!racingNow){ camSL.anchor=anchorT; camSL.init=true; }
+  else camSL.anchor+=(anchorT-camSL.anchor)*(1-Math.exp(-Math.min(0.1,lastDt||0.033)*4.5));
+  camSL.sep=ppm; camSL.lead=lead; camSL.mph=leadCar?leadCar.v*2.23694:0;
+  L.lineX=anchorCx+(0-px)*vg.gapScale;
+  window.__slFit={F:+fitF.toFixed(3),applied:+fitA.toFixed(3),anchor:fitAnchor,bind:fitBind,shift:+stageShift.toFixed(1)};
+  window.__slLayout={W:W,H:H,ppmF:+ppmF.toFixed(2),crowdTop:+L.crowdTop.toFixed(1),barY:+L.barY.toFixed(1),trackY:+L.trackY.toFixed(1),treeTop:+L.treeTop.toFixed(1),lineX:+L.lineX.toFixed(1),anchorCx:+anchorCx.toFixed(1),midBase:+midY.toFixed(1),youBase:+L.youBase.toFixed(1),rivBase:+L.rivBase.toFixed(1)};
+  return L;
 }
-
-
-/* ---------- shared scene layers (both camera modes) ------------------- */
-/* v9922 FERRIS WHEEL, v9924 RE-LAYERED: the turning group — drawn at a
-   composed anchor (slFerris) in the quiet strip, and once per far-tile
-   copy in the running strip, exactly as the race view draws it. It turns
-   at the race scene's 40 s motor pace, gondolas counter-hung level, rim
-   bulbs chasing on the wheel's own angle. REDUCED holds it still. */
+/* v9989 FERRIS WHEEL: the race's ONE BIG WHEEL law (drawScene v9986) —
+   hub anchored at 36% of the frame, drifting only with the far plane
+   (px*0.6, no wrap, so it can never repeat), scaled by the fit law so
+   the whole disc stays in the sky; legs + hub under the turning group,
+   gondolas counter-hung level, rim bulbs chasing on the wheel angle. */
+function slFerris(L){
+  var farPPM=L.farPPM; if(!(farPPM>0)) return null;
+  var fS=Math.min(2.2,(L.crowdTop-2)/(66.67*farPPM)); if(!(fS>0.2))fS=0.2;
+  var flS=farPPM/10.6667;
+  return { x:W*0.36-L.px*0.6, y:L.crowdTop+2-50.5*fS*farPPM, R:15.5*fS*farPPM,
+           asc:flS*fS, ppm:fS*farPPM, ws:32.3438*fS*farPPM };
+}
 function drawFerrisGroup(g,hx,hy,_slA,now,REDUCED){
-  var _slS=_slA.asc;
   var _slPhi=REDUCED?0:now*0.15708; window.__slFerrisPhi=_slPhi;
   var _slCols=["255,217,160","255,154,106","122,208,255","255,217,160","255,122,138","255,217,160"];
-  var _slR=_slA.R, _slWs=345*_slS;
-  g.save(); g.translate(hx,hy); g.rotate(_slPhi); g.drawImage(IMG.fwheel,-_slWs/2,-_slWs/2,_slWs,_slWs); g.restore();
+  var _slR=_slA.R, _slWs=_slA.ws;
+  g.save(); g.globalAlpha=0.94; g.translate(hx,hy); g.rotate(_slPhi); g.drawImage(IMG.fwheel,-_slWs/2,-_slWs/2,_slWs,_slWs); g.restore();
+  g.save(); g.globalAlpha=0.94;
   for(var _slGd=0;_slGd<10;_slGd++){ var _slGa=-(_slGd*0.62832+0.31)+_slPhi, _slGx=hx+Math.cos(_slGa)*_slR, _slGy=hy+Math.sin(_slGa)*_slR+1.15*_slA.ppm;
-    g.drawImage(IMG.fgond,_slGx-12*_slS,_slGy-13*_slS,24*_slS,26*_slS); }
-  for(var _slBb=0;_slBb<28;_slBb++){ var _slBa=-(_slBb*0.22440)+_slPhi, _slBi=0.30+0.70*Math.pow(Math.max(0,Math.cos(_slBb*0.89760-_slPhi*3)),2);
-    bulb(g,hx+Math.cos(_slBa)*_slR,hy+Math.sin(_slBa)*_slR,Math.max(0.8,3.2*_slS),_slCols[_slBb%6],_slBi*0.85); }
+    g.drawImage(IMG.fgond,_slGx-1.125*_slA.ppm,_slGy-1.21875*_slA.ppm,2.25*_slA.ppm,2.4375*_slA.ppm); }
+  g.restore();
+  for(var _slBb=0;_slBb<28;_slBb++){ var _slBa=-(_slBb*0.22440)+_slPhi, _slBx=hx+Math.cos(_slBa)*_slR, _slBy=hy+Math.sin(_slBa)*_slR, _slBi=0.30+0.70*Math.pow(Math.max(0,Math.cos(_slBb*0.89760-_slPhi*3)),2), _slGr=g.createRadialGradient(_slBx,_slBy,0,_slBx,_slBy,Math.max(2.5,1.05*_slA.ppm));
+    _slGr.addColorStop(0,"rgba("+_slCols[_slBb%6]+","+(_slBi*0.50).toFixed(3)+")"); _slGr.addColorStop(1,"rgba("+_slCols[_slBb%6]+",0)"); g.fillStyle=_slGr; g.beginPath(); g.arc(_slBx,_slBy,Math.max(2.5,1.05*_slA.ppm),0,7); g.fill(); }
 }
-/* v9930 REAL AUDIENCE (owner Dec 24 15:25: "real audience. See
-   dragstrip."): the stand's crowd is a photographic plate now (baked
-   into stand.webp; the same plate fills the race's grandstand tile —
-   one crowd, both surfaces). In the composed view the band also rides
-   as a layer over its baked twin, swaying on the cycle's own state —
-   a murmur in the quiet, rising as the tree runs down, a swell as the
-   pair clears (the finish reaction lands as this view returns) — the
-   ROAR/SWAY law on this surface's state machine, with the crowd SOUND
-   already paired to the same beats (auSwell's green + stripe swells).
-   Amplitude stays at a few px: the crowd shifts, it never slides.
-   REDUCED: no overlay — the baked crowd only, still. */
-var _slExcite=0.3;
-function drawCrowdBand(g,now,L,REDUCED){
-  if(REDUCED||!L.sh||!ready(IMG.cband)) return;
-  var tgt=CYC.phase==="tree"?(0.55+0.45*Math.min(1,CYC.t/1.9)):CYC.phase==="settle"?0.55:CYC.phase==="rollin"?0.45:CYC.phase==="clear"?1:0.3;
-  _slExcite+=(tgt-_slExcite)*0.06;
-  var s=Math.max(0.6,W/412), amp=(0.35+0.65*_slExcite)*s;
-  var bx=Math.sin(now*0.9)*1.6*amp, by=Math.sin(now*0.57+1.3)*0.9*amp;
-  g.drawImage(IMG.cband,bx,L.horizonY-0.524*L.sh+by,W,0.502*L.sh);
+function draw(now){
+  var g=ctx; if(!g||!W) return false;
+  var REDUCED=document.body.classList.contains("reduced-motion");
+  var KIT=window.__spoolSceneKit;
+  var L=computeLayout(); L0=L;
+  var tall=L.tall, px=L.px, ppmF=L.ppmF, crowdTop=L.crowdTop, barY=L.barY, trackY=L.trackY;
+  var SB=KIT?KIT.phys.SCALE_BIBLE.world:null;
+  g.setTransform(DPR,0,0,DPR,0,0);
+  /* the sky: the venue's own plate to the wall line (the race's rule —
+     the city keeps the code sky; the fallback is the same gradient) */
+  var vSky=(KIT&&VENUE!=="city")?KIT.bg3d[VENUE+"-sky"]:null;
+  if(vSky&&vSky.complete&&vSky.naturalWidth){ g.drawImage(vSky,0,0,W,barY+2); }
+  else { var sky=g.createLinearGradient(0,0,0,L.skyEnd); sky.addColorStop(0,"#01030a"); sky.addColorStop(.55,"#071426"); sky.addColorStop(1,"#1a2c4c"); g.fillStyle=sky; g.fillRect(0,0,W,barY); }
+  /* the one sign's neon state — computed every frame, in frame or not,
+     exactly as the race computes it (the surge fires on the green
+     457 m from the board, as a real sign behaves) */
+  var phaseR=slPhaseRace();
+  var bbN=KIT?KIT.bbNeon(now,phaseR,slGreenMs,slFinishT):{i:0.86,chase:0};
+  if(KIT) KIT.starField(g,W,L.skyEnd);       /* the STAR SPHERE, shared */
+  if(KIT) KIT.moonDraw(g,W,H,now,px,DIST_M); /* the MOON, shared — anchored over the eighth-mile */
+  /* the breathing horizon glow, the venue's own colour */
+  var glowC=KIT?KIT.venueInfo[VENUE].glow:"70,110,190";
+  var brA=0.05+0.04*Math.sin(now*0.16), brg=g.createRadialGradient(W*0.5,barY,10,W*0.5,barY,W*0.55);
+  brg.addColorStop(0,"rgba("+glowC+","+brA.toFixed(3)+")"); brg.addColorStop(1,"rgba("+glowC+",0)");
+  g.fillStyle=brg; g.fillRect(0,0,W,barY);
+  /* the world sphere's lower half: the terrain shell behind the skyline */
+  if(KIT&&KIT.bg3d.terrain&&SB){ var tPPM=(ppmF/0.93)/SB.skylineFarDist, tH=54*tPPM, tW=tH*15, tOff=-((px*0.35)%tW); if(tOff>0)tOff-=tW;
+    g.save(); g.globalAlpha=0.97; for(var tx2=tOff;tx2<W;tx2+=tW) g.drawImage(KIT.bg3d.terrain,tx2,crowdTop+2-tH,tW,tH); g.restore(); }
+  /* the metric skyline rows, the one ferris wheel, the city's beacons */
+  if(KIT&&SB){
+    var ntF=KIT.skylineTile(true,L.farPPM), ntN=KIT.skylineTile(false,L.nearPPM);
+    var par0=-((px*0.6)%ntF.width), par1=-((px*1.3)%ntN.width);
+    for(var fx3=par0-ntF.width;fx3<W+ntF.width;fx3+=ntF.width) g.drawImage(ntF,fx3,crowdTop+2-ntF.height);
+    if(VENUE==="fair"&&ready(IMG.fwheel)&&ready(IMG.fgond)&&ready(IMG.flegs)){ var _faL=slFerris(L);
+      if(_faL){ g.save(); g.globalAlpha=0.94; g.drawImage(IMG.flegs,_faL.x-95.675*_faL.asc,_faL.y-17.29*_faL.asc,191*_faL.asc,514*_faL.asc); g.restore();
+        drawFerrisGroup(g,_faL.x,_faL.y,_faL,now,REDUCED); } }
+    if(VENUE==="city"){ var fbk=[[57.8,68,2.1,0],[102.8,80,1.6,2.2],[209.1,64,1.9,4.1],[299.5,84,2.4,1.2]];
+      for(var fx4=par0-ntF.width;fx4<W+ntF.width;fx4+=ntF.width) for(var fb=0;fb<4;fb++){ var fbx=fx4+fbk[fb][0]*L.farPPM, fby=crowdTop-fbk[fb][1]*L.farPPM+1, fbg=g.createRadialGradient(fbx,fby,0,fbx,fby,6);
+        fbg.addColorStop(0,"rgba(255,80,90,"+(0.22+0.55*Math.abs(Math.sin(now*fbk[fb][2]+fbk[fb][3])))+")"); fbg.addColorStop(1,"rgba(255,80,90,0)"); g.fillStyle=fbg; g.beginPath(); g.arc(fbx,fby,6,0,7); g.fill(); } }
+    for(var bx=par1-ntN.width;bx<W+ntN.width;bx+=ntN.width) g.drawImage(ntN,bx,crowdTop+2-ntN.height);
+    if(VENUE==="city"){ for(var bx2=par1-ntN.width;bx2<W+ntN.width;bx2+=ntN.width){ var thB=(34+(KIT.bg3d.near?5.4:0))*L.nearPPM;
+      var bc=g.createRadialGradient(bx2+22.9*L.nearPPM,crowdTop-thB-3,0,bx2+22.9*L.nearPPM,crowdTop-thB-3,6); bc.addColorStop(0,"rgba(255,80,90,"+(0.35+0.6*Math.abs(Math.sin(now*2.2+bx2)))+")"); bc.addColorStop(1,"rgba(255,80,90,0)"); g.fillStyle=bc; g.beginPath(); g.arc(bx2+22.9*L.nearPPM,crowdTop-thB-3,6,0,7); g.fill();
+      var thB2=(30+(KIT.bg3d.near?5.4:0))*L.nearPPM, bc2=g.createRadialGradient(bx2+74.9*L.nearPPM,crowdTop-thB2-3,0,bx2+74.9*L.nearPPM,crowdTop-thB2-3,6); bc2.addColorStop(0,"rgba(255,80,90,"+(0.35+0.6*Math.abs(Math.sin(now*1.7+bx2*1.3)))+")"); bc2.addColorStop(1,"rgba(255,80,90,0)"); g.fillStyle=bc2; g.beginPath(); g.arc(bx2+74.9*L.nearPPM,crowdTop-thB2-3,6,0,7); g.fill();
+      for(var wn=0;wn<46;wn++){ var wx2=bx2+(1+((wn*37)%106))*L.nearPPM, wy2=crowdTop-2-((wn*23)%30)*L.nearPPM; g.fillStyle=wn%5?"rgba(255,214,120,.8)":"rgba(140,220,255,.85)"; g.globalAlpha=.3+.65*Math.abs(Math.sin(wn*3.1+bx2+now*.6)); g.fillRect(wx2,wy2,0.75*L.nearPPM,L.nearPPM); } g.globalAlpha=1; } }
+  }
+  /* festoon strings: the shared bake + the travelling brightness wave */
+  var gmS0=KIT?KIT.standGeom(W,H,tall,crowdTop,barY):null, ppmS0=gmS0?gmS0.tiers[0].hRef/1.76:20;
+  if(KIT&&SB){ var strB=KIT.bakeStrings(W,H,tall,crowdTop,ppmS0); g.drawImage(strB.c,0,strB.top);
+    g.save();
+    var spW=SB.stringSpace*ppmS0, bsY=crowdTop-SB.stringAbove*ppmS0;
+    for(var sw=0;sw<3;sw++){ for(var sb3=spW*0.5;sb3<W;sb3+=spW*3){ var wv=0.5+0.5*Math.sin(sb3*0.02-now*2.2+sw*1.3); if(wv<0.55) continue;
+      var sby2=bsY+sw*SB.stringRowGap*ppmS0+Math.sin(sb3/W*Math.PI*3+sw)*SB.stringSag*ppmS0+2;
+      var sg3=g.createRadialGradient(sb3,sby2,0,sb3,sby2,7); sg3.addColorStop(0,"rgba(255,230,160,"+(0.35*wv).toFixed(3)+")"); sg3.addColorStop(1,"rgba(255,230,160,0)"); g.fillStyle=sg3; g.beginPath(); g.arc(sb3,sby2,7,0,7); g.fill(); } }
+    g.restore(); }
+  /* the crowd: the race's driven life, stepped on this cycle's signals
+     and drawn by the race's own two crowd hands */
+  var excite=slExcite();
+  if(KIT){ KIT.crowdLifeStep(now,phaseR,phaseR==="racing",{launchT:slLaunchT,finishT:slFinishT,boost:false,win:slWin});
+    KIT.drawCastCrowd(g,W,H,tall,crowdTop,barY,trackY,px); }
+  /* the fascia: a measured 0.30 m board at the stand plane */
+  if(SB){ var fh=SB.fasciaH*ppmS0, fasc=g.createLinearGradient(0,crowdTop-fh,0,crowdTop+1); fasc.addColorStop(0,"#1a2438"); fasc.addColorStop(.45,"#0d1322"); fasc.addColorStop(1,"#04060c");
+    g.fillStyle=fasc; g.fillRect(0,crowdTop-fh,W,fh+1); g.fillStyle="rgba(205,225,250,.42)"; g.fillRect(0,crowdTop-fh,W,Math.max(1,fh*0.2)); g.fillStyle="rgba(245,184,65,.32)"; g.fillRect(0,crowdTop-fh*0.28,W,1); g.fillStyle="rgba(0,0,0,.5)"; g.fillRect(0,crowdTop,W,1.6);
+    if(slFinishT>0&&(now-slFinishT)<0.5){ g.fillStyle="rgba(245,184,65,"+(0.5*(1-(now-slFinishT)*2)).toFixed(3)+")"; g.fillRect(0,crowdTop-fh*0.28-1,W,2.4); } }
+  /* the fence: a measured 1.1 m of mesh, scrolling at the wall's rate */
+  if(SB){ g.strokeStyle="rgba(195,212,232,.13)"; g.lineWidth=1;
+    for(var fn=0;fn<5;fn++){ var fwY=barY-6-fn*((SB.fenceH*ppmF-8)/4); g.beginPath(); g.moveTo(0,fwY); g.lineTo(W,fwY); g.stroke(); }
+    var fOff=-((px*11)%(SB.fencePost*ppmF)); g.fillStyle="rgba(195,212,232,.16)";
+    for(var fp=fOff;fp<W+SB.fencePost*ppmF;fp+=SB.fencePost*ppmF) g.fillRect(fp,barY-SB.fenceH*ppmF,1.6,SB.fenceH*ppmF); }
+  /* phone lights + light sticks ride the crowd's excitement, as staged */
+  if(SB&&!REDUCED){ var phr=SB.phoneGlowR*ppmS0;
+    for(var ph=0;ph<54;ph++){ var phx=((ph*47.3)%W), phy=crowdTop+6+((ph*31)%Math.max(10,barY-crowdTop-12)), phg=g.createRadialGradient(phx,phy,0,phx,phy,phr);
+      phg.addColorStop(0,"rgba(225,242,255,"+((0.22+0.55*Math.abs(Math.sin(now*1.7+ph*2.3)))*(0.55+0.6*excite)).toFixed(3)+")"); phg.addColorStop(1,"rgba(225,242,255,0)"); g.fillStyle=phg; g.beginPath(); g.arc(phx,phy,phr,0,7); g.fill(); }
+    var lgr=SB.stickGlowR*ppmS0, lstk=SB.stickLen*ppmS0;
+    for(var ls=0;ls<64;ls++){ var lx2=((ls*61.7)%W), ly2=crowdTop+8+((ls*29)%Math.max(10,barY-crowdTop-14))+Math.sin(now*6+ls)*(0.07*ppmS0)*(0.6+0.7*excite);
+      var lsc=ls%4===0?"255,46,166":(ls%3?"120,220,255":"255,190,80");
+      var lsg=g.createRadialGradient(lx2+1,ly2+3,.5,lx2+1,ly2+3,lgr); lsg.addColorStop(0,"rgba("+lsc+","+((0.55*(0.6+0.55*excite)).toFixed(3))+")"); lsg.addColorStop(1,"rgba("+lsc+",0)"); g.fillStyle=lsg; g.beginPath(); g.arc(lx2+1,ly2+3,lgr,0,7); g.fill();
+      g.fillStyle="rgba("+lsc+",.9)"; g.beginPath(); g.ellipse(lx2+1,ly2+3,Math.max(0.7,lstk*0.18),lstk/2,0,0,7); g.fill(); } }
+  if(KIT) KIT.drawCrowdReact(g,W,H,tall,crowdTop,barY,px,now,excite);
+  /* floodlight masts + beams: beam strength from airborne smoke x speed */
+  var smoke=0; if(CYC.racers.length===2){ smoke=Math.max((window.__fxYou&&window.__fxYou.smoke)||0,(window.__fxRiv&&window.__fxRiv.smoke)||0); }
+  var beamA=Math.min(1.15,0.62+0.5*smoke+0.18*Math.min(1,camSL.mph/220));
+  var par2=-((px*7)%340);
+  if(KIT&&SB){ var gmS=KIT.standGeom(W,H,tall,crowdTop,barY), ppmS=gmS.tiers[0].hRef/1.76;
+    var mCrossY=barY-24.4*ppmS, mFixTop=mCrossY-0.125*ppmS-0.55*ppmS, fy=mCrossY-0.40*ppmS;
+    var beamSlice=function(fx,t0,t1,a){ var y0=fy+(H-fy)*t0, y1=fy+(H-fy)*t1; g.fillStyle="rgba(255,244,205,"+a.toFixed(3)+")"; g.beginPath(); g.moveTo(fx-14-56*t0,y0); g.lineTo(fx+14+136*t0,y0); g.lineTo(fx+14+136*t1,y1); g.lineTo(fx-14-56*t1,y1); g.closePath(); g.fill(); };
+    for(var fx=par2-340;fx<W+340;fx+=340){
+      if(KIT.bg3d.mast){ var mw=11.94*ppmS, mh=27.87*ppmS; g.drawImage(KIT.bg3d.mast,fx-mw/2,barY-0.9125*mh,mw,mh); }
+      else { g.fillStyle="#202b42"; g.beginPath(); g.moveTo(fx-0.275*ppmS,barY); g.lineTo(fx+0.275*ppmS,barY); g.lineTo(fx+0.15*ppmS,mCrossY); g.lineTo(fx-0.15*ppmS,mCrossY); g.closePath(); g.fill();
+        g.strokeStyle="#5a6c8c"; g.lineWidth=Math.max(0.8,0.07*ppmS); g.beginPath(); g.moveTo(fx-0.20*ppmS,barY-1); g.lineTo(fx-0.11*ppmS,mCrossY); g.stroke();
+        g.fillStyle="#141a28"; g.fillRect(fx-0.90*ppmS,mCrossY-0.125*ppmS,1.80*ppmS,0.25*ppmS);
+        g.fillStyle="rgba(205,225,250,.35)"; g.fillRect(fx-0.90*ppmS,mCrossY-0.125*ppmS,1.80*ppmS,Math.max(0.7,0.05*ppmS));
+        for(var fc2=0;fc2<4;fc2++){ var lxp=fx+(fc2-1.5)*0.45*ppmS; g.fillStyle="#1a2233"; g.fillRect(lxp-0.225*ppmS,mFixTop,0.45*ppmS,0.55*ppmS); g.fillStyle="rgba(255,242,200,.92)"; g.fillRect(lxp-0.16*ppmS,mFixTop+0.55*ppmS*0.42,0.32*ppmS,0.55*ppmS*0.44); } }
+      beamSlice(fx,0,.22,0.10*beamA); beamSlice(fx,.22,.45,0.075*beamA); beamSlice(fx,.45,.68,0.052*beamA); beamSlice(fx,.68,.86,0.034*beamA); beamSlice(fx,.86,1,0.020*beamA);
+      var flg=g.createRadialGradient(fx,fy,1,fx,fy,30); flg.addColorStop(0,"rgba(255,248,226,"+(0.85*Math.min(1,0.7+0.3*beamA)).toFixed(3)+")"); flg.addColorStop(.35,"rgba(255,244,205,.28)"); flg.addColorStop(1,"rgba(255,244,205,0)"); g.fillStyle=flg; g.beginPath(); g.arc(fx,fy,30,0,7); g.fill();
+      var fls=g.createLinearGradient(fx-38,fy,fx+38,fy); fls.addColorStop(0,"rgba(255,244,205,0)"); fls.addColorStop(.5,"rgba(255,244,205,.30)"); fls.addColorStop(1,"rgba(255,244,205,0)"); g.strokeStyle=fls; g.lineWidth=1.4; g.beginPath(); g.moveTo(fx-38,fy); g.lineTo(fx+38,fy); g.stroke(); }
+    if(barY-fy>24){ for(var bm=0;bm<14;bm++){ var bmx=(((bm*197.3-px*7)%(W+40))+(W+40))%(W+40)-20, bmy=fy+((bm*67+now*(4+(bm%4)*2))%(barY-fy));
+      g.fillStyle="rgba(255,246,214,"+(0.13*beamA).toFixed(3)+")"; g.beginPath(); g.arc(bmx,bmy,1.2,0,7); g.fill(); } }
+  }
+  /* the barrier wall: the shared bake, scrolling at the wall's own rate */
+  if(KIT){ var bh=trackY-barY, segW=tall?150:190, woff=-((px*11)%(segW*2)), wtile=KIT.bakeWallTile(segW,bh);
+    for(var sx=woff-segW*2;sx<W+segW;sx+=segW*2) g.drawImage(wtile,sx,barY); }
+  /* the asphalt: the shared bake, then its light fall + wear */
+  if(KIT) g.drawImage(KIT.bakeAsphalt(W,H,tall,trackY,L.rivBase,L.youBase),0,trackY);
+  for(var fxp=par2-340;fxp<W+340;fxp+=340){ var poolY=trackY+(H-trackY)*0.14;
+    g.fillStyle="rgba(255,244,205,"+(0.075*beamA).toFixed(3)+")"; g.beginPath(); g.ellipse(fxp,poolY,128,11,0,0,7); g.fill();
+    g.fillStyle="rgba(255,248,226,"+(0.085*beamA).toFixed(3)+")"; g.beginPath(); g.ellipse(fxp,poolY,66,6,0,0,7); g.fill(); }
+  var po=-((px*13)%260);
+  for(var pxx=po-260;pxx<W+260;pxx+=260){ var pgy=trackY+(H-trackY)*.42, pg2=g.createRadialGradient(pxx+90,pgy,4,pxx+90,pgy,74);
+    pg2.addColorStop(0,"rgba(0,0,0,.20)"); pg2.addColorStop(.7,"rgba(0,0,0,.12)"); pg2.addColorStop(1,"rgba(0,0,0,0)"); g.fillStyle=pg2; g.beginPath(); g.ellipse(pxx+90,pgy,74,9,0,0,7); g.fill();
+    g.fillStyle="rgba(170,210,255,.07)"; g.fillRect(pxx+30,trackY+8,3,H-trackY-16); g.fillRect(pxx+180,trackY+8,2,H-trackY-16); }
+  /* speed streaks: the pair's real velocity, the race's shutter law */
+  var sv=(CYC.racers.length===2&&(CYC.phase==="run"||CYC.phase==="coast"))?Math.max(CYC.racers[0].v,CYC.racers[1].v):0;
+  var sLen=sv*13/48, sA=Math.max(0,Math.min(1,(sv-3)/42))*0.16*(REDUCED?0.45:1);
+  if(sA>0.004){ for(var si2=0;si2<7;si2++){ var sxx=(((si2*173.3-px*13)%(W+240))+(W+240))%(W+240)-120, syy=trackY+(H-trackY)*(0.30+0.62*((si2*0.618)%1));
+    var sgr=g.createLinearGradient(sxx,0,sxx+sLen,0); sgr.addColorStop(0,"rgba(190,215,255,0)"); sgr.addColorStop(0.5,"rgba(190,215,255,"+sA.toFixed(3)+")"); sgr.addColorStop(1,"rgba(190,215,255,0)");
+    g.fillStyle=sgr; g.fillRect(sxx,syy,Math.max(1,sLen),2); } }
+  /* the pair + the tree + K, in the race's lane-depth order */
+  if(CYC.racers.length===2) drawRunCar(g,CYC.racers[0],L);
+  g.fillStyle="#0b0e14"; g.fillRect(L.lineX-L.poleW/2,L.treeTop,L.poleW,L.midBase-L.treeTop+4);
+  g.fillStyle="#11141d"; g.fillRect(L.lineX-0.30*L.ppmF,L.treeTop,0.60*L.ppmF,0.10*L.ppmF);
+  drawTreeLayer(g,now,L,REDUCED);
+  drawKLayer(g,now,L,REDUCED,false);
+  if(CYC.racers.length===2) drawRunCar(g,CYC.racers[1],L);
+  /* the start line, on the gap plane like every world object */
+  var startX=gapX(L,0);
+  if(startX>-60&&startX<W+60){ g.fillStyle="rgba(255,255,255,.92)"; g.fillRect(startX,trackY,4,H-trackY); g.fillStyle="#37d67a"; g.fillRect(startX-2,trackY,8,5); }
+  /* the finish stripe at the quarter, on the same plane */
+  var finX=gapX(L,DIST_M);
+  if(finX>-80&&finX<W+80){ var cw2=Math.max(6,L.gapScale*1.1);
+    for(var fy2=trackY,row=0;fy2<H;fy2+=cw2,row++) for(var fxx=0;fxx<2;fxx++){ if((row+fxx)%2===0){ g.fillStyle="rgba(240,244,248,.45)"; g.fillRect(finX+fxx*cw2,fy2,cw2,Math.min(cw2,H-fy2)); } } }
+  /* distance cones along the lane divider, on the car plane */
+  g.fillStyle="rgba(255,120,40,.85)";
+  for(var cm=30.48;cm<DIST_M;cm+=30.48){ var cxp=worldX(cm); if(cxp<-20||cxp>W+20) continue;
+    g.beginPath(); g.moveTo(cxp,L.midBase-7); g.lineTo(cxp+4,L.midBase); g.lineTo(cxp-4,L.midBase); g.closePath(); g.fill(); }
+  /* THE BILLBOARD — the venue's ONE sign, drawn by the race's own hand
+     at DIST+55 on the gap plane: the pair runs toward it through the
+     traps and passes it exactly once per run */
+  if(KIT){ var bbX=gapX(L,DIST_M+55);
+    if(bbX>-360&&bbX<W+360) KIT.drawBillboard(g,bbX,ppmF,trackY,bbN,DIST_M+55); }
+  return false;
 }
-function drawFerrisLayer(g,now,L,REDUCED){
-  if(VENUE==="fair"&&ready(IMG.far)&&ready(IMG.fwheel)&&ready(IMG.fgond)){
-    var A=slFerris(L); drawFerrisGroup(g,A.x,A.y,A,now,REDUCED); }
-}
-function drawSkyLife(g,now,L){
-  var horizonY=L.horizonY;
-  /* v9986: the city code stars are retired — all stars live on the STAR SPHERE, baked into the backdrops (see _slStars) */
-  /* horizon glow — breathes, as drawScene's does */
-  var brA=0.05+0.04*Math.sin(now*0.16), glowC=VENUE==="desert"?"120,90,255":(VENUE==="fair"?"200,120,80":"70,110,190"); /* v9935: desert horizon glow is the night skyline's violet now, not dawn amber */
-  var bg2=g.createRadialGradient(W*0.5,horizonY,10,W*0.5,horizonY,W*0.55);
-  bg2.addColorStop(0,"rgba("+glowC+","+brA.toFixed(3)+")"); bg2.addColorStop(1,"rgba("+glowC+",0)");
-  g.fillStyle=bg2; g.fillRect(0,0,W,horizonY);
-}
-/* ---- v9986 VENUE STACK for the strip (owner rulings Dec 27
-   00:49-01:22): the STAR SPHERE is the farthest layer of all — every
-   star lives on it and nowhere else (the city-only code stars that
-   drawSkyLife carried are retired; one baked field serves every
-   venue, baked into both backdrops). In front of it rides the MOON —
-   its own sphere, opaque (it occults the stars it crosses), turning
-   slowly under a fixed terminator, its bearing ANCHORED over the
-   eighth-mile (DIST_M/2) from the car's own travel — the same law as
-   the race view: ahead from the line, overhead at the eighth, behind
-   through the top end. Below the sky, the WORLD SPHERE's lower half —
-   the terrain shell (fields, trees, water) — scrolls behind the
-   skyline. And the venue carries exactly ONE sign: the square neon
-   billboard at DIST_M+4 (the fascia name board is removed below). */
-var _slStarCv=null,_slStarKey="";
-function _slStars(g,hzY){
-  var key=W+"x"+Math.round(hzY);
-  if(!_slStarCv||_slStarKey!==key){ _slStarKey=key;
-    var c=document.createElement("canvas"); c.width=Math.max(2,W); c.height=Math.max(2,Math.ceil(hzY));
-    var x=c.getContext("2d"), seed=515031, rnd=function(){ seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; };
-    var n=Math.round(W*hzY/5200);
-    for(var i=0;i<n;i++){ var sx=rnd()*W, sy=Math.pow(rnd(),1.4)*hzY, br=rnd();
-      var a=br<0.82?0.13+rnd()*0.33:(br<0.96?0.44+rnd()*0.34:0.78+rnd()*0.22), r=br<0.82?0.7+rnd()*0.5:(br<0.96?1.1+rnd()*0.6:1.7+rnd()*0.7);
-      x.fillStyle=rnd()<0.18?("rgba(255,238,214,"+a.toFixed(3)+")"):("rgba(226,238,255,"+a.toFixed(3)+")");
-      x.beginPath(); x.arc(sx,sy,r,0,7); x.fill(); }
-    var anch=[[0.16,0.30],[0.44,0.15],[0.63,0.44],[0.90,0.24]];
-    for(var ai=0;ai<4;ai++){ var ax=anch[ai][0]*W, ay=anch[ai][1]*hzY;
-      x.fillStyle="rgba(240,246,255,0.95)"; x.beginPath(); x.arc(ax,ay,1.9,0,7); x.fill();
-      x.strokeStyle="rgba(220,235,255,0.28)"; x.lineWidth=1;
-      x.beginPath(); x.moveTo(ax-6,ay); x.lineTo(ax+6,ay); x.moveTo(ax,ay-6); x.lineTo(ax,ay+6); x.stroke(); }
-    _slStarCv=c; }
-  g.drawImage(_slStarCv,0,0);
-}
-var _slMoonFr=null,_slMoonBusy=false;
-function _slMoonBake(){
-  if(_slMoonFr||_slMoonBusy) return; var tex=IMG.moonmap; if(!ready(tex)) return; _slMoonBusy=true;
-  var S=256,NF=120,TW=1024,TH=512;
-  var tc=document.createElement("canvas"); tc.width=TW; tc.height=TH; var tx=tc.getContext("2d"); tx.drawImage(tex,0,0,TW,TH);
-  var td; try{ td=tx.getImageData(0,0,TW,TH).data; }catch(e){ _slMoonBusy=false; return; }
-  _slMoonFr=[]; var Lx=-0.52,Ly=-0.38,Lz=0.76,Ll=Math.sqrt(Lx*Lx+Ly*Ly+Lz*Lz); Lx/=Ll; Ly/=Ll; Lz/=Ll;
-  var k=0;
-  (function step(){ var t0=performance.now();
-    while(k<NF&&performance.now()-t0<24){ var phi=k/NF*Math.PI*2;
-      var c=document.createElement("canvas"); c.width=S; c.height=S; var cx2=c.getContext("2d"), im=cx2.createImageData(S,S), d=im.data;
-      for(var y=0;y<S;y++){ var ny=1-(y+0.5)/S*2;
-        for(var xx=0;xx<S;xx++){ var nx=(xx+0.5)/S*2-1, r2=nx*nx+ny*ny, o=(y*S+xx)*4;
-          if(r2>=1){ d[o+3]=0; continue; }
-          var nz=Math.sqrt(1-r2), lon=Math.atan2(nx,nz)-phi, lat=Math.asin(ny>1?1:(ny<-1?-1:ny));
-          var u=((lon/(Math.PI*2)+0.5)%1+1)%1, v=0.5-lat/Math.PI;
-          var so=(Math.min(TH-1,(v*TH)|0)*TW+Math.min(TW-1,(u*TW)|0))*4;
-          var dif=nx*Lx+ny*Ly+nz*Lz, sh=dif<=0?0:Math.pow(dif,0.70), limb=0.50+0.50*nz, li=0.05+0.95*sh*limb;
-          var fea=1-Math.max(0,(Math.sqrt(r2)-0.965)/0.035); if(fea<0)fea=0; if(fea>1)fea=1;
-          d[o]=td[so]*li; d[o+1]=td[so+1]*li; d[o+2]=td[so+2]*li; d[o+3]=255*fea; } }
-      cx2.putImageData(im,0,0); _slMoonFr.push(c); k++; }
-    if(k<NF) setTimeout(step,40); else _slMoonBusy=false;
-  })();
-}
-function _slMoonFrame(tsec){ _slMoonBake(); if(!_slMoonFr||!_slMoonFr.length) return null;
-  return _slMoonFr[Math.floor((((tsec/960)%1)+1)%1*_slMoonFr.length)%_slMoonFr.length]; }
-function _slMoonXY(leadM,hzY){ var D=Math.min(H*0.30,W*0.55,300); if(D<20)D=20;
-  return {cx:W/2+((DIST_M/2)-leadM)*W*0.0015, cy:Math.max(D*0.54,hzY*0.24), D:D}; }
-function _slMoonDrawAt(g,cx,cy,D,tsec){
-  var R=D/2, hg=g.createRadialGradient(cx,cy,R*0.35,cx,cy,R*1.55);
-  hg.addColorStop(0,"rgba(215,228,250,0.20)"); hg.addColorStop(0.55,"rgba(190,210,245,0.07)"); hg.addColorStop(1,"rgba(190,210,245,0)");
-  g.fillStyle=hg; g.beginPath(); g.arc(cx,cy,R*1.55,0,7); g.fill();
-  var fr=_slMoonFrame(tsec);
-  if(fr) g.drawImage(fr,cx-R,cy-R,D,D); else if(ready(IMG.moon)) g.drawImage(IMG.moon,cx-R,cy-R,D,D);
-}
-var _slBbSp=null,_slBbKey="";
-function _slBbBake(S){
-  if(_slBbSp&&_slBbKey==="bb"+S) return _slBbSp;
-  var face=document.createElement("canvas"); face.width=S; face.height=S; var f=face.getContext("2d");
-  f.fillStyle="#0a0e18"; f.fillRect(0,0,S,S);
-  var fg=f.createLinearGradient(0,0,0,S); fg.addColorStop(0,"rgba(120,150,200,0.10)"); fg.addColorStop(1,"rgba(0,0,0,0.22)");
-  f.fillStyle=fg; f.fillRect(0,0,S,S);
-  f.strokeStyle="#39445c"; f.lineWidth=Math.max(2,S*0.012); f.strokeRect(S*0.012,S*0.012,S*0.976,S*0.976);
-  f.save(); f.globalAlpha=0.30; if(window.SpoolLogo) SpoolLogo.draw(f,S/2,S*0.80,0,{width:S*0.88}); f.restore();
-  var glow=document.createElement("canvas"); glow.width=S; glow.height=S; var x=glow.getContext("2d");
-  x.save(); x.shadowColor="rgba(255,46,166,0.95)"; x.shadowBlur=S*0.045;
-  x.strokeStyle="rgba(255,46,166,0.98)"; x.lineWidth=Math.max(2,S*0.016);
-  x.strokeRect(S*0.045,S*0.045,S*0.91,S*0.91); x.strokeRect(S*0.045,S*0.045,S*0.91,S*0.91);
-  x.shadowColor="rgba(55,200,255,0.9)"; x.strokeStyle="rgba(55,200,255,0.95)";
-  x.strokeRect(S*0.085,S*0.085,S*0.83,S*0.83); x.restore();
-  if(window.SpoolLogo) SpoolLogo.draw(x,S/2,S*0.80,0,{width:S*0.88});
-  _slBbSp={face:face,glow:glow}; _slBbKey="bb"+S; return _slBbSp;
-}
-var _slBbT0=-1;
-function _slNeon(now){
-  /* DRIVEN NEON, cycle-keyed (owner Dec 27 00:54): strikes on as the
-     strip wakes, irregular tube flicker at idle (the house flickAt
-     mains character), surges on the green (the run phase's first
-     beat), celebrates once as the pair clears. Never a loop. */
-  if(_slBbT0<0)_slBbT0=now;
-  var age=now-_slBbT0, base;
-  if(age<1.3){ var st=[0,0.25,0.1,0.7,0.3,1,0.55,1]; base=st[Math.min(7,Math.floor(age/0.16))]*(0.35+0.65*(age/1.3)); }
-  else base=0.86;
-  var i=base*(0.55+0.45*flickAt(now)), chase=0;
-  if(CYC.phase==="run"&&CYC.t<0.9) i=Math.max(i,0.86+0.29*Math.sin(Math.min(1,CYC.t/0.9)*Math.PI));
-  if(CYC.phase==="clear"&&CYC.t<1.6){ i=Math.max(i,0.9+0.25*Math.sin(Math.min(1,CYC.t/1.6)*Math.PI)); chase=CYC.t/1.6; }
-  return {i:Math.min(1.15,i),chase:chase};
-}
-/* v9986 ONE SIGN ONLY (owner Dec 27 00:55): the v9931 fascia name
-   board is REMOVED, not relocated — the strip's one sign is the
-   square neon billboard at DIST_M+4 in the run world (see
-   drawRunWorld). The backdrop's ground/roof light pools stay:
-   they are light, not signage. drawSignLayer is deleted
-   outright, with both of its call sites. */
 /* the tree's bulbs + pennant at a given line x, from a bulb state —
    the pole itself is backdrop in the quiet strip and world-locked
    furniture in the running strip; the bulbs are alive in both */
@@ -707,90 +553,10 @@ function drawKLayer(g,now,L,REDUCED,inRun){
   var kim=IMG["k-"+pose], reg=K_REG[pose];
   if(!ready(kim)){ load("k-"+pose,"art/crew-crowd/k-pose-"+pose+".webp?v=9962"); kim=IMG["k-"+pose]; }
   if(ready(kim)&&reg){ var kh=K_H*L.ppmF, sc=kh/reg.span, dw=reg.w*sc, dh=reg.h*sc;
-    var centreX=inRun?worldX(POST_X):(L.lineX+POST_X*L.ppmF);
+    var centreX=L.anchorCx+(POST_X-L.px)*L.gapScale; /* her post is a world position: the race's _worldX(POST_X), in every phase */
     var kx=centreX-reg.cx*sc, feetY=L.midBase+kh*0.05, dy=feetY-reg.feetY*sc;
     g.fillStyle="rgba(0,0,0,.35)"; g.beginPath(); g.ellipse(centreX,feetY+1,Math.max(3,kh*0.16),Math.max(1.2,kh*0.018),0,0,6.2832); g.fill();
     g.drawImage(kim,kx,dy,dw,dh); }
-}
-/* ---------- the running strip (run + coast phases) --------------------
-   The same plates, scrolled: sky blit, far row at 0.6 parallax with the
-   ferris legs riding their tile copies, near row at 1.3, stand + wall +
-   grade screen-fixed, asphalt at the world rate, light overlay over it.
-   The tree, K, the line and the stripe are world-locked; the cars run
-   through all of it and out. */
-function drawRunWorld(g,now,L,REDUCED){
-  var built=false;
-  runCam(lastDt);
-  var key=W+"x"+H+"|"+DPR+"|"+plateEpoch()+"|"+VENUE+"|run"+"|"+Math.round(L.lineX)+"|"+Math.round(L.ppmN*10); /* v9936: fitted line + plane in the run bake key, same law as the stage bake */
-  if(!runCv1||runKey!==key){ paintRunBackdrops(L); runKey=key; built=true; }
-  g.setTransform(1,0,0,1,0,0); g.drawImage(runCv1,0,0);
-  g.setTransform(DPR,0,0,DPR,0,0);
-  var horizonY=L.horizonY, scroll=runCam.scrollM*runCam.sep;
-  var _mm=_slMoonXY(runCam.lead||0,horizonY); _slMoonDrawAt(g,_mm.cx,_mm.cy,_mm.D,performance.now()/1000); /* v9986: the MOON, live — anchored over the eighth-mile: the pair runs toward it, passes under it, leaves it behind */
-  if(ready(IMG.terrain)){ var th3=horizonY*0.36, tw3=th3*15, toff=-((scroll*0.35)%tw3); if(toff>0)toff-=tw3; for(var tx3=toff;tx3<W;tx3+=tw3) g.drawImage(IMG.terrain,tx3,horizonY+2-th3,tw3,th3); } /* v9986: the terrain shell, scrolling at 0.35 behind the skyline */
-  var far=IMG.far, fh=horizonY*0.80, sF=fh/1067, A=null;
-  if(VENUE==="fair") A=slFerris(L);
-  if(ready(far)){ var fw=fh*far.naturalWidth/far.naturalHeight;
-    var off=-((scroll*0.6)%fw); if(off>0)off-=fw;
-    for(var fx=off;fx<W;fx+=fw){ g.drawImage(far,fx,horizonY-fh,fw,fh); } }
-  var near=IMG.near;
-  if(ready(near)){ var nh=horizonY*0.94, nw=nh*near.naturalWidth/near.naturalHeight;
-    var noff=-((scroll*1.3)%nw); if(noff>0)noff-=nw;
-    for(var nx=noff;nx<W;nx+=nw) g.drawImage(near,nx,horizonY-nh+2,nw,nh); }
-  g.setTransform(1,0,0,1,0,0); g.drawImage(runCv2,0,0);
-  g.setTransform(DPR,0,0,DPR,0,0);
-  var asph=IMG.asph, VG=VGOF();
-  if(ready(asph)){ var ah=H-(horizonY+L.wallH), aw=ah*asph.naturalWidth/asph.naturalHeight;
-    var aoff=-((scroll)%aw); if(aoff>0)aoff-=aw;
-    g.save(); g.globalAlpha=VG.t;
-    for(var ax=aoff;ax<W;ax+=aw) g.drawImage(asph,ax,horizonY+L.wallH,aw,ah);
-    g.restore(); }
-  g.setTransform(1,0,0,1,0,0); g.drawImage(runCv3,0,0);
-  g.setTransform(DPR,0,0,DPR,0,0);
-  if(A&&ready(IMG.flegs)) g.drawImage(IMG.flegs,A.x-scroll*0.6-95.675*A.asc,A.y-17.29*A.asc,191*A.asc,514*A.asc); /* v9986 ONE BIG WHEEL: the legs ride the single anchor */
-  if(A&&ready(far)&&ready(IMG.fwheel)&&ready(IMG.fgond)) drawFerrisGroup(g,A.x-scroll*0.6,A.y,A,now,REDUCED); /* v9986: ONE wheel in the run too — the quiet strip's composed anchor, drifting with the far plane (scroll*0.6, no wrap): it stands behind the line at the launch and can never tile into two */
-  drawSkyLife(g,now,L);
-  /* world-locked furniture: tree pole + line at worldX(0), the finish
-     stripe at the quarter, distance cones along the lane divider */
-  var tx=worldX(0);
-  g.fillStyle="#0b0e14"; g.fillRect(tx-L.poleW/2,L.treeTop,L.poleW,L.midBase-L.treeTop+4);
-  g.fillStyle="#11141d"; g.fillRect(tx-0.30*L.ppmF,L.treeTop,0.60*L.ppmF,0.10*L.ppmF);
-  g.fillStyle="rgba(255,255,255,.10)"; g.fillRect(tx-1,horizonY+L.wallH,2,H-horizonY-L.wallH);
-  var finX=worldX(DIST_M);
-  if(finX>-80&&finX<W+80){ var cw2=Math.max(6,runCam.sep*1.1);
-    for(var fy=horizonY+L.wallH, row=0;fy<H;fy+=cw2,row++)
-      for(var fxx=0;fxx<2;fxx++){ if((row+fxx)%2===0){ g.fillStyle="rgba(240,244,248,.45)"; g.fillRect(finX+fxx*cw2,fy,cw2,Math.min(cw2,H-fy)); } } }
-  /* v9986 THE BILLBOARD — the strip's ONE sign: a large SQUARE neon
-     board at DIST_M+4 on the far side, world-locked through worldX —
-     the pair approaches it through the traps and passes it exactly
-     once in the coast. The canonical logo fills the square; the neon
-     is driven by the cycle's own beats (see _slNeon). */
-  { var bbX=worldX(DIST_M+4);
-    if(bbX>-360&&bbX<W+360){
-      var totM=Math.min(4.3,(L.farBase-10)/L.ppmF); if(totM<1.2)totM=1.2;
-      var faceM=totM*0.837, postM=totM-faceM, bF=faceM*L.ppmF, bBase=L.farBase-postM*L.ppmF, bTop=bBase-bF;
-      var nI=_slNeon(now), bSp=_slBbBake(512);
-      g.save();
-      if(nI.i>0.02){ var bG=g.createRadialGradient(bbX,bTop+bF/2,4,bbX,bTop+bF/2,bF*0.95); bG.addColorStop(0,"rgba(255,46,166,"+(0.36*nI.i).toFixed(3)+")"); bG.addColorStop(0.6,"rgba(55,200,255,"+(0.14*nI.i).toFixed(3)+")"); bG.addColorStop(1,"rgba(55,200,255,0)"); g.fillStyle=bG; g.fillRect(bbX-bF,bTop-bF*0.45,bF*2,bF*1.9); }
-      g.fillStyle="#141a28"; g.fillRect(bbX-1.55*L.ppmF,bBase,0.22*L.ppmF,L.farBase-bBase); g.fillRect(bbX+1.33*L.ppmF,bBase,0.22*L.ppmF,L.farBase-bBase);
-      g.fillStyle="rgba(0,0,0,.35)"; g.fillRect(bbX-bF/2,bTop-3,bF,3);
-      g.drawImage(bSp.face,bbX-bF/2,bTop,bF,bF);
-      g.globalAlpha=Math.max(0,Math.min(1,nI.i)); g.drawImage(bSp.glow,bbX-bF/2,bTop,bF,bF); g.globalAlpha=1;
-      if(nI.chase>0){ var cL=bF*0.91; g.save(); g.strokeStyle="rgba(255,240,200,"+(0.85*(1-nI.chase)).toFixed(3)+")"; g.lineWidth=Math.max(1.6,bF*0.012); g.setLineDash([bF*0.09,bF*0.055]); g.lineDashOffset=-nI.chase*cL*2; g.strokeRect(bbX-cL/2,bTop+(bF-cL)/2,cL,cL); g.restore(); }
-      g.restore();
-    }
-  }
-  g.fillStyle="rgba(255,120,40,.85)";
-  for(var cm=30.48;cm<DIST_M;cm+=30.48){ var cxp=worldX(cm); if(cxp<-20||cxp>W+20) continue;
-    g.beginPath(); g.moveTo(cxp,L.midBase-7); g.lineTo(cxp+4,L.midBase); g.lineTo(cxp-4,L.midBase); g.closePath(); g.fill(); }
-  /* v9942 LANE-DEPTH ORDER, running strip: the same far -> tree -> K ->
-     near sequence as the ground phases (the bulbs painted after both
-     cars here, so a car passing the tree wore the lights on its roof) */
-  if(CYC.racers.length===2) drawRunCar(g,CYC.racers[0],L);
-  drawTreeAt(g,now,L,tx,treeState()||{stage:true},REDUCED);
-  drawKLayer(g,now,L,REDUCED,true);
-  if(CYC.racers.length===2) drawRunCar(g,CYC.racers[1],L);
-  return built;
 }
 /* ================= v9927: THE CYCLE — no parked cars, ever ==============
    The strip runs exhibition pairs on the game's own machinery: each racer
@@ -837,6 +603,7 @@ function startCycle(){
   CYC.racers=[mkRacer(pair[0],0,rng()*10),mkRacer(pair[1],1,rng()*10)];
   if(!CYC.racers[0]||!CYC.racers[1]){ CYC.racers=[]; CYC.nextIn=20; return; }
   CYC.phase="rollin"; CYC.t=0; CYC.greenAt=-1;
+  slGreenMs=-1; slLaunchT=-1; slFinishT=-1; slWin=null; /* the crowd's + sign's signal line resets with the pair */
   engStartFor(CYC.racers[0]); engStartFor(CYC.racers[1]);
 }
 function endCycle(){
@@ -861,7 +628,7 @@ function stepRacerSL(r,dt){
       r.v+=a*r.skill*h; if(r.v>r.cap) r.v=r.cap; if(r.v<0) r.v=0;
       r.x+=r.v*h;
       if(r.drv){ try{ P.driveStep(r.drv,{v:r.v,tL:r.tL,t:CYC.tAbs,gear:gear,tire:tire,demand01:Math.max(0,Math.min(1.2,a/Math.max(1,r.A0)))},h); }catch(e){} }
-      if(r.x>=DIST_M){ r.done=true; r.et=r.tL; CYC.lastET[r.car.id]=+r.et.toFixed(3); }
+      if(r.x>=DIST_M){ r.done=true; r.et=r.tL; CYC.lastET[r.car.id]=+r.et.toFixed(3); if(slFinishT<0){ slFinishT=performance.now()/1000; slWin=(r.lane===1); } }
     } else if(!r.launched){
       /* staged at the beam: the drivetrain idles, the tire sits loaded */
       r.tire=P.tireState(r.car,r.prof,0,r.A0,0.74);
@@ -908,17 +675,18 @@ function stepCycle(dt){
   else if(CYC.phase==="settle"){ if(CYC.t>1.25){ CYC.phase="tree"; CYC.t=0; } }
   else if(CYC.phase==="tree"){
     if(CYC.t>=1.9){
-      CYC.greenAt=CYC.tAbs; CYC.phase="run"; CYC.t=0;
+      CYC.greenAt=CYC.tAbs; slGreenMs=performance.now(); CYC.phase="run"; CYC.t=0;
       try{ auSwell(); }catch(e){}
     }
   }
   else if(CYC.phase==="run"){
     var doneBefore=(R[0].done?1:0)+(R[1].done?1:0);
     R.forEach(function(r){
-      if(!r.launched&&CYC.tAbs-CYC.greenAt>=r.react){ r.launched=true; r.tL=0; }
+      if(!r.launched&&CYC.tAbs-CYC.greenAt>=r.react){ r.launched=true; r.tL=0; if(slLaunchT<0) slLaunchT=performance.now()/1000; }
       stepRacerSL(r,dt);
     });
     var doneNow=(R[0].done?1:0)+(R[1].done?1:0);
+    if(R[0].done&&R[1].done) slWin=(R[1].et<=R[0].et); /* both banked: the ETs, not the step order, name the winner */
     if(doneNow>doneBefore){ try{ auSwell(); }catch(e){} }   /* the stripe gets its roar */
     var lead=Math.max(R[0].x,R[1].x);
     if((R[0].done&&R[1].done)||lead>DIST_M+80||CYC.t>40){ CYC.phase="coast"; CYC.t=0; }
@@ -960,47 +728,30 @@ function kPose(){
   return null;                                   /* quiet/coast: at-rest law */
 }
 
-/* ================= the run camera + composed car draw ==================
-   The camera is drawScene's own law: fov opens with the leader's speed,
-   the anchor springs (4.5/s) toward the line, world points map through
-   the leader. Lane bases and car sizes never change — only the world's
-   scale does, exactly as the race view reframes at green. */
-function runCam(dt){
-  var R=CYC.racers, lead=R.length?Math.max(R[0].x,R[1].x,0):0;
-  var leadCar=R.length?(R[0].x>=R[1].x?R[0]:R[1]):null;
-  var mph=leadCar?leadCar.v*2.23694:0;
-  var fov=86+Math.min(40,mph*0.25);
-  var sep=W/fov;
-  if(!runCam.init){ runCam.anchor=L0.lineX; runCam.init=true; }
-  var target=L0.lineX;
-  if(CYC.phase==="coast") target=L0.lineX+Math.min(W*0.5,Math.max(0,(lead-DIST_M))*sep*0.30);
-  runCam.anchor+=(target-runCam.anchor)*(1-Math.exp(-dt*4.5));
-  runCam.sep=sep; runCam.lead=lead;
-  runCam.scrollM=lead-(runCam.anchor-L0.lineX)/sep;
-  return runCam;
-}
-function worldX(wx){ return runCam.anchor+(wx-runCam.lead)*runCam.sep; }
-var L0=null;                                     /* last frame's layout */
+var L0=null;                                     /* last frame's layout (the car plane's px lives here) */
 function frontCxFrac(car){
   var D=window.SpoolWheels&&window.SpoolWheels.DATA&&window.SpoolWheels.DATA[car.id];
   if(!D||!D.w||!D.w.length) return -1;
-  var mx=-1; for(var i=0;i<D.w.length;i++){ if(typeof D.w[i][0]==="number"&&D.w[i][0]>mx) mx=D.w[i][0]; }
-  return mx;                                     /* sprite fraction of the front tire centre */
+  var KIT=window.__spoolSceneKit, sb=(KIT&&KIT.spriteBox[car.id])||[0,0,1,1], bw=Math.max(.01,sb[2]-sb[0]), mx=-1;
+  for(var i=0;i<D.w.length;i++){ if(typeof D.w[i][0]==="number"){ var u=(D.w[i][0]-sb[0])/bw; if(u>mx) mx=u; } }
+  return mx;                                     /* sprite fraction of the front tire centre, mapped through the shared SPRITE_BOX (the race's _frontOffPx law) */
 }
+
 function drawRunCar(g,r,L){
   var car=r.car, im=IMG["car-cy"+r.lane];
   if(!ready(im)) { if(car.sideArt) load("car-cy"+r.lane,car.sideArt); return; }
   var box=contentBox(im); if(!box) return;
+  var KITB=window.__spoolSceneKit; if(KITB&&KITB.spriteBox&&KITB.spriteBox[car.id]){ var sbB=KITB.spriteBox[car.id]; box={l:sbB[0],t:sbB[1],r:sbB[2],b:sbB[3]}; } /* the race's own sprite box, not a re-measure */
   var iw=im.naturalWidth, ih=im.naturalHeight;
   var ppm=r.lane?L.ppmN:L.ppmF, base=r.lane?L.nearBase:L.farBase;
   var disp=1; try{ disp=window.__spoolPhys.scaleOf(car).disp||1; }catch(e){}
-  var cw=4.6*ppm*disp*(r.lane?1:0.93), ch=cw*((box.b-box.t)*ih)/Math.max(1,(box.r-box.l)*iw);
+  var cw=4.6*ppm*disp, ch=cw*((box.b-box.t)*ih)/Math.max(1,(box.r-box.l)*iw); /* v9989: the race's widths — near = 4.6 x ppmN, far = 4.6 x ppmF (the old extra 0.93 far shrink is gone) */
   var inRun=(CYC.phase==="run"||CYC.phase==="coast");
   /* the physics point is the FRONT TIRE at the beam (the race's own
      timing): the nose sits (box.r - fc) of the sprite ahead of it */
   var fc=frontCxFrac(car);
   var behind=(fc>=0)?((box.r-fc)/Math.max(0.05,(box.r-box.l)))*cw:(cw*0.5);
-  var noseX=inRun?(worldX(r.x)+behind):(L.lineX+r.x*ppm+behind);
+  var noseX=worldX(r.x)+behind; /* one car plane in every phase (drawScene's X mapping): the front tire sits at worldX(r.x) */
   var cx=noseX-cw/2;
   var mph=r.v*2.23694;
   var st={ mph:mph, burnout:false, tire:r.tire,
@@ -1035,68 +786,6 @@ function drawRunCar(g,r,L){
   if(!composed){ g.drawImage(im,box.l*iw,box.t*ih,(box.r-box.l)*iw,(box.b-box.t)*ih,-cw/2,-ch,cw,ch); }
   g.restore();
 }
-
-/* ================= mode B backdrops (the running strip) ================
-   The same plates, split for scroll: sky blit, far row at 0.6 parallax,
-   near row at 1.3, stand + wall + grade screen-fixed, asphalt + light
-   overlay scrolling at the world rate. Painted once per size/venue —
-   the frame-cost law holds in both modes. */
-var runCv1=null, runCv2=null, runCv3=null, runKey="";
-function paintRunBackdrops(L){
-  var VG=VGOF();
-  function mk(){ var c=document.createElement("canvas"); c.width=cv.width; c.height=cv.height; return c; }
-  runCv1=mk(); runCv2=mk(); runCv3=mk();
-  var horizonY=L.horizonY, wallH=L.wallH;
-  var g1=runCv1.getContext("2d"); g1.setTransform(DPR,0,0,DPR,0,0);
-  var sky=IMG.sky;
-  if(ready(sky)) drawCover(g1,sky,0,0,W,horizonY+2);
-  else { var sg=g1.createLinearGradient(0,0,0,horizonY); sg.addColorStop(0,"#01030a"); sg.addColorStop(.55,"#071426"); sg.addColorStop(1,"#1a2c4c"); g1.fillStyle=sg; g1.fillRect(0,0,W,horizonY+2); }
-  _slStars(g1,horizonY); /* v9986: the STAR SPHERE baked into the run sky — the moon itself is drawn LIVE in drawRunWorld, in front of these stars, so its crossing occults them */
-  var g2=runCv2.getContext("2d"); g2.setTransform(DPR,0,0,DPR,0,0);
-  var stand=IMG.stand;
-  if(ready(stand)) g2.drawImage(stand,0,horizonY-0.905*L.sh,W,L.sh);
-  else { g2.fillStyle="#0a0e1a"; g2.fillRect(0,horizonY-H*0.16,W,H*0.16); }
-  var wall=IMG.wall;
-  if(ready(wall)) drawCover(g2,wall,0,horizonY,W,wallH);
-  else { g2.fillStyle="#232833"; g2.fillRect(0,horizonY,W,wallH); }
-  var ag=g2.createLinearGradient(0,horizonY+wallH,0,H);
-  ag.addColorStop(0,VG.a[0]); ag.addColorStop(.45,VG.a[1]); ag.addColorStop(1,VG.a[2]);
-  g2.fillStyle=ag; g2.fillRect(0,horizonY+wallH,W,H-horizonY-wallH);
-  if(VG.w>0){ var wg=g2.createLinearGradient(0,horizonY+wallH,0,horizonY+wallH+(H-horizonY-wallH)*0.45);
-    wg.addColorStop(0,"rgba(255,150,60,"+VG.w+")"); wg.addColorStop(1,"rgba(255,150,60,0)");
-    g2.fillStyle=wg; g2.fillRect(0,horizonY+wallH,W,(H-horizonY-wallH)*0.45); }
-  var g3=runCv3.getContext("2d"); g3.setTransform(DPR,0,0,DPR,0,0);
-  g3.save(); g3.globalCompositeOperation="lighter";
-  function poolC3(px,py,prx,pry,rgb,pa){ var pg=g3.createRadialGradient(px,py,0,px,py,prx);
-    pg.addColorStop(0,"rgba("+rgb+","+pa.toFixed(3)+")"); pg.addColorStop(1,"rgba("+rgb+",0)");
-    g3.fillStyle=pg; g3.save(); g3.translate(px,py); g3.scale(1,pry/prx); g3.translate(-px,-py);
-    g3.beginPath(); g3.arc(px,py,prx,0,6.2832); g3.fill(); g3.restore(); }
-  poolC3(W*0.5,(L.farBase+L.nearBase)/2,W*0.62,(L.nearBase-L.farBase)*0.9,"255,196,120",VG.p*0.55);
-  poolC3(L.lineX,L.farBase,W*0.30,(L.nearBase-L.farBase)*0.62,"255,196,120",VG.p);
-  poolC3(L.lineX,L.nearBase,W*0.36,(L.nearBase-L.farBase)*0.8,"255,196,120",VG.p);
-  var roofY2=horizonY-0.55*L.sh, Hd2=Math.min(W*0.185,roofY2-2,H*0.34), Wd2=Hd2*0.636;
-  var signX=Math.min(W*0.86-Wd2/2,W-Wd2-8)+Wd2/2;
-  poolC3(signX,(L.farBase+L.nearBase)/2,W*0.34,(L.nearBase-L.farBase)*1.05,"255,0,149",VG.n[0]);
-  poolC3(signX,L.farBase+6,W*0.17,(L.nearBase-L.farBase)*0.5,"255,24,252",VG.n[0]*0.8);
-  poolC3(W*0.15,(L.farBase+L.nearBase)/2,W*0.30,(L.nearBase-L.farBase)*0.9,"82,170,255",VG.n[1]);
-  poolC3(signX,roofY2+3,Wd2*1.02,Hd2*0.15,"255,0,149",0.20);
-  poolC3(signX,roofY2+2,Wd2*0.52,Hd2*0.085,"255,24,252",0.16);
-  var sd=9921; function srnd(){ sd=(sd*16807)%2147483647; return sd/2147483647; }
-  for(var si2=0;si2<12;si2++){ var sty=horizonY+wallH+srnd()*(H-horizonY-wallH)*0.8, stx=srnd()*W*0.45, stl=W*(0.22+srnd()*0.4), pk2=srnd()<0.58;
-    var sgr=g3.createLinearGradient(stx,0,stx+stl,0), rgb2=pk2?"255,0,149":"82,170,255", sal=(pk2?VG.n[0]:VG.n[1])*(0.30+srnd()*0.45);
-    sgr.addColorStop(0,"rgba("+rgb2+",0)"); sgr.addColorStop(.5,"rgba("+rgb2+","+sal.toFixed(3)+")"); sgr.addColorStop(1,"rgba("+rgb2+",0)");
-    g3.fillStyle=sgr; g3.fillRect(stx,sty,stl,1.4+srnd()*2.6); }
-  g3.restore();
-  var rg2=g3.createLinearGradient(0,0,W,0);
-  rg2.addColorStop(0,"rgba(255,0,149,"+(VG.n[0]*1.9).toFixed(3)+")");
-  rg2.addColorStop(.5,"rgba(255,24,252,"+(VG.n[0]*0.9).toFixed(3)+")");
-  rg2.addColorStop(1,"rgba(82,170,255,"+(VG.n[1]*1.9).toFixed(3)+")");
-  g3.fillStyle=rg2; g3.fillRect(0,horizonY+wallH,W,2);
-  g3.fillStyle="rgba(0,0,0,.30)"; g3.fillRect(0,L.farBase-H*0.012,W,H*0.012); g3.fillRect(0,L.nearBase-H*0.016,W,H*0.016);
-}
-function VGOF(){ return {desert:{a:["#232b3d","#141a28","#070a12"],t:.52,w:0,p:.16,n:[.19,.15]},
-  fair:{a:["#2c2129","#1b141f","#0e0a11"],t:.30,w:.10,p:.10,n:[.13,.08]},
-  city:{a:["#1a2130","#101623","#070a12"],t:.30,w:0,p:.08,n:[.19,.15]}}[VENUE]||{a:["#1a2130","#101623","#070a12"],t:.30,w:0,p:.08,n:[.19,.15]}; }
 
 /* ================= v9927 SOUND — the venue, audible ====================
    Strip Live shipped silent by design; the owner's Dec 24 rebuild verdict
@@ -1445,7 +1134,7 @@ function engFollow(r){
       /* shift pop: the tach's own drop is the shift event */
       if(e.trb&&e.trb.turbo&&e._pP!==undefined&&p<e._pP-0.16&&ldT2>0.5&&e.trb.boost>0.2){ trbPopS(e,0.15*(e.trb.pop==="DEEP"?1.25:1),laneG*stateG); e.trb.duckT=t+0.12; }
       e._pP=p; }
-    if(e.pan&&runCam.sep){ var sx=worldX(r.x); e.pan.pan.setTargetAtTime(Math.max(-0.6,Math.min(0.6,(sx/Math.max(1,W))*2-1)),t,0.1); }
+    if(e.pan&&camSL.sep){ var sx=worldX(r.x); e.pan.pan.setTargetAtTime(Math.max(-0.6,Math.min(0.6,(sx/Math.max(1,W))*2-1)),t,0.1); }
   }catch(_){}
 }
 
