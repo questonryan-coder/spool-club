@@ -1,0 +1,92 @@
+{
+  "method": "v9908 alpha-aware centre-proof: only alpha>=128 samples scored; transparent samples never score as bright/opaque. Centres: alpha-bbox centre and opaque-pixel centroid, each vs image centre.",
+  "date": "2026-12-24",
+  "car": "secondshift",
+  "computed_by": "AXLE (Wheel Shop, THE LINE)",
+  "master": {
+    "subject": "art/master/secondshift-wheel-master.png",
+    "px": [
+      1517,
+      1513
+    ],
+    "alpha_bbox": [
+      0,
+      1,
+      1516,
+      1511
+    ],
+    "radius_px_avg": 757.0,
+    "image_centre_px": [
+      758.0,
+      756.0
+    ],
+    "bbox_centre_px": [
+      758.0,
+      756.0
+    ],
+    "bbox_centre_offset_px": [
+      0.0,
+      0.0
+    ],
+    "bbox_centre_offset_pct_radius": [
+      0.0,
+      0.0
+    ],
+    "opaque_centroid_px": [
+      757.6,
+      757.4
+    ],
+    "opaque_centroid_offset_px": [
+      -0.4,
+      1.4
+    ],
+    "opaque_centroid_offset_pct_radius": [
+      -0.05,
+      0.19
+    ],
+    "opaque_pixel_count": 1795935
+  },
+  "sprite_check": {
+    "subject": "art/wheels/secondshift-wheel.webp",
+    "px": [
+      1024,
+      1024
+    ],
+    "alpha_bbox": [
+      8,
+      10,
+      1015,
+      1012
+    ],
+    "radius_px_avg": 502.8,
+    "image_centre_px": [
+      511.5,
+      511.5
+    ],
+    "bbox_centre_px": [
+      511.5,
+      511.0
+    ],
+    "bbox_centre_offset_px": [
+      0.0,
+      -0.5
+    ],
+    "bbox_centre_offset_pct_radius": [
+      0.0,
+      -0.1
+    ],
+    "opaque_centroid_px": [
+      511.2,
+      511.9
+    ],
+    "opaque_centroid_offset_px": [
+      -0.3,
+      0.4
+    ],
+    "opaque_centroid_offset_pct_radius": [
+      -0.05,
+      0.08
+    ],
+    "opaque_pixel_count": 791952
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "method": "v9908 alpha-aware centre-proof: only alpha>=128 samples scored; transparent samples never score as bright/opaque. Centres: alpha-bbox centre and opaque-pixel centroid, each vs image centre.",
+  "date": "2026-12-25",
+  "car": "hushmoney",
+  "computed_by": "AXLE (Wheel Shop, THE LINE)",
+  "master": {
+    "subject": "art/master/hushmoney-wheel-master.png",
+    "px": [
+      1523,
+      1527
+    ],
+    "alpha_bbox": [
+      0,
+      1,
+      1522,
+      1525
+    ],
+    "radius_px_avg": 762.0,
+    "image_centre_px": [
+      761.0,
+      763.0
+    ],
+    "bbox_centre_px": [
+      761.0,
+      763.0
+    ],
+    "bbox_centre_offset_px": [
+      0.0,
+      0.0
+    ],
+    "bbox_centre_offset_pct_radius": [
+      0.0,
+      0.0
+    ],
+    "opaque_centroid_px": [
+      762.4,
+      759.8
+    ],
+    "opaque_centroid_offset_px": [
+      1.4,
+      -3.2
+    ],
+    "opaque_centroid_offset_pct_radius": [
+      0.18,
+      -0.42
+    ],
+    "opaque_pixel_count": 1304161
+  },
+  "sprite_check": {
+    "subject": "art/wheels/hushmoney-wheel.webp",
+    "px": [
+      1024,
+      1024
+    ],
+    "alpha_bbox": [
+      9,
+      9,
+      1013,
+      1014
+    ],
+    "radius_px_avg": 502.8,
+    "image_centre_px": [
+      511.5,
+      511.5
+    ],
+    "bbox_centre_px": [
+      511.0,
+      511.5
+    ],
+    "bbox_centre_offset_px": [
+      -0.5,
+      0.0
+    ],
+    "bbox_centre_offset_pct_radius": [
+      -0.1,
+      0.0
+    ],
+    "opaque_centroid_px": [
+      511.9,
+      509.3
+    ],
+    "opaque_centroid_offset_px": [
+      0.4,
+      -2.2
+    ],
+    "opaque_centroid_offset_pct_radius": [
+      0.07,
+      -0.43
+    ],
+    "opaque_pixel_count": 565198
+  }
+}
