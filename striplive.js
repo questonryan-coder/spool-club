@@ -402,6 +402,7 @@ function draw(now){
   /* the world sphere's lower half: the terrain shell behind the skyline */
   if(KIT&&KIT.bg3d.terrain&&SB){ var tPPM=(ppmF/0.93)/SB.skylineFarDist, tH=54*tPPM, tW=tH*15, tOff=-((px*0.35)%tW); if(tOff>0)tOff-=tW;
     g.save(); g.globalAlpha=0.97; for(var tx2=tOff;tx2<W;tx2+=tW) g.drawImage(KIT.bg3d.terrain,tx2,crowdTop+2-tH,tW,tH); g.restore(); }
+  if(KIT&&KIT.ridgeDraw) KIT.ridgeDraw(g,W,px,crowdTop,ppmF); /* v9993: the desert ridge + Phoenix glow — world-sphere land, drawn with the terrain shell, shared with the race */
   /* the metric skyline rows, the one ferris wheel, the city's beacons */
   if(KIT&&SB){
     var ntF=KIT.skylineTile(true,L.farPPM), ntN=KIT.skylineTile(false,L.nearPPM);
@@ -414,6 +415,7 @@ function draw(now){
       for(var fx4=par0-ntF.width;fx4<W+ntF.width;fx4+=ntF.width) for(var fb=0;fb<4;fb++){ var fbx=fx4+fbk[fb][0]*L.farPPM, fby=crowdTop-fbk[fb][1]*L.farPPM+1, fbg=g.createRadialGradient(fbx,fby,0,fbx,fby,6);
         fbg.addColorStop(0,"rgba(255,80,90,"+(0.22+0.55*Math.abs(Math.sin(now*fbk[fb][2]+fbk[fb][3])))+")"); fbg.addColorStop(1,"rgba(255,80,90,0)"); g.fillStyle=fbg; g.beginPath(); g.arc(fbx,fby,6,0,7); g.fill(); } }
     for(var bx=par1-ntN.width;bx<W+ntN.width;bx+=ntN.width) g.drawImage(ntN,bx,crowdTop+2-ntN.height);
+    if(KIT.treeLineDraw) KIT.treeLineDraw(g,W,px,crowdTop,L.farPPM); /* v9993: the silhouette tree line behind the stands, shared with the race */
     if(VENUE==="city"){ for(var bx2=par1-ntN.width;bx2<W+ntN.width;bx2+=ntN.width){ var thB=(34+(KIT.bg3d.near?5.4:0))*L.nearPPM;
       var bc=g.createRadialGradient(bx2+22.9*L.nearPPM,crowdTop-thB-3,0,bx2+22.9*L.nearPPM,crowdTop-thB-3,6); bc.addColorStop(0,"rgba(255,80,90,"+(0.35+0.6*Math.abs(Math.sin(now*2.2+bx2)))+")"); bc.addColorStop(1,"rgba(255,80,90,0)"); g.fillStyle=bc; g.beginPath(); g.arc(bx2+22.9*L.nearPPM,crowdTop-thB-3,6,0,7); g.fill();
       var thB2=(30+(KIT.bg3d.near?5.4:0))*L.nearPPM, bc2=g.createRadialGradient(bx2+74.9*L.nearPPM,crowdTop-thB2-3,0,bx2+74.9*L.nearPPM,crowdTop-thB2-3,6); bc2.addColorStop(0,"rgba(255,80,90,"+(0.35+0.6*Math.abs(Math.sin(now*1.7+bx2*1.3)))+")"); bc2.addColorStop(1,"rgba(255,80,90,0)"); g.fillStyle=bc2; g.beginPath(); g.arc(bx2+74.9*L.nearPPM,crowdTop-thB2-3,6,0,7); g.fill();
@@ -478,6 +480,7 @@ function draw(now){
   /* the asphalt: the shared bake, then its light fall + wear */
   if(KIT) g.drawImage(KIT.bakeAsphalt(W,H,tall,trackY,L.rivBase,L.youBase),0,trackY);
   for(var fxp=par2-340;fxp<W+340;fxp+=340){ var poolY=trackY+(H-trackY)*0.14;
+    g.fillStyle="rgba(255,244,205,"+(0.045*beamA).toFixed(3)+")"; g.beginPath(); g.ellipse(fxp,poolY,196,16,0,0,7); g.fill(); /* v9993: the cone's wide skirt, the race's own pool spread */
     g.fillStyle="rgba(255,244,205,"+(0.075*beamA).toFixed(3)+")"; g.beginPath(); g.ellipse(fxp,poolY,128,11,0,0,7); g.fill();
     g.fillStyle="rgba(255,248,226,"+(0.085*beamA).toFixed(3)+")"; g.beginPath(); g.ellipse(fxp,poolY,66,6,0,0,7); g.fill(); }
   var po=-((px*13)%260);
@@ -779,6 +782,7 @@ function drawRunCar(g,r,L){
   g.fillStyle=_aog; g.fillRect(cx-cw*0.47,base-1,cw*0.94,7);
   g.fillStyle="rgba(0,0,0,.40)"; g.beginPath();
   g.ellipse(cx,base+2,cw*0.36,Math.max(1.5,ch*0.028),0,0,6.2832); g.fill();
+  var KITS=window.__spoolSceneKit; if(KITS&&KITS.carSheen) KITS.carSheen(g,cx,base,cw,0.9); /* v9993: the floodlight sheen pooling around the car, the race's own hand */
   g.translate(cx,base);
   var composed=false;
   if(window.SpoolWheels&&window.SpoolWheels.drawCar){

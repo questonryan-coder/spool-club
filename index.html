@@ -4515,6 +4515,16 @@ body.race-result #drag-call:empty{display:none!important}
     for(var sc=0;sc<3;sc++){ x.beginPath(); x.arc(sx+14+rnd()*(_segW-28),_bh*(1.04+rnd()*0.16),_bh*(0.30+rnd()*0.22),Math.PI*1.15,Math.PI*1.65); x.stroke(); }
     x.fillStyle="rgba(20,24,32,.55)"; x.fillRect(sx,0,2,_bh); x.fillRect(sx+_segW*.5,0,1.4,_bh); /* panel seams */
     x.fillStyle="rgba(30,36,46,.35)"; x.fillRect(sx+8,_bz+_ct*.55,_segW-16,2); /* formwork seam in the concrete */
+    var _pt=rnd(); /* v9993 PIT WALL LIFE (background pass item 3): each panel slab carries its own value step — adjacent panels never share one flat tone, so the wall reads as built slabs, not cardboard */
+    x.fillStyle=_pt<0.5?("rgba(255,255,255,"+(0.02+_pt*0.05).toFixed(3)+")"):("rgba(0,0,0,"+(0.02+_pt*0.05).toFixed(3)+")");
+    x.fillRect(sx,0,_segW,_bh);
+    var _sp2=x.createLinearGradient(0,0,0,_bh*0.34); /* v9993: the floodlights' bounce spills down the face from the coping — light lands on the wall's top edge and falls off */
+    _sp2.addColorStop(0,"rgba(226,238,255,0.15)"); _sp2.addColorStop(1,"rgba(226,238,255,0)");
+    x.fillStyle=_sp2; x.fillRect(sx,0,_segW,_bh*0.34);
+    x.fillStyle="rgba(12,14,20,.5)"; /* bolt heads at the panel corners */
+    [[8,_bz+5],[_segW*0.5-8,_bz+5],[8,_bh-6],[_segW*0.5-8,_bh-6]].forEach(function(_bp){ x.beginPath(); x.arc(sx+_bp[0],_bp[1],Math.max(0.8,_bh*0.022),0,7); x.fill(); });
+    x.strokeStyle="rgba(205,215,230,.10)"; x.lineWidth=Math.max(0.8,_bh*.03); /* one pale scrape per segment — barriers get kissed */
+    x.beginPath(); x.arc(sx+_segW*(0.25+rnd()*0.5),_bh*(1.02+rnd()*0.1),_bh*(0.24+rnd()*0.18),Math.PI*1.2,Math.PI*1.55); x.stroke();
     x.fillStyle="rgba(225,238,255,.75)"; x.fillRect(sx,0,_segW,2.4); /* coping light line */
     x.fillStyle="rgba(0,0,0,.45)"; x.fillRect(sx,_bz-1,_segW,2); /* the board/concrete joint shadow */
     x.fillStyle="rgba(0,0,0,.6)"; x.fillRect(sx,_bh-3,_segW,3);
@@ -4580,6 +4590,22 @@ body.race-result #drag-call:empty{display:none!important}
    for(var sp=0;sp<1100;sp++){ var sa=0.02+rnd()*0.05; /* aggregate speckle — real asphalt reads as stone grain, not a flat wash */
     x.fillStyle=rnd()<0.72?("rgba(190,205,230,"+sa.toFixed(3)+")"):("rgba(0,0,0,"+(sa*1.3).toFixed(3)+")");
     x.fillRect(rnd()*c.width,rnd()*c.height,rnd()<0.9?1.1:2,1.1); }
+   /* v9993 TRACK SURFACE (background pass item 2): the near field read
+      as a flat black-maroon void in portrait — the grain coarsens
+      toward the viewer (perspective: near stone reads bigger), wear
+      patches darken where seasons of cars have polished and stained
+      the surface, and two tar seams run the strip's length. All of it
+      stays under the grooves' values — the cars remain the brightest
+      thing on the ground. */
+   for(var sp2=0;sp2<700;sp2++){ var sy3=hgt*0.45+Math.pow(rnd(),1.3)*hgt*0.55, sa2=0.03+rnd()*0.06;
+    x.fillStyle=rnd()<0.7?("rgba(195,210,235,"+sa2.toFixed(3)+")"):("rgba(0,0,0,"+(sa2*1.25).toFixed(3)+")");
+    x.fillRect(rnd()*c.width,sy3,rnd()<0.85?1.8:2.8,1.6); }
+   for(var wp=0;wp<6;wp++){ var wpx=rnd()*c.width, wpy=hgt*(0.30+rnd()*0.62), wpr=(0.10+rnd()*0.16)*c.width;
+    var wpg=x.createRadialGradient(wpx,wpy,2,wpx,wpy,wpr); wpg.addColorStop(0,"rgba(0,0,0,"+(0.05+rnd()*0.05).toFixed(3)+")"); wpg.addColorStop(1,"rgba(0,0,0,0)");
+    x.fillStyle=wpg; x.save(); x.translate(wpx,wpy); x.scale(1,0.30); x.translate(-wpx,-wpy); x.beginPath(); x.arc(wpx,wpy,wpr,0,7); x.fill(); x.restore(); }
+   x.fillStyle="rgba(0,0,0,0.20)"; x.fillRect(0,hgt*0.70,c.width,1.6); /* tar seams laid along the strip */
+   x.fillStyle="rgba(0,0,0,0.15)"; x.fillRect(0,hgt*0.88,c.width,2.2);
+   x.fillStyle="rgba(190,205,230,0.05)"; x.fillRect(0,hgt*0.70+1.6,c.width,1); x.fillRect(0,hgt*0.88+2.2,c.width,1); /* the seams' worn bright lip */
    [_rivBase,_youBase].forEach(function(_base){ var b=_base-_trackY;
     var gr=x.createLinearGradient(0,b-11,0,b+14); /* v9861: falloff window tightened 5px at the top so the far groove survives whole under the measured (taller) wall — same stops, same rubber */
     gr.addColorStop(0,"rgba(0,0,0,0)"); gr.addColorStop(.40,"rgba(2,3,5,.55)"); gr.addColorStop(.66,"rgba(10,12,16,.66)"); gr.addColorStop(.84,"rgba(70,84,104,.14)"); gr.addColorStop(1,"rgba(0,0,0,0)");
@@ -4736,6 +4762,128 @@ body.race-result #drag-call:empty{display:none!important}
     if(cx+dw/2<-20||cx-dw/2>W+20) continue;
     g.save(); g.globalAlpha=cl.a; g.drawImage(cl.s.c,cx-dw/2,H*cl.yF-dh/2,dw,dh); g.restore(); }
   }
+  /* v9993 DESERT RIDGE + PHOENIX GLOW (owner Dec 27 13:29, background
+     pass items 1 + 5): a low South Mountain-profile ridge stands on
+     the horizon behind the grandstands, filling the dead band between
+     the string lights and the sky. It is world-sphere LAND, drawn
+     with the terrain shell — over the plate's empty sky gradient,
+     under the skyline rows — and graded darkest by the Depth Value
+     Law: near-black blue, quieter than every skyline row in front of
+     it. Where the moon's lower limb crosses it, the ridge occults it,
+     exactly as the terrain shell already does in the shipped stack
+     (moon sphere behind world sphere, v9986 ordering). The profile is ONE landform:
+     a periodic sum of sines over a 2700 m frontage at a 240-plane, so
+     the wrap is seamless and the summit never repeats inside a frame.
+     On the summit, two relay masts — South Mountain's tower farm,
+     silhouette only. THE PHOENIX GLOW rides in the same bake: a faint
+     warm bloom behind the summit third and a warm rim on the crest
+     line — distant city light in the clouds' midnight-glow family,
+     never brighter than the festoon strings in front of it. */
+  var _ridgeCv=null,_ridgeKey="";
+  function _ridgeDraw(g,W,px,crowdTop,ppmF){
+    var rPPM=(ppmF/0.93)/240, key="r"+Math.round(rPPM*40);
+    if(!_ridgeCv||_ridgeKey!==key){ _ridgeKey=key;
+      var tw=Math.max(80,Math.ceil(2700*rPPM)), crestMax=125*rPPM, glowH=Math.ceil(26*rPPM)+8;
+      var c=document.createElement("canvas"); c.width=tw; c.height=Math.ceil(crestMax)+glowH+2;
+      var x=c.getContext("2d"), baseY=c.height-2;
+      var sg=x.createRadialGradient(tw*0.60,baseY-crestMax*0.70,4,tw*0.60,baseY-crestMax*0.70,tw*0.30);
+      sg.addColorStop(0,"rgba(255,166,88,0.075)"); sg.addColorStop(1,"rgba(255,166,88,0)");
+      x.fillStyle=sg; x.fillRect(0,0,tw,baseY);
+      var hg2=x.createLinearGradient(0,baseY-crestMax-glowH,0,baseY);
+      hg2.addColorStop(0,"rgba(255,170,95,0)"); hg2.addColorStop(0.75,"rgba(255,170,95,0.026)"); hg2.addColorStop(1,"rgba(255,170,95,0.055)");
+      x.fillStyle=hg2; x.fillRect(0,0,tw,baseY);
+      var prof=function(u){ var h=0.30
+        +0.34*Math.sin(u*Math.PI*2+2.1)
+        +0.20*Math.sin(u*Math.PI*4+0.7)
+        +0.11*Math.sin(u*Math.PI*6+4.0)
+        +0.06*Math.sin(u*Math.PI*10+1.3)
+        +0.035*Math.sin(u*Math.PI*18+2.9)
+        +0.02*Math.sin(u*Math.PI*34+0.4);
+        return Math.max(0.10,Math.min(1,h)); };
+      var grd=x.createLinearGradient(0,baseY-crestMax,0,baseY);
+      grd.addColorStop(0,"rgba(12,16,30,0.97)"); grd.addColorStop(1,"rgba(5,8,16,0.99)");
+      x.fillStyle=grd; x.beginPath(); x.moveTo(0,baseY);
+      for(var i=0;i<=tw;i+=3) x.lineTo(i,baseY-prof(i/tw)*crestMax);
+      x.lineTo(tw,baseY); x.closePath(); x.fill();
+      x.strokeStyle="rgba(255,178,105,0.16)"; x.lineWidth=1; x.beginPath();
+      for(var j=0;j<=tw;j+=3){ var yy=baseY-prof(j/tw)*crestMax; j?x.lineTo(j,yy):x.moveTo(j,yy); }
+      x.stroke();
+      var pk=0,pv=0; for(var q=0;q<=240;q++){ var v=prof(q/240); if(v>pv){ pv=v; pk=q/240; } }
+      var ax=pk*tw, ay=baseY-pv*crestMax;
+      x.strokeStyle="rgba(9,12,22,0.98)"; x.lineWidth=Math.max(1.2,0.5*rPPM*4);
+      x.beginPath();
+      x.moveTo(ax-40*rPPM,ay+2); x.lineTo(ax-40*rPPM,ay-26*rPPM);
+      x.moveTo(ax+42*rPPM,ay+2); x.lineTo(ax+42*rPPM,ay-19*rPPM);
+      x.moveTo(ax-40*rPPM-3,ay-26*rPPM); x.lineTo(ax-40*rPPM+3,ay-26*rPPM);
+      x.stroke();
+      _ridgeCv=c; }
+    var off=-((px*0.30)%_ridgeCv.width); if(off>0)off-=_ridgeCv.width;
+    for(var rx=off-_ridgeCv.width;rx<W+_ridgeCv.width;rx+=_ridgeCv.width) g.drawImage(_ridgeCv,rx,crowdTop+2-_ridgeCv.height);
+  }
+  /* v9993 TREE LINE (background pass item 4): a dense silhouette tree
+     line behind the stands, at the far plane, on the far row's own
+     parallax so it locks to that ground. Every plant is generated
+     from the bake's seeded stream with its own parameters — canopy
+     trees of varied blob counts and spreads, low shrubs, and saguaros
+     with 0-2 arms at varied heights — no two alike, no repeated
+     stamps (the world-sphere no-clone rider). Dark green-black,
+     quieter than the crowd in front of it (Depth Value Law); a faint
+     cool rim on each canopy's top is the moonlight catching it. */
+  var _treeCv=null,_treeKey="";
+  function _treeLineTile(farPPM){
+    var key="tl"+Math.round(farPPM*40);
+    if(_treeCv&&_treeKey===key) return _treeCv;
+    var TM=360, tw=Math.max(80,Math.ceil(TM*farPPM)), th=Math.ceil(21*farPPM)+2;
+    var c=document.createElement("canvas"); c.width=tw; c.height=th;
+    var x=c.getContext("2d"), rnd=_castRng(4241), baseY=th-1;
+    function blob(cx,cy,r,fill){ x.fillStyle=fill; x.beginPath(); x.arc(cx,cy,Math.max(0.8,r),0,7); x.fill(); }
+    var mx=1.5+rnd()*3;
+    while(mx<TM-5){ var kind=rnd(), px0=mx*farPPM;
+      if(kind<0.16){ /* saguaro: a column, a rounded cap, 0-2 arms */
+        var shM=5.5+rnd()*6, sh=shM*farPPM, sw2=Math.max(2,0.85*farPPM);
+        x.fillStyle="rgba(11,17,15,0.96)";
+        x.fillRect(px0-sw2/2,baseY-sh,sw2,sh);
+        x.beginPath(); x.arc(px0,baseY-sh,sw2/2,Math.PI,0); x.fill();
+        var na=rnd()<0.38?2:(rnd()<0.72?1:0);
+        for(var am=0;am<na;am++){ var side=am===0?(rnd()<0.5?-1:1):(rnd()<0.5?-1:1), ah=sh*(0.42+rnd()*0.26), out=Math.max(1.6,1.05*farPPM), up=Math.max(1.8,1.7*farPPM), aw=Math.max(1.2,0.5*farPPM);
+          x.fillRect(side<0?px0-sw2/2-out:px0+sw2/2,baseY-ah,out,aw);
+          x.fillRect(side<0?px0-sw2/2-out:px0+sw2/2+out-aw,baseY-ah-up,aw,up); }
+        mx+=2.4+rnd()*3.6;
+      } else if(kind<0.32){ /* shrub: a low wide cluster hugging the ground */
+        var hwM=2.6+rnd()*2.8, hhM=1.5+rnd()*1.7, nb=3+((rnd()*3)|0);
+        for(var bq=0;bq<nb;bq++) blob(px0+(rnd()-0.5)*hwM*farPPM*0.7,baseY-(0.4+rnd()*0.6)*hhM*farPPM,Math.max(1,(0.55+rnd()*0.6)*farPPM),"rgba(10,16,14,0.95)");
+        mx+=hwM+0.8+rnd()*3;
+      } else { /* canopy tree: a short trunk under 4-6 varied blobs */
+        var thM=8+rnd()*7.5, twM=3.4+rnd()*3.2, thPx=thM*farPPM;
+        x.fillStyle="rgba(8,12,11,0.96)"; x.fillRect(px0-Math.max(0.7,0.14*farPPM),baseY-thPx*0.34,Math.max(1.4,0.28*farPPM),thPx*0.34);
+        var nb2=4+((rnd()*3)|0), topY=baseY;
+        for(var bq2=0;bq2<nb2;bq2++){ var bx=px0+(rnd()-0.5)*twM*farPPM*0.62, by=baseY-thPx*(0.52+rnd()*0.42), br=Math.max(1.1,(0.30+rnd()*0.30)*twM*farPPM*0.5);
+          blob(bx,by,br,"rgba(12,19,16,0.96)"); if(by-br<topY)topY=by-br; }
+        x.strokeStyle="rgba(150,190,170,0.10)"; x.lineWidth=1;
+        x.beginPath(); x.arc(px0,topY+Math.max(1.4,twM*farPPM*0.16),Math.max(1.4,twM*farPPM*0.16),Math.PI*1.15,Math.PI*1.85); x.stroke();
+        mx+=twM*0.70+rnd()*2.6;
+      }
+    }
+    _treeCv=c; _treeKey=key; return c;
+  }
+  function _treeLineDraw(g,W,px,crowdTop,farPPM){
+    var t=_treeLineTile(farPPM); if(!t) return;
+    var off=-((px*0.6)%t.width); if(off>0)off-=t.width;
+    for(var tx=off-t.width;tx<W+t.width;tx+=t.width) g.drawImage(t,tx,crowdTop+2-t.height);
+  }
+  /* v9993 CAR SHEEN (background pass item 2): a soft pool of
+     floodlight sheen on the wet asphalt under each car — the ground
+     lightens where a car stands, cool moon-blue in the wet layer's
+     own tone (rgba(150,200,255) family), drawn under the car beside
+     its shadow. Shared: the race's drawCar and Strip Live's
+     drawRunCar call this same hand, so both surfaces ground their
+     cars identically. */
+  function _carSheen(g,cx,baseY,w,a){
+    if(!(a>0.01)||!(w>4)) return;
+    var sg=g.createRadialGradient(cx,baseY+2,2,cx,baseY+2,w*0.55);
+    sg.addColorStop(0,"rgba(190,215,255,"+(0.11*a).toFixed(3)+")"); sg.addColorStop(0.55,"rgba(170,200,245,"+(0.05*a).toFixed(3)+")"); sg.addColorStop(1,"rgba(170,200,245,0)");
+    g.fillStyle=sg; g.beginPath(); g.ellipse(cx,baseY+2,w*0.55,Math.max(2.5,w*0.05),0,0,7); g.fill();
+  }
   /* THE BILLBOARD's baked faces: the dark board (structure + dim logo)
      and the lit layer (logo + double tube border at full neon, glow
      baked in). Per frame the lit layer is drawn at the neon state's
@@ -4828,6 +4976,7 @@ body.race-result #drag-call:empty{display:none!important}
      geometry source. Read-only exposure; no state is written. */
   window.__spoolSceneKit={
     venueGeom:_venueGeom, starField:_starField, moonDraw:_moonDraw, cloudDraw:_cloudDraw,
+    ridgeDraw:_ridgeDraw, treeLineDraw:_treeLineDraw, carSheen:_carSheen,
     bbNeon:_bbNeon, bbBake:_bbBake, drawBillboard:_drawBillboard,
     crowdLifeStep:_crowdLifeStep, crowdLife:_crowdLife,
     drawCastCrowd:_drawCastCrowd, drawCrowdReact:_drawCrowdReact,
@@ -5052,6 +5201,7 @@ body.race-result #drag-call:empty{display:none!important}
 
     var _veP=(tsec-AFX.veilT)/14, _veA=(_veP>=0&&_veP<=1&&VENUE==="city")?Math.sin(_veP*Math.PI)*0.16:0; /* v9910: the cloud veil crosses the moon — city only */ if(_veA>0.004){ var _vex=W*0.80-70+_veP*140, _veg=g.createRadialGradient(_vex,H*0.105,2,_vex,H*0.105,52); _veg.addColorStop(0,"rgba(160,180,215,"+_veA.toFixed(3)+")"); _veg.addColorStop(1,"rgba(160,180,215,0)"); g.fillStyle=_veg; g.beginPath(); g.arc(_vex,H*0.105,52,0,7); g.fill(); }
     if(BG3D.terrain){ var _tPPM=(_ppmF/0.93)/PHYS.SCALE_BIBLE.world.skylineFarDist, _tH=54*_tPPM, _tW=_tH*15, _tOff=-((px*0.35)%_tW); if(_tOff>0)_tOff-=_tW; g.save(); g.globalAlpha=0.97; for(var _tx2=_tOff;_tx2<W;_tx2+=_tW) g.drawImage(BG3D.terrain,_tx2,_crowdTop+2-_tH,_tW,_tH); g.restore(); } /* v9986 WORLD SPHERE, lower half: the terrain shell the strip sits in — mottled brown/green/dirt fields, a tree line, scattered trees, one pond with the moon's glint — a 15:1 plate scrolling at 0.35, slower than the far skyline, so no distinctive feature can repeat inside a frame; the sphere's top half is the sky the venue plates carry */
+    _ridgeDraw(g,W,px,_crowdTop,_ppmF); /* v9993: the desert ridge + Phoenix glow — world-sphere land like the terrain shell, so it draws with it: over the plate's empty sky gradient, under the skyline rows; the moon's lower limb setting behind the ridge is the stack's own depth (the terrain shell already occults it the same way) */
     // distant skyline / palms silhouette parallax
     g.fillStyle="rgba(5,10,20,.92)"; var _ppmC=_ppmF/0.93, _farPPM=_ppmC/PHYS.SCALE_BIBLE.world.skylineFarDist, _nearPPM=_ppmC/PHYS.SCALE_BIBLE.world.skylineNearDist, _ntF=_skylineTile(true,_farPPM), _ntN=_skylineTile(false,_nearPPM), _par1=-((px*1.3)%_ntN.width); /* v9904 metric skyline: each row baked at its bible plane px-per-metre; the tile pixel width is the scroll period */
     var _par0=-((px*0.6)%_ntF.width); for(var _fx3=_par0-_ntF.width;_fx3<W+_ntF.width;_fx3+=_ntF.width) g.drawImage(_ntF,_fx3,_crowdTop+2-_ntF.height); /* v9859 far skyline row: dimmer towers, slower parallax (0.6x) — real depth behind the near row */
@@ -5068,6 +5218,7 @@ body.race-result #drag-call:empty{display:none!important}
      }
     if(VENUE==="city"){ var _fbk=[[57.8,68,2.1,0],[102.8,80,1.6,2.2],[209.1,64,1.9,4.1],[299.5,84,2.4,1.2]]; for(var _fx4=_par0-_ntF.width;_fx4<W+_ntF.width;_fx4+=_ntF.width) for(var _fb=0;_fb<4;_fb++){ var _fbx=_fx4+_fbk[_fb][0]*_farPPM, _fby=_crowdTop-_fbk[_fb][1]*_farPPM+1, _fbg=g.createRadialGradient(_fbx,_fby,0,_fbx,_fby,6); _fbg.addColorStop(0,"rgba(255,80,90,"+(0.22+0.55*Math.abs(Math.sin(tsec*_fbk[_fb][2]+_fbk[_fb][3])))+")"); _fbg.addColorStop(1,"rgba(255,80,90,0)"); g.fillStyle=_fbg; g.beginPath(); g.arc(_fbx,_fby,6,0,7); g.fill(); } /* v9904 THE far row's one animation (owner, Dec 23): its beacons pulse — four baked beacon points (2 antennas block 1, 1 antenna block 2, the crane tip) get a soft per-frame glow on staggered timers; everything else in the far tile stays baked */ } /* v9910: the far beacons belong to the city's towers — the desert mesas and the fair's water tower carry their own baked lights */
     for(var _bx=_par1-_ntN.width;_bx<W+_ntN.width;_bx+=_ntN.width) g.drawImage(_ntN,_bx,_crowdTop+2-_ntN.height); /* v9859 near towers BAKED (v5757 geometry verbatim — the per-frame gradient storm is gone) */
+    _treeLineDraw(g,W,px,_crowdTop,_farPPM); /* v9993: the silhouette tree line behind the stands — far plane, far row's parallax, every plant unique */
     if(VENUE==="city"){ for(var _bx2=_par1-_ntN.width;_bx2<W+_ntN.width;_bx2+=_ntN.width){var _thB=(34+(BG3D.near?5.4:0))*_nearPPM; /* 16K 3D: with the sprite in, the near beacons sit on real antenna tips (+5.4 m), so the pulse glow rides up to meet them */var _bc=g.createRadialGradient(_bx2+22.9*_nearPPM,_crowdTop-_thB-3,0,_bx2+22.9*_nearPPM,_crowdTop-_thB-3,6);_bc.addColorStop(0,"rgba(255,80,90,"+(0.35+0.6*Math.abs(Math.sin(tsec*2.2+_bx2)))+")");_bc.addColorStop(1,"rgba(255,80,90,0)");g.fillStyle=_bc;g.beginPath();g.arc(_bx2+22.9*_nearPPM,_crowdTop-_thB-3,6,0,7);g.fill();var _thB2=(30+(BG3D.near?5.4:0))*_nearPPM,_bc2=g.createRadialGradient(_bx2+74.9*_nearPPM,_crowdTop-_thB2-3,0,_bx2+74.9*_nearPPM,_crowdTop-_thB2-3,6);_bc2.addColorStop(0,"rgba(255,80,90,"+(0.35+0.6*Math.abs(Math.sin(tsec*1.7+_bx2*1.3)))+")");_bc2.addColorStop(1,"rgba(255,80,90,0)");g.fillStyle=_bc2;g.beginPath();g.arc(_bx2+74.9*_nearPPM,_crowdTop-_thB2-3,6,0,7);g.fill();for(var _wn=0;_wn<46;_wn++){var _wx=_bx2+(1+((_wn*37)%106))*_nearPPM,_wy=_crowdTop-2-((_wn*23)%30)*_nearPPM;g.fillStyle=_wn%5?"rgba(255,214,120,.8)":"rgba(140,220,255,.85)";g.globalAlpha=.3+.65*Math.abs(Math.sin(_wn*3.1+_bx2+tsec*.6));g.fillRect(_wx,_wy,0.75*_nearPPM,_nearPPM);}g.globalAlpha=1;} /* windows + tower beacon still twinkle per frame over the baked towers (same v5757 math) */ } /* v9910: city towers only — the desert's lit motel windows and the fair's booths are baked into their plates */
     /* ASSET LIFE — city group: haze drifts through the far row (far
        animation), one far tower's lit floor blinks dark and back (far
@@ -5195,6 +5346,7 @@ body.race-result #drag-call:empty{display:none!important}
        particulate x speed) — the pools thicken in smoke and thin on
        a clean night with the beams, never a constant wash. */
     for(var _fxp=_par2-340;_fxp<W+340;_fxp+=340){ var _poolY=_trackY+(H-_trackY)*0.14;
+     g.fillStyle="rgba(255,244,205,"+(0.045*_beamA).toFixed(3)+")"; g.beginPath(); g.ellipse(_fxp,_poolY,196,16,0,0,7); g.fill(); /* v9993: the cone's wide skirt — the pool now spreads like light does, not a coin on the ground */
      g.fillStyle="rgba(255,244,205,"+(0.075*_beamA).toFixed(3)+")"; g.beginPath(); g.ellipse(_fxp,_poolY,128,11,0,0,7); g.fill();
      g.fillStyle="rgba(255,248,226,"+(0.085*_beamA).toFixed(3)+")"; g.beginPath(); g.ellipse(_fxp,_poolY,66,6,0,0,7); g.fill(); }
     /* v9859: lane tints live in the asphalt bake (same v4365 values) */
@@ -6140,6 +6292,7 @@ body.race-result #drag-call:empty{display:none!important}
     // shadow
     g.fillStyle="rgba(0,0,0,"+(0.44-0.24*rollK).toFixed(3)+")"; /* i46 car shadow softer */ g.beginPath(); g.ellipse(cx,baseY+3,w*0.48*(1-0.38*rollK),6-1.8*rollK,0,0,7) /* i47 shadow width */; g.fill(); /* v187 shadow shrinks+fades with lift, regrows on landing */
     g.fillStyle="rgba(0,0,0,"+(0.62-0.4*rollK).toFixed(3)+")"; [-0.34,0.34].forEach(function(_tp) /* i48 contact patches under tires */{ g.beginPath(); g.ellipse(cx+_tp*w,baseY+2,w*0.11,3.2,0,0,7); g.fill(); }); /* v209 pass7 tire contact patches ground the car */
+    _carSheen(g,cx,baseY,w,alpha*(1-rollK)); /* v9993: the floodlight sheen pooling on the wet asphalt around the car (shared with Strip Live's drawRunCar) */
     g.translate(cx,baseY-rollLift); g.rotate(-squat*Math.PI/180); g.translate(0,jit);
     if(rolling&&isRear){ g.translate(0,-h/2); g.rotate(_re*Math.PI*2); g.translate(0,h/2); } /* v190 rear-view barrel roll = true in-plane rotation */
     else if(rolling){ g.translate(0,-h/2); g.scale(1,rollFlip); g.translate(0,h/2); }
@@ -8379,7 +8532,7 @@ addEventListener("hashchange",sync);addEventListener("popstate",sync);document.a
 #intro .ui p{font-weight:800;text-shadow:0 2px 10px #000}
 #enter-btn{background:linear-gradient(180deg,#fff3b0,#ffd23f 42%,#ff8a00)!important;color:#241300!important;border:2px solid #fff3b0!important;box-shadow:0 0 28px rgba(255,170,30,.65),0 8px 24px rgba(0,0,0,.7)!important;font-style:italic}
 body.attract-on header,body.attract-on nav,body.attract-on footer{display:none!important}
-</style><style>/* v6141 itch embed nav: sticky menu, side-games art cards, contained plates */.screen-bar{position:sticky!important;top:0;z-index:9000;background:linear-gradient(180deg,rgba(5,8,16,.96),rgba(5,8,16,.88));backdrop-filter:blur(6px);padding:8px 4px;border-bottom:2px solid rgba(255,46,166,.55)}.screen-back{min-height:48px!important;min-width:118px;font-size:17px!important}[data-screen="clubhouse"].sec{border:1px solid rgba(55,200,255,.35);border-radius:16px;background:linear-gradient(160deg,rgba(20,26,44,.92),rgba(7,10,20,.94)),url(art/nightmeet-backdrop-land.webp?v=9878) center 70%/cover;padding:14px;margin:12px 0}.battle button,.battle .card{min-height:118px;background:linear-gradient(180deg,rgba(10,14,26,.72),rgba(10,14,26,.94)),url(art/nightmeet-backdrop-land.webp?v=9878) center 78%/cover!important;border:2px solid rgba(255,210,63,.5)!important;border-radius:14px!important;color:#fff!important}.quiz-opt{min-height:56px!important;background:linear-gradient(90deg,rgba(255,46,166,.18),rgba(55,200,255,.14))!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:12px!important}body.subpage{padding-bottom:24px!important}</style><div id="checkout-loading" hidden role="alertdialog" aria-label="Opening secure checkout"><style>#checkout-loading{position:fixed;inset:0;z-index:21000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(2,4,10,.5),rgba(2,4,10,.92)),url(art/nightmeet-backdrop-land.webp?v=9878) center/cover;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:22px;box-sizing:border-box}#checkout-loading[hidden]{display:none}#checkout-loading img{width:min(460px,84vw)}#checkout-loading .chk{width:min(460px,84vw);height:14px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/28px 14px;border:2px solid #ffd23f}#checkout-loading .bar{width:min(420px,82vw);height:14px;border:2px solid #ff2ea6;border-radius:99px;overflow:hidden;background:rgba(0,0,0,.65)}#checkout-loading .bar i{display:block;height:100%;width:45%;background:linear-gradient(90deg,#ffd23f,#ff2ea6,#37c8ff);animation:bootload 1s ease-in-out infinite alternate}#checkout-loading button{min-height:52px;padding:12px 22px;border-radius:12px;border:2px solid #37c8ff;background:#0a1224;color:#fff;font-weight:900;font-size:16px}</style><img src="art/logo-primary-alpha.webp" alt="Spool Club"><div class="chk"></div><h2 style="margin:0;color:#ffd23f;font-style:italic">INSERT COIN…</h2><div class="bar"><i></i></div><p id="checkout-status" style="font-weight:800;margin:0">Opening secure Stripe checkout…</p><p style="color:#c8d4e6;margin:0">Sold by Spool Club (Queston Safety Systems LLC)<br>After payment you return here and coins drop into your garage.</p><button type="button" id="checkout-cancel">◀ STAY IN THE CLUB</button></div><script>/* v6141 branded checkout loading, clear status, return path */(function(){var ov=document.getElementById("checkout-loading"),st=document.getElementById("checkout-status"),timer=null;document.getElementById("checkout-cancel").onclick=function(){clearTimeout(timer);ov.hidden=true;};document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"]');if(!a)return;e.preventDefault();ov.hidden=false;st.textContent="Opening secure Stripe checkout — "+(a.textContent||"").trim()+"…";timer=setTimeout(function(){st.textContent="Heading to Stripe… you will return to Spool Club after payment.";location.href=a.href;},1100);});var claim=document.getElementById("coin-claim");if(claim&&claim.style.display!=="none"&&claim.textContent){claim.innerHTML+=" <br><a href=\"#drag-body\" data-goto=\"home\" style=\"display:inline-block;margin-top:10px;background:#ffd23f;color:#241300;padding:12px 18px;border-radius:10px;font-weight:900;text-decoration:none\">🏁 BACK TO THE STRIP — RACE</a>";}})();</script><script src="fit.js?v=9895"></script><script src="voice.js?v=9925"></script><script src="arcade-pack.js?v=9981"></script><script src="screens.js?v=9978"></script><script src="striplive.js?v=9992"></script><script>/* v9981 ANONYMOUS AGGREGATE COUNTERS (owner ruling Dec 26): totals only —
+</style><style>/* v6141 itch embed nav: sticky menu, side-games art cards, contained plates */.screen-bar{position:sticky!important;top:0;z-index:9000;background:linear-gradient(180deg,rgba(5,8,16,.96),rgba(5,8,16,.88));backdrop-filter:blur(6px);padding:8px 4px;border-bottom:2px solid rgba(255,46,166,.55)}.screen-back{min-height:48px!important;min-width:118px;font-size:17px!important}[data-screen="clubhouse"].sec{border:1px solid rgba(55,200,255,.35);border-radius:16px;background:linear-gradient(160deg,rgba(20,26,44,.92),rgba(7,10,20,.94)),url(art/nightmeet-backdrop-land.webp?v=9878) center 70%/cover;padding:14px;margin:12px 0}.battle button,.battle .card{min-height:118px;background:linear-gradient(180deg,rgba(10,14,26,.72),rgba(10,14,26,.94)),url(art/nightmeet-backdrop-land.webp?v=9878) center 78%/cover!important;border:2px solid rgba(255,210,63,.5)!important;border-radius:14px!important;color:#fff!important}.quiz-opt{min-height:56px!important;background:linear-gradient(90deg,rgba(255,46,166,.18),rgba(55,200,255,.14))!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:12px!important}body.subpage{padding-bottom:24px!important}</style><div id="checkout-loading" hidden role="alertdialog" aria-label="Opening secure checkout"><style>#checkout-loading{position:fixed;inset:0;z-index:21000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(2,4,10,.5),rgba(2,4,10,.92)),url(art/nightmeet-backdrop-land.webp?v=9878) center/cover;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:22px;box-sizing:border-box}#checkout-loading[hidden]{display:none}#checkout-loading img{width:min(460px,84vw)}#checkout-loading .chk{width:min(460px,84vw);height:14px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/28px 14px;border:2px solid #ffd23f}#checkout-loading .bar{width:min(420px,82vw);height:14px;border:2px solid #ff2ea6;border-radius:99px;overflow:hidden;background:rgba(0,0,0,.65)}#checkout-loading .bar i{display:block;height:100%;width:45%;background:linear-gradient(90deg,#ffd23f,#ff2ea6,#37c8ff);animation:bootload 1s ease-in-out infinite alternate}#checkout-loading button{min-height:52px;padding:12px 22px;border-radius:12px;border:2px solid #37c8ff;background:#0a1224;color:#fff;font-weight:900;font-size:16px}</style><img src="art/logo-primary-alpha.webp" alt="Spool Club"><div class="chk"></div><h2 style="margin:0;color:#ffd23f;font-style:italic">INSERT COIN…</h2><div class="bar"><i></i></div><p id="checkout-status" style="font-weight:800;margin:0">Opening secure Stripe checkout…</p><p style="color:#c8d4e6;margin:0">Sold by Spool Club (Queston Safety Systems LLC)<br>After payment you return here and coins drop into your garage.</p><button type="button" id="checkout-cancel">◀ STAY IN THE CLUB</button></div><script>/* v6141 branded checkout loading, clear status, return path */(function(){var ov=document.getElementById("checkout-loading"),st=document.getElementById("checkout-status"),timer=null;document.getElementById("checkout-cancel").onclick=function(){clearTimeout(timer);ov.hidden=true;};document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"]');if(!a)return;e.preventDefault();ov.hidden=false;st.textContent="Opening secure Stripe checkout — "+(a.textContent||"").trim()+"…";timer=setTimeout(function(){st.textContent="Heading to Stripe… you will return to Spool Club after payment.";location.href=a.href;},1100);});var claim=document.getElementById("coin-claim");if(claim&&claim.style.display!=="none"&&claim.textContent){claim.innerHTML+=" <br><a href=\"#drag-body\" data-goto=\"home\" style=\"display:inline-block;margin-top:10px;background:#ffd23f;color:#241300;padding:12px 18px;border-radius:10px;font-weight:900;text-decoration:none\">🏁 BACK TO THE STRIP — RACE</a>";}})();</script><script src="fit.js?v=9895"></script><script src="voice.js?v=9925"></script><script src="arcade-pack.js?v=9981"></script><script src="screens.js?v=9978"></script><script src="striplive.js?v=9993"></script><script>/* v9981 ANONYMOUS AGGREGATE COUNTERS (owner ruling Dec 26): totals only —
    races, finishes, rematches, the continue/exit split, car picks, showroom
    opens, the Race a Friend funnel, QR landings, and a returning-browser
    proxy. The payload is an event name, a car id, and a viewport class —
