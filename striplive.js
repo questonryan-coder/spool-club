@@ -89,7 +89,7 @@ function loadScene(){
   load("near","bg4k/"+(VENUE==="city"?"near":VENUE+"-near")+".webp");
   load("stand","bg4k/stand.webp"); load("wall","bg4k/wall.webp");
   load("cband","bg4k/crowd-band.webp"); /* v9930: the photographic crowd band (the stand sprite's own crowd, as a layer) — drawn per frame with the cycle-driven sway; see drawCrowdBand */
-  load("asph","bg4k/asphalt.webp"); load("moon","bg4k/moon.webp"); /* v9931: the neon medallion's sprite is no longer loaded — the fascia name board is drawn, not sprited (see drawSignLayer) */
+  load("asph","bg4k/asphalt.webp"); load("moon","bg4k/moon.webp"); load("moonmap","bg4k/moonmap.webp"); load("terrain","bg4k/terrain.webp"); /* v9986: the moon sphere's texture + the world-sphere terrain plate */ /* v9931: the neon medallion's sprite is no longer loaded — the fascia name board is drawn, not sprited (see drawSignLayer) */
   if(VENUE==="fair"){ load("fwheel","bg4k/fair-wheel.webp"); load("fgond","bg4k/fair-gondola.webp"); load("flegs","bg4k/fair-legs.webp"); } /* v9922: the ferris wheel's lifted rotating group + level-hung gondola; v9924: its legs + hub ride their own sprite in the backdrop */
   load("k-idle","art/crew-crowd/k-pose-idle.webp?v=9962");
   load("k-stare","art/crew-crowd/k-pose-stare.webp?v=9962");
@@ -284,10 +284,11 @@ function paintBackdrop(L){
   var sky=IMG.sky;
   if(ready(sky)) drawCover(g,sky,0,0,W,horizonY+2);
   else { var sg=g.createLinearGradient(0,0,0,horizonY); sg.addColorStop(0,"#01030a"); sg.addColorStop(.55,"#071426"); sg.addColorStop(1,"#1a2c4c"); g.fillStyle=sg; g.fillRect(0,0,W,horizonY+2); }
-  if(VENUE==="city"&&ready(IMG.moon)){ var mz=Math.max(20,H*0.075); g.drawImage(IMG.moon,W*0.82-mz/2,H*0.09-mz/2,mz,mz); }
+  _slStars(g,horizonY); var _pm=_slMoonXY(0,horizonY); _slMoonDrawAt(g,_pm.cx,_pm.cy,_pm.D,performance.now()/1000); /* v9986: the STAR SPHERE + the MOON baked into the quiet sky (the moon at its eighth-mile anchor bearing from the line; the backdrop rebakes on a 16 s bucket so the sphere's turn advances across a session) — every venue, not just the city */
   /* skyline rows (far smaller, near larger — depth), bottoms at the stand.
      The plates are the race strip's own tiles: they wrap by design. */
   var far=IMG.far, near=IMG.near;
+  if(ready(IMG.terrain)){ var th2=horizonY*0.36, tw2=th2*15; for(var tx2=0;tx2<W;tx2+=tw2) g.drawImage(IMG.terrain,tx2,horizonY+2-th2,tw2,th2); } /* v9986 WORLD SPHERE, lower half: the terrain shell behind the skyline — fields, tree line, water */
   if(ready(far)){ var fh=horizonY*0.80, fw=fh*far.naturalWidth/far.naturalHeight;
     for(var fx=0;fx<W;fx+=fw) g.drawImage(far,fx,horizonY-fh,fw,fh); }
   /* v9924: the ferris wheel's legs + hub stand here in the backdrop, at the
@@ -474,14 +475,13 @@ function draw(now){
   var inRun=(CYC.phase==="run"||CYC.phase==="coast");
   if(inRun){ built=drawRunWorld(g,now,L,REDUCED); }
   else{
-    var key=W+"x"+H+"|"+DPR+"|"+plateEpoch()+"|"+VENUE+"|"+Math.round(L.lineX)+"|"+Math.round(L.ppmN*10); /* v9936: the bake carries the fitted line + plane, so a reframed cycle repaints its backdrop once */
+    var key=W+"x"+H+"|"+DPR+"|"+plateEpoch()+"|"+VENUE+"|"+Math.round(L.lineX)+"|"+Math.round(L.ppmN*10); /* v9936: the bake carries the fitted line + plane, so a reframed cycle repaints its backdrop once *+"|"+Math.floor(performance.now()/16000);
     if(!backCv||backKey!==key){ paintBackdrop(L); backKey=key; built=true; }
     g.setTransform(1,0,0,1,0,0); g.drawImage(backCv,0,0);
     g.setTransform(DPR,0,0,DPR,0,0);
     drawCrowdBand(g,now,L,REDUCED);
     drawFerrisLayer(g,now,L,REDUCED);
     drawSkyLife(g,now,L);
-    drawSignLayer(g,now,L,REDUCED);
     /* a pair in its ground phases — rolling in, settling, on the tree:
        drawn composed, at the staging scale, on the same lane bases.
        v9942 LANE-DEPTH ORDER (owner phone audit Dec 25): far car, then
@@ -555,66 +555,119 @@ function drawFerrisLayer(g,now,L,REDUCED){
 }
 function drawSkyLife(g,now,L){
   var horizonY=L.horizonY;
-  if(VENUE==="city"){
-    for(var si=0;si<40;si++){ var sx=(si*97.3)%W, sy=(si*37.7)%Math.max(24,horizonY*0.62);
-      g.fillStyle="rgba(235,244,255,"+(0.30+0.55*Math.abs(Math.sin(si*2.7+now*0.7))).toFixed(3)+")";
-      g.beginPath(); g.arc(sx,sy,si%7?0.8:1.3,0,6.2832); g.fill(); }
-  }
+  /* v9986: the city code stars are retired — all stars live on the STAR SPHERE, baked into the backdrops (see _slStars) */
   /* horizon glow — breathes, as drawScene's does */
   var brA=0.05+0.04*Math.sin(now*0.16), glowC=VENUE==="desert"?"120,90,255":(VENUE==="fair"?"200,120,80":"70,110,190"); /* v9935: desert horizon glow is the night skyline's violet now, not dawn amber */
   var bg2=g.createRadialGradient(W*0.5,horizonY,10,W*0.5,horizonY,W*0.55);
   bg2.addColorStop(0,"rgba("+glowC+","+brA.toFixed(3)+")"); bg2.addColorStop(1,"rgba("+glowC+",0)");
   g.fillStyle=bg2; g.fillRect(0,0,W,horizonY);
 }
-function drawSignLayer(g,now,L,REDUCED){
-  /* v9931 FASCIA NAME BOARD (owner verdict Dec 24 16:07 MST: "Swap the
-     sign for the fascia name board"): the rotating neon medallion is
-     GONE — it existed nowhere on the actual track. The club's name now
-     rides the grandstand fascia as a track name board: a dark board
-     band under the stand's roof edge, cyan keyline, SPOOL CLUB in bold
-     italic letters in the logo's hot pink, lit like painted signage
-     with a gentle mains hum flicker, its pink spilling a trace onto the
-     crowd's top rows. Architecture, not ornament — static track
-     signage; nothing on the stand turns, and REDUCED changes nothing.
-     The medallion code path (ring crop, drawn steel, motor) is removed
-     outright, not parked; the ground/roof light pools in the backdrop
-     and run draws stay — they are the board's light now. */
-  var horizonY=L.horizonY, sh=L.sh;
-  if(!sh) return;
-  var standTop=horizonY-0.905*sh;
-  var bx=W*0.09, bw=W*0.82, by=standTop+0.118*sh, bh=0.128*sh;
-  var fl=0.86+0.14*flickAt(now);
-  g.save();
-  /* v9948 (fix list item 3): the board's own BLOOM — a soft pink halo
-     breathed out around the whole sign on the same mains hum, so the
-     fascia reads as lit neon from across the track, not a flat sticker.
-     Drawn under the board (the board and letters stay crisp on top). */
-  g.save(); g.globalCompositeOperation="lighter";
-  var bl=g.createRadialGradient(bx+bw/2,by+bh/2,1,bx+bw/2,by+bh/2,bw*0.60);
-  bl.addColorStop(0,"rgba(255,0,149,"+(0.12*fl).toFixed(3)+")"); bl.addColorStop(0.55,"rgba(255,24,252,"+(0.05*fl).toFixed(3)+")"); bl.addColorStop(1,"rgba(255,0,149,0)");
-  g.fillStyle=bl; g.beginPath(); g.arc(bx+bw/2,by+bh/2,bw*0.60,0,6.2832); g.fill(); g.restore();
-  var sp=g.createLinearGradient(0,by+bh,0,by+bh+bh*1.1);
-  sp.addColorStop(0,"rgba(255,0,149,"+(0.10*fl).toFixed(3)+")"); sp.addColorStop(1,"rgba(255,0,149,0)");
-  g.fillStyle=sp; g.fillRect(bx,by+bh,bw,bh*1.1);
-  g.fillStyle="#070a14"; g.fillRect(bx,by,bw,bh);
-  g.strokeStyle="rgba(82,170,255,0.85)"; g.lineWidth=Math.max(1.5,bh*0.045);
-  g.strokeRect(bx,by,bw,bh);
-  g.fillStyle="rgba(255,24,252,0.16)"; g.fillRect(bx,by,bw,bh*0.16);
-  /* LOGO LAW (owner Dec 26, 2026): the club's name is the canonical logo
-     artwork or it does not appear. The fascia board now carries
-     art/logo-primary-alpha.webp at native aspect via SpoolLogo, centered
-     on the board and height-fitted to the band, on the same mains flicker
-     (alpha) and pink glow (shadow) the painted letters had. The board,
-     keyline, bloom and spill are unchanged — the sign the owner praised,
-     carrying the real mark. */
-  if(window.SpoolLogo){
-   g.save(); g.globalAlpha=fl;
-   g.shadowColor="rgba(255,0,149,0.85)"; g.shadowBlur=bh*0.30*fl;
-   window.SpoolLogo.draw(g, bx+bw/2, by+bh*0.95, 0, {width:(bh*0.90)/(1520/2944)});
-   g.restore();
-  }
-  g.restore();
+/* ---- v9986 VENUE STACK for the strip (owner rulings Dec 27
+   00:49-01:22): the STAR SPHERE is the farthest layer of all — every
+   star lives on it and nowhere else (the city-only code stars that
+   drawSkyLife carried are retired; one baked field serves every
+   venue, baked into both backdrops). In front of it rides the MOON —
+   its own sphere, opaque (it occults the stars it crosses), turning
+   slowly under a fixed terminator, its bearing ANCHORED over the
+   eighth-mile (DIST_M/2) from the car's own travel — the same law as
+   the race view: ahead from the line, overhead at the eighth, behind
+   through the top end. Below the sky, the WORLD SPHERE's lower half —
+   the terrain shell (fields, trees, water) — scrolls behind the
+   skyline. And the venue carries exactly ONE sign: the square neon
+   billboard at DIST_M+4 (the fascia name board is removed below). */
+var _slStarCv=null,_slStarKey="";
+function _slStars(g,hzY){
+  var key=W+"x"+Math.round(hzY);
+  if(!_slStarCv||_slStarKey!==key){ _slStarKey=key;
+    var c=document.createElement("canvas"); c.width=Math.max(2,W); c.height=Math.max(2,Math.ceil(hzY));
+    var x=c.getContext("2d"), seed=515031, rnd=function(){ seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; };
+    var n=Math.round(W*hzY/5200);
+    for(var i=0;i<n;i++){ var sx=rnd()*W, sy=Math.pow(rnd(),1.4)*hzY, br=rnd();
+      var a=br<0.82?0.13+rnd()*0.33:(br<0.96?0.44+rnd()*0.34:0.78+rnd()*0.22), r=br<0.82?0.7+rnd()*0.5:(br<0.96?1.1+rnd()*0.6:1.7+rnd()*0.7);
+      x.fillStyle=rnd()<0.18?("rgba(255,238,214,"+a.toFixed(3)+")"):("rgba(226,238,255,"+a.toFixed(3)+")");
+      x.beginPath(); x.arc(sx,sy,r,0,7); x.fill(); }
+    var anch=[[0.16,0.30],[0.44,0.15],[0.63,0.44],[0.90,0.24]];
+    for(var ai=0;ai<4;ai++){ var ax=anch[ai][0]*W, ay=anch[ai][1]*hzY;
+      x.fillStyle="rgba(240,246,255,0.95)"; x.beginPath(); x.arc(ax,ay,1.9,0,7); x.fill();
+      x.strokeStyle="rgba(220,235,255,0.28)"; x.lineWidth=1;
+      x.beginPath(); x.moveTo(ax-6,ay); x.lineTo(ax+6,ay); x.moveTo(ax,ay-6); x.lineTo(ax,ay+6); x.stroke(); }
+    _slStarCv=c; }
+  g.drawImage(_slStarCv,0,0);
 }
+var _slMoonFr=null,_slMoonBusy=false;
+function _slMoonBake(){
+  if(_slMoonFr||_slMoonBusy) return; var tex=IMG.moonmap; if(!ready(tex)) return; _slMoonBusy=true;
+  var S=256,NF=120,TW=1024,TH=512;
+  var tc=document.createElement("canvas"); tc.width=TW; tc.height=TH; var tx=tc.getContext("2d"); tx.drawImage(tex,0,0,TW,TH);
+  var td; try{ td=tx.getImageData(0,0,TW,TH).data; }catch(e){ _slMoonBusy=false; return; }
+  _slMoonFr=[]; var Lx=-0.52,Ly=-0.38,Lz=0.76,Ll=Math.sqrt(Lx*Lx+Ly*Ly+Lz*Lz); Lx/=Ll; Ly/=Ll; Lz/=Ll;
+  var k=0;
+  (function step(){ var t0=performance.now();
+    while(k<NF&&performance.now()-t0<24){ var phi=k/NF*Math.PI*2;
+      var c=document.createElement("canvas"); c.width=S; c.height=S; var cx2=c.getContext("2d"), im=cx2.createImageData(S,S), d=im.data;
+      for(var y=0;y<S;y++){ var ny=1-(y+0.5)/S*2;
+        for(var xx=0;xx<S;xx++){ var nx=(xx+0.5)/S*2-1, r2=nx*nx+ny*ny, o=(y*S+xx)*4;
+          if(r2>=1){ d[o+3]=0; continue; }
+          var nz=Math.sqrt(1-r2), lon=Math.atan2(nx,nz)-phi, lat=Math.asin(ny>1?1:(ny<-1?-1:ny));
+          var u=((lon/(Math.PI*2)+0.5)%1+1)%1, v=0.5-lat/Math.PI;
+          var so=(Math.min(TH-1,(v*TH)|0)*TW+Math.min(TW-1,(u*TW)|0))*4;
+          var dif=nx*Lx+ny*Ly+nz*Lz, sh=dif<=0?0:Math.pow(dif,0.70), limb=0.50+0.50*nz, li=0.05+0.95*sh*limb;
+          var fea=1-Math.max(0,(Math.sqrt(r2)-0.965)/0.035); if(fea<0)fea=0; if(fea>1)fea=1;
+          d[o]=td[so]*li; d[o+1]=td[so+1]*li; d[o+2]=td[so+2]*li; d[o+3]=255*fea; } }
+      cx2.putImageData(im,0,0); _slMoonFr.push(c); k++; }
+    if(k<NF) setTimeout(step,40); else _slMoonBusy=false;
+  })();
+}
+function _slMoonFrame(tsec){ _slMoonBake(); if(!_slMoonFr||!_slMoonFr.length) return null;
+  return _slMoonFr[Math.floor((((tsec/960)%1)+1)%1*_slMoonFr.length)%_slMoonFr.length]; }
+function _slMoonXY(leadM,hzY){ var D=Math.min(H*0.30,W*0.55,300); if(D<20)D=20;
+  return {cx:W/2+((DIST_M/2)-leadM)*W*0.0015, cy:Math.max(D*0.54,hzY*0.24), D:D}; }
+function _slMoonDrawAt(g,cx,cy,D,tsec){
+  var R=D/2, hg=g.createRadialGradient(cx,cy,R*0.35,cx,cy,R*1.55);
+  hg.addColorStop(0,"rgba(215,228,250,0.20)"); hg.addColorStop(0.55,"rgba(190,210,245,0.07)"); hg.addColorStop(1,"rgba(190,210,245,0)");
+  g.fillStyle=hg; g.beginPath(); g.arc(cx,cy,R*1.55,0,7); g.fill();
+  var fr=_slMoonFrame(tsec);
+  if(fr) g.drawImage(fr,cx-R,cy-R,D,D); else if(ready(IMG.moon)) g.drawImage(IMG.moon,cx-R,cy-R,D,D);
+}
+var _slBbSp=null,_slBbKey="";
+function _slBbBake(S){
+  if(_slBbSp&&_slBbKey==="bb"+S) return _slBbSp;
+  var face=document.createElement("canvas"); face.width=S; face.height=S; var f=face.getContext("2d");
+  f.fillStyle="#0a0e18"; f.fillRect(0,0,S,S);
+  var fg=f.createLinearGradient(0,0,0,S); fg.addColorStop(0,"rgba(120,150,200,0.10)"); fg.addColorStop(1,"rgba(0,0,0,0.22)");
+  f.fillStyle=fg; f.fillRect(0,0,S,S);
+  f.strokeStyle="#39445c"; f.lineWidth=Math.max(2,S*0.012); f.strokeRect(S*0.012,S*0.012,S*0.976,S*0.976);
+  f.save(); f.globalAlpha=0.30; if(window.SpoolLogo) SpoolLogo.draw(f,S/2,S*0.80,0,{width:S*0.88}); f.restore();
+  var glow=document.createElement("canvas"); glow.width=S; glow.height=S; var x=glow.getContext("2d");
+  x.save(); x.shadowColor="rgba(255,46,166,0.95)"; x.shadowBlur=S*0.045;
+  x.strokeStyle="rgba(255,46,166,0.98)"; x.lineWidth=Math.max(2,S*0.016);
+  x.strokeRect(S*0.045,S*0.045,S*0.91,S*0.91); x.strokeRect(S*0.045,S*0.045,S*0.91,S*0.91);
+  x.shadowColor="rgba(55,200,255,0.9)"; x.strokeStyle="rgba(55,200,255,0.95)";
+  x.strokeRect(S*0.085,S*0.085,S*0.83,S*0.83); x.restore();
+  if(window.SpoolLogo) SpoolLogo.draw(x,S/2,S*0.80,0,{width:S*0.88});
+  _slBbSp={face:face,glow:glow}; _slBbKey="bb"+S; return _slBbSp;
+}
+var _slBbT0=-1;
+function _slNeon(now){
+  /* DRIVEN NEON, cycle-keyed (owner Dec 27 00:54): strikes on as the
+     strip wakes, irregular tube flicker at idle (the house flickAt
+     mains character), surges on the green (the run phase's first
+     beat), celebrates once as the pair clears. Never a loop. */
+  if(_slBbT0<0)_slBbT0=now;
+  var age=now-_slBbT0, base;
+  if(age<1.3){ var st=[0,0.25,0.1,0.7,0.3,1,0.55,1]; base=st[Math.min(7,Math.floor(age/0.16))]*(0.35+0.65*(age/1.3)); }
+  else base=0.86;
+  var i=base*(0.55+0.45*flickAt(now)), chase=0;
+  if(CYC.phase==="run"&&CYC.t<0.9) i=Math.max(i,0.86+0.29*Math.sin(Math.min(1,CYC.t/0.9)*Math.PI));
+  if(CYC.phase==="clear"&&CYC.t<1.6){ i=Math.max(i,0.9+0.25*Math.sin(Math.min(1,CYC.t/1.6)*Math.PI)); chase=CYC.t/1.6; }
+  return {i:Math.min(1.15,i),chase:chase};
+}
+/* v9986 ONE SIGN ONLY (owner Dec 27 00:55): the v9931 fascia name
+   board is REMOVED, not relocated — the strip's one sign is the
+   square neon billboard at DIST_M+4 in the run world (see
+   drawRunWorld). The backdrop's ground/roof light pools stay:
+   they are light, not signage. drawSignLayer is deleted
+   outright, with both of its call sites. */
 /* the tree's bulbs + pennant at a given line x, from a bulb state —
    the pole itself is backdrop in the quiet strip and world-locked
    furniture in the running strip; the bulbs are alive in both */
@@ -673,12 +726,13 @@ function drawRunWorld(g,now,L,REDUCED){
   g.setTransform(1,0,0,1,0,0); g.drawImage(runCv1,0,0);
   g.setTransform(DPR,0,0,DPR,0,0);
   var horizonY=L.horizonY, scroll=runCam.scrollM*runCam.sep;
+  var _mm=_slMoonXY(runCam.lead||0,horizonY); _slMoonDrawAt(g,_mm.cx,_mm.cy,_mm.D,performance.now()/1000); /* v9986: the MOON, live — anchored over the eighth-mile: the pair runs toward it, passes under it, leaves it behind */
+  if(ready(IMG.terrain)){ var th3=horizonY*0.36, tw3=th3*15, toff=-((scroll*0.35)%tw3); if(toff>0)toff-=tw3; for(var tx3=toff;tx3<W;tx3+=tw3) g.drawImage(IMG.terrain,tx3,horizonY+2-th3,tw3,th3); } /* v9986: the terrain shell, scrolling at 0.35 behind the skyline */
   var far=IMG.far, fh=horizonY*0.80, sF=fh/1067, A=null;
   if(VENUE==="fair") A=slFerris(L);
   if(ready(far)){ var fw=fh*far.naturalWidth/far.naturalHeight;
     var off=-((scroll*0.6)%fw); if(off>0)off-=fw;
-    for(var fx=off;fx<W;fx+=fw){ g.drawImage(far,fx,horizonY-fh,fw,fh);
-      if(A&&ready(IMG.flegs)) g.drawImage(IMG.flegs,fx+682.67*sF-95.675*A.asc,A.y-17.29*A.asc,191*A.asc,514*A.asc); } }
+    for(var fx=off;fx<W;fx+=fw){ g.drawImage(far,fx,horizonY-fh,fw,fh); } }
   var near=IMG.near;
   if(ready(near)){ var nh=horizonY*0.94, nw=nh*near.naturalWidth/near.naturalHeight;
     var noff=-((scroll*1.3)%nw); if(noff>0)noff-=nw;
@@ -693,12 +747,9 @@ function drawRunWorld(g,now,L,REDUCED){
     g.restore(); }
   g.setTransform(1,0,0,1,0,0); g.drawImage(runCv3,0,0);
   g.setTransform(DPR,0,0,DPR,0,0);
-  if(A&&ready(far)&&ready(IMG.fwheel)&&ready(IMG.fgond)){
-    var fw2=fh*far.naturalWidth/far.naturalHeight;
-    var off2=-((scroll*0.6)%fw2); if(off2>0)off2-=fw2;
-    for(var fx2=off2;fx2<W;fx2+=fw2) drawFerrisGroup(g,fx2+682.67*sF,A.y,A,now,REDUCED); }
+  if(A&&ready(IMG.flegs)) g.drawImage(IMG.flegs,A.x-scroll*0.6-95.675*A.asc,A.y-17.29*A.asc,191*A.asc,514*A.asc); /* v9986 ONE BIG WHEEL: the legs ride the single anchor */
+  if(A&&ready(far)&&ready(IMG.fwheel)&&ready(IMG.fgond)) drawFerrisGroup(g,A.x-scroll*0.6,A.y,A,now,REDUCED); /* v9986: ONE wheel in the run too — the quiet strip's composed anchor, drifting with the far plane (scroll*0.6, no wrap): it stands behind the line at the launch and can never tile into two */
   drawSkyLife(g,now,L);
-  drawSignLayer(g,now,L,REDUCED);
   /* world-locked furniture: tree pole + line at worldX(0), the finish
      stripe at the quarter, distance cones along the lane divider */
   var tx=worldX(0);
@@ -709,6 +760,26 @@ function drawRunWorld(g,now,L,REDUCED){
   if(finX>-80&&finX<W+80){ var cw2=Math.max(6,runCam.sep*1.1);
     for(var fy=horizonY+L.wallH, row=0;fy<H;fy+=cw2,row++)
       for(var fxx=0;fxx<2;fxx++){ if((row+fxx)%2===0){ g.fillStyle="rgba(240,244,248,.45)"; g.fillRect(finX+fxx*cw2,fy,cw2,Math.min(cw2,H-fy)); } } }
+  /* v9986 THE BILLBOARD — the strip's ONE sign: a large SQUARE neon
+     board at DIST_M+4 on the far side, world-locked through worldX —
+     the pair approaches it through the traps and passes it exactly
+     once in the coast. The canonical logo fills the square; the neon
+     is driven by the cycle's own beats (see _slNeon). */
+  { var bbX=worldX(DIST_M+4);
+    if(bbX>-360&&bbX<W+360){
+      var totM=Math.min(4.3,(L.farBase-10)/L.ppmF); if(totM<1.2)totM=1.2;
+      var faceM=totM*0.837, postM=totM-faceM, bF=faceM*L.ppmF, bBase=L.farBase-postM*L.ppmF, bTop=bBase-bF;
+      var nI=_slNeon(now), bSp=_slBbBake(512);
+      g.save();
+      if(nI.i>0.02){ var bG=g.createRadialGradient(bbX,bTop+bF/2,4,bbX,bTop+bF/2,bF*0.95); bG.addColorStop(0,"rgba(255,46,166,"+(0.36*nI.i).toFixed(3)+")"); bG.addColorStop(0.6,"rgba(55,200,255,"+(0.14*nI.i).toFixed(3)+")"); bG.addColorStop(1,"rgba(55,200,255,0)"); g.fillStyle=bG; g.fillRect(bbX-bF,bTop-bF*0.45,bF*2,bF*1.9); }
+      g.fillStyle="#141a28"; g.fillRect(bbX-1.55*L.ppmF,bBase,0.22*L.ppmF,L.farBase-bBase); g.fillRect(bbX+1.33*L.ppmF,bBase,0.22*L.ppmF,L.farBase-bBase);
+      g.fillStyle="rgba(0,0,0,.35)"; g.fillRect(bbX-bF/2,bTop-3,bF,3);
+      g.drawImage(bSp.face,bbX-bF/2,bTop,bF,bF);
+      g.globalAlpha=Math.max(0,Math.min(1,nI.i)); g.drawImage(bSp.glow,bbX-bF/2,bTop,bF,bF); g.globalAlpha=1;
+      if(nI.chase>0){ var cL=bF*0.91; g.save(); g.strokeStyle="rgba(255,240,200,"+(0.85*(1-nI.chase)).toFixed(3)+")"; g.lineWidth=Math.max(1.6,bF*0.012); g.setLineDash([bF*0.09,bF*0.055]); g.lineDashOffset=-nI.chase*cL*2; g.strokeRect(bbX-cL/2,bTop+(bF-cL)/2,cL,cL); g.restore(); }
+      g.restore();
+    }
+  }
   g.fillStyle="rgba(255,120,40,.85)";
   for(var cm=30.48;cm<DIST_M;cm+=30.48){ var cxp=worldX(cm); if(cxp<-20||cxp>W+20) continue;
     g.beginPath(); g.moveTo(cxp,L.midBase-7); g.lineTo(cxp+4,L.midBase); g.lineTo(cxp-4,L.midBase); g.closePath(); g.fill(); }
@@ -980,7 +1051,7 @@ function paintRunBackdrops(L){
   var sky=IMG.sky;
   if(ready(sky)) drawCover(g1,sky,0,0,W,horizonY+2);
   else { var sg=g1.createLinearGradient(0,0,0,horizonY); sg.addColorStop(0,"#01030a"); sg.addColorStop(.55,"#071426"); sg.addColorStop(1,"#1a2c4c"); g1.fillStyle=sg; g1.fillRect(0,0,W,horizonY+2); }
-  if(VENUE==="city"&&ready(IMG.moon)){ var mz=Math.max(20,H*0.075); g1.drawImage(IMG.moon,W*0.82-mz/2,H*0.09-mz/2,mz,mz); }
+  _slStars(g1,horizonY); /* v9986: the STAR SPHERE baked into the run sky — the moon itself is drawn LIVE in drawRunWorld, in front of these stars, so its crossing occults them */
   var g2=runCv2.getContext("2d"); g2.setTransform(DPR,0,0,DPR,0,0);
   var stand=IMG.stand;
   if(ready(stand)) g2.drawImage(stand,0,horizonY-0.905*L.sh,W,L.sh);

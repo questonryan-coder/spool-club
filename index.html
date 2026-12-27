@@ -4415,7 +4415,7 @@ body.race-result #drag-call:empty{display:none!important}
      patches and wet streaks (they scroll), cars and effects. */
   var _skyTileCache={}, _stringCache={}, _wallCache={}, _asphCache={};
   var BG3D={}; ["far","near","moon","sign","mast"].forEach(function(k){ var im=new Image(); im.onload=function(){ BG3D[k]=im; _skyTileCache={}; }; im.onerror=function(){}; im.src="bg4k/"+k+".webp"; }); /* v9904 16K 3D (owner, Dec 23): the 4K 2.5D sprite set (bg4k/) derived from the banked 15360-wide real-geometry masters (marketing/masters3d) — the FM pipeline: 16K 3D master -> 4K 2.5D sprite (owner, Dec 23). Every consumer is gated on BG3D[k] — until a sprite loads, the original vector bake draws; the game never waits on art. */
-  ["desert-sky","desert-far","desert-near","fair-sky","fair-far","fair-near","fair-wheel","fair-gondola","fair-legs"].forEach(function(k){ var im=new Image(); im.onload=function(){ BG3D[k]=im; _skyTileCache={}; }; im.onerror=function(){}; im.src="bg4k/"+k+".webp"; }); /* v9910: the desert + fairgrounds plate sets under the same contract */
+  ["desert-sky","desert-far","desert-near","fair-sky","fair-far","fair-near","fair-wheel","fair-gondola","fair-legs"].forEach(function(k){ var im=new Image(); im.onload=function(){ BG3D[k]=im; _skyTileCache={}; }; im.onerror=function(){}; im.src="bg4k/"+k+".webp"; }); /* v9986: the moon's equirect texture + the world-sphere terrain plate (venue stack, owner Dec 27) */ ["moonmap","terrain"].forEach(function(k){ var im=new Image(); im.onload=function(){ BG3D[k]=im; }; im.onerror=function(){}; im.src="bg4k/"+k+".webp"; }); /* v9910: the desert + fairgrounds plate sets under the same contract */
   function _skylineTile(far,ppm){
    var B=PHYS.SCALE_BIBLE.world, tileM=far?B.skylineFarTileM:B.skylineNearTileM;
    var key=VENUE+(far?"far":"near")+Math.round(ppm*20);
@@ -4517,7 +4517,7 @@ body.race-result #drag-call:empty{display:none!important}
      x.fillStyle="rgba(0,0,0,.20)"; x.fillRect(sx+10,_bz*.90,_segW-20,1.6); /* grime line under the board */
     } else { x.fillStyle="rgba(255,46,166,.9)"; x.fillRect(sx+8,_bz-3.4,_segW-16,2.4); /* v4221 pink neon brand barrier rides the joint, no trackside text */
      x.fillStyle="rgba(255,46,166,.13)"; x.fillRect(sx+8,_bz-1,_segW-16,Math.max(1.5,_ct*.10)); /* the neon's spill on the concrete */
-     if(window.SpoolLogo&&_segW>120){ x.save(); x.textAlign="center"; SpoolLogo.draw(x,sx+_segW/2,_bz*.52,Math.min(13,_bz*.72)); x.restore(); } }
+     } /* v9986 ONE SIGN ONLY: the wall tile's repeating micro logo is gone — checker + neon joint strip only */
    }
    seg(0,false); seg(_segW,true);
    _wallCache[key]=c; return c;
@@ -4616,6 +4616,131 @@ body.race-result #drag-call:empty{display:none!important}
    }
    cvRaf=requestAnimationFrame(frame);
    if(window.IntersectionObserver&&!cv.__io){cv.__io=new IntersectionObserver(function(es){cv.__offscreen=!(es[0]&&es[0].isIntersecting);},{rootMargin:"80px"});cv.__io.observe(cv);}
+  }
+  /* ---- v9986 VENUE STACK (owner rulings Dec 27 00:49-01:20 MST) ----
+     The venue is a stack of spheres and landmarks, far to near:
+     (1) THE STAR SPHERE — its own sphere, the farthest back background
+     of all; every star lives on it and nowhere else (the old city-only
+     code stars are retired; one baked field serves every venue);
+     (2) THE MOON — its own sphere IN FRONT of the star sphere: a true
+     sphere whose surface turns slowly UNDER a fixed terminator, opaque,
+     so it occults the stars behind it as it drifts;
+     (3) THE WORLD SPHERE — top half sky (the venue sky plates), bottom
+     half the terrain shell the strip sits in (bg4k/terrain.webp);
+     (4) THE SKYLINE — for the fair, exactly ONE big Ferris wheel;
+     (5) THE TRACKSIDE — exactly ONE sign: the square neon billboard at
+     DIST+55, a fixed world object the cars approach and pass once;
+     (6) crowd, (7) strip and cars — untouched, brightest. */
+  var _starCv=null,_starKey="";
+  function _starField(g,W,skyEnd){
+    var key=W+"x"+Math.round(skyEnd);
+    if(!_starCv||_starKey!==key){ _starKey=key;
+      var c=document.createElement("canvas"); c.width=Math.max(2,Math.ceil(W)); c.height=Math.max(2,Math.ceil(skyEnd));
+      var x=c.getContext("2d"), seed=987451, rnd=function(){ seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; };
+      var n=Math.round(W*skyEnd/5200);
+      for(var i=0;i<n;i++){ var sx=rnd()*W, sy=Math.pow(rnd(),1.4)*skyEnd, br=rnd();
+        var a=br<0.82?0.13+rnd()*0.33:(br<0.96?0.44+rnd()*0.34:0.78+rnd()*0.22), r=br<0.82?0.7+rnd()*0.5:(br<0.96?1.1+rnd()*0.6:1.7+rnd()*0.7);
+        x.fillStyle=rnd()<0.18?("rgba(255,238,214,"+a.toFixed(3)+")"):("rgba(226,238,255,"+a.toFixed(3)+")");
+        x.beginPath(); x.arc(sx,sy,r,0,7); x.fill(); }
+      var anch=[[0.16,0.30],[0.44,0.15],[0.63,0.44],[0.90,0.24]];
+      for(var ai=0;ai<4;ai++){ var ax=anch[ai][0]*W, ay=anch[ai][1]*skyEnd;
+        x.fillStyle="rgba(240,246,255,0.95)"; x.beginPath(); x.arc(ax,ay,1.9,0,7); x.fill();
+        x.strokeStyle="rgba(220,235,255,0.28)"; x.lineWidth=1;
+        x.beginPath(); x.moveTo(ax-6,ay); x.lineTo(ax+6,ay); x.moveTo(ax,ay-6); x.lineTo(ax,ay+6); x.stroke(); }
+      _starCv=c; }
+    g.drawImage(_starCv,0,0);
+  }
+  var _moonFr=null,_moonBakeBusy=false;
+  function _moonBakeStart(){
+    if(_moonFr||_moonBakeBusy) return; var tex=BG3D.moonmap; if(!tex||!tex.naturalWidth) return; _moonBakeBusy=true;
+    var S=256,NF=120,TW=1024,TH=512;
+    var tc=document.createElement("canvas"); tc.width=TW; tc.height=TH; var tx=tc.getContext("2d"); tx.drawImage(tex,0,0,TW,TH);
+    var td; try{ td=tx.getImageData(0,0,TW,TH).data; }catch(e){ _moonBakeBusy=false; return; }
+    _moonFr=[]; var Lx=-0.52,Ly=-0.38,Lz=0.76,Ll=Math.sqrt(Lx*Lx+Ly*Ly+Lz*Lz); Lx/=Ll; Ly/=Ll; Lz/=Ll;
+    var k=0;
+    (function step(){ var t0=performance.now();
+      while(k<NF&&performance.now()-t0<24){ var phi=k/NF*Math.PI*2;
+        var c=document.createElement("canvas"); c.width=S; c.height=S; var cx2=c.getContext("2d"), im=cx2.createImageData(S,S), d=im.data;
+        for(var y=0;y<S;y++){ var ny=1-(y+0.5)/S*2;
+          for(var xx=0;xx<S;xx++){ var nx=(xx+0.5)/S*2-1, r2=nx*nx+ny*ny, o=(y*S+xx)*4;
+            if(r2>=1){ d[o+3]=0; continue; }
+            var nz=Math.sqrt(1-r2), lon=Math.atan2(nx,nz)-phi, lat=Math.asin(ny>1?1:(ny<-1?-1:ny));
+            var u=((lon/(Math.PI*2)+0.5)%1+1)%1, v=0.5-lat/Math.PI;
+            var so=(Math.min(TH-1,(v*TH)|0)*TW+Math.min(TW-1,(u*TW)|0))*4;
+            var dif=nx*Lx+ny*Ly+nz*Lz, sh=dif<=0?0:Math.pow(dif,0.70), limb=0.50+0.50*nz, li=0.05+0.95*sh*limb;
+            var fea=1-Math.max(0,(Math.sqrt(r2)-0.965)/0.035); if(fea<0)fea=0; if(fea>1)fea=1;
+            d[o]=td[so]*li; d[o+1]=td[so+1]*li; d[o+2]=td[so+2]*li; d[o+3]=255*fea; } }
+        cx2.putImageData(im,0,0); _moonFr.push(c); k++; }
+      if(k<NF) setTimeout(step,40); else _moonBakeBusy=false;
+    })();
+  }
+  function _moonFrameAt(tsec){ _moonBakeStart(); if(!_moonFr||!_moonFr.length) return null;
+    return _moonFr[Math.floor((((tsec/960)%1)+1)%1*_moonFr.length)%_moonFr.length]; }
+  function _moonDraw(g,W,H,tsec,px,distM){
+    /* PLACEMENT (owner Dec 27 01:22): the moon is WORLD-ANCHORED over
+       the middle of the quarter — the eighth-mile point (distM/2). Its
+       bearing is computed from the car's own position: from the line it
+       hangs ahead (right of frame), at the eighth it stands overhead at
+       frame centre, through the top end it falls behind (left). The
+       swing is the anchor's own geometry (+/-0.30W across the run), not
+       a camera trick; the anchor never moves. */
+    var D=Math.min(H*0.30,W*0.55,300); if(D<20)D=20;
+    var cx=W/2+((distM/2)-px)*W*0.0015, cy=Math.max(D*0.54,H*0.105), R=D/2;
+    var hg=g.createRadialGradient(cx,cy,R*0.35,cx,cy,R*1.55);
+    hg.addColorStop(0,"rgba(215,228,250,0.20)"); hg.addColorStop(0.55,"rgba(190,210,245,0.07)"); hg.addColorStop(1,"rgba(190,210,245,0)");
+    g.fillStyle=hg; g.beginPath(); g.arc(cx,cy,R*1.55,0,7); g.fill();
+    var fr=_moonFrameAt(tsec);
+    if(fr) g.drawImage(fr,cx-R,cy-R,D,D);
+    else if(BG3D.moon) g.drawImage(BG3D.moon,cx-R,cy-R,D,D);
+  }
+  /* THE BILLBOARD's baked faces: the dark board (structure + dim logo)
+     and the lit layer (logo + double tube border at full neon, glow
+     baked in). Per frame the lit layer is drawn at the neon state's
+     alpha — the driven-neon cost is one drawImage. The logo is the
+     canonical asset via SpoolLogo, drawn at 88% of the face width,
+     never stretched (logo law). */
+  var _bbSprites=null,_bbSpritesKey="";
+  function _bbBake(S){
+    var key="bb"+S;
+    if(_bbSprites&&_bbSpritesKey===key) return _bbSprites;
+    var face=document.createElement("canvas"); face.width=S; face.height=S; var f=face.getContext("2d");
+    f.fillStyle="#0a0e18"; f.fillRect(0,0,S,S);
+    var fg=f.createLinearGradient(0,0,0,S); fg.addColorStop(0,"rgba(120,150,200,0.10)"); fg.addColorStop(1,"rgba(0,0,0,0.22)");
+    f.fillStyle=fg; f.fillRect(0,0,S,S);
+    f.strokeStyle="#39445c"; f.lineWidth=Math.max(2,S*0.012); f.strokeRect(S*0.012,S*0.012,S*0.976,S*0.976);
+    f.save(); f.globalAlpha=0.30; if(window.SpoolLogo) SpoolLogo.draw(f,S/2,S*0.80,0,{width:S*0.88}); f.restore();
+    var glow=document.createElement("canvas"); glow.width=S; glow.height=S; var x=glow.getContext("2d");
+    x.save(); x.shadowColor="rgba(255,46,166,0.95)"; x.shadowBlur=S*0.045;
+    x.strokeStyle="rgba(255,46,166,0.98)"; x.lineWidth=Math.max(2,S*0.016);
+    x.strokeRect(S*0.045,S*0.045,S*0.91,S*0.91); x.strokeRect(S*0.045,S*0.045,S*0.91,S*0.91);
+    x.shadowColor="rgba(55,200,255,0.9)"; x.strokeStyle="rgba(55,200,255,0.95)";
+    x.strokeRect(S*0.085,S*0.085,S*0.83,S*0.83); x.restore();
+    if(window.SpoolLogo) SpoolLogo.draw(x,S/2,S*0.80,0,{width:S*0.88});
+    _bbSprites={face:face,glow:glow}; _bbSpritesKey=key; return _bbSprites;
+  }
+  var _bbT0=-1,_bbFlickB=-1,_bbFlickV=0.93;
+  function _bbNeon(tsec,phase,greenAt,finishT){
+    /* DRIVEN NEON (owner Dec 27 00:54): states ride the race's own
+       signals, never a loop. (1) ENTRY: the tube strikes and buzzes on
+       over the first ~1.3 s in the scene. (2) IDLE: a real tube's
+       irregular wobble — a hashed value re-rolled a few times a second,
+       plus a rare deeper dip — never rhythmic. (3) GREEN SURGE: keyed
+       to greenAt, a 0.9 s swell. (4) FINISH CELEBRATION: one bright
+       pulse train keyed to AFX.finishT, ~1.6 s, then done. Between
+       moments the tube holds a steady glow. Returns {i, chase} with i
+       in 0..1.15. */
+    if(_bbT0<0) _bbT0=tsec;
+    var age=tsec-_bbT0, base;
+    if(age<1.3){ var st=[0,0.25,0.1,0.7,0.3,1,0.55,1]; var si=Math.min(7,Math.floor(age/0.16)); base=st[si]*(0.35+0.65*(age/1.3)); }
+    else base=0.86;
+    var b=Math.floor(tsec*7);
+    if(b!==_bbFlickB){ _bbFlickB=b; var h=Math.sin(b*127.1)*43758.5453; h=h-Math.floor(h);
+      _bbFlickV=h<0.045?0.45+0.2*h/0.045:0.93+0.07*h; }
+    var i=base*_bbFlickV;
+    if(greenAt>0){ var ga=tsec-greenAt/1000; if(ga>=0&&ga<0.9) i=Math.max(i,0.86+0.29*Math.sin(Math.min(1,ga/0.9)*Math.PI)); }
+    var chase=0;
+    if(finishT>0){ var fa=tsec-finishT; if(fa>=0&&fa<1.6){ i=Math.max(i,0.9+0.25*Math.sin(Math.min(1,fa/1.6)*Math.PI)); chase=fa/1.6; } }
+    return {i:Math.min(1.15,i),chase:chase};
   }
   function drawScene(cv,dt,tsec){
    var scene=el("drag-scene"); if(!scene) return;
@@ -4810,8 +4935,11 @@ body.race-result #drag-call:empty{display:none!important}
     var _gmS0=_standGeom(W,H,tallScene,_crowdTop,_barY), _ppmS0=_gmS0.tiers[0].hRef/1.76; /* v9904: the stand plane px-per-metre (the floodlight mast anchor, hoisted) — strings, fascia, phones and sticks are assets sized off it */ /* v227 track dominant, crowd distant; v9847 tall track top raised so the portrait world compresses instead of stretching (owner Dec 18). v9861 FEMTO WALL: _trackY is no longer a fixed fraction of H — the wall band is a MEASURED 1.01 m (0.76 m concrete + 0.25 m board zone, SCALE_BIBLE.world wallLine + board) at the far-plane px-per-metre _ppmF (the _drawCone law: car-plane _baseW/4.6 at the 0.93 far-shoulder factor). _barY — and with it the whole crowd band — is untouched; the asphalt top gives the room, and the far groove's falloff window was tightened in _bakeAsphalt so nothing clips. v9874: _ppmF itself is hoisted above the transform stack (single source). */
     var _vSky=(VENUE!=="city")?BG3D[VENUE+"-sky"]:null;
     if(_vSky){ g.drawImage(_vSky,0,0,W,_barY+2); } else { var _sky=g.createLinearGradient(0,0,0,_skyEnd); _sky.addColorStop(0,"#01030a");_sky.addColorStop(.55,"#071426");_sky.addColorStop(1,"#1a2c4c"); g.fillStyle=_sky; g.fillRect(0,0,W,_barY); } /* v9910: a venue sky plate carries its own gradient + baked stars (desert dawn, fair night); the code sky stays the city's — and the fallback everywhere while a plate loads */
-    if(VENUE==="city") for(var _si=0;_si<46;_si++){var _stx=(_si*97.3)%W,_sty=(_si*37.7)%Math.max(24,_skyEnd*.7),_str=_si%7?1.6:2.6,_stg=g.createRadialGradient(_stx,_sty,0,_stx,_sty,_str);_stg.addColorStop(0,"rgba(235,244,255,"+(.35+.6*Math.abs(Math.sin(_si*2.7+tsec*.7)))+")");_stg.addColorStop(1,"rgba(220,232,255,0)");g.fillStyle=_stg;g.beginPath();g.arc(_stx,_sty,_str,0,7);g.fill();} /* v4389 stars soft radial, no square pixels */
-    if(VENUE==="city"){ var _moon=g.createRadialGradient(W*.82,H*.10,2,W*.82,H*.10,34);_moon.addColorStop(0,"rgba(240,246,255,.9)");_moon.addColorStop(.25,"rgba(200,220,255,.35)");_moon.addColorStop(1,"rgba(200,220,255,0)");g.fillStyle=_moon;g.beginPath();g.arc(W*.82,H*.10,34,0,7);g.fill();var _mdr=Math.tan(PHYS.SCALE_BIBLE.world.moonDeg*Math.PI/360)*(_ppmF/0.93)*PHYS.SCALE_BIBLE.world.camDistM;if(BG3D.moon){ var _msz=Math.max(1.5,_mdr)*2.484; g.drawImage(BG3D.moon,W*.82-_msz/2,H*.10-_msz/2,_msz,_msz); } else { g.fillStyle="rgba(244,248,255,.95)";g.beginPath();g.arc(W*.82,H*.10,Math.max(1.5,_mdr),0,7);g.fill(); } /* v9904: the disc is the moon at its true angular size (0.515 deg through the 10 m camera anchor); the 34px glow around it is atmosphere, not the body. 16K 3D: the disc is now the textured moon sphere render (maria + craters) from the banked master */ } /* v9910: the moon is the city sky's — the desert dawn and the fair night carry their skies in their plates */
+    if(_bbT0<0)_bbT0=tsec; /* v9986: billboard entry stamp — the tube strikes when the scene opens, whether or not the board is in frame yet */
+    var _bbState=_bbNeon(tsec,phase,greenAt,AFX.finishT); try{ window.__bbGeom={neon:+_bbState.i.toFixed(3),chase:+_bbState.chase.toFixed(3),phase:phase,inFrame:false}; }catch(e){} /* the neon state is computed + published every frame, in frame or not — the surge fires on the green 457 m from the board, exactly as a real sign behaves */
+    _starField(g,W,_skyEnd); /* v9986: the STAR SPHERE — every star on the farthest sphere, every venue, one baked field */
+    _moonDraw(g,W,H,tsec,px,DIST); /* v9986: the MOON sphere in front of the star sphere — opaque, turning under a fixed terminator, occulting the stars it crosses */
+
     /* ASSET LIFE — sky group: the horizon glow breathes (sky animation),
        one star flares (stars FX — its chime is the stars' sound), a
        shooting star crosses (sky FX), and the moon's halo breathes while
@@ -4819,21 +4947,23 @@ body.race-result #drag-call:empty{display:none!important}
     var _brA=0.05+0.04*Math.sin(tsec*0.16), _brg=g.createRadialGradient(W*0.5,_barY,10,W*0.5,_barY,W*0.55); _brg.addColorStop(0,"rgba("+VENUE_INFO[VENUE].glow+","+_brA.toFixed(3)+")"); _brg.addColorStop(1,"rgba("+VENUE_INFO[VENUE].glow+",0)"); /* v9910: the breathing horizon glow takes the venue's color — city blue, dawn amber, fair warmth */ g.fillStyle=_brg; g.fillRect(0,0,W,_barY);
     var _flA=Math.max(0,1-(tsec-AFX.flareT)/1.2); /* v9910: no star flares in a dawn sky — v9935: the desert sky is a night sky now, flares restored */ if(_flA>0){ var _flx=(7*97.3)%W, _fly=(7*37.7)%Math.max(24,_skyEnd*0.7), _flg2=g.createRadialGradient(_flx,_fly,0,_flx,_fly,9); _flg2.addColorStop(0,"rgba(255,255,255,"+(0.85*_flA).toFixed(3)+")"); _flg2.addColorStop(1,"rgba(255,255,255,0)"); g.fillStyle=_flg2; g.beginPath(); g.arc(_flx,_fly,9,0,7); g.fill(); }
     var _meP=(tsec-AFX.meteorT)/0.9, _meA=Math.max(0,1-_meP); /* v9910: shooting stars are a night-sky event — v9935: the desert qualifies now */ if(_meA>0&&_meP>=0){ var _mex=W*0.25+_meP*W*0.35, _mey=H*0.05+_meP*H*0.10, _meg=g.createLinearGradient(_mex-46,_mey+16,_mex,_mey); _meg.addColorStop(0,"rgba(220,235,255,0)"); _meg.addColorStop(1,"rgba(220,235,255,"+(0.7*_meA).toFixed(3)+")"); g.strokeStyle=_meg; g.lineWidth=1.6; g.beginPath(); g.moveTo(_mex-46,_mey+16); g.lineTo(_mex,_mey); g.stroke(); }
-    var _hb=0.5+0.5*Math.sin(tsec*0.11+1), _hg=g.createRadialGradient(W*0.82,H*0.10,2,W*0.82,H*0.10,34+7*_hb); _hg.addColorStop(0,"rgba(220,232,255,"+((VENUE==="city")?(0.05+0.05*_hb):0).toFixed(3)+")"); /* v9910: the halo breathes around the moon — city only */ _hg.addColorStop(1,"rgba(220,232,255,0)"); g.fillStyle=_hg; g.beginPath(); g.arc(W*0.82,H*0.10,34+7*_hb,0,7); g.fill();
-    var _veP=(tsec-AFX.veilT)/14, _veA=(_veP>=0&&_veP<=1&&VENUE==="city")?Math.sin(_veP*Math.PI)*0.16:0; /* v9910: the cloud veil crosses the moon — city only */ if(_veA>0.004){ var _vex=W*0.82-70+_veP*140, _veg=g.createRadialGradient(_vex,H*0.10,2,_vex,H*0.10,52); _veg.addColorStop(0,"rgba(160,180,215,"+_veA.toFixed(3)+")"); _veg.addColorStop(1,"rgba(160,180,215,0)"); g.fillStyle=_veg; g.beginPath(); g.arc(_vex,H*0.10,52,0,7); g.fill(); }
+
+    var _veP=(tsec-AFX.veilT)/14, _veA=(_veP>=0&&_veP<=1&&VENUE==="city")?Math.sin(_veP*Math.PI)*0.16:0; /* v9910: the cloud veil crosses the moon — city only */ if(_veA>0.004){ var _vex=W*0.80-70+_veP*140, _veg=g.createRadialGradient(_vex,H*0.105,2,_vex,H*0.105,52); _veg.addColorStop(0,"rgba(160,180,215,"+_veA.toFixed(3)+")"); _veg.addColorStop(1,"rgba(160,180,215,0)"); g.fillStyle=_veg; g.beginPath(); g.arc(_vex,H*0.105,52,0,7); g.fill(); }
+    if(BG3D.terrain){ var _tPPM=(_ppmF/0.93)/PHYS.SCALE_BIBLE.world.skylineFarDist, _tH=54*_tPPM, _tW=_tH*15, _tOff=-((px*0.35)%_tW); if(_tOff>0)_tOff-=_tW; g.save(); g.globalAlpha=0.97; for(var _tx2=_tOff;_tx2<W;_tx2+=_tW) g.drawImage(BG3D.terrain,_tx2,_crowdTop+2-_tH,_tW,_tH); g.restore(); } /* v9986 WORLD SPHERE, lower half: the terrain shell the strip sits in — mottled brown/green/dirt fields, a tree line, scattered trees, one pond with the moon's glint — a 15:1 plate scrolling at 0.35, slower than the far skyline, so no distinctive feature can repeat inside a frame; the sphere's top half is the sky the venue plates carry */
     // distant skyline / palms silhouette parallax
     g.fillStyle="rgba(5,10,20,.92)"; var _ppmC=_ppmF/0.93, _farPPM=_ppmC/PHYS.SCALE_BIBLE.world.skylineFarDist, _nearPPM=_ppmC/PHYS.SCALE_BIBLE.world.skylineNearDist, _ntF=_skylineTile(true,_farPPM), _ntN=_skylineTile(false,_nearPPM), _par1=-((px*1.3)%_ntN.width); /* v9904 metric skyline: each row baked at its bible plane px-per-metre; the tile pixel width is the scroll period */
     var _par0=-((px*0.6)%_ntF.width); for(var _fx3=_par0-_ntF.width;_fx3<W+_ntF.width;_fx3+=_ntF.width) g.drawImage(_ntF,_fx3,_crowdTop+2-_ntF.height); /* v9859 far skyline row: dimmer towers, slower parallax (0.6x) — real depth behind the near row */
     if(VENUE==="fair"&&BG3D["fair-far"]&&BG3D["fair-wheel"]&&BG3D["fair-gondola"]&&BG3D["fair-legs"]){ var _fphi=tsec*0.15708; window.__ferrisPhi=_fphi; /* v9922 FERRIS WHEEL (owner Dec 24: "i love the ferris wheel !" / "Animate the farris wheel"): the fair far plate ships with the wheel's rotating group lifted out; the group turns here at a fairground motor pace — one revolution per 40 s — each gondola counter-hung LEVEL at every angle (drawn upright at its rim point, 1.15 m of hang below it, exactly as the master built them), and the rim bulbs chase on the wheel's own angle. v9924 RE-LAYER (owner: "you only see part of it"): the wheel was raised in its master — hub 17.5 -> 46.5 m — so the whole disc reads against the sky; the plate is wheel-free and the legs + hub (the sprite's cleared hub window shows them through) ride their own sprite under the group. */
      var _fwIm=BG3D["fair-wheel"], _fgIm=BG3D["fair-gondola"], _flIm=BG3D["fair-legs"], _flS=_farPPM/10.6667, _fwSz=32.3438*_farPPM, _bulbCols=["255,217,160","255,154,106","122,208,255","255,217,160","255,122,138","255,217,160"];
-     for(var _fwx=_par0-_ntF.width;_fwx<W+_ntF.width;_fwx+=_ntF.width){ var _fhx=_fwx+64*_farPPM, _fhy=_crowdTop+2-50.5*_farPPM, _fR=15.5*_farPPM;
-      g.save(); g.globalAlpha=0.94; g.drawImage(_flIm,_fhx-95.675*_flS,_fhy-17.29*_flS,191*_flS,514*_flS); g.restore(); /* v9924: legs + hub under the group at every copy */
-      g.save(); g.globalAlpha=0.94; g.translate(_fhx,_fhy); g.rotate(_fphi); g.drawImage(_fwIm,-_fwSz/2,-_fwSz/2,_fwSz,_fwSz); g.restore();
-      g.save(); g.globalAlpha=0.94;
-      for(var _fgd=0;_fgd<10;_fgd++){ var _fga=-(_fgd*0.62832+0.31)+_fphi, _fgx=_fhx+Math.cos(_fga)*_fR, _fgy=_fhy+Math.sin(_fga)*_fR+1.15*_farPPM; g.drawImage(_fgIm,_fgx-1.125*_farPPM,_fgy-1.21875*_farPPM,2.25*_farPPM,2.4375*_farPPM); }
-      g.restore();
-      for(var _fbb=0;_fbb<28;_fbb++){ var _fba=-(_fbb*0.22440)+_fphi, _fbx=_fhx+Math.cos(_fba)*_fR, _fby=_fhy+Math.sin(_fba)*_fR, _fbi=0.30+0.70*Math.pow(Math.max(0,Math.cos(_fbb*0.89760-_fphi*3)),2), _fgr=g.createRadialGradient(_fbx,_fby,0,_fbx,_fby,Math.max(2.5,1.05*_farPPM)); _fgr.addColorStop(0,"rgba("+_bulbCols[_fbb%6]+","+(_fbi*0.50).toFixed(3)+")"); _fgr.addColorStop(1,"rgba("+_bulbCols[_fbb%6]+",0)"); g.fillStyle=_fgr; g.beginPath(); g.arc(_fbx,_fby,Math.max(2.5,1.05*_farPPM),0,7); g.fill(); }
-     } }
+     var _fS=Math.min(2.2,(_crowdTop-2)/(66.67*_farPPM)); if(!(_fS>0.2))_fS=0.2; /* v9986 ONE BIG WHEEL (owner Dec 27 00:49: "Either 1 big ferris wheel or none"): the wheel leaves the far TILE loop — one copy per tile width was the duplication the owner photographed — and stands as a single skyline landmark: anchored at 36% of the frame, drifting only with the far plane's own parallax (px*0.6 px, no wrap, so it can never repeat within a run), scaled by a fit law so the WHOLE disc stays in the sky at the largest size the sky allows (master geometry: hub 50.5 m + rim 16.17 m = 66.67 m against the crowd line). Every master offset scales by the one factor _fS about the ground anchor, so legs, hub, gondolas and bulbs keep their master registration at the new size. */
+     var _fhx=W*0.36-px*0.6, _fhy=_crowdTop+2-50.5*_fS*_farPPM, _fR=15.5*_fS*_farPPM, _fwSz2=32.3438*_fS*_farPPM;
+     g.save(); g.globalAlpha=0.94; g.drawImage(_flIm,_fhx-95.675*_flS*_fS,_fhy-17.29*_flS*_fS,191*_flS*_fS,514*_flS*_fS); g.restore(); /* legs + hub under the group, scaled with the wheel */
+     g.save(); g.globalAlpha=0.94; g.translate(_fhx,_fhy); g.rotate(_fphi); g.drawImage(_fwIm,-_fwSz2/2,-_fwSz2/2,_fwSz2,_fwSz2); g.restore();
+     g.save(); g.globalAlpha=0.94;
+     for(var _fgd=0;_fgd<10;_fgd++){ var _fga=-(_fgd*0.62832+0.31)+_fphi, _fgx=_fhx+Math.cos(_fga)*_fR, _fgy=_fhy+Math.sin(_fga)*_fR+1.15*_fS*_farPPM; g.drawImage(_fgIm,_fgx-1.125*_fS*_farPPM,_fgy-1.21875*_fS*_farPPM,2.25*_fS*_farPPM,2.4375*_fS*_farPPM); }
+     g.restore();
+     for(var _fbb=0;_fbb<28;_fbb++){ var _fba=-(_fbb*0.22440)+_fphi, _fbx=_fhx+Math.cos(_fba)*_fR, _fby=_fhy+Math.sin(_fba)*_fR, _fbi=0.30+0.70*Math.pow(Math.max(0,Math.cos(_fbb*0.89760-_fphi*3)),2), _fgr=g.createRadialGradient(_fbx,_fby,0,_fbx,_fby,Math.max(2.5,1.05*_fS*_farPPM)); _fgr.addColorStop(0,"rgba("+_bulbCols[_fbb%6]+","+(_fbi*0.50).toFixed(3)+")"); _fgr.addColorStop(1,"rgba("+_bulbCols[_fbb%6]+",0)"); g.fillStyle=_fgr; g.beginPath(); g.arc(_fbx,_fby,Math.max(2.5,1.05*_fS*_farPPM),0,7); g.fill(); }
+     }
     if(VENUE==="city"){ var _fbk=[[57.8,68,2.1,0],[102.8,80,1.6,2.2],[209.1,64,1.9,4.1],[299.5,84,2.4,1.2]]; for(var _fx4=_par0-_ntF.width;_fx4<W+_ntF.width;_fx4+=_ntF.width) for(var _fb=0;_fb<4;_fb++){ var _fbx=_fx4+_fbk[_fb][0]*_farPPM, _fby=_crowdTop-_fbk[_fb][1]*_farPPM+1, _fbg=g.createRadialGradient(_fbx,_fby,0,_fbx,_fby,6); _fbg.addColorStop(0,"rgba(255,80,90,"+(0.22+0.55*Math.abs(Math.sin(tsec*_fbk[_fb][2]+_fbk[_fb][3])))+")"); _fbg.addColorStop(1,"rgba(255,80,90,0)"); g.fillStyle=_fbg; g.beginPath(); g.arc(_fbx,_fby,6,0,7); g.fill(); } /* v9904 THE far row's one animation (owner, Dec 23): its beacons pulse — four baked beacon points (2 antennas block 1, 1 antenna block 2, the crane tip) get a soft per-frame glow on staggered timers; everything else in the far tile stays baked */ } /* v9910: the far beacons belong to the city's towers — the desert mesas and the fair's water tower carry their own baked lights */
     for(var _bx=_par1-_ntN.width;_bx<W+_ntN.width;_bx+=_ntN.width) g.drawImage(_ntN,_bx,_crowdTop+2-_ntN.height); /* v9859 near towers BAKED (v5757 geometry verbatim — the per-frame gradient storm is gone) */
     if(VENUE==="city"){ for(var _bx2=_par1-_ntN.width;_bx2<W+_ntN.width;_bx2+=_ntN.width){var _thB=(34+(BG3D.near?5.4:0))*_nearPPM; /* 16K 3D: with the sprite in, the near beacons sit on real antenna tips (+5.4 m), so the pulse glow rides up to meet them */var _bc=g.createRadialGradient(_bx2+22.9*_nearPPM,_crowdTop-_thB-3,0,_bx2+22.9*_nearPPM,_crowdTop-_thB-3,6);_bc.addColorStop(0,"rgba(255,80,90,"+(0.35+0.6*Math.abs(Math.sin(tsec*2.2+_bx2)))+")");_bc.addColorStop(1,"rgba(255,80,90,0)");g.fillStyle=_bc;g.beginPath();g.arc(_bx2+22.9*_nearPPM,_crowdTop-_thB-3,6,0,7);g.fill();var _thB2=(30+(BG3D.near?5.4:0))*_nearPPM,_bc2=g.createRadialGradient(_bx2+74.9*_nearPPM,_crowdTop-_thB2-3,0,_bx2+74.9*_nearPPM,_crowdTop-_thB2-3,6);_bc2.addColorStop(0,"rgba(255,80,90,"+(0.35+0.6*Math.abs(Math.sin(tsec*1.7+_bx2*1.3)))+")");_bc2.addColorStop(1,"rgba(255,80,90,0)");g.fillStyle=_bc2;g.beginPath();g.arc(_bx2+74.9*_nearPPM,_crowdTop-_thB2-3,6,0,7);g.fill();for(var _wn=0;_wn<46;_wn++){var _wx=_bx2+(1+((_wn*37)%106))*_nearPPM,_wy=_crowdTop-2-((_wn*23)%30)*_nearPPM;g.fillStyle=_wn%5?"rgba(255,214,120,.8)":"rgba(140,220,255,.85)";g.globalAlpha=.3+.65*Math.abs(Math.sin(_wn*3.1+_bx2+tsec*.6));g.fillRect(_wx,_wy,0.75*_nearPPM,_nearPPM);}g.globalAlpha=1;} /* windows + tower beacon still twinkle per frame over the baked towers (same v5757 math) */ } /* v9910: city towers only — the desert's lit motel windows and the fair's booths are baked into their plates */
@@ -4847,8 +4977,7 @@ body.race-result #drag-call:empty{display:none!important}
     var _rb=0.5+0.5*Math.sin(tsec*2.4); g.fillStyle="rgba(255,80,120,"+(0.25+0.55*_rb).toFixed(3)+")"; for(var _bx3=_par1-_ntN.width;_bx3<W+_ntN.width;_bx3+=_ntN.width) g.fillRect(_bx3+60*_nearPPM,_crowdTop-23.2*_nearPPM,2.4*_nearPPM,1.2*_nearPPM);
     var _flPh=tsec%23; if(_flPh>11&&_flPh<14){ g.fillStyle="rgba(5,8,15,.8)"; for(var _bx4=_par1-_ntN.width;_bx4<W+_ntN.width;_bx4+=_ntN.width) g.fillRect(_bx4+30*_nearPPM,_crowdTop-16*_nearPPM,12*_nearPPM,2.6*_nearPPM); } } /* v9910: the haze band, the far floor blink, the rooftop sign blink and the office-floor darkening are all city-tower geometry — gated with the rest of the city group */
     /* v4221 night-meet neon turbo sign + string lights (ultimate target) */
-    {var _nx=W*.075,_ny=_barY-PHYS.SCALE_BIBLE.world.neonSignH*_ppmF,_nr=PHYS.SCALE_BIBLE.world.neonSignR*_ppmF; /* v9904: a 1.10 m neon ring at the wall plane, centre 0.72 m over the wall line */ /* v5637 neon turbo left skyline, clear of Lane 2 plate/MPH */g.save();g.globalAlpha=0.7+0.3*AFX.flick; /* ASSET LIFE: the sign flickers (its FX) — the neon hum sputters on the same AFX.flick value */var _nhg=g.createRadialGradient(_nx,_ny,1,_nx,_ny,_nr*2.1);_nhg.addColorStop(0,"rgba(255,46,166,.28)");_nhg.addColorStop(.55,"rgba(55,200,255,.14)");_nhg.addColorStop(1,"rgba(55,200,255,0)");g.fillStyle=_nhg;g.beginPath();g.arc(_nx,_ny,_nr*2.1,0,7);g.fill(); /* v4389 neon sign halo radial */if(BG3D.sign){ var _ssz=_nr*4.43; g.drawImage(BG3D.sign,_nx-_ssz/2,_ny-_ssz*0.4167,_ssz,_ssz); } else { g.strokeStyle="rgba(55,200,255,.95)";g.lineWidth=2.2;g.beginPath();g.arc(_nx,_ny,_nr,0,7);g.stroke();g.strokeStyle="rgba(255,46,166,.95)";g.beginPath();g.arc(_nx,_ny,_nr*.62,0,7);g.stroke(); } /* 16K 3D: twin emissive torus rings + hub from the banked master; the rotating turbo spokes below still draw over it */for(var _tb=0;_tb<6;_tb++){var _ta=_tb*Math.PI/3+tsec*.8;g.strokeStyle="rgba(210,238,255,.9)";g.lineWidth=1.6;g.beginPath();g.moveTo(_nx+Math.cos(_ta)*_nr*.18,_ny+Math.sin(_ta)*_nr*.18);g.lineTo(_nx+Math.cos(_ta+.7)*_nr*.58,_ny+Math.sin(_ta+.7)*_nr*.58);g.stroke();}
-     g.globalAlpha=1; var _strB=_bakeStrings(W,H,tallScene,_crowdTop,_ppmS0); g.drawImage(_strB.c,0,_strB.top); /* v9859 string lights BAKED: wires + bulbs carry no time term (v5757 alphas are constants), so the bake loses no motion and kills ~65 radial gradients a frame */
+    { g.save(); /* v9986 ONE SIGN ONLY (owner Dec 27 00:55): the v4221 neon turbo sign is REMOVED — the venue's one sign is the square neon billboard at DIST+55. The string lights below are festoon lighting, not signage, and stay. */ g.globalAlpha=1; var _strB=_bakeStrings(W,H,tallScene,_crowdTop,_ppmS0); g.drawImage(_strB.c,0,_strB.top); /* v9859 string lights BAKED: wires + bulbs carry no time term (v5757 alphas are constants), so the bake loses no motion and kills ~65 radial gradients a frame */
      /* ASSET LIFE — strings: a brightness wave travels the rows
         (animation) and the bulbs it passes pop brighter (FX). Bulb
         positions follow the bake's own spacing math; the bake
@@ -5199,7 +5328,7 @@ body.race-result #drag-call:empty{display:none!important}
      // finish gantry
      for(var _gp=0;_gp<2;_gp++){var _gx=_gp?_finX+52:_finX-4;g.fillStyle="#1c2637";g.fillRect(_gx+3,_crowdTop-8,3.4,_trackY-_crowdTop+8);g.fillStyle="#3d4f6e";g.fillRect(_gx,_crowdTop-8,3.4,_trackY-_crowdTop+8);g.strokeStyle="rgba(120,140,170,.4)";g.lineWidth=1.1;g.beginPath();for(var _gd=0;_gd<4;_gd++){var _gy0=_crowdTop-4+_gd*((_trackY-_crowdTop)/4);g.moveTo(_gx,_gy0+((_trackY-_crowdTop)/4));g.lineTo(_gx+6.4,_gy0);}g.stroke();} /* v9859 gantry posts: twin-chord truss with diagonals (real sign steel), not flat slabs */
      var _fsg=g.createLinearGradient(_finX-34,_crowdTop-38,_finX+92,_crowdTop-8);_fsg.addColorStop(0,"rgba(20,8,34,.62)");_fsg.addColorStop(.55,"rgba(8,11,18,.62)");_fsg.addColorStop(1,"rgba(34,6,28,.62)") /* v4581 finish sign translucent */;g.fillStyle="#0d1322";g.fillRect(_finX-36,_crowdTop-40,130,34);g.fillStyle=_fsg;g.fillRect(_finX-34,_crowdTop-38,126,30);g.strokeStyle="#46536d";g.lineWidth=2;g.strokeRect(_finX-36,_crowdTop-40,130,34);g.strokeStyle="rgba(255,46,166,.95)";g.lineWidth=1.4;g.strokeRect(_finX-32.5,_crowdTop-36.5,123,27);g.fillStyle="rgba(255,214,120,.85)";g.beginPath();g.arc(_finX-28,_crowdTop-13,1.6,0,7);g.fill();g.beginPath();g.arc(_finX+86,_crowdTop-13,1.6,0,7);g.fill(); /* v9859 framed sign: steel frame + panel inset + the neon as a lit tube INSIDE the frame + amber corner marker lamps (real sign construction) */
-     if(window.SpoolLogo){g.save();g.textAlign="center";SpoolLogo.draw(g,_finX+29,_crowdTop-17,17);g.restore();}}
+     } /* v9986 ONE SIGN ONLY: the gantry keeps its steel frame, lit-tube inset and amber marker lamps as finish-line furniture, but the club logo leaves the panel — the venue's one sign is the billboard */
     /* v9861 TOP-END SCOREBOARDS: one board per lane just past the
        finish gantry, at TRUE far-plane size (SCALE_BIBLE.world
        scoreBoard 3.7 x 2.4 m on 1.0 m posts) — at 1280x720 the face
@@ -5260,6 +5389,33 @@ body.race-result #drag-call:empty{display:none!important}
     _scoreBoard(_sb1+_sbW+_sbGap,_lb2.riv,"LANE 2 - ET","#ff7a3c");
     var _startX=_worldX(0);
     if(_startX>-60&&_startX<W+60){g.fillStyle="rgba(255,255,255,.92)";g.fillRect(_startX,_trackY,4,H-_trackY);g.fillStyle="#37d67a";g.fillRect(_startX-2,_trackY,8,5);} /* v5949 START line only, label never over cars */
+    /* v9986 THE BILLBOARD — the venue's ONE sign (owner Dec 27 00:53-00:55):
+       a large SQUARE board (3.6 m face on 0.7 m posts, wall plane) at a
+       FIXED world position, DIST+55 in the shutdown — the cars run toward
+       it through the traps and pass it exactly once per run; it is drawn
+       from _worldX like every world object, never a screen overlay, and
+       never tiles. The canonical logo fills the square (88% of the face
+       width, native aspect, logo law). Its neon is DRIVEN (see _bbNeon):
+       strikes on at entry, irregular tube flicker at idle, surges on the
+       green, celebrates once at the finish. */
+    { var _bbX=_worldX(DIST+55);
+      if(_bbX>-360&&_bbX<W+360){
+        var _bbF=3.6*_ppmF, _bbBase=_trackY-0.7*_ppmF, _bbTop=_bbBase-_bbF, _bbN=_bbState, _bbSp=_bbBake(512);
+        g.save();
+        var _bbGlowA=Math.max(0,Math.min(1,_bbN.i))*0.5;
+        if(_bbGlowA>0.01){ var _bbG=g.createRadialGradient(_bbX,_bbTop+_bbF/2,4,_bbX,_bbTop+_bbF/2,_bbF*0.95); _bbG.addColorStop(0,"rgba(255,46,166,"+(0.20*_bbGlowA*2).toFixed(3)+")"); _bbG.addColorStop(0.6,"rgba(55,200,255,"+(0.08*_bbGlowA*2).toFixed(3)+")"); _bbG.addColorStop(1,"rgba(55,200,255,0)"); g.fillStyle=_bbG; g.fillRect(_bbX-_bbF,_bbTop-_bbF*0.45,_bbF*2,_bbF*1.9); }
+        g.fillStyle="#141a28"; g.fillRect(_bbX-1.55*_ppmF,_bbBase,0.22*_ppmF,_trackY-_bbBase); g.fillRect(_bbX+1.33*_ppmF,_bbBase,0.22*_ppmF,_trackY-_bbBase);
+        g.fillStyle="#232c42"; g.fillRect(_bbX-1.55*_ppmF,_bbBase,0.22*_ppmF,2); g.fillRect(_bbX+1.33*_ppmF,_bbBase,0.22*_ppmF,2);
+        g.fillStyle="rgba(0,0,0,.35)"; g.fillRect(_bbX-_bbF/2,_bbTop-3,_bbF,3);
+        g.drawImage(_bbSp.face,_bbX-_bbF/2,_bbTop,_bbF,_bbF);
+        g.globalAlpha=Math.max(0,Math.min(1,_bbN.i)); g.drawImage(_bbSp.glow,_bbX-_bbF/2,_bbTop,_bbF,_bbF); g.globalAlpha=1;
+        if(_bbN.chase>0){ var _chL=_bbF*0.91, _chOff=-_bbN.chase*_chL*2;
+          g.save(); g.strokeStyle="rgba(255,240,200,"+(0.85*(1-_bbN.chase)).toFixed(3)+")"; g.lineWidth=Math.max(1.6,_bbF*0.012); g.setLineDash([_bbF*0.09,_bbF*0.055]); g.lineDashOffset=_chOff;
+          g.strokeRect(_bbX-_chL/2,_bbTop+(_bbF-_chL)/2,_chL,_chL); g.restore(); }
+        g.restore();
+        try{ window.__bbGeom.x=+_bbX.toFixed(1); window.__bbGeom.facePx=+_bbF.toFixed(1); window.__bbGeom.faceM=3.6; window.__bbGeom.worldM=DIST+55; window.__bbGeom.inFrame=true; }catch(e){}
+      }
+    }
     /* v9881 EVERY-OBJECT GEOMETRY — the __kGeom pattern extended to
        every SCALE_BIBLE world object (object-truth program: AUDIT).
        Records DRAWN pixels beside the plane's own px-per-metre so a
@@ -8130,7 +8286,7 @@ addEventListener("hashchange",sync);addEventListener("popstate",sync);document.a
 #intro .ui p{font-weight:800;text-shadow:0 2px 10px #000}
 #enter-btn{background:linear-gradient(180deg,#fff3b0,#ffd23f 42%,#ff8a00)!important;color:#241300!important;border:2px solid #fff3b0!important;box-shadow:0 0 28px rgba(255,170,30,.65),0 8px 24px rgba(0,0,0,.7)!important;font-style:italic}
 body.attract-on header,body.attract-on nav,body.attract-on footer{display:none!important}
-</style><style>/* v6141 itch embed nav: sticky menu, side-games art cards, contained plates */.screen-bar{position:sticky!important;top:0;z-index:9000;background:linear-gradient(180deg,rgba(5,8,16,.96),rgba(5,8,16,.88));backdrop-filter:blur(6px);padding:8px 4px;border-bottom:2px solid rgba(255,46,166,.55)}.screen-back{min-height:48px!important;min-width:118px;font-size:17px!important}[data-screen="clubhouse"].sec{border:1px solid rgba(55,200,255,.35);border-radius:16px;background:linear-gradient(160deg,rgba(20,26,44,.92),rgba(7,10,20,.94)),url(art/nightmeet-backdrop-land.webp?v=9878) center 70%/cover;padding:14px;margin:12px 0}.battle button,.battle .card{min-height:118px;background:linear-gradient(180deg,rgba(10,14,26,.72),rgba(10,14,26,.94)),url(art/nightmeet-backdrop-land.webp?v=9878) center 78%/cover!important;border:2px solid rgba(255,210,63,.5)!important;border-radius:14px!important;color:#fff!important}.quiz-opt{min-height:56px!important;background:linear-gradient(90deg,rgba(255,46,166,.18),rgba(55,200,255,.14))!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:12px!important}body.subpage{padding-bottom:24px!important}</style><div id="checkout-loading" hidden role="alertdialog" aria-label="Opening secure checkout"><style>#checkout-loading{position:fixed;inset:0;z-index:21000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(2,4,10,.5),rgba(2,4,10,.92)),url(art/nightmeet-backdrop-land.webp?v=9878) center/cover;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:22px;box-sizing:border-box}#checkout-loading[hidden]{display:none}#checkout-loading img{width:min(460px,84vw)}#checkout-loading .chk{width:min(460px,84vw);height:14px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/28px 14px;border:2px solid #ffd23f}#checkout-loading .bar{width:min(420px,82vw);height:14px;border:2px solid #ff2ea6;border-radius:99px;overflow:hidden;background:rgba(0,0,0,.65)}#checkout-loading .bar i{display:block;height:100%;width:45%;background:linear-gradient(90deg,#ffd23f,#ff2ea6,#37c8ff);animation:bootload 1s ease-in-out infinite alternate}#checkout-loading button{min-height:52px;padding:12px 22px;border-radius:12px;border:2px solid #37c8ff;background:#0a1224;color:#fff;font-weight:900;font-size:16px}</style><img src="art/logo-primary-alpha.webp" alt="Spool Club"><div class="chk"></div><h2 style="margin:0;color:#ffd23f;font-style:italic">INSERT COIN…</h2><div class="bar"><i></i></div><p id="checkout-status" style="font-weight:800;margin:0">Opening secure Stripe checkout…</p><p style="color:#c8d4e6;margin:0">Sold by Spool Club (Queston Safety Systems LLC)<br>After payment you return here and coins drop into your garage.</p><button type="button" id="checkout-cancel">◀ STAY IN THE CLUB</button></div><script>/* v6141 branded checkout loading, clear status, return path */(function(){var ov=document.getElementById("checkout-loading"),st=document.getElementById("checkout-status"),timer=null;document.getElementById("checkout-cancel").onclick=function(){clearTimeout(timer);ov.hidden=true;};document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"]');if(!a)return;e.preventDefault();ov.hidden=false;st.textContent="Opening secure Stripe checkout — "+(a.textContent||"").trim()+"…";timer=setTimeout(function(){st.textContent="Heading to Stripe… you will return to Spool Club after payment.";location.href=a.href;},1100);});var claim=document.getElementById("coin-claim");if(claim&&claim.style.display!=="none"&&claim.textContent){claim.innerHTML+=" <br><a href=\"#drag-body\" data-goto=\"home\" style=\"display:inline-block;margin-top:10px;background:#ffd23f;color:#241300;padding:12px 18px;border-radius:10px;font-weight:900;text-decoration:none\">🏁 BACK TO THE STRIP — RACE</a>";}})();</script><script src="fit.js?v=9895"></script><script src="voice.js?v=9925"></script><script src="arcade-pack.js?v=9981"></script><script src="screens.js?v=9978"></script><script src="striplive.js?v=9970"></script><script>/* v9981 ANONYMOUS AGGREGATE COUNTERS (owner ruling Dec 26): totals only —
+</style><style>/* v6141 itch embed nav: sticky menu, side-games art cards, contained plates */.screen-bar{position:sticky!important;top:0;z-index:9000;background:linear-gradient(180deg,rgba(5,8,16,.96),rgba(5,8,16,.88));backdrop-filter:blur(6px);padding:8px 4px;border-bottom:2px solid rgba(255,46,166,.55)}.screen-back{min-height:48px!important;min-width:118px;font-size:17px!important}[data-screen="clubhouse"].sec{border:1px solid rgba(55,200,255,.35);border-radius:16px;background:linear-gradient(160deg,rgba(20,26,44,.92),rgba(7,10,20,.94)),url(art/nightmeet-backdrop-land.webp?v=9878) center 70%/cover;padding:14px;margin:12px 0}.battle button,.battle .card{min-height:118px;background:linear-gradient(180deg,rgba(10,14,26,.72),rgba(10,14,26,.94)),url(art/nightmeet-backdrop-land.webp?v=9878) center 78%/cover!important;border:2px solid rgba(255,210,63,.5)!important;border-radius:14px!important;color:#fff!important}.quiz-opt{min-height:56px!important;background:linear-gradient(90deg,rgba(255,46,166,.18),rgba(55,200,255,.14))!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:12px!important}body.subpage{padding-bottom:24px!important}</style><div id="checkout-loading" hidden role="alertdialog" aria-label="Opening secure checkout"><style>#checkout-loading{position:fixed;inset:0;z-index:21000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(2,4,10,.5),rgba(2,4,10,.92)),url(art/nightmeet-backdrop-land.webp?v=9878) center/cover;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:22px;box-sizing:border-box}#checkout-loading[hidden]{display:none}#checkout-loading img{width:min(460px,84vw)}#checkout-loading .chk{width:min(460px,84vw);height:14px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/28px 14px;border:2px solid #ffd23f}#checkout-loading .bar{width:min(420px,82vw);height:14px;border:2px solid #ff2ea6;border-radius:99px;overflow:hidden;background:rgba(0,0,0,.65)}#checkout-loading .bar i{display:block;height:100%;width:45%;background:linear-gradient(90deg,#ffd23f,#ff2ea6,#37c8ff);animation:bootload 1s ease-in-out infinite alternate}#checkout-loading button{min-height:52px;padding:12px 22px;border-radius:12px;border:2px solid #37c8ff;background:#0a1224;color:#fff;font-weight:900;font-size:16px}</style><img src="art/logo-primary-alpha.webp" alt="Spool Club"><div class="chk"></div><h2 style="margin:0;color:#ffd23f;font-style:italic">INSERT COIN…</h2><div class="bar"><i></i></div><p id="checkout-status" style="font-weight:800;margin:0">Opening secure Stripe checkout…</p><p style="color:#c8d4e6;margin:0">Sold by Spool Club (Queston Safety Systems LLC)<br>After payment you return here and coins drop into your garage.</p><button type="button" id="checkout-cancel">◀ STAY IN THE CLUB</button></div><script>/* v6141 branded checkout loading, clear status, return path */(function(){var ov=document.getElementById("checkout-loading"),st=document.getElementById("checkout-status"),timer=null;document.getElementById("checkout-cancel").onclick=function(){clearTimeout(timer);ov.hidden=true;};document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"]');if(!a)return;e.preventDefault();ov.hidden=false;st.textContent="Opening secure Stripe checkout — "+(a.textContent||"").trim()+"…";timer=setTimeout(function(){st.textContent="Heading to Stripe… you will return to Spool Club after payment.";location.href=a.href;},1100);});var claim=document.getElementById("coin-claim");if(claim&&claim.style.display!=="none"&&claim.textContent){claim.innerHTML+=" <br><a href=\"#drag-body\" data-goto=\"home\" style=\"display:inline-block;margin-top:10px;background:#ffd23f;color:#241300;padding:12px 18px;border-radius:10px;font-weight:900;text-decoration:none\">🏁 BACK TO THE STRIP — RACE</a>";}})();</script><script src="fit.js?v=9895"></script><script src="voice.js?v=9925"></script><script src="arcade-pack.js?v=9981"></script><script src="screens.js?v=9978"></script><script src="striplive.js?v=9986"></script><script>/* v9981 ANONYMOUS AGGREGATE COUNTERS (owner ruling Dec 26): totals only —
    races, finishes, rematches, the continue/exit split, car picks, showroom
    opens, the Race a Friend funnel, QR landings, and a returning-browser
    proxy. The payload is an event name, a car id, and a viewport class —
