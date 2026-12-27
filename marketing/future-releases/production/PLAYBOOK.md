@@ -9,6 +9,12 @@ unchanged; banking ahead does not move a release date.
 
 1. ONE main art piece per vehicle: a single spectacular photoreal side-profile
    studio plate, at the January-six quality or better.
+   STYLE (owner clarification, Dec 26 18:49 — "But also the style"): plates
+   stay CLEAN STUDIO PHOTOREAL — a plate a stranger would mistake for a
+   photograph of a real car in a studio. NO neon, NO scene lighting, NO
+   environment painted in. The game's neon is applied in-game as scene
+   light over the photoreal art (the finish pass's job, ruled) — a
+   pre-styled plate is a defect and gets rejected.
 2. TRUE FULL SIDE VIEW: flat side elevation, nose RIGHT (generated natively,
    never mirror-flipped), no 3/4, no perspective turn, no turned front wheels.
 3. GROUND-LINE LAW: every lowest part — both contact patches and every
