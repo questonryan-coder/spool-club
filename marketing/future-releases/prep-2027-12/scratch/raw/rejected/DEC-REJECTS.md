@@ -1,0 +1,4 @@
+# December rejects
+- coronation cand1 (gen-coronation-cand1.webp): ground-shadow smudge remnant under the body between/behind the wheels, visible on white + mid-grey evidence composites (the #106 defect class) — dark burgundy on black void cut kept the shadow. Re-rolled in a light finish.
+- coronation cand2 (gen-coronation-cand2.webp): clean light finish with gold stripe, but body drifted to a four-door saloon — duplicates #165 Matriarch's flagship-saloon brief; Coronation is the V4-E crown coupe. Re-rolled for a coupe.
+- nitrotestament cand1 (gen-nitrotestament-cand1.webp): design perfect (huge rear slick, small fronts, empty cockpit) but the far-side front wheel shows offset behind the near front wheel, hinting a slight angle off true flat side. Re-rolled for a cleaner single-overlap front wheel; cand1 held as fallback.
