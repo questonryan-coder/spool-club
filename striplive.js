@@ -869,7 +869,7 @@ function engCurve(k){ var n=256, curve=new Float32Array(n);
    index.html's ENG_TRB; gear whine is index-only — this module has no
    trustworthy wheel-speed signal, r.v is a cycle-animation velocity) */
 var TRB_PAT_S=[0.85,1.15,0.70,1.30];
-var TRB_EXOTIC8_S=["f40","f488","f8","m720","zr1","sf90","p1","jesko","venomf5","saleens7tt","vector","callaway","gto288"];
+var TRB_EXOTIC8_S=["f40","f488","f8","m720","overboost","sf90","p1","jesko","venomf5","saleens7tt","vector","callaway","gto288"];
 function trbHashS(n){ var h=Math.sin(n*127.1)*43758.5453; return h-Math.floor(h); }
 function engTrbParamsS(car,arch){
   if(!car||arch.ev||arch.air) return null;

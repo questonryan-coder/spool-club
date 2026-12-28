@@ -35,7 +35,7 @@ and the Orbfang — Wavefang rebuilt on four rubber spheres — returned in v989
 22. **Apex Formula Twin-Turbo Monster** — 9.3s @ 152 MPH · Monster
 23. **Night Wedge Boost Legend** — 9.4s @ 150 MPH · Monster
 24. **Indy Apex Twin-Turbo Monster** — 9.5s @ 155 MPH · Monster
-25. **Kilohorse** — 9.61s @ 154 MPH
+25. **Overboost** — 9.53s @ 155 MPH
 26. **Tri-Motor** — 9.61s @ 154 MPH
 27. **Gearjumper** — 9.94s @ 149 MPH
 28. **Twister** — 9.94s @ 149 MPH

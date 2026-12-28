@@ -24,7 +24,7 @@
 - **Signature vehicles:**
   - **Addio** — the car that set the club's first record; the original Standard, and still the time on the wall everyone reads first.
   - **Ironblock** — the club's measuring stick for a built car. He keeps it near-stock on purpose, so the stick never moves.
-  - **Kilohorse** — the modern Standard: 1,064 hp of factory American flagship. A new car claiming the crown goes through this one.
+  - **Overboost** — the modern Standard: 1,214 hp of twin-turbo tube-chassis menace, a one-off built for the club. A new car claiming the crown goes through this one.
 
 ### Nealon — "First Pass" · 1.83 m · The kid, climbing
 
