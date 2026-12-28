@@ -1374,6 +1374,7 @@ body.race-live .rpmwrap>div:last-child,body.race-fs .rpmwrap>div:last-child{bott
 body.race-result #drag-msg,body.race-fs.race-result #drag-body>#drag-msg{width:min(780px,94vw)!important;max-width:min(780px,94vw)!important;max-height:calc(100dvh - var(--cab-h,150px) - 28px)!important;overflow-y:auto!important;font-size:12.5px!important;line-height:1.38!important}
 body.race-result #drag-msg .timeslip table{font-size:12.5px!important}
 body.race-fs #arcade-continue{top:calc(env(safe-area-inset-top,0px) + 6px)!important;bottom:auto!important;left:50%!important;transform:translateX(-50%)!important;z-index:120!important} /* v9978: the r35 bottom dock parked the pill on the SHARE / CHALLENGE bar's centre (measured overlap x 235-681 / y 266-283 at 915x412) — a centre tap on the bar hit the pill's zone and reset the countdown instead of opening share (Dec 26 sweep M1). The pill returns to the v4965 top-center dock (restating the line-1159 rule this line used to override); the fs result sheet's top edge is capped below it (racefs.js v9978), so the pill now floats over scene sky only, and the bar's full width answers taps. */
+@media(orientation:portrait){body.race-fs.race-done #arcade-continue,body.race-fs.race-result #arcade-continue{top:calc(env(safe-area-inset-top,0px) + 68px)!important}body.race-fs:not(.race-done):not(.race-result) #arcade-continue{top:calc(env(safe-area-inset-top,0px) + 108px)!important}} /* AR-CYCLE1 R1: at portrait the v4965/v9978 top-center dock spans both lane plates and the pill text and plate digits superimpose (measured pill 103,6 206x50 over the LANE 1 MPH tail at a streak finish; Closure T2 translucency only dimmed it). Portrait-only re-dock BELOW the plates: +68px in the sheet states (fs mini-plate text ends ~64px; racefs.js deepens the portrait sheet cap to -140px so the headline clears the pill) and +108px in the finish hold (big plates end ~98px; that band is stands, no data). Landscape keeps the v9978 dock; the non-fs classic dock is untouched. */
 @media(max-width:760px){#jumpbar{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;padding:6px!important}#jumpbar a{font-size:11px!important;min-height:44px!important;padding:5px 2px!important;white-space:normal!important;line-height:1.1!important}#modepills a{min-height:52px!important;font-size:13px!important;padding:6px 2px!important}body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{width:calc(100vw - 16px)!important;max-width:calc(100vw - 16px)!important;height:62px!important;max-height:62px!important;padding:3px 10px!important}body.race-live .rpmwrap,body.race-fs #drag-body>.rpmwrap{width:calc(100vw - 16px)!important}}
 
 /* v5949 dash/result/P2 placement correction */
@@ -8496,8 +8497,8 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="leaderboard.js?v=7461"></script>
 <script src="attract.js?v=9939"></script>
 <script src="polish.js?v=10001"></script>
-<script src="racefs.js?v=9978"></script>
-<script src="xbox.js?v=10004"></script>
+<script src="racefs.js?v=10006"></script>
+<script src="xbox.js?v=10006"></script>
 <script src="music.js?v=9867"></script>
 <script src="sfx.js?v=9939"></script>
 <script src="device.js?v=9894"></script>
