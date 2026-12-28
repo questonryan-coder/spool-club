@@ -67,7 +67,7 @@ var Juice={
  fovBoost:function(){return 0;},         /* zoom handles FOV-feel now */
  draw:function(g,W,H,tsec,nitro,lowFx,axles,env){
    Juice.nitro(nitro); S._lastH=H; /* v9944: stage height for the cutin short-stage gate */
-   if(env&&typeof env.boardsBottom==="number"&&env.boardsBottom>0)S.boardsBottom=env.boardsBottom; /* v9892 scoreboard lower edge, for the finish burst keep-clear */
+   if(env&&typeof env.boardsBottom==="number")S.boardsBottom=env.boardsBottom; /* v9892 scoreboard lower edge, for the burst keep-clear; v9995: 0 is a real value (boards off-frame) and clears the floor — it no longer sticks from a previous race */
    if(env){ /* v9021 lead-change cut-in, hysteresis + cooldown */
      if(env.racing&&Math.abs(env.px-env.rx)>2.3){
        var ld=env.px>env.rx?1:-1;
@@ -143,7 +143,11 @@ var Juice={
      var sg=g.createLinearGradient(0,0,W,0);
      sg.addColorStop(0,"rgba(0,229,255,.35)");sg.addColorStop(.18,"rgba(0,229,255,0)");
      sg.addColorStop(.82,"rgba(255,46,166,0)");sg.addColorStop(1,"rgba(255,46,166,.35)");
-     g.fillStyle=sg;g.fillRect(0,H*0.10,W,H*0.34);g.restore();}
+     /* v9995 (refining Round 1): the finish surge band starts BELOW the
+        top-end scoreboards — the additive wash no longer runs over the
+        ET digits in the finish window. Other callouts keep the v9840 band. */
+     var _sgY=S.boardsBottom?Math.max(H*0.10,S.boardsBottom):H*0.10;
+     g.fillStyle=sg;g.fillRect(0,_sgY,W,Math.max(0,H*0.44-_sgY));g.restore();}
    /* comic smoke/plasma burst at rear axle on launch/nitro */
    if(!red&&axles&&axles.length&&(S.callKind==="launch"||S.callKind==="nitro")&&a<0.6){
      g.save();g.globalCompositeOperation="lighter";
@@ -162,7 +166,21 @@ var Juice={
       KRA-KOOM used to land on the top-end scoreboards and bury the
       ET digits at the exact moment they matter. When the boards'
       lower edge is known, the finish burst centers below it. */
-   if(S.callKind==="finish"&&S.boardsBottom){ var _bcb=S.boardsBottom+H*0.15; if(_bcb>cy)cy=Math.min(_bcb,H*0.55); }
+   /* v9995 (refining Round 1): the keep-clear now OUTRANKS the old
+      H*0.55 cap — in short scenes the cap was the defect: at H=300 it
+      pinned cy to 165 while the boards' lower edge sat ~200, so
+      KRA-KOOM landed back ON the ET digits it was moved off in v9892.
+      Clearance is boardsBottom + 66 (burst half-height ~47 incl. the
+      pop overshoot, + ~19px of air) with no cap above it; if a scene
+      is too short for both, the burst — an effect — yields toward the
+      frame bottom, never the numbers. */
+   /* v9995 (refining Round 1, second catch): the floor binds EVERY
+      callout kind, not just 'finish' — a last-gear SHIFT KRA-KOOM
+      fired a second before the stripe was still fading when the
+      boards arrived and grazed the LANE 2 digit row (after-capture
+      P, Dec 27). boardsBottom is only non-zero while the boards are
+      on-frame, so early-race callouts are untouched. */
+   if(S.boardsBottom){ var _bcb=S.boardsBottom+66; if(_bcb>cy)cy=_bcb; }
    g.save();g.globalAlpha=alpha;g.translate(cx,cy);
    g.rotate(red?0:-0.09);g.transform(1,0,-0.22,1,0,0);g.scale(pop,pop);
    Juice.drawBurstText(g,S.callTxt,S.callKind);

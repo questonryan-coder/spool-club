@@ -1790,7 +1790,7 @@ body.race-result #drag-call:empty{display:none!important}
 <script src="logo.js?v=9874"></script>
 <script src="cars.js?v=9994"></script>
 <script src="physics.js?v=9994"></script><script src="drivers.js?v=9989"></script><script src="wheels.js?v=9994"></script><script src="consequences.js?v=9864"></script><script src="story/drivers-data.js?v=9899"></script><script src="soul.js?v=9872"></script>
-<script src="tracksfx.js?v=9866"></script><script src="hazardfx.js?v=9857"></script><script src="juice.js?v=9992"></script>
+<script src="tracksfx.js?v=9866"></script><script src="hazardfx.js?v=9857"></script><script src="juice.js?v=9995"></script>
 <script src="arcade.js?v=9925"></script>
 <script>
 (function(){
@@ -3478,10 +3478,16 @@ body.race-result #drag-call:empty{display:none!important}
   while(guard++<16&&fs>11&&((d.clientHeight-20)>fs*2.3||d.scrollWidth>d.clientWidth+2)){ fs-=1.5; d.style.fontSize=fs+"px"; } }
  function popConfetti(w){ if(document.body.classList.contains("reduced-motion")) return; var cols=["#f5b841","#00f0ff","#ff1e8a","#ffffff"];
   for(var i=0;i<14;i++){ var c=document.createElement("div"); c.className="cfetti"; c.style.background=cols[i%4]; c.style.left=(28+Math.random()*44)+"%"; c.style.top="16%"; c.style.animationDelay=(Math.random()*0.18).toFixed(2)+"s"; w.appendChild(c); (function(n){ setTimeout(function(){ if(n.parentNode) n.parentNode.removeChild(n); },1600); })(c); } }
- function dragPop(txt,color,kind){ var w=el("drag-popwrap"); if(!w) return; var d=w.firstElementChild; if(!d){d=document.createElement("div");w.appendChild(d);} d.className=""; void d.offsetWidth;
+ function keepBurstClear(d){ /* v9995 READOUT FLOOR (refining Round 1, owner: finish bursts cover the ET scoreboard numbers): a verdict burst may never cover a readout — not the live lane plates, not the top-end scoreboards. The v9892/v9908 fixed-% anchors were tuned on one phone geometry; rig-measured at 1280x800 the boards stand ~46% of the scene tall and the 41% OUTRUN anchor sat ON the LANE 2 digits (burst y158-358 vs board bottom ~290), and at 412x915 portrait its top spikes grazed the boards' digit row. The floor is computed from the readouts' DRAWN geometry (window.__sbGeom / __plateGeom, canvas-logical units rescaled to CSS px by the scene's own scale) and it only ever moves a burst DOWN or shrinks it into the clear band below the readouts — a lane anchor that already clears is left exactly where the design put it. */
+  try{ var sg=window.__sbGeom, pg=window.__plateGeom; if(!sg&&!pg) return; var wrap=d.parentElement; if(!wrap) return; var scH=wrap.clientHeight; if(!scH) return; var k=sg?(scH/sg.H):(scH/pg.H); var floor=Math.max(sg?sg.bottom*k:0,pg?pg.bottom*k:0)+12; var bh=d.offsetHeight; if(!bh) return; if(d.offsetTop-bh/2>=floor) return; /* offsetTop is the visual centre: top positions the centre via translate(-50%,-50%) */
+   var band=scH-floor;
+   if(bh>band&&band>56){ var bw=d.offsetWidth, nw=Math.max(120,Math.floor(bw*band/bh)); d.style.setProperty("width",nw+"px","important"); d.style.setProperty("max-width",nw+"px","important"); bh=d.offsetHeight; }
+   d.style.setProperty("top",(floor+bh/2)+"px","important");
+  }catch(e){} }
+ function dragPop(txt,color,kind){ var w=el("drag-popwrap"); if(!w) return; var d=w.firstElementChild; if(!d){d=document.createElement("div");w.appendChild(d);} d.className=""; d.style.removeProperty("top"); d.style.removeProperty("width"); d.style.removeProperty("max-width"); void d.offsetWidth;
   if(!kind){ if(/PHOTO FINISH/.test(txt)||/^OUTRUN/.test(txt)) kind="burst-magenta"; else if(/WINNER/.test(txt)) kind="burst-gold"; }
   if(kind==="burst-gold"||kind==="burst-magenta"){ /* v9908: the verdict burst carries its lane — burst-you (player won) / burst-riv (rival won) anchor it to the WINNING car's lane band in the finish-hold CSS below; PHOTO FINISH stays centred. */
-   d.className="dragpop burst"+(kind==="burst-gold"?" burst-you":(/^OUTRUN/.test(txt)?" burst-riv":"")); d.removeAttribute("data-acc"); d.style.color=""; d.style.fontSize=""; d.innerHTML=burstSVG(txt,kind==="burst-gold"); fitBurst(d); if(kind==="burst-gold") popConfetti(w); return; }
+   d.className="dragpop burst"+(kind==="burst-gold"?" burst-you":(/^OUTRUN/.test(txt)?" burst-riv":"")); d.removeAttribute("data-acc"); d.style.color=""; d.style.fontSize=""; d.innerHTML=burstSVG(txt,kind==="burst-gold"); fitBurst(d); keepBurstClear(d); if(kind==="burst-gold") popConfetti(w); return; }
   var acc="gold"; if(color){ var c=String(color).toLowerCase(); if(c==="#ff5d5d"||c==="#ff9d5c") acc="magenta"; else if(c==="#37d67a"||c==="#7cc4ff"||c==="#5db1ff"||c==="#4dc3ff") acc="cyan"; }
   d.className="dragpop"+(kind==="staging"?" staging-pop":""); d.setAttribute("data-acc",acc); d.style.color=""; d.innerHTML=""; hypeWords(d,txt); fitPop(d);
  } /* v9840 one pop node reused; spans/svg rebuilt per pop (a few per race) */
@@ -5575,7 +5581,7 @@ body.race-result #drag-call:empty{display:none!important}
       }
      }
      g.fillStyle="rgba(255,210,63,.9)"; g.font="900 11px system-ui,sans-serif"; g.textAlign="left";
-     var _lb9867=_worldX(DIST+40); if(_lb9867>-90&&_lb9867<W) g.fillText("SHUTDOWN \u2192",_lb9867,_trackY+20);
+     var _lb9867=_worldX(DIST+40); if(_lb9867>-90&&_lb9867<W){ /* v9995 (refining Round 1): the label keeps its world anchor, but the FULL word must stay on-frame — the old guard admitted any x < W, so a label entering at W-30 printed "SHUTD\u2026" off the right edge (owner: SHUTDOWN clipped at the right edge). Clamp the draw x so the measured text width always fits; the arrow still points down-track. */ var _sw9867=g.measureText("SHUTDOWN \u2192").width, _lx9867=Math.min(_lb9867,W-_sw9867-6); if(_lx9867>-_sw9867) g.fillText("SHUTDOWN \u2192",_lx9867,_trackY+20); }
      [40,150,260,370,480].forEach(function(_stM){ var _scx2=_worldX(DIST+_stM); if(_scx2>-20&&_scx2<W+20) _drawCone(_scx2,_barY+2) /* v9992: the shutdown row takes the same wall-cap plane as the main row */; }); /* v9892: shutdown cones moved from _trackY+34 (read as standing in the far lane at the coasting cars) to the far-shoulder plane — the same plane as the main cone row: track edge only, never on the racing surface. v9895: that plane is now the wall seam _trackY+1 (the +10 offset still read on-track in the owner's mid-race shots) */
     } /* v9867 shutdown area */
     if(_finX>-40&&_finX<W+40){for(var _fc=0;_fc<2;_fc++)for(var _fr=0;_fr<10;_fr++){g.fillStyle=(_fc+_fr)%2?"#e8ecf1":"#14161c";g.fillRect(_finX+_fc*8,_trackY+_fr*(H-_trackY)/10,8,(H-_trackY)/10);}
@@ -5601,6 +5607,7 @@ body.race-result #drag-call:empty{display:none!important}
        law). Unchanged frames stay silent. */
     if((_lb2.you&&_lb2.you.et!==_pbYou)||(_lb2.riv&&_lb2.riv.et!==_pbRiv)){ try{ if(window.__spoolSfx) window.__spoolSfx.boardClick(); }catch(e){} }
     var _sbW=3.7*_ppmF, _sbH=2.4*_ppmF, _sbBase=_trackY-1.0*_ppmF;
+    window.__sbGeom={top:_sbBase-_sbH,bottom:_sbBase,H:H}; /* v9995 (refining Round 1): the boards' drawn geometry, published every frame so dragPop's verdict-burst readout floor reads the boards as drawn — never a fixed-% guess */
     function _scoreBoard(_bx,_res,_lab,_col){ if(_bx+_sbW<-40||_bx>W+40) return;
      g.fillStyle="#39424f"; g.fillRect(_bx+_sbW*0.16,_sbBase,3,_trackY-_sbBase); g.fillRect(_bx+_sbW*0.84-3,_sbBase,3,_trackY-_sbBase);
      g.fillStyle="#05070c"; g.fillRect(_bx-2,_sbBase-_sbH-2,_sbW+4,_sbH+4);
@@ -5635,6 +5642,7 @@ body.race-result #drag-call:empty{display:none!important}
        pair is elsewhere in the world the shift is zero and each
        board keeps its own off-frame guard. */
     var _sbGap=Math.max(8,0.3*_ppmF), _sbPairW=2*_sbW+_sbGap;
+    window.__sbOn=(_sb1<W&&_sb1+_sbPairW>0); /* v9995 (refining Round 1): are the boards actually on-frame this frame? juice's burst keep-clear keys off this — a burst may only be floored when the boards can be covered */
     if(_sb1<W&&_sb1+_sbPairW>0&&_sbPairW<=W-8){
      if(_sb1<4)_sb1=4;
      if(_sb1+_sbPairW>W-4)_sb1=W-4-_sbPairW;
@@ -6034,7 +6042,7 @@ body.race-result #drag-call:empty{display:none!important}
        sfx.js kills the voice itself when the calls stop (scene left). */
     try{ if(window.__spoolSfx) window.__spoolSfx.humSet(_beamA); }catch(e){}
     if(!REDUCED){ var _fxcD=_fxClipOn(); _purge89(pick,(P&&P.sig)||_stageSigYou,_youGeom,_youBase); _purge89(rival,(R&&R.sig)||_stageSigRiv,_rivGeom,_rivBase); _fxClipOff(_fxcD); } /* v9889: purge vapour at each cowl while its bottle state is purging */ /* v9943: purge vapour clipped out of the dash rect */
-    if(window.SpoolJuice)SpoolJuice.draw(g,W,H,tsec,!!nitroKick,_lowFx,(typeof _youPos!=="undefined"&&_youPos)?(pick.awd?[{x:_youPos.cx-_youPos.w*.32,y:_youBase-_youPos.h*.16},{x:_youPos.cx+_youPos.w*.32,y:_youBase-_youPos.h*.16}]:[{x:_youPos.cx-_youPos.w*.32,y:_youBase-_youPos.h*.16}]):null,{px:px,rx:rx,mph:mph,phase:phase,racing:racingNow,dist:DIST,rival:rival&&rival.name,youBase:_youBase,burnHeat:burnHeat,nosFlow:(P&&P.launched)?_fxNosFlow(P,true,simT-(P.react||0)):0,fxSmoke:(window.__fxYou&&window.__fxYou.smoke)||0,boardsBottom:(typeof _sbBase==="number"&&isFinite(_sbBase))?_sbBase:0}); /* v9021 stage2 env + v8997 speed lines/vignette pulse/hit flash, under plates */ /* v9857: env gains burnHeat/nosFlow/fxSmoke so the ambience layer reads causes too */ /* v9892: env gains boardsBottom (the top-end scoreboards' lower edge) so the finish burst can be kept clear of the boards */
+    if(window.SpoolJuice)SpoolJuice.draw(g,W,H,tsec,!!nitroKick,_lowFx,(typeof _youPos!=="undefined"&&_youPos)?(pick.awd?[{x:_youPos.cx-_youPos.w*.32,y:_youBase-_youPos.h*.16},{x:_youPos.cx+_youPos.w*.32,y:_youBase-_youPos.h*.16}]:[{x:_youPos.cx-_youPos.w*.32,y:_youBase-_youPos.h*.16}]):null,{px:px,rx:rx,mph:mph,phase:phase,racing:racingNow,dist:DIST,rival:rival&&rival.name,youBase:_youBase,burnHeat:burnHeat,nosFlow:(P&&P.launched)?_fxNosFlow(P,true,simT-(P.react||0)):0,fxSmoke:(window.__fxYou&&window.__fxYou.smoke)||0,boardsBottom:(window.__sbOn===false?0:((typeof _sbBase==="number"&&isFinite(_sbBase))?_sbBase:0))}); /* v9021 stage2 env + v8997 speed lines/vignette pulse/hit flash, under plates */ /* v9857: env gains burnHeat/nosFlow/fxSmoke so the ambience layer reads causes too */ /* v9892: env gains boardsBottom (the top-end scoreboards' lower edge) so the finish burst can be kept clear of the boards */ /* v9995: boardsBottom is 0 whenever the boards are off-frame (__sbOn), so the keep-clear arms exactly when a burst could cover a digit — and stale geometry from a previous race can never floor an early-race burst */
     // gap label
     /* v4461 canvas gap pill deleted: dash carries gap, nothing blocks far lane */
     // angular plates + center logo (both O turbos)
@@ -6063,6 +6071,7 @@ body.race-result #drag-call:empty{display:none!important}
     function _plateMPH(_rc,_live){return(_rc&&_rc.doneET>0&&_rc.spM&&_rc.spM[_fin]!==undefined)?_rc.spM[_fin]:_live;}
     _plate(10,false,"LANE 1",pick,_plateET(P),_plateMPH(P,mph),"#f5c542","#c9971f",px/DIST);
     _plate(W-_pw-10,true,"LANE 2",rival,_plateET(R),_plateMPH(R,(R?R.v*2.23694:0)),"#ff7a3c","#c33d12",rx/DIST);
+    window.__plateGeom={bottom:6+_ph,H:H}; /* v9995 (refining Round 1): the live lane plates' drawn lower edge, for dragPop's verdict-burst readout floor (same law as __sbGeom) */
     if(false) /* v4053 center logo deleted in race: marquee+panel carry brand, plates own top */{g.save();g.textAlign="center";/* v3421 no shadowBlur in race draw */ /* v3421 center logo yields to bracket banner */
      if(window.SpoolLogo)SpoolLogo.draw(g,W/2,40,Math.min(44,W*.046),{slashes:true});g.shadowBlur=0;g.font="800 8px system-ui,sans-serif";g.fillStyle="#c8d4e6";g.fillText("A R C A D E   D R A G   R A C I N G",W/2,56);g.restore();g.textAlign="left";}
     if(reactMs>=0&&!racingNow){g.save();g.globalAlpha=1; /* v5637 reaction hard-off during pass, never covers tree/cars/lanes */g.font="italic 900 5.5px system-ui,sans-serif";var _rt="REACTION "+(reactMs/1000).toFixed(3).replace(/^0/,""),_rw=g.measureText(_rt).width+12,_ry=6+_ph+13; /* v3469 reaction under lane plate, clear of 1/8 marker/progress */g.fillStyle="rgba(5,8,14,.45)";g.beginPath();g.rect(10,_ry-8,_rw,11); /* v4485 reaction translucent edge */g.fill();g.strokeStyle="#37c8ff";g.lineWidth=1.6;g.stroke();g.fillStyle="#eef3fb";g.fillText(_rt,16,_ry);g.restore();} /* v227 reaction pill clear */
@@ -6548,6 +6557,7 @@ body.race-result #drag-call:empty{display:none!important}
     function _plateMPH(_rc,_live){ return (_rc&&_rc.doneET>0&&_rc.spM&&_rc.spM[_fin]!==undefined)?_rc.spM[_fin]:_live; }
     _plate(10,false,"LANE 1",pick,_plateET(P),_plateMPH(P,mph),"#f5c542","#c9971f",px/DIST);
     _plate(W-_pw-10,true,"LANE 2",rival,_plateET(R),_plateMPH(R,(R?R.v*2.23694:0)),"#ff7a3c","#c33d12",rx/DIST);
+    window.__plateGeom={bottom:6+_ph,H:H}; /* v9995 (refining Round 1): plate lower edge for the readout floor, this draw path too */
     if(false){ /* v4053 center logo deleted in race */ g.save(); g.textAlign="center"; /* v212 center logo never on short result strip */
      /* v3421 no shadowBlur in race draw */
      if(window.SpoolLogo)SpoolLogo.draw(g,W/2,40,Math.min(44,W*0.046),{slashes:true}); /* v231 concept center logo */
