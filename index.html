@@ -1080,7 +1080,8 @@ body.race-fs.race-result #drag-msg .timeslip,body.race-fs.race-done #drag-msg .t
 body.race-fs.race-result #drag-msg .timeslip table,body.race-fs.race-done #drag-msg .timeslip table{font-size:11px!important}
 body.race-fs.race-result #drag-msg .timeslip td,body.race-fs.race-done #drag-msg .timeslip td{padding:.6px 0!important}
 body.race-fs.race-result #drag-msg .timeslip div,body.race-fs.race-done #drag-msg .timeslip div{font-size:10.5px!important;margin-top:2px!important;padding-top:2px!important;line-height:1.25!important}
-body.race-fs.race-result #drag-msg button,body.race-fs.race-done #drag-msg button{min-height:40px!important;font-size:12.5px!important;flex:1 1 20%!important}
+body.race-fs.race-result #drag-msg button,body.race-fs.race-done #drag-msg button{min-height:40px!important;font-size:12.5px!important;flex:1 1 40%!important} /* CLOSURE PASS T1: was flex 1 1 20% — four-across at phone width squeezed each deck button to ~82px and labels wrapped mid-word ("CHAN GE CAR", "Share timesl ip"). The row returns to the builder's own 2-per-row basis (index finish() rb2 inline flex 1 1 40%) and the no-break rule below keeps every label on one line at phone and desktop. */
+body.race-result #drag-msg button,body.race-done #drag-msg button{white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important} /* CLOSURE PASS T1: deck labels never wrap mid-word */
 /* v4053 definitive: no zoom, panel inside viewport, slip sized by dvh, extras yield in fullscreen */
 body.race-fs.race-result #drag-body>#drag-msg,body.race-fs.race-done #drag-body>#drag-msg{zoom:1!important;width:min(560px,94dvw)!important;max-width:94dvw!important;box-sizing:border-box!important;overflow:hidden!important}
 body.race-fs.race-result #drag-msg .timeslip table,body.race-fs.race-done #drag-msg .timeslip table{font-size:min(11px,2dvh)!important;line-height:1.15!important}
@@ -1424,6 +1425,7 @@ body.race-live #drag-dash,body.race-fs #drag-body>#drag-dash{clip-path:polygon(1
    The v4677 .72 ghost cap is retired below — it flattened the fades. */
 .dragpop{animation:dragpop 1.25s cubic-bezier(.2,1.4,.4,1) forwards}
 body.race-finish-hold #drag-scene{z-index:50!important} /* hold: strip+burst paint over the result sheet (msg z-10) until the hold ends */
+body.race-finish-hold #drag-msg{visibility:hidden!important} /* CLOSURE PASS T4b: during the 1.75s hold the sheet is painted UNDER the scene (z-50 law above), but its lower slice still peeked out below the scene box as a ~14px paper strip sliced mid-glyph (the slip's SHIFTS / SPEED-TRACE row — the "garbled ticker" in the finish frame). The sheet is meant to be fully covered during the hold, so it is hidden outright; it paints whole the moment the hold ends and race-result lands. */
 .dragpop{--acc:#f5b841;background:#0b0e17!important;border:5px solid var(--acc)!important;border-radius:18px!important;box-shadow:6px 6px 0 #00f0ff!important;color:#fff!important;padding:10px 18px!important;font-family:"Arial Black",system-ui,sans-serif!important;font-weight:900!important;font-style:italic!important;letter-spacing:.02em!important;line-height:1.1!important;text-shadow:none!important;box-sizing:border-box}
 .dragpop[data-acc="cyan"]{--acc:#00f0ff;box-shadow:6px 6px 0 #f5b841!important}
 .dragpop[data-acc="magenta"]{--acc:#ff1e8a}
@@ -1792,7 +1794,7 @@ body.race-result #drag-call:empty{display:none!important}
 <script src="cars.js?v=9999"></script>
 <script src="physics.js?v=9994"></script><script src="drivers.js?v=10000"></script><script src="wheels.js?v=9994"></script><script src="consequences.js?v=9864"></script><script src="story/drivers-data.js?v=9899"></script><script src="soul.js?v=9872"></script>
 <script src="tracksfx.js?v=9866"></script><script src="hazardfx.js?v=9857"></script><script src="juice.js?v=9995"></script>
-<script src="arcade.js?v=9925"></script>
+<script src="arcade.js?v=10004"></script>
 <script>
 (function(){
  "use strict";
@@ -3659,6 +3661,13 @@ body.race-result #drag-call:empty{display:none!important}
    if(cur)lines.push(cur);
    var bw=0; lines.forEach(function(L){ bw=Math.max(bw,g.measureText(L).width); }); bw+=16;
    var bh=lines.length*13.5+9, bx=x-bw, by=y-bh;
+   /* CLOSURE PASS T4a: a bubble belongs to its speaker — if the anchor
+      point itself is off-frame (K left at her post while the camera is
+      at the top end), the v9944 clamp below dragged a speakerless
+      bubble into the left frame edge, where the WINNER burst then
+      covered its text ("TEXTBO…" in the finish frame). Off-frame
+      anchor = no bubble; on-frame anchors keep the clamp exactly. */
+   if(x<0||(W&&x>W)) return;
    /* v9944 PLATE CLAMP (z-order campaign Round 6): the bubble grows up
       and left from the speaker's head; in a short (landscape) stage her
       head is high, so the bubble rode up over the LANE 2 plate (rig
@@ -8488,7 +8497,7 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="attract.js?v=9939"></script>
 <script src="polish.js?v=10001"></script>
 <script src="racefs.js?v=9978"></script>
-<script src="xbox.js?v=9909"></script>
+<script src="xbox.js?v=10004"></script>
 <script src="music.js?v=9867"></script>
 <script src="sfx.js?v=9939"></script>
 <script src="device.js?v=9894"></script>
@@ -8505,9 +8514,9 @@ if("requestIdleCallback" in window)requestIdleCallback(load,{timeout:2500});else
 </script>
 <div id="showroom360"></div><!-- v9903: showroom host at top level — its own fixed overlay surface (showroom.js styles + wires it); no longer inside the garage section/pager -->
 <script src="showroom-boxes.js?v=9994"></script>
-<script src="showroom.js?v=10000"></script>
+<script src="showroom.js?v=10004"></script>
 <script src="liveries.js?v=9949"></script>
-<script src="qr.js?v=6261"></script><script src="phonejoin.js?v=9911"></script><script src="nav.js?v=9925"></script><script src="share.js?v=9981"></script>
+<script src="qr.js?v=6261"></script><script src="phonejoin.js?v=9911"></script><script src="nav.js?v=10004"></script><script src="share.js?v=9981"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */
 (function(){
 "use strict";
