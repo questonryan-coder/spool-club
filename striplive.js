@@ -923,6 +923,13 @@ function engTrbParamsS(car,arch){
   out.turbo=true; out.cls=k; out.bov=bov;
   out.bovDur={"RECIRC":215,"ATMOS":170,"FLUTTER":325}[bov];
   out.pop=deep?"DEEP":(rotary?"ROTARY":"STD");
+  if(id==="overboost"){ /* v9995 r8 mirror: Overboost's own recipe — same
+     overrides, same derivations as index.html's engTrbParams (sill
+     side-pipes -> exh open; 319 hp/L -> race_chop lope; twin per-bank
+     turbos -> tau 0.34 + the lagged twin whine pair; boost demand ->
+     wtop 4300; paired wastegate dumps -> the driven wg layer) */
+    out.exh="open"; out.lope=0.8; out.tau=0.34; out.wtop=4300;
+    out.twin=true; out.wg=true; out.boost2=0; out.wgS=0; }
   return out;
 }
 function trbBurstS(e2,peak,dur,f0,f1,att,delay,vol){
@@ -962,6 +969,8 @@ function engTrbTickS(r,p,ldIn){
    var gate=Math.max(0,Math.min(1,(rpm-T.thr)/Math.max(1,5200-T.thr)));
    var tgt=ldIn*gate;
    T.boost+=(tgt-T.boost)*(dt/Math.max(0.05,T.tau)); T.boost=Math.max(0,Math.min(1,T.boost));
+   if(T.twin){ T.boost2+=(tgt-T.boost2)*(dt/Math.max(0.05,T.tau*1.18)); T.boost2=Math.max(0,Math.min(1,T.boost2)); }
+   if(T.wg){ var wgTgtS=(T.boost>0.85&&ldIn>0.9)?(T.boost-0.85)/0.15:0; T.wgS+=(wgTgtS-T.wgS)*(dt/0.09); T.wgS=Math.max(0,Math.min(1,T.wgS)); }
    if(T.boost>0.30&&dLd<-2.4&&ldIn<0.30&&t>T.bovArmT){
     var b=T.boost, dur=T.bovDur/1000;
     if(T.bov==="RECIRC") trbBurstS(e2,0.11*b,dur,1250,680,0.015,0,vol);
@@ -985,14 +994,20 @@ function engTrbTickS(r,p,ldIn){
    if(A.fmt){ /* osc3 driven from boost in the FMT branch below */ }
    else if(e2.tw1){ e2.tw1.frequency.setTargetAtTime(wf,t,0.03);
     if(e2.tw2) e2.tw2.frequency.setTargetAtTime(wf*1.5,t,0.03);
-    if(e2.twg) e2.twg.gain.setTargetAtTime(0.055*Math.pow(T.boost,1.6)*duck*vol,t,0.04); }
+    if(e2.twg) e2.twg.gain.setTargetAtTime((T.twin?0.040:0.055)*Math.pow(T.boost,1.6)*duck*vol,t,0.04); }
    if(e2.tng) e2.tng.gain.setTargetAtTime(0.05*T.boost*Math.max(0.15,ldIn)*duck*vol,t,0.05);
    if(e2.tnf) e2.tnf.frequency.setTargetAtTime(700+1800*T.boost,t,0.06);
+   if(T.twin&&e2.tw3){ var wf2S=T.wbase+(T.wtop-T.wbase)*Math.pow(T.boost2,1.25);
+    e2.tw3.frequency.setTargetAtTime(wf2S*1.007,t,0.03);
+    if(e2.tw4) e2.tw4.frequency.setTargetAtTime(wf2S*1.5*1.007,t,0.03);
+    if(e2.twg2) e2.twg2.gain.setTargetAtTime(0.020*Math.pow(T.boost2,1.6)*duck*vol,t,0.04); }
+   if(T.wg&&e2.wgg) { e2.wgg.gain.setTargetAtTime(0.038*T.wgS*duck*vol,t,0.03);
+    if(e2.wgf) e2.wgf.frequency.setTargetAtTime(1800+2400*T.wgS,t,0.03); }
   }
   if(e2.crkSrc&&e2.crkG){
    var idleR=A.deep?700:900;
    var lopeW=Math.max(0,Math.min(1,1-(rpm-idleR)/Math.max(1,T.fade-idleR)));
-   var rate=(8/Math.max(8,fire))/e2.crkSrc._dur;
+   var rate=e2.crkSrc._dur*Math.max(8,fire)/8; /* v9995 r8: the Dec 26 v9981 AUDIO FIX (crank rate inverted) reached index.html only — this mirror still ran the inverted form, so cross-plane voices in the venue slowed as revs rose. Now identical to index: one pattern loop spans exactly 8 firings at every speed. */
    rate*=1+0.05*T.lope*lopeW*(trbHashS(Math.floor(t*2.7)*3+1)-0.5)*2;
    e2.crkSrc.playbackRate.setTargetAtTime(rate,t,0.03);
    T.ph=(T.ph||0)+fire*dt;
@@ -1002,6 +1017,7 @@ function engTrbTickS(r,p,ldIn){
 function engStartFor(r){
   if(!r||r.eng||!AU.live||!AU.ctx) return;
   var c=AU.ctx;
+  if(!AU.bus){ try{ AU.bus=c.createDynamicsCompressor(); AU.bus.threshold.value=-9; AU.bus.knee.value=18; AU.bus.ratio.value=12; AU.bus.attack.value=0.002; AU.bus.release.value=0.18; AU.bus.connect(c.destination); }catch(_){ AU.bus=null; } } /* v9995 r8: the Dec 26 v9981 engine-bus compressor reached index.html only — venue voices summed straight to the destination with no peak protection. Same constants as index's engBus; every voice route below lands on it. */
   try{
     var arch=engArchFor(r.car);
     var o1=c.createOscillator(); o1.type=(arch.ev||arch.air)?"sine":"sawtooth";
@@ -1018,18 +1034,18 @@ function engStartFor(r){
       flt.connect(form); form.connect(sh); sh.connect(hp); var exhS=c.createBiquadFilter(); exhS.type="lowpass"; exhS.frequency.value=4500; exhS.Q.value=0.4; hp.connect(exhS); exhS.connect(g); hp=exhS; }
     else { flt.connect(sh); sh.connect(g); }
     var pan=(typeof c.createStereoPanner==="function")?c.createStereoPanner():null;
-    if(pan){ g.connect(pan); pan.connect(c.destination); } else g.connect(c.destination);
+    if(pan){ g.connect(pan); pan.connect(AU.bus||c.destination); } else g.connect(AU.bus||c.destination);
     var nb=c.createBuffer(1,c.sampleRate,c.sampleRate), nd=nb.getChannelData(0);
     for(var i=0;i<nd.length;i++) nd[i]=Math.random()*2-1;
     var ns=c.createBufferSource(); ns.buffer=nb; ns.loop=true;
     var nf=c.createBiquadFilter(); nf.type="bandpass"; nf.frequency.value=600; nf.Q.value=0.8;
     var ng=c.createGain(); ng.gain.value=0;
-    ns.connect(nf); nf.connect(ng); if(pan){ ng.connect(pan); } else ng.connect(c.destination);
+    ns.connect(nf); nf.connect(ng); if(pan){ ng.connect(pan); } else ng.connect(AU.bus||c.destination);
     o1.start(); o2.start(); o3.start(); ns.start();
 
     /* v9939 layers for this racer (params from the car's own spec) */
     var trbP=null; try{ trbP=engTrbParamsS(r.car,arch); }catch(_){}
-    var tw1=null,tw2=null,twg=null,twlp=null,tns=null,tnf=null,tng=null,crkS=null,crkGS=null;
+    var tw1=null,tw2=null,twg=null,twlp=null,tns=null,tnf=null,tng=null,crkS=null,crkGS=null,tw3=null,tw4=null,twg2=null,twlp2=null,wgs=null,wgf=null,wgg=null;
     if(trbP){
       if(arch.fmt){ /* the exhaust LP rides the hp slot (chain edit above) */
         try{ if(hp) hp.frequency.value=(trbP.exh==="muffled")?2500:((trbP.exh==="open")?7000:4500); }catch(_){}
@@ -1038,13 +1054,23 @@ function engStartFor(r){
         tns=c.createBufferSource(); tns.buffer=nb; tns.loop=true;
         tnf=c.createBiquadFilter(); tnf.type="bandpass"; tnf.frequency.value=900; tnf.Q.value=0.7;
         tng=c.createGain(); tng.gain.value=0;
-        tns.connect(tnf); tnf.connect(tng); if(pan){ tng.connect(pan); } else tng.connect(c.destination); tns.start();
+        tns.connect(tnf); tnf.connect(tng); if(pan){ tng.connect(pan); } else tng.connect(AU.bus||c.destination); tns.start();
         if(!arch.fmt){ tw1=c.createOscillator(); tw1.type="sine"; tw1.frequency.value=trbP.wbase;
           tw2=c.createOscillator(); tw2.type="sine"; tw2.frequency.value=trbP.wbase*1.5;
           twg=c.createGain(); twg.gain.value=0;
           twlp=c.createBiquadFilter(); twlp.type="lowpass"; twlp.frequency.value=6500; twlp.Q.value=0.5;
-          tw1.connect(twg); tw2.connect(twg); twg.connect(twlp); if(pan){ twlp.connect(pan); } else twlp.connect(c.destination);
+          tw1.connect(twg); tw2.connect(twg); twg.connect(twlp); if(pan){ twlp.connect(pan); } else twlp.connect(AU.bus||c.destination);
           tw1.start(); tw2.start(); }
+        if(trbP.twin){ tw3=c.createOscillator(); tw3.type="sine"; tw3.frequency.value=trbP.wbase*1.007;
+          tw4=c.createOscillator(); tw4.type="sine"; tw4.frequency.value=trbP.wbase*1.5*1.007;
+          twg2=c.createGain(); twg2.gain.value=0;
+          twlp2=c.createBiquadFilter(); twlp2.type="lowpass"; twlp2.frequency.value=6500; twlp2.Q.value=0.5;
+          tw3.connect(twg2); tw4.connect(twg2); twg2.connect(twlp2); if(pan){ twlp2.connect(pan); } else twlp2.connect(AU.bus||c.destination);
+          tw3.start(); tw4.start(); }
+        if(trbP.wg){ wgs=c.createBufferSource(); wgs.buffer=nb; wgs.loop=true;
+          wgf=c.createBiquadFilter(); wgf.type="bandpass"; wgf.frequency.value=1800; wgf.Q.value=1.1;
+          wgg=c.createGain(); wgg.gain.value=0;
+          wgs.connect(wgf); wgf.connect(wgg); if(pan){ wgg.connect(pan); } else wgg.connect(AU.bus||c.destination); wgs.start(); }
       }
       if(trbP.crank==="cross_plane"||trbP.lope>=0.45){
         var patS=(trbP.crank==="cross_plane")?TRB_PAT_S:null;
@@ -1056,7 +1082,7 @@ function engStartFor(r){
         crkS.connect(crkGS); crkGS.connect(g.gain); crkS.start();
       }
     }
-    r.eng={o1:o1,o2:o2,o3:o3,flt:flt,gain:g,pan:pan,noise:ns,nflt:nf,ngain:ng,arch:arch,form:form,hp:hp,g3:g3,ph:0,jcy:-1,jdet:0,jamp:1,tlast:-1,loadS:0.75,trb:trbP,tw1:tw1,tw2:tw2,twg:twg,twlp:twlp,tns:tns,tnf:tnf,tng:tng,crkSrc:crkS,crkG:crkGS}; /* v9936: FMT nodes + jitter/load state ride the voice; v9939: trb layers ride too */
+    r.eng={o1:o1,o2:o2,o3:o3,flt:flt,gain:g,pan:pan,noise:ns,nflt:nf,ngain:ng,arch:arch,form:form,hp:hp,g3:g3,ph:0,jcy:-1,jdet:0,jamp:1,tlast:-1,loadS:0.75,trb:trbP,tw1:tw1,tw2:tw2,twg:twg,twlp:twlp,tns:tns,tnf:tnf,tng:tng,crkSrc:crkS,crkG:crkGS,tw3:tw3,tw4:tw4,twg2:twg2,twlp2:twlp2,wgs:wgs,wgf:wgf,wgg:wgg}; /* v9936: FMT nodes + jitter/load state ride the voice; v9939: trb layers ride too */
   }catch(e){ r.eng=null; }
 }
 function engStopFor(r,hard){
@@ -1066,7 +1092,9 @@ function engStopFor(r,hard){
     if(e.twg) try{ e.twg.gain.setTargetAtTime(0.0001,t,0.05); }catch(_){}
     if(e.tng) try{ e.tng.gain.setTargetAtTime(0.0001,t,0.05); }catch(_){}
     if(e.crkG) try{ e.crkG.gain.setTargetAtTime(0.0001,t,0.05); }catch(_){}
-    setTimeout(function(){ try{e.o1.stop();}catch(_){} try{e.o2.stop();}catch(_){} try{e.o3.stop();}catch(_){} try{e.noise.stop();}catch(_){} try{if(e.tw1)e.tw1.stop();}catch(_){} try{if(e.tw2)e.tw2.stop();}catch(_){} try{if(e.tns)e.tns.stop();}catch(_){} try{if(e.crkSrc)e.crkSrc.stop();}catch(_){} },hard?120:450);
+    if(e.twg2) try{ e.twg2.gain.setTargetAtTime(0.0001,t,0.05); }catch(_){}
+    if(e.wgg) try{ e.wgg.gain.setTargetAtTime(0.0001,t,0.05); }catch(_){}
+    setTimeout(function(){ try{e.o1.stop();}catch(_){} try{e.o2.stop();}catch(_){} try{e.o3.stop();}catch(_){} try{e.noise.stop();}catch(_){} try{if(e.tw1)e.tw1.stop();}catch(_){} try{if(e.tw2)e.tw2.stop();}catch(_){} try{if(e.tns)e.tns.stop();}catch(_){} try{if(e.crkSrc)e.crkSrc.stop();}catch(_){} try{if(e.tw3)e.tw3.stop();}catch(_){} try{if(e.tw4)e.tw4.stop();}catch(_){} try{if(e.wgs)e.wgs.stop();}catch(_){} },hard?120:450);
   }catch(_){}
 }
 function engFollow(r){
@@ -1120,7 +1148,7 @@ function engFollow(r){
        e.nflt.frequency.setTargetAtTime(500+pp*18,t,0.06);
        e.ngain.gain.setTargetAtTime((0.014+p*0.08)*(0.7+0.5*_ldS)*laneG*stateG,t,0.06);
        var lvlS=(0.13+p*0.16)*e.jamp*laneG*stateG;
-       if(pp>=96) lvlS*=((Math.sin(t*2*Math.PI*14)>0)?1:0.22);
+       if(pp>=96){ var _lbSl=0.5+0.5*Math.sin(t*2*Math.PI*(12.5+2.5*trbHashS(Math.floor(t*4)*7+1))); lvlS*=(1-0.45*_lbSl*_lbSl); } /* v9995 r8: Dec 26 v9981 limiter fix (14 Hz square gate -> hash-wobbled raised-cosine bounce) reached index.html only; this mirror still chopped. Now identical law. */
        e.gain.gain.setTargetAtTime(lvlS,t,0.02);
       } else {
       e.o1.frequency.setTargetAtTime(base,t,0.03);
@@ -1130,7 +1158,7 @@ function engFollow(r){
       e.nflt.frequency.setTargetAtTime(500+p*2600,t,0.06);
       e.ngain.gain.setTargetAtTime((0.014+p*0.08)*laneG*stateG,t,0.06);
       var lvl=(0.13+p*0.16)*laneG*stateG;
-      if(p>=0.96) lvl*=((Math.sin(t*2*Math.PI*14)>0)?1:0.22);   /* limiter bounce, engSet's own */
+      if(p>=0.96){ var _lbS2=0.5+0.5*Math.sin(t*2*Math.PI*(12.5+2.5*trbHashS(Math.floor(t*4)*7+1))); lvl*=(1-0.45*_lbS2*_lbS2); } /* v9995 r8: limiter bounce — same v9981 raised-cosine law as index (was the 14 Hz square gate) */
       e.gain.gain.setTargetAtTime(lvl,t,0.02);
       }
     }

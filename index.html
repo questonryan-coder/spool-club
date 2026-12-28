@@ -2624,6 +2624,7 @@ body.race-result #drag-call:empty{display:none!important}
     the same gate (one system, not two). ===== */
  var ENG_TRB=null, ENG_TRB_PAT=[0.85,1.15,0.70,1.30];
  var trbW1=null, trbW2=null, trbWG=null, trbWLP=null, trbNS=null, trbNF=null, trbNG=null;
+ var trbW3=null, trbW4=null, trbWG2=null, trbWLP2=null, wgNS=null, wgNF=null, wgNG=null; /* v9995 r8: Overboost twin-whine pair + wastegate tap (allocated only when ENG_TRB.twin / .wg) */
  var crkSrc=null, crkG=null, gearO=null, gearG=null, engExh=null;
  var TRB_EXOTIC8=["f40","f488","f8","m720","overboost","sf90","p1","jesko","venomf5","saleens7tt","vector","callaway","gto288"];
  function engTrbParams(pick){
@@ -2680,6 +2681,29 @@ body.race-result #drag-call:empty{display:none!important}
   out.turbo=true; out.cls=k; out.bov=bov;
   out.bovDur={"RECIRC":215,"ATMOS":170,"FLUTTER":325}[bov];
   out.pop=deep?"DEEP":(rotary?"ROTARY":"STD");
+  if(id==="overboost"){ /* v9995 ROUND 8 — OVERBOOST'S OWN RECIPE (SPARK bench).
+     Every override derives from her authored record (manifest design data:
+     3.8L twin-turbo V8, 1,214 hp, sill side-pipes, paired wastegate dumps),
+     never from taste:
+     - exh "open": the generic ladder reads only the engine string and
+       missed the sill side-pipes her design data and in-game caption carry.
+     - lope 0.8 (the ladder's own race_chop value): 1,214 hp from 3.8L is
+       319 hp/L, the fleet's highest specific output — not a street cam.
+     - tau 0.34 (MID formula gives 0.40): two turbos, one per bank, each
+       fed by 1.9L — a smaller rotating assembly per turbo than the class's
+       single-turbo read; floored above the per-bank QUICK read (0.22)
+       because the charge path is one shared system.
+     - wtop 4300 (the BIG class ceiling): whine ceiling follows boost
+       demand, and her specific output exceeds every BIG-class car.
+     - twin: a second whine pair on a lagged boost integrator (tau x1.18)
+       detuned x1.007 — two mirror turbos spooling, not one voice louder.
+     - wg: the paired wastegate dumps as a driven layer — opens only at
+       sustained high boost + high load (see engTrbTick), never a loop.
+     Untouched on purpose: thr 3400 (displacement unchanged), bov ATMOS
+     170 ms (MID rule; no authored fact overrides it), crank flat_plane
+     (archetype truth), pop STD (she carries no deep/monster flag). */
+    out.exh="open"; out.lope=0.8; out.tau=0.34; out.wtop=4300;
+    out.twin=true; out.wg=true; out.boost2=0; out.wgS=0; }
   return out;
  }
  function trbHash(n){ var h=Math.sin(n*127.1)*43758.5453; return h-Math.floor(h); }
@@ -2730,6 +2754,8 @@ body.race-result #drag-call:empty{display:none!important}
    var gate=Math.max(0,Math.min(1,(rpm-T.thr)/Math.max(1,5200-T.thr)));
    var tgt=ldIn*gate;
    T.boost+=(tgt-T.boost)*(dt/Math.max(0.05,T.tau)); T.boost=Math.max(0,Math.min(1,T.boost));
+   if(T.twin){ T.boost2+=(tgt-T.boost2)*(dt/Math.max(0.05,T.tau*1.18)); T.boost2=Math.max(0,Math.min(1,T.boost2)); } /* the far-bank turbo spools a fraction later — a second derived state, not an echo */
+   if(T.wg){ var wgTgt=(T.boost>0.85&&ldIn>0.9)?(T.boost-0.85)/0.15:0; T.wgS+=(wgTgt-T.wgS)*(dt/0.09); T.wgS=Math.max(0,Math.min(1,T.wgS)); } /* wastegates crack only under sustained full load; the 90 ms time constant is the valve, not a loop */
    /* BOV: high boost + sharp lift */
    if(T.boost>0.30&&dLd<-2.4&&ldIn<0.30&&t>T.bovArmT){ engTrbBov(); T.bovArmT=t+0.35; }
    /* decel burble: lifted throttle, revs still up, boost bleeding off —
@@ -2750,9 +2776,15 @@ body.race-result #drag-call:empty{display:none!important}
     if(engG3) engG3.gain.setTargetAtTime(0.01+0.11*Math.pow(T.boost,1.6)*duck,t,0.05); }
    else if(trbW1){ trbW1.frequency.setTargetAtTime(wf,t,0.03);
     if(trbW2) trbW2.frequency.setTargetAtTime(wf*1.5,t,0.03);
-    if(trbWG) trbWG.gain.setTargetAtTime(0.055*Math.pow(T.boost,1.6)*duck,t,0.04); }
+    if(trbWG) trbWG.gain.setTargetAtTime((T.twin?0.040:0.055)*Math.pow(T.boost,1.6)*duck,t,0.04); } /* twin cars split the whine budget across two pairs (0.040 + 0.022) — proportion, not volume */
    if(trbNG) trbNG.gain.setTargetAtTime(0.05*T.boost*Math.max(0.15,ldIn)*duck,t,0.05);
    if(trbNF) trbNF.frequency.setTargetAtTime(700+1800*T.boost,t,0.06);
+   if(T.twin&&trbW3){ var wf2=T.wbase+(T.wtop-T.wbase)*Math.pow(T.boost2,1.25);
+    trbW3.frequency.setTargetAtTime(wf2*1.007,t,0.03);
+    if(trbW4) trbW4.frequency.setTargetAtTime(wf2*1.5*1.007,t,0.03);
+    if(trbWG2) trbWG2.gain.setTargetAtTime(0.020*Math.pow(T.boost2,1.6)*duck,t,0.04); }
+   if(T.wg&&wgNG){ wgNG.gain.setTargetAtTime(0.038*T.wgS*duck,t,0.03);
+    if(wgNF) wgNF.frequency.setTargetAtTime(1800+2400*T.wgS,t,0.03); }
   }
   /* crank pattern gate + cam lope envelope (one system) */
   if(crkSrc&&crkG){
@@ -2815,6 +2847,16 @@ body.race-result #drag-call:empty{display:none!important}
       trbWLP=c.createBiquadFilter(); trbWLP.type="lowpass"; trbWLP.frequency.value=6500; trbWLP.Q.value=0.5;
       trbW1.connect(trbWG); trbW2.connect(trbWG); trbWG.connect(trbWLP); trbWLP.connect(engBus);
       trbW1.start(); trbW2.start(); }
+     if(ENG_TRB.twin){ trbW3=c.createOscillator(); trbW3.type="sine"; trbW3.frequency.value=ENG_TRB.wbase*1.007;
+      trbW4=c.createOscillator(); trbW4.type="sine"; trbW4.frequency.value=ENG_TRB.wbase*1.5*1.007;
+      trbWG2=c.createGain(); trbWG2.gain.value=0;
+      trbWLP2=c.createBiquadFilter(); trbWLP2.type="lowpass"; trbWLP2.frequency.value=6500; trbWLP2.Q.value=0.5;
+      trbW3.connect(trbWG2); trbW4.connect(trbWG2); trbWG2.connect(trbWLP2); trbWLP2.connect(engBus);
+      trbW3.start(); trbW4.start(); }
+     if(ENG_TRB.wg){ wgNS=c.createBufferSource(); wgNS.buffer=nb; wgNS.loop=true;
+      wgNF=c.createBiquadFilter(); wgNF.type="bandpass"; wgNF.frequency.value=1800; wgNF.Q.value=1.1;
+      wgNG=c.createGain(); wgNG.gain.value=0;
+      wgNS.connect(wgNF); wgNF.connect(wgNG); wgNG.connect(engBus); wgNS.start(); }
     }
     if(ENG_TRB.crank==="cross_plane"||ENG_TRB.lope>=0.45){
      var pat=(ENG_TRB.crank==="cross_plane")?ENG_TRB_PAT:[1,1,1,1,1,1,1,1];
@@ -2918,8 +2960,8 @@ body.race-result #drag-call:empty{display:none!important}
   if(!engOsc) return;
   var o=engOsc, o2=engOsc2, o3=engOsc3, ns=engNoise, g=engGain, ng=engNoiseGain;
   try{ var t=AC?AC.currentTime:0; g.gain.setTargetAtTime(0.0001,t,0.06); if(ng) ng.gain.setTargetAtTime(0.0001,t,0.06); setTimeout(function(){ try{o.stop();}catch(e){} try{o2.stop();}catch(e){} try{o3.stop();}catch(e){} try{ns.stop();}catch(e){} },350); }catch(e){}
-  try{ if(trbW1)trbW1.stop(); if(trbW2)trbW2.stop(); if(trbNS)trbNS.stop(); if(crkSrc)crkSrc.stop(); if(gearO)gearO.stop(); }catch(e){}
-  trbW1=null; trbW2=null; trbWG=null; trbWLP=null; trbNS=null; trbNF=null; trbNG=null; crkSrc=null; crkG=null; gearO=null; gearG=null; engExh=null; if(ENG_TRB){ ENG_TRB.boost=0; ENG_TRB.tL=-1; }
+  try{ if(trbW1)trbW1.stop(); if(trbW2)trbW2.stop(); if(trbNS)trbNS.stop(); if(crkSrc)crkSrc.stop(); if(gearO)gearO.stop(); if(trbW3)trbW3.stop(); if(trbW4)trbW4.stop(); if(wgNS)wgNS.stop(); }catch(e){}
+  trbW1=null; trbW2=null; trbWG=null; trbWLP=null; trbNS=null; trbNF=null; trbNG=null; crkSrc=null; crkG=null; gearO=null; gearG=null; engExh=null; trbW3=null; trbW4=null; trbWG2=null; trbWLP2=null; wgNS=null; wgNF=null; wgNG=null; if(ENG_TRB){ ENG_TRB.boost=0; ENG_TRB.tL=-1; if(ENG_TRB.twin)ENG_TRB.boost2=0; if(ENG_TRB.wg)ENG_TRB.wgS=0; }
   engOsc=null; engOsc2=null; engOsc3=null; engNoise=null; engNoiseGain=null; engFlt=null; engGain=null; engBus=null; engShaper=null; engDrive=-1; engLast=-1; engForm=null; engHP=null; engG3=null; ENG_PH=0; ENG_JCY=-1; ENG_TLAST=-1; /* v9936 FMT state reset */
  }
  function thump(){ try{ tone(130,38,0.28,"sine",0.28); tone(70,30,0.4,"sine",0.2,0.02); }catch(e){} }
@@ -8543,7 +8585,7 @@ addEventListener("hashchange",sync);addEventListener("popstate",sync);document.a
 #intro .ui p{font-weight:800;text-shadow:0 2px 10px #000}
 #enter-btn{background:linear-gradient(180deg,#fff3b0,#ffd23f 42%,#ff8a00)!important;color:#241300!important;border:2px solid #fff3b0!important;box-shadow:0 0 28px rgba(255,170,30,.65),0 8px 24px rgba(0,0,0,.7)!important;font-style:italic}
 body.attract-on header,body.attract-on nav,body.attract-on footer{display:none!important}
-</style><style>/* v6141 itch embed nav: sticky menu, side-games art cards, contained plates */.screen-bar{position:sticky!important;top:0;z-index:9000;background:linear-gradient(180deg,rgba(5,8,16,.96),rgba(5,8,16,.88));backdrop-filter:blur(6px);padding:8px 4px;border-bottom:2px solid rgba(255,46,166,.55)}.screen-back{min-height:48px!important;min-width:118px;font-size:17px!important}[data-screen="clubhouse"].sec{border:1px solid rgba(55,200,255,.35);border-radius:16px;background:linear-gradient(160deg,rgba(20,26,44,.92),rgba(7,10,20,.94)),url(art/nightmeet-backdrop-land.webp?v=9878) center 70%/cover;padding:14px;margin:12px 0}.battle button,.battle .card{min-height:118px;background:linear-gradient(180deg,rgba(10,14,26,.72),rgba(10,14,26,.94)),url(art/nightmeet-backdrop-land.webp?v=9878) center 78%/cover!important;border:2px solid rgba(255,210,63,.5)!important;border-radius:14px!important;color:#fff!important}.quiz-opt{min-height:56px!important;background:linear-gradient(90deg,rgba(255,46,166,.18),rgba(55,200,255,.14))!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:12px!important}body.subpage{padding-bottom:24px!important}</style><div id="checkout-loading" hidden role="alertdialog" aria-label="Opening secure checkout"><style>#checkout-loading{position:fixed;inset:0;z-index:21000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(2,4,10,.5),rgba(2,4,10,.92)),url(art/nightmeet-backdrop-land.webp?v=9878) center/cover;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:22px;box-sizing:border-box}#checkout-loading[hidden]{display:none}#checkout-loading img{width:min(460px,84vw)}#checkout-loading .chk{width:min(460px,84vw);height:14px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/28px 14px;border:2px solid #ffd23f}#checkout-loading .bar{width:min(420px,82vw);height:14px;border:2px solid #ff2ea6;border-radius:99px;overflow:hidden;background:rgba(0,0,0,.65)}#checkout-loading .bar i{display:block;height:100%;width:45%;background:linear-gradient(90deg,#ffd23f,#ff2ea6,#37c8ff);animation:bootload 1s ease-in-out infinite alternate}#checkout-loading button{min-height:52px;padding:12px 22px;border-radius:12px;border:2px solid #37c8ff;background:#0a1224;color:#fff;font-weight:900;font-size:16px}</style><img src="art/logo-primary-alpha.webp" alt="Spool Club"><div class="chk"></div><h2 style="margin:0;color:#ffd23f;font-style:italic">INSERT COIN…</h2><div class="bar"><i></i></div><p id="checkout-status" style="font-weight:800;margin:0">Opening secure Stripe checkout…</p><p style="color:#c8d4e6;margin:0">Sold by Spool Club (Queston Safety Systems LLC)<br>After payment you return here and coins drop into your garage.</p><button type="button" id="checkout-cancel">◀ STAY IN THE CLUB</button></div><script>/* v6141 branded checkout loading, clear status, return path */(function(){var ov=document.getElementById("checkout-loading"),st=document.getElementById("checkout-status"),timer=null;document.getElementById("checkout-cancel").onclick=function(){clearTimeout(timer);ov.hidden=true;};document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"]');if(!a)return;e.preventDefault();ov.hidden=false;st.textContent="Opening secure Stripe checkout — "+(a.textContent||"").trim()+"…";timer=setTimeout(function(){st.textContent="Heading to Stripe… you will return to Spool Club after payment.";location.href=a.href;},1100);});var claim=document.getElementById("coin-claim");if(claim&&claim.style.display!=="none"&&claim.textContent){claim.innerHTML+=" <br><a href=\"#drag-body\" data-goto=\"home\" style=\"display:inline-block;margin-top:10px;background:#ffd23f;color:#241300;padding:12px 18px;border-radius:10px;font-weight:900;text-decoration:none\">🏁 BACK TO THE STRIP — RACE</a>";}})();</script><script src="fit.js?v=10001"></script><script src="voice.js?v=9925"></script><script src="arcade-pack.js?v=9994"></script><script src="screens.js?v=9978"></script><script src="striplive.js?v=9994"></script><script>/* v9981 ANONYMOUS AGGREGATE COUNTERS (owner ruling Dec 26): totals only —
+</style><style>/* v6141 itch embed nav: sticky menu, side-games art cards, contained plates */.screen-bar{position:sticky!important;top:0;z-index:9000;background:linear-gradient(180deg,rgba(5,8,16,.96),rgba(5,8,16,.88));backdrop-filter:blur(6px);padding:8px 4px;border-bottom:2px solid rgba(255,46,166,.55)}.screen-back{min-height:48px!important;min-width:118px;font-size:17px!important}[data-screen="clubhouse"].sec{border:1px solid rgba(55,200,255,.35);border-radius:16px;background:linear-gradient(160deg,rgba(20,26,44,.92),rgba(7,10,20,.94)),url(art/nightmeet-backdrop-land.webp?v=9878) center 70%/cover;padding:14px;margin:12px 0}.battle button,.battle .card{min-height:118px;background:linear-gradient(180deg,rgba(10,14,26,.72),rgba(10,14,26,.94)),url(art/nightmeet-backdrop-land.webp?v=9878) center 78%/cover!important;border:2px solid rgba(255,210,63,.5)!important;border-radius:14px!important;color:#fff!important}.quiz-opt{min-height:56px!important;background:linear-gradient(90deg,rgba(255,46,166,.18),rgba(55,200,255,.14))!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:12px!important}body.subpage{padding-bottom:24px!important}</style><div id="checkout-loading" hidden role="alertdialog" aria-label="Opening secure checkout"><style>#checkout-loading{position:fixed;inset:0;z-index:21000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(2,4,10,.5),rgba(2,4,10,.92)),url(art/nightmeet-backdrop-land.webp?v=9878) center/cover;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:22px;box-sizing:border-box}#checkout-loading[hidden]{display:none}#checkout-loading img{width:min(460px,84vw)}#checkout-loading .chk{width:min(460px,84vw);height:14px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/28px 14px;border:2px solid #ffd23f}#checkout-loading .bar{width:min(420px,82vw);height:14px;border:2px solid #ff2ea6;border-radius:99px;overflow:hidden;background:rgba(0,0,0,.65)}#checkout-loading .bar i{display:block;height:100%;width:45%;background:linear-gradient(90deg,#ffd23f,#ff2ea6,#37c8ff);animation:bootload 1s ease-in-out infinite alternate}#checkout-loading button{min-height:52px;padding:12px 22px;border-radius:12px;border:2px solid #37c8ff;background:#0a1224;color:#fff;font-weight:900;font-size:16px}</style><img src="art/logo-primary-alpha.webp" alt="Spool Club"><div class="chk"></div><h2 style="margin:0;color:#ffd23f;font-style:italic">INSERT COIN…</h2><div class="bar"><i></i></div><p id="checkout-status" style="font-weight:800;margin:0">Opening secure Stripe checkout…</p><p style="color:#c8d4e6;margin:0">Sold by Spool Club (Queston Safety Systems LLC)<br>After payment you return here and coins drop into your garage.</p><button type="button" id="checkout-cancel">◀ STAY IN THE CLUB</button></div><script>/* v6141 branded checkout loading, clear status, return path */(function(){var ov=document.getElementById("checkout-loading"),st=document.getElementById("checkout-status"),timer=null;document.getElementById("checkout-cancel").onclick=function(){clearTimeout(timer);ov.hidden=true;};document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"]');if(!a)return;e.preventDefault();ov.hidden=false;st.textContent="Opening secure Stripe checkout — "+(a.textContent||"").trim()+"…";timer=setTimeout(function(){st.textContent="Heading to Stripe… you will return to Spool Club after payment.";location.href=a.href;},1100);});var claim=document.getElementById("coin-claim");if(claim&&claim.style.display!=="none"&&claim.textContent){claim.innerHTML+=" <br><a href=\"#drag-body\" data-goto=\"home\" style=\"display:inline-block;margin-top:10px;background:#ffd23f;color:#241300;padding:12px 18px;border-radius:10px;font-weight:900;text-decoration:none\">🏁 BACK TO THE STRIP — RACE</a>";}})();</script><script src="fit.js?v=10001"></script><script src="voice.js?v=9925"></script><script src="arcade-pack.js?v=9994"></script><script src="screens.js?v=9978"></script><script src="striplive.js?v=10002"></script><script>/* v9981 ANONYMOUS AGGREGATE COUNTERS (owner ruling Dec 26): totals only —
    races, finishes, rematches, the continue/exit split, car picks, showroom
    opens, the Race a Friend funnel, QR landings, and a returning-browser
    proxy. The payload is an event name, a car id, and a viewport class —
