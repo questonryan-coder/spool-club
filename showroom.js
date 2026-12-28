@@ -255,7 +255,7 @@ host.innerHTML=
 +'<div id="sr-scroll">'
 +ALL.map(function(c,i){
  var lock=c.secret&&!owned(c.id), own=owned(c.id);
- var side=(c.sideArt||"art/side/"+c.id+".webp").split("?")[0]+"?v=9999";
+ var side=(c.sideArt||"art/side/"+c.id+".webp").split("?")[0]+"?v=10000";
  return '<div class="sr-card" id="sr-card-'+i+'" data-car="'+esc(c.id)+'" style="margin:0 0 14px">'
  +'<div class="sr-stage" style="position:relative;height:clamp(150px,44vw,240px);border-radius:12px;overflow:hidden;background:radial-gradient(ellipse 95% 42% at 50% 88%,rgba(2,4,9,.88),rgba(2,4,9,.5) 55%,transparent 78%),radial-gradient(ellipse at 50% 26%,rgba(46,124,246,.16),transparent 55%),linear-gradient(180deg,rgba(5,8,16,.10),rgba(5,8,16,.38) 55%,rgba(3,5,10,.90)),url(art/showroom-neon-backdrop-land.webp?v=9959) center/cover;'+(c.id==="roadster2"?"box-shadow:inset 0 0 0 3px rgba(255,210,63,.85),inset 0 0 64px rgba(255,170,40,.45);":"box-shadow:inset 0 0 0 1.5px rgba(255,46,166,.40),inset 0 0 46px rgba(255,46,166,.10),inset 0 0 60px rgba(46,124,246,.12);")+'">'
  +'<div class="sr-ring-o" style="position:absolute;left:8%;right:8%;bottom:5.5%;height:17%;border-radius:50%;border:2px solid rgba(55,200,255,.9);box-shadow:0 0 24px rgba(55,200,255,.45),0 0 44px rgba(255,46,166,.30),inset 0 0 30px rgba(255,46,166,.30),inset 0 0 22px rgba(46,124,246,.35);background:radial-gradient(ellipse,rgba(0,0,0,.85),rgba(6,4,14,.62) 55%,rgba(16,6,26,.30) 78%);pointer-events:none"></div>'
@@ -405,6 +405,19 @@ function drvLayout(img,iw,ih){
   return ((p[0]-cl)/cwF*100).toFixed(2)+"% "+((p[1]-ct)/seat.driverScale*100).toFixed(2)+"%";
  }).join(",")+")";
  dv.el.style.opacity=seat.cockpitMode==="windowed"?seat.driverAlpha:1;
+ /* v10000 ROUND 6: the register's optional rotation field applies here too (v9979 parity law — one geometry, both surfaces). The overlay's transform-origin belongs to zApply's zoom tracking (the shared car point, SR-9), so the tilt is made exact about the figure's hip pivot with a compensating translate: with origin O and hip H (element px), translate t=(I-R)(H-O) makes the CSS rotate land exactly on the canvas draw's pivot rotation at rest, and zApply rewrites the identical origin on zoom, so the pair never fights. */
+ if(seat.rotation){
+  var th6=seat.rotation*Math.PI/180, cs6=Math.cos(th6), sn6=Math.sin(th6);
+  var ew6=cwF*iw, eh6=seat.driverScale*ih;
+  var oxf6=m.box?(m.box.x+m.box.w/2)/m.nw:0.5, oyf6=m.box?(m.box.y+m.box.h)/m.nh:0.5;
+  var Ox6=oxf6*(parseFloat(img.style.width)||iw)-cl*iw, Oy6=oyf6*(parseFloat(img.style.height)||ih)-ct*ih;
+  var Hx6=(fig?fig.pivot[0]:0.5)*ew6, Hy6=(fig?fig.pivot[1]:1)*eh6;
+  var vx6=Hx6-Ox6, vy6=Hy6-Oy6;
+  dv.el.style.transformOrigin=(Ox6/ew6*100)+"% "+(Oy6/eh6*100)+"%";
+  dv.el.style.translate=(vx6-(vx6*cs6-vy6*sn6))+"px "+(vy6-(vx6*sn6+vy6*cs6))+"px";
+  dv.el.style.rotate=seat.rotation+"deg";
+ }
+ else { dv.el.style.rotate=""; dv.el.style.translate=""; }
  dv.el.style.display="block";
 }
 imgs.forEach(function(img){
