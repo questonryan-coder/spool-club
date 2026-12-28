@@ -49,7 +49,7 @@ var BRANDS={
  fm:{name:"FULL MUTATION",treatment:"SERUM LAB"},
  auraflow:{name:"AuraFlow Focus",treatment:"DEEP REST"},
  walknsit:{name:"WalkNSit",treatment:"TRAIL BUDDY"},
- boost:{name:"Built to Boost",treatment:"BOOST GAUGE"},
+ boost:{name:"Spool Club",treatment:"BOOST GAUGE"},
  banana:{name:"Banana Arcade",treatment:"INSERT BANANA"},
  zilla:{name:"Zilla Films",treatment:"PREMIERE"}
 };

@@ -73,7 +73,7 @@ def poster_art(src, dst, W=1700, H=2200):
 pdf = FPDF(orientation='P', unit='mm', format='Letter')
 pdf.set_auto_page_break(False)
 pdf.set_title('Spool Club - Season 1 Collector Cards')
-pdf.set_author('Built to Boost')
+pdf.set_author('Spool Club')
 pdf.add_font('dejavu', '', FONT_DIR + 'DejaVuSans.ttf')
 pdf.add_font('dejavu', 'B', FONT_DIR + 'DejaVuSans-Bold.ttf')
 W, H = 215.9, 279.4
@@ -226,7 +226,7 @@ lines = [
     'Play free, every day:',
     'spoolclubcars.com',
     '',
-    'The garage made real - twin-turbo apparel from Built to Boost:',
+    'The garage made real - twin-turbo apparel from Spool Club:',
     'built-to-boost-shop.fourthwall.com',
 ]
 for ln in lines:

@@ -1684,6 +1684,7 @@ body.race-result #drag-call:empty{display:none!important}
   <div id="pitcrew"></div>
   <h2>The Vault — second chances</h2>
   <div id="vault"></div>
+  <div id="judge-door-garage" style="text-align:center;font-size:12px;color:#9aa3ad;margin:16px 0 2px"><a href="https://spoolclubcars.itch.io/spool-club" target="_blank" rel="noopener" style="color:#9aa3ad;text-decoration:none">Judged by players: no ratings yet — be the first. <b style="color:#e8ecf1">Rate it / Tell us what's broken →</b></a></div><!-- v10013 JUDGMENT DOOR (activation pack s.3): one quiet line at the garage screen bottom edge -- one anchor to the itch page, new tab. State A only; Newgrounds + Microsoft slots unrendered until their listings verify live. -->
  </div>
 
  <div class="sec" data-screen="games" id="games-sec">
@@ -1793,7 +1794,7 @@ body.race-result #drag-call:empty{display:none!important}
 </div>
 <script src="logo.js?v=9874"></script>
 <script src="cars.js?v=10012"></script>
-<script src="physics.js?v=9994"></script><script src="drivers.js?v=10009"></script><script src="wheels.js?v=10010"></script><script src="consequences.js?v=9864"></script><script src="story/drivers-data.js?v=9899"></script><script src="soul.js?v=9872"></script>
+<script src="physics.js?v=9994"></script><script src="drivers.js?v=10009"></script><script src="wheels.js?v=10013"></script><script src="consequences.js?v=9864"></script><script src="story/drivers-data.js?v=9899"></script><script src="soul.js?v=9872"></script>
 <script src="tracksfx.js?v=9866"></script><script src="hazardfx.js?v=9857"></script><script src="juice.js?v=9995"></script>
 <script src="arcade.js?v=10004"></script>
 <script>
@@ -7521,6 +7522,7 @@ body.race-result #drag-call:empty{display:none!important}
    s+='<div style="text-align:center;font-weight:800;font-size:14px;border-top:2px dashed #999;margin-top:8px;padding-top:7px">'+(P.fail?("\u{1F4A5} DNF \u2014 "+(P.fail==="engine"?"ENGINE":"TIRE")):((win?"\u{1F3C6} WIN":"\u{1F614} LOSS")+' \u00b7 by '+mov.toFixed(2)+'s ('+lengths.toFixed(1)+' car lengths)'))+'</div>';
    var bs=bestSlip[pick.id];
    if(bs&&bs.et!==undefined){ s+='<div style="text-align:center;font-size:11px;color:#555;border-top:1px dashed #bbb;margin-top:6px;padding-top:5px">BEST SLIP IN THIS CAR \u00b7 60\' '+f(bs.sp?bs.sp["60'"]:undefined,2)+'s \u00b7 1/8 '+f(bs.sp?bs.sp["1/8"]:undefined,2)+'s \u00b7 ET '+bs.et.toFixed(2)+'s @ '+(bs.mph?bs.mph.toFixed(0):"\u2014")+' mph'+(bs.date?' \u00b7 '+bs.date:'')+'</div>'; }
+   s+='<div style="text-align:center;font-size:11px;color:#555;border-top:1px dashed #bbb;margin-top:6px;padding-top:5px"><a href="https://spoolclubcars.itch.io/spool-club" target="_blank" rel="noopener" style="color:#555;text-decoration:none">Judged by players: no ratings yet \u2014 be the first. <b style="color:#191919">Rate it / Tell us what\'s broken \u2192</b></a></div>'; /* v10013 JUDGMENT DOOR (activation pack s.3): one quiet line at the slip bottom edge -- the whole line is one anchor to the itch page, new tab, game stays open behind it. State A only: no ratings exist yet, so no average is rendered and none is invented; the Newgrounds + Microsoft slots stay unrendered until their listings verify live. Never mid-race, never a pop-up, never blocking a button. */
    s+='</div>';
    return s;
   }
@@ -8516,7 +8518,7 @@ if("requestIdleCallback" in window)requestIdleCallback(load,{timeout:2500});else
 <div id="showroom360"></div><!-- v9903: showroom host at top level — its own fixed overlay surface (showroom.js styles + wires it); no longer inside the garage section/pager -->
 <script src="showroom-boxes.js?v=9994"></script>
 <script src="showroom.js?v=10012"></script>
-<script src="liveries.js?v=9949"></script>
+<script src="liveries.js?v=10013"></script>
 <script src="qr.js?v=6261"></script><script src="phonejoin.js?v=9911"></script><script src="nav.js?v=10004"></script><script src="share.js?v=9981"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */
 (function(){
