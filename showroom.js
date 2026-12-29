@@ -413,11 +413,27 @@ function drvLayout(img,iw,ih){
   var Ox6=oxf6*(parseFloat(img.style.width)||iw)-cl*iw, Oy6=oyf6*(parseFloat(img.style.height)||ih)-ct*ih;
   var Hx6=(fig?fig.pivot[0]:0.5)*ew6, Hy6=(fig?fig.pivot[1]:1)*eh6;
   var vx6=Hx6-Ox6, vy6=Hy6-Oy6;
+  /* v10018 COMPOSITION FIX (PROOF pin-metric census, 2026-12-29): the
+     tilt used to ride the CSS INDIVIDUAL translate/rotate properties.
+     Those sit OUTSIDE the transform list — the used matrix is
+     origin * individual * list * -origin, so zApply's zoom list
+     applied to the point FIRST and the tilt re-ran on top of the
+     zoomed result: the hip landed at H + (R-I)*s + (z-1)*R*(H-O)
+     instead of the car's O + s + z*(H-O). At rest (z=1, s=0) it was
+     exact — every showroom check passed — but under inspect zoom/pan
+     the figure slid off its seat pin (rig-measured: blendzall 34px at
+     z6, saltreins 150px; the owner caught blendzall's driver up by
+     the SIDE badge on his phone, Dec 29). All nine rotation rows
+     carried the defect; it only READ as detachment where the driver
+     is small. The tilt is now stored as rest components (dv.restT —
+     the same (I-R)(H-O) compensation, unchanged) and zApply folds it
+     INTO the driver's transform list, so one matrix about the shared
+     origin carries layout, tilt and zoom together. */
+  dv.restT={tx:vx6-(vx6*cs6-vy6*sn6), ty:vy6-(vx6*sn6+vy6*cs6), rot:seat.rotation};
   dv.el.style.transformOrigin=(Ox6/ew6*100)+"% "+(Oy6/eh6*100)+"%";
-  dv.el.style.translate=(vx6-(vx6*cs6-vy6*sn6))+"px "+(vy6-(vx6*sn6+vy6*cs6))+"px";
-  dv.el.style.rotate=seat.rotation+"deg";
+  dv.el.style.translate=""; dv.el.style.rotate="";
  }
- else { dv.el.style.rotate=""; dv.el.style.translate=""; }
+ else { dv.restT=null; dv.el.style.rotate=""; dv.el.style.translate=""; }
  dv.el.style.display="block";
 }
 imgs.forEach(function(img){
@@ -519,7 +535,16 @@ function zApply(img){
       Oy=(parseFloat(img.style.top)||0)+o.y/100*(parseFloat(img.style.height)||0);
   var ew=parseFloat(dv.el.style.width)||1, eh=parseFloat(dv.el.style.height)||1;
   dv.el.style.transformOrigin=((Ox-(parseFloat(dv.el.style.left)||0))/ew*100)+"% "+((Oy-(parseFloat(dv.el.style.top)||0))/eh*100)+"%";
-  dv.el.style.transform=img.style.transform;
+  if(dv.restT){
+   /* v10018: fold the rest tilt into the zoom list about the shared
+      origin — translate(s + z*t) scale(z) rotate(rot) maps every rest
+      point p to O + s + z*(rest(p) - O), the identical law the car
+      image follows, so the hip stays on the seat pin at every zoom
+      and pan. At z=1 (s zeroed above) it reduces to the exact rest
+      rendering the individual properties produced. */
+   dv.el.style.transform="translate("+(s.x+s.z*dv.restT.tx)+"px,"+(s.y+s.z*dv.restT.ty)+"px) scale("+s.z+") rotate("+dv.restT.rot+"deg)";
+  }
+  else dv.el.style.transform=img.style.transform;
  }
  st.style.touchAction=s.z>1?"none":"pan-y";
  st.style.cursor=s.z>1?"grab":"";
