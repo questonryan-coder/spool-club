@@ -1467,6 +1467,10 @@ body.race-finish-hold #drag-popwrap .dragpop.burst,body.race-result #drag-popwra
    1.7s hold lifecycle are untouched. */
 body.race-finish-hold #drag-popwrap .dragpop.burst.burst-you,body.race-result #drag-popwrap .dragpop.burst.burst-you{top:66%!important}
 body.race-finish-hold #drag-popwrap .dragpop.burst.burst-riv,body.race-result #drag-popwrap .dragpop.burst.burst-riv{top:41%!important}
+/* v10029 PHOTO FINISH STAMP (polish queue item 1, owner-confirmed Dec 29): when the game's own margin is under 0.05s the finish frame freezes for 0.4s (the coast stepper holds, see startCoast) and this stamp prints over the frozen frame — a camera stamp, not a verdict burst: thin magenta frame, slight rotation, the exact margin under the title. Placement is rig-measured on the 412px finish frame (photo-rig F0, mov 0.034): the live lane plates end ~13.6% of scene height and the top-end boards begin ~20.8%, so the compact stamp rides the skyline band between them (top:16%, ~50px tall) — it covers no plate, no board digit, no car and no burst (the bursts live at 42%+), and it hides the moment the coast resumes (startCoast); its own 1500ms timer is only a never-stuck backstop. */
+#photo-stamp{position:absolute;left:50%;top:16%;transform:translate(-50%,-50%) rotate(-4deg);z-index:43;pointer-events:none;text-align:center;border:3px solid #ff1e8a;border-radius:10px;padding:3px 12px 4px;background:rgba(5,8,14,.55);box-shadow:0 0 22px rgba(255,30,138,.45),inset 0 0 14px rgba(0,240,255,.18);font-family:"Arial Black",system-ui,sans-serif;font-style:italic;font-weight:900;color:#fff}
+#photo-stamp .pf-t{font-size:clamp(15px,4.4vw,22px);line-height:1;letter-spacing:.05em;white-space:nowrap;text-shadow:0 0 12px rgba(255,30,138,.9),0 2px 0 rgba(0,240,255,.55)}
+#photo-stamp .pf-m{font-size:clamp(11px,3vw,14px);line-height:1.15;color:#ffd23f;margin-top:2px;letter-spacing:.1em;white-space:nowrap;text-shadow:0 0 10px rgba(245,197,66,.8)}
 /* v9908 RESULT BACK PLACEMENT (owner phone, Dec 23): in the result
    state the fixed BACK pill inherited index's race rule
    (body.race-fs #global-back{top:44%!important}, written for the
@@ -3539,6 +3543,15 @@ body.race-result #drag-call:empty{display:none!important}
   d.className="dragpop"+(kind==="staging"?" staging-pop":""); d.setAttribute("data-acc",acc); d.style.color=""; d.innerHTML=""; hypeWords(d,txt); fitPop(d);
  } /* v9840 one pop node reused; spans/svg rebuilt per pop (a few per race) */
  window.__spoolDragPop=dragPop; /* v9840 test/verification hook, same pattern as __spoolP2/__spoolArcade */
+ function photoStamp(mov){ /* v10029 PHOTO FINISH stamp: printed over the frozen finish frame for the 0.4s freeze — the coast stepper hides it on the frame the freeze ends; the margin text is the game's own mov at the slip's own precision (MARGIN row, toFixed(3)). The timer below is a never-stuck backstop only (1500ms, far outside the window): the stepper is the authority. */
+  var w=el("drag-popwrap"); if(!w) return;
+  var d=document.getElementById("photo-stamp");
+  if(!d){ d=document.createElement("div"); d.id="photo-stamp"; w.appendChild(d); }
+  d.innerHTML='<div class="pf-t">\u{1F4F8} PHOTO FINISH</div><div class="pf-m">by '+mov.toFixed(3)+'s</div>';
+  d.style.display="block";
+  clearTimeout(window.__photoStampT);
+  window.__photoStampT=setTimeout(function(){ var n=document.getElementById("photo-stamp"); if(n) n.style.display="none"; },1500);
+ }
   function rtSec(){ return Math.round(reactMs)/1000; } function rtFmt(){ return rtSec().toFixed(3)+"s"; } function rtFmtR(){ return (Math.round(R.react*1000)/1000).toFixed(3)+"s"; } /* v160 single-source R/T: quantized once at launch, 3dp everywhere */
   var annAt=0,annQueue=null,annTimer=0;
  function announcer(txt){ var c=el("drag-call"); if(!c) return;
@@ -3924,11 +3937,15 @@ body.race-result #drag-call:empty{display:none!important}
      extrapolated doneAbs by finish(), so it coasts too. Identity-guarded:
      the moment a new race replaces P/R, the loop stands down. */
   var coastRaf=null, coastPair=null, coastLast=0, coastT0=0;
+  var photoFreezePending=false, photoFreezeT0=0; /* v10029 PHOTO FINISH micro-freeze: finish() sets photoFreezePending off the game's own margin (<0.05s only); the coast stepper claims it on its first frame and holds both cars exactly on the finish frame for 400ms OF ITS OWN rAF CLOCK (photoFreezeT0) — one clock for the whole window, so the freeze and the stamp's hide can never disagree about when 400ms has passed (rig-proven: a performance.now deadline read against rAF timestamps hid the stamp at 111ms in a throttled headless). */
   function stopCoast(){ if(coastRaf) cancelAnimationFrame(coastRaf); coastRaf=null; coastPair=null; }
   function startCoast(){ stopCoast(); if(!P||!R) return; coastPair=[P,R]; coastLast=performance.now(); coastT0=coastLast;
    var step=function(now){ if(!coastPair||P!==coastPair[0]||R!==coastPair[1]){ coastRaf=null; coastPair=null; return; }
     var dt=Math.min(0.12,Math.max(0,(now-coastLast)/1000)); coastLast=now;
-    if(dt>0){ var n=Math.max(1,Math.ceil(dt/0.033)), sdt=dt/n; for(var i=0;i<n;i++) coastPair.forEach(function(rc){ if(rc&&(rc.doneAbs>=0||rc.fail)) { try{ stepRacer(rc,simT,sdt); }catch(e){} } }); } /* substepped past the usual 0.05 spiral cap: this integrator is a plain brake, and on a slow frame the shutdown must still take its real seconds, not slow-motion ones */
+    var _pfHold=false;
+    if(photoFreezePending){ photoFreezePending=false; photoFreezeT0=now; } /* v10029: claim the freeze on the stepper's own clock */
+    if(photoFreezeT0>0){ if(now-photoFreezeT0>=400){ photoFreezeT0=0; var _ps=document.getElementById("photo-stamp"); if(_ps) _ps.style.display="none"; } else _pfHold=true; } /* v10029: the stamp hides on the exact frame the freeze ends and the coast resumes */
+    if(dt>0&&!_pfHold){ var n=Math.max(1,Math.ceil(dt/0.033)), sdt=dt/n; for(var i=0;i<n;i++) coastPair.forEach(function(rc){ if(rc&&(rc.doneAbs>=0||rc.fail)) { try{ stepRacer(rc,simT,sdt); }catch(e){} } }); } /* substepped past the usual 0.05 spiral cap: this integrator is a plain brake, and on a slow frame the shutdown must still take its real seconds, not slow-motion ones */ /* v10029: during the photo-finish freeze the stepper stands down entirely — coastLast still advances above, so the resume pays no accumulated dt (and the 0.12 clamp caps it regardless) */
     var moving=(coastPair[0]&&coastPair[0].v>0.001)||(coastPair[1]&&coastPair[1].v>0.001);
     if(moving&&(now-coastT0)<45000){ coastRaf=requestAnimationFrame(step); } else { coastRaf=null; coastPair=null; } };
    coastRaf=requestAnimationFrame(step); }
@@ -7540,6 +7557,8 @@ body.race-result #drag-call:empty{display:none!important}
    var win=!P.fail&&(R.fail?true:P.doneAbs<=R.doneAbs); /* v9864: a DNF never wins, whatever the clock says */
    [P,R].forEach(function(rc){ if(rc.fail) return; /* v9864: a failed car's missing splits stay MISSING — no estimates on a DNF slip */ SPLITS.forEach(function(sp){ if(rc.sp[sp[1]]===undefined){ var rem=Math.max(0,sp[0]-rc.x); rc.sp[sp[1]]=(rc.doneET>=0?rc.doneET:Math.max(0,simT-rc.react))+rem/Math.max(12,rc.v); rc.spM[sp[1]]=rc.v*2.23694; rc.spEst=rc.spEst||{}; rc.spEst[sp[1]]=1; } }); });
    var mov=Math.abs(P.doneAbs-R.doneAbs);
+   /* v10029 PHOTO FINISH micro-freeze (polish queue item 1, owner-confirmed Dec 29): a margin under 0.05s on the game's own mov holds the finish frame for 0.4s under the stamp. Presentation only — win, mov, lengths, settlement and the 1750ms result swap all read exactly as before; startCoast was called above but its stepper stands down until the freeze expires (rAF cannot fire mid-function, so setting the pending flag here still beats the first coast frame). A DNF on either side never earns it. */
+   if(!P.fail&&!R.fail&&mov<0.05){ photoFreezePending=true; } /* the stamp itself is printed after render() below, beside dragPop — render rebuilds #drag-popwrap, so a node appended here would be wiped before its first frame (rig-proven, photo-rig attempt 2: mov 0.017, no stamp) */
    var loserX = win?R.xAtLoss:P.xAtLoss; if(loserX<0) loserX=(win?R.x:P.x);
    var loserTrapMph=Math.max(30,(win?R:P).spM["fin"]||(win?R:P).v*2.23694); var lengths=mov*(loserTrapMph/2.23694)/4.6;
    var myET=P.doneET, rivET=R.doneET;
@@ -7773,6 +7792,7 @@ body.race-result #drag-call:empty{display:none!important}
    var fc=el("drag-clock"); if(fc) fc.textContent="ET "+myET.toFixed(2)+"s · "+Math.round(mph)+" mph trap";
    setGearUI(gearsFor(pick),gearsFor(pick)); /* v212 gear stays a number on result, never a flag icon */
    if(win) cvWinParty=2.2; dragPop(mov<0.15?"\u{1F4F8} PHOTO FINISH!":(win?"\u{1F3C6} WINNER!":"OUTRUN"),win?"#f5c542":"#ff5d5d");
+   if(!P.fail&&!R.fail&&mov<0.05) photoStamp(mov); /* v10029: the stamp prints on the post-render popwrap (see the freeze set at mov above) — same synchronous finish, so it still covers the whole 0.4s freeze window */
    camPlace();
    var b=el("drag-btn"); if(b) b.textContent="RACE AGAIN";
    window.__lastSlip="\u{1F3C1} Spool Club Drag Racer V100 \u2014 "+pick.name+" vs "+rival.name+": "+(win?"WIN":"loss")+" by "+mov.toFixed(2)+"s \u00b7 ET "+myET.toFixed(2)+"s"+(mph?" @ "+mph.toFixed(0)+" mph":"")+" \u00b7 R/T "+rtFmt()+". One twin-turbo legend drops every day: https://spoolclubcars.com";
