@@ -236,6 +236,89 @@ function _wmMask(cnv,S,R){
  x.globalCompositeOperation='destination-in'; x.fillStyle=gr; x.fillRect(0,0,S,S); x.globalCompositeOperation='source-over';
  return cnv;
 }
+/* CALIPER STAYS (Dec 29, owner conviction on the Perfect Trailer:
+   "Calipers spinning around with wheel"). A brake caliper is bolted
+   to the knuckle — it must NOT rotate with the wheel. But the art
+   paints it inside the wheel crop, so the rotating stage carried it
+   around the hub (fleet census this date: 70 wheels across ~50 cars
+   carry a localized caliper blob inside the disc annulus, and every
+   one of them orbited). The fix is structural, at build time: detect
+   the caliper in the crop (brake colours — bright, saturated,
+   red/orange/yellow — concentrated in ONE angular window of the
+   0.30R-0.82R annulus; a uniformly warm RIM fails the dominance test
+   and is left alone), lift those exact pixels into a static layer,
+   and fill their place in the stage source with the local rotor tone
+   (per-ring median), so the ghost echoes smear rotor, never caliper.
+   _wmDiscs then draws the static layer UNROTATED over the spinning
+   stage. At rest (th=0) the composite is pixel-identical to the art:
+   the layer redraws the art's own caliper pixels at their own
+   positions over a fill they fully cover. Detection failure = null =
+   today's behaviour, wheel by wheel. No art, no DATA, no physics
+   touched: hubs, omega=v/r and the v10021 roll-true standard stand. */
+function _wmCaliper(base,S,R){
+ try{
+  var bx=base.getContext('2d'); if(!bx)return null;
+  var idt=bx.getImageData(0,0,S,S), px=idt.data, cx=S/2, cy=S/2;
+  var NB=24, bins=new Array(NB).fill(0), test=new Uint8Array(S*S), tot=0;
+  for(var y=0;y<S;y++)for(var x=0;x<S;x++){
+   var dx=x-cx, dy=y-cy, d=Math.sqrt(dx*dx+dy*dy);
+   if(d<R*0.30||d>R*0.82)continue;
+   var o=(y*S+x)*4, r=px[o], g=px[o+1], b=px[o+2], a=px[o+3];
+   if(a<200)continue;
+   var mx=Math.max(r,g,b), mn=Math.min(r,g,b);
+   if(mx<110||(mx-mn)<0.42*mx)continue;
+   var hue; if(mx===mn)hue=0; else if(mx===r)hue=((g-b)/(mx-mn))%6; else if(mx===g)hue=(b-r)/(mx-mn)+2; else hue=(r-g)/(mx-mn)+4;
+   hue*=60; if(hue<0)hue+=360;
+   if(!(hue<=52||hue>=345))continue;
+   var ang=Math.atan2(dy,dx); if(ang<0)ang+=Math.PI*2;
+   var bin=Math.min(NB-1,Math.floor(ang/(Math.PI*2)*NB));
+   bins[bin]++; test[y*S+x]=1; tot++;
+  }
+  if(tot<30)return null;
+  /* dominant angular window: 7 bins = 105 deg, wrapping */
+  var best=-1, bestSum=0;
+  for(var s0=0;s0<NB;s0++){ var sm=0; for(var k2=0;k2<7;k2++)sm+=bins[(s0+k2)%NB]; if(sm>bestSum){ bestSum=sm; best=s0; } }
+  if(bestSum<30||bestSum<0.55*tot)return null;
+  var inWin=new Array(NB).fill(false); for(var k3=0;k3<7;k3++)inWin[(best+k3)%NB]=true;
+  /* per-ring rotor tone (median of the annulus' non-caliper pixels) */
+  var NR=24, ringPx=[];
+  for(var q=0;q<NR;q++)ringPx.push([]);
+  for(var y2=0;y2<S;y2++)for(var x2=0;x2<S;x2++){
+   var dx2=x2-cx, dy2=y2-cy, d2=Math.sqrt(dx2*dx2+dy2*dy2);
+   if(d2<R*0.28||d2>R*0.86)continue;
+   var o2=(y2*S+x2)*4; if(px[o2+3]<200)continue;
+   var ri=Math.min(NR-1,Math.floor(d2/R*NR));
+   if(!test[y2*S+x2])ringPx[ri].push(px[o2],px[o2+1],px[o2+2]);
+  }
+  var ringTone=[];
+  for(var q2=0;q2<NR;q2++){
+   var arr=ringPx[q2]; if(arr.length<12){ ringTone.push(null); continue; }
+   var med=[0,0,0];
+   for(var ch=0;ch<3;ch++){ var col=[]; for(var m=ch;m<arr.length;m+=3)col.push(arr[m]); col.sort(function(p,q3){return p-q3;}); med[ch]=col[col.length>>1]; }
+   ringTone.push(med);
+  }
+  var cal=document.createElement('canvas'); cal.width=cal.height=S; var cg=cal.getContext('2d'); if(!cg)return null;
+  var cId=cg.createImageData(S,S), cp=cId.data;
+  var filled=document.createElement('canvas'); filled.width=filled.height=S; var fg=filled.getContext('2d'); if(!fg)return null;
+  fg.drawImage(base,0,0);
+  var fId=fg.getImageData(0,0,S,S), fp=fId.data;
+  var lifted=0;
+  for(var y3=0;y3<S;y3++)for(var x3=0;x3<S;x3++){
+   var i3=y3*S+x3; if(!test[i3])continue;
+   var dx3=x3-cx, dy3=y3-cy, ang3=Math.atan2(dy3,dx3); if(ang3<0)ang3+=Math.PI*2;
+   var bin3=Math.min(NB-1,Math.floor(ang3/(Math.PI*2)*NB));
+   if(!inWin[bin3])continue;
+   var o3=i3*4;
+   cp[o3]=px[o3]; cp[o3+1]=px[o3+1]; cp[o3+2]=px[o3+2]; cp[o3+3]=px[o3+3];
+   var d3=Math.sqrt(dx3*dx3+dy3*dy3), ri3=Math.min(NR-1,Math.floor(d3/R*NR)), tone=ringTone[ri3];
+   if(tone){ fp[o3]=tone[0]; fp[o3+1]=tone[1]; fp[o3+2]=tone[2]; }
+   lifted++;
+  }
+  if(lifted<30)return null;
+  cg.putImageData(cId,0,0); fg.putImageData(fId,0,0);
+  return {cal:cal,base:filled,n:lifted};
+ }catch(e){ return null; }
+}
 function _wmBuild(img,iw,ih,car,idx,box,w,h){
  if(!_wmCache||!img)return null;
  var per=_wmCache.get(img); if(!per){ per={}; try{_wmCache.set(img,per);}catch(e){ return null; } }
@@ -372,10 +455,11 @@ function _wmBuild(img,iw,ih,car,idx,box,w,h){
  var base=document.createElement('canvas'); base.width=base.height=S;
  var bx=base.getContext('2d'); if(!bx)return null;
  bx.drawImage(img,cxS-side/2,cyS-side/2,side,side,0,0,S,S);
+ var _cal=_wmCaliper(base,S,R); if(_cal)base=_cal.base; /* Dec 29 CALIPER STAYS: when a caliper is detected, `base` is swapped for the caliper-lifted copy BEFORE the stages are built, so no stage (crisp or ghost) carries the caliper around; the static layer rides on `built.cal` and _wmDiscs draws it unrotated. No caliper detected -> base stands, behaviour unchanged. */
  var _go3=WM_GHOST_OVR[car.id+"#"+idx];
  var gst1=_wmGhost(base,S,R,WM_ARC[1],3,0.42), gst2=_wmGhost(base,S,R,WM_ARC[2],5,0.44), gst3=_wmGhost(base,S,R,WM_ARC[3],7,0.40); /* v9984 WHEELS CAMPAIGN: stage strengths/copy counts retuned on the m4#1-proven lever (9,0.50)=0.380 FAIL vs (9,0.40)=0.503 PASS, probe-m4sweep) applied fleet-wide after the phone-scale audit measured the fleet stage-3 median at 0.37 — fewer, softer echoes; the wheel stays a wheel at speed. */
  if(_go3) gst3=_wmGhost(base,S,R,WM_ARC[3],_go3[0],_go3[1]); /* per-wheel override (WM_GHOST_OVR) rebuilds stage 3 only; the fleet default above stands as written */
- var built={stages:[_wmMask(base,S,R),_wmMask(_wmStageImg(gst1,base,S,R),S,R),_wmMask(_wmStageImg(gst2,base,S,R),S,R),_wmMask(_wmStageImg(gst3,base,S,R),S,R)],S:S,R:R,ofx:offx,ofy:offy};
+ var built={stages:[_wmMask(base,S,R),_wmMask(_wmStageImg(gst1,base,S,R),S,R),_wmMask(_wmStageImg(gst2,base,S,R),S,R),_wmMask(_wmStageImg(gst3,base,S,R),S,R)],S:S,R:R,ofx:offx,ofy:offy,cal:_cal?_cal.cal:null};
  per[k]=built; return built;
 }
 /* Integrate + draw every wheel disc for this frame. Ws is drawCar's
@@ -402,8 +486,8 @@ function _wmDiscs(g,car,w,h,Ws,st,img,box,iw,ih,fx){
   var sg=_wmStage(om,S.sg[W.idx]||0); S.sg[W.idx]=sg;
   var b=_wmBuild(img,iw,ih,car,W.idx,box,w,h);
   var dxs=0, dys=0;
-  if(b){ var bw2=Math.max(0.01,(box?box[2]-box[0]:1)), bh2=Math.max(0.01,(box?box[3]-box[1]:1)); dxs=(b.ofx||0)/iw/bw2*w; dys=(b.ofy||0)/ih/bh2*h; b.dxs=dxs; b.dys=dys; g.save(); g.translate(W.cx+dxs,W.cy+dys); g.rotate(st.mirror?-th:th); var kk=W.rx/b.R; g.scale(kk,kk); g.drawImage(b.stages[sg],-b.S/2,-b.S/2); g.restore(); rep.discs++; } /* st.mirror: the caller flips the whole car context (g.scale(-1,1)) — the disc crop rides the same flip as the sprite, so only the rotation sign turns with it. dxs/dys: the recenter offset converted from SOURCE px at THIS draw's size — the disc lands on the wheel the art actually carries, at any size. b.dxs/b.dys mirror THIS draw's offset onto the built object so the telemetry below publishes the drawn offset from the build, as the v9887 probes expect. */
-  rep.wheels.push({i:W.idx,drv:!!W.drv,om:+om.toFixed(1),stage:sg,vs:+vs.toFixed(2),v:+v.toFixed(2),rm:+rm.toFixed(3),th:+(((th*180/Math.PI)%360+360)%360).toFixed(0),dx:+((b&&b.dxs)||0).toFixed(1),dy:+((b&&b.dys)||0).toFixed(1)}); /* v9887: dx/dy publish the disc's drawn center offset (CENTER PROOF) so probes can sample the spinning wheel around its own true center */
+  if(b){ var bw2=Math.max(0.01,(box?box[2]-box[0]:1)), bh2=Math.max(0.01,(box?box[3]-box[1]:1)); dxs=(b.ofx||0)/iw/bw2*w; dys=(b.ofy||0)/ih/bh2*h; b.dxs=dxs; b.dys=dys; g.save(); g.translate(W.cx+dxs,W.cy+dys); g.rotate(st.mirror?-th:th); var kk=W.rx/b.R; g.scale(kk,kk); g.drawImage(b.stages[sg],-b.S/2,-b.S/2); g.restore(); if(b.cal){ g.save(); g.translate(W.cx+dxs,W.cy+dys); g.scale(kk,kk); g.drawImage(b.cal,-b.S/2,-b.S/2); g.restore(); } rep.discs++; } /* st.mirror: the caller flips the whole car context (g.scale(-1,1)) — the disc crop rides the same flip as the sprite, so only the rotation sign turns with it. dxs/dys: the recenter offset converted from SOURCE px at THIS draw's size — the disc lands on the wheel the art actually carries, at any size. b.dxs/b.dys mirror THIS draw's offset onto the built object so the telemetry below publishes the drawn offset from the build, as the v9887 probes expect. CALIPER STAYS (Dec 29): when the build lifted a caliper, it is drawn here UNROTATED at the same centre/scale — inside the caller's mirror flip, so it lands on the same side as the art — while the stage spins beneath it. */
+  rep.wheels.push({i:W.idx,drv:!!W.drv,om:+om.toFixed(1),stage:sg,vs:+vs.toFixed(2),v:+v.toFixed(2),rm:+rm.toFixed(3),th:+(((th*180/Math.PI)%360+360)%360).toFixed(0),dx:+((b&&b.dxs)||0).toFixed(1),dy:+((b&&b.dys)||0).toFixed(1),cal:(b&&b.cal)?1:0}); /* v9887: dx/dy publish the disc's drawn center offset (CENTER PROOF) so probes can sample the spinning wheel around its own true center. cal: 1 when the CALIPER STAYS layer is live on this wheel */
  }
  window.__wheelMotion=rep;
 }
