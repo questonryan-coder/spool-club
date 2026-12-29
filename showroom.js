@@ -290,7 +290,7 @@ host.innerHTML=
  +'<div class="sr-ring-i" style="position:absolute;left:15.5%;right:15.5%;bottom:8.3%;height:11.5%;border-radius:50%;border:1.5px solid rgba(255,46,166,.65);box-shadow:0 0 14px rgba(255,46,166,.30),inset 0 0 16px rgba(55,200,255,.22);background:radial-gradient(ellipse,rgba(0,0,0,.82),transparent 75%);pointer-events:none"></div>'
  +'<div class="sr-glow" style="position:absolute;border-radius:50%;background:radial-gradient(ellipse,rgba(64,200,255,.20),rgba(64,200,255,.07) 45%,rgba(255,46,166,.05) 62%,transparent 75%);pointer-events:none"></div>'
  +'<img class="sr-img" data-i="'+i+'" alt="'+(lock?"Secret machine":esc(c.name))+'" draggable="false" loading="lazy" decoding="async" src="'+esc(side)+'" style="position:absolute;pointer-events:none;'+(lock?"filter:blur(14px) brightness(.55) drop-shadow(0 14px 18px rgba(0,0,0,.65));":c.id==="overboost"?"filter:brightness(1.22) drop-shadow(0 14px 18px rgba(0,0,0,.65));":"filter:drop-shadow(0 14px 18px rgba(0,0,0,.65));")+'">' /* CLOSURE PASS T6b: Overboost only — her sprite is a bright gunmetal car at full size (silver highlight band, polished wheels, black glass all separate), but at card size against the dark stage her mid-tones average down and body/glass/wheels merge into one dark mass. A presentation-only brightness lift on HER card img separates the tones again (body lifts ~+30 levels, glass stays near-black). Sprite file untouched, every other car's filter string byte-identical — same per-car special-case pattern as roadster2's stage shadow above. */
- +'<img src="art/logo-primary-alpha.webp" alt="Spool Club" style="position:absolute;top:8px;left:10px;height:32px;width:auto;pointer-events:none">'
+ +'<img src="art/logo-primary-alpha-768.webp" alt="Spool Club" style="position:absolute;top:8px;left:10px;height:32px;width:auto;pointer-events:none">'
  +'<span style="position:absolute;top:clamp(2px,.6vw,8px);right:clamp(7px,1.7vw,10px);max-width:clamp(124px,76%,460px);text-align:right;background:linear-gradient(135deg,rgba(10,6,20,.90),rgba(24,8,30,.90));border:1.5px solid rgba(255,46,166,.8);border-radius:9px;padding:clamp(2px,.5vw,5px) clamp(8px,1.9vw,11px) clamp(2px,.5vw,7px);box-shadow:0 0 16px rgba(255,46,166,.35),inset 0 0 14px rgba(46,124,246,.16);pointer-events:none">'+(lock?'<span style="display:block;color:#ff5fc8;font-size:clamp(6px,1.55vw,9px);font-weight:800;letter-spacing:.22em;line-height:1.2">CLASSIFIED</span><span style="display:block;color:#fff;font-size:clamp(8.5px,2.1vw,13.5px);font-weight:900;letter-spacing:.03em;line-height:1.15">SECRET MACHINE</span>':'<span style="display:block;color:#ff5fc8;font-size:clamp(6px,1.55vw,9px);font-weight:800;letter-spacing:.22em;line-height:1.2">'+esc(String(c.rarity||"").toUpperCase())+'</span><span style="display:block;color:#fff;font-size:clamp(8.5px,2.1vw,13.5px);font-weight:900;letter-spacing:.03em;line-height:1.15;white-space:nowrap">'+esc(String(c.name).toUpperCase())+'</span>')+'</span>'
  +'<span style="position:absolute;top:48px;left:10px;background:rgba(0,0,0,.68);color:#f5c542;font-weight:800;font-size:12px;padding:5px 10px;border-radius:999px;pointer-events:none">'+(c.id==="roadster2"?"WHITE ROADSTER · DRIVABLE · WINNABLE · ":"")+'SIDE</span>'
  +'</div>'
@@ -414,7 +414,7 @@ imgs.forEach(function(img){
  if(!seat||seat.cockpitMode==="none")return;
  var fig=(typeof SpoolDrivers!=="undefined"&&SpoolDrivers.FIGURES)?(SpoolDrivers.FIGURES[seat.figure||"v1"]||SpoolDrivers.FIGURES.v1):null;
  var o=document.createElement("img");
- o.className="sr-drv"; o.src=fig?fig.src:SpoolDrivers.SRC; o.alt=""; o.draggable=false;
+ o.className="sr-drv"; o.setAttribute("data-lt-src",fig?fig.src:SpoolDrivers.SRC); /* LOAD TRIM: overlay art hydrates on showroom open */ o.alt=""; o.draggable=false;
  o.style.cssText="position:absolute;pointer-events:none;display:none";
  img.parentElement.appendChild(o);
  drvByI[img.getAttribute("data-i")]={el:o,seat:seat,fig:fig};
@@ -727,7 +727,7 @@ var gbStyle=document.createElement("style");
    the tab is untouched. */
 gbStyle.textContent="body.showroom-on #global-back{display:none!important}body.showroom-on #p2join-card,body.showroom-on #p2join-backdrop{display:none!important}";
 document.head.appendChild(gbStyle);
-function openShowroom(){ try{ window.__spoolCount&&__spoolCount("showroom_opens"); }catch(e){} zResetAll(null); host.style.display="block"; imgs.forEach(layout); imgs.forEach(livArm); host.scrollTop=0; document.body.style.overflow="hidden"; document.body.classList.add("showroom-on"); }
+function openShowroom(){ try{ window.__spoolCount&&__spoolCount("showroom_opens"); }catch(e){} zResetAll(null); host.style.display="block"; host.querySelectorAll("img[data-lt-src]").forEach(function(o){ o.src=o.getAttribute("data-lt-src"); o.removeAttribute("data-lt-src"); }); imgs.forEach(layout); imgs.forEach(livArm); host.scrollTop=0; document.body.style.overflow="hidden"; document.body.classList.add("showroom-on"); }
 function closeShowroom(){ zResetAll(null); host.style.display="none"; document.body.style.overflow=""; document.body.classList.remove("showroom-on"); }
 var backBtn=document.getElementById("sr-back");
 if(backBtn)backBtn.addEventListener("click",closeShowroom);

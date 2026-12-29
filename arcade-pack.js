@@ -142,7 +142,7 @@ function mk(id,html){ var d=document.createElement("div"); d.id=id; d.className=
 var ending=mk("spool-ending","");
 var credits=mk("spool-credits",
  '<div class="roll-clip"><div class="roll" aria-label="Spool Club credits">'+
- '<img class="r-logo" src="art/logo-primary-alpha.webp" alt="Spool Club">'+
+ '<img class="r-logo" src="art/logo-primary-alpha-768.webp" alt="Spool Club">'+
  '<div class="r-small">A SPOOL CLUB ARCADE</div>'+
  '<div class="r-big" style="margin-top:2dvh">STARRING THE CREW</div>'+
  '<div class="r-name">NEALON “FIRST PASS” RYAN</div><div class="r-role">First Pass · the Bracket Opener</div>'+
@@ -205,7 +205,7 @@ var finale=mk("spool-finale",
  '<div class="fin-small">SPOOL CLUB · FREE FOREVER</div>'+
  '</div>'+
  '<div class="fin-bubble" id="fin-bubble">“Cute. Now do a perfect shift.”<small>— MIA “BOOST” REYES · NEON CREW</small></div>'+
- '<button type="button" class="fin-encore" id="fin-encore"><img src="art/kong-canonical.webp" alt=""><span><b>KONG VICTORY DANCE</b><i>ENCORE AVAILABLE</i></span></button>'+
+ '<button type="button" class="fin-encore" id="fin-encore"><img data-lt-src="art/kong-canonical.webp" alt=""><span><b>KONG VICTORY DANCE</b><i>ENCORE AVAILABLE</i></span></button>'+
  '<div class="fin-controls"><button type="button" class="sp-btn gold" id="fin-home">◀ BACK TO CLUB</button><button type="button" class="sp-btn" id="fin-skip">SELECT ▸ SKIP</button></div>'+
  '<div class="parade" id="finale-lane" aria-hidden="true"></div>');
 /* KONG VICTORY DANCE — the ENCORE overlay. Behind the finale's
@@ -226,8 +226,8 @@ var dance=mk("spool-dance",
  '<div class="dance-glow g1"></div><div class="dance-glow g2"></div>'+
  '<canvas id="dance-fx" aria-hidden="true"></canvas>'+
  '<div class="dance-stage"><div class="dance-screen" id="dance-screen">'+
- '<img class="dance-poster" src="art/kong-canonical.webp" alt="KONG — the warrior-king" draggable="false">'+
- '<video class="dance-vid" id="dance-vid" muted loop playsinline preload="auto" poster="art/kong-canonical.webp" aria-label="KONG performing his victory dance"><source src="art/kong-victory-dance.webm" type="video/webm"><source src="art/kong-victory-dance.mp4" type="video/mp4"></video></div>'+
+ '<img class="dance-poster" data-lt-src="art/kong-canonical.webp" alt="KONG — the warrior-king" draggable="false">'+
+ '<video class="dance-vid" id="dance-vid" muted loop playsinline preload="none" aria-label="KONG performing his victory dance"><source src="art/kong-victory-dance.webm" type="video/webm"><source src="art/kong-victory-dance.mp4" type="video/mp4"></video></div>'+
  '<div class="dance-cap" id="dance-cap">🕺 KONG VICTORY DANCE 🦍</div>'+
  '<div class="dance-sub">You stayed to the end of the roll — the King dances for you.<br>Hidden encore: it only plays for those who ask for it.</div>'+
  '<div class="sp-row"><button type="button" class="sp-btn gold" id="dance-exit">SELECT ▸ BACK TO THE CREDITS</button></div></div>');
@@ -507,6 +507,7 @@ var finTimers=[];
 function finLater(fn,ms){ finTimers.push(setTimeout(fn,ms)); }
 function stopFinTimers(){ finTimers.forEach(clearTimeout); finTimers=[]; }
 function showFinale(){
+ var _fe=finale.querySelectorAll("img[data-lt-src]"); for(var _fi=0;_fi<_fe.length;_fi++){ _fe[_fi].src=_fe[_fi].getAttribute("data-lt-src"); _fe[_fi].removeAttribute("data-lt-src"); }
  if(openOv!==credits) return;
  credits.classList.remove("open"); credits.classList.remove("play");
  finale.classList.add("open"); openOv=finale;
@@ -722,8 +723,10 @@ function showDance(){
  if(openOv!==finale) return;
  closeAll();
  dance.classList.add("open"); openOv=dance;
+ var _dp=dance.querySelector("img.dance-poster[data-lt-src]"); if(_dp){ _dp.src=_dp.getAttribute("data-lt-src"); _dp.removeAttribute("data-lt-src"); }
  startTrack();
  dfxStart();
+ var _v=el("dance-vid"); if(_v&&!_v.getAttribute("poster")) _v.setAttribute("poster","art/kong-canonical.webp");
  danceVidPlay();
 }
 /* the dance's own exit returns to the FINALE (owner Dec 18, 2026):

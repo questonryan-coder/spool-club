@@ -218,7 +218,7 @@ function build(){
     '<video id="attract-video" src="attract.mp4?v=7029" poster="art/storyboard/beat2-burnout-launch.webp" loop playsinline preload="auto" aria-hidden="true"></video>'+
     '<canvas id="attract-cv"></canvas>'+
     '<div id="attract-head">'+
-      '<div id="attract-logo"><img src="art/logo-primary-alpha.webp" alt="Spool Club"></div>'+
+      '<div id="attract-logo"><img src="art/logo-primary-alpha-1120.webp" alt="Spool Club"></div>'+
       '<span id="attract-night">DRAG STRIP <i class="attract-chk" aria-hidden="true"></i> <b>NIGHT</b></span>'+
       '<div id="attract-title"></div><div id="attract-sub"></div>'+
       '<div class="attract-pills" aria-label="Modes">'+
@@ -371,7 +371,7 @@ function screenBlocked(){
 function start(){
   if(state!=="off" || document.hidden || raceBusy() || !introGone() || screenBlocked()) return;
   if(document.body && document.body.classList.contains("striplive-on")) return; /* v9917 STRIP LIVE: the living strip owns the idle screen while it is up — the exhibition attract never starts over it (its exit tap would stage a race through the background) */
-  build(); preloadCard(); paintSound(); paintCredits();
+  build(); if(window.__lt&&window.__lt.onWarm2) window.__lt.onWarm2(preloadCard); else preloadCard(); paintSound(); paintCredits(); /* LOAD TRIM: attract preloads warm in after entry */
   root.style.display="block";root.dataset.beat="1";document.body.classList.add("attract-on");document.body.classList.toggle("attract-reduced",REDUCED);
   document.documentElement.style.overflow="hidden";
   nextRace();
@@ -455,7 +455,7 @@ function imgSrc(src){ if(!imgCache[src]){ var im=new Image(); im.src=src; imgCac
 function preloadCard(){ var m=CARD[cardIdx%CARD.length]; var a=byId(m.a),b=byId(m.b); if(a)imgSide(a); if(b)imgSide(b);
   var r=byId("roadster2"); if(r)imgSide(r);
   HEROES.forEach(function(h){ imgSrc(h.img); }); ROLL_SRC.forEach(function(s){ imgSrc(s); }); /* v9765 */
-  imgSrc("art/logo-primary-alpha.webp");
+  imgSrc("art/logo-primary-alpha-1120.webp");
   ["nealon","mia","dex","ricky","queston"].forEach(function(n){ var src="art/crew/"+n+".webp"; if(!imgCache[src]){var im=new Image();im.src=src;imgCache[src]=im;} }); } /* v9333 */ /* v3421 preload next matchup only, not all 16 cars */
 function nextRace(){
   if(state==="off" && !root) return;
@@ -1084,7 +1084,7 @@ function drawHeroes(now,bt){
     ctx.globalAlpha=.14+((i*29)%50)/100; ctx.fillStyle=i%13?"#fff":"#9fe4ff"; ctx.fillRect(sx,sy,2,2); }
   ctx.globalAlpha=1;
   /* original logo, top center */
-  var lg=imgSrc("art/logo-primary-alpha.webp");
+  var lg=imgSrc("art/logo-primary-alpha-1120.webp");
   if(lg.complete&&lg.naturalWidth){ var lw=Math.min(W*0.52,340), lh=lw*lg.naturalHeight/lg.naturalWidth;
     ctx.save();ctx.shadowColor="rgba(0,0,0,.7)";ctx.shadowBlur=12;
     ctx.drawImage(lg,(W-lw)/2,H*0.055,lw,lh);ctx.restore(); }

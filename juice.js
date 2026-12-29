@@ -14,7 +14,10 @@ var S={kx:0,kv:0,lastT:0,shakeKind:"",hitUntil:0,hitMs:0,ringT:-9,
        flashFrames:0,pitchT:-9,nitroOn:false,zoom:1,lastKind:"",
        counts:{launch:0,shift:0,nitro:0,hit:0},callT:-9,callTxt:'',callKind:'',callN:0,surgeT:-9,finDone:false,burstT:-9,cutT:-9,cutWho:0,cutLine:"",cutKind:"",lead:0,lastCut:-9,strobeDone:false,fgOff:0,boardsBottom:0,cutPend:null,cutFin:false,_lastH:0};
 var CREW=[{n:"MIA \u201cBOOST\u201d REYES",img:"art/crew/mia.webp",c:"#ff2ea6"},{n:"DEX \u201cDIAL-IN\u201d PARK",img:"art/crew/dex.webp",c:"#37c8ff"},{n:"RICKY \u201cKING\u201d VALDEZ",img:"art/crew/ricky.webp",c:"#ffd23f"}];
-CREW.forEach(function(c){try{c.el=new Image();c.el.src=c.img;}catch(e){}});
+CREW.forEach(function(c){try{c.el=new Image();}catch(e){}});
+/* LOAD TRIM: cutscene portraits warm in after entry, not at boot. */
+if(window.__lt&&window.__lt.onWarm2) window.__lt.onWarm2(function(){ CREW.forEach(function(c){ try{ if(c.el&&!c.el.src) c.el.src=c.img; }catch(e){} }); });
+else CREW.forEach(function(c){ try{ c.el.src=c.img; }catch(e){} });
 function reduced(){try{return document.body.classList.contains("reduced-motion")||
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){return false;}}
 function now(){return performance.now();}

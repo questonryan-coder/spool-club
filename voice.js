@@ -74,9 +74,13 @@ function loadBuf(url,store,key){
  .catch(function(){ return null; });
  loadState[url]=p; return p;
 }
+var COREKEYS=["staged","ready","green","perfect","youwin","continueq"];
 function preload(){
  for(var i=0;i<KEYS.length;i++) loadBuf(CLIP(KEYS[i]),buffers,KEYS[i]);
  for(var j=0;j<BEDS.length;j++) loadBuf(BEDS[j].url,bedBuffers,BEDS[j].key);
+}
+function preloadCore(){
+ for(var i=0;i<COREKEYS.length;i++){ var k=COREKEYS[i]; if(KEYS.indexOf(k)>=0) loadBuf(CLIP(k),buffers,k); }
 }
 var readyPromise=new Promise(function(res){
  var tries=0;
@@ -327,6 +331,7 @@ function bedState(){
   st.beds[bd.key]={staged:bd.gain,node:n?n.gain.gain.value:null}; }
  return st;
 }
-preload();
+/* LOAD TRIM (Dec 29): boot no longer fetches the whole announcer set. The race-critical callouts decode at the first gesture; the full set and the beds follow on the post-entry warm tier. say() still loads on demand. */
+if(window.__lt&&window.__lt.onWarm){ window.__lt.onWarm(preloadCore); window.__lt.onWarm2(preload); } else { preload(); }
 window.__spoolVoice={version:9875,say:say,render:render,lines:KEYS.slice(),muted:muted,ready:readyPromise,loadedCount:loadedCount,bedsActive:function(){ return bedsOn; },bedState:bedState,nowPlaying:function(){ return curLine?curLine.key:null; }};
 })();

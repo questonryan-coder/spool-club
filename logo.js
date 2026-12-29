@@ -6,13 +6,14 @@
 // an opaque background).
 (function(){
 "use strict";
-var SRC="art/logo-primary-alpha.webp";
+var SRC="art/logo-primary-alpha-1120.webp"; /* LOAD TRIM (Dec 29): one-hop 1120w derivative of the master — every logo.js surface draws at <=~700 device px, where the derivative is identical; the 4MB master still ships for the splash/hero srcsets. */
 var RATIO=1520/2944; /* v9874: native asset aspect (femto-4K master 2944x1520), never stretched */
 var img=null, ready=false;
 try{
  img=new Image();
  img.onload=function(){ready=true;};
- img.src=SRC;
+ /* LOAD TRIM: the canvas logo preload waits for the first gesture; draw() already guards on ready. */
+ if(window.__lt&&window.__lt.onWarm) window.__lt.onWarm(function(){ img.src=SRC; }); else img.src=SRC;
 }catch(e){}
 function html(cls){
  /* cls kept for call-site compatibility; sizing is by height so the

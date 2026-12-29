@@ -64,7 +64,7 @@ function unitSplit(){
   '</div><div class="cab-lab black">UP / DOWN</div></div>';
 }
 panel.innerHTML=
- '<div class="cab-logo"><img src="art/logo-primary-alpha.webp" alt="Spool Club"></div>'+
+ '<div class="cab-logo"><img src="art/logo-primary-alpha-768.webp" alt="Spool Club"></div>'+
  unit("cab-blue","SELECT","blue","●","SELECT — confirm highlighted item, start or menu")+
  unitSplit()+
  unit("cab-amber","SHIFT","amber","H","SHIFT — amber button: burnout, launch, shift gears")+

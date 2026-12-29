@@ -106,10 +106,10 @@ document.body.appendChild(tuneEl);
 function coins(){ return window.__spoolCoins?window.__spoolCoins.bal():0; }
 function paintBanner(){
  var r=round();
- banner.innerHTML='<span class="ps-logo"><img src="art/logo-primary-alpha.webp" alt="Spool Club"></span>'+
+ banner.innerHTML='<span class="ps-logo"><img src="art/logo-primary-alpha-768.webp" alt="Spool Club"></span>'+
   '<span class="ps-title">🏁 CREW BRACKET</span>'+
   '<span class="ps-sub">'+(S.active?esc(r.name)+" · NIGHT "+S.night+" · POT "+S.pot+(STORE?" POINTS":" COINS"):"WINNER TAKES THE POT")+'</span>';
- tauntEl.innerHTML='<img src="'+esc(r.img||"")+'" alt="" style="float:left;width:44px;height:56px;object-fit:cover;object-position:top;border-radius:9px;margin-right:8px;border:2px solid '+(r.theme?r.theme.accent:"#ff2ea6")+'">'+"“"+esc(tauntFor(r)).replace(/TRACK|SLIP|ET|BOOST|KINGS/g,function(m){return "<b>"+m+"</b>";})+"”"+
+ tauntEl.innerHTML='<img data-lt-src="'+esc(r.img||"")+'" alt="" style="float:left;width:44px;height:56px;object-fit:cover;object-position:top;border-radius:9px;margin-right:8px;border:2px solid '+(r.theme?r.theme.accent:"#ff2ea6")+'">'+"“"+esc(tauntFor(r)).replace(/TRACK|SLIP|ET|BOOST|KINGS/g,function(m){return "<b>"+m+"</b>";})+"”"+
   '<span class="ps-driver">'+esc(r.driver)+" · "+esc(r.crew)+"</span>";
 }
 function paintTune(){
@@ -124,7 +124,7 @@ function cardHTML(){
  var r=round(), bal=coins();
  var h='<div class="ps-h">🏁 CREW BRACKET</div>';
  if(S.lastQuote&&S.lastQuote.line){
-  h+='<div class="ps-quote" style="display:flex;gap:9px;align-items:center;text-align:left;background:#101527;color:#fff;border:3px solid #00f0ff;border-radius:18px;padding:9px 12px;margin:7px 0;box-shadow:5px 5px 0 #f5b841"><img src="'+esc(S.lastQuote.img||"")+'" alt="" style="width:38px;height:48px;object-fit:cover;object-position:top;border-radius:8px"><div style="font-weight:900;font-style:italic;font-size:13.5px;line-height:1.25">“'+esc(S.lastQuote.line)+'”<div style="font-style:normal;font-size:10.5px;letter-spacing:.07em;color:#9fb0c3">— '+esc(S.lastQuote.driver)+' · '+esc(S.lastQuote.round||"")+(S.lastQuote.win?" · YOU TOOK IT":" · RIVAL TOOK IT")+'</div></div></div>';
+  h+='<div class="ps-quote" style="display:flex;gap:9px;align-items:center;text-align:left;background:#101527;color:#fff;border:3px solid #00f0ff;border-radius:18px;padding:9px 12px;margin:7px 0;box-shadow:5px 5px 0 #f5b841"><img data-lt-src="'+esc(S.lastQuote.img||"")+'" alt="" style="width:38px;height:48px;object-fit:cover;object-position:top;border-radius:8px"><div style="font-weight:900;font-style:italic;font-size:13.5px;line-height:1.25">“'+esc(S.lastQuote.line)+'”<div style="font-style:normal;font-size:10.5px;letter-spacing:.07em;color:#9fb0c3">— '+esc(S.lastQuote.driver)+' · '+esc(S.lastQuote.round||"")+(S.lastQuote.win?" · YOU TOOK IT":" · RIVAL TOOK IT")+'</div></div></div>';
  }
  if(S.active&&S.round>=3){
   h+='<div class="ps-note" style="border:1px solid #ffd23f;border-radius:10px;padding:6px 9px;background:rgba(60,44,0,.35)"><b style="color:#ffd23f">👑 FINAL BOSS — RICKY “KING” VALDEZ.</b> Last rung, boss intensity: the King rolls out his king-spec hero car — the quickest machine in the club — and he does not stumble. Beat him and the bracket, the pot and the crown are yours.</div>';
@@ -132,12 +132,12 @@ function cardHTML(){
  var th=r.theme||{}, ini=r.driver.split(" ").map(function(w){return w[0];}).join("").slice(0,2);
  var _sel=document.getElementById("drag-car"),_tid=_sel?_sel.value:"",_t=[0,0,0]; try{ if(window.__spoolTune&&_tid)_t=window.__spoolTune.get(_tid); }catch(e){}
  var _psi=18+_t[2]*2,_launch=5200+_t[1]*150;
- h+='<div class="ps-stage" style="--ps-accent:'+(th.accent||"#ff2ea6")+';--ps-glow:'+(th.glow||"")+'"><div><img class="ps-portrait" src="'+esc(r.card||r.img||"")+'" alt="'+esc(r.driver)+' portrait" style="border:3px solid '+(th.accent||"#ff2ea6")+'"><div class="ps-note" style="text-align:center"><b>'+esc(r.driver)+'</b><br>'+esc(r.crew)+' · '+esc(r.home||"")+'<br>'+esc(th.sig||"")+'<br><span class="ps-bpm">♪ '+(th.bpm||120)+' BPM THEME</span></div></div>'+
+ h+='<div class="ps-stage" style="--ps-accent:'+(th.accent||"#ff2ea6")+';--ps-glow:'+(th.glow||"")+'"><div><img class="ps-portrait" data-lt-src="'+esc(r.card||r.img||"")+'" alt="'+esc(r.driver)+' portrait" style="border:3px solid '+(th.accent||"#ff2ea6")+'"><div class="ps-note" style="text-align:center"><b>'+esc(r.driver)+'</b><br>'+esc(r.crew)+' · '+esc(r.home||"")+'<br>'+esc(th.sig||"")+'<br><span class="ps-bpm">♪ '+(th.bpm||120)+' BPM THEME</span></div></div>'+
  '<div class="ps-bubble"><span class="ps-ribbon">'+esc(r.driver)+'</span>“'+esc(tauntFor(r))+'”<div style="font-size:11px;color:#9fb0c3;font-weight:800;margin-top:5px">WINNER TAKES THE POT · '+(STORE?"POINTS":"COINS")+' ONLY</div></div>'+
  '<div><div class="ps-dial"><span class="ps-dial-lab">LAUNCH RPM</span><span class="ps-dial-val">'+_launch+'</span><span class="ps-dial-sub">'+_psi+' PSI READY</span></div><div class="ps-note">🔧 TUNING<div class="ps-tunebar"><i style="width:'+Math.min(96,40+_psi*2)+'%"></i></div>Turbo '+_psi+' PSI · Gearing · Nitrous · Launch '+_launch+'<br>BOOST = MONEY</div></div></div>';
  h+='<div class="ps-vs">YOU vs '+esc(r.driver)+((r.crew&&r.crew!==r.name&&r.driver.indexOf(r.crew)<0)?' · '+esc(r.crew):'')+' · '+esc(r.name)+' · NIGHT '+S.night+'</div>'; /* v9870: no triple epithet — driver carries it, crew==round name for Nealon */
  h+='<div class="ps-ladder">'+ROUNDS.map(function(x,i){
-   return '<span class="ps-rung'+(S.active&&i===S.round?" on":(S.active&&i<S.round?" done":""))+'" style="border-color:'+((x.theme&&x.theme.accent)||"#2a3342")+'"><img class="ps-rung-img" src="'+esc(x.img||"")+'" alt="">'+esc(x.name)+"<br>"+esc(x.driver.split(" ")[0])+"</span>";
+   return '<span class="ps-rung'+(S.active&&i===S.round?" on":(S.active&&i<S.round?" done":""))+'" style="border-color:'+((x.theme&&x.theme.accent)||"#2a3342")+'"><img class="ps-rung-img" data-lt-src="'+esc(x.img||"")+'" alt="">'+esc(x.name)+"<br>"+esc(x.driver.split(" ")[0])+"</span>";
  }).join("")+"</div>";
  h+='<div class="ps-note">🔍 <b>Scout — '+esc(r.driver)+':</b> '+esc(r.style)+'.<br>⚠️ '+esc(r.weak)+'.'+(storyHook(r)?'<br>📖 '+esc(storyHook(r)):'')+'</div>'; /* v3421 rival personality behind the pink door, never on the strip */
  if(S.active){
