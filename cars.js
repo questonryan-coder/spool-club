@@ -150,7 +150,7 @@ const CARS = [
   story:"The tuner six's first home: this luxury coupe got the twin-turbo six before the Ironblock did. A grand tourer with a tuner heart, still under the radar in the US.",
   auction:{q:"What does the record book carry clean Off Radars at?", options:["$12–20k","$25–38k","$55k+"], correct:1, note:"The tuner six lived here before the Ironblock made it famous. Good ones land in the high $20ks in the book — tuner credibility at half the price of its famous cousins."}, art:"art/soarer.jpg"},
  // ===== WAVE 2 (added Dec 7, 2026 — rotation extended to 48) =====
- {id:"sl65", num:16, sideArt:"art/side/sl65.webp?v=10011", val:55, name:"Silk Hammer", years:"2005–2011", set:"euro", rarity:"Epic",
+ {id:"sl65", num:16, sideArt:"art/side/sl65.webp?v=10025", val:55, name:"Silk Hammer", years:"2005–2011", set:"euro", rarity:"Epic",
   engine:"6.0L twin-turbo V12", hp:604, tq:738, zero:4.2, top:155,
   story:"738 lb-ft of torque in a convertible with massaging seats. The Silk Hammer was a sledgehammer in a silk glove — the biggest hammer of its era, limited only by its tires and your courage.",
   auction:{q:"What does the record book carry the best Silk Hammer roadsters at?", options:["$25–40k","$45–65k","$90k+"], correct:1, note:"738 lb-ft in a convertible with massaging seats. Low-mile cars top the $45–65k band in the book; the hardcore coupe edition is a different planet at $300k+."}, art:"art/sl65.jpg"},
