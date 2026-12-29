@@ -84,7 +84,7 @@ var DIMS={
  sonicneedle:{len:16.50,h:3.70}, machneedle:{len:17.50,h:3.80},
  crushking:{len:5.20,h:3.70}, mudking:{len:5.40,h:3.80},
  apexformula:{len:5.63,h:0.97}, indyapex:{len:5.12,h:0.97},
- hydrofang:{len:8.60,h:2.40}, wavefang:{len:8.80,h:2.50},
+ hydrofang:{len:8.60,h:2.40}, wavefang:{len:8.80,h:2.50}, flatline:{len:7.60,h:1.60},
  maglevneedle:{len:26.00,h:3.40}, railneedle:{len:25.00,h:3.80},
  snowkart:{len:3.20,h:1.20}, mowmonster:{len:2.40,h:1.10},
  stoolracer:{len:1.60,h:1.00}, roadster2:{len:4.55,h:1.15}
@@ -396,7 +396,8 @@ var MTUNE={
  mowmonster:{dz:0.156,ks:0.04,kd:1.6},
  stoolracer:{dz:-2.5},
  roadster2:{dz:-0.025,ks:0.103,kd:1.6},
- wavefang:{dz:0,ks:5.954}
+ wavefang:{dz:0,ks:5.954},
+ flatline:{dz:0,ks:5}
 };
 var _machCache={};
 function machine(zero,top,car){

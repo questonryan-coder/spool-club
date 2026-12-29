@@ -15,9 +15,10 @@
     "floatfang",
     "driftfang",
     "hydrofang",
-    "railneedle"
+    "railneedle",
+    "wavefang"
    ],
-   "parked_note": "The four parked machines (hydrofang, floatfang, driftfang, railneedle) are not in the game and hold no drivers. Wavefang returned to the active fleet as the Orbfang in v9899 and took a regular before it shipped. If another returns to the active fleet, it takes a regular by the same tag-fit rules before it ships."
+   "parked_note": "The five parked machines (hydrofang, floatfang, driftfang, railneedle, wavefang) are not in the game and hold no drivers. Wavefang returned to the active fleet as the Orbfang in v9899 and took a regular before it shipped; when the Orbfang was parked again by owner ruling on Dec 29, 2026 and FLATLINE took her live slot, her regular moved to the Flatline seat by the same tag-fit rules. If another returns to the active fleet, it takes a regular by the same tag-fit rules before it ships."
   }
  },
  "cast": [
@@ -1084,16 +1085,16 @@
    "story_line": "The Orbital Roadster flies on blue jets and its driver answers to a name the entry form spells three different ways — E. Vasquez has never been seen at the counter, but the car is always fueled, always legal, and always gone by dawn."
   },
   {
-   "id": "reg-wavefang",
+   "id": "reg-flatline",
    "name": "Rae “Wake” Callister",
    "trait": "water-record chaser",
-   "vehicle_id": "wavefang",
+   "vehicle_id": "flatline",
    "medallion_color": "#1abc9c",
    "tags": {
     "era": "boat-class",
     "temperament": "fearless"
    },
-   "story_line": "Rae chased the water record in this hull for six seasons, launching soft and living for the top end. When the boat grew four rubber spheres and came ashore as the Orbfang, she came with it — and the launch that was always its weakness turns out to be the whole point on land. Nobody hooks a turbine like the woman who used to float it."
+   "story_line": "Rae chased the water record in this hull for six seasons, launching soft and living for the top end. When the boat grew four rubber spheres and came ashore as the Orbfang, she came with it. When the Orbfang was parked by owner ruling, she took the seat of its replacement — Flatline, a closed land-speed coupe built for one number — because a record chaser recognises a car with a single honest purpose. Nobody hooks a turbine like the woman who used to float it."
   }
  ]
 }

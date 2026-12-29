@@ -7,29 +7,32 @@ pair traps ~2% under card at an exact card ET; Stool Racer's card pair — 16.50
 54 MPH top speed — is mutually impossible, it runs 17.61 @ 54). Real-car times are computed by
 the same physics the game races with.
 
-Roster: 85 active cars (50 factory + 35 Monsters). The non-strip vehicles parked by
+Roster: 92 active cars (50 factory + 42 Monsters). The non-strip vehicles parked by
 owner ruling on Dec 18, 2026 (one track for now) are listed at the end; seven returned in v9855
-and the Orbfang — Wavefang rebuilt on four rubber spheres — returned in v9899. Four remain parked.
+and the Orbfang — Wavefang rebuilt on four rubber spheres — returned in v9899. On Dec 29, 2026
+the owner swapped the Orbfang out of the live fleet for FLATLINE, the simple 400 mph car:
+the Orbfang is parked again (five remain parked) and Flatline holds her #84 slot and her rank
+line is replaced by Flatline's own measured card below.
 
 1. **Nitro Queen Top Fuel Dragster** — 5.85s @ 304 MPH · Monster
 2. **Nitro Monster Top Fuel Dragster** — 5.9s @ 300 MPH · Monster
-3. **Goldchaser V4-E** — 7.42s @ 198 MPH · Monster
-4. **Nightforge Concept** — 7.8s @ 180 MPH · Monster
-5. **Kingvolt V4-E** — 7.85s @ 182 MPH · Monster
-6. **TwinFang V4-E** — 7.9s @ 186 MPH · Monster
-7. **Orbital Roadster** — 7.9s @ 184 MPH · Monster · Secret
-8. **Sonic Pursuit V4-E** — 7.95s @ 192 MPH · Monster
-9. **Stormarc Concept** — 8.00s @ 175 MPH · Monster
-10. **Lumen Trail V4-E** — 8.1s @ 184 MPH · Monster
-11. **Hazard** — 8.1s @ 172 MPH · Monster
-12. **Compound Twin-Turbo Standing-Mile Monster** — 8.3s @ 178 MPH · Monster
-13. **Phantom Strike** — 8.3s @ 168 MPH · Monster
-14. **Crimson Capsule V4-E** — 8.4s @ 176 MPH · Monster
-15. **Carbon Drag** — 8.4s @ 165 MPH · Monster
-16. **Carbon Wraith Concept** — 8.5s @ 162 MPH · Monster
-17. **Podroller V4-E** — 8.8s @ 160 MPH · Monster
-18. **Inline-Six Twin-Turbo Monster** — 8.9s @ 158 MPH · Monster
-19. **Orbfang** — 9.09s @ 185 MPH · Monster
+3. **Flatline** — 7.05s @ 230 MPH · Monster
+4. **Goldchaser V4-E** — 7.42s @ 198 MPH · Monster
+5. **Nightforge Concept** — 7.8s @ 180 MPH · Monster
+6. **Kingvolt V4-E** — 7.85s @ 182 MPH · Monster
+7. **TwinFang V4-E** — 7.9s @ 186 MPH · Monster
+8. **Orbital Roadster** — 7.9s @ 184 MPH · Monster · Secret
+9. **Sonic Pursuit V4-E** — 7.95s @ 192 MPH · Monster
+10. **Stormarc Concept** — 8.00s @ 175 MPH · Monster
+11. **Lumen Trail V4-E** — 8.1s @ 184 MPH · Monster
+12. **Hazard** — 8.1s @ 172 MPH · Monster
+13. **Compound Twin-Turbo Standing-Mile Monster** — 8.3s @ 178 MPH · Monster
+14. **Phantom Strike** — 8.3s @ 168 MPH · Monster
+15. **Crimson Capsule V4-E** — 8.4s @ 176 MPH · Monster
+16. **Carbon Drag** — 8.4s @ 165 MPH · Monster
+17. **Carbon Wraith Concept** — 8.5s @ 162 MPH · Monster
+18. **Podroller V4-E** — 8.8s @ 160 MPH · Monster
+19. **Inline-Six Twin-Turbo Monster** — 8.9s @ 158 MPH · Monster
 20. **Dawn Wedge Boost Legend** — 9.2s @ 156 MPH · Monster
 21. **Twin-Turbo 1216 Naked-Bike Monster** — 9.2s @ 152 MPH · Monster
 22. **Apex Formula Twin-Turbo Monster** — 9.3s @ 152 MPH · Monster
@@ -107,6 +110,7 @@ streamliners don't race a drag strip. Their records and art are preserved in the
 - **Driftfang Hover Monster** — 8.6s @ 196 MPH · Monster
 - **Floatfang Hover Monster** — 8.8s @ 190 MPH · Monster
 - **Twin-Engine Streamliner ’78** — 9.00s @ 205 MPH · Monster
+- **Orbfang** — 9.09s @ 185 MPH · Monster
 - **Dune Reins Twin-Jet Chariot** — 9.6s @ 240 MPH · Monster
 - **Salt Reins Twin-Jet Chariot** — 9.8s @ 248 MPH · Monster
 - **Hydrofang Fastest Boat Monster** — 10.2s @ 230 MPH · Monster

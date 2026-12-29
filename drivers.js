@@ -187,7 +187,7 @@ mowmonster:{cockpitMode:"open",figure:"seatedPhoto",seatX:0.2269,seatY:0.4650,dr
  jeskov4e:{cockpitMode:"none"}, hazardcrx:{cockpitMode:"none"}, phantom:{cockpitMode:"none"}, stormarc:{cockpitMode:"none"},
  carbonwraith:{cockpitMode:"none"}, nightforge:{cockpitMode:"none"}, stackrig:{cockpitMode:"none"}, chromerig:{cockpitMode:"none"},
  nightscanner:{cockpitMode:"none"}, dawnscanner:{cockpitMode:"none"}, crushking:{cockpitMode:"none"}, mudking:{cockpitMode:"none"},
- wavefang:{cockpitMode:"none"}, floatfang:{cockpitMode:"none"}, driftfang:{cockpitMode:"none"},
+ flatline:{cockpitMode:"none"}, wavefang:{cockpitMode:"none"}, floatfang:{cockpitMode:"none"}, driftfang:{cockpitMode:"none"},
 };
 
 /* ---------- VAL-11 / VAL-12 gate (spec Step 0, finalized) ----------
