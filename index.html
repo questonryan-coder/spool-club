@@ -6182,6 +6182,22 @@ body.race-result #drag-call:empty{display:none!important}
     if(window.SpoolJuice)SpoolJuice.draw(g,W,H,tsec,!!nitroKick,_lowFx,(typeof _youPos!=="undefined"&&_youPos)?(pick.awd?[{x:_youPos.cx-_youPos.w*.32,y:_youBase-_youPos.h*.16},{x:_youPos.cx+_youPos.w*.32,y:_youBase-_youPos.h*.16}]:[{x:_youPos.cx-_youPos.w*.32,y:_youBase-_youPos.h*.16}]):null,{px:px,rx:rx,mph:mph,phase:phase,racing:racingNow,dist:DIST,rival:rival&&rival.name,youBase:_youBase,burnHeat:burnHeat,nosFlow:(P&&P.launched)?_fxNosFlow(P,true,simT-(P.react||0)):0,fxSmoke:(window.__fxYou&&window.__fxYou.smoke)||0,boardsBottom:(window.__sbOn===false?0:((typeof _sbBase==="number"&&isFinite(_sbBase))?_sbBase:0))}); /* v9021 stage2 env + v8997 speed lines/vignette pulse/hit flash, under plates */ /* v9857: env gains burnHeat/nosFlow/fxSmoke so the ambience layer reads causes too */ /* v9892: env gains boardsBottom (the top-end scoreboards' lower edge) so the finish burst can be kept clear of the boards */ /* v9995: boardsBottom is 0 whenever the boards are off-frame (__sbOn), so the keep-clear arms exactly when a burst could cover a digit — and stale geometry from a previous race can never floor an early-race burst */
     // gap label
     /* v4461 canvas gap pill deleted: dash carries gap, nothing blocks far lane */
+    /* v10034 HUD SCREEN-SPACE LAW (Phase 2 addendum, owner phone frames
+       Dec 29 15:12): the lane plates are HUD and must live in screen
+       space, but they were drawn under the accumulated camera stack
+       (shake / juice / moment / KZOOM), so the staging push-in carried
+       both plates off the top corners — measured on the live transform
+       at greenwait (landscape, applied zoom 1.498): the plate fillText
+       ran at a = base x 1.498 with e=-158, putting LANE 1's left edge
+       at -93 logical px and LANE 2's right edge 188 px past W, exactly
+       the owner's clipped-cards frame; the plates snapped back when
+       the run began and the factor returned to 1. Reset to the frame's
+       own base transform here: everything above this line is world,
+       everything below (plates + reaction pill) is HUD. In portrait
+       the v9992 staging cap currently masks the same defect (cap =
+       1.000 whenever _stageShift saturates); the law is unconditional
+       so no geometry can re-arm it. */
+    g.setTransform(dpr*S,0,0,dpr*S,0,0);
     // angular plates + center logo (both O turbos)
     var _pw=tallScene?Math.min((W-24)/2,W*.44):Math.min(168,Math.max(118,W*.27)),_ph=tallScene?Math.max(62,Math.min(76,H*.13)):Math.max(54,Math.min(60,H*.30)),_pf=tallScene?1:.74; /* v9848 plates taller: four separated text lines need the room */ /* v6669 laptop plates wide/tall enough: name never clipped by angled cut; v9847 plates widened again: at 122px the name fit window was 61px and the longest plate name clipped mid-word on the owner's phone (Dec 18) */
     if(tallScene&&W<560)_ph=Math.max(68,Math.min(_ph,76)); /* v5949 logical W<560 is laptop too: portrait floor only when tall */if(tallScene&&H<170){_ph=62;_pw=Math.min(_pw,W*.40);}
