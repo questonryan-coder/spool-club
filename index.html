@@ -5160,18 +5160,19 @@ body.race-result #drag-call:empty{display:none!important}
       captures caught a landscape launch frame clipping the Crush
       King's tail on exactly this. A car whose art has not landed
       casts no vote; no votes, factor 1. */
-   var _fitF=1,_fitAnchor="",_fitBind="",_fbY=null,_fbR=null;
+   var _fitF=1,_fitAnchor="",_fitBind="",_fbY=null,_fbR=null,_laneCap=Infinity;
    (function(){ function _fitPitchDeg(car){ try{ var bf=(window.SpoolWheels&&SpoolWheels.bodyFactors)?SpoolWheels.bodyFactors({carId:car.id,cls:PHYS.clsOf(car),wheelie:(PHYS.machineProfile?PHYS.machineProfile(car).wheelie:1),tire:{transfer:0.45,slip:0},accel:0,mph:0,shiftDrop:0}):null; if(!bf) return 10; return Math.min(12,Math.max(0,bf.tgt)*1.15); }catch(e){ return 10; } }
-    function _fitBox(car,w){ var img=cvCarImg(car); if(!img) return null; var iw=img.naturalWidth||img.width, ih=img.naturalHeight||img.height; if(!iw||!ih) return null; var sb=SPRITE_BOX[car.id]||[0,0,1,1], bw=Math.max(.01,sb[2]-sb[0]), bh=Math.max(.01,sb[3]-sb[1]); var s=PHYS.scaleOf(car), cap=(s.tall||PHYS.clsOf(car)==="bike")?0.62:0.46; var h=Math.min(w*(ih*bh)/(iw*bw)*(SCALE_TRIM[car.id]||1),w*cap); var th=_fitPitchDeg(car)*Math.PI/180, cs=Math.cos(th), sn=Math.sin(th); return {w:w*cs+h*sn,h:h*cs+w*sn+0.05*h}; }
+    function _fitBox(car,w){ var img=cvCarImg(car); if(!img) return null; var iw=img.naturalWidth||img.width, ih=img.naturalHeight||img.height; if(!iw||!ih) return null; var sb=SPRITE_BOX[car.id]||[0,0,1,1], bw=Math.max(.01,sb[2]-sb[0]), bh=Math.max(.01,sb[3]-sb[1]); var s=PHYS.scaleOf(car), cap=(s.tall||PHYS.clsOf(car)==="bike")?0.62:0.46; var h=Math.min(w*(ih*bh)/(iw*bw)*(SCALE_TRIM[car.id]||1),w*cap); var th=_fitPitchDeg(car)*Math.PI/180, cs=Math.cos(th), sn=Math.sin(th); return {w:w*cs+h*sn,h:h*cs+w*sn+0.05*h,dh:h}; }
     _fbY=_fitBox(pick,_bw0*PHYS.scaleOf(pick).disp); _fbR=_fitBox(rival,_bw0*PHYS.scaleOf(rival).disp*.93);
     var _yB=H*(tallScene?0.865:0.888), _rB=H*(tallScene?0.645:0.610), _mT=H*0.0175, _best=null, _cand=[];
     if(_fbY) _cand.push([0.965*W/_fbY.w,pick.id,"width"],[(_yB-_mT)/_fbY.h,pick.id,"height"]);
     if(_fbR) _cand.push([0.965*W/_fbR.w,rival.id,"width"],[(_rB-_mT)/_fbR.h,rival.id,"height"]);
+    var _dhM=0; if(_fbY)_dhM=Math.max(_dhM,_fbY.dh); if(_fbR)_dhM=Math.max(_dhM,_fbR.dh); if(_dhM>0)_laneCap=(_yB-_rB)/_dhM; /* the taller DRAWN body (either lane) sets the lane-separation cap: the factor at which that body exactly fills the lane separation */
     for(var _fi=0;_fi<_cand.length;_fi++){ if(!_best||_cand[_fi][0]<_best[0]) _best=_cand[_fi]; }
     if(_best){ _fitF=_best[0]; _fitAnchor=_best[1]; _fitBind=_best[2]; } })();
-   var _fitEase=(px<=0)?1:Math.max(0,1-px/30), _fitA=_fitF<1?_fitF:1+(_fitF-1)*_fitEase;
+   var _fitEase=(px<=0)?1:Math.max(0,1-px/30), _fitA=_fitF<1?_fitF:Math.min(1+(_fitF-1)*_fitEase,Math.max(_laneCap,0.95)); /* LANE-SEPARATION CAP (owner phone, Dec 29 01:00 — "Did this car get built ontop of itself or something?"): the v9847 spread set the lane bases 0.278H apart so a sports car's height fits INSIDE the separation, but the v9936 GROW ignored the separation — at staging it scaled both cars to 1.72x (owner pair) and the near car's roof crossed the far car's ground line by 44.8px, the pair reading as one car stacked on another; at the composed factor the same pair sits flush (drawn crossing +2.9px, zero visible gap door-to-door). The applied factor is now capped at the lane cap — the factor where the taller drawn body exactly fills the separation — floored at 0.95 so the composed framing never shrinks more than 5% for the lane rule: at the cap the near roof just kisses the far ground line at rest, and the staging close-up survives only where the lanes can hold it (small cars). SHRINK factors are untouched: a frame-filling giant (semi, monster truck) still anchors the frame per the Barely-Fit law, and its far-lane occlusion is true perspective (PROOF captures, Dec 29). */
    var _bwA=_bw0*_fitA;
-   window.__fitGeom={F:+_fitF.toFixed(3),applied:+_fitA.toFixed(3),anchor:_fitAnchor,bind:_fitBind,you:_fbY?{w:+_fbY.w.toFixed(1),h:+_fbY.h.toFixed(1)}:null,riv:_fbR?{w:+_fbR.w.toFixed(1),h:+_fbR.h.toFixed(1)}:null,W:Math.round(W),H:Math.round(H)};
+   window.__fitGeom={F:+_fitF.toFixed(3),applied:+_fitA.toFixed(3),laneCap:isFinite(_laneCap)?+_laneCap.toFixed(3):null,anchor:_fitAnchor,bind:_fitBind,you:_fbY?{w:+_fbY.w.toFixed(1),h:+_fbY.h.toFixed(1)}:null,riv:_fbR?{w:+_fbR.w.toFixed(1),h:+_fbR.h.toFixed(1)}:null,W:Math.round(W),H:Math.round(H)};
    var _youW0=_bwA*PHYS.scaleOf(pick).disp, _rivW0=_bwA*PHYS.scaleOf(rival).disp*.93;
    var _youOff0=_frontOffPx(pick,_youW0), _rivOff0=_frontOffPx(rival,_rivW0);
    var _anchorBase=W*(tallScene?0.44:0.36);
