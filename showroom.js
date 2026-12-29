@@ -161,7 +161,35 @@
    the SR-8 reset chip stays bottom-right; NAME LAW unchanged
    (roster names only; locked secret cars read CLASSIFIED /
    SECRET MACHINE). Layout, scale, ground line, zoom, glow —
-   untouched. */
+   untouched.
+   v10028 SR-13 — THE PLATE FITS THE NAME (owner-approved plan
+   Dec 29, 2026, on the verification sweep's PROVEN verdict): the
+   v9962 narrow plate made long names WRAP inside it — measured
+   on the live build, the name span wrapped to 2+ lines on 30/92
+   cards at 412px and 29/92 at 360px (hassserafini to 3 lines;
+   wrapped plate 33.7px vs 21.7px single-line). The fix is width,
+   not smaller type: the plate's max-width clamp grows from 32%
+   to 76% of the stage (460px cap and 124px floor unchanged), so
+   the plate claims the empty centre-top headroom the v9962 pass
+   left unused, and the name span gains white-space:nowrap. The
+   name font clamp is UNCHANGED — clamp(8.5px,2.1vw,13.5px) —
+   so no name renders one pixel smaller than the v9962 design
+   the owner approved; 8.5px stands as the plate's readability
+   floor and no car needed a pillName alias (the longest name,
+   hassserafini at 41 chars, measures 232.4px of text at 8.5px =
+   a 251px plate, inside the widened cap at both phone widths).
+   Sprite safety re-proven by direct alpha measurement on the
+   shipped bytes (all 92 cards, both viewports): a plate only
+   widens to its own car's name, the only two sprites that reach
+   the plate band (stackrig, chromerig) carry short names whose
+   plates stay at ~142px/~151px, and ZERO cars lose a single
+   opaque sprite pixel to the widened plate — the v9962 law
+   holds. Rarity line, spec line, layout, scale, ground line,
+   zoom, glow — untouched. The class is gated permanently by the
+   v10025 PILL GATE in diag/test-v9837.js (probe
+   diag/probe-v10025-pill.js), carried into the shipped suite by
+   the v10025 halo ship in its failing state and flipped to PASS
+   by this ship: zero wrapped names at 360px + 412px. */
 (function(){
 "use strict";
 var host=document.getElementById("showroom360"); if(!host||typeof CARS==="undefined") return;
@@ -263,7 +291,7 @@ host.innerHTML=
  +'<div class="sr-glow" style="position:absolute;border-radius:50%;background:radial-gradient(ellipse,rgba(64,200,255,.20),rgba(64,200,255,.07) 45%,rgba(255,46,166,.05) 62%,transparent 75%);pointer-events:none"></div>'
  +'<img class="sr-img" data-i="'+i+'" alt="'+(lock?"Secret machine":esc(c.name))+'" draggable="false" loading="lazy" decoding="async" src="'+esc(side)+'" style="position:absolute;pointer-events:none;'+(lock?"filter:blur(14px) brightness(.55) drop-shadow(0 14px 18px rgba(0,0,0,.65));":c.id==="overboost"?"filter:brightness(1.22) drop-shadow(0 14px 18px rgba(0,0,0,.65));":"filter:drop-shadow(0 14px 18px rgba(0,0,0,.65));")+'">' /* CLOSURE PASS T6b: Overboost only — her sprite is a bright gunmetal car at full size (silver highlight band, polished wheels, black glass all separate), but at card size against the dark stage her mid-tones average down and body/glass/wheels merge into one dark mass. A presentation-only brightness lift on HER card img separates the tones again (body lifts ~+30 levels, glass stays near-black). Sprite file untouched, every other car's filter string byte-identical — same per-car special-case pattern as roadster2's stage shadow above. */
  +'<img src="art/logo-primary-alpha.webp" alt="Spool Club" style="position:absolute;top:8px;left:10px;height:32px;width:auto;pointer-events:none">'
- +'<span style="position:absolute;top:clamp(2px,.6vw,8px);right:clamp(7px,1.7vw,10px);max-width:clamp(124px,32%,460px);text-align:right;background:linear-gradient(135deg,rgba(10,6,20,.90),rgba(24,8,30,.90));border:1.5px solid rgba(255,46,166,.8);border-radius:9px;padding:clamp(2px,.5vw,5px) clamp(8px,1.9vw,11px) clamp(2px,.5vw,7px);box-shadow:0 0 16px rgba(255,46,166,.35),inset 0 0 14px rgba(46,124,246,.16);pointer-events:none">'+(lock?'<span style="display:block;color:#ff5fc8;font-size:clamp(6px,1.55vw,9px);font-weight:800;letter-spacing:.22em;line-height:1.2">CLASSIFIED</span><span style="display:block;color:#fff;font-size:clamp(8.5px,2.1vw,13.5px);font-weight:900;letter-spacing:.03em;line-height:1.15">SECRET MACHINE</span>':'<span style="display:block;color:#ff5fc8;font-size:clamp(6px,1.55vw,9px);font-weight:800;letter-spacing:.22em;line-height:1.2">'+esc(String(c.rarity||"").toUpperCase())+'</span><span style="display:block;color:#fff;font-size:clamp(8.5px,2.1vw,13.5px);font-weight:900;letter-spacing:.03em;line-height:1.15">'+esc(String(c.name).toUpperCase())+'</span>')+'</span>'
+ +'<span style="position:absolute;top:clamp(2px,.6vw,8px);right:clamp(7px,1.7vw,10px);max-width:clamp(124px,76%,460px);text-align:right;background:linear-gradient(135deg,rgba(10,6,20,.90),rgba(24,8,30,.90));border:1.5px solid rgba(255,46,166,.8);border-radius:9px;padding:clamp(2px,.5vw,5px) clamp(8px,1.9vw,11px) clamp(2px,.5vw,7px);box-shadow:0 0 16px rgba(255,46,166,.35),inset 0 0 14px rgba(46,124,246,.16);pointer-events:none">'+(lock?'<span style="display:block;color:#ff5fc8;font-size:clamp(6px,1.55vw,9px);font-weight:800;letter-spacing:.22em;line-height:1.2">CLASSIFIED</span><span style="display:block;color:#fff;font-size:clamp(8.5px,2.1vw,13.5px);font-weight:900;letter-spacing:.03em;line-height:1.15">SECRET MACHINE</span>':'<span style="display:block;color:#ff5fc8;font-size:clamp(6px,1.55vw,9px);font-weight:800;letter-spacing:.22em;line-height:1.2">'+esc(String(c.rarity||"").toUpperCase())+'</span><span style="display:block;color:#fff;font-size:clamp(8.5px,2.1vw,13.5px);font-weight:900;letter-spacing:.03em;line-height:1.15;white-space:nowrap">'+esc(String(c.name).toUpperCase())+'</span>')+'</span>'
  +'<span style="position:absolute;top:48px;left:10px;background:rgba(0,0,0,.68);color:#f5c542;font-weight:800;font-size:12px;padding:5px 10px;border-radius:999px;pointer-events:none">'+(c.id==="roadster2"?"WHITE ROADSTER · DRIVABLE · WINNABLE · ":"")+'SIDE</span>'
  +'</div>'
  +'<div style="text-align:center;font-weight:800;font-size:16px;margin-top:7px">'+(lock?"Secret machine":esc((window.__spoolNumTag?window.__spoolNumTag(c):"")+c.name))+(own?"  ✓ IN YOUR GARAGE":"")+'</div>'
