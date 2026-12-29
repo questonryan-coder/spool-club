@@ -487,20 +487,14 @@ function draw(now){
   var po=-((px*13)%260);
   for(var pxx=po-260;pxx<W+260;pxx+=260){ var pgy=trackY+(H-trackY)*.42, pg2=g.createRadialGradient(pxx+90,pgy,4,pxx+90,pgy,74);
     pg2.addColorStop(0,"rgba(0,0,0,.20)"); pg2.addColorStop(.7,"rgba(0,0,0,.12)"); pg2.addColorStop(1,"rgba(0,0,0,0)"); g.fillStyle=pg2; g.beginPath(); g.ellipse(pxx+90,pgy,74,9,0,0,7); g.fill();
-    g.fillStyle="rgba(170,210,255,.07)"; g.fillRect(pxx+30,trackY+8,3,H-trackY-16); g.fillRect(pxx+180,trackY+8,2,H-trackY-16); }
+    var bi=Math.round((pxx+px*13)/260),h1=(((bi*2654435761)>>>0)%1000)/1000,h2=(((bi*2246822519+1013904223)>>>0)%1000)/1000,h3=(((bi*3266489917+2654435761)>>>0)%1000)/1000,th=H-trackY; g.fillStyle="rgba(170,210,255,"+(0.028+0.038*h3).toFixed(3)+")"; g.fillRect(pxx+18+Math.round(h1*44),trackY+8+h2*th*0.30,3,th*(0.34+0.26*h1)); g.fillRect(pxx+158+Math.round(h2*48),trackY+8+h1*th*0.34,2,th*(0.30+0.26*h3)); } /* v10033 CENSUS FIX (Addendum 10 claim 3): same broken-streak treatment as the main race — the uniform full-height rects read as tile seams */
   /* speed streaks: the pair's real velocity, the race's shutter law */
   var sv=(CYC.racers.length===2&&(CYC.phase==="run"||CYC.phase==="coast"))?Math.max(CYC.racers[0].v,CYC.racers[1].v):0;
   var sLen=sv*13/48, sA=Math.max(0,Math.min(1,(sv-3)/42))*0.16*(REDUCED?0.45:1);
   if(sA>0.004){ for(var si2=0;si2<7;si2++){ var sxx=(((si2*173.3-px*13)%(W+240))+(W+240))%(W+240)-120, syy=trackY+(H-trackY)*(0.30+0.62*((si2*0.618)%1));
     var sgr=g.createLinearGradient(sxx,0,sxx+sLen,0); sgr.addColorStop(0,"rgba(190,215,255,0)"); sgr.addColorStop(0.5,"rgba(190,215,255,"+sA.toFixed(3)+")"); sgr.addColorStop(1,"rgba(190,215,255,0)");
     g.fillStyle=sgr; g.fillRect(sxx,syy,Math.max(1,sLen),2); } }
-  /* the pair + the tree + K, in the race's lane-depth order */
-  if(CYC.racers.length===2) drawRunCar(g,CYC.racers[0],L);
-  g.fillStyle="#0b0e14"; g.fillRect(L.lineX-L.poleW/2,L.treeTop,L.poleW,L.midBase-L.treeTop+4);
-  g.fillStyle="#11141d"; g.fillRect(L.lineX-0.30*L.ppmF,L.treeTop,0.60*L.ppmF,0.10*L.ppmF);
-  drawTreeLayer(g,now,L,REDUCED);
-  drawKLayer(g,now,L,REDUCED,false);
-  if(CYC.racers.length===2) drawRunCar(g,CYC.racers[1],L);
+  /* v10033 CENSUS FIX (Addendum 10 claim 4): the line bars paint in the track pass, BEFORE the pair, the tree and K (the main race's order) — the start bar used to cross K's arm/leg/shoe and the finish stripe painted over both cars */
   /* the start line, on the gap plane like every world object */
   var startX=gapX(L,0);
   if(startX>-60&&startX<W+60){ g.fillStyle="rgba(255,255,255,.92)"; g.fillRect(startX,trackY,4,H-trackY); g.fillStyle="#37d67a"; g.fillRect(startX-2,trackY,8,5); }
@@ -508,6 +502,13 @@ function draw(now){
   var finX=gapX(L,DIST_M);
   if(finX>-80&&finX<W+80){ var cw2=Math.max(6,L.gapScale*1.1);
     for(var fy2=trackY,row=0;fy2<H;fy2+=cw2,row++) for(var fxx=0;fxx<2;fxx++){ if((row+fxx)%2===0){ g.fillStyle="rgba(240,244,248,.45)"; g.fillRect(finX+fxx*cw2,fy2,cw2,Math.min(cw2,H-fy2)); } } }
+  /* the pair + the tree + K, in the race's lane-depth order */
+  if(CYC.racers.length===2) drawRunCar(g,CYC.racers[0],L);
+  g.fillStyle="#0b0e14"; g.fillRect(L.lineX-L.poleW/2,L.treeTop,L.poleW,L.midBase-L.treeTop+4);
+  g.fillStyle="#11141d"; g.fillRect(L.lineX-0.30*L.ppmF,L.treeTop,0.60*L.ppmF,0.10*L.ppmF);
+  drawTreeLayer(g,now,L,REDUCED);
+  drawKLayer(g,now,L,REDUCED,false);
+  if(CYC.racers.length===2) drawRunCar(g,CYC.racers[1],L);
   /* distance cones along the lane divider, on the car plane */
   g.fillStyle="rgba(255,120,40,.85)";
   for(var cm=30.48;cm<DIST_M;cm+=30.48){ var cxp=worldX(cm); if(cxp<-20||cxp>W+20) continue;
