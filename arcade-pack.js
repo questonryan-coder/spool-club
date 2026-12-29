@@ -55,7 +55,7 @@ var css=[
 ".fin-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,5,10,.80) 0%,rgba(3,5,10,.48) 36%,rgba(3,5,10,0) 60%);z-index:1;pointer-events:none}",
 "@media(orientation:portrait){.fin-scrim{background:linear-gradient(180deg,rgba(3,5,10,.78) 0%,rgba(3,5,10,.42) 48%,rgba(3,5,10,0) 74%)}}",
 ".fin-text{position:relative;z-index:2;margin-left:clamp(14px,4vw,54px);max-width:min(440px,48vw);display:flex;flex-direction:column;gap:.85dvh;text-align:left;padding-bottom:84px}",
-"@media(orientation:portrait){.fin-text{max-width:88vw;margin-top:-16dvh}}",
+"@media(orientation:portrait){.fin-text{max-width:88vw;margin-top:-10dvh;gap:.5dvh}.fin-h{margin-top:.6dvh}.fin-thanks{margin-top:.7dvh}}", /* AR-C4 (Cycle 4): the portrait column was hoisted -16dvh so the fin-head sat at y-3 (top border off-screen) while the column's last line (FREE FOREVER, y676-688 at 412x915) landed in the portrait bubble's band (top 682) — the bubble covered the line's lower half. Portrait-only fit: hoist eased to -10dvh, gaps and section margins tightened inside the same media query so the head lands at y~63 (clear of the nav's 56px bottom) and FREE FOREVER ends ~9px above the bubble's tail tip. Landscape rules untouched — the landscape finale is byte-faithful. */
 ".fin-head{align-self:flex-start;border:2px solid #ff1e8a;border-radius:10px;padding:4px 12px;color:#7df3ff;font-weight:900;letter-spacing:.06em;font-size:clamp(12px,3.2dvh,21px);background:rgba(4,6,14,.55);text-shadow:0 2px 0 #000;white-space:nowrap}",
 ".fin-h{color:#00f0ff;font-weight:900;letter-spacing:.14em;font-size:clamp(11px,2.8dvh,18px);text-shadow:0 2px 0 #000;margin-top:1.1dvh}",
 ".fin-h:first-of-type{margin-top:.4dvh}",
@@ -69,7 +69,7 @@ var css=[
 ".fin-bubble::after{content:'';position:absolute;right:34px;bottom:-9px;width:16px;height:16px;background:inherit;border-right:2px solid #ff1e8a;border-bottom:2px solid #ff1e8a;transform:rotate(45deg) skew(8deg,8deg)}",
 ".fin-bubble.on{opacity:1;transform:translateY(0)}",
 ".fin-bubble small{display:block;font-style:normal;font-size:10px;letter-spacing:.07em;color:#555;margin-top:2px}",
-"@media(orientation:portrait){.fin-bubble{right:auto;left:4%;top:auto;bottom:158px;max-width:62vw}.fin-bubble::after{right:auto;left:34px;bottom:auto;top:-9px;border:none;border-left:2px solid #ff1e8a;border-top:2px solid #ff1e8a}}",
+"@media(orientation:portrait){.fin-bubble{right:auto;left:4%;top:auto;bottom:146px;max-width:62vw}.fin-bubble::after{right:auto;left:34px;bottom:auto;top:-9px;border:none;border-left:2px solid #ff1e8a;border-top:2px solid #ff1e8a}}",
 "@media(orientation:landscape) and (max-height:520px){.fin-head{margin-left:104px}}",
 ".fin-encore{position:absolute;right:12px;bottom:86px;z-index:3;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;border:2px solid #00f0ff;background:rgba(5,10,18,.9);color:#fff;cursor:pointer;text-align:left;box-shadow:0 0 14px rgba(0,240,255,.35);animation:encPulse 1.6s ease-in-out infinite;touch-action:manipulation}",
 "@keyframes encPulse{0%,100%{box-shadow:0 0 8px rgba(0,240,255,.25)}50%{box-shadow:0 0 20px rgba(0,240,255,.6)}}",
