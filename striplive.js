@@ -744,8 +744,18 @@ function frontCxFrac(car){
 function drawRunCar(g,r,L){
   var car=r.car, im=IMG["car-cy"+r.lane];
   if(!ready(im)) { if(car.sideArt) load("car-cy"+r.lane,car.sideArt); return; }
-  var box=contentBox(im); if(!box) return;
-  var KITB=window.__spoolSceneKit; if(KITB&&KITB.spriteBox&&KITB.spriteBox[car.id]){ var sbB=KITB.spriteBox[car.id]; box={l:sbB[0],t:sbB[1],r:sbB[2],b:sbB[3]}; } /* the race's own sprite box, not a re-measure */
+  /* v10014 (Cycle 2 verification): the race's own baked sprite box is the
+     PRIMARY source — read it FIRST. The old order called contentBox()
+     (a runtime canvas re-measure) before this override and returned early
+     when it failed, so wherever getImageData is unavailable (a tainted
+     canvas: file:// rig contexts, any cross-origin sprite) the car was
+     never drawn at all even though its baked box was on hand. contentBox
+     is now only the fallback for a car with no baked box. On the live
+     https origin the final box is byte-identical to before (the override
+     always won there); only the failure path changes. */
+  var KITB=window.__spoolSceneKit, box=null;
+  if(KITB&&KITB.spriteBox&&KITB.spriteBox[car.id]){ var sbB=KITB.spriteBox[car.id]; box={l:sbB[0],t:sbB[1],r:sbB[2],b:sbB[3]}; } /* the race's own sprite box, not a re-measure */
+  if(!box){ box=contentBox(im); if(!box) return; }
   var iw=im.naturalWidth, ih=im.naturalHeight;
   var ppm=r.lane?L.ppmN:L.ppmF, base=r.lane?L.nearBase:L.farBase;
   var disp=1; try{ disp=window.__spoolPhys.scaleOf(car).disp||1; }catch(e){}
