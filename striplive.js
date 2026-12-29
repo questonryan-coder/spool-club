@@ -164,6 +164,7 @@ function blocked(){
   if(cl.contains("race-live")||cl.contains("race-result")||cl.contains("race-finish-hold")||cl.contains("race-done")) return true;
   if(cl.contains("attract-on")) return true;
   var m=document.getElementById("car-modal"); if(m&&m.style.display&&m.style.display!=="none") return true;
+  var ov=document.querySelector(".sp-overlay.open"); if(ov) return true; /* AR-C3: the arcade-pack overlays (credits roll, finale, ending, victory dance) are modal surfaces — the idle arm must never paint over them (z 30000 vs their 15000: a hands-off viewer lost the credits' last ~15 s and the whole finale at the 45 s arm, Cycle 3 conviction) */
   var co=document.getElementById("checkout-loading"); if(co&&!co.hidden) return true;
   if(!introGone()) return true;
   return false;

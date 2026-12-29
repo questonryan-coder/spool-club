@@ -365,6 +365,7 @@ function screenBlocked(){
   if(KIOSK) return false;
   var modal=document.getElementById("car-modal");
   if(modal && modal.style.display && modal.style.display!=="none") return true;
+  if(document.querySelector(".sp-overlay.open")) return true; /* AR-C3: same idle-takeover class as the Strip Live guard — never start under an open arcade-pack overlay (credits/finale/ending/dance); an attract exit tap would otherwise stage a race through the overlay's own buttons */
   return document.body && document.body.getAttribute("data-arcade-screen")==="shop";
 }
 function start(){
