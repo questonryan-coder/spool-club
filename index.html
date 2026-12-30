@@ -1636,6 +1636,21 @@ body.race-result #drag-call:empty{display:none!important}
  #gar-sort,#gar-filter{width:100%;box-sizing:border-box}
 }
 </style>
+<style id="p4r2-fixes">/* P4-R2 (perfection session round 2, 2026-12-30, Gemini-catch verification leg): one measured
+   text clip fixed, nothing else.
+   (1) GARAGE SORT SELECT — VERIFIED R2 class G2: the selected option "Sort: Best metal first"
+   measures 144.0px of glyphs, but the side-by-side flex pair gives the select only ~155px at
+   412px viewport (loses " first", ~30px) and ~129px at 360px (loses "etal first", ~56px);
+   native select clipping, no ellipsis. Round 1 fixed only <=380px in its lane; R2 verified the
+   clip at BOTH widths on canonical. Fix: stack the pair up to 430px so each select gets the
+   full row width. (Same treatment as the round-1 lane fix, wider gate.)
+   The rule below is additive CSS only; no JS, no bust strings touched.
+   (Class N1's SHIFT! cue clip was also verified this round, but a z-index lift on the cue was
+   probe-tested and does NOT work — the cue lives inside #drag-scene's stacking context while
+   #drag-dash is a sibling subtree painting over the scene's bottom band — so no dead rule is
+   shipped for it; see VERIFICATION-R2.md class N1 for the disposition.) */
+@media(max-width:430px){div:has(>#gar-sort){flex-direction:column}#gar-sort,#gar-filter{width:100%}}
+</style>
 </head>
 <body><div id="boot-splash" role="status" aria-label="Loading Spool Club"><style>#boot-splash{position:fixed;inset:0;z-index:20000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(2,4,10,.45),rgba(2,4,10,.88)),url(art/nightmeet-backdrop-land.webp?v=9878) center/cover;font-family:system-ui,sans-serif;color:#fff;text-align:center;padding:20px;box-sizing:border-box}#boot-splash img{width:min(520px,86vw)}#boot-splash .chk{width:min(520px,86vw);height:14px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/28px 14px;border:2px solid #ffd23f}#boot-splash .bar{width:min(420px,80vw);height:12px;border:2px solid #ff2ea6;border-radius:99px;overflow:hidden;background:rgba(0,0,0,.6)}#boot-splash .bar i{display:block;height:100%;width:40%;background:linear-gradient(90deg,#ffd23f,#ff2ea6,#37c8ff);animation:bootload 1.1s ease-in-out infinite alternate}@keyframes bootload{from{transform:translateX(-30%)}to{transform:translateX(190%)}}#boot-splash b{letter-spacing:.18em;color:#ffd23f;font-style:italic}@media(prefers-reduced-motion:reduce){#boot-splash .bar i{animation:none;width:100%}}/* LOAD TRIM: portrait phones were fetching the LANDSCAPE master for the splash; they now get the portrait plate, and small screens get the one-hop derivatives. */@media(orientation:portrait){#boot-splash{background:linear-gradient(180deg,rgba(2,4,10,.45),rgba(2,4,10,.88)),url(art/nightmeet-backdrop-port.webp?v=9878) center/cover}}@media(max-width:700px) and (orientation:portrait){#boot-splash{background:linear-gradient(180deg,rgba(2,4,10,.45),rgba(2,4,10,.88)),url(art/nightmeet-backdrop-port-900.webp) center/cover}}@media(max-width:700px) and (orientation:landscape){#boot-splash{background:linear-gradient(180deg,rgba(2,4,10,.45),rgba(2,4,10,.88)),url(art/nightmeet-backdrop-land-1600.webp) center/cover}}</style><img src="art/logo-primary-alpha-768.webp" srcset="art/logo-primary-alpha-768.webp 768w, art/logo-primary-alpha-1120.webp 1120w, art/logo-primary-alpha.webp 2944w" sizes="(max-width:600px) 86vw, 520px" alt="Spool Club"><div class="chk"></div><b>LOADING THE NIGHT MEET…</b><div class="bar"><i></i></div><span>INSERT COIN · FREE RACE AVAILABLE</span></div><script>addEventListener("DOMContentLoaded",function(){setTimeout(function(){var b=document.getElementById("boot-splash");if(b)b.remove();},450)});setTimeout(function(){var b=document.getElementById("boot-splash");if(b)b.remove();},6000);</script>
 <a class="skip-link" href="#drop-card" data-goto="drop">Skip to today's drop</a><h1 class="sr-only">Spool Club — daily twin-turbo garage and drag racing</h1>
@@ -8444,7 +8459,7 @@ body.race-result #drag-call:empty{display:none!important}
     +(hasMonster(c)?'<div class="mtech" style="font-size:14px;margin-bottom:10px">👻 MONSTER STAGE — '+esc(monsterTech(c)[0])+'<small>'+esc(monsterTech(c)[1])+' Concept build — fantasy spec, not a factory figure.</small></div>':(!c.monster&&monsterTech(c)?'<div style="font-size:12.5px;color:#9d86d8;margin-bottom:10px">👻 Monster Stage unlocks: <b>'+esc(monsterTech(c)[0])+'</b> — '+esc(monsterTech(c)[1])+'</div>':''))
     +'<div style="font-size:13px;color:var(--mut);margin-bottom:10px">🔧 Tune: '+(window.__tuneSummary?esc(window.__tuneSummary(id)):'stock')+'</div>'
     +'<div class="actions"><button type="button" class="btn-collect" id="cm-race" style="flex:1">🏁 Race this car</button><button type="button" class="btn-pass" id="cm-close" aria-label="Close car dossier">Close</button></div></div></div>';
-   modalReturn=document.activeElement; modal.setAttribute("aria-label",c.name+" dossier"); modal.style.display="flex"; document.body.style.overflow="hidden"; var wr0=document.querySelector(".wrap"); if(wr0&&getComputedStyle(wr0).overflowY!=="visible") wr0.style.overflowY="hidden"; var cb=el2("cm-close"); if(cb) cb.focus();
+   var dsA=document.getElementById("car-dossier"); if(dsA) dsA.innerHTML=""; var dsB=document.getElementById("monster-dossier"); if(dsB) dsB.innerHTML=""; /* v10036 DOSSIER GHOST-BLEED FIX (Perfection Round 2, class J3, verified): one card click fires TWO renderers — this modal (delegated garage handler) and the per-card listener that fills the in-page #car-dossier/#monster-dossier slot (314x821px, directly behind the modal). The modal box is translucent by design (v5109 nothing-blocks) and the v5109 rule cancels its backdrop blur, so ~2,000 chars of duplicate dossier text read straight through the box. Fix chosen: suppress the duplicate surface — the modal IS the dossier (v9865), and the renderers’ only callers are these same card clicks, so the in-page slots are cleared as the modal opens; the page-side renderers and the translucency design are untouched. */ modalReturn=document.activeElement; modal.setAttribute("aria-label",c.name+" dossier"); modal.style.display="flex"; document.body.style.overflow="hidden"; var wr0=document.querySelector(".wrap"); if(wr0&&getComputedStyle(wr0).overflowY!=="visible") wr0.style.overflowY="hidden"; var cb=el2("cm-close"); if(cb) cb.focus();
    el2("cm-close").addEventListener("click",closeCar);
    el2("cm-race").addEventListener("click",function(){ modal.style.display="none"; document.body.style.overflow=""; var wr1=document.querySelector(".wrap"); if(wr1) wr1.style.overflowY=""; modalReturn=null;
     var sel=el2("drag-car"); if(sel){ sel.value=id; sel.dispatchEvent(new Event("change")); }
@@ -8622,7 +8637,8 @@ document.addEventListener("DOMContentLoaded", function(){
 <script src="racefs.js?v=10006"></script>
 <script src="xbox.js?v=10006"></script>
 <script src="music.js?v=9867"></script>
-<script src="sfx.js?v=9939"></script>
+<script src="enginerev.js?v=10036"></script>
+<script src="sfx.js?v=10036"></script>
 <script src="device.js?v=9894"></script>
 <script src="store.js?v=9848"></script>
 <script src="panel.js?v=9848"></script>
@@ -8637,7 +8653,7 @@ if("requestIdleCallback" in window)requestIdleCallback(load,{timeout:2500});else
 </script>
 <div id="showroom360"></div><!-- v9903: showroom host at top level — its own fixed overlay surface (showroom.js styles + wires it); no longer inside the garage section/pager -->
 <script src="showroom-boxes.js?v=10024"></script>
-<script src="showroom.js?v=10035"></script>
+<script src="showroom.js?v=10036"></script>
 <script src="liveries.js?v=10013"></script>
 <script src="qr.js?v=6261"></script><script src="phonejoin.js?v=9911"></script><script src="nav.js?v=10004"></script><script src="share.js?v=9981"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */

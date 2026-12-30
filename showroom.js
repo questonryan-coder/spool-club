@@ -195,6 +195,12 @@
 var host=document.getElementById("showroom360"); if(!host||typeof CARS==="undefined") return;
 var ALL=CARS.concat(typeof MONSTERS!=="undefined"?MONSTERS:[]);
 function owned(id){ try{return JSON.parse(localStorage.getItem("spoolclub_garage")||"[]").some(function(g){return g.id===id;});}catch(e){return false;} }
+/* ENGINE REV (freeze-gate Phase 3): the rev spec comes from enginerev.js,
+   which derives it from the car's own declared engine string. A car with
+   no derivable spec gets a disabled NO REV button — its specs are never
+   guessed. Cached per car id; enginerev loads before this file. */
+var _revSpecCache={};
+function revSpec(c){ if(!(c.id in _revSpecCache)){ var s=null; try{ s=window.__spoolRev?__spoolRev.specFor(c):{kind:"ice"}; }catch(e){ s={kind:"ice"}; } _revSpecCache[c.id]=s; } return _revSpecCache[c.id]; }
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function ftIn(m){ /* v9940: imperial first (owner Dec 23 standing preference) */
  var t=Math.round(m*39.3701), f=Math.floor(t/12), i=t-f*12; return f+" ft "+i+" in";
@@ -296,6 +302,7 @@ host.innerHTML=
  +'</div>'
  +'<div style="text-align:center;font-weight:800;font-size:16px;margin-top:7px">'+(lock?"Secret machine":esc((window.__spoolNumTag?window.__spoolNumTag(c):"")+c.name))+(own?"  ✓ IN YOUR GARAGE":"")+'</div>'
  +'<div style="text-align:center;color:#9aa3ad;font-size:12.5px">'+(lock?"Earn it by dethroning the Drag King — then see it here.":(c.hp+" hp · 0–60 "+c.zero+"s · top "+c.top+" mph · "+(c.years||"")+dimsOf(c)))+'</div>'
+ +(lock?"":('<div style="text-align:center;margin-top:8px"><button class="sr-rev" data-rev="'+i+'" type="button" '+(revSpec(c)?"":"disabled")+' style="min-height:44px;padding:9px 26px;border-radius:999px;border:2px solid '+(revSpec(c)?"#ffd23f":"#3a4152")+';background:'+(revSpec(c)?"radial-gradient(circle at 35% 30%,#fff3c4,#f5a623 68%)":"rgba(10,14,24,.85)")+';color:'+(revSpec(c)?"#191919":"#7d8595")+';font-weight:900;font-size:14px;letter-spacing:.06em;cursor:'+(revSpec(c)?"pointer":"default")+'">'+(revSpec(c)?(revSpec(c).kind==="ev"?"⚡ REV":"🔊 REV"):"NO REV — SPEC NOT ON FILE")+'</button></div>'))
  +'</div>';
 }).join("")
 +'</div></div></div>';
@@ -749,7 +756,63 @@ var gbStyle=document.createElement("style");
 gbStyle.textContent="body.showroom-on #global-back{display:none!important}body.showroom-on #p2join-card,body.showroom-on #p2join-backdrop{display:none!important}";
 document.head.appendChild(gbStyle);
 function openShowroom(){ try{ window.__spoolCount&&__spoolCount("showroom_opens"); }catch(e){} zResetAll(null); host.style.display="block"; host.querySelectorAll("img[data-lt-src]").forEach(function(o){ o.src=o.getAttribute("data-lt-src"); o.removeAttribute("data-lt-src"); }); imgs.forEach(layout); imgs.forEach(livArm); host.scrollTop=0; document.body.style.overflow="hidden"; document.body.classList.add("showroom-on"); }
-function closeShowroom(){ zResetAll(null); host.style.display="none"; document.body.style.overflow=""; document.body.classList.remove("showroom-on"); }
+function closeShowroom(){ revStopVisuals(); try{ if(window.__spoolRev) __spoolRev.stop(); }catch(e){} zResetAll(null); host.style.display="none"; document.body.style.overflow=""; document.body.classList.remove("showroom-on"); }
+/* ===== ENGINE REV interaction (freeze-gate Phase 3) =====
+   One press = one gesture. The sound lives in enginerev.js (synthesized
+   from the car's own spec, driven by its blip envelope, never looped);
+   this block is the visible half of the same envelope: the TORQUE ROCK
+   rides the CSS individual rotate/translate properties — they compose
+   OUTSIDE the transform list, so the zoom/pan law (zApply) and the
+   driver's seat law (v10018) are never touched — and the EXHAUST PUFFS
+   spawn only while the envelope falls through overrun. Both read the
+   envelope through the play() hooks; when the gesture ends, every
+   visual is cleared. */
+var revVis=null;
+function revStopVisuals(){
+ if(!revVis) return;
+ var v=revVis; revVis=null;
+ [v.img,v.dv].forEach(function(el){ if(el){ el.style.rotate=""; el.style.translate=""; } });
+ v.puffs.forEach(function(p){ if(p.el.parentElement)p.el.parentElement.removeChild(p.el); });
+}
+host.addEventListener("click",function(e){
+ var b=e.target&&e.target.closest?e.target.closest("[data-rev]"):null;
+ if(!b||b.disabled) return;
+ var i=+b.getAttribute("data-rev"), c=ALL[i]; if(!c) return;
+ var card=document.getElementById("sr-card-"+i); if(!card) return;
+ var img=card.querySelector(".sr-img"), stage=card.querySelector(".sr-stage");
+ var dv=stage?stage.querySelector(".sr-drv"):null;
+ revStopVisuals();
+ if(!window.__spoolRev) return;
+ var puffs=[], lastFrac=0, lastPuff=0, token={};
+ var hooks={
+  onFrac:function(frac,load){
+   if(!revVis||revVis.token!==token) return;
+   var jit=frac>0.88?Math.sin(performance.now()*0.09)*0.13:0;
+   var ang=(-(0.18+0.85*frac*load)+jit).toFixed(3)+"deg";
+   var squat=(frac*load*1.9).toFixed(2)+"px";
+   img.style.rotate=ang; img.style.translate="0 "+squat;
+   if(dv){ dv.style.rotate=ang; dv.style.translate="0 "+squat; }
+   var now=performance.now(), dF=frac-lastFrac; lastFrac=frac;
+   for(var k=puffs.length-1;k>=0;k--){ var p=puffs[k], age=(now-p.t)/750;
+     if(age>=1){ if(p.el.parentElement)p.el.parentElement.removeChild(p.el); puffs.splice(k,1); continue; }
+     var s=10+age*30; p.el.style.width=s+"px"; p.el.style.height=s+"px";
+     p.el.style.left=(p.x-age*36)+"px"; p.el.style.top=(p.y-age*13)+"px";
+     p.el.style.opacity=String(0.34*(1-age)); }
+   if(stage&&dF<-0.004&&frac>0.32&&now-lastPuff>85&&puffs.length<12){
+     lastPuff=now;
+     var ir=img.getBoundingClientRect(), sr2=stage.getBoundingClientRect();
+     var el=document.createElement("span");
+     el.style.cssText="position:absolute;border-radius:50%;background:radial-gradient(ellipse,rgba(200,205,215,.85),rgba(140,145,155,.25) 60%,transparent 75%);pointer-events:none";
+     var px=ir.left-sr2.left+ir.width*0.05, py=ir.top-sr2.top+ir.height*0.90;
+     el.style.left=px+"px"; el.style.top=py+"px"; el.style.width="10px"; el.style.height="10px";
+     stage.appendChild(el); puffs.push({el:el,t:now,x:px,y:py});
+   }
+  },
+  onEnd:function(){ if(revVis&&revVis.token===token) revStopVisuals(); }
+ };
+ var r=__spoolRev.play(c,hooks);
+ if(r&&r.ok) revVis={img:img,dv:dv,puffs:puffs,token:token};
+});
 var backBtn=document.getElementById("sr-back");
 if(backBtn)backBtn.addEventListener("click",closeShowroom);
 document.addEventListener("click",function(e){

@@ -890,6 +890,12 @@ var S={
   machineFamilies:21,familyLayers:63,announcerCrowdResult:22,orbital:9,
   musicBeds:12,attractCues:7,gearTones:8,wetTire:2,kingGroove:1,
   note:"v9903 sound pass: +WET tire voice (2), +King's Victory Groove wired, per-machine timbre seeds on machineSig/familyLayer; ~163 distinct cue types, 220+ audible with variants"}; },
+ /* ENGINE REV bus (freeze-gate Phase 3, lane spool-lane-enginerev): the
+    showroom rev in enginerev.js rides THIS engine's context + master, so
+    the mute law, the night law and the compressor govern it exactly like
+    every other cue — it never opens a second context. ensure() returns
+    null while muted, so a muted rev is a silent no-op. */
+ revBus:function(){ var c=ensure(); if(!c) return null; return {ctx:c, master:master}; },
  state:function(){ return {muted:muted(),ctxState:ctx?ctx.state:"none",heartbeat:!!heartTimer,version:5805}; }
 };
 // Menu clicks: every button except the race controls (they have their own
