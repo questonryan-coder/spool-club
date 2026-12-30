@@ -460,6 +460,27 @@ function drvLayout(img,iw,ih){
   dv.restT={tx:vx6-(vx6*cs6-vy6*sn6), ty:vy6-(vx6*sn6+vy6*cs6), rot:seat.rotation};
   dv.el.style.transformOrigin=(Ox6/ew6*100)+"% "+(Oy6/eh6*100)+"%";
   dv.el.style.translate=""; dv.el.style.rotate="";
+  /* DRIVER MASK FIX (Dec 29, 2026, showroom lane): the tilt above
+     rotates the whole element — clip-path included — so the glass
+     mask swung off the cabin by the seat rotation and the leaning
+     figure showed across the door panel below the window line
+     (owner's Gruppo phone catch, Dec 29). The canvas reference
+     (SpoolDrivers.draw) clips in CAR space and tilts only the
+     figure; match it here: run every clip point through the INVERSE
+     of the element's rest transform — rest(p) = O + t + R(p - O)
+     with O the shared origin and t/rot the restT components above —
+     so the mask the tilt lands on the car is the traced cabin
+     itself, while the figure keeps its lean. zApply's zoom law
+     (dev = O + s + z*(rest - O), the identical law the car image
+     follows) then keeps the mask on the glass at every zoom and
+     pan. Seats without rotation never enter this block: their
+     clip-path is untouched. */
+  var cth6=-th6, ccs6=Math.cos(cth6), csn6=Math.sin(cth6);
+  dv.el.style.clipPath="polygon("+seat.cabinClip.map(function(p){
+   var qx6=(p[0]-cl)*iw-Ox6-dv.restT.tx, qy6=(p[1]-ct)*ih-Oy6-dv.restT.ty;
+   var rx6=Ox6+qx6*ccs6-qy6*csn6, ry6=Oy6+qx6*csn6+qy6*ccs6;
+   return (rx6/ew6*100).toFixed(2)+"% "+(ry6/eh6*100).toFixed(2)+"%";
+  }).join(",")+")";
  }
  else { dv.restT=null; dv.el.style.rotate=""; dv.el.style.translate=""; }
  dv.el.style.display="block";

@@ -291,7 +291,7 @@ function slFitBox(r,w){ /* drawScene's _fitBox, fed by the kit's shared sprite d
   var pd=10;
   try{ var bf=(window.SpoolWheels&&SpoolWheels.bodyFactors)?SpoolWheels.bodyFactors({carId:r.car.id,cls:P.clsOf(r.car),wheelie:(P.machineProfile?P.machineProfile(r.car).wheelie:1),tire:{transfer:0.45,slip:0},accel:0,mph:0,shiftDrop:0}):null; if(bf) pd=Math.min(12,Math.max(0,bf.tgt)*1.15); }catch(e){}
   var th=pd*Math.PI/180, cs=Math.cos(th), sn=Math.sin(th);
-  return {w:w*cs+h*sn, h:h*cs+w*sn+0.05*h};
+  return {w:w*cs+h*sn, h:h*cs+w*sn+0.05*h, dh:h, dhRaw:w*(ih*bh)/(iw*bw)};
 }
 function slFrontOff(car,w){ /* drawScene's _frontOffPx: the front tire's offset from the draw centre (sideArt cars: nose right, no mirror) */
   var D=window.SpoolWheels&&window.SpoolWheels.DATA?window.SpoolWheels.DATA[car.id]:null;
@@ -319,6 +319,14 @@ function computeLayout(){
     if(best){ fitF=best[0]; fitAnchor=best[1]; fitBind=best[2]; }
   }
   var fitEase=(px<=0)?1:Math.max(0,1-px/30), fitA=fitF<1?fitF:1+(fitF-1)*fitEase;
+  /* v10035 (P1): the lane-separation cap drawScene got in v10026, which this
+     surface never received — Strip Live's drawRunCar draws the RAW sprite
+     aspect (no scaleTrim, no class cap), so the cap height per car is
+     max(dh, dhRaw): the near car's drawn roof may not cross the far lane's
+     ground line (sep = yB-rB). GROW factors only, floor 0.95 — the exact
+     law, constants and floor as drawScene's, so the two surfaces agree. */
+  var laneCap=(fbY&&fbR)?(yB-rB)/Math.max(fbY.dh,fbY.dhRaw,fbR.dh,fbR.dhRaw):Infinity;
+  if(fitA>1) fitA=Math.min(fitA,Math.max(laneCap,0.95));
   var ppmF=vg.ppmF0*fitA, bwA=vg.bw0*fitA;
   var dispY=1, dispR=1;
   if(R.length===2&&window.__spoolPhys){ try{ dispY=window.__spoolPhys.scaleOf(R[1].car).disp||1; dispR=window.__spoolPhys.scaleOf(R[0].car).disp||1; }catch(e){} }
@@ -346,7 +354,7 @@ function computeLayout(){
   else camSL.anchor+=(anchorT-camSL.anchor)*(1-Math.exp(-Math.min(0.1,lastDt||0.033)*4.5));
   camSL.sep=ppm; camSL.lead=lead; camSL.mph=leadCar?leadCar.v*2.23694:0;
   L.lineX=anchorCx+(0-px)*vg.gapScale;
-  window.__slFit={F:+fitF.toFixed(3),applied:+fitA.toFixed(3),anchor:fitAnchor,bind:fitBind,shift:+stageShift.toFixed(1)};
+  window.__slFit={F:+fitF.toFixed(3),applied:+fitA.toFixed(3),laneCap:isFinite(laneCap)?+laneCap.toFixed(3):null,anchor:fitAnchor,bind:fitBind,shift:+stageShift.toFixed(1)};
   window.__slLayout={W:W,H:H,ppmF:+ppmF.toFixed(2),crowdTop:+L.crowdTop.toFixed(1),barY:+L.barY.toFixed(1),trackY:+L.trackY.toFixed(1),treeTop:+L.treeTop.toFixed(1),lineX:+L.lineX.toFixed(1),anchorCx:+anchorCx.toFixed(1),midBase:+midY.toFixed(1),youBase:+L.youBase.toFixed(1),rivBase:+L.rivBase.toFixed(1)};
   return L;
 }
