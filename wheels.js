@@ -468,6 +468,7 @@ function _wmBuild(img,iw,ih,car,idx,box,w,h){
    window.__wheelMotion for the probes: per-wheel omega/stage/vs/v/rm
    beside the car's mph, so a capture can be audited against physics. */
 function _wmDiscs(g,car,w,h,Ws,st,img,box,iw,ih,fx){
+ if(window.SpoolRelentless&&SpoolRelentless.canary(car))return SpoolRelentless.discs(g,car,w,h,Ws,st,img,box,iw,ih,fx); /* RELENTLESS ONE WHEEL SYSTEM (pilot Dec 29, 2026; fleet rollout Dec 30, 2026): cars with a verified axle declaration (v:1 in relentless.js) draw from it; every other car falls through to the disc path below, untouched */
  if(!Ws.length||!car)return;
  var key=_wmKey(st,car), S=_wm[key]||(_wm[key]={th:{},sg:{},sph:{}});
  var dt=Math.max(0.001,Math.min(0.05,st.dt||1/60));
@@ -865,10 +866,12 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
  var bw=Math.max(.01,box[2]-box[0]),bh=Math.max(.01,box[3]-box[1]);
  if(mph<1.5&&!(st.launchAge<0.12)&&!(st.slip>0.02)){ /* PARKED LAW: untouched sprite, zero overlay — but a car inside the launch instant (burst window / slip) is LAUNCHING, not parked: full FX path so backfire+pitch+vortex engage from frame one instead of popping in at 1.5 MPH. v9789 (owner Dec17): the old !burn exception is RETIRED — the burnout phase is still 0 MPH in staging, and the owner's staging capture showed its smoke/plume pouring off a parked car. At standstill EVERY staging phase (idle, burnout, tree, greenwait) is parked: sprite + static shadow only. Burnout feedback lives in the meter/popups/sound, not in FX on the car. */
   _litGlow(g,0,1.5,w*0.44,Math.max(3,h*0.08),(st&&st.reduced)?0.12:0.24); /* v9981 scene light: the venue's glow pools under a staged car too (light, not FX) */
+  if(window.SpoolRelentless&&SpoolRelentless.canary(car))SpoolRelentless.drawFar(g,car,w,h,box,st); /* RELENTLESS: far-side declared wheels, behind the body */
   g.drawImage(img,box[0]*iw,box[1]*ih,bw*iw,bh*ih,-w/2,-h,w,h);
   if(st.dmg)_drawDamage(g,car,w,h,st); /* v9864: parked law keeps the sprite itself untouched — her damage overlay is part of the car, drawn from her own pixels' geometry */
   if(window.SpoolDrivers)SpoolDrivers.draw(g,car,w,h,box); /* v9947 DRIVER PILOT: the seated driver is part of the car (authored into the drivers.js register, clipped to the cabin) — a staged car has its driver in the seat, like the real thing on the line. Pilot set only; cockpitMode none never draws. */
   _litPass(g,w,h,box,bw,bh,iw,ih,img,st); /* v9981 scene light over body + driver (silhouette passes only — the sprite itself stays untouched) */
+  if(window.SpoolRelentless&&SpoolRelentless.canary(car))SpoolRelentless.drawParked(g,car,w,h,box,st,iw,ih); /* RELENTLESS: declared wheels on the staged car — the staging close-up is the surface this system was convicted on */
   window.__comicCover={mph:0,parked:true,original:true,extraction:false};
   window.__wheelMotion={parked:true,discs:0,wheels:[],car:car?car.id:'',lane:st.lane||''};
   /* WARM-UP: staging lasts seconds — spend them building this car's
@@ -952,6 +955,7 @@ function drawCar(g,car,w,h,box,st,iw,ih,img){
  var fx=factors(st); /* v9882: the factor model is computed before the sprite (it is a pure function of st — order changes nothing it returns) so the wheel discs read the SAME fx object the FX section below consumes: its throttle feeds the launch-burst surface speed */
  g.save();
  g.translate(piv.cx,piv.wy);g.rotate(-(pitchDeg+shakeP)*Math.PI/180);g.translate(-piv.cx,-piv.wy+squatPx+shakeY);
+ if(window.SpoolRelentless&&SpoolRelentless.canary(car))SpoolRelentless.drawFar(g,car,w,h,box,st); /* RELENTLESS: far-side declared wheels, behind the body, inside the pitch transform */
  g.drawImage(img,box[0]*iw,box[1]*ih,bw*iw,bh*ih,-w/2,-h,w,h);
  if(window.SpoolDrivers)SpoolDrivers.draw(g,car,w,h,box); /* v9947 DRIVER PILOT: drawn inside the same chassis pitch/squat transform as the body, so the driver rides the launch with the car, clipped to the cabin opening */
  /* v9882: her own wheels, turning at their true rate, drawn inside
