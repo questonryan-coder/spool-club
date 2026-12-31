@@ -16,9 +16,10 @@
     "driftfang",
     "hydrofang",
     "railneedle",
-    "wavefang"
+    "wavefang",
+    "raptor"
    ],
-   "parked_note": "The five parked machines (hydrofang, floatfang, driftfang, railneedle, wavefang) are not in the game and hold no drivers. Wavefang returned to the active fleet as the Orbfang in v9899 and took a regular before it shipped; when the Orbfang was parked again by owner ruling on Dec 29, 2026 and FLATLINE took her live slot, her regular moved to the Flatline seat by the same tag-fit rules. If another returns to the active fleet, it takes a regular by the same tag-fit rules before it ships."
+   "parked_note": "The six parked machines (hydrofang, floatfang, driftfang, railneedle, wavefang, raptor) are not in the game and hold no drivers. Wavefang returned to the active fleet as the Orbfang in v9899 and took a regular before it shipped; when the Orbfang was parked again by owner ruling on Dec 29, 2026 and FLATLINE took her live slot, her regular moved to the Flatline seat by the same tag-fit rules. When the Trophy Truck was parked by owner ruling on Dec 30, 2026 and DUST VERDICT took her live slot, her regular moved to the Dust Verdict seat by the same tag-fit rules. If another returns to the active fleet, it takes a regular by the same tag-fit rules before it ships."
   }
  },
  "cast": [
@@ -557,16 +558,16 @@
    "story_line": "Dale races the family School Run — 510 hp, three rows, and a booster seat he removes at the gate with the seriousness of a man defusing something."
   },
   {
-   "id": "reg-raptor",
+   "id": "reg-dustverdict",
    "name": "Sierra Delgado",
    "trait": "desert runner",
-   "vehicle_id": "raptor",
+   "vehicle_id": "dustverdict",
    "medallion_color": "#ba4a00",
    "tags": {
     "era": "modern American",
     "temperament": "wild"
    },
-   "story_line": "Sierra's Trophy Truck does its real work in the desert at dawn and its showing-off at the strip at night — 450 hp of truck that jumps better than it launches, and launches fine."
+   "story_line": "When the owner parked her Trophy Truck, Sierra took the seat of its replacement the same day — Dust Verdict, the club's house-built unlimited desert truck: 940 hp, long travel, twin spares. It does its real work in the desert at dawn and its showing-off at the strip at night, and it jumps better than it launches — and launches fine."
   },
   {
    "id": "reg-skyline2027",

@@ -165,7 +165,7 @@ mowmonster:{cockpitMode:"open",figure:"seatedPhoto",seatX:0.2269,seatY:0.4650,dr
  /* AR-C2 REGISTER (Dec 28, 2026 — owner ruling 09:20: every car has a driver, visible or not, fully inside. The rows below complete the register: 96/96 roster cars now carry a seat record. Closed-car rows were written ONLY after the Dec 28 light-background glass census (car-ledger B1 record): every closed car below reads SEALED — a car with clear glass and no visible driver would be a BUILD, not a register row.) */
  /* B1-sealed: glass keyed out in production, sealed by the AR-C2 B1 repair (v10008) — driver inside, not visible through the smoked glass: */
  p997:{cockpitMode:"none"}, rx7:{cockpitMode:"none"}, p996:{cockpitMode:"none"}, r34:{cockpitMode:"none"},
- crxdrag:{cockpitMode:"none"}, raptor:{cockpitMode:"none"},
+ crxdrag:{cockpitMode:"none"}, raptor:{cockpitMode:"none"}, dustverdict:{cockpitMode:"none"},
  /* Baked: the rider/driver is painted into the art itself (contact-audited Dec 27) — never drawn twice: */
  stoolracer:{cockpitMode:"none"}, bandit1216:{cockpitMode:"none"}, salvanoscbx:{cockpitMode:"none"}, hassserafini:{cockpitMode:"none"},
  lumentrail:{cockpitMode:"none"}, twinfang:{cockpitMode:"none"}, sonicpursuit:{cockpitMode:"none"}, nitroqueen:{cockpitMode:"none"},

@@ -56,7 +56,7 @@ var DIMS={
  f488:{len:4.57,h:1.21}, amggt:{len:4.55,h:1.29}, rs6:{len:4.98,h:1.46},
  m4:{len:4.79,h:1.39}, bentley:{len:4.85,h:1.39}, r35:{len:4.71,h:1.37},
  turbos992:{len:4.54,h:1.30}, m720:{len:4.54,h:1.20}, fordgt:{len:4.76,h:1.11},
- overboost:{len:4.62,h:1.01}, nissanz:{len:4.38,h:1.32}, raptor:{len:5.89,h:2.00},
+ overboost:{len:4.62,h:1.01}, nissanz:{len:4.38,h:1.32}, raptor:{len:5.89,h:2.00}, dustverdict:{len:5.89,h:2.03},
  sf90:{len:4.71,h:1.19}, m5g90:{len:5.10,h:1.51}, p1:{len:4.58,h:1.19},
  cosmo:{len:4.81,h:1.31}, stagea:{len:4.80,h:1.45}, legacyb4:{len:4.63,h:1.41},
  alpina:{len:4.72,h:1.41}, vector:{len:4.37,h:1.08}, soarer:{len:4.86,h:1.34},

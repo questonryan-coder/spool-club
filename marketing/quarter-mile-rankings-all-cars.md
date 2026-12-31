@@ -12,7 +12,10 @@ owner ruling on Dec 18, 2026 (one track for now) are listed at the end; seven re
 and the Orbfang — Wavefang rebuilt on four rubber spheres — returned in v9899. On Dec 29, 2026
 the owner swapped the Orbfang out of the live fleet for FLATLINE, the simple 400 mph car:
 the Orbfang is parked again (five remain parked) and Flatline holds her #84 slot and her rank
-line is replaced by Flatline's own measured card below.
+line is replaced by Flatline's own measured card below. On Dec 30, 2026 the owner replaced the
+Trophy Truck at slot #31 with DUST VERDICT, an original unlimited desert truck, under the
+Broken-Car Replacement Law: the Trophy Truck is parked (six remain parked), Dust Verdict holds
+the #31 slot, and her rank line is her own measured card below (11.9s @ 125 MPH).
 
 1. **Nitro Queen Top Fuel Dragster** — 5.85s @ 304 MPH · Monster
 2. **Nitro Monster Top Fuel Dragster** — 5.9s @ 300 MPH · Monster
@@ -71,23 +74,23 @@ line is replaced by Flatline's own measured card below.
 55. **Clover** — 11.78s @ 127 MPH
 56. **One-Off** — 11.78s @ 127 MPH
 57. **Boardroom** — 11.78s @ 127 MPH
-58. **Ohio Maul** — 11.9s @ 126 MPH
-59. **Fried Egg** — 12.03s @ 124 MPH
-60. **Cockpit** — 12.27s @ 122 MPH
-61. **Silk Hammer** — 12.27s @ 122 MPH
-62. **Mud King Monster Truck** — 12.3s @ 108 MPH · Monster
-63. **Love Letter** — 12.39s @ 121 MPH
-64. **Aircooled** — 12.39s @ 121 MPH
-65. **Crush King Monster Truck** — 12.5s @ 105 MPH · Monster
-66. **Ironblock** — 12.74s @ 118 MPH
-67. **Mow Monster Lawnmower** — 12.8s @ 104 MPH · Monster
-68. **Gruppo** — 12.85s @ 117 MPH
-69. **Grandkid** — 12.85s @ 117 MPH
-70. **Screenstar** — 12.96s @ 116 MPH
-71. **Showcase** — 13.07s @ 115 MPH
-72. **Twinrotor** — 13.07s @ 115 MPH
-73. **School Run** — 13.18s @ 114 MPH
-74. **Trophy Truck** — 13.39s @ 112 MPH
+58. **Dust Verdict** — 11.9s @ 125 MPH
+59. **Ohio Maul** — 11.9s @ 126 MPH
+60. **Fried Egg** — 12.03s @ 124 MPH
+61. **Cockpit** — 12.27s @ 122 MPH
+62. **Silk Hammer** — 12.27s @ 122 MPH
+63. **Mud King Monster Truck** — 12.3s @ 108 MPH · Monster
+64. **Love Letter** — 12.39s @ 121 MPH
+65. **Aircooled** — 12.39s @ 121 MPH
+66. **Crush King Monster Truck** — 12.5s @ 105 MPH · Monster
+67. **Ironblock** — 12.74s @ 118 MPH
+68. **Mow Monster Lawnmower** — 12.8s @ 104 MPH · Monster
+69. **Gruppo** — 12.85s @ 117 MPH
+70. **Grandkid** — 12.85s @ 117 MPH
+71. **Screenstar** — 12.96s @ 116 MPH
+72. **Showcase** — 13.07s @ 115 MPH
+73. **Twinrotor** — 13.07s @ 115 MPH
+74. **School Run** — 13.18s @ 114 MPH
 75. **Accountant** — 13.39s @ 112 MPH
 76. **Ringrunner** — 13.39s @ 112 MPH
 77. **Valley** — 13.5s @ 111 MPH
@@ -117,4 +120,5 @@ streamliners don't race a drag strip. Their records and art are preserved in the
 - **Sonic Needle Rocket Car** — 10.5s @ 420 MPH · Monster
 - **Mach Needle Rocket Car** — 10.8s @ 435 MPH · Monster
 - **Rail Needle Train Monster** — 13.2s @ 292 MPH · Monster
+- **Trophy Truck** — 13.39s @ 112 MPH
 - **Maglev Needle Train Monster** — 13.5s @ 300 MPH · Monster
