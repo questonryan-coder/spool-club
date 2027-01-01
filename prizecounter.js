@@ -14,6 +14,19 @@
 // the rest of the game (pinned by diag against the source constants).
 // The Stripe coin-pack flow below the case is untouched, and in
 // store/console mode every purchase door stays hidden, as today.
+//
+// D26 (owner ruling Dec 31, 2026 18:58 MST): "Make everything priced
+// at the counter redeem right there at the counter." Every priced
+// item now carries a working REDEEM at the counter itself, writing
+// the game's own state exactly as the original surfaces do — Monster
+// machines land in spoolclub_garage with the Monster Vault's entry
+// shape ({id, day, monster:true}, 300), Stage builds advance
+// spoolclub_mods at index.html's STAGE_COST through an inline
+// per-car pick (the pit-crew select pattern), and Missed-Drop
+// Recovery grants the missed car with the Daily Drop vault's entry
+// shape ({id, day, founding:false}, 50). One wallet, one garage,
+// one mods map — no parallel state. Insufficient balance renders
+// the NEED-MORE display, never a dead control (the Freeze pattern).
 (function(){
 "use strict";
 var STORE = /[?&](store|console|xbox)=1/.test(location.search || "") || /[?&]source=store/.test(location.search || "");
@@ -71,30 +84,203 @@ function ticketSVG(n, cls, balId){
    '</svg>';
 }
 function tag(n){ return '<span class="pc-tag">' + ticketSVG(n) + '</span>'; }
+
+/* ===== D26: at-the-counter redemption (owner ruling Dec 31, 2026) =====
+   State is read fresh from the game's own localStorage keys on every
+   render and every tap — the counter never trusts a stale snapshot,
+   and every write lands in the same keys the vault / garage / drop
+   surfaces read (cloudsave syncs exactly these keys). */
+var STAGE_COST_PC = [30, 60, 120, 250]; // index.html STAGE_COST / ledger.js — full build = 460
+function dayIndexPC(){
+  try {
+    if (typeof LAUNCH_DATE === "undefined" || typeof CARS === "undefined") return 0;
+    var now = new Date(); var lp = LAUNCH_DATE.split("-");
+    var a = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    var l = Date.UTC(+lp[0], +lp[1] - 1, +lp[2]);
+    return Math.max(0, Math.round((a - l) / 86400000));
+  } catch(e){ return 0; }
+}
+function fullNamePC(c){ return esc(window.spoolFullName ? window.spoolFullName(c) : 'Spool Club ' + c.name); }
+function carByIdPC(id){
+  var i;
+  if (typeof CARS !== "undefined") for (i = 0; i < CARS.length; i++) if (CARS[i].id === id) return CARS[i];
+  if (typeof MONSTERS !== "undefined") for (i = 0; i < MONSTERS.length; i++) if (MONSTERS[i].id === id) return MONSTERS[i];
+  return null;
+}
+function isMonsterPC(id){ return (typeof MONSTERS !== "undefined") && MONSTERS.some(function(m){ return m.id === id; }); }
+function maxStagePC(id){ return isMonsterPC(id) ? 3 : 4; } // index.html maxStage: monsters top out at Map III
+function modStagePC(mods, id){ var s = parseInt((mods || {})[id], 10) || 0; return Math.max(0, Math.min(maxStagePC(id), s)); }
+function garagePC(){ return loadJSON("spoolclub_garage", []); }
+function ownedSetPC(){ var s = {}; garagePC().forEach(function(g){ s[g.id] = 1; }); return s; }
+function missedDropsPC(owned){
+  if (typeof CARS === "undefined") return [];
+  var di = dayIndexPC();
+  var now = new Date();
+  var isSat = (new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())).getUTCDay() === 6);
+  var bonusIdx = (di + 24) % CARS.length;
+  /* the Daily Drop vault's own filter (index.html): past drops, not
+     today's car, not the Saturday bonus, not already in the garage */
+  return CARS.filter(function(c, idx){ return idx < di && idx !== di % CARS.length && !(isSat && idx === bonusIdx) && !owned[c.id]; });
+}
+function needMorePC(cost, bal){ return '<span class="pc-display">NEED ' + (cost - bal) + ' MORE ' + ticketSVG(null, "pc-ticket-mini") + '</span>'; }
+/* the established redemption beat (the Freeze flow, shared): the
+   Keeper slides the prize card, a drawn ticket tears over the
+   counter line, the header balance reprints, the note speaks. */
+function ceremonyPC(cardEl, amount, noteHTML){
+  if (cardEl) cardEl.classList.add("pc-sliding");
+  var balEl = document.getElementById("pc-bal");
+  if (balEl) balEl.textContent = coins().bal || 0;
+  var line = document.querySelector(".pc-counter-line");
+  if (line && !line.querySelector(".pc-tear")) {
+    var tear = document.createElement("div");
+    tear.className = "pc-tear";
+    tear.innerHTML = '<div class="pc-tear-main"><small>SPOOL CLUB</small><b>' + amount + '</b></div><div class="pc-tear-stub">★</div>';
+    line.insertBefore(tear, line.firstChild);
+    setTimeout(function(){ if (tear.parentNode) tear.parentNode.removeChild(tear); }, 1700);
+  }
+  var note = document.getElementById("pc-slide-note");
+  if (note) note.innerHTML = noteHTML;
+  setTimeout(refreshAllPC, 1000); /* every shelf's NEED figure re-reads the new balance — a stale NEED is a wrong number on screen */
+}
+/* Re-render every dynamic shelf from fresh state. A shelf the
+   player is interacting with right now (an open car pick) is left
+   alone — its tap handler re-verifies state before charging. */
+function refreshAllPC(){ refreshMonsters(); refreshStages(); refreshRecovery(); }
+/* --- TOP SHELF: Monster machines, 300 — the Monster Vault's unlock --- */
+function monsterRowHTML(){
+  var bal = coins().bal || 0;
+  var owned = ownedSetPC();
+  var monsters = (typeof MONSTERS !== "undefined" ? MONSTERS : []).filter(function(m){ return m.role === "vault" && !m.secret; }).slice(0, 3); /* audit Dec 31 (D25): was window.MONSTERS — cars.js declares MONSTERS with const, which never attaches to window, so the shelf ALWAYS fell back to the placeholder card. Read the bare binding. */
+  var html = monsters.map(function(m){
+    var own = !!owned[m.id];
+    var ctl = own ? '<span class="pc-owned">✓ IN YOUR GARAGE</span>'
+      : (STORE ? tag(300)
+      : (bal >= 300 ? '<button type="button" class="pc-buy pc-monster-buy" data-mid="' + m.id + '">REDEEM · ' + tag(300) + '</button>' : needMorePC(300, bal)));
+    return '<div class="pc-prize pc-glass-prize"><b>' + fullNamePC(m) + '</b><span>' + m.hp + ' hp · Monster class</span>' + ctl + '</div>';
+  }).join("");
+  if (!html) html = '<div class="pc-prize pc-glass-prize"><b>The Monster Vault</b><span>concept one-offs, behind the glass</span>' + tag(300) + '</div>';
+  return html;
+}
+function wireMonsters(){
+  if (STORE) return;
+  var row = document.getElementById("pc-monster-row"); if (!row) return;
+  row.querySelectorAll(".pc-monster-buy").forEach(function(b){
+    b.addEventListener("click", function(){
+      var mid = b.getAttribute("data-mid");
+      var c = coins(); var g = garagePC();
+      var mc = (typeof MONSTERS !== "undefined" ? MONSTERS : []).filter(function(m){ return m.id === mid && m.role === "vault" && !m.secret; })[0];
+      if (!mc || c.bal < 300 || g.some(function(e){ return e.id === mid; })) { refreshMonsters(); return; }
+      c.bal -= 300; saveJSON("spoolclub_coins", c);
+      g.push({ id: mid, day: dayIndexPC(), monster: true }); saveJSON("spoolclub_garage", g); /* the Monster Vault's own entry shape (mv-btn) */
+      var card = b.closest ? b.closest(".pc-prize") : null;
+      b.outerHTML = '<span class="pc-owned">✓ IN YOUR GARAGE</span>';
+      ceremonyPC(card, 300, "👻 <b>" + fullNamePC(mc) + "</b> — the Keeper takes it down from behind the glass and slides it across. It's in your garage. <span style='color:#c3d2e6'>(Tickets left: " + c.bal + ")</span>");
+      setTimeout(refreshMonsters, 950); /* siblings' NEED states re-read the new balance */
+    });
+  });
+}
+function refreshMonsters(){
+  var row = document.getElementById("pc-monster-row"); if (!row) return;
+  var aeM = document.activeElement; if (aeM && aeM.tagName === "SELECT" && row.contains(aeM)) return;
+  row.innerHTML = monsterRowHTML(); wireMonsters();
+}
+/* --- MIDDLE SHELF: Stage builds — the Garage's per-car stage system --- */
+function stageRowHTML(){
+  var bal = coins().bal || 0;
+  var mods = loadJSON("spoolclub_mods", {});
+  var garage = garagePC();
+  return STAGE_COST_PC.map(function(cost, i){
+    var head = '<b>STAGE ' + (i + 1) + '</b><span>build step ' + (i + 1) + ' of 4, per car</span>';
+    if (STORE) return '<div class="pc-prize">' + head + tag(cost) + '</div>';
+    if (bal < cost) return '<div class="pc-prize">' + head + needMorePC(cost, bal) + '</div>';
+    var eligible = [];
+    var seen = {};
+    garage.forEach(function(e){
+      if (seen[e.id]) return; seen[e.id] = 1;
+      var car = carByIdPC(e.id); if (!car) return;
+      if (modStagePC(mods, e.id) === i && i < maxStagePC(e.id)) eligible.push(car);
+    });
+    if (!eligible.length) return '<div class="pc-prize">' + head + '<span class="pc-display">NO CAR IS WAITING AT THIS STEP</span></div>';
+    var opts = eligible.map(function(car){ return '<option value="' + car.id + '">' + fullNamePC(car) + '</option>'; }).join("");
+    return '<div class="pc-prize" id="pc-stage-prize-' + i + '">' + head +
+      '<select class="pc-car-pick" id="pc-stage-pick-' + i + '" aria-label="Choose the car for Stage ' + (i + 1) + '">' + opts + '</select>' +
+      '<button type="button" class="pc-buy pc-stage-buy" data-stage="' + i + '">REDEEM · ' + tag(cost) + '</button></div>';
+  }).join("");
+}
+function wireStages(){
+  if (STORE) return;
+  var row = document.getElementById("pc-stage-row"); if (!row) return;
+  row.querySelectorAll(".pc-stage-buy").forEach(function(b){
+    b.addEventListener("click", function(){
+      var i = parseInt(b.getAttribute("data-stage"), 10);
+      var cost = STAGE_COST_PC[i];
+      var sel = document.getElementById("pc-stage-pick-" + i);
+      var id = sel ? sel.value : null;
+      var c = coins(); var mods = loadJSON("spoolclub_mods", {});
+      var car = id ? carByIdPC(id) : null;
+      if (!car || c.bal < cost || modStagePC(mods, id) !== i || i >= maxStagePC(id) || !garagePC().some(function(e){ return e.id === id; })) { refreshStages(); return; }
+      c.bal -= cost; saveJSON("spoolclub_coins", c);
+      mods[id] = i + 1; saveJSON("spoolclub_mods", mods); /* the Garage's own write (mod-btn): mods[id] = stage + 1 */
+      b.disabled = true;
+      ceremonyPC(document.getElementById("pc-stage-prize-" + i), cost, "⚙ <b>STAGE " + (i + 1) + "</b> — the Keeper fits the build to the " + fullNamePC(car) + " right here at the counter. <span style='color:#c3d2e6'>(Tickets left: " + c.bal + ")</span>");
+      setTimeout(refreshStages, 950); /* the car graduates to the next step's shelf */
+    });
+  });
+}
+function refreshStages(){
+  var row = document.getElementById("pc-stage-row"); if (!row) return;
+  var aeS = document.activeElement; if (aeS && aeS.tagName === "SELECT" && row.contains(aeS)) return;
+  row.innerHTML = stageRowHTML(); wireStages();
+}
+/* --- BOTTOM SHELF: Missed-Drop Recovery, 50 — the Daily Drop vault's grant --- */
+function recoveryCardHTML(){
+  var bal = coins().bal || 0;
+  var head = '<b>MISSED-DROP RECOVERY</b>';
+  if (STORE) return head + '<span>a past daily drop, back on the shelf</span>' + tag(50) + '<span class="pc-display">ON DISPLAY IN THIS BUILD</span>';
+  var missed = missedDropsPC(ownedSetPC());
+  if (!missed.length) return head + '<span>every daily drop so far is already in your garage</span><span class="pc-display">✓ NOTHING MISSED</span>';
+  var target = missed[missed.length - 1]; /* the most recent missed drop is the one back on the shelf */
+  var ctl = bal >= 50 ? '<button type="button" class="pc-buy" id="pc-recovery-buy">REDEEM · ' + tag(50) + '</button>' : needMorePC(50, bal);
+  return head + '<span>' + fullNamePC(target) + ' — a past daily drop, back on the shelf</span>' + ctl;
+}
+function wireRecovery(){
+  if (STORE) return;
+  var b = document.getElementById("pc-recovery-buy"); if (!b) return;
+  b.addEventListener("click", function(){
+    var c = coins(); var g = garagePC();
+    var owned = {}; g.forEach(function(e){ owned[e.id] = 1; });
+    var missed = missedDropsPC(owned);
+    var target = missed.length ? missed[missed.length - 1] : null;
+    if (!target || c.bal < 50) { refreshRecovery(); return; }
+    c.bal -= 50; saveJSON("spoolclub_coins", c);
+    g.push({ id: target.id, day: dayIndexPC(), founding: false }); saveJSON("spoolclub_garage", g); /* the Daily Drop vault's own entry shape (vault-btn) */
+    b.outerHTML = '<span class="pc-owned">✓ IN YOUR GARAGE</span>';
+    ceremonyPC(document.getElementById("pc-recovery-prize"), 50, "🚗 <b>" + fullNamePC(target) + "</b> — recovered right here at the counter and rolled into your garage. <span style='color:#c3d2e6'>(Tickets left: " + c.bal + ")</span>");
+    if (missed.length > 1) setTimeout(refreshRecovery, 1200); /* another missed drop takes the shelf */
+  });
+}
+function refreshRecovery(){
+  var card = document.getElementById("pc-recovery-prize"); if (!card) return;
+  var aeR = document.activeElement; if (aeR && aeR.tagName === "SELECT" && card.contains(aeR)) return;
+  card.innerHTML = recoveryCardHTML(); wireRecovery();
+}
 function build(){
   var sec = document.getElementById("insert-coin"); if (!sec || document.getElementById("prize-counter")) return;
   var bal = coins().bal || 0;
   var freezes = loadJSON("spoolclub_freezes", { n: 0 });
-  var garage = loadJSON("spoolclub_garage", []);
-  var owned = {}; (garage || []).forEach(function(g){ owned[g.id] = 1; });
-  var monsters = (window.MONSTERS || []).filter(function(m){ return m.role === "vault" && !m.secret; }).slice(0, 3);
-  var topShelf = monsters.map(function(m){
-    var own = !!owned[m.id];
-    return '<div class="pc-prize pc-glass-prize"><b>' + esc(window.spoolFullName?window.spoolFullName(m):'Spool Club '+m.name) + '</b><span>' + m.hp + ' hp · Monster class</span>' + (own ? '<span class="pc-owned">✓ IN YOUR GARAGE</span>' : tag(300)) + '</div>';
-  }).join("");
-  if (!topShelf) topShelf = '<div class="pc-prize pc-glass-prize"><b>The Monster Vault</b><span>concept one-offs, behind the glass</span>' + tag(300) + '</div>';
+  var topShelf = monsterRowHTML(); /* D25/D26: real vault monsters, each with its at-the-counter REDEEM */
   var freezeBtn = STORE ? '<span class="pc-display">ON DISPLAY IN THIS BUILD</span>'
     : (bal >= 40 && (freezes.n || 0) < 2 ? '<button type="button" class="pc-buy" id="pc-freeze-buy">REDEEM · ' + tag(40) + '</button>' : '<span class="pc-display">' + ((freezes.n || 0) >= 2 ? "SHELF EMPTY — 2 HELD" : "NEED " + (40 - bal) + " MORE " + ticketSVG(null, "pc-ticket-mini")) + '</span>');
   var h = '<div id="prize-counter">';
   h += '<div class="pc-case">';
   h += '<div class="pc-top"><div class="pc-tickets"><span class="pc-tickets-label">YOUR TICKETS</span>' + ticketSVG(bal, "pc-ticket-big", true) + '<span class="pc-tickets-sub">club tickets — your Spool Coins, by their arcade name</span></div><div class="pc-keeper"><div class="pc-keeper-stage"><img class="pc-keeper-img" data-lt-src="art/crew/keeper-counter-4k.webp?v=9870" alt="The Keeper behind the counter" onerror="this.style.display=\'none\';var s=document.getElementById(\'pc-keeper-svg\');if(s)s.style.display=\'block\';"><div class="pc-keeper-svg" id="pc-keeper-svg" style="display:none">' + KEEPER_SVG + '</div><div class="pc-counter-front"><span class="pc-cf-plate">PRIZE COUNTER</span></div></div><span>THE KEEPER</span></div></div>'; /* v9852: the full-body Keeper stands BEHIND the counter — the counter front panel (z above the figure) cuts him at the waist; hood, mask, torso and the prize-sliding hand read over the counter surface. KEEPER_SVG stays as the load-failure fallback. v9856: the header balance is printed on a drawn ticket (id pc-bal rides its denomination text); the counter front gains a deck, panel seams and a nameplate. */
-  h += '<div class="pc-shelf pc-shelf-top"><div class="pc-shelf-label">TOP SHELF · BEHIND THE GLASS</div><div class="pc-row">' + topShelf + '</div><div class="pc-note">The rarest machines in the club. Earn the tickets, and the Keeper takes them down for you — Monster Vault unlocks redeem at the Daily Drop vault.</div></div>';
-  h += '<div class="pc-shelf"><div class="pc-shelf-label">MIDDLE SHELF · STAGE BUILDS</div><div class="pc-row">' +
-    [30, 60, 120, 250].map(function(c, i){ return '<div class="pc-prize"><b>STAGE ' + (i + 1) + '</b><span>build step ' + (i + 1) + ' of 4, per car</span>' + tag(c) + '</div>'; }).join("") +
-    '</div><div class="pc-note">A full build is 460 🎟️ across the four stages. Builds are fitted in the <a href="#garage" data-goto="garage" style="color:#ffd23f;font-weight:800">Garage</a> — the tags here are the same prices on the fitting buttons there.</div></div>';
+  h += '<div class="pc-shelf pc-shelf-top"><div class="pc-shelf-label">TOP SHELF · BEHIND THE GLASS</div><div class="pc-row" id="pc-monster-row">' + topShelf + '</div><div class="pc-note">The rarest machines in the club. Earn the tickets, tap REDEEM, and the Keeper takes them down for you — every machine behind the glass redeems right here at the counter.</div></div>';
+  h += '<div class="pc-shelf"><div class="pc-shelf-label">MIDDLE SHELF · STAGE BUILDS</div><div class="pc-row" id="pc-stage-row">' +
+    stageRowHTML() +
+    '</div><div class="pc-note">A full build is 460 🎟️ across the four stages. Pick the car on the shelf and tap REDEEM — the Keeper fits the build right here. The same stages at the same prices are also fitted in the <a href="#garage" data-goto="garage" style="color:#ffd23f;font-weight:800">Garage</a>.</div></div>';
   h += '<div class="pc-shelf"><div class="pc-shelf-label">BOTTOM SHELF · PARTS & SMALL PRIZES</div><div class="pc-row">' +
     '<div class="pc-prize" id="pc-freeze-prize"><b>STREAK FREEZE</b><span>protects your day streak, hold up to 2</span>' + freezeBtn + '</div>' +
-    '<div class="pc-prize"><b>MISSED-DROP RECOVERY</b><span>a past daily drop, back on the shelf</span>' + tag(50) + '<span class="pc-display">REDEEMS AT THE DAILY DROP VAULT</span></div>' +
+    '<div class="pc-prize" id="pc-recovery-prize">' + recoveryCardHTML() + '</div>' +
     '</div></div>';
   h += '<div class="pc-counter-line"><span id="pc-slide-note">The Keeper slides your prize across. No prize here costs anything you cannot earn — the Ledger below shows exactly how tickets come in.</span></div>';
   h += '</div></div>';
@@ -139,6 +325,7 @@ function build(){
    "@keyframes pcTearFade{to{opacity:0}}" +
    "@keyframes pcSlide{0%{transform:translateX(0)}35%{transform:translateX(14px) rotate(.6deg)}70%{transform:translateX(-4px)}100%{transform:translateX(0)}}" +
    ".pc-sliding{animation:pcSlide .8s ease}" +
+   ".pc-car-pick{width:100%;box-sizing:border-box;background:#0d1526;color:#e8eff8;border:1px solid rgba(147,165,196,.55);border-radius:8px;padding:8px;font:700 12.5px system-ui;min-height:40px} /* D26: the stage shelf's per-car pick — the pit-crew select pattern, counter palette */" +
    "@media(max-width:640px){.pc-shelf{padding:6px 8px 0}.pc-shelf-label{margin-bottom:5px}.pc-row{gap:6px}.pc-prize{padding:7px 9px}.pc-note{margin-top:5px}#crew{margin-top:14px!important}} /* v9915 GRID pass 1 (cont.): the shelf trims live at the END of this stylesheet on purpose — the base shelf rules are declared AFTER the first phone media block, so equal-specificity trims placed there lose the cascade and never landed (pass-1 rig evidence: shelf heights unchanged). The trims buy back the ~20px that lets the top+middle shelves share a phone page; #crew's inline 26px top margin is the last ~12px keeping the crew cards stranded off the shop-link page at 360px wide */";
   document.head.appendChild(style);
   var div = document.createElement("div");
@@ -146,6 +333,7 @@ function build(){
   var node = div.firstChild;
   var ledger = document.getElementById("club-ledger");
   sec.insertBefore(node, ledger || sec.children[1] || null);
+  wireMonsters(); wireStages(); wireRecovery(); /* D26: the shelves' REDEEM controls */
   var fb = document.getElementById("pc-freeze-buy");
   if (fb) fb.addEventListener("click", function(){
     var c = coins(); var f = loadJSON("spoolclub_freezes", { n: 0 });
@@ -166,6 +354,7 @@ function build(){
     var note = document.getElementById("pc-slide-note");
     if (note) note.innerHTML = "🧊 <b>STREAK FREEZE</b> — the Keeper slides it across the counter. Yours. <span style='color:#c3d2e6'>(Tickets left: " + c.bal + ")</span>";
     fb.outerHTML = '<span class="pc-owned">✓ ACROSS THE COUNTER</span>';
+    setTimeout(refreshAllPC, 1000); /* D26: the other shelves' NEED figures re-read the post-freeze balance */
   });
 }
 window.__spoolPrizeCounter = { build: build, storeMode: STORE };

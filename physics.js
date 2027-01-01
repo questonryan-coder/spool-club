@@ -56,7 +56,7 @@ var DIMS={
  f488:{len:4.57,h:1.21}, amggt:{len:4.55,h:1.29}, rs6:{len:4.98,h:1.46},
  m4:{len:4.79,h:1.39}, bentley:{len:4.85,h:1.39}, r35:{len:4.71,h:1.37},
  turbos992:{len:4.54,h:1.30}, m720:{len:4.54,h:1.20}, fordgt:{len:4.76,h:1.11},
- overboost:{len:4.62,h:1.01}, nissanz:{len:4.38,h:1.32}, raptor:{len:5.89,h:2.00}, dustverdict:{len:5.89,h:2.03},
+ overboost:{len:5.15,h:1.13}, /* v10040 OVERBOOST SCALE (owner ruling Dec 31): the 4.62 x 1.01 line described a compact coupe, but the car of record is a full-size tube-chassis Pro Mod coupe — at 4.62 she rendered as the smallest car on the strip. Re-based to her design basis (5.15 m x 1.13 m) at her sprite's own aspect (4.57 — no distortion, no trim); wheelbase scales to 2.94 m and the rear slick to 0.75 m, both true to the class. Fleet sweep for the same derivation error: clean — every other sub-1.12 m full-size car is a genuinely low design (fordgt/vector/saleens7tt/apex pair/streamliners) */ nissanz:{len:4.38,h:1.32}, raptor:{len:5.89,h:2.00}, dustverdict:{len:5.89,h:2.03},
  sf90:{len:4.71,h:1.19}, m5g90:{len:5.10,h:1.51}, p1:{len:4.58,h:1.19},
  cosmo:{len:4.81,h:1.31}, stagea:{len:4.80,h:1.45}, legacyb4:{len:4.63,h:1.41},
  alpina:{len:4.72,h:1.41}, vector:{len:4.37,h:1.08}, soarer:{len:4.86,h:1.34},
@@ -84,7 +84,7 @@ var DIMS={
  sonicneedle:{len:16.50,h:3.70}, machneedle:{len:17.50,h:3.80},
  crushking:{len:5.20,h:3.70}, mudking:{len:5.40,h:3.80},
  apexformula:{len:5.63,h:0.97}, indyapex:{len:5.12,h:0.97},
- hydrofang:{len:8.60,h:2.40}, wavefang:{len:8.80,h:2.50}, flatline:{len:7.60,h:1.60},
+ hydrofang:{len:8.60,h:2.40}, wavefang:{len:8.80,h:2.50}, flatline:{len:4.42,h:1.40},
  maglevneedle:{len:26.00,h:3.40}, railneedle:{len:25.00,h:3.80},
  snowkart:{len:3.20,h:1.20}, mowmonster:{len:2.40,h:1.10},
  stoolracer:{len:1.60,h:1.00}, roadster2:{len:4.55,h:1.15}
@@ -148,7 +148,7 @@ var SCALE_BIBLE={
   nealon:1.83,  // about 6 ft — owner-stated Dec 19, 2026
   mia:1.68, dex:1.76, zeke:1.78, ricky:1.80,
   k:1.52,       // 5 ft 0 in — owner-stated Dec 19, 2026; the starting-line flagger, now also a face in the stands (v9862)
-  kong:{forms:{silverback:1.70, human:2.03, mix:1.90}, span:2.6, note:"THREE FORMS, bible-internal (owner ruling Dec 19, 2026): silverback 1.70 m upright — his scale presence is bulk and a 2.6 m arm span, not height; human 2.03 m; mix 1.90 m. KONG is the announcer: never a beatable opponent, never a menu card. EGG DISCIPLINE (binding): no in-game surface states or hints at any connection between KONG and the Keeper, and the Keeper's in-game height stays 'undisclosed' exactly as shipped — since v9862 he is not a crowd figure at all (the stands are the seven cast; he is at the Prize Counter only). This entry is data for scale contexts only; it renders nowhere."}
+  kong:{forms:{silverback:1.70, human:2.03, mix:1.90}, span:2.6, note:"THREE FORMS, bible-internal (owner ruling Dec 19, 2026): silverback 1.70 m upright — his scale presence is bulk and a 2.6 m arm span, not height; human 2.03 m; mix 1.90 m. Never a beatable opponent, never a menu card. EGG DISCIPLINE (binding): no in-game surface states or hints at any connection between KONG and the Keeper, and the Keeper's in-game height stays 'undisclosed' exactly as shipped — since v9862 he is not a crowd figure at all (the stands are the seven cast; he is at the Prize Counter only). This entry is data for scale contexts only; it renders nowhere."}
  }
 };
 function clsOf(c){ if(!c) return "car"; return c.cls||(c.bike?"bike":(c.kart?"kart":"car")); }

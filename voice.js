@@ -1,6 +1,6 @@
-/* v9841 ANNOUNCER VOICE — KONG (owner decision, Dec 18, 2026):
-   the formant synthesizer is retired. The announcer is now KONG's
-   own real voice — the house voice (avocado_v2:magnus), recorded
+/* v9841 ANNOUNCER VOICE (owner decision, Dec 18, 2026):
+   the formant synthesizer is retired. The announcer is now a real
+   recorded voice — the house voice (avocado_v2:magnus), recorded
    line by line and run through the owner-approved track-PA
    treatment: PA chain (band-pass 320Hz–6.8kHz, compression, tanh
    saturation, slap echo) + wall echo, loudnorm −11 LUFS. The owner

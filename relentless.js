@@ -102,9 +102,9 @@ var DECL={
  turbos992:{design:'flagship',drive:'awd',track:0.10,master:[2800,886],v:1,axles:[
    {hub:[0.211821,0.737472],r:0.082025},
    {hub:[0.798164,0.696953],r:0.084464}]},
- m720:{design:'flagship',drive:'rwd',track:0.10,master:[2800,814],v:1,axles:[
-   {hub:[0.165657,0.828993],r:0.089754},
-   {hub:[0.761214,0.663636],r:0.074739}]},
+ m720:{design:'flagship',drive:'rwd',track:0.10,master:[2800,934],v:1,axles:[
+   {hub:[0.165657,0.722484],r:0.089754},
+   {hub:[0.761214,0.578372],r:0.074739}]},
  fordgt:{design:'flagship',drive:'rwd',track:0.10,master:[2800,720],v:1,axles:[
    {hub:[0.185689,0.721194],r:0.075768},
    {hub:[0.783893,0.686111],r:0.075132}]},
@@ -302,27 +302,27 @@ var DECL={
    {hub:[0.879189,0.733846],r:0.111396}]},
  saltreins:{design:'spoked',drive:'rwd',track:0.10,master:[2800,1231],v:1,axles:[
    {hub:[0.839914,0.802665],r:0.082486}]},
- sonicneedle:{design:'kart',drive:'rwd',track:0.08,master:[2800,750],v:1,axles:[
-   {hub:[0.147714,0.941200],r:0.012214},
-   {hub:[0.143250,0.940933],r:0.015071},
-   {hub:[0.214286,0.953067],r:0.012214},
-   {hub:[0.499679,0.950267],r:0.015496},
-   {hub:[0.532500,0.951733],r:0.016082},
-   {hub:[0.532500,0.951733],r:0.016082}]},
- machneedle:{design:'kart',drive:'rwd',track:0.08,master:[2800,670],v:1,axles:[
-   {hub:[0.220879,0.659955],r:0.016186},
-   {hub:[0.261189,0.652687],r:0.017300},
-   {hub:[0.298964,0.649299],r:0.016554},
-   {hub:[0.584393,0.616269],r:0.015286},
-   {hub:[0.628929,0.622090],r:0.014214},
-   {hub:[0.661571,0.616418],r:0.014214}]},
+ sonicneedle:{design:'kart',drive:'rwd',track:0.08,master:[2800,1012],v:1,axles:[
+   {hub:[0.147714,0.956423],r:0.012214},
+   {hub:[0.143250,0.956225],r:0.015071},
+   {hub:[0.214286,0.965218],r:0.012214},
+   {hub:[0.499679,0.963143],r:0.015496},
+   {hub:[0.532500,0.964229],r:0.016082},
+   {hub:[0.532500,0.964229],r:0.016082}]},
+ machneedle:{design:'kart',drive:'rwd',track:0.08,master:[2800,831],v:1,axles:[
+   {hub:[0.220879,0.725836],r:0.016186},
+   {hub:[0.261189,0.719976],r:0.017300},
+   {hub:[0.298964,0.717245],r:0.016554},
+   {hub:[0.584393,0.690614],r:0.015286},
+   {hub:[0.628929,0.695307],r:0.014214},
+   {hub:[0.661571,0.690734],r:0.014214}]},
  maglevneedle:{design:'none',drive:'none',track:0,master:[2800,528],axles:[],v:1},
  roadster2:{design:'aerodisc',drive:'awd',track:0.10,master:[2910,805],v:1,axles:[
    {hub:[0.221457,0.705143],r:0.068065},
    {hub:[0.800825,0.742236],r:0.082474}]},
- flatline:{design:'flagship',drive:'rwd',track:0.10,master:[2800,620],v:1,axles:[
-   {hub:[0.266429,0.664516],r:0.052857},
-   {hub:[0.745457,0.699065],r:0.043711}]}
+ flatline:{design:'flagship',drive:'rwd',track:0.10,master:[2800,846],v:1,axles:[
+   {hub:[0.274643,0.742317],r:0.067857},
+   {hub:[0.733571,0.737588],r:0.066429}]}
 };
 var COPPER='#c47b3a', GUN='#26282c', GUN2='#3a3d42', POL='#d7dbe0', POL2='#9aa1a9', TIRE='#17181a', TIRE2='#232427';
 function _driven(d,idx,n){ if(d==='awd')return true; if(d==='fwd')return n>3?idx>=n-3:idx===n-1; if(d==='rwd')return n>3?idx<3:idx===0; return false; }

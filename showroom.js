@@ -158,7 +158,9 @@
    rect still crosses the transparent corner of three alpha
    bboxes (chromerig/stackrig/mudking) where no vehicle pixel
    exists. The plate stays top-right, the lockup stays top-left,
-   the SR-8 reset chip stays bottom-right; NAME LAW unchanged
+   the SR-8 reset chip stayed bottom-right until v10040 (moved to
+   bottom-center — it covered front wheels at fit-zoom, see the
+   chip's own note); NAME LAW unchanged
    (roster names only; locked secret cars read CLASSIFIED /
    SECRET MACHINE). Layout, scale, ground line, zoom, glow —
    untouched.
@@ -289,7 +291,7 @@ host.innerHTML=
 +'<div id="sr-scroll">'
 +ALL.map(function(c,i){
  var lock=c.secret&&!owned(c.id), own=owned(c.id);
- var side=(c.sideArt||"art/side/"+c.id+".webp").split("?")[0]+"?v=10025";
+ var side=(c.sideArt||"art/side/"+c.id+".webp").split("?")[0]+"?v=10040";
  return '<div class="sr-card" id="sr-card-'+i+'" data-car="'+esc(c.id)+'" style="margin:0 0 14px">'
  +'<div class="sr-stage" style="position:relative;height:clamp(150px,44vw,240px);border-radius:12px;overflow:hidden;background:radial-gradient(ellipse 95% 42% at 50% 88%,rgba(2,4,9,.88),rgba(2,4,9,.5) 55%,transparent 78%),radial-gradient(ellipse at 50% 26%,rgba(46,124,246,.16),transparent 55%),linear-gradient(180deg,rgba(5,8,16,.10),rgba(5,8,16,.38) 55%,rgba(3,5,10,.90)),url(art/showroom-neon-backdrop-land.webp?v=9959) center/cover;'+(c.id==="roadster2"?"box-shadow:inset 0 0 0 3px rgba(255,210,63,.85),inset 0 0 64px rgba(255,170,40,.45);":"box-shadow:inset 0 0 0 1.5px rgba(255,46,166,.40),inset 0 0 46px rgba(255,46,166,.10),inset 0 0 60px rgba(46,124,246,.12);")+'">'
  +'<div class="sr-ring-o" style="position:absolute;left:8%;right:8%;bottom:5.5%;height:17%;border-radius:50%;border:2px solid rgba(55,200,255,.9);box-shadow:0 0 24px rgba(55,200,255,.45),0 0 44px rgba(255,46,166,.30),inset 0 0 30px rgba(255,46,166,.30),inset 0 0 22px rgba(46,124,246,.35);background:radial-gradient(ellipse,rgba(0,0,0,.85),rgba(6,4,14,.62) 55%,rgba(16,6,26,.30) 78%);pointer-events:none"></div>'
@@ -338,8 +340,13 @@ function layout(img){
   img.style.objectFit=""; img.style.objectPosition=""; img.style.bottom="";
   img.style.width=wpx+"px"; img.style.height=hpx+"px";
   img.style.left=((W-wpx)/2)+"px"; img.style.top=(H*.885-hpx)+"px";
-  glowFor(img,wpx,H*.885,W); ringsFor(img,wpx,H*.885,W);
-  img._capZ=2; zApply(img); return;
+  img._capZ=2;
+  /* v10040 FRAMING (owner phone catch Dec 31, 2026; showroom lane, ported in the finish campaign): fit + base camera
+     zooms for this car at this stage size — see the boxed path below. */
+  img._fitZ=Math.max(1,Math.min(img._capZ,Math.min(.97*W/wpx,.85*H/hpx)));
+  img._baseZ=Math.max(1,Math.min(img._fitZ,.68*W/wpx));
+  glowFor(img,wpx*img._baseZ,H*.885,W); ringsFor(img,wpx*img._baseZ,H*.885,W);
+  zApply(img); return;
  }
  img.style.objectFit=""; img.style.objectPosition=""; img.style.bottom="";
  /* v9940: the ONE common scale — K px per effective metre, fitted on
@@ -352,7 +359,25 @@ function layout(img){
  img.style.width=iw+"px"; img.style.height=ih+"px";
  img.style.left=(W/2-(m.box.x+m.box.w/2)*scale)+"px"; /* bbox center on stage center */
  img.style.top=(ground-(m.box.y+m.box.h)*scale)+"px";
- glowFor(img,m.box.w*scale,ground,W); ringsFor(img,m.box.w*scale,ground,W);
+ /* v10040 FRAMING (owner phone catch Dec 31, 2026 — three defects, one
+    mechanism; showroom lane, ported in the finish campaign): the ONE common scale above is untouched (v9940 law —
+    relative scale between vehicles stays true), but the CAMERA now
+    frames each vehicle. _fitZ = the zoom at which this car's whole
+    bbox fits the stage (97% of width, top clearing the stage top by
+    3.5% of height) — opening a car (double-tap) goes to _fitZ, never
+    again a blanket 2.2x that clipped both ends of every long car.
+    _baseZ = the resting framing floor: a vehicle whose true-scale
+    width is under 68% of the stage (the 2.1 m bike rendered at ~26%,
+    Encore/Cockpit small in a sea of backdrop) rests at the camera
+    zoom that frames it at 68% — the vehicle is NOT rescaled, the
+    camera moves; where vehicles stand together nothing changes.
+    _baseZ never exceeds _fitZ, so at rest the whole vehicle is always
+    in frame. The glow/rings are laid out at the framed width so the
+    car keeps sitting on its own disc. */
+ var bwF=m.box.w*scale, bhF=m.box.h*scale, capF=Math.max(1.6,Math.min(8,1.3/(scale*(window.devicePixelRatio||1))));
+ img._fitZ=Math.max(1,Math.min(capF,Math.min(.97*W/bwF,.85*H/bhF)));
+ img._baseZ=Math.max(1,Math.min(img._fitZ,.68*W/bwF));
+ glowFor(img,m.box.w*scale*img._baseZ,ground,W); ringsFor(img,m.box.w*scale*img._baseZ,ground,W);
  drvLayout(img,iw,ih); /* v9947: the driver overlay rides the same layout box */
  /* v9916: the honest inspect-zoom cap for this car at this size — the
     zoom stops where the sprite's own pixels run out (see zZoomAt).
@@ -538,12 +563,13 @@ function zOrigin(img){
  if(m&&m.box&&m.nw&&m.nh)return {x:(m.box.x+m.box.w/2)/m.nw*100,y:(m.box.y+m.box.h)/m.nh*100}; /* v9941: origin = the bottom tire-contact line, not the bbox centre — zoom grows the car UP from its disc, never off it */
  return {x:50,y:50};
 }
-function zResetImg(img){ var s=zOf(img); s.z=1; s.x=0; s.y=0; zApply(img); }
+function zResetImg(img){ var s=zOf(img); s.z=img._baseZ||1; s.x=0; s.y=0; zApply(img); } /* v10040: reset returns to the car's framed rest (its _baseZ), not a blanket 1 */
 function zResetAll(except){ imgs.forEach(function(im){ if(im!==except)zResetImg(im); }); }
 function zApply(img){
  var s=zOf(img), st=img.parentElement; if(!st)return;
  if(img._capZ&&s.z>img._capZ)s.z=img._capZ; /* a resize can lower the honest cap */
- if(s.z<=1.001){ s.z=1; s.x=0; s.y=0; }
+ var bz=img._baseZ||1; /* v10040: "rest" is the car's framed base zoom — at or below it the state seats centred on the disc line, pan zeroed (a vehicle framed whole is never dragged off its disc) */
+ if(s.z<=bz+0.001){ s.z=bz; s.x=0; s.y=0; }
  else{
   /* v9956 SR-6 (Showroom Round 5): pan bounds are DERIVED FROM THE
      RENDERED CAR at the current z — half the rendered extent about the
@@ -602,14 +628,14 @@ function zApply(img){
   }
   else dv.el.style.transform=img.style.transform;
  }
- st.style.touchAction=s.z>1?"none":"pan-y";
- st.style.cursor=s.z>1?"grab":"";
- var chip=st.querySelector(".sr-zreset"); if(chip)chip.style.display=s.z>1?"block":"none";
+ st.style.touchAction=s.z>(img._baseZ||1)+0.001?"none":"pan-y"; /* v10040: at the framed rest the list still scrolls — only a true inspect zoom captures the touch */
+ st.style.cursor=s.z>(img._baseZ||1)+0.001?"grab":"";
+ var chip=st.querySelector(".sr-zreset"); if(chip)chip.style.display=s.z>(img._baseZ||1)+0.001?"block":"none";
 }
 function zZoomAt(img,nz,cx,cy){ /* zoom fit: horizontally the stage point (cx) stays fixed; vertically the GROUND point (bbox bottom centre, the origin) stays on the disc line at every fit — with the origin on the tire-contact line the bottom's rendered height is z-independent, so s.y seats to 0 (v9941; was: tap point fixed on both axes around the bbox centre, which sank tall cars through the disc at fit and floated them after the recovery pan) */
  var s=zOf(img), cap=img._capZ||8; /* v9956: fallback matches the SR-6 ceiling (layout always sets _capZ first) */
- nz=Math.max(1,Math.min(cap,nz));
- if(nz>1)zResetAll(img);
+ nz=Math.max(img._baseZ||1,Math.min(cap,nz)); /* v10040: the floor is the car's framed rest, never below it */
+ if(nz>(img._baseZ||1))zResetAll(img);
  var o=zOrigin(img);
  var Ox=img.offsetLeft+o.x/100*img.offsetWidth, Oy=img.offsetTop+o.y/100*img.offsetHeight;
  var r=nz/s.z;
@@ -624,7 +650,7 @@ imgs.forEach(function(img){
  if(c&&c.secret&&!owned(c.id))return; /* locked: the blur is the view */
  var chip=document.createElement("button");
  chip.type="button"; chip.className="sr-zreset"; chip.textContent="⟲ RESET";
- chip.style.cssText="display:none;position:absolute;bottom:8px;right:8px;z-index:4;min-height:36px;padding:6px 12px;border-radius:999px;border:2px solid #37c8ff;background:rgba(5,8,16,.88);color:#fff;font-weight:800;font-size:12px;cursor:pointer"; /* v9959: bottom-right — the top-right corner now carries the car's name plate */
+ chip.style.cssText="display:none;position:absolute;bottom:8px;left:50%;transform:translateX(-50%);z-index:4;min-height:36px;padding:6px 12px;border-radius:999px;border:2px solid #37c8ff;background:rgba(5,8,16,.88);color:#fff;font-weight:800;font-size:12px;cursor:pointer"; /* v9959: bottom-right — the top-right corner now carries the car's name plate. v10040 RELOCATED to bottom-center (owner-eye defect, Dec 31): at fit-zoom the bottom-right corner is exactly where a nose-right car's FRONT WHEEL sits — the chip sat on Nightforge's front wheel and the wheel vanished under it (owner: "See wheels?"). Bottom-center lands under the sill between the wheels: no roster hub sits in the stage's center band at the ground line (the needle bogies at 0.54-0.66 ride at 0.62-0.68 of sprite height, far above the chip's 44px band) */
  chip.addEventListener("click",function(e){ e.stopPropagation(); zResetImg(img); });
  /* v9957 SR-8 (Showroom Round 6, the stranger's walk): a DESKTOP mouse
     press on this chip never reached its click handler — the stage's
@@ -650,7 +676,7 @@ imgs.forEach(function(img){
    tPan=null; tDown=null; e.preventDefault();
   }else if(e.touches.length===1){
    var t0=e.touches[0]; tDown={t:Date.now(),x:t0.clientX,y:t0.clientY};
-   if(zOf(img).z>1)tPan={x:zOf(img).x,y:zOf(img).y,sx:t0.clientX,sy:t0.clientY,moved:false};
+   if(zOf(img).z>(img._baseZ||1)+0.001)tPan={x:zOf(img).x,y:zOf(img).y,sx:t0.clientX,sy:t0.clientY,moved:false}; /* v10040: pan arms only beyond the framed rest */
   }
  },{passive:false});
  st.addEventListener("touchmove",function(e){
@@ -680,7 +706,7 @@ imgs.forEach(function(img){
     tDown=null;
     if(now-tapT<350&&Math.abs(t.clientX-tapX)<48&&Math.abs(t.clientY-tapY)<48){
      var r=st.getBoundingClientRect(), s=zOf(img);
-     if(s.z>1)zResetImg(img); else zZoomAt(img,Math.min(2.2,img._capZ||8),t.clientX-r.left,t.clientY-r.top);
+     if(s.z>(img._baseZ||1)+0.01)zResetImg(img); else zZoomAt(img,img._fitZ||Math.min(2.2,img._capZ||8),r.width/2,r.height/2); /* v10040: opening a car fits the WHOLE car in frame (fit-to-frame on open, centred) — the old blanket 2.2x about the tap point clipped both ends of every long car (owner phone catch Dec 31) */
      tapT=0;
     }else{ tapT=now; tapX=t.clientX; tapY=t.clientY; }
    }
@@ -691,7 +717,7 @@ imgs.forEach(function(img){
  var mPan=null, mTapT=0;
  st.addEventListener("pointerdown",function(e){
   if(e.pointerType!=="mouse")return;
-  if(zOf(img).z>1){ mPan={x:zOf(img).x,y:zOf(img).y,sx:e.clientX,sy:e.clientY,moved:false}; try{st.setPointerCapture(e.pointerId);}catch(_){}}
+  if(zOf(img).z>(img._baseZ||1)+0.001){ mPan={x:zOf(img).x,y:zOf(img).y,sx:e.clientX,sy:e.clientY,moved:false}; try{st.setPointerCapture(e.pointerId);}catch(_){}} /* v10040: pan arms only beyond the framed rest */
  });
  st.addEventListener("pointermove",function(e){
   if(!mPan||e.pointerType!=="mouse")return;
@@ -708,7 +734,7 @@ imgs.forEach(function(img){
   var now=Date.now();
   if(now-mTapT<350){
    var r=st.getBoundingClientRect(), s=zOf(img);
-   if(s.z>1)zResetImg(img); else zZoomAt(img,Math.min(2.2,img._capZ||8),e.clientX-r.left,e.clientY-r.top);
+   if(s.z>(img._baseZ||1)+0.01)zResetImg(img); else zZoomAt(img,img._fitZ||Math.min(2.2,img._capZ||8),r.width/2,r.height/2); /* v10040: fit-to-frame on open, as the touch path */
    mTapT=0;
   }else mTapT=now;
  });
@@ -722,7 +748,7 @@ imgs.forEach(function(img){
      also how a trackpad pinch arrives). The moment zoom settles back
      to z=1 the wheel hands the list back. Touch path untouched. */
   var s0=zOf(img);
-  if(s0.z<=1&&!e.ctrlKey&&!e.metaKey)return;
+  if(s0.z<=(img._baseZ||1)&&!e.ctrlKey&&!e.metaKey)return; /* v10040: "at rest" = at the framed base zoom */
   e.preventDefault();
   var r=st.getBoundingClientRect();
   zZoomAt(img,s0.z*Math.exp(-e.deltaY*0.0016),e.clientX-r.left,e.clientY-r.top);

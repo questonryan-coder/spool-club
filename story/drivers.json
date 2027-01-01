@@ -44,7 +44,7 @@
      "why": "The club's measuring stick for a built car: if your build can't run with the Ironblock, it isn't done. He keeps it near-stock on purpose, so the stick never moves."
     },
     {
-     "vehicle_id": "zr1",
+     "vehicle_id": "overboost",
      "why": "The modern Standard — the flagship of the modern fleet. When a new car claims the crown, this is the one it has to go through."
     }
    ]
@@ -78,7 +78,7 @@
   {
    "id": "mia",
    "name": "Mia",
-   "title": "Boost Reyes",
+   "title": "Boost",
    "height_m": 1.68,
    "role": "Boost royalty. Came up through the import scene and took the crown the expensive way — by beating people who thought it was decorative.",
    "storyline": {
@@ -104,7 +104,7 @@
   {
    "id": "dex",
    "name": "Dex",
-   "title": "Dial-In Park",
+   "title": "Dial-In",
    "height_m": 1.76,
    "role": "Bracket racer. A former timing-systems tech who races the number on the board instead of the car in the other lane — and the number loses less often.",
    "storyline": {
@@ -130,7 +130,7 @@
   {
    "id": "ricky",
    "name": "Ricky",
-   "title": "King Valdez",
+   "title": "King",
    "height_m": 1.8,
    "role": "Third-generation loud. Believes a quiet car is a confession, and has spent six seasons making the precision crowd check the slip twice.",
    "storyline": {
@@ -187,9 +187,7 @@
    "id": "keeper",
    "name": "The Keeper",
    "title": "The Keeper",
-   "height_m": 2.03,
-   "height_note": "Poster-bible stature. In-game surfaces keep his height 'undisclosed' exactly as shipped (SCALE_BIBLE egg discipline) — this figure renders nowhere in play.",
-   "role": "Announcer and keeper of the Prize Counter. The voice on the PA and the man behind the counter. Never a beatable opponent, never a menu card, never a driver.",
+   "role": "Keeper of the Prize Counter. The man behind the counter. Never a beatable opponent, never a menu card, never a driver.",
    "storyline": {
     "origin": "Nobody at the club remembers hiring him, and the club's oldest paperwork has his handwriting on it. He was behind the Prize Counter on the first night and has never once been seen arriving or leaving.",
     "chasing": "The count. Every ticket earned, every prize owed, balanced to the ticket, every night. Whatever he's chasing, it has something to do with the count coming out right.",
@@ -1095,7 +1093,7 @@
     "era": "boat-class",
     "temperament": "fearless"
    },
-   "story_line": "Rae chased the water record in this hull for six seasons, launching soft and living for the top end. When the boat grew four rubber spheres and came ashore as the Orbfang, she came with it. When the Orbfang was parked by owner ruling, she took the seat of its replacement — Flatline, a closed land-speed coupe built for one number — because a record chaser recognises a car with a single honest purpose. Nobody hooks a turbine like the woman who used to float it."
+   "story_line": "Rae chased the water record in this hull for six seasons, launching soft and living for the top end. When the boat grew four rubber spheres and came ashore as the Orbfang, she came with it. When the Orbfang was parked by owner ruling, she took the seat of its replacement — Flatline, a stack-flamed hatch coupe built for one number — because a record chaser recognises a car with a single honest purpose. Nobody hooks a turbine like the woman who used to float it."
   }
  ]
 }

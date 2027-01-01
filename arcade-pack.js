@@ -149,8 +149,10 @@ var credits=mk("spool-credits",
  '<div class="r-name">MIA “BOOST” REYES</div><div class="r-role">Neon Crew · the Quarter Final</div>'+
  '<div class="r-name">DEX “DIAL-IN” PARK</div><div class="r-role">Dial Syndicate · the Semi Final</div>'+
  '<div class="r-name">RICKY “KING” VALDEZ</div><div class="r-role">Turbo King · the Final Boss</div>'+
- '<div class="r-name">ZEKE “ZILLA” MARLOW</div><div class="r-role">Crew Tuner · every build on the strip</div>'+
+ '<div class="r-name">ZEKE “ZILLA” MARLOW</div><div class="r-role">The Wrench · every build on the strip</div>'+
  '<div class="r-name">QUESTON “THE STANDARD” RYAN</div><div class="r-role">Founder · the Standard Run</div>'+
+ '<div class="r-name">K “THE FLAGGER”</div><div class="r-role">The Flagger · the starting line</div>'+
+ '<div class="r-name">THE KEEPER</div><div class="r-role">The Prize Counter</div>'+
  '<div class="r-big" style="margin-top:2dvh">GAME BY</div>'+
  '<div class="r-gold">KONG</div>'+
  '<div class="r-big" style="margin-top:1dvh">WITH</div>'+
@@ -190,8 +192,10 @@ var finale=mk("spool-finale",
  '<div class="fin-name">MIA “BOOST” REYES <span>— Neon Crew</span></div>'+
  '<div class="fin-name">DEX “DIAL-IN” PARK <span>— Dial Syndicate</span></div>'+
  '<div class="fin-name">RICKY “KING” VALDEZ <span>— Turbo King</span></div>'+
- '<div class="fin-name">ZEKE “ZILLA” MARLOW <span>— Crew Tuner</span></div>'+
+ '<div class="fin-name">ZEKE “ZILLA” MARLOW <span>— The Wrench</span></div>'+
  '<div class="fin-name">QUESTON “THE STANDARD” RYAN <span>— Founder</span></div>'+
+ '<div class="fin-name">K “THE FLAGGER” <span>— the starting line</span></div>'+
+ '<div class="fin-name">THE KEEPER <span>— the Prize Counter</span></div>'+
  '<div class="fin-h">GAME BY</div>'+
  '<div class="fin-gold">KONG <span class="fin-with">WITH</span> ZILLA</div>'+
  '<div class="fin-h">ANNOUNCER</div>'+

@@ -109,6 +109,11 @@ var FITS={
   wheels:[[.1925,.765,.0825,.220],[.830,.770,.085,.220]],
   keep:[[.002,.32,.05,.45],[.935,.44,.985,.52]],
   door:[.235,.35,.645,.82],beltY:.355,tag:[.685,.36],paws:[[.045,.44],[.105,.415],[.165,.39]],wordAt:[.055,.52]},
+ dustverdict:{brand:"walknsit", /* v10040 D6: the Dust Verdict fit, authored in the lane's own style — glass = her open cabin/cage aperture measured on the sprite (the respray must never paint the driver or the cage interior), wheels = her measured DATA ellipses (hubs .2486/.7857, radii .1709/.1616 x .4497/.4253), keep = front lamp pod, rear lamp and the roof light bar; door/belt/tag/paws/wordAt placed on her bed side and front fender like the truck family's other fits */
+  glass:[[.470,.125],[.605,.120],[.672,.290],[.665,.360],[.470,.360]],
+  wheels:[[.2486,.7199,.1709,.4497],[.7857,.7481,.1616,.4253]],
+  keep:[[.952,.40,.978,.475],[.074,.42,.09,.505],[.612,.072,.688,.132]],
+  door:[.435,.355,.668,.685],beltY:.36,tag:[.715,.395],paws:[[.10,.52],[.17,.485],[.24,.45]],wordAt:[.05,.50]},
  /* ---- Built to Boost · BOOST GAUGE (forced-induction coupes) ---- */
  biturbo:{brand:"boost",
   glass:[[.215,.12],[.36,.09],[.565,.13],[.545,.40],[.23,.40]],
