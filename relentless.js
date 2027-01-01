@@ -50,7 +50,18 @@
    the flagship spokes (bolted to the hub — it turns with the wheel;
    the caliper does not), tire sidewall structure + tread ticks that
    rotate with the tire, and a soft contact shadow at the ground
-   line. Depth is light and shadow only — no palette brightening. */
+   line. Depth is light and shadow only — no palette brightening.
+   v10049 AMENDMENT (Jan 1, 2027, owner: "Why are there still wheels
+   ontop of wheels?" — on the v10048 in-race proof): the v10046 echo
+   caps did NOT cure the class. A capped copy is still a copy of the
+   WHOLE face — disc and hardware ring are full circles, circles are
+   rotationally symmetric, so 3-4 copies land exactly on each other,
+   their alphas sum, and the "smear" composites into a second complete
+   wheel over the true one. The copies mechanism is REMOVED, not
+   re-capped: the speed read is now a structureless annular smear
+   inside the spoke band (see _smear) plus the v10048 motion cues
+   (tread ticks, specular sweep). One wheel per corner at any speed;
+   the copper marker still exists only on the true copy (c===0). */
 window.SpoolRelentless=(function(){
 "use strict";
 /* DECL: hub = [fx, fy] fractions of the master sprite; r = tire radius
@@ -396,6 +407,36 @@ function _contact(g,r){
  cg.addColorStop(0,'rgba(0,0,0,0.40)'); cg.addColorStop(0.7,'rgba(0,0,0,0.20)'); cg.addColorStop(1,'rgba(0,0,0,0)');
  g.fillStyle=cg; g.beginPath(); g.arc(0,0,r*1.04,0,7); g.fill(); g.restore();
 }
+/* ---------- v10049 speed read: the structureless smear ----------
+   An annular sector INSIDE the spoke band (rIn..rOut of the wheel
+   radius), trailing the rotation by spec.arc, filled with a radial
+   gradient feathered to nothing at BOTH radial edges and alpha
+   stepped down along the arc. It carries no outline, no disc edge,
+   no bolts, no spokes and no marker, so it cannot resolve into a
+   wheel silhouette — it is the spokes' own long-exposure blur, drawn
+   under the one true copy. spec.dir is the sign of the wheel's
+   angular travel, so the smear always trails, never leads. */
+function _smear(g,r,th,spec,rIn,rOut){
+ if(!spec||r<26)return;
+ var steps=9, baseA=g.globalAlpha;
+ var grad=g.createRadialGradient(0,0,r*rIn,0,0,r*rOut);
+ grad.addColorStop(0,'rgba(38,40,46,0)');
+ grad.addColorStop(0.30,'rgba(38,40,46,1)');
+ grad.addColorStop(0.78,'rgba(38,40,46,1)');
+ grad.addColorStop(1,'rgba(38,40,46,0)');
+ g.fillStyle=grad;
+ g.save(); g.rotate(th);
+ for(var i=0;i<steps;i++){
+  var t0=i/steps, t1=(i+1)/steps;
+  var aA=-spec.dir*spec.arc*t1, aB=-spec.dir*spec.arc*t0;
+  g.globalAlpha=baseA*spec.alpha*Math.pow(1-(t0+t1)/2,1.35);
+  g.beginPath();
+  g.arc(0,0,r*rOut,Math.min(aA,aB),Math.max(aA,aB));
+  g.arc(0,0,r*rIn,Math.max(aA,aB),Math.min(aA,aB),true);
+  g.closePath(); g.fill();
+ }
+ g.restore();
+}
 function _driven(d,idx,n){ if(d==='awd')return true; if(d==='fwd')return n>3?idx>=n-3:idx===n-1; if(d==='rwd')return n>3?idx<3:idx===0; return false; }
 function canary(car){
  if(!car||!DECL[car.id])return false;
@@ -476,13 +517,14 @@ function _flagship(g,r,th,far,echo,kart){
  wg.addColorStop(0,'#08090a'); wg.addColorStop(1,'#141518');
  g.fillStyle=far?'#141518':wg; g.beginPath(); g.arc(0,0,r*lipIn,0,7); g.fill(); /* recessed face well */
  if(!kart&&r>=30)_caliper(g,r,-0.9);
- var copies=echo?echo.copies:1, arc=echo?echo.arc:0;
- for(var c=copies-1;c>=0;c--){
-  var a=th-(arc*(copies===1?0:c/(copies-1))), al=(c===0)?1:echo.alpha;
-  g.save(); g.globalAlpha*=al; g.rotate(a);
+ /* v10049: ONE pass — the true copy is the only copy (c is the
+    true-copy index; the marker law is written as c===0 guards).
+    The smear (when the speed spec is live) is drawn between the
+    disc/hardware and the spokes: over the disc, under the spokes. */
+ var c=0, a=th;
+ g.save(); g.rotate(a);
   /* v10048: drilled brake disc behind the spokes — bolted to the hub,
-     so it turns with the wheel (the caliper above does not). Full
-     treatment on the true copy; echo ghosts get the dark disc mass. */
+     so it turns with the wheel (the caliper above does not). */
   var dR=kart?r*0.42:r*0.52;
   if(c===0&&!far){
    var dg=g.createRadialGradient(0,0,r*0.06,0,0,dR);
@@ -502,10 +544,13 @@ function _flagship(g,r,th,far,echo,kart){
   if(c===0&&!far){ g.fillStyle='rgba(255,255,255,0.20)';
    for(var b2=0;b2<nb;b2++){ var ba2=b2/nb*Math.PI*2;
     g.beginPath(); g.arc(Math.cos(ba2)*r*(lipIn+0.035)-r*0.007,Math.sin(ba2)*r*(lipIn+0.035)-r*0.007,Math.max(0.5,r*0.008),0,7); g.fill(); } }
+ g.restore();
+ if(echo)_smear(g,r,th,echo,0.15,lipIn-0.015);
+ g.save(); g.rotate(a);
   /* five spokes, spoke 0 = copper marker. v10048: a cast facet, not a
      cutout — shaded by its live world angle (light sweep travels with
      rotation), split-face with a lit leading facet, and a cast shadow
-     on the disc behind it (true copy only; ghosts stay simple mass). */
+     on the disc behind it. */
   for(var s=0;s<5;s++){ var sa=s/5*Math.PI*2;
    g.save(); g.rotate(sa);
    var w0=r*0.085, w1=r*0.052, rIn=r*0.13, rOut=r*(lipIn-0.015);
@@ -529,17 +574,18 @@ function _flagship(g,r,th,far,echo,kart){
     g.beginPath(); g.moveTo(-w0,rIn); g.lineTo(-w1,rOut); g.lineTo(w1,rOut); g.lineTo(w0,rIn); g.closePath(); g.fill();
    }
    g.restore(); }
-  g.restore();
- }
+ g.restore();
  if(!far)_lightClip(g,0,r*lipOut,0.55); /* v10048: scene light over the whole face — the wheel turns under it (kept weak: the face must stay mostly black) */
  _cap(g,r,far);
 }
 function _beadlock(g,r,th,far,echo){
  _tire(g,r,{letterR:76,th:th});
- var copies=echo?echo.copies:1, arc=echo?echo.arc:0;
- for(var c=copies-1;c>=0;c--){
-  var a=th-(arc*(copies===1?0:c/(copies-1))), al=(c===0)?1:echo.alpha;
-  g.save(); g.globalAlpha*=al; g.rotate(a);
+ /* v10049: the lugs draw ONCE, on the true wheel (c===0) — the old
+    echo copies stacked ghost lug rings on the tire. Beadlock takes
+    NO smear: its speed read is the ring, windows and lugs rotating
+    as one piece, plus the tire's own tread ticks. */
+ var c=0;
+ g.save(); g.rotate(th);
   /* tread lugs; lug 0 carries the copper marker tint */
   var nl=26;
   for(var l=0;l<nl;l++){ var la=l/nl*Math.PI*2;
@@ -548,8 +594,7 @@ function _beadlock(g,r,th,far,echo){
    g.fillRect(-r*0.075,-r*0.055,r*0.15,r*0.11);
    if(!far){ g.fillStyle='rgba(255,255,255,0.07)'; g.fillRect(-r*0.075,-r*0.055,r*0.15,r*0.016); } /* v10048: lug outer edge catches light */
    g.restore(); }
-  g.restore();
- }
+ g.restore();
  /* beadlock ring + bolts (rotates: it is clamped to the tire) */
  g.save(); g.rotate(th);
  var bg=g.createRadialGradient(0,0,r*0.48,0,0,r*0.62); /* v10041 MOSTLY-BLACK (owner-passed Dec 31 16:34): matte black is the main color — black spokes/barrel mass, copper markers + ONE machined edge line are the only accents; hub & brake disc stay locked to the hub, the wheel turns as one piece. */
@@ -581,12 +626,12 @@ function _spoked(g,r,th,far,echo){
  g.fillStyle=far?'#3c4046':rg; g.beginPath(); g.arc(0,0,r*0.815,0,7); g.arc(0,0,r*0.72,0,7,true); g.fill();
  if(!far){ g.strokeStyle=POL2; g.lineWidth=Math.max(1,r*0.014); g.beginPath(); g.arc(0,0,r*0.81,0,7); g.stroke(); } /* the one machined edge line */
  if(r>=30)_caliper(g,r,2.4);
- var copies=echo?echo.copies:1, arc=echo?echo.arc:0;
- for(var c=copies-1;c>=0;c--){
-  var a=th-(arc*(copies===1?0:c/(copies-1))), al=(c===0)?1:echo.alpha;
-  g.save(); g.globalAlpha*=al; g.rotate(a);
+ /* v10049: ONE pass — disc first, then the smear, then the spokes
+    over both (c is the true-copy index; marker law reads c===0). */
+ var c=0, a=th;
+ g.save(); g.rotate(a);
   /* drilled brake disc — v10048: turned-steel gradient + wear ring,
-     not a flat disc (locked to the hub, drawn inside the rotating copy) */
+     not a flat disc (locked to the hub, drawn inside the rotating pass) */
   if(far){ g.fillStyle='#26272b'; g.beginPath(); g.arc(0,0,r*0.46,0,7); g.fill(); }
   else { var dg2=g.createRadialGradient(0,0,r*0.05,0,0,r*0.46);
    dg2.addColorStop(0,'#383a40'); dg2.addColorStop(0.7,'#26282c'); dg2.addColorStop(1,'#191a1d');
@@ -601,6 +646,9 @@ function _spoked(g,r,th,far,echo){
    for(var s2=0;s2<36;s2++){ var sa2=s2/36*Math.PI*2, lace2=(s2%2?1:-1)*0.10;
     g.beginPath(); g.moveTo(Math.cos(sa2)*r*0.10,Math.sin(sa2)*r*0.10); g.lineTo(Math.cos(sa2+lace2)*r*0.735,Math.sin(sa2+lace2)*r*0.735); g.stroke(); }
    g.restore(); }
+ g.restore();
+ if(echo)_smear(g,r,th,echo,0.13,0.72);
+ g.save(); g.rotate(a);
   /* 36 laced spokes; spoke 0 = copper marker */
   g.lineWidth=Math.max(0.8,r*0.011);
   for(var s=0;s<36;s++){ var sa=s/36*Math.PI*2, lace=(s%2?1:-1)*0.10;
@@ -613,7 +661,6 @@ function _spoked(g,r,th,far,echo){
    g.strokeStyle='rgba(150,158,170,'+(0.08+0.45*_lfAng(a+sa3)).toFixed(3)+')';
    g.beginPath(); g.moveTo(Math.cos(sa3)*r*0.10,Math.sin(sa3)*r*0.10); g.lineTo(Math.cos(sa3+lace3)*r*0.735,Math.sin(sa3+lace3)*r*0.735); g.stroke(); } }
   g.restore();
- }
  g.fillStyle=far?'#1b1c1f':GUN; g.beginPath(); g.arc(0,0,r*0.115,0,7); g.fill();
  if(!far){ g.strokeStyle='rgba(0,0,0,0.4)'; g.lineWidth=Math.max(1,r*0.012); g.beginPath(); g.arc(0,0,r*0.115,0,7); g.stroke(); } /* v10048: hub sits in a shadow ring */
  if(r>=26){ g.fillStyle=far?'rgba(255,255,255,0.25)':'rgba(235,238,242,0.85)';
@@ -637,10 +684,11 @@ function _aerodisc(g,r,th,far,echo){
  fg.addColorStop(0,far?'#26282d':'#43464c'); fg.addColorStop(0.8,far?'#17181b':'#26282c'); fg.addColorStop(1,far?'#101114':'#1a1b1e');
  g.fillStyle=fg; g.beginPath(); g.arc(0,0,r*0.815,0,7); g.fill();
  if(!far){ g.strokeStyle='rgba(0,0,0,0.35)'; g.lineWidth=Math.max(1,r*0.018); g.beginPath(); g.arc(0,0,r*0.802,0,7); g.stroke(); } /* v10048: the face is dished — shadow where it drops from the lip */
- var copies=echo?echo.copies:1, arc=echo?echo.arc:0;
- for(var c=copies-1;c>=0;c--){
-  var a=th-(arc*(copies===1?0:c/(copies-1))), al=(c===0)?1:echo.alpha;
-  g.save(); g.globalAlpha*=al; g.rotate(a);
+ /* v10049: ONE pass — the smear (vent band) under the single vent
+    set; the old copies stacked ghost vent rings into a second disc. */
+ if(echo)_smear(g,r,th,echo,0.56,0.78);
+ var c=0, a=th;
+ g.save(); g.rotate(a);
   for(var s=0;s<9;s++){ var sa=s/9*Math.PI*2;
    g.save(); g.rotate(sa);
    g.fillStyle=(s===0&&c===0)?COPPER:(far?'rgba(0,0,0,0.35)':'rgba(6,6,8,0.55)');
@@ -653,8 +701,7 @@ function _aerodisc(g,r,th,far,echo){
     g.strokeStyle='rgba(255,255,255,0.15)'; g.lineWidth=Math.max(1,r*0.010);
     g.beginPath(); g.arc(0,0,r1-r*0.005,-wA,wA); g.stroke(); }
    g.restore(); }
-  g.restore();
- }
+ g.restore();
  if(!far)_lightClip(g,0,r*0.815,0.8); /* v10048: scene light over the disc — the vents turn under it */
  g.strokeStyle=far?'rgba(255,255,255,0.10)':POL2; g.lineWidth=Math.max(1,r*0.014);
  g.beginPath(); g.arc(0,0,r*0.30,0,7); g.stroke();
@@ -665,7 +712,8 @@ var DESIGNS={flagship:function(g,r,th,far,echo){_flagship(g,r,th,far,echo,false)
  beadlock:_beadlock, spoked:_spoked, aerodisc:_aerodisc};
 /* draw ONE wheel at screen (cx, cy) with screen radius r.
    th = current rotation (radians, screen-clockwise positive as the
-   caller frames it). opts: {far, echo:{arc, copies, alpha}}. */
+   caller frames it). opts: {far, echo:{arc, alpha, dir}} — the v10049
+   smear spec (see _smear/_echoFor); there is no copies mechanism. */
 function drawWheel(g,cx,cy,r,th,design,opts){
  opts=opts||{};
  var fn=DESIGNS[design]||DESIGNS.flagship;
@@ -690,18 +738,29 @@ function _geom(car,w,h,box){
 }
 var _state={};
 function _key(st,car){ return (st.lane||'')+'|'+car.id; }
-function _echoFor(om){
+function _echoFor(om,dir){
  /* v10046 OWNER WHEEL FIX (Jan 1, 2027): the stage-3 echo (7 copies over
     110 deg at 0.40, EVERY copy painting its marker in full copper) read
     at speed as a many-spoke COPPER FAN WHEEL — the owner's phone
-    conviction on live v10045 (Love Letter vs Clubroom at 152 MPH). The
-    echo is now a short, faint smear, and the copper marker exists ONLY
-    on the true copy (c===0) in every design: one marker per wheel at
-    any speed, so the mostly-black read survives at full pace. */
+    conviction on live v10045 (Love Letter vs Clubroom at 152 MPH).
+    v10046 capped the copies (3/3/4 over 10/24/38 deg) and put the
+    copper marker ONLY on the true copy (c===0) — one marker per wheel
+    at any speed.
+    v10049 OWNER WHEEL FIX (Jan 1, 2027 ~13:19): the caps did not cure
+    the class. On the v10048 in-race proof the owner asked: "Why are
+    there still wheels ontop of wheels?" Because a capped copy is
+    still a copy of the WHOLE face: the disc and the hardware ring
+    are full circles, circles stack exactly on circles, alphas sum,
+    and the composite is a second complete wheel over the true one.
+    The copies mechanism is REMOVED, not re-capped. This function now
+    returns a SMEAR spec {arc, alpha, dir} for _smear — a
+    structureless annular blur inside the spoke band that cannot
+    resolve into a wheel. There is no copies field anywhere in the
+    renderer; every design draws its face exactly once. */
  if(om<8)return null;
- if(om<24)return {arc:10*Math.PI/180,copies:3,alpha:0.30};
- if(om<64)return {arc:24*Math.PI/180,copies:3,alpha:0.26};
- return {arc:38*Math.PI/180,copies:4,alpha:0.22};
+ if(om<24)return {arc:14*Math.PI/180,alpha:0.16,dir:dir||1};
+ if(om<64)return {arc:30*Math.PI/180,alpha:0.20,dir:dir||1};
+ return {arc:48*Math.PI/180,alpha:0.24,dir:dir||1};
 }
 /* far side: behind the body — call BEFORE the sprite is drawn. */
 function drawFar(g,car,w,h,box,st){
@@ -751,7 +810,7 @@ function discs(g,car,w,h,Ws,st,img,box,iw,ih,fx){
   var om=vs/rm;
   var th=(S.th[W.idx]||0)+om*dt; S.th[W.idx]=th;
   var sgn=st.mirror?-1:1;
-  drawWheel(g,W.cx,W.cy,W.r,sgn*th,D.design,{echo:_echoFor(om)});
+  drawWheel(g,W.cx,W.cy,W.r,sgn*th,D.design,{echo:_echoFor(om,sgn)});
   rep.discs++;
   rep.wheels.push({i:W.idx,drv:!!W.drv,om:+om.toFixed(1),stage:om<8?0:(om<24?1:(om<64?2:3)),vs:+vs.toFixed(2),v:+v.toFixed(2),rm:+rm.toFixed(3),th:+(((th*180/Math.PI)%360+360)%360).toFixed(0),dx:0,dy:0,cal:0});
   rl.wheels.push({i:W.idx,cx:+W.cx.toFixed(2),cy:+W.cy.toFixed(2),r:+W.r.toFixed(2),om:+om.toFixed(2),th:+(((th*180/Math.PI)%360+360)%360).toFixed(1),thr:+th.toFixed(3)});
