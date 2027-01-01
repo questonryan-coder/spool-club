@@ -61,7 +61,19 @@
    re-capped: the speed read is now a structureless annular smear
    inside the spoke band (see _smear) plus the v10048 motion cues
    (tread ticks, specular sweep). One wheel per corner at any speed;
-   the copper marker still exists only on the true copy (c===0). */
+   the copper marker still exists only on the true copy (c===0).
+   v10050 AMENDMENT (Jan 1, 2027, owner ruling): the flagship face on
+   Love Letter (nissanz) is now AUTHORED ART, not drawn shapes — two
+   registered layers cut from the owner's approved wheel master.
+   His mechanics ruling, verbatim: "the break disc does not rotate
+   or anything on or behind it. Only wheel and tire rotate." So the
+   draw order is: the disc layer (disc + backing) drawn UNROTATED,
+   the caliper fixed over it, then the wheel+tire sprite rotated by
+   th, then the scene light. The sprite branch is gated to
+   design==='flagship' && car.id==='nissanz' && !far (threaded via
+   opts.sprite from discs()/drawParked()); every other car and the
+   far side stay on the procedural renderer, which also remains the
+   fallback until both sprite layers have loaded — no frame breaks. */
 window.SpoolRelentless=(function(){
 "use strict";
 /* DECL: hub = [fx, fy] fractions of the master sprite; r = tire radius
@@ -710,17 +722,51 @@ function _aerodisc(g,r,th,far,echo){
 var DESIGNS={flagship:function(g,r,th,far,echo){_flagship(g,r,th,far,echo,false);},
  kart:function(g,r,th,far,echo){_flagship(g,r,th,far,echo,true);},
  beadlock:_beadlock, spoked:_spoked, aerodisc:_aerodisc};
+/* ---------- v10050 authored flagship sprite (Love Letter only) ----------
+   Two layers cut from the owner-approved wheel master (see the header
+   amendment): the ROTATING layer is wheel + tire only, its spoke
+   windows transparent; the FIXED layer is the brake disc and the
+   backing behind it. Both are 1024x1024, registered to the same
+   master canvas (alpha bboxes measured: tire 1020x1020 centred, disc
+   centred on the same point), so one transform serves both. The
+   sprite tire radius is 510 of the 512 half-canvas — _SPR_K restores
+   the DECL radius exactly when the layer is drawn at r. */
+var _SPR_WHEEL=null,_SPR_DISC=null,_SPR_K=512/510;
+function _sprLoad(){
+ if(_SPR_WHEEL)return;
+ _SPR_WHEEL=new Image(); _SPR_WHEEL.src='art/flagship-wheel-rotating-1024.png';
+ _SPR_DISC=new Image(); _SPR_DISC.src='art/flagship-disc-fixed-1024.png';
+}
+_sprLoad();
+function _sprReady(){ return !!(_SPR_WHEEL&&_SPR_DISC&&_SPR_WHEEL.complete&&_SPR_DISC.complete&&_SPR_WHEEL.naturalWidth>0&&_SPR_DISC.naturalWidth>0); }
+function _flagshipSprite(g,r,th){
+ /* draw order per the owner's ruling: the disc layer first,
+    UNROTATED (the disc and everything on or behind it does not
+    rotate); the caliper over it, fixed as always; then the
+    wheel+tire layer rotated by th — the only thing that turns;
+    the scene light over the face last, in the unrotated frame. */
+ g.drawImage(_SPR_DISC,-r*_SPR_K,-r*_SPR_K,r*2*_SPR_K,r*2*_SPR_K);
+ if(r>=30)_caliper(g,r,-0.9);
+ g.save(); g.rotate(th);
+ g.drawImage(_SPR_WHEEL,-r*_SPR_K,-r*_SPR_K,r*2*_SPR_K,r*2*_SPR_K);
+ g.restore();
+ _lightClip(g,0,r*0.865,0.55);
+}
 /* draw ONE wheel at screen (cx, cy) with screen radius r.
    th = current rotation (radians, screen-clockwise positive as the
    caller frames it). opts: {far, echo:{arc, alpha, dir}} — the v10049
-   smear spec (see _smear/_echoFor); there is no copies mechanism. */
+   smear spec (see _smear/_echoFor); there is no copies mechanism.
+   opts.sprite (v10050) routes the near flagship wheel of nissanz to
+   the authored sprite layers when both have loaded; otherwise the
+   procedural flagship draws, so no frame ever breaks. */
 function drawWheel(g,cx,cy,r,th,design,opts){
  opts=opts||{};
  var fn=DESIGNS[design]||DESIGNS.flagship;
  g.save(); g.translate(cx,cy);
  if(opts.far){ g.globalAlpha*=0.55; }
  if(!opts.far)_contact(g,r); /* v10048: ground the tire */
- fn(g,r,th,!!opts.far,opts.echo||null);
+ if(opts.sprite&&design==='flagship'&&!opts.far&&_sprReady())_flagshipSprite(g,r,th);
+ else fn(g,r,th,!!opts.far,opts.echo||null);
  if(opts.far){ g.fillStyle='rgba(4,6,10,0.38)'; g.beginPath(); g.arc(0,0,r,0,7); g.fill(); }
  g.restore();
 }
@@ -778,7 +824,7 @@ function drawParked(g,car,w,h,box,st,iw,ih){
  var G=_geom(car,w,h,box); if(!G)return;
  var S=_state[_key(st||{},car)]||{th:{}};
  for(var i=0;i<G.length;i++){ var W=G[i];
-  drawWheel(g,W.cx,W.cy,W.r,(S.th[W.idx]||0),D.design,{});
+  drawWheel(g,W.cx,W.cy,W.r,(S.th[W.idx]||0),D.design,{sprite:(D.design==='flagship'&&car.id==='nissanz')});
  }
  window.__relentless={car:car.id,parked:true,wheels:G.map(function(W){return {i:W.idx,cx:+W.cx.toFixed(2),cy:+W.cy.toFixed(2),r:+W.r.toFixed(2),th:+(((S.th[W.idx]||0)*180/Math.PI)%360).toFixed(1)};})};
 }
@@ -810,7 +856,7 @@ function discs(g,car,w,h,Ws,st,img,box,iw,ih,fx){
   var om=vs/rm;
   var th=(S.th[W.idx]||0)+om*dt; S.th[W.idx]=th;
   var sgn=st.mirror?-1:1;
-  drawWheel(g,W.cx,W.cy,W.r,sgn*th,D.design,{echo:_echoFor(om,sgn)});
+  drawWheel(g,W.cx,W.cy,W.r,sgn*th,D.design,{echo:_echoFor(om,sgn),sprite:(D.design==='flagship'&&car.id==='nissanz')});
   rep.discs++;
   rep.wheels.push({i:W.idx,drv:!!W.drv,om:+om.toFixed(1),stage:om<8?0:(om<24?1:(om<64?2:3)),vs:+vs.toFixed(2),v:+v.toFixed(2),rm:+rm.toFixed(3),th:+(((th*180/Math.PI)%360+360)%360).toFixed(0),dx:0,dy:0,cal:0});
   rl.wheels.push({i:W.idx,cx:+W.cx.toFixed(2),cy:+W.cy.toFixed(2),r:+W.r.toFixed(2),om:+om.toFixed(2),th:+(((th*180/Math.PI)%360+360)%360).toFixed(1),thr:+th.toFixed(3)});
