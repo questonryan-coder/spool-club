@@ -6,7 +6,10 @@
    canonical side art as a plain img (the same file the strip races),
    sized by ONE common metres-to-pixels constant for the whole fleet
    (physics scaleOf — the house Compressed Truth the race surface
-   already uses), seated on one ground line. None of the showroom's
+   already uses), seated on one ground line. [v10044 P3-A AMENDMENT:
+   the at-rest stage fit is now fit-to-stage — see layout(); the
+   fleet-common scale rendered the subject at thumbnail size on this
+   stage. FINISH-GATES D43 records the trade.] None of the showroom's
    machinery comes across: no baked-box framing math, no masks, no
    name plates or overlay chips on the car, no driver overlay, no
    livery swap, no per-car filters. One design per car, identical on
@@ -57,19 +60,31 @@ function stageHTML(c){
   +'<div class="gv-bar">'+btn+'<span class="gv-hint">Pinch or double-tap the car to inspect it up close — double-tap again to put it back.</span></div>';
 }
 
-/* ---- layout: one common scale, one ground line ---- */
+/* ---- layout: fit-to-stage, one ground line ---- */
 function layout(img){
  var stage=img.parentElement; if(!stage) return;
  var W=stage.clientWidth, H=stage.clientHeight; if(!W||!H) return;
  var c=carById(stage.getAttribute("data-gv-car")); if(!c) return;
- fleetMax();
- var K=Math.min(.94*W/MAXL,.82*H/MAXH), w=K*effL(c);
- var h=(img.naturalWidth&&img.naturalHeight)? w*img.naturalHeight/img.naturalWidth : K*effH(c);
+ /* v10044 FIX PROTOCOL P3-A (class: flagship-surface subject under-scale):
+    the v10041 fit used ONE fleet-common scale, K=min(.94W/MAXL,.82H/MAXH)
+    — true-to-fleet, but on the 346px dossier stage it rendered the car
+    at thumbnail size (Hazard 116x40 = 33% of stage width, Mowmonster
+    21%), a small car on the floor under ~200px of empty stage, on the
+    surface whose own hint promises an inspect view. The retired
+    showroom filled its stage; the dossier stage does the same now:
+    fit by width (.94W) with a height cap (.92H), centred, seated on the
+    same ground line. effL/effH remain only as the no-natural-dims
+    fallback aspect. Recorded in FINISH-GATES D43 — the fleet-common
+    scale's relative-size read is the trade this pass makes, owner's
+    call to revisit. */
+ var w=.94*W;
+ var h=(img.naturalWidth&&img.naturalHeight)? w*img.naturalHeight/img.naturalWidth : w*(effH(c)/effL(c));
+ if(h>.92*H){ h=.92*H; w=(img.naturalWidth&&img.naturalHeight)? h*img.naturalWidth/img.naturalHeight : h*(effL(c)/effH(c)); }
  img.style.width=w+"px"; img.style.height=h+"px";
  img.style.left=((W-w)/2)+"px"; img.style.top=(H*.885-h)+"px";
  img._gvW=w; img._gvH=h;
  img._gvCap=img.naturalWidth? Math.max(1.6,Math.min(8, 1.3/((w/img.naturalWidth)*(window.devicePixelRatio||1)))) : 3;
- img._gvFit=Math.max(1.15,Math.min(img._gvCap, Math.min(.97*W/w, .92*H/h)));
+ img._gvFit=Math.max(1.6,Math.min(img._gvCap, 2)); /* at rest the car already fills the stage — double-tap is now a true inspect zoom (2x, resolution-capped), not a fit */
  if(!img._gv) img._gv={z:1,x:0,y:0};
  apply(img);
 }
