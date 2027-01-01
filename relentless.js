@@ -30,7 +30,11 @@
    discs) — stay on the legacy path and are named in the rollout
    report for the Best-Version/Replacement track. Ack Attack declares
    only its front wheel: its rear is faired into the tail and legacy
-   DATA likewise carries only the front. */
+   DATA likewise carries only the front.
+   v10046 AMENDMENT (Jan 1, 2027, owner wheel fix): r34, amggt and
+   cosmo now carry measured v:1 DECLs (rim-lip + tire-edge radial fit,
+   overlay-verified — see the DECL entries) and draw on the canary;
+   lightningbolt alone stays legacy, by its faired design. */
 window.SpoolRelentless=(function(){
 "use strict";
 /* DECL: hub = [fx, fy] fractions of the master sprite; r = tire radius
@@ -114,6 +118,24 @@ var DECL={
  nissanz:{design:'flagship',drive:'rwd',track:0.10,master:[2800,904],v:1,axles:[
    {hub:[0.189286,0.792810],r:0.066143},
    {hub:[0.807143,0.776438],r:0.075393}]},
+ /* v10046 OWNER WHEEL FIX (Jan 1, 2027): the last three live cars still
+    on the legacy art-crop path get measured DECLs and join the canary —
+    hubs/radii fitted on the shipped art by rim-lip + tire-edge radial
+    fit and verified on overlays (centre marker in the bore, tire circle
+    hugging the art tire). r34 rear (557,778) R195.4 / front (2268,776)
+    R195.6 on 2800x1010; amggt rear (541,778) R254 / front (2310,767)
+    R243.6 on 2800x1033; cosmo rear (613,593) R189.2 / front (2250,590)
+    R187.1 on 2800x787. lightningbolt stays legacy BY DESIGN (faired
+    streamliner, hubs hidden, legacy draws it no discs). */
+ r34:{design:'flagship',drive:'awd',track:0.10,master:[2800,1010],v:1,axles:[
+   {hub:[0.198929,0.770297],r:0.069786},
+   {hub:[0.810000,0.768317],r:0.069857}]},
+ amggt:{design:'flagship',drive:'rwd',track:0.10,master:[2800,1033],v:1,axles:[
+   {hub:[0.193214,0.753147],r:0.090714},
+   {hub:[0.825000,0.742498],r:0.087000}]},
+ cosmo:{design:'flagship',drive:'rwd',track:0.10,master:[2800,787],v:1,axles:[
+   {hub:[0.218929,0.753494],r:0.067571},
+   {hub:[0.803571,0.749682],r:0.066821}]},
  raptor:{design:'beadlock',drive:'awd',track:0.10,master:[2800,998],v:1,axles:[
    {hub:[0.201107,0.728056],r:0.079389},
    {hub:[0.836071,0.688377],r:0.090357}]},
@@ -397,7 +419,7 @@ function _flagship(g,r,th,far,echo,kart){
   /* five spokes, spoke 0 = copper marker */
   for(var s=0;s<5;s++){ var sa=s/5*Math.PI*2;
    g.save(); g.rotate(sa);
-   g.fillStyle=(s===0)?COPPER:(far?'#2c2e33':GUN2);
+   g.fillStyle=(s===0&&c===0)?COPPER:(far?'#2c2e33':GUN2);
    g.strokeStyle=far?'rgba(255,255,255,0.06)':'rgba(255,255,255,0.08)'; g.lineWidth=Math.max(1,r*0.014);
    var w0=r*0.085, w1=r*0.052, rIn=r*0.13, rOut=r*(lipIn-0.015);
    g.beginPath(); g.moveTo(-w0,rIn); g.lineTo(-w1,rOut); g.lineTo(w1,rOut); g.lineTo(w0,rIn); g.closePath(); g.fill(); g.stroke();
@@ -416,7 +438,7 @@ function _beadlock(g,r,th,far,echo){
   var nl=26;
   for(var l=0;l<nl;l++){ var la=l/nl*Math.PI*2;
    g.save(); g.rotate(la); g.translate(0,-r*0.945);
-   g.fillStyle=(l===0)?'#8a5a30':(far?'#101114':'#1d1e20');
+   g.fillStyle=(l===0&&c===0)?'#8a5a30':(far?'#101114':'#1d1e20');
    g.fillRect(-r*0.075,-r*0.055,r*0.15,r*0.11);
    g.restore(); }
   g.restore();
@@ -459,7 +481,7 @@ function _spoked(g,r,th,far,echo){
   /* 36 laced spokes; spoke 0 = copper marker */
   g.lineWidth=Math.max(0.8,r*0.011);
   for(var s=0;s<36;s++){ var sa=s/36*Math.PI*2, lace=(s%2?1:-1)*0.10;
-   g.strokeStyle=(s===0)?COPPER:(far?'rgba(200,205,212,0.35)':'#1d1e20');
+   g.strokeStyle=(s===0&&c===0)?COPPER:(far?'rgba(200,205,212,0.35)':'#1d1e20');
    g.beginPath(); g.moveTo(Math.cos(sa)*r*0.10,Math.sin(sa)*r*0.10);
    g.lineTo(Math.cos(sa+lace)*r*0.735,Math.sin(sa+lace)*r*0.735); g.stroke(); }
   g.restore();
@@ -491,7 +513,7 @@ function _aerodisc(g,r,th,far,echo){
   g.save(); g.globalAlpha*=al; g.rotate(a);
   for(var s=0;s<9;s++){ var sa=s/9*Math.PI*2;
    g.save(); g.rotate(sa);
-   g.fillStyle=(s===0)?COPPER:(far?'rgba(0,0,0,0.35)':'rgba(6,6,8,0.55)');
+   g.fillStyle=(s===0&&c===0)?COPPER:(far?'rgba(0,0,0,0.35)':'rgba(6,6,8,0.55)');
    g.beginPath();
    var r0=r*0.60, r1=r*0.74, wA=0.10;
    g.arc(0,0,r1,-wA,wA); g.arc(0,0,r0,wA,-wA,true); g.closePath(); g.fill();
@@ -532,10 +554,17 @@ function _geom(car,w,h,box){
 var _state={};
 function _key(st,car){ return (st.lane||'')+'|'+car.id; }
 function _echoFor(om){
+ /* v10046 OWNER WHEEL FIX (Jan 1, 2027): the stage-3 echo (7 copies over
+    110 deg at 0.40, EVERY copy painting its marker in full copper) read
+    at speed as a many-spoke COPPER FAN WHEEL — the owner's phone
+    conviction on live v10045 (Love Letter vs Clubroom at 152 MPH). The
+    echo is now a short, faint smear, and the copper marker exists ONLY
+    on the true copy (c===0) in every design: one marker per wheel at
+    any speed, so the mostly-black read survives at full pace. */
  if(om<8)return null;
- if(om<24)return {arc:14*Math.PI/180,copies:3,alpha:0.42};
- if(om<64)return {arc:44*Math.PI/180,copies:5,alpha:0.44};
- return {arc:110*Math.PI/180,copies:7,alpha:0.40};
+ if(om<24)return {arc:10*Math.PI/180,copies:3,alpha:0.30};
+ if(om<64)return {arc:24*Math.PI/180,copies:3,alpha:0.26};
+ return {arc:38*Math.PI/180,copies:4,alpha:0.22};
 }
 /* far side: behind the body — call BEFORE the sprite is drawn. */
 function drawFar(g,car,w,h,box,st){
