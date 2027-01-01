@@ -250,7 +250,8 @@ function apply(){
   countEl.textContent=(p.index+1)+" / "+p.count;
   upBtn.disabled=p.index<=0;downBtn.disabled=p.index>=p.count-1;
   var intro=document.getElementById("intro");var introOn=!!(intro&&!intro.hidden&&getComputedStyle(intro).display!=="none"&&intro.getBoundingClientRect().height>40); /* v7221 fixed intro: offsetParent always null */
-  pager.hidden=p.count<2||racing()||introOn;
+  var cm=document.getElementById("car-modal");var modalOn=!!(cm&&getComputedStyle(cm).display!=="none"); /* v10045 FIX PROTOCOL P1-B (class: fixed chrome over modal): openCar (index.html, v10038 R3) hides the pager on open, but this apply() is the pager's visibility OWNER and recomputed hidden without a modal term — any apply() during the modal (measure/resize/page pass) un-hid the pager (z 9600) over the dossier (modal z 80), covering the Close button's right edge and clipping driver text (live captures v10040 + v10041). The modal term now lives here, with the owner; openCar's own hide stays as the immediate path. */
+  pager.hidden=p.count<2||racing()||introOn||modalOn;
  }
  stage.scrollTop=0;window.scrollTo(0,0);wrap.scrollTop=0;if(document.documentElement)document.documentElement.scrollTop=0;if(document.body)document.body.scrollTop=0; /* v8685 shell scroll reset: BACK pill/nav never leave viewport */
 }
