@@ -895,7 +895,7 @@ var S={
     the mute law, the night law and the compressor govern it exactly like
     every other cue — it never opens a second context. ensure() returns
     null while muted, so a muted rev is a silent no-op. */
- revBus:function(){ var c=ensure(); if(!c) return null; return {ctx:c, master:master}; },
+ revBus:function(){ var c=ensure(); if(!c||!master) return null; return {ctx:c, master:master}; },
  state:function(){ return {muted:muted(),ctxState:ctx?ctx.state:"none",heartbeat:!!heartTimer,version:5805}; }
 };
 // Menu clicks: every button except the race controls (they have their own

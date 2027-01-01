@@ -217,41 +217,6 @@ const LAUNCH_DATE = "2026-12-07"; // Day 0 of Spool Club
 const FOUNDING_DAYS = 30; // collect in the first 30 days = Founding Season stamp
 
 // ===== Paddock Quiz + daily facts (added Dec 7, 2026) =====
-const QUIZ = [
- {q:"Which car was the first production twin-turbo in the club's book?", options:["Allrad","Twinheart","Mainframe"], correct:1, why:"The 1981 Twinheart beat everyone to it — two tiny turbos on a 2.0L V6. It is literally Day 1 of this club."},
- {q:"What does a wastegate actually do?", options:["Cools the intake air","Vents exhaust around the turbine to control boost","Adds fuel at high rpm"], correct:1, why:"It bleeds exhaust past the turbine once target boost is reached — the turbo's own pressure regulator."},
- {q:"Which of these makes the most horsepower?", options:["Addio","Allrad","Twister"], correct:2, why:"The Twister's twin-turbo V8 makes 1,817 hp. The Addio makes 478 and the Allrad makes 444 — legends, but outgunned."},
- {q:"In turbo slang, what is a BOV?", options:["Boost output valve","Blow-off valve","Backpressure overflow vent"], correct:1, why:"The blow-off valve vents pressure when the throttle snaps shut — that 'psshh' between shifts."},
- {q:"The Takumi's engines are…", options:["Cast on a factory line","Hand-assembled by master craftsmen","Built by robots only"], correct:1, why:"Each Takumi engine is hand-assembled start to finish by a single master craftsman. The Kaiju generation before it was the mass-produced monster."},
- {q:"Which car is famous for its sequential twin-turbo rotary engine?", options:["Ironblock","Twinrotor","Mainframe"], correct:1, why:"The Twinrotor staged two turbos on a rotary — one at low rpm, both up top. Nothing else sounds like it."},
- {q:"A turbocharger at full boost can spin faster than…", options:["20,000 rpm","60,000 rpm","150,000 rpm"], correct:2, why:"Modern turbos live beyond 150,000 rpm — some pass 250,000. Your engine redlines at 7,000. Different world."},
- {q:"What exactly is turbo lag?", options:["A slow wastegate","The delay while turbos spool up into boost","Heat soak in the intercooler"], correct:1, why:"The pause between flooring it and the boost arriving — the thing twin turbos and small turbos were invented to kill."},
- {q:"Which car did the club nickname after the Japanese word for monster?", options:["Allrad","Kaiju","Ironblock"], correct:1, why:"Kaiju is Japanese for monster — the club hung the name on it after its twin-turbo six and all-wheel drive wrecked the touring class, unbeatable, then banned-from-winning good."},
- {q:"Why do turbo cars have intercoolers?", options:["To quiet the exhaust","Compressed air gets hot — cooling it adds density and power","To cool the turbo oil"], correct:1, why:"Squeezing air heats it. Cool it back down and it carries more oxygen per lungful — more power, less knock."},
- {q:"The Addio holds which place in club history?", options:["The first car the club ever dropped","The last car the founder signed off","The only car the founder never drove"], correct:1, why:"The founder signed the Addio off last — no ABS, no power steering, no mercy. The loudest goodbye in the book, and the club's bluest chip."},
- {q:"The Gearjumper's 9-speed gearbox can…", options:["Only shift one gear at a time","Jump any number of gears at once","Shift itself into reverse at speed"], correct:1, why:"Nine speeds, jumped at will — the Gearjumper's box skips straight to the gear it wants, and 1,600 hp on E85 does the rest."},
- {q:"The Ohio Maul's 1989 top-speed record was…", options:["198 mph","251 mph","301 mph"], correct:1, why:"251.4 mph in March 1989 — the record book's oldest speed entry: a twin-turbo coupe, street legal, driven there and back."},
- {q:"Boost is often measured in 'bar'. One bar is roughly…", options:["1 psi","Normal atmospheric pressure","100 psi"], correct:1, why:"1 bar ≈ 14.5 psi ≈ the air pressure around you. A car running 1 bar of boost is breathing twice as hard as nature intended."},
- {q:"Which of these is a twin-turbo HYBRID?", options:["Tri-Motor","Addio","Screenstar"], correct:0, why:"The Tri-Motor pairs a twin-turbo V8 with three electric motors — the template for the next era of this club."},
- {q:"What does it mean when a turbo 'spools'?", options:["It is overheating","It spins up until it makes real boost","The wastegate opens"], correct:1, why:"Spool is the climb — exhaust energy spinning the turbine until pressure builds. This whole club is named after that climb."}
-];
-
-// v230 quiz expansion: generated from the audited roster so answers can never drift from specs.
-// 2 questions per car (power + engine) + hand-written above = 100+ accurate questions.
-(function(){
- function opts(correct,alts){ var o=[correct].concat(alts); return o; }
- CARS.forEach(function(c,i){
-  var hp=c.hp, lo=Math.max(60,Math.round(hp*0.72/5)*5), hi=Math.round(hp*1.38/5)*5;
-  if(lo===hp)lo=hp-40; if(hi===hp)hi=hp+60;
-  QUIZ.push({q:"How much power does the "+c.name+" make?",options:opts(hp+" hp",[lo+" hp",hi+" hp"]),correct:0,
-   why:c.name+": "+hp+" hp, "+c.tq+" lb-ft, 0–60 in "+c.zero+"s, top speed "+c.top+" mph ("+c.years+")."});
-  var others=CARS.filter(function(x){return x.engine!==c.engine;});
-  var a=others[(i*7+3)%others.length].engine, b=others[(i*11+9)%others.length].engine;
-  if(a===b)b=others[(i*13+17)%others.length].engine;
-  QUIZ.push({q:"What powers the "+c.name+"?",options:opts(c.engine,[a,b]),correct:0,
-   why:"The "+c.name+" ("+c.years+") runs a "+c.engine+" — "+hp+" hp and "+c.tq+" lb-ft."});
- });
-})();
 const FACTS = [
  "The word 'turbocharger' was shortened from 'turbosupercharger' — the club just calls it spool.",
  "Turbos proved themselves in thin air first: where the air runs out, a turbo keeps an engine breathing at full strength.",

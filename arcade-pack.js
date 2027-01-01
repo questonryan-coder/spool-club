@@ -29,18 +29,18 @@ var css=[
 ".sp-btn{min-height:48px;padding:10px 20px;border-radius:12px;border:2px solid #00f0ff;background:rgba(8,20,30,.92);color:#aef4ff;font-weight:900;font-size:15px;letter-spacing:.04em;cursor:pointer;touch-action:manipulation}",
 ".sp-btn.gold{border-color:#f5b841;color:#ffd23f;background:rgba(30,22,2,.92)}",
 ".sp-btn:active{transform:scale(.96)}",
-"#spool-credits .roll-clip{position:absolute;left:0;right:0;top:9dvh;bottom:calc(84px + env(safe-area-inset-bottom,0px));overflow:hidden;z-index:1}",
+"#spool-credits .roll-clip{position:absolute;left:0;right:0;top:9dvh;bottom:calc(116px + env(safe-area-inset-bottom,0px));overflow:hidden;z-index:1}" /* v10041: roll clears the taller 108px parade lane */,
 "#spool-credits .roll{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;align-items:center;gap:2.2dvh;padding:0 16px;will-change:transform}",
 "#spool-credits.play .roll{animation:spRoll 60s linear forwards}",
-"@keyframes spRoll{from{transform:translateY(calc(91dvh - 84px - env(safe-area-inset-bottom,0px)))}to{transform:translateY(-100%)}}",
+"@keyframes spRoll{from{transform:translateY(calc(91dvh - 116px - env(safe-area-inset-bottom,0px)))}to{transform:translateY(-100%)}}",
 "@media(prefers-reduced-motion:reduce){#spool-credits.play .roll{animation-duration:100s}}",
 /* CREDITS FLEET PARADE (owner Dec 17, 2026 19:22 MST): the whole
    roster victory-laps the bottom band, fastest first (quarter-mile
    ranking order), wheels under the at-speed motion-blur treatment */
-"#spool-credits .parade,#spool-finale .parade{position:absolute;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);height:76px;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,rgba(3,5,10,0),rgba(3,5,10,.52) 34%);border-top:2px solid rgba(245,184,65,.22);z-index:1}", /* v9911: lane lifted by the safe-area inset so the car strip is never under the phone's gesture bar */
+"#spool-credits .parade,#spool-finale .parade{position:absolute;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);height:108px;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,rgba(3,5,10,0),rgba(3,5,10,.52) 34%);border-top:2px solid rgba(245,184,65,.22);z-index:1}", /* v9911: lane lifted by the safe-area inset so the car strip is never under the phone's gesture bar */
 "#spool-credits .parade::after,#spool-finale .parade::after{content:'';position:absolute;left:0;right:0;bottom:7px;height:4px;background:repeating-linear-gradient(90deg,rgba(245,184,65,.5) 0 26px,transparent 26px 52px)}",
 "#spool-credits .parade canvas.parade-cv,#spool-finale .parade canvas.parade-cv{position:absolute;left:0;top:0;width:100%;height:100%}", /* v9891: the CSS img glide (paradeDrive) is retired — the parade is drawn on one canvas per lane through the wheel system, wheels turning at ground speed */
-"#spool-credits .sp-skip{z-index:3}",
+"#spool-credits .sp-skip{z-index:3;bottom:calc(120px + env(safe-area-inset-bottom,0px))}", /* v10041: SKIP docks ABOVE the parade lane, never over a car */
 /* CREDITS FINALE (owner Dec 18, 2026 01:32 MST): after the parade
    the credits settle into ONE composed scene — KONG + Mia at the
    strip under fireworks (art/credits-finale.webp, a single scene
@@ -54,8 +54,8 @@ var css=[
 "@media(orientation:portrait){#spool-finale{background-position:72% center}}",
 ".fin-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,5,10,.80) 0%,rgba(3,5,10,.48) 36%,rgba(3,5,10,0) 60%);z-index:1;pointer-events:none}",
 "@media(orientation:portrait){.fin-scrim{background:linear-gradient(180deg,rgba(3,5,10,.78) 0%,rgba(3,5,10,.42) 48%,rgba(3,5,10,0) 74%)}}",
-".fin-text{position:relative;z-index:2;margin-left:clamp(14px,4vw,54px);max-width:min(440px,48vw);display:flex;flex-direction:column;gap:.85dvh;text-align:left;padding-bottom:84px}",
-"@media(orientation:portrait){.fin-text{max-width:88vw;margin-top:-10dvh;gap:.5dvh}.fin-h{margin-top:.6dvh}.fin-thanks{margin-top:.7dvh}}", /* AR-C4 (Cycle 4): the portrait column was hoisted -16dvh so the fin-head sat at y-3 (top border off-screen) while the column's last line (FREE FOREVER, y676-688 at 412x915) landed in the portrait bubble's band (top 682) — the bubble covered the line's lower half. Portrait-only fit: hoist eased to -10dvh, gaps and section margins tightened inside the same media query so the head lands at y~63 (clear of the nav's 56px bottom) and FREE FOREVER ends ~9px above the bubble's tail tip. Landscape rules untouched — the landscape finale is byte-faithful. */
+".fin-text{position:relative;z-index:2;margin-left:clamp(14px,4vw,54px);max-width:min(440px,48vw);display:flex;flex-direction:column;gap:.85dvh;text-align:left;padding-bottom:128px}",
+"@media(orientation:portrait){.fin-text{max-width:88vw;margin-top:-10dvh;gap:.5dvh}.fin-h{margin-top:.6dvh}.fin-thanks{margin-top:.7dvh;white-space:normal;font-size:clamp(13px,5.2vw,23px)}}" /* v10041: the thank-you line wraps inside the phone column instead of running off the right edge (audit D8) */, /* AR-C4 (Cycle 4): the portrait column was hoisted -16dvh so the fin-head sat at y-3 (top border off-screen) while the column's last line (FREE FOREVER, y676-688 at 412x915) landed in the portrait bubble's band (top 682) — the bubble covered the line's lower half. Portrait-only fit: hoist eased to -10dvh, gaps and section margins tightened inside the same media query so the head lands at y~63 (clear of the nav's 56px bottom) and FREE FOREVER ends ~9px above the bubble's tail tip. Landscape rules untouched — the landscape finale is byte-faithful. */
 ".fin-head{align-self:flex-start;border:2px solid #ff1e8a;border-radius:10px;padding:4px 12px;color:#7df3ff;font-weight:900;letter-spacing:.06em;font-size:clamp(12px,3.2dvh,21px);background:rgba(4,6,14,.55);text-shadow:0 2px 0 #000;white-space:nowrap}",
 ".fin-h{color:#00f0ff;font-weight:900;letter-spacing:.14em;font-size:clamp(11px,2.8dvh,18px);text-shadow:0 2px 0 #000;margin-top:1.1dvh}",
 ".fin-h:first-of-type{margin-top:.4dvh}",
@@ -69,14 +69,14 @@ var css=[
 ".fin-bubble::after{content:'';position:absolute;right:34px;bottom:-9px;width:16px;height:16px;background:inherit;border-right:2px solid #ff1e8a;border-bottom:2px solid #ff1e8a;transform:rotate(45deg) skew(8deg,8deg)}",
 ".fin-bubble.on{opacity:1;transform:translateY(0)}",
 ".fin-bubble small{display:block;font-style:normal;font-size:10px;letter-spacing:.07em;color:#555;margin-top:2px}",
-"@media(orientation:portrait){.fin-bubble{right:auto;left:4%;top:auto;bottom:146px;max-width:62vw}.fin-bubble::after{right:auto;left:34px;bottom:auto;top:-9px;border:none;border-left:2px solid #ff1e8a;border-top:2px solid #ff1e8a}}",
+"@media(orientation:portrait){.fin-bubble{left:auto;right:4%;top:auto;bottom:244px;max-width:62vw}.fin-bubble::after{right:34px;left:auto;bottom:auto;top:-9px;border:none;border-right:2px solid #ff1e8a;border-top:2px solid #ff1e8a}}" /* v10041: portrait bubble re-seated above the raised encore/controls stack, right side under Mia in the scene */,
 "@media(orientation:landscape) and (max-height:520px){.fin-head{margin-left:104px}}",
-".fin-encore{position:absolute;right:12px;bottom:86px;z-index:3;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;border:2px solid #00f0ff;background:rgba(5,10,18,.9);color:#fff;cursor:pointer;text-align:left;box-shadow:0 0 14px rgba(0,240,255,.35);animation:encPulse 1.6s ease-in-out infinite;touch-action:manipulation}",
+".fin-encore{position:absolute;right:12px;bottom:176px;z-index:3;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;border:2px solid #00f0ff;background:rgba(5,10,18,.9);color:#fff;cursor:pointer;text-align:left;box-shadow:0 0 14px rgba(0,240,255,.35);animation:encPulse 1.6s ease-in-out infinite;touch-action:manipulation}",
 "@keyframes encPulse{0%,100%{box-shadow:0 0 8px rgba(0,240,255,.25)}50%{box-shadow:0 0 20px rgba(0,240,255,.6)}}",
 ".fin-encore img{height:36px;width:36px;object-fit:cover;border-radius:7px;border:1px solid #f5b841}",
 ".fin-encore b{display:block;font-size:12.5px;letter-spacing:.05em;line-height:1.15}",
 ".fin-encore i{display:block;font-style:normal;color:#7df3ff;font-size:10px;font-weight:900;letter-spacing:.14em}",
-".fin-controls{position:absolute;right:12px;bottom:max(10px,env(safe-area-inset-bottom));z-index:3;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}",
+".fin-controls{position:absolute;right:12px;bottom:calc(120px + env(safe-area-inset-bottom,0px));z-index:3;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}" /* v10041: finale controls dock ABOVE the parade lane */,
 "@media(prefers-reduced-motion:reduce){.fin-encore{animation:none}}",
 /* KONG VICTORY DANCE — the ENCORE (restored behind the finale's
    tag only, owner Dec 18, 2026 01:32 MST). It is NEVER forced:
@@ -137,7 +137,7 @@ var css=[
 var st=document.createElement("style");st.id="pack-css";st.textContent=css;document.head.appendChild(st);
 
 function el(id){return document.getElementById(id);}
-function mk(id,html){ var d=document.createElement("div"); d.id=id; d.className="sp-overlay"; d.innerHTML=html; document.body.appendChild(d); return d; }
+function mk(id,html){ var d=document.createElement("div"); d.id=id; d.className="sp-overlay"; d.setAttribute("role","dialog"); d.setAttribute("aria-modal","true"); d.setAttribute("aria-label",id.replace(/^spool-/,"").replace(/-/g," ")); d.innerHTML=html; document.body.appendChild(d); return d; } /* v10041 hardening: pack overlays carry dialog semantics */
 
 var ending=mk("spool-ending","");
 var credits=mk("spool-credits",
@@ -291,6 +291,9 @@ function showEnding(d){
  if(c2)c2.onclick=goHub;
 }
 function showCredits(){
+ /* v10041 (audit step 7): preload the finale backdrop + dance thumb while
+    the 60s roll plays, so the finale never opens on a black screen. */
+ try{ var _pf=new Image(); _pf.src="art/credits-finale.webp"; var _pk=new Image(); _pk.src="art/kong-canonical.webp"; }catch(e){}
  show(credits);
  void credits.offsetWidth; /* restart the roll */
  credits.classList.add("play");
@@ -324,8 +327,12 @@ document.addEventListener("click",function(e){
 document.addEventListener("click",function(e){
  if(openOv&&e.target&&e.target.closest&&e.target.closest("#global-back")){ e.preventDefault(); e.stopPropagation(); goHub(); }
 },true);
+/* v10041 hardening (was: Enter/Escape -> goHub): with a pack overlay open,
+   Enter is SELECT — it must activate the focused control inside the overlay,
+   never hijack the key into goHub(); Escape likewise no longer force-exits
+   through goHub. Overlays close through their own buttons / the BACK pill. */
 document.addEventListener("keydown",function(e){
- if(openOv&&(e.key==="Escape"||e.key==="Enter")){ e.preventDefault(); goHub(); }
+ if(openOv&&e.key==="Enter"&&e.target===document.body){ e.preventDefault(); }
 });
 /* ---- CREDITS FLEET PARADE: ranked order (fastest first) from
    marketing/quarter-mile-rankings-all-cars.md, computed with the
@@ -388,15 +395,15 @@ var paradeDbg={spawns:0,drawn:0,errors:0,rollMaxAngle:0,simT:0};
 function paradeReduced(){ try{ return !!REDUCED; }catch(e){ return false; } }
 function paradeImg(src){
  var im=paradeImgCache[src];
- if(!im){ im=new Image(); im.src=src; paradeImgCache[src]=im; }
+ if(!im){ im=new Image(); im.onerror=function(){ if(paradeImgCache[src]===im) delete paradeImgCache[src]; }; im.src=src; paradeImgCache[src]=im; }
  return im;
-}
+} /* v10041 hardening: a failed parade sprite is evicted from the cache so the next spawn retries the fetch instead of holding the car off-screen forever */
 function paradeScaleOf(rec){ try{ var P=window.__spoolPhys; if(P&&P.scaleOf) return P.scaleOf(rec); }catch(e){} return null; }
 function paradeCanvas(lane){
  var cv=lane.querySelector("canvas.parade-cv");
  if(!cv){ cv=document.createElement("canvas"); cv.className="parade-cv"; lane.appendChild(cv); }
  var dpr=Math.max(1,Math.min(2,window.devicePixelRatio||1));
- var W=lane.clientWidth||window.innerWidth||800, H=lane.clientHeight||76;
+ var W=lane.clientWidth||window.innerWidth||800, H=lane.clientHeight||108;
  var bw=Math.round(W*dpr), bh=Math.round(H*dpr);
  if(cv.width!==bw||cv.height!==bh){ cv.width=bw; cv.height=bh; }
  return {cv:cv,ctx:cv.getContext("2d"),dpr:dpr,W:W,H:H};
@@ -405,17 +412,22 @@ function spawnParadeCar(){
  var lane=document.getElementById(openOv===finale?"finale-lane":"parade-lane");
  if(!lane||(openOv!==credits&&openOv!==finale)) return;
  if(paradeIdx>=PARADE_IDS.length) paradeIdx=0; /* loop if the roll outlasts the fleet */
+ /* v10041 traffic law: a car enters only when the previous car's tail plus
+    a real gap is inside the lane — spawn is clearance-gated, the 920ms
+    interval is now just the retry cadence. */
+ var _list=paradeCars[lane.id]||[];
+ for(var _ci=0;_ci<_list.length;_ci++){ if(_list[_ci].x<26) return; }
  var id=PARADE_IDS[paradeIdx]; paradeIdx++;
  var rec=carRecord(id);
  var src=carSprite(id);
  if(!src||!rec) return;
- var dur=6.2+Math.random()*0.9; /* v9981 (wheel audit Dec 26 §7): a parade lap is a CRUISE — the old 3.1s crossing fed ~55-60 mph into drawCar at 24-62px tall, pushing the small wheels into stage 2/3 rotational ghosting that smeared chrome hubs into glowing orbs (zr1xv4e rear = a literal purple disc). Halving the fed speed halves omega by the same v/r law the races obey; measured on the live build the convicted cars now run stage 1-2 max with mph in the high teens/low 30s and the wheels read as wheels. */
+ var dur=7.0; /* v10041 traffic law: ONE cruise duration for the whole lane — no per-car jitter, so no car can ever catch and pass through another */ /* v9981 (wheel audit Dec 26 §7): a parade lap is a CRUISE — the old 3.1s crossing fed ~55-60 mph into drawCar at 24-62px tall, pushing the small wheels into stage 2/3 rotational ghosting that smeared chrome hubs into glowing orbs (zr1xv4e rear = a literal purple disc). Halving the fed speed halves omega by the same v/r law the races obey; measured on the live build the convicted cars now run stage 1-2 max with mph in the high teens/low 30s and the wheels read as wheels. */
  /* v9846 Compressed Truth (scale plan §4c): parade height derives from the
     machine's REAL height — clamp(24, 62, 40 x (H/1.28)^0.55) — on one fixed
     12px ground line, with NO per-spawn size jitter (a car's size is its
     identity). Duration jitter stays. Was: random 38–48px tall, random
     11–16px bottom — every vehicle the same height, trucks smallest. */
- var _ph=44; var _so=paradeScaleOf(rec); if(_so&&_so.h) _ph=Math.max(24,Math.min(62,Math.round(40*Math.pow(_so.h/1.28,0.55))));
+ var _ph=58; var _so=paradeScaleOf(rec); if(_so&&_so.h) _ph=Math.max(36,Math.min(88,Math.round(54*Math.pow(_so.h/1.28,0.55)))); /* v10041: lane grew to 108px and the height law with it (same Compressed-Truth curve, taller band) — wheels render larger; the smallest true-scale wheels stay under the audit's 28px ideal, recorded in FINISH-GATES D34 */
  var laneW=lane.clientWidth||window.innerWidth||800;
  var wEst=_so? _ph*(_so.len/_so.h) : _ph*2.2; /* sprite aspect estimate until the art lands; entry offset only */
  var inst={id:id,rec:rec,img:paradeImg(src),h:_ph,w:0,x:-(wEst+40),dur:dur,
@@ -649,6 +661,7 @@ function startTrack(){
   TRK.master=TRK.ctx.createGain(); TRK.master.gain.value=0.6;
   var comp=TRK.ctx.createDynamicsCompressor(); comp.threshold.value=-14; comp.ratio.value=5;
   TRK.master.connect(comp); comp.connect(TRK.ctx.destination);
+  if(TRK.ctx.state==="suspended"){ try{ TRK.ctx.resume(); }catch(e){} } /* v10041 hardening: a suspended context (autoplay policy) is resumed inside the opening gesture instead of playing silent */
   TRK.step=0; TRK.nextT=TRK.ctx.currentTime+0.06;
   TRK.timer=setInterval(trkSchedule,25); trkSchedule();
   return true;

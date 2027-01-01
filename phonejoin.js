@@ -18,7 +18,7 @@ function median(a){ if(!a.length)return 0; var b=a.slice().sort(function(x,y){re
 function clockOffset(samples){ return median(samples.map(function(s){
   return s.t1-(s.t0+s.t2)/2; })); }
 /* Effective tap time on host clock: claimed ts, compensation capped. */
-function effectiveTs(claimedTs,arrivalTs,cap){ cap=cap||COMP_CAP_MS;
+function effectiveTs(claimedTs,arrivalTs,cap){ cap=(cap==null?COMP_CAP_MS:cap); /* v10041 verified fix: an explicit cap of 0 must mean NO compensation credit — the old cap||COMP_CAP_MS silently upgraded it to the 150ms default */
   if(claimedTs>arrivalTs+50)return arrivalTs;          /* future claim: no credit */
   return Math.max(claimedTs,arrivalTs-cap); }          /* backdating capped */
 /* Anti-cheat gate: whitelist, monotonic seq, rate limit, ts sanity. Inputs only. */
@@ -113,7 +113,7 @@ function makeHandshake(rng){
     return false; }
   return {
     hello:function(p){ p=p||{};
-      if(!accepted){ pendingDev=String(p.dev||""); return {action:"prompt"}; }
+      if(!accepted){ if(!pendingDev) pendingDev=String(p.dev||""); return {action:"prompt"}; } /* v10041 verified fix: first pending device wins — a second phone saying hello before the host accepts no longer overwrites the device the host is about to approve */
       if(mine(p))return {action:"welcome",token:token,rejoin:acked};
       return {action:"reject"}; },
     accept:function(){ accepted=true; acked=false; dev=pendingDev;
@@ -264,7 +264,7 @@ var tp=transport(code,function(ev,p){
     }
     return; }
 },function(st,retry){ if(st==="joined")link(accepted?"LIVE":"WAITING");
-  else if(st==="reconnecting"){link("RECONNECTING "+retry+"/6","#ffd23f");status("Link dropped — reconnecting, same room "+code+"…");}
+  else if(st==="reconnecting"){link("RECONNECTING "+retry+"/40","#ffd23f"); /* v10041 verified fix: the display capped at 6 while ws.onclose retries to 40 — the counter now tells the truth */status("Link dropped — reconnecting, same room "+code+"…");}
   else if(st==="closed")link("OFFLINE — REOPEN TO REHOST","#e5484d"); });
 
 setInterval(function(){

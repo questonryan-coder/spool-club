@@ -15,14 +15,10 @@ var EARN_ONCE = [ // kind, label, coins — via earn(kind, amt) in index.html
   ["collect2", "Collect the bonus drop", 10],
   ["loaner",   "Win the daily Loaner race", 15],
   ["heritage", "Win the Heritage race", 20],
-  ["quiz",     "Paddock Quiz — right answer", 8],
-  ["showdown", "Spec Showdown — right call", 4],
   ["auction",  "Auction Game win", 5],
   ["drag",     "First drag win of the day", 6],
   ["gmonster", "Monster daily bonus", 10],
   ["service",  "Pit Crew service", 3],
-  ["drive",    "Daily drive", 2],
-  ["h2h",      "Head-to-Head pick", 2]
 ];
 var STAGE_COST = [30, 60, 120, 250]; // index.html STAGE_COST — full build = 460
 var PRICES = [

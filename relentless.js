@@ -379,9 +379,10 @@ function _flagship(g,r,th,far,echo,kart){
  _tire(g,r,{letterR:64,th:th});
  var lipIn=kart?0.66:0.60, lipOut=kart?0.88:0.865;
  /* polished deep-dish lip (static ring: the barrel does not read rotation) */
- var lg=g.createRadialGradient(0,0,r*lipIn,0,0,r*lipOut);
- lg.addColorStop(0,'#7d838c'); lg.addColorStop(0.35,POL); lg.addColorStop(0.75,'#aeb4bc'); lg.addColorStop(1,'#e8ecf0');
+ var lg=g.createRadialGradient(0,0,r*lipIn,0,0,r*lipOut); /* v10041 MOSTLY-BLACK (owner-passed Dec 31 16:34): matte black is the main color — black spokes/barrel mass, copper markers + ONE machined edge line are the only accents; hub & brake disc stay locked to the hub, the wheel turns as one piece. */
+ lg.addColorStop(0,'#101114'); lg.addColorStop(0.55,'#1d1e20'); lg.addColorStop(0.9,'#26282c'); lg.addColorStop(1,'#33363c');
  g.fillStyle=far?'#3c4046':lg; g.beginPath(); g.arc(0,0,r*lipOut,0,7); g.arc(0,0,r*lipIn,0,7,true); g.fill();
+ if(!far){ g.strokeStyle=POL2; g.lineWidth=Math.max(1,r*0.016); g.beginPath(); g.arc(0,0,r*(lipOut-0.004),0,7); g.stroke(); } /* the one machined edge line */
  g.fillStyle=far?'#141518':'#101114'; g.beginPath(); g.arc(0,0,r*lipIn,0,7); g.fill(); /* recessed face well */
  if(!kart&&r>=30)_caliper(g,r,-0.9);
  var copies=echo?echo.copies:1, arc=echo?echo.arc:0;
@@ -390,14 +391,14 @@ function _flagship(g,r,th,far,echo,kart){
   g.save(); g.globalAlpha*=al; g.rotate(a);
   /* two-piece hardware ring */
   var nb=kart?12:20;
-  g.fillStyle=far?'#555a61':POL;
+  g.fillStyle=far?'#555a61':'#33363c';
   for(var b=0;b<nb;b++){ var ba=b/nb*Math.PI*2;
    g.beginPath(); g.arc(Math.cos(ba)*r*(lipIn+0.035),Math.sin(ba)*r*(lipIn+0.035),Math.max(0.8,r*0.017),0,7); g.fill(); }
   /* five spokes, spoke 0 = copper marker */
   for(var s=0;s<5;s++){ var sa=s/5*Math.PI*2;
    g.save(); g.rotate(sa);
    g.fillStyle=(s===0)?COPPER:(far?'#2c2e33':GUN2);
-   g.strokeStyle=far?'rgba(255,255,255,0.06)':'rgba(255,255,255,0.20)'; g.lineWidth=Math.max(1,r*0.014);
+   g.strokeStyle=far?'rgba(255,255,255,0.06)':'rgba(255,255,255,0.08)'; g.lineWidth=Math.max(1,r*0.014);
    var w0=r*0.085, w1=r*0.052, rIn=r*0.13, rOut=r*(lipIn-0.015);
    g.beginPath(); g.moveTo(-w0,rIn); g.lineTo(-w1,rOut); g.lineTo(w1,rOut); g.lineTo(w0,rIn); g.closePath(); g.fill(); g.stroke();
    g.restore(); }
@@ -422,10 +423,11 @@ function _beadlock(g,r,th,far,echo){
  }
  /* beadlock ring + bolts (rotates: it is clamped to the tire) */
  g.save(); g.rotate(th);
- var bg=g.createRadialGradient(0,0,r*0.48,0,0,r*0.62);
- bg.addColorStop(0,'#8f959d'); bg.addColorStop(1,'#c9ced4');
+ var bg=g.createRadialGradient(0,0,r*0.48,0,0,r*0.62); /* v10041 MOSTLY-BLACK (owner-passed Dec 31 16:34): matte black is the main color — black spokes/barrel mass, copper markers + ONE machined edge line are the only accents; hub & brake disc stay locked to the hub, the wheel turns as one piece. */
+ bg.addColorStop(0,'#17181a'); bg.addColorStop(1,'#2c2e33');
  g.fillStyle=far?'#3c4046':bg; g.beginPath(); g.arc(0,0,r*0.62,0,7); g.arc(0,0,r*0.48,0,7,true); g.fill();
- g.fillStyle=far?'#4a4e55':POL;
+ if(!far){ g.strokeStyle=POL2; g.lineWidth=Math.max(1,r*0.016); g.beginPath(); g.arc(0,0,r*0.615,0,7); g.stroke(); } /* the one machined edge line */
+ g.fillStyle=far?'#4a4e55':'#33363c';
  for(var b=0;b<24;b++){ var ba=b/24*Math.PI*2;
   g.beginPath(); g.arc(Math.cos(ba)*r*0.55,Math.sin(ba)*r*0.55,Math.max(0.8,r*0.02),0,7); g.fill(); }
  g.restore();
@@ -440,23 +442,24 @@ function _beadlock(g,r,th,far,echo){
 }
 function _spoked(g,r,th,far,echo){
  _tire(g,r,{});
- var rg=g.createRadialGradient(0,0,r*0.72,0,0,r*0.815);
- rg.addColorStop(0,'#aeb4bc'); rg.addColorStop(1,'#e2e6ea');
+ var rg=g.createRadialGradient(0,0,r*0.72,0,0,r*0.815); /* v10041 MOSTLY-BLACK (owner-passed Dec 31 16:34): matte black is the main color — black spokes/barrel mass, copper markers + ONE machined edge line are the only accents; hub & brake disc stay locked to the hub, the wheel turns as one piece. */
+ rg.addColorStop(0,'#17181a'); rg.addColorStop(1,'#2c2e33');
  g.fillStyle=far?'#3c4046':rg; g.beginPath(); g.arc(0,0,r*0.815,0,7); g.arc(0,0,r*0.72,0,7,true); g.fill();
+ if(!far){ g.strokeStyle=POL2; g.lineWidth=Math.max(1,r*0.014); g.beginPath(); g.arc(0,0,r*0.81,0,7); g.stroke(); } /* the one machined edge line */
  if(r>=30)_caliper(g,r,2.4);
  var copies=echo?echo.copies:1, arc=echo?echo.arc:0;
  for(var c=copies-1;c>=0;c--){
   var a=th-(arc*(copies===1?0:c/(copies-1))), al=(c===0)?1:echo.alpha;
   g.save(); g.globalAlpha*=al; g.rotate(a);
   /* drilled brake disc */
-  g.fillStyle=far?'#26272b':'#8f959d'; g.beginPath(); g.arc(0,0,r*0.46,0,7); g.fill();
+  g.fillStyle=far?'#26272b':'#55585e'; g.beginPath(); g.arc(0,0,r*0.46,0,7); g.fill(); /* dark steel disc, locked to the hub (drawn inside the rotating copy) */
   g.fillStyle=far?'#17181b':'#3f4247';
   for(var dI=0;dI<12;dI++){ var da=dI/12*Math.PI*2;
    g.beginPath(); g.arc(Math.cos(da)*r*0.375,Math.sin(da)*r*0.375,Math.max(0.7,r*0.02),0,7); g.fill(); }
   /* 36 laced spokes; spoke 0 = copper marker */
   g.lineWidth=Math.max(0.8,r*0.011);
   for(var s=0;s<36;s++){ var sa=s/36*Math.PI*2, lace=(s%2?1:-1)*0.10;
-   g.strokeStyle=(s===0)?COPPER:(far?'rgba(200,205,212,0.35)':'rgba(215,219,224,0.9)');
+   g.strokeStyle=(s===0)?COPPER:(far?'rgba(200,205,212,0.35)':'#1d1e20');
    g.beginPath(); g.moveTo(Math.cos(sa)*r*0.10,Math.sin(sa)*r*0.10);
    g.lineTo(Math.cos(sa+lace)*r*0.735,Math.sin(sa+lace)*r*0.735); g.stroke(); }
   g.restore();
@@ -475,9 +478,10 @@ function _spoked(g,r,th,far,echo){
    rollout census. */
 function _aerodisc(g,r,th,far,echo){
  _tire(g,r,{letterR:64,th:th});
- var lg=g.createRadialGradient(0,0,r*0.80,0,0,r*0.92);
- lg.addColorStop(0,'#6d737b'); lg.addColorStop(0.5,POL); lg.addColorStop(1,'#878e96');
+ var lg=g.createRadialGradient(0,0,r*0.80,0,0,r*0.92); /* v10041 MOSTLY-BLACK (owner-passed Dec 31 16:34): matte black is the main color — black spokes/barrel mass, copper markers + ONE machined edge line are the only accents; hub & brake disc stay locked to the hub, the wheel turns as one piece. */
+ lg.addColorStop(0,'#17181a'); lg.addColorStop(0.5,'#232427'); lg.addColorStop(1,'#33363c');
  g.fillStyle=far?'#3c4046':lg; g.beginPath(); g.arc(0,0,r*0.92,0,7); g.arc(0,0,r*0.80,0,7,true); g.fill();
+ if(!far){ g.strokeStyle=POL2; g.lineWidth=Math.max(1,r*0.014); g.beginPath(); g.arc(0,0,r*0.915,0,7); g.stroke(); } /* the one machined edge line */
  var fg=g.createRadialGradient(-r*0.2,-r*0.25,r*0.1,0,0,r*0.82);
  fg.addColorStop(0,far?'#26282d':'#43464c'); fg.addColorStop(0.8,far?'#17181b':'#26282c'); fg.addColorStop(1,far?'#101114':'#1a1b1e');
  g.fillStyle=fg; g.beginPath(); g.arc(0,0,r*0.815,0,7); g.fill();

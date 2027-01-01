@@ -198,8 +198,23 @@ document.getElementById("xb-tv-btn").addEventListener("click",function(){TV=!TV;
 document.getElementById("xb-big-btn").addEventListener("click",function(){BIGLVL=(BIGLVL+1)%3;BIG=BIGLVL>0;disp.big=BIGLVL;store(DISP_KEY,disp);applyDisp();this.textContent=BIGLVL?"\u{1F520} Big text \u00B7 "+BIGLVL:"\u{1F520} Big text";});
 if(BIGLVL)document.getElementById("xb-big-btn").textContent="\u{1F520} Big text \u00B7 "+BIGLVL;
 document.getElementById("xb-ach-btn").addEventListener("click",function(){
- var lines=ACH.map(function(a){return (unlocked[a.id]?"✅ ":"🔒 ")+a.icon+" "+a.name+" — "+a.desc;});
- alert("SPOOL CLUB ACHIEVEMENTS\n\n"+lines.join("\n"));
+ /* v10041 verified fix: this was a blocking alert() — the achievements now
+    render in a non-blocking in-page panel the player dismisses. */
+ var panel=document.getElementById("xb-ach-panel");
+ if(panel){ panel.remove(); return; }
+ panel=document.createElement("div"); panel.id="xb-ach-panel";
+ panel.setAttribute("role","dialog"); panel.setAttribute("aria-label","Spool Club achievements");
+ panel.style.cssText="position:fixed;inset:auto 12px 84px 12px;max-height:62vh;overflow:auto;z-index:9990;background:rgba(6,10,20,.97);border:2px solid #f5b841;border-radius:14px;padding:14px 16px;color:#eef2f7;font:600 13px/1.5 system-ui,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.6)";
+ var head=document.createElement("div");
+ head.style.cssText="display:flex;justify-content:space-between;align-items:center;font-weight:900;letter-spacing:.06em;color:#ffd23f;margin-bottom:8px";
+ head.innerHTML="<span>SPOOL CLUB ACHIEVEMENTS</span>";
+ var x=document.createElement("button"); x.type="button"; x.textContent="✕ CLOSE";
+ x.style.cssText="background:#131a29;color:#fff;border:1px solid #3a4a63;border-radius:8px;padding:4px 10px;cursor:pointer;font:700 11px system-ui";
+ x.addEventListener("click",function(){ panel.remove(); });
+ head.appendChild(x); panel.appendChild(head);
+ ACH.forEach(function(a){ var row=document.createElement("div");
+  row.textContent=(unlocked[a.id]?"✅ ":"🔒 ")+a.icon+" "+a.name+" — "+a.desc; panel.appendChild(row); });
+ document.body.appendChild(panel);
 });
 
 // ---------- boot + periodic achievement sweep ----------

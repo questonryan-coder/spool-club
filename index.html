@@ -1676,7 +1676,7 @@ body.race-result #drag-call:empty{display:none!important}
 <div style="text-align:right;margin-top:8px"><button type="button" id="install-btn" style="display:none;background:linear-gradient(180deg,#5db1ff,#1663c7);color:#fff;font-weight:700;font-size:13.5px;min-height:44px;padding:6px 14px;border-radius:10px;margin-right:8px">📲 Install the app</button><button type="button" id="mute-btn" aria-label="Toggle sound" style="background:none;color:var(--mut);font-size:13px;min-height:44px;padding:4px 8px"></button></div>
  </header>
 
- <nav id="jumpbar" aria-label="Spool Club mode select"><a class="mode-race" id="mode-race" href="#drag-body" data-goto="home">🏁 RACE</a><a href="#ps-card" data-goto="pink">🩷 CREW BRACKET</a><a href="#garage" data-goto="garage">🚗 GARAGE</a><a href="#showroom360" data-showroom-open="1">🏆 SHOWROOM</a><a href="#drop-card" data-goto="drop">📅 DAILY DROP</a><a href="#cy-card" data-goto="clubhouse">🏁 CLUBHOUSE</a><a href="#insert-coin" data-goto="shop">🛍️ PRIZE COUNTER</a></nav>
+ <nav id="jumpbar" aria-label="Spool Club mode select"><a class="mode-race" id="mode-race" href="#drag-body" data-goto="home">🏁 RACE</a><a href="#ps-card" data-goto="pink">🩷 CREW BRACKET</a><a href="#garage" data-goto="garage">🚗 GARAGE</a><a href="#garage" data-goto="garage">🔧 GARAGE VIEW</a><a href="#drop-card" data-goto="drop">📅 DAILY DROP</a><a href="#cy-card" data-goto="clubhouse">🏁 CLUBHOUSE</a><a href="#insert-coin" data-goto="shop">🛍️ PRIZE COUNTER</a></nav>
 
  <div class="sec" data-screen="home" id="hub-sec" aria-label="Spool Club menu hub">
   <div class="hub-in">
@@ -1686,9 +1686,9 @@ body.race-result #drag-call:empty{display:none!important}
    <div class="hub-doors" id="hub-doors">
     <button type="button" class="hub-door" data-door="race"><b>🏁 RACE</b><span>Stage the strip</span></button>
     <button type="button" class="hub-door" data-door="pink"><b>💗 CREW BRACKET</b><span>Beat Nealon, Mia, Dex &amp; the King</span></button>
-    <button type="button" class="hub-door" data-door="garage"><b>🚗 GARAGE</b><span>Your cars &amp; showroom</span></button>
+    <button type="button" class="hub-door" data-door="garage"><b>🚗 GARAGE</b><span>Your cars, up close</span></button>
     <button type="button" class="hub-door" data-door="drop"><b>📅 DAILY DROP</b><span>Today's car &amp; auction</span></button>
-    <button type="button" class="hub-door" data-door="clubhouse"><b>🏁 CLUBHOUSE</b><span>Crew, wall &amp; side games</span></button>
+    <button type="button" class="hub-door" data-door="clubhouse"><b>🏁 CLUBHOUSE</b><span>Crew, wall &amp; records</span></button>
     <button type="button" class="hub-door" data-door="shop"><b>🛍️ PRIZE COUNTER</b><span>Coins &amp; club gear</span></button>
     <button type="button" class="hub-door" data-door="friend"><b>👻 RACE A FRIEND</b><span>Ghost code or phone challenger — no account</span></button>
    </div>
@@ -1730,25 +1730,7 @@ body.race-result #drag-call:empty{display:none!important}
  </div>
 
  <div class="sec" data-screen="clubhouse">
-  <h2>🎮 Clubhouse Side Games</h2>
-  <div class="card" id="sg-door"><div style="padding:14px 16px">
-   <p style="margin:0 0 10px;font-weight:700">Four daily games for real Spool Coins — 🧠 Paddock Quiz · ⚔️ Spec Showdown · 💲 Price Streak · 👊 Head-to-Head. Each game now lives on its own screen: question, options and score all in view, no scrolling.</p>
-   <button type="button" class="btn-collect" data-game="games" style="width:100%">🎮 ENTER SIDE GAMES</button>
-  </div></div>
 
-  <h2>🌃 Night Meet Gallery</h2>
-  <div class="beats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0">
-   <figure style="margin:0"><img data-lt-src="art/uploaded/white-roadster-rear.webp?v=6957" alt="White roadster rear three-quarter on the wet drag strip, red light bar glowing" style="width:100%;border-radius:12px;display:block"><figcaption>White roadster — hero of the night meet</figcaption></figure>
-   <figure style="margin:0"><img data-lt-src="art/uploaded/crew-trio.webp?v=6957" alt="Mia, Dex and Ricky, the rival crew" style="width:100%;border-radius:12px;display:block"><figcaption>Mia · Dex · Ricky — the rival crew</figcaption></figure>
-   <figure style="margin:0"><img data-lt-src="art/crew/rider.webp?v=6957" alt="Rider in black and pink leathers tucked in" style="width:100%;border-radius:12px;display:block"><figcaption>The pink rider</figcaption></figure>
-   <figure style="margin:0"><img data-lt-src="art/crew/orbital-pilot.webp?v=9846" alt="Driver in a white and gold pressure suit" style="width:100%;border-radius:12px;display:block"><figcaption>Orbital driver</figcaption></figure>
-   <figure style="margin:0"><img data-lt-src="art/nightmeet-backdrop-land.webp?v=9878" alt="Wet drag strip at night, pink and cyan reflections, city skyline" style="width:100%;border-radius:12px;display:block"><figcaption>Drag Strip Night</figcaption></figure>
-   <figure style="margin:0"><img data-lt-src="art/nightmeet-backdrop-port.webp?v=9878" alt="Portrait drag strip under a crescent moon" style="width:100%;border-radius:12px;display:block"><figcaption>Drag Strip Night — portrait</figcaption></figure>
-   <figure style="margin:0"><img data-lt-src="art/uploaded/portrait-attract-a-scene.webp?v=6957" alt="Attract scene: crowd, tree and both lanes" style="width:100%;border-radius:12px;display:block"><figcaption>Attract scene</figcaption></figure>
-   <figure style="margin:0"><img data-lt-src="art/uploaded/portrait-attract-b-scene.webp?v=6957" alt="Attract scene: night meet lanes and crowd" style="width:100%;border-radius:12px;display:block"><figcaption>Attract scene — Night 3</figcaption></figure>
-   <figure style="margin:0"><img data-lt-src="art/uploaded/cabinet-scene.webp?v=6957" alt="Arcade cabinet control deck: SELECT, UP/DOWN, SHIFT, NITROUS and coin door" style="width:100%;border-radius:12px;display:block"><figcaption>The cabinet deck — four buttons</figcaption></figure>
-   <figure style="margin:0"><img data-lt-src="art/uploaded/storyboard-scene.webp?v=6957" alt="Attract storyboard launch panel" style="width:100%;border-radius:12px;display:block"><figcaption>Attract storyboard — launch beat</figcaption></figure>
-  </div>
   <h2>📖 Club Record Book</h2>
   <div id="recordbook"></div>
 
@@ -1772,37 +1754,10 @@ body.race-result #drag-call:empty{display:none!important}
   <div id="judge-door-garage" style="text-align:center;font-size:12px;color:#9aa3ad;margin:16px 0 2px"><a href="https://spoolclubcars.itch.io/spool-club" target="_blank" rel="noopener" style="color:#9aa3ad;text-decoration:none">Judged by players: no ratings yet — be the first. <b style="color:#e8ecf1">Rate it / Tell us what's broken →</b></a></div><!-- v10013 JUDGMENT DOOR (activation pack s.3): one quiet line at the garage screen bottom edge -- one anchor to the itch page, new tab. State A only; Newgrounds + Microsoft slots unrendered until their listings verify live. -->
  </div>
 
- <div class="sec" data-screen="games" id="games-sec">
-  <h2>🎮 Side Games</h2>
-  <div class="sg-list">
-   <button type="button" class="sg-row" data-game="quiz"><b>🧠 Paddock Quiz</b><span>One question a day · right answer pays +8 coins</span></button>
-   <button type="button" class="sg-row" data-game="showdown"><b>⚔️ Spec Showdown</b><span>Two cars, one number · call it right for +4 coins</span></button>
-   <button type="button" class="sg-row" data-game="streak"><b>💲 Price Streak</b><span>Higher or lower on book value · streak pays up to +10</span></button>
-   <button type="button" class="sg-row" data-game="battle"><b>👊 Head-to-Head</b><span>Tap the one you'd drive · the club picks with you</span></button>
-  </div>
-  <div class="gnote" style="display:block;text-align:center">Every game fits one screen — question, options and score, all in view at once.</div>
- </div>
 
- <div class="sec" data-screen="quiz">
-  <h2>🧠 Paddock Quiz</h2>
-  <div class="card"><div style="padding:16px" id="quiz-body"></div></div>
- </div>
 
- <div class="sec" data-screen="showdown">
-  <h2>⚔️ Spec Showdown</h2>
-  <div class="card"><div style="padding:16px" id="showdown-body"></div></div>
- </div>
 
- <div class="sec" data-screen="streak">
-  <h2>💲 Price Streak</h2>
-  <div class="card"><div style="padding:16px" id="pricestreak-body"></div></div>
- </div>
 
- <div class="sec" data-screen="battle">
-  <h2>Clubhouse Side Games — Head-to-Head</h2>
-  <div class="battle" id="battle"></div>
-  <div class="vs" id="battle-note">TAP THE ONE YOU'D DRIVE</div>
- </div>
 
  <div class="sec" data-screen="shop" id="insert-coin">
   <h2>🪙 PRIZE COUNTER — COIN SHOP</h2>
@@ -1827,7 +1782,7 @@ body.race-result #drag-call:empty{display:none!important}
   </div>
   <p style="color:var(--mut);font-size:12.5px;margin:10px 0 0;text-align:center">Sold by Spool Club (Queston Safety Systems LLC) · secure checkout by Stripe. After paying you return here and the coins drop in — keep this browser's save backed up (cloud sign-in or save code below) so they follow you to every device.</p>
 
-  <div id="clubhouse-store">
+  <div id="pc-gear">
   <h2>🛍️ Prize Counter — Gear</h2>
   <p style="color:var(--mut);font-size:13.5px;margin:0 0 12px">Original Spool Club and generic twin-turbo gear leads the shop. Existing real-car designs are being replaced or paused; the game stays free.</p>
   <div id="pc-merch-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">
@@ -1877,9 +1832,9 @@ body.race-result #drag-call:empty{display:none!important}
  </div>
 </div>
 <script src="logo.js?v=9874"></script>
-<script src="cars.js?v=10040"></script>
-<script src="physics.js?v=10040"></script><script src="drivers.js?v=10040"></script><script src="wheels.js?v=10040"></script><script src="consequences.js?v=9864"></script><script src="story/drivers-data.js?v=10040"></script><script src="soul.js?v=9872"></script><script src="relentless.js?v=10040"></script>
-<script src="tracksfx.js?v=9866"></script><script src="hazardfx.js?v=9857"></script><script src="juice.js?v=9995"></script>
+<script src="cars.js?v=10041"></script>
+<script src="physics.js?v=10040"></script><script src="drivers.js?v=10040"></script><script src="wheels.js?v=10040"></script><script src="consequences.js?v=9864"></script><script src="story/drivers-data.js?v=10040"></script><script src="soul.js?v=9872"></script><script src="relentless.js?v=10041"></script>
+<script src="tracksfx.js?v=10041"></script><script src="hazardfx.js?v=9857"></script><script src="juice.js?v=10041"></script>
 <script src="arcade.js?v=10004"></script>
 <script>
 (function(){
@@ -2208,13 +2163,6 @@ body.race-result #drag-call:empty{display:none!important}
    }
   }catch(e){}
  })();
- // battle: two deterministic cars (not today's)
- var a=CARS[(di*3+5)%CARS.length], b2=CARS[(di*7+11)%CARS.length]; if(b2.id===a.id) b2=CARS[(di*7+13)%CARS.length];
- var bh='<button class="bcar'+(drives[tk]===a.id?" picked":"")+'" data-id="'+a.id+'"><b>'+esc(spoolFullName(a))+'</b><span>'+a.hp+' hp · '+esc(a.years)+'</span></button>';
- bh+='<button class="bcar'+(drives[tk]===b2.id?" picked":"")+'" data-id="'+b2.id+'"><b>'+esc(b2.name)+'</b><span>'+b2.hp+' hp · '+esc(b2.years)+'</span></button>';
- document.getElementById("battle").innerHTML=bh;
- if(drives[tk]) document.getElementById("battle-note").textContent="YOUR PICK IS IN — NEW PAIR TOMORROW";
- document.querySelectorAll(".bcar").forEach(function(x){ x.addEventListener("click",function(){ drives[tk]=x.getAttribute("data-id"); save("spoolclub_drives",drives); earn("drive",2); blipSound(); document.getElementById("st-coins").textContent=coins.bal; document.querySelectorAll(".bcar").forEach(function(y){y.classList.remove("picked");}); x.classList.add("picked"); document.getElementById("battle-note").textContent="YOUR PICK IS IN — NEW PAIR TOMORROW"; }); });
  // sets progress
  var sh="";
  var setsDone=0;
@@ -2453,10 +2401,11 @@ body.race-result #drag-call:empty{display:none!important}
   var c=anyCar(id); if(!c){ slot.innerHTML=""; return; }
   if(c.monster){ renderMonsterDossier(id); return; }
   var st=modStage(id), t=tuneOf(id), gr=gearsOf(id,8);
+  var GV=(window.__spoolGarageView&&__spoolGarageView.stageHTML)?__spoolGarageView.stageHTML(c):""; /* v10041: the consolidated garage beauty view (the retired Showroom's one job, on the garage's own path) */
   var h='<div class="card" style="margin-top:14px;border:1px solid #2e7cf6">';
   if(c.art) h+='<img loading="lazy" decoding="async" class="cardart" data-lt-src="'+c.art+'" alt="'+esc(spoolFullName(c))+' dossier">';
   h+='<div class="band" style="background:linear-gradient(90deg,#123a6b,#2e7cf6)"><span>📋 CAR DOSSIER</span><span>'+esc((SETS[c.set]||{}).name||"Spool Club")+'</span></div>';
-  h+='<div class="cbody"><div class="cname">'+esc(spoolNumTag(c)+"Spool Club "+c.name)+'</div><div class="cyears">'+esc(c.years)+' · '+esc(c.rarity)+'</div>';
+  h+='<div class="cbody">'+GV+'<div class="cname">'+esc(spoolNumTag(c)+"Spool Club "+c.name)+'</div><div class="cyears">'+esc(c.years)+' · '+esc(c.rarity)+'</div>';
   h+='<div class="specs"><div class="spec wide"><span>Engine</span><b>'+esc(c.engine)+'</b></div><div class="spec"><span>Power</span><b>'+c.hp+' hp</b></div><div class="spec"><span>Torque</span><b>'+c.tq+' lb-ft</b></div><div class="spec"><span>0–60 mph</span><b>'+effZero(c).toFixed(1)+' s'+(st?' · Stage '+st:'')+'</b></div><div class="spec"><span>Top speed</span><b>'+c.top+' mph</b></div></div>';
   h+=soulDriverHTML(id); /* v9865: the book's driver for this machine */
   if(c.story) h+='<p class="story">'+esc(c.story)+'</p>';
@@ -2469,6 +2418,7 @@ body.race-result #drag-call:empty{display:none!important}
   h+='<div class="done-note" style="text-align:left;line-height:1.7">'+rec.join("<br>")+'</div>';
   h+='<div class="actions"><button class="btn-pass" id="cdoss-close" style="flex:1">Close dossier</button></div></div></div>';
   slot.innerHTML=h;
+  if(window.__spoolGarageView&&__spoolGarageView.wire) __spoolGarageView.wire(slot); /* v10041: stage layout + inspect zoom + REV */
   var cb=document.getElementById("cdoss-close"); if(cb) cb.addEventListener("click",function(){ slot.innerHTML=""; });
   try{ slot.scrollIntoView({behavior:"smooth",block:"nearest"}); }catch(e){}
  }
@@ -2573,16 +2523,18 @@ body.race-result #drag-call:empty{display:none!important}
   var m=monsterById(id); if(!m){ slot.innerHTML=""; return; }
   var det=(id==="zr1xv4e")?"art/monster-zr1x-detail.jpg":((id==="jeskov4e")?"art/monster-jesko-detail.jpg":null);
   var st=modStage(id);
+  var GV=(window.__spoolGarageView&&__spoolGarageView.stageHTML)?__spoolGarageView.stageHTML(m):""; /* v10041: the consolidated garage beauty view (the retired Showroom's one job, on the garage's own path) */
   var h='<div class="card" style="margin-top:14px;border:1px solid #7c4dff">';
   h+='<img loading="lazy" decoding="async" class="cardart" data-lt-src="'+(det||m.art)+'" alt="'+esc(spoolFullName(m))+' concept dossier">';
   h+='<div class="band" style="background:linear-gradient(90deg,#311b92,#7c4dff)"><span>👻 MONSTER DOSSIER</span><span>CONCEPT CLASS</span></div>';
-  h+='<div class="cbody"><div class="cname">'+esc("Spool Club "+m.name)+'</div><div class="cyears">'+esc(m.years)+' '+(m.bike?' · TWO-WHEEL TWIN MONSTER':' · MONSTER CLASS — FANTASY BUILD, NOT A FACTORY CAR')+'</div>';
+  h+='<div class="cbody">'+GV+'<div class="cname">'+esc("Spool Club "+m.name)+'</div><div class="cyears">'+esc(m.years)+' '+(m.bike?' · TWO-WHEEL TWIN MONSTER':' · MONSTER CLASS — FANTASY BUILD, NOT A FACTORY CAR')+'</div>';
   h+='<div class="specs"><div class="spec wide"><span>Engine</span><b>'+esc(m.engine)+'</b></div><div class="spec"><span>Power</span><b>'+m.hp+' hp</b></div><div class="spec"><span>Torque</span><b>'+m.tq+' lb-ft</b></div><div class="spec"><span>0–60 mph</span><b>'+effZero(m).toFixed(2)+' s'+(st?' · Map '+st:'')+'</b></div><div class="spec"><span>Top speed</span><b>'+m.top+' mph</b></div><div class="spec"><span>Concept ¼</span><b>'+effET(m).toFixed(2)+'s @ '+m.trap+' mph</b></div>'+(m.wt?'<div class="spec"><span>Weight</span><b>'+m.wt+' lb</b></div>':'')+'<div class="spec"><span>Status</span><b>'+(isApex(id)?'👻⭐ APEX':(st>=3?'👻 Fully Unleashed':(st?'Endurance Map '+st:'Stock Concept')))+'</b></div></div>';
   h+=soulDriverHTML(id); /* v9865: the book's driver \u2014 the Maglev's reads KONG */
   h+='<p class="story">'+esc(m.story)+'</p>';
   if(typeof bestET!=="undefined"&&bestET[id]) h+='<div class="done-note">🏁 Your best slip in this monster: '+bestET[id].toFixed(2)+'s'+(bestMPH[id]?' @ '+Math.round(bestMPH[id])+' mph':'')+'</div>';
   h+='<div class="actions"><button class="btn-pass" id="mdoss-close" style="flex:1">Close dossier</button></div></div></div>';
   slot.innerHTML=h;
+  if(window.__spoolGarageView&&__spoolGarageView.wire) __spoolGarageView.wire(slot); /* v10041: stage layout + inspect zoom + REV */
   var cb=document.getElementById("mdoss-close"); if(cb) cb.addEventListener("click",function(){ slot.innerHTML=""; });
   try{ slot.scrollIntoView({behavior:"smooth",block:"nearest"}); }catch(e){}
  }
@@ -3301,22 +3253,6 @@ body.race-result #drag-call:empty{display:none!important}
  function mkUnlocked(ks){ return !!(ks&&(ks.weekOf||ks.date)); }
  function mkApplyWin(st,dateStr){ if(st.beaten) return 0; st.beaten=true; st.date=dateStr; return 1; }
  var MK_MUL=0.67; // Monster King tune: he races the endurance map at 72% of his solved launch constant (sim-tuned, diag/test-monsters-v38.js)
- var SD_METRICS=[{k:"hp",low:false},{k:"top",low:false},{k:"zero",low:true}];
- var SD_MONSTER_POOL=["hazardcrx","phantom","crxdrag"];
- function sdIsExhibition(d){ return d%4===3; }
- function sdPairFor(d){
-  var mt=SD_METRICS[d%SD_METRICS.length];
-  if(sdIsExhibition(d)){
-   var m=monsterById(SD_MONSTER_POOL[(Math.floor(d/4)+(d%3))%SD_MONSTER_POOL.length]);
-   var rc=CARS[(d*13+7)%CARS.length], g2=0;
-   while(rc[mt.k]===m[mt.k]&&g2<60){ rc=CARS[(CARS.indexOf(rc)+1)%CARS.length]; g2++; }
-   return [m,rc];
-  }
-  var a=CARS[(d*11+3)%CARS.length], b=CARS[(d*17+9)%CARS.length], guard=0;
-  while((b.id===a.id||b[mt.k]===a[mt.k])&&guard<60){ b=CARS[(CARS.indexOf(b)+1)%CARS.length]; guard++; }
-  return [a,b];
- }
- function sdWinnerFor(d){ var pr=sdPairFor(d), mt=SD_METRICS[d%SD_METRICS.length]; return mt.low?(pr[0][mt.k]<pr[1][mt.k]?pr[0]:pr[1]):(pr[0][mt.k]>pr[1][mt.k]?pr[0]:pr[1]); }
 // --- end Drag King pure logic ---
  var kingState=load("spoolclub_king",{week:-1,beaten:false,paid:false,weekOf:"",date:""});
  var kingMode=false,legendMode=false,legendMomentDone=false,legendT0=0;
@@ -5334,7 +5270,28 @@ body.race-result #drag-call:empty{display:none!important}
       transforms, which is how the X()/_worldX() mappings drifted.) */
    var _gapScale=Math.max(6,Math.min(12,W/72)); /* v225 gap scale fits stage width */
    var _ppmF=((tallScene?Math.min(W*.60,300):Math.min(W*.40,380,H*1.02))/4.6)*0.93*_fitA; /* far-plane px-per-metre (car-plane _baseW/4.6 at the 0.93 far-shoulder factor); v9936: the fitted car plane — x_fitA, the Barely-Fit camera factor from the fit block above; the metre truths it carries (1.01 m wall, 1.1 m fence, K at 1.52 m) are unchanged, they render at the fitted plane */
-   var _rivBase=H*(tallScene?0.645:0.610), _youBase=H*(tallScene?0.865:0.888), _midY=(_rivBase+_youBase)/2+H*.012; /* v9990 PORTRAIT FRAMING (owner Dec 27: "the track can be more level and then the beautiful background will be more visible"): tall lane bases 0.575/0.83 -> 0.645/0.865 at every site (crowdScale twins, fit block, here, the zoom twin) — the pair moves together, _midY/K/cars read the same single source; landscape untouched */ /* v227 lanes spread; v9847 wider spread (0.24H -> 0.278H landscape, tall compressed) so a sports car's height fits inside the lane separation instead of crossing the other car (owner Dec 18) */
+   var _rivBase=H*(tallScene?0.645:0.610), _youBase=H*(tallScene?0.865:0.888);
+   /* v10041 D27 (post-ship PROOF, convicted Dec 31): when the player TRAILS,
+      a short machine (kart/bike) in the near lane sinks behind the dash panel
+      — the audit measured ~85% of the machine occluded while racing. The
+      camera now biases vertically to the near lane as the gap grows: both
+      lane bases lift together (the v9990 pair law) by exactly the amount
+      that returns the player's machine to >=85% visible against the dash
+      rect (_hudR, stage coords), scaled by the trailing gap and capped at
+      0.09H. When the player leads or holds, no lift: framing is untouched. */
+   var _d27Lift=0, _d27Occ=0;
+   if(racingNow&&rx>px&&_hudR){
+    /* occlusion is measured on the FULL drawn sprite (driver included),
+       not the fitted content box: the machine the player must see is the
+       whole drawing, and its bottom padding hangs below the ground line. */
+    var _imY=cvCarImg(pick), _fullH=0, _overH=0;
+    if(_imY&&_imY.naturalWidth){ _fullH=_youW0*_imY.naturalHeight/_imY.naturalWidth; var _sbY=SPRITE_BOX[pick.id]||[0,0,1,1]; _overH=(1-_sbY[3])*_fullH; }
+    if(_fullH>0){ _d27Occ=Math.max(0,_youBase+_overH-_hudR.y)/_fullH;
+     if(_d27Occ>0.15){ var _gapF=Math.min(1,(rx-px)/25); _d27Lift=Math.min((_d27Occ-0.15)*_fullH*_gapF,H*0.09); } }
+   }
+   _rivBase-=_d27Lift; _youBase-=_d27Lift;
+   window.__d27={lift:+_d27Lift.toFixed(1),occ:+_d27Occ.toFixed(3),gap:+(rx-px).toFixed(1),hudY:_hudR?Math.round(_hudR.y):null,youBase:Math.round(_youBase),H:Math.round(H)};
+   var _midY=(_rivBase+_youBase)/2+H*.012; /* v9990 PORTRAIT FRAMING (owner Dec 27: "the track can be more level and then the beautiful background will be more visible"): tall lane bases 0.575/0.83 -> 0.645/0.865 at every site (crowdScale twins, fit block, here, the zoom twin) — the pair moves together, _midY/K/cars read the same single source; landscape untouched */ /* v227 lanes spread; v9847 wider spread (0.24H -> 0.278H landscape, tall compressed) so a sports car's height fits inside the lane separation instead of crossing the other car (owner Dec 18) */
    function _worldX(_wx){return _anchorCxAt(px)+(_wx-px)*_gapScale;}
    trauma=Math.max(0,trauma-dt*1.2);
    var shakeAmp=trauma*trauma*6+((pick&&clsOf(pick)==="topfuel"&&racingNow&&simT<1.2)?3.2:0)+((rival&&clsOf(rival)==="topfuel"&&racingNow&&simT<1.2)?2.2:0)+(racingNow&&mph>55?Math.min(1.2,(mph-55)/60):0)+nitroKick*0.8;
@@ -8230,112 +8187,9 @@ body.race-result #drag-call:empty{display:none!important}
  }
  if(!navigator.connection||!navigator.connection.saveData){ var __stingWarm=function(){ try{ fetch("sting.mp4").catch(function(){}); }catch(e){} }; if(window.requestIdleCallback) requestIdleCallback(__stingWarm,{timeout:12000}); else setTimeout(__stingWarm,9000); }
 
- // ===== Paddock Quiz (one question a day, +8 coins) =====
- var quiz=load("spoolclub_quiz",{});
- (function(){
-  var qb=document.getElementById("quiz-body"); if(!qb) return;
-  var qz=QUIZ[(di*5+2)%QUIZ.length], played=quiz[tk];
-  var qrot=di%3, qo=qz.options.map(function(_,i){ return qz.options[(i+qrot)%qz.options.length]; }), qcorr=(qz.correct-qrot+qz.options.length)%qz.options.length;
-  var h='<p style="font-weight:700;font-size:16.5px;margin-bottom:10px">'+esc(qz.q)+'</p><div class="opts">';
-  qo.forEach(function(o,i){ var cls="opt"; if(played){ if(i===qcorr)cls+=" right"; else if(played.pick===i)cls+=" wrong"; } h+='<button class="'+cls+' quiz-opt" data-qi="'+i+'" '+(played?"disabled":"")+'>'+esc(o)+'</button>'; });
-  h+='</div>';
-  h+= played ? '<div class="gnote" style="display:block">'+(played.pick===qcorr?"✅ +8 coins. ":"❌ The paddock takes this round. ")+esc(qz.why)+'</div>' : '<div class="gnote" style="display:block">One shot a day — a right answer pays +8 coins.</div>';
-  qb.innerHTML=h;
-  qb.querySelectorAll(".quiz-opt").forEach(function(b){ b.addEventListener("click",function(){ var pick=parseInt(b.getAttribute("data-qi"),10); qb.querySelectorAll(".quiz-opt").forEach(function(x){ x.disabled=true; }); quiz[tk]={pick:pick}; save("spoolclub_quiz",quiz); if(pick===qcorr){ if(earn("quiz",8)) coinSound(); if(window.__passTask) window.__passTask("quiz"); } else loseSound(); location.reload(); }); });
- })();
-
- // ===== Spec Showdown (two cars, one number, +4 coins) =====
- var showdown=load("spoolclub_showdown",{});
- (function(){
-  var sb=document.getElementById("showdown-body"); if(!sb) return;
-  var METRICS=[{k:"hp",label:"Which makes more horsepower?",unit:" hp",low:false},{k:"top",label:"Which has the higher top speed?",unit:" mph",low:false},{k:"zero",label:"Which is quicker to 60?",unit:"s to 60",low:true}];
-  var mt=METRICS[di%METRICS.length];
-  var pr=sdPairFor(di); var a=pr[0], b=pr[1];
-  var winner=sdWinnerFor(di);
-  var exh=!!(a.monster||b.monster);
-  var played=showdown[tk];
-  var h=(exh?'<div style="text-align:center;font-weight:800;font-size:13px;color:#cdb4ff;border:1px solid #7c4dff;border-radius:10px;padding:7px;margin-bottom:10px">\u{1F47B} EXHIBITION — MONSTER CLASS \u00b7 CONCEPT BUILDS (fantasy specs, not factory cars)</div>':'')+'<p style="font-weight:700;font-size:16.5px;margin-bottom:10px">'+mt.label+'</p><div class="opts">';
-  [a,b].forEach(function(c){ var cls="opt"; if(played){ if(c.id===winner.id)cls+=" right"; else if(played.pick===c.id)cls+=" wrong"; } h+='<button class="'+cls+' sd-opt" data-sd="'+c.id+'" '+(played?"disabled":"")+'>'+(c.monster?"\u{1F47B} ":"")+esc(spoolFullName(c))+(played?(" — "+c[mt.k]+mt.unit):"")+'</button>'; });
-  h+='</div>';
-  h+= played ? '<div class="gnote" style="display:block">'+(played.pick===winner.id?"✅ Called it — +4 coins. ":"❌ "+esc(spoolFullName(winner))+" takes it.")+'</div>' : '<div class="gnote" style="display:block">One call a day — nail it for +4 coins.</div>';
-  sb.innerHTML=h;
-  sb.querySelectorAll(".sd-opt").forEach(function(el){ el.addEventListener("click",function(){ var pick=el.getAttribute("data-sd"); sb.querySelectorAll(".sd-opt").forEach(function(x){ x.disabled=true; }); showdown[tk]={pick:pick}; save("spoolclub_showdown",showdown); if(pick===winner.id){ if(earn("showdown",4)) coinSound(); } else loseSound(); location.reload(); }); });
- })();
 
 
- // ===== Price Streak: higher / lower on book value, one chain a day =====
- var psGame=load("spoolclub_pricestreak",null);
- (function(){
-  var pb=document.getElementById("pricestreak-body"); if(!pb) return;
-  function fig(c){ return c.val; }
-  function fmtFig(v){ return v>=1000 ? ("$"+(Math.round(v/100)/10)+"M") : ("$"+v+"k"); }
-  function nextChallenger(st){
-   var idx=st.cursor, guard=0;
-   while(guard<96){
-    idx=(idx+11)%CARS.length; guard++;
-    if(st.used.indexOf(idx)>=0) continue;
-    if(fig(CARS[idx])===fig(CARS[st.ref])) continue;
-    return idx;
-   }
-   return -1;
-  }
-  function freshState(){
-   var start=(di*7+3)%CARS.length;
-   var st={d:di,ref:start,cursor:start,used:[start],streak:0,over:false,banked:false,lastCh:-1,ch:-1};
-   st.ch=nextChallenger(st);
-   if(st.ch>=0) st.cursor=st.ch; else st.over=true;
-   return st;
-  }
-  if(!psGame||psGame.d!==di||typeof psGame.ref!=="number"){ psGame=freshState(); save("spoolclub_pricestreak",psGame); }
-  function endGame(banked){
-   psGame.over=true; psGame.banked=!!banked;
-   var pay=Math.min(2*psGame.streak,10);
-   if(pay>0){ if(earn("pricestreak",pay)){ try{ coinSound(); }catch(e){} } }
-   save("spoolclub_pricestreak",psGame);
-   var ce=document.getElementById("st-coins"); if(ce) ce.textContent=coins.bal;
-   renderPS();
-  }
-  function carBox(c,figTxt,gold){
-   return '<div style="flex:1;background:rgba(13,16,21,.82);border:1px solid '+(gold?"var(--gold)":"var(--line)")+';border-radius:10px;padding:9px;text-align:center">'+(c&&c.art?'<img data-lt-src="'+c.art+'" style="width:100%;border-radius:7px;margin-bottom:6px">':'')+'<div style="font-weight:700;font-size:14.5px">'+(c?esc(spoolFullName(c)):"\u2014")+'</div><div style="font-size:12.5px;color:var(--mut)">'+(c?esc(c.years):"")+'<br>Book value <b style="color:var(--gold)">'+figTxt+'</b></div></div>';
-  }
-  function renderPS(){
-   var st=psGame, ref=CARS[st.ref];
-   var h='<p style="font-size:14px;color:#d7dde7">Call it: is the challenger\u2019s <b>book value</b> higher or lower than the car on the stand? Every right call grows your streak \u2014 2 coins per call, up to +10, paid when the run ends. One run a day.</p>';
-   h+='<div style="display:flex;gap:10px;align-items:stretch;margin:12px 0">';
-   h+=carBox(ref,fmtFig(fig(ref)),false);
-   if(st.over){ var ch2=st.lastCh>=0?CARS[st.lastCh]:null; h+=carBox(ch2,ch2?fmtFig(fig(ch2)):"\u2014",false); }
-   else { var ch=CARS[st.ch]; h+=carBox(ch,"???",true); }
-   h+='</div>';
-   h+='<div style="text-align:center;font-size:15px;margin-bottom:10px">\u{1F525} Streak: <b>'+st.streak+'</b>'+(st.streak>0?' \u00b7 worth '+Math.min(2*st.streak,10)+' coins if you bank now':'')+'</div>';
-   if(st.over){
-    h+='<div class="gnote" style="display:block;text-align:center">'+(st.banked?("\u{1F4B0} Banked it \u2014 streak of "+st.streak+", +"+Math.min(2*st.streak,10)+" coins."):("\u274C The market took this one \u2014 streak of "+st.streak+", +"+Math.min(2*st.streak,10)+" coins."))+' The market reopens tomorrow.</div>';
-   } else {
-    h+='<div style="display:flex;gap:10px"><button class="btn-collect ps-call" data-call="higher" style="flex:1">\u2B06\uFE0F HIGHER</button><button class="btn-collect ps-call" data-call="lower" style="flex:1;background:linear-gradient(180deg,#ff9d5c,#d63a3a)">\u2B07\uFE0F LOWER</button></div>';
-    if(st.streak>0) h+='<button class="opt" id="ps-bank" style="width:100%;margin-top:10px;text-align:center;font-weight:800;border-color:var(--gold);color:var(--gold)">\u{1F4B0} BANK IT \u00b7 +'+Math.min(2*st.streak,10)+' COINS</button>';
-   }
-   pb.innerHTML=h;
-   pb.querySelectorAll(".ps-call").forEach(function(b){ b.addEventListener("click",function(){
-    var call=b.getAttribute("data-call"), chC=CARS[psGame.ch], refC=CARS[psGame.ref];
-    var higher=fig(chC)>fig(refC);
-    var right=(call==="higher")===higher;
-    psGame.lastCh=psGame.ch;
-    if(right){
-     psGame.streak+=1; psGame.ref=psGame.ch; psGame.used.push(psGame.ch);
-     var nx=nextChallenger(psGame);
-     if(nx<0){ save("spoolclub_pricestreak",psGame); endGame(true); return; }
-     psGame.ch=nx; psGame.cursor=nx; save("spoolclub_pricestreak",psGame);
-     try{ blipSound(); }catch(e){}
-     renderPS();
-    } else {
-     save("spoolclub_pricestreak",psGame);
-     try{ loseSound(); }catch(e){}
-     endGame(false);
-    }
-   });});
-   var bk=document.getElementById("ps-bank"); if(bk) bk.addEventListener("click",function(){ endGame(true); });
-  }
-  renderPS();
- })();
+
 
  // ===== Yesterday recap =====
  (function(){
@@ -8349,13 +8203,6 @@ body.race-result #drag-call:empty{display:none!important}
   var g=game[yk];
   if(g){ var arot=(ydi+(ydi%CARS.length))%3, acorr=(ycar.auction.correct-arot+3)%3, win=g.pick===acorr;
    parts.push("Auction "+(win?"\u2705":"\u274C")+(!STORE_MODE&&g.stake?(win?" \u00b7 stake won +20":" \u00b7 stake lost \u221210"):"")); }
-  if(drives[yk]){ var dc=CARS.filter(function(x){ return x.id===drives[yk]; })[0]; if(dc) parts.push("Battle pick: "+esc(spoolFullName(dc))); }
-  var qz2=quiz[yk];
-  if(qz2){ var qq=QUIZ[(ydi*5+2)%QUIZ.length], qrot=ydi%3, qcorr=(qq.correct-qrot+qq.options.length)%qq.options.length; parts.push("Quiz "+(qz2.pick===qcorr?"\u2705":"\u274C")); }
-  var sd2=showdown[yk];
-  if(sd2){ var MT=[{k:"hp",low:false},{k:"top",low:false},{k:"zero",low:true}][ydi%3];
-   var sw2=sdWinnerFor(ydi);
-   parts.push("Showdown "+(sd2.pick===sw2.id?"\u2705":"\u274C")); }
   if(!parts.length) return;
   rb.innerHTML='<div style="text-align:center;font-size:13.5px;color:var(--mut);margin-top:10px">\u{1F4C5} <b style="color:var(--ink)">Yesterday</b> \u00b7 '+parts.join(" \u00b7 ")+'</div>';
  })();
@@ -8489,8 +8336,9 @@ body.race-result #drag-call:empty{display:none!important}
   var modal=document.createElement("div"); modal.id="car-modal"; modal.setAttribute("role","dialog"); modal.setAttribute("aria-modal","true"); modal.setAttribute("aria-label","Car dossier"); document.body.appendChild(modal); var modalReturn=null; function closeCar(){ if(modal.style.display==="none") return; modal.style.display="none"; var pg=document.getElementById("page-pager"); if(pg) pg.hidden=false; /* v10038 R3: restore pager hidden by openCar */  document.body.style.overflow=""; var wr=document.querySelector(".wrap"); if(wr) wr.style.overflowY="";  if(modalReturn&&document.contains(modalReturn)){ try{modalReturn.focus({preventScroll:true});}catch(e){modalReturn.focus();} } modalReturn=null; }
   function openCar(id){ var c=anyCar(id); if(!c) return; var pg=document.getElementById("page-pager"); if(pg) pg.hidden=true; /* v10038 R3: pager (z 9600) must not overlay the dossier Close button (modal z 80) */
    var e=garage.filter(function(g){ return g.id===id; })[0]||{};
+   var GV=(window.__spoolGarageView&&__spoolGarageView.stageHTML)?__spoolGarageView.stageHTML(c):""; /* v10041: the consolidated garage beauty view (the retired Showroom's one job, on the garage's own path) */
    modal.innerHTML='<div class="box" role="document">'+(c.art?'<img decoding="async" class="cardart" src="'+c.art+'" alt="'+esc(spoolFullName(c))+'">':'')
-    +'<div class="cbody"><div class="cname" style="font-size:23px">'+esc(spoolNumTag(c)+spoolFullName(c))+'</div><div class="cyears">'+esc(c.years)+(c.monster?' · 👻 MONSTER CLASS — CONCEPT':' · '+esc(SETS[c.set]?SETS[c.set].name:""))+' · '+c.rarity.toUpperCase()+(e.founding?' · ★ FOUNDING':'')+(e.golden?' · ✨ GOLDEN':'')+'</div>'
+    +'<div class="cbody">'+GV+'<div class="cname" style="font-size:23px">'+esc(spoolNumTag(c)+spoolFullName(c))+'</div><div class="cyears">'+esc(c.years)+(c.monster?' · 👻 MONSTER CLASS — CONCEPT':' · '+esc(SETS[c.set]?SETS[c.set].name:""))+' · '+c.rarity.toUpperCase()+(e.founding?' · ★ FOUNDING':'')+(e.golden?' · ✨ GOLDEN':'')+'</div>'
     +'<div class="specs"><div class="spec wide"><span>Engine</span><b>'+esc(c.engine)+'</b></div>'
     +'<div class="spec"><span>Power</span><b>'+c.hp+' hp</b></div><div class="spec"><span>Torque</span><b>'+c.tq+' lb-ft</b></div>'
     +'<div class="spec"><span>0–60 mph</span><b>'+effZero(c).toFixed(2)+' s'+(modStage(id)?' (Stage '+modStage(id)+')':'')+'</b></div><div class="spec"><span>Top speed</span><b>'+c.top+' mph</b></div>'
@@ -8503,6 +8351,7 @@ body.race-result #drag-call:empty{display:none!important}
     +'<div class="actions"><button type="button" class="btn-collect" id="cm-race" style="flex:1">🏁 Race this car</button><button type="button" class="btn-pass" id="cm-close" aria-label="Close car dossier">Close</button></div></div></div>';
    var dsA=document.getElementById("car-dossier"); if(dsA) dsA.innerHTML=""; var dsB=document.getElementById("monster-dossier"); if(dsB) dsB.innerHTML=""; /* v10036 DOSSIER GHOST-BLEED FIX (Perfection Round 2, class J3, verified): one card click fires TWO renderers — this modal (delegated garage handler) and the per-card listener that fills the in-page #car-dossier/#monster-dossier slot (314x821px, directly behind the modal). The modal box is translucent by design (v5109 nothing-blocks) and the v5109 rule cancels its backdrop blur, so ~2,000 chars of duplicate dossier text read straight through the box. Fix chosen: suppress the duplicate surface — the modal IS the dossier (v9865), and the renderers’ only callers are these same card clicks, so the in-page slots are cleared as the modal opens; the page-side renderers and the translucency design are untouched. */ modalReturn=document.activeElement; modal.setAttribute("aria-label",c.name+" dossier"); modal.style.display="flex"; document.body.style.overflow="hidden"; var wr0=document.querySelector(".wrap"); if(wr0&&getComputedStyle(wr0).overflowY!=="visible") wr0.style.overflowY="hidden"; var cb=el2("cm-close"); if(cb) cb.focus();
    el2("cm-close").addEventListener("click",closeCar);
+   if(window.__spoolGarageView&&__spoolGarageView.wire) __spoolGarageView.wire(modal); /* v10041: stage layout + inspect zoom + REV */
    el2("cm-race").addEventListener("click",function(){ modal.style.display="none"; document.body.style.overflow=""; var wr1=document.querySelector(".wrap"); if(wr1) wr1.style.overflowY=""; modalReturn=null;
     var sel=el2("drag-car"); if(sel){ sel.value=id; sel.dispatchEvent(new Event("change")); }
     var db=el2("drag-car"); if(db) db.scrollIntoView({block:"start"}); });
@@ -8671,37 +8520,36 @@ document.addEventListener("DOMContentLoaded", function(){
 });
 </script>
 <script src="cloudsave.js?v=9848"></script>
-<script src="ledger.js?v=9848"></script>
+<script src="ledger.js?v=10041"></script>
 <script src="prizecounter.js?v=9915"></script>
 <script src="leaderboard.js?v=7461"></script>
 <script src="attract.js?v=10017"></script>
 <script src="polish.js?v=10001"></script>
 <script src="racefs.js?v=10040"></script>
-<script src="xbox.js?v=10006"></script>
+<script src="xbox.js?v=10041"></script>
 <script src="music.js?v=9867"></script>
 <script src="enginerev.js?v=10036"></script>
-<script src="sfx.js?v=10036"></script>
+<script src="sfx.js?v=10041"></script>
 <script src="device.js?v=9894"></script>
-<script src="store.js?v=9848"></script>
+<script src="store.js?v=10041"></script>
 <script src="panel.js?v=9848"></script>
 <script src="pinkslip.js?v=9925"></script>
 <script>/* v7437 startup: 1.1MB Clubhouse stats engine loads on idle/first input, never blocks first race. Placeholder keeps clubhouse screen tagging/visibility correct before it arrives. */
 (function(){var done=false;var card=document.createElement("div");card.id="cy-card";card.setAttribute("data-screen","clubhouse");card.setAttribute("aria-label","Spool Club Clubhouse");card.innerHTML='<div style="text-align:center;color:#9fb0c3;padding:18px">Loading clubhouse records…</div>';var db=document.getElementById("drag-body");var sec=db&&db.closest?db.closest(".sec"):null;if(sec&&sec.parentNode)sec.parentNode.insertBefore(card,sec.nextSibling);else if(db&&db.parentNode)db.parentNode.insertBefore(card,db);
-function load(){if(done)return;done=true;var sc=document.createElement("script");sc.src="cycles.js?v=9865";sc.async=true;document.body.appendChild(sc);}
+function load(){if(done)return;done=true;var sc=document.createElement("script");sc.src="cycles.js?v=10041";sc.async=true;document.body.appendChild(sc);}
 window.__spoolLoadCycles=load;
 ["pointerdown","keydown","touchstart"].forEach(function(ev){addEventListener(ev,load,{once:true,passive:true});});
 if("requestIdleCallback" in window)requestIdleCallback(load,{timeout:2500});else setTimeout(load,1800);
 })();
 </script>
-<div id="showroom360"></div><!-- v9903: showroom host at top level — its own fixed overlay surface (showroom.js styles + wires it); no longer inside the garage section/pager -->
-<script src="showroom-boxes.js?v=10040"></script>
-<script src="showroom.js?v=10040"></script>
+<!-- v10041: showroom host retired — the Showroom surface is consolidated into the Garage (garageview.js); no separate overlay exists. -->
+<script src="garageview.js?v=10041"></script>
 <script src="liveries.js?v=10040"></script>
-<script src="qr.js?v=6261"></script><script src="phonejoin.js?v=9911"></script><script src="nav.js?v=10004"></script><script src="share.js?v=9981"></script>
+<script src="qr.js?v=6261"></script><script src="phonejoin.js?v=10041"></script><script src="nav.js?v=10041"></script><script src="share.js?v=9981"></script>
 <script>/* v3421 arcade mode screens — true screens, browser-back, RACE stages */
 (function(){
 "use strict";
-var TITLES={pink:"\u{1F97D} CREW BRACKET",drop:"\u{1F4C5} DAILY DROP",garage:"\u{1F697} GARAGE",clubhouse:"\u{1F3C1} CLUBHOUSE",shop:"\u{1F6CD}\uFE0F PRIZE COUNTER",games:"\u{1F3AE} SIDE GAMES",quiz:"\u{1F9E0} PADDOCK QUIZ",showdown:"\u2694\uFE0F SPEC SHOWDOWN",streak:"\u{1F4B2} PRICE STREAK",battle:"\u{1F44A} HEAD-TO-HEAD"};
+var TITLES={pink:"\u{1F97D} CREW BRACKET",drop:"\u{1F4C5} DAILY DROP",garage:"\u{1F697} GARAGE",clubhouse:"\u{1F3C1} CLUBHOUSE",shop:"\u{1F6CD}\uFE0F PRIZE COUNTER"};
 var current="home";
 var race=document.getElementById("screen-race");
 var ps=document.getElementById("ps-card");
@@ -8752,7 +8600,7 @@ document.addEventListener("click",function(e){
   if(t2&&t2.closest){var scr=t2.closest("[data-screen]");
    if(scr){e.preventDefault();show(scr.getAttribute("data-screen"),true);}}}
 });
-var map={race:"home",pink:"pink",drop:"drop",games:"clubhouse",garage:"garage",clubhouse:"clubhouse",shop:"shop","drag-body":"home","ps-card":"pink","drop-card":"drop","cy-card":"clubhouse","clubhouse-store":"shop","insert-coin":"shop",battle:"clubhouse","pricestreak-body":"clubhouse",showroom360:"home",pitcrew:"garage",vault:"garage",crew:"shop"};
+var map={race:"home",pink:"pink",drop:"drop",garage:"garage",clubhouse:"clubhouse",shop:"shop","drag-body":"home","ps-card":"pink","drop-card":"drop","cy-card":"clubhouse","pc-gear":"shop","insert-coin":"shop",pitcrew:"garage",vault:"garage",crew:"shop"};
 if(window.addEventListener)window.addEventListener("popstate",function(){show(map[(location.hash||"").replace("#","")]||"home",false);});
 show(map[(location.hash||"").replace("#","")]||"home",false);
 })();
@@ -8775,7 +8623,7 @@ addEventListener("hashchange",sync);addEventListener("popstate",sync);document.a
 #intro .ui p{font-weight:800;text-shadow:0 2px 10px #000}
 #enter-btn{background:linear-gradient(180deg,#fff3b0,#ffd23f 42%,#ff8a00)!important;color:#241300!important;border:2px solid #fff3b0!important;box-shadow:0 0 28px rgba(255,170,30,.65),0 8px 24px rgba(0,0,0,.7)!important;font-style:italic}
 body.attract-on header,body.attract-on nav,body.attract-on footer{display:none!important}
-</style><style>/* LOAD TRIM: small screens draw the intro from the phone plates (same art, one-hop derivatives); masters return above 700px. The poster backdrop is a 30px-blurred plate, so it ships the derivative at every size. */@media(max-width:700px) and (orientation:portrait){#intro{background:linear-gradient(180deg,rgba(2,4,10,.30),rgba(2,4,10,.80) 74%),url(art/nightmeet-backdrop-port-900.webp) center 58%/cover!important}}@media(max-width:700px) and (orientation:landscape){#intro{background:linear-gradient(180deg,rgba(2,4,10,.34),rgba(2,4,10,.78) 72%),url(art/nightmeet-backdrop-land-1600.webp) center 62%/cover!important}}#intro-poster .ip-back{background-image:url(art/cast-poster-1008.webp)}@media(max-width:700px){#intro-poster .ip-back{background-image:url(art/cast-poster-832.webp)}}</style><style>/* v6141 itch embed nav: sticky menu, side-games art cards, contained plates */.screen-bar{position:sticky!important;top:0;z-index:9000;background:linear-gradient(180deg,rgba(5,8,16,.96),rgba(5,8,16,.88));backdrop-filter:blur(6px);padding:8px 4px;border-bottom:2px solid rgba(255,46,166,.55)}.screen-back{min-height:48px!important;min-width:118px;font-size:17px!important}[data-screen="clubhouse"].sec{border:1px solid rgba(55,200,255,.35);border-radius:16px;background:linear-gradient(160deg,rgba(20,26,44,.92),rgba(7,10,20,.94)),url(art/nightmeet-backdrop-land.webp?v=9878) center 70%/cover;padding:14px;margin:12px 0}.battle button,.battle .card{min-height:118px;background:linear-gradient(180deg,rgba(10,14,26,.72),rgba(10,14,26,.94)),url(art/nightmeet-backdrop-land.webp?v=9878) center 78%/cover!important;border:2px solid rgba(255,210,63,.5)!important;border-radius:14px!important;color:#fff!important}.quiz-opt{min-height:56px!important;background:linear-gradient(90deg,rgba(255,46,166,.18),rgba(55,200,255,.14))!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:12px!important}body.subpage{padding-bottom:24px!important}</style><div id="checkout-loading" hidden role="alertdialog" aria-label="Opening secure checkout"><style>#checkout-loading{position:fixed;inset:0;z-index:21000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(2,4,10,.5),rgba(2,4,10,.92)),url(art/nightmeet-backdrop-land.webp?v=9878) center/cover;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:22px;box-sizing:border-box}#checkout-loading[hidden]{display:none}#checkout-loading img{width:min(460px,84vw)}#checkout-loading .chk{width:min(460px,84vw);height:14px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/28px 14px;border:2px solid #ffd23f}#checkout-loading .bar{width:min(420px,82vw);height:14px;border:2px solid #ff2ea6;border-radius:99px;overflow:hidden;background:rgba(0,0,0,.65)}#checkout-loading .bar i{display:block;height:100%;width:45%;background:linear-gradient(90deg,#ffd23f,#ff2ea6,#37c8ff);animation:bootload 1s ease-in-out infinite alternate}#checkout-loading button{min-height:52px;padding:12px 22px;border-radius:12px;border:2px solid #37c8ff;background:#0a1224;color:#fff;font-weight:900;font-size:16px}</style><img src="art/logo-primary-alpha-768.webp" srcset="art/logo-primary-alpha-768.webp 768w, art/logo-primary-alpha-1120.webp 1120w, art/logo-primary-alpha.webp 2944w" sizes="(max-width:600px) 86vw, 460px" alt="Spool Club"><div class="chk"></div><h2 style="margin:0;color:#ffd23f;font-style:italic">INSERT COIN…</h2><div class="bar"><i></i></div><p id="checkout-status" style="font-weight:800;margin:0">Opening secure Stripe checkout…</p><p style="color:#c8d4e6;margin:0">Sold by Spool Club (Queston Safety Systems LLC)<br>After payment you return here and coins drop into your garage.</p><button type="button" id="checkout-cancel">◀ STAY IN THE CLUB</button></div><script>/* v6141 branded checkout loading, clear status, return path */(function(){var ov=document.getElementById("checkout-loading"),st=document.getElementById("checkout-status"),timer=null;document.getElementById("checkout-cancel").onclick=function(){clearTimeout(timer);ov.hidden=true;};document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"]');if(!a)return;e.preventDefault();ov.hidden=false;st.textContent="Opening secure Stripe checkout — "+(a.textContent||"").trim()+"…";timer=setTimeout(function(){st.textContent="Heading to Stripe… you will return to Spool Club after payment.";location.href=a.href;},1100);});var claim=document.getElementById("coin-claim");if(claim&&claim.style.display!=="none"&&claim.textContent){claim.innerHTML+=" <br><a href=\"#drag-body\" data-goto=\"home\" style=\"display:inline-block;margin-top:10px;background:#ffd23f;color:#241300;padding:12px 18px;border-radius:10px;font-weight:900;text-decoration:none\">🏁 BACK TO THE STRIP — RACE</a>";}})();</script><script src="fit.js?v=10001"></script><script src="voice.js?v=10040"></script><script src="arcade-pack.js?v=10040"></script><script src="screens.js?v=9978"></script><script src="striplive.js?v=10035"></script><script>/* v9981 ANONYMOUS AGGREGATE COUNTERS (owner ruling Dec 26): totals only —
+</style><style>/* LOAD TRIM: small screens draw the intro from the phone plates (same art, one-hop derivatives); masters return above 700px. The poster backdrop is a 30px-blurred plate, so it ships the derivative at every size. */@media(max-width:700px) and (orientation:portrait){#intro{background:linear-gradient(180deg,rgba(2,4,10,.30),rgba(2,4,10,.80) 74%),url(art/nightmeet-backdrop-port-900.webp) center 58%/cover!important}}@media(max-width:700px) and (orientation:landscape){#intro{background:linear-gradient(180deg,rgba(2,4,10,.34),rgba(2,4,10,.78) 72%),url(art/nightmeet-backdrop-land-1600.webp) center 62%/cover!important}}#intro-poster .ip-back{background-image:url(art/cast-poster-1008.webp)}@media(max-width:700px){#intro-poster .ip-back{background-image:url(art/cast-poster-832.webp)}}</style><style>/* v6141 itch embed nav: sticky menu, side-games art cards, contained plates */.screen-bar{position:sticky!important;top:0;z-index:9000;background:linear-gradient(180deg,rgba(5,8,16,.96),rgba(5,8,16,.88));backdrop-filter:blur(6px);padding:8px 4px;border-bottom:2px solid rgba(255,46,166,.55)}.screen-back{min-height:48px!important;min-width:118px;font-size:17px!important}[data-screen="clubhouse"].sec{border:1px solid rgba(55,200,255,.35);border-radius:16px;background:linear-gradient(160deg,rgba(20,26,44,.92),rgba(7,10,20,.94)),url(art/nightmeet-backdrop-land.webp?v=9878) center 70%/cover;padding:14px;margin:12px 0}.battle button,.battle .card{min-height:118px;background:linear-gradient(180deg,rgba(10,14,26,.72),rgba(10,14,26,.94)),url(art/nightmeet-backdrop-land.webp?v=9878) center 78%/cover!important;border:2px solid rgba(255,210,63,.5)!important;border-radius:14px!important;color:#fff!important}.quiz-opt{min-height:56px!important;background:linear-gradient(90deg,rgba(255,46,166,.18),rgba(55,200,255,.14))!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:12px!important}body.subpage{padding-bottom:24px!important}</style><div id="checkout-loading" hidden role="alertdialog" aria-label="Opening secure checkout"><style>#checkout-loading{position:fixed;inset:0;z-index:21000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(2,4,10,.5),rgba(2,4,10,.92)),url(art/nightmeet-backdrop-land.webp?v=9878) center/cover;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:22px;box-sizing:border-box}#checkout-loading[hidden]{display:none}#checkout-loading img{width:min(460px,84vw)}#checkout-loading .chk{width:min(460px,84vw);height:14px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/28px 14px;border:2px solid #ffd23f}#checkout-loading .bar{width:min(420px,82vw);height:14px;border:2px solid #ff2ea6;border-radius:99px;overflow:hidden;background:rgba(0,0,0,.65)}#checkout-loading .bar i{display:block;height:100%;width:45%;background:linear-gradient(90deg,#ffd23f,#ff2ea6,#37c8ff);animation:bootload 1s ease-in-out infinite alternate}#checkout-loading button{min-height:52px;padding:12px 22px;border-radius:12px;border:2px solid #37c8ff;background:#0a1224;color:#fff;font-weight:900;font-size:16px}</style><img src="art/logo-primary-alpha-768.webp" srcset="art/logo-primary-alpha-768.webp 768w, art/logo-primary-alpha-1120.webp 1120w, art/logo-primary-alpha.webp 2944w" sizes="(max-width:600px) 86vw, 460px" alt="Spool Club"><div class="chk"></div><h2 style="margin:0;color:#ffd23f;font-style:italic">INSERT COIN…</h2><div class="bar"><i></i></div><p id="checkout-status" style="font-weight:800;margin:0">Opening secure Stripe checkout…</p><p style="color:#c8d4e6;margin:0">Sold by Spool Club (Queston Safety Systems LLC)<br>After payment you return here and coins drop into your garage.</p><button type="button" id="checkout-cancel">◀ STAY IN THE CLUB</button></div><script>/* v6141 branded checkout loading, clear status, return path */(function(){var ov=document.getElementById("checkout-loading"),st=document.getElementById("checkout-status"),timer=null;document.getElementById("checkout-cancel").onclick=function(){clearTimeout(timer);ov.hidden=true;};document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"]');if(!a)return;e.preventDefault();ov.hidden=false;st.textContent="Opening secure Stripe checkout — "+(a.textContent||"").trim()+"…";timer=setTimeout(function(){st.textContent="Heading to Stripe… you will return to Spool Club after payment.";location.href=a.href;},1100);});var claim=document.getElementById("coin-claim");if(claim&&claim.style.display!=="none"&&claim.textContent){claim.innerHTML+=" <br><a href=\"#drag-body\" data-goto=\"home\" style=\"display:inline-block;margin-top:10px;background:#ffd23f;color:#241300;padding:12px 18px;border-radius:10px;font-weight:900;text-decoration:none\">🏁 BACK TO THE STRIP — RACE</a>";}})();</script><script src="fit.js?v=10001"></script><script src="voice.js?v=10040"></script><script src="arcade-pack.js?v=10041"></script><script src="screens.js?v=10041"></script><script src="striplive.js?v=10035"></script><script>/* v9981 ANONYMOUS AGGREGATE COUNTERS (owner ruling Dec 26): totals only —
    races, finishes, rematches, the continue/exit split, car picks, showroom
    opens, the Race a Friend funnel, QR landings, and a returning-browser
    proxy. The payload is an event name, a car id, and a viewport class —

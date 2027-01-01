@@ -93,7 +93,7 @@ function racing(){var c=document.body.classList;return c.contains("race-live")||
    become blocks; transparent wrappers (plain divs that only group
    blocks) recurse too; headings and the twin-strip GLUE to the block
    they name; the hub stays whole (fit.js sizes it to the stage). */
-var FLOW_IDS={"prize-counter":1,"ps-card":1,"cy-card":1,"garage":1,"vault":1,"clubhouse-store":1,"crew":1,"sets":1,"trophies":1,"spool-crew-board":1};
+var FLOW_IDS={"prize-counter":1,"ps-card":1,"cy-card":1,"garage":1,"vault":1,"pc-gear":1,"crew":1,"sets":1,"trophies":1,"spool-crew-board":1};
 var CARD_SEL=".card,.mini,.pc-top,.pc-shelf,.pc-counter-line,.ps-stage,.hub-cc,.sg-row";
 function isCard(el){ try{ return !!(el.matches&&el.matches(CARD_SEL)); }catch(e){ return false; } }
 function isFlow(el){
