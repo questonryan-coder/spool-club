@@ -15,7 +15,6 @@ var EARN_ONCE = [ // kind, label, coins — via earn(kind, amt) in index.html
   ["collect2", "Collect the bonus drop", 10],
   ["loaner",   "Win the daily Loaner race", 15],
   ["heritage", "Win the Heritage race", 20],
-  ["auction",  "Auction Game win", 5],
   ["drag",     "First drag win of the day", 6],
   ["gmonster", "Monster daily bonus", 10],
   ["service",  "Pit Crew service", 3],
