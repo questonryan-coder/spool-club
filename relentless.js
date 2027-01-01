@@ -35,45 +35,25 @@
    cosmo now carry measured v:1 DECLs (rim-lip + tire-edge radial fit,
    overlay-verified — see the DECL entries) and draw on the canary;
    lightningbolt alone stays legacy, by its faired design.
-   v10048 AMENDMENT (Jan 1, 2027, owner: "Wheels need more depth,
-   they seem cartoonish, make them real."): the flatness mechanism was
-   that every surface was one flat fill or a rotationally-symmetric
-   radial gradient, the flagship spokes were uniform-fill trapezoids
-   with no facet, no cast shadow and no brake disc behind them, and
-   the tire was a static gradient disc — nothing answered to a light
-   source, so the eye read paper cutouts. The renderer now models
-   light, palette law unchanged (matte black mass, copper marker +
-   one machined edge; the v10046 marker/echo guards stand): a fixed
-   world-space dish light the wheel turns UNDER, spokes shaded by
-   their live world angle (the specular sweep travels with rotation),
-   split spoke facets with cast shadows, a drilled brake disc behind
-   the flagship spokes (bolted to the hub — it turns with the wheel;
-   the caliper does not), tire sidewall structure + tread ticks that
-   rotate with the tire, and a soft contact shadow at the ground
-   line. Depth is light and shadow only — no palette brightening.
-   v10049 AMENDMENT (Jan 1, 2027, owner: "Why are there still wheels
-   ontop of wheels?" — on the v10048 in-race proof): the v10046 echo
-   caps did NOT cure the class. A capped copy is still a copy of the
-   WHOLE face — disc and hardware ring are full circles, circles are
-   rotationally symmetric, so 3-4 copies land exactly on each other,
-   their alphas sum, and the "smear" composites into a second complete
-   wheel over the true one. The copies mechanism is REMOVED, not
-   re-capped: the speed read is now a structureless annular smear
-   inside the spoke band (see _smear) plus the v10048 motion cues
-   (tread ticks, specular sweep). One wheel per corner at any speed;
-   the copper marker still exists only on the true copy (c===0).
-   v10050 AMENDMENT (Jan 1, 2027, owner ruling): the flagship face on
-   Love Letter (nissanz) is now AUTHORED ART, not drawn shapes — two
-   registered layers cut from the owner's approved wheel master.
-   His mechanics ruling, verbatim: "the break disc does not rotate
-   or anything on or behind it. Only wheel and tire rotate." So the
-   draw order is: the disc layer (disc + backing) drawn UNROTATED,
-   the caliper fixed over it, then the wheel+tire sprite rotated by
-   th, then the scene light. The sprite branch is gated to
-   design==='flagship' && car.id==='nissanz' && !far (threaded via
-   opts.sprite from discs()/drawParked()); every other car and the
-   far side stay on the procedural renderer, which also remains the
-   fallback until both sprite layers have loaded — no frame breaks. */
+   v10052 AMENDMENT (Jan 1, 2027 — the revert + the clean-base bar.
+   Owner: "Just revert cars to their best versions. Original wheels
+   on loveletter were probably better." and the base standard:
+   "Spool club base is supposed to finished, clean and a solid game
+   without double cars or wheels. Clean. Simple, stable, etc..."):
+   this file is the v10045 renderer form restored — the whole
+   v10046-v10050 campaign (echo caps, depth kit, smear, authored
+   sprite) is reverted — with three law-driven exceptions:
+   (1) the legacy-trio DECLs above stand (fitment law; the owner's
+   own v10046 order put those cars on measured hubs);
+   (2) the speed-echo mechanism is OFF ENTIRELY: _echoFor is deleted
+   and every design draws exactly one pass at th. The v10045 echo
+   (up to 7 copies over 110 degrees, the copper marker painted on
+   every copy) visibly stacked wheels on wheels at speed — the
+   owner's own Jan 1 conviction — and fails his clean bar, so the
+   bar governed over the literal original;
+   (3) the spoked brake disc is drawn once, UNROTATED (disc law,
+   Dec 31 / Jan 1: the disc does not rotate) — in v10045 it was
+   drawn inside the rotating copy. */
 window.SpoolRelentless=(function(){
 "use strict";
 /* DECL: hub = [fx, fy] fractions of the master sprite; r = tire radius
@@ -156,8 +136,7 @@ var DECL={
    {hub:[0.781086,0.758520],r:0.065596}]},
  nissanz:{design:'flagship',drive:'rwd',track:0.10,master:[2800,904],v:1,axles:[
    {hub:[0.189286,0.792810],r:0.066143},
-   {hub:[0.807143,0.776438],r:0.075393}]},
- /* v10046 OWNER WHEEL FIX (Jan 1, 2027): the last three live cars still
+   {hub:[0.807143,0.776438],r:0.075393}]}, /* v10046 OWNER WHEEL FIX (Jan 1, 2027): the last three live cars still
     on the legacy art-crop path get measured DECLs and join the canary —
     hubs/radii fitted on the shipped art by rim-lip + tire-edge radial
     fit and verified on overlays (centre marker in the bore, tire circle
@@ -386,69 +365,6 @@ var DECL={
    {hub:[0.733571,0.737588],r:0.066429}]}
 };
 var COPPER='#c47b3a', GUN='#26282c', GUN2='#3a3d42', POL='#d7dbe0', POL2='#9aa1a9', TIRE='#17181a', TIRE2='#232427';
-/* ---------- v10048 depth kit: modeled light, shared by all designs ----------
-   _LA = the scene light direction (canvas radians; -2.25 = upper-left).
-   _lfAng(ang): light factor 0..1 for a radial element whose drawn
-   direction is set by rotate(ang) — spokes/directions pointing at the
-   light read lit, pointing away read dark; because ang includes the
-   wheel's live rotation th, the shading sweeps as the wheel turns. */
-var _LA=-2.25;
-function _lfAng(ang){ return 0.5+0.5*Math.sin(_LA-ang); }
-function _mix3(a,b,t){ return 'rgb('+Math.round(a[0]+(b[0]-a[0])*t)+','+Math.round(a[1]+(b[1]-a[1])*t)+','+Math.round(a[2]+(b[2]-a[2])*t)+')'; }
-var _DK=[15,16,19], _MD=[41,43,49], _LT=[84,88,99];
-function _shade(t){ t=t<0?0:(t>1?1:t); return t<0.5?_mix3(_DK,_MD,t*2):_mix3(_MD,_LT,(t-0.5)*2); }
-/* fixed world-space light clipped to a disc (rIn=0) or a ring: warm
-   key from upper-left, fall to shade at the foot. Drawn in the
-   UNROTATED frame — the wheel turns under the scene's light. */
-function _lightClip(g,rIn,rOut,k){
- k=(k===undefined)?1:k;
- g.save(); g.beginPath(); g.arc(0,0,rOut,0,7); if(rIn>0)g.arc(0,0,rIn,0,7,true); g.clip();
- var lg=g.createLinearGradient(0,-rOut,0,rOut);
- lg.addColorStop(0,'rgba(255,246,226,'+(0.13*k).toFixed(3)+')'); lg.addColorStop(0.45,'rgba(255,255,255,0)'); lg.addColorStop(0.8,'rgba(0,0,0,'+(0.14*k).toFixed(3)+')'); lg.addColorStop(1,'rgba(0,0,0,'+(0.28*k).toFixed(3)+')');
- g.fillStyle=lg; g.fillRect(-rOut,-rOut,rOut*2,rOut*2);
- var sg=g.createRadialGradient(-rOut*0.36,-rOut*0.42,rOut*0.04,-rOut*0.36,-rOut*0.42,rOut*0.92);
- sg.addColorStop(0,'rgba(255,250,235,'+(0.12*k).toFixed(3)+')'); sg.addColorStop(1,'rgba(255,250,235,0)');
- g.fillStyle=sg; g.fillRect(-rOut,-rOut,rOut*2,rOut*2);
- g.restore();
-}
-/* soft contact shadow where the tire meets the ground (near wheels
-   only — the far side is body-occluded and offset off the line). */
-function _contact(g,r){
- g.save(); g.translate(0,r*0.985); g.scale(1,0.14);
- var cg=g.createRadialGradient(0,0,r*0.1,0,0,r*1.04);
- cg.addColorStop(0,'rgba(0,0,0,0.40)'); cg.addColorStop(0.7,'rgba(0,0,0,0.20)'); cg.addColorStop(1,'rgba(0,0,0,0)');
- g.fillStyle=cg; g.beginPath(); g.arc(0,0,r*1.04,0,7); g.fill(); g.restore();
-}
-/* ---------- v10049 speed read: the structureless smear ----------
-   An annular sector INSIDE the spoke band (rIn..rOut of the wheel
-   radius), trailing the rotation by spec.arc, filled with a radial
-   gradient feathered to nothing at BOTH radial edges and alpha
-   stepped down along the arc. It carries no outline, no disc edge,
-   no bolts, no spokes and no marker, so it cannot resolve into a
-   wheel silhouette — it is the spokes' own long-exposure blur, drawn
-   under the one true copy. spec.dir is the sign of the wheel's
-   angular travel, so the smear always trails, never leads. */
-function _smear(g,r,th,spec,rIn,rOut){
- if(!spec||r<26)return;
- var steps=9, baseA=g.globalAlpha;
- var grad=g.createRadialGradient(0,0,r*rIn,0,0,r*rOut);
- grad.addColorStop(0,'rgba(38,40,46,0)');
- grad.addColorStop(0.30,'rgba(38,40,46,1)');
- grad.addColorStop(0.78,'rgba(38,40,46,1)');
- grad.addColorStop(1,'rgba(38,40,46,0)');
- g.fillStyle=grad;
- g.save(); g.rotate(th);
- for(var i=0;i<steps;i++){
-  var t0=i/steps, t1=(i+1)/steps;
-  var aA=-spec.dir*spec.arc*t1, aB=-spec.dir*spec.arc*t0;
-  g.globalAlpha=baseA*spec.alpha*Math.pow(1-(t0+t1)/2,1.35);
-  g.beginPath();
-  g.arc(0,0,r*rOut,Math.min(aA,aB),Math.max(aA,aB));
-  g.arc(0,0,r*rIn,Math.max(aA,aB),Math.min(aA,aB),true);
-  g.closePath(); g.fill();
- }
- g.restore();
-}
 function _driven(d,idx,n){ if(d==='awd')return true; if(d==='fwd')return n>3?idx>=n-3:idx===n-1; if(d==='rwd')return n>3?idx<3:idx===0; return false; }
 function canary(car){
  if(!car||!DECL[car.id])return false;
@@ -471,22 +387,6 @@ function _tire(g,r,opts){
  g.fillStyle=gr; g.beginPath(); g.arc(0,0,r,0,7); g.fill();
  g.strokeStyle='rgba(255,255,255,0.10)'; g.lineWidth=Math.max(1,r*0.02);
  g.beginPath(); g.arc(0,0,r*0.965,0,7); g.stroke();
- /* v10048: molded sidewall structure — a groove ring, its catch-light
-    below it, a lit shoulder roll on the upper-left, and tread ticks
-    that rotate WITH the tire (opts.th) so the tire itself shows
-    rotation at sizes where the lettering is not drawn. */
- g.strokeStyle='rgba(0,0,0,0.45)'; g.lineWidth=Math.max(1,r*0.018);
- g.beginPath(); g.arc(0,0,r*0.905,0,7); g.stroke();
- g.strokeStyle='rgba(255,255,255,0.055)'; g.lineWidth=Math.max(1,r*0.012);
- g.beginPath(); g.arc(0,0,r*0.878,0,7); g.stroke();
- g.strokeStyle='rgba(255,255,255,0.10)'; g.lineWidth=Math.max(1.2,r*0.028);
- g.beginPath(); g.arc(0,0,r*0.962,Math.PI*1.02,Math.PI*1.5); g.stroke();
- if(opts.th!==undefined&&r>=26){
-  g.save(); g.rotate(opts.th); g.lineWidth=Math.max(1,r*0.016); g.strokeStyle='rgba(0,0,0,0.38)';
-  for(var ti=0;ti<30;ti++){ var ta=ti/30*Math.PI*2;
-   g.beginPath(); g.moveTo(Math.cos(ta)*r*0.972,Math.sin(ta)*r*0.972); g.lineTo(Math.cos(ta)*r*0.998,Math.sin(ta)*r*0.998); g.stroke(); }
-  g.restore();
- }
  if(opts.letterR&&r>=opts.letterR){ /* sidewall brand, rides the tire */
   g.save(); g.rotate(opts.th||0);
   g.fillStyle='rgba(230,235,240,0.28)';
@@ -502,7 +402,6 @@ function _cap(g,r,far){
  g.fillStyle=far?'#1b1c1f':GUN; g.beginPath(); g.arc(0,0,r*0.15,0,7); g.fill();
  g.strokeStyle=far?'rgba(255,255,255,0.10)':POL2; g.lineWidth=Math.max(1,r*0.016);
  g.beginPath(); g.arc(0,0,r*0.15,0,7); g.stroke();
- if(!far){ g.fillStyle='rgba(255,255,255,0.28)'; g.beginPath(); g.arc(-r*0.05,-r*0.055,r*0.032,0,7); g.fill(); } /* v10048: cap specular dot */
  if(r>=26){ g.fillStyle=far?'rgba(255,255,255,0.25)':'rgba(235,238,242,0.85)';
   g.font='800 '+Math.round(r*0.15)+'px system-ui,sans-serif'; g.textAlign='center'; g.textBaseline='middle';
   g.fillText('R',0,r*0.008); }
@@ -524,102 +423,45 @@ function _flagship(g,r,th,far,echo,kart){
  lg.addColorStop(0,'#101114'); lg.addColorStop(0.55,'#1d1e20'); lg.addColorStop(0.9,'#26282c'); lg.addColorStop(1,'#33363c');
  g.fillStyle=far?'#3c4046':lg; g.beginPath(); g.arc(0,0,r*lipOut,0,7); g.arc(0,0,r*lipIn,0,7,true); g.fill();
  if(!far){ g.strokeStyle=POL2; g.lineWidth=Math.max(1,r*0.016); g.beginPath(); g.arc(0,0,r*(lipOut-0.004),0,7); g.stroke(); } /* the one machined edge line */
- if(!far)_lightClip(g,r*lipIn,r*lipOut); /* v10048: the barrel is a dish — lit at the top, shadowed at the foot */
- var wg=g.createRadialGradient(0,0,r*0.08,0,0,r*lipIn);
- wg.addColorStop(0,'#08090a'); wg.addColorStop(1,'#141518');
- g.fillStyle=far?'#141518':wg; g.beginPath(); g.arc(0,0,r*lipIn,0,7); g.fill(); /* recessed face well */
+ g.fillStyle=far?'#141518':'#101114'; g.beginPath(); g.arc(0,0,r*lipIn,0,7); g.fill(); /* recessed face well */
  if(!kart&&r>=30)_caliper(g,r,-0.9);
- /* v10049: ONE pass — the true copy is the only copy (c is the
-    true-copy index; the marker law is written as c===0 guards).
-    The smear (when the speed spec is live) is drawn between the
-    disc/hardware and the spokes: over the disc, under the spokes. */
- var c=0, a=th;
- g.save(); g.rotate(a);
-  /* v10048: drilled brake disc behind the spokes — bolted to the hub,
-     so it turns with the wheel (the caliper above does not). */
-  var dR=kart?r*0.42:r*0.52;
-  if(c===0&&!far){
-   var dg=g.createRadialGradient(0,0,r*0.06,0,0,dR);
-   dg.addColorStop(0,'#33353a'); dg.addColorStop(0.72,'#24262a'); dg.addColorStop(1,'#17181b');
-   g.fillStyle=dg; g.beginPath(); g.arc(0,0,dR,0,7); g.fill();
-   g.strokeStyle='rgba(255,255,255,0.05)'; g.lineWidth=Math.max(1,r*0.012);
-   g.beginPath(); g.arc(0,0,dR*0.94,0,7); g.stroke();
-   if(r>=26){ g.fillStyle='rgba(0,0,0,0.5)';
-    for(var dI=0;dI<10;dI++){ var da=dI/10*Math.PI*2;
-     g.beginPath(); g.arc(Math.cos(da)*dR*0.78,Math.sin(da)*dR*0.78,Math.max(0.7,r*0.02),0,7); g.fill(); } }
-  } else { g.fillStyle=far?'#26272b':'#1a1b1e'; g.beginPath(); g.arc(0,0,dR,0,7); g.fill(); }
+ g.save(); g.rotate(th);
   /* two-piece hardware ring */
   var nb=kart?12:20;
   g.fillStyle=far?'#555a61':'#33363c';
   for(var b=0;b<nb;b++){ var ba=b/nb*Math.PI*2;
    g.beginPath(); g.arc(Math.cos(ba)*r*(lipIn+0.035),Math.sin(ba)*r*(lipIn+0.035),Math.max(0.8,r*0.017),0,7); g.fill(); }
-  if(c===0&&!far){ g.fillStyle='rgba(255,255,255,0.20)';
-   for(var b2=0;b2<nb;b2++){ var ba2=b2/nb*Math.PI*2;
-    g.beginPath(); g.arc(Math.cos(ba2)*r*(lipIn+0.035)-r*0.007,Math.sin(ba2)*r*(lipIn+0.035)-r*0.007,Math.max(0.5,r*0.008),0,7); g.fill(); } }
- g.restore();
- if(echo)_smear(g,r,th,echo,0.15,lipIn-0.015);
- g.save(); g.rotate(a);
-  /* five spokes, spoke 0 = copper marker. v10048: a cast facet, not a
-     cutout — shaded by its live world angle (light sweep travels with
-     rotation), split-face with a lit leading facet, and a cast shadow
-     on the disc behind it. */
+  /* five spokes, spoke 0 = copper marker */
   for(var s=0;s<5;s++){ var sa=s/5*Math.PI*2;
    g.save(); g.rotate(sa);
+   g.fillStyle=(s===0)?COPPER:(far?'#2c2e33':GUN2);
+   g.strokeStyle=far?'rgba(255,255,255,0.06)':'rgba(255,255,255,0.08)'; g.lineWidth=Math.max(1,r*0.014);
    var w0=r*0.085, w1=r*0.052, rIn=r*0.13, rOut=r*(lipIn-0.015);
-   if(far){
-    g.fillStyle=(s===0&&c===0)?COPPER:(far?'#2c2e33':GUN2);
-    g.strokeStyle='rgba(255,255,255,0.06)'; g.lineWidth=Math.max(1,r*0.014);
-    g.beginPath(); g.moveTo(-w0,rIn); g.lineTo(-w1,rOut); g.lineTo(w1,rOut); g.lineTo(w0,rIn); g.closePath(); g.fill(); g.stroke();
-   } else if(c===0){
-    var Lf=_lfAng(a+sa), t=0.10+0.74*Lf, cop=(s===0);
-    g.save(); g.translate(r*0.016,r*0.024); g.fillStyle='rgba(0,0,0,0.5)';
-    g.beginPath(); g.moveTo(-w0,rIn); g.lineTo(-w1,rOut); g.lineTo(w1,rOut); g.lineTo(w0,rIn); g.closePath(); g.fill(); g.restore();
-    g.fillStyle=cop?COPPER:_shade(t);
-    g.strokeStyle='rgba(255,255,255,0.08)'; g.lineWidth=Math.max(1,r*0.014);
-    g.beginPath(); g.moveTo(-w0,rIn); g.lineTo(-w1,rOut); g.lineTo(w1,rOut); g.lineTo(w0,rIn); g.closePath(); g.fill(); g.stroke();
-    g.fillStyle=cop?'#9c5f2c':_shade(Math.min(1,t+0.16));
-    g.beginPath(); g.moveTo(0,rIn); g.lineTo(-w1,rOut); g.lineTo(0,rOut); g.closePath(); g.fill();
-    g.strokeStyle='rgba(255,255,255,'+(0.05+0.16*Lf).toFixed(3)+')'; g.lineWidth=Math.max(1,r*0.012);
-    g.beginPath(); g.moveTo(-w0,rIn); g.lineTo(-w1,rOut); g.stroke();
-   } else {
-    g.fillStyle=_shade(0.10+0.74*_lfAng(a+sa));
-    g.beginPath(); g.moveTo(-w0,rIn); g.lineTo(-w1,rOut); g.lineTo(w1,rOut); g.lineTo(w0,rIn); g.closePath(); g.fill();
-   }
+   g.beginPath(); g.moveTo(-w0,rIn); g.lineTo(-w1,rOut); g.lineTo(w1,rOut); g.lineTo(w0,rIn); g.closePath(); g.fill(); g.stroke();
    g.restore(); }
- g.restore();
- if(!far)_lightClip(g,0,r*lipOut,0.55); /* v10048: scene light over the whole face — the wheel turns under it (kept weak: the face must stay mostly black) */
+  g.restore();
  _cap(g,r,far);
 }
 function _beadlock(g,r,th,far,echo){
  _tire(g,r,{letterR:76,th:th});
- /* v10049: the lugs draw ONCE, on the true wheel (c===0) — the old
-    echo copies stacked ghost lug rings on the tire. Beadlock takes
-    NO smear: its speed read is the ring, windows and lugs rotating
-    as one piece, plus the tire's own tread ticks. */
- var c=0;
  g.save(); g.rotate(th);
   /* tread lugs; lug 0 carries the copper marker tint */
   var nl=26;
   for(var l=0;l<nl;l++){ var la=l/nl*Math.PI*2;
    g.save(); g.rotate(la); g.translate(0,-r*0.945);
-   g.fillStyle=(l===0&&c===0)?'#8a5a30':(far?'#101114':'#1d1e20');
+   g.fillStyle=(l===0)?'#8a5a30':(far?'#101114':'#1d1e20');
    g.fillRect(-r*0.075,-r*0.055,r*0.15,r*0.11);
-   if(!far){ g.fillStyle='rgba(255,255,255,0.07)'; g.fillRect(-r*0.075,-r*0.055,r*0.15,r*0.016); } /* v10048: lug outer edge catches light */
    g.restore(); }
- g.restore();
+  g.restore();
  /* beadlock ring + bolts (rotates: it is clamped to the tire) */
  g.save(); g.rotate(th);
  var bg=g.createRadialGradient(0,0,r*0.48,0,0,r*0.62); /* v10041 MOSTLY-BLACK (owner-passed Dec 31 16:34): matte black is the main color — black spokes/barrel mass, copper markers + ONE machined edge line are the only accents; hub & brake disc stay locked to the hub, the wheel turns as one piece. */
  bg.addColorStop(0,'#17181a'); bg.addColorStop(1,'#2c2e33');
  g.fillStyle=far?'#3c4046':bg; g.beginPath(); g.arc(0,0,r*0.62,0,7); g.arc(0,0,r*0.48,0,7,true); g.fill();
  if(!far){ g.strokeStyle=POL2; g.lineWidth=Math.max(1,r*0.016); g.beginPath(); g.arc(0,0,r*0.615,0,7); g.stroke(); } /* the one machined edge line */
- if(!far)_lightClip(g,r*0.48,r*0.62); /* v10048: the clamp ring is a dish too */
  g.fillStyle=far?'#4a4e55':'#33363c';
  for(var b=0;b<24;b++){ var ba=b/24*Math.PI*2;
   g.beginPath(); g.arc(Math.cos(ba)*r*0.55,Math.sin(ba)*r*0.55,Math.max(0.8,r*0.02),0,7); g.fill(); }
- if(!far){ g.fillStyle='rgba(255,255,255,0.20)'; /* v10048: bolt-head speculars */
-  for(var b3=0;b3<24;b3++){ var ba3=b3/24*Math.PI*2;
-   g.beginPath(); g.arc(Math.cos(ba3)*r*0.55-r*0.008,Math.sin(ba3)*r*0.55-r*0.008,Math.max(0.5,r*0.009),0,7); g.fill(); } }
  g.restore();
  g.fillStyle=far?'#17181b':'#1e1f22'; g.beginPath(); g.arc(0,0,r*0.48,0,7); g.fill();
  g.save(); g.rotate(th);
@@ -628,53 +470,34 @@ function _beadlock(g,r,th,far,echo){
   g.save(); g.rotate(wa); g.beginPath();
   g.moveTo(r*0.20,-r*0.075); g.lineTo(r*0.44,-r*0.115); g.lineTo(r*0.44,r*0.115); g.lineTo(r*0.20,r*0.075); g.closePath(); g.fill(); g.restore(); }
  g.restore();
- if(!far)_lightClip(g,0,r*0.48,0.7); /* v10048: scene light over the center plate */
  _cap(g,r,far);
 }
 function _spoked(g,r,th,far,echo){
- _tire(g,r,{th:th}); /* v10048: tread ticks ride the tire */
+ _tire(g,r,{});
  var rg=g.createRadialGradient(0,0,r*0.72,0,0,r*0.815); /* v10041 MOSTLY-BLACK (owner-passed Dec 31 16:34): matte black is the main color — black spokes/barrel mass, copper markers + ONE machined edge line are the only accents; hub & brake disc stay locked to the hub, the wheel turns as one piece. */
  rg.addColorStop(0,'#17181a'); rg.addColorStop(1,'#2c2e33');
  g.fillStyle=far?'#3c4046':rg; g.beginPath(); g.arc(0,0,r*0.815,0,7); g.arc(0,0,r*0.72,0,7,true); g.fill();
  if(!far){ g.strokeStyle=POL2; g.lineWidth=Math.max(1,r*0.014); g.beginPath(); g.arc(0,0,r*0.81,0,7); g.stroke(); } /* the one machined edge line */
  if(r>=30)_caliper(g,r,2.4);
- /* v10049: ONE pass — disc first, then the smear, then the spokes
-    over both (c is the true-copy index; marker law reads c===0). */
- var c=0, a=th;
- g.save(); g.rotate(a);
-  /* drilled brake disc — v10048: turned-steel gradient + wear ring,
-     not a flat disc (locked to the hub, drawn inside the rotating pass) */
-  if(far){ g.fillStyle='#26272b'; g.beginPath(); g.arc(0,0,r*0.46,0,7); g.fill(); }
-  else { var dg2=g.createRadialGradient(0,0,r*0.05,0,0,r*0.46);
-   dg2.addColorStop(0,'#383a40'); dg2.addColorStop(0.7,'#26282c'); dg2.addColorStop(1,'#191a1d');
-   g.fillStyle=dg2; g.beginPath(); g.arc(0,0,r*0.46,0,7); g.fill();
-   g.strokeStyle='rgba(255,255,255,0.06)'; g.lineWidth=Math.max(1,r*0.01);
-   g.beginPath(); g.arc(0,0,r*0.44,0,7); g.stroke(); }
-  g.fillStyle=far?'#17181b':'#3f4247';
-  for(var dI=0;dI<12;dI++){ var da=dI/12*Math.PI*2;
-   g.beginPath(); g.arc(Math.cos(da)*r*0.375,Math.sin(da)*r*0.375,Math.max(0.7,r*0.02),0,7); g.fill(); }
-  /* v10048: spoke cast shadows on the disc (true copy only) */
-  if(c===0&&!far){ g.save(); g.translate(r*0.010,r*0.014); g.strokeStyle='rgba(0,0,0,0.45)'; g.lineWidth=Math.max(0.8,r*0.011);
-   for(var s2=0;s2<36;s2++){ var sa2=s2/36*Math.PI*2, lace2=(s2%2?1:-1)*0.10;
-    g.beginPath(); g.moveTo(Math.cos(sa2)*r*0.10,Math.sin(sa2)*r*0.10); g.lineTo(Math.cos(sa2+lace2)*r*0.735,Math.sin(sa2+lace2)*r*0.735); g.stroke(); }
-   g.restore(); }
+ /* v10052 DISC LAW: the drilled brake disc is drawn ONCE, UNROTATED,
+    before the spoke pass — the disc does not rotate (owner ruling
+    Dec 31 / Jan 1: "the break disc does not rotate or anything on or
+    behind it. Only wheel and tire rotate"). In the v10045 original
+    this disc was drawn inside the rotating copy; the revert keeps
+    the disc fixed. */
+ g.fillStyle=far?'#26272b':'#55585e'; g.beginPath(); g.arc(0,0,r*0.46,0,7); g.fill(); /* dark steel disc, FIXED (drawn outside the rotating pass) */
+ g.fillStyle=far?'#17181b':'#3f4247';
+ for(var dI=0;dI<12;dI++){ var da=dI/12*Math.PI*2;
+  g.beginPath(); g.arc(Math.cos(da)*r*0.375,Math.sin(da)*r*0.375,Math.max(0.7,r*0.02),0,7); g.fill(); }
+ g.save(); g.rotate(th);
+ /* 36 laced spokes; spoke 0 = copper marker */
+ g.lineWidth=Math.max(0.8,r*0.011);
+ for(var s=0;s<36;s++){ var sa=s/36*Math.PI*2, lace=(s%2?1:-1)*0.10;
+  g.strokeStyle=(s===0)?COPPER:(far?'rgba(200,205,212,0.35)':'#1d1e20');
+  g.beginPath(); g.moveTo(Math.cos(sa)*r*0.10,Math.sin(sa)*r*0.10);
+  g.lineTo(Math.cos(sa+lace)*r*0.735,Math.sin(sa+lace)*r*0.735); g.stroke(); }
  g.restore();
- if(echo)_smear(g,r,th,echo,0.13,0.72);
- g.save(); g.rotate(a);
-  /* 36 laced spokes; spoke 0 = copper marker */
-  g.lineWidth=Math.max(0.8,r*0.011);
-  for(var s=0;s<36;s++){ var sa=s/36*Math.PI*2, lace=(s%2?1:-1)*0.10;
-   g.strokeStyle=(s===0&&c===0)?COPPER:(far?'rgba(200,205,212,0.35)':'#1d1e20');
-   g.beginPath(); g.moveTo(Math.cos(sa)*r*0.10,Math.sin(sa)*r*0.10);
-   g.lineTo(Math.cos(sa+lace)*r*0.735,Math.sin(sa+lace)*r*0.735); g.stroke(); }
-  /* v10048: angle glint — each spoke catches the scene light as it
-     sweeps past the top, so the wheel's rotation reads in its light */
-  if(c===0&&!far){ for(var s3=0;s3<36;s3++){ var sa3=s3/36*Math.PI*2, lace3=(s3%2?1:-1)*0.10;
-   g.strokeStyle='rgba(150,158,170,'+(0.08+0.45*_lfAng(a+sa3)).toFixed(3)+')';
-   g.beginPath(); g.moveTo(Math.cos(sa3)*r*0.10,Math.sin(sa3)*r*0.10); g.lineTo(Math.cos(sa3+lace3)*r*0.735,Math.sin(sa3+lace3)*r*0.735); g.stroke(); } }
-  g.restore();
  g.fillStyle=far?'#1b1c1f':GUN; g.beginPath(); g.arc(0,0,r*0.115,0,7); g.fill();
- if(!far){ g.strokeStyle='rgba(0,0,0,0.4)'; g.lineWidth=Math.max(1,r*0.012); g.beginPath(); g.arc(0,0,r*0.115,0,7); g.stroke(); } /* v10048: hub sits in a shadow ring */
  if(r>=26){ g.fillStyle=far?'rgba(255,255,255,0.25)':'rgba(235,238,242,0.85)';
   g.font='800 '+Math.round(r*0.11)+'px system-ui,sans-serif'; g.textAlign='center'; g.textBaseline='middle';
   g.fillText('R',0,r*0.006); }
@@ -695,26 +518,15 @@ function _aerodisc(g,r,th,far,echo){
  var fg=g.createRadialGradient(-r*0.2,-r*0.25,r*0.1,0,0,r*0.82);
  fg.addColorStop(0,far?'#26282d':'#43464c'); fg.addColorStop(0.8,far?'#17181b':'#26282c'); fg.addColorStop(1,far?'#101114':'#1a1b1e');
  g.fillStyle=fg; g.beginPath(); g.arc(0,0,r*0.815,0,7); g.fill();
- if(!far){ g.strokeStyle='rgba(0,0,0,0.35)'; g.lineWidth=Math.max(1,r*0.018); g.beginPath(); g.arc(0,0,r*0.802,0,7); g.stroke(); } /* v10048: the face is dished — shadow where it drops from the lip */
- /* v10049: ONE pass — the smear (vent band) under the single vent
-    set; the old copies stacked ghost vent rings into a second disc. */
- if(echo)_smear(g,r,th,echo,0.56,0.78);
- var c=0, a=th;
- g.save(); g.rotate(a);
+ g.save(); g.rotate(th);
   for(var s=0;s<9;s++){ var sa=s/9*Math.PI*2;
    g.save(); g.rotate(sa);
-   g.fillStyle=(s===0&&c===0)?COPPER:(far?'rgba(0,0,0,0.35)':'rgba(6,6,8,0.55)');
+   g.fillStyle=(s===0)?COPPER:(far?'rgba(0,0,0,0.35)':'rgba(6,6,8,0.55)');
    g.beginPath();
    var r0=r*0.60, r1=r*0.74, wA=0.10;
    g.arc(0,0,r1,-wA,wA); g.arc(0,0,r0,wA,-wA,true); g.closePath(); g.fill();
-   if(!far){ /* v10048: vent bevel — inset shadow + a lit outer lip, so the slot is a hole in metal, not a sticker */
-    g.fillStyle='rgba(0,0,0,0.30)';
-    g.beginPath(); g.arc(0,0,r1-r*0.016,-wA*0.8,wA*0.8); g.arc(0,0,r0+r*0.016,wA*0.8,-wA*0.8,true); g.closePath(); g.fill();
-    g.strokeStyle='rgba(255,255,255,0.15)'; g.lineWidth=Math.max(1,r*0.010);
-    g.beginPath(); g.arc(0,0,r1-r*0.005,-wA,wA); g.stroke(); }
    g.restore(); }
- g.restore();
- if(!far)_lightClip(g,0,r*0.815,0.8); /* v10048: scene light over the disc — the vents turn under it */
+  g.restore();
  g.strokeStyle=far?'rgba(255,255,255,0.10)':POL2; g.lineWidth=Math.max(1,r*0.014);
  g.beginPath(); g.arc(0,0,r*0.30,0,7); g.stroke();
  _cap(g,r,far);
@@ -722,51 +534,15 @@ function _aerodisc(g,r,th,far,echo){
 var DESIGNS={flagship:function(g,r,th,far,echo){_flagship(g,r,th,far,echo,false);},
  kart:function(g,r,th,far,echo){_flagship(g,r,th,far,echo,true);},
  beadlock:_beadlock, spoked:_spoked, aerodisc:_aerodisc};
-/* ---------- v10050 authored flagship sprite (Love Letter only) ----------
-   Two layers cut from the owner-approved wheel master (see the header
-   amendment): the ROTATING layer is wheel + tire only, its spoke
-   windows transparent; the FIXED layer is the brake disc and the
-   backing behind it. Both are 1024x1024, registered to the same
-   master canvas (alpha bboxes measured: tire 1020x1020 centred, disc
-   centred on the same point), so one transform serves both. The
-   sprite tire radius is 510 of the 512 half-canvas — _SPR_K restores
-   the DECL radius exactly when the layer is drawn at r. */
-var _SPR_WHEEL=null,_SPR_DISC=null,_SPR_K=512/510;
-function _sprLoad(){
- if(_SPR_WHEEL)return;
- _SPR_WHEEL=new Image(); _SPR_WHEEL.src='art/flagship-wheel-rotating-1024.png';
- _SPR_DISC=new Image(); _SPR_DISC.src='art/flagship-disc-fixed-1024.png';
-}
-_sprLoad();
-function _sprReady(){ return !!(_SPR_WHEEL&&_SPR_DISC&&_SPR_WHEEL.complete&&_SPR_DISC.complete&&_SPR_WHEEL.naturalWidth>0&&_SPR_DISC.naturalWidth>0); }
-function _flagshipSprite(g,r,th){
- /* draw order per the owner's ruling: the disc layer first,
-    UNROTATED (the disc and everything on or behind it does not
-    rotate); the caliper over it, fixed as always; then the
-    wheel+tire layer rotated by th — the only thing that turns;
-    the scene light over the face last, in the unrotated frame. */
- g.drawImage(_SPR_DISC,-r*_SPR_K,-r*_SPR_K,r*2*_SPR_K,r*2*_SPR_K);
- if(r>=30)_caliper(g,r,-0.9);
- g.save(); g.rotate(th);
- g.drawImage(_SPR_WHEEL,-r*_SPR_K,-r*_SPR_K,r*2*_SPR_K,r*2*_SPR_K);
- g.restore();
- _lightClip(g,0,r*0.865,0.55);
-}
 /* draw ONE wheel at screen (cx, cy) with screen radius r.
    th = current rotation (radians, screen-clockwise positive as the
-   caller frames it). opts: {far, echo:{arc, alpha, dir}} — the v10049
-   smear spec (see _smear/_echoFor); there is no copies mechanism.
-   opts.sprite (v10050) routes the near flagship wheel of nissanz to
-   the authored sprite layers when both have loaded; otherwise the
-   procedural flagship draws, so no frame ever breaks. */
+   caller frames it). opts: {far}. */
 function drawWheel(g,cx,cy,r,th,design,opts){
  opts=opts||{};
  var fn=DESIGNS[design]||DESIGNS.flagship;
  g.save(); g.translate(cx,cy);
  if(opts.far){ g.globalAlpha*=0.55; }
- if(!opts.far)_contact(g,r); /* v10048: ground the tire */
- if(opts.sprite&&design==='flagship'&&!opts.far&&_sprReady())_flagshipSprite(g,r,th);
- else fn(g,r,th,!!opts.far,opts.echo||null);
+ fn(g,r,th,!!opts.far,null);
  if(opts.far){ g.fillStyle='rgba(4,6,10,0.38)'; g.beginPath(); g.arc(0,0,r,0,7); g.fill(); }
  g.restore();
 }
@@ -784,30 +560,10 @@ function _geom(car,w,h,box){
 }
 var _state={};
 function _key(st,car){ return (st.lane||'')+'|'+car.id; }
-function _echoFor(om,dir){
- /* v10046 OWNER WHEEL FIX (Jan 1, 2027): the stage-3 echo (7 copies over
-    110 deg at 0.40, EVERY copy painting its marker in full copper) read
-    at speed as a many-spoke COPPER FAN WHEEL — the owner's phone
-    conviction on live v10045 (Love Letter vs Clubroom at 152 MPH).
-    v10046 capped the copies (3/3/4 over 10/24/38 deg) and put the
-    copper marker ONLY on the true copy (c===0) — one marker per wheel
-    at any speed.
-    v10049 OWNER WHEEL FIX (Jan 1, 2027 ~13:19): the caps did not cure
-    the class. On the v10048 in-race proof the owner asked: "Why are
-    there still wheels ontop of wheels?" Because a capped copy is
-    still a copy of the WHOLE face: the disc and the hardware ring
-    are full circles, circles stack exactly on circles, alphas sum,
-    and the composite is a second complete wheel over the true one.
-    The copies mechanism is REMOVED, not re-capped. This function now
-    returns a SMEAR spec {arc, alpha, dir} for _smear — a
-    structureless annular blur inside the spoke band that cannot
-    resolve into a wheel. There is no copies field anywhere in the
-    renderer; every design draws its face exactly once. */
- if(om<8)return null;
- if(om<24)return {arc:14*Math.PI/180,alpha:0.16,dir:dir||1};
- if(om<64)return {arc:30*Math.PI/180,alpha:0.20,dir:dir||1};
- return {arc:48*Math.PI/180,alpha:0.24,dir:dir||1};
-}
+/* v10052: _echoFor DELETED — the speed-echo mechanism is off entirely
+   (owner clean-base bar: no double wheels). Every design draws one
+   pass at th; rotation reads from the single copper marker, the
+   spokes and the tire lettering. */
 /* far side: behind the body — call BEFORE the sprite is drawn. */
 function drawFar(g,car,w,h,box,st){
  var D=DECL[car.id]; if(!D)return;
@@ -824,7 +580,7 @@ function drawParked(g,car,w,h,box,st,iw,ih){
  var G=_geom(car,w,h,box); if(!G)return;
  var S=_state[_key(st||{},car)]||{th:{}};
  for(var i=0;i<G.length;i++){ var W=G[i];
-  drawWheel(g,W.cx,W.cy,W.r,(S.th[W.idx]||0),D.design,{sprite:(D.design==='flagship'&&car.id==='nissanz')});
+  drawWheel(g,W.cx,W.cy,W.r,(S.th[W.idx]||0),D.design,{});
  }
  window.__relentless={car:car.id,parked:true,wheels:G.map(function(W){return {i:W.idx,cx:+W.cx.toFixed(2),cy:+W.cy.toFixed(2),r:+W.r.toFixed(2),th:+(((S.th[W.idx]||0)*180/Math.PI)%360).toFixed(1)};})};
 }
@@ -856,7 +612,7 @@ function discs(g,car,w,h,Ws,st,img,box,iw,ih,fx){
   var om=vs/rm;
   var th=(S.th[W.idx]||0)+om*dt; S.th[W.idx]=th;
   var sgn=st.mirror?-1:1;
-  drawWheel(g,W.cx,W.cy,W.r,sgn*th,D.design,{echo:_echoFor(om,sgn),sprite:(D.design==='flagship'&&car.id==='nissanz')});
+  drawWheel(g,W.cx,W.cy,W.r,sgn*th,D.design,{});
   rep.discs++;
   rep.wheels.push({i:W.idx,drv:!!W.drv,om:+om.toFixed(1),stage:om<8?0:(om<24?1:(om<64?2:3)),vs:+vs.toFixed(2),v:+v.toFixed(2),rm:+rm.toFixed(3),th:+(((th*180/Math.PI)%360+360)%360).toFixed(0),dx:0,dy:0,cal:0});
   rl.wheels.push({i:W.idx,cx:+W.cx.toFixed(2),cy:+W.cy.toFixed(2),r:+W.r.toFixed(2),om:+om.toFixed(2),th:+(((th*180/Math.PI)%360+360)%360).toFixed(1),thr:+th.toFixed(3)});

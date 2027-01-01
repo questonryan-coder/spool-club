@@ -184,6 +184,14 @@ var _wmCache=(typeof WeakMap!=='undefined')?new WeakMap():null;
    across the audit set where the retired averages measured
    0.73-0.98 / 0.27-0.80 / 0.004-0.21. */
 function _wmGhost(src,S,R,arcDeg,copies,strength){
+ /* v10052 (Jan 1, 2027, owner clean-base bar: "finished, clean and a
+    solid game without double cars or wheels. Clean. Simple, stable,
+    etc..."): TRUE ROTATIONAL GHOSTING IS OFF, fleet-wide. Discrete
+    echoes of the car's own wheel ARE double wheels — on the legacy
+    path (railneedle, wavefang — the only live cars still drawn here)
+    they stacked a second wheel over the true one at speed. The crisp
+    wheel still rotates as one piece; nothing is echoed, ever. */
+ return src;
  var G=null;
  for(var k=0;k<copies;k++){
   var a=(-arcDeg/2+arcDeg*k/(copies-1))*Math.PI/180;
