@@ -1,6 +1,9 @@
-/* Spool Club — New Year Fireworks Week
-   Seasonal sky show for Jan 1–7, 2027 (America/Phoenix). Outside that
-   window this file is a complete no-op — it retires itself.
+/* Spool Club — Fireworks
+   PERMANENT (owner ruling Jan 1, 2027 ~11:37 MST: "Fireworks are a
+   nice touch lets just keep it."). Shipped as Fireworks Week in
+   v10042 with a Jan 1–7, 2027 date gate and a planned removal after
+   Jan 8; the owner cancelled the retirement the same day — v10047
+   removed the date gate, the show stays. Behavior unchanged.
 
    Driven, not looped (effects law): volleys fire on events — arriving at
    the hub, winning a race. While the hub is on screen the sky gets sparse,
@@ -11,24 +14,6 @@
    Pointer-transparent: the canvas never takes a tap. */
 (function () {
   'use strict';
-
-  // ---- Season window: Jan 1–7, 2027, Phoenix local date ----
-  function phoenixToday() {
-    try {
-      var parts = new Intl.DateTimeFormat('en-US', {
-        timeZone: 'America/Phoenix', year: 'numeric', month: '2-digit', day: '2-digit'
-      }).formatToParts(new Date());
-      var y = 0, m = 0, d = 0, i;
-      for (i = 0; i < parts.length; i++) {
-        if (parts[i].type === 'year') y = +parts[i].value;
-        else if (parts[i].type === 'month') m = +parts[i].value;
-        else if (parts[i].type === 'day') d = +parts[i].value;
-      }
-      return y * 10000 + m * 100 + d;
-    } catch (e) { return 0; }
-  }
-  var today = phoenixToday();
-  if (today < 20270101 || today > 20270107) return;
 
   var reduced = false;
   try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
