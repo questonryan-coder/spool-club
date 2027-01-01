@@ -275,7 +275,7 @@ var howto=mk("spool-howto",
 var openOv=null, creditsFromEnding=false;
 function show(ov){ closeAll(); ov.classList.add("open"); openOv=ov; }
 function closeAll(){ [ending,credits,howto,finale,dance].forEach(function(o){ o.classList.remove("open"); o.classList.remove("play"); }); stopParade(); stopBed(); stopTrack(); dfxStop(); danceVidStop(); stopFinTimers(); openOv=null; }
-function goHub(){ closeAll(); try{ if(window.__spoolScreen) window.__spoolScreen("home",true); }catch(e){} if(window.__spoolFit) setTimeout(window.__spoolFit.hubTop,80); }
+function goHub(){ closeAll(); if(window.SpoolFireworks) SpoolFireworks.setScene('hub'); /* v10042 Fireworks Week */ try{ if(window.__spoolScreen) window.__spoolScreen("home",true); }catch(e){} if(window.__spoolFit) setTimeout(window.__spoolFit.hubTop,80); }
 
 function showEnding(d){
  d=d||window.__spoolChampion||{pay:0,driver:"RICKY “KING” VALDEZ",line:"Ricky: “Take the pot. You earned the crown tonight.”",titles:0};
