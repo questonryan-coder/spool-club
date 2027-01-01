@@ -5680,8 +5680,9 @@ body.race-result #drag-call:empty{display:none!important}
        Staging only (both cars at the line): test each board's natural
        seat against the tree's rect and K's rect; if covered, try the one
        clear seat on the far side of the tree; if that is covered too,
-       the board does not draw this frame. Racing keeps the natural
-       seats — depth occlusion is honest there. */
+       the board does not draw this frame. (Racing originally kept the
+       natural seats — v10043 P1-A proved that wrong for board-vs-board
+       and gave the racing branch the same occupancy law; see below.) */
     if(px<2&&rx<2){
      var _bwB=0.9*_ppmF+3, _bTopB=_trackY-(PHYS.SCALE_BIBLE.world.dialPost+PHYS.SCALE_BIBLE.world.dialBoard[1])*_ppmF-1.5, _bBotB=_trackY;
      var _ttxB=_worldX(0)+TREE_GAP_M*_gapScale, _ttwB=PHYS.SCALE_BIBLE.world.treeW*_ppmF, _tthB=PHYS.SCALE_BIBLE.world.treeH*_ppmF, _tBaseB=_midY+_tthB*0.05;
@@ -5695,8 +5696,26 @@ body.race-result #drag-call:empty{display:none!important}
      if(_fitB(_rdxB)) _dialBoard(_rdxB,_classET(rival),"#ff7a3c");
      else { var _rdx2B=_occB[0][2]+_bwB/2+6; if(_fitB(_rdx2B)) _dialBoard(_rdx2B,_classET(rival),"#ff7a3c"); }
     } else {
-     _dialBoard(_worldX(-4.6),(window.__dial?+window.__dial:_classET(pick)),"#f5c542");
-     _dialBoard(_worldX(1.8),_classET(rival),"#ff7a3c");
+     /* v10043 FIX PROTOCOL P1-A (dial-board pair overlap, class: readout
+        occlusion): the racing branch drew both boards at natural seats
+        with NO board-vs-board test. _worldX runs on the compressed
+        _gapScale while board width runs on _ppmF, so once the cars
+        launch (px>=2) the rival board paints over the player's last
+        digit — live frames on v10040, v10041 AND v10042 all show the
+        gold board reading "8." under the orange "8.40" (Hazard vs
+        Carbon Drag). The v9895 comment above claimed "racing keeps the
+        natural seats — depth occlusion is honest there": WRONG for
+        board-vs-board, the two boards share one band and one plane.
+        Same law as staging (v9895/v10040 D22): a board renders WHOLE
+        and CLEAR or not at all — the rival board relocates to the one
+        clear seat right of the player's board, or sits out the frame. */
+     var _bwR=0.9*_ppmF+3, _bTopR=_trackY-(PHYS.SCALE_BIBLE.world.dialPost+PHYS.SCALE_BIBLE.world.dialBoard[1])*_ppmF-1.5, _bBotR=_trackY;
+     var _pdxR=_worldX(-4.6), _rdxR=_worldX(1.8);
+     var _pFitR=(_pdxR-_bwR/2>=2&&_pdxR+_bwR/2<=W-2);
+     if(_pFitR) _dialBoard(_pdxR,(window.__dial?+window.__dial:_classET(pick)),"#f5c542");
+     var _rOverR=_pFitR&&(_rdxR-_bwR/2<_pdxR+_bwR/2)&&(_rdxR+_bwR/2>_pdxR-_bwR/2);
+     if(!_rOverR) _dialBoard(_rdxR,_classET(rival),"#ff7a3c");
+     else { var _rdx2R=_pdxR+_bwR+6; if(_rdx2R-_bwR/2>=2&&_rdx2R+_bwR/2<=W-2) _dialBoard(_rdx2R,_classET(rival),"#ff7a3c"); }
     }
     var _finX=_worldX(DIST);
     /* v9867 SHUTDOWN, WORLD-SCALED — replaces the v233/v9859 screen
