@@ -34,7 +34,23 @@
    v10046 AMENDMENT (Jan 1, 2027, owner wheel fix): r34, amggt and
    cosmo now carry measured v:1 DECLs (rim-lip + tire-edge radial fit,
    overlay-verified — see the DECL entries) and draw on the canary;
-   lightningbolt alone stays legacy, by its faired design. */
+   lightningbolt alone stays legacy, by its faired design.
+   v10048 AMENDMENT (Jan 1, 2027, owner: "Wheels need more depth,
+   they seem cartoonish, make them real."): the flatness mechanism was
+   that every surface was one flat fill or a rotationally-symmetric
+   radial gradient, the flagship spokes were uniform-fill trapezoids
+   with no facet, no cast shadow and no brake disc behind them, and
+   the tire was a static gradient disc — nothing answered to a light
+   source, so the eye read paper cutouts. The renderer now models
+   light, palette law unchanged (matte black mass, copper marker +
+   one machined edge; the v10046 marker/echo guards stand): a fixed
+   world-space dish light the wheel turns UNDER, spokes shaded by
+   their live world angle (the specular sweep travels with rotation),
+   split spoke facets with cast shadows, a drilled brake disc behind
+   the flagship spokes (bolted to the hub — it turns with the wheel;
+   the caliper does not), tire sidewall structure + tread ticks that
+   rotate with the tire, and a soft contact shadow at the ground
+   line. Depth is light and shadow only — no palette brightening. */
 window.SpoolRelentless=(function(){
 "use strict";
 /* DECL: hub = [fx, fy] fractions of the master sprite; r = tire radius
@@ -347,6 +363,39 @@ var DECL={
    {hub:[0.733571,0.737588],r:0.066429}]}
 };
 var COPPER='#c47b3a', GUN='#26282c', GUN2='#3a3d42', POL='#d7dbe0', POL2='#9aa1a9', TIRE='#17181a', TIRE2='#232427';
+/* ---------- v10048 depth kit: modeled light, shared by all designs ----------
+   _LA = the scene light direction (canvas radians; -2.25 = upper-left).
+   _lfAng(ang): light factor 0..1 for a radial element whose drawn
+   direction is set by rotate(ang) — spokes/directions pointing at the
+   light read lit, pointing away read dark; because ang includes the
+   wheel's live rotation th, the shading sweeps as the wheel turns. */
+var _LA=-2.25;
+function _lfAng(ang){ return 0.5+0.5*Math.sin(_LA-ang); }
+function _mix3(a,b,t){ return 'rgb('+Math.round(a[0]+(b[0]-a[0])*t)+','+Math.round(a[1]+(b[1]-a[1])*t)+','+Math.round(a[2]+(b[2]-a[2])*t)+')'; }
+var _DK=[15,16,19], _MD=[41,43,49], _LT=[84,88,99];
+function _shade(t){ t=t<0?0:(t>1?1:t); return t<0.5?_mix3(_DK,_MD,t*2):_mix3(_MD,_LT,(t-0.5)*2); }
+/* fixed world-space light clipped to a disc (rIn=0) or a ring: warm
+   key from upper-left, fall to shade at the foot. Drawn in the
+   UNROTATED frame — the wheel turns under the scene's light. */
+function _lightClip(g,rIn,rOut,k){
+ k=(k===undefined)?1:k;
+ g.save(); g.beginPath(); g.arc(0,0,rOut,0,7); if(rIn>0)g.arc(0,0,rIn,0,7,true); g.clip();
+ var lg=g.createLinearGradient(0,-rOut,0,rOut);
+ lg.addColorStop(0,'rgba(255,246,226,'+(0.13*k).toFixed(3)+')'); lg.addColorStop(0.45,'rgba(255,255,255,0)'); lg.addColorStop(0.8,'rgba(0,0,0,'+(0.14*k).toFixed(3)+')'); lg.addColorStop(1,'rgba(0,0,0,'+(0.28*k).toFixed(3)+')');
+ g.fillStyle=lg; g.fillRect(-rOut,-rOut,rOut*2,rOut*2);
+ var sg=g.createRadialGradient(-rOut*0.36,-rOut*0.42,rOut*0.04,-rOut*0.36,-rOut*0.42,rOut*0.92);
+ sg.addColorStop(0,'rgba(255,250,235,'+(0.12*k).toFixed(3)+')'); sg.addColorStop(1,'rgba(255,250,235,0)');
+ g.fillStyle=sg; g.fillRect(-rOut,-rOut,rOut*2,rOut*2);
+ g.restore();
+}
+/* soft contact shadow where the tire meets the ground (near wheels
+   only — the far side is body-occluded and offset off the line). */
+function _contact(g,r){
+ g.save(); g.translate(0,r*0.985); g.scale(1,0.14);
+ var cg=g.createRadialGradient(0,0,r*0.1,0,0,r*1.04);
+ cg.addColorStop(0,'rgba(0,0,0,0.40)'); cg.addColorStop(0.7,'rgba(0,0,0,0.20)'); cg.addColorStop(1,'rgba(0,0,0,0)');
+ g.fillStyle=cg; g.beginPath(); g.arc(0,0,r*1.04,0,7); g.fill(); g.restore();
+}
 function _driven(d,idx,n){ if(d==='awd')return true; if(d==='fwd')return n>3?idx>=n-3:idx===n-1; if(d==='rwd')return n>3?idx<3:idx===0; return false; }
 function canary(car){
  if(!car||!DECL[car.id])return false;
@@ -369,6 +418,22 @@ function _tire(g,r,opts){
  g.fillStyle=gr; g.beginPath(); g.arc(0,0,r,0,7); g.fill();
  g.strokeStyle='rgba(255,255,255,0.10)'; g.lineWidth=Math.max(1,r*0.02);
  g.beginPath(); g.arc(0,0,r*0.965,0,7); g.stroke();
+ /* v10048: molded sidewall structure — a groove ring, its catch-light
+    below it, a lit shoulder roll on the upper-left, and tread ticks
+    that rotate WITH the tire (opts.th) so the tire itself shows
+    rotation at sizes where the lettering is not drawn. */
+ g.strokeStyle='rgba(0,0,0,0.45)'; g.lineWidth=Math.max(1,r*0.018);
+ g.beginPath(); g.arc(0,0,r*0.905,0,7); g.stroke();
+ g.strokeStyle='rgba(255,255,255,0.055)'; g.lineWidth=Math.max(1,r*0.012);
+ g.beginPath(); g.arc(0,0,r*0.878,0,7); g.stroke();
+ g.strokeStyle='rgba(255,255,255,0.10)'; g.lineWidth=Math.max(1.2,r*0.028);
+ g.beginPath(); g.arc(0,0,r*0.962,Math.PI*1.02,Math.PI*1.5); g.stroke();
+ if(opts.th!==undefined&&r>=26){
+  g.save(); g.rotate(opts.th); g.lineWidth=Math.max(1,r*0.016); g.strokeStyle='rgba(0,0,0,0.38)';
+  for(var ti=0;ti<30;ti++){ var ta=ti/30*Math.PI*2;
+   g.beginPath(); g.moveTo(Math.cos(ta)*r*0.972,Math.sin(ta)*r*0.972); g.lineTo(Math.cos(ta)*r*0.998,Math.sin(ta)*r*0.998); g.stroke(); }
+  g.restore();
+ }
  if(opts.letterR&&r>=opts.letterR){ /* sidewall brand, rides the tire */
   g.save(); g.rotate(opts.th||0);
   g.fillStyle='rgba(230,235,240,0.28)';
@@ -384,6 +449,7 @@ function _cap(g,r,far){
  g.fillStyle=far?'#1b1c1f':GUN; g.beginPath(); g.arc(0,0,r*0.15,0,7); g.fill();
  g.strokeStyle=far?'rgba(255,255,255,0.10)':POL2; g.lineWidth=Math.max(1,r*0.016);
  g.beginPath(); g.arc(0,0,r*0.15,0,7); g.stroke();
+ if(!far){ g.fillStyle='rgba(255,255,255,0.28)'; g.beginPath(); g.arc(-r*0.05,-r*0.055,r*0.032,0,7); g.fill(); } /* v10048: cap specular dot */
  if(r>=26){ g.fillStyle=far?'rgba(255,255,255,0.25)':'rgba(235,238,242,0.85)';
   g.font='800 '+Math.round(r*0.15)+'px system-ui,sans-serif'; g.textAlign='center'; g.textBaseline='middle';
   g.fillText('R',0,r*0.008); }
@@ -405,27 +471,67 @@ function _flagship(g,r,th,far,echo,kart){
  lg.addColorStop(0,'#101114'); lg.addColorStop(0.55,'#1d1e20'); lg.addColorStop(0.9,'#26282c'); lg.addColorStop(1,'#33363c');
  g.fillStyle=far?'#3c4046':lg; g.beginPath(); g.arc(0,0,r*lipOut,0,7); g.arc(0,0,r*lipIn,0,7,true); g.fill();
  if(!far){ g.strokeStyle=POL2; g.lineWidth=Math.max(1,r*0.016); g.beginPath(); g.arc(0,0,r*(lipOut-0.004),0,7); g.stroke(); } /* the one machined edge line */
- g.fillStyle=far?'#141518':'#101114'; g.beginPath(); g.arc(0,0,r*lipIn,0,7); g.fill(); /* recessed face well */
+ if(!far)_lightClip(g,r*lipIn,r*lipOut); /* v10048: the barrel is a dish — lit at the top, shadowed at the foot */
+ var wg=g.createRadialGradient(0,0,r*0.08,0,0,r*lipIn);
+ wg.addColorStop(0,'#08090a'); wg.addColorStop(1,'#141518');
+ g.fillStyle=far?'#141518':wg; g.beginPath(); g.arc(0,0,r*lipIn,0,7); g.fill(); /* recessed face well */
  if(!kart&&r>=30)_caliper(g,r,-0.9);
  var copies=echo?echo.copies:1, arc=echo?echo.arc:0;
  for(var c=copies-1;c>=0;c--){
   var a=th-(arc*(copies===1?0:c/(copies-1))), al=(c===0)?1:echo.alpha;
   g.save(); g.globalAlpha*=al; g.rotate(a);
+  /* v10048: drilled brake disc behind the spokes — bolted to the hub,
+     so it turns with the wheel (the caliper above does not). Full
+     treatment on the true copy; echo ghosts get the dark disc mass. */
+  var dR=kart?r*0.42:r*0.52;
+  if(c===0&&!far){
+   var dg=g.createRadialGradient(0,0,r*0.06,0,0,dR);
+   dg.addColorStop(0,'#33353a'); dg.addColorStop(0.72,'#24262a'); dg.addColorStop(1,'#17181b');
+   g.fillStyle=dg; g.beginPath(); g.arc(0,0,dR,0,7); g.fill();
+   g.strokeStyle='rgba(255,255,255,0.05)'; g.lineWidth=Math.max(1,r*0.012);
+   g.beginPath(); g.arc(0,0,dR*0.94,0,7); g.stroke();
+   if(r>=26){ g.fillStyle='rgba(0,0,0,0.5)';
+    for(var dI=0;dI<10;dI++){ var da=dI/10*Math.PI*2;
+     g.beginPath(); g.arc(Math.cos(da)*dR*0.78,Math.sin(da)*dR*0.78,Math.max(0.7,r*0.02),0,7); g.fill(); } }
+  } else { g.fillStyle=far?'#26272b':'#1a1b1e'; g.beginPath(); g.arc(0,0,dR,0,7); g.fill(); }
   /* two-piece hardware ring */
   var nb=kart?12:20;
   g.fillStyle=far?'#555a61':'#33363c';
   for(var b=0;b<nb;b++){ var ba=b/nb*Math.PI*2;
    g.beginPath(); g.arc(Math.cos(ba)*r*(lipIn+0.035),Math.sin(ba)*r*(lipIn+0.035),Math.max(0.8,r*0.017),0,7); g.fill(); }
-  /* five spokes, spoke 0 = copper marker */
+  if(c===0&&!far){ g.fillStyle='rgba(255,255,255,0.20)';
+   for(var b2=0;b2<nb;b2++){ var ba2=b2/nb*Math.PI*2;
+    g.beginPath(); g.arc(Math.cos(ba2)*r*(lipIn+0.035)-r*0.007,Math.sin(ba2)*r*(lipIn+0.035)-r*0.007,Math.max(0.5,r*0.008),0,7); g.fill(); } }
+  /* five spokes, spoke 0 = copper marker. v10048: a cast facet, not a
+     cutout — shaded by its live world angle (light sweep travels with
+     rotation), split-face with a lit leading facet, and a cast shadow
+     on the disc behind it (true copy only; ghosts stay simple mass). */
   for(var s=0;s<5;s++){ var sa=s/5*Math.PI*2;
    g.save(); g.rotate(sa);
-   g.fillStyle=(s===0&&c===0)?COPPER:(far?'#2c2e33':GUN2);
-   g.strokeStyle=far?'rgba(255,255,255,0.06)':'rgba(255,255,255,0.08)'; g.lineWidth=Math.max(1,r*0.014);
    var w0=r*0.085, w1=r*0.052, rIn=r*0.13, rOut=r*(lipIn-0.015);
-   g.beginPath(); g.moveTo(-w0,rIn); g.lineTo(-w1,rOut); g.lineTo(w1,rOut); g.lineTo(w0,rIn); g.closePath(); g.fill(); g.stroke();
+   if(far){
+    g.fillStyle=(s===0&&c===0)?COPPER:(far?'#2c2e33':GUN2);
+    g.strokeStyle='rgba(255,255,255,0.06)'; g.lineWidth=Math.max(1,r*0.014);
+    g.beginPath(); g.moveTo(-w0,rIn); g.lineTo(-w1,rOut); g.lineTo(w1,rOut); g.lineTo(w0,rIn); g.closePath(); g.fill(); g.stroke();
+   } else if(c===0){
+    var Lf=_lfAng(a+sa), t=0.10+0.74*Lf, cop=(s===0);
+    g.save(); g.translate(r*0.016,r*0.024); g.fillStyle='rgba(0,0,0,0.5)';
+    g.beginPath(); g.moveTo(-w0,rIn); g.lineTo(-w1,rOut); g.lineTo(w1,rOut); g.lineTo(w0,rIn); g.closePath(); g.fill(); g.restore();
+    g.fillStyle=cop?COPPER:_shade(t);
+    g.strokeStyle='rgba(255,255,255,0.08)'; g.lineWidth=Math.max(1,r*0.014);
+    g.beginPath(); g.moveTo(-w0,rIn); g.lineTo(-w1,rOut); g.lineTo(w1,rOut); g.lineTo(w0,rIn); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle=cop?'#9c5f2c':_shade(Math.min(1,t+0.16));
+    g.beginPath(); g.moveTo(0,rIn); g.lineTo(-w1,rOut); g.lineTo(0,rOut); g.closePath(); g.fill();
+    g.strokeStyle='rgba(255,255,255,'+(0.05+0.16*Lf).toFixed(3)+')'; g.lineWidth=Math.max(1,r*0.012);
+    g.beginPath(); g.moveTo(-w0,rIn); g.lineTo(-w1,rOut); g.stroke();
+   } else {
+    g.fillStyle=_shade(0.10+0.74*_lfAng(a+sa));
+    g.beginPath(); g.moveTo(-w0,rIn); g.lineTo(-w1,rOut); g.lineTo(w1,rOut); g.lineTo(w0,rIn); g.closePath(); g.fill();
+   }
    g.restore(); }
   g.restore();
  }
+ if(!far)_lightClip(g,0,r*lipOut,0.55); /* v10048: scene light over the whole face — the wheel turns under it (kept weak: the face must stay mostly black) */
  _cap(g,r,far);
 }
 function _beadlock(g,r,th,far,echo){
@@ -440,6 +546,7 @@ function _beadlock(g,r,th,far,echo){
    g.save(); g.rotate(la); g.translate(0,-r*0.945);
    g.fillStyle=(l===0&&c===0)?'#8a5a30':(far?'#101114':'#1d1e20');
    g.fillRect(-r*0.075,-r*0.055,r*0.15,r*0.11);
+   if(!far){ g.fillStyle='rgba(255,255,255,0.07)'; g.fillRect(-r*0.075,-r*0.055,r*0.15,r*0.016); } /* v10048: lug outer edge catches light */
    g.restore(); }
   g.restore();
  }
@@ -449,9 +556,13 @@ function _beadlock(g,r,th,far,echo){
  bg.addColorStop(0,'#17181a'); bg.addColorStop(1,'#2c2e33');
  g.fillStyle=far?'#3c4046':bg; g.beginPath(); g.arc(0,0,r*0.62,0,7); g.arc(0,0,r*0.48,0,7,true); g.fill();
  if(!far){ g.strokeStyle=POL2; g.lineWidth=Math.max(1,r*0.016); g.beginPath(); g.arc(0,0,r*0.615,0,7); g.stroke(); } /* the one machined edge line */
+ if(!far)_lightClip(g,r*0.48,r*0.62); /* v10048: the clamp ring is a dish too */
  g.fillStyle=far?'#4a4e55':'#33363c';
  for(var b=0;b<24;b++){ var ba=b/24*Math.PI*2;
   g.beginPath(); g.arc(Math.cos(ba)*r*0.55,Math.sin(ba)*r*0.55,Math.max(0.8,r*0.02),0,7); g.fill(); }
+ if(!far){ g.fillStyle='rgba(255,255,255,0.20)'; /* v10048: bolt-head speculars */
+  for(var b3=0;b3<24;b3++){ var ba3=b3/24*Math.PI*2;
+   g.beginPath(); g.arc(Math.cos(ba3)*r*0.55-r*0.008,Math.sin(ba3)*r*0.55-r*0.008,Math.max(0.5,r*0.009),0,7); g.fill(); } }
  g.restore();
  g.fillStyle=far?'#17181b':'#1e1f22'; g.beginPath(); g.arc(0,0,r*0.48,0,7); g.fill();
  g.save(); g.rotate(th);
@@ -460,10 +571,11 @@ function _beadlock(g,r,th,far,echo){
   g.save(); g.rotate(wa); g.beginPath();
   g.moveTo(r*0.20,-r*0.075); g.lineTo(r*0.44,-r*0.115); g.lineTo(r*0.44,r*0.115); g.lineTo(r*0.20,r*0.075); g.closePath(); g.fill(); g.restore(); }
  g.restore();
+ if(!far)_lightClip(g,0,r*0.48,0.7); /* v10048: scene light over the center plate */
  _cap(g,r,far);
 }
 function _spoked(g,r,th,far,echo){
- _tire(g,r,{});
+ _tire(g,r,{th:th}); /* v10048: tread ticks ride the tire */
  var rg=g.createRadialGradient(0,0,r*0.72,0,0,r*0.815); /* v10041 MOSTLY-BLACK (owner-passed Dec 31 16:34): matte black is the main color — black spokes/barrel mass, copper markers + ONE machined edge line are the only accents; hub & brake disc stay locked to the hub, the wheel turns as one piece. */
  rg.addColorStop(0,'#17181a'); rg.addColorStop(1,'#2c2e33');
  g.fillStyle=far?'#3c4046':rg; g.beginPath(); g.arc(0,0,r*0.815,0,7); g.arc(0,0,r*0.72,0,7,true); g.fill();
@@ -473,20 +585,37 @@ function _spoked(g,r,th,far,echo){
  for(var c=copies-1;c>=0;c--){
   var a=th-(arc*(copies===1?0:c/(copies-1))), al=(c===0)?1:echo.alpha;
   g.save(); g.globalAlpha*=al; g.rotate(a);
-  /* drilled brake disc */
-  g.fillStyle=far?'#26272b':'#55585e'; g.beginPath(); g.arc(0,0,r*0.46,0,7); g.fill(); /* dark steel disc, locked to the hub (drawn inside the rotating copy) */
+  /* drilled brake disc — v10048: turned-steel gradient + wear ring,
+     not a flat disc (locked to the hub, drawn inside the rotating copy) */
+  if(far){ g.fillStyle='#26272b'; g.beginPath(); g.arc(0,0,r*0.46,0,7); g.fill(); }
+  else { var dg2=g.createRadialGradient(0,0,r*0.05,0,0,r*0.46);
+   dg2.addColorStop(0,'#383a40'); dg2.addColorStop(0.7,'#26282c'); dg2.addColorStop(1,'#191a1d');
+   g.fillStyle=dg2; g.beginPath(); g.arc(0,0,r*0.46,0,7); g.fill();
+   g.strokeStyle='rgba(255,255,255,0.06)'; g.lineWidth=Math.max(1,r*0.01);
+   g.beginPath(); g.arc(0,0,r*0.44,0,7); g.stroke(); }
   g.fillStyle=far?'#17181b':'#3f4247';
   for(var dI=0;dI<12;dI++){ var da=dI/12*Math.PI*2;
    g.beginPath(); g.arc(Math.cos(da)*r*0.375,Math.sin(da)*r*0.375,Math.max(0.7,r*0.02),0,7); g.fill(); }
+  /* v10048: spoke cast shadows on the disc (true copy only) */
+  if(c===0&&!far){ g.save(); g.translate(r*0.010,r*0.014); g.strokeStyle='rgba(0,0,0,0.45)'; g.lineWidth=Math.max(0.8,r*0.011);
+   for(var s2=0;s2<36;s2++){ var sa2=s2/36*Math.PI*2, lace2=(s2%2?1:-1)*0.10;
+    g.beginPath(); g.moveTo(Math.cos(sa2)*r*0.10,Math.sin(sa2)*r*0.10); g.lineTo(Math.cos(sa2+lace2)*r*0.735,Math.sin(sa2+lace2)*r*0.735); g.stroke(); }
+   g.restore(); }
   /* 36 laced spokes; spoke 0 = copper marker */
   g.lineWidth=Math.max(0.8,r*0.011);
   for(var s=0;s<36;s++){ var sa=s/36*Math.PI*2, lace=(s%2?1:-1)*0.10;
    g.strokeStyle=(s===0&&c===0)?COPPER:(far?'rgba(200,205,212,0.35)':'#1d1e20');
    g.beginPath(); g.moveTo(Math.cos(sa)*r*0.10,Math.sin(sa)*r*0.10);
    g.lineTo(Math.cos(sa+lace)*r*0.735,Math.sin(sa+lace)*r*0.735); g.stroke(); }
+  /* v10048: angle glint — each spoke catches the scene light as it
+     sweeps past the top, so the wheel's rotation reads in its light */
+  if(c===0&&!far){ for(var s3=0;s3<36;s3++){ var sa3=s3/36*Math.PI*2, lace3=(s3%2?1:-1)*0.10;
+   g.strokeStyle='rgba(150,158,170,'+(0.08+0.45*_lfAng(a+sa3)).toFixed(3)+')';
+   g.beginPath(); g.moveTo(Math.cos(sa3)*r*0.10,Math.sin(sa3)*r*0.10); g.lineTo(Math.cos(sa3+lace3)*r*0.735,Math.sin(sa3+lace3)*r*0.735); g.stroke(); } }
   g.restore();
  }
  g.fillStyle=far?'#1b1c1f':GUN; g.beginPath(); g.arc(0,0,r*0.115,0,7); g.fill();
+ if(!far){ g.strokeStyle='rgba(0,0,0,0.4)'; g.lineWidth=Math.max(1,r*0.012); g.beginPath(); g.arc(0,0,r*0.115,0,7); g.stroke(); } /* v10048: hub sits in a shadow ring */
  if(r>=26){ g.fillStyle=far?'rgba(255,255,255,0.25)':'rgba(235,238,242,0.85)';
   g.font='800 '+Math.round(r*0.11)+'px system-ui,sans-serif'; g.textAlign='center'; g.textBaseline='middle';
   g.fillText('R',0,r*0.006); }
@@ -507,6 +636,7 @@ function _aerodisc(g,r,th,far,echo){
  var fg=g.createRadialGradient(-r*0.2,-r*0.25,r*0.1,0,0,r*0.82);
  fg.addColorStop(0,far?'#26282d':'#43464c'); fg.addColorStop(0.8,far?'#17181b':'#26282c'); fg.addColorStop(1,far?'#101114':'#1a1b1e');
  g.fillStyle=fg; g.beginPath(); g.arc(0,0,r*0.815,0,7); g.fill();
+ if(!far){ g.strokeStyle='rgba(0,0,0,0.35)'; g.lineWidth=Math.max(1,r*0.018); g.beginPath(); g.arc(0,0,r*0.802,0,7); g.stroke(); } /* v10048: the face is dished — shadow where it drops from the lip */
  var copies=echo?echo.copies:1, arc=echo?echo.arc:0;
  for(var c=copies-1;c>=0;c--){
   var a=th-(arc*(copies===1?0:c/(copies-1))), al=(c===0)?1:echo.alpha;
@@ -517,9 +647,15 @@ function _aerodisc(g,r,th,far,echo){
    g.beginPath();
    var r0=r*0.60, r1=r*0.74, wA=0.10;
    g.arc(0,0,r1,-wA,wA); g.arc(0,0,r0,wA,-wA,true); g.closePath(); g.fill();
+   if(!far){ /* v10048: vent bevel — inset shadow + a lit outer lip, so the slot is a hole in metal, not a sticker */
+    g.fillStyle='rgba(0,0,0,0.30)';
+    g.beginPath(); g.arc(0,0,r1-r*0.016,-wA*0.8,wA*0.8); g.arc(0,0,r0+r*0.016,wA*0.8,-wA*0.8,true); g.closePath(); g.fill();
+    g.strokeStyle='rgba(255,255,255,0.15)'; g.lineWidth=Math.max(1,r*0.010);
+    g.beginPath(); g.arc(0,0,r1-r*0.005,-wA,wA); g.stroke(); }
    g.restore(); }
   g.restore();
  }
+ if(!far)_lightClip(g,0,r*0.815,0.8); /* v10048: scene light over the disc — the vents turn under it */
  g.strokeStyle=far?'rgba(255,255,255,0.10)':POL2; g.lineWidth=Math.max(1,r*0.014);
  g.beginPath(); g.arc(0,0,r*0.30,0,7); g.stroke();
  _cap(g,r,far);
@@ -535,6 +671,7 @@ function drawWheel(g,cx,cy,r,th,design,opts){
  var fn=DESIGNS[design]||DESIGNS.flagship;
  g.save(); g.translate(cx,cy);
  if(opts.far){ g.globalAlpha*=0.55; }
+ if(!opts.far)_contact(g,r); /* v10048: ground the tire */
  fn(g,r,th,!!opts.far,opts.echo||null);
  if(opts.far){ g.fillStyle='rgba(4,6,10,0.38)'; g.beginPath(); g.arc(0,0,r,0,7); g.fill(); }
  g.restore();
