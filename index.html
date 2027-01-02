@@ -1762,14 +1762,14 @@ body.race-result #drag-call:empty{display:none!important}
     <div style="font-size:30px">🪙</div>
     <h3 style="margin:6px 0 2px;font-size:16px">500 Spool Coins</h3>
     <div style="font-size:22px;font-weight:800">$5<span style="font-size:13px;color:var(--mut)"> one-time</span></div>
-    <p style="font-size:13px;color:var(--mut);margin:8px 0 12px">A Monster Vault unlock (300) with change, or ten Vault cars.</p>
+    <p style="font-size:13px;color:var(--mut);margin:8px 0 12px">About one median-priced car (the median Chase price is 400) — or a Monster Vault unlock (300) with change. Roughly a week of daily bonuses, dropped in at once. First pack ever? <b style="color:#f5c542">+100 bonus coins</b> ride along.</p>
     <a href="https://buy.stripe.com/4gMcN5e8X0pj7FKgACa3u07" rel="noopener" style="display:inline-block;background:linear-gradient(180deg,#f5c542,#b8860b);color:#191919;text-decoration:none;font-weight:800;padding:12px 18px;border-radius:10px;font-size:15px;min-height:44px">INSERT COIN · $5</a>
    </div>
    <div style="background:rgba(18,21,27,.82);border:1px solid #b388ff;border-radius:14px;padding:16px 14px;text-align:center">
     <div style="font-size:30px">🪙🪙</div>
     <h3 style="margin:6px 0 2px;font-size:16px">1,200 Spool Coins</h3>
     <div style="font-size:22px;font-weight:800">$10<span style="font-size:13px;color:var(--mut)"> one-time · best value</span></div>
-    <p style="font-size:13px;color:var(--mut);margin:8px 0 12px">Four Monster unlocks, or a full Stage 1–4 build with coins to spare.</p>
+    <p style="font-size:13px;color:var(--mut);margin:8px 0 12px">About three median-priced cars (median 400) — or four Monster unlocks, or two full Stage 1–4 builds with change. Over two weeks of daily bonuses, dropped in at once. First pack ever? <b style="color:#cdb4ff">+240 bonus coins</b> ride along.</p>
     <a href="https://buy.stripe.com/eVqaEX4yn8VP4ty4RUa3u08" rel="noopener" style="display:inline-block;background:linear-gradient(180deg,#b388ff,#5e35b1);color:#fff;text-decoration:none;font-weight:800;padding:12px 18px;border-radius:10px;font-size:15px;min-height:44px">INSERT COIN · $10</a>
    </div>
   </div>
@@ -1951,7 +1951,10 @@ body.race-result #drag-call:empty{display:none!important}
           verification becomes enforced the moment the secret lands, and
           nothing about today's working purchase path changes until then. */
        if(box){ box.style.display="block"; box.textContent="🪙 Verifying your coin drop…"; }
-       var grant=function(p,verified){ coins.purchases[sid]=p; coins.bal+=p; save("spoolclub_coins",coins); if(box){ box.style.display="block"; box.textContent="🪙 COIN ACCEPTED — +"+p+" Spool Coins in your garage. Balance "+coins.bal+" coins."+(verified?"":" (offline check — drop recorded)"); } };
+       var grant=function(p,verified){ /* v10054 PACK TUNING (owner queue, Jan 1, 2027 22:34): FIRST-PACK BONUS — the first pack this save ever buys carries +20% bonus coins (500 -> +100, 1200 -> +240) inside the same verified drop. "First" reads coins.purchases BEFORE this session is recorded (only a completed grant writes a numeric entry), so a second pack never re-triggers it, and the per-session dedupe still bounds the whole grant to once per paid session. Prices and earn rates untouched — the bonus rides the pack, not the economy. */
+         var firstPack=!Object.keys(coins.purchases).some(function(k){ return typeof coins.purchases[k]==="number"; });
+         var bonus=firstPack?Math.round(p*0.2):0;
+         coins.purchases[sid]=p; coins.bal+=(p+bonus); save("spoolclub_coins",coins); if(box){ box.style.display="block"; box.textContent="🪙 COIN ACCEPTED — +"+(p+bonus)+" Spool Coins in your garage."+(bonus?" (includes your +"+bonus+" first-pack bonus)":"")+" Balance "+coins.bal+" coins."+(verified?"":" (offline check — drop recorded)"); } };
        var deny=function(){ coins.purchases[sid]="denied"; save("spoolclub_coins",coins); if(box){ box.style.display="block"; box.textContent="🪙 That purchase could not be verified with Stripe — no coins granted. If you paid, contact support with your receipt."; } };
        try{
          fetch("https://ecnawhabavqcajxfrjkd.supabase.co/functions/v1/stripe-verify",{method:"POST",headers:{"Content-Type":"application/json","apikey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjbmF3aGFiYXZxY2FqeGZyamtkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNjEzMTgsImV4cCI6MjExMjgzNzMxOH0.ED4oBEFVJiYcNWI_wttiNka7oHFUhdTukDXB5VsJCVQ","Authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjbmF3aGFiYXZxY2FqeGZyamtkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNjEzMTgsImV4cCI6MjExMjgzNzMxOH0.ED4oBEFVJiYcNWI_wttiNka7oHFUhdTukDXB5VsJCVQ"},body:JSON.stringify({session_id:sid})}).then(function(r){ return r.json().then(function(j){ return {status:r.status,j:j}; }); }).then(function(res){
