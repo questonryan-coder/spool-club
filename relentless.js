@@ -166,9 +166,17 @@ var DECL={
  m5g90:{design:'aerodisc',drive:'awd',track:0.10,master:[2800,858],v:1,axles:[
    {hub:[0.180000,0.772727],r:0.057775},
    {hub:[0.825111,0.741935],r:0.077229}]},
+ /* p1 front axle CORRECTED Jan 1, 2027 (hourly pass, owner photo 3):
+    the DECL front hub/radius disagreed with wheels.js DATA and with the
+    art itself — the hub sat ~42px above the measured tire centre
+    and the radius was 23% oversize, so the drawn aero-disc overflowed
+    its well (front worse than rear; the rear DECL already matched DATA
+    exactly). Front axle now carries the DATA values, which the tire
+    measurement on art/side/p1.webp confirms (centre ~(0.782, 0.685-0.691),
+    r ~0.070 of width). */
  p1:{design:'aerodisc',drive:'rwd',track:0.10,master:[2800,766],v:1,axles:[
    {hub:[0.170036,0.669843],r:0.070714},
-   {hub:[0.781925,0.635483],r:0.086846}]},
+   {hub:[0.781429,0.690601],r:0.070357}]},
  stagea:{design:'flagship',drive:'awd',track:0.10,master:[2800,949],v:1,axles:[
    {hub:[0.224539,0.765753],r:0.069871},
    {hub:[0.824229,0.756185],r:0.069586}]},
